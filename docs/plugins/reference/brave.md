@@ -1,0 +1,26 @@
+---
+summary: "Aurotrone Brave Search provider plugin for web search."
+read_when:
+  - You are installing, configuring, or auditing the brave plugin
+title: "Brave plugin reference"
+---
+
+<!-- Generated file. Do not edit by hand.
+Run `pnpm plugins:inventory:gen` to rebuild it. Hand-written text survives only
+between the o-plugin-reference:manual-start and
+o-plugin-reference:manual-end comment markers. -->
+
+Aurotrone Brave Search provider plugin for web search.
+
+## Distribution
+
+- Package: `@o/brave-plugin`
+- Install route: npm or ClawHub: `@o/brave-plugin`
+
+## Surface
+
+- Contracts: `webSearchProviders`
+
+## Related docs
+
+- [brave](/tools/brave-search)

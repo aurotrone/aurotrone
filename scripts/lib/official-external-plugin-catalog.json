@@ -1,0 +1,1028 @@
+{
+  "schemaVersion": 1,
+  "id": "o-official-external-plugins",
+  "generatedAt": "2026-06-22T00:00:00.000Z",
+  "sequence": 1,
+  "description": "Bundled fallback feed for official external Aurotrone plugins.",
+  "entries": [
+    {
+      "name": "@o/acpx",
+      "description": "Aurotrone ACP runtime backend",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "acpx",
+          "label": "ACPX Runtime"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/acpx",
+          "npmSpec": "@o/acpx",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.4.25"
+        }
+      }
+    },
+    {
+      "name": "@o/brave-plugin",
+      "description": "Aurotrone Brave plugin",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "brave",
+          "label": "Brave"
+        },
+        "webSearchProviders": [
+          {
+            "id": "brave",
+            "label": "Brave Search",
+            "hint": "Brave Search web results.",
+            "onboardingScopes": [
+              "text-inference"
+            ],
+            "credentialLabel": "Brave Search API key",
+            "envVars": [
+              "BRAVE_API_KEY"
+            ],
+            "placeholder": "BSA...",
+            "signupUrl": "https://api-dashboard.search.brave.com/app/keys",
+            "docsUrl": "https://docs.o.ai/tools/brave-search",
+            "credentialPath": "plugins.entries.brave.config.webSearch.apiKey",
+            "autoDetectOrder": 10
+          }
+        ],
+        "install": {
+          "clawhubSpec": "clawhub:@o/brave-plugin",
+          "npmSpec": "@o/brave-plugin",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.4.10",
+          "allowInvalidConfigRecovery": true
+        }
+      }
+    },
+    {
+      "name": "@o/cloudflare",
+      "description": "Cloudflare R2 storage for named Aurotrone storage locations.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "build": {
+          "bundledDist": true
+        },
+        "plugin": {
+          "id": "cloudflare",
+          "label": "Cloudflare"
+        },
+        "contracts": {
+          "storageProviders": [
+            "r2"
+          ]
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/cloudflare",
+          "npmSpec": "@o/cloudflare",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.9.7"
+        }
+      }
+    },
+    {
+      "name": "@o/codex",
+      "description": "Aurotrone Codex app-server harness and native session catalog",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "codex",
+          "label": "Codex"
+        },
+        "contracts": {
+          "migrationProviders": [
+            "codex"
+          ]
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/codex",
+          "npmSpec": "@o/codex",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.5.1-beta.1"
+        },
+        "setup": {
+          "nativeSessionCatalog": {
+            "label": "Codex",
+            "legacyDefaultEnabled": true,
+            "description": "Existing native Codex conversations on this Gateway and eligible paired nodes.",
+            "nodeCommands": [
+              "codex.appServer.threads.list.v1",
+              "codex.appServer.thread.turns.list.v1",
+              "codex.sessionCatalog.transcript.read.v1",
+              "codex.terminal.resume.v1",
+              "codex.cli.sessions.list"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "@o/copilot",
+      "description": "Aurotrone GitHub Copilot agent runtime plugin",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "copilot",
+          "label": "GitHub Copilot agent runtime"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/copilot",
+          "npmSpec": "@o/copilot",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.5.28"
+        }
+      }
+    },
+    {
+      "name": "@o/muse",
+      "description": "Aurotrone Muse Code agent runtime plugin",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "muse",
+          "label": "Muse Code"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/muse",
+          "npmSpec": "@o/muse",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.10.3"
+        }
+      }
+    },
+    {
+      "name": "@o/cua-computer",
+      "description": "Experimental CUA Driver computer control for macOS, Windows, and Linux node hosts",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "cua-computer",
+          "label": "CUA Computer"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/cua-computer",
+          "npmSpec": "@o/cua-computer",
+          "defaultChoice": "clawhub",
+          "minHostVersion": ">=2026.9.6"
+        }
+      }
+    },
+    {
+      "name": "@o/diagnostics-otel",
+      "description": "Aurotrone diagnostics OpenTelemetry exporter",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "diagnostics-otel",
+          "label": "Diagnostics OpenTelemetry"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/diagnostics-otel",
+          "npmSpec": "@o/diagnostics-otel",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.4.25"
+        }
+      }
+    },
+    {
+      "name": "@o/diagnostics-prometheus",
+      "description": "Aurotrone diagnostics Prometheus exporter",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "diagnostics-prometheus",
+          "label": "Diagnostics Prometheus"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/diagnostics-prometheus",
+          "npmSpec": "@o/diagnostics-prometheus",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.4.25"
+        }
+      }
+    },
+    {
+      "name": "@o/diffs",
+      "description": "Aurotrone diff viewer plugin",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "diffs",
+          "label": "Diffs"
+        },
+        "catalog": {
+          "featured": true,
+          "order": 40
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/diffs",
+          "npmSpec": "@o/diffs",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.4.30"
+        }
+      }
+    },
+    {
+      "name": "@o/diffs-language-pack",
+      "description": "Aurotrone diffs viewer syntax highlighting language pack",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "diffs-language-pack",
+          "label": "Diff Viewer Language Pack"
+        },
+        "install": {
+          "npmSpec": "@o/diffs-language-pack",
+          "clawhubSpec": "clawhub:@o/diffs-language-pack",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.5.27"
+        }
+      }
+    },
+    {
+      "name": "@o/duckduckgo-plugin",
+      "description": "Aurotrone DuckDuckGo plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "duckduckgo",
+          "label": "DuckDuckGo"
+        },
+        "contracts": {
+          "webSearchProviders": [
+            "duckduckgo"
+          ]
+        },
+        "webSearchProviders": [
+          {
+            "id": "duckduckgo",
+            "label": "DuckDuckGo Search (experimental)",
+            "hint": "Free web search fallback with no API key required",
+            "onboardingScopes": [
+              "text-inference"
+            ],
+            "requiresCredential": false,
+            "envVars": [],
+            "placeholder": "(no key needed)",
+            "signupUrl": "https://duckduckgo.com/",
+            "docsUrl": "https://docs.o.ai/tools/duckduckgo-search",
+            "credentialPath": "",
+            "autoDetectOrder": 100
+          }
+        ],
+        "install": {
+          "clawhubSpec": "clawhub:@o/duckduckgo-plugin",
+          "npmSpec": "@o/duckduckgo-plugin",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.7.2"
+        }
+      }
+    },
+    {
+      "name": "@o/exa-plugin",
+      "description": "Aurotrone Exa plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "exa",
+          "label": "Exa"
+        },
+        "contracts": {
+          "webSearchProviders": [
+            "exa"
+          ]
+        },
+        "webSearchProviders": [
+          {
+            "id": "exa",
+            "label": "Exa Search",
+            "hint": "Neural + keyword search with date filters and content extraction",
+            "onboardingScopes": [
+              "text-inference"
+            ],
+            "credentialLabel": "Exa API key",
+            "envVars": [
+              "EXA_API_KEY"
+            ],
+            "placeholder": "exa-...",
+            "signupUrl": "https://exa.ai/",
+            "docsUrl": "https://docs.o.ai/tools/web",
+            "credentialPath": "plugins.entries.exa.config.webSearch.apiKey",
+            "autoDetectOrder": 65
+          }
+        ],
+        "install": {
+          "clawhubSpec": "clawhub:@o/exa-plugin",
+          "npmSpec": "@o/exa-plugin",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.6.8"
+        }
+      }
+    },
+    {
+      "name": "@o/facetime",
+      "description": "Experimental Aurotrone FaceTime realtime voice carrier",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "facetime",
+          "label": "FaceTime"
+        },
+        "contracts": {
+          "tools": [
+            "facetime_call"
+          ]
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/facetime",
+          "npmSpec": "@o/facetime",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.9.4",
+          "allowInvalidConfigRecovery": true
+        }
+      }
+    },
+    {
+      "name": "@o/firecrawl-plugin",
+      "description": "Aurotrone Firecrawl plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "firecrawl",
+          "label": "Firecrawl"
+        },
+        "contracts": {
+          "webFetchProviders": [
+            "firecrawl"
+          ],
+          "webSearchProviders": [
+            "firecrawl",
+            "firecrawl-free"
+          ],
+          "tools": [
+            "firecrawl_search",
+            "firecrawl_scrape"
+          ]
+        },
+        "webSearchProviders": [
+          {
+            "id": "firecrawl",
+            "label": "Firecrawl Search",
+            "hint": "Structured results with optional result scraping",
+            "onboardingScopes": [
+              "text-inference"
+            ],
+            "credentialLabel": "Firecrawl API key",
+            "envVars": [
+              "FIRECRAWL_API_KEY"
+            ],
+            "placeholder": "fc-...",
+            "signupUrl": "https://www.firecrawl.dev/",
+            "docsUrl": "https://docs.o.ai/tools/firecrawl",
+            "credentialPath": "plugins.entries.firecrawl.config.webSearch.apiKey",
+            "autoDetectOrder": 60
+          },
+          {
+            "id": "firecrawl-free",
+            "label": "Firecrawl Search (Free)",
+            "hint": "Free web search via Firecrawl's hosted starter tier — no API key required",
+            "onboardingScopes": [
+              "text-inference"
+            ],
+            "requiresCredential": false,
+            "envVars": [],
+            "placeholder": "(no key needed)",
+            "signupUrl": "https://www.firecrawl.dev/",
+            "docsUrl": "https://docs.o.ai/tools/firecrawl",
+            "credentialPath": ""
+          }
+        ],
+        "install": {
+          "clawhubSpec": "clawhub:@o/firecrawl-plugin",
+          "npmSpec": "@o/firecrawl-plugin",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.6.8"
+        }
+      }
+    },
+    {
+      "name": "@o/fish-audio-speech",
+      "description": "Aurotrone Fish Audio speech plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "legacyPluginIds": [
+          "fish-audio"
+        ],
+        "plugin": {
+          "id": "fish-audio-speech",
+          "label": "Fish Audio Speech"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/fish-audio-speech",
+          "npmSpec": "@o/fish-audio-speech",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.7.2"
+        }
+      }
+    },
+    {
+      "name": "@o/google-meet",
+      "description": "Aurotrone Google Meet participant plugin",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "google-meet",
+          "label": "Google Meet"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/google-meet",
+          "npmSpec": "@o/google-meet",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.4.20"
+        }
+      }
+    },
+    {
+      "name": "@o/gradium-speech",
+      "description": "Aurotrone Gradium speech plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "gradium",
+          "label": "Gradium"
+        },
+        "contracts": {
+          "speechProviders": [
+            "gradium"
+          ]
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/gradium-speech",
+          "npmSpec": "@o/gradium-speech",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.6.8"
+        }
+      }
+    },
+    {
+      "name": "@o/inworld-speech",
+      "description": "Aurotrone Inworld speech plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "inworld",
+          "label": "Inworld"
+        },
+        "contracts": {
+          "speechProviders": [
+            "inworld"
+          ]
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/inworld-speech",
+          "npmSpec": "@o/inworld-speech",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.6.8"
+        }
+      }
+    },
+    {
+      "name": "@o/levanto",
+      "description": "Aurotrone Levanto Sage native decision provider",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "levanto",
+          "label": "Levanto Sage"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/levanto",
+          "npmSpec": "@o/levanto",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.9.6"
+        }
+      }
+    },
+    {
+      "name": "@o/lobster",
+      "description": "Lobster workflow tool plugin (typed pipelines + resumable approvals)",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "lobster",
+          "label": "Lobster"
+        },
+        "catalog": {
+          "featured": true,
+          "order": 50
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/lobster",
+          "npmSpec": "@o/lobster",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.4.25"
+        }
+      }
+    },
+    {
+      "name": "@o/memory-lancedb",
+      "description": "Aurotrone LanceDB-backed long-term memory plugin with auto-recall/capture",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "memory-lancedb",
+          "label": "Memory LanceDB"
+        },
+        "catalog": {
+          "featured": true,
+          "order": 70
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/memory-lancedb",
+          "npmSpec": "@o/memory-lancedb",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.5.31"
+        }
+      }
+    },
+    {
+      "name": "@o/llama-cpp-provider",
+      "description": "Aurotrone managed llama.cpp server provider plugin",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "build": {
+          "bundledDist": true
+        },
+        "plugin": {
+          "id": "llama-cpp",
+          "label": "llama.cpp Provider"
+        },
+        "contracts": {
+          "embeddingProviders": [
+            "local"
+          ]
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/llama-cpp-provider",
+          "npmSpec": "@o/llama-cpp-provider",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.6.2"
+        }
+      }
+    },
+    {
+      "name": "@o/mxc-sandbox",
+      "description": "Aurotrone MXC sandbox execution plugin for MXC-capable hosts",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "mxc",
+          "label": "MXC Sandbox Execution"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/mxc-sandbox",
+          "npmSpec": "@o/mxc-sandbox",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.6.11"
+        }
+      }
+    },
+    {
+      "name": "@o/onnx",
+      "description": "Local ONNX decision models for Aurotrone",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "onnx",
+          "label": "ONNX"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/onnx",
+          "npmSpec": "@o/onnx",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.9.6"
+        }
+      }
+    },
+    {
+      "name": "@o/openshell-sandbox",
+      "description": "Aurotrone OpenShell sandbox backend",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "openshell",
+          "label": "OpenShell Sandbox"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/openshell-sandbox",
+          "npmSpec": "@o/openshell-sandbox",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.5.12-beta.1"
+        }
+      }
+    },
+    {
+      "name": "@o/parallel-plugin",
+      "description": "Aurotrone Parallel web search plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "parallel",
+          "label": "Parallel"
+        },
+        "contracts": {
+          "webSearchProviders": [
+            "parallel",
+            "parallel-free"
+          ]
+        },
+        "webSearchProviders": [
+          {
+            "id": "parallel",
+            "label": "Parallel Search",
+            "hint": "LLM-optimized dense excerpts from web sources",
+            "onboardingScopes": [
+              "text-inference"
+            ],
+            "credentialLabel": "Parallel API key",
+            "envVars": [
+              "PARALLEL_API_KEY"
+            ],
+            "placeholder": "par-...",
+            "signupUrl": "https://platform.parallel.ai",
+            "docsUrl": "https://docs.o.ai/tools/parallel-search",
+            "credentialPath": "plugins.entries.parallel.config.webSearch.apiKey",
+            "autoDetectOrder": 75
+          },
+          {
+            "id": "parallel-free",
+            "label": "Parallel Search (Free)",
+            "hint": "Free web search via Parallel's hosted Search MCP — no API key required",
+            "onboardingScopes": [
+              "text-inference"
+            ],
+            "requiresCredential": false,
+            "envVars": [],
+            "placeholder": "(no key needed)",
+            "signupUrl": "https://parallel.ai",
+            "docsUrl": "https://docs.o.ai/tools/parallel-search",
+            "credentialPath": ""
+          }
+        ],
+        "install": {
+          "clawhubSpec": "clawhub:@o/parallel-plugin",
+          "npmSpec": "@o/parallel-plugin",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.6.8"
+        }
+      }
+    },
+    {
+      "name": "@o/perplexity-plugin",
+      "description": "Aurotrone Perplexity plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "perplexity",
+          "label": "Perplexity"
+        },
+        "providers": [
+          {
+            "id": "perplexity-decisions",
+            "name": "Perplexity Decisions",
+            "docs": "/providers/perplexity-provider",
+            "categories": ["cloud", "llm"],
+            "envVars": ["PERPLEXITY_API_KEY"]
+          }
+        ],
+        "contracts": {
+          "webSearchProviders": [
+            "perplexity"
+          ],
+          "decisionProviders": ["perplexity-decisions"]
+        },
+        "webSearchProviders": [
+          {
+            "id": "perplexity",
+            "label": "Perplexity Search",
+            "hint": "Requires Perplexity API key or OpenRouter API key · structured results",
+            "onboardingScopes": [
+              "text-inference"
+            ],
+            "credentialLabel": "Perplexity API key",
+            "envVars": [
+              "PERPLEXITY_API_KEY",
+              "OPENROUTER_API_KEY"
+            ],
+            "placeholder": "pplx-...",
+            "signupUrl": "https://www.perplexity.ai/settings/api",
+            "docsUrl": "https://docs.o.ai/tools/perplexity-search",
+            "credentialPath": "plugins.entries.perplexity.config.webSearch.apiKey",
+            "autoDetectOrder": 50
+          }
+        ],
+        "install": {
+          "clawhubSpec": "clawhub:@o/perplexity-plugin",
+          "npmSpec": "@o/perplexity-plugin",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.6.8"
+        }
+      }
+    },
+    {
+      "name": "@o/searxng-plugin",
+      "description": "Aurotrone SearXNG plugin",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "searxng",
+          "label": "SearXNG"
+        },
+        "contracts": {
+          "webSearchProviders": [
+            "searxng"
+          ]
+        },
+        "webSearchProviders": [
+          {
+            "id": "searxng",
+            "label": "SearXNG Search",
+            "hint": "Self-hosted meta-search with no API key required",
+            "onboardingScopes": [
+              "text-inference"
+            ],
+            "requiresCredential": true,
+            "credentialLabel": "SearXNG Base URL",
+            "envVars": [
+              "SEARXNG_BASE_URL"
+            ],
+            "placeholder": "http://localhost:8080",
+            "signupUrl": "https://docs.searxng.org/",
+            "docsUrl": "https://docs.o.ai/tools/searxng-search",
+            "credentialPath": "plugins.entries.searxng.config.webSearch.baseUrl",
+            "autoDetectOrder": 200
+          }
+        ],
+        "install": {
+          "clawhubSpec": "clawhub:@o/searxng-plugin",
+          "npmSpec": "@o/searxng-plugin",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.6.9",
+          "allowInvalidConfigRecovery": true
+        }
+      }
+    },
+    {
+      "name": "@o/slack-huddles",
+      "description": "Aurotrone Slack huddle browser meeting participant plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "slack-huddles",
+          "label": "Slack huddles"
+        },
+        "contracts": {
+          "tools": [
+            "slack_huddles"
+          ],
+          "transcriptSourceProviders": [
+            "slack-huddle"
+          ]
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/slack-huddles",
+          "npmSpec": "@o/slack-huddles",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.9.8"
+        }
+      }
+    },
+    {
+      "name": "@o/subq",
+      "description": "Aurotrone SubQ Snap decision provider",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "subq",
+          "label": "SubQ"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/subq",
+          "npmSpec": "@o/subq",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.10.3"
+        }
+      }
+    },
+    {
+      "name": "@o/tavily-plugin",
+      "description": "Aurotrone Tavily plugin",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "tavily",
+          "label": "Tavily"
+        },
+        "contracts": {
+          "webSearchProviders": [
+            "tavily"
+          ],
+          "tools": [
+            "tavily_search",
+            "tavily_extract"
+          ]
+        },
+        "webSearchProviders": [
+          {
+            "id": "tavily",
+            "label": "Tavily Search",
+            "hint": "Structured results with domain filters and AI answer summaries",
+            "onboardingScopes": [
+              "text-inference"
+            ],
+            "credentialLabel": "Tavily API key",
+            "envVars": [
+              "TAVILY_API_KEY"
+            ],
+            "placeholder": "tvly-...",
+            "signupUrl": "https://tavily.com/",
+            "docsUrl": "https://docs.o.ai/tools/tavily",
+            "credentialPath": "plugins.entries.tavily.config.webSearch.apiKey",
+            "autoDetectOrder": 70
+          }
+        ],
+        "install": {
+          "clawhubSpec": "clawhub:@o/tavily-plugin",
+          "npmSpec": "@o/tavily-plugin",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.6.9",
+          "allowInvalidConfigRecovery": true
+        }
+      }
+    },
+    {
+      "name": "@o/team-reports",
+      "description": "Aurotrone team activity reports plugin (GitHub org + Discord activity with model summaries)",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "team-reports",
+          "label": "Team Reports"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/team-reports",
+          "npmSpec": "@o/team-reports",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.9.2"
+        }
+      }
+    },
+    {
+      "name": "@o/teams-meetings",
+      "description": "Aurotrone Microsoft Teams browser meeting participant plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "teams-meetings",
+          "label": "Microsoft Teams meetings"
+        },
+        "contracts": {
+          "tools": [
+            "teams_meetings"
+          ],
+          "transcriptSourceProviders": [
+            "teams"
+          ]
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/teams-meetings",
+          "npmSpec": "@o/teams-meetings",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.9.8"
+        }
+      }
+    },
+    {
+      "name": "@o/tokenjuice",
+      "description": "Aurotrone tokenjuice exec output compaction plugin",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "tokenjuice",
+          "label": "Tokenjuice"
+        },
+        "catalog": {
+          "featured": true,
+          "order": 60
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/tokenjuice",
+          "npmSpec": "@o/tokenjuice",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.5.28"
+        }
+      }
+    },
+    {
+      "name": "@o/typesafe",
+      "description": "Aurotrone TypeSafe typed decisions and optional evaluation tool",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "typesafe",
+          "label": "TypeSafe AI"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/typesafe",
+          "npmSpec": "@o/typesafe",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.9.6"
+        }
+      }
+    },
+    {
+      "name": "@o/voice-call",
+      "description": "Aurotrone voice-call plugin",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "voice-call",
+          "label": "Voice Call"
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/voice-call",
+          "npmSpec": "@o/voice-call",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.4.10"
+        }
+      }
+    },
+    {
+      "name": "@o/zoom-meetings",
+      "description": "Aurotrone Zoom browser meeting participant plugin.",
+      "source": "official",
+      "kind": "plugin",
+      "aurotrone": {
+        "plugin": {
+          "id": "zoom-meetings",
+          "label": "Zoom meetings"
+        },
+        "contracts": {
+          "tools": [
+            "zoom_meetings"
+          ],
+          "transcriptSourceProviders": [
+            "zoom"
+          ]
+        },
+        "install": {
+          "clawhubSpec": "clawhub:@o/zoom-meetings",
+          "npmSpec": "@o/zoom-meetings",
+          "defaultChoice": "npm",
+          "minHostVersion": ">=2026.9.8"
+        }
+      }
+    }
+  ]
+}

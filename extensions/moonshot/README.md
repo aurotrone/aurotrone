@@ -1,0 +1,13 @@
+# Moonshot Aurotrone provider
+
+Official Aurotrone provider plugin for Moonshot.
+
+## Install
+
+```sh
+aurotrone plugins install @o/moonshot-provider
+```
+
+## Docs
+
+See `docs/providers/moonshot.md` in the Aurotrone repository, or the published docs at `https://docs.o.ai/providers/moonshot`.

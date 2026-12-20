@@ -1,0 +1,12 @@
+# Aurotrone Inworld Plugin
+
+Official Aurotrone plugin for Inworld.
+
+Install from Aurotrone:
+
+```bash
+aurotrone plugins install @o/inworld-speech
+aurotrone gateway restart
+```
+
+See <https://docs.o.ai/providers/inworld> for setup and configuration.

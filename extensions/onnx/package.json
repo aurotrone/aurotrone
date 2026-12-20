@@ -1,0 +1,52 @@
+{
+  "name": "@o/onnx",
+  "version": "2026.12.15",
+  "description": "Local ONNX decision models for Aurotrone",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/o/o"
+  },
+  "type": "module",
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "typebox": "1.4.5"
+  },
+  "optionalDependencies": {
+    "onnxruntime-node": "1.31.1"
+  },
+  "devDependencies": {
+    "@o/plugin-sdk": "workspace:*"
+  },
+  "aurotrone": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "clawhubSpec": "clawhub:@o/onnx",
+      "npmSpec": "@o/onnx",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.9.6"
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.15"
+    },
+    "build": {
+      "bundledDist": false,
+      "oVersion": "2026.12.15",
+      "workerEntries": [
+        "./src/inference.worker.ts"
+      ],
+      "staticAssets": [
+        {
+          "source": "scripts/export-gliclass-instruct.py",
+          "output": "scripts/export-gliclass-instruct.py"
+        }
+      ]
+    },
+    "release": {
+      "bundleRuntimeDependencies": false,
+      "publishToClawHub": true,
+      "publishToNpm": true
+    }
+  }
+}

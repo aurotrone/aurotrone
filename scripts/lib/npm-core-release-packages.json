@@ -1,0 +1,5 @@
+[
+  { "path": "packages/ai", "name": "@o/ai", "dependency": "@o/ai" },
+  { "path": "packages/gateway-protocol", "name": "@o/gateway-protocol" },
+  { "path": "packages/gateway-client", "name": "@o/gateway-client" }
+]

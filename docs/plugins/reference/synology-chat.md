@@ -1,0 +1,26 @@
+---
+summary: "Synology Chat channel plugin for Aurotrone channels and direct messages."
+read_when:
+  - You are installing, configuring, or auditing the synology-chat plugin
+title: "Synology Chat plugin reference"
+---
+
+<!-- Generated file. Do not edit by hand.
+Run `pnpm plugins:inventory:gen` to rebuild it. Hand-written text survives only
+between the o-plugin-reference:manual-start and
+o-plugin-reference:manual-end comment markers. -->
+
+Synology Chat channel plugin for Aurotrone channels and direct messages.
+
+## Distribution
+
+- Package: `@o/synology-chat`
+- Install route: npm or ClawHub: `@o/synology-chat`
+
+## Surface
+
+- Channels: `synology-chat`
+
+## Related docs
+
+- [synology-chat](/channels/synology-chat)

@@ -1,0 +1,11 @@
+import { isRecord } from "@o/normalization-core/record-coerce";
+import type { OConfig } from "../config/types.o.js";
+import { isTruthyEnvValue } from "../infra/env.js";
+
+export function isCoreCanvasHostEnabled(config?: OConfig): boolean {
+  if (isTruthyEnvValue(process.env.AUROTRONE_SKIP_CANVAS_HOST)) {
+    return false;
+  }
+  const host = config?.plugins?.entries?.canvas?.config?.host;
+  return !isRecord(host) || host.enabled !== false;
+}

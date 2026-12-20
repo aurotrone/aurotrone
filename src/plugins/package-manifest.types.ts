@@ -1,0 +1,105 @@
+import type { ChannelMeta } from "../channels/plugins/channel-meta.types.js";
+import type { ChannelSetupMetadata } from "../channels/plugins/setup-contract.js";
+import type { MANIFEST_KEY } from "../compat/legacy-names.js";
+import type { PluginManifestChannelCommandDefaults } from "./manifest-types.js";
+
+export type PluginPackageChannel = Partial<Omit<ChannelMeta, "id">> & {
+  id?: string;
+  approvalFlags?: readonly "native"[];
+  commands?: PluginManifestChannelCommandDefaults;
+  configuredState?: {
+    specifier?: string;
+    exportName?: string;
+    env?: {
+      allOf?: readonly string[];
+      anyOf?: readonly string[];
+    };
+  };
+  persistedAuthState?: {
+    specifier?: string;
+    exportName?: string;
+    exportNameAsync?: string;
+    backingStore?: "plugin-state";
+  };
+  doctorCapabilities?: PluginPackageChannelDoctorCapabilities;
+  setup?: ChannelSetupMetadata;
+  /** @deprecated Use setup.fields. */
+  cliAddOptions?: readonly PluginPackageChannelCliOption[];
+};
+
+export type PluginPackageChannelDoctorCapabilities = {
+  dmAllowFromMode?: "topOnly" | "topOrNested" | "nestedOnly";
+  dmAllowFromKey?: string;
+  dmSupportsPairing?: boolean;
+  openDmRequiresAllowFromWildcard?: boolean;
+  groupModel?: "sender" | "route" | "hybrid";
+  groupAllowFromFallbackToAllowFrom?: boolean;
+  warnOnEmptyGroupSenderAllowlist?: boolean;
+};
+
+export type PluginPackageChannelCliOption = ChannelSetupMetadata["fields"][number]["cli"] & {
+  valueType?: "int" | "list";
+};
+
+export type PluginPackageInstall = {
+  clawhubSpec?: string;
+  npmSpec?: string;
+  localPath?: string;
+  defaultChoice?: "clawhub" | "npm" | "local";
+  minHostVersion?: string;
+  expectedIntegrity?: string;
+  allowInvalidConfigRecovery?: boolean;
+  requiredPlatformPackages?: string[];
+};
+
+type OPackageSetupFeatures = {
+  configPromotion?: boolean | "preserve-root";
+  /**
+   * @deprecated Declare doctorContract.stateMigrations in o.plugin.json instead.
+   * Removal plan: remove the setup-entry adapter after the 2027.1 external-plugin migration window.
+   */
+  legacyStateMigrations?: boolean;
+  legacySessionSurfaces?: boolean;
+};
+
+type OPackageCompat = {
+  pluginApi?: string;
+  minGatewayVersion?: string;
+};
+
+export type OPackageBuild = {
+  bundledDist?: boolean;
+  oVersion?: string;
+  pluginSdkVersion?: string;
+};
+
+export type OPackageManifest = {
+  extensions?: string[];
+  runtimeExtensions?: string[];
+  setupEntry?: string;
+  runtimeSetupEntry?: string;
+  controlUi?: string;
+  setupFeatures?: OPackageSetupFeatures;
+  plugin?: {
+    id?: string;
+    label?: string;
+  };
+  channel?: PluginPackageChannel;
+  compat?: OPackageCompat;
+  install?: PluginPackageInstall;
+  build?: OPackageBuild;
+};
+
+export type PackageExtensionResolution =
+  | { status: "ok"; entries: string[] }
+  | { status: "missing"; entries: [] }
+  | { status: "empty"; entries: [] }
+  | { status: "invalid"; entries: []; error: string };
+
+export type PackageManifest = {
+  name?: string;
+  version?: string;
+  description?: string;
+  dependencies?: Record<string, string>;
+  optionalDependencies?: Record<string, string>;
+} & Partial<Record<typeof MANIFEST_KEY, OPackageManifest>>;

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="170" viewBox="0 0 620 170" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Aurotrone</title>
+<desc id="desc">Aurotrone wordmark with hexagon monogram</desc>
+  <defs>
+    <linearGradient id="mark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+<g transform="translate(28,25)">
+  <path d="M65 20 L112.7 42 L112.7 86 L65 108 L17.3 86 L17.3 42 Z"
+        fill="none" stroke="url(#mark-grad)" stroke-width="11" stroke-linejoin="round"/>
+  <g stroke="url(#mark-grad)" stroke-width="9.5" stroke-linecap="round" fill="none">
+    <path d="M65 34 L41 94"/>
+    <path d="M65 34 L89 94"/>
+    <path d="M50.6 70 L79.4 70"/>
+  </g>
+</g>
+<text x="175" y="110" fill="#18181b" font-family="'Clash Display','Inter','Segoe UI',system-ui,sans-serif" font-size="78" font-weight="600" letter-spacing="-1.5">Aurotrone</text>
+</svg>

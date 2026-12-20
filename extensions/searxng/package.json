@@ -1,0 +1,36 @@
+{
+  "name": "@o/searxng-plugin",
+  "version": "2026.12.15",
+  "description": "Aurotrone SearXNG plugin",
+  "type": "module",
+  "devDependencies": {
+    "@o/plugin-sdk": "workspace:*"
+  },
+  "aurotrone": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "clawhubSpec": "clawhub:@o/searxng-plugin",
+      "npmSpec": "@o/searxng-plugin",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.9",
+      "allowInvalidConfigRecovery": true
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.15"
+    },
+    "build": {
+      "oVersion": "2026.12.15",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToClawHub": true,
+      "publishToNpm": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/o/o"
+  }
+}

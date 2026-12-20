@@ -1,0 +1,35 @@
+{
+  "name": "@o/radius-provider",
+  "version": "2026.12.15",
+  "description": "Aurotrone Radius model gateway provider plugin.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/o/o"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@o/plugin-sdk": "workspace:*"
+  },
+  "aurotrone": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "clawhubSpec": "clawhub:@o/radius-provider",
+      "npmSpec": "@o/radius-provider",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.9.4"
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.15"
+    },
+    "build": {
+      "oVersion": "2026.12.15",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToClawHub": true,
+      "publishToNpm": true
+    }
+  }
+}

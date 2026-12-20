@@ -1,0 +1,37 @@
+{
+  "name": "@o/cloudflare",
+  "version": "2026.12.15",
+  "description": "Cloudflare R2 storage provider for O.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/o/o"
+  },
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1161.0"
+  },
+  "devDependencies": {
+    "@o/plugin-sdk": "workspace:*"
+  },
+  "aurotrone": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "clawhubSpec": "clawhub:@o/cloudflare",
+      "npmSpec": "@o/cloudflare",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.9.7"
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.15"
+    },
+    "build": {
+      "oVersion": "2026.12.15"
+    },
+    "release": {
+      "publishToClawHub": true,
+      "publishToNpm": true
+    }
+  }
+}

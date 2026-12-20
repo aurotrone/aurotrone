@@ -1,0 +1,26 @@
+---
+summary: "Aurotrone QA synthetic channel plugin."
+read_when:
+  - You are installing, configuring, or auditing the qa-channel plugin
+title: "QA Channel plugin reference"
+---
+
+<!-- Generated file. Do not edit by hand.
+Run `pnpm plugins:inventory:gen` to rebuild it. Hand-written text survives only
+between the o-plugin-reference:manual-start and
+o-plugin-reference:manual-end comment markers. -->
+
+Aurotrone QA synthetic channel plugin.
+
+## Distribution
+
+- Package: `@o/qa-channel`
+- Install route: source checkout only
+
+## Surface
+
+- Channels: `qa-channel`
+
+## Related docs
+
+- [qa-channel](/channels/qa-channel)

@@ -1,0 +1,26 @@
+---
+summary: "Aurotrone Twitch channel plugin for chat and moderation workflows."
+read_when:
+  - You are installing, configuring, or auditing the twitch plugin
+title: "Twitch plugin reference"
+---
+
+<!-- Generated file. Do not edit by hand.
+Run `pnpm plugins:inventory:gen` to rebuild it. Hand-written text survives only
+between the o-plugin-reference:manual-start and
+o-plugin-reference:manual-end comment markers. -->
+
+Aurotrone Twitch channel plugin for chat and moderation workflows.
+
+## Distribution
+
+- Package: `@o/twitch`
+- Install route: npm or ClawHub: `@o/twitch`
+
+## Surface
+
+- Channels: `twitch`
+
+## Related docs
+
+- [twitch](/channels/twitch)

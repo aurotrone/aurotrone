@@ -1,0 +1,15 @@
+{
+  "name": "@o/sglang-provider",
+  "version": "2026.12.15",
+  "private": true,
+  "description": "Aurotrone SGLang provider plugin",
+  "type": "module",
+  "devDependencies": {
+    "@o/plugin-sdk": "workspace:*"
+  },
+  "aurotrone": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@o/featherless-provider",
+  "version": "2026.12.15",
+  "description": "Aurotrone Featherless AI provider plugin.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/o/o"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@o/plugin-sdk": "workspace:*"
+  },
+  "aurotrone": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "clawhubSpec": "clawhub:@o/featherless-provider",
+      "npmSpec": "@o/featherless-provider",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.6.11"
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.15"
+    },
+    "build": {
+      "oVersion": "2026.12.15",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToClawHub": true,
+      "publishToNpm": true
+    }
+  }
+}

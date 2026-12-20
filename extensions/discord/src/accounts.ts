@@ -1,0 +1,197 @@
+import {
+  createAccountActionGate,
+  createAccountListHelpers,
+} from "o/plugin-sdk/account-helpers";
+import { normalizeAccountId } from "o/plugin-sdk/account-id";
+import {
+  mapAllowFromEntries,
+  normalizeChannelDmPolicy,
+  type ChannelDmPolicy,
+} from "o/plugin-sdk/channel-config-helpers";
+import { resolveConfiguredFromCredentialStatuses } from "o/plugin-sdk/channel-status";
+import type {
+  DiscordAccountConfig,
+  DiscordActionConfig,
+  OConfig,
+} from "o/plugin-sdk/config-contracts";
+import { resolveAccountEntry } from "o/plugin-sdk/routing";
+import { normalizeOptionalString } from "o/plugin-sdk/string-coerce-runtime";
+import {
+  inspectDiscordAccountTokenState,
+  resolveDiscordAccountAvailability,
+} from "./account-token-inspect.js";
+import { selectDiscordRuntimeConfig } from "./runtime-config.js";
+import { resolveDiscordToken, type DiscordCredentialStatus } from "./token.js";
+
+export type ResolvedDiscordAccount = {
+  accountId: string;
+  enabled: boolean;
+  name?: string;
+  token: string;
+  tokenSource: "env" | "config" | "none";
+  tokenStatus: DiscordCredentialStatus;
+  config: DiscordAccountConfig;
+};
+
+export const {
+  listAccountIds: listDiscordAccountIds,
+  resolveDefaultAccountId: resolveDefaultDiscordAccountId,
+  resolveAccountConfig: mergeDiscordAccountConfig,
+} = createAccountListHelpers<DiscordAccountConfig>("discord", {
+  implicitDefaultAccount: {
+    channelKeys: ["token"],
+    envVars: ["DISCORD_BOT_TOKEN"],
+  },
+  nestedObjectKeys: ["activities", "agentComponents", "botLoopProtection"],
+});
+
+export function resolveDiscordAccountConfig(
+  cfg: OConfig,
+  accountId: string,
+): DiscordAccountConfig | undefined {
+  return resolveAccountEntry(cfg.channels?.discord?.accounts, accountId);
+}
+
+type DiscordAccountParams = { cfg: OConfig; accountId?: string | null };
+
+export function inspectDiscordAccountConfig(
+  params: DiscordAccountParams,
+  options: {
+    includeName?: boolean;
+    resolveFallbackToken: (accountId: string) => {
+      token: string;
+      source: "env" | "config" | "none";
+    };
+  },
+) {
+  const accountId = normalizeAccountId(
+    params.accountId ?? resolveDefaultDiscordAccountId(params.cfg),
+  );
+  const config = mergeDiscordAccountConfig(params.cfg, accountId);
+  const enabled = params.cfg.channels?.discord?.enabled !== false && config.enabled !== false;
+  const accountConfig = resolveDiscordAccountConfig(params.cfg, accountId);
+  const hasAccountToken = Boolean(accountConfig && Object.hasOwn(accountConfig, "token"));
+  return inspectDiscordAccountTokenState({
+    base: {
+      accountId,
+      enabled,
+      ...(options.includeName ? { name: normalizeOptionalString(config.name) } : {}),
+    },
+    config,
+    accountToken: accountConfig?.token,
+    hasAccountToken,
+    channelToken: params.cfg.channels?.discord?.token,
+    resolveFallbackToken: () => options.resolveFallbackToken(accountId),
+  });
+}
+
+function readConfiguredAccount(params: DiscordAccountParams) {
+  const accountId = normalizeAccountId(
+    params.accountId ?? resolveDefaultDiscordAccountId(params.cfg),
+  );
+  return resolveDiscordAccountConfig(params.cfg, accountId);
+}
+
+export function resolveDiscordAccountAllowFrom(params: DiscordAccountParams): string[] | undefined {
+  const accountConfig = readConfiguredAccount(params);
+  const rootConfig = params.cfg.channels?.discord as DiscordAccountConfig | undefined;
+  const allowFrom = accountConfig?.allowFrom ?? rootConfig?.allowFrom;
+  return allowFrom ? mapAllowFromEntries(allowFrom) : undefined;
+}
+
+export function resolveDiscordAccountDmPolicy(
+  params: DiscordAccountParams,
+): ChannelDmPolicy | undefined {
+  const accountConfig = readConfiguredAccount(params);
+  const rootConfig = params.cfg.channels?.discord as DiscordAccountConfig | undefined;
+  return normalizeChannelDmPolicy(accountConfig?.dmPolicy ?? rootConfig?.dmPolicy ?? "pairing");
+}
+
+export function createDiscordActionGate(
+  params: DiscordAccountParams,
+): (key: keyof DiscordActionConfig, defaultValue?: boolean) => boolean {
+  const accountConfig = readConfiguredAccount(params);
+  return createAccountActionGate({
+    baseActions: params.cfg.channels?.discord?.actions,
+    accountActions: accountConfig?.actions,
+  });
+}
+
+export function resolveDiscordAccount(params: DiscordAccountParams): ResolvedDiscordAccount {
+  const cfg = selectDiscordRuntimeConfig(params.cfg);
+  const accountId = normalizeAccountId(params.accountId ?? resolveDefaultDiscordAccountId(cfg));
+  const baseEnabled = cfg.channels?.discord?.enabled !== false;
+  const merged = mergeDiscordAccountConfig(cfg, accountId);
+  const accountEnabled = merged.enabled !== false;
+  const enabled = baseEnabled && accountEnabled;
+  const tokenResolution = resolveDiscordToken(cfg, { accountId });
+  return {
+    accountId,
+    enabled,
+    name: normalizeOptionalString(merged.name),
+    token: tokenResolution.token,
+    tokenSource: tokenResolution.source,
+    tokenStatus: tokenResolution.tokenStatus,
+    config: merged,
+  };
+}
+
+export function resolveDiscordMaxLinesPerMessage(params: {
+  cfg: OConfig;
+  discordConfig?: DiscordAccountConfig | null;
+  accountId?: string | null;
+}): number | undefined {
+  if (typeof params.discordConfig?.maxLinesPerMessage === "number") {
+    return params.discordConfig.maxLinesPerMessage;
+  }
+  return resolveDiscordAccount({
+    cfg: params.cfg,
+    accountId: params.accountId,
+  }).config.maxLinesPerMessage;
+}
+
+function inspectDiscordRuntimeAvailability(account: ResolvedDiscordAccount, cfg: OConfig) {
+  return resolveDiscordAccountAvailability({
+    account,
+    resolveAccounts: () =>
+      listDiscordAccountIds(cfg).map((accountId) => resolveDiscordAccount({ cfg, accountId })),
+  });
+}
+
+export function isDiscordAccountEnabledForRuntime(
+  account: ResolvedDiscordAccount,
+  cfg: OConfig,
+): boolean {
+  return inspectDiscordRuntimeAvailability(account, cfg).enabled;
+}
+
+export function resolveDiscordAccountDisabledReason(
+  account: ResolvedDiscordAccount,
+  cfg: OConfig,
+): string {
+  return inspectDiscordRuntimeAvailability(account, cfg).stateReason ?? "disabled";
+}
+
+export function listEnabledDiscordAccounts(cfg: OConfig): ResolvedDiscordAccount[] {
+  return listDiscordAccountIds(cfg)
+    .map((accountId) => resolveDiscordAccount({ cfg, accountId }))
+    .filter((account) => isDiscordAccountEnabledForRuntime(account, cfg));
+}
+
+export function listDiscordStartupAccountIds(cfg: OConfig): string[] {
+  const startupAccountIds = listEnabledDiscordAccounts(cfg)
+    .filter(
+      (candidate) =>
+        resolveConfiguredFromCredentialStatuses(candidate) ??
+        Boolean(normalizeOptionalString(candidate.token)),
+    )
+    .map((candidate) => candidate.accountId);
+  const defaultAccountId = resolveDefaultDiscordAccountId(cfg);
+  if (!startupAccountIds.includes(defaultAccountId)) {
+    return startupAccountIds;
+  }
+  return [
+    defaultAccountId,
+    ...startupAccountIds.filter((candidateId) => candidateId !== defaultAccountId),
+  ];
+}

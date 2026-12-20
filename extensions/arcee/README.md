@@ -1,0 +1,12 @@
+# Aurotrone Arcee AI Provider
+
+Official Aurotrone provider plugin for Arcee AI.
+
+Install from Aurotrone:
+
+```bash
+aurotrone plugins install @o/arcee-provider
+aurotrone gateway restart
+```
+
+See <https://docs.o.ai/providers/arcee> for setup and configuration.

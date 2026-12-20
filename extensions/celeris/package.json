@@ -1,0 +1,35 @@
+{
+  "name": "@o/celeris",
+  "version": "2026.12.15",
+  "description": "Aurotrone Celeris native Decision provider.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/o/o"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@o/plugin-sdk": "workspace:*"
+  },
+  "aurotrone": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "install": {
+      "clawhubSpec": "clawhub:@o/celeris",
+      "npmSpec": "@o/celeris",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.11.2"
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.15"
+    },
+    "build": {
+      "oVersion": "2026.12.15",
+      "bundledDist": false
+    },
+    "release": {
+      "publishToClawHub": true,
+      "publishToNpm": true
+    }
+  }
+}

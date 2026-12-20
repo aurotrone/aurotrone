@@ -1,0 +1,20 @@
+apiVersion: agentprofiles.io/v2
+kind: AgentProfile
+metadata:
+  namespace: aurotrone
+  name: particle-1
+  sources:
+    - uri: https://github.com/o/o/blob/b990f207fba5a00772555f883e7068687bc462e5/extensions/particle/o.plugin.json
+      revision: b990f207fba5a00772555f883e7068687bc462e5
+extends: o/base
+appliesTo:
+  providers: [particle]
+  runtimes: [embedded]
+  tasks: [chat]
+spec:
+  common:
+    behavior:
+      chat:
+        defaults:
+          reasoning:
+            level: high

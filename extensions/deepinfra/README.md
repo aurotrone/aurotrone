@@ -1,0 +1,12 @@
+# Aurotrone DeepInfra Provider
+
+Official Aurotrone provider plugin for DeepInfra.
+
+Install from Aurotrone:
+
+```bash
+aurotrone plugins install @o/deepinfra-provider
+aurotrone gateway restart
+```
+
+See <https://docs.o.ai/providers/deepinfra> for setup and configuration.

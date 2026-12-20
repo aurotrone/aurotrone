@@ -1,0 +1,55 @@
+{
+  "name": "@o/qa-lab",
+  "version": "2026.12.15",
+  "private": true,
+  "description": "Aurotrone QA lab plugin with private debugger UI and scenario runner",
+  "type": "module",
+  "bundleDependencies": [
+    "@o/crabline"
+  ],
+  "dependencies": {
+    "@copilotkit/aimock": "1.48.1",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@o/crabline": "0.2.4",
+    "@o/fs-safe": "0.28.2",
+    "json5": "2.2.3",
+    "playwright-core": "1.66.0",
+    "semver": "7.8.6",
+    "ws": "8.23.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@o/crabbox-provider": "workspace:*",
+    "@o/discord": "workspace:*",
+    "@o/matrix": "workspace:*",
+    "@o/mattermost": "workspace:*",
+    "@o/plugin-sdk": "workspace:*",
+    "@o/slack": "workspace:*",
+    "@o/whatsapp": "workspace:*",
+    "aurotrone": "workspace:*",
+    "vite": "8.3.7"
+  },
+  "peerDependencies": {
+    "aurotrone": ">=2026.12.15"
+  },
+  "peerDependenciesMeta": {
+    "aurotrone": {
+      "optional": true
+    }
+  },
+  "aurotrone": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "build": {
+      "workerEntries": [
+        "./src/execution-identity-storage-inspection.worker.ts"
+      ]
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.15"
+    }
+  }
+}

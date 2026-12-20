@@ -1,0 +1,12 @@
+# Aurotrone Exa Plugin
+
+Official Aurotrone plugin for Exa.
+
+Install from Aurotrone:
+
+```bash
+aurotrone plugins install @o/exa-plugin
+aurotrone gateway restart
+```
+
+See <https://docs.o.ai/tools/exa-search> for setup and configuration.

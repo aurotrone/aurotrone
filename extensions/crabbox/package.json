@@ -1,0 +1,46 @@
+{
+  "name": "@o/crabbox-provider",
+  "version": "2026.12.15",
+  "private": true,
+  "description": "Aurotrone cloud worker provider backed by the Crabbox CLI",
+  "type": "module",
+  "exports": {
+    "./cli-runtime-api.js": "./cli-runtime-api.ts"
+  },
+  "devDependencies": {
+    "@o/gateway-protocol": "workspace:*",
+    "@o/plugin-sdk": "workspace:*",
+    "@solidjs/compiler": "2.0.4",
+    "esbuild": "0.28.2"
+  },
+  "aurotrone": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "build": {
+      "staticAssets": [
+        {
+          "source": "./assets/o-worker-wallpaper.png",
+          "output": "assets/o-worker-wallpaper.png"
+        },
+        {
+          "source": "./assets/console.svg",
+          "output": "assets/console.svg"
+        }
+      ]
+    },
+    "controlUi": "./browser/index.tsx",
+    "assetScripts": {
+      "build": "cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/crabbox",
+      "copy": "cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/crabbox --copy",
+      "buildOutputs": [
+        "dist/o.plugin.json"
+      ]
+    }
+  },
+  "dependencies": {
+    "@solidjs/web": "2.0.5",
+    "solid-js": "2.0.5",
+    "yaml": "2.9.1"
+  }
+}
