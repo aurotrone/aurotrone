@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { stripVTControlCharacters } from "node:util";
 import { afterEach, describe, expect, it } from "vitest";
-import { isSupportedONodeVersion } from "../../node-version.mjs";
+import { isSupportedAurotroneNodeVersion } from "../../node-version.mjs";
 import { readStandaloneInstaller } from "../../scripts/lib/standalone-installers.mjs";
 import { requireNodeTool } from "../helpers/node-toolchain.js";
 import { NODE_RELEASE_VERSION_CASES } from "../helpers/node-version-cases.js";
@@ -2385,7 +2385,7 @@ EOF
       );
       for (const [index, version] of NODE_RELEASE_VERSION_CASES.entries()) {
         expect(result.stdout, version).toContain(
-          `${index}=${isSupportedONodeVersion(version) ? 0 : 1}`,
+          `${index}=${isSupportedAurotroneNodeVersion(version) ? 0 : 1}`,
         );
       }
     },

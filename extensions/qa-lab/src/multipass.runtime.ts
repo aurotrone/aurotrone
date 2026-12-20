@@ -250,10 +250,10 @@ function createQaMultipassPlan(params: {
 
 function renderQaMultipassGuestScript(plan: QaMultipassPlan, redactSecrets = false) {
   const nodeVersionCheck = [
-    `import { isSupportedONodeVersion } from ${JSON.stringify(
+    `import { isSupportedAurotroneNodeVersion } from ${JSON.stringify(
       `file://${plan.guestMountedRepoPath}/node-version.mjs`,
     )};`,
-    "process.exitCode = isSupportedONodeVersion(process.versions.node) ? 0 : 1;",
+    "process.exitCode = isSupportedAurotroneNodeVersion(process.versions.node) ? 0 : 1;",
   ].join(" ");
   const rsyncCommand = [
     "rsync -a --delete",

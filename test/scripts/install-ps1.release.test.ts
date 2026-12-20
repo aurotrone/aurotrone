@@ -4,7 +4,7 @@ import http from "node:http";
 import { tmpdir } from "node:os";
 import { join, parse } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { isSupportedONodeVersion } from "../../node-version.mjs";
+import { isSupportedAurotroneNodeVersion } from "../../node-version.mjs";
 import { NODE_RELEASE_VERSION_CASES } from "../helpers/node-version-cases.js";
 import { extractFunctionBody } from "./install-ps1.test-support.js";
 import { createScriptTestHarness } from "./test-helpers.js";
@@ -542,7 +542,7 @@ try {
       "$cases = @{",
       ...NODE_RELEASE_VERSION_CASES.map(
         (version) =>
-          `  ${toPowerShellSingleQuotedLiteral(version)} = $${isSupportedONodeVersion(version)}`,
+          `  ${toPowerShellSingleQuotedLiteral(version)} = $${isSupportedAurotroneNodeVersion(version)}`,
       ),
       "}",
       "foreach ($entry in $cases.GetEnumerator()) {",

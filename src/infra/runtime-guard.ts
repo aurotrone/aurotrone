@@ -7,7 +7,7 @@ import {
   type SqliteCapabilities,
 } from "../../node-sqlite.mjs";
 import {
-  canRunONodeDiagnostics,
+  canRunAurotroneNodeDiagnostics,
   classifyUnsupportedNodeCommand,
   emitNodeSecurityWarning,
   formatUnsupportedNodeDiagnosticWarning,
@@ -21,7 +21,7 @@ import { ExitError, type RuntimeEnv } from "../runtime.js";
 import { ensureSqliteLibrarySelected } from "./bun-sqlite-library.js";
 import { isSqliteWalResetSafeVersion } from "./sqlite-runtime-version.js";
 
-export { isSupportedONodeVersion as isSupportedNodeVersion } from "../../node-version.mjs";
+export { isSupportedAurotroneNodeVersion as isSupportedNodeVersion } from "../../node-version.mjs";
 
 type RuntimeKind = "bun" | "node" | "unknown";
 
@@ -175,7 +175,7 @@ export async function assertSupportedRuntime(
   }
   if (
     details.kind === "node" &&
-    canRunONodeDiagnostics(details.version, details.hasNodeSqlite) &&
+    canRunAurotroneNodeDiagnostics(details.version, details.hasNodeSqlite) &&
     argv &&
     classifyUnsupportedNodeCommand(argv)
   ) {
