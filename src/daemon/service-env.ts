@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveNodeStartupTlsEnvironment } from "../bootstrap/node-startup-env.js";
 import type { GatewayDaemonRuntime } from "../commands/daemon-runtime.js";
 import { omitSecretEgressProxyEnvironment } from "../secrets/egress-proxy/environment.js";

@@ -1,4 +1,4 @@
-import { err, ok } from "@o/normalization-core/result";
+import { err, ok } from "@aurotrone/normalization-core/result";
 import { withSessionActorStorage } from "../config/sessions/session-actor-storage-acquisition.js";
 import { getSessionActorStorageBinding } from "../config/sessions/session-actor-storage-binding.js";
 import { resolveUnsuffixedSqliteTargetFromSessionStorePath } from "../config/sessions/session-sqlite-target-paths.js";

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { WorkboardListResult } from "@o/workboard-contract";
+import type { WorkboardListResult } from "@aurotrone/workboard-contract";
 import { Command } from "commander";
 import { expect, it, vi } from "vitest";
 import { readActiveGatewayLockIdentity } from "../infra/gateway-lock.js";

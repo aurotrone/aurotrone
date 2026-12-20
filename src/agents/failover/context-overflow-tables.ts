@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { matchesContextOverflowMessage } from "../../../packages/ai/src/utils/overflow.js";
 import {
   extractErrorHttpStatus,

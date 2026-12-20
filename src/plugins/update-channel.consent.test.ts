@@ -10,11 +10,11 @@ import { makeTrackedTempDir } from "./test-helpers/fs-fixtures.js";
 import { singleInstallConfig } from "./update-authority.test-support.js";
 import { syncPluginsForUpdateChannel } from "./update-channel.js";
 
-const installers = vi.hoisted(() => ({ npm: vi.fn(), clawhub: vi.fn() }));
+const installers = vi.hoisted(() => ({ npm: vi.fn(), aurohub: vi.fn() }));
 vi.mock("./install.js", () => ({ installPluginFromNpmSpec: installers.npm }));
-vi.mock("./clawhub.js", () => ({
-  installPluginFromClawHub: installers.clawhub,
-  CLAWHUB_INSTALL_ERROR_CODE: { PACKAGE_NOT_FOUND: "package_not_found" },
+vi.mock("./aurohub.js", () => ({
+  installPluginFromAuroHub: installers.aurohub,
+  AUROHUB_INSTALL_ERROR_CODE: { PACKAGE_NOT_FOUND: "package_not_found" },
 }));
 vi.mock("./bundled-sources.js", () => ({ resolveBundledPluginSources: () => new Map() }));
 
@@ -32,8 +32,8 @@ it.each([
   { source: "npm", review: "stale" },
   { source: "npm", review: "replaced" },
   { source: "npm", review: "throw" },
-  { source: "clawhub", review: "absent" },
-  { source: "clawhub", review: "accept" },
+  { source: "aurohub", review: "absent" },
+  { source: "aurohub", review: "accept" },
   { source: "fallback", review: "absent" },
   { source: "fallback", review: "accept" },
 ] as const)(
@@ -41,7 +41,7 @@ it.each([
   async ({ source, review }) => {
     const root = makeTrackedTempDir("o-channel-consent", tempDirs);
     const pluginId = "channel-consent-fixture";
-    const packageName = `@o/${pluginId}`;
+    const packageName = `@aurotrone/${pluginId}`;
     const installedDir = path.join(root, "extensions", pluginId);
     const stagedDir = path.join(root, "stage");
     function writeArtifact(dir: string, version: string, providers: string[]) {
@@ -105,17 +105,17 @@ it.each([
           resolvedSpec: `${packageName}@2.0.0`,
           integrity: "sha512-next",
         },
-        clawhub: {
-          source: "clawhub" as const,
-          clawhubUrl: "https://clawhub.ai",
-          clawhubPackage: pluginId,
-          clawhubFamily: "code-plugin" as const,
+        aurohub: {
+          source: "aurohub" as const,
+          aurohubUrl: "https://aurohub.ai",
+          aurohubPackage: pluginId,
+          aurohubFamily: "code-plugin" as const,
           integrity: "sha256-next",
         },
       };
     };
     installers.npm.mockImplementation(install);
-    installers.clawhub.mockImplementation(install);
+    installers.aurohub.mockImplementation(install);
     if (source === "fallback") {
       installers.npm.mockResolvedValueOnce({
         ok: false,
@@ -144,8 +144,8 @@ it.each([
       externalizedBundledPluginBridges: [
         {
           bundledPluginId: pluginId,
-          npmSpec: source === "clawhub" ? undefined : packageName,
-          clawhubSpec: `clawhub:${pluginId}`,
+          npmSpec: source === "aurohub" ? undefined : packageName,
+          aurohubSpec: `aurohub:${pluginId}`,
         },
       ],
       onCapabilityConsent: review === "absent" ? undefined : onCapabilityConsent,
@@ -176,7 +176,7 @@ it.each([
         expect(message).toContain("did not install the replacement plugin payload");
         expect(message).toContain("aurotrone update repair");
         if (source !== "npm") {
-          expect(message).toContain(`(ClawHub clawhub:${pluginId}).`);
+          expect(message).toContain(`(AuroHub aurohub:${pluginId}).`);
         }
       }
     }
@@ -187,7 +187,7 @@ it.each([
     if (review !== "absent") {
       expect(onCapabilityConsent).toHaveBeenCalledOnce();
     }
-    if (source === "clawhub") {
+    if (source === "aurohub") {
       expect(installers.npm).not.toHaveBeenCalled();
     }
   },

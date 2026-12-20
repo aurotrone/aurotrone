@@ -1,18 +1,18 @@
-import { stripSystemPromptCacheBoundary } from "@o/ai/internal/shared";
+import { stripSystemPromptCacheBoundary } from "@aurotrone/ai/internal/shared";
 import {
   convertGoogleTools,
   mergeTransportHeaders,
   sanitizeTransportPayloadText,
-} from "@o/ai/transports";
-import { stableStringify } from "@o/normalization-core";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+} from "@aurotrone/ai/transports";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import {
   asDateTimestampMs,
   isFutureDateTimestampMs,
   parseDateStringTimestampMs,
   resolveExpiresAtMsFromDurationMs,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { omitNullRequestHeaders } from "../../../packages/llm-core/src/utils/request-headers.js";
 import { SessionTranscriptWriterClaimReboundError } from "../../config/sessions/transcript-write-context.js";
 import { normalizeGoogleApiBaseUrl } from "../../infra/google-api-base-url.js";

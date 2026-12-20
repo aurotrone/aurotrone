@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import type { OIdAccount } from "./claw-store.js";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { OIdAccount } from "./auro-store.js";
 
 export type OIdSignInRefusal = { ok: false; code: string; detail: string };
 
@@ -549,7 +549,7 @@ export function createOIdSignIn(
         trimSlash(entry.issuer) !== trimSlash(params.issuerUrl) ||
         entry.clientId !== params.clientId
       ) {
-        return refusal("sign_in_not_held", "this sign-in is not one this claw can reuse");
+        return refusal("sign_in_not_held", "this sign-in is not one this auro can reuse");
       }
       const claims = decodeClaims(idToken);
       const expected = {

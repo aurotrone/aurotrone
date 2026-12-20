@@ -225,7 +225,7 @@ describe("memory index", () => {
   });
 
   it("keeps quarantined curated memory searchable but out of automatic candidates", async () => {
-    const projectKey = "github.com/o/o";
+    const projectKey = "github.com/aurotrone/aurotrone";
     await writeWorkspace(
       "MEMORY.md",
       `- Quarantined release instruction. <!-- trigger: release instruction --> <!-- project: ${projectKey} -->\n`,

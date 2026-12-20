@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { withTestTimeout } from "../../../test/helpers/promise.js";
 import { createOperationalRunInstanceRef } from "../../agents/admitted-run-context.js";

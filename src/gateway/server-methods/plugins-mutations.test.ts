@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   readCapabilityConsentErrorDetails,
@@ -107,7 +107,7 @@ function expectFailure(result: Result, error: Record<string, unknown>) {
   expect(result).toMatchObject({ ok: false, error });
 }
 const official = (pluginId = "workboard") => ({ source: "official", pluginId });
-const clawhub = (packageName = "community/workboard") => ({ source: "clawhub", packageName });
+const aurohub = (packageName = "community/workboard") => ({ source: "aurohub", packageName });
 const activation = { ...application, phase: "activate" as const, committed: false };
 const runtimeChange = (reason: "install" | "uninstall" | "reload", pluginId = "workboard") => ({
   config: {},
@@ -220,7 +220,7 @@ describe("plugin management Gateway mutation handlers", () => {
       const review = buildPluginCapabilityConsentReview({
         pluginId: "workboard",
         manifest: { contracts: { tools: ["workboard_read"] } },
-        record: { source: "clawhub", clawhubPackage: "community/workboard" },
+        record: { source: "aurohub", aurohubPackage: "community/workboard" },
         config,
       });
       const abort = new AbortController();
@@ -239,7 +239,7 @@ describe("plugin management Gateway mutation handlers", () => {
           return { plugin: workboard, application };
         },
       );
-      const result = await callHandler("plugins.install", clawhub(), config, undefined, false, {
+      const result = await callHandler("plugins.install", aurohub(), config, undefined, false, {
         signal: abort.signal,
         sessionMutationCommitGuard: () => {
           if (!owned) {
@@ -431,8 +431,8 @@ describe("plugin management Gateway mutation handlers", () => {
   it.each([
     [
       "install",
-      clawhub(),
-      { ...workboard, clawhubPackage: "community/workboard" },
+      aurohub(),
+      { ...workboard, aurohubPackage: "community/workboard" },
       "ch_Y29tbXVuaXR5L3dvcmtib2FyZA",
     ],
     ["setEnabled", { pluginId: "workboard", enabled: false }, workboard, "local_d29ya2JvYXJk"],
@@ -475,7 +475,7 @@ describe("plugin management Gateway mutation handlers", () => {
   it.each([
     ["blind acknowledgement", "setEnabled", { pluginId: "workboard", enabled: true }, true],
     ["missing review token", "install", official(), {}],
-    ["extra acknowledgement properties", "install", clawhub(), { reviewToken, unexpected: true }],
+    ["extra acknowledgement properties", "install", aurohub(), { reviewToken, unexpected: true }],
   ] as const)(
     "rejects %s before dispatch",
     async (_label, method, params, acknowledgeCapabilities) => {
@@ -525,14 +525,14 @@ describe("plugin management Gateway mutation handlers", () => {
       },
     },
     {
-      label: "ClawHub security outage",
-      request: clawhub("community/plugin"),
+      label: "AuroHub security outage",
+      request: aurohub("community/plugin"),
       failure: new ManagedPluginLifecycleError("Security service unavailable", {
         kind: "unavailable",
-        code: "clawhub_security_unavailable",
+        code: "aurohub_security_unavailable",
       }),
       code: "UNAVAILABLE",
-      details: { clawhubTrustCode: "clawhub_security_unavailable" },
+      details: { aurohubTrustCode: "aurohub_security_unavailable" },
     },
   ])("reports $label", async ({ label, request, failure, code, details }) => {
     managementMocks.install.mockRejectedValue(failure);

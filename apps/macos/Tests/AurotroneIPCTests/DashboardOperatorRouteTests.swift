@@ -29,7 +29,7 @@ struct DashboardOperatorRouteTests {
                 #expect(!usesBrowserChannel)
                 return .init(credentials: [:], isCurrent: { true }, waitForInvalidation: nil)
             })
-        let gatewayURL = try #require(URL(string: "wss://claw.example/"))
+        let gatewayURL = try #require(URL(string: "wss://auro.example/"))
         // Endpoint ready notifications carry no native session, unlike an explicit Reload.
         let endpoint = GatewayConnection.EndpointSnapshot(
             config: (gatewayURL, nil, nil), routeAuthority: nil, revision: 2)

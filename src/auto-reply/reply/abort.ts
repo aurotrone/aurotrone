@@ -1,7 +1,7 @@
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveSessionAgentId } from "../../agents/agent-scope.js";
 import type { SessionStopOutcome } from "../../sessions/session-controller.stop.js";
 import { isAbortRequestText } from "./abort-primitives.js";

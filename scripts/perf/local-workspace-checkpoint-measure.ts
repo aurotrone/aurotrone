@@ -17,7 +17,7 @@ import { parseArgs } from "node:util";
 import { deserialize, getHeapStatistics } from "node:v8";
 import type { Worker } from "node:worker_threads";
 import { inflateRawSync, zstdDecompressSync } from "node:zlib";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { transformSync } from "esbuild";
 import type { OConfig } from "../../src/config/types.o.ts";
 import type { LocalWorkspaceOwner } from "../../src/gateway/worker-environments/local-workspace-types.ts";

@@ -3,7 +3,7 @@ import {
   normalizeOptionalString,
   readNonBlankString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { Command } from "commander";
 import type { CronJob } from "../../cron/types.js";
 import { normalizeHttpWebhookUrl } from "../../cron/webhook-url.js";

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { SystemAgentChatQuestion } from "../../packages/gateway-protocol/src/index.js";
 import { raceWithTimeout } from "../../packages/retry/src/index.js";
 import { CONFIG_AUDIT_SCOPE, type ConfigAuditRecord } from "../config/io.audit.js";

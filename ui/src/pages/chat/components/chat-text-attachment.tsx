@@ -1,4 +1,4 @@
-import { isHeaderlessCsvMime } from "@o/media-core/mime";
+import { isHeaderlessCsvMime } from "@aurotrone/media-core/mime";
 import type { JSX as SolidJSX } from "@solidjs/web";
 import {
   createMemo,

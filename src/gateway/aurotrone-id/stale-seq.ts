@@ -16,7 +16,7 @@ export async function handleStaleSeqRefusal(params: {
   currentSeq: number;
   republish: () => Promise<void>;
   target: () => Promise<
-    { clawId: string; client: Pick<DiscoveryClient, "sendDeviceNotice"> } | undefined
+    { auroId: string; client: Pick<DiscoveryClient, "sendDeviceNotice"> } | undefined
   >;
   log: StaleSeqLogger;
 }): Promise<void> {
@@ -33,7 +33,7 @@ export async function handleStaleSeqRefusal(params: {
     return;
   }
   try {
-    await target.client.sendDeviceNotice(target.clawId, deviceFp, {
+    await target.client.sendDeviceNotice(target.auroId, deviceFp, {
       kind: "notice",
       event: "seq_conflict",
       ref: String(params.currentSeq),

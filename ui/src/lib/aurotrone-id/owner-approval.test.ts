@@ -78,7 +78,7 @@ async function setup(
     ephN.publicKey = new Uint8Array(32);
   }
   const rootPub = formatEd25519PublicKey(root.publicKey);
-  const clawId = "12".repeat(16);
+  const auroId = "12".repeat(16);
   const ts = Math.floor(Date.now() / 1000);
   const cert = await signStatement(
     "OwnerDeviceCert",
@@ -92,8 +92,8 @@ async function setup(
   const binding = await signStatement(
     "ServerBinding",
     {
-      claw_id: clawId,
-      hostname: "lab.claws.test",
+      auro_id: auroId,
+      hostname: "lab.auros.test",
       k_srv: formatIrohEndpointKey(n.publicKey),
       k_gw: formatEd25519PublicKey(n.publicKey),
       binding_seq: 1,
@@ -104,7 +104,7 @@ async function setup(
   );
   const start = {
     request_id: "34".repeat(16),
-    claw_id: clawId,
+    auro_id: auroId,
     device_pub: formatEd25519PublicKey(n.publicKey),
     peer_key: formatIrohEndpointKey(n.publicKey),
     label: "New browser",
@@ -115,7 +115,7 @@ async function setup(
   const sender = await fingerprint(start.device_pub);
   const message = (step: "start" | "key", data: Record<string, unknown>): MailboxMessage => ({
     message_id: "56".repeat(16),
-    claw_id: clawId,
+    auro_id: auroId,
     to: "owners",
     from: {
       device_fp: sender,
@@ -176,7 +176,7 @@ async function setup(
           binding,
           link: {
             linked: true,
-            clawId,
+            auroId,
             rootPub,
             seq: 1,
             members,
@@ -305,11 +305,11 @@ async function setup(
     notice: (
       ref: string,
       event: "kit_used" | "member_device_added" = "kit_used",
-      noticeClawId = clawId,
+      noticeAuroId = auroId,
     ) => {
       queue.push({
         ...message("start", {}),
-        claw_id: noticeClawId,
+        auro_id: noticeAuroId,
         message_id: "78".repeat(16),
         payload: { kind: "notice", event, ref },
       });
@@ -489,7 +489,7 @@ describe("local original-D SAS approval", () => {
     f.notice("fp:local");
     await vi.waitFor(() => expect(f.kitUsed).toHaveBeenCalledWith("local"));
   });
-  it("surfaces member-device notices only for this claw without treating them as approvals", async () => {
+  it("surfaces member-device notices only for this auro without treating them as approvals", async () => {
     const f = await setup();
     f.notice("fp:other", "member_device_added", "ab".repeat(16));
     f.notice("fp:member-peer", "member_device_added");
@@ -728,7 +728,7 @@ describe("owner approval across transport failures", () => {
     expect(f.read().handoff).toBeUndefined();
   });
 
-  it("never sends a handoff for an uncertain submit the claw did not apply", async () => {
+  it("never sends a handoff for an uncertain submit the auro did not apply", async () => {
     const f = await setup(true);
     await owner.decide(f.id, true);
     const before = f.reads();

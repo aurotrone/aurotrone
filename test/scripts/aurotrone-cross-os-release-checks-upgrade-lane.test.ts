@@ -731,7 +731,7 @@ describe("cross-OS manual gateway lane evidence", () => {
       });
       const result = await runUpgradeLane({
         ...upgradeParams(),
-        companions: [{ name: "@o/codex", tarballPath: "/candidate-codex.tgz" }],
+        companions: [{ name: "@aurotrone/codex", tarballPath: "/candidate-codex.tgz" }],
       });
 
       expect(result).toMatchObject({

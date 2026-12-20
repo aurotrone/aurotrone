@@ -1,4 +1,4 @@
-import { hasHttpUrlPrefix } from "@o/net-policy/url-protocol";
+import { hasHttpUrlPrefix } from "@aurotrone/net-policy/url-protocol";
 import { truncateUtf16Safe } from "../../utils.js";
 import {
   boundStructuredInputText as boundText,

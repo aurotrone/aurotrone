@@ -12,7 +12,7 @@ import {
   formatIrohEndpointKey,
   signStatement,
   verifyDiscoveryRequest,
-  type ClawDescriptor,
+  type AuroDescriptor,
   type SignedStatement,
 } from "../../packages/o-id-protocol/src/index.js";
 import { buildWorld } from "../../packages/o-id-protocol/src/testing/world.js";
@@ -40,7 +40,7 @@ let server: Awaited<ReturnType<typeof reserveTestPortListener<http.Server>>>;
 let origin: string;
 let stateDir: string;
 let saved: NodeV1Target;
-let served: { descriptor: ClawDescriptor; snapshot?: unknown };
+let served: { descriptor: AuroDescriptor; snapshot?: unknown };
 let signatureErrors: string[];
 let reads: number;
 let persistenceError: Error | undefined;
@@ -58,7 +58,7 @@ async function responseFor(
   return {
     descriptor: {
       v: 1 as const,
-      claw_id: binding.body.claw_id,
+      auro_id: binding.body.auro_id,
       transport: "iroh" as const,
       relay_url: "https://relay.example/",
       root_pub: world.rootPub,
@@ -68,7 +68,7 @@ async function responseFor(
     snapshot: await signStatement(
       "MembershipSnapshot",
       {
-        claw_id: binding.body.claw_id,
+        auro_id: binding.body.auro_id,
         seq: binding.body.binding_seq,
         binding_seq: binding.body.binding_seq,
         owner_devices: [],
@@ -102,7 +102,7 @@ beforeAll(async () => {
           reads++;
           if (
             req.method !== "GET" ||
-            req.url !== `/v1/claws/${world.binding.body.claw_id}/node/descriptor` ||
+            req.url !== `/v1/auros/${world.binding.body.auro_id}/node/descriptor` ||
             req.headers.authorization ||
             !signature.ok ||
             signature.keyid !== formatEd25519PublicKey(nodeSigner.publicKey)
@@ -141,7 +141,7 @@ beforeEach(async () => {
   saved = {
     hostname: world.binding.body.hostname,
     pin: {
-      claw_id: world.binding.body.claw_id,
+      auro_id: world.binding.body.auro_id,
       root_fp: rootFingerprint,
       binding_seq: 1,
       k_gw: world.gateway.pub,
@@ -364,7 +364,7 @@ unixTest("explains an unsigned Discovery refusal once without stopping or dialin
   ]);
 });
 
-unixTest.each(["relay_unreachable", "claw_unreachable"])(
+unixTest.each(["relay_unreachable", "auro_unreachable"])(
   "re-resolves Discovery after %s and dials its updated relay",
   async (failure) => {
     connect.mockRejectedValue(new Error(failure));

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { TtsSpeakResult } from "@o/gateway-protocol";
+import type { TtsSpeakResult } from "@aurotrone/gateway-protocol";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../../test/helpers/promise.ts";
 import { prepareChatMessageRender } from "../../../lib/chat/message-display.ts";

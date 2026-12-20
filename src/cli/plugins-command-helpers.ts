@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { theme } from "../../packages/terminal-core/src/theme.js";
 import { HOOK_INSTALL_ERROR_CODE } from "../hooks/install.js";
 import { defaultRuntime, type RuntimeEnv } from "../runtime.js";

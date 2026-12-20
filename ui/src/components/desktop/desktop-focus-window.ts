@@ -1,4 +1,4 @@
-import { buildControlUiFocusPath } from "@o/session-url-contract";
+import { buildControlUiFocusPath } from "@aurotrone/session-url-contract";
 import { isMobileBrowserPlatform } from "../../lib/browser-platform.ts";
 import { openExternalUrlSafe, resolveSafeExternalUrl } from "../../lib/open-external-url.ts";
 

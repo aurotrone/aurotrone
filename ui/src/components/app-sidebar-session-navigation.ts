@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionObserverDigest } from "../../../packages/gateway-protocol/src/schema/sessions.js";
 import { isSystemCreatedSessionRow } from "../../../src/shared/session-list-visibility.ts";
 import type { GatewaySessionRow, SessionsListResult } from "../api/types.ts";

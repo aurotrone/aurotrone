@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { createRouter } from "@o/uirouter";
+import { createRouter } from "@aurotrone/uirouter";
 import { expect, it, vi } from "vitest";
 import type { SolidRouteProps } from "../../app-route-types.tsx";
 import type { ApplicationContext } from "../../app/context.ts";

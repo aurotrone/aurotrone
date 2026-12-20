@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { notifyGatewayWorkMetricsChanged } from "../infra/gateway-work-metrics-events.js";
 import { logSessionStateChange } from "../logging/diagnostic-runtime.js";
 import { peekDiagnosticSessionState } from "../logging/diagnostic-session-state.js";

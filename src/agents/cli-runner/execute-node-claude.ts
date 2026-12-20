@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { racePromiseWithAbortSignal } from "@o/retry";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { racePromiseWithAbortSignal } from "@aurotrone/retry";
 import { invokeNodeClaudeCliRun } from "../../gateway/node-agent-cli-runtime.js";
 import { prepareNodeClaudeSkillRuntime } from "../../gateway/node-claude-skill-runtime.js";
 import { createAbortError } from "../../infra/abort-signal.js";

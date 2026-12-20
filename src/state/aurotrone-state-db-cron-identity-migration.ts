@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { sql } from "kysely";
 import { resolveConfigDir } from "../infra/config-dir.js";
 import { jsonPickObject, jsonValid } from "../infra/database-engine/json-values.js";

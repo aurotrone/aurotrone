@@ -1,6 +1,6 @@
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import {
   readExistingAgentSchemaMeta,
   type ExistingAgentSchemaMeta,

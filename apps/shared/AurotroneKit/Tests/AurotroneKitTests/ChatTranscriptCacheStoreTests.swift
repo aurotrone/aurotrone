@@ -429,10 +429,10 @@ final class ChatTranscriptCacheStoreTests: ClientDatabaseTestSuite, @unchecked S
     }
 
     @Test func `agent identity snapshot survives a relaunch and leaves with its gateway`() async throws {
-        let molty = OChatCachedAgentIdentity(
+        let auro = OChatCachedAgentIdentity(
             agentID: "main",
             rosterName: "main",
-            identityName: "Molty",
+            identityName: "Auro",
             emoji: nil,
             isDefault: true,
             avatar: Data([0x89, 0x50, 0x4E, 0x47]))
@@ -443,13 +443,13 @@ final class ChatTranscriptCacheStoreTests: ClientDatabaseTestSuite, @unchecked S
             emoji: "🦞",
             isDefault: false,
             avatar: nil)
-        await store.storeAgentIdentities([molty, ops])
+        await store.storeAgentIdentities([auro, ops])
         await databases.store(gatewayID: "gw-b").storeAgentIdentities([ops])
         try databases.close()
 
         let reopened = try OClientDatabases(directoryURL: directory)
         defer { try? reopened.close() }
-        #expect(reopened.store(gatewayID: "gw-a").loadAgentIdentities() == [molty, ops])
+        #expect(reopened.store(gatewayID: "gw-a").loadAgentIdentities() == [auro, ops])
 
         try reopened.removeGatewayData(gatewayID: "gw-a")
         #expect(reopened.store(gatewayID: "gw-a").loadAgentIdentities().isEmpty)
@@ -487,7 +487,7 @@ final class ChatTranscriptCacheStoreTests: ClientDatabaseTestSuite, @unchecked S
                 VALUES ('gw-a', 'main', 0, ?, ?)
                 """,
                 arguments: [
-                    #"{"accentColor":"orange","emoji":"🦞","identityName":"Molty","isDefault":true,"#
+                    #"{"accentColor":"orange","emoji":"🦞","identityName":"Auro","isDefault":true,"#
                         + #""model":{"id":"future"},"rosterName":"main"}"#,
                     Data([0x89, 0x50, 0x4E, 0x47]),
                 ])
@@ -497,7 +497,7 @@ final class ChatTranscriptCacheStoreTests: ClientDatabaseTestSuite, @unchecked S
             OChatCachedAgentIdentity(
                 agentID: "main",
                 rosterName: "main",
-                identityName: "Molty",
+                identityName: "Auro",
                 emoji: "🦞",
                 isDefault: true,
                 avatar: Data([0x89, 0x50, 0x4E, 0x47])),

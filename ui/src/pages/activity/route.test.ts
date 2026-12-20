@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { expect, it } from "vitest";
 import { activityPersonFromPath, INTERNAL_ACTIVITY_PATH_PARAM } from "../../app-route-paths.ts";
 import type { ApplicationContext } from "../../app/context.ts";

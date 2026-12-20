@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { TalkClientToolCallResult } from "../../../../../packages/gateway-protocol/src/schema/channels.js";
 import type { AgentWaitResult as GatewayAgentWaitResult } from "../../../../../src/agents/run-wait.types.js";
 import { REALTIME_VOICE_AGENT_CONSULT_TOOL_NAME } from "../../../../../src/talk/agent-consult-tool.js";

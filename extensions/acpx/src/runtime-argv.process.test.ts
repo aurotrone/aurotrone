@@ -5,7 +5,7 @@ import {
   type AcpRuntimeOptions,
   createAgentRegistry,
   createFileSessionStore,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import {
   createPluginStateKeyedStoreForTests,
   resetPluginStateStoreForTests,

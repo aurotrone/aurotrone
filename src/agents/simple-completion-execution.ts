@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { reasoningTagTextPolicy } from "@o/ai/internal/openai";
-import { defaultApiRegistry } from "@o/ai/internal/runtime";
+import { reasoningTagTextPolicy } from "@aurotrone/ai/internal/openai";
+import { defaultApiRegistry } from "@aurotrone/ai/internal/runtime";
 import {
   prepareHeadersForSimpleCompletion,
   prepareModelForSimpleCompletion,
-} from "@o/ai/transports";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/ai/transports";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveProviderThinkingLevel, type ThinkLevel } from "../auto-reply/thinking.js";
 import type { OConfig } from "../config/types.o.js";
 import { hasInternalDiagnosticEventListeners } from "../infra/diagnostic-event-listener-presence.js";

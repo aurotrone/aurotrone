@@ -87,7 +87,7 @@ describe.runIf(process.platform === "win32")("private SQLite directory creation 
       {
         eval: true,
         workerData: {
-          entry: fileURLToPath(import.meta.resolve("@o/fs-safe/advanced")),
+          entry: fileURLToPath(import.meta.resolve("@aurotrone/fs-safe/advanced")),
           directory: workerPath,
         },
       },

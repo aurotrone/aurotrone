@@ -14,7 +14,7 @@ Cloud worker provider and lease-backed sandbox backend for the Crabbox CLI.
 
 ## Distribution
 
-- Package: `@o/crabbox-provider`
+- Package: `@aurotrone/crabbox-provider`
 - Install route: included in Aurotrone
 
 ## Surface

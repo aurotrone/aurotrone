@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs, { type BigIntStats } from "node:fs";
-import { sameFileIdentity, type FileIdentityStat } from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { sameFileIdentity, type FileIdentityStat } from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   hashFileDescriptorSync,
   sameFileMutationFingerprint,

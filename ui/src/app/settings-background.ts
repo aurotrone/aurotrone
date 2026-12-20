@@ -1,4 +1,4 @@
-import { gatewayOriginScope } from "@o/gateway-client/browser";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
 import {
   normalizeBackgroundPreference,
   type BackgroundPreference,

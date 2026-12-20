@@ -23,14 +23,14 @@ import ai.o.app.i18n.verbatimText
 import ai.o.app.locationModeAfterBackgroundSettings
 import ai.o.app.node.DeviceNotificationListenerService
 import ai.o.app.photoReadPermissionsForRequest
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawIconBadge
-import ai.o.app.ui.design.ClawPanel
-import ai.o.app.ui.design.ClawPrimaryButton
-import ai.o.app.ui.design.ClawScaffold
-import ai.o.app.ui.design.ClawSecondaryButton
-import ai.o.app.ui.design.ClawTextField
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroIconBadge
+import ai.o.app.ui.design.AuroPanel
+import ai.o.app.ui.design.AuroPrimaryButton
+import ai.o.app.ui.design.AuroScaffold
+import ai.o.app.ui.design.AuroSecondaryButton
+import ai.o.app.ui.design.AuroTextField
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.MascotMood
 import ai.o.app.ui.design.OMascot
 import android.Manifest
@@ -362,7 +362,7 @@ fun OnboardingFlow(
   val appearanceAccentArgb by viewModel.appearanceAccentArgb.collectAsState()
   val gatewayAccentArgb by viewModel.gatewayAccentArgb.collectAsState()
   val onboardingDark = appearanceThemeMode.isDark(systemDark = isSystemInDarkTheme())
-  ClawDesignTheme(dark = onboardingDark, family = appearanceThemeFamily, accentArgb = appearanceAccentArgb ?: gatewayAccentArgb) {
+  AuroDesignTheme(dark = onboardingDark, family = appearanceThemeFamily, accentArgb = appearanceAccentArgb ?: gatewayAccentArgb) {
     val context = LocalContext.current
     val gatewayConnectionDisplay by viewModel.gatewayConnectionDisplay.collectAsState()
     val statusText = gatewayConnectionDisplay.statusText
@@ -1041,7 +1041,7 @@ internal fun WelcomeScreen(
     mark = { WelcomeLogo(mood = mascotMood, announceLogo = true) },
     modifier = modifier,
     actions = {
-      ClawPrimaryButton(text = nativeString("Continue"), onClick = onConnect, modifier = Modifier.onboardingActionButton())
+      AuroPrimaryButton(text = nativeString("Continue"), onClick = onConnect, modifier = Modifier.onboardingActionButton())
     },
   ) {
     WelcomeChecklist()
@@ -1060,9 +1060,9 @@ private fun WelcomeLogo(
   Surface(
     modifier = Modifier.size(OnboardingHeroMarkSize),
     shape = CircleShape,
-    color = ClawTheme.colors.surfaceRaised,
+    color = AuroTheme.colors.surfaceRaised,
     contentColor = Color.Unspecified,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     Box(modifier = Modifier.fillMaxSize().padding(12.dp), contentAlignment = Alignment.Center) {
       OMascot(
@@ -1084,7 +1084,7 @@ private fun OnboardingIntroScreen(
   actions: @Composable ColumnScope.() -> Unit,
   content: @Composable ColumnScope.() -> Unit,
 ) {
-  ClawScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
+  AuroScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
     Column(modifier = Modifier.fillMaxSize()) {
       if (onBack != null) OnboardingHeader(title = nativeText(""), onBack = onBack)
       // Keep actions outside the scroller so font scaling cannot push them out of reach.
@@ -1098,16 +1098,16 @@ private fun OnboardingIntroScreen(
           Spacer(modifier = Modifier.height(26.dp))
           Text(
             text = title,
-            style = ClawTheme.type.display.copy(fontSize = 31.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold),
-            color = ClawTheme.colors.text,
+            style = AuroTheme.type.display.copy(fontSize = 31.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold),
+            color = AuroTheme.colors.text,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
           )
           Spacer(modifier = Modifier.height(10.dp))
           Text(
             text = subtitle,
-            style = ClawTheme.type.body,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.body,
+            color = AuroTheme.colors.textMuted,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
           )
@@ -1123,7 +1123,7 @@ private fun OnboardingIntroScreen(
 
 @Composable
 private fun WelcomeChecklist() {
-  ClawPanel(contentPadding = PaddingValues(18.dp), color = ClawTheme.colors.surfaceRaised) {
+  AuroPanel(contentPadding = PaddingValues(18.dp), color = AuroTheme.colors.surfaceRaised) {
     Column(verticalArrangement = Arrangement.spacedBy(13.dp)) {
       WelcomeChecklistRow(icon = Icons.Default.Link, text = nativeString("Connect to your Gateway"))
       WelcomeChecklistRow(icon = Icons.Default.Security, text = nativeString("Choose device permissions"))
@@ -1138,22 +1138,22 @@ private fun WelcomeChecklistRow(
   text: String,
 ) {
   Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-    Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = ClawTheme.colors.text)
-    Text(text = text, style = ClawTheme.type.section, color = ClawTheme.colors.text)
+    Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = AuroTheme.colors.text)
+    Text(text = text, style = AuroTheme.type.section, color = AuroTheme.colors.text)
   }
 }
 
 @Composable
 private fun SecurityNotice() {
-  ClawPanel(contentPadding = PaddingValues(18.dp), color = ClawTheme.colors.surfaceRaised) {
+  AuroPanel(contentPadding = PaddingValues(18.dp), color = AuroTheme.colors.surfaceRaised) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
-      Icon(imageVector = Icons.Default.ErrorOutline, contentDescription = null, modifier = Modifier.size(24.dp), tint = ClawTheme.colors.warning)
+      Icon(imageVector = Icons.Default.ErrorOutline, contentDescription = null, modifier = Modifier.size(24.dp), tint = AuroTheme.colors.warning)
       Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(text = nativeString("Security notice"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+        Text(text = nativeString("Security notice"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
         Text(
           text = nativeString("The connected Aurotrone agent can use device capabilities you enable. Continue only if you trust the Gateway and agent you connect to."),
-          style = ClawTheme.type.body,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.body,
+          color = AuroTheme.colors.textMuted,
         )
       }
     }
@@ -1172,17 +1172,17 @@ internal fun GatewaySetupScreen(
   OnboardingIntroScreen(
     title = nativeString("Connect Gateway"),
     subtitle = nativeString("Scan a QR code or use the setup code from your Aurotrone Gateway."),
-    mark = { ClawIconBadge(Icons.Default.QrCode2, size = OnboardingHeroMarkSize, iconSize = 40.dp, color = ClawTheme.colors.surfaceRaised) },
+    mark = { AuroIconBadge(Icons.Default.QrCode2, size = OnboardingHeroMarkSize, iconSize = 40.dp, color = AuroTheme.colors.surfaceRaised) },
     modifier = modifier,
     onBack = onBack,
     actions = {
-      ClawPrimaryButton(
+      AuroPrimaryButton(
         text = nativeString("Scan QR or setup code"),
         icon = Icons.Default.QrCode2,
         onClick = onSetupCode,
         modifier = Modifier.onboardingActionButton(),
       )
-      ClawSecondaryButton(
+      AuroSecondaryButton(
         text = nativeString("Set up manually"),
         icon = Icons.Default.Link,
         onClick = onManualSetup,
@@ -1215,8 +1215,8 @@ private fun GatewayPrerequisites(onOpenSetupGuide: () -> Unit) {
   Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
     Text(
       text = nativeString("Before you start"),
-      style = ClawTheme.type.label,
-      color = ClawTheme.colors.text,
+      style = AuroTheme.type.label,
+      color = AuroTheme.colors.text,
       modifier = Modifier.fillMaxWidth(),
     )
     GatewayPrerequisiteRow(
@@ -1231,7 +1231,7 @@ private fun GatewayPrerequisites(onOpenSetupGuide: () -> Unit) {
       TextButton(onClick = onOpenSetupGuide) {
         Icon(imageVector = Icons.Default.Link, contentDescription = null, modifier = Modifier.size(16.dp))
         Spacer(modifier = Modifier.width(7.dp))
-        Text(text = nativeString("Android setup guide"), style = ClawTheme.type.label)
+        Text(text = nativeString("Android setup guide"), style = AuroTheme.type.label)
       }
     }
   }
@@ -1243,10 +1243,10 @@ private fun GatewayPrerequisiteRow(
   body: String,
 ) {
   Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-    Box(modifier = Modifier.size(10.dp).background(ClawTheme.colors.primary, CircleShape))
+    Box(modifier = Modifier.size(10.dp).background(AuroTheme.colors.primary, CircleShape))
     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-      Text(text = title, style = ClawTheme.type.body.copy(fontWeight = FontWeight.SemiBold), color = ClawTheme.colors.text)
-      Text(text = body, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+      Text(text = title, style = AuroTheme.type.body.copy(fontWeight = FontWeight.SemiBold), color = AuroTheme.colors.text)
+      Text(text = body, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
     }
   }
 }
@@ -1266,7 +1266,7 @@ private fun SetupCodeInstructionsScreen(
   onEnterSetupCode: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  ClawScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
+  AuroScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
     Column(modifier = Modifier.fillMaxSize().imePadding(), verticalArrangement = Arrangement.SpaceBetween) {
       LazyColumn(
         modifier = Modifier.weight(1f),
@@ -1307,13 +1307,13 @@ private fun SetupCodeInstructionsScreen(
         }
       }
       OnboardingActions {
-        ClawSecondaryButton(
+        AuroSecondaryButton(
           text = nativeString("Choose from gallery"),
           icon = Icons.Default.Image,
           onClick = onChooseFromGallery,
           modifier = Modifier.onboardingActionButton(),
         )
-        ClawSecondaryButton(
+        AuroSecondaryButton(
           text = nativeString("Enter setup code"),
           icon = Icons.Default.QrCode2,
           onClick = onEnterSetupCode,
@@ -1338,10 +1338,10 @@ private fun SetupScanErrorDialog(
   ) {
     Surface(
       modifier = Modifier.fillMaxWidth(),
-      shape = RoundedCornerShape(ClawTheme.radii.sheet),
-      color = ClawTheme.colors.surfaceRaised,
-      contentColor = ClawTheme.colors.text,
-      border = BorderStroke(1.dp, ClawTheme.colors.borderStrong),
+      shape = RoundedCornerShape(AuroTheme.radii.sheet),
+      color = AuroTheme.colors.surfaceRaised,
+      contentColor = AuroTheme.colors.text,
+      border = BorderStroke(1.dp, AuroTheme.colors.borderStrong),
     ) {
       Column(
         modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp),
@@ -1355,8 +1355,8 @@ private fun SetupScanErrorDialog(
           Surface(
             modifier = Modifier.size(38.dp),
             shape = CircleShape,
-            color = ClawTheme.colors.warningSoft,
-            contentColor = ClawTheme.colors.warning,
+            color = AuroTheme.colors.warningSoft,
+            contentColor = AuroTheme.colors.warning,
           ) {
             Box(contentAlignment = Alignment.Center) {
               Icon(imageVector = Icons.Default.ErrorOutline, contentDescription = null, modifier = Modifier.size(22.dp))
@@ -1364,8 +1364,8 @@ private fun SetupScanErrorDialog(
           }
           Text(
             text = nativeString("QR code not accepted"),
-            style = ClawTheme.type.title,
-            color = ClawTheme.colors.text,
+            style = AuroTheme.type.title,
+            color = AuroTheme.colors.text,
             modifier = Modifier.weight(1f),
           )
         }
@@ -1376,18 +1376,18 @@ private fun SetupScanErrorDialog(
 
         Text(
           text = message,
-          style = ClawTheme.type.body,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.body,
+          color = AuroTheme.colors.textMuted,
         )
 
         Column(verticalArrangement = Arrangement.spacedBy(OnboardingActionGap), modifier = Modifier.fillMaxWidth()) {
-          ClawPrimaryButton(
+          AuroPrimaryButton(
             text = nativeString("Choose another image"),
             icon = Icons.Default.Image,
             onClick = onChooseAnotherImage,
             modifier = Modifier.fillMaxWidth().heightIn(min = OnboardingButtonHeight),
           )
-          ClawSecondaryButton(
+          AuroSecondaryButton(
             text = nativeString("Enter setup code"),
             icon = Icons.Default.QrCode2,
             onClick = onEnterSetupCode,
@@ -1423,28 +1423,28 @@ internal fun SetupQrScanner(
       onClick = onClick,
       modifier = modifier.fillMaxWidth().aspectRatio(1f),
       shape = tileShape,
-      color = ClawTheme.colors.surfaceRaised,
-      contentColor = ClawTheme.colors.text,
-      border = BorderStroke(1.dp, ClawTheme.colors.borderStrong),
+      color = AuroTheme.colors.surfaceRaised,
+      contentColor = AuroTheme.colors.text,
+      border = BorderStroke(1.dp, AuroTheme.colors.borderStrong),
     ) {
       Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
           Surface(
             modifier = Modifier.size(56.dp),
             shape = CircleShape,
-            color = ClawTheme.colors.surfacePressed,
-            contentColor = ClawTheme.colors.text,
-            border = BorderStroke(1.dp, ClawTheme.colors.border),
+            color = AuroTheme.colors.surfacePressed,
+            contentColor = AuroTheme.colors.text,
+            border = BorderStroke(1.dp, AuroTheme.colors.border),
           ) {
             Box(contentAlignment = Alignment.Center) {
               Icon(imageVector = Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(28.dp))
             }
           }
-          Text(text = nativeString("Scan QR code"), style = ClawTheme.type.title.copy(lineHeight = 25.sp), color = ClawTheme.colors.text, textAlign = TextAlign.Center)
+          Text(text = nativeString("Scan QR code"), style = AuroTheme.type.title.copy(lineHeight = 25.sp), color = AuroTheme.colors.text, textAlign = TextAlign.Center)
           Text(
             text = nativeString("Open the camera and frame the code from aurotrone qr."),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
             textAlign = TextAlign.Center,
           )
         }
@@ -1456,9 +1456,9 @@ internal fun SetupQrScanner(
   Surface(
     modifier = modifier.fillMaxWidth().aspectRatio(1f),
     shape = tileShape,
-    color = ClawTheme.colors.surfaceRaised,
-    contentColor = ClawTheme.colors.text,
-    border = BorderStroke(1.dp, ClawTheme.colors.borderStrong),
+    color = AuroTheme.colors.surfaceRaised,
+    contentColor = AuroTheme.colors.text,
+    border = BorderStroke(1.dp, AuroTheme.colors.borderStrong),
   ) {
     if (cameraPermissionGranted) {
       Box(modifier = Modifier.fillMaxSize()) {
@@ -1472,12 +1472,12 @@ internal fun SetupQrScanner(
             modifier =
               Modifier
                 .fillMaxSize()
-                .border(2.dp, ClawTheme.colors.primary, RoundedCornerShape(24.dp)),
+                .border(2.dp, AuroTheme.colors.primary, RoundedCornerShape(24.dp)),
           )
         }
         Text(
           text = nativeString("Align the QR code inside the square."),
-          style = ClawTheme.type.caption,
+          style = AuroTheme.type.caption,
           color = Color.White,
           modifier =
             Modifier
@@ -1492,14 +1492,14 @@ internal fun SetupQrScanner(
       Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
         ScannerCloseButton(onClick = onClose, modifier = Modifier.align(Alignment.TopEnd))
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-          Icon(imageVector = Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(36.dp), tint = ClawTheme.colors.text)
+          Icon(imageVector = Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(36.dp), tint = AuroTheme.colors.text)
           Text(
             text = nativeString("Camera access is needed to scan the setup QR."),
-            style = ClawTheme.type.body,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.body,
+            color = AuroTheme.colors.textMuted,
             textAlign = TextAlign.Center,
           )
-          ClawPrimaryButton(text = nativeString("Allow camera"), icon = Icons.Default.CameraAlt, onClick = onRequestCameraPermission, modifier = Modifier.onboardingActionButton())
+          AuroPrimaryButton(text = nativeString("Allow camera"), icon = Icons.Default.CameraAlt, onClick = onRequestCameraPermission, modifier = Modifier.onboardingActionButton())
         }
       }
     }
@@ -1679,7 +1679,7 @@ private fun SetupCodeEntryScreen(
   onUseSetupCode: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  ClawScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
+  AuroScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
     Column(modifier = Modifier.fillMaxSize().imePadding(), verticalArrangement = Arrangement.SpaceBetween) {
       Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         OnboardingHeader(title = nativeText("Enter setup code"), onBack = onBack)
@@ -1689,7 +1689,7 @@ private fun SetupCodeEntryScreen(
           }
         }
         LabeledField(label = nativeString("Setup code")) {
-          ClawTextField(
+          AuroTextField(
             value = setupCode,
             onValueChange = onSetupCodeChange,
             placeholder = nativeString("Paste setup code"),
@@ -1701,7 +1701,7 @@ private fun SetupCodeEntryScreen(
         }
       }
       OnboardingActions {
-        ClawPrimaryButton(text = nativeString("Use setup code"), icon = Icons.Default.QrCode2, onClick = onUseSetupCode, modifier = Modifier.onboardingActionButton())
+        AuroPrimaryButton(text = nativeString("Use setup code"), icon = Icons.Default.QrCode2, onClick = onUseSetupCode, modifier = Modifier.onboardingActionButton())
       }
     }
   }
@@ -1733,7 +1733,7 @@ private fun ManualGatewaySetupScreen(
       )
     }
   val fontScale = LocalDensity.current.fontScale
-  ClawScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
+  AuroScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
     Column(modifier = Modifier.fillMaxSize().imePadding(), verticalArrangement = Arrangement.SpaceBetween) {
       LazyColumn(
         modifier = Modifier.weight(1f),
@@ -1748,36 +1748,36 @@ private fun ManualGatewaySetupScreen(
             BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
               if (onboardingFormUsesStackedLayout(maxWidth.value, fontScale)) {
                 Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                  ClawTextField(value = manualHost, onValueChange = onManualHostChange, placeholder = nativeString("Host"), modifier = Modifier.fillMaxWidth())
-                  ClawTextField(value = manualPort, onValueChange = onManualPortChange, placeholder = nativeString("Port"), modifier = Modifier.fillMaxWidth())
+                  AuroTextField(value = manualHost, onValueChange = onManualHostChange, placeholder = nativeString("Host"), modifier = Modifier.fillMaxWidth())
+                  AuroTextField(value = manualPort, onValueChange = onManualPortChange, placeholder = nativeString("Port"), modifier = Modifier.fillMaxWidth())
                 }
               } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                  ClawTextField(value = manualHost, onValueChange = onManualHostChange, placeholder = nativeString("Host"), modifier = Modifier.weight(1f))
-                  ClawTextField(value = manualPort, onValueChange = onManualPortChange, placeholder = nativeString("Port"), modifier = Modifier.width(104.dp))
+                  AuroTextField(value = manualHost, onValueChange = onManualHostChange, placeholder = nativeString("Host"), modifier = Modifier.weight(1f))
+                  AuroTextField(value = manualPort, onValueChange = onManualPortChange, placeholder = nativeString("Port"), modifier = Modifier.width(104.dp))
                 }
               }
             }
             Text(
               text = nativeString("Use the Gateway computer's LAN address or secure remote hostname."),
-              style = ClawTheme.type.caption,
-              color = ClawTheme.colors.textMuted,
+              style = AuroTheme.type.caption,
+              color = AuroTheme.colors.textMuted,
             )
           }
         }
         item {
           LabeledField(label = nativeString("Token")) {
-            ClawTextField(value = token, onValueChange = onTokenChange, placeholder = nativeString("Paste token"), secret = true)
+            AuroTextField(value = token, onValueChange = onTokenChange, placeholder = nativeString("Paste token"), secret = true)
             Text(
               text = nativeString("Paste a shared Gateway token or operator-issued token."),
-              style = ClawTheme.type.caption,
-              color = ClawTheme.colors.textMuted,
+              style = AuroTheme.type.caption,
+              color = AuroTheme.colors.textMuted,
             )
           }
         }
         item {
           LabeledField(label = nativeString("Password")) {
-            ClawTextField(value = password, onValueChange = onPasswordChange, placeholder = nativeString("Password optional"), secret = true)
+            AuroTextField(value = password, onValueChange = onPasswordChange, placeholder = nativeString("Password optional"), secret = true)
           }
         }
         item {
@@ -1797,8 +1797,8 @@ private fun ManualGatewaySetupScreen(
             transport.helperText?.let { helperText ->
               Text(
                 text = helperText,
-                style = ClawTheme.type.caption,
-                color = ClawTheme.colors.textMuted,
+                style = AuroTheme.type.caption,
+                color = AuroTheme.colors.textMuted,
               )
             }
           }
@@ -1815,7 +1815,7 @@ private fun ManualGatewaySetupScreen(
         }
       }
       OnboardingActions {
-        ClawPrimaryButton(text = nativeString("Test connection"), icon = Icons.Default.Security, onClick = onPair, modifier = Modifier.onboardingActionButton())
+        AuroPrimaryButton(text = nativeString("Test connection"), icon = Icons.Default.Security, onClick = onPair, modifier = Modifier.onboardingActionButton())
       }
     }
   }
@@ -1828,15 +1828,15 @@ private fun SetupInstruction(
   body: String,
 ) {
   Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-    Text(text = step, style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle)
-    Text(text = title, style = ClawTheme.type.section, color = ClawTheme.colors.text)
+    Text(text = step, style = AuroTheme.type.caption, color = AuroTheme.colors.textSubtle)
+    Text(text = title, style = AuroTheme.type.section, color = AuroTheme.colors.text)
     Surface(
       modifier = Modifier.fillMaxWidth().padding(top = 3.dp),
-      shape = RoundedCornerShape(ClawTheme.radii.control),
-      color = ClawTheme.colors.surfaceRaised,
-      border = BorderStroke(1.dp, ClawTheme.colors.border),
+      shape = RoundedCornerShape(AuroTheme.radii.control),
+      color = AuroTheme.colors.surfaceRaised,
+      border = BorderStroke(1.dp, AuroTheme.colors.border),
     ) {
-      Text(text = body, modifier = Modifier.padding(horizontal = 11.dp, vertical = 9.dp), style = ClawTheme.type.mono, color = ClawTheme.colors.text)
+      Text(text = body, modifier = Modifier.padding(horizontal = 11.dp, vertical = 9.dp), style = AuroTheme.type.mono, color = AuroTheme.colors.text)
     }
   }
 }
@@ -1847,7 +1847,7 @@ private fun LabeledField(
   content: @Composable ColumnScope.() -> Unit,
 ) {
   Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-    Text(text = label, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+    Text(text = label, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
     content()
   }
 }
@@ -1858,8 +1858,8 @@ private fun InlineError(
   body: String,
 ) {
   Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-    Text(text = title, style = ClawTheme.type.section, color = ClawTheme.colors.warning)
-    Text(text = body, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+    Text(text = title, style = AuroTheme.type.section, color = AuroTheme.colors.warning)
+    Text(text = body, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
   }
 }
 
@@ -1978,7 +1978,7 @@ private fun GatewayRecoveryScreen(
     message = recoveryMessage.resolveNativeTextResource(),
     actions = {
       if (gatewayConnectionProblem?.code in setOf("PROXY_AUTH_REQUIRED", "PROXY_AUTH_CONFIGURATION")) {
-        ClawSecondaryButton(
+        AuroSecondaryButton(
           text = nativeString("Configure proxy login"),
           onClick = onConfigureProxy,
           modifier = Modifier.onboardingActionButton(),
@@ -1986,7 +1986,7 @@ private fun GatewayRecoveryScreen(
       }
       primaryAction?.let { action ->
         OnboardingActions {
-          ClawPrimaryButton(
+          AuroPrimaryButton(
             text = action.text.resolveNativeTextResource(),
             icon = action.icon,
             onClick =
@@ -2010,8 +2010,8 @@ private fun GatewayRecoveryScreen(
       Spacer(modifier = Modifier.height(18.dp))
       Text(
         text = nativeString("On the Gateway computer, run:"),
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
       )
       Spacer(modifier = Modifier.height(8.dp))
       ApprovalCommandBlock(command = command, onCopy = { context.copyTextWithConfirmation("Aurotrone gateway command", command, nativeText("Command copied").resolveNativeText()) })
@@ -2023,17 +2023,17 @@ private fun GatewayRecoveryScreen(
     if (showDiagnosticAction) {
       Spacer(modifier = Modifier.height(14.dp))
       TextButton(onClick = { diagnosticDialogVisible = true }) {
-        Text(nativeString("View details"), style = ClawTheme.type.body, color = ClawTheme.colors.text)
+        Text(nativeString("View details"), style = AuroTheme.type.body, color = AuroTheme.colors.text)
       }
     }
     gatewayNetworkRecoveryHelpUrl(gatewayConnectionProblem)?.let { url ->
       TextButton(onClick = { uriHandler.openUri(url) }) {
-        Text(nativeString("Set up Tailscale"), style = ClawTheme.type.body, color = ClawTheme.colors.text)
+        Text(nativeString("Set up Tailscale"), style = AuroTheme.type.body, color = AuroTheme.colors.text)
       }
     }
     if (recoveryState == GatewayRecoveryUiState.Failed && gatewayConnectionProblem?.reason == GATEWAY_TLS_HANDSHAKE_TIMEOUT_REASON) {
       TextButton(onClick = onEnterFingerprint) {
-        Text(nativeString("Enter fingerprint manually"), style = ClawTheme.type.body, color = ClawTheme.colors.text)
+        Text(nativeString("Enter fingerprint manually"), style = AuroTheme.type.body, color = AuroTheme.colors.text)
       }
     }
   }
@@ -2050,7 +2050,7 @@ private fun OnboardingStatusScreen(
   actions: @Composable () -> Unit,
   content: @Composable ColumnScope.() -> Unit,
 ) {
-  ClawScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
+  AuroScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
     Column(modifier = Modifier.fillMaxSize()) {
       OnboardingHeader(title = title, onBack = onBack)
       Column(
@@ -2065,9 +2065,9 @@ private fun OnboardingStatusScreen(
       ) {
         WelcomeLogo(mood = mood)
         Spacer(modifier = Modifier.height(13.dp))
-        Text(text = headline, style = ClawTheme.type.display, color = ClawTheme.colors.text, textAlign = TextAlign.Center)
+        Text(text = headline, style = AuroTheme.type.display, color = AuroTheme.colors.text, textAlign = TextAlign.Center)
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = message, style = ClawTheme.type.body, color = ClawTheme.colors.textMuted, textAlign = TextAlign.Center)
+        Text(text = message, style = AuroTheme.type.body, color = AuroTheme.colors.textMuted, textAlign = TextAlign.Center)
         content()
       }
       actions()
@@ -2083,14 +2083,14 @@ private fun GatewayRecoveryDiagnosticDialog(
 ) {
   AppAlertDialog(
     onDismissRequest = onDismiss,
-    containerColor = ClawTheme.colors.surfaceRaised,
-    title = { Text(nativeString("Connection details"), style = ClawTheme.type.section, color = ClawTheme.colors.text) },
+    containerColor = AuroTheme.colors.surfaceRaised,
+    title = { Text(nativeString("Connection details"), style = AuroTheme.type.section, color = AuroTheme.colors.text) },
     text = {
       SelectionContainer {
         Text(
           text = diagnosticText,
-          style = ClawTheme.type.mono,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.mono,
+          color = AuroTheme.colors.textMuted,
         )
       }
     },
@@ -2142,7 +2142,7 @@ private fun NodeApprovalScreen(
     actions = {
       OnboardingActions {
         val loading = action.approving || checkingApproval
-        ClawPrimaryButton(
+        AuroPrimaryButton(
           text =
             when {
               canApproveHere && loading -> nativeText("Approving access…")
@@ -2153,7 +2153,7 @@ private fun NodeApprovalScreen(
           loading = loading,
           enabled = !loading,
           contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-          disabledContentColor = ClawTheme.colors.textMuted,
+          disabledContentColor = AuroTheme.colors.textMuted,
           modifier = Modifier.onboardingActionButton(),
           onClick = {
             // Only an explicit check may reopen feedback dismissed during background polling.
@@ -2168,8 +2168,8 @@ private fun NodeApprovalScreen(
     if (canApproveHere) {
       Text(
         text = nativeString("Allow your Gateway to use these capabilities on this phone. Android permissions and your settings still apply."),
-        style = ClawTheme.type.body,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.body,
+        color = AuroTheme.colors.textMuted,
         textAlign = TextAlign.Center,
       )
       if (pending != null) {
@@ -2181,8 +2181,8 @@ private fun NodeApprovalScreen(
               .sorted()
               .map { nodeApprovalCapabilityLabel(it).resolveNativeTextResource() }
               .joinToString(", "),
-          style = ClawTheme.type.label,
-          color = ClawTheme.colors.text,
+          style = AuroTheme.type.label,
+          color = AuroTheme.colors.text,
           textAlign = TextAlign.Center,
         )
       }
@@ -2191,8 +2191,8 @@ private fun NodeApprovalScreen(
       Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
           text = nativeString("On the Gateway computer, run:"),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
           textAlign = TextAlign.Center,
           modifier = Modifier.fillMaxWidth(),
         )
@@ -2200,8 +2200,8 @@ private fun NodeApprovalScreen(
         ApprovalCommandBlock(command = approveCommand, onCopy = { onCopyCommand(approveCommand) })
         Text(
           text = nativeString("Use the requestId from the pending command in the approve command."),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textSubtle,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textSubtle,
           textAlign = TextAlign.Center,
           modifier = Modifier.fillMaxWidth(),
         )
@@ -2211,8 +2211,8 @@ private fun NodeApprovalScreen(
       Spacer(modifier = Modifier.height(12.dp))
       Text(
         text = error.resolveNativeTextResource(),
-        style = ClawTheme.type.body,
-        color = ClawTheme.colors.danger,
+        style = AuroTheme.type.body,
+        color = AuroTheme.colors.danger,
         textAlign = TextAlign.Center,
       )
     }
@@ -2225,8 +2225,8 @@ private fun NodeApprovalScreen(
       text = {
         Text(
           text = nativeString("Run the approve command on the Gateway computer, then check again."),
-          style = ClawTheme.type.body,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.body,
+          color = AuroTheme.colors.textMuted,
         )
       },
       confirmButton = {
@@ -2285,12 +2285,12 @@ private fun GatewayRecoveryProgress(items: List<GatewayRecoveryProgressItem>) {
         GatewayRecoveryProgressDot(status = item.status, currentAlpha = currentAlpha)
         Text(
           text = item.label.resolveNativeTextResource(),
-          style = ClawTheme.type.caption,
+          style = AuroTheme.type.caption,
           color =
             when (item.status) {
-              GatewayRecoveryProgressStatus.Complete -> ClawTheme.colors.success
-              GatewayRecoveryProgressStatus.Current -> ClawTheme.colors.text
-              GatewayRecoveryProgressStatus.Pending -> ClawTheme.colors.textMuted
+              GatewayRecoveryProgressStatus.Complete -> AuroTheme.colors.success
+              GatewayRecoveryProgressStatus.Current -> AuroTheme.colors.text
+              GatewayRecoveryProgressStatus.Pending -> AuroTheme.colors.textMuted
             },
         )
       }
@@ -2308,7 +2308,7 @@ private fun GatewayRecoveryProgressDot(
       Surface(
         modifier = Modifier.size(18.dp).alpha(currentAlpha),
         shape = CircleShape,
-        color = ClawTheme.colors.warningSoft,
+        color = AuroTheme.colors.warningSoft,
         contentColor = Color.Transparent,
       ) {}
     }
@@ -2317,9 +2317,9 @@ private fun GatewayRecoveryProgressDot(
       shape = CircleShape,
       color =
         when (status) {
-          GatewayRecoveryProgressStatus.Complete -> ClawTheme.colors.success
-          GatewayRecoveryProgressStatus.Current -> ClawTheme.colors.warning
-          GatewayRecoveryProgressStatus.Pending -> ClawTheme.colors.border
+          GatewayRecoveryProgressStatus.Complete -> AuroTheme.colors.success
+          GatewayRecoveryProgressStatus.Current -> AuroTheme.colors.warning
+          GatewayRecoveryProgressStatus.Pending -> AuroTheme.colors.border
         },
       contentColor = Color.Transparent,
     ) {}
@@ -2334,8 +2334,8 @@ private fun ApprovalCommandBlock(
   Surface(
     modifier = Modifier.fillMaxWidth(),
     shape = RoundedCornerShape(8.dp),
-    color = ClawTheme.colors.surfacePressed,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    color = AuroTheme.colors.surfacePressed,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     Row(
       modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 6.dp, top = 8.dp, bottom = 8.dp),
@@ -2343,15 +2343,15 @@ private fun ApprovalCommandBlock(
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
       SelectionContainer(modifier = Modifier.weight(1f)) {
-        Text(text = command, style = ClawTheme.type.body.copy(fontFamily = FontFamily.Monospace), color = ClawTheme.colors.text)
+        Text(text = command, style = AuroTheme.type.body.copy(fontFamily = FontFamily.Monospace), color = AuroTheme.colors.text)
       }
       Surface(
         onClick = onCopy,
         modifier = Modifier.size(36.dp),
         shape = RoundedCornerShape(8.dp),
-        color = ClawTheme.colors.surfaceRaised,
-        contentColor = ClawTheme.colors.text,
-        border = BorderStroke(1.dp, ClawTheme.colors.border),
+        color = AuroTheme.colors.surfaceRaised,
+        contentColor = AuroTheme.colors.text,
+        border = BorderStroke(1.dp, AuroTheme.colors.border),
       ) {
         Box(contentAlignment = Alignment.Center) {
           Icon(imageVector = Icons.Default.ContentCopy, contentDescription = nativeString("Copy approval command"), modifier = Modifier.size(18.dp))
@@ -2373,7 +2373,7 @@ private fun PermissionSetupScreen(
   val primaryRows = primaryIds.map { id -> permissionState.rows.first { it.id == id } }
   val additionalRows = permissionState.rows.filterNot { it.id in primaryIds || it.id == PermissionRowId.NotificationListener }
   val additionalPermissionNames = additionalRows.map { it.id.title.resolveNativeTextResource() }.joinToString(", ")
-  ClawScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
+  AuroScaffold(modifier = modifier, contentPadding = onboardingContentPadding()) {
     Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
       LazyColumn(
         modifier = Modifier.weight(1f),
@@ -2391,14 +2391,14 @@ private fun PermissionSetupScreen(
         item {
           Text(
             text = nativeString("All permissions are optional. Choose what this phone can share, or continue without allowing access."),
-            style = ClawTheme.type.body,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.body,
+            color = AuroTheme.colors.textMuted,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp),
           )
         }
         item {
-          ClawSecondaryButton(
+          AuroSecondaryButton(
             text = if (permissionState.requesting) nativeString("Requesting permissions…") else nativeString("Request all"),
             enabled = permissionState.canRequestAll && !permissionState.requesting,
             onClick = permissionState.requestAll,
@@ -2410,12 +2410,12 @@ private fun PermissionSetupScreen(
                 "Includes additional permissions: \${additionalPermissionNames}. Review Android's permission prompts. Camera and location features are enabled separately.",
                 additionalPermissionNames,
               ),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
-            modifier = Modifier.padding(vertical = ClawTheme.spacing.xxs),
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
+            modifier = Modifier.padding(vertical = AuroTheme.spacing.xxs),
           )
           permissionState.requestError?.let { error ->
-            Text(text = error.resolveNativeTextResource(), style = ClawTheme.type.caption, color = ClawTheme.colors.warning)
+            Text(text = error.resolveNativeTextResource(), style = AuroTheme.type.caption, color = AuroTheme.colors.warning)
           }
         }
         items(primaryRows, key = { it.id.name }) { row ->
@@ -2437,12 +2437,12 @@ private fun PermissionSetupScreen(
             PermissionRow(row = row, requestPermission = permissionState.requestPermission, enabled = !permissionState.requesting)
           }
           item {
-            Text(text = nativeString("Special access"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+            Text(text = nativeString("Special access"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
             Text(
               text = nativeString("Not included in Request all. Open Android Settings to choose notification access."),
-              style = ClawTheme.type.caption,
-              color = ClawTheme.colors.textMuted,
-              modifier = Modifier.padding(vertical = ClawTheme.spacing.xxs),
+              style = AuroTheme.type.caption,
+              color = AuroTheme.colors.textMuted,
+              modifier = Modifier.padding(vertical = AuroTheme.spacing.xxs),
             )
             PermissionRow(
               row = permissionState.rows.first { it.id == PermissionRowId.NotificationListener },
@@ -2453,7 +2453,7 @@ private fun PermissionSetupScreen(
         }
       }
       OnboardingActions {
-        ClawPrimaryButton(text = nativeString("Continue"), onClick = onContinue, modifier = Modifier.onboardingActionButton())
+        AuroPrimaryButton(text = nativeString("Continue"), onClick = onContinue, modifier = Modifier.onboardingActionButton())
       }
     }
   }
@@ -2464,16 +2464,16 @@ private fun OnboardingHeader(
   title: NativeText,
   onBack: () -> Unit,
 ) {
-  Surface(modifier = Modifier.fillMaxWidth(), color = ClawTheme.colors.canvas, contentColor = ClawTheme.colors.text) {
-    Box(modifier = Modifier.fillMaxWidth().height(ClawTheme.spacing.touchTarget), contentAlignment = Alignment.Center) {
+  Surface(modifier = Modifier.fillMaxWidth(), color = AuroTheme.colors.canvas, contentColor = AuroTheme.colors.text) {
+    Box(modifier = Modifier.fillMaxWidth().height(AuroTheme.spacing.touchTarget), contentAlignment = Alignment.Center) {
       Surface(
         onClick = onBack,
         modifier =
           Modifier
             .align(Alignment.CenterStart)
-            .size(ClawTheme.spacing.touchTarget),
+            .size(AuroTheme.spacing.touchTarget),
         color = Color.Transparent,
-        contentColor = ClawTheme.colors.text,
+        contentColor = AuroTheme.colors.text,
       ) {
         Box(contentAlignment = Alignment.CenterStart) {
           Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = nativeString("Back"), modifier = Modifier.size(23.dp))
@@ -2486,7 +2486,7 @@ private fun OnboardingHeader(
       ) {
         val resolvedTitle = title.resolveNativeTextResource()
         if (resolvedTitle.isNotBlank()) {
-          Text(text = resolvedTitle, style = ClawTheme.type.title, color = ClawTheme.colors.text, textAlign = TextAlign.Center)
+          Text(text = resolvedTitle, style = AuroTheme.type.title, color = AuroTheme.colors.text, textAlign = TextAlign.Center)
         }
       }
     }
@@ -2523,13 +2523,13 @@ private fun TogglePill(
     onClick = onClick,
     enabled = enabled,
     modifier = modifier.heightIn(min = 34.dp).semantics { role = Role.Button },
-    shape = RoundedCornerShape(ClawTheme.radii.pill),
-    color = if (selected) ClawTheme.colors.primary else ClawTheme.colors.surfaceRaised,
-    contentColor = if (selected) ClawTheme.colors.primaryText else ClawTheme.colors.textMuted,
-    border = BorderStroke(1.dp, if (selected) ClawTheme.colors.primary else ClawTheme.colors.border),
+    shape = RoundedCornerShape(AuroTheme.radii.pill),
+    color = if (selected) AuroTheme.colors.primary else AuroTheme.colors.surfaceRaised,
+    contentColor = if (selected) AuroTheme.colors.primaryText else AuroTheme.colors.textMuted,
+    border = BorderStroke(1.dp, if (selected) AuroTheme.colors.primary else AuroTheme.colors.border),
   ) {
     Box(modifier = Modifier.fillMaxHeight().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
-      Text(text = text, style = ClawTheme.type.label)
+      Text(text = text, style = AuroTheme.type.label)
     }
   }
 }
@@ -2544,39 +2544,39 @@ private fun PermissionRow(
     onClick = row.onClick ?: { requestPermission(row.id.runtimePermissions) },
     enabled = enabled,
     modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp),
-    shape = RoundedCornerShape(ClawTheme.radii.control),
-    color = ClawTheme.colors.surfaceRaised,
-    contentColor = ClawTheme.colors.text,
-    border = BorderStroke(1.dp, ClawTheme.colors.borderStrong),
+    shape = RoundedCornerShape(AuroTheme.radii.control),
+    color = AuroTheme.colors.surfaceRaised,
+    contentColor = AuroTheme.colors.text,
+    border = BorderStroke(1.dp, AuroTheme.colors.borderStrong),
   ) {
     Row(
       modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-      ClawIconBadge(row.id.icon, size = 30.dp, iconSize = 17.dp)
+      AuroIconBadge(row.id.icon, size = 30.dp, iconSize = 17.dp)
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
           text = row.id.title.resolveNativeTextResource(),
-          style = ClawTheme.type.title.copy(fontSize = ClawTheme.type.section.fontSize, lineHeight = 23.sp),
-          color = ClawTheme.colors.text,
+          style = AuroTheme.type.title.copy(fontSize = AuroTheme.type.section.fontSize, lineHeight = 23.sp),
+          color = AuroTheme.colors.text,
         )
         Text(
           text = row.subtitle.resolveNativeTextResource(),
-          style = ClawTheme.type.body.copy(fontSize = ClawTheme.type.caption.fontSize),
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.body.copy(fontSize = AuroTheme.type.caption.fontSize),
+          color = AuroTheme.colors.textMuted,
         )
       }
       Text(
         text = row.statusText.resolveNativeTextResource(),
-        style = ClawTheme.type.label,
-        color = if (row.granted) ClawTheme.colors.success else ClawTheme.colors.primary,
+        style = AuroTheme.type.label,
+        color = if (row.granted) AuroTheme.colors.success else AuroTheme.colors.primary,
       )
       Icon(
         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
         contentDescription = null,
         modifier = Modifier.size(17.dp),
-        tint = ClawTheme.colors.text,
+        tint = AuroTheme.colors.text,
       )
     }
   }

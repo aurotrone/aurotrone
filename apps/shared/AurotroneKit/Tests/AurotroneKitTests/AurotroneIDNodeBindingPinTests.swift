@@ -56,7 +56,7 @@ struct OIDNodeBindingPinTests {
             let descriptorValue = try #require(original["descriptor"])
             var descriptor = try descriptorValue.fields([
                 "v",
-                "claw_id",
+                "auro_id",
                 "transport",
                 "relay_url",
                 "root_pub",

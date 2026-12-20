@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import { createServer, type ServerResponse } from "node:http";
 import { setTimeout as delay } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { readRequestText } from "../../../test/helpers/gateway-integration-fixtures.js";
 import { writeOpenAiResponsesText } from "../../../test/helpers/openai-responses-sse.js";

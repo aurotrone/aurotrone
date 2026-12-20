@@ -253,7 +253,7 @@ public final class ChatModelPickerStore {
 
     /// Brand names whose title-cased id reads wrong, as the Control UI writes them (provider-icon-data.ts).
     private nonisolated static let brandNames: [String: String] = [
-        "byteplus": "BytePlus", "claude-cli": "Claude CLI", "clawrouter": "ClawRouter", "deepinfra": "DeepInfra",
+        "byteplus": "BytePlus", "claude-cli": "Claude CLI", "aurorouter": "AuroRouter", "deepinfra": "DeepInfra",
         "deepseek": "DeepSeek", "github-copilot": "GitHub Copilot", "huggingface": "Hugging Face",
         "litellm": "LiteLLM", "llama-cpp": "llama.cpp", "lmstudio": "LM Studio", "moonshot": "Moonshot AI",
         "nvidia": "NVIDIA", "opencode": "OpenCode", "openrouter": "OpenRouter", "vllm": "vLLM", "zai": "Z.AI",

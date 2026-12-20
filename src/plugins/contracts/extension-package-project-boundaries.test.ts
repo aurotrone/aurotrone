@@ -15,7 +15,7 @@ const XAI_OMITTED_BOUNDARY_PATHS = {
   ...Object.fromEntries(
     ["matrix/test-api", "discord/api", "slack/test-api", "telegram/api", "whatsapp/api"].map(
       (name) => [
-        `@o/${name}.js`,
+        `@aurotrone/${name}.js`,
         [`../.artifacts/extension-package-boundary/plugins/${name}.d.ts`],
       ],
     ),
@@ -139,7 +139,7 @@ describe("opt-in extension package boundaries", () => {
         continue;
       }
       const subpath = exportKey === "." ? "" : exportKey.slice(2);
-      const specifier = subpath ? `@o/acp-core/${subpath}` : "@o/acp-core";
+      const specifier = subpath ? `@aurotrone/acp-core/${subpath}` : "@aurotrone/acp-core";
       expect(paths[specifier], specifier).toEqual([
         `../packages/plugin-sdk/dist/packages/acp-core/src/${subpath || "index"}.d.ts`,
       ]);
@@ -169,13 +169,13 @@ describe("opt-in extension package boundaries", () => {
     ]);
   });
 
-  it("maps every public @o/ai subpath to its declaration in the package boundary", () => {
+  it("maps every public @aurotrone/ai subpath to its declaration in the package boundary", () => {
     const rootPaths = readJsonFile<TsConfigJson>("tsconfig.json").compilerOptions?.paths ?? {};
     const boundaryPaths = readJsonFile<TsConfigJson>(PATHS_CONFIG).compilerOptions?.paths ?? {};
     const publicAiAliases = Object.entries(rootPaths).filter(
       ([specifier]) =>
-        (specifier === "@o/ai" || specifier.startsWith("@o/ai/")) &&
-        !specifier.startsWith("@o/ai/internal/"),
+        (specifier === "@aurotrone/ai" || specifier.startsWith("@aurotrone/ai/")) &&
+        !specifier.startsWith("@aurotrone/ai/internal/"),
     );
     expect(publicAiAliases.length).toBeGreaterThan(0);
     for (const [specifier, [source]] of publicAiAliases) {
@@ -211,7 +211,7 @@ describe("opt-in extension package boundaries", () => {
       }
 
       const packageJson = readJsonFile<PackageJson>(`extensions/${extensionName}/package.json`);
-      expect(packageJson.devDependencies?.["@o/plugin-sdk"]).toBe("workspace:*");
+      expect(packageJson.devDependencies?.["@aurotrone/plugin-sdk"]).toBe("workspace:*");
     }
   });
 
@@ -231,15 +231,15 @@ describe("opt-in extension package boundaries", () => {
         ]),
     );
     Object.assign(expectedPaths, {
-      "@o/qa-channel/api.js": [
+      "@aurotrone/qa-channel/api.js": [
         "../../.artifacts/extension-package-boundary/plugins/qa-channel/api.d.ts",
       ],
-      "@o/*.js": ["../../packages/plugin-sdk/dist/extensions/*.d.ts", "../*"],
-      "@o/*": ["../*"],
-      "@o/plugin-sdk/*": ["../../packages/plugin-sdk/dist/src/plugin-sdk/*.d.ts"],
-      "@o/anthropic-vertex/api.js": ["./.boundary-stubs/anthropic-vertex-api.d.ts"],
-      "@o/ollama/api.js": ["./.boundary-stubs/ollama-api.d.ts"],
-      "@o/ollama/runtime-api.js": ["./.boundary-stubs/ollama-runtime-api.d.ts"],
+      "@aurotrone/*.js": ["../../packages/plugin-sdk/dist/extensions/*.d.ts", "../*"],
+      "@aurotrone/*": ["../*"],
+      "@aurotrone/plugin-sdk/*": ["../../packages/plugin-sdk/dist/src/plugin-sdk/*.d.ts"],
+      "@aurotrone/anthropic-vertex/api.js": ["./.boundary-stubs/anthropic-vertex-api.d.ts"],
+      "@aurotrone/ollama/api.js": ["./.boundary-stubs/ollama-api.d.ts"],
+      "@aurotrone/ollama/runtime-api.js": ["./.boundary-stubs/ollama-runtime-api.d.ts"],
     });
     expect(readExtensionTsconfig("xai").compilerOptions?.paths).toEqual(expectedPaths);
   });
@@ -260,7 +260,7 @@ describe("opt-in extension package boundaries", () => {
     );
 
     const packageJson = readJsonFile<PackageJson>("packages/plugin-sdk/package.json");
-    expect(packageJson.name).toBe("@o/plugin-sdk");
+    expect(packageJson.name).toBe("@aurotrone/plugin-sdk");
     for (const entry of (
       "account-id acp-runtime cli-runtime core error-runtime exec-approvals-runtime " +
       "plugin-entry plugin-runtime provider-env-vars provider-http provider-usage " +
@@ -285,7 +285,7 @@ describe("opt-in extension package boundaries", () => {
     const packageExports = packageJson.exports as unknown as Record<string, string>;
 
     expect(packageJson).toMatchObject({
-      name: "@o/memory-host-sdk",
+      name: "@aurotrone/memory-host-sdk",
       version: "0.0.0-private",
       private: true,
       type: "module",

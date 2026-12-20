@@ -158,7 +158,7 @@ export function getStandaloneRuntimeProcessBundledDependencies(names: readonly s
     );
   return [
     ...(names.includes("gateway/control-ui-file.worker") ? ["libdeflate"] : []),
-    ...(bundleFsSafe ? ["@o/fs-safe"] : []),
+    ...(bundleFsSafe ? ["@aurotrone/fs-safe"] : []),
     ...(bundleWorkerHelpers ? ["semver", "tslog"] : []),
   ];
 }

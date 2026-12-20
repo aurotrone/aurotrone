@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { registerSubagentRun } from "../../agents/subagents/registry/subagent-registry.js";

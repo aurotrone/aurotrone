@@ -16,10 +16,10 @@ export {
   type OpenAiCompatibleSpeechProviderOptions,
 } from "../tts/openai-compatible-speech-provider.js";
 
-export { MAX_AUDIO_BYTES } from "@o/media-core/constants";
+export { MAX_AUDIO_BYTES } from "@aurotrone/media-core/constants";
 
 export { retryAsync } from "../infra/retry.js";
-export { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+export { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 
 export {
   buildOpenAiSpeechRequestBody,

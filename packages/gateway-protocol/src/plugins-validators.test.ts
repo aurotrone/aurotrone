@@ -15,7 +15,7 @@ const enable = validation(p.validatePluginsSetEnabledParams);
 const report = validation(p.validatePluginsControlUiReportParams);
 const consentDetails = validation(p.validateCapabilityConsentErrorDetails);
 const official = { source: "official", pluginId: "workboard" };
-const clawhub = { source: "clawhub", packageName: "memory-plus" };
+const aurohub = { source: "aurohub", packageName: "memory-plus" };
 const reloadRequest = { plugins: [{ pluginId: "notes" }] };
 const enableRequest = { pluginId: "workboard", enabled: true };
 const consent = { reviewToken: "surface-sha256" };
@@ -145,22 +145,22 @@ describe("plugin lifecycle protocol validators", () => {
     catalog.accepts({ id: "ch_c2FtcGxl" });
     catalog.rejects({ id: "publisher/plugin" });
   });
-  it("keeps official and ClawHub install requests distinct", () => {
+  it("keeps official and AuroHub install requests distinct", () => {
     const acknowledgments = {
       acknowledgeInstallPolicyWarning: true,
       acknowledgeCapabilities: consent,
     };
     install.accepts(
-      { ...clawhub, version: "2.1.0", sessionKey: "agent:main:chat", ...acknowledgments },
+      { ...aurohub, version: "2.1.0", sessionKey: "agent:main:chat", ...acknowledgments },
       { ...official, sessionKey: "global", agentId: "research", ...acknowledgments },
     );
     install.rejects(
-      { ...clawhub, sessionKey: "" },
+      { ...aurohub, sessionKey: "" },
       { ...official, sessionKey: "global", agentId: "" },
-      { ...clawhub, sessionKey: "a".repeat(CHAT_SEND_SESSION_KEY_MAX_LENGTH + 1) },
+      { ...aurohub, sessionKey: "a".repeat(CHAT_SEND_SESSION_KEY_MAX_LENGTH + 1) },
       { ...official, acknowledgeInstallPolicyWarning: false },
       { ...official, packageName: "memory-plus" },
-      { ...clawhub, acknowledgeCapabilities: true },
+      { ...aurohub, acknowledgeCapabilities: true },
     );
   });
   it.each([

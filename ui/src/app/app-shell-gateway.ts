@@ -1,4 +1,4 @@
-import type { UiCommandParams } from "@o/gateway-protocol";
+import type { UiCommandParams } from "@aurotrone/gateway-protocol";
 import { isConversationConfigChange } from "../../../src/config/read-dependencies.js";
 import type { GatewayBrowserClient, GatewayEventFrame, GatewayHelloOk } from "../api/gateway.ts";
 import { isSessionRouteId } from "../app-route-paths.ts";

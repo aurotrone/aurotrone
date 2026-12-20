@@ -1,7 +1,7 @@
-import { extractBalancedJsonFragments, safeParseJsonRecord } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { extractBalancedJsonFragments, safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { CliBackendConfig } from "../plugins/cli-backend.types.js";
 import { readTrimmedStringAlias } from "../utils/string-readers.js";
 import type {

@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 
 export const OPENAI_RESPONSES_ID_MAX_LENGTH = 64;
 export const OPENAI_RESPONSES_CALL_ID_RE = /^call_[A-Za-z0-9_-]{1,59}$/;

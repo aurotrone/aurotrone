@@ -1,5 +1,5 @@
 import { setImmediate } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Value } from "typebox/value";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import {

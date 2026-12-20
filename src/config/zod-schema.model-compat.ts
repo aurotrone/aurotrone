@@ -1,4 +1,4 @@
-import type { ModelCatalogCompatConfig } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelCatalogCompatConfig } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { z } from "zod";
 import type {
   OpenAICompletionsCompat,

@@ -1,7 +1,7 @@
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
-import { parseProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { parseProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isChannelConfigMetadataKey } from "../channels/config-metadata.js";
 import type { PluginManifestRecord } from "./manifest-registry.types.js";
 

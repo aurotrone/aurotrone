@@ -1,8 +1,8 @@
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { getLoadedChannelPluginForRead } from "../../channels/plugins/registry-loaded.js";
 import { resolveBaseConversationId } from "../../channels/plugins/session-conversation.js";
 import { normalizeAnyChannelId } from "../../channels/registry.js";

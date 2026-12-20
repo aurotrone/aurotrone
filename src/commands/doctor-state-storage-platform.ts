@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { decodeMountInfoPath } from "@o/normalization-core/mountinfo-path";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { decodeMountInfoPath } from "@aurotrone/normalization-core/mountinfo-path";
 import { resolveSystemAccountHomeDir } from "../config/paths.js";
 import { safeRealpathSync } from "../infra/boundary-path.js";
 import { resolveEnvironmentValue } from "../infra/process-env.js";

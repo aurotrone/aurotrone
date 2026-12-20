@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { MessagePort } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import type { Result } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { runtimeProcessEntrypoints } from "../../infra/runtime-process-entrypoints.js";
 import { resolveRuntimeWorkerUrl } from "../../infra/runtime-worker-url.js";
 import { createSqliteLifecycleAggregateError } from "../../infra/sqlite-lifecycle-errors.js";

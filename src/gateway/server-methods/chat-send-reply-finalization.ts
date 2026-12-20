@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getReplyPayloadMetadata, type ReplyPayload } from "../../auto-reply/reply-payload.js";
 import { prepareCommandTranscriptReply } from "../../config/sessions/command-transcript.js";
 import { applyAssistantDeliveryDirectives } from "../../config/sessions/transcript-assistant-delivery.js";

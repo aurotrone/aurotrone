@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { GatewayEventFrame } from "../../api/gateway.ts";
 import type { ApplicationGateway } from "../../app/gateway.ts";
 import { formatUiError } from "../../lib/format-error.ts";

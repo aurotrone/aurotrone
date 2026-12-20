@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import { createDeferred, withinTest } from "../../../test/helpers/promise.js";
 import { createTestCheckpoint } from "../../agents/entered-gate.test-support.js";

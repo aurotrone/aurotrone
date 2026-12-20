@@ -1,7 +1,7 @@
 import path from "node:path";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
-import { readProcessAncestry } from "@o/proc-safe/identity";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
+import { readProcessAncestry } from "@aurotrone/proc-safe/identity";
 import {
   getFileLockProcessStartTime,
   isPidDefinitelyDead,

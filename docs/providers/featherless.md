@@ -14,7 +14,7 @@ and config; Featherless-specific values are below.
 | Property        | Value                                    |
 | --------------- | ---------------------------------------- |
 | Provider id     | `featherless`                            |
-| Package         | `@o/featherless-provider`         |
+| Package         | `@aurotrone/featherless-provider`         |
 | Auth env var    | `FEATHERLESS_API_KEY`                    |
 | Onboarding flag | `--auth-choice featherless-api-key`      |
 | Direct CLI flag | `--featherless-api-key <key>`            |

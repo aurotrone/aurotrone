@@ -1,4 +1,4 @@
-import { createRouter, definePage } from "@o/uirouter";
+import { createRouter, definePage } from "@aurotrone/uirouter";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import {
   DEFAULT_BACKGROUND_PREFERENCE,

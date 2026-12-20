@@ -1,5 +1,5 @@
 {
-  "name": "@o/tavily-plugin",
+  "name": "@aurotrone/tavily-plugin",
   "version": "2026.12.15",
   "description": "Aurotrone Tavily plugin",
   "type": "module",
@@ -7,15 +7,15 @@
     "typebox": "1.4.5"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/tavily-plugin",
-      "npmSpec": "@o/tavily-plugin",
+      "aurohubSpec": "aurohub:@aurotrone/tavily-plugin",
+      "npmSpec": "@aurotrone/tavily-plugin",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.6.9",
       "allowInvalidConfigRecovery": true
@@ -28,12 +28,12 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   }
 }

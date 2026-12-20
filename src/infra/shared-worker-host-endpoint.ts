@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { workerData, type MessagePort } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 
 export type HostedWorkerEndpoint = {

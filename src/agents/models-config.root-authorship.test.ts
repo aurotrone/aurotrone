@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { serializeModelRequestBody } from "@o/ai/internal/shared";
-import { FsSafeError } from "@o/fs-safe/errors";
+import { serializeModelRequestBody } from "@aurotrone/ai/internal/shared";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import { afterEach, assert, beforeEach, expect, it, vi } from "vitest";
 import { buildOpenAIResponsesParams } from "../../packages/ai/src/transports/openai-responses-params-internal.js";
 import { materializeRuntimeConfig } from "../config/materialize.js";

@@ -1,5 +1,5 @@
-import { parseRetryAfterErrorTiming } from "@o/ai/internal/retry-after";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { parseRetryAfterErrorTiming } from "@aurotrone/ai/internal/retry-after";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { classifyOAuthRefreshFailureError } from "../../agents/auth-profiles/oauth-refresh-failure.js";
 import { CliCredentialRemovedError } from "../../agents/cli-runner/auth-profile-preparation-error.js";
 import {

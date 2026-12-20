@@ -176,7 +176,7 @@ Set `auth: "oauth"` plus any required `oauth` metadata. In **Settings → MCP**,
 
 **Authentication saved** means credentials were saved on the Gateway; it does not prove the server is reachable. Run a check or use the server next. A Gateway restart ends an unfinished browser sign-in but keeps saved credentials.
 
-Browser sign-in requires Settings on the Gateway's own HTTPS address (including an operator-managed reverse proxy or Tailscale Serve route), its local loopback address, its published Tailscale address, or the linked claw's address when reached through [Aurotrone ID](/gateway/remote#o-id-alongside-existing-access). A separately hosted UI cannot receive the Gateway's callback; use the terminal instructions instead. Servers with an existing auth-profile mapping or per-requester identity use that account's sign-in path.
+Browser sign-in requires Settings on the Gateway's own HTTPS address (including an operator-managed reverse proxy or Tailscale Serve route), its local loopback address, its published Tailscale address, or the linked assistant's address when reached through [Aurotrone ID](/gateway/remote#o-id-alongside-existing-access). A separately hosted UI cannot receive the Gateway's callback; use the terminal instructions instead. Servers with an existing auth-profile mapping or per-requester identity use that account's sign-in path.
 
 You can also sign in from the terminal of the installation that owns the server. The running Gateway owns the shared sign-in; no stop or restart is needed:
 

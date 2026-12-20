@@ -1,4 +1,4 @@
-import type { CacheRetention, ModelThinkingLevel } from "@o/llm-core/types";
+import type { CacheRetention, ModelThinkingLevel } from "@aurotrone/llm-core/types";
 import type { AgentProfileV2Origin } from "agentprofiles";
 import type { TSchema } from "typebox";
 import type { AgentTool } from "../../../packages/agent-core/src/types.js";

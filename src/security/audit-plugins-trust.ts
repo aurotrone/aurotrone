@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentEntries } from "../agents/agent-scope-config.js";
 import { resolveChannelAccount } from "../channels/account-resolution.js";
 import { listReadOnlyChannelPluginsForConfigAsync } from "../channels/plugins/read-only.js";

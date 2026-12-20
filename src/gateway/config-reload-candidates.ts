@@ -1,4 +1,4 @@
-import { formatErrorMessage as formatRawErrorMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorMessage as formatRawErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import type {
   RuntimeConfigWriteApplicationClaim,
   RuntimeConfigWriteApplicationStatus,

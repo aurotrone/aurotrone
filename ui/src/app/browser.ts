@@ -1,4 +1,4 @@
-import type { RouteLocation, RouterHistory } from "@o/uirouter";
+import type { RouteLocation, RouterHistory } from "@aurotrone/uirouter";
 import { CONTROL_UI_BASE_PATH_ATTRIBUTE } from "../../../src/gateway/control-ui-bootstrap-contract.js";
 import {
   inferBasePathFromPathname,

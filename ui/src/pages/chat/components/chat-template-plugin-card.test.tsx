@@ -55,12 +55,12 @@ it("renders all four community installer receipts, links their packages, and nev
   ];
   await waitForSolid(() => expect(cards()).toHaveLength(4));
   expect(
-    cards().map((card) => card.querySelector(".chat-clawhub-card__name")?.textContent),
+    cards().map((card) => card.querySelector(".chat-aurohub-card__name")?.textContent),
   ).toEqual(receipts.map((receipt) => receipt.displayName));
   expect(cards().every((card) => card.textContent?.includes("Installed"))).toBe(true);
   expect(view.container.querySelector(".plugin-official-badge")).toBeNull();
   expect(view.container.querySelector("img")).toBeNull();
-  expect(view.container.querySelector(".chat-clawhub-card__icon svg")).not.toBeNull();
+  expect(view.container.querySelector(".chat-aurohub-card__icon svg")).not.toBeNull();
   expect(view.container.querySelectorAll("button")).toHaveLength(4);
   expect(view.container.textContent).not.toMatch(/Retry|Install now|Add to agent/);
   cards()[0]!.querySelector<HTMLButtonElement>("button")!.click();

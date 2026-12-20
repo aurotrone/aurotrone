@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Root } from "@o/fs-safe";
-import { sameFileIdentity, statRegularFileSync } from "@o/fs-safe/advanced";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { FsSafeError, isNoReplaceUnsupported } from "@o/fs-safe/errors";
+import type { Root } from "@aurotrone/fs-safe";
+import { sameFileIdentity, statRegularFileSync } from "@aurotrone/fs-safe/advanced";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { FsSafeError, isNoReplaceUnsupported } from "@aurotrone/fs-safe/errors";
 import {
   pinDirectory,
   publishFileExclusive,

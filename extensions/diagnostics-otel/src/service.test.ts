@@ -1926,7 +1926,7 @@ describe("diagnostics-otel service", () => {
       captureContent: true,
       configure: (ctx) => {
         omitConfiguredProtocol(ctx);
-        ctx.config.diagnostics!.otel!.serviceName = "rovoclaw-o";
+        ctx.config.diagnostics!.otel!.serviceName = "rovoauro-o";
       },
     });
     const stdout = captureStdoutWrites();
@@ -1950,7 +1950,7 @@ describe("diagnostics-otel service", () => {
       expect(record.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
       expect(record).toMatchObject({
         signal: "o.diagnostic.log",
-        "service.name": "rovoclaw-o",
+        "service.name": "rovoauro-o",
         severityText: "WARN",
         severityNumber: 13,
         trace_id: TRACE_ID,

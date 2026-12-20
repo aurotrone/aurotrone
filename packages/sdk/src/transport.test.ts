@@ -26,7 +26,7 @@ const gatewayClientMocks = vi.hoisted(() => ({
   instances: [] as MockGatewayClientInstance[],
 }));
 
-vi.mock("@o/gateway-client", async () => ({
+vi.mock("@aurotrone/gateway-client", async () => ({
   mergeChatStreamMessage: (await import("../../gateway-client/src/chat-stream-message.js"))
     .mergeChatStreamMessage,
   GatewayClient: class {

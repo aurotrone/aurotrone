@@ -1,4 +1,4 @@
-import type { WorkboardSessionsColumn } from "@o/workboard-contract";
+import type { WorkboardSessionsColumn } from "@aurotrone/workboard-contract";
 import type { Page } from "playwright";
 import type { ControlUiMockGatewayScenario } from "../test-helpers/control-ui-e2e.ts";
 import { installNativePluginMockGateway } from "../test-helpers/control-ui-plugin-e2e.ts";

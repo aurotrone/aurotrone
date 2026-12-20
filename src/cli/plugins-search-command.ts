@@ -1,8 +1,8 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { theme } from "../../packages/terminal-core/src/theme.js";
-import { ClawHubRequestError } from "../infra/clawhub-client.js";
-import type { ClawHubPackageSearchResult } from "../infra/clawhub-packages.js";
+import { AuroHubRequestError } from "../infra/aurohub-client.js";
+import type { AuroHubPackageSearchResult } from "../infra/aurohub-packages.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { searchInstallablePluginPackages } from "../plugins/catalog-search.js";
 import { isBareNpmPackageName } from "../plugins/install-source-spec.js";
@@ -17,7 +17,7 @@ export type PluginsSearchOptions = {
   limit?: number;
 };
 
-function formatPackageSearchLine(entry: ClawHubPackageSearchResult): string {
+function formatPackageSearchLine(entry: AuroHubPackageSearchResult): string {
   const pkg = entry.package;
   const installSpec = isBareNpmPackageName(pkg.name) ? `${pkg.name}@latest` : pkg.name;
   const flags = [
@@ -57,16 +57,16 @@ export async function runPluginsSearchCommand(
       return;
     }
     if (results.length === 0) {
-      runtime.log("No ClawHub plugins found.");
+      runtime.log("No AuroHub plugins found.");
       return;
     }
-    runtime.log(`${theme.heading("ClawHub plugins")} ${theme.muted(`(${results.length})`)}`);
+    runtime.log(`${theme.heading("AuroHub plugins")} ${theme.muted(`(${results.length})`)}`);
     runtime.log(results.map(formatPackageSearchLine).join("\n"));
   } catch (error) {
     if (signal?.aborted) {
       return;
     }
-    if (error instanceof ClawHubRequestError && error.status === 404) {
+    if (error instanceof AuroHubRequestError && error.status === 404) {
       throwExpectedCliError("This registry does not support plugin search.");
     }
     if (opts.json) {

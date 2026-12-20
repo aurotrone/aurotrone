@@ -1,6 +1,6 @@
 import { createPluginRuntimeMock } from "o/plugin-sdk/channel-test-helpers";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { createFeishuTestRoute } from "./bot.test-support.js";
 import { handleFeishuCommentEvent } from "./comment-handler.js";
 import { setFeishuRuntime } from "./runtime.js";
@@ -70,7 +70,7 @@ describe("Feishu comment event reply delivery", () => {
     vi.resetModules();
   });
 
-  const cfg: ClawdbotConfig = {
+  const cfg: AurotroneConfig = {
     channels: { feishu: { dmPolicy: "open", allowFrom: ["*"] } },
   };
   let runtime: ReturnType<typeof createPluginRuntimeMock>;

@@ -53,7 +53,7 @@ describe("session GitHub publication protocol", () => {
     });
     rejectsAction(review, {
       ...foreignTarget,
-      body: "@clawsweeper stop",
+      body: "@aurosweeper stop",
       focus: "maintainer instructions",
       mergeMethod: "squash",
       expectedHeadCommit: undefined,

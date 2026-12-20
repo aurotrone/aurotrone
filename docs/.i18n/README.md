@@ -10,7 +10,7 @@ Generated locale trees and live translation memory now live in the publish repo:
 ## Source of truth
 
 - Aurotrone English docs are authored in `o/o` under `docs/`.
-- ClawHub English docs are authored in `o/clawhub` under `docs/` and mirrored into the publish repo's `docs/clawhub/` tree. Do not keep competing ClawHub pages in `o/o`; O-specific integration guidance stays in the owning Aurotrone docs.
+- AuroHub English docs are authored in `o/aurohub` under `docs/` and mirrored into the publish repo's `docs/aurohub/` tree. Do not keep competing AuroHub pages in `o/o`; O-specific integration guidance stays in the owning Aurotrone docs.
 - The source repo no longer keeps committed generated locale trees such as `docs/zh-CN/**`, `docs/zh-TW/**`, `docs/ja-JP/**`, `docs/es/**`, `docs/pt-BR/**`, `docs/ko/**`, `docs/de/**`, `docs/fr/**`, `docs/hi/**`, `docs/ar/**`, `docs/it/**`, `docs/vi/**`, `docs/nl/**`, `docs/fa/**`, `docs/ru/**`, `docs/tr/**`, `docs/uk/**`, `docs/id/**`, `docs/pl/**`, or `docs/th/**`.
 
 ## End-to-end flow
@@ -76,12 +76,12 @@ cloned English tree with route prefixes only. `composeLocaleNav` in
 `scripts/docs-sync-publish.mjs` prints a warning for each expected navigation file
 that is absent, so the fallback is visible in the sync log.
 
-### The ClawHub tab is excluded from every locale navigation
+### The AuroHub tab is excluded from every locale navigation
 
-`cloneEnglishLanguageNav` in `scripts/docs-sync-publish.mjs` drops the `ClawHub`
+`cloneEnglishLanguageNav` in `scripts/docs-sync-publish.mjs` drops the `AuroHub`
 tab before it prefixes locale routes. Every locale sidebar therefore omits that
-tab and its pages. ClawHub English docs are authored in `o/clawhub` and
-are copied into the publish tree at publish time (`--clawhub-repo`), so most of
+tab and its pages. AuroHub English docs are authored in `o/aurohub` and
+are copied into the publish tree at publish time (`--aurohub-repo`), so most of
 them have no file in this repository and no locale translation to link to.
 
 In this repo, generated locale TM files such as `docs/.i18n/zh-CN.tm.jsonl`, `docs/.i18n/zh-TW.tm.jsonl`, `docs/.i18n/ja-JP.tm.jsonl`, `docs/.i18n/es.tm.jsonl`, `docs/.i18n/pt-BR.tm.jsonl`, `docs/.i18n/ko.tm.jsonl`, `docs/.i18n/de.tm.jsonl`, `docs/.i18n/fr.tm.jsonl`, `docs/.i18n/ar.tm.jsonl`, `docs/.i18n/it.tm.jsonl`, `docs/.i18n/vi.tm.jsonl`, `docs/.i18n/nl.tm.jsonl`, `docs/.i18n/fa.tm.jsonl`, `docs/.i18n/tr.tm.jsonl`, `docs/.i18n/uk.tm.jsonl`, `docs/.i18n/id.tm.jsonl`, `docs/.i18n/pl.tm.jsonl`, and `docs/.i18n/th.tm.jsonl` are intentionally no longer committed.

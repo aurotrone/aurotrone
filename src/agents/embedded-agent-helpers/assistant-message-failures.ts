@@ -1,4 +1,4 @@
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import type { AssistantHistoryMessage } from "../../llm/types.js";
 import { isTerminalAssistantError } from "../../llm/utils/retry.js";
 import { extractErrorHttpStatus } from "../../shared/assistant-error-format.js";

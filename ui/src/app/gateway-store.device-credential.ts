@@ -1,4 +1,4 @@
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
 import { CONTROL_UI_OPERATOR_ROLE } from "../api/gateway-connect-plan.ts";
 import {
   clearDeviceAuthToken,

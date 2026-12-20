@@ -1,12 +1,12 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs, { type BigIntStats } from "node:fs";
 import path from "node:path";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import {
   createRetainedOperation,
   mapRetainedOperation,
   type RetainedOperation,
-} from "@o/worker-runtime/lifecycle";
+} from "@aurotrone/worker-runtime/lifecycle";
 import {
   artifactPreservingReads,
   isArtifactPreservingStateRead,

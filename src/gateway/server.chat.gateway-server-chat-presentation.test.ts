@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, test, vi } from "vitest";
 import { WebSocket } from "ws";
 import type { ReplyPayload } from "../auto-reply/reply-payload.js";

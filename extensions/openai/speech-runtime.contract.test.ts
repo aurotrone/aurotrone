@@ -3,7 +3,7 @@ import { connect } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import * as timers from "node:timers";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import {

@@ -242,23 +242,23 @@ describe("dispatchAgentHook trust handling", () => {
       agents: {
         ownership: "explicit",
         defaults: { systemAgent: { agentId: "main" } },
-        entries: { main: {}, molty: {} },
+        entries: { main: {}, auro: {} },
       },
     });
 
     deferHookWakeMock.mockResolvedValueOnce({ ok: true, eventOutcome: "coalesced" });
-    const result = await dispatchWakeHook({ text: "Mapped wake", mode: "next-heartbeat" }, "molty");
+    const result = await dispatchWakeHook({ text: "Mapped wake", mode: "next-heartbeat" }, "auro");
 
     expect(result).toEqual({ eventOutcome: "coalesced" });
     expect(resolveAgentMainSessionKeyMock).toHaveBeenCalledWith({
       cfg: expect.any(Object),
-      agentId: "molty",
+      agentId: "auro",
     });
     expect(deferHookWakeMock).toHaveBeenCalledWith(
       expect.objectContaining({
         text: "Mapped wake",
-        agentId: "molty",
-        expectedTarget: expect.objectContaining({ sessionKey: "agent:molty:main" }),
+        agentId: "auro",
+        expectedTarget: expect.objectContaining({ sessionKey: "agent:auro:main" }),
       }),
     );
     expect(enqueueSessionEventMock).not.toHaveBeenCalled();

@@ -1,4 +1,4 @@
-import type { ProviderStateScope } from "@o/ai/internal/runtime";
+import type { ProviderStateScope } from "@aurotrone/ai/internal/runtime";
 import type { ReasoningStreamPayload } from "../../../auto-reply/get-reply-options.types.js";
 import type { ReplyPayload } from "../../../auto-reply/reply-payload.js";
 import type { SessionDeliveryState } from "../../../config/sessions/types.js";

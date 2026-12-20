@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { CHAT_SEND_SESSION_KEY_MAX_LENGTH } from "../../packages/gateway-protocol/src/schema/primitives.js";
 import { CONTROL_UI_SESSION_PULL_REQUESTS_MAX_KEYS } from "./control-ui-contract.js";
 

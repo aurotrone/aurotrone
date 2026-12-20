@@ -3,7 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import nodePath from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { makeTextToolResult } from "../../../../test/helpers/text-tool-result.js";
 import { createDiagnosticTraceContext } from "../../../infra/diagnostic-trace-context.js";
@@ -232,7 +232,7 @@ describe("installEmbeddedAttemptContextGuards", () => {
         activeContextEngine: { info: { id: "test-engine", ownsCompaction: true } },
         getPromptCache: () => undefined,
         getPromptCacheRetention: () => "short",
-        resolveActiveContextEnginePluginId: () => "lossless-claw",
+        resolveActiveContextEnginePluginId: () => "lossless-auro",
       }) as never,
     );
     const loopOptions = hoisted.installContextEngineLoopHook.mock.calls[0]?.[0];
@@ -246,7 +246,7 @@ describe("installEmbeddedAttemptContextGuards", () => {
     expect(runtimeContext.llm).toBeDefined();
     expect(hoisted.resolveContextEngineCapabilities).toHaveBeenCalledWith(
       expect.objectContaining({
-        contextEnginePluginId: "lossless-claw",
+        contextEnginePluginId: "lossless-auro",
         purpose: "context-engine.after-turn",
       }),
     );

@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { racePromiseWithAbortSignal } from "../../../infra/abort-signal.js";
 import { approveDevicePairing } from "../../../infra/device-pairing-approval.js";

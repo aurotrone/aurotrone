@@ -1,4 +1,4 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import type { DoctorMaintenanceParams } from "../../commands/doctor-maintenance-types.js";
 import { readConfigFileSnapshot } from "../../config/config.js";
 import type { PluginInstallRecord } from "../../config/types.plugins.js";

@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { removeDirectiveSpan, type DirectiveRemoval } from "./directive-parsing.js";
 
 const INLINE_SIMPLE_COMMAND_RE = /(?<!\S)\/(?:help|commands|whoami|id)(?=$|\s|:)/i;

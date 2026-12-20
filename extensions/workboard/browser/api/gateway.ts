@@ -1,7 +1,7 @@
 import {
   ErrorCodes,
   readMissingScopeError,
-} from "@o/gateway-protocol/gateway-error-details";
+} from "@aurotrone/gateway-protocol/gateway-error-details";
 import type { ControlUiConnection, ControlUiHost } from "o/plugin-sdk/control-ui";
 
 export type GatewayBrowserClient = Pick<ControlUiHost, "request">;

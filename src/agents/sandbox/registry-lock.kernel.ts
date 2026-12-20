@@ -1,4 +1,4 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { executeSqliteQuerySync, getNodeSqliteKysely } from "../../infra/kysely-sync.js";
 import type { EngineConnection } from "../../infra/sql-connection.js";
 import { withSqliteDatabaseWriteScope } from "../../infra/sqlite-database-admission.js";

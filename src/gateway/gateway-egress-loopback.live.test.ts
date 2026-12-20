@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, describe, expect, it } from "vitest";
 import { writeOpenAiResponsesText } from "../../test/helpers/openai-responses-sse.js";
 import {

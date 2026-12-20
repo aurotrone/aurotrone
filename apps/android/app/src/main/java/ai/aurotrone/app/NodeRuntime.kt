@@ -1286,17 +1286,17 @@ class NodeRuntime internal constructor(
   private val sessionCatalogContinueSeq = AtomicLong(0)
   private val sessionCatalogContinueMutex = Mutex()
   private val sessionCatalogProgressOwner = AtomicReference<SessionCatalogProgressOwner?>(null)
-  private val _clawHubSkillMethodsAvailable = MutableStateFlow(false)
-  val clawHubSkillMethodsAvailable: StateFlow<Boolean> = _clawHubSkillMethodsAvailable.asStateFlow()
+  private val _auroHubSkillMethodsAvailable = MutableStateFlow(false)
+  val auroHubSkillMethodsAvailable: StateFlow<Boolean> = _auroHubSkillMethodsAvailable.asStateFlow()
   private val systemAgentChatSupported = MutableStateFlow<Boolean?>(null)
   private val _skillMutationKeys = MutableStateFlow<Set<String>>(emptySet())
   val skillMutationKeys: StateFlow<Set<String>> = _skillMutationKeys.asStateFlow()
-  private val _clawHubSkillSearchState = MutableStateFlow(GatewayClawHubSkillSearchState())
-  val clawHubSkillSearchState: StateFlow<GatewayClawHubSkillSearchState> =
-    _clawHubSkillSearchState.asStateFlow()
-  private val clawHubSkillSearchSeq = AtomicLong(0)
-  private val clawHubSkillReviewSeq = AtomicLong(0)
-  private val clawHubSkillInstallMutex = Mutex()
+  private val _auroHubSkillSearchState = MutableStateFlow(GatewayAuroHubSkillSearchState())
+  val auroHubSkillSearchState: StateFlow<GatewayAuroHubSkillSearchState> =
+    _auroHubSkillSearchState.asStateFlow()
+  private val auroHubSkillSearchSeq = AtomicLong(0)
+  private val auroHubSkillReviewSeq = AtomicLong(0)
+  private val auroHubSkillInstallMutex = Mutex()
   private val emptyNodesDevicesSummary =
     GatewayNodesDevicesSummary(nodes = emptyList(), pendingDevices = emptyList(), pairedDevices = emptyList())
   private val _nodesDevicesSummary = MutableStateFlow(emptyNodesDevicesSummary)
@@ -1836,9 +1836,9 @@ class NodeRuntime internal constructor(
       _sessionCatalogState.value = SessionCatalogState()
     }
     _skillMutationKeys.value = emptySet()
-    clawHubSkillSearchSeq.incrementAndGet()
-    clawHubSkillReviewSeq.incrementAndGet()
-    _clawHubSkillSearchState.value = GatewayClawHubSkillSearchState()
+    auroHubSkillSearchSeq.incrementAndGet()
+    auroHubSkillReviewSeq.incrementAndGet()
+    _auroHubSkillSearchState.value = GatewayAuroHubSkillSearchState()
     _nodesDevicesSummary.value = emptyNodesDevicesSummary
     _nodesDevicesRefreshing.value = false
     _nodesDevicesErrorText.value = null
@@ -2720,48 +2720,48 @@ class NodeRuntime internal constructor(
     scope.launch { setSkillEnabledOnGateway(normalized, enabled) }
   }
 
-  fun searchClawHubSkills(query: String) {
-    scope.launch { searchClawHubSkillsFromGateway(query) }
+  fun searchAuroHubSkills(query: String) {
+    scope.launch { searchAuroHubSkillsFromGateway(query) }
   }
 
   /**
    * Routes a row to the only action its source supports. Install-only results skip review and
    * install the exact reference search returned, so the picked source is the installed source.
    */
-  fun reviewClawHubSkillInstall(skill: GatewayClawHubSkillSummary) {
+  fun reviewAuroHubSkillInstall(skill: GatewayAuroHubSkillSummary) {
     if (skill.slug.isBlank()) return
     val normalized = skill.copy(slug = skill.slug.trim())
     if (!normalized.canReadDetails) {
-      installClawHubSkill(normalized.reference)
+      installAuroHubSkill(normalized.reference)
       return
     }
-    scope.launch { reviewClawHubSkillInstallFromGateway(normalized) }
+    scope.launch { reviewAuroHubSkillInstallFromGateway(normalized) }
   }
 
-  fun dismissClawHubSkillInstallReview() {
-    clawHubSkillReviewSeq.incrementAndGet()
-    _clawHubSkillSearchState.value =
-      _clawHubSkillSearchState.value.copy(reviewingSlug = null, installReview = null)
+  fun dismissAuroHubSkillInstallReview() {
+    auroHubSkillReviewSeq.incrementAndGet()
+    _auroHubSkillSearchState.value =
+      _auroHubSkillSearchState.value.copy(reviewingSlug = null, installReview = null)
   }
 
-  internal fun installClawHubSkill(
+  internal fun installAuroHubSkill(
     slug: String,
     version: String? = null,
   ): Job? {
     val normalized = slug.trim()
     if (normalized.isEmpty()) return null
     return scope.launch {
-      installClawHubSkillFromGateway(
+      installAuroHubSkillFromGateway(
         slug = normalized,
         version = version,
       )
     }
   }
 
-  fun clearClawHubSkillMessage() {
-    clawHubSkillReviewSeq.incrementAndGet()
-    _clawHubSkillSearchState.value =
-      _clawHubSkillSearchState.value.copy(
+  fun clearAuroHubSkillMessage() {
+    auroHubSkillReviewSeq.incrementAndGet()
+    _auroHubSkillSearchState.value =
+      _auroHubSkillSearchState.value.copy(
         reviewingSlug = null,
         installReview = null,
         errorText = null,
@@ -7588,39 +7588,39 @@ class NodeRuntime internal constructor(
     }
   }
 
-  private fun checkClawHubSkillMethods(gatewayScope: GatewayDataScope): Boolean {
-    if (clawHubSkillMethodsAvailable.value) return true
-    updateClawHubSkillSearch(gatewayScope) {
-      it.copy(errorText = CLAWHUB_SKILL_GATEWAY_UNAVAILABLE)
+  private fun checkAuroHubSkillMethods(gatewayScope: GatewayDataScope): Boolean {
+    if (auroHubSkillMethodsAvailable.value) return true
+    updateAuroHubSkillSearch(gatewayScope) {
+      it.copy(errorText = AUROHUB_SKILL_GATEWAY_UNAVAILABLE)
     }
     return false
   }
 
-  private inline fun updateClawHubSkillSearch(
+  private inline fun updateAuroHubSkillSearch(
     gatewayScope: GatewayDataScope,
     isCurrent: () -> Boolean = { true },
-    update: (GatewayClawHubSkillSearchState) -> GatewayClawHubSkillSearchState,
+    update: (GatewayAuroHubSkillSearchState) -> GatewayAuroHubSkillSearchState,
   ) {
     publishGatewayData(gatewayScope) {
-      if (isCurrent()) _clawHubSkillSearchState.value = update(_clawHubSkillSearchState.value)
+      if (isCurrent()) _auroHubSkillSearchState.value = update(_auroHubSkillSearchState.value)
     }
   }
 
-  private suspend fun searchClawHubSkillsFromGateway(query: String) {
+  private suspend fun searchAuroHubSkillsFromGateway(query: String) {
     val normalized = query.trim()
-    val searchSeq = clawHubSkillSearchSeq.incrementAndGet()
-    clawHubSkillReviewSeq.incrementAndGet()
+    val searchSeq = auroHubSkillSearchSeq.incrementAndGet()
+    auroHubSkillReviewSeq.incrementAndGet()
     val gatewayScope = captureGatewayDataScope()
     if (gatewayScope == null || !operatorConnected) {
-      _clawHubSkillSearchState.value =
-        GatewayClawHubSkillSearchState(
+      _auroHubSkillSearchState.value =
+        GatewayAuroHubSkillSearchState(
           query = normalized,
-          errorText = nativeString("Connect the gateway to search ClawHub skills."),
+          errorText = nativeString("Connect the gateway to search AuroHub skills."),
         )
       return
     }
-    if (!checkClawHubSkillMethods(gatewayScope)) return
-    updateClawHubSkillSearch(gatewayScope) {
+    if (!checkAuroHubSkillMethods(gatewayScope)) return
+    updateAuroHubSkillSearch(gatewayScope) {
       it.copy(
         query = normalized,
         searching = true,
@@ -7632,39 +7632,39 @@ class NodeRuntime internal constructor(
       )
     }
     try {
-      val response = requestGatewayData(gatewayScope, "skills.search", clawHubSearchParams(normalized))
-      val results = parseClawHubSearchResults(response, json)
-      updateClawHubSkillSearch(gatewayScope, { clawHubSkillSearchSeq.get() == searchSeq }) {
+      val response = requestGatewayData(gatewayScope, "skills.search", auroHubSearchParams(normalized))
+      val results = parseAuroHubSearchResults(response, json)
+      updateAuroHubSkillSearch(gatewayScope, { auroHubSkillSearchSeq.get() == searchSeq }) {
         it.copy(
           searching = false,
           results = results,
-          messageText = if (results.isEmpty()) "No ClawHub skills matched." else null,
+          messageText = if (results.isEmpty()) "No AuroHub skills matched." else null,
         )
       }
     } catch (err: CancellationException) {
       throw err
     } catch (_: Throwable) {
-      updateClawHubSkillSearch(gatewayScope, { clawHubSkillSearchSeq.get() == searchSeq }) {
+      updateAuroHubSkillSearch(gatewayScope, { auroHubSkillSearchSeq.get() == searchSeq }) {
         it.copy(
           searching = false,
-          errorText = nativeString("Could not search ClawHub skills."),
+          errorText = nativeString("Could not search AuroHub skills."),
         )
       }
     }
   }
 
-  private suspend fun reviewClawHubSkillInstallFromGateway(skill: GatewayClawHubSkillSummary) {
-    val reviewSeq = clawHubSkillReviewSeq.incrementAndGet()
+  private suspend fun reviewAuroHubSkillInstallFromGateway(skill: GatewayAuroHubSkillSummary) {
+    val reviewSeq = auroHubSkillReviewSeq.incrementAndGet()
     val gatewayScope = captureGatewayDataScope()
     if (gatewayScope == null || !operatorConnected) {
-      _clawHubSkillSearchState.value =
-        _clawHubSkillSearchState.value.copy(
-          errorText = nativeString("Connect the gateway to inspect ClawHub skills."),
+      _auroHubSkillSearchState.value =
+        _auroHubSkillSearchState.value.copy(
+          errorText = nativeString("Connect the gateway to inspect AuroHub skills."),
         )
       return
     }
-    if (!checkClawHubSkillMethods(gatewayScope)) return
-    updateClawHubSkillSearch(gatewayScope) {
+    if (!checkAuroHubSkillMethods(gatewayScope)) return
+    updateAuroHubSkillSearch(gatewayScope) {
       it.copy(
         reviewingSlug = skill.reference,
         installReview = null,
@@ -7673,15 +7673,15 @@ class NodeRuntime internal constructor(
       )
     }
     try {
-      val response = requestGatewayData(gatewayScope, "skills.detail", clawHubDetailParams(skill.reference))
-      val review = parseClawHubInstallReview(response, skill, json)
-      updateClawHubSkillSearch(gatewayScope, { clawHubSkillReviewSeq.get() == reviewSeq }) {
+      val response = requestGatewayData(gatewayScope, "skills.detail", auroHubDetailParams(skill.reference))
+      val review = parseAuroHubInstallReview(response, skill, json)
+      updateAuroHubSkillSearch(gatewayScope, { auroHubSkillReviewSeq.get() == reviewSeq }) {
         it.copy(
           reviewingSlug = null,
           installReview = review,
           errorText =
             if (review == null) {
-              "ClawHub did not return an installable version for ${skill.reference}."
+              "AuroHub did not return an installable version for ${skill.reference}."
             } else {
               null
             },
@@ -7690,55 +7690,55 @@ class NodeRuntime internal constructor(
     } catch (err: CancellationException) {
       throw err
     } catch (_: Throwable) {
-      updateClawHubSkillSearch(gatewayScope, { clawHubSkillReviewSeq.get() == reviewSeq }) {
+      updateAuroHubSkillSearch(gatewayScope, { auroHubSkillReviewSeq.get() == reviewSeq }) {
         it.copy(
           reviewingSlug = null,
           errorText =
-            nativeString("Could not load ClawHub details for \${skill.reference}.", skill.reference),
+            nativeString("Could not load AuroHub details for \${skill.reference}.", skill.reference),
         )
       }
     }
   }
 
-  private suspend fun installClawHubSkillFromGateway(
+  private suspend fun installAuroHubSkillFromGateway(
     slug: String,
     version: String?,
   ) {
     val gatewayScope = captureGatewayDataScope()
     if (gatewayScope == null || !operatorConnected) {
-      _clawHubSkillSearchState.value =
-        _clawHubSkillSearchState.value.copy(
-          errorText = nativeString("Connect the gateway to install ClawHub skills."),
+      _auroHubSkillSearchState.value =
+        _auroHubSkillSearchState.value.copy(
+          errorText = nativeString("Connect the gateway to install AuroHub skills."),
         )
       return
     }
-    if (!checkClawHubSkillMethods(gatewayScope)) return
+    if (!checkAuroHubSkillMethods(gatewayScope)) return
     if (!operatorAdminScopeAvailable.value) {
-      updateClawHubSkillSearch(gatewayScope) {
+      updateAuroHubSkillSearch(gatewayScope) {
         it.copy(
           errorText =
             nativeString(
-              "This gateway connection needs operator.admin to install ClawHub skills.",
+              "This gateway connection needs operator.admin to install AuroHub skills.",
             ),
         )
       }
       return
     }
     val claimed =
-      clawHubSkillInstallMutex.withLock {
+      auroHubSkillInstallMutex.withLock {
         // Gateway switches reset this shared UI state while installs can wait
         // on the mutex. Claim under the scope lock so stale work cannot leak in.
         withCurrentGatewayData(gatewayScope) {
-          val current = _clawHubSkillSearchState.value
+          val current = _auroHubSkillSearchState.value
           if (slug in current.installingSlugs) return@withCurrentGatewayData false
-          _clawHubSkillSearchState.value =
+          _auroHubSkillSearchState.value =
             current.copy(installingSlugs = current.installingSlugs + slug)
           true
         }
       }
     if (!claimed) return
     val attemptedVersion = version?.trim()?.takeIf(String::isNotEmpty)
-    updateClawHubSkillSearch(gatewayScope) {
+    updateAuroHubSkillSearch(gatewayScope) {
       it.copy(
         installReview = null,
         errorText = null,
@@ -7750,18 +7750,18 @@ class NodeRuntime internal constructor(
         requestGatewayObject(
           gatewayScope,
           "skills.install",
-          clawHubInstallParams(slug, attemptedVersion),
-          timeoutMs = CLAWHUB_INSTALL_REQUEST_TIMEOUT_MS,
+          auroHubInstallParams(slug, attemptedVersion),
+          timeoutMs = AUROHUB_INSTALL_REQUEST_TIMEOUT_MS,
         )
       val message =
         root.nonBlankString("message")
       val warning =
         root.nonBlankString("warning")
       val refreshed = refreshSkillsFromGateway()
-      updateClawHubSkillSearch(gatewayScope) {
+      updateAuroHubSkillSearch(gatewayScope) {
         it.copy(
           messageText =
-            formatClawHubInstallMessage(
+            formatAuroHubInstallMessage(
               message ?: "Installed $slug.",
               listOfNotNull(
                 warning,
@@ -7773,40 +7773,40 @@ class NodeRuntime internal constructor(
     } catch (err: CancellationException) {
       throw err
     } catch (_: GatewayRequestOutcomeUnknown) {
-      val confirmed = refreshAndConfirmClawHubInstall(gatewayScope, slug, attemptedVersion)
-      updateClawHubSkillSearch(gatewayScope) {
+      val confirmed = refreshAndConfirmAuroHubInstall(gatewayScope, slug, attemptedVersion)
+      updateAuroHubSkillSearch(gatewayScope) {
         it.copy(
-          errorText = if (confirmed) null else clawHubInstallOutcomeUnknownMessage(slug),
+          errorText = if (confirmed) null else auroHubInstallOutcomeUnknownMessage(slug),
           messageText = if (confirmed) "Installed $slug." else null,
         )
       }
     } catch (err: GatewayRequestRejected) {
-      val confirmed = refreshAndConfirmClawHubInstall(gatewayScope, slug, attemptedVersion)
-      val rejection = if (confirmed) null else clawHubInstallRejection(err.gatewayError)
-      updateClawHubSkillSearch(gatewayScope) {
+      val confirmed = refreshAndConfirmAuroHubInstall(gatewayScope, slug, attemptedVersion)
+      val rejection = if (confirmed) null else auroHubInstallRejection(err.gatewayError)
+      updateAuroHubSkillSearch(gatewayScope) {
         it.copy(
-          errorText = rejection?.let { formatClawHubInstallMessage(it.message, it.warning) },
+          errorText = rejection?.let { formatAuroHubInstallMessage(it.message, it.warning) },
           messageText = if (confirmed) "Installed $slug." else null,
         )
       }
     } catch (_: Throwable) {
-      updateClawHubSkillSearch(gatewayScope) {
+      updateAuroHubSkillSearch(gatewayScope) {
         it.copy(
-          errorText = nativeString("Could not install \${slug} from ClawHub.", slug),
+          errorText = nativeString("Could not install \${slug} from AuroHub.", slug),
         )
       }
     } finally {
-      clawHubSkillInstallMutex.withLock {
-        updateClawHubSkillSearch(gatewayScope) {
+      auroHubSkillInstallMutex.withLock {
+        updateAuroHubSkillSearch(gatewayScope) {
           it.copy(
-            installingSlugs = _clawHubSkillSearchState.value.installingSlugs - slug,
+            installingSlugs = _auroHubSkillSearchState.value.installingSlugs - slug,
           )
         }
       }
     }
   }
 
-  private suspend fun refreshAndConfirmClawHubInstall(
+  private suspend fun refreshAndConfirmAuroHubInstall(
     gatewayScope: GatewayDataScope,
     slug: String,
     version: String?,
@@ -7815,8 +7815,8 @@ class NodeRuntime internal constructor(
     if (!isGatewayDataScopeCurrent(gatewayScope)) return false
     // Only an install-only source installs without a version. Its reference is not a `@owner/slug`
     // spelling, so the slug comparison never matches it; the Gateway records the exact reference.
-    return version?.let { isClawHubSkillInstalled(skills, slug, it) }
-      ?: isClawHubSkillInstalledByReference(skills, slug)
+    return version?.let { isAuroHubSkillInstalled(skills, slug, it) }
+      ?: isAuroHubSkillInstalledByReference(skills, slug)
   }
 
   private suspend fun mutateDevicePairingOnGateway(
@@ -8514,7 +8514,7 @@ class NodeRuntime internal constructor(
       gatewayAdvertisedMethods = methods
       chatPermissionSettingsAvailableState.value = chat.canSetSessionPermissionMode()
       gatewayApprovalRpcFamily = selectGatewayApprovalRpcFamily(advertisedMethods)
-      _clawHubSkillMethodsAvailable.value = supportsClawHubSkillManagement(advertisedMethods)
+      _auroHubSkillMethodsAvailable.value = supportsAuroHubSkillManagement(advertisedMethods)
       _sessionCatalogAvailable.value = sessionCatalogAvailableFor(advertisedMethods, _operatorScopes.value)
       _sessionDiffAvailable.value = GatewayMethod.SessionsDiff.rawValue in advertisedMethods
       _desktopObserveAvailable.value = GatewayMethod.DesktopObserve.rawValue in advertisedMethods

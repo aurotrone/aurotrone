@@ -1,4 +1,4 @@
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import type { SessionSystemPromptReport } from "../../../src/config/sessions/session-system-prompt-report.js";
 import { createChangeListeners } from "../../../src/shared/listeners.js";
 import { promptCacheHitRate } from "../../../src/shared/prompt-cache-hit-rate.js";

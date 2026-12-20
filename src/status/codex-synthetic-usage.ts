@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { CODEX_APP_SERVER_AUTH_MARKER } from "../agents/model-auth-markers.js";
 import type { ProviderAuth } from "../infra/provider-usage.auth.js";
 import type {

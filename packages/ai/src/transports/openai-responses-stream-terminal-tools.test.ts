@@ -1,4 +1,4 @@
-import type { AssistantMessageEvent } from "@o/llm-core";
+import type { AssistantMessageEvent } from "@aurotrone/llm-core";
 import { expect, it } from "vitest";
 import { makeOpenAIProviderModel } from "../providers/openai-provider.test-support.js";
 import { isResponsesOutputLimitToolCallError } from "../providers/openai-responses-terminal-usage.js";

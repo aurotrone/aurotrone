@@ -65,7 +65,7 @@ struct OIDV2Device: Sendable {
     private func message(context: OIDClientRecoveryContext, purpose: String, payload: Data) throws -> Data {
         try self.message(
             role: context.role,
-            clawID: context.clawID,
+            auroID: context.auroID,
             generation: context.generation,
             purpose: purpose,
             payload: payload)
@@ -73,13 +73,13 @@ struct OIDV2Device: Sendable {
 
     func joinProof(
         role: OIDClientRecoveryContext.Role,
-        clawID: String,
+        auroID: String,
         generation: String,
         payload: Data) throws -> OIDCanonicalJSON
     {
         guard role != .owner else { throw OIDNodeEnrollmentError.notAdmitted }
         let message = try self.message(
-            role: role, clawID: clawID, generation: generation, purpose: "enroll", payload: payload)
+            role: role, auroID: auroID, generation: generation, purpose: "enroll", payload: payload)
         return try self.signaturePair(for: message)
     }
 
@@ -101,17 +101,17 @@ struct OIDV2Device: Sendable {
 
     private func message(
         role: OIDClientRecoveryContext.Role,
-        clawID: String,
+        auroID: String,
         generation: String,
         purpose: String,
         payload: Data) throws -> Data
     {
-        guard !clawID.isEmpty, !generation.isEmpty, !payload.isEmpty,
+        guard !auroID.isEmpty, !generation.isEmpty, !payload.isEmpty,
               ["enroll", "channel", "statement"].contains(purpose)
         else { throw OIDNodeEnrollmentError.malformed }
         let statement = OIDCanonicalJSON.object([
             "v": .integer(2), "profile": .string(Self.profile), "keys": self.keys,
-            "clawId": .string(clawID), "generation": .string(generation),
+            "auroId": .string(auroID), "generation": .string(generation),
             "role": .string(role.rawValue), "purpose": .string(purpose),
             "payload": .string(OIDNodeIdentity.base64URL(payload)),
         ])
@@ -121,7 +121,7 @@ struct OIDV2Device: Sendable {
 
     static func enrollmentFields(_ request: OIDCanonicalJSON) throws -> [String: OIDCanonicalJSON] {
         try request.fields([
-            "clawId", "generation", "role", "rootPin", "accountId", "recoveryKey", "bindingDigest", "grantId",
+            "auroId", "generation", "role", "rootPin", "accountId", "recoveryKey", "bindingDigest", "grantId",
             "scopeDigest", "predecessorRevision", "predecessorDigest", "operationId", "keys", "challenge",
             "expiresAtMs", "peerKey", "method",
         ])

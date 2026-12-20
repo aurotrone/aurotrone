@@ -1,18 +1,18 @@
 {
-  "name": "@o/knowledge",
+  "name": "@aurotrone/knowledge",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone evidence-backed knowledge vault and memory provider",
   "type": "module",
   "dependencies": {
-    "@o/fs-safe": "0.28.2",
+    "@aurotrone/fs-safe": "0.28.2",
     "dompurify": "3.5.0",
     "marked": "18.3.0",
     "typebox": "1.4.5",
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "esbuild": "0.28.2",
     "aurotrone": "workspace:*"
   },

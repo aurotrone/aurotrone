@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { ChannelMeta } from "./types.public.js";
 
 export function normalizeChannelMeta<TId extends string>(params: {

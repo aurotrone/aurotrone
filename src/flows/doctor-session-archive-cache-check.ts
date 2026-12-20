@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { root } from "@o/fs-safe";
+import { root } from "@aurotrone/fs-safe";
 import { normalizeProfileName } from "../cli/profile-utils.js";
 import { resolveStateDir } from "../config/state-dir.js";
 import { sameFsObject } from "../infra/path-case.js";

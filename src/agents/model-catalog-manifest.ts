@@ -1,6 +1,6 @@
-import { buildModelCatalogMergeKey } from "@o/model-catalog-core/model-catalog-refs";
-import type { NormalizedModelCatalogRow } from "@o/model-catalog-core/model-catalog-types";
-import { normalizeStaticProviderModelIdWithPolicies } from "@o/model-catalog-core/provider-model-id-normalization";
+import { buildModelCatalogMergeKey } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import type { NormalizedModelCatalogRow } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { normalizeStaticProviderModelIdWithPolicies } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
 import type { ModelProviderConfig } from "../config/types.models.js";
 import type { OConfig } from "../config/types.o.js";
 import { planEffectiveModelCatalogRows } from "../model-catalog/index.js";

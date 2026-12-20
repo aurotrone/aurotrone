@@ -1,5 +1,5 @@
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { afterAll, beforeAll, beforeEach, expect, test, vi, type MockInstance } from "vitest";
 import type { RawData } from "ws";
 import type { HelloOk } from "../../packages/gateway-protocol/src/index.js";

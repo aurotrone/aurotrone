@@ -371,7 +371,7 @@ function collectPackageInventory(
   addPackage({ name: "aurotrone", version }, ["npm"], "package.json");
   const pluginCandidates = collectExtensionPackageJsonCandidates(snapshotRoot);
   for (const [target, plugins] of [
-    ["clawhub", collectPublishablePluginPackagesFromCandidates(pluginCandidates, "clawhub")],
+    ["aurohub", collectPublishablePluginPackagesFromCandidates(pluginCandidates, "aurohub")],
     ["npm", collectPublishablePluginPackagesFromCandidates(pluginCandidates, "npm")],
   ] as const) {
     for (const plugin of plugins) {

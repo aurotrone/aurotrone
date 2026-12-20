@@ -1,6 +1,6 @@
-import { expectDefined } from "@o/normalization-core";
-import { truncateCodePoints } from "@o/normalization-core/code-points";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { truncateCodePoints } from "@aurotrone/normalization-core/code-points";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   createTextPartCodeRegionResolver,
   indexTextParts,

@@ -1,5 +1,5 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { updateSessionGroupCategoriesInWorker } from "../config/sessions/session-group-categories.js";
 import type { OConfig } from "../config/types.o.js";
 import { formatErrorMessage } from "../infra/errors.js";

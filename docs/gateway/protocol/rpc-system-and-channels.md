@@ -91,18 +91,18 @@ covers all accounts.
 - `plugins.recipes` (`operator.read`) accepts `{ kind }` and returns `{ recipes }` with matching [recipes](/plugins/manifest#recipes) including `pluginId` and `pluginName`.
   - `kind` contains at least two dot-separated parts starting with lowercase letters. `id` starts with a lowercase letter or digit. Both allow lowercase letters, digits and dashes, up to 64 characters each.
   - Consumers validate supported versions and `spec`, a JSON object limited to 16,384 serialized characters with finite numbers. An invalid declaration discards the plugin's recipe list with a warning.
-- `plugins.inspect` (`operator.read`) accepts `{ pluginId }` for installed, staged, or official candidates; `{ source: "clawhub", packageName, version? }` for ClawHub plugins; or `{ catalogId, version? }`. Installed and staged inspections include a `reviewToken` for capability consent. Remote inspections cannot issue one: their `declaredSurfaceStatus` is `partial` or `unavailable`, so an empty group does not mean the package declares no such capability.
-- `plugins.search` (`operator.read`) searches installable ClawHub code-plugin and bundle-plugin families. Pass non-empty `query` and optional `limit` from 1 to 100.
-- `plugins.catalog.browse` (`operator.read`) returns ClawHub discovery results with local installed and bundled state.
-  - The Control UI sends `searchSource: "o-control-ui"` for typed searches of at least two characters, so ClawHub records the query, source, and remote result counts. Installed inventory and operator, device, and session identities are not included. Set `CLAWHUB_DISABLE_TELEMETRY` to opt out.
+- `plugins.inspect` (`operator.read`) accepts `{ pluginId }` for installed, staged, or official candidates; `{ source: "aurohub", packageName, version? }` for AuroHub plugins; or `{ catalogId, version? }`. Installed and staged inspections include a `reviewToken` for capability consent. Remote inspections cannot issue one: their `declaredSurfaceStatus` is `partial` or `unavailable`, so an empty group does not mean the package declares no such capability.
+- `plugins.search` (`operator.read`) searches installable AuroHub code-plugin and bundle-plugin families. Pass non-empty `query` and optional `limit` from 1 to 100.
+- `plugins.catalog.browse` (`operator.read`) returns AuroHub discovery results with local installed and bundled state.
+  - The Control UI sends `searchSource: "o-control-ui"` for typed searches of at least two characters, so AuroHub records the query, source, and remote result counts. Installed inventory and operator, device, and session identities are not included. Set `AUROHUB_DISABLE_TELEMETRY` to opt out.
   - For a historical app-connection card, send `{ archivedApp: { pluginId, slug } }` instead of a query. The response has `items: []` and, when known, `archivedApp.installed`. A missing `archivedApp` means unknown, not uninstalled. `catalogId` and `packageName` appear only when an exact official match can be reinstalled by this viewer. `iconUrl` and `pluginIconUrl` are keys for the authenticated Gateway catalog-icon endpoint, not browser URLs.
-- `plugins.catalog.get` (`operator.read`) accepts `{ id, version? }` with an ID from `plugins.catalog.browse`. It returns publisher metadata, README, topics, tags, release notes, capabilities, configuration, verification, and security when ClawHub supplies them. `detail.selectedRelease` names the actual release, or null. `detail.metadata` reports missing data. `remoteError` explains a registry failure. Local-only identities do not support version selection.
+- `plugins.catalog.get` (`operator.read`) accepts `{ id, version? }` with an ID from `plugins.catalog.browse`. It returns publisher metadata, README, topics, tags, release notes, capabilities, configuration, verification, and security when AuroHub supplies them. `detail.selectedRelease` names the actual release, or null. `detail.metadata` reports missing data. `remoteError` explains a registry failure. Local-only identities do not support version selection.
 - `plugins.install` (`operator.admin`) accepts these source-specific request fields:
 
   | `source`      | Fields                                                                     |
   | ------------- | -------------------------------------------------------------------------- |
   | `bundled`     | `pluginId`, optional `spec`                                                |
-  | `clawhub`     | `packageName`, optional `version`, `expectedPluginId`, `expectedIntegrity` |
+  | `aurohub`     | `packageName`, optional `version`, `expectedPluginId`, `expectedIntegrity` |
   | `git`         | `spec`                                                                     |
   | `local`       | `path`, optional `link`                                                    |
   | `marketplace` | `marketplace`, `plugin`                                                    |
@@ -133,11 +133,11 @@ covers all accounts.
 | `{ "status": "unavailable", "reason": "..." }` | A missing release or source download policy prevents download.         |
 | `{ "status": "unknown", "reason": "..." }`     | The source cannot establish availability, or the registry read failed. |
 
-ClawHub does not confirm stored artifacts, so a permitted ClawHub release reports
+AuroHub does not confirm stored artifacts, so a permitted AuroHub release reports
 `unknown`, never `downloadable`.
 
 A native client collects its own confirmation, then calls `plugins.install` with
-`source: "clawhub"`, the exact returned `packageName`, and `selectedRelease.version`
+`source: "aurohub"`, the exact returned `packageName`, and `selectedRelease.version`
 when present. Do not rebuild the package name from a runtime plugin ID. If the install
 needs capability consent or a policy acknowledgment, show that review and retry.
 Catalog inspection does not grant consent.
@@ -164,7 +164,7 @@ Reload preconditions are optional:
 - `installHash` is the lowercase SHA-256 of the normalized saved install record and requires a tracked package. Consent can update the record; reload then fails without publishing, and the caller must refresh its expected hash.
 - `sourceDigests` maps resolved runtime plugin IDs to lowercase SHA-256 source digests. It requires Node's synchronous module hooks. Runtimes without them, including Bun 1.4.3, omit these digests and reject requests that supply them. See [runtime instance and source lifetime](/plugins/architecture#runtime-instance-and-source-lifetime).
 
-## ClawHub catalog discovery
+## AuroHub catalog discovery
 
 `catalog.browse` and `catalog.searchKeywords` require `operator.read` and install
 nothing. Check `hello-ok.features.methods` before using them. Registry requests run on

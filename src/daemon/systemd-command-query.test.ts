@@ -86,14 +86,14 @@ it.each(["before query", "during query"])("names the expired probe: %s", async (
 it("does not infer ownership from expanded specifiers or normalized working directories", async () => {
   const home = queryEnv.HOME;
   const unit = path.join(home, ".config/systemd/user", unitName);
-  const workingDirectory = `${home}/Open Claw`;
+  const workingDirectory = `${home}/Open Auro`;
   await fs.mkdir(path.dirname(unit), { recursive: true });
   await fs.writeFile(
     unit,
     [
       "[Service]",
       "ExecStart=%h/bin/o gateway --unit %n",
-      "WorkingDirectory=-%h/Open Claw",
+      "WorkingDirectory=-%h/Open Auro",
       "Environment=AUROTRONE_HOME=%h/o UNIT_NAME=%n",
       "[X-Backup]",
       "ExecStart=/old/o gateway",

@@ -9,7 +9,7 @@ type UnlinkOpts = GatewayRpcOpts & { json?: boolean; yes?: boolean };
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
-function clawNameOf(hostname: string): string {
+function auroNameOf(hostname: string): string {
   return (hostname.split(".")[0] ?? hostname).replace(/-[0-9a-hjkmnp-tv-z]{5}$/, "");
 }
 
@@ -24,8 +24,8 @@ function describeUnlinkWarning(preview: UnlinkPreview): string {
     `Unlink ${host} from Aurotrone ID?`,
     `  - ${plural(preview.people, "person", "people")} and ${plural(preview.devices, "device", "devices")} lose access now${parts.length ? ` (${parts.join(", ")})` : ""}. Members are removed; linking again starts with no one.`,
     `  - https://${host} stops working at once.`,
-    `  - The name "${sanitizeTerminalText(clawNameOf(preview.hostname))}" can never be used again, by any account.`,
-    "  - Conversations and everything else on this computer stay. You can link it again later as a new claw.",
+    `  - The name "${sanitizeTerminalText(auroNameOf(preview.hostname))}" can never be used again, by any account.`,
+    "  - Conversations and everything else on this computer stay. You can link it again later as a new auro.",
   ].join("\n");
 }
 
@@ -36,7 +36,7 @@ function describeUnlinkResult(result: UnlinkResult): string {
     lines.push("Aurotrone ID retired the address. Its name can't be used again.");
   } else if (result.discovery === "local_only") {
     lines.push(
-      "Aurotrone ID never registered this claw, so it had no address to retire. It is unlinked on this computer.",
+      "Aurotrone ID never registered this auro, so it had no address to retire. It is unlinked on this computer.",
     );
   } else if (result.discovery === "pending") {
     lines.push(
@@ -50,7 +50,7 @@ function describeUnlinkResult(result: UnlinkResult): string {
   if (result.followUpError !== undefined) {
     lines.push(
       `A step after unlinking failed: ${sanitizeTerminalText(result.followUpError)}`,
-      "The claw stays unlinked. Restart the Gateway to finish closing remote sessions.",
+      "The auro stays unlinked. Restart the Gateway to finish closing remote sessions.",
     );
   }
   return lines.join("\n");
@@ -91,13 +91,13 @@ export async function runUnlink(
     process.stdout.write(`${describeUnlinkWarning(preview)}\n`);
   }
   if (!opts.yes) {
-    if (!(await promptYesNo("Unlink this claw?"))) {
+    if (!(await promptYesNo("Unlink this auro?"))) {
       write({ unlinked: false }, "Not unlinked. Nothing changed.");
       return;
     }
   }
   // SAFETY: unlink answers the service's UnlinkResult contract.
-  const result = (await authority({ action: "unlink", clawId: preview.claw_id })) as UnlinkResult;
+  const result = (await authority({ action: "unlink", auroId: preview.auro_id })) as UnlinkResult;
   write(result, describeUnlinkResult(result));
   if (result.followUpError !== undefined || result.discovery === "refused") {
     process.exitCode = 2;

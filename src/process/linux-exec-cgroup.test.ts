@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import fs from "node:fs";
 import os from "node:os";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createDeferred, withinTest } from "../../test/helpers/promise.js";
 import { createTestCheckpoint } from "../agents/entered-gate.test-support.js";

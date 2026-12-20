@@ -1,7 +1,7 @@
 import { constants } from "node:fs";
 import { open } from "node:fs/promises";
 import path from "node:path";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 
 type FileIdentity = { dev: bigint; ino: bigint };
 export type CommandStdinFileSource = FileIdentity & { path: string };

@@ -14,8 +14,8 @@ Aurotrone Raft channel plugin for secure CLI wake bridges.
 
 ## Distribution
 
-- Package: `@o/raft`
-- Install route: npm or ClawHub: `@o/raft`
+- Package: `@aurotrone/raft`
+- Install route: npm or AuroHub: `@aurotrone/raft`
 
 ## Surface
 

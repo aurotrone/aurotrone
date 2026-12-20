@@ -1,11 +1,11 @@
 {
-  "name": "@o/kie-provider",
+  "name": "@aurotrone/kie-provider",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone Kie AI video provider plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect } from "vitest";
 import { acquireGatewayTestClient } from "../../../test/helpers/gateway-client.js";
 import { readRequestText } from "../../../test/helpers/gateway-integration-fixtures.js";

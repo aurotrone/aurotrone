@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { AcpRuntime } from "@o/acp-core/runtime/types";
+import type { AcpRuntime } from "@aurotrone/acp-core/runtime/types";
 import { expect, it, vi } from "vitest";
 import {
   loadSessionEntryReadOnly,

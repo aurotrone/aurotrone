@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { McpToolCatalogDiagnostic } from "../../agent-bundle-mcp-catalog.types.js";
 import {
   projectRuntimeContextFragments,

@@ -1,5 +1,5 @@
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { ErrorCodes } from "../../../packages/gateway-protocol/src/schema/error-codes.js";
 
 export function isStaleGatewayAgentRuntimeIdentityRejection(error: unknown): boolean {

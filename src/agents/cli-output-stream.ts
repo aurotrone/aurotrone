@@ -1,7 +1,7 @@
-import { safeParseJson } from "@o/normalization-core";
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { safeParseJson } from "@aurotrone/normalization-core";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { formatErrorMessage } from "../infra/errors.js";
 import type { CliBackendParsedJsonlEvent } from "../plugins/cli-backend.types.js";
 import { prepareAgentRunTerminalReply } from "./agent-run-terminal-reply.js";

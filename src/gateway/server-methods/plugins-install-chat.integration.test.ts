@@ -98,7 +98,7 @@ function requestInstall(f: Fixture, sessionKey?: string, agentId?: string, clien
     f,
     "plugins.install",
     {
-      source: "clawhub",
+      source: "aurohub",
       packageName: "@fixture/workboard",
       ...(sessionKey ? { sessionKey } : {}),
       ...(agentId ? { agentId } : {}),

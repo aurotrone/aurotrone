@@ -1,6 +1,6 @@
 # Worker runtime
 
-`@o/worker-runtime` is Aurotrone's private worker execution package. One
+`@aurotrone/worker-runtime` is Aurotrone's private worker execution package. One
 scheduler serves ordinary computation and retained tasks: admission, input
 preparation, dispatch, host exchanges, completion, and retirement share the same
 implementation. Resource owners retain their authority and cleanup contracts
@@ -39,7 +39,7 @@ For a new plugin worker, start with the public
 [worker task admission guide](https://docs.o.ai/plugins/sdk-overview/infrastructure#worker-task-admission)
 and [cleanup contracts](https://docs.o.ai/plugins/sdk-runtime/config-and-utilities).
 Use this README when changing the scheduler, task protocol, or host adapter. The
-[agent runtime architecture](https://github.com/o/o/blob/main/contributing/agent-runtime-architecture.md#compute-workers)
+[agent runtime architecture](https://github.com/aurotrone/aurotrone/blob/main/contributing/agent-runtime-architecture.md#compute-workers)
 describes how application callers share capacity and retain mutation authority.
 
 ## Run the contributor example
@@ -77,9 +77,9 @@ adopting a polling optimization.
 
 | Entrypoint                           | Purpose                                                                       |
 | ------------------------------------ | ----------------------------------------------------------------------------- |
-| `@o/worker-runtime`           | Host scheduler, admission capacity, pool types, errors, and owned-task joins. |
-| `@o/worker-runtime/worker`    | Worker task protocol and native-section control.                              |
-| `@o/worker-runtime/lifecycle` | Retained operations and worker lifecycle contracts.                           |
+| `@aurotrone/worker-runtime`           | Host scheduler, admission capacity, pool types, errors, and owned-task joins. |
+| `@aurotrone/worker-runtime/worker`    | Worker task protocol and native-section control.                              |
+| `@aurotrone/worker-runtime/lifecycle` | Retained operations and worker lifecycle contracts.                           |
 
 Worker entrypoints use `/worker`; code that only needs retained operations or
 lifecycle types uses `/lifecycle`. Keep those entrypoints independent of the host

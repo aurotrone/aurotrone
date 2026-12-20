@@ -2,7 +2,7 @@ import { base64urlToBytes, bytesToBase64url, concatBytes, utf8, type Bytes } fro
 import { randomBytes, sha256 } from "../crypto.js";
 import { canonicalize } from "../jcs.js";
 import { isIrohEndpointKey, type IrohEndpointKey } from "../keys.js";
-import type { ClawBinding } from "./binding.js";
+import type { AuroBinding } from "./binding.js";
 import {
   verifyBrowserDeviceProof,
   type BrowserDeviceContext,
@@ -18,7 +18,7 @@ const NONCE = 32;
 const ED = 64;
 const PQ = 4627;
 export type BrowserChannel = Readonly<{
-  binding: ClawBinding;
+  binding: AuroBinding;
   bindingDigest: string;
   route: { serverKey: IrohEndpointKey; checkpoint: DiscoveryRouteCheckpoint };
   clientKey: IrohEndpointKey;
@@ -37,7 +37,7 @@ function requireProof(ok: unknown): asserts ok {
 async function channel(input: BrowserChannel) {
   const { bindingDigest, clientKey, serverKey, role, grantId, scopeDigest } = input;
   const binding = { ...input.binding };
-  const { clawId, generation, gatewayKey } = binding;
+  const { auroId, generation, gatewayKey } = binding;
   const { revision, routeDigest, bindingDigest: routeBinding } = input.route.checkpoint;
   const keys = { ed25519: input.keys.ed25519, mlDsa87: input.keys.mlDsa87 };
   requireProof(
@@ -64,7 +64,7 @@ async function channel(input: BrowserChannel) {
       v: 2,
       alpn: BROWSER_CHANNEL_ALPN,
       profile: "Ed25519+ML-DSA-87",
-      clawId,
+      auroId,
       generation,
       bindingDigest,
       routeDigest,
@@ -82,7 +82,7 @@ async function channel(input: BrowserChannel) {
     return {
       gateway: utf8(`o/gateway-channel/v2\0${body}`),
       device: {
-        clawId,
+        auroId,
         generation,
         role,
         purpose: "channel",

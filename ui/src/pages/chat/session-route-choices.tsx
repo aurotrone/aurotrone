@@ -1,4 +1,4 @@
-import { parseControlUiFocusLocation } from "@o/session-url-contract";
+import { parseControlUiFocusLocation } from "@aurotrone/session-url-contract";
 import { createMemo, For, onSettled } from "solid-js";
 import { sessionRefFromPath } from "../../app-session-route-paths.ts";
 import { normalizeAgentLabel } from "../../lib/agents/display.ts";

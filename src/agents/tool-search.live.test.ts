@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
 import type { ResponseCreateParamsStreaming } from "openai/resources/responses/responses.js";
 import { describe, expect, it } from "vitest";
 import type { OConfig } from "../config/config.js";

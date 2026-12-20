@@ -1,7 +1,7 @@
-import { extractBalancedJsonPrefix } from "@o/normalization-core";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString as readTrimmedString } from "@o/normalization-core/string-coerce";
+import { extractBalancedJsonPrefix } from "@aurotrone/normalization-core";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString as readTrimmedString } from "@aurotrone/normalization-core/string-coerce";
 import type { PlainTextToolCallNameMatcher } from "./contracts.js";
 import { parseStandalonePlainTextToolCallBlocks } from "./payload.js";
 

@@ -54,7 +54,7 @@ export function registerUpdateStatusWarningTests(readConsoleOutput: () => string
       const snapshotDirectory = `/fixture/${"long-installation-prefix/".repeat(16)}.o.package-backup-test.databases`;
       const diagnostic = "Databases snapshotted; retain recovery artifacts.";
       const migration =
-        "Moved gateway.controlUi.experimental.claws to gateway.controlUi.experimental.templates.";
+        "Moved gateway.controlUi.experimental.auros to gateway.controlUi.experimental.templates.";
       recordUpdateRunStep(run.runId, {
         step: "doctor-config:aurotrone doctor:0",
         status: "completed",

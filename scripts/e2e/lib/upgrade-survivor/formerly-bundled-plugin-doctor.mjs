@@ -104,7 +104,7 @@ function assertInstalled(inventory) {
   return plugin;
 }
 
-const packageName = "@o/duckduckgo-plugin";
+const packageName = "@aurotrone/duckduckgo-plugin";
 const publishedVersion = "2026.8.1";
 assert.notEqual(
   expectedVersion,
@@ -279,7 +279,7 @@ try {
   const payload = readJson(path.join(inspect.install.installPath, "package.json"));
   assert.equal(
     payload.name,
-    "@o/duckduckgo-plugin",
+    "@aurotrone/duckduckgo-plugin",
     "Doctor installed the wrong npm package",
   );
   assert.equal(

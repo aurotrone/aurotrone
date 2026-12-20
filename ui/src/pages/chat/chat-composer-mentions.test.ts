@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import type { UsersMentionableResult } from "@o/gateway-protocol";
+import type { UsersMentionableResult } from "@aurotrone/gateway-protocol";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";

@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { createToolPolicyMatcher } from "./tool-policy-match.js";
 import { normalizeToolPolicyName } from "./tool-policy-shared.js";
 

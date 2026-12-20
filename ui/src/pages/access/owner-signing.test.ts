@@ -16,9 +16,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function storeDeviceKey(clawId: string): Promise<StatementSigner> {
+async function storeDeviceKey(auroId: string): Promise<StatementSigner> {
   vi.stubGlobal("indexedDB", new IDBFactory());
-  return await ensureOwnerDeviceSigner(clawId);
+  return await ensureOwnerDeviceSigner(auroId);
 }
 
 function cert(
@@ -42,10 +42,10 @@ function cert(
 describe("signAsOwner", () => {
   it("signs as this browser's listed device, with no certificate chain", async () => {
     const first = await generateEd25519Signer();
-    const second = await storeDeviceKey("claw");
+    const second = await storeDeviceKey("auro");
     const secondCert = await cert(second, first);
     const link = {
-      clawId: "claw",
+      auroId: "auro",
       ownerDevices: [{ devicePub: formatEd25519PublicKey(second.publicKey), cert: secondCert }],
     } as unknown as Link;
 
@@ -65,11 +65,11 @@ describe("signAsOwner", () => {
 
 it("rejects undefined and unusable invite roles before submission", async () => {
   const { createInvite } = await import("./invites.ts");
-  const clawId = "c".repeat(32);
-  const signer = await storeDeviceKey(clawId);
+  const auroId = "c".repeat(32);
+  const signer = await storeDeviceKey(auroId);
   const link: Link = {
     linked: true,
-    clawId,
+    auroId,
     seq: 7,
     ownerDevices: [
       {

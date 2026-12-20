@@ -11,7 +11,7 @@ import {
   createRetainedOperation,
   type RetainedNativeWorker,
   type RetainedOperation,
-} from "@o/worker-runtime/lifecycle";
+} from "@aurotrone/worker-runtime/lifecycle";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { getSqliteRuntimeCapabilities } from "./bun-sqlite-library.js";
 import { getDatabaseProcessRole } from "./database-engine/admission-scope.js";

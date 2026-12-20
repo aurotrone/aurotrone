@@ -176,10 +176,10 @@ it("keeps normal npm commands unchanged", () => {
 });
 
 it("rejects package archives with an unconfigured workspace dependency", () => {
-  const packageJson = { dependencies: { "@o/normalization-core": "workspace:*" } };
+  const packageJson = { dependencies: { "@aurotrone/normalization-core": "workspace:*" } };
 
   expect(() => rewriteWorkspaceDependencyVersions(packageJson, [])).toThrow(
-    "package archive references unconfigured workspace dependency: @o/normalization-core",
+    "package archive references unconfigured workspace dependency: @aurotrone/normalization-core",
   );
 });
 
@@ -193,13 +193,13 @@ it("installs a packed root with transitive local workspace dependencies", () => 
   const rootArchive = join(root, "o.tgz");
   packageFixture(packagedRoot, {
     name: "aurotrone",
-    dependencies: { "@o/ai": "workspace:*" },
+    dependencies: { "@aurotrone/ai": "workspace:*" },
     devDependencies: { chalk: "5.6.2" },
   });
-  workspaceFixture(workspaceDir, "@o/ai", "ready", {
-    "@o/normalization-core": "workspace:*",
+  workspaceFixture(workspaceDir, "@aurotrone/ai", "ready", {
+    "@aurotrone/normalization-core": "workspace:*",
   });
-  workspaceFixture(transitiveWorkspaceDir, "@o/normalization-core", "normalized");
+  workspaceFixture(transitiveWorkspaceDir, "@aurotrone/normalization-core", "normalized");
   execFileSync("tar", ["-czf", rootArchive, "-C", archiveRoot, "package"]);
 
   execFileSync(
@@ -222,9 +222,9 @@ it("installs a packed root with transitive local workspace dependencies", () => 
   expect(JSON.parse(readFileSync(join(installDir, "package.json"), "utf8")).private).toBe(true);
   const installed = (name: string) =>
     JSON.parse(readFileSync(join(installDir, "node_modules", name, "package.json"), "utf8"));
-  for (const name of ["aurotrone", "@o/ai", "@o/normalization-core"]) {
+  for (const name of ["aurotrone", "@aurotrone/ai", "@aurotrone/normalization-core"]) {
     expect(installed(name).version).toBe("1.0.0");
   }
-  expect(installed("@o/ai").dependencies["@o/normalization-core"]).toBe("1.0.0");
+  expect(installed("@aurotrone/ai").dependencies["@aurotrone/normalization-core"]).toBe("1.0.0");
   expect(installed("aurotrone").devDependencies.chalk).toBe("5.6.2");
 });

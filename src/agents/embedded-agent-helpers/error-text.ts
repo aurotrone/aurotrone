@@ -1,11 +1,11 @@
-import { LOCAL_SERVICE_ERROR_CODE } from "@o/ai/diagnostics";
+import { LOCAL_SERVICE_ERROR_CODE } from "@aurotrone/ai/diagnostics";
 import {
   formatReasoningDisabledError,
   REASONING_DISABLED_ERROR_CODE,
-} from "@o/llm-core/diagnostics";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/llm-core/diagnostics";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { REPETITIVE_OUTPUT_ERROR_MESSAGE } from "../../../packages/agent-core/src/errors.js";
 import { TOOL_REPEAT_LIMIT_CODE } from "../../../packages/agent-core/src/tool-repeat-guard.js";
 import type { OConfig } from "../../config/types.o.js";

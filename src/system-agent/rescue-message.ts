@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import {
   asDateTimestampMs,
   resolveExpiresAtMsFromDurationMs,
-} from "@o/normalization-core/number-coercion";
-import { hasNonEmptyString as isNonEmptyString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { hasNonEmptyString as isNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentRoles } from "../agents/agent-roles.js";
 import { resolveAgentEntry } from "../agents/agent-scope-config.js";
 import type { CommandContext } from "../auto-reply/reply/commands-types.js";
@@ -345,6 +345,6 @@ export async function runSystemAgentRescueMessage(
   return await runCapturedOperation(
     operation,
     { approved: true, auditDetails: buildAuditDetails(input), deps: input.deps },
-    "Aurotrone listened, clicked a claw, and found nothing to change.",
+    "Aurotrone listened, clicked a auro, and found nothing to change.",
   );
 }

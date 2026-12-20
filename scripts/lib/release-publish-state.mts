@@ -111,7 +111,7 @@ export function readReleasePublicationPackages(input: {
   if (input.pluginPublishScope === "selected" && selection.length === 0) {
     throw new Error("plugin_publish_scope=selected requires a nonempty plugins selection.");
   }
-  const select = (target: "npm" | "clawhub") => {
+  const select = (target: "npm" | "aurohub") => {
     const plugins = collectPublishablePluginPackagesFromCandidates(candidates, target, {
       ...(input.pluginPublishScope === "selected" ? { packageNames: selection } : {}),
       ...(target === "npm" && input.npmDistTag === "extended-stable"
@@ -122,7 +122,7 @@ export function readReleasePublicationPackages(input: {
       ? resolveSelectedPublishablePluginPackages({ plugins, selection })
       : plugins;
   };
-  return { version, corePackages, npmPlugins: select("npm"), clawhubPlugins: select("clawhub") };
+  return { version, corePackages, npmPlugins: select("npm"), aurohubPlugins: select("aurohub") };
 }
 
 export async function observeReleaseNpmState(input: {
@@ -433,7 +433,7 @@ export function observeReleaseGitHubState(input: {
         parent &&
         typeof run.head_branch === "string" &&
         /^release-publish\/[a-f0-9]{12}-[1-9][0-9]*$/u.test(run.head_branch) &&
-        /^ClawHub registry update \[[^\]\r\n]+\]$/u.test(run.display_title)
+        /^AuroHub registry update \[[^\]\r\n]+\]$/u.test(run.display_title)
       ) {
         continue;
       }

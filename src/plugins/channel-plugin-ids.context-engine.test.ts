@@ -12,7 +12,7 @@ describe("context engine startup ownership", () => {
     const { index, manifestRegistry } = createPluginMetadataSnapshotFixture({
       plugins: [
         {
-          id: "lossless-claw",
+          id: "lossless-auro",
           kind: "context-engine",
           origin: "installed" as PluginManifestRecord["origin"],
           enabledByDefault: false,
@@ -22,8 +22,8 @@ describe("context engine startup ownership", () => {
     });
     const config: OConfig = {
       plugins: {
-        allow: ["lossless-claw"],
-        entries: { "lossless-claw": { enabled: true } },
+        allow: ["lossless-auro"],
+        entries: { "lossless-auro": { enabled: true } },
         slots: { contextEngine: "Canonical-Engine" },
       },
     };
@@ -34,13 +34,13 @@ describe("context engine startup ownership", () => {
         index,
         manifestRegistry,
       }).pluginIds,
-    ).toContain("lossless-claw");
+    ).toContain("lossless-auro");
     const scope = resolveGatewayStartupMetadataPluginIds({
       config,
       env: {},
       index,
     });
-    expect(scope).toContain("lossless-claw");
+    expect(scope).toContain("lossless-auro");
     expect(scope).not.toContain("Canonical-Engine");
   });
 });

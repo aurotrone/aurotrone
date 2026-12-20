@@ -1,6 +1,6 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   GATEWAY_CLIENT_MODES,
   GATEWAY_CLIENT_NAMES,

@@ -1,4 +1,4 @@
-import type { WorkboardExecution, WorkboardStatus } from "@o/workboard-contract";
+import type { WorkboardExecution, WorkboardStatus } from "@aurotrone/workboard-contract";
 import type { WorkboardStore } from "./store.js";
 
 export async function createLinkedCard(

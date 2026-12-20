@@ -16,7 +16,7 @@ describe("People error copy", () => {
         (error: unknown) => peopleError(error, "update", unchanged).message,
       ),
     ).resolves.toBe(
-      "This browser cannot manage access to this claw. Use an approved owner browser.",
+      "This browser cannot manage access to this auro. Use an approved owner browser.",
     );
     expect(peopleError(refusal("not_owner"), "load", unchanged).message).toContain(
       "Only the owner",
@@ -49,7 +49,7 @@ describe("People error copy", () => {
       "bad_signature",
       "wrong_signer",
       "root_mismatch",
-      "wrong_claw",
+      "wrong_auro",
       "host_mismatch",
       "rollback",
       "bad_proof",

@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isWindowsDrivePath } from "@o/fs-safe/archive";
-import { isWithinDir } from "@o/fs-safe/path";
-import { parseStrictNonNegativeInteger } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { isWindowsDrivePath } from "@aurotrone/fs-safe/archive";
+import { isWithinDir } from "@aurotrone/fs-safe/path";
+import { parseStrictNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { sha256File } from "../../infra/crypto-digest.js";
 import { formatErrorMessage } from "../../infra/errors.js";
 import { FsSafeError, root as fsRoot, type Root } from "../../infra/fs-safe.js";

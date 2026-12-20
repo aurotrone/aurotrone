@@ -1,4 +1,4 @@
-import { sha256HexPrefixCore } from "@o/normalization-core/node-crypto";
+import { sha256HexPrefixCore } from "@aurotrone/normalization-core/node-crypto";
 import { copyChannelSourceTurnContext } from "../../auto-reply/reply/source-turn-id.js";
 import { readRuntimeConfig } from "../../config/runtime-snapshot.js";
 import { hasInternalHookListeners } from "../../hooks/internal-hooks.js";

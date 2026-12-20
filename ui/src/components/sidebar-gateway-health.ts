@@ -1,5 +1,5 @@
-import type { SystemInfoResult } from "@o/gateway-protocol";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { SystemInfoResult } from "@aurotrone/gateway-protocol";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   formatNodeSecurityWarning,
   parseNodeReleaseVersion,

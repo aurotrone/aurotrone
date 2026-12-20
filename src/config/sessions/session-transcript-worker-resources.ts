@@ -1,6 +1,6 @@
 import { addAbortListener } from "node:events";
 import path from "node:path";
-import { isWorkerIdleForPressure, joinOwnedWorkerTasks } from "@o/worker-runtime";
+import { isWorkerIdleForPressure, joinOwnedWorkerTasks } from "@aurotrone/worker-runtime";
 import { racePromiseWithAbortSignal } from "../../../packages/retry/src/index.js";
 import { encodeAgentDatabaseReaderRequest } from "../../infra/agent-database-readers.js";
 import type { UsageCostWorkerDatabase } from "../../infra/session-cost-usage-worker.types.js";

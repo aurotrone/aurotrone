@@ -1,4 +1,4 @@
-import { sleepWithAbort } from "@o/retry";
+import { sleepWithAbort } from "@aurotrone/retry";
 import { createMemo, Loading, onCleanup, Show } from "solid-js";
 import { lookupClientGeolocation, type ClientGeolocation } from "../lib/geolocation-lookup.ts";
 import { Icon } from "./solid/icon.tsx";

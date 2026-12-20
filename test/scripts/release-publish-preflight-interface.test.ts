@@ -32,12 +32,12 @@ it("parses exact tooling and selected plugin repair inputs", () => {
   });
   expect(
     parse(
-      `--workflow-ref ${toolingRef} --publish-o-npm false --plugin-publish-scope selected --plugins @o/example`,
+      `--workflow-ref ${toolingRef} --publish-o-npm false --plugin-publish-scope selected --plugins @aurotrone/example`,
     ),
   ).toMatchObject({
     publishAurotroneNpm: false,
     pluginPublishScope: "selected",
-    plugins: "@o/example",
+    plugins: "@aurotrone/example",
   });
 });
 

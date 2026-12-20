@@ -1,5 +1,5 @@
-import { truncateCodePoints } from "@o/normalization-core/code-points";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { truncateCodePoints } from "@aurotrone/normalization-core/code-points";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { wrapPromptDataBlock } from "../sanitize-for-prompt.js";
 
 const MAX_FOCUS_LENGTH = 800;

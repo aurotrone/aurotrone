@@ -1,5 +1,5 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { ModelsListParams } from "../../../packages/gateway-protocol/src/schema/model-catalog.js";
 import { sanitizeTerminalText } from "../../../packages/terminal-core/src/safe-text.js";
 import { colorize, theme } from "../../../packages/terminal-core/src/theme.js";

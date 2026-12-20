@@ -1,5 +1,5 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { killProcessTree } from "../../src/process/kill-tree.js";
 import { getFileLockProcessStartTime } from "../../src/shared/pid-alive.js";
 import { reserveTestPortListener } from "../../src/test-utils/port-claims.js";

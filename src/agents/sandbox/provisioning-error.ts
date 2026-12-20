@@ -1,4 +1,4 @@
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { formatErrorMessage } from "../../infra/errors.js";
 import {
   isTrustedSecretSurfaceUnavailableError,

@@ -74,7 +74,7 @@ it.each([
     const repo = await initializeRepository(
       state.root,
       "org-private",
-      "https://github.com/o/oorg.git",
+      "https://github.com/aurotrone/aurotroneorg.git",
     );
     const project = await registerProjectRegistry({ path: repo, name: "Org private" });
     const storePath = resolveOAgentSqlitePath({ agentId: "main" });

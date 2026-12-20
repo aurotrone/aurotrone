@@ -1,4 +1,4 @@
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionProjectionState } from "../../packages/gateway-client/src/session-projection.js";
 import type { AgentSummary as GatewayAgentSummary } from "../../packages/gateway-protocol/src/schema/agents-models-skills.js";
 import type { SessionRunStatus } from "../../packages/gateway-protocol/src/schema/sessions-row.js";

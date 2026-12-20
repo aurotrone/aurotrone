@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { createDeferredCore } from "../shared/deferred.js";
 import { assertNoOAgentDatabaseLeasesReadOnly } from "../state/o-agent-db-lease-inspection.js";

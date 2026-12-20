@@ -1,16 +1,16 @@
-import type { MediaKind } from "@o/media-core/constants";
+import type { MediaKind } from "@aurotrone/media-core/constants";
 import {
   getFileExtension,
   kindFromMime,
   mimeTypeFromFilePath,
   normalizeMimeType,
-} from "@o/media-core/mime";
+} from "@aurotrone/media-core/mime";
 import {
   asFiniteNumberInRange,
   asPositiveSafeInteger as normalizePositiveInteger,
-} from "@o/normalization-core/number-coercion";
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { cloneTranscriptEnvelope } from "../shared/transcript-payload-ownership.js";
 import type { PromptImageOrderEntry } from "./prompt-image-order.js";
 

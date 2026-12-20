@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { readRunOperatorAuthority } from "../../agents/admitted-run-context.js";
 import { createOCodingToolsInternalAsync } from "../../agents/agent-tools.async.js";

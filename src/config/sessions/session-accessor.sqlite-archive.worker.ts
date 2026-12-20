@@ -6,8 +6,8 @@ import { Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { MessagePort, parentPort, threadId, workerData } from "node:worker_threads";
 import zlib from "node:zlib";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   installDatabaseEngineSelection,
   type DatabaseEngineSelection,

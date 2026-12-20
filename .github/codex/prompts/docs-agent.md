@@ -18,7 +18,7 @@ Allowed paths:
 
 - `docs/**`
 - `README.md`
-- Existing marked `CHANGELOG/<version>.md` mirrors, only as exact regenerations of their docs sources. `CHANGELOG/records/**` remains frozen.
+- Existing marked `CHANGELOG/<version>.md` mirrors, only as exact regenerations of their docs sources. `CHANGELOG.md**` remains frozen.
 
 Required workflow:
 

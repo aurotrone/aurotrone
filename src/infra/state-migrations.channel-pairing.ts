@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { CHANNEL_IDS } from "../channels/ids.js";
 import { getPairingAdapter } from "../channels/plugins/pairing.js";
 import { resolveAllowFromAccountId, safeAccountKey } from "../pairing/pairing-store-keys.js";

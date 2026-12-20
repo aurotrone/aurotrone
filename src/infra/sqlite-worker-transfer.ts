@@ -1,5 +1,5 @@
 import { deserialize, serialize } from "node:v8";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { throwSqliteLifecycleErrors } from "./sqlite-lifecycle-errors.js";
 export const SQLITE_WORKER_TRANSFER_FRAME_BYTES = 8 * 1024 * 1024;
 export type SqliteWorkerTransferHandle = { id: number; kinds: string[] };

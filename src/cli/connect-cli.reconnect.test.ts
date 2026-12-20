@@ -1,6 +1,6 @@
 import { once } from "node:events";
 import fs from "node:fs/promises";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { Command } from "commander";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WebSocketServer } from "ws";

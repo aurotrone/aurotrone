@@ -1,7 +1,7 @@
 import type {
   ModelCatalogProvider,
   ModelInferenceCapabilities,
-} from "@o/model-catalog-core/model-catalog-types";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
 import { describe, expect, it } from "vitest";
 import { modelDefinition } from "../agents/model-auth.fixtures.test-support.js";
 import type { ModelDefinitionConfig } from "../config/types.models.js";

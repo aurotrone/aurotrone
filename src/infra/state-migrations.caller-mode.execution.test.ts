@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import * as fsSafeAdvanced from "@o/fs-safe/advanced";
+import * as fsSafeAdvanced from "@aurotrone/fs-safe/advanced";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import type { PreparedLegacySessionSurfaces } from "../plugins/legacy-session-surfaces.types.js";
@@ -10,8 +10,8 @@ import { createTrackedTempDirs } from "../test-utils/tracked-temp-dirs.js";
 import { byId, writeFixtureFile } from "./state-migrations.shard-fixture.test-support.js";
 import type { LegacyStateMigrationStepReceipt } from "./state-migrations.types.js";
 
-vi.mock("@o/fs-safe/advanced", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/advanced")>()),
+vi.mock("@aurotrone/fs-safe/advanced", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/advanced")>()),
 }));
 
 async function loadFixtureGraph() {
@@ -106,7 +106,7 @@ function writeAliasedSessionStore(params: {
 
 async function makeStateRootFixture(prefix: string, extraEnv: NodeJS.ProcessEnv = {}) {
   const root = await tempDirs.make(prefix);
-  const legacyStateDir = path.join(root, ".clawdbot");
+  const legacyStateDir = path.join(root, ".aurotrone");
   const stateDir = path.join(root, ".aurotrone");
   fs.mkdirSync(legacyStateDir, { recursive: true });
   const env: NodeJS.ProcessEnv = { ...process.env, HOME: root, ...extraEnv };
@@ -398,7 +398,7 @@ describe("legacy state migration caller execution", () => {
     const databaseArtifactsBefore = snapshotSqliteArtifacts(databasePath);
     const publish = fsSafeAdvanced.retainEntryForPublication;
     vi.spyOn(fsSafeAdvanced, "retainEntryForPublication").mockImplementation((options) => {
-      if (options.source.basename === ".clawdbot") {
+      if (options.source.basename === ".aurotrone") {
         fs.mkdirSync(stateDir);
       }
       return publish(options);

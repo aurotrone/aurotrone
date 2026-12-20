@@ -1,7 +1,7 @@
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentEntries } from "../agents/agent-scope-config.js";
 import { getConfiguredDecisionProviderIds } from "../agents/decision-model-setting.js";
 import { collectConfiguredAgentHarnessRuntimes } from "../agents/harness-runtimes.js";

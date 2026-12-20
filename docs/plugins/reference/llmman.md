@@ -14,7 +14,7 @@ Adds llmman model provider support to O.
 
 ## Distribution
 
-- Package: `@o/llmman-provider`
+- Package: `@aurotrone/llmman-provider`
 - Install route: included in Aurotrone
 
 ## Surface

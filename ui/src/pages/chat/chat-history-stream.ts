@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isAssistantHeartbeatAckForDisplay } from "../../lib/chat/heartbeat-display.ts";
 import { extractText } from "../../lib/chat/message-extract.ts";
 import { isHiddenAssistantStreamText } from "../../lib/chat/message-visibility.ts";

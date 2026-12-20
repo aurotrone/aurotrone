@@ -8,7 +8,7 @@ import { Readable } from "node:stream";
 import { setTimeout as waitForProcessTick } from "node:timers/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createGunzip } from "node:zlib";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import * as tar from "tar/raw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DOCKER_SELECTED_PLUGIN_BUILD_IDS_ENV } from "../../../../scripts/lib/bundled-plugin-build-entries.mjs";
@@ -115,7 +115,7 @@ function createSelectedPluginPackageFixture(runtimeExtension = ".js") {
     dependencies: { shared: "1.0.0" },
   };
   const pluginPackage = {
-    name: "@o/demo",
+    name: "@aurotrone/demo",
     version: packageJson.version,
     dependencies: { shared: "1.0.0", native: "2.0.0" },
     optionalDependencies: { optional: "3.0.0" },
@@ -1369,12 +1369,12 @@ describe("package-o-for-docker", () => {
     const originalPackageJson = `${JSON.stringify(
       {
         dependencies: {
-          "@o/ai": "workspace:*",
+          "@aurotrone/ai": "workspace:*",
           "dep-a": "workspace:1.2.3",
           "root-required": "2.0.0",
           "root-optional-peer": "3.0.0",
         },
-        devDependencies: { "@o/session-url-contract": "workspace:*" },
+        devDependencies: { "@aurotrone/session-url-contract": "workspace:*" },
         files: ["dist"],
         name: "aurotrone",
         version: "2026.6.17",
@@ -1385,7 +1385,7 @@ describe("package-o-for-docker", () => {
     const installedAiPath = path.join(sourceDir, "node_modules", "@o", "ai");
     const aiPackageJsonPath = path.join(sourceDir, "packages", "ai", "package.json");
     const originalAiPackageJson =
-      '{"name":"@o/ai","version":"2026.6.17","devDependencies":{"@o/normalization-core":"workspace:*"}}\n';
+      '{"name":"@aurotrone/ai","version":"2026.6.17","devDependencies":{"@aurotrone/normalization-core":"workspace:*"}}\n';
     fs.mkdirSync(path.join(sourceDir, "packages", "ai"), { recursive: true });
     fs.writeFileSync(aiPackageJsonPath, originalAiPackageJson);
     fs.mkdirSync(installedAiPath, { recursive: true });
@@ -1422,10 +1422,10 @@ describe("package-o-for-docker", () => {
               path.join(destination, "package.json"),
               `${JSON.stringify({
                 dependencies: {
-                  "@o/private-runtime": "0.0.0-private",
+                  "@aurotrone/private-runtime": "0.0.0-private",
                   "dep-a": "1.2.3",
                 },
-                name: "@o/ai",
+                name: "@aurotrone/ai",
                 version: "2026.6.17",
                 peerDependencies: {
                   "@opentelemetry/api": "^1.9.0",
@@ -1453,13 +1453,13 @@ describe("package-o-for-docker", () => {
         dependencies: Record<string, string>;
         devDependencies?: Record<string, string>;
       };
-      expect(packageJson.dependencies["@o/ai"]).toBe("2026.6.17");
-      expect(packageJson.dependencies["@o/private-runtime"]).toBeUndefined();
+      expect(packageJson.dependencies["@aurotrone/ai"]).toBe("2026.6.17");
+      expect(packageJson.dependencies["@aurotrone/private-runtime"]).toBeUndefined();
       expect(packageJson.dependencies["dep-a"]).toBe("1.2.3");
       expect(packageJson.dependencies["root-required"]).toBe("2.0.0");
       expect(packageJson.dependencies["root-optional-peer"]).toBe("3.0.0");
-      expect(packageJson.devDependencies?.["@o/session-url-contract"]).toBe("workspace:*");
-      expect(packageJson.bundleDependencies).toContain("@o/ai");
+      expect(packageJson.devDependencies?.["@aurotrone/session-url-contract"]).toBe("workspace:*");
+      expect(packageJson.bundleDependencies).toContain("@aurotrone/ai");
       expect(fs.existsSync(path.join(installedAiPath, "original-marker"))).toBe(false);
       expect(fs.existsSync(path.join(installedAiPath, "runtime.js"))).toBe(true);
       const stagedAiPackageJson = JSON.parse(
@@ -1490,12 +1490,12 @@ describe("package-o-for-docker", () => {
     const outputDir = tempDirs.make("o-docker-ai-failure-output-");
     const packageJsonPath = path.join(sourceDir, "package.json");
     const originalPackageJson = `${JSON.stringify({
-      dependencies: { "@o/ai": "workspace:*" },
+      dependencies: { "@aurotrone/ai": "workspace:*" },
       name: "aurotrone",
     })}\n`;
     const aiPackageJsonPath = path.join(sourceDir, "packages", "ai", "package.json");
     const originalAiPackageJson =
-      '{"name":"@o/ai","devDependencies":{"@o/normalization-core":"workspace:*"}}\n';
+      '{"name":"@aurotrone/ai","devDependencies":{"@aurotrone/normalization-core":"workspace:*"}}\n';
     fs.mkdirSync(path.join(sourceDir, "packages", "ai"), { recursive: true });
     fs.writeFileSync(aiPackageJsonPath, originalAiPackageJson);
     fs.writeFileSync(packageJsonPath, originalPackageJson);
@@ -1547,7 +1547,7 @@ describe("package-o-for-docker", () => {
     const originalPackageJson = `${JSON.stringify(
       {
         devDependencies: {
-          "@o/session-url-contract": "workspace:*",
+          "@aurotrone/session-url-contract": "workspace:*",
           vitest: "4.1.10",
         },
         name: "aurotrone",
@@ -1558,7 +1558,7 @@ describe("package-o-for-docker", () => {
     )}\n`;
     const aiPackageJsonPath = path.join(sourceDir, "packages", "ai", "package.json");
     const originalAiPackageJson =
-      '{"name":"@o/ai","devDependencies":{"@o/normalization-core":"workspace:*"}}\n';
+      '{"name":"@aurotrone/ai","devDependencies":{"@aurotrone/normalization-core":"workspace:*"}}\n';
     fs.mkdirSync(scriptsDir, { recursive: true });
     fs.mkdirSync(path.dirname(aiPackageJsonPath), { recursive: true });
     fs.copyFileSync(
@@ -1658,13 +1658,13 @@ describe("package-o-for-docker", () => {
   it("rejects incomplete AI workspace package sources", async () => {
     const cases = [
       {
-        dependencies: { "@o/ai": "workspace:*" },
-        expected: "@o/ai dependency requires the packages/ai workspace",
+        dependencies: { "@aurotrone/ai": "workspace:*" },
+        expected: "@aurotrone/ai dependency requires the packages/ai workspace",
         withWorkspace: false,
       },
       {
         dependencies: {},
-        expected: "root package.json must declare @o/ai as a dependency",
+        expected: "root package.json must declare @aurotrone/ai as a dependency",
         withWorkspace: true,
       },
     ];
@@ -2009,13 +2009,13 @@ describe("package-o-for-docker", () => {
         types: "./dist/entry.d.ts",
         exports: { ".": { types: "./dist/entry.d.ts", default: "./dist/entry.js" } },
         files: ["dist"],
-        dependencies: { "@o/ai": "workspace:*", "fixture-bundle": "1.0.0" },
+        dependencies: { "@aurotrone/ai": "workspace:*", "fixture-bundle": "1.0.0" },
         bundleDependencies: ["fixture-bundle"],
         scripts: { prepack: 'node -e "process.exit(91)"' },
       });
       const workspace = "packages:\n  - packages/*\nnodeLinker: isolated\n";
       const aiDir = path.join(sourceDir, "packages/ai");
-      const installedAi = path.join(sourceDir, "node_modules/@o/ai");
+      const installedAi = path.join(sourceDir, "node_modules/@aurotrone/ai");
       fs.mkdirSync(path.join(sourceDir, "dist"));
       fs.mkdirSync(path.join(aiDir, "dist"), { recursive: true });
       fs.mkdirSync(path.dirname(installedAi), { recursive: true });
@@ -2024,7 +2024,7 @@ describe("package-o-for-docker", () => {
       fs.writeFileSync(path.join(sourceDir, "dist/entry.js"), "export const worker = true;\n");
       installFixtureManifestLifecycle(sourceDir);
       const aiPackageJson = JSON.stringify({
-        name: "@o/ai",
+        name: "@aurotrone/ai",
         version,
         type: "module",
         types: "./dist/index.d.ts",
@@ -2125,13 +2125,13 @@ describe("package-o-for-docker", () => {
         "export const worker = true;\n",
       );
       expect(
-        fs.readFileSync(path.join(packedRoot, "node_modules/@o/ai/dist/index.js"), "utf8"),
+        fs.readFileSync(path.join(packedRoot, "node_modules/@aurotrone/ai/dist/index.js"), "utf8"),
       ).toBe("export const runtime = true;\n");
       expect(
         JSON.parse(fs.readFileSync(path.join(packedRoot, "package.json"), "utf8")),
       ).toMatchObject({
-        dependencies: { "@o/ai": version, "fixture-bundle": "1.0.0" },
-        bundleDependencies: ["fixture-bundle", "@o/ai"],
+        dependencies: { "@aurotrone/ai": version, "fixture-bundle": "1.0.0" },
+        bundleDependencies: ["fixture-bundle", "@aurotrone/ai"],
       });
       const packedBundle = path.join(packedRoot, "node_modules/fixture-bundle");
       expect(fs.lstatSync(packedBundle).isDirectory()).toBe(true);
@@ -2152,11 +2152,11 @@ describe("package-o-for-docker", () => {
       }
       expect(fs.existsSync(path.join(packedRoot, "node_modules/unbundled"))).toBe(false);
       expect(
-        fs.existsSync(path.join(packedRoot, "node_modules/@o/ai/source-only-marker")),
+        fs.existsSync(path.join(packedRoot, "node_modules/@aurotrone/ai/source-only-marker")),
       ).toBe(false);
       for (const [packageRoot, entry] of [
         [packedRoot, "entry"],
-        [path.join(packedRoot, "node_modules/@o/ai"), "index"],
+        [path.join(packedRoot, "node_modules/@aurotrone/ai"), "index"],
       ] as const) {
         const manifest = JSON.parse(
           fs.readFileSync(path.join(packageRoot, "package.json"), "utf8"),
@@ -2173,7 +2173,7 @@ describe("package-o-for-docker", () => {
         [
           "--input-type=module",
           "--eval",
-          'const worker = await import("aurotrone"); const ai = await import("@o/ai"); const bundle = await import("fixture-bundle"); process.stdout.write(JSON.stringify({ worker: worker.worker, runtime: ai.runtime, bundled: bundle.bundled }));',
+          'const worker = await import("aurotrone"); const ai = await import("@aurotrone/ai"); const bundle = await import("fixture-bundle"); process.stdout.write(JSON.stringify({ worker: worker.worker, runtime: ai.runtime, bundled: bundle.bundled }));',
         ],
         packedRoot,
         { captureStdout: true },

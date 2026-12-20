@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { isMainThread } from "node:worker_threads";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
 import { formatErrorMessage } from "../infra/errors.js";
 import { toSafeImportPath } from "../shared/import-specifier.js";
 import { VERSION } from "../version.js";

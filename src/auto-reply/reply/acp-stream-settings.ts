@@ -1,4 +1,4 @@
-import type { AcpSessionUpdateTag } from "@o/acp-core/runtime/types";
+import type { AcpSessionUpdateTag } from "@aurotrone/acp-core/runtime/types";
 import type { OConfig } from "../../config/types.o.js";
 
 const ACP_TAG_VISIBILITY_DEFAULTS = {

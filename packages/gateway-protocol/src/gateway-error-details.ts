@@ -1,5 +1,5 @@
 import type { Static } from "typebox";
-import type { ClawHubRiskAcknowledgementRequiredErrorDetails } from "./clawhub-trust-error-details.js";
+import type { AuroHubRiskAcknowledgementRequiredErrorDetails } from "./aurohub-trust-error-details.js";
 import {
   ErrorCodes,
   SETUP_ADMISSION_BUSY_ERROR_CODE,
@@ -10,9 +10,9 @@ import { asProtocolRecord } from "./protocol-value-normalization.js";
 import type * as ErrorSchemas from "./schema/error-codes.js";
 
 export {
-  readClawHubRiskAcknowledgementRequiredError,
-  type ClawHubRiskAcknowledgementRequiredErrorDetails,
-} from "./clawhub-trust-error-details.js";
+  readAuroHubRiskAcknowledgementRequiredError,
+  type AuroHubRiskAcknowledgementRequiredErrorDetails,
+} from "./aurohub-trust-error-details.js";
 export { ErrorCodes, type ErrorCode } from "./gateway-error-codes.js";
 export {
   readMissingScopeError,
@@ -26,7 +26,7 @@ export const GATEWAY_ASSISTANT_ERROR_FALLBACK_TEXT =
 const CRON_JOB_NOT_FOUND = "CRON_JOB_NOT_FOUND";
 const MCP_APP_VIEW_EXPIRED = "MCP_APP_VIEW_EXPIRED";
 const GITHUB_PUBLICATION_SELECTION_REJECTED = "GITHUB_PUBLICATION_SELECTION_REJECTED";
-const CLAWHUB_RISK_ACKNOWLEDGEMENT_REQUIRED = "CLAWHUB_RISK_ACKNOWLEDGEMENT_REQUIRED";
+const AUROHUB_RISK_ACKNOWLEDGEMENT_REQUIRED = "AUROHUB_RISK_ACKNOWLEDGEMENT_REQUIRED";
 const TEMPLATE_REVIEW_REQUIRED = "TEMPLATE_REVIEW_REQUIRED";
 
 export const GatewayErrorDetailCodes = {
@@ -45,7 +45,7 @@ export const GatewayErrorDetailCodes = {
   SESSION_WORKSPACE_RECOVERY_REQUIRED: "SESSION_WORKSPACE_RECOVERY_REQUIRED",
   TASK_WORKTREE_SOURCE_REQUIRED: "TASK_WORKTREE_SOURCE_REQUIRED",
   TASK_HISTORY_PREVIEW_CAPACITY: "TASK_HISTORY_PREVIEW_CAPACITY",
-  CLAWHUB_RISK_ACKNOWLEDGEMENT_REQUIRED,
+  AUROHUB_RISK_ACKNOWLEDGEMENT_REQUIRED,
   TEMPLATE_REVIEW_REQUIRED,
   PENDING_INPUT_NOT_RETIRED: "PENDING_INPUT_NOT_RETIRED",
   AUROTRONE_CONFIG_READONLY: "AUROTRONE_CONFIG_READONLY",
@@ -125,7 +125,7 @@ export type GatewayErrorDetails =
   | GitHubPublicationSelectionRejectedErrorDetails
   | SessionWorkspaceRecoveryRequiredErrorDetails
   | TaskWorktreeSourceRequiredErrorDetails
-  | ClawHubRiskAcknowledgementRequiredErrorDetails
+  | AuroHubRiskAcknowledgementRequiredErrorDetails
   | TemplateReviewRequiredErrorDetails
   | PendingInputNotRetiredErrorDetails
   | { code: typeof GatewayErrorDetailCodes.TASK_HISTORY_PREVIEW_CAPACITY }

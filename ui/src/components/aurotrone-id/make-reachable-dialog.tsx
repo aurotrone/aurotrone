@@ -44,7 +44,7 @@ import { withPromiseModalHost } from "../promise-modal-host.ts";
 import { DialogHeader } from "../solid/dialog-header.tsx";
 import { Icon } from "../solid/icon.tsx";
 import { Tooltip } from "../solid/tooltip.tsx";
-import { clawNameFromHostname } from "./claw-name.ts";
+import { auroNameFromHostname } from "./auro-name.ts";
 import { OIdErrorMessage } from "./error-message.tsx";
 import { RecoveryKitForm } from "./recovery-kit-form.tsx";
 import { RecoveryKitPanel } from "./recovery-kit-panel.tsx";
@@ -134,7 +134,7 @@ function AddressMessage(props: { message: string; hostname: string }) {
   );
 }
 
-const DEFAULT_CLAW_NAME = "claw";
+const DEFAULT_AURO_NAME = "auro";
 
 export function showMakeReachableDialog(params: {
   client: GatewayBrowserClient;
@@ -153,7 +153,7 @@ export function showMakeReachableDialog(params: {
       const [saved, setSaved] = createSignal(false);
       const [preparing, setPreparing] = createSignal(false);
       const [enrollmentCode, setEnrollmentCode] = createSignal("");
-      const [name, setName] = createSignal(DEFAULT_CLAW_NAME);
+      const [name, setName] = createSignal(DEFAULT_AURO_NAME);
       const [check, setCheck] = createSignal<NameCheck | null>(null);
       const [nameError, setNameError] = createSignal<OIdUiError | null>(null);
       const [codeFromAccount, setCodeFromAccount] = createSignal(Boolean(params.signedIn));
@@ -258,7 +258,7 @@ export function showMakeReachableDialog(params: {
           const publication = await runLinkSteps(
             {
               sign: async () => {
-                const device = await ensureOwnerDeviceSigner(preparation.claw_id);
+                const device = await ensureOwnerDeviceSigner(preparation.auro_id);
                 lifetime.signal?.throwIfAborted();
                 signed = await ceremony.sign(preparation, device, t("oId.thisBrowser"));
                 ceremony.discard();
@@ -435,9 +435,9 @@ export function showMakeReachableDialog(params: {
                     </div>
                   </Show>
                   <div class="o-id-setup__field">
-                    <label for="o-id-claw-name">{t("oId.clawName")}</label>
+                    <label for="o-id-auro-name">{t("oId.auroName")}</label>
                     <input
-                      id="o-id-claw-name"
+                      id="o-id-auro-name"
                       class="settings-input"
                       type="text"
                       autocomplete="off"
@@ -466,7 +466,7 @@ export function showMakeReachableDialog(params: {
                       <Show
                         when={nameError()}
                         fallback={
-                          <Show when={check()} fallback={t("oId.clawNameHint")}>
+                          <Show when={check()} fallback={t("oId.auroNameHint")}>
                             {(checked) => (
                               <span>
                                 <Show
@@ -566,7 +566,7 @@ export function showMakeReachableDialog(params: {
                             <Show
                               when={current().kind === "done"}
                               fallback={t("oId.linkingTitle", {
-                                name: clawNameFromHostname(current().hostname),
+                                name: auroNameFromHostname(current().hostname),
                               })}
                             >
                               <AddressMessage
@@ -589,7 +589,7 @@ export function showMakeReachableDialog(params: {
                                 <li class="o-id-steps__item" data-state={state()}>
                                   <span class="o-id-steps__label">
                                     {t(`oId.step_${id}`, {
-                                      name: clawNameFromHostname(current().hostname),
+                                      name: auroNameFromHostname(current().hostname),
                                       host: current().hostname,
                                     })}
                                   </span>

@@ -1,4 +1,4 @@
-import { resolveSafeTimeoutDelayMs } from "@o/gateway-client/browser";
+import { resolveSafeTimeoutDelayMs } from "@aurotrone/gateway-client/browser";
 import type { UsersGitHubAuthorizePollResult } from "../../../../packages/gateway-protocol/src/schema/users.ts";
 import type {
   ToolsGitHubAuthorizePollResult,

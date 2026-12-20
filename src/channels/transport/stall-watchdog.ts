@@ -1,4 +1,4 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import type { RuntimeEnv } from "../../runtime.js";
 
 export type StallWatchdogTimeoutMeta = {

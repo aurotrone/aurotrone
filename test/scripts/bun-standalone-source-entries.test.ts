@@ -201,7 +201,7 @@ console.log(JSON.stringify(entries.unmappedWorkers(["o.mjs", "node-compile-cache
     const { root } = fixture();
     const packageDir = path.join(root, "extensions/plugin");
     writeJsonFile(path.join(packageDir, "package.json"), {
-      name: "@o/plugin",
+      name: "@aurotrone/plugin",
       version: "1.0.0",
       type: "module",
       dependencies: { dependency: "1.0.0" },

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import path from "node:path";
 import { isMainThread } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import {
   awaitGateBeforeSettlement,

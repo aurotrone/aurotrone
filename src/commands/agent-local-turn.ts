@@ -1,4 +1,4 @@
-import { clampPositiveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { clampPositiveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { FailoverError } from "../agents/failover/error.js";
 import { measureAgentStartup } from "../agents/startup-timing.js";

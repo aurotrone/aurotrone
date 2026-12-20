@@ -1,4 +1,4 @@
-import { gatewayOriginScope } from "@o/gateway-client/browser";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
 import { flush } from "solid-js";
 import { afterEach, beforeEach, onTestFinished, vi } from "vitest";
 import type { AgentsListResult } from "../api/types.ts";

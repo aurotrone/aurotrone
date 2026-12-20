@@ -1,4 +1,4 @@
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { listAgentIds } from "../../agents/agent-scope-config.js";
 import { resolveCodeModeConfig } from "../../agents/code-mode-runtime.js";
 import { participantCodeModeBlocker } from "../../agents/embedded-agent-runner/run/participation-tool-series.js";

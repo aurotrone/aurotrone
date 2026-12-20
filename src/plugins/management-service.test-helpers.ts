@@ -52,7 +52,7 @@ export function metadataSnapshot(params: {
   };
   const record = {
     ...base.index.plugins[0]!,
-    packageName: `@o/${id}`,
+    packageName: `@aurotrone/${id}`,
     ...(origin === "global" ? { installOwner: id } : {}),
     ...(params.packageVersion ? { packageVersion: params.packageVersion } : {}),
     origin,
@@ -82,7 +82,7 @@ export const emptyMetadataSnapshot = () => ({
 export const hostedDiffsEntry = { aurotrone: { plugin: { id: "diffs" } } };
 
 export const hostedFeedDiffsEntry = {
-  id: "@o/diffs",
+  id: "@aurotrone/diffs",
   title: "Diffs",
   state: "available",
   featured: true,
@@ -90,8 +90,8 @@ export const hostedFeedDiffsEntry = {
   install: {
     candidates: [
       {
-        sourceRef: "public-clawhub",
-        package: "@o/diffs",
+        sourceRef: "public-aurohub",
+        package: "@aurotrone/diffs",
         version: "2026.6.11",
         integrity: `sha256:${"a".repeat(64)}`,
       },
@@ -107,6 +107,6 @@ export function mockHostedOfficialCatalog(
     source: "hosted",
     entries,
     feed: { schemaVersion: 1, id: "test", generatedAt: "now", sequence: 1, entries: [] },
-    metadata: { url: "https://clawhub.ai/feed", status: 200, checksum: "hash" },
+    metadata: { url: "https://aurohub.ai/feed", status: 200, checksum: "hash" },
   });
 }

@@ -1,7 +1,7 @@
 import {
   normalizeTrimmedStringList,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../../config/types.o.js";
 import { resolvePathViaExistingAncestorSync, safeRealpathSync } from "../../infra/boundary-path.js";
 import { resolveUserPath } from "../../utils.js";

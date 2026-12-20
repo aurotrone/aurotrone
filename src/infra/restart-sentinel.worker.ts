@@ -1,4 +1,4 @@
-import { isRecord as isPlainRecord } from "@o/normalization-core/record-coerce";
+import { isRecord as isPlainRecord } from "@aurotrone/normalization-core/record-coerce";
 import type {
   WorkerWriteOperationContext,
   WorkerOperationHandlers,

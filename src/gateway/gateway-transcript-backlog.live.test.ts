@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it, vi } from "vitest";
 import type { EventFrame } from "../../packages/gateway-protocol/src/schema/frames.js";
 import { createDeferred, withinTest } from "../../test/helpers/promise.js";

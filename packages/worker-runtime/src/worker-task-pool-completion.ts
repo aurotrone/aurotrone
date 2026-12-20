@@ -1,5 +1,5 @@
 import { channel as createDiagnosticsChannel } from "node:diagnostics_channel";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import type { WorkerComputePermit } from "./worker-task-capacity.js";
 import { workerTaskRetirementError, workerTaskUnavailableError } from "./worker-task-error.js";
 import type { WorkerPoolMemoryBudget } from "./worker-task-host.js";

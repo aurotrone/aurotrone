@@ -1,1 +1,1 @@
-export { sha256Hex } from "@o/normalization-core/node-crypto";
+export { sha256Hex } from "@aurotrone/normalization-core/node-crypto";

@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { setImmediate as yieldToEventLoop } from "node:timers/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, test, vi } from "vitest";
 import { runWithDiagnosticTraceContext } from "../../infra/diagnostic-trace-context.js";
 import { acquireGatewayStateOwner } from "../../infra/gateway-state-owner.js";

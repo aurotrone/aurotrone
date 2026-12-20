@@ -6,7 +6,7 @@ import { createServer } from "node:https";
 import { connect } from "node:net";
 import path from "node:path";
 import { createServer as createTlsServer } from "node:tls";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { withSqliteReadOnlyInspection } from "o/plugin-sdk/sqlite-runtime";
 import { Value } from "typebox/value";
 import { WebSocket } from "ws";

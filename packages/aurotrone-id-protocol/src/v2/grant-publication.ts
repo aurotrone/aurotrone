@@ -1,7 +1,7 @@
 import { base64urlToBytes, bytesToBase64url, utf8, type Bytes } from "../bytes.js";
 import { sha256 } from "../crypto.js";
 import { canonicalize } from "../jcs.js";
-import { hashBinding, type ClawBinding } from "./binding.js";
+import { hashBinding, type AuroBinding } from "./binding.js";
 import type { MlDsa87Verifier } from "./browser-device.js";
 import { digest, validateSigningKey } from "./ownership.js";
 
@@ -16,7 +16,7 @@ export type GrantCheckpoint = GrantPublication &
     publicationDigest: string;
   }>;
 export type GrantPublicationState = Readonly<{
-  binding: ClawBinding;
+  binding: AuroBinding;
   bindingDigest: string;
   previous: GrantCheckpoint | null;
 }>;
@@ -33,11 +33,11 @@ function validate({ membershipRevision, grantDigest, issuedAtMs }: GrantPublicat
   }
 }
 
-export async function checkPinnedBinding(binding: ClawBinding, bindingDigest: string) {
+export async function checkPinnedBinding(binding: AuroBinding, bindingDigest: string) {
   validateSigningKey(binding.gatewayKey);
   if (
     binding.v !== 2 ||
-    binding.kind !== "claw-binding" ||
+    binding.kind !== "auro-binding" ||
     binding.profile !== "ML-DSA-87" ||
     (await hashBinding(binding)) !== bindingDigest
   ) {

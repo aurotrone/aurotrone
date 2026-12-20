@@ -1,9 +1,9 @@
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   normalizeOptionalTrimmedStringList,
   normalizeUniqueTrimmedStringList,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import { isBlockedObjectKey } from "../infra/prototype-keys.js";
 import type { PluginCandidate } from "./discovery.js";

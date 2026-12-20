@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it } from "vitest";
 import { packToArchive } from "../../src/plugins/test-helpers/archive-fixtures.js";
 import { useAutoCleanupTempDirTracker } from "../helpers/temp-dir.js";
@@ -270,8 +270,8 @@ SCENARIO="$7"
 PENDING_ACTIVATION="\${11}"
 PLUGIN_FIXTURE="\${12}"
 RESIDENT_RESTART="\${13}"
-unset AUROTRONE_CLAWHUB_URL
-if [ "$PLUGIN_FIXTURE" = 1 ]; then AUROTRONE_CLAWHUB_URL=http://127.0.0.1:1; fi
+unset AUROTRONE_AUROHUB_URL
+if [ "$PLUGIN_FIXTURE" = 1 ]; then AUROTRONE_AUROHUB_URL=http://127.0.0.1:1; fi
 UPDATE_RESTART_MODE=auto-auth
 [ "$PENDING_ACTIVATION" != 1 ] || UPDATE_RESTART_MODE=manual
 AUROTRONE_STATE_DIR="$ARTIFACT_ROOT/state"

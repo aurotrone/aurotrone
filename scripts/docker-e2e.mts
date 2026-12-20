@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readDockerE2eJsonArtifact } from "./lib/docker-e2e-json-artifacts.mts";
 
 function recordOrEmpty(value: unknown) {

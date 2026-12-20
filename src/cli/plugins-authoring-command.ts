@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { replaceFileAtomic } from "@o/fs-safe/atomic";
-import { jsonSchemaValuesEqual } from "@o/normalization-core/json-schema";
+import { replaceFileAtomic } from "@aurotrone/fs-safe/atomic";
+import { jsonSchemaValuesEqual } from "@aurotrone/normalization-core/json-schema";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { root } from "../infra/fs-safe.js";
 import { formatCwdRelativePathOrAbsolute as formatOutputPath } from "../infra/safe-cwd.js";
@@ -63,7 +63,7 @@ const SCAFFOLD_RELOAD_GUIDANCE =
   "This starter lets running turns switch to a reloaded plugin at the next model step. Remove `reload.turnHandover` from `o.plugin.json` before keeping in-memory state that later calls in the same turn need.";
 
 const SUPPORTED_PLUGIN_SCAFFOLD_TYPES = ["tool", "provider", "feature"] as const;
-const CLAWHUB_PACKAGE_PUBLISH_WORKFLOW_REF = "9d49df109d4ad3dc8a6ecf05d26b39f46d294721";
+const AUROHUB_PACKAGE_PUBLISH_WORKFLOW_REF = "9d49df109d4ad3dc8a6ecf05d26b39f46d294721";
 const TOOL_PLUGIN_API_RANGE = ">=2026.5.17";
 
 function writeJsonFile(filePath: string, value: unknown): void {
@@ -360,7 +360,7 @@ export async function runPluginsInitCommand(
       scripts: {
         build: "tsc -p tsconfig.json",
         test: "vitest run --config ./vitest.config.ts",
-        validate: "npm run build && clawhub package validate . --out .clawhub-validation",
+        validate: "npm run build && aurohub package validate . --out .aurohub-validation",
       },
       files: ["dist", "o.plugin.json", "README.md"],
       peerDependencies: {
@@ -372,7 +372,7 @@ export async function runPluginsInitCommand(
         },
       },
       devDependencies: {
-        clawhub: "latest",
+        aurohub: "latest",
         aurotrone: "latest",
         typescript: "7.0.2",
         vitest: "^3.2.0",
@@ -380,12 +380,12 @@ export async function runPluginsInitCommand(
       aurotrone: {
         ...createPluginPackageMetadata(`>=${VERSION}`),
         install: {
-          clawhubSpec: `clawhub:${packageName}`,
-          defaultChoice: "clawhub",
+          aurohubSpec: `aurohub:${packageName}`,
+          defaultChoice: "aurohub",
           minHostVersion: `>=${VERSION}`,
         },
         release: {
-          publishToClawHub: true,
+          publishToAuroHub: true,
         },
       },
       pluginInspector: {
@@ -557,7 +557,7 @@ npm test
 npm run validate
 \`\`\`
 
-\`npm run validate\` builds the plugin and runs \`clawhub package validate . --out .clawhub-validation\`.
+\`npm run validate\` builds the plugin and runs \`aurohub package validate . --out .aurohub-validation\`.
 
 ## Provider Setup
 
@@ -565,30 +565,30 @@ The generated provider uses an OpenAI-compatible API shape, \`${envVar}\` for AP
 
 ## First Publish
 
-Install dependencies, log in to the ClawHub CLI, then validate and publish manually once:
+Install dependencies, log in to the AuroHub CLI, then validate and publish manually once:
 
 \`\`\`bash
 npm install
-npm exec clawhub -- login
+npm exec aurohub -- login
 npm run validate
-npm exec clawhub -- package publish .
+npm exec aurohub -- package publish .
 \`\`\`
 
-That first publish creates the ClawHub package and establishes the package managers who can configure trusted publishing.
+That first publish creates the AuroHub package and establishes the package managers who can configure trusted publishing.
 
 ## Trusted Publishing
 
 After the first publish, configure GitHub Actions OIDC publishing for future releases:
 
 \`\`\`bash
-npm exec clawhub -- package trusted-publisher set ${packageName} \\
+npm exec aurohub -- package trusted-publisher set ${packageName} \\
   --repository <owner>/<repo> \\
-  --workflow-filename clawhub-publish.yml
+  --workflow-filename aurohub-publish.yml
 \`\`\`
 
-Future release publishes can run through the manually dispatched \`.github/workflows/clawhub-publish.yml\` action without a long-lived ClawHub token. Run it first with \`dry_run=true\`, then rerun with \`dry_run=false\` after the preview is clean.
+Future release publishes can run through the manually dispatched \`.github/workflows/aurohub-publish.yml\` action without a long-lived AuroHub token. Run it first with \`dry_run=true\`, then rerun with \`dry_run=false\` after the preview is clean.
 `;
-    const workflowSource = `name: ClawHub Publish
+    const workflowSource = `name: AuroHub Publish
 
 on:
   workflow_dispatch:
@@ -605,7 +605,7 @@ jobs:
       actions: read
       contents: read
       id-token: write
-    uses: o/clawhub/.github/workflows/package-publish.yml@${CLAWHUB_PACKAGE_PUBLISH_WORKFLOW_REF}
+    uses: o/aurohub/.github/workflows/package-publish.yml@${AUROHUB_PACKAGE_PUBLISH_WORKFLOW_REF}
     with:
       dry_run: \${{ inputs.dry_run }}
 `;
@@ -615,7 +615,7 @@ jobs:
     fs.writeFileSync(path.join(rootDir, "src/index.test.ts"), testSource);
     fs.writeFileSync(path.join(rootDir, "README.md"), readmeSource);
     fs.mkdirSync(path.join(rootDir, ".github/workflows"), { recursive: true });
-    fs.writeFileSync(path.join(rootDir, ".github/workflows/clawhub-publish.yml"), workflowSource);
+    fs.writeFileSync(path.join(rootDir, ".github/workflows/aurohub-publish.yml"), workflowSource);
     writeJsonFile(path.join(rootDir, PLUGIN_MANIFEST_FILENAME), {
       id,
       name,

@@ -5,8 +5,8 @@ import {
   probePathCaseInsensitiveSync,
   probePathSuffixAliasesSync,
   resolvePathPrefixSync,
-} from "@o/fs-safe/advanced";
-import { isNotFoundPathError, isPathInside } from "@o/fs-safe/path";
+} from "@aurotrone/fs-safe/advanced";
+import { isNotFoundPathError, isPathInside } from "@aurotrone/fs-safe/path";
 import type { OConfig } from "../config/types.o.js";
 import { readClientCredentialBootstrapSource } from "../infra/client-credential-migration.js";
 import { readClientCredentialReceipt } from "../infra/client-credential-readiness.js";

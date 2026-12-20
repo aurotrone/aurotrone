@@ -1,6 +1,6 @@
 import os from "node:os";
 import path from "node:path";
-import { tryReadJson } from "@o/fs-safe/json";
+import { tryReadJson } from "@aurotrone/fs-safe/json";
 import { safeStat } from "o/plugin-sdk/path-existence-runtime";
 import { asNonArrayRecord } from "o/plugin-sdk/string-coerce-runtime";
 

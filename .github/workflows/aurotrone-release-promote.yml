@@ -138,7 +138,7 @@ jobs:
             echo "Publisher: https://github.com/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN_ID"
             echo
             if [[ "$VERIFICATION_OUTCOME" == success ]]; then
-              echo 'Core publication verified. ClawHub publishes independently and does not gate activation or closeout.'
+              echo 'Core publication verified. AuroHub publishes independently and does not gate activation or closeout.'
             else
               echo 'Publication may already be visible. If the original publisher succeeded, rerun only failed verification jobs. If it failed, inspect child outcomes before a new button run with the same prepared_artifact and aurotrone_npm_resume_run_id when core npm succeeded. A published core version without a successful child requires core-owner reconciliation. Do not rebuild or repeat an uncertain dispatch to fix a failed download.'
             fi
@@ -195,8 +195,8 @@ jobs:
       - name: Publish the verified draft
         env:
           GH_TOKEN: ${{ github.token }}
-          TOKEN: ${{ github.repository == 'aurotrone/aurotrone' && needs.publish.outputs.npm_dist_tag == 'beta' && secrets.TIDECLAW_DISCORD_BOT_TOKEN || '' }}
-          DISCORD_CLAWTRIBUTORS_CHANNEL_ID: ${{ vars.DISCORD_CLAWTRIBUTORS_CHANNEL_ID }}
+          TOKEN: ${{ github.repository == 'aurotrone/aurotrone' && needs.publish.outputs.npm_dist_tag == 'beta' && secrets.TIDEAURO_DISCORD_BOT_TOKEN || '' }}
+          DISCORD_AUROTRIBUTORS_CHANNEL_ID: ${{ vars.DISCORD_AUROTRIBUTORS_CHANNEL_ID }}
           DISCORD_RELEASE_FEEDBACK_THREAD_ID: ${{ vars.DISCORD_RELEASE_FEEDBACK_THREAD_ID }}
           DISCORD_BETA_ROLE_ID: ${{ vars.DISCORD_BETA_ROLE_ID }}
           RELEASE_TAG: ${{ needs.publish.outputs.release_tag }}

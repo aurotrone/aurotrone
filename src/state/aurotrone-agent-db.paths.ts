@@ -1,8 +1,8 @@
 import { realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { probePathSuffixAliasesSync, resolvePathPrefixSync } from "@o/fs-safe/advanced";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { probePathSuffixAliasesSync, resolvePathPrefixSync } from "@aurotrone/fs-safe/advanced";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { resolveStateDir } from "../config/paths.js";
 import { hasErrnoCode } from "../infra/errno.js";
 import { isPathInside } from "../infra/path-guards.js";

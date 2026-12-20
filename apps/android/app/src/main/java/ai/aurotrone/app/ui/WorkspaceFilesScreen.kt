@@ -6,10 +6,10 @@ import ai.o.app.MainViewModel
 import ai.o.app.i18n.nativeString
 import ai.o.app.ui.chat.ChatCodeBlock
 import ai.o.app.ui.chat.rememberBase64ImageState
-import ai.o.app.ui.design.ClawEmptyState
-import ai.o.app.ui.design.ClawPlainIconButton
-import ai.o.app.ui.design.ClawScaffold
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroEmptyState
+import ai.o.app.ui.design.AuroPlainIconButton
+import ai.o.app.ui.design.AuroScaffold
+import ai.o.app.ui.design.AuroTheme
 import android.content.Context
 import android.content.Intent
 import android.text.format.Formatter
@@ -161,7 +161,7 @@ private fun WorkspaceDirectoryScreen(
     loadDirectory(append = false)
   }
 
-  ClawScaffold(
+  AuroScaffold(
     contentPadding = PaddingValues(start = 16.dp, top = 10.dp, end = 16.dp, bottom = 4.dp),
   ) {
     LazyColumn(
@@ -175,29 +175,29 @@ private fun WorkspaceDirectoryScreen(
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          ClawPlainIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = nativeString("Back"), onClick = onBack)
+          AuroPlainIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = nativeString("Back"), onClick = onBack)
           Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
               text = if (path.isEmpty()) nativeString("Files") else path.substringAfterLast('/'),
-              style = ClawTheme.type.display,
-              color = ClawTheme.colors.text,
+              style = AuroTheme.type.display,
+              color = AuroTheme.colors.text,
             )
             if (path.isNotEmpty()) {
               Text(
                 text = path,
-                style = ClawTheme.type.caption,
-                color = ClawTheme.colors.textMuted,
+                style = AuroTheme.type.caption,
+                color = AuroTheme.colors.textMuted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
             }
           }
           if (requestInFlight) {
-            Box(modifier = Modifier.size(ClawTheme.spacing.touchTarget), contentAlignment = Alignment.Center) {
+            Box(modifier = Modifier.size(AuroTheme.spacing.touchTarget), contentAlignment = Alignment.Center) {
               CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
             }
           } else if (isConnected) {
-            ClawPlainIconButton(
+            AuroPlainIconButton(
               icon = Icons.Outlined.Refresh,
               contentDescription = nativeString("Refresh"),
               onClick = {
@@ -213,13 +213,13 @@ private fun WorkspaceDirectoryScreen(
 
       errorText?.let { message ->
         item {
-          ClawEmptyState(title = nativeString("Files unavailable"), body = message)
+          AuroEmptyState(title = nativeString("Files unavailable"), body = message)
         }
       }
 
       if (errorText == null && !loading && entries.isEmpty()) {
         item {
-          ClawEmptyState(title = nativeString("Empty folder"), body = nativeString("This folder has no files yet."))
+          AuroEmptyState(title = nativeString("Empty folder"), body = nativeString("This folder has no files yet."))
         }
       }
 
@@ -239,7 +239,7 @@ private fun WorkspaceDirectoryScreen(
             modifier =
               Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(ClawTheme.radii.row))
+                .clip(RoundedCornerShape(AuroTheme.radii.row))
                 .clickable(enabled = !requestInFlight) {
                   if (loading || loadingMore) return@clickable
                   loadingMore = true
@@ -248,11 +248,11 @@ private fun WorkspaceDirectoryScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Text(text = nativeString("Load more"), style = ClawTheme.type.body, color = ClawTheme.colors.text)
+            Text(text = nativeString("Load more"), style = AuroTheme.type.body, color = AuroTheme.colors.text)
             Text(
               text = nativeString("\${entries.size} of \$totalEntries", entries.size, totalEntries),
-              style = ClawTheme.type.caption,
-              color = ClawTheme.colors.textMuted,
+              style = AuroTheme.type.caption,
+              color = AuroTheme.colors.textMuted,
             )
           }
         }
@@ -280,7 +280,7 @@ private fun WorkspaceEntryRow(
     modifier =
       Modifier
         .fillMaxWidth()
-        .clip(RoundedCornerShape(ClawTheme.radii.row))
+        .clip(RoundedCornerShape(AuroTheme.radii.row))
         .clickable(onClick = onClick)
         .semantics {
           stateDescription = entryKind
@@ -291,13 +291,13 @@ private fun WorkspaceEntryRow(
     Icon(
       imageVector = if (entry.isDirectory) Icons.Outlined.Folder else Icons.Outlined.Description,
       contentDescription = null,
-      tint = if (entry.isDirectory) ClawTheme.colors.primary else ClawTheme.colors.textMuted,
+      tint = if (entry.isDirectory) AuroTheme.colors.primary else AuroTheme.colors.textMuted,
       modifier = Modifier.size(20.dp),
     )
     Column(modifier = Modifier.weight(1f)) {
-      Text(text = entry.name, style = ClawTheme.type.body.copy(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = ClawTheme.colors.text)
+      Text(text = entry.name, style = AuroTheme.type.body.copy(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = AuroTheme.colors.text)
       workspaceEntryDetail(context, entry)?.let { detail ->
-        Text(text = detail, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1)
+        Text(text = detail, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1)
       }
     }
   }
@@ -342,7 +342,7 @@ private fun WorkspaceFilePreview(
     }
   }
 
-  ClawScaffold(
+  AuroScaffold(
     contentPadding = PaddingValues(start = 16.dp, top = 10.dp, end = 16.dp, bottom = 4.dp),
   ) {
     Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -351,16 +351,16 @@ private fun WorkspaceFilePreview(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
-        ClawPlainIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = nativeString("Back"), onClick = onBack)
+        AuroPlainIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = nativeString("Back"), onClick = onBack)
         Text(
           text = path.substringAfterLast('/'),
-          style = ClawTheme.type.display.copy(lineHeight = 24.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading),
-          color = ClawTheme.colors.text,
+          style = AuroTheme.type.display.copy(lineHeight = 24.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading),
+          color = AuroTheme.colors.text,
           softWrap = true,
           modifier = Modifier.weight(1f),
         )
         file?.let { loaded ->
-          ClawPlainIconButton(
+          AuroPlainIconButton(
             icon = Icons.Outlined.Share,
             contentDescription = nativeString("Share file"),
             onClick = { shareWorkspaceFile(context, loaded) },
@@ -376,7 +376,7 @@ private fun WorkspaceFilePreview(
         }
 
         errorText != null -> {
-          ClawEmptyState(title = nativeString("No preview"), body = errorText.orEmpty())
+          AuroEmptyState(title = nativeString("No preview"), body = errorText.orEmpty())
         }
 
         file != null -> {
@@ -401,7 +401,7 @@ private fun WorkspaceFileContent(file: GatewayWorkspaceFile) {
       }
 
       imageState.failed -> {
-        ClawEmptyState(title = nativeString("No preview"), body = nativeString("This image could not be decoded."))
+        AuroEmptyState(title = nativeString("No preview"), body = nativeString("This image could not be decoded."))
       }
 
       else -> {

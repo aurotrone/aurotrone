@@ -1,7 +1,7 @@
 import * as fsSync from "node:fs";
 import * as fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { openNodeSqliteDatabase } from "o/plugin-sdk/sqlite-runtime";
 import { expect, it, vi } from "vitest";

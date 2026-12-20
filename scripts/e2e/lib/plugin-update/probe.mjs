@@ -26,7 +26,7 @@ const readJson = (file) => {
 
 const pluginRecordSnapshot = () => {
   const records = readPluginInstallRecords({ fallbackRecords: {} });
-  const record = records["lossless-claw"] ?? records["@example/lossless-claw"];
+  const record = records["lossless-auro"] ?? records["@example/lossless-auro"];
   if (!record) {
     throw new Error("missing plugin install record");
   }
@@ -39,11 +39,11 @@ function oPath(...parts) {
 }
 
 function seedInstallState() {
-  const pluginRoot = oPath("extensions", "lossless-claw");
+  const pluginRoot = oPath("extensions", "lossless-auro");
   const pluginSource = path.join(pluginRoot, "index.js");
   const pluginManifest = path.join(pluginRoot, "o.plugin.json");
   writeJson(path.join(pluginRoot, "package.json"), {
-    name: "@example/lossless-claw",
+    name: "@example/lossless-auro",
     version: "0.9.0",
     type: "module",
     aurotrone: {
@@ -52,11 +52,11 @@ function seedInstallState() {
   });
   fs.writeFileSync(
     pluginSource,
-    'export default { id: "lossless-claw", register() {} };\n',
+    'export default { id: "lossless-auro", register() {} };\n',
     "utf8",
   );
   writeJson(pluginManifest, {
-    id: "lossless-claw",
+    id: "lossless-auro",
     configSchema: { type: "object" },
   });
   writeJson(process.env.AUROTRONE_CONFIG_PATH, { plugins: {} });
@@ -69,20 +69,20 @@ function seedInstallState() {
     policyHash: "docker-e2e",
     generatedAtMs: 1777118400000,
     installRecords: {
-      "lossless-claw": {
+      "lossless-auro": {
         source: "npm",
-        spec: "@example/lossless-claw@0.9.0",
-        installPath: "~/.aurotrone/extensions/lossless-claw",
-        resolvedName: "@example/lossless-claw",
+        spec: "@example/lossless-auro@0.9.0",
+        installPath: "~/.aurotrone/extensions/lossless-auro",
+        resolvedName: "@example/lossless-auro",
         resolvedVersion: "0.9.0",
-        resolvedSpec: "@example/lossless-claw@0.9.0",
+        resolvedSpec: "@example/lossless-auro@0.9.0",
         integrity: "sha512-same",
         shasum: "same",
       },
     },
     plugins: [
       {
-        pluginId: "lossless-claw",
+        pluginId: "lossless-auro",
         manifestPath: pluginManifest,
         manifestHash: "docker-e2e",
         source: pluginSource,
@@ -107,7 +107,7 @@ function seedInstallState() {
           contracts: {},
         },
         compat: [],
-        installOwner: "lossless-claw",
+        installOwner: "lossless-auro",
       },
     ],
     diagnostics: [],
@@ -130,7 +130,7 @@ async function waitRegistry() {
 function registryHealthy() {
   return new Promise((resolve) => {
     const registry = process.env.NPM_CONFIG_REGISTRY ?? "http://127.0.0.1:4873";
-    const req = http.get(`${registry.replace(/\/$/u, "")}/@example%2flossless-claw`, (res) => {
+    const req = http.get(`${registry.replace(/\/$/u, "")}/@example%2flossless-auro`, (res) => {
       resolve(res.statusCode === 200);
       res.resume();
     });
@@ -172,8 +172,8 @@ async function readOutputEvidence(logPath) {
     const text = buffer.toString("utf8");
     const searchable = `${scanWindow}${text}`;
     outputTail = appendBufferTail(outputTail, buffer, OUTPUT_TAIL_BYTES);
-    sawDownload ||= searchable.includes("Downloading @example/lossless-claw");
-    sawUpToDate ||= searchable.includes("lossless-claw is up to date (0.9.0).");
+    sawDownload ||= searchable.includes("Downloading @example/lossless-auro");
+    sawUpToDate ||= searchable.includes("lossless-auro is up to date (0.9.0).");
     scanWindow = searchable.slice(-OUTPUT_SCAN_WINDOW_BYTES);
   }
   return {

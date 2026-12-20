@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { resolveNodeServiceIdentityEnvironment } from "../daemon/constants.js";
 import { HOST_ENV_SECURITY_POLICY } from "./host-env-security-policy.js";
 import { markOExecEnv, SUBAGENT_EXEC_ENV_VAR } from "./o-exec-env.js";

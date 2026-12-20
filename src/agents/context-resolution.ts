@@ -2,13 +2,13 @@ import {
   resolveClaudeOpus5ModelIdentity,
   resolveClaudeSonnet5ModelIdentity,
   supportsClaude1MContext,
-} from "@o/llm-core";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/llm-core";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import {
   normalizeConfiguredProviderCatalogModelId,
   stripSelfProviderModelPrefix,
-} from "@o/model-catalog-core/provider-model-id-normalization";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/model-catalog-core/provider-model-id-normalization";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import {
   createConfiguredProviderModelResolver,
   resolveMergedModelProviderConfig,

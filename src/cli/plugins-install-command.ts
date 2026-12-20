@@ -1,6 +1,6 @@
 import fs from "node:fs";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { readInstallPolicyWarningErrorDetails } from "../../packages/gateway-protocol/src/install-policy-warning-error-details.js";
 import type {
   PluginsInstallParams,
@@ -25,7 +25,7 @@ import {
   resolvePackageDirInstallTransaction,
 } from "../infra/install-package-dir.js";
 import { buildNpmResolutionFields } from "../infra/npm-registry-spec.js";
-import { CLAWHUB_INSTALL_ERROR_CODE } from "../plugins/clawhub.js";
+import { AUROHUB_INSTALL_ERROR_CODE } from "../plugins/aurohub.js";
 import {
   loadConfigForInstall,
   resolvePluginInstallRequestContext,
@@ -43,9 +43,9 @@ import {
 } from "../plugins/plugin-lifecycle-lease.js";
 import { defaultRuntime, type RuntimeEnv } from "../runtime.js";
 import { displayPath } from "../utils.js";
-import { resolveClawHubInstallConfirmation } from "./clawhub-install-confirmation.js";
+import { resolveAuroHubInstallConfirmation } from "./aurohub-install-confirmation.js";
 import { resolveInstallPolicyWarningAcknowledgementCliOptions } from "./install-policy-warning-acknowledgement.js";
-import { confirmNonClawHubInstall } from "./non-clawhub-install-acknowledgement.js";
+import { confirmNonAuroHubInstall } from "./non-aurohub-install-acknowledgement.js";
 import { resolvePluginCapabilityConsentCliOptions } from "./plugin-capability-consent.js";
 import {
   createPluginInstallLogger,
@@ -80,7 +80,7 @@ export async function runPluginInstallCommand(params: RunPluginInstallCommandPar
       : undefined);
   if (
     acknowledgment &&
-    !(await confirmNonClawHubInstall({
+    !(await confirmNonAuroHubInstall({
       acknowledged: opts.force,
       runtime,
       ...acknowledgment,
@@ -119,7 +119,7 @@ export async function runPluginInstallCommand(params: RunPluginInstallCommandPar
       install: gateway
         ? async (installParams) => {
             if (
-              installParams.request.source === "clawhub" &&
+              installParams.request.source === "aurohub" &&
               installParams.request.mode !== "update" &&
               installParams.confirmInstall &&
               !(await installParams.confirmInstall())
@@ -171,7 +171,7 @@ export async function runPluginInstallCommand(params: RunPluginInstallCommandPar
                 const source = details.pluginInstallSource;
                 const installSource: ManagedPluginLifecycleError["installSource"] =
                   isRecord(source) &&
-                  (source.source === "npm" || source.source === "clawhub") &&
+                  (source.source === "npm" || source.source === "aurohub") &&
                   typeof source.spec === "string"
                     ? {
                         source: source.source,
@@ -212,7 +212,7 @@ export async function runPluginInstallCommand(params: RunPluginInstallCommandPar
               }),
             ),
       logger: createPluginInstallLogger(runtime),
-      confirmInstall: resolveClawHubInstallConfirmation(),
+      confirmInstall: resolveAuroHubInstallConfirmation(),
       ...resolvePluginCapabilityConsentCliOptions({
         acceptCapabilities: opts.acceptCapabilities,
         action: "install",
@@ -234,7 +234,7 @@ export async function runPluginInstallCommand(params: RunPluginInstallCommandPar
   }
   if (!result.ok) {
     if (
-      result.code !== CLAWHUB_INSTALL_ERROR_CODE.CLAWHUB_DOWNLOAD_BLOCKED ||
+      result.code !== AUROHUB_INSTALL_ERROR_CODE.AUROHUB_DOWNLOAD_BLOCKED ||
       !result.warning?.trim()
     ) {
       runtime.error(terminalText`${result.error}`);

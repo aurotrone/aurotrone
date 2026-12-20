@@ -275,7 +275,7 @@ const portableScripts = [
   "scripts/github/resolve-release-check-artifacts.sh",
   "scripts/k8s/create-kind.sh",
   "scripts/k8s/deploy.sh",
-  "scripts/plugin-clawhub-publish.sh",
+  "scripts/plugin-aurohub-publish.sh",
   "scripts/plugin-npm-publish.sh",
   "scripts/podman/setup.sh",
   "scripts/pr",

@@ -3,9 +3,9 @@ package ai.o.app.ui
 import ai.o.app.NodeRuntime
 import ai.o.app.R
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawPlainIconButton
-import ai.o.app.ui.design.ClawScaffold
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroPlainIconButton
+import ai.o.app.ui.design.AuroScaffold
+import ai.o.app.ui.design.AuroTheme
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Configuration
@@ -76,8 +76,8 @@ internal fun ControlUiScreenFrame(
   headerActions: @Composable () -> Unit = {},
   content: @Composable BoxScope.() -> Unit,
 ) {
-  ClawScaffold(
-    contentPadding = PaddingValues(start = ClawTheme.spacing.lg, top = 14.dp, end = ClawTheme.spacing.lg, bottom = 6.dp),
+  AuroScaffold(
+    contentPadding = PaddingValues(start = AuroTheme.spacing.lg, top = 14.dp, end = AuroTheme.spacing.lg, bottom = 6.dp),
   ) {
     Column(modifier = Modifier.fillMaxSize().then(modifier), verticalArrangement = Arrangement.spacedBy(10.dp)) {
       Row(
@@ -85,21 +85,21 @@ internal fun ControlUiScreenFrame(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp),
       ) {
-        ClawPlainIconButton(
+        AuroPlainIconButton(
           icon = Icons.AutoMirrored.Filled.ArrowBack,
           contentDescription = nativeString("Back"),
           onClick = onBack,
         )
         Text(
           text = title,
-          style = ClawTheme.type.title,
-          color = ClawTheme.colors.text,
+          style = AuroTheme.type.title,
+          color = AuroTheme.colors.text,
           modifier = Modifier.weight(1f),
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
         headerActions()
-        Icon(imageVector = icon, contentDescription = null, tint = ClawTheme.colors.textMuted)
+        Icon(imageVector = icon, contentDescription = null, tint = AuroTheme.colors.textMuted)
       }
       Box(modifier = Modifier.fillMaxWidth().weight(1f), content = content)
     }
@@ -116,8 +116,8 @@ internal fun ControlUiUnavailable(
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(6.dp),
   ) {
-    Text(text = title, style = ClawTheme.type.section, color = ClawTheme.colors.text)
-    Text(text = detail, style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+    Text(text = title, style = AuroTheme.type.section, color = AuroTheme.colors.text)
+    Text(text = detail, style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
   }
 }
 

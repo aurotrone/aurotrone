@@ -1,4 +1,4 @@
-import { resolveOpenAIResponsesPayloadPolicy } from "@o/ai/internal/openai-responses-payload-policy";
+import { resolveOpenAIResponsesPayloadPolicy } from "@aurotrone/ai/internal/openai-responses-payload-policy";
 import type { StreamFn } from "../agents/runtime/index.js";
 import { supportsOpenAIResponsesFastMode } from "../llm/providers/openai-fast-mode.js";
 import { createMinimaxFastModeWrapper } from "../llm/providers/stream-wrappers/minimax.js";

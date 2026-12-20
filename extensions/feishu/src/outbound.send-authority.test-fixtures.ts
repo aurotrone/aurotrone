@@ -6,7 +6,7 @@ import * as Lark from "@larksuiteoapi/node-sdk";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { openNodeSqliteDatabase } from "o/plugin-sdk/sqlite-runtime";
 import { withServer } from "o/plugin-sdk/test-env";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 
 export const AUTH_PATH = "/open-apis/auth/v3/tenant_access_token/internal";
 export const MESSAGE_PATH = "/open-apis/im/v1/messages";
@@ -18,7 +18,7 @@ type WireRequest = { method: string; path: string; receiveIdType: string | null;
 
 export async function withFeishuTransport(
   run: (fixture: {
-    cfg: ClawdbotConfig;
+    cfg: AurotroneConfig;
     requests: WireRequest[];
     gate: () => ReturnType<typeof createDeferred<void>>;
     track: <T>(operation: Promise<T>) => Promise<T>;
@@ -73,7 +73,7 @@ export async function withFeishuTransport(
       });
     },
     async (origin) => {
-      const cfg: ClawdbotConfig = {
+      const cfg: AurotroneConfig = {
         channels: {
           feishu: {
             enabled: true,

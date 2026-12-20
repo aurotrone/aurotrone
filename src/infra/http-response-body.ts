@@ -1,5 +1,5 @@
-import { consumeResponseBytes, decodeTextPrefix } from "@o/normalization-core";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { consumeResponseBytes, decodeTextPrefix } from "@aurotrone/normalization-core";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   withResponseBodyIdleTimeout,
   withResponseBodyTimeout,

@@ -1,4 +1,4 @@
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
 import { describe, expect, it, vi } from "vitest";
 import type { ChannelsStatusResult } from "../../../../packages/gateway-protocol/src/schema/channels.ts";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

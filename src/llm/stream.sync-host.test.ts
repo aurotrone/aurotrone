@@ -1,6 +1,6 @@
 import "../test-utils/prepare-compiled-subprocesses.js";
-import { createApiRegistry, createLlmRuntime, getAiTransportHost } from "@o/ai";
-import type { StreamFunction } from "@o/llm-core";
+import { createApiRegistry, createLlmRuntime, getAiTransportHost } from "@aurotrone/ai";
+import type { StreamFunction } from "@aurotrone/llm-core";
 import { expect, it, vi } from "vitest";
 import { formatUserFacingAssistantErrorText } from "../agents/embedded-agent-helpers/error-text.js";
 import { makeAgentAssistantMessage } from "../agents/test-helpers/agent-message-fixtures.js";

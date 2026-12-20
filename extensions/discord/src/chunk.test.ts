@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { countLines, hasBalancedFences } from "o/plugin-sdk/test-fixtures";
 import { describe, expect, it } from "vitest";

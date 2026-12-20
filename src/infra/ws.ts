@@ -1,4 +1,4 @@
-import { rawDataToString as gatewayRawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString as gatewayRawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import type WebSocket from "ws";
 
 export function rawDataToString(

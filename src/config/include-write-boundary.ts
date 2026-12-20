@@ -1,6 +1,6 @@
 import nodePath from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { resolvePathViaExistingAncestorSync } from "../infra/boundary-path.js";
 import { isRecord } from "../utils.js";
 import {

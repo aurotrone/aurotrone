@@ -1,4 +1,4 @@
-import { resolveNonNegativeIntegerOption } from "@o/normalization-core/number-coercion";
+import { resolveNonNegativeIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 import type { CyberAccessProgram } from "../../../../packages/gateway-protocol/src/schema/sessions-row.js";
 import { formatThinkingLevels } from "../../../auto-reply/thinking.js";
 import type { InternalSessionEntry } from "../../../config/sessions/types.js";

@@ -1,8 +1,8 @@
 import "./missing-configured-plugin-install.suite.test-support.js";
 import fs from "node:fs";
 import path from "node:path";
-import { root as fsSafeRoot, type Root } from "@o/fs-safe/root";
-import { expectDefined } from "@o/normalization-core";
+import { root as fsSafeRoot, type Root } from "@aurotrone/fs-safe/root";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import { PLUGIN_CAPABILITY_CONSENT_REQUIRED } from "../../../../packages/gateway-protocol/src/capability-consent-error-details.js";
 import type { OConfigWithLegacyRoster } from "../../../config/legacy.roster.js";
@@ -44,7 +44,7 @@ import {
 
 const {
   expectedNpmInstallSpec,
-  expectedClawHubInstallSpec,
+  expectedAuroHubInstallSpec,
   expectedCodexInstallSpec,
   mockNpmRegistryTags,
   expectRecordFields,
@@ -65,7 +65,7 @@ const {
 const {
   writePersistedInstalledPluginIndexInstallRecordsWithLease: persistRecords,
   installPluginFromNpmSpec: installNpm,
-  installPluginFromClawHub: installClawHub,
+  installPluginFromAuroHub: installAuroHub,
 } = mocks;
 
 const { repairMissingConfiguredPluginInstalls, repairMissingPluginInstallsForIds } =
@@ -78,8 +78,8 @@ function readPluginFiles(dir: string) {
 }
 
 function matrixChannel(
-  install: { npmSpec: string; defaultChoice?: "npm" } | { clawhubSpec: string } = {
-    npmSpec: "@o/plugin-matrix@1.2.3",
+  install: { npmSpec: string; defaultChoice?: "npm" } | { aurohubSpec: string } = {
+    npmSpec: "@aurotrone/plugin-matrix@1.2.3",
   },
 ) {
   return { id: "matrix", pluginId: "matrix", meta: { label: "Matrix" }, install };
@@ -87,7 +87,7 @@ function matrixChannel(
 
 function mockMissingDiscord() {
   const records = installedRecords("discord", {
-    spec: "@o/discord",
+    spec: "@aurotrone/discord",
     installPath: "/missing/discord",
   });
   mocks.loadInstalledPluginIndexInstallRecords.mockResolvedValue(records);
@@ -95,21 +95,21 @@ function mockMissingDiscord() {
     id: "discord",
     pluginId: "discord",
     meta: { label: "Discord" },
-    install: { npmSpec: "@o/discord" },
+    install: { npmSpec: "@aurotrone/discord" },
   };
   return { records, channel };
 }
 
 function mockBundledChannel(records: ReturnType<typeof installedRecords>, rootDir?: string) {
   mocks.loadInstalledPluginIndexInstallRecords.mockResolvedValue(records);
-  mockCurrentBundledPlugin("bundleddemo", "@o/bundleddemo", rootDir);
+  mockCurrentBundledPlugin("bundleddemo", "@aurotrone/bundleddemo", rootDir);
   mocks.listChannelPluginCatalogEntries.mockReturnValue([
     {
       id: "bundleddemo",
       pluginId: "bundleddemo",
       origin: "bundled",
       meta: { label: "Matrix" },
-      install: { npmSpec: "@o/bundleddemo" },
+      install: { npmSpec: "@aurotrone/bundleddemo" },
     },
   ]);
   mocks.loadPluginMetadataSnapshot.mockReturnValue({
@@ -117,7 +117,7 @@ function mockBundledChannel(records: ReturnType<typeof installedRecords>, rootDi
       {
         id: "bundleddemo",
         origin: "bundled",
-        packageName: "@o/bundleddemo",
+        packageName: "@aurotrone/bundleddemo",
         channels: ["bundleddemo"],
       },
     ],
@@ -139,13 +139,13 @@ function mockInstalledCodex(installDir: string, version: string, spec: string) {
   const writePackageVersion = (nextVersion: string) =>
     fs.writeFileSync(
       packageFile,
-      JSON.stringify({ name: "@o/codex", version: nextVersion }),
+      JSON.stringify({ name: "@aurotrone/codex", version: nextVersion }),
     );
   writePackageVersion(version);
   const records = installedRecords("codex", {
     spec,
-    resolvedName: "@o/codex",
-    resolvedSpec: `@o/codex@${version}`,
+    resolvedName: "@aurotrone/codex",
+    resolvedSpec: `@aurotrone/codex@${version}`,
     resolvedVersion: version,
     version,
     integrity: "sha512-old-codex",
@@ -162,7 +162,7 @@ function braveRepairFixture(root: string) {
   const cfg = { tools: { web: { search: { provider: "brave" } } } } satisfies OConfig;
   const priorRecord = {
     source: "npm" as const,
-    spec: "@o/brave-plugin@2026.5.1-beta.1",
+    spec: "@aurotrone/brave-plugin@2026.5.1-beta.1",
     installPath: installDir,
   };
   mocks.resolveDefaultPluginExtensionsDir.mockReturnValue(extensionsDir);
@@ -177,7 +177,7 @@ function stageBraveReplacement(installDir: string, sourceDir: string) {
   createColdPluginFixture({
     rootDir: sourceDir,
     pluginId: "brave",
-    packageName: "@o/brave-plugin",
+    packageName: "@aurotrone/brave-plugin",
     packageVersion: "2026.5.12",
   });
   return oldPayload;
@@ -285,7 +285,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
         createColdPluginFixture({
           rootDir,
           pluginId: "codex",
-          packageName: "@o/codex",
+          packageName: "@aurotrone/codex",
           packageVersion: "2026.5.6",
           manifest: {
             contracts: { tools: widened ? ["fixture.read", "fixture.write"] : ["fixture.read"] },
@@ -294,8 +294,8 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       }
       const originalFiles = readPluginFiles(installDir);
       const records = installedRecords("codex", {
-        spec: "@o/codex",
-        resolvedSpec: "@o/codex@2026.5.6",
+        spec: "@aurotrone/codex",
+        resolvedSpec: "@aurotrone/codex@2026.5.6",
         resolvedVersion: "2026.5.6",
         integrity: "sha512-previous",
         installPath: installDir,
@@ -321,7 +321,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
             : [],
       });
       mocks.listOfficialExternalPluginCatalogEntries.mockReturnValue([
-        officialPluginEntry({ id: "codex", npmSpec: "@o/codex" }),
+        officialPluginEntry({ id: "codex", npmSpec: "@aurotrone/codex" }),
       ]);
       let committed = false;
       installNpm.mockImplementation(
@@ -334,7 +334,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
           committed = true;
           return successfulInstall({
             pluginId: "codex",
-            npmSpec: "@o/codex",
+            npmSpec: "@aurotrone/codex",
             targetDir: stageDir,
           });
         },
@@ -596,7 +596,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
   it.each([
     { source: "npm", accepted: true },
     { source: "npm-retry", accepted: false },
-    { source: "clawhub", accepted: false },
+    { source: "aurohub", accepted: false },
   ] as const)(
     "reviews doctor $source artifact capabilities through post-core convergence, accepted=$accepted",
     async ({ source, accepted }) => {
@@ -616,8 +616,8 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       mocks.resolveDefaultPluginExtensionsDir.mockReturnValue(path.join(root, "extensions"));
       mocks.listChannelPluginCatalogEntries.mockReturnValue([
         matrixChannel(
-          source === "clawhub"
-            ? { clawhubSpec: `clawhub:${packageName}@1.0.0` }
+          source === "aurohub"
+            ? { aurohubSpec: `aurohub:${packageName}@1.0.0` }
             : { npmSpec: `${packageName}@1.0.0`, defaultChoice: "npm" },
         ),
       ]);
@@ -638,7 +638,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
             version: "1.0.0",
             targetDir: artifactDir,
           }),
-          clawhub: { source: "clawhub", clawhubPackage: packageName, integrity: "sha256-matrix" },
+          aurohub: { source: "aurohub", aurohubPackage: packageName, integrity: "sha256-matrix" },
         };
       };
       if (source === "npm-retry") {
@@ -648,7 +648,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
         });
       }
       installNpm.mockImplementation(install);
-      installClawHub.mockImplementation(install);
+      installAuroHub.mockImplementation(install);
       const consent = vi.fn<PluginCapabilityConsentHandler>(async (review) => ({
         reviewToken: review.reviewToken,
       }));
@@ -791,80 +791,80 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     }
   });
 
-  it("retries the operator ClawHub selector when no beta release is published", async () => {
+  it("retries the operator AuroHub selector when no beta release is published", async () => {
     const cfg = {
       security: { installPolicy: { enabled: true } },
       update: { channel: "beta" },
       channels: { matrix: { enabled: true, homeserver: "https://matrix.example.org" } },
     } satisfies OConfig;
-    installClawHub.mockResolvedValueOnce({
+    installAuroHub.mockResolvedValueOnce({
       ok: false,
       code: "version_not_found",
-      error: "Version not found on ClawHub: @o/plugin-matrix@beta.",
+      error: "Version not found on AuroHub: @aurotrone/plugin-matrix@beta.",
     });
     mocks.listChannelPluginCatalogEntries.mockReturnValue([
-      matrixChannel({ clawhubSpec: "clawhub:@o/plugin-matrix" }),
+      matrixChannel({ aurohubSpec: "aurohub:@aurotrone/plugin-matrix" }),
     ]);
 
     const result = await repairConfiguredPlugins(cfg);
 
-    expect(mockCallArg(installClawHub, 0)).toMatchObject({
-      spec: "clawhub:@o/plugin-matrix@beta",
+    expect(mockCallArg(installAuroHub, 0)).toMatchObject({
+      spec: "aurohub:@aurotrone/plugin-matrix@beta",
     });
-    expect(mockCallArg(installClawHub, 1)).toMatchObject({
-      spec: "clawhub:@o/plugin-matrix",
+    expect(mockCallArg(installAuroHub, 1)).toMatchObject({
+      spec: "aurohub:@aurotrone/plugin-matrix",
     });
     expect(result.notices).toBeUndefined();
     expect(result.warnings).toEqual([]);
   });
 
-  it("preserves ClawHub-only install metadata and review notices", async () => {
+  it("preserves AuroHub-only install metadata and review notices", async () => {
     const cfg = {
       security: { installPolicy: { enabled: true } },
       channels: { matrix: { enabled: true, homeserver: "https://matrix.example.org" } },
     } satisfies OConfig;
     const reviewNotice =
-      "╭─ REVIEW RECOMMENDED - ClawHub has not completed a fresh clean check ─╮\n" +
+      "╭─ REVIEW RECOMMENDED - AuroHub has not completed a fresh clean check ─╮\n" +
       "│ • Status:            security scan is pending                         │\n" +
       "╰───────────────────────────────────────────────────────────────────────╯";
     const coloredReviewNotice = `\u001b[33m${reviewNotice}\u001b[39m`;
     const install = expectDefined(
-      installClawHub.getMockImplementation(),
-      "default ClawHub artifact",
+      installAuroHub.getMockImplementation(),
+      "default AuroHub artifact",
     );
-    installClawHub.mockImplementationOnce(
+    installAuroHub.mockImplementationOnce(
       async (params: { logger?: { warn?: (message: string) => void } }) => {
         params.logger?.warn?.(coloredReviewNotice);
         return install(params);
       },
     );
     mocks.listChannelPluginCatalogEntries.mockReturnValue([
-      matrixChannel({ clawhubSpec: "clawhub:@o/plugin-matrix@stable" }),
+      matrixChannel({ aurohubSpec: "aurohub:@aurotrone/plugin-matrix@stable" }),
     ]);
 
     const result = await repairConfiguredPlugins(cfg, { AUROTRONE_UPDATE_IN_PROGRESS: "1" });
 
-    const clawHubCall = expectRecordFields(mockCallArg(installClawHub), {
-      spec: await expectedClawHubInstallSpec("clawhub:@o/plugin-matrix@stable"),
+    const auroHubCall = expectRecordFields(mockCallArg(installAuroHub), {
+      spec: await expectedAuroHubInstallSpec("aurohub:@aurotrone/plugin-matrix@stable"),
       expectedPluginId: "matrix",
       config: cfg,
     });
-    expect(clawHubCall.logger).toEqual(expect.objectContaining({ terminalLinks: false }));
+    expect(auroHubCall.logger).toEqual(expect.objectContaining({ terminalLinks: false }));
     expect(installNpm).not.toHaveBeenCalled();
     expect(result.changes).toEqual([
-      'Installed missing configured plugin "matrix" from clawhub:@o/plugin-matrix@stable.',
+      'Installed missing configured plugin "matrix" from aurohub:@aurotrone/plugin-matrix@stable.',
     ]);
     expect(result.notices).toContain(reviewNotice);
     expect(result.notices?.[0]).not.toContain("\u001b");
     expect(result.warnings).toStrictEqual([]);
   });
 
-  it("adds repair warnings for blocked ClawHub update outcomes", async () => {
+  it("adds repair warnings for blocked AuroHub update outcomes", async () => {
     const records = {
       demo: {
-        source: "clawhub",
-        spec: "clawhub:@o/plugin-demo@stable",
-        clawhubPackage: "@o/plugin-demo",
+        source: "aurohub",
+        spec: "aurohub:@aurotrone/plugin-demo@stable",
+        aurohubPackage: "@aurotrone/plugin-demo",
         installPath: "/missing/demo",
       },
     };
@@ -876,9 +876,9 @@ describe("repairMissingConfiguredPluginInstalls", () => {
         {
           pluginId: "demo",
           status: "skipped",
-          code: "clawhub_download_blocked",
+          code: "aurohub_download_blocked",
           message:
-            'Skipped demo ClawHub update: ClawHub release "@o/plugin-demo@1.2.4" cannot be installed because ClawHub flagged it as blocked or malicious. Review the security details above or choose a different version. Existing installed plugin left unchanged.',
+            'Skipped demo AuroHub update: AuroHub release "@aurotrone/plugin-demo@1.2.4" cannot be installed because AuroHub flagged it as blocked or malicious. Review the security details above or choose a different version. Existing installed plugin left unchanged.',
         },
       ],
     });
@@ -890,7 +890,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     );
     expect(result.changes).toStrictEqual([]);
     expect(result.warnings).toStrictEqual([
-      'Skipped demo ClawHub update: ClawHub release "@o/plugin-demo@1.2.4" cannot be installed because ClawHub flagged it as blocked or malicious. Review the security details above or choose a different version. Existing installed plugin left unchanged.',
+      'Skipped demo AuroHub update: AuroHub release "@aurotrone/plugin-demo@1.2.4" cannot be installed because AuroHub flagged it as blocked or malicious. Review the security details above or choose a different version. Existing installed plugin left unchanged.',
     ]);
   });
 
@@ -901,9 +901,9 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     const env = { MATRIX_HOMESERVER: "https://matrix.example.org" };
     const result = await repairConfiguredPlugins({}, env);
 
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expectRecordFields(mockCallArg(installNpm), {
-      spec: "@o/plugin-matrix@1.2.3",
+      spec: "@aurotrone/plugin-matrix@1.2.3",
       extensionsDir: "/tmp/o-plugins",
       expectedPluginId: "matrix",
       trustedSourceLinkedOfficialInstall: true,
@@ -911,14 +911,14 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     const records = mockCallArg(persistRecords);
     expectRecordFields((records as Record<string, unknown>).matrix, {
       source: "npm",
-      spec: "@o/plugin-matrix@1.2.3",
+      spec: "@aurotrone/plugin-matrix@1.2.3",
       installPath: "/tmp/o-plugins/matrix",
     });
     expect(mockCallArg(persistRecords, 0, 1)).toEqual(
       expectedIndexWriteOptions({}, { ...testEnv, ...env }),
     );
     expect(result.changes).toEqual([
-      'Installed missing configured plugin "matrix" from @o/plugin-matrix@1.2.3.',
+      'Installed missing configured plugin "matrix" from @aurotrone/plugin-matrix@1.2.3.',
     ]);
     expect(result.warnings).toStrictEqual([]);
   });
@@ -939,7 +939,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       mocks.listChannelPluginCatalogEntries.mockReturnValue([
         channel,
         {
-          ...matrixChannel({ npmSpec: "@o/plugin-matrix" }),
+          ...matrixChannel({ npmSpec: "@aurotrone/plugin-matrix" }),
           trustedSourceLinkedOfficialInstall: true,
         },
       ]);
@@ -972,7 +972,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     "preserves the selected release while repairing official plugins (installed=$installed)",
     async ({ installed, expectedVersion }) => {
       const pluginId = "duckduckgo";
-      const packageName = "@o/duckduckgo-plugin";
+      const packageName = "@aurotrone/duckduckgo-plugin";
       const coreVersion = "2026.9.3";
       const latestVersion = "2026.9.4";
       const config: OConfig = {
@@ -1091,7 +1091,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
 
     const result = await repairConfiguredPlugins(cfg);
 
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(installNpm).not.toHaveBeenCalled();
     expect(persistRecords).not.toHaveBeenCalled();
     expect(result).toEqual({ changes: [], warnings: [], records: {} });
@@ -1106,14 +1106,14 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     fs.mkdirSync(bundledRoot, { recursive: true });
     const env = { ...testEnv, AUROTRONE_DEV_SOURCE_ROOT: sourceRoot };
     const records = installedRecords("bundleddemo", {
-      spec: "@o/bundleddemo",
+      spec: "@aurotrone/bundleddemo",
       installPath: "/missing/bundleddemo",
     });
     const cfg = mockBundledChannel(records, bundledRoot);
     const result = await repairConfiguredPlugins(cfg, env);
 
     expect(mocks.updateNpmInstalledPlugins).not.toHaveBeenCalled();
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(installNpm).not.toHaveBeenCalled();
     expect(persistRecords).toHaveBeenCalledWith(
       {},
@@ -1132,14 +1132,14 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     const installPath = path.join(root, "payload");
     const repairedPath = path.join(root, "repaired");
     fs.mkdirSync(repairedPath);
-    fs.writeFileSync(path.join(repairedPath, "package.json"), '{"name":"@o/google-meet"}');
+    fs.writeFileSync(path.join(repairedPath, "package.json"), '{"name":"@aurotrone/google-meet"}');
     fs.mkdirSync(installPath);
 
     const records = {
       "google-meet": {
         source: "npm",
-        spec: "@o/google-meet",
-        resolvedName: "@o/google-meet",
+        spec: "@aurotrone/google-meet",
+        resolvedName: "@aurotrone/google-meet",
         installPath,
       },
     };
@@ -1151,16 +1151,16 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       successfulUpdate("google-meet", repairedRecords),
     );
     mocks.loadPluginMetadataSnapshot.mockReturnValue({
-      plugins: [{ id: "google-meet", origin: "npm", packageName: "@o/google-meet" }],
+      plugins: [{ id: "google-meet", origin: "npm", packageName: "@aurotrone/google-meet" }],
       diagnostics: [],
     });
-    mockCurrentBundledPlugin("google-meet", "@o/google-meet");
+    mockCurrentBundledPlugin("google-meet", "@aurotrone/google-meet");
     mocks.listOfficialExternalPluginCatalogEntries.mockReturnValue([
       {
         id: "google-meet",
         label: "Google Meet",
-        install: { npmSpec: "@o/google-meet" },
-        aurotrone: { id: "google-meet", install: { npmSpec: "@o/google-meet" } },
+        install: { npmSpec: "@aurotrone/google-meet" },
+        aurotrone: { id: "google-meet", install: { npmSpec: "@aurotrone/google-meet" } },
       },
     ]);
 
@@ -1174,19 +1174,19 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     expect(result.outcomes).toBeUndefined();
   });
 
-  it("keeps clawhub install records whose package names only share a bundled prefix", async () => {
+  it("keeps aurohub install records whose package names only share a bundled prefix", async () => {
     const records = {
       bundleddemo: {
-        source: "clawhub",
-        spec: "clawhub:@o/bundleddemo-fork@stable",
-        clawhubPackage: "@o/bundleddemo-fork",
+        source: "aurohub",
+        spec: "aurohub:@aurotrone/bundleddemo-fork@stable",
+        aurohubPackage: "@aurotrone/bundleddemo-fork",
         installPath: "/missing/bundleddemo-fork",
       },
     };
     const result = await repairConfiguredPlugins(mockBundledChannel(records));
 
     expect(mocks.updateNpmInstalledPlugins).not.toHaveBeenCalled();
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(installNpm).not.toHaveBeenCalled();
     expect(persistRecords).not.toHaveBeenCalled();
     expect(result).toEqual({ changes: [], warnings: [], records });
@@ -1201,7 +1201,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       useManifestCatalogResolvers();
       const root = tempDirs.make("o-orphaned-plugin-repair-");
       const npmRoot = path.join(root, "npm");
-      const packageName = "@o/codex";
+      const packageName = "@aurotrone/codex";
       const packageDir =
         layout === "legacy"
           ? path.join(npmRoot, "node_modules", ...packageName.split("/"))
@@ -1292,7 +1292,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
         mode: "update",
         trustedSourceLinkedOfficialInstall: true,
       });
-      expect(installClawHub).not.toHaveBeenCalled();
+      expect(installAuroHub).not.toHaveBeenCalled();
       expect(consent).not.toHaveBeenCalled();
       expect(result.warnings).toEqual([]);
       expect(fixtures.every((fixture) => !fs.existsSync(fixture.runtimeMarker))).toBe(true);
@@ -1314,7 +1314,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     const detail =
       'Skipped package-manager repair for configured plugin "discord" during package update; rerun "aurotrone doctor --fix" after the update completes.';
     expect(mocks.updateNpmInstalledPlugins).not.toHaveBeenCalled();
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(installNpm).not.toHaveBeenCalled();
     expect(persistRecords).not.toHaveBeenCalled();
     expect(result).toEqual({
@@ -1329,12 +1329,12 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     const records = {
       brave: {
         source: "npm" as const,
-        spec: "@o/brave-plugin",
+        spec: "@aurotrone/brave-plugin",
         installPath: "/tmp/o-plugins/brave",
       },
       discord: {
         source: "npm" as const,
-        spec: "@o/discord",
+        spec: "@aurotrone/discord",
         installPath: "/tmp/o-plugins/discord",
       },
     };
@@ -1359,12 +1359,12 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       {
         id: "codex",
         label: "Codex",
-        install: { npmSpec: "@o/codex", defaultChoice: "npm" },
+        install: { npmSpec: "@aurotrone/codex", defaultChoice: "npm" },
       },
       {
         id: "diagnostics-otel",
         label: "Diagnostics OpenTelemetry",
-        install: { npmSpec: "@o/diagnostics-otel", defaultChoice: "npm" },
+        install: { npmSpec: "@aurotrone/diagnostics-otel", defaultChoice: "npm" },
       },
     ]);
 
@@ -1380,7 +1380,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     expect(mocks.updateNpmInstalledPlugins).toHaveBeenCalledWith(
       expect.objectContaining({ pluginIds: ["brave", "discord"], skipDisabledPlugins: true }),
     );
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(installNpm).not.toHaveBeenCalled();
     expect(result).toEqual({ changes: [], warnings: [], records });
   });
@@ -1389,7 +1389,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     installNpm.mockResolvedValueOnce(
       successfulInstall({
         pluginId: "codex",
-        npmSpec: "@o/codex",
+        npmSpec: "@aurotrone/codex",
         version: VERSION,
       }),
     );
@@ -1402,7 +1402,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
         spec: expectedCodexInstallSpec(),
       }),
     );
-    expect(result.records.codex).toMatchObject({ spec: "@o/codex", version: VERSION });
+    expect(result.records.codex).toMatchObject({ spec: "@aurotrone/codex", version: VERSION });
     expect(result.warnings).toEqual([]);
   });
 
@@ -1439,14 +1439,14 @@ describe("repairMissingConfiguredPluginInstalls", () => {
   it("preserves exact npm selector intent when refreshing a stale Codex runtime plugin", async () => {
     const installDir = tempDirs.make("o-plugin-stub-repair-");
     const installedVersion = "2026.5.6";
-    mockInstalledCodex(installDir, installedVersion, `@o/codex@${installedVersion}`);
+    mockInstalledCodex(installDir, installedVersion, `@aurotrone/codex@${installedVersion}`);
     mocks.loadPluginMetadataSnapshot.mockReturnValue(codexSnapshot(installedVersion));
     const expectedIntegrity = "sha512-new-codex";
-    const expectedSpec = `@o/codex@${VERSION}`;
+    const expectedSpec = `@aurotrone/codex@${VERSION}`;
     installNpm.mockResolvedValueOnce(
       successfulInstall({
         pluginId: "codex",
-        npmSpec: "@o/codex",
+        npmSpec: "@aurotrone/codex",
         version: VERSION,
         resolution: { integrity: "sha512-new-codex" },
       }),
@@ -1455,7 +1455,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       {
         id: "codex",
         label: "Codex",
-        install: { npmSpec: "@o/codex", defaultChoice: "npm", expectedIntegrity },
+        install: { npmSpec: "@aurotrone/codex", defaultChoice: "npm", expectedIntegrity },
       },
     ]);
 
@@ -1480,16 +1480,16 @@ describe("repairMissingConfiguredPluginInstalls", () => {
         expectedIntegrity,
       }),
     );
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(result.changes).toEqual([
-      `Refreshed stale configured plugin "codex" from @o/codex@${VERSION}.`,
+      `Refreshed stale configured plugin "codex" from @aurotrone/codex@${VERSION}.`,
     ]);
     expectRecordFields(result.records.codex, {
       source: "npm",
       spec: expectedSpec,
       installPath: "/tmp/o-plugins/codex",
       version: VERSION,
-      resolvedName: "@o/codex",
+      resolvedName: "@aurotrone/codex",
       resolvedVersion: VERSION,
       resolvedSpec: expectedSpec,
       integrity: "sha512-new-codex",
@@ -1526,7 +1526,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       const { records, packageFile, writePackageVersion } = mockInstalledCodex(
         installDir,
         installedVersion,
-        "@o/codex",
+        "@aurotrone/codex",
       );
       mocks.loadPluginMetadataSnapshot.mockImplementation(() => {
         const { version } = JSON.parse(fs.readFileSync(packageFile, "utf8")) as { version: string };
@@ -1536,13 +1536,13 @@ describe("repairMissingConfiguredPluginInstalls", () => {
         writePackageVersion(selectedVersion);
         return successfulInstall({
           pluginId: "codex",
-          npmSpec: "@o/codex",
+          npmSpec: "@aurotrone/codex",
           targetDir: installDir,
           version: selectedVersion,
         });
       });
       mocks.listOfficialExternalPluginCatalogEntries.mockReturnValue([
-        officialPluginEntry({ id: "codex", npmSpec: "@o/codex" }),
+        officialPluginEntry({ id: "codex", npmSpec: "@aurotrone/codex" }),
       ]);
       const params = {
         cfg: {
@@ -1556,13 +1556,13 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       if (refresh) {
         expect(installNpm).toHaveBeenCalledOnce();
         expectRecordFields(mockCallArg(installNpm), {
-          spec: `@o/codex@${selectedVersion}`,
+          spec: `@aurotrone/codex@${selectedVersion}`,
           expectedPluginId: "codex",
           trustedSourceLinkedOfficialInstall: true,
           mode: "update",
         });
         expect(firstPass.changes).toEqual([
-          `Refreshed stale configured plugin "codex" from @o/codex@${selectedVersion}.`,
+          `Refreshed stale configured plugin "codex" from @aurotrone/codex@${selectedVersion}.`,
         ]);
         expect(firstPass.pluginInventoryChanged).toBe(true);
         expect(firstPass.notices).toContain(
@@ -1575,11 +1575,11 @@ describe("repairMissingConfiguredPluginInstalls", () => {
         }
         expectRecordFields(firstPass.records.codex, {
           source: "npm",
-          spec: "@o/codex",
+          spec: "@aurotrone/codex",
           installPath: installDir,
           version: selectedVersion,
           resolvedVersion: selectedVersion,
-          resolvedSpec: `@o/codex@${selectedVersion}`,
+          resolvedSpec: `@aurotrone/codex@${selectedVersion}`,
         });
       } else {
         expect(installNpm).not.toHaveBeenCalled();
@@ -1629,7 +1629,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       env: testEnv,
     });
 
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(installNpm).not.toHaveBeenCalled();
     expect(result).toEqual({ changes: [], warnings: [], records: {} });
   });
@@ -1651,7 +1651,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
         id: "feishu",
         pluginId: "feishu",
         meta: { label: "Feishu" },
-        install: { npmSpec: "@o/feishu" },
+        install: { npmSpec: "@aurotrone/feishu" },
         trustedSourceLinkedOfficialInstall: true,
       },
     ]);
@@ -1663,25 +1663,25 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       env: testEnv,
     });
 
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(installNpm).not.toHaveBeenCalled();
     expect(persistRecords).not.toHaveBeenCalled();
     expect(result).toEqual({ changes: [], warnings: [], records: {} });
   });
 
-  it.each(["npm", "clawhub"] as const)(
+  it.each(["npm", "aurohub"] as const)(
     "preserves %s updater warnings at the correct severity",
     async (source) => {
-      const notice = source === "clawhub";
-      const spec = notice ? "clawhub:@o/plugin-demo@1.0.0" : "@o/plugin-demo@1.0.0";
+      const notice = source === "aurohub";
+      const spec = notice ? "aurohub:@aurotrone/plugin-demo@1.0.0" : "@aurotrone/plugin-demo@1.0.0";
       const record = {
         source,
         spec,
         installPath: "/missing/demo",
-        ...(notice ? { clawhubPackage: "@o/plugin-demo" } : {}),
+        ...(notice ? { aurohubPackage: "@aurotrone/plugin-demo" } : {}),
       };
       const message = notice
-        ? "╭─ ClawHub Security Audit ────────────────────────────────╮\n" +
+        ? "╭─ AuroHub Security Audit ────────────────────────────────╮\n" +
           "│ Outcome: Review                                        │\n" +
           "╰───────────────────────────────────────────────────────────────────────╯"
         : 'Could not repair aurotrone peer link for "demo" at /tmp/o-plugins/demo: permission denied';
@@ -1715,9 +1715,9 @@ describe("repairMissingConfiguredPluginInstalls", () => {
 
   it("replaces a configured official channel plugin when only its channel is configured", async () => {
     const pluginId = "slack";
-    const npmSpec = "@o/slack";
-    const priorSpec = "@o/slack@2026.5.12-beta.1";
-    const targetDir = "/tmp/o-npm/node_modules/@o/slack";
+    const npmSpec = "@aurotrone/slack";
+    const priorSpec = "@aurotrone/slack@2026.5.12-beta.1";
+    const targetDir = "/tmp/o-npm/node_modules/@aurotrone/slack";
     const cfg = { channels: { slack: { enabled: true, botToken: "xoxb-test" } } };
     const extensionsDir = path.join(tempDirs.make("o-plugin-stub-repair-"), "extensions");
     const installDir = path.join(extensionsDir, pluginId);
@@ -1728,9 +1728,9 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       source: "npm",
       spec: priorSpec,
       installPath: installDir,
-      clawhubPackage: npmSpec,
-      clawhubChannel: "official",
-      clawhubUrl: "https://clawhub.ai",
+      aurohubPackage: npmSpec,
+      aurohubChannel: "official",
+      aurohubUrl: "https://aurohub.ai",
     });
     mocks.loadInstalledPluginIndexInstallRecords.mockResolvedValue(records);
     mocks.loadPluginMetadataSnapshot.mockReturnValue(brokenPluginSnapshot(pluginId, installDir));
@@ -1777,15 +1777,15 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     fs.writeFileSync(path.join(installDir, "package.json"), JSON.stringify({ name: "brave" }));
     mockBrokenBraveInstall(installDir, {
       source: "npm",
-      spec: "@o/brave-plugin@2026.5.1-beta.1",
-      clawhubPackage: "@o/brave-plugin",
-      clawhubChannel: "official",
-      clawhubUrl: "https://clawhub.ai",
+      spec: "@aurotrone/brave-plugin@2026.5.1-beta.1",
+      aurohubPackage: "@aurotrone/brave-plugin",
+      aurohubChannel: "official",
+      aurohubUrl: "https://aurohub.ai",
     });
     installNpm.mockResolvedValueOnce(
       successfulInstall({
         pluginId: "brave",
-        npmSpec: "@o/brave-plugin",
+        npmSpec: "@aurotrone/brave-plugin",
         version: "2026.5.12",
       }),
     );
@@ -1808,7 +1808,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       installNpm.mockResolvedValueOnce(
         successfulInstall({
           pluginId: "brave",
-          npmSpec: "@o/brave-plugin",
+          npmSpec: "@aurotrone/brave-plugin",
           version: "2026.5.12",
           targetDir: replacementDir,
         }),
@@ -1977,7 +1977,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
           return attachPluginInstallTransaction(
             successfulInstall({
               pluginId: "brave",
-              npmSpec: "@o/brave-plugin",
+              npmSpec: "@aurotrone/brave-plugin",
               version: "2026.5.12",
               targetDir: replacementDir,
             }),
@@ -2134,24 +2134,24 @@ describe("repairMissingConfiguredPluginInstalls", () => {
   it.each(
     // prettier-ignore
     [
-    ["installs the official llama.cpp plugin for configured local memory embeddings", "llama-cpp", "@o/llama-cpp-provider", "2026.6.2", {
+    ["installs the official llama.cpp plugin for configured local memory embeddings", "llama-cpp", "@aurotrone/llama-cpp-provider", "2026.6.2", {
         id: "llama-cpp",
         label: "llama.cpp Provider",
         aurotrone: {
           plugin: { id: "llama-cpp", label: "llama.cpp Provider" },
           contracts: { embeddingProviders: ["local"] },
-          install: { npmSpec: "@o/llama-cpp-provider", defaultChoice: "npm" as const, },
+          install: { npmSpec: "@aurotrone/llama-cpp-provider", defaultChoice: "npm" as const, },
         },
-        install: { npmSpec: "@o/llama-cpp-provider", defaultChoice: "npm" as const, },
+        install: { npmSpec: "@aurotrone/llama-cpp-provider", defaultChoice: "npm" as const, },
       }, { memory: { search: { provider: "local" } }, agents: { defaults: {} } }],
-    ["does not let runtime fallback metadata override official catalog install specs", "acpx", "@o/acpx", "2026.5.2-beta.2", {
+    ["does not let runtime fallback metadata override official catalog install specs", "acpx", "@aurotrone/acpx", "2026.5.2-beta.2", {
         id: "acpx",
         label: "ACPX Runtime",
-        install: { npmSpec: "@o/acpx", defaultChoice: "npm" as const },
+        install: { npmSpec: "@aurotrone/acpx", defaultChoice: "npm" as const },
       }, { acp: { backend: "acpx" } }],
-    ["installs an external media-understanding provider selected only by media config", "groq", "@o/groq-provider", undefined, officialPluginEntry({
+    ["installs an external media-understanding provider selected only by media config", "groq", "@aurotrone/groq-provider", undefined, officialPluginEntry({
         id: "groq",
-        npmSpec: "@o/groq-provider",
+        npmSpec: "@aurotrone/groq-provider",
         label: "Groq",
         manifest: { contracts: { mediaUnderstandingProviders: ["groq"] } },
       }), {
@@ -2171,7 +2171,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       expectedPluginId: pluginId,
       trustedSourceLinkedOfficialInstall: true,
     });
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(result.changes).toEqual([
       `Installed missing configured plugin "${pluginId}" from ${expectedNpmInstallSpec(npmSpec)}.`,
     ]);
@@ -2181,8 +2181,8 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     const cfg: OConfig = { plugins: { deny: ["brave"] } };
     const env = { BRAVE_API_KEY: "brave-key" };
     const packages = [
-      ["brave", "@o/brave-plugin", "BRAVE_API_KEY"],
-      ["perplexity", "@o/perplexity-plugin", "PERPLEXITY_API_KEY"],
+      ["brave", "@aurotrone/brave-plugin", "BRAVE_API_KEY"],
+      ["perplexity", "@aurotrone/perplexity-plugin", "PERPLEXITY_API_KEY"],
     ] as const;
     mocks.listOfficialExternalPluginCatalogEntries.mockReturnValue(
       packages.map(([id, npmSpec, envVar]) =>
@@ -2201,7 +2201,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     const result = await repairConfiguredPlugins(cfg, env);
 
     expect(installNpm).not.toHaveBeenCalled();
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(Object.keys(result.records)).toEqual([]);
     expect(result.changes).toEqual([]);
     expect(result.warnings).toEqual([]);
@@ -2225,7 +2225,7 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     });
 
     expect(installNpm).not.toHaveBeenCalled();
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(persistRecords).not.toHaveBeenCalled();
     expect(result.changes).toEqual([]);
     expect(fs.readFileSync(sourcePath, "utf8")).toBe(source);
@@ -2236,13 +2236,13 @@ describe("repairMissingConfiguredPluginInstalls", () => {
     mocks.listOfficialExternalPluginCatalogEntries.mockReturnValue([
       officialPluginEntry({
         id: "firecrawl",
-        npmSpec: "@o/firecrawl-plugin",
+        npmSpec: "@aurotrone/firecrawl-plugin",
         label: "Firecrawl",
         manifest: {},
       }),
     ]);
     installNpm.mockResolvedValueOnce(
-      successfulInstall({ pluginId: "firecrawl", npmSpec: "@o/firecrawl-plugin" }),
+      successfulInstall({ pluginId: "firecrawl", npmSpec: "@aurotrone/firecrawl-plugin" }),
     );
 
     const env = { FIRECRAWL_API_KEY: "firecrawl-key" };
@@ -2255,12 +2255,12 @@ describe("repairMissingConfiguredPluginInstalls", () => {
       env: { ...testEnv, ...env },
     });
     expectRecordFields(mockCallArg(installNpm), {
-      spec: expectedNpmInstallSpec("@o/firecrawl-plugin"),
+      spec: expectedNpmInstallSpec("@aurotrone/firecrawl-plugin"),
       expectedPluginId: "firecrawl",
       trustedSourceLinkedOfficialInstall: true,
     });
     expect(result.changes).toEqual([
-      `Installed missing configured plugin "firecrawl" from ${expectedNpmInstallSpec("@o/firecrawl-plugin")}.`,
+      `Installed missing configured plugin "firecrawl" from ${expectedNpmInstallSpec("@aurotrone/firecrawl-plugin")}.`,
     ]);
   });
 });

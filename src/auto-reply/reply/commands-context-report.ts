@@ -1,7 +1,7 @@
-import { formatCompactTokenCount } from "@o/normalization-core";
-import { estimateTokensFromChars } from "@o/normalization-core/cjk-chars";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { formatCompactTokenCount } from "@aurotrone/normalization-core";
+import { estimateTokensFromChars } from "@aurotrone/normalization-core/cjk-chars";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { resolveSessionAgentIds } from "../../agents/agent-scope.js";
 import {
   analyzeBootstrapBudget,

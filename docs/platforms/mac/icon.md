@@ -13,12 +13,12 @@ Scope: macOS app (`apps/macos`). Rendering: `CritterIconRenderer.makeIcon(...)`.
 
 Inside the Mac app's Dashboard, choose a Dock icon in **Settings → This Mac → Dock icon**:
 
-- **Original** (default): the original Molty silhouette on a paper tile.
-- **Heritage**: the legacy README lobster with its raised claw.
-- **Clawmark**: a bold, sculpted lobster pincer.
-- **Origami**: a folded, faceted Molty.
-- **Pincer**: a single claw silhouette with a rounded, flowing wrist.
-- **Open C**: a circular claw with two opposing pincer tips.
+- **Original** (default): the original Auro silhouette on a paper tile.
+- **Heritage**: the legacy README lobster with its raised assistant.
+- **Auromark**: a bold, sculpted lobster pincer.
+- **Origami**: a folded, faceted Auro.
+- **Pincer**: a single assistant silhouette with a rounded, flowing wrist.
+- **Open C**: a circular assistant with two opposing pincer tips.
 
 Each design has light and dark artwork.
 Original uses native icon styling, including the setting in

@@ -1,7 +1,7 @@
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.js";
 import { defaultSlotIdForKey } from "../plugins/slots.js";
 

@@ -1,5 +1,5 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import {
   envInvocationUsesModifiers,
   parseEnvInvocationPrelude,

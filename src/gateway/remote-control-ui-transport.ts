@@ -5,7 +5,7 @@ import {
   type IncomingMessage,
 } from "node:http";
 import { duplexPair, Writable } from "node:stream";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import { WebSocket, createWebSocketStream } from "../../packages/gateway-client/src/websocket.js";
 import {
   GatewayControlUiIngressError,

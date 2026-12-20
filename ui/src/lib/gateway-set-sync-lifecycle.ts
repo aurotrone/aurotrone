@@ -1,4 +1,4 @@
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
 import type { ApplicationGateway } from "../app/gateway.ts";
 import { createGatewayRetryOwner } from "./gateway-retry.ts";
 import { listen } from "./reactive/listener.ts";

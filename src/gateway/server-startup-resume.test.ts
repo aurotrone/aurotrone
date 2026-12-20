@@ -1,7 +1,7 @@
 import "../agents/prepared-model-runtime.js";
 import "./server-start.js";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { writeOpenAiResponsesText } from "../../test/helpers/openai-responses-sse.js";
 import { createDeferred, withinTest } from "../../test/helpers/promise.js";
@@ -109,7 +109,7 @@ it(
     );
     const cfg = {
       cron: { enabled: false },
-      agents: { defaults: model.defaults, entries: { roboclaw: {} } },
+      agents: { defaults: model.defaults, entries: { roboauro: {} } },
       models: model.models,
       plugins: { slots: { memory: "none" } },
       tools: { profile: "minimal" },
@@ -129,13 +129,13 @@ it(
       state.stateDir,
       cfg,
       person.id,
-      "roboclaw",
+      "roboauro",
     );
     const targets = (["killed", "killed", "done", undefined, "done"] as const).map(
       (status, index) => {
         const target = {
-          agentId: "roboclaw",
-          sessionKey: `agent:roboclaw:dashboard:restart-${index}`,
+          agentId: "roboauro",
+          sessionKey: `agent:roboauro:dashboard:restart-${index}`,
         };
         replaceSessionEntrySync(target, {
           sessionId: `restart-${index}`,
@@ -178,7 +178,7 @@ it(
       sessionEvents.enqueueSessionEventForHost(
         "Synthetic event arriving during restart recovery.",
         {
-          agentId: "roboclaw",
+          agentId: "roboauro",
           sessionKey,
           source: "plugin",
           abortSignal: signal,

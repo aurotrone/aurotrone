@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeBoundedOptionalString } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeBoundedOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { Value } from "typebox/value";
 import {
   SessionCatalogSourceProfileRelationSchema,

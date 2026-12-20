@@ -1,4 +1,4 @@
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type { AutoFallbackPrimaryProbe } from "../../agents/agent-scope.js";
 import type { ModelCatalogEntry } from "../../agents/model-catalog.types.js";
 import type { PreparedCandidateModelProfile } from "../../agents/model-profile.types.js";

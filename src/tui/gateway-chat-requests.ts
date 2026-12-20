@@ -1,4 +1,4 @@
-import { asOptionalRecord, readStringField } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
 import {
   GatewayClientRequestError,
   GatewayClientRequestTimeoutError,

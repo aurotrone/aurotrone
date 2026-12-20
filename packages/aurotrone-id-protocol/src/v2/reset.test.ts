@@ -8,8 +8,8 @@ import {
   issueOwnerKit,
   nativeMlDsa87 as verifier,
   nativeRecoveryMlDsa87 as provider,
-  prepareClawBinding,
-  prepareClawReset,
+  prepareAuroBinding,
+  prepareAuroReset,
   prepareGrantSnapshot,
   prepareResetSuccessor,
   proveOwnership,
@@ -32,14 +32,14 @@ async function setup() {
   if (request.kind !== "setup" || request.initial.role !== "owner") {
     throw new Error("Expected setup vector");
   }
-  const prior = await prepareClawBinding({
+  const prior = await prepareAuroBinding({
     ...request,
     kind: request.kind,
     initial: { ...request.initial, role: request.initial.role },
   });
   expect(await prior.verify(receipt, verifier)).toBe(true);
   const { binding, bindingDigest } = prior;
-  const { accountId, clawId, generation, role, rootPin } = binding;
+  const { accountId, auroId, generation, role, rootPin } = binding;
   const old = await provider.derive(new Uint8Array(32).fill(1));
   const initial = { binding, bindingDigest, previous: null };
   const first = await signDiscoveryProjection(
@@ -68,7 +68,7 @@ async function setup() {
         grant: { accountId, role, grantId: "old-owner", scopeDigest },
         registration: {
           accountId,
-          clawId,
+          auroId,
           generation,
           role,
           rootPin,
@@ -116,7 +116,7 @@ async function setup() {
   const host = await provider.derive(randomBytes(32));
   const gatewayKey = bytesToBase64url(host.publicKey);
   const issued = await issueOwnerKit(
-    { clawId, accountId, generation: "fresh-generation" },
+    { auroId, accountId, generation: "fresh-generation" },
     await gatewayKeyId(gatewayKey),
     provider,
   );
@@ -137,7 +137,7 @@ async function setup() {
     audience: request.audience,
     challenge: fresh(),
   };
-  const plan = await prepareClawReset(reset);
+  const plan = await prepareAuroReset(reset);
   const state = { binding: plan.binding, bindingDigest: plan.bindingDigest, previous: null };
   const next = await signGrantPublication(
     state,
@@ -182,7 +182,7 @@ describe("v2 full reset evidence", () => {
   it("requires retiring Gateway continuity and both fresh keys without the old owner kit", async () => {
     const { current, issued, reset, plan, evidence, proof, signatures, text, replacement } =
       await setup();
-    const independent = await prepareClawReset(reset);
+    const independent = await prepareAuroReset(reset);
     const checked = await independent.prepareProof(evidence, verifier);
     expect(checked.resetDigest).toBe(proof.resetDigest);
     expect(await checked.verify(text)).toMatchObject({
@@ -227,7 +227,7 @@ describe("v2 full reset evidence", () => {
       { currentGateway: signatures.gateway },
       { code: "synthetic" },
       { binding: { ...plan.binding, hostname: "other.example.test" } },
-      { binding: { ...plan.binding, clawId: "other" } },
+      { binding: { ...plan.binding, auroId: "other" } },
     ]) {
       expect(await checked.verify(canonicalize({ ...signatures, ...change }))).toBeNull();
     }
@@ -244,7 +244,7 @@ describe("v2 full reset evidence", () => {
       { current: { ...current, route: { ...current.route, routeDigest: fresh() } } },
     ]) {
       const different = await (
-        await prepareClawReset({ ...reset, ...change })
+        await prepareAuroReset({ ...reset, ...change })
       ).prepareProof(evidence, verifier);
       expect(await different.verify(text)).toBeNull();
       const mixed = canonicalize({
@@ -297,11 +297,11 @@ describe("v2 full reset evidence", () => {
       { accountId: "other" },
     ]) {
       await expect(
-        prepareClawReset({ ...reset, successor: { ...reset.successor, ...change } }),
+        prepareAuroReset({ ...reset, successor: { ...reset.successor, ...change } }),
       ).rejects.toThrow();
     }
     await expect(
-      prepareClawReset({
+      prepareAuroReset({
         ...reset,
         current: { ...current, binding: { ...current.binding, hostname: "changed.example.test" } },
       }),
@@ -309,7 +309,7 @@ describe("v2 full reset evidence", () => {
   });
   it("does not accept normal setup or upgrade intent as reset possession", async () => {
     const { plan, reset, host, issued, proof, signatures } = await setup();
-    const setupPlan = await prepareClawBinding({
+    const setupPlan = await prepareAuroBinding({
       kind: "setup",
       initial: { ...issued.context, hostname: plan.binding.hostname },
       ownerKey: plan.binding.ownerKey,

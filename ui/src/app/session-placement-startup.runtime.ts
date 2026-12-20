@@ -1,4 +1,4 @@
-import { sleepWithAbort } from "@o/retry";
+import { sleepWithAbort } from "@aurotrone/retry";
 import type { GatewaySessionRow } from "../api/types.ts";
 import { t } from "../i18n/index.ts";
 import { registerNewSessionRuntimeEnglish } from "../i18n/locales/en-new-session-runtime.ts";

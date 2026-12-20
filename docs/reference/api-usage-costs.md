@@ -36,7 +36,7 @@ Map of Aurotrone features that can call paid provider APIs, where each reads its
 **CLI usage windows** (provider quotas, not per-message cost)
 
 - `aurotrone status --usage` and `aurotrone channels list` show provider **usage windows** as `X% left`.
-- Usage-window providers, checked against 2026.9.3: Anthropic, ClawRouter, DeepSeek, GitHub Copilot, MiniMax, OpenAI (covers ChatGPT/Codex OAuth/token auth), OpenRouter, Venice, xAI, Xiaomi, Xiaomi Token Plan, and z.ai. Provider plugins supply these snapshots, so an installed plugin can add one. See [Models CLI](/cli/models) and [Channels CLI](/cli/channels) for the full provider/flag list.
+- Usage-window providers, checked against 2026.9.3: Anthropic, AuroRouter, DeepSeek, GitHub Copilot, MiniMax, OpenAI (covers ChatGPT/Codex OAuth/token auth), OpenRouter, Venice, xAI, Xiaomi, Xiaomi Token Plan, and z.ai. Provider plugins supply these snapshots, so an installed plugin can add one. See [Models CLI](/cli/models) and [Channels CLI](/cli/channels) for the full provider/flag list.
 - MiniMax's raw `usage_percent` / `usagePercent` fields report remaining quota, so Aurotrone inverts them; count-based fields win when present. If the response includes a `model_remains` array, Aurotrone picks the chat-model entry, derives the window label from timestamps when needed, and includes the model name in the plan label.
 - Usage auth comes from provider-specific hooks when available, otherwise Aurotrone falls back to matching OAuth/API-key credentials from auth profiles, env, or config.
 

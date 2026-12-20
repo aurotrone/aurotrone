@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { expect, it } from "vitest";
 import { listGitTrackedFiles } from "../test-utils/repo-files.js";
 import type { PackageManifest, PluginManifest } from "./manifest.js";
@@ -59,7 +59,7 @@ it.each<[string, (record: ReturnType<typeof readBundledPluginRecords>[number]) =
   [
     "package names stay anchored to the plugin id with an approved suffix",
     ({ packageName, manifestId }) =>
-      ALLOWED_PACKAGE_SUFFIXES.some((suffix) => packageName === `@o/${manifestId}${suffix}`),
+      ALLOWED_PACKAGE_SUFFIXES.some((suffix) => packageName === `@aurotrone/${manifestId}${suffix}`),
   ],
   [
     "directories match the plugin id unless explicitly allowlisted",

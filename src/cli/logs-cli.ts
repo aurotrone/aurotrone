@@ -1,15 +1,15 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
 import {
   coerceErrorMessage as normalizeErrorMessage,
   toStringifiedError,
-} from "@o/normalization-core/error-coercion";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import {
   resolveIntegerOption,
   resolvePositiveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { Command } from "commander";
 import {
   GATEWAY_CLIENT_MODES,

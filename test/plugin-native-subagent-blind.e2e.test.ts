@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { asRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, onTestFinished, vi } from "vitest";
 import {
   GATEWAY_CLIENT_IDS,

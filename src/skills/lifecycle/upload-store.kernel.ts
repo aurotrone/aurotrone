@@ -3,7 +3,7 @@ import {
   asDateTimestampMs,
   isFutureDateTimestampMs,
   resolveExpiresAtMsFromDurationMs,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import {
   executeSqliteQuerySync,
   executeSqliteQueryTakeFirstSync,

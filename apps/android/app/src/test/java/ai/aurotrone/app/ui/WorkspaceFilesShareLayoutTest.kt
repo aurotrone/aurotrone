@@ -9,7 +9,7 @@ import ai.o.app.SecurePrefs
 import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.gateway.ErrorShape
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -145,7 +145,7 @@ class WorkspaceFilesShareLayoutTest {
           }
         }
       CompositionLocalProvider(LocalContext provides context) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           Box(Modifier.size(360.dp, 800.dp).clipToBounds()) {
             WorkspaceFilesScreen(viewModel = model, onBack = {})
           }

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { prepareFilesystemRestrictedLaunch } from "@o/proc-safe/filesystem-launch";
+import { prepareFilesystemRestrictedLaunch } from "@aurotrone/proc-safe/filesystem-launch";
 import { resolveOPackageRootSync } from "../infra/o-root.js";
 import { isPathInside } from "../infra/path-guards.js";
 import { removeTemporaryArtifacts } from "../infra/temp-artifact-cleanup.js";

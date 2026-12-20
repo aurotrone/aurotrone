@@ -1,4 +1,4 @@
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { createAgentRunDirectAbortError } from "../agents/run-termination.js";
 import { getRuntimeConfig } from "../config/config.js";
 import { retainPreparedSessionGenerationFacts } from "../config/sessions/session-accessor.sqlite-entry-cache-publication-state.js";

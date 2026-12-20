@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeWindowsPathForComparison } from "@o/fs-safe/path";
+import { normalizeWindowsPathForComparison } from "@aurotrone/fs-safe/path";
 
 export function instructionPathKey(value: string): string {
   if (!/^(?:[a-z]:[\\/]|[\\/]{2})/iu.test(value)) {

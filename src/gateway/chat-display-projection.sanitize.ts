@@ -1,12 +1,12 @@
-import { estimateBase64DecodedBytes } from "@o/media-core/base64";
+import { estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
 import {
   asFiniteNumber,
   asPositiveFiniteNumber,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import {
   asOptionalObjectRecord as readObjectRecord,
   asOptionalRecord as readRecord,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import { prepareAgentRunReplyText } from "../agents/agent-run-terminal-reply.js";
 import { decodeRequesterOrigin } from "../agents/requester-origin.js";
 import { normalizeContextUsage, normalizeUsage } from "../agents/usage.js";

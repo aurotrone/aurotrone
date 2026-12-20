@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { captureMethodCall } from "../../../../test/helpers/capture-method-call.js";
 import {

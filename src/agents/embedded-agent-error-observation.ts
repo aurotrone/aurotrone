@@ -1,8 +1,8 @@
-import { stableStringify } from "@o/normalization-core";
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { readLoggingConfig } from "../logging/config.js";
 import { getDefaultRedactPatterns, redactSensitiveText } from "../logging/redact.js";
 import { parseApiErrorInfo } from "../shared/assistant-error-format.js";

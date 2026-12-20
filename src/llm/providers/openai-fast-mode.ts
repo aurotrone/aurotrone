@@ -1,10 +1,10 @@
-import { resolveOpenAIResponsesPayloadPolicy } from "@o/ai/internal/openai-responses-payload-policy";
-import { normalizeFastMode } from "@o/normalization-core/string-coerce";
+import { resolveOpenAIResponsesPayloadPolicy } from "@aurotrone/ai/internal/openai-responses-payload-policy";
+import { normalizeFastMode } from "@aurotrone/normalization-core/string-coerce";
 
 export {
   normalizeOpenAIServiceTier,
   type OpenAIServiceTier,
-} from "@o/ai/internal/openai-responses-payload-policy";
+} from "@aurotrone/ai/internal/openai-responses-payload-policy";
 
 export type OpenAIFastMode = boolean | "ultrafast";
 

@@ -1,5 +1,5 @@
-import { asFiniteNumber, asSafeIntegerInRange } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asFiniteNumber, asSafeIntegerInRange } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
 function readMetaValue<T>(
   meta: Record<string, unknown> | null | undefined,

@@ -85,7 +85,7 @@ it("clones through native Git after two truncated HTTP pack responses", async ()
         ...process.env,
         GIT_CONFIG_COUNT: "1",
         GIT_CONFIG_KEY_0: `url.http://127.0.0.1:${reservation.claim.port}/repository.git.insteadOf`,
-        GIT_CONFIG_VALUE_0: "https://github.com/o/o.git",
+        GIT_CONFIG_VALUE_0: "https://github.com/aurotrone/aurotrone.git",
         GIT_TERMINAL_PROMPT: "0",
       },
     });

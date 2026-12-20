@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { racePromiseWithAbortSignal } from "../../../packages/retry/src/index.js";
 import type { OConfig } from "../../config/types.o.js";
 import type { UsageOverviewLoad } from "../../infra/session-cost-usage-overview-load.js";

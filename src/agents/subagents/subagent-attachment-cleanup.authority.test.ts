@@ -1,11 +1,11 @@
-import type { RootRemoveOptions } from "@o/fs-safe/root";
+import type { RootRemoveOptions } from "@aurotrone/fs-safe/root";
 import { beforeEach, expect, it, vi } from "vitest";
 import { createEnteredGate } from "../entered-gate.test-support.js";
 import { cleanupMaterializedSubagentAttachments } from "./subagent-attachment-cleanup.js";
 
 const mocks = vi.hoisted(() => ({ root: vi.fn() }));
 vi.mock("../../infra/fs-safe.js", async () => ({
-  FsSafeError: (await import("@o/fs-safe/errors")).FsSafeError,
+  FsSafeError: (await import("@aurotrone/fs-safe/errors")).FsSafeError,
   root: mocks.root,
 }));
 vi.mock("./subagent-attachment-paths.js", () => ({

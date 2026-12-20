@@ -44,7 +44,7 @@ import {
   captureSkillLibraryPreparation,
   prepareSkillLibrarySelection,
 } from "../library/selection.js";
-import { CLAWHUB_SKILL_ARCHIVE_ROOT_MARKERS } from "../lifecycle/clawhub-store.js";
+import { AUROHUB_SKILL_ARCHIVE_ROOT_MARKERS } from "../lifecycle/aurohub-store.js";
 import { loadSingleSkillDirectory } from "../loading/local-loader.js";
 import { createSyntheticSourceInfo, type Skill } from "../loading/skill-contract.js";
 import { shouldSyncSkillPath } from "../loading/skill-paths.js";
@@ -87,7 +87,7 @@ export async function resolveExplicitSkillResource(
     loadSingleSkillDirectory({
       skillDir,
       rootRealPath,
-      fileName: CLAWHUB_SKILL_ARCHIVE_ROOT_MARKERS.find(
+      fileName: AUROHUB_SKILL_ARCHIVE_ROOT_MARKERS.find(
         (name) => name === path.basename(selection.path),
       ),
       source: "o-resources",
@@ -335,7 +335,7 @@ export async function prepareSkillResourceDelivery(
     }
     if (!files.some((file) => file.path === "SKILL.md")) {
       const marker = path.win32.basename(skill.filePath);
-      if (CLAWHUB_SKILL_ARCHIVE_ROOT_MARKERS.some((name) => name === marker)) {
+      if (AUROHUB_SKILL_ARCHIVE_ROOT_MARKERS.some((name) => name === marker)) {
         files = files.map((file) =>
           (marker === "SKILL.md" ? file.path.toLowerCase() === "skill.md" : file.path === marker)
             ? { ...file, path: "SKILL.md" }

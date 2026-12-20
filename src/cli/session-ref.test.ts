@@ -266,7 +266,7 @@ describe("session target resolution", () => {
   });
 
   it("uses transport connection details for configured-remote bare refs", async () => {
-    const url = "wss://claw.example.ts.net/base";
+    const url = "wss://auro.example.ts.net/base";
     callGatewayMock.mockRejectedValue(
       transportError(url, "timeout", "gateway timeout after 10000ms"),
     );
@@ -277,7 +277,7 @@ describe("session target resolution", () => {
         gateway: { config: { gateway: { mode: "remote", remote: { url } } } },
       }),
     ).rejects.toThrow(
-      /Could not reach gateway wss:\/\/claw\.example\.ts\.net\/base[\s\S]*Tailscale/u,
+      /Could not reach gateway wss:\/\/auro\.example\.ts\.net\/base[\s\S]*Tailscale/u,
     );
   });
 

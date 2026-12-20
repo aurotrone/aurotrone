@@ -1,8 +1,8 @@
 import {
   asPositiveInteger,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/number-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { logVerbose } from "../globals.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";

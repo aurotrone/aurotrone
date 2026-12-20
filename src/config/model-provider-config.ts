@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { stripSelfProviderModelPrefix } from "@o/model-catalog-core/provider-model-id-normalization";
-import { asOptionalRecord as readRecord } from "@o/normalization-core/record-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { stripSelfProviderModelPrefix } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
+import { asOptionalRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ProviderRouteOverridePresence } from "../plugin-sdk/provider-model-types.js";
 import type { ModelDefinitionConfig, ModelProviderConfig } from "./types.models.js";
 import type { OConfig } from "./types.o.js";

@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { removeOutboxPayloads } from "./outbox-payload-store.runtime.ts";
 import type { StoredComposerState } from "./outbox-store-codec.ts";
 import type { ComposerStorageTarget } from "./outbox-store-scope.ts";

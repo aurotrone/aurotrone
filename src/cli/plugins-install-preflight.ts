@@ -7,7 +7,7 @@ import { resolveMarketplaceInstallShortcut } from "../plugins/marketplace.js";
 import { tracePluginLifecyclePhaseAsync } from "../plugins/plugin-lifecycle-trace.js";
 import type { RuntimeEnv } from "../runtime.js";
 import { formatCliCommand } from "./command-format.js";
-import { NON_CLAWHUB_INSTALL_FORCE_FLAG } from "./non-clawhub-install-acknowledgement.js";
+import { NON_AUROHUB_INSTALL_FORCE_FLAG } from "./non-aurohub-install-acknowledgement.js";
 import { resolveBundledInstallOption } from "./plugins-install-bundled.js";
 
 export type RunPluginInstallCommandParams = {
@@ -37,10 +37,10 @@ type ResolvedPluginInstallSourcePlan = Extract<
 
 function resolveMarketplaceOptionError(opts: RunPluginInstallCommandParams["opts"]): string | null {
   if (opts.link) {
-    return `--link is not supported with --marketplace. Remove --link, or install a local path with ${formatCliCommand(`aurotrone plugins install --link <path> ${NON_CLAWHUB_INSTALL_FORCE_FLAG}`)}.`;
+    return `--link is not supported with --marketplace. Remove --link, or install a local path with ${formatCliCommand(`aurotrone plugins install --link <path> ${NON_AUROHUB_INSTALL_FORCE_FLAG}`)}.`;
   }
   if (opts.pin) {
-    return `--pin is not supported with --marketplace. Use ${formatCliCommand(`aurotrone plugins install <plugin> --marketplace <name> ${NON_CLAWHUB_INSTALL_FORCE_FLAG}`)} without --pin.`;
+    return `--pin is not supported with --marketplace. Use ${formatCliCommand(`aurotrone plugins install <plugin> --marketplace <name> ${NON_AUROHUB_INSTALL_FORCE_FLAG}`)} without --pin.`;
   }
   return null;
 }
@@ -50,10 +50,10 @@ function resolveSourceOptionError(
   sourcePlan: ResolvedPluginInstallSourcePlan,
 ): string | null {
   if (sourcePlan.request.source === "git" && opts.link) {
-    return `--link is not supported with git: installs. Use ${formatCliCommand(`aurotrone plugins install git:<repo>@<ref> ${NON_CLAWHUB_INSTALL_FORCE_FLAG}`)} for Git installs or ${formatCliCommand(`aurotrone plugins install --link <path> ${NON_CLAWHUB_INSTALL_FORCE_FLAG}`)} for local paths.`;
+    return `--link is not supported with git: installs. Use ${formatCliCommand(`aurotrone plugins install git:<repo>@<ref> ${NON_AUROHUB_INSTALL_FORCE_FLAG}`)} for Git installs or ${formatCliCommand(`aurotrone plugins install --link <path> ${NON_AUROHUB_INSTALL_FORCE_FLAG}`)} for local paths.`;
   }
   if (sourcePlan.request.source === "git" && opts.pin) {
-    return `--pin is not supported with git: installs. Pin the ref in the spec instead, for example ${formatCliCommand(`aurotrone plugins install git:<repo>@<ref> ${NON_CLAWHUB_INSTALL_FORCE_FLAG}`)}.`;
+    return `--pin is not supported with git: installs. Pin the ref in the spec instead, for example ${formatCliCommand(`aurotrone plugins install git:<repo>@<ref> ${NON_AUROHUB_INSTALL_FORCE_FLAG}`)}.`;
   }
   if (
     opts.pin &&
@@ -64,7 +64,7 @@ function resolveSourceOptionError(
     return "--pin is only supported with npm registry installs.";
   }
   if (opts.link && sourcePlan.request.source !== "local") {
-    return `--link requires a local path. Run ${formatCliCommand(`aurotrone plugins install --link <path> ${NON_CLAWHUB_INSTALL_FORCE_FLAG}`)}.`;
+    return `--link requires a local path. Run ${formatCliCommand(`aurotrone plugins install --link <path> ${NON_AUROHUB_INSTALL_FORCE_FLAG}`)}.`;
   }
   return null;
 }
@@ -143,7 +143,7 @@ export async function resolvePluginInstallPreflight(params: RunPluginInstallComm
   }
   const source = sourcePlan?.request.source;
   const request =
-    source && ["npm-pack", "git", "clawhub", "bundled", "official"].includes(source)
+    source && ["npm-pack", "git", "aurohub", "bundled", "official"].includes(source)
       ? { ...requestResolution.request, installKind: "plugin" as const }
       : requestResolution.request;
 

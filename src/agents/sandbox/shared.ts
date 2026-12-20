@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { resolveUserPath } from "../../infra/home-dir.js";
 import { normalizeAgentId, resolveAgentIdFromSessionKey } from "../../routing/session-key.js";
 import { DEFAULT_AGENT_WORKSPACE_DIR } from "../workspace-default.js";

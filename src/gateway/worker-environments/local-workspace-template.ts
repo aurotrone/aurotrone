@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sha256Hex as digest } from "@o/normalization-core/node-crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { sha256Hex as digest } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { parse as parseYaml } from "yaml";
 import {
   prepareSandboxDependencyTemplate,

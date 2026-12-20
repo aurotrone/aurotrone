@@ -108,7 +108,7 @@ function writeToken(stateDir: string, token: string): void {
 function runOp(body: string, params: Parameters<typeof runResolver>[0] = {}) {
   const opPath = path.join(fixtureWorkspace.dir, "op");
   writeOpScript(opPath, body);
-  return runResolver({ ...params, env: { CLAW_1PASSWORD_OP: opPath, ...params.env } });
+  return runResolver({ ...params, env: { AURO_1PASSWORD_OP: opPath, ...params.env } });
 }
 
 function expectFailure(result: Awaited<ReturnType<typeof runResolver>>) {
@@ -154,7 +154,7 @@ function runResolver(params: {
       env: {
         ...process.env,
         OP_SERVICE_ACCOUNT_TOKEN: "",
-        CLAW_1PASSWORD_OP: "",
+        AURO_1PASSWORD_OP: "",
         AUROTRONE_STATE_DIR: stateDir,
         ...params.env,
       },
@@ -317,7 +317,7 @@ describe("1Password SecretRef resolver", () => {
       const result = await runResolver({
         cwd: tempDir,
         env: {
-          CLAW_1PASSWORD_OP: process.execPath,
+          AURO_1PASSWORD_OP: process.execPath,
           HOME: path.join(tempDir, "wrong-home"),
           ...directories,
         },
@@ -339,7 +339,7 @@ describe("1Password SecretRef resolver", () => {
   });
 
   it("requires an absolute op CLI path", async () => {
-    expectFailure(await runResolver({ env: { CLAW_1PASSWORD_OP: "op" } }));
+    expectFailure(await runResolver({ env: { AURO_1PASSWORD_OP: "op" } }));
   });
 
   it("rejects oversized batches before reading credentials or starting op", async () => {
@@ -349,7 +349,7 @@ describe("1Password SecretRef resolver", () => {
     );
     const result = await runResolver({
       ids,
-      env: { CLAW_1PASSWORD_OP: "/does/not/exist/op" },
+      env: { AURO_1PASSWORD_OP: "/does/not/exist/op" },
       token: null,
     });
 
@@ -372,7 +372,7 @@ describe("1Password SecretRef resolver", () => {
       token: "x".repeat(DEFAULT_SECRET_FILE_MAX_BYTES + 1),
     },
   ])("$name", async ({ token }) => {
-    expectFailure(await runResolver({ env: { CLAW_1PASSWORD_OP: process.execPath }, token }));
+    expectFailure(await runResolver({ env: { AURO_1PASSWORD_OP: process.execPath }, token }));
   });
 
   it(
@@ -412,7 +412,7 @@ while true; do sleep 1; done
 
       const resultPromise = runResolver({
         cwd: tempDir,
-        env: { CLAW_1PASSWORD_OP: opPath },
+        env: { AURO_1PASSWORD_OP: opPath },
         resolverExecutablePath: timeoutResolverPath,
       });
       let descendantPid: number | undefined;
@@ -515,7 +515,7 @@ process.stdout.write("head");
       fs.symlinkSync(targetPath, tokenPath);
 
       const result = await runResolver({
-        env: { CLAW_1PASSWORD_OP: process.execPath, AUROTRONE_STATE_DIR: stateDir },
+        env: { AURO_1PASSWORD_OP: process.execPath, AUROTRONE_STATE_DIR: stateDir },
         token: null,
       });
 

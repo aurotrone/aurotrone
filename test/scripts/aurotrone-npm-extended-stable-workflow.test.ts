@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it } from "vitest";
 import { parse } from "yaml";
 import {
@@ -107,7 +107,7 @@ function runPluginCompatibilityGate(options: { hasScript: boolean; relationship:
 it.each([
   { RELEASE_TAG: "v2026.9.1-alpha.1", RELEASE_NPM_DIST_TAG: "alpha" },
   { RELEASE_NPM_DIST_TAG: "alpha" },
-  { GITHUB_REF: "refs/heads/tideclaw/alpha/2026-09-25-1200Z" },
+  { GITHUB_REF: "refs/heads/tideauro/alpha/2026-09-25-1200Z" },
 ])("rejects retired alpha at npm publication and preflight boundaries: %j", (overrides) => {
   for (const [path, job, name] of [
     [workflowPath, "publish_o_npm", "Validate tag input format"],
@@ -335,7 +335,7 @@ it.each<[string, string, AdmissionOptions, number]>([
   ["protected publisher", publisherRef, {}, 0],
   ["feature branch", "refs/heads/feature/recovery", {}, 1],
   ["release branch with candidate override", "refs/heads/release/2026.8.1", {}, 1],
-  ["Tideclaw branch", "refs/heads/tideclaw/alpha/2026-09-25-1200Z", {}, 1],
+  ["Tideauro branch", "refs/heads/tideauro/alpha/2026-09-25-1200Z", {}, 1],
   ["extended-stable branch", "refs/heads/extended-stable/2026.8.33", {}, 1],
   ["ordinary tag", "refs/tags/v2026.8.34", {}, 1],
   ["wrong candidate month", publisherRef, { candidate: "extended-stable/2026.7.33" }, 1],

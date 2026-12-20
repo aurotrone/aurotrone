@@ -1,17 +1,17 @@
 import assert from "node:assert/strict";
-import { buildOpenAICompletionsParams } from "@o/ai/transports";
+import { buildOpenAICompletionsParams } from "@aurotrone/ai/transports";
 import {
   createAssistantMessageEventStream,
   type AssistantMessage,
   type Model,
   type StreamFn,
   type Tool,
-} from "@o/llm-core";
-import { REPETITIVE_OUTPUT_ERROR_CODE } from "@o/llm-core/types";
+} from "@aurotrone/llm-core";
+import { REPETITIVE_OUTPUT_ERROR_CODE } from "@aurotrone/llm-core/types";
 import {
   CHARS_PER_TOKEN_ESTIMATE,
   estimateStringTokenPressure,
-} from "@o/normalization-core/cjk-chars";
+} from "@aurotrone/normalization-core/cjk-chars";
 import { describe, expect, it, vi } from "vitest";
 import { parseCompactionDetails } from "../../../../packages/agent-core/src/harness/compaction/compaction-details.js";
 import {

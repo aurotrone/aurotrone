@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import { expectText } from "../test-utils/text-assertions.js";
 import { appendCronJobScratchPrompt, buildCronCommandBody } from "./run-prompt.js";

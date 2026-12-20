@@ -1,6 +1,6 @@
-import { imageMimeFromFormat } from "@o/media-core/mime";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { imageMimeFromFormat } from "@aurotrone/media-core/mime";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 import type {
   ComputerActParams,

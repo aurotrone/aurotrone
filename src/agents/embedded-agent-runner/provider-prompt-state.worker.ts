@@ -1,4 +1,4 @@
-import { estimateStringTokenPressure } from "@o/normalization-core/cjk-chars";
+import { estimateStringTokenPressure } from "@aurotrone/normalization-core/cjk-chars";
 import { serveWorkerTasks } from "../../infra/worker-task-server.js";
 import { fingerprintMessage } from "./prompt-cache-history.js";
 import { prepareProviderPrompt } from "./provider-prompt-serialization.js";

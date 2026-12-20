@@ -31,7 +31,7 @@ it("copies built UI assets without loading the source build toolchain", () => {
   }
   const plugin = fixtureFiles(files.file("extensions/fixture"));
   const generation = `dist/control-ui/${"a".repeat(64)}`;
-  plugin.json("package.json", { name: "@o/fixture", type: "module" });
+  plugin.json("package.json", { name: "@aurotrone/fixture", type: "module" });
   plugin.json("o.plugin.json", { id: "fixture" });
   plugin.json("dist/o.plugin.json", { controlUi: { entry: `${generation}/index.js` } });
   plugin.write(`${generation}/index.js`, 'export const label = "Fixture";\n');
@@ -60,7 +60,7 @@ it("serializes concurrent Settings builders with checkout artifact writers", asy
   fs.symlinkSync(path.resolve("node_modules"), path.join(root, "node_modules"), "junction");
   files.json("package.json", { type: "module" });
   plugin.json("package.json", {
-    name: "@o/fixture",
+    name: "@aurotrone/fixture",
     type: "module",
     aurotrone: { extensions: ["./index.ts"], controlUi: "./browser.ts" },
   });

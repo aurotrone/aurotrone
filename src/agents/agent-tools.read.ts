@@ -1,5 +1,5 @@
 import path from "node:path";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { Static, TSchema } from "typebox";
 import { Value } from "typebox/value";
 import { sniffMimeFromBase64 } from "../media/sniff-mime-from-base64.js";

@@ -1,4 +1,4 @@
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { ModelProviderConfig } from "../config/types.models.js";
 import type { Model, ModelRequestHeaders } from "../llm/types.js";
 import {

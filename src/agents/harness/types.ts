@@ -1,4 +1,4 @@
-import type { ProviderModelRef as ModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ProviderModelRef as ModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { NativeSubagentsSnapshot } from "../../../packages/gateway-protocol/src/schema/native-subagents.js";
 import type { SessionToolOverrides } from "../../config/sessions/types.js";
 import type { OConfig } from "../../config/types.o.js";

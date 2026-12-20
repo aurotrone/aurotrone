@@ -159,7 +159,7 @@ Run `aurotrone infer audio providers` to see providers on this host.
 
 | Provider id  | Plugin                                      | Availability                                                    | Manifest default model          |
 | ------------ | ------------------------------------------- | --------------------------------------------------------------- | ------------------------------- |
-| `clawrouter` | [clawrouter](/plugins/reference/clawrouter) | Included in Aurotrone                                            | `gpt-4o-transcribe`             |
+| `aurorouter` | [aurorouter](/plugins/reference/aurorouter) | Included in Aurotrone                                            | `gpt-4o-transcribe`             |
 | `deepgram`   | [deepgram](/plugins/reference/deepgram)     | Included in Aurotrone                                            | `nova-3`                        |
 | `deepinfra`  | [deepinfra](/plugins/reference/deepinfra)   | [Install separately](/plugins/reference/deepinfra#distribution) | `openai/whisper-large-v3-turbo` |
 | `elevenlabs` | [elevenlabs](/plugins/reference/elevenlabs) | Included in Aurotrone                                            | `scribe_v2`                     |

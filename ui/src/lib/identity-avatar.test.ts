@@ -191,7 +191,7 @@ describe("resolveAvatar profile-id senders", () => {
       expect(
         resolveAvatar({
           id: "c3e32452-0467-47e5-aafa-233cd5dae29f",
-          name: "steipete",
+          name: "aarav",
           profileAvatarUrl,
           identity: {
             type: "observation",

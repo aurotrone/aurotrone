@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { DatabaseSync } from "node:sqlite";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { getAsyncWorkSignal } from "../shared/async-work-scope.js";
 import type { PostgresSyncConnection } from "./postgres-sync/connection.js";
 import { resolveSqliteInspectionSignal } from "./sqlite-readonly-worker-context.js";

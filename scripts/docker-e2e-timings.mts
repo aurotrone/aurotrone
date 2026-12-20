@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readDockerE2eJsonArtifact } from "./lib/docker-e2e-json-artifacts.mts";
 import { parsePositiveInt } from "./lib/numeric-options.mjs";
 

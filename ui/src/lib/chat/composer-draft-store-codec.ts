@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { isSessionPermissionMode } from "../protocol-validators.generated/session-input.js";
 import { isStoredAttachmentData, type StoredAttachment } from "./attachment-storage.ts";
 import type {

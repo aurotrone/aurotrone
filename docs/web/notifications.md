@@ -100,7 +100,7 @@ On iPhone and iPad, Web Push is available only after two steps. First, install t
 
 **Test all browsers** asks the Gateway to push a test message to every registered browser subscription. Tests intentionally check transport only. Approval requests are targeted to authorized device bindings. **Unsubscribe** removes the current browser's endpoint from the Gateway only when its paired device and user profile still own the subscription. It then unsubscribes locally. Reconnecting under another profile can transfer the browser subscription only with its existing subscription keys. Knowing an endpoint alone cannot change its owner or remove it.
 
-Browser notifications open inside the browser that subscribed. A browser that subscribed through the Aurotrone ID loader opens the page on the claw's Aurotrone ID address without a Gateway handoff. Otherwise it would be switched to `gateway.publicOrigin`, which it may not be able to reach.
+Browser notifications open inside the browser that subscribed. A browser that subscribed through the Aurotrone ID loader opens the page on the assistant's Aurotrone ID address without a Gateway handoff. Otherwise it would be switched to `gateway.publicOrigin`, which it may not be able to reach.
 
 The Gateway sends Web Push directly to the browser vendor's push service. This works with a self-hosted Gateway and does not use the O-hosted iOS relay. Subscription endpoints must be public HTTPS hosts: the Gateway refuses loopback, private-network and link-local endpoints at registration and again at delivery, including names that resolve to them. The `198.18.0.0/15` range used by fake-IP proxies stays allowed. When the Gateway reaches the internet through an HTTP proxy (`NODE_USE_ENV_PROXY` or its managed proxy), Web Push still goes through that proxy.
 
@@ -134,7 +134,7 @@ Open **Settings → Notifications → Chat apps**. Each linked account is listed
 - Categories use your **Account defaults** unless the account overrides them. Quiet hours and the agent filter always come from the account defaults.
 - **Message detail** defaults to **Private** for chat apps, whatever the browser default is. Private messages say only what happened, such as "An agent has a question for you."
 - Each message links to the conversation, question, approval, or automation in the Control UI. The link's address is chosen when the message is sent:
-  - While [Aurotrone ID remote access](/concepts/experimental-features#o-id-remote-access) serves the claw, the link uses the claw's Aurotrone ID address, `https://<name>-<account tag>.<loaderDomain>`. That means the claw is linked, its tunnel is running, its keys are accepted, and Discovery hasn't replaced its binding.
+  - While [Aurotrone ID remote access](/concepts/experimental-features#o-id-remote-access) serves the assistant, the link uses the assistant's Aurotrone ID address, `https://<name>-<account tag>.<loaderDomain>`. That means the assistant is linked, its tunnel is running, its keys are accepted, and Discovery hasn't replaced its binding.
   - Otherwise, the link uses `gateway.publicOrigin`.
   - Without either, the message has no link.
 
@@ -152,7 +152,7 @@ Each channel renders the presentation natively where it can. For example, an **A
     "type": "section",
     "text": {
       "type": "mrkdwn",
-      "text": "*<https://claw.example/chat/research/login-fix|Login fix>*"
+      "text": "*<https://assistant.example/chat/research/login-fix|Login fix>*"
     }
   },
   {
@@ -170,7 +170,7 @@ Telegram sends a bold link as the title, and Discord a bold Markdown link in mes
 ```text
 Login fix
 Fixed the redirect loop and pushed the branch. Nothing is needed from you.
-https://claw.example/chat/research/login-fix
+https://assistant.example/chat/research/login-fix
 ```
 
 Messages go only to direct messages with you. Aurotrone never posts a notification to a group, channel, or shared thread, and never falls back to one. A channel that cannot address you directly is skipped. Some channels can only message people who already have a conversation with the bot: a Telegram user must have started the bot, a Discord user must share a server with the bot, and Matrix or Google Chat need an existing direct message. Those sends fail once per notification; Aurotrone does not retry them.
@@ -190,7 +190,7 @@ An approval alert reaches the person who requested it, or anyone whose role incl
 
 Approval messages announce the request only. When it is resolved or expires, Aurotrone sends nothing more; the link opens the approval page, which shows the current state.
 
-Aurotrone ID owner alerts reach the person linked to the claw's Aurotrone ID owner account. See [Aurotrone ID owner alerts](#o-id-owner-alerts).
+Aurotrone ID owner alerts reach the person linked to the assistant's Aurotrone ID owner account. See [Aurotrone ID owner alerts](#o-id-owner-alerts).
 
 If you are an administrator, have no linked chat accounts, and a configured channel has concrete direct-message allowlist entries, the section offers to link the first entry to you, for example **Link 123456789 on Telegram to you?** Nothing is linked until you select **Link**. **Dismiss** hides the offer for your profile.
 
@@ -205,14 +205,14 @@ When [Aurotrone ID remote access](/concepts/experimental-features#o-id-remote-ac
 | A member's browser asks to sign in                                                            | **Approval requested** | The browser approval dialog                  |
 | A member or node asks to join                                                                 | **Approval requested** | **Access → People**                          |
 | A member used a recovery kit to add a browser                                                 | **Account security**   | That member in **Access → People**           |
-| Remote access is off because a key file is missing or doesn't match, or newer keys are in use | **Account security**   | **Move to new keys**, on the claw's computer |
+| Remote access is off because a key file is missing or doesn't match, or newer keys are in use | **Account security**   | **Move to new keys**, on the assistant's computer |
 
-**Account security** is on by default, like **Approval requested**, because these alerts report access changes that need the owner. Turn it off under **Account defaults**, for one browser, or for one chat app account. These alerts are about the claw, not an agent, so an agent filter does not hold them back; quiet hours still do.
+**Account security** is on by default, like **Approval requested**, because these alerts report access changes that need the owner. Turn it off under **Account defaults**, for one browser, or for one chat app account. These alerts are about the assistant, not an agent, so an agent filter does not hold them back; quiet hours still do.
 
-They reach the claw's owners, the same people who see these alerts in **Notifications**:
+They reach the assistant's owners, the same people who see these alerts in **Notifications**:
 
-- Web Push goes to browsers that are Aurotrone ID owner devices of this claw right now. Members' browsers get none, even with an administrator role. A browser paired directly with this Gateway gets none either: it sees these alerts in **Notifications** only while it is connected from the claw's own computer, which a push notification can't check, so that browser relies on the in-app panel.
-- Chat apps go to the person linked to the claw's Aurotrone ID owner account (**Settings → Profile → Identity**). Without that link, no chat app alert is sent.
+- Web Push goes to browsers that are Aurotrone ID owner devices of this assistant right now. Members' browsers get none, even with an administrator role. A browser paired directly with this Gateway gets none either: it sees these alerts in **Notifications** only while it is connected from the assistant's own computer, which a push notification can't check, so that browser relies on the in-app panel.
+- Chat apps go to the person linked to the assistant's Aurotrone ID owner account (**Settings → Profile → Identity**). Without that link, no chat app alert is sent.
 
 **Private** detail says only "Aurotrone ID needs your approval." or "Aurotrone ID needs your attention." **Names only** and **Detailed** name the requester and browser, for example "Josh (`josh@example.com`) is asking to sign in from Safari on iOS." Approving or denying still happens on an owner device in the Control UI; a notification has no approve button.
 

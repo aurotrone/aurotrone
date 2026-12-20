@@ -3,7 +3,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
 import net from "node:net";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import type { TestContext } from "vitest";
 import {
   awaitGateBeforeSettlement,

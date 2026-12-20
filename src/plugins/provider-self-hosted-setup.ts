@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeStringifiedOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeStringifiedOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { AuthProfileCredential } from "../agents/auth-profiles/types.js";
 import { upsertAuthProfileWithLockOrThrow } from "../agents/auth-profiles/upsert-with-lock.js";
 import { resolveDefaultModelMaxTokens } from "../agents/defaults.js";

@@ -1,10 +1,10 @@
 {
-  "name": "@o/zalouser",
+  "name": "@aurotrone/zalouser",
   "version": "2026.12.15",
   "description": "Aurotrone Zalo Personal Account plugin via native zca-js integration.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -13,7 +13,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -63,8 +63,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/zalouser",
-      "npmSpec": "@o/zalouser",
+      "aurohubSpec": "aurohub:@aurotrone/zalouser",
+      "npmSpec": "@aurotrone/zalouser",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.4.10"
     },
@@ -75,7 +75,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

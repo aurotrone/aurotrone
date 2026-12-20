@@ -36,15 +36,15 @@ Download the **2026.10.3** release (minimum: macOS 15.0):
 
 | Your Mac                              | Installer                                                                                                           |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Apple Silicon                         | [Apple Silicon DMG](https://github.com/o/o/releases/download/v2026.10.3/O-2026.10.3-arm64.dmg) |
-| Intel                                 | [Intel DMG](https://github.com/o/o/releases/download/v2026.10.3/O-2026.10.3-x86_64.dmg)        |
-| Either architecture, or you're unsure | [Universal DMG](https://github.com/o/o/releases/download/v2026.10.3/O-2026.10.3.dmg)           |
+| Apple Silicon                         | [Apple Silicon DMG](https://github.com/aurotrone/aurotrone/releases/download/v2026.10.3/O-2026.10.3-arm64.dmg) |
+| Intel                                 | [Intel DMG](https://github.com/aurotrone/aurotrone/releases/download/v2026.10.3/O-2026.10.3-x86_64.dmg)        |
+| Either architecture, or you're unsure | [Universal DMG](https://github.com/aurotrone/aurotrone/releases/download/v2026.10.3/O-2026.10.3.dmg)           |
 
 **2026.10.9** is the last release that supports macOS 15.0. For newer builds or ZIP
-archives, see [Aurotrone GitHub releases](https://github.com/o/o/releases).
+archives, see [Aurotrone GitHub releases](https://github.com/aurotrone/aurotrone/releases).
 If the newest release has no macOS app, use the newest one that does, or build
 from source with
-[macOS dev setup](https://github.com/o/o/blob/main/contributing/platforms/mac/dev-setup.md).
+[macOS dev setup](https://github.com/aurotrone/aurotrone/blob/main/contributing/platforms/mac/dev-setup.md).
 
 If the app reports **Aurotrone app update required**, it is too old to read your
 local state. Choose **Open Downloads** and install a compatible app, or wait for

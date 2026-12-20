@@ -20,45 +20,45 @@ import { VERSION } from "../../version.js";
 import { oIdHandlers } from "../server-methods/o-id.js";
 import type { GatewayRequestHandlerOptions } from "../server-methods/types.js";
 import { createOIdAuthority } from "./authority.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import { applyMailboxMessage } from "./mailbox-reader.js";
-import { linkedClaw, nowSeconds, serviceFor } from "./o-id.test-support.js";
+import { linkedAuro, nowSeconds, serviceFor } from "./o-id.test-support.js";
 import { createOIdService } from "./service.js";
 
 async function nodeInvite() {
-  const claw = await linkedClaw();
-  const stored = claw.authority.current()!;
+  const auro = await linkedAuro();
+  const stored = auro.authority.current()!;
   const { nodes: _nodes, node_invites: _invites, ...legacy } = stored.authority!;
-  await claw.store.write({ ...stored, authority: legacy } as StoredClaw);
-  claw.authority = createOIdAuthority(claw.store);
-  claw.sign = async (target: MembershipTarget, signer?: StatementSigner) =>
+  await auro.store.write({ ...stored, authority: legacy } as StoredAuro);
+  auro.authority = createOIdAuthority(auro.store);
+  auro.sign = async (target: MembershipTarget, signer?: StatementSigner) =>
     signStatement(
       "MembershipChange",
       {
-        claw_id: claw.clawId,
-        seq: (await claw.authority.load())!.authority!.seq + 1,
+        auro_id: auro.auroId,
+        seq: (await auro.authority.load())!.authority!.seq + 1,
         target,
         issued_at: nowSeconds(),
       },
-      signer ?? claw.device,
+      signer ?? auro.device,
     );
   const { invite_id, secret } = generateInviteSecret();
   const proofKey = await deriveInviteProofKey(secret);
   const cap = await signStatement(
     "NodeInviteCap",
     {
-      claw_id: claw.clawId,
+      auro_id: auro.auroId,
       invite_id,
       label: "Office node",
       created_at: nowSeconds(),
       expires_at: nowSeconds() + 600,
       secret_hash: await inviteSecretHash(proofKey),
     },
-    claw.device,
+    auro.device,
   );
   const signer = await generateEd25519Signer();
   const peerKey = formatIrohEndpointKey(signer.publicKey);
-  const parts = { claw_id: claw.clawId, invite_id, peer_key: peerKey };
+  const parts = { auro_id: auro.auroId, invite_id, peer_key: peerKey };
   const redemption = await signStatement(
     "NodeRedemption",
     {
@@ -75,16 +75,16 @@ async function nodeInvite() {
     signer,
   );
   const approve = () =>
-    claw.sign({ op: "add_node", peer_key: peerKey, label: "Office node", invite_id });
-  return { claw, cap, proofKey, peerKey, redemption, approve, inviteId: invite_id };
+    auro.sign({ op: "add_node", peer_key: peerKey, label: "Office node", invite_id });
+  return { auro, cap, proofKey, peerKey, redemption, approve, inviteId: invite_id };
 }
 
 describe("accountless node authority", () => {
   afterEach(() => vi.useRealTimers());
 
   it("registers through RPC and restricts the node-invites HTTP route to owner devices", async () => {
-    const { claw, cap, proofKey, redemption, approve, peerKey } = await nodeInvite();
-    const { service } = serviceFor(claw.authority);
+    const { auro, cap, proofKey, redemption, approve, peerKey } = await nodeInvite();
+    const { service } = serviceFor(auro.authority);
     const respond = vi.fn();
     await oIdHandlers["oId.authority"]!({
       params: { action: "register_node_invite", cap, proofKey: bytesToBase64url(proofKey) },
@@ -107,7 +107,7 @@ describe("accountless node authority", () => {
         version: VERSION,
       }),
     );
-    await claw.authority.redeemNode(redemption);
+    await auro.authority.redeemNode(redemption);
     const pending = await service.linkStatus();
     expect(pending.nodeInvites?.[0]?.pending).toMatchObject({
       peerKey,
@@ -122,7 +122,7 @@ describe("accountless node authority", () => {
     const nextCap = await signStatement(
       "NodeInviteCap",
       { ...cap.body, invite_id: "f".repeat(32) },
-      claw.device,
+      auro.device,
     );
     const reservation = await reserveTestPortListener({
       offsets: [0],
@@ -141,7 +141,7 @@ describe("accountless node authority", () => {
       const denied = await post(peerKey);
       expect(denied.status).toBe(403);
       expect(await denied.json()).toMatchObject({ error: { code: "not_owner_device" } });
-      const accepted = await post(claw.w1);
+      const accepted = await post(auro.w1);
       expect(accepted.status).toBe(200);
       expect(await accepted.json()).toMatchObject({ status: "applied" });
     } finally {
@@ -152,18 +152,18 @@ describe("accountless node authority", () => {
   });
 
   it("dispatches node mail separately, persists pending, admits only owner-approved nodes and removes them", async () => {
-    const { claw, cap, proofKey, peerKey, redemption, approve, inviteId } = await nodeInvite();
-    expect(await claw.authority.registerNodeInvite({ cap, proofKey }, "tunnel")).toMatchObject({
+    const { auro, cap, proofKey, peerKey, redemption, approve, inviteId } = await nodeInvite();
+    expect(await auro.authority.registerNodeInvite({ cap, proofKey }, "tunnel")).toMatchObject({
       ok: true,
     });
-    const { service, effects } = serviceFor(claw.authority);
+    const { service, effects } = serviceFor(auro.authority);
     const impact = () => service.resetImpact("local_operator");
     expect(await impact()).toMatchObject({ openInvites: 1, pendingApprovals: 0, nodes: 0 });
     const redeem = vi.fn();
     const results = await applyMailboxMessage(
       {
         message_id: "node-mail",
-        claw_id: claw.clawId,
+        auro_id: auro.auroId,
         to: "gateway",
         from: {
           account_id: null,
@@ -178,17 +178,17 @@ describe("accountless node authority", () => {
         expires_at: nowSeconds() + 600,
       },
       {
-        submit: (input) => claw.authority.submit(input, "mailbox"),
+        submit: (input) => auro.authority.submit(input, "mailbox"),
         redeem,
-        redeemNode: (input) => claw.authority.redeemNode(input),
+        redeemNode: (input) => auro.authority.redeemNode(input),
       },
     );
     expect(results).toMatchObject([{ ok: true, status: "pending" }]);
     expect(redeem).not.toHaveBeenCalled();
     expect(await impact()).toMatchObject({ openInvites: 0, pendingApprovals: 1, nodes: 0 });
-    expect(await claw.authority.resolvePeer(peerKey)).toBeUndefined();
-    expect((await claw.authority.admittedPeerKeys()).admitted).not.toContain(peerKey);
-    const pending = await claw.authority.ownerView(claw.w1);
+    expect(await auro.authority.resolvePeer(peerKey)).toBeUndefined();
+    expect((await auro.authority.admittedPeerKeys()).admitted).not.toContain(peerKey);
+    const pending = await auro.authority.ownerView(auro.w1);
     expect(pending?.node_invites).toMatchObject([
       { inviteId, status: "pending", pending: { peerKey } },
     ]);
@@ -197,74 +197,74 @@ describe("accountless node authority", () => {
     );
     expect(pending?.node_invites[0]?.pending?.description).toEqual(redemption.body.description);
     expect(JSON.stringify(pending)).not.toContain(bytesToHex(proofKey));
-    const reloaded = createOIdAuthority(claw.store);
-    expect((await reloaded.ownerView(claw.w1))?.node_invites).toEqual(pending?.node_invites);
-    expect(await claw.authority.submit(await approve(), "tunnel")).toMatchObject({ ok: true });
+    const reloaded = createOIdAuthority(auro.store);
+    expect((await reloaded.ownerView(auro.w1))?.node_invites).toEqual(pending?.node_invites);
+    expect(await auro.authority.submit(await approve(), "tunnel")).toMatchObject({ ok: true });
     expect(await impact()).toMatchObject({ openInvites: 0, pendingApprovals: 0, nodes: 1 });
-    expect(await claw.authority.resolvePeer(peerKey)).toEqual({
+    expect(await auro.authority.resolvePeer(peerKey)).toEqual({
       kind: "node",
       peerKey,
       authority: {
-        clawId: claw.clawId,
-        rootPub: claw.authority.current()!.authority!.anchor.root_pub,
+        auroId: auro.auroId,
+        rootPub: auro.authority.current()!.authority!.anchor.root_pub,
         listedSeq: 2,
       },
     });
-    expect((await claw.authority.admittedPeerKeys()).admitted).toContain(peerKey);
-    expect(await claw.authority.ownerView(peerKey)).toBeUndefined();
-    expect((await claw.authority.ownerView(claw.w1))?.node_invites[0]?.status).toBe("approved");
-    await claw.authority.bindToken("node-device", "node", peerKey);
-    expect(await claw.authority.orphanedTokens()).toEqual([]);
+    expect((await auro.authority.admittedPeerKeys()).admitted).toContain(peerKey);
+    expect(await auro.authority.ownerView(peerKey)).toBeUndefined();
+    expect((await auro.authority.ownerView(auro.w1))?.node_invites[0]?.status).toBe("approved");
+    await auro.authority.bindToken("node-device", "node", peerKey);
+    expect(await auro.authority.orphanedTokens()).toEqual([]);
     expect(
       await service.submitStatement(
         "tunnel",
-        await claw.sign({ op: "remove_node", peer_key: peerKey }),
+        await auro.sign({ op: "remove_node", peer_key: peerKey }),
       ),
     ).toMatchObject({
       ok: true,
       events: expect.arrayContaining([{ type: "remove_node_pairings", peer_keys: [peerKey] }]),
     });
-    expect(claw.authority.currentPeer(peerKey)).toBeUndefined();
+    expect(auro.authority.currentPeer(peerKey)).toBeUndefined();
     expect(effects.removeNodePairings).toHaveBeenCalledWith([peerKey]);
     expect(effects.closeConnections).toHaveBeenCalled();
     expect(effects.revokeDeviceTokens).toHaveBeenCalledWith([
       { deviceId: "node-device", role: "node", peerKey },
     ]);
-    expect(await claw.authority.orphanedTokens()).toEqual([]);
+    expect(await auro.authority.orphanedTokens()).toEqual([]);
     await service.stop();
   });
 
   it("rejects mailbox registration, wrong proof and approvals after pending expiry", async () => {
-    const { claw, cap, proofKey, redemption, approve, peerKey } = await nodeInvite();
-    expect(await claw.authority.registerNodeInvite({ cap, proofKey }, "mailbox")).toMatchObject({
+    const { auro, cap, proofKey, redemption, approve, peerKey } = await nodeInvite();
+    expect(await auro.authority.registerNodeInvite({ cap, proofKey }, "mailbox")).toMatchObject({
       ok: false,
       code: "not_direct",
     });
     expect(
-      await claw.authority.registerNodeInvite({ cap, proofKey: new Uint8Array(32) }, "tunnel"),
+      await auro.authority.registerNodeInvite({ cap, proofKey: new Uint8Array(32) }, "tunnel"),
     ).toMatchObject({ ok: false, code: "bad_proof" });
-    await claw.authority.registerNodeInvite({ cap, proofKey }, "tunnel");
+    await auro.authority.registerNodeInvite({ cap, proofKey }, "tunnel");
     vi.useFakeTimers({ toFake: ["Date"] });
     const deadline = nowSeconds() + PENDING_REDEMPTION_TTL_SECONDS;
-    await claw.authority.redeemNode(redemption);
-    expect(claw.authority.nextPeopleExpiry()).toBe(deadline);
+    await auro.authority.redeemNode(redemption);
+    expect(auro.authority.nextPeopleExpiry()).toBe(deadline);
     vi.setSystemTime(deadline * 1000);
-    expect((await claw.authority.ownerView(claw.w1))?.node_invites[0]?.status).toBe("expired");
-    expect(await claw.authority.submit(await approve(), "tunnel")).toMatchObject({
+    expect((await auro.authority.ownerView(auro.w1))?.node_invites[0]?.status).toBe("expired");
+    expect(await auro.authority.submit(await approve(), "tunnel")).toMatchObject({
       ok: false,
       code: "invite_not_pending",
     });
-    expect((await claw.authority.admittedPeerKeys()).admitted).not.toContain(peerKey);
-    expect(claw.authority.current()?.authority?.node_invites).toEqual({});
+    expect((await auro.authority.admittedPeerKeys()).admitted).not.toContain(peerKey);
+    expect(auro.authority.current()?.authority?.node_invites).toEqual({});
   });
 });
 
 it("reconciles after late effect binding even with Labs off, without retiring current listings", async () => {
-  const { claw, cap, proofKey, redemption, approve, peerKey } = await nodeInvite();
-  await claw.authority.registerNodeInvite({ cap, proofKey }, "tunnel");
-  await claw.authority.redeemNode(redemption);
-  await claw.authority.submit(await approve(), "tunnel");
-  const principal = claw.authority.currentPeer(peerKey);
+  const { auro, cap, proofKey, redemption, approve, peerKey } = await nodeInvite();
+  await auro.authority.registerNodeInvite({ cap, proofKey }, "tunnel");
+  await auro.authority.redeemNode(redemption);
+  await auro.authority.submit(await approve(), "tunnel");
+  const principal = auro.authority.currentPeer(peerKey);
   assert(principal?.kind === "node" && principal.authority);
   const source = {
     approvedVia: "o-id-node" as const,
@@ -275,7 +275,7 @@ it("reconciles after late effect binding even with Labs off, without retiring cu
     getConfig: () => ({ enabled: false }),
     getStateDir: () => "/unused",
     getGatewayServer: () => undefined,
-    createAuthority: async () => claw.authority,
+    createAuthority: async () => auro.authority,
     log: { info: vi.fn(), warn: vi.fn() },
   });
   await service.loadTokenBindings();

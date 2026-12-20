@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, expect, it, vi } from "vitest";
 import { deferSqlitePostCommitPublication } from "../../infra/sqlite-post-commit.js";
 import * as admission from "../../infra/sqlite-worker-operation-admission.js";

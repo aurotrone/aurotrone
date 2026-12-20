@@ -1,4 +1,4 @@
-import { truncateWithMarker } from "@o/normalization-core/utf16-slice";
+import { truncateWithMarker } from "@aurotrone/normalization-core/utf16-slice";
 import { getRuntimeConfig } from "../../config/config.js";
 import { extractTextFromChatContent } from "../../shared/chat-content.js";
 import { REMINDER_CONTEXT_MESSAGES_MAX } from "./cron-tool-schema.js";

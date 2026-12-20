@@ -40,14 +40,14 @@ struct OnboardingOIDSignInTests {
     @Test func `an abandoned request explains the conflict instead of offering immediate resubmission`() throws {
         let conflict = OIDNodeEnrollmentError.discoveryRejected(409)
         let step = try OnboardingOIDSignInService.requestProblem(conflict, hostname: "studio.example.test")
-        #expect(step == .outstandingV2(claw: "studio.example.test"))
+        #expect(step == .outstandingV2(auro: "studio.example.test"))
     }
 
     @Test func `reopening v2 enrollment checks admission instead of resubmitting`() async throws {
         let environment = Self.environment(http: Discovery())
         let pending = MacOIDDevice(
             hostname: "studio.example.test",
-            clawID: "studio",
+            auroID: "studio",
             discoveryOrigin: Self.configuration.discoveryOrigin,
             deviceEnrollmentID: UUID(),
             nodeEnrollmentID: nil,
@@ -63,7 +63,7 @@ struct OnboardingOIDSignInTests {
             databaseURL: Self.database(),
             nodeInvitations: Self.nodeInvitations(),
             environment: environment)
-        #expect(try await service.start(.connect) == .pendingV2(claw: pending.hostname))
+        #expect(try await service.start(.connect) == .pendingV2(auro: pending.hostname))
         #expect(environment.store.load() == nil)
         #expect(environment.store.pendingRecovery() == pending)
         #expect(throws: OIDNodeEnrollmentError.notAdmitted) { try environment.store.stageRecovery(pending) }
@@ -76,7 +76,7 @@ struct OnboardingOIDSignInTests {
         let store = environment.store
         let pending = MacOIDDevice(
             hostname: "studio.example.test",
-            clawID: Discovery.studio,
+            auroID: Discovery.studio,
             discoveryOrigin: Self.configuration.discoveryOrigin,
             deviceEnrollmentID: UUID(),
             nodeEnrollmentID: nil,
@@ -107,7 +107,7 @@ struct OnboardingOIDSignInTests {
             nodeInvitations: Self.nodeInvitations(),
             environment: environment)
         if admitted {
-            #expect(try await service.perform(.resumeV2) == .connectedV2(claw: pending.hostname))
+            #expect(try await service.perform(.resumeV2) == .connectedV2(auro: pending.hostname))
             #expect(store.pendingRecovery() == nil)
             #expect(store.load()?.deviceEnrollmentID == successor)
             #expect(store.load()?.ownerAccountID == "acct_fixture")
@@ -129,7 +129,7 @@ struct OnboardingOIDSignInTests {
     func `remote owner offers sign in again only without a current Discovery session`(active: Bool) {
         let device = MacOIDDevice(
             hostname: "studio.example.test",
-            clawID: Discovery.studio,
+            auroID: Discovery.studio,
             discoveryOrigin: Self.configuration.discoveryOrigin,
             deviceEnrollmentID: UUID(),
             nodeEnrollmentID: nil,
@@ -138,14 +138,14 @@ struct OnboardingOIDSignInTests {
         let presentation = OIDSettingsModel.enrolledPresentation(
             device, device: "Mac",
             needsSignIn: MacOIDDeviceStore.signInEnded(saved: active ? session : nil, device: device, now: 0))
-        #expect(presentation == .remoteOwner(claw: device.hostname, needsSignIn: !active))
+        #expect(presentation == .remoteOwner(auro: device.hostname, needsSignIn: !active))
     }
 
     @Test func `only a v1 owner running tools skips sign in again`() {
         let store = Self.environment(http: Discovery()).store
         let device = { (approvedWith: MacOIDDevice.Approval) in
             MacOIDDevice(
-                hostname: "studio.example.test", clawID: Discovery.studio,
+                hostname: "studio.example.test", auroID: Discovery.studio,
                 discoveryOrigin: Self.configuration.discoveryOrigin, deviceEnrollmentID: UUID(),
                 nodeEnrollmentID: UUID(), approvedWith: approvedWith)
         }
@@ -153,21 +153,21 @@ struct OnboardingOIDSignInTests {
         #expect(!store.needsSignIn(device(.recoveryKit)))
     }
 
-    @Test func `saved v2 claw never supplies a v1 node target or device key`() async throws {
+    @Test func `saved v2 auro never supplies a v1 node target or device key`() async throws {
         let store = Self.environment(http: Discovery()).store
         let device = MacOIDDevice(
             hostname: "studio.example.test",
-            clawID: "studio",
+            auroID: "studio",
             discoveryOrigin: Self.configuration.discoveryOrigin,
             deviceEnrollmentID: UUID(),
             nodeEnrollmentID: UUID(),
             approvedWith: .recoveryV2)
         store.save(device)
         defer { store.save(nil) }
-        #expect(store.requiresV2(hostname: device.hostname, clawID: "other"))
-        #expect(store.requiresV2(hostname: "other.example.test", clawID: device.clawID))
+        #expect(store.requiresV2(hostname: device.hostname, auroID: "other"))
+        #expect(store.requiresV2(hostname: "other.example.test", auroID: device.auroID))
         let target = try #require(store.nodeTarget(device))
-        #expect(target.clawID == device.clawID)
+        #expect(target.auroID == device.auroID)
         #expect(target.discoveryOrigin == device.discoveryOrigin)
         #expect(target.enrollmentID == device.nodeEnrollmentID)
         var withoutTools = device
@@ -181,13 +181,13 @@ struct OnboardingOIDSignInTests {
         let presentation = OIDSettingsModel.enrolledPresentation(
             member, device: "Mac", needsSignIn: store.needsSignIn(member))
         #expect(presentation == .member(
-            claw: device.hostname, device: "Mac", approvedWith: "Viewer", needsSignIn: true))
+            auro: device.hostname, device: "Mac", approvedWith: "Viewer", needsSignIn: true))
         await #expect(throws: OIDNodeEnrollmentError.unsupportedVersion) { try await store.deviceKey(device) }
     }
 
     @Test func `owner tools never accept a standalone or other owner device invitation`() throws {
         let data = Data(#"""
-        {"hostname":"studio.example.test","clawId":"studio","role":"owner","generation":"g1","accountId":"owner",
+        {"hostname":"studio.example.test","auroId":"studio","role":"owner","generation":"g1","accountId":"owner",
          "bindingDigest":"pin","revision":4,"digest":"head","nodes":[],"invites":[
           {"inviteId":"first","kind":"node"},
           {"inviteId":"second","kind":"node","parentPeerKey":"other"},
@@ -229,7 +229,7 @@ struct OnboardingOIDSignInTests {
         #expect(MacOIDSignIn.nonce(of: "not-a-jwt") == nil)
     }
 
-    @Test func `sign in lists claws and routes each relationship`() async throws {
+    @Test func `sign in lists auros and routes each relationship`() async throws {
         let http = Discovery()
         let service = OnboardingOIDSignInService(
             configuration: Self.configuration,
@@ -237,41 +237,41 @@ struct OnboardingOIDSignInTests {
             nodeInvitations: Self.nodeInvitations(),
             environment: Self.environment(http: http))
         #expect(try await service.start(.connect) == .signIn)
-        let claws = try await service.perform(.signIn)
-        guard case let .claws(account, listed) = claws else {
-            Issue.record("expected the claw picker, got \(claws)")
+        let auros = try await service.perform(.signIn)
+        guard case let .auros(account, listed) = auros else {
+            Issue.record("expected the auro picker, got \(auros)")
             return
         }
         #expect(account == "owner@example.test")
         #expect(listed.map(\.relationship) == ["Owner", "Owner", "Member"])
         #expect(await http.bearers == ["fixture-id-token", "ds_fixture"])
-        #expect(try await service.perform(.selectClaw(Discovery.studio)) == .chooseApproval(
-            claw: "studio-k7x2q.crabd.me", device: "Fixture Mac"))
-        #expect(try await service.perform(.selectClaw(Discovery.lab)) == .problem(.clawOffline(
-            claw: "lab-k7x2q.crabd.me")))
+        #expect(try await service.perform(.selectAuro(Discovery.studio)) == .chooseApproval(
+            auro: "studio-k7x2q.crabd.me", device: "Fixture Mac"))
+        #expect(try await service.perform(.selectAuro(Discovery.lab)) == .problem(.auroOffline(
+            auro: "lab-k7x2q.crabd.me")))
         // A member adds this Mac from another of their devices, without an invite.
-        #expect(try await service.perform(.selectClaw(Discovery.team)) == .addMemberDevice(
-            claw: "team-k7x2q.crabd.me", device: "Fixture Mac"))
+        #expect(try await service.perform(.selectAuro(Discovery.team)) == .addMemberDevice(
+            auro: "team-k7x2q.crabd.me", device: "Fixture Mac"))
     }
 
-    @Test func `sign in lists v1 claws when Discovery mounts no v2 routes`() async throws {
+    @Test func `sign in lists v1 auros when Discovery mounts no v2 routes`() async throws {
         let http = Discovery(v2Status: 404)
         let service = OnboardingOIDSignInService(
             configuration: Self.configuration, databaseURL: Self.database(), nodeInvitations: Self.nodeInvitations(),
             environment: Self.environment(http: http))
-        let claws = try await service.perform(.signIn)
-        guard case let .claws(account, listed) = claws else {
-            Issue.record("expected the claw picker, got \(claws)")
+        let auros = try await service.perform(.signIn)
+        guard case let .auros(account, listed) = auros else {
+            Issue.record("expected the auro picker, got \(auros)")
             return
         }
         #expect(account == "owner@example.test")
         #expect(listed.map(\.id) == [Discovery.studio, Discovery.lab, Discovery.team])
-        #expect(try await service.perform(.selectClaw(Discovery.studio)) == .chooseApproval(
-            claw: "studio-k7x2q.crabd.me", device: "Fixture Mac"))
+        #expect(try await service.perform(.selectAuro(Discovery.studio)) == .chooseApproval(
+            auro: "studio-k7x2q.crabd.me", device: "Fixture Mac"))
     }
 
     @Test(arguments: [(404, true), (503, true), (503, false)])
-    func `an unavailable v2 lookup falls back only for a Mac without a v2 claw`(
+    func `an unavailable v2 lookup falls back only for a Mac without a v2 auro`(
         status: Int,
         holdsV2: Bool) async throws
     {
@@ -279,7 +279,7 @@ struct OnboardingOIDSignInTests {
         if holdsV2 {
             environment.store.save(MacOIDDevice(
                 hostname: "studio-k7x2q.crabd.me",
-                clawID: Discovery.studio,
+                auroID: Discovery.studio,
                 discoveryOrigin: Self.configuration.discoveryOrigin,
                 deviceEnrollmentID: UUID(),
                 nodeEnrollmentID: nil,
@@ -294,7 +294,7 @@ struct OnboardingOIDSignInTests {
         }
     }
 
-    @Test func `an account without claws and a cancelled sign in`() async throws {
+    @Test func `an account without auros and a cancelled sign in`() async throws {
         let http = Discovery(empty: true)
         var environment = Self.environment(http: http)
         let service = OnboardingOIDSignInService(
@@ -361,8 +361,8 @@ struct OnboardingOIDSignInTests {
         if empty {
             #expect(model.step == .problem(.notInvited(account: "owner@example.test")))
         } else {
-            guard case let .claws(account, _) = model.step else {
-                Issue.record("expected the claw picker")
+            guard case let .auros(account, _) = model.step else {
+                Issue.record("expected the auro picker")
                 return
             }
             #expect(account == "owner@example.test")
@@ -375,7 +375,7 @@ struct OnboardingOIDSignInTests {
         #expect(attempts == [false, true])
         // Neither Back nor an old selection can recover the discarded account after cancellation.
         #expect(try await service.perform(.back) == .signIn)
-        await #expect(throws: CocoaError.self) { try await service.perform(.selectClaw(Discovery.studio)) }
+        await #expect(throws: CocoaError.self) { try await service.perform(.selectAuro(Discovery.studio)) }
         #expect(await http.bearers == ["fixture-id-token", "ds_fixture"])
         await model.perform(.signIn)?.value
         #expect(attempts == [false, true, true])
@@ -393,10 +393,10 @@ struct OnboardingOIDSignInTests {
             nodeInvitations: Self.nodeInvitations(),
             environment: environment)
         _ = try await service.perform(.signIn)
-        _ = try await service.perform(.selectClaw(Discovery.studio))
-        #expect(try await service.perform(.useRecoveryKit) == .recoveryKitEntry(claw: "studio-k7x2q.crabd.me"))
+        _ = try await service.perform(.selectAuro(Discovery.studio))
+        #expect(try await service.perform(.useRecoveryKit) == .recoveryKitEntry(auro: "studio-k7x2q.crabd.me"))
         #expect(try await service.perform(.submitRecoveryKit("not a kit")) == .problem(.kitInvalid(
-            claw: "studio-k7x2q.crabd.me")))
+            auro: "studio-k7x2q.crabd.me")))
         #expect(!installed)
         #expect(await http.mailboxPosts == 0)
     }
@@ -417,7 +417,7 @@ struct OnboardingOIDSignInTests {
             await Task.yield()
         }
         #expect(joined == ["studio-fixture"])
-        #expect(model.step == .ownerConnected(claw: "studio-fixture", device: "Fixture Mac", approvedWith: "Approved"))
+        #expect(model.step == .ownerConnected(auro: "studio-fixture", device: "Fixture Mac", approvedWith: "Approved"))
     }
 
     @Test func `switching to the recovery kit cancels the approval wait`() async {
@@ -430,13 +430,13 @@ struct OnboardingOIDSignInTests {
             await Task.yield()
         }
         await model.perform(.useRecoveryKit)?.value
-        #expect(model.step == .recoveryKitEntry(claw: "studio-fixture"))
+        #expect(model.step == .recoveryKitEntry(auro: "studio-fixture"))
         service.approve()
         for _ in 0..<20 {
             await Task.yield()
         }
         #expect(joined.isEmpty)
-        #expect(model.step == .recoveryKitEntry(claw: "studio-fixture"))
+        #expect(model.step == .recoveryKitEntry(auro: "studio-fixture"))
     }
 
     @Test func `failed join completion retries without enrolling again`() async {
@@ -462,7 +462,7 @@ struct OnboardingOIDSignInTests {
         let store = MacOIDDeviceStore(defaults: defaults, databaseURL: Self.database())
         let device = MacOIDDevice(
             hostname: "studio.example.test",
-            clawID: Discovery.studio,
+            auroID: Discovery.studio,
             discoveryOrigin: Self.configuration.discoveryOrigin,
             deviceEnrollmentID: UUID(),
             nodeEnrollmentID: UUID(),
@@ -494,7 +494,7 @@ struct OnboardingOIDSignInTests {
             nodeInvitations: Self.nodeInvitations(),
             environment: environment)
         _ = try await service.perform(.signIn)
-        _ = try await service.perform(.selectClaw(Discovery.studio))
+        _ = try await service.perform(.selectAuro(Discovery.studio))
         let task = Task { try await service.perform(.submitRecoveryKit(Self.kitText())) }
         for await _ in committed.stream {
             break
@@ -600,12 +600,12 @@ struct OnboardingOIDSignInTests {
         }
     }
 
-    /// Discovery's account endpoints with fixture claws; mail and descriptors are never reached.
+    /// Discovery's account endpoints with fixture auros; mail and descriptors are never reached.
     private actor Discovery: OIDNodeEnrollmentHTTP {
         static let studio = "0123456789abcdef0123456789abcdef"
         static let lab = "1123456789abcdef0123456789abcdef"
         static let team = "2123456789abcdef0123456789abcdef"
-        private let claws: Data
+        private let auros: Data
         private(set) var bearers: [String] = []
         private(set) var mailboxPosts = 0
         private var admitted = false
@@ -616,15 +616,15 @@ struct OnboardingOIDSignInTests {
         init(empty: Bool = false, invalidLookup: Bool = false, v2Status: Int = 200) {
             self.invalidLookup = invalidLookup
             self.v2Status = v2Status
-            let claws: [[String: Any]] = empty ? [] : [
-                ["claw_id": Self.studio, "hostname": "studio-k7x2q.crabd.me", "relationship": "owner", "online": true],
-                ["claw_id": Self.lab, "hostname": "lab-k7x2q.crabd.me", "relationship": "owner", "online": false],
+            let auros: [[String: Any]] = empty ? [] : [
+                ["auro_id": Self.studio, "hostname": "studio-k7x2q.crabd.me", "relationship": "owner", "online": true],
+                ["auro_id": Self.lab, "hostname": "lab-k7x2q.crabd.me", "relationship": "owner", "online": false],
                 [
-                    "claw_id": Self.team, "hostname": "team-k7x2q.crabd.me", "relationship": "member",
+                    "auro_id": Self.team, "hostname": "team-k7x2q.crabd.me", "relationship": "member",
                     "role": "operator", "online": true,
                 ],
             ]
-            self.claws = (try? JSONSerialization.data(withJSONObject: ["claws": claws])) ?? Data()
+            self.auros = (try? JSONSerialization.data(withJSONObject: ["auros": auros])) ?? Data()
         }
 
         func send(_ request: URLRequest) throws -> OIDNodeEnrollmentHTTPResponse {
@@ -642,14 +642,14 @@ struct OnboardingOIDSignInTests {
                     "session": "ds_fixture", "account_id": "acct_fixture", "email": "owner@example.test",
                     "expires_at": 9_999_999_999,
                 ])
-            case ("GET", "/v2/claws/\(Self.studio)/route"):
+            case ("GET", "/v2/auros/\(Self.studio)/route"):
                 #expect(bearer == nil)
                 return json(["route": "signed-successor"])
-            case ("GET", "/v2/account/claws"):
+            case ("GET", "/v2/account/auros"):
                 #expect(bearer == "ds_fixture")
                 guard self.v2Status == 200 else { return .init(status: self.v2Status, body: Data()) }
                 return self.invalidLookup ? json(["v": 1]) : json([])
-            case ("GET", "/v1/claws"): return .init(status: 200, body: self.claws)
+            case ("GET", "/v1/auros"): return .init(status: 200, body: self.auros)
             case ("POST", "/v1/devices"): return json([:])
             case let ("GET", path) where path.hasSuffix("/descriptor"):
                 return try self.trustResponse(descriptor: true)
@@ -673,7 +673,7 @@ struct OnboardingOIDSignInTests {
             let binding = try OIDStatement.sign(
                 "ServerBinding",
                 body: .object([
-                    "claw_id": .string(Self.studio),
+                    "auro_id": .string(Self.studio),
                     "hostname": .string("studio-k7x2q.crabd.me"),
                     "k_srv": .string(gateway.peerKey),
                     "k_gw": .string(gateway.signingKey),
@@ -684,7 +684,7 @@ struct OnboardingOIDSignInTests {
             let value: OIDCanonicalJSON
             if descriptor {
                 value = .object(["descriptor": .object([
-                    "v": .integer(1), "claw_id": .string(Self.studio), "transport": .string("iroh"),
+                    "v": .integer(1), "auro_id": .string(Self.studio), "transport": .string("iroh"),
                     "relay_url": .string("https://relay.example.test"), "root_pub": .string(root.signingKey),
                     "binding": binding, "published_at": .integer(now),
                 ])])
@@ -692,7 +692,7 @@ struct OnboardingOIDSignInTests {
                 let snapshot = try OIDStatement.sign(
                     "MembershipSnapshot",
                     body: .object([
-                        "claw_id": .string(Self.studio),
+                        "auro_id": .string(Self.studio),
                         "seq": .integer(self.admitted ? 2 : 1),
                         "binding_seq": .integer(1), "issued_at": .integer(now),
                         "owner_devices": .array(self.admitted ? [.object([
@@ -728,7 +728,7 @@ struct OnboardingOIDSignInTests {
 
         func approve() {
             self.decision?.resume(returning: .ownerConnected(
-                claw: "studio-fixture", device: "Fixture Mac", approvedWith: "Approved"))
+                auro: "studio-fixture", device: "Fixture Mac", approvedWith: "Approved"))
             self.decision = nil
         }
 
@@ -740,10 +740,10 @@ struct OnboardingOIDSignInTests {
             switch action {
             case .submitRecoveryKit:
                 self.enrollments += 1
-                return .ownerConnected(claw: "studio-fixture", device: "Fixture Mac", approvedWith: "Approved")
+                return .ownerConnected(auro: "studio-fixture", device: "Fixture Mac", approvedWith: "Approved")
             case .approveFromDevice:
                 return .deviceCompareCode(
-                    claw: "studio-fixture",
+                    auro: "studio-fixture",
                     device: "Fixture Mac",
                     code: "123 456",
                     approvalURL: nil,
@@ -752,7 +752,7 @@ struct OnboardingOIDSignInTests {
             case .checkApproval:
                 return try await withCheckedThrowingContinuation { self.decision = $0 }
             case .useRecoveryKit:
-                return .recoveryKitEntry(claw: "studio-fixture")
+                return .recoveryKitEntry(auro: "studio-fixture")
             default:
                 throw CocoaError(.featureUnsupported)
             }

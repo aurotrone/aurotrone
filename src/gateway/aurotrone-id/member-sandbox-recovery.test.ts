@@ -32,7 +32,7 @@ it("restored member runs and scheduled admission retain required profile sandbox
       peerKey: `iroh:${"ab".repeat(32)}`,
       accountId: "guest",
       role: "display-only",
-      authority: { clawId: "claw", rootPub: "root", listedSeq: 1 },
+      authority: { auroId: "auro", rootPub: "root", listedSeq: 1 },
     };
     const config: OConfig = {
       gateway: {
@@ -132,7 +132,7 @@ it.each(["isolated", "main"] as const)(
         const profile = ensureProfileForEmail("scheduled-member@example.test");
         const grant = {
           v: 2,
-          clawId: "claw",
+          auroId: "auro",
           generation: "replacement",
           grantId: "rejoined",
         } as const;

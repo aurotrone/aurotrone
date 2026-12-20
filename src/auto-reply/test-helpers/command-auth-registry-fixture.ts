@@ -1,7 +1,7 @@
-import { expectDefined } from "@o/normalization-core";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { lowercasePreservingWhitespace } from "@o/normalization-core/string-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { lowercasePreservingWhitespace } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { beforeEach } from "vitest";
 import { normalizeE164 } from "../../plugin-sdk/account-resolution.js";
 import {

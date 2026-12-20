@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {
   createBoundaryAwareStreamFnForModel,
   resolveWrappedOutputReservation,
-} from "@o/ai/transports";
+} from "@aurotrone/ai/transports";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import type { Context, Model, SimpleStreamOptions } from "o/plugin-sdk/llm";
 import { createAssistantMessageEventStream } from "o/plugin-sdk/llm";

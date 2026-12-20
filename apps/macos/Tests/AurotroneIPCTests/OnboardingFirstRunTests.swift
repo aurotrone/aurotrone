@@ -30,14 +30,14 @@ struct OnboardingFirstRunTests {
         #expect(!presented)
     }
 
-    @Test func `retired claw opens recovery instead of first run or preferred experience after restart`() {
+    @Test func `retired auro opens recovery instead of first run or preferred experience after restart`() {
         for seen in [false, true] {
             var events: [String] = []
             OnboardingFirstRun.presentIfNeeded(
                 connectionMode: .unconfigured,
                 onboardingSeen: seen,
                 onboardingVersion: 0,
-                removedClaw: true,
+                removedAuro: true,
                 markComplete: { events.append("complete") },
                 show: { events.append("show") },
                 openDashboard: { events.append("dashboard") },
@@ -46,7 +46,7 @@ struct OnboardingFirstRunTests {
         }
     }
 
-    @Test func `joined claw finishes an unfinished first run into its dashboard`() {
+    @Test func `joined auro finishes an unfinished first run into its dashboard`() {
         // Regression: a Mac joined over Aurotrone ID reopened setup on the AI page, whose
         // admin-only Gateway check its member key cannot pass, and Next stayed disabled.
         for seen in [false, true] {
@@ -55,7 +55,7 @@ struct OnboardingFirstRunTests {
                 connectionMode: .remote,
                 onboardingSeen: seen,
                 onboardingVersion: 0,
-                joinedClaw: true,
+                joinedAuro: true,
                 markComplete: { events.append("complete") },
                 show: { events.append("show") },
                 openDashboard: { events.append("dashboard") })
@@ -63,40 +63,40 @@ struct OnboardingFirstRunTests {
         }
     }
 
-    @Test func `joined claw is only the remote primary the Aurotrone ID route serves`() {
-        let serves: (URL) -> Bool = { $0.host == "claw.example" }
-        #expect(MacOIDJoinCompletion.primaryIsJoinedClaw(
-            mode: .remote, remoteUrl: "wss://claw.example", serves: serves))
-        #expect(!MacOIDJoinCompletion.primaryIsJoinedClaw(
+    @Test func `joined auro is only the remote primary the Aurotrone ID route serves`() {
+        let serves: (URL) -> Bool = { $0.host == "auro.example" }
+        #expect(MacOIDJoinCompletion.primaryIsJoinedAuro(
+            mode: .remote, remoteUrl: "wss://auro.example", serves: serves))
+        #expect(!MacOIDJoinCompletion.primaryIsJoinedAuro(
             mode: .remote, remoteUrl: "wss://other.example", serves: serves))
-        #expect(!MacOIDJoinCompletion.primaryIsJoinedClaw(
-            mode: .local, remoteUrl: "wss://claw.example", serves: serves))
+        #expect(!MacOIDJoinCompletion.primaryIsJoinedAuro(
+            mode: .local, remoteUrl: "wss://auro.example", serves: serves))
     }
 
-    @Test func `joined claw onboarding has no AI setup page`() {
+    @Test func `joined auro onboarding has no AI setup page`() {
         let aiSetup = OnboardingFirstRun.Page.aiSetup.rawValue
-        #expect(!OnboardingView.pageOrder(for: .remote, requiresCLIInstall: false, joinedClaw: true)
+        #expect(!OnboardingView.pageOrder(for: .remote, requiresCLIInstall: false, joinedAuro: true)
             .contains(aiSetup))
         #expect(OnboardingView.pageOrder(for: .remote, requiresCLIInstall: false).contains(aiSetup))
     }
 
     @Test func `superseded dashboard open reads as reconnecting with Aurotrone ID guidance`() {
         // Regression: a joined Mac showed "Swift.CancellationError error 1" and SSH tunnel advice.
-        let superseded = DashboardManager.failureCopy(error: CancellationError(), joinedClaw: true)
+        let superseded = DashboardManager.failureCopy(error: CancellationError(), joinedAuro: true)
         #expect(superseded.title == "Reconnecting to the Gateway")
         #expect(!superseded.message.contains("CancellationError"))
         #expect(superseded.detail?.contains("Reset Remote Tunnel") == false)
         #expect(superseded.detail?.contains("Aurotrone ID") == true)
-        let failed = DashboardManager.failureCopy(error: URLError(.timedOut), joinedClaw: false)
+        let failed = DashboardManager.failureCopy(error: URLError(.timedOut), joinedAuro: false)
         #expect(failed.title == "Dashboard unavailable")
         #expect(failed.detail?.contains("Reset Remote Tunnel") == true)
     }
 
-    @Test func `joining a claw commits the primary before completing setup and opening the dashboard`() async throws {
+    @Test func `joining a auro commits the primary before completing setup and opening the dashboard`() async throws {
         var events: [String] = []
         try await withCheckedThrowingContinuation { (done: CheckedContinuation<Void, Error>) in
             do { try MacOIDJoinCompletion.finish(
-                claw: "claw.example",
+                auro: "auro.example",
                 markOnboardingComplete: { events.append("complete") },
                 closeOnboarding: { events.append("close") },
                 selectPrimary: { events.append("primary:\($0)") },
@@ -106,7 +106,7 @@ struct OnboardingFirstRunTests {
                     done.resume()
                 }) } catch { done.resume(throwing: error) }
         }
-        #expect(events == ["primary:claw.example", "complete", "close", "refresh", "dashboard"])
+        #expect(events == ["primary:auro.example", "complete", "close", "refresh", "dashboard"])
     }
 
     @Test func `failed migration preserves credentials and leaves join incomplete`() async throws {
@@ -126,7 +126,7 @@ struct OnboardingFirstRunTests {
             var effects: [String] = []
             #expect(throws: PrimaryGatewayControlError.persistenceFailed) {
                 try MacOIDJoinCompletion.finish(
-                    claw: "claw.example",
+                    auro: "auro.example",
                     markOnboardingComplete: { effects.append("complete") },
                     closeOnboarding: { effects.append("close") },
                     selectPrimary: { try MacOIDJoinCompletion.selectPrimary($0, state: state) },

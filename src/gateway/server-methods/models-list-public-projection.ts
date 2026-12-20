@@ -1,6 +1,6 @@
-import { normalizeModelFamily } from "@o/model-catalog-core/model-catalog-types";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asPositiveSafeInteger as resolvePositiveSafeInteger } from "@o/normalization-core/number-coercion";
+import { normalizeModelFamily } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asPositiveSafeInteger as resolvePositiveSafeInteger } from "@aurotrone/normalization-core/number-coercion";
 import type {
   ModelCatalogProviderOutcome,
   ModelChoice,

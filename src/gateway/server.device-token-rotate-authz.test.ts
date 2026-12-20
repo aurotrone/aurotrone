@@ -1,5 +1,5 @@
 import { setImmediate as yieldMacrotask } from "node:timers/promises";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import type { WebSocket } from "ws";
 import { createEnteredGate } from "../agents/entered-gate.test-support.js";

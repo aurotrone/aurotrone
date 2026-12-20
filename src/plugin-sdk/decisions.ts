@@ -1,4 +1,4 @@
-export { ModelInferenceCapabilitiesSchema } from "@o/model-catalog-core/model-inference-capabilities";
+export { ModelInferenceCapabilitiesSchema } from "@aurotrone/model-catalog-core/model-inference-capabilities";
 
 export type { JsonValue, DecisionEntry, DecisionQuestion } from "../decisions/input-types.js";
 export type { DecisionBatch, DecisionAnswer, DecisionBatchResult } from "../decisions/types.js";

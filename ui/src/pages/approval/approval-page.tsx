@@ -1,5 +1,5 @@
 import "../../styles/approval.css";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   action,
   createMemo,

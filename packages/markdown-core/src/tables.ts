@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import MarkdownIt, { type Env, type MarkdownIt as MarkdownItParser } from "markdown-it";
 import markdownItCjkFriendly from "markdown-it-cjk-friendly";
 import { mergeStyleSpans } from "./ir-spans.js";

@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { observeHostDataSql } from "../../../test/helpers/sqlite-statement-execution-counter.js";
 import { setRuntimeConfigSnapshot } from "../../config/config.js";

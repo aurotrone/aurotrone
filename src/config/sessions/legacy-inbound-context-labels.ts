@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { INBOUND_CONTEXT_MARKER } from "../../auto-reply/reply/inbound-context-marker.js";
 
 const LEGACY_LEADING_TIMESTAMP_PREFIX_RE = /^\[[A-Za-z]{3} \d{4}-\d{2}-\d{2} \d{2}:\d{2}[^\]]*\] */;

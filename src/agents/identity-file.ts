@@ -1,12 +1,12 @@
 import { isUtf8 } from "node:buffer";
 import fs from "node:fs";
 import path from "node:path";
-import { openRootFileSync, readFileDescriptorBoundedSync } from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
+import { openRootFileSync, readFileDescriptorBoundedSync } from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { IdentityConfig } from "../config/types.base.js";
 import { isAvatarDataUrl } from "../shared/avatar-policy.js";
 import { DEFAULT_IDENTITY_FILENAME } from "./workspace-bootstrap-policy.js";

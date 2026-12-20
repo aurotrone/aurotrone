@@ -5,7 +5,7 @@ read_when:
 title: "Secure file operations"
 ---
 
-Aurotrone uses [`@o/fs-safe`](https://github.com/o/fs-safe) for security-sensitive local file operations: root-bounded reads/writes, atomic replacement, archive extraction, temp workspaces, JSON state, and secret-file handling.
+Aurotrone uses [`@aurotrone/fs-safe`](https://github.com/o/fs-safe) for security-sensitive local file operations: root-bounded reads/writes, atomic replacement, archive extraction, temp workspaces, JSON state, and secret-file handling.
 
 It is a **library guardrail** for trusted Aurotrone code that receives untrusted path names, not a sandbox. Host filesystem permissions, OS users, containers, and the agent/tool policy still define the potential damage.
 

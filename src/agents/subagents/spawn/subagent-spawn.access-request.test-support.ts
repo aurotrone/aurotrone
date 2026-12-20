@@ -1,6 +1,6 @@
 import { Socket } from "node:net";
 import { zstdDecompressSync } from "node:zlib";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { setRuntimeConfigSnapshot } from "../../../config/config.js";

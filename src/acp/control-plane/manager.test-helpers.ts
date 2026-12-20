@@ -3,7 +3,7 @@ import type {
   AcpRuntimeCapabilities,
   AcpRuntimeHandle,
   AcpRuntimeTurn,
-} from "@o/acp-core/runtime/types";
+} from "@aurotrone/acp-core/runtime/types";
 import { afterEach, beforeEach, expect, vi } from "vitest";
 import { prepareSystemAgentRunAdmission } from "../../agents/admitted-run-context.js";
 import type { OConfig } from "../../config/config.js";

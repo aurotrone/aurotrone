@@ -1,5 +1,5 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionAbortTargetCutoff } from "../../config/sessions/session-accessor.types.js";
 import type { SessionEntry } from "../../config/sessions/types.js";
 import type { MsgContext } from "../templating.js";

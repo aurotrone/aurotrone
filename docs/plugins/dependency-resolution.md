@@ -64,7 +64,7 @@ registry artifact it simulates.
 
 Use `npm-pack:` when testing official or external plugin packages before
 publish. A raw archive or path install is useful for local debugging, but it
-does not prove the same dependency path as an installed npm or ClawHub
+does not prove the same dependency path as an installed npm or AuroHub
 package. `npm-pack:` proves the managed package install shape; it is not, by
 itself, proof that the plugin is catalog-linked official content.
 
@@ -144,7 +144,7 @@ the plugin tarball with those dependency files included and removes the staging
 directory. The pnpm-owned source dependency tree stays unchanged.
 
 When a direct runtime dependency has an approved workspace patch for its exact version, npm and
-ClawHub packaging include that dependency from the matching frozen pnpm
+AuroHub packaging include that dependency from the matching frozen pnpm
 install. Packaging verifies the installed patch identity and packs its bytes
 into the temporary dependency install, then restores the original public
 version specifier in the published manifest. This also applies when bundling
@@ -220,7 +220,7 @@ already-installed local plugin.
 ### Nested dependency missing under preserve-symlinks
 
 Known issue in Aurotrone 2026.9.33 and later
-([#175591](https://github.com/o/o/issues/175591)): if the
+([#175591](https://github.com/aurotrone/aurotrone/issues/175591)): if the
 Gateway's Node process runs with `--preserve-symlinks` or
 `NODE_PRESERVE_SYMLINKS=1`, an external plugin can fail during register on
 every Gateway start even though its installed package is complete. The missing
@@ -228,7 +228,7 @@ package belongs to one of the plugin's nested dependencies, and the importing
 path is under the Gateway's `plugin-captures` directory:
 
 ```text
-[gateway] [plugins] plugin failed during register: runtime dependencies are missing for externally distributed plugin discord; reinstall or update the plugin package, then restart the Gateway. (Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'mdast-util-to-string' imported from ~/.aurotrone/tmp/plugin-captures/<id>/captures/<build>/package-0/node_modules/@o/discord/node_modules/mdast-util-from-markdown/lib/index.js)
+[gateway] [plugins] plugin failed during register: runtime dependencies are missing for externally distributed plugin discord; reinstall or update the plugin package, then restart the Gateway. (Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'mdast-util-to-string' imported from ~/.aurotrone/tmp/plugin-captures/<id>/captures/<build>/package-0/node_modules/@aurotrone/discord/node_modules/mdast-util-from-markdown/lib/index.js)
 ```
 
 When the Gateway captures a plugin, packages from the same `node_modules`
@@ -265,7 +265,7 @@ aurotrone channels status
 
 Lightweight and core-critical bundled plugins ship as part of O. They
 should either carry no heavy runtime dependency tree, or move out to a
-downloadable package on ClawHub/npm.
+downloadable package on AuroHub/npm.
 
 For the current generated list of plugins that ship in the core package,
 install externally, or stay source-only, see
@@ -273,7 +273,7 @@ install externally, or stay source-only, see
 
 Bundled plugin manifests must not request dependency staging. Large or
 optional plugin functionality should be packaged as a normal plugin and
-installed through the same npm/git/ClawHub path as third-party plugins.
+installed through the same npm/git/AuroHub path as third-party plugins.
 
 Internal bundled plugins retain their dependency declarations in their own
 manifests. Runtime dependencies that are not compiled into `dist` must also
@@ -294,7 +294,7 @@ Package verification uses build-generated
 `dist/runtime-dependency-ownership.json` to identify chunks used only by
 plugins. Each entry binds a chunk filename and SHA-256 hash to its owning
 plugins; every owner must declare the dependency in its bundled or installed
-`@o/<id>` package manifest. Root imports, including root references to
+`@aurotrone/<id>` package manifest. Root imports, including root references to
 otherwise plugin-owned chunks, still require root dependency declarations.
 For candidates built with the metadata producer, missing metadata or changed
 chunk bytes cannot grant a plugin exemption.
@@ -329,7 +329,7 @@ standalone build below also supports packages that are not yet tracked.
 | Global npm install                              | Built runtime tree inside the package                | Root Aurotrone package for internal bundled runtime     |
 | Git checkout plus `pnpm install` + `pnpm build` | `dist/extensions`, then `dist-runtime/extensions`    | Root runtime declarations plus plugin manifests        |
 | Unbuilt source checkout                         | `extensions/<id>` fallback when no built tree exists | pnpm workspace with explicit root runtime dependencies |
-| `aurotrone plugins install ...`                  | Managed npm project/git/ClawHub root                 | The plugin install/update flow                         |
+| `aurotrone plugins install ...`                  | Managed npm project/git/AuroHub root                 | The plugin install/update flow                         |
 
 For the global npm row, use
 `npm install -g aurotrone --allow-scripts=aurotrone` on npm 12 or npm 11.16+.

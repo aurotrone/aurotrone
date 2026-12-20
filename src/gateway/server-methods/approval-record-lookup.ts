@@ -1,9 +1,9 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeNullableString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { ErrorCodes, errorShape } from "../../../packages/gateway-protocol/src/index.js";
 import type { OConfig } from "../../config/types.o.js";
 import type { ChannelApprovalKind } from "../../infra/approval-types.js";

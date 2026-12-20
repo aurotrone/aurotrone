@@ -21,7 +21,7 @@ function registerReefFullRuntime(api: OPluginApi): void {
 export default defineBundledChannelEntry({
   id: "reef",
   name: "Reef",
-  description: "Guarded end-to-end encrypted claw channel",
+  description: "Guarded end-to-end encrypted auro channel",
   importMetaUrl: import.meta.url,
   plugin: { specifier: "./channel-plugin-api.js", exportName: "reefPlugin" },
   runtime: { specifier: "./runtime-api.js", exportName: "setReefRuntime" },

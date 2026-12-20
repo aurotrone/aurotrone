@@ -3,13 +3,13 @@ import {
   asNonNegativeFiniteNumber as normalizeNonNegativeNumber,
   asPositiveFiniteNumber as normalizePositiveNumber,
   asPositiveInteger as normalizePositiveInteger,
-} from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   normalizeOptionalTrimmedStringList,
   normalizeTrimmedStringList,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { buildModelCatalogMergeKey, buildModelCatalogRef } from "./model-catalog-refs.js";
 import {
   MODEL_CATALOG_APIS,

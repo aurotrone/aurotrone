@@ -4,7 +4,7 @@ import {
   resolveClaudeSonnet5ModelIdentity,
   type Model,
   type SimpleStreamOptions,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import type { ThinkingLevel } from "./types.js";
 
 export function resolveAgentReasoningOption(

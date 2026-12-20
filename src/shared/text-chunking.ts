@@ -2,7 +2,7 @@ import {
   findGraphemeChunkEnd,
   skipWhitespaceGraphemes,
   trimEndWhitespaceGraphemes,
-} from "@o/normalization-core/grapheme";
+} from "@aurotrone/normalization-core/grapheme";
 import { normalizeChunkLimit } from "../../packages/markdown-core/src/chunk-text.js";
 
 const CJK_PUNCTUATION_BREAK_AFTER_RE = /[、。，．！？；：）］｝〉》」』】〕〗〙]/u;

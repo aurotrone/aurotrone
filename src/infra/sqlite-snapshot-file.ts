@@ -1,6 +1,6 @@
 import fsSync, { type BigIntStats, type Stats } from "node:fs";
 import fs, { type FileHandle } from "node:fs/promises";
-import { sameFileIdentity, type FileIdentityStat } from "@o/fs-safe/advanced";
+import { sameFileIdentity, type FileIdentityStat } from "@aurotrone/fs-safe/advanced";
 import { sha256File } from "./directory-durability.js";
 import {
   hashFileDescriptorSync,

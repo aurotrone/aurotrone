@@ -2,7 +2,7 @@ import {
   createDefaultWorkboardSessionsBoardSpec,
   type WorkboardBoardMetadata,
   type WorkboardOrchestrationSettings,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { resolveOptionalIntegerOption } from "o/plugin-sdk/number-runtime";
 import { isRecord, normalizeOptionalString } from "o/plugin-sdk/string-coerce-runtime";
 import type { WorkboardBoardInput } from "./store-inputs.js";

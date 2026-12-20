@@ -42,7 +42,7 @@ struct ChatPluginRecommendationTile: View {
         let status = self.installing ? String(localized: "Installing…") : self.installed
             ? String(localized: "Installed") : nil
         let publisher = self.listing?.plugin.catalog.author
-        return [publisher, status].compactMap(\.self).joined(separator: " · ").trimmedNonEmpty ?? "ClawHub"
+        return [publisher, status].compactMap(\.self).joined(separator: " · ").trimmedNonEmpty ?? "AuroHub"
     }
 
     var body: some View {

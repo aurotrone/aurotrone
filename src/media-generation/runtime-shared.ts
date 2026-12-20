@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { clampTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { clampTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   buildCapabilityProviderDefaultRefs,
   resolveCapabilityModelRefForProviders,

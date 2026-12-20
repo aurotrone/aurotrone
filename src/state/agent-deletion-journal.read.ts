@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isStringArray } from "@o/normalization-core/record-coerce";
+import { isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { expressionBuilder } from "kysely";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import { resolveStateDir } from "../config/state-dir.js";

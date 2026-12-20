@@ -1,9 +1,9 @@
 import {
   asOptionalObjectRecord,
   asOptionalRecord,
-} from "@o/normalization-core/record-coerce";
-import { hasNonEmptyString } from "@o/normalization-core/string-coerce";
-import { normalizeSingleOrTrimmedStringList } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/record-coerce";
+import { hasNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeSingleOrTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import {
   hasReplyPayloadSpeechContent,
   isReplyPayloadTerminalContent,

@@ -84,10 +84,10 @@ it.each([
     writeJsonFile(path.join(root, "package.json"), {
       name: "reviewed-template",
       version: "1.0.0",
-      aurotrone: { template: "CLAW.md" },
+      aurotrone: { template: "AURO.md" },
     });
     await fs.writeFile(
-      path.join(root, "CLAW.md"),
+      path.join(root, "AURO.md"),
       `---\n${JSON.stringify({ schemaVersion: 1, agent: { id: "reviewed" }, plugins: [{ path: "plugins/checked" }] })}\n---\nReview checked evidence.\n`,
     );
     const phases: string[] = [];
@@ -279,10 +279,10 @@ it("previews a bundled plugin without installing its dependencies when no packag
   writeJsonFile(path.join(root, "package.json"), {
     name: "offline-template",
     version: "1.0.0",
-    aurotrone: { template: "CLAW.md" },
+    aurotrone: { template: "AURO.md" },
   });
   await fs.writeFile(
-    path.join(root, "CLAW.md"),
+    path.join(root, "AURO.md"),
     `---\n${JSON.stringify({ schemaVersion: 1, agent: { id: "offline" }, plugins: [{ path: "plugins/checked" }] })}\n---\nPreview offline.\n`,
   );
   io.run.mockResolvedValue({ code: 0, stdout: "", stderr: "", killed: false });

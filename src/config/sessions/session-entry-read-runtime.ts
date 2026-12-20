@@ -1,5 +1,5 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { normalizeAgentId } from "../../routing/session-key.js";
 import { isArtifactPreservingStateRead } from "../../state/artifact-preserving-state-reads.js";
 import type { AgentDatabaseRegistryChange } from "../../state/o-agent-db-contract.js";

@@ -16,7 +16,7 @@ for install, auth, and config; Volcengine-specific values are below.
 | Property        | Value                                                                                            |
 | --------------- | ------------------------------------------------------------------------------------------------ |
 | Provider ids    | `volcengine` (general + TTS), `volcengine-plan` (coding)                                         |
-| Package         | `@o/volcengine-provider`                                                                  |
+| Package         | `@aurotrone/volcengine-provider`                                                                  |
 | Model auth      | `VOLCANO_ENGINE_API_KEY`                                                                         |
 | TTS auth        | `VOLCENGINE_TTS_API_KEY` or `BYTEPLUS_SEED_SPEECH_API_KEY`                                       |
 | Onboarding flag | `--auth-choice volcengine-api-key`                                                               |

@@ -1,4 +1,4 @@
-import { expectDefined, safeParseJsonRecord } from "@o/normalization-core";
+import { expectDefined, safeParseJsonRecord } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { createTestCheckpoint } from "../../agents/entered-gate.test-support.js";

@@ -27,7 +27,7 @@ function requireApproval(ok: unknown): asserts ok {
 }
 function plan(trust: ClientTrust, actor: MembershipActor, input: unknown) {
   const { method, params } = prepare.parse(input);
-  const { clawId, generation, bindingDigest } = trust.binding;
+  const { auroId, generation, bindingDigest } = trust.binding;
   const subject = trust.subjects.find((s) => s.devices.some((d) => d.peerKey === actor.peerKey));
   const device = subject?.devices.find((d) => d.peerKey === actor.peerKey);
   requireApproval(
@@ -73,7 +73,7 @@ function plan(trust: ClientTrust, actor: MembershipActor, input: unknown) {
   const statement = {
     v: 2,
     kind: "membership-mutation",
-    clawId,
+    auroId,
     generation,
     bindingDigest,
     role,
@@ -135,12 +135,12 @@ export function createMembershipApprovals(read: () => ClientTrust | undefined) {
         );
       };
       check();
-      const { clawId, generation, role } = statement;
+      const { auroId, generation, role } = statement;
       requireApproval(
         await verifyBrowserDeviceProof(
           device.keys,
           {
-            clawId,
+            auroId,
             generation,
             role,
             purpose: "statement",

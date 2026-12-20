@@ -1,6 +1,6 @@
 import path from "node:path";
-import { readRegularFileSync } from "@o/fs-safe/advanced";
-import { replaceFileAtomicSync } from "@o/fs-safe/atomic";
+import { readRegularFileSync } from "@aurotrone/fs-safe/advanced";
+import { replaceFileAtomicSync } from "@aurotrone/fs-safe/atomic";
 import { SESSION_ARCHIVE_ZSTD_SUFFIX } from "../config/sessions/archive-compression.js";
 import { withAgentDatabaseMaintenanceLease } from "../state/o-agent-db-maintenance-lease.js";
 import { listTranscriptArchives } from "./state-migrations.media-persistence-targets.js";

@@ -1,7 +1,7 @@
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { isRenderableControlUiAvatarUrl, resolveChatAvatarRenderUrl } from "../lib/avatar.ts";
 import { getSafeLocalStorage } from "../local-storage.ts";
 

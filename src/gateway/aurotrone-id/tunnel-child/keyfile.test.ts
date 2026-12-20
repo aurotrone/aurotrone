@@ -62,7 +62,7 @@ describe("tunnel endpoint key file", () => {
   });
 });
 
-describe("key rule for a linked claw", () => {
+describe("key rule for a linked auro", () => {
   const pubHex = (key: Buffer) => ed25519PublicKeyHex(key);
 
   it("derives the same public key as the protocol signer", async () => {

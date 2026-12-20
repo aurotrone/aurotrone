@@ -1,5 +1,5 @@
 import { serialize } from "node:v8";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferredCore } from "../shared/deferred.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { createKeyedFifoLeaseRegistry } from "../shared/keyed-fifo-lease.js";

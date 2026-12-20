@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { createMemo, createSignal, Show } from "solid-js";
 import { GATEWAY_OWNER_PROFILE_ID } from "../../../../packages/gateway-protocol/src/schema/user-profile-constants.js";
 import type { ChannelPickerOption } from "../../components/solid/channel-picker.tsx";

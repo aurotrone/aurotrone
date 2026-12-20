@@ -1,4 +1,4 @@
-import { resolveDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { resolveDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { formatUserTime, resolveUserTimeFormat, resolveUserTimezone } from "./date-time.js";
 
 type CronStyleNow = {

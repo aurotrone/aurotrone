@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { expect, it, vi } from "vitest";
 import { createFixtureRequest } from "../../test/helpers/gateway-built-fixture.js";
 import { writeOpenAiResponsesText } from "../../test/helpers/openai-responses-sse.js";

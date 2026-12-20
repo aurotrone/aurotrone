@@ -1,8 +1,8 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { withTimeout } from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { workspaceQuiescenceArguments } from "../gateway/worker-environments/workspace-quiescence-scripts.js";
 import { racePromiseWithAbortSignal } from "../infra/abort-signal.js";
 import { throwSettledAggregate } from "../infra/error-graph-internal.js";

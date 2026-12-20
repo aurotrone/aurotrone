@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assert, describe, expect, it } from "vitest";
 import { storeLiveApiKeyProfile } from "../../test/helpers/live-api-key-profile.js";
 import { createOTestInstance } from "../../test/helpers/o-test-instance.js";

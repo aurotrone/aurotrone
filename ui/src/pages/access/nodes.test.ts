@@ -14,7 +14,7 @@ import type { Link, NodeInvite } from "./types.ts";
 
 async function installOwnerKey() {
   vi.stubGlobal("indexedDB", new IDBFactory());
-  const signer = await ensureOwnerDeviceSigner(link.clawId!);
+  const signer = await ensureOwnerDeviceSigner(link.auroId!);
   const pub = formatEd25519PublicKey(signer.publicKey);
   link.ownerDevices = [{ devicePub: pub, label: "Owner browser", peerKeys: [], cert: {} }];
 }
@@ -34,8 +34,8 @@ const invite: NodeInvite = {
 };
 const link: Link = {
   linked: true,
-  clawId: "33".repeat(16),
-  hostname: "claw.example.test",
+  auroId: "33".repeat(16),
+  hostname: "auro.example.test",
   rootPub: `ed25519:${"44".repeat(32)}`,
   seq: 7,
   nodeInvites: [invite],
@@ -67,7 +67,7 @@ it("registers only a signed cap and proof key; builds the secret-bearing command
   const decoded = parseNodeJoinLink(joinLink)!;
   expect(decoded.discovery_url).toBe("https://discovery.example.test");
   expect(decoded.invite_id).toBe(made.inviteId);
-  expect(decoded.claw_id).toBe(link.clawId);
+  expect(decoded.auro_id).toBe(link.auroId);
   expect(await deriveInviteProofKey(decoded.secret)).toEqual(base64urlToBytes(params.proofKey));
   expect(await inviteSecretHash(base64urlToBytes(params.proofKey))).toBe(
     params.cap.body.secret_hash,
@@ -93,7 +93,7 @@ it("signs explicit approve, deny and remove at the freshly read membership seque
   });
   expect(request.mock.calls.map(([, params]) => params.statement.body)).toEqual([
     {
-      claw_id: link.clawId,
+      auro_id: link.auroId,
       seq: 8,
       issued_at: 1,
       target: {
@@ -104,13 +104,13 @@ it("signs explicit approve, deny and remove at the freshly read membership seque
       },
     },
     {
-      claw_id: link.clawId,
+      auro_id: link.auroId,
       seq: 8,
       issued_at: 1,
       target: { op: "deny_invite", invite_id: invite.inviteId },
     },
     {
-      claw_id: link.clawId,
+      auro_id: link.auroId,
       seq: 8,
       issued_at: 1,
       target: { op: "remove_node", peer_key: invite.pending!.peerKey },

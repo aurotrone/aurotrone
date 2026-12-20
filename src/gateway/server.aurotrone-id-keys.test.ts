@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
 import { resolveStateDir } from "../config/state-dir.js";
-import { writeStoredClaw } from "./o-id/claw-store.js";
-import { linkedClaw, memoryStore } from "./o-id/o-id.test-support.js";
+import { writeStoredAuro } from "./o-id/auro-store.js";
+import { linkedAuro, memoryStore } from "./o-id/o-id.test-support.js";
 import { loadIrohBinding } from "./o-id/tunnel-child/addon.js";
 import { TEST_OPERATOR_CLIENT, openWs } from "./server.auth.test-helpers.js";
 import { connectOk, installGatewayTestHooks, rpcReq, withGatewayServer } from "./test-helpers.js";
@@ -17,16 +17,16 @@ try {
   hasBinding = false;
 }
 
-async function storeLinkedClaw(withGatewayKey: boolean) {
+async function storeLinkedAuro(withGatewayKey: boolean) {
   const store = memoryStore();
-  const claw = await linkedClaw(store);
-  await writeStoredClaw((await store.read())!);
+  const auro = await linkedAuro(store);
+  await writeStoredAuro((await store.read())!);
   const keyDir = path.join(resolveStateDir(), "o-id");
   fs.rmSync(keyDir, { recursive: true, force: true });
   if (withGatewayKey) {
     fs.mkdirSync(keyDir, { recursive: true, mode: 0o700 });
     fs.copyFileSync(
-      path.join(claw.stateDir, "o-id", "gateway.key"),
+      path.join(auro.stateDir, "o-id", "gateway.key"),
       path.join(keyDir, "gateway.key"),
     );
   }
@@ -58,7 +58,7 @@ async function withOIdGateway(run: (status: () => Promise<unknown>) => Promise<v
 
 describe("Aurotrone ID with lost key files", () => {
   test("id-e2e: a linked Gateway whose Gateway key is gone stays off with keys_missing and creates no key", async () => {
-    const keyDir = await storeLinkedClaw(false);
+    const keyDir = await storeLinkedAuro(false);
     await withOIdGateway(async (status) => {
       expect(await status()).toMatchObject({
         status: { state: "keys_refused", key: "gateway", reason: "keys_missing" },
@@ -72,7 +72,7 @@ describe("Aurotrone ID with lost key files", () => {
   test.skipIf(!hasBinding)(
     "id-e2e: a linked Gateway whose endpoint key is gone stays off with keys_missing and creates no key",
     async () => {
-      const keyDir = await storeLinkedClaw(true);
+      const keyDir = await storeLinkedAuro(true);
       await withOIdGateway(async (status) => {
         await expect.poll(status, { timeout: 20_000 }).toMatchObject({
           status: { state: "keys_refused", key: "endpoint", reason: "keys_missing" },

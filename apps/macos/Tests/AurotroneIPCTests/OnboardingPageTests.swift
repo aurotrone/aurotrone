@@ -73,11 +73,11 @@ private struct NodeCompletionFixture: OnboardingOIDService {
     let unavailableReason: String? = nil
 
     func start(_: OnboardingOIDIntent) async throws -> OnboardingOIDStep {
-        .nodeConnection(claw: "node-fixture", connected: false)
+        .nodeConnection(auro: "node-fixture", connected: false)
     }
 
     func perform(_: OnboardingOIDAction) async throws -> OnboardingOIDStep {
-        .nodeConnection(claw: "node-fixture", connected: true)
+        .nodeConnection(auro: "node-fixture", connected: true)
     }
 
     func cancel() {}

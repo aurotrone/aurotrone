@@ -1,7 +1,7 @@
 import { realpathSync, statSync } from "node:fs";
 import { realpath } from "node:fs/promises";
 import type { Readable, Writable } from "node:stream";
-import { readByteStreamWithLimit } from "@o/media-core/read-byte-stream-with-limit";
+import { readByteStreamWithLimit } from "@aurotrone/media-core/read-byte-stream-with-limit";
 import { WORKER_PROTOCOL_MAX_INFERENCE_PAYLOAD_BYTES } from "../../packages/gateway-protocol/src/schema/worker-inference.js";
 import { captureExecRequestCancellation } from "../agents/bash-process-control.js";
 import {

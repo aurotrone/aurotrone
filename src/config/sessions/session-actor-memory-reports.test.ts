@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, assert, describe, expect, it, vi } from "vitest";
 import { createWorkerTranscriptCommitter } from "../../gateway/worker-environments/transcript-commit.js";
 import {

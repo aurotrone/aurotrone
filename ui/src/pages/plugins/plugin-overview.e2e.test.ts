@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Locator, Page } from "playwright";
 import { afterAll, beforeAll, expect, it, onTestFinished } from "vitest";
 import type { PluginDiscoveryDetailResult } from "../../lib/plugins/index.ts";
@@ -61,7 +61,7 @@ describeControlUiE2e("Plugin overview", () => {
       id: "huggingface",
       name: "Hugging Face",
       description: "Run models through Hugging Face Inference Providers.",
-      packageName: "@o/huggingface-provider",
+      packageName: "@aurotrone/huggingface-provider",
       version: "2026.11.3",
       catalogId: "local_aHVnZ2luZ2ZhY2U",
       origin: "bundled" as const,
@@ -325,7 +325,7 @@ describeControlUiE2e("Plugin overview", () => {
       id: "linear",
       catalogId: "ch_bGluZWFy",
       name: "Linear",
-      packageName: "@o/linear",
+      packageName: "@aurotrone/linear",
       description: summary,
     };
     const catalog: PluginDiscoveryDetailResult = {
@@ -348,8 +348,8 @@ describeControlUiE2e("Plugin overview", () => {
         },
       },
       detail: {
-        origin: "clawhub",
-        packageName: "@o/linear",
+        origin: "aurohub",
+        packageName: "@aurotrone/linear",
         author: { handle: "aurotrone", displayName: "Aurotrone", official: true },
         topics: [],
         configuration: [],
@@ -449,7 +449,7 @@ describeControlUiE2e("Plugin overview", () => {
         },
       },
       detail: {
-        origin: "clawhub",
+        origin: "aurohub",
         packageName: "@acme/calendar",
         author: { handle: "acme", displayName: "Acme", official: true },
         topics: [],
@@ -463,7 +463,7 @@ describeControlUiE2e("Plugin overview", () => {
         security: {
           status: "clean",
           verdict: "review",
-          auditUrl: "https://clawhub.ai/acme/plugins/calendar/security-audit?version=1.0",
+          auditUrl: "https://aurohub.ai/acme/plugins/calendar/security-audit?version=1.0",
         },
       },
     };
@@ -518,7 +518,7 @@ describeControlUiE2e("Plugin overview", () => {
     const content = (selector: string) => page.locator(selector).textContent();
     expect(new URL(page.url()).pathname).toBe("/plugins/ch_Y2FsZW5kYXI");
     expect(await page.locator(".plugin-catalog-detail [role=tablist]").count()).toBe(0);
-    expect(await role(page, "link", "@acme").getAttribute("href")).toBe("https://clawhub.ai/acme");
+    expect(await role(page, "link", "@acme").getAttribute("href")).toBe("https://aurohub.ai/acme");
     expect(await page.locator(".plugin-catalog-detail__security .is-filled").count()).toBe(2);
     expect(await content(".plugin-metadata__repository")).toContain("Acme/calendar");
     expect(await content(".plugin-catalog-detail__readme")).toContain("README_TAIL");
@@ -544,7 +544,7 @@ describeControlUiE2e("Plugin overview", () => {
     ]);
     const skills = page.locator(".plugin-skills-section");
     expect(await skills.textContent()).toContain("Calendar planning");
-    expect(await skills.textContent()).not.toMatch(/ClawHub|Version/);
+    expect(await skills.textContent()).not.toMatch(/AuroHub|Version/);
     await page.getByRole("button", { name: /Calendar search/ }).click();
     const dialog = page.getByRole("dialog", { name: "Calendar search", exact: true });
     await dialog.getByText("calendar_search", { exact: true }).waitFor();

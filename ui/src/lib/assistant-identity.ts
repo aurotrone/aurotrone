@@ -1,5 +1,5 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { AgentIdentityResult } from "../../../packages/gateway-protocol/src/schema/agent.js";
 import { isRenderableAvatarImageDataUrl } from "../../../src/shared/avatar-limits.js";
 

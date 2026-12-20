@@ -1,4 +1,4 @@
-import { buildModelCatalogMergeKey } from "@o/model-catalog-core/model-catalog-refs";
+import { buildModelCatalogMergeKey } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import { tryResolveAmbientOwnerAgentId } from "../agents/agent-scope.js";
 import { resolveKnownModelRefMigrationTarget } from "../commands/doctor/shared/codex-route-warnings.js";
 import { getModelCatalogWarnings, readModelCatalog } from "../commands/models/catalog-warnings.js";

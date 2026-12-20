@@ -1,13 +1,13 @@
-import { coerceErrorMessage as normalizeErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage as normalizeErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
   normalizeStringifiedOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   normalizeUniqueTrimmedStringList,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { readConnectPairingRequiredMessage } from "../../packages/gateway-protocol/src/connect-error-details.js";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import { readSessionArchiveText } from "../../../test/helpers/session-archive.js";
 import { finalizeInboundContext } from "../../auto-reply/reply/inbound-context.js";

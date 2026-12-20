@@ -67,7 +67,7 @@ describe("renderPluginCatalogResults", () => {
     const search = container.querySelector<HTMLInputElement>('input[type="search"]');
     ui.node('[data-plugin-id="tool"]').not.toBeNull();
 
-    update(container, { ...props, connected: false, remoteError: "ClawHub unavailable" });
+    update(container, { ...props, connected: false, remoteError: "AuroHub unavailable" });
     await waitForSolid(() => {
       ui.content('[role="status"]').toContain("Plugin catalog unavailable");
       ui.all(".plugin-catalog-card").toHaveLength(0);
@@ -187,8 +187,8 @@ describe("renderPluginCatalogResults", () => {
     const props = baseProps({ result: null, featured: [], trending: [] });
     const { container, ui } = await mount(props);
     ui.node("o-panel-empty-state").not.toBeNull();
-    update(container, { ...props, remoteError: "ClawHub unavailable" });
-    ui.content(".callout.warn").toContain("ClawHub unavailable");
+    update(container, { ...props, remoteError: "AuroHub unavailable" });
+    ui.content(".callout.warn").toContain("AuroHub unavailable");
     ui.node("o-panel-empty-state").toBeNull();
     container.querySelector<HTMLButtonElement>(".callout.warn button")!.click();
     expect(props.onRetry).toHaveBeenCalledOnce();
@@ -213,17 +213,17 @@ describe("renderPluginCatalogResults", () => {
     const props = baseProps({
       query: "matrix",
       result: { items: [] },
-      remoteError: "ClawHub unavailable",
+      remoteError: "AuroHub unavailable",
     });
     const { container, ui } = await mount(props);
-    ui.content(".callout.warn").toContain("ClawHub unavailable");
+    ui.content(".callout.warn").toContain("AuroHub unavailable");
     ui.node("o-panel-empty-state").toBeNull();
     container.querySelector<HTMLButtonElement>(".callout.warn button")!.click();
     expect(props.onRetry).toHaveBeenCalledOnce();
 
     update(container, { ...props, result: { items: [plugin("local-match")] } });
     await waitForSolid(() => ui.node('[data-plugin-id="local-match"]').not.toBeNull());
-    ui.content(".callout.warn").toContain("ClawHub unavailable");
+    ui.content(".callout.warn").toContain("AuroHub unavailable");
 
     update(container, { ...props, remoteError: null });
     await waitForSolid(() => ui.node("o-panel-empty-state").not.toBeNull());
@@ -583,7 +583,7 @@ describe("renderPluginCatalogResults", () => {
   it("uses only resolved artwork, preferring installed package icons", async () => {
     const imageUrl = "https://example.com/icon.png";
     const cases = [
-      plugin("official-package", { catalog: { packageName: "@o/whatsapp" } }),
+      plugin("official-package", { catalog: { packageName: "@aurotrone/whatsapp" } }),
       plugin("community-package", {
         catalog: { packageName: "@community/whatsapp" },
         local: { pluginId: "whatsapp" },

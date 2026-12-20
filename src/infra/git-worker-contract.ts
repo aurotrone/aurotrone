@@ -1,4 +1,4 @@
-import type { FsSafeNativeMode } from "@o/fs-safe/config";
+import type { FsSafeNativeMode } from "@aurotrone/fs-safe/config";
 import type { SandboxStateOwnerPath } from "../agents/sandbox/state-owner-path.js";
 import type { WorkspaceFilesystemEvidence } from "../agents/workspace-state-guard.js";
 import type {

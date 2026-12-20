@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, vi } from "vitest";
 import { decodeLaunchAgentPlistFixture } from "../../daemon/launchd-plist.test-support.js";
 import type { GatewayServiceCommandConfig } from "../../daemon/service-types.js";

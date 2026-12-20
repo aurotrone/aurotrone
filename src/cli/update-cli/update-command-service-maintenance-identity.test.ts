@@ -1,7 +1,7 @@
 import "./update-command-service-maintenance.test-support.js";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as serviceFiles from "../../daemon/inspect-files.js";
 import * as gatewayBindings from "../../daemon/managed-gateway-bindings.js";

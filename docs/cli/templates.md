@@ -1,7 +1,7 @@
 ---
 summary: "Author, inspect, and add Template bundles as ordinary agents"
 read_when:
-  - You are authoring or validating a CLAW.md manifest
+  - You are authoring or validating a AUROTRONE.md manifest
   - You want to add a new agent from a Template
   - You need to understand what remains after deleting that agent
 title: "Templates"
@@ -28,14 +28,14 @@ Templates are on by default. Browse and review them in the Control UI at
 set it to `true` or remove it to turn them on again. Authoring and inspecting local
 packages work regardless of this setting.
 
-`templates add` accepts a ClawHub Template reference (`@publisher/slug`, using the
-publisher's ClawHub handle), a canonical local package directory, or `CLAW.md`
+`templates add` accepts a AuroHub Template reference (`@publisher/slug`, using the
+publisher's AuroHub handle), a canonical local package directory, or `AUROTRONE.md`
 with YAML frontmatter. Other source-reading commands are local-only. Packages must
 declare `package.json.o.template` as a safe package-relative path whose
-filename is `CLAW.md`, such as `CLAW.md` or `nested/CLAW.md`. Local
-[project commands](/cli/templates#author-locally) require `CLAW.md` at the package root. The obsolete
-`o.claw` selector and JSON Template manifests are rejected.
-`CLAW.md` and `package.json` must be valid UTF-8; if inspection reports an
+filename is `AUROTRONE.md`, such as `AUROTRONE.md` or `nested/AUROTRONE.md`. Local
+[project commands](/cli/templates#author-locally) require `AUROTRONE.md` at the package root. The obsolete
+`o.assistant` selector and JSON Template manifests are rejected.
+`AUROTRONE.md` and `package.json` must be valid UTF-8; if inspection reports an
 encoding error, re-encode the file as UTF-8 and retry.
 
 ## Add an unpublished local project to a running Gateway
@@ -50,10 +50,10 @@ Add requires operator-admin authority and a project accepted by `templates
 validate`, and rejects `--workspace` because the Gateway chooses the workspace.
 
 The Gateway snapshots only declared project files; a project changed between
-preview and apply must be reviewed again. Local content is not scanned by ClawHub;
+preview and apply must be reviewed again. Local content is not scanned by AuroHub;
 dependencies still get registry verification and consent checks. Online plugin
 installation requires `--accept-capabilities`; dependency trust warnings also
-require `--acknowledge-clawhub-risk`. Review dependencies before passing these flags.
+require `--acknowledge-aurohub-risk`. Review dependencies before passing these flags.
 
 API clients can preview with `templates.add.plan` and apply with
 `templates.add.apply`, using `source: { kind: "local", path: "/absolute/project" }`
@@ -70,7 +70,7 @@ rejected.
 
 Review the proposed agent, workspace files, skills, plugins, MCP servers,
 automations, and required dependency consent, then confirm **Import**. Choosing a
-file does not install it. The origin and ClawHub scan status of a local file are
+file does not install it. The origin and AuroHub scan status of a local file are
 unverified. Operator-admin authority is required. Leaving the page or changing the
 connection drops the pending archive. After import, the Control UI opens the new
 agent's chat; if it fails to open, choose **Retry opening chat**. After an
@@ -128,14 +128,14 @@ new template that uses a video plugin and, each morning at 3am, makes a short
 video about the pull requests merged in a repository I choose.” The agent writes
 the instructions and automations from your description and leaves out this
 agent's avatar, routines, and any skill or plugin you did not name. Named plugins
-and skills need an exact published ClawHub release, or they are left out. Details
+and skills need an exact published AuroHub release, or they are left out. Details
 the person adding it must supply, such as a repository or time zone, are asked by
 its first-run [`BOOTSTRAP.md`](/cli/templates#author-locally), which updates the
 declared automation and enables it after they agree.
 
 Select **Preview** on the draft card to inspect the exact archive files and
 declared requirements. Review is read-only; to change anything, ask the agent to
-revise the proposal, then review again. The display name, ClawHub package slug,
+revise the proposal, then review again. The display name, AuroHub package slug,
 and publisher are separate identities. A described Template includes only the
 files authored for that proposal. Known private paths and credential-like text
 are rejected; review the rest for personal facts.
@@ -145,22 +145,22 @@ fetches a remote portrait, and the original stays on the source computer. It
 must be a PNG, JPEG, GIF, WebP, or self-contained SVG of at most 2 MiB whose
 contents match its extension. Aurotrone re-encodes it as a PNG of at most 512
 pixels and 512 KiB, without the original metadata, stored as `assets/icon.png`
-(the ClawHub listing icon) and mapped to `avatars/avatar.png` for each created
+(the AuroHub listing icon) and mapped to `avatars/avatar.png` for each created
 agent. Links and paths outside the workspace are refused. An unusable image
 fails review; ask the agent to remove it to publish without an avatar. Changing
 the image requires a fresh review.
 
-If you are signed out of ClawHub, select **Sign in** on the card, select **Copy &
-open ClawHub**, paste the code, and approve. Cancelling or letting sign-in expire
+If you are signed out of AuroHub, select **Sign in** on the card, select **Copy &
+open AuroHub**, paste the code, and approve. Cancelling or letting sign-in expire
 leaves the draft private. Select **Publish** on the card or in
 the preview to upload the reviewed artifact; neither sign-in nor an agent turn
-authorizes publication. The card shows **Pending** while ClawHub checks the
+authorizes publication. The card shows **Pending** while AuroHub checks the
 submission (**View submission** follows it), then **Published** with **Copy
 link**.
 
 ## Add through the setup helper
 
-An agent can delegate installing a published ClawHub Template to the `aurotrone`
+An agent can delegate installing a published AuroHub Template to the `aurotrone`
 setup helper. The helper calls `template_review` with an exact
 `source: { packageName, version }`, then proposes `template_install` with the
 returned `target.agentId` and `planIntegrity`. Required risk, capability, and
@@ -182,7 +182,7 @@ kept agent rather than adding another copy.
 
 `aurotrone templates draft <workspace> --json` initializes an empty private
 proposal in that workspace and returns its unique `draftId` and path. It does
-not copy source files, start a model turn, contact ClawHub, or publish. Each run
+not copy source files, start a model turn, contact AuroHub, or publish. Each run
 creates a new proposal; keep the returned ID.
 
 Create a minimal project, validate its inputs, preview it without mutation,
@@ -195,14 +195,14 @@ aurotrone templates dev ./incident-triage
 aurotrone templates build ./incident-triage --out ./incident-triage-1.0.0.tgz
 ```
 
-A package contains `package.json`, `CLAW.md`, and any files selected by its
-manifest. `validate`, `dev` and `build` require a project whose `CLAW.md` sits
-beside `package.json`, with `o.template` set to `"CLAW.md"`; move a nested
-`CLAW.md` to the package root before validating or building. `inspect` and `add`
-also read a package whose selector names a nested `CLAW.md`. `create` writes
-only `package.json` and `CLAW.md` and refuses to merge into a nonempty directory.
+A package contains `package.json`, `AUROTRONE.md`, and any files selected by its
+manifest. `validate`, `dev` and `build` require a project whose `AUROTRONE.md` sits
+beside `package.json`, with `o.template` set to `"AUROTRONE.md"`; move a nested
+`AUROTRONE.md` to the package root before validating or building. `inspect` and `add`
+also read a package whose selector names a nested `AUROTRONE.md`. `create` writes
+only `package.json` and `AUROTRONE.md` and refuses to merge into a nonempty directory.
 Validation rejects package scripts and lifecycle hooks. `dev` builds the package
-and checks Add requirements locally without installing, contacting ClawHub,
+and checks Add requirements locally without installing, contacting AuroHub,
 starting an agent turn, or changing Aurotrone state; requirements that need online
 checks appear as blockers. `build` creates a deterministic `.tgz` and refuses to
 overwrite an existing file. `validate` and `build` accept a symlinked project
@@ -218,11 +218,11 @@ A minimal `package.json` identifies the package and its manifest:
   "name": "@acme/incident-triage-template",
   "version": "1.0.0",
   "type": "module",
-  "aurotrone": { "template": "CLAW.md" }
+  "aurotrone": { "template": "AUROTRONE.md" }
 }
 ```
 
-`CLAW.md` starts with YAML frontmatter. Its Markdown body becomes the new
+`AUROTRONE.md` starts with YAML frontmatter. Its Markdown body becomes the new
 agent's `SOUL.md`:
 
 ```md
@@ -250,9 +250,9 @@ a concise handoff with evidence.
 catalog discovery; the receiving registry decides which category names it
 accepts. Categories do not change the agent's runtime behavior.
 
-`CLAW.md` is the sole configuration entry point. Put native agent settings
+`AUROTRONE.md` is the sole configuration entry point. Put native agent settings
 under `agent`, and dependencies in `skills` and `plugins`. Each entry selects
-either a bundled package-relative folder with `path`, or an exact ClawHub release
+either a bundled package-relative folder with `path`, or an exact AuroHub release
 with `ref` and `version`; do not combine those forms.
 The retired `packages`, `profiles`, and `metadata.o.config` declarations
 are rejected; move supported settings into `agent` and keep `schemaVersion: 1`.
@@ -271,7 +271,7 @@ workspace:
 ```
 
 An optional package-root `BOOTSTRAP.md` supplies first-run instructions.
-The package may also declare exact ClawHub skill and plugin requirements,
+The package may also declare exact AuroHub skill and plugin requirements,
 MCP servers, and scheduled automations:
 
 ```yaml
@@ -302,7 +302,7 @@ When you publish a draft, Aurotrone moves workspace and bundled skill scripts
 to `template-scripts/` in the package. The rest of each path is where the
 script belongs in the new workspace. For example, `template-scripts/scripts/brief.py`
 becomes `scripts/brief.py` only after the recipient turns it on. Keep these
-files outside the folders and workspace files declared in `CLAW.md`. Older
+files outside the folders and workspace files declared in `AUROTRONE.md`. Older
 clients can add the agent and ignore the optional scripts.
 
 **Add** leaves the scripts out. In **Settings → Agents**, choose the new
@@ -347,7 +347,7 @@ variable, HTTP header, or MCP OAuth authorization is missing; schedules, prompts
 and imported scratch are kept. After setup, enable the jobs in the agent's
 automation controls; Add does not enable them later.
 
-A package may declare `agent.heartbeat` in `CLAW.md` or include
+A package may declare `agent.heartbeat` in `AUROTRONE.md` or include
 `HEARTBEAT.md`. Add converts those inputs into ordinary interval automations
 and private job scratch instead of installing heartbeat configuration. Legacy
 `tasks:` entries become separate automations, and the remaining checklist stays
@@ -424,7 +424,7 @@ prompts. An unset or empty list keeps the defaults.
 
 Prompts use the shared metadata limits: at most three nonempty strings, each at
 most 128 Unicode code points after whitespace normalization. Declare them in
-`CLAW.md`, not in `profiles/o.yml`.
+`AUROTRONE.md`, not in `profiles/o.yml`.
 
 Aurotrone 2026.11.4 and older reject `recommendedPrompts`; omit it to support
 those versions.
@@ -446,17 +446,17 @@ Add it to create a new ordinary agent:
 aurotrone templates add ./incident-triage
 ```
 
-Add a published ClawHub Template directly, or preview the same flow first:
+Add a published AuroHub Template directly, or preview the same flow first:
 
 ```bash
-aurotrone templates add @o/api-integration-engineer --dry-run --json
-aurotrone templates add @o/api-integration-engineer
+aurotrone templates add @aurotrone/api-integration-engineer --dry-run --json
+aurotrone templates add @aurotrone/api-integration-engineer
 ```
 
 Preview uses a frozen SQLite snapshot of local state. If the database and its
 journals exceed 64 MiB, preview in an isolated profile with comparable configuration.
 
-With a running Gateway, Add sends the ClawHub name to that Gateway, which chooses
+With a running Gateway, Add sends the AuroHub name to that Gateway, which chooses
 the workspace; `--workspace` is rejected. Local paths take precedence over
 registry names (use `./name` to be explicit) and require the Gateway to be stopped.
 Offline Add does not start scheduled execution and keeps explicitly disabled
@@ -467,7 +467,7 @@ Aurotrone applies registry trust checks, verifies the download, and extracts it 
 temporary location. Previews need network access but create nothing. Review the
 version, digest, requirements, and trust warnings in `--dry-run --json` output.
 A previewing client without `operator.admin` does not see dependency
-install-policy warnings. A warned release requires `--acknowledge-clawhub-risk`.
+install-policy warnings. A warned release requires `--acknowledge-aurohub-risk`.
 Template approval never approves its skill or plugin dependencies: their trust
 acknowledgements and `--accept-capabilities` still apply.
 
@@ -496,30 +496,30 @@ agent's pending chat immediately, and the Gateway creates the agent:
    new agent gets the next unused ID; an existing agent is never changed.
 2. It fetches the exact Template release shown in the catalog.
 3. It writes the Template's workspace files and its `BOOTSTRAP.md`.
-4. It copies the Template's `CLAW.md` unchanged to the workspace root, as an
+4. It copies the Template's `AUROTRONE.md` unchanged to the workspace root, as an
    ordinary file the agent can read. A workspace-file declaration that targets
-   root `CLAW.md` fails creation and removes the new agent.
-5. It installs the declared skills, from ClawHub or bundled in the package.
+   root `AUROTRONE.md` fails creation and removes the new agent.
+5. It installs the declared skills, from AuroHub or bundled in the package.
 6. It installs plugins bundled in the package.
 7. It adds the declared MCP servers.
 8. It grants `read`, `automations`, `plugins`, and `message` additively for setup.
    Explicit Template denies and operator policy ceilings still apply.
 
 After creation, the Gateway starts one hidden setup turn in that chat, with the
-agent's ordinary tools. The agent reads declarations from the persisted `CLAW.md`
+agent's ordinary tools. The agent reads declarations from the persisted `AUROTRONE.md`
 and responds in this order:
 
 1. A brief greeting in its own voice.
 2. Declared automations, created **paused**, bound to this conversation. Existing
    matching automations are left unchanged, including ones you already enabled.
 3. Added MCP servers and any sign-in needed in **Settings → MCP**.
-4. Plugin state and exact-package ClawHub cards for missing plugins. Official
+4. Plugin state and exact-package AuroHub cards for missing plugins. Official
    cards offer **Install**; community cards offer **View details** for normal
    plugin review. Unknown packages produce a not-found result, not a card.
 5. Creation failures, by name and reason. Successful skills are not listed.
 6. The author's opening from `BOOTSTRAP.md`, last in the same turn.
 
-Neither creation nor this turn installs or enables a ClawHub-referenced plugin,
+Neither creation nor this turn installs or enables a AuroHub-referenced plugin,
 or enables an automation; you choose that afterwards. A missing or disabled referenced
 plugin never stops creation. This path does not convert legacy `agent.heartbeat` settings.
 
@@ -550,8 +550,8 @@ dependencies are reported in the opening conversation. Continue in that chat
 instead of adding another copy; no installer continues those steps in the
 background. Configured MCP servers may still need sign-in or connection checks.
 
-A Template release that ClawHub flagged for review still needs your confirmation.
-The catalog shows the ClawHub warning with **Add anyway** before any agent is kept.
+A Template release that AuroHub flagged for review still needs your confirmation.
+The catalog shows the AuroHub warning with **Add anyway** before any agent is kept.
 
 `--dry-run --json` remains available for automation or local-source inspection.
 `--agent-id` selects an unused, non-reserved ID, or names an agent that a failed
@@ -597,7 +597,7 @@ There is no Template ownership record or reverse-install operation.
 
 ## Agents from the earlier lifecycle
 
-Agents created by the earlier `claws add` or `claws migrate` commands still carry
+Agents created by the earlier `assistants add` or `assistants migrate` commands still carry
 a Template consent record. Aurotrone refuses to run such an agent after its
 configuration changes, for example after
 `aurotrone config set agents.entries.<id>.tools.exec '{"mode":"full"}'`, and the
@@ -625,7 +625,7 @@ is running.
 | `templates validate [path]`          | Validate project inputs and package contents.     |
 | `templates dev [path]`               | Build and preview locally without mutation.       |
 | `templates build [path] --out <tgz>` | Build a deterministic package artifact.           |
-| `templates inspect <source>`         | Inspect a canonical package or `CLAW.md`.         |
+| `templates inspect <source>`         | Inspect a canonical package or `AUROTRONE.md`.         |
 | `templates add <source>`             | Create a new agent and install its requirements.  |
 | `templates release <agent-id>`       | Make an earlier Template-managed agent ordinary.  |
 

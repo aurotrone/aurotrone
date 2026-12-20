@@ -5,7 +5,7 @@ import {
   OAuthTokensSchema,
   OpenIdProviderDiscoveryMetadataSchema,
 } from "@modelcontextprotocol/core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assertAllowedJsonFields } from "./state-migrations.json-fields.js";
 
 const MAX_TIMESTAMP_MS = 8_640_000_000_000_000;

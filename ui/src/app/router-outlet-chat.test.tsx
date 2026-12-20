@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { Show } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferredCore } from "../../../src/shared/deferred.js";

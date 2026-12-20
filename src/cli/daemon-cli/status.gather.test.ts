@@ -130,7 +130,7 @@ const daemonEnvironment = {
 };
 function officialPlugin(pluginId = "whatsapp", resolvedVersion = "2026.5.4") {
   return {
-    [pluginId]: { source: "npm", resolvedName: `@o/${pluginId}`, resolvedVersion },
+    [pluginId]: { source: "npm", resolvedName: `@aurotrone/${pluginId}`, resolvedVersion },
   };
 }
 

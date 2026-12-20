@@ -19,19 +19,19 @@ import {
 const sha256 = "sha256:b355dda04403becaab8bbab069fd1e7b0578262e7459e598cc5b19615b5bdab9";
 
 it("routes Abliteration and either credential variable to its official package", () => {
-  const entry = findPackage("@o/abliteration-provider");
+  const entry = findPackage("@aurotrone/abliteration-provider");
   expect(findEntry("abliteration")).toBe(entry);
-  expect(resolveInstall(entry!)?.npmSpec).toBe("@o/abliteration-provider");
+  expect(resolveInstall(entry!)?.npmSpec).toBe("@aurotrone/abliteration-provider");
   for (const name of ["ABLITERATION_API_KEY", "ABLIT_KEY"]) {
     expect(providerEnvOwners({ [name]: "synthetic-key" })).toEqual(["abliteration"]);
   }
 });
 
-it("keeps Fish Audio's legacy id migration-only across npm and ClawHub routes", () => {
-  const entry = findPackage("@o/fish-audio-speech");
+it("keeps Fish Audio's legacy id migration-only across npm and AuroHub routes", () => {
+  const entry = findPackage("@aurotrone/fish-audio-speech");
   expect(pluginId(entry!)).toBe("fish-audio-speech");
   expect(resolveOfficialExternalPluginLegacyIds(entry!)).toEqual(["fish-audio"]);
-  expect(resolveInstall(entry!)?.npmSpec).toBe("@o/fish-audio-speech");
+  expect(resolveInstall(entry!)?.npmSpec).toBe("@aurotrone/fish-audio-speech");
   expect(findEntry("fish-audio")).toBeUndefined();
   expect(["fish-audio-speech", "fish-audio"].map(isOfficialId)).toEqual([true, false]);
 });
@@ -53,7 +53,7 @@ it("does not allow malformed feed wrappers to count as feed documents", () => {
 
 it("prefers feed install candidates before legacy install metadata", () => {
   const entry = {
-    ...installableEntry("@o/candidate-package", { integrity: sha256 }),
+    ...installableEntry("@aurotrone/candidate-package", { integrity: sha256 }),
     name: "@legacy/plain-package",
     aurotrone: {
       install: {
@@ -65,8 +65,8 @@ it("prefers feed install candidates before legacy install metadata", () => {
     },
   };
   expect(resolveInstall(entry)).toEqual({
-    clawhubSpec: "clawhub:@o/candidate-package@1.2.3",
-    defaultChoice: "clawhub",
+    aurohubSpec: "aurohub:@aurotrone/candidate-package@1.2.3",
+    defaultChoice: "aurohub",
     expectedIntegrity: "sha256-s1XdoEQDvsqri7qwaf0eewV4Ji50WeWYzFsZYVtb2rk=",
     minHostVersion: ">=2026.6.1",
     allowInvalidConfigRecovery: true,

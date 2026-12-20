@@ -451,13 +451,13 @@ describe("maturity docs renderer CLI", () => {
       ["docs/guide.md#missing-section", null],
       ["docs/direct.mdx#direct-section", "[Direct Section](/direct#direct-section)"],
       ["docs/legacy-page.md", "[Legacy Page](/guide)"],
-      ["docs/clawhub/publishing.md", "[Publishing](/clawhub/publishing)"],
-      ["docs/clawhub/publishing.md#missing-section", null],
-      ["docs/clawhub/skill-format.md", "[Skill Format](/clawhub/skill-format)"],
-      ["docs/clawhub/security-audits.md", "[Security Audits](/clawhub/security-audits)"],
-      ["docs/clawhub/index.md", "[Index](/clawhub/index)"],
-      ["docs/clawhub.md", "[Clawhub](/clawhub)"],
-      ["docs/clawhub/unknown.md", null],
+      ["docs/aurohub/publishing.md", "[Publishing](/aurohub/publishing)"],
+      ["docs/aurohub/publishing.md#missing-section", null],
+      ["docs/aurohub/skill-format.md", "[Skill Format](/aurohub/skill-format)"],
+      ["docs/aurohub/security-audits.md", "[Security Audits](/aurohub/security-audits)"],
+      ["docs/aurohub/index.md", "[Index](/aurohub/index)"],
+      ["docs/aurohub.md", "[Aurohub](/aurohub)"],
+      ["docs/aurohub/unknown.md", null],
       ["docs/unpublished.md", null],
       ["docs/unknown.md", null],
       ["docs/legacy-missing.md", null],
@@ -483,11 +483,11 @@ describe("maturity docs renderer CLI", () => {
               group: "Fixture routes",
               pages: [
                 "unpublished",
-                "clawhub/index",
-                "clawhub/publishing",
+                "aurohub/index",
+                "aurohub/publishing",
                 {
                   group: "Format and trust",
-                  pages: ["clawhub/skill-format", "clawhub/security-audits"],
+                  pages: ["aurohub/skill-format", "aurohub/security-audits"],
                 },
               ],
             },
@@ -543,8 +543,8 @@ describe("maturity docs renderer CLI", () => {
     expect(result.stdout).toBe("");
     expect(result.stderr).toContain("maturity taxonomy has invalid docs references");
     for (const invalidPath of [
-      "docs/clawhub/unknown.md",
-      "docs/clawhub/publishing.md#missing-section",
+      "docs/aurohub/unknown.md",
+      "docs/aurohub/publishing.md#missing-section",
       "docs/guide.md#missing-section",
       "docs/unknown.md",
       "docs/legacy-missing.md",
@@ -557,9 +557,9 @@ describe("maturity docs renderer CLI", () => {
       expect(result.stderr).toContain(invalidPath);
     }
     for (const publishedMirror of [
-      "docs/clawhub/skill-format.md",
-      "docs/clawhub/security-audits.md",
-      "docs/clawhub/index.md",
+      "docs/aurohub/skill-format.md",
+      "docs/aurohub/security-audits.md",
+      "docs/aurohub/index.md",
     ]) {
       expect(result.stderr).not.toContain(publishedMirror);
     }
@@ -647,7 +647,7 @@ describe("maturity docs renderer CLI", () => {
     const scores = parseYaml(
       fs.readFileSync(path.join(repoRoot, "qa/maturity-scores.yaml"), "utf8"),
     );
-    const coverage = { score: 100, label: "Clawesome" };
+    const coverage = { score: 100, label: "Auroesome" };
     scores.rollups.surface_average.coverage = { ...coverage };
     scores.rollups.category_average.coverage = { ...coverage };
     for (const surface of scores.surfaces) {
@@ -833,9 +833,9 @@ describe("maturity docs renderer CLI", () => {
       expect(document.collisions).toEqual([]);
       expect(markdown).not.toMatch(/className=|<Tabs>|<Accordion/u);
     }
-    expect(taxonomy).toContain("https://github.com/o/o/blob/main/taxonomy.yaml");
+    expect(taxonomy).toContain("https://github.com/aurotrone/aurotrone/blob/main/taxonomy.yaml");
     expect(scorecard).toContain(
-      "https://github.com/o/o/blob/main/qa/maturity-scores.yaml",
+      "https://github.com/aurotrone/aurotrone/blob/main/qa/maturity-scores.yaml",
     );
   });
 

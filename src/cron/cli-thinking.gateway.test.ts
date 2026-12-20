@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Command } from "commander";
 import { afterEach, expect, it, vi } from "vitest";
 import type { OConfig } from "../config/types.o.js";

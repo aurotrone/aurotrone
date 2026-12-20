@@ -1,6 +1,6 @@
 import { IncomingMessage, type ServerResponse } from "node:http";
 import { Socket } from "node:net";
-import { lowercasePreservingWhitespace } from "@o/normalization-core/string-coerce";
+import { lowercasePreservingWhitespace } from "@aurotrone/normalization-core/string-coerce";
 
 export function createMockServerResponse(): ServerResponse & { body?: string } {
   const headers: Record<string, string> = {};

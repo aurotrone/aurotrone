@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   isOffsetInProtectedRanges,
   type PlainTextToolCallProtectedRangeResolver,

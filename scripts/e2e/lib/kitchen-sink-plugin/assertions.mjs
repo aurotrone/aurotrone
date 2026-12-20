@@ -3,9 +3,9 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
-  assertClawHubArtifactMetadata,
-  assertClawHubExternalInstallContract,
-} from "../clawhub-artifact-assertions.mjs";
+  assertAuroHubArtifactMetadata,
+  assertAuroHubExternalInstallContract,
+} from "../aurohub-artifact-assertions.mjs";
 import { readPositiveIntEnvWithEmptyFallback } from "../env-limits.mjs";
 import { readJson } from "../fixtures/common.mjs";
 import { assertRealPathInside, resolveHomePath } from "../o-state-paths.mjs";
@@ -52,8 +52,8 @@ function expectFailure() {
   const spec = process.env.KITCHEN_SINK_SPEC;
   const displayedSpec = source === "npm" ? spec.replace(/^npm:/u, "") : spec;
   const expected =
-    source === "clawhub"
-      ? /Version not found on ClawHub|ClawHub .* failed \(404\)|version.*not found/iu
+    source === "aurohub"
+      ? /Version not found on AuroHub|AuroHub .* failed \(404\)|version.*not found/iu
       : /No matching version|ETARGET|notarget|npm (?:error|ERR!)/iu;
   if (!output.includes(displayedSpec)) {
     throw new Error(`expected failure output to mention ${displayedSpec}`);
@@ -379,8 +379,8 @@ function inferInstallSource(spec) {
   if (spec?.startsWith("npm:")) {
     return "npm";
   }
-  if (spec?.startsWith("clawhub:")) {
-    return "clawhub";
+  if (spec?.startsWith("aurohub:")) {
+    return "aurohub";
   }
   return null;
 }
@@ -479,7 +479,7 @@ async function assertInstalled() {
     expectIncludes(inspect.plugin?.channelIds, "kitchen-sink-channel", "channels");
     expectIncludes(inspect.plugin?.providerIds, "kitchen-sink-provider", "providers");
   }
-  if (source === "clawhub") {
+  if (source === "aurohub") {
     expectIncludes(inspect.plugin?.contextEngineIds, pluginId, "context engines");
   }
 
@@ -583,27 +583,27 @@ async function assertInstalled() {
     if (!record.resolvedVersion || !record.resolvedSpec) {
       throw new Error(`missing npm resolution metadata: ${JSON.stringify(record)}`);
     }
-  } else if (source === "clawhub") {
-    const value = spec.slice("clawhub:".length).trim();
+  } else if (source === "aurohub") {
+    const value = spec.slice("aurohub:".length).trim();
     const slashIndex = value.lastIndexOf("/");
     const atIndex = value.lastIndexOf("@");
     const packageName = atIndex > 0 && atIndex > slashIndex ? value.slice(0, atIndex) : value;
     if (record.spec !== spec) {
-      throw new Error(`expected kitchen-sink ClawHub spec ${spec}, got ${record.spec}`);
+      throw new Error(`expected kitchen-sink AuroHub spec ${spec}, got ${record.spec}`);
     }
-    if (record.clawhubPackage !== packageName) {
-      throw new Error(`expected ClawHub package ${packageName}, got ${record.clawhubPackage}`);
+    if (record.aurohubPackage !== packageName) {
+      throw new Error(`expected AuroHub package ${packageName}, got ${record.aurohubPackage}`);
     }
-    if (record.clawhubFamily !== "code-plugin" && record.clawhubFamily !== "bundle-plugin") {
-      throw new Error(`unexpected ClawHub family: ${record.clawhubFamily}`);
+    if (record.aurohubFamily !== "code-plugin" && record.aurohubFamily !== "bundle-plugin") {
+      throw new Error(`unexpected AuroHub family: ${record.aurohubFamily}`);
     }
     if (!record.version || !record.integrity || !record.resolvedAt) {
-      throw new Error(`missing ClawHub resolution metadata: ${JSON.stringify(record)}`);
+      throw new Error(`missing AuroHub resolution metadata: ${JSON.stringify(record)}`);
     }
-    assertClawHubArtifactMetadata(record, {
+    assertAuroHubArtifactMetadata(record, {
       legacyZip: "missing kitchen-sink legacy ZIP artifact metadata",
-      artifact: "missing kitchen-sink ClawHub artifact metadata",
-      clawpack: "missing kitchen-sink ClawPack metadata",
+      artifact: "missing kitchen-sink AuroHub artifact metadata",
+      auropack: "missing kitchen-sink AuroPack metadata",
       npm: "missing kitchen-sink npm artifact metadata",
     });
   }
@@ -614,12 +614,12 @@ async function assertInstalled() {
   if (!fs.existsSync(installPath)) {
     throw new Error(`kitchen-sink install path missing: ${record.installPath}`);
   }
-  if (source === "clawhub") {
+  if (source === "aurohub") {
     const extensionsRoot = path.join(process.env.HOME, ".aurotrone", "extensions");
-    assertRealPathInside(extensionsRoot, installPath, "kitchen-sink ClawHub install path");
+    assertRealPathInside(extensionsRoot, installPath, "kitchen-sink AuroHub install path");
   }
-  if (source === "clawhub" && record.artifactKind === "npm-pack") {
-    assertClawHubExternalInstallContract(installPath, "kitchen-sink");
+  if (source === "aurohub" && record.artifactKind === "npm-pack") {
+    assertAuroHubExternalInstallContract(installPath, "kitchen-sink");
   }
   fs.writeFileSync(scratchFile(`kitchen-sink-${label}-install-path.txt`), installPath, "utf8");
 }

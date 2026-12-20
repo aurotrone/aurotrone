@@ -1,4 +1,4 @@
-import { STREAM_ERROR_FALLBACK_TEXT } from "@o/ai/internal/shared";
+import { STREAM_ERROR_FALLBACK_TEXT } from "@aurotrone/ai/internal/shared";
 import { buildHistoryContext, type HistoryEntry } from "../auto-reply/reply/history.js";
 import { extractTextFromChatContent } from "../shared/chat-content.js";
 

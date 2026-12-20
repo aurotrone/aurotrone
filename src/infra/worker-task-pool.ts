@@ -1,4 +1,4 @@
-import { WorkerTaskPoolCore, type WorkerRetirementReason } from "@o/worker-runtime";
+import { WorkerTaskPoolCore, type WorkerRetirementReason } from "@aurotrone/worker-runtime";
 import { createWorkerTaskHost } from "./worker-task-host.js";
 import type {
   WorkerTaskInput,
@@ -8,7 +8,7 @@ import type {
   OwnedWorkerTaskOptions,
 } from "./worker-task-pool.types.js";
 
-export { WorkerTaskError } from "@o/worker-runtime";
+export { WorkerTaskError } from "@aurotrone/worker-runtime";
 export type { WorkerTaskResponse } from "./worker-task-pool.types.js";
 
 export class WorkerTaskPool<Input, Output> {

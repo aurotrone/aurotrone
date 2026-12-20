@@ -1,4 +1,4 @@
-import type { ConnectParams } from "@o/gateway-client/browser";
+import type { ConnectParams } from "@aurotrone/gateway-client/browser";
 import { afterEach, beforeEach, vi } from "vitest";
 import { createStorageMock } from "../test-helpers/storage.ts";
 import {

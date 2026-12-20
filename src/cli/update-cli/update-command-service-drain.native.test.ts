@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { PassThrough } from "node:stream";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { installPrivateUpdateHandoffStore } from "../../../test/helpers/private-update-handoff-store.js";
 import { useAutoCleanupTempDirTracker } from "../../../test/helpers/temp-dir.js";
@@ -193,7 +193,7 @@ beforeEach(() => {
       profile: null,
     },
     runtime: { path: runtime, identity: "1:5" },
-    source: "https://github.com/o/o.git",
+    source: "https://github.com/aurotrone/aurotrone.git",
   };
   const command: GatewayServiceCommandConfig = {
     programArguments: [launcher],

@@ -1,7 +1,7 @@
 import path from "node:path";
-import { assertDirectoryIdentitySync, readDirectoryIdentity } from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { root as fsRoot, type Root } from "@o/fs-safe/root";
+import { assertDirectoryIdentitySync, readDirectoryIdentity } from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { root as fsRoot, type Root } from "@aurotrone/fs-safe/root";
 import { isManagedGitHubProfileId } from "../config/github-identity-profile-id.js";
 import type { OConfig } from "../config/types.o.js";
 import { hasErrnoCode } from "../infra/errno.js";

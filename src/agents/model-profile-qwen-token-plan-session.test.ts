@@ -1,5 +1,5 @@
-import { createAiTransportHost, getAiTransportHost, runWithAiTransportHost } from "@o/ai";
-import { streamSimpleOpenAICompletions } from "@o/ai/internal/openai";
+import { createAiTransportHost, getAiTransportHost, runWithAiTransportHost } from "@aurotrone/ai";
+import { streamSimpleOpenAICompletions } from "@aurotrone/ai/internal/openai";
 import { assert, beforeAll, expect, it } from "vitest";
 import { loadBundledProviderPlugin } from "../../test/helpers/media-generation/bundled-provider-builders.js";
 import {

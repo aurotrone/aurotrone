@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core";
 import { afterAll, expect, it } from "vitest";
 import { writeOpenAiResponsesText } from "../../../test/helpers/openai-responses-sse.js";
 import { createDeferred } from "../../../test/helpers/promise.js";

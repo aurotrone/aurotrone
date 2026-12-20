@@ -1,6 +1,6 @@
 import { setImmediate as yieldToGateway } from "node:timers/promises";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { getRuntimeConfigSnapshot } from "../config/config.js";
 import type { OConfig } from "../config/types.o.js";
 import {

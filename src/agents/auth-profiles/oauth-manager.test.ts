@@ -2,7 +2,7 @@ import "./external-auth.test-support.js";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { MAX_DATE_TIMESTAMP_MS } from "@o/normalization-core/number-coercion";
+import { MAX_DATE_TIMESTAMP_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import { formatErrorMessage } from "../../infra/errors.js";

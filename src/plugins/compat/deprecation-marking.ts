@@ -131,8 +131,8 @@ export const DEPRECATION_MARKING_COMPAT_RECORDS = [
       "src/auto-reply ReplyPayload.interactive",
       "o/plugin-sdk/reply-payload ReplyPayload.interactive",
       "reduceInteractiveReply",
-      "@o/discord buildDiscordInteractiveComponents",
-      "@o/slack buildSlackInteractiveBlocks",
+      "@aurotrone/discord buildDiscordInteractiveComponents",
+      "@aurotrone/slack buildSlackInteractiveBlocks",
     ],
     diagnostics: [
       "TypeScript @deprecated annotations naming MessagePresentation replacements",
@@ -199,12 +199,12 @@ export const DEPRECATION_MARKING_COMPAT_RECORDS = [
       "MessagePresentation renderers and host-owned timeout/runtime behavior; retain until minimum supported official plugin packages no longer import these aliases",
     docsPath: "/plugins/compatibility#current-compatibility-areas",
     surfaces: [
-      "@o/discord buildDiscordInteractiveComponents",
-      "@o/discord normalizeDiscordListenerTimeoutMs",
-      "@o/discord normalizeDiscordInboundWorkerTimeoutMs",
-      "@o/discord isAbortError",
-      "@o/discord runDiscordTaskWithTimeout",
-      "@o/slack buildSlackInteractiveBlocks",
+      "@aurotrone/discord buildDiscordInteractiveComponents",
+      "@aurotrone/discord normalizeDiscordListenerTimeoutMs",
+      "@aurotrone/discord normalizeDiscordInboundWorkerTimeoutMs",
+      "@aurotrone/discord isAbortError",
+      "@aurotrone/discord runDiscordTaskWithTimeout",
+      "@aurotrone/slack buildSlackInteractiveBlocks",
     ],
     diagnostics: [
       "TypeScript @deprecated annotations on published official-plugin exports",
@@ -219,8 +219,8 @@ export const DEPRECATION_MARKING_COMPAT_RECORDS = [
       "canonical memory cache/FTS tables; retain until supported memory integrations are verified to use canonical tables without overrides and legacy table data remains preserved",
     docsPath: "/plugins/sdk-migration#compatibility-policy",
     surfaces: [
-      "@o/memory-host-sdk ensureMemoryIndexSchema.embeddingCacheTable",
-      "@o/memory-host-sdk ensureMemoryIndexSchema.ftsTable",
+      "@aurotrone/memory-host-sdk ensureMemoryIndexSchema.embeddingCacheTable",
+      "@aurotrone/memory-host-sdk ensureMemoryIndexSchema.ftsTable",
     ],
     diagnostics: [
       "TypeScript @deprecated annotations on memory-host SDK compatibility fields",

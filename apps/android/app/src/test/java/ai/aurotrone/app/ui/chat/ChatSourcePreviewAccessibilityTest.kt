@@ -1,6 +1,6 @@
 package ai.o.app.ui.chat
 
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -41,7 +41,7 @@ class ChatSourcePreviewAccessibilityTest {
         ),
       )
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatSourcePreviews(sources, config = null, loadFavicon = { _, _ -> null })
       }
     }

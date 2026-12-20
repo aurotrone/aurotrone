@@ -1,8 +1,8 @@
 import {
   attachmentClassFromMime,
   type AttachmentClassification,
-} from "@o/media-core/attachment-classify";
-import { mimeTypeFromFilePath, normalizeMimeType } from "@o/media-core/mime";
+} from "@aurotrone/media-core/attachment-classify";
+import { mimeTypeFromFilePath, normalizeMimeType } from "@aurotrone/media-core/mime";
 import {
   applyAttachmentMarkerBudget,
   type AttachmentContextBlock,

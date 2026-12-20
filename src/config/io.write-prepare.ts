@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import { expectDefined } from "@o/normalization-core";
-import { asOptionalRecord, readStringField } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asOptionalRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
 import {
   hasAgentRosterProperty,
   listAgentEntries,

@@ -1,7 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import { backup } from "node:sqlite";
-import { emitModelTransportError } from "@o/ai/diagnostics";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { emitModelTransportError } from "@aurotrone/ai/diagnostics";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred, nextEventLoopTurn, withinTest } from "../../test/helpers/promise.js";
 import { observeSqliteReadSql } from "../../test/helpers/sqlite-statement-execution-counter.js";

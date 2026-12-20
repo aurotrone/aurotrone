@@ -8,7 +8,7 @@ struct MacNodeOIDTarget: Sendable {
     let enrollmentID: UUID
     let databaseURL: URL
     let identityStore: any OIDNodeIdentityStore
-    let clawID: String?
+    let auroID: String?
     let discoveryOrigin: URL?
 
     init(
@@ -16,35 +16,35 @@ struct MacNodeOIDTarget: Sendable {
         enrollmentID: UUID,
         databaseURL: URL,
         identityStore: any OIDNodeIdentityStore,
-        clawID: String? = nil,
+        auroID: String? = nil,
         discoveryOrigin: URL? = nil)
     {
         self.hostname = hostname
         self.enrollmentID = enrollmentID
         self.databaseURL = databaseURL
         self.identityStore = identityStore
-        self.clawID = clawID
+        self.auroID = auroID
         self.discoveryOrigin = discoveryOrigin
     }
 
     func restoreV2(in store: OIDNodeNativeTrustStore) async throws
-        -> (clawID: String, origin: URL, credential: OIDV2Credential)?
+        -> (auroID: String, origin: URL, credential: OIDV2Credential)?
     {
-        guard self.clawID != nil || self.discoveryOrigin != nil else { return nil }
-        guard let clawID, let discoveryOrigin else { throw OIDNodeEnrollmentError.invalidIdentity }
+        guard self.auroID != nil || self.discoveryOrigin != nil else { return nil }
+        guard let auroID, let discoveryOrigin else { throw OIDNodeEnrollmentError.invalidIdentity }
         let credential = try await OIDV2Credential.restore(
             enrollmentID: self.enrollmentID,
             hostname: self.hostname,
-            clawID: clawID,
+            auroID: auroID,
             discoveryOrigin: discoveryOrigin,
             store: store)
         guard credential.isNode else { throw OIDNodeEnrollmentError.invalidIdentity }
-        return (clawID, discoveryOrigin, credential)
+        return (auroID, discoveryOrigin, credential)
     }
 
     func matches(_ other: Self) -> Bool {
         self.enrollmentID == other.enrollmentID && self.hostname == other.hostname &&
-            self.clawID == other.clawID && self.discoveryOrigin == other.discoveryOrigin
+            self.auroID == other.auroID && self.discoveryOrigin == other.discoveryOrigin
     }
 }
 
@@ -66,7 +66,7 @@ final class MacNodeOIDRouteAuthority: Sendable {
 /// connections never receive this session or the node's identity.
 final class MacNodeOIDTransport: Sendable {
     let logicalOrigin: URL
-    let clawID: String
+    let auroID: String
     let sessionBox: WebSocketSessionBox
     let workerGatewayURL: String
     private let tunnel: OIDNodeTunnel
@@ -75,13 +75,13 @@ final class MacNodeOIDTransport: Sendable {
 
     private init(
         logicalOrigin: URL,
-        clawID: String,
+        auroID: String,
         tunnel: OIDNodeTunnel,
         bridge: MacNodeOIDBridge,
         trustStore: OIDNodeNativeTrustStore)
     {
         self.logicalOrigin = logicalOrigin
-        self.clawID = clawID
+        self.auroID = auroID
         self.trustStore = trustStore
         self.tunnel = tunnel
         self.bridge = bridge
@@ -105,14 +105,14 @@ final class MacNodeOIDTransport: Sendable {
             enrollmentID: selection.enrollmentID,
             assertCurrent: { try authority.check() })
         do {
-            let (clawID, tunnel) = try await self.prepareTunnel(
+            let (auroID, tunnel) = try await self.prepareTunnel(
                 selection: selection,
                 trustStore: store,
                 authority: authority,
                 onInvalidated: onInvalidated,
                 onRetired: onRetired)
             do {
-                if selection.clawID != nil { try await tunnel.authenticate() }
+                if selection.auroID != nil { try await tunnel.authenticate() }
                 try authority.check()
                 let bridge = try await MacNodeOIDBridge.start(
                     tunnel: tunnel,
@@ -126,7 +126,7 @@ final class MacNodeOIDTransport: Sendable {
                 }
                 return MacNodeOIDTransport(
                     logicalOrigin: origin,
-                    clawID: clawID,
+                    auroID: auroID,
                     tunnel: tunnel,
                     bridge: bridge,
                     trustStore: store)
@@ -154,7 +154,7 @@ final class MacNodeOIDTransport: Sendable {
             let endpoint = try await OIDNodeNativeEndpoint.bind(
                 identity: v2.credential.identity, relayURL: v2.credential.relayURL)
             let discovery = OIDDiscoveryAccount(origin: v2.origin)
-            return (v2.clawID, self.makeV2Tunnel(
+            return (v2.auroID, self.makeV2Tunnel(
                 endpoint: endpoint,
                 relayURL: v2.credential.relayURL,
                 authority: authority,
@@ -187,7 +187,7 @@ final class MacNodeOIDTransport: Sendable {
             },
             onInvalidated: onInvalidated,
             onOwnerReset: { onRetired(.ownerReset) })
-        return (target.state.clawID, tunnel)
+        return (target.state.auroID, tunnel)
     }
 
     static func makeV2Tunnel(

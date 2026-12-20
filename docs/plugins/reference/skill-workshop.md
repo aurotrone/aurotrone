@@ -14,7 +14,7 @@ Learned skills each agent saves from its own work.
 
 ## Distribution
 
-- Package: `@o/skill-workshop`
+- Package: `@aurotrone/skill-workshop`
 - Install route: included in Aurotrone
 
 ## Surface

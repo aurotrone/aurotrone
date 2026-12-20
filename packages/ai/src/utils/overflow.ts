@@ -1,4 +1,4 @@
-import { isProviderRefusalAssistantError } from "@o/llm-core/diagnostics";
+import { isProviderRefusalAssistantError } from "@aurotrone/llm-core/diagnostics";
 import type { AssistantHistoryMessage } from "../types.js";
 
 const CONFIGURED_CONTEXT_SIZE_OVERFLOW_RE =

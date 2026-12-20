@@ -1,5 +1,5 @@
 import path from "node:path";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import {
   createRuntimeConfigReader,
   getRuntimeConfigSnapshot,

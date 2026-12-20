@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Ajv } from "ajv";
 import standalone from "ajv/dist/standalone/index.js";
 import { format } from "oxfmt";
@@ -24,7 +24,7 @@ export async function generateLobsterValidators(options: {
     : path.resolve(
         path.dirname(
           createRequire(path.join(repoRoot, "extensions/lobster/package.json")).resolve(
-            "@clawdbot/lobster/core",
+            "@aurotrone/lobster/core",
           ),
         ),
         "../../..",

@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core/expect";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { withinTest } from "../../../test/helpers/promise.js";
 import { createEnteredGate } from "../../agents/entered-gate.test-support.js";

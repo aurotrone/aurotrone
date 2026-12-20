@@ -1,4 +1,4 @@
-import type { EnvironmentSummary, SystemInfoResult } from "@o/gateway-protocol";
+import type { EnvironmentSummary, SystemInfoResult } from "@aurotrone/gateway-protocol";
 import type { PresenceEntry } from "../../api/types.ts";
 import type { ApplicationContext, ApplicationGatewaySnapshot } from "../../app/context-types.ts";
 import type { RuntimeConfigCapability } from "../../lib/config/runtime-config-capability.ts";

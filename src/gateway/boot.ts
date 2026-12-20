@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import syncFs from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { readRegularFile } from "@o/fs-safe/advanced";
+import { readRegularFile } from "@aurotrone/fs-safe/advanced";
 import {
   escapeInternalRuntimeContextDelimiters,
   type RuntimeContextFragment,

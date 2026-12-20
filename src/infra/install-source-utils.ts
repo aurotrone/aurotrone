@@ -1,12 +1,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { withTempWorkspace } from "@o/fs-safe/temp";
+import { withTempWorkspace } from "@aurotrone/fs-safe/temp";
 import {
   asNullableObjectRecord,
   asRecord,
   isRecord,
-} from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   gt as gtSemver,
   satisfies as satisfiesSemver,

@@ -1,4 +1,4 @@
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { expect, it, vi } from "vitest";
 import type { SqliteIntegrityDiagnostics } from "../infra/sqlite-integrity.js";
 import { PluginRuntimeCloseRetainedError } from "../plugins/runtime-close-error.js";

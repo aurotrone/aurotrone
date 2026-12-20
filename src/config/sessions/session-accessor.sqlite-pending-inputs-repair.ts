@@ -1,4 +1,4 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import type { AgentRunTerminalOutcome } from "../../agents/agent-run-terminal-outcome.types.js";
 import {
   executeSqliteQuerySync,

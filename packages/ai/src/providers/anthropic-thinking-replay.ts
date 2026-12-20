@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getAiTransportHost } from "../host.js";
 
 export const ANTHROPIC_OMITTED_REASONING_TEXT = "[assistant reasoning omitted]";

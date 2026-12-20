@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { BoundedSerialQueue } from "../shared/bounded-serial-queue.js";
 
 export function voiceTranscriptEventId(voiceSessionId: string, entryId: string): string {

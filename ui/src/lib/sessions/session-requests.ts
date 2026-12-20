@@ -1,4 +1,4 @@
-import type { GatewayProtocolRequestOptions } from "@o/gateway-client/browser";
+import type { GatewayProtocolRequestOptions } from "@aurotrone/gateway-client/browser";
 import type { SessionsListParams } from "../../../../packages/gateway-protocol/src/index.js";
 import { SESSION_LIST_EXCLUDE_SUBAGENT_KEYS } from "../../../../packages/gateway-protocol/src/server-capabilities.ts";
 import {

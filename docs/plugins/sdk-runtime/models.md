@@ -48,7 +48,7 @@ Hosts advertising `requester-model-family-v1` add an optional `family`: the
 model developer, named by that developer's provider ID, such as `anthropic`,
 `openai`, or `google`. It is the same across routes, so
 `anthropic/claude-opus-5-5`, `github-copilot/claude-opus-5.5`, and
-`clawrouter/anthropic/claude-opus-5-5` all report `anthropic`. Compare it only
+`aurorouter/anthropic/claude-opus-5-5` all report `anthropic`. Compare it only
 for equality. Absence means the family is unknown, not that two models differ.
 Do not infer families from model names. See
 [model family](/plugins/manifest/models#model-family).

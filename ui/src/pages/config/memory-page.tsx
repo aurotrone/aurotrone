@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { JSX } from "@solidjs/web";
 import {
   action,

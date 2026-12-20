@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import type { IncomingMessage } from "node:http";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import type {
   OPluginApi,

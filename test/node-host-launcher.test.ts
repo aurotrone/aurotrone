@@ -26,10 +26,10 @@ beforeAll(async () => {
       // Match the real tsdown build: native loaders stay external. The bootstrap now
       // reaches the release lease, which pulls in pid-alive's native process helpers.
       external: [
-        "@o/fs-safe",
-        "@o/fs-safe/*",
-        "@o/proc-safe",
-        "@o/proc-safe/*",
+        "@aurotrone/fs-safe",
+        "@aurotrone/fs-safe/*",
+        "@aurotrone/proc-safe",
+        "@aurotrone/proc-safe/*",
       ],
       format: "esm",
       platform: "node",

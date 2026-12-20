@@ -134,7 +134,7 @@ function scenario(): ControlUiMockGatewayScenario {
 async function seedSettings(page: Page, themeMode: "light" | "dark", dock?: "bottom" | "right") {
   const columns = { columns: [], open: false, expanded: false, ...(dock ? { dock } : {}) };
   const settings = JSON.stringify({
-    theme: "claw",
+    theme: "auro",
     themeMode,
     sidebarSessionLayouts: { [sessionKey]: columns },
   });

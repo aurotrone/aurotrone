@@ -1,5 +1,5 @@
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   ErrorCodes,
   GatewayErrorDetailCodes,

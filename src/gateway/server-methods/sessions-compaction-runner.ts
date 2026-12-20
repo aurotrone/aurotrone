@@ -1,4 +1,4 @@
-import { floorPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { floorPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { resolveAgentWorkspaceDir } from "../../agents/agent-scope-config.js";
 import { resolveContextTokensForModel } from "../../agents/context.js";
 import { resolveCompactionTimeoutMs } from "../../agents/embedded-agent-runner/compaction-safety-timeout.js";

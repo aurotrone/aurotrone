@@ -94,9 +94,9 @@ function useOfficialOrigin(f: ReturnType<typeof fixture>) {
     "config",
     "--add",
     `url.file://${f.remote}.insteadOf`,
-    "https://github.com/o/o",
+    "https://github.com/aurotrone/aurotrone",
   ]);
-  f.git(["remote", "set-url", "origin", "https://github.com/o/o"]);
+  f.git(["remote", "set-url", "origin", "https://github.com/aurotrone/aurotrone"]);
 }
 
 const baseModified =

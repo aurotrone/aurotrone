@@ -1,5 +1,5 @@
 /// <reference lib="esnext.temporal" />
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { CronPattern } from "croner";
 import { resolveUserTimezone } from "../agents/date-time.js";
 import { resolveCronTimezone } from "./expression.js";

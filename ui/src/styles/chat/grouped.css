@@ -1944,7 +1944,7 @@ button.chat-reply-attribution__target:disabled {
   .chat-thread
     .chat-group.assistant:not(.chat-group--forwarded)
     .chat-bubble:not(.chat-bubble--tool-shell)
-    :is(.chat-assistant-attachments, .chat-message-images, o-chat-clawhub-card):not(
+    :is(.chat-assistant-attachments, .chat-message-images, o-chat-aurohub-card):not(
       .chat-assistant-attachments *
     ) {
     max-width: 90%;

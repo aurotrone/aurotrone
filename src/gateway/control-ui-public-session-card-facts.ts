@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { resolveAgentEntry } from "../agents/agent-scope-config.js";
 import type { OConfig } from "../config/types.o.js";
 import { resolveProjectedAgentRunProgressState } from "../infra/agent-run-registry.js";

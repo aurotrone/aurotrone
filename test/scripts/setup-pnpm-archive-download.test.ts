@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { createServer } from "node:http";
 import { basename, delimiter, join, relative } from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect } from "vitest";
 import { parse } from "yaml";
 import { createCommandTest } from "../helpers/command-fixture.js";

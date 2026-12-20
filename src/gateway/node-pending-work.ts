@@ -3,7 +3,7 @@ import {
   isFutureDateTimestampMs,
   resolveDateTimestampMs,
   resolveExpiresAtMsFromDurationMs,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 
 export type NodePendingWorkType = "status.request" | "location.request";
 

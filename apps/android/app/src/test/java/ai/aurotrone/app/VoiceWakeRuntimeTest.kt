@@ -47,7 +47,7 @@ class VoiceWakeRuntimeTest {
   fun disconnectedSaveDoesNotCreateLocalOverride() {
     val runtime = createTestRuntime()
 
-    runtime.setVoiceWakeWords(listOf("hey claw"))
+    runtime.setVoiceWakeWords(listOf("hey auro"))
 
     assertEquals(listOf("aurotrone", "claude", "computer"), runtime.voiceWakeWords.value)
     assertEquals("Connect to a Gateway to save wake words", runtime.voiceWakeWordsNoticeText.value)
@@ -60,7 +60,7 @@ class VoiceWakeRuntimeTest {
       val gateway = createGateway()
       val runtime = gateway.runtime
       gateway.respond = { request ->
-        if (request.method == "voicewake.set") """{"triggers":[" gateway claw "]}""" else null
+        if (request.method == "voicewake.set") """{"triggers":[" gateway auro "]}""" else null
       }
 
       runtime.setVoiceWakeWords(listOf("local draft"))
@@ -69,7 +69,7 @@ class VoiceWakeRuntimeTest {
         while (runtime.voiceWakeWordsSaving.value || runtime.voiceWakeWordsNoticeText.value == null) delay(10)
       }
 
-      assertEquals(listOf("gateway claw"), runtime.voiceWakeWords.value)
+      assertEquals(listOf("gateway auro"), runtime.voiceWakeWords.value)
       assertEquals("Wake words saved", runtime.voiceWakeWordsNoticeText.value)
     }
 
@@ -154,11 +154,11 @@ class VoiceWakeRuntimeTest {
 
     runtime.applyNodeVoiceWakeWords(
       endpointStableId = endpoint.stableId,
-      payloadJson = """{"triggers":[" node claw "]}""",
+      payloadJson = """{"triggers":[" node auro "]}""",
       isCurrentConnection = { true },
     )
 
-    assertEquals(listOf("node claw"), runtime.voiceWakeWords.value)
+    assertEquals(listOf("node auro"), runtime.voiceWakeWords.value)
   }
 
   @Test
@@ -168,7 +168,7 @@ class VoiceWakeRuntimeTest {
 
     runtime.applyNodeVoiceWakeWords(
       endpointStableId = endpoint.stableId,
-      payloadJson = """{"triggers":[" stale claw "]}""",
+      payloadJson = """{"triggers":[" stale auro "]}""",
       isCurrentConnection = { false },
     )
 

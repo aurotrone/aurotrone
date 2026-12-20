@@ -513,7 +513,7 @@ describe("loadOPlugins", () => {
               path.join(globalDir, "package.json"),
               JSON.stringify(
                 {
-                  name: "@o/memory-lancedb",
+                  name: "@aurotrone/memory-lancedb",
                   version: "2026.5.12-beta.1",
                   aurotrone: { extensions: ["./index.cjs"] },
                 },
@@ -535,8 +535,8 @@ describe("loadOPlugins", () => {
                   installs: {
                     "memory-lancedb": {
                       source: "npm",
-                      spec: "@o/memory-lancedb",
-                      resolvedName: "@o/memory-lancedb",
+                      spec: "@aurotrone/memory-lancedb",
+                      resolvedName: "@aurotrone/memory-lancedb",
                       resolvedVersion: "2026.5.12-beta.1",
                       installPath: globalDir,
                     },
@@ -844,7 +844,7 @@ describe("loadOPlugins", () => {
         "plugins.allow lets it load, but does not make it trusted",
       );
       expect(untrackedWarning).toContain(
-        "reinstall it from its official npm package or its official ClawHub listing",
+        "reinstall it from its official npm package or its official AuroHub listing",
       );
 
       const diagnostic = registry.diagnostics.find(
@@ -858,7 +858,7 @@ describe("loadOPlugins", () => {
         "plugins.allow lets it load, but does not make it trusted",
       );
       expect(diagnostic?.message).toContain(
-        "reinstall it from its official npm package or its official ClawHub listing",
+        "reinstall it from its official npm package or its official AuroHub listing",
       );
     });
   });

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { normalizeHomeDirValue } from "@o/normalization-core/home-dir";
+import { normalizeHomeDirValue } from "@aurotrone/normalization-core/home-dir";
 import { terminalText } from "../packages/terminal-core/src/safe-text.js";
 import { resolveConfigDir } from "./infra/config-dir.js";
 import { resolveEffectiveHomeDir, resolveUserPath } from "./infra/home-dir.js";
@@ -12,14 +12,14 @@ export { isPlainObject } from "./infra/plain-object.js";
 export { escapeRegExp } from "./shared/regexp.js";
 export { sleep } from "./utils/sleep.js";
 export { pathExists } from "./infra/fs-safe.js";
-export { isRecord } from "@o/normalization-core/record-coerce";
+export { isRecord } from "@aurotrone/normalization-core/record-coerce";
 export { resolveConfigDir, resolveUserPath };
 
 export async function ensureDir(dir: string) {
   await fs.promises.mkdir(dir, { recursive: true });
 }
 
-export { clamp, clampInt, clampNumber } from "@o/normalization-core/number-coercion";
+export { clamp, clampInt, clampNumber } from "@aurotrone/normalization-core/number-coercion";
 
 // oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- JSON parsing helper lets callers ascribe the expected payload type.
 export function tryParseJson<T>(raw: string): T | null {
@@ -36,7 +36,7 @@ export function normalizeE164(number: string): string {
   return digits ? `+${digits}` : "";
 }
 
-export { sliceUtf16Safe, truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+export { sliceUtf16Safe, truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 
 export function resolveHomeDir(): string | undefined {
   return resolveEffectiveHomeDir(process.env, os.homedir);

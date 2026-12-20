@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ChatGoalDraftMode, ChatInputDraft } from "./chat-types.ts";
 import { readHumanMentions } from "./human-mentions.ts";
 

@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { mergeChatStreamMessage } from "./chat-stream-message.js";
 
 type ChatStreamScope = { sessionKey: string; agentId: unknown };

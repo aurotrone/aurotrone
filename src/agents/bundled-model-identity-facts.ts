@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { ModelDataMediaInputConfig as ModelMediaInputConfig } from "../../packages/llm-core/src/model-data.js";
 import type { ModelApi } from "../config/model-config-vocabulary.js";
 import type { ModelDefinitionConfig } from "../config/types.models.js";

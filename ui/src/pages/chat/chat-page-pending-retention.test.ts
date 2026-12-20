@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
-import { expectDefined } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { createRouter } from "@o/uirouter";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { createRouter } from "@aurotrone/uirouter";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import type { GatewaySessionRow } from "../../api/types.ts";

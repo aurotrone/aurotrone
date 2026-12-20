@@ -318,7 +318,7 @@ Reads are cached for about 30 seconds. After that, a read returns the last resul
 - Widgets run in an opaque origin with a restrictive Content Security Policy. They cannot read the Control UI or reach the Gateway directly. The iframe never gets `allow-same-origin`, even when the embed mode is `trusted`.
 - Inline widgets cannot make API connections. A pinned widget can fetch only the HTTPS origins that were declared and granted.
 - [`gateway.controlUi.embedSandbox`](/web/control-ui/chat#hosted-embeds) also applies. The default `scripts` tier allows interactive widgets; `strict` renders them without scripts.
-- One known gap is data leaving through [WebRTC data channels](https://github.com/o/o/blob/main/contributing/web/dashboard-architecture.md#modeled-residual-webrtc-data-channels). Only render widget code you are willing to run in this frame.
+- One known gap is data leaving through [WebRTC data channels](https://github.com/aurotrone/aurotrone/blob/main/contributing/web/dashboard-architecture.md#modeled-residual-webrtc-data-channels). Only render widget code you are willing to run in this frame.
 - Aurotrone keeps at most 32 widgets per session (or per agent when there is no session). A new widget removes the oldest one.
 
 ## Related

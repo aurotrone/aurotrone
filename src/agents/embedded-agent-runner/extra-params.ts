@@ -6,7 +6,7 @@ import {
   resolveMaxTokensParam,
   detectOpenAICompletionsCompat,
   resolveOpenAICompletionsCompat,
-} from "@o/ai/transports";
+} from "@aurotrone/ai/transports";
 import {
   type NativeWebSearchToolPolicyParams,
   isNativeWebSearchAllowedByToolPolicy,

@@ -1,4 +1,4 @@
-import { parseClawDescriptor } from "../discovery/descriptor.js";
+import { parseAuroDescriptor } from "../discovery/descriptor.js";
 import {
   displayFingerprint,
   fingerprint,
@@ -12,7 +12,7 @@ import { verifyBindingForPin } from "../statements/pin.js";
 import type { ROOT_EPOCH, SignedStatement } from "../statements/types.js";
 
 export type RebindPreparation = {
-  claw_id: string;
+  auro_id: string;
   hostname: string;
   root_pub: Ed25519PublicKey;
   k_srv: IrohEndpointKey;
@@ -38,11 +38,11 @@ async function chooseBindingSeq(
   let published = 0;
   let unreadable: RebindSignRefusal | undefined;
   if ("descriptor" in prep.published) {
-    const parsed = parseClawDescriptor(prep.published.descriptor);
+    const parsed = parseAuroDescriptor(prep.published.descriptor);
     const checked = parsed.ok
       ? await verifyBindingForPin(
           { root_pub: parsed.descriptor.root_pub, binding: parsed.descriptor.binding },
-          { claw_id: prep.claw_id, root_fp: await fingerprint(rootPub), binding_seq: 0 },
+          { auro_id: prep.auro_id, root_fp: await fingerprint(rootPub), binding_seq: 0 },
           { now, host: prep.hostname },
         )
       : { ok: false as const, code: parsed.code, detail: parsed.detail };
@@ -96,7 +96,7 @@ export async function signRebind(
     const binding = await signStatement(
       "ServerBinding",
       {
-        claw_id: prep.claw_id,
+        auro_id: prep.auro_id,
         hostname: prep.hostname,
         k_srv: prep.k_srv,
         k_gw: prep.k_gw,

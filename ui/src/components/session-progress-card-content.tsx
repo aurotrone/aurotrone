@@ -1,5 +1,5 @@
-import type { ProgressCard, ProgressCardStep, SessionRunStatus } from "@o/gateway-protocol";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import type { ProgressCard, ProgressCardStep, SessionRunStatus } from "@aurotrone/gateway-protocol";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { createMemo, For, Show, useContext, type Accessor } from "solid-js";
 import { formatUiExternalText } from "../lib/format-error.ts";
 import { formatRelativeTimestamp } from "../lib/format.ts";

@@ -226,7 +226,7 @@ Removal snapshots skip provisioned files inside `node_modules`; reinstall depend
 
 ## Run repository setup
 
-Directly connected administrators (`operator.admin`) can request host setup for trusted repositories with `aurotrone gateway call sessions.create --admin --params '{"worktree":true}'` or `worktree: true` via `@o/gateway-client`. Selecting a project or `projectGitUrl` alone skips setup, as do sandboxed sessions and required cloud profiles.
+Directly connected administrators (`operator.admin`) can request host setup for trusted repositories with `aurotrone gateway call sessions.create --admin --params '{"worktree":true}'` or `worktree: true` via `@aurotrone/gateway-client`. Selecting a project or `projectGitUrl` alone skips setup, as do sandboxed sessions and required cloud profiles.
 
 Aurotrone rechecks permission before setup. Only the original request can resume setup after restart for that session and repository. Later messages can retry checkout only.
 

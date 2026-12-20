@@ -1,9 +1,9 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import {
   asDateTimestampMs,
   isFutureDateTimestampMs,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { hasUsableOAuthCredential } from "./credential-state.js";
 import { isPendingOAuthRefreshFence } from "./oauth-refresh-marker.js";
 import type {

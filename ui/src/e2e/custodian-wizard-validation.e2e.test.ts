@@ -1,5 +1,5 @@
-import type { SystemAgentChatResult, WizardStep } from "@o/gateway-protocol";
-import { GATEWAY_SERVER_CAPS } from "@o/gateway-protocol/frame-guards";
+import type { SystemAgentChatResult, WizardStep } from "@aurotrone/gateway-protocol";
+import { GATEWAY_SERVER_CAPS } from "@aurotrone/gateway-protocol/frame-guards";
 import { expect, it } from "vitest";
 import {
   defaultControlUiFeatureMethods,

@@ -1,5 +1,5 @@
 {
-  "name": "@o/ai",
+  "name": "@aurotrone/ai",
   "version": "2026.12.15",
   "description": "Reusable model provider adapters and streaming runtime from Aurotrone",
   "keywords": [
@@ -11,15 +11,15 @@
     "openai",
     "streaming"
   ],
-  "homepage": "https://github.com/o/o#readme",
+  "homepage": "https://github.com/aurotrone/aurotrone#readme",
   "bugs": {
-    "url": "https://github.com/o/o/issues"
+    "url": "https://github.com/aurotrone/aurotrone/issues"
   },
   "license": "MIT",
   "author": "Aurotrone Foundation (https://o.org)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/o/o.git",
+    "url": "git+https://github.com/aurotrone/aurotrone.git",
     "directory": "packages/ai"
   },
   "files": [
@@ -171,8 +171,8 @@
   },
   "devDependencies": {
     "@mistralai/mistralai": "3.5.0",
-    "@o/model-catalog-core": "workspace:*",
-    "@o/normalization-core": "workspace:*"
+    "@aurotrone/model-catalog-core": "workspace:*",
+    "@aurotrone/normalization-core": "workspace:*"
   },
   "engines": {
     "node": ">=22.19.0"

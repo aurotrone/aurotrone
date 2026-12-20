@@ -1,4 +1,4 @@
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { createDeferredCore } from "../shared/deferred.js";
 import { captureSqliteWorkerClosePolicy } from "./bun-sqlite-library.js";
 import { captureStateDatabaseAccess } from "./gateway-state-owner.js";

@@ -306,8 +306,8 @@ const feishuRepair: ReturnType<
   channelId: "feishu",
   pluginId: "feishu",
   label: "Feishu",
-  installSpec: "@o/feishu",
-  installCommand: "aurotrone plugins install @o/feishu",
+  installSpec: "@aurotrone/feishu",
+  installCommand: "aurotrone plugins install @aurotrone/feishu",
   doctorFixCommand: "aurotrone doctor --fix",
   repairHint,
 };

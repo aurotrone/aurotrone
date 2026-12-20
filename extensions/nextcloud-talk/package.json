@@ -1,14 +1,14 @@
 {
-  "name": "@o/nextcloud-talk",
+  "name": "@aurotrone/nextcloud-talk",
   "version": "2026.12.15",
   "description": "Aurotrone Nextcloud Talk channel plugin for conversations.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -128,8 +128,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/nextcloud-talk",
-      "npmSpec": "@o/nextcloud-talk",
+      "aurohubSpec": "aurohub:@aurotrone/nextcloud-talk",
+      "npmSpec": "@aurotrone/nextcloud-talk",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.7"
     },
@@ -140,7 +140,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },

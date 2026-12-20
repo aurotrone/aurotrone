@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { asOptionalRecord as readRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveProviderRequestPolicy } from "../../agents/provider-attribution.js";
 import { clearLiveCatalogCacheForTests } from "../../plugin-sdk/provider-catalog-live-runtime.js";

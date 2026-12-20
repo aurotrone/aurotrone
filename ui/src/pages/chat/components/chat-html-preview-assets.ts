@@ -1,4 +1,4 @@
-import type { SessionsFilesAssetsResult } from "@o/gateway-protocol";
+import type { SessionsFilesAssetsResult } from "@aurotrone/gateway-protocol";
 import type { DefaultTreeAdapterTypes } from "parse5";
 import { SESSIONS_FILES_ASSETS_MAX_REFS } from "../../../../../packages/gateway-protocol/src/session-limits.js";
 import {

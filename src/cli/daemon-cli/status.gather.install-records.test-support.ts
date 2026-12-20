@@ -16,7 +16,7 @@ type InstalledRecordReader = typeof loadInstalledPluginIndexInstallRecords;
 
 function officialPlugin(pluginId: string, resolvedVersion: string) {
   return {
-    [pluginId]: { source: "npm", resolvedName: `@o/${pluginId}`, resolvedVersion },
+    [pluginId]: { source: "npm", resolvedName: `@aurotrone/${pluginId}`, resolvedVersion },
   };
 }
 
@@ -56,8 +56,8 @@ export function registerStatusInstallRecordReadTests(opts: {
               installRecords: {
                 brave: {
                   source: "npm",
-                  spec: "@o/brave-plugin@2026.5.3",
-                  resolvedName: "@o/brave-plugin",
+                  spec: "@aurotrone/brave-plugin@2026.5.3",
+                  resolvedName: "@aurotrone/brave-plugin",
                   resolvedVersion: "2026.5.3",
                 },
                 ...officialPlugin("whatsapp", "2026.5.4"),

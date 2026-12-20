@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import { Writable } from "node:stream";
 import { fileURLToPath } from "node:url";
-import { isSupported, WindowsJob } from "@o/proc-safe/windows-job";
+import { isSupported, WindowsJob } from "@aurotrone/proc-safe/windows-job";
 import { createDeferredCore, type Deferred } from "../../src/shared/deferred.ts";
 import { resolveManagedWindowsJobEntrypointUrl } from "./managed-windows-job-entrypoint.mts";
 

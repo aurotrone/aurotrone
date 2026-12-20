@@ -11,7 +11,7 @@ import { createControlUiE2eSuite } from "./control-ui-e2e-suite.test-support.ts"
 const suite = createControlUiE2eSuite({ name: "People v2 membership" });
 const now = 1_800_000_000_000;
 const identity = {
-  clawId: "synthetic-v2",
+  auroId: "synthetic-v2",
   hostname: "fixture.example.test",
   generation: "synthetic-generation",
   rootPin: "synthetic-pin",
@@ -171,7 +171,7 @@ suite.define(() => {
                       ownerAccountId: "account-owner",
                       deviceLabel: "Owner browser",
                     },
-                link: { linked: true, clawId: identity.clawId, hostname: identity.hostname },
+                link: { linked: true, auroId: identity.auroId, hostname: identity.hostname },
                 services: { issuerUrl: null, discoveryUrl: null, loaderDomain: null },
               },
               "oId.membership": current,

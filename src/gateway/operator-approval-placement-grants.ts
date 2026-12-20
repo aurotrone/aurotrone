@@ -1,4 +1,4 @@
-import { safeParseJson } from "@o/normalization-core/json-coercion";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
 import type { PluginApprovalRequestPayload } from "../infra/plugin-approvals.js";
 import { readSqliteDatabaseRowTokenForPath } from "../infra/sqlite-database-admission.js";
 import type { OStateDatabaseOptions } from "../state/o-state-db.js";

@@ -1,6 +1,6 @@
 import { cancel } from "@clack/prompts";
-import { expectDefined } from "@o/normalization-core";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { removeProviderAuthProfilesWithLock } from "../../agents/auth-profiles.js";
 import { resolveDefaultTokenProfileId } from "../../agents/auth-profiles/identity.js";
 import { upsertAuthProfileWithLockOrThrow } from "../../agents/auth-profiles/profiles.js";

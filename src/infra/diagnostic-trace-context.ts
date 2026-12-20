@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { asOptionalRecord, expectDefined } from "@o/normalization-core";
+import { asOptionalRecord, expectDefined } from "@aurotrone/normalization-core";
 import { AsyncContext } from "../shared/async-context.js";
 import { runWithAsyncStore } from "../shared/async-store.js";
 

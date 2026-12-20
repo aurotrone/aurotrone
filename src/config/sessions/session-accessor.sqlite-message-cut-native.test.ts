@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assert, expect, it } from "vitest";
 import type { AgentHarness } from "../../agents/harness/types.js";
 import * as admission from "../../infra/sqlite-worker-operation-admission.js";

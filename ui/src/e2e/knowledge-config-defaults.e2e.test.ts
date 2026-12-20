@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import { buildConfigSchemaCore } from "../../../src/config/schema.ts";
 import { takeControlUiScreenshotFrame } from "../test-helpers/control-ui-e2e-screenshot.ts";

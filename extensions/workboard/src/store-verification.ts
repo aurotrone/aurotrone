@@ -4,7 +4,7 @@ import {
   type WorkboardCard,
   type WorkboardMetadata,
   type WorkboardVerification,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { isRecord, readStringValue } from "o/plugin-sdk/string-coerce-runtime";
 import { definedFields } from "../record-fields.js";
 import { cardHasRunAttempt } from "./store-card-helpers.js";

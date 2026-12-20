@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { formatErrorMessage } from "./errors.js";
 import { normalizeHostname } from "./net/hostname.js";
 

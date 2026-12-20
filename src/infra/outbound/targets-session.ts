@@ -1,7 +1,7 @@
 import {
   normalizeOptionalString,
   normalizeOptionalThreadValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { ChannelOutboundTargetMode } from "../../channels/plugins/types.public.js";
 import type { SessionEntry } from "../../config/sessions.js";
 import {

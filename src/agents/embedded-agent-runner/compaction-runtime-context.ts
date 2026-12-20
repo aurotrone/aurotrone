@@ -1,7 +1,7 @@
 import {
   asFiniteNumber,
   floorPositiveFiniteNumber,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import type { ThinkLevel, ThinkingCatalogEntry } from "../../auto-reply/thinking.js";
 import type { OConfig } from "../../config/types.o.js";
 import type { ProviderRuntimeModel } from "../../plugins/provider-runtime-model.types.js";

@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createSubagentRunRecord } from "../agents/subagent-test-fixtures.test-helpers.js";
 import * as completionStore from "../agents/subagents/completion/subagent-completion-admission.store.js";

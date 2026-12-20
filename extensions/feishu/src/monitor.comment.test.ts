@@ -1,7 +1,7 @@
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { createNonExitingRuntimeEnv } from "o/plugin-sdk/plugin-test-runtime";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import type { FeishuDriveCommentReply as Reply } from "./comment-shared.js";
 import type { FeishuIngressLifecycle } from "./feishu-ingress.js";
 import { createFeishuDriveCommentNoticeHandler } from "./monitor.comment-notice-handler.js";
@@ -33,7 +33,7 @@ const COMMENT_ID = "7623358762119646411";
 const ROOT_REPLY_ID = "7623358762136374451";
 const USER_ID = "ou_509d4d7ace4a9addec2312676ffcba9b";
 const ROOT_TEXT = "Also send it to the agent after receiving the comment event";
-const cfg: ClawdbotConfig = { channels: { feishu: { enabled: true } } };
+const cfg: AurotroneConfig = { channels: { feishu: { enabled: true } } };
 
 function makeDriveCommentEvent(
   overrides: Partial<FeishuDriveCommentNoticeEvent> = {},

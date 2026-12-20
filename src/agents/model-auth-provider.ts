@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { formatCliCommand } from "../cli/command-format.js";
 import { resolveMergedModelProviderConfig } from "../config/model-provider-config.js";
 import type { OConfig } from "../config/types.o.js";

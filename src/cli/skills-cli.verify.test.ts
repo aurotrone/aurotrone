@@ -39,27 +39,27 @@ vi.mock("../config/config.js", () => {
   };
 });
 
-vi.mock("../infra/clawhub-skills.js", () => ({
-  CLAWHUB_SKILLS_SH_REF_PREFIX: "skills-sh:",
-  CLAWHUB_SKILLS_SH_TRUST_LABEL: "Not scanned by ClawHub",
-  CLAWHUB_SKILLS_SH_TRUST_STATE: "not-scanned-by-clawhub",
-  fetchClawHubSkillCard: mocks.card,
-  fetchClawHubSkillDetail: mocks.noopAsync,
-  fetchClawHubSkillVerification: mocks.verify,
-  searchClawHubSkills: mocks.noopAsync,
+vi.mock("../infra/aurohub-skills.js", () => ({
+  AUROHUB_SKILLS_SH_REF_PREFIX: "skills-sh:",
+  AUROHUB_SKILLS_SH_TRUST_LABEL: "Not scanned by AuroHub",
+  AUROHUB_SKILLS_SH_TRUST_STATE: "not-scanned-by-aurohub",
+  fetchAuroHubSkillCard: mocks.card,
+  fetchAuroHubSkillDetail: mocks.noopAsync,
+  fetchAuroHubSkillVerification: mocks.verify,
+  searchAuroHubSkills: mocks.noopAsync,
 }));
 
-vi.mock("../infra/clawhub-artifacts.js", () => ({
-  downloadClawHubSkillArchive: mocks.noopAsync,
+vi.mock("../infra/aurohub-artifacts.js", () => ({
+  downloadAuroHubSkillArchive: mocks.noopAsync,
 }));
 
-vi.mock("../infra/clawhub-client.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-client.js")>()),
-  resolveClawHubBaseUrl: (baseUrl?: string) =>
-    (baseUrl ?? "https://clawhub.ai").replace(/\/+$/, ""),
+vi.mock("../infra/aurohub-client.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-client.js")>()),
+  resolveAuroHubBaseUrl: (baseUrl?: string) =>
+    (baseUrl ?? "https://aurohub.ai").replace(/\/+$/, ""),
 }));
 
-const { ClawHubRequestError } = await import("../infra/clawhub-client.js");
+const { AuroHubRequestError } = await import("../infra/aurohub-client.js");
 
 describe("skills verify CLI", () => {
   beforeEach(() => {
@@ -92,7 +92,7 @@ describe("skills verify CLI", () => {
     expect(mocks.verify).toHaveBeenCalledWith({
       version: undefined,
       tag: undefined,
-      baseUrl: "https://private.example.com/clawhub",
+      baseUrl: "https://private.example.com/aurohub",
       ...options,
     });
   }
@@ -101,16 +101,16 @@ describe("skills verify CLI", () => {
     const skillDir = path.join(mocks.workspaceDir, "skills", slug);
     const metadata = {
       version: 1,
-      registry: "https://private.example.com/clawhub",
+      registry: "https://private.example.com/aurohub",
       slug,
       installedVersion: requestedReference ? "a".repeat(40) : "1.2.3",
       installedAt: 123,
-      ...(requestedReference ? { requestedReference, trustState: "not-scanned-by-clawhub" } : {}),
+      ...(requestedReference ? { requestedReference, trustState: "not-scanned-by-aurohub" } : {}),
     };
-    await fs.mkdir(path.join(skillDir, ".clawhub"), { recursive: true });
+    await fs.mkdir(path.join(skillDir, ".aurohub"), { recursive: true });
     await fs.writeFile(path.join(skillDir, "SKILL.md"), `# ${slug}\n`);
-    await fs.writeFile(path.join(skillDir, ".clawhub", "origin.json"), JSON.stringify(metadata));
-    const lockDir = path.join(mocks.workspaceDir, ".clawhub");
+    await fs.writeFile(path.join(skillDir, ".aurohub", "origin.json"), JSON.stringify(metadata));
+    const lockDir = path.join(mocks.workspaceDir, ".aurohub");
     const lockEntry = { ...metadata, version: metadata.installedVersion };
     const lock = { version: 1, skills: { [slug]: lockEntry } };
     await fs.mkdir(lockDir, { recursive: true });
@@ -125,8 +125,8 @@ describe("skills verify CLI", () => {
     await expect(runCommand(requestedReference)).rejects.toThrow("__exit__:1");
     expectVerification({ slug: "html", requestedReference });
     expect(payload().aurotrone?.trust).toEqual({
-      state: "not-scanned-by-clawhub",
-      label: "Not scanned by ClawHub",
+      state: "not-scanned-by-aurohub",
+      label: "Not scanned by AuroHub",
     });
   });
 
@@ -149,7 +149,7 @@ describe("skills verify CLI", () => {
 
   it("maps registry failures to a human domain error without leaking upstream details", async () => {
     mocks.verify.mockRejectedValueOnce(
-      new ClawHubRequestError({
+      new AuroHubRequestError({
         path: "/api/v1/skills/nonexistent-skill-xyz/verify",
         status: 404,
         body: "remote-controlled not-found detail",
@@ -158,12 +158,12 @@ describe("skills verify CLI", () => {
     await expect(runCommand("nonexistent-skill-xyz", "--card")).rejects.toThrow("__exit__:1");
     expect(mocks.stdout).toStrictEqual([]);
     expect(mocks.errors).toStrictEqual([
-      'Skill "nonexistent-skill-xyz" not found on ClawHub. Run `aurotrone skills search nonexistent-skill-xyz` to find the right skill reference.',
+      'Skill "nonexistent-skill-xyz" not found on AuroHub. Run `aurotrone skills search nonexistent-skill-xyz` to find the right skill reference.',
     ]);
     expect(mocks.errors.join("\n")).not.toMatch(/\/api\/v1\/|\(404\)|remote-controlled/u);
   });
 
-  it("does not reject an installed bundle just because ClawHub generated skill-card.md", async () => {
+  it("does not reject an installed bundle just because AuroHub generated skill-card.md", async () => {
     const skillDir = await writeInstalledSkill("agentreceipt");
     await fs.writeFile(path.join(skillDir, "skill-card.md"), "# Generated Skill Card\n");
     mocks.verify.mockResolvedValueOnce(
@@ -215,12 +215,12 @@ describe("skills verify CLI", () => {
       slug: "weather",
       ownerHandle: "demo-owner",
       tag: "latest",
-      baseUrl: "https://clawhub.ai",
+      baseUrl: "https://aurohub.ai",
       signal: scope.signal,
     });
     expect(mocks.card).toHaveBeenCalledWith({
       url: "https://cards.example.test/generated/weather.md",
-      baseUrl: "https://clawhub.ai",
+      baseUrl: "https://aurohub.ai",
       signal: scope.signal,
     });
     if (cancel) {

@@ -1,4 +1,4 @@
-import { findEnvKeys, getEnvApiKey } from "@o/ai/internal/env-api-keys";
+import { findEnvKeys, getEnvApiKey } from "@aurotrone/ai/internal/env-api-keys";
 import type { OConfig } from "../../config/types.o.js";
 import { materializeErrorStack } from "../../infra/error-graph-internal.js";
 import type { OAuthLoginCallbacks, OAuthProviderId } from "../../llm/utils/oauth/types.js";

@@ -1,9 +1,9 @@
 import type { Browser, Page } from "playwright";
 import { onTestFinished } from "vitest";
 import type {
-  ClawHubTemplateCatalogDetail,
-  ClawHubTemplateCatalogEntry,
-} from "../../../../src/templates/clawhub-source.ts";
+  AuroHubTemplateCatalogDetail,
+  AuroHubTemplateCatalogEntry,
+} from "../../../../src/templates/aurohub-source.ts";
 import { makeBootRoster } from "../../app/bootstrap.test-support.ts";
 import { inspection } from "../../e2e/plugins-settings-admin.test-support.ts";
 import { sourceConfigSnapshot } from "../../lib/config/config-snapshot.test-support.ts";
@@ -14,7 +14,7 @@ import {
 } from "../../test-helpers/control-ui-e2e.ts";
 
 export const workflowOperator = {
-  packageName: "@o/workflow-operator",
+  packageName: "@aurotrone/workflow-operator",
   displayName: "Workflow Operator",
   summary: "Runs approved work across your tools.",
   latestVersion: "1.2.0",
@@ -24,7 +24,7 @@ export const workflowOperator = {
   downloads: 1200,
   installs: 200,
   updatedAtMs: 1_790_000_000_000,
-} satisfies ClawHubTemplateCatalogEntry;
+} satisfies AuroHubTemplateCatalogEntry;
 export const weeklyAutomations = [
   {
     name: "Weekly brief",
@@ -40,8 +40,8 @@ export const weeklyAutomations = [
     enabled: false,
     message: "Remind me of anything due before Friday.",
   },
-] satisfies ClawHubTemplateCatalogDetail["contents"]["automations"];
-export const auditUrl = "https://clawhub.ai/o/templates/workflow-operator/security-audit";
+] satisfies AuroHubTemplateCatalogDetail["contents"]["automations"];
+export const auditUrl = "https://aurohub.ai/o/templates/workflow-operator/security-audit";
 export const publishedAtMs = 1_780_000_000_000;
 export const soulExcerpt = "Keep the owner informed about approved workflows. ".repeat(24);
 export const skillExcerpt =
@@ -52,12 +52,12 @@ export const agentsList = makeBootRoster({ agents: [{ id: "main", name: "Main" }
 export function createTemplateCatalogFixture(runtime: () => { browser: Browser; baseUrl: string }) {
   return async function fixture(
     viewport: { width: number; height: number; timezoneId?: string } = { width: 1440, height: 900 },
-    entry: ClawHubTemplateCatalogEntry = workflowOperator,
-    detailPublisher: Partial<Pick<ClawHubTemplateCatalogEntry, "ownerHandle" | "official">> = {},
+    entry: AuroHubTemplateCatalogEntry = workflowOperator,
+    detailPublisher: Partial<Pick<AuroHubTemplateCatalogEntry, "ownerHandle" | "official">> = {},
     loading = false,
     colorScheme: "light" | "dark" = "light",
     linkPreviews = false,
-    catalogEntries: ClawHubTemplateCatalogEntry[] = [entry],
+    catalogEntries: AuroHubTemplateCatalogEntry[] = [entry],
   ) {
     const { browser, baseUrl } = runtime();
     const context = await browser.newContext({
@@ -84,11 +84,11 @@ export function createTemplateCatalogFixture(runtime: () => { browser: Browser; 
 async function installTemplateCatalogGateway(
   page: Page,
   options: {
-    entry: ClawHubTemplateCatalogEntry;
-    detailPublisher: Partial<Pick<ClawHubTemplateCatalogEntry, "ownerHandle" | "official">>;
+    entry: AuroHubTemplateCatalogEntry;
+    detailPublisher: Partial<Pick<AuroHubTemplateCatalogEntry, "ownerHandle" | "official">>;
     loading: boolean;
     linkPreviews: boolean;
-    catalogEntries: ClawHubTemplateCatalogEntry[];
+    catalogEntries: AuroHubTemplateCatalogEntry[];
   },
 ) {
   const { entry, detailPublisher, loading, linkPreviews, catalogEntries } = options;
@@ -162,32 +162,32 @@ async function installTemplateCatalogGateway(
             skills: [
               {
                 name: "Trip research",
-                source: "clawhub",
-                ref: "@o/trip-research",
+                source: "aurohub",
+                ref: "@aurotrone/trip-research",
                 version: "2.0.0",
                 excerpt: skillExcerpt,
               },
             ],
             integrations: [
               {
-                name: "@o/workflow-tools",
+                name: "@aurotrone/workflow-tools",
                 kind: "plugin",
-                source: "clawhub",
-                ref: "@o/workflow-tools",
+                source: "aurohub",
+                ref: "@aurotrone/workflow-tools",
                 version: "1.2.0",
               },
             ],
             automations: [],
           },
-        } satisfies ClawHubTemplateCatalogDetail,
+        } satisfies AuroHubTemplateCatalogDetail,
       },
       "plugins.list": {
         plugins: [
           {
             id: "workflow-tools",
             name: "Workflow Tools",
-            packageName: "@o/workflow-tools",
-            clawhubPackage: "@o/workflow-tools",
+            packageName: "@aurotrone/workflow-tools",
+            aurohubPackage: "@aurotrone/workflow-tools",
             version: "1.2.0",
             installed: true,
             enabled: true,

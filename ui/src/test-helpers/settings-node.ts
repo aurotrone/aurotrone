@@ -47,7 +47,7 @@ export function makeUiSettings(
     token: "",
     sessionKey: "main",
     lastActiveSessionKey: "main",
-    theme: "claw",
+    theme: "auro",
     themeMode: "system",
     chatShowThinking: true,
     chatShowToolCalls: true,

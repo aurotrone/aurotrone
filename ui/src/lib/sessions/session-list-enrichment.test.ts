@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 // @vitest-environment node
 import { Value } from "typebox/value";
 import { expect, it, vi } from "vitest";

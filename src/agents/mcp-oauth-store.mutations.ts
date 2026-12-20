@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { hasMcpOAuthAuthorization } from "./mcp-oauth-authorization-facts.js";
 import type { McpOAuthMutation, McpOAuthStore } from "./mcp-oauth-store.types.js";
 

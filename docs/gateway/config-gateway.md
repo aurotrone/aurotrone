@@ -45,12 +45,12 @@ For the full key index and the other top-level config domains, see [Configuratio
       definitions: {
         maintainer: {
           sessions: { others: "write" }, // none | invited | view | suggest | write
-          agents: ["roboclaw"],
+          agents: ["roboauro"],
           scopes: ["operator.read", "operator.write", "operator.approvals"],
         },
         guest: {
           sessions: { others: "view" },
-          agents: ["roboclaw"],
+          agents: ["roboauro"],
           scopes: ["operator.read", "operator.write"],
           sandbox: "required", // inherit (default) | required
         },
@@ -210,7 +210,7 @@ Keys are under `gateway.controlUi`. Reload open pages after changing display set
 | `embedSandbox`, `allowExternalEmbedUrls`   | `scripts`, `false`     | Embed sandbox: `strict`, `scripts`, or `trusted`. Allowing absolute external embed URLs is dangerous.                                                                                                                                      |
 | `automaticallyFetchFavicons`               | `true`                 | Fetch link favicons and external-link previews through the Gateway.                                                                                                                                                                        |
 | `experimental.customPlugins`               | `true`                 | Allow native UI from user-installed plugins. It runs with each viewer's Gateway authority, so install only trusted plugins. After disabling, reload browser tabs. See [Feature plugins](/plugins/feature-plugins#enable-custom-plugin-ui). |
-| `experimental.templates`                   | `true`                 | Allow template discovery and Add from ClawHub, in the UI, Gateway, and CLI. `false` blocks new Adds only. See [Templates](/cli/templates).                                                                                                 |
+| `experimental.templates`                   | `true`                 | Allow template discovery and Add from AuroHub, in the UI, Gateway, and CLI. `false` blocks new Adds only. See [Templates](/cli/templates).                                                                                                 |
 | `github.token`, `github.host`              | unset, `github.com`    | SecretRef service credential for GitHub profile verification, project discovery, and hover previews.                                                                                                                                       |
 
 - **Favicon and preview privacy:** fetches reveal linked hostnames, previewed page URLs, and the Gateway's network address to those sites. Private and internal destinations are blocked, and no browser cookies are sent.
@@ -404,9 +404,9 @@ V1 changes apply without a restart. Changing the protocol or a v2 service settin
 }
 ```
 
-Use a fresh state directory or a complete v2 installation. This setting does not convert a linked v1 claw. Keep the Gateway state, `o-id/gateway-v2.key` and `o-id/endpoint.key` together. Keep the owner's recovery kit separate. A missing or mismatched bound key blocks remote access; restore the original files rather than generating replacements.
+Use a fresh state directory or a complete v2 installation. This setting does not convert a linked v1 assistant. Keep the Gateway state, `o-id/gateway-v2.key` and `o-id/endpoint.key` together. Keep the owner's recovery kit separate. A missing or mismatched bound key blocks remote access; restore the original files rather than generating replacements.
 
-Configure `issuerUrl`, `discoveryUrl`, `loaderDomain` and `relayUrl` or `relayUrls`. Local sign-in also needs `clientId`. Discovery must support v2 ceremonies and use the origin of `discoveryUrl` as its audience. The loader serves the bound claw hostname under `loaderDomain`.
+Configure `issuerUrl`, `discoveryUrl`, `loaderDomain` and `relayUrl` or `relayUrls`. Local sign-in also needs `clientId`. Discovery must support v2 ceremonies and use the origin of `discoveryUrl` as its audience. The loader serves the bound assistant hostname under `loaderDomain`.
 
 For first setup, use a v2-capable owner client on the Gateway computer. Sign in, choose the name, save the kit on the owner device and confirm the exact binding. Setup uses the local admin `oId.authority` actions `setup_key`, `setup_prepare` and `setup_commit` on the same authenticated connection. If first publication is interrupted, sign in again and use `setup_resume` with the same binding digest and a fresh enrollment code. A v1 client cannot perform this ceremony.
 

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 import { MatrixCryptoBootstrapper } from "./crypto-bootstrap.js";
 import { createMatrixCryptoApi as createCryptoApi } from "./crypto.test-support.js";

@@ -1,7 +1,7 @@
 {
   "entries": [
     {
-      "name": "@o/abliteration-provider",
+      "name": "@aurotrone/abliteration-provider",
       "description": "Aurotrone Abliteration provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -37,15 +37,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/abliteration-provider",
-          "npmSpec": "@o/abliteration-provider",
+          "aurohubSpec": "aurohub:@aurotrone/abliteration-provider",
+          "npmSpec": "@aurotrone/abliteration-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.10.6"
         }
       }
     },
     {
-      "name": "@o/amazon-bedrock-provider",
+      "name": "@aurotrone/amazon-bedrock-provider",
       "description": "Aurotrone Amazon Bedrock provider plugin",
       "source": "official",
       "kind": "provider",
@@ -63,15 +63,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/amazon-bedrock-provider",
-          "npmSpec": "@o/amazon-bedrock-provider",
+          "aurohubSpec": "aurohub:@aurotrone/amazon-bedrock-provider",
+          "npmSpec": "@aurotrone/amazon-bedrock-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.5.12-beta.1"
         }
       }
     },
     {
-      "name": "@o/amazon-bedrock-mantle-provider",
+      "name": "@aurotrone/amazon-bedrock-mantle-provider",
       "description": "Aurotrone Amazon Bedrock Mantle provider plugin",
       "source": "official",
       "kind": "provider",
@@ -89,15 +89,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/amazon-bedrock-mantle-provider",
-          "npmSpec": "@o/amazon-bedrock-mantle-provider",
+          "aurohubSpec": "aurohub:@aurotrone/amazon-bedrock-mantle-provider",
+          "npmSpec": "@aurotrone/amazon-bedrock-mantle-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.5.12-beta.1"
         }
       }
     },
     {
-      "name": "@o/anthropic-vertex-provider",
+      "name": "@aurotrone/anthropic-vertex-provider",
       "description": "Aurotrone Anthropic Vertex provider plugin",
       "source": "official",
       "kind": "provider",
@@ -115,15 +115,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/anthropic-vertex-provider",
-          "npmSpec": "@o/anthropic-vertex-provider",
+          "aurohubSpec": "aurohub:@aurotrone/anthropic-vertex-provider",
+          "npmSpec": "@aurotrone/anthropic-vertex-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.5.12-beta.1"
         }
       }
     },
     {
-      "name": "@o/arcee-provider",
+      "name": "@aurotrone/arcee-provider",
       "description": "Aurotrone Arcee provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -178,15 +178,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/arcee-provider",
-          "npmSpec": "@o/arcee-provider",
+          "aurohubSpec": "aurohub:@aurotrone/arcee-provider",
+          "npmSpec": "@aurotrone/arcee-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/baseten-provider",
+      "name": "@aurotrone/baseten-provider",
       "description": "Aurotrone Baseten provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -227,15 +227,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/baseten-provider",
-          "npmSpec": "@o/baseten-provider",
+          "aurohubSpec": "aurohub:@aurotrone/baseten-provider",
+          "npmSpec": "@aurotrone/baseten-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/byteplus-provider",
+      "name": "@aurotrone/byteplus-provider",
       "description": "Aurotrone BytePlus provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -284,15 +284,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/byteplus-provider",
-          "npmSpec": "@o/byteplus-provider",
+          "aurohubSpec": "aurohub:@aurotrone/byteplus-provider",
+          "npmSpec": "@aurotrone/byteplus-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/celeris",
+      "name": "@aurotrone/celeris",
       "description": "Aurotrone Celeris native Decision provider.",
       "source": "official",
       "kind": "provider",
@@ -329,15 +329,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/celeris",
-          "npmSpec": "@o/celeris",
+          "aurohubSpec": "aurohub:@aurotrone/celeris",
+          "npmSpec": "@aurotrone/celeris",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.11.2"
         }
       }
     },
     {
-      "name": "@o/cerebras-provider",
+      "name": "@aurotrone/cerebras-provider",
       "description": "Aurotrone Cerebras provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -386,15 +386,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/cerebras-provider",
-          "npmSpec": "@o/cerebras-provider",
+          "aurohubSpec": "aurohub:@aurotrone/cerebras-provider",
+          "npmSpec": "@aurotrone/cerebras-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/chutes-provider",
+      "name": "@aurotrone/chutes-provider",
       "description": "Aurotrone Chutes.ai provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -457,15 +457,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/chutes-provider",
-          "npmSpec": "@o/chutes-provider",
+          "aurohubSpec": "aurohub:@aurotrone/chutes-provider",
+          "npmSpec": "@aurotrone/chutes-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/cohere-provider",
+      "name": "@aurotrone/cohere-provider",
       "description": "Aurotrone Cohere provider plugin",
       "source": "official",
       "kind": "provider",
@@ -503,15 +503,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/cohere-provider",
-          "npmSpec": "@o/cohere-provider",
+          "aurohubSpec": "aurohub:@aurotrone/cohere-provider",
+          "npmSpec": "@aurotrone/cohere-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/cloudflare-ai-gateway-provider",
+      "name": "@aurotrone/cloudflare-ai-gateway-provider",
       "description": "Aurotrone Cloudflare AI Gateway provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -553,15 +553,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/cloudflare-ai-gateway-provider",
-          "npmSpec": "@o/cloudflare-ai-gateway-provider",
+          "aurohubSpec": "aurohub:@aurotrone/cloudflare-ai-gateway-provider",
+          "npmSpec": "@aurotrone/cloudflare-ai-gateway-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/comfy-provider",
+      "name": "@aurotrone/comfy-provider",
       "description": "Aurotrone ComfyUI provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -616,15 +616,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/comfy-provider",
-          "npmSpec": "@o/comfy-provider",
+          "aurohubSpec": "aurohub:@aurotrone/comfy-provider",
+          "npmSpec": "@aurotrone/comfy-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/deepinfra-provider",
+      "name": "@aurotrone/deepinfra-provider",
       "description": "Aurotrone DeepInfra provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -691,15 +691,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/deepinfra-provider",
-          "npmSpec": "@o/deepinfra-provider",
+          "aurohubSpec": "aurohub:@aurotrone/deepinfra-provider",
+          "npmSpec": "@aurotrone/deepinfra-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/deepseek-provider",
+      "name": "@aurotrone/deepseek-provider",
       "description": "Aurotrone DeepSeek provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -772,15 +772,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/deepseek-provider",
-          "npmSpec": "@o/deepseek-provider",
+          "aurohubSpec": "aurohub:@aurotrone/deepseek-provider",
+          "npmSpec": "@aurotrone/deepseek-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/fastino-provider",
+      "name": "@aurotrone/fastino-provider",
       "description": "Aurotrone Fastino GLiDE Decision provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -809,15 +809,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/fastino-provider",
-          "npmSpec": "@o/fastino-provider",
+          "aurohubSpec": "aurohub:@aurotrone/fastino-provider",
+          "npmSpec": "@aurotrone/fastino-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.11.2"
         }
       }
     },
     {
-      "name": "@o/featherless-provider",
+      "name": "@aurotrone/featherless-provider",
       "description": "Aurotrone Featherless AI provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -859,15 +859,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/featherless-provider",
-          "npmSpec": "@o/featherless-provider",
+          "aurohubSpec": "aurohub:@aurotrone/featherless-provider",
+          "npmSpec": "@aurotrone/featherless-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.11"
         }
       }
     },
     {
-      "name": "@o/gmi-provider",
+      "name": "@aurotrone/gmi-provider",
       "description": "Aurotrone GMI Cloud provider plugin",
       "source": "official",
       "kind": "provider",
@@ -910,15 +910,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/gmi-provider",
-          "npmSpec": "@o/gmi-provider",
+          "aurohubSpec": "aurohub:@aurotrone/gmi-provider",
+          "npmSpec": "@aurotrone/gmi-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/liquid-ai-provider",
+      "name": "@aurotrone/liquid-ai-provider",
       "description": "Aurotrone Liquid AI provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -969,15 +969,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/liquid-ai-provider",
-          "npmSpec": "@o/liquid-ai-provider",
+          "aurohubSpec": "aurohub:@aurotrone/liquid-ai-provider",
+          "npmSpec": "@aurotrone/liquid-ai-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.10.6"
         }
       }
     },
     {
-      "name": "@o/longcat-provider",
+      "name": "@aurotrone/longcat-provider",
       "description": "Aurotrone LongCat provider plugin",
       "source": "official",
       "kind": "provider",
@@ -1012,15 +1012,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/longcat-provider",
-          "npmSpec": "@o/longcat-provider",
+          "aurohubSpec": "aurohub:@aurotrone/longcat-provider",
+          "npmSpec": "@aurotrone/longcat-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/meta-provider",
+      "name": "@aurotrone/meta-provider",
       "description": "Aurotrone Meta provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -1061,15 +1061,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/meta-provider",
-          "npmSpec": "@o/meta-provider",
+          "aurohubSpec": "aurohub:@aurotrone/meta-provider",
+          "npmSpec": "@aurotrone/meta-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.11"
         }
       }
     },
     {
-      "name": "@o/mistral-provider",
+      "name": "@aurotrone/mistral-provider",
       "description": "Aurotrone Mistral provider plugin",
       "source": "official",
       "kind": "provider",
@@ -1114,15 +1114,15 @@
           "realtimeTranscriptionProviders": ["mistral"]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/mistral-provider",
-          "npmSpec": "@o/mistral-provider",
+          "aurohubSpec": "aurohub:@aurotrone/mistral-provider",
+          "npmSpec": "@aurotrone/mistral-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/nace",
+      "name": "@aurotrone/nace",
       "description": "Aurotrone Nace native Decision provider.",
       "source": "official",
       "kind": "provider",
@@ -1159,15 +1159,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/nace",
-          "npmSpec": "@o/nace",
+          "aurohubSpec": "aurohub:@aurotrone/nace",
+          "npmSpec": "@aurotrone/nace",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.11.2"
         }
       }
     },
     {
-      "name": "@o/novita-provider",
+      "name": "@aurotrone/novita-provider",
       "description": "Aurotrone NovitaAI provider plugin",
       "source": "official",
       "kind": "provider",
@@ -1209,15 +1209,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/novita-provider",
-          "npmSpec": "@o/novita-provider",
+          "aurohubSpec": "aurohub:@aurotrone/novita-provider",
+          "npmSpec": "@aurotrone/novita-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/opencode-provider",
+      "name": "@aurotrone/opencode-provider",
       "description": "Aurotrone OpenCode Zen provider plugin",
       "source": "official",
       "kind": "provider",
@@ -1276,15 +1276,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/opencode-provider",
-          "npmSpec": "@o/opencode-provider",
+          "aurohubSpec": "aurohub:@aurotrone/opencode-provider",
+          "npmSpec": "@aurotrone/opencode-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/groq-provider",
+      "name": "@aurotrone/groq-provider",
       "description": "Aurotrone Groq media-understanding provider.",
       "source": "official",
       "kind": "provider",
@@ -1338,15 +1338,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/groq-provider",
-          "npmSpec": "@o/groq-provider",
+          "aurohubSpec": "aurohub:@aurotrone/groq-provider",
+          "npmSpec": "@aurotrone/groq-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/kilocode-provider",
+      "name": "@aurotrone/kilocode-provider",
       "description": "Aurotrone Kilo Gateway provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -1388,15 +1388,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/kilocode-provider",
-          "npmSpec": "@o/kilocode-provider",
+          "aurohubSpec": "aurohub:@aurotrone/kilocode-provider",
+          "npmSpec": "@aurotrone/kilocode-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/kimi-provider",
+      "name": "@aurotrone/kimi-provider",
       "description": "Aurotrone Kimi provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -1441,15 +1441,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/kimi-provider",
-          "npmSpec": "@o/kimi-provider",
+          "aurohubSpec": "aurohub:@aurotrone/kimi-provider",
+          "npmSpec": "@aurotrone/kimi-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/opencode-go-provider",
+      "name": "@aurotrone/opencode-go-provider",
       "description": "Aurotrone OpenCode Go provider plugin",
       "source": "official",
       "kind": "provider",
@@ -1509,15 +1509,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/opencode-go-provider",
-          "npmSpec": "@o/opencode-go-provider",
+          "aurohubSpec": "aurohub:@aurotrone/opencode-go-provider",
+          "npmSpec": "@aurotrone/opencode-go-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/parallel-plugin",
+      "name": "@aurotrone/parallel-plugin",
       "description": "Aurotrone Parallel web search plugin.",
       "source": "official",
       "kind": "plugin",
@@ -1574,15 +1574,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/parallel-plugin",
-          "npmSpec": "@o/parallel-plugin",
+          "aurohubSpec": "aurohub:@aurotrone/parallel-plugin",
+          "npmSpec": "@aurotrone/parallel-plugin",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/pixverse-provider",
+      "name": "@aurotrone/pixverse-provider",
       "description": "Aurotrone PixVerse video provider plugin",
       "source": "official",
       "kind": "provider",
@@ -1616,15 +1616,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/pixverse-provider",
-          "npmSpec": "@o/pixverse-provider",
+          "aurohubSpec": "aurohub:@aurotrone/pixverse-provider",
+          "npmSpec": "@aurotrone/pixverse-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.5.26"
         }
       }
     },
     {
-      "name": "@o/particle-provider",
+      "name": "@aurotrone/particle-provider",
       "description": "Aurotrone Particle provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -1674,15 +1674,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/particle-provider",
-          "npmSpec": "@o/particle-provider",
+          "aurohubSpec": "aurohub:@aurotrone/particle-provider",
+          "npmSpec": "@aurotrone/particle-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.10.8"
         }
       }
     },
     {
-      "name": "@o/qianfan-provider",
+      "name": "@aurotrone/qianfan-provider",
       "description": "Aurotrone Qianfan provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -1723,15 +1723,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/qianfan-provider",
-          "npmSpec": "@o/qianfan-provider",
+          "aurohubSpec": "aurohub:@aurotrone/qianfan-provider",
+          "npmSpec": "@aurotrone/qianfan-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/qwen-provider",
+      "name": "@aurotrone/qwen-provider",
       "description": "Aurotrone Qwen Cloud provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -1916,15 +1916,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/qwen-provider",
-          "npmSpec": "@o/qwen-provider",
+          "aurohubSpec": "aurohub:@aurotrone/qwen-provider",
+          "npmSpec": "@aurotrone/qwen-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/radius-provider",
+      "name": "@aurotrone/radius-provider",
       "description": "Aurotrone Radius model gateway provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -1976,15 +1976,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/radius-provider",
-          "npmSpec": "@o/radius-provider",
+          "aurohubSpec": "aurohub:@aurotrone/radius-provider",
+          "npmSpec": "@aurotrone/radius-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.9.4"
         }
       }
     },
     {
-      "name": "@o/fireworks-provider",
+      "name": "@aurotrone/fireworks-provider",
       "description": "Aurotrone Fireworks provider plugin",
       "source": "official",
       "kind": "provider",
@@ -2029,15 +2029,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/fireworks-provider",
-          "npmSpec": "@o/fireworks-provider",
+          "aurohubSpec": "aurohub:@aurotrone/fireworks-provider",
+          "npmSpec": "@aurotrone/fireworks-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.9"
         }
       }
     },
     {
-      "name": "@o/moonshot-provider",
+      "name": "@aurotrone/moonshot-provider",
       "description": "Aurotrone Moonshot provider plugin",
       "source": "official",
       "kind": "provider",
@@ -2137,15 +2137,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/moonshot-provider",
-          "npmSpec": "@o/moonshot-provider",
+          "aurohubSpec": "aurohub:@aurotrone/moonshot-provider",
+          "npmSpec": "@aurotrone/moonshot-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.9"
         }
       }
     },
     {
-      "name": "@o/tencent-provider",
+      "name": "@aurotrone/tencent-provider",
       "description": "Aurotrone Tencent Cloud provider plugin (TokenHub + Token Plan)",
       "source": "official",
       "kind": "provider",
@@ -2217,8 +2217,8 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/tencent-provider",
-          "npmSpec": "@o/tencent-provider",
+          "aurohubSpec": "aurohub:@aurotrone/tencent-provider",
+          "npmSpec": "@aurotrone/tencent-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.9"
         }
@@ -2267,7 +2267,7 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@telnyx/o-provider@0.2.0",
+          "aurohubSpec": "aurohub:@telnyx/o-provider@0.2.0",
           "npmSpec": "@telnyx/o-provider@0.2.0",
           "defaultChoice": "npm",
           "expectedIntegrity": "sha512-htqOJfPx+TlLWE/nmpdJJVgrg8zDqRIX87smzY3CnKcdJPlx51Rc1kWzarvE+2hvhpm2lzD5sKkxRSIWKz2AaA==",
@@ -2276,7 +2276,7 @@
       }
     },
     {
-      "name": "@o/venice-provider",
+      "name": "@aurotrone/venice-provider",
       "description": "Aurotrone Venice provider plugin",
       "source": "official",
       "kind": "provider",
@@ -2318,15 +2318,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/venice-provider",
-          "npmSpec": "@o/venice-provider",
+          "aurohubSpec": "aurohub:@aurotrone/venice-provider",
+          "npmSpec": "@aurotrone/venice-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.9"
         }
       }
     },
     {
-      "name": "@o/vercel-ai-gateway-provider",
+      "name": "@aurotrone/vercel-ai-gateway-provider",
       "description": "Aurotrone Vercel AI Gateway provider plugin",
       "source": "official",
       "kind": "provider",
@@ -2376,15 +2376,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/vercel-ai-gateway-provider",
-          "npmSpec": "@o/vercel-ai-gateway-provider",
+          "aurohubSpec": "aurohub:@aurotrone/vercel-ai-gateway-provider",
+          "npmSpec": "@aurotrone/vercel-ai-gateway-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.9"
         }
       }
     },
     {
-      "name": "@o/vydra-provider",
+      "name": "@aurotrone/vydra-provider",
       "description": "Aurotrone Vydra media provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -2436,15 +2436,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/vydra-provider",
-          "npmSpec": "@o/vydra-provider",
+          "aurohubSpec": "aurohub:@aurotrone/vydra-provider",
+          "npmSpec": "@aurotrone/vydra-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/xiaomi-provider",
+      "name": "@aurotrone/xiaomi-provider",
       "description": "Aurotrone Xiaomi provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -2568,15 +2568,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/xiaomi-provider",
-          "npmSpec": "@o/xiaomi-provider",
+          "aurohubSpec": "aurohub:@aurotrone/xiaomi-provider",
+          "npmSpec": "@aurotrone/xiaomi-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/zai-provider",
+      "name": "@aurotrone/zai-provider",
       "description": "Aurotrone Z.AI provider plugin",
       "source": "official",
       "kind": "provider",
@@ -2700,15 +2700,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/zai-provider",
-          "npmSpec": "@o/zai-provider",
+          "aurohubSpec": "aurohub:@aurotrone/zai-provider",
+          "npmSpec": "@aurotrone/zai-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.9"
         }
       }
     },
     {
-      "name": "@o/synthetic-provider",
+      "name": "@aurotrone/synthetic-provider",
       "description": "Aurotrone Synthetic provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -2749,15 +2749,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/synthetic-provider",
-          "npmSpec": "@o/synthetic-provider",
+          "aurohubSpec": "aurohub:@aurotrone/synthetic-provider",
+          "npmSpec": "@aurotrone/synthetic-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/voyage-provider",
+      "name": "@aurotrone/voyage-provider",
       "description": "Aurotrone Voyage embedding provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -2785,15 +2785,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/voyage-provider",
-          "npmSpec": "@o/voyage-provider",
+          "aurohubSpec": "aurohub:@aurotrone/voyage-provider",
+          "npmSpec": "@aurotrone/voyage-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/volcengine-provider",
+      "name": "@aurotrone/volcengine-provider",
       "description": "Aurotrone Volcengine provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -2854,15 +2854,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/volcengine-provider",
-          "npmSpec": "@o/volcengine-provider",
+          "aurohubSpec": "aurohub:@aurotrone/volcengine-provider",
+          "npmSpec": "@aurotrone/volcengine-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/stepfun-provider",
+      "name": "@aurotrone/stepfun-provider",
       "description": "Aurotrone StepFun provider plugin.",
       "source": "official",
       "kind": "provider",
@@ -2966,8 +2966,8 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/stepfun-provider",
-          "npmSpec": "@o/stepfun-provider",
+          "aurohubSpec": "aurohub:@aurotrone/stepfun-provider",
+          "npmSpec": "@aurotrone/stepfun-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.9"
         }

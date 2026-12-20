@@ -4,7 +4,7 @@ import Testing
 @testable import Aurotrone
 
 struct LiveActivityStateMapperTests {
-    private static let identity = LiveActivityIdentity(agentName: "Molty", badge: "M", avatarFile: "main-1.png")
+    private static let identity = LiveActivityIdentity(agentName: "Auro", badge: "M", avatarFile: "main-1.png")
     private static let now = Date(timeIntervalSince1970: 1_800_000_000)
 
     private static func turn(
@@ -334,7 +334,7 @@ struct LiveActivityStateMapperTests {
         let presentation = OActivityPresentation(state: listening)
 
         #expect(listening.phase == .listening)
-        #expect(listening.caption == "Molty")
+        #expect(listening.caption == "Auro")
         #expect(presentation.compactMark == .wave)
         #expect(presentation.call == .init(isMuted: false, showsStop: false))
 
@@ -355,7 +355,7 @@ struct LiveActivityStateMapperTests {
         let presentation = OActivityPresentation(state: state)
 
         #expect(state.phase == .working)
-        #expect(state.caption == "Molty")
+        #expect(state.caption == "Auro")
         #expect(presentation.call == .init(isMuted: false, showsStop: true))
         #expect(presentation.actions.isEmpty)
         #expect(presentation.islandLines.map(\.text) == ["Running pnpm test"])

@@ -1,8 +1,8 @@
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { addAbortListener } from "node:events";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { SessionEventTarget } from "../auto-reply/reply/session-event-contract.js";
 import type { QueuedOperatorRecoverySource } from "../gateway/operator-run-recovery-source.codec.js";
 import type { EventSessionRoutingPolicy } from "../infra/event-session-routing.js";

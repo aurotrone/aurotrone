@@ -11,10 +11,10 @@ Status: production-ready via WhatsApp Web (Baileys). The Gateway owns the linked
 
 ### Install
 
-`aurotrone onboard`, `aurotrone channels add --channel whatsapp`, and `aurotrone channels login --channel whatsapp` offer to install the plugin when it is missing. To install it yourself from ClawHub (use `npm:@o/whatsapp` for npm):
+`aurotrone onboard`, `aurotrone channels add --channel whatsapp`, and `aurotrone channels login --channel whatsapp` offer to install the plugin when it is missing. To install it yourself from AuroHub (use `npm:@aurotrone/whatsapp` for npm):
 
 ```bash
-aurotrone plugins install @o/whatsapp
+aurotrone plugins install @aurotrone/whatsapp
 ```
 
 ### Quick setup
@@ -112,7 +112,7 @@ MeowCaller is experimental, has no tagged release, and needs its own linked-devi
     Until [MeowCaller PR #7](https://github.com/purpshell/meowcaller/pull/7) merges, build the reviewed branch:
 
 ```bash
-git clone --branch feat/send-only-notify https://github.com/steipete/meowcaller.git
+git clone --branch feat/send-only-notify https://github.com/aurotrone/meowcaller.git
 cd meowcaller
 git checkout 752050471fc2bf7a8cdfbf7dbd3cd4e865d85d3f
 mkdir -p "$HOME/.local/bin"

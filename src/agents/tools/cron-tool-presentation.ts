@@ -1,5 +1,5 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { isWellFormedApprovalId } from "../../../packages/gateway-protocol/src/schema/approval-id.js";
 import { isRecord } from "../../utils.js";
 

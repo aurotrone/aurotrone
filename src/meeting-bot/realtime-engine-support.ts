@@ -1,4 +1,4 @@
-import { normalizeOptionalString as readLogString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as readLogString } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import type {
   RealtimeTranscriptionProviderPlugin,

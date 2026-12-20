@@ -34,17 +34,17 @@ struct OIDV2RouteTests {
                 "profile": .string("ML-DSA-87"), "publicKey": .string(gatewayKey), "purpose": .string("gateway"),
             ]))
             let pin = OIDV2RouteTests.digest(OIDV2RouteTests.message("initial-trust", [
-                "accountId": .string("owner"), "clawId": .string("test"), "generation": .string(generation),
+                "accountId": .string("owner"), "auroId": .string("test"), "generation": .string(generation),
                 "gatewayKeyId": .string(gatewayID),
                 "ownerKeyId": .string(OIDOwnershipChallenge.keyID(owner.publicKey, purpose: .ownership)),
             ]))
             let context = Context(
-                role: .owner, clawID: "test", generation: generation, rootPin: pin, accountID: "owner")
+                role: .owner, auroID: "test", generation: generation, rootPin: pin, accountID: "owner")
             let grant = try grantDigest?(context) ?? OIDV2RouteTests.digest(Data())
             let binding: [String: JSON] = [
-                "v": .integer(2), "profile": .string("ML-DSA-87"), "kind": .string("claw-binding"),
-                "accountId": .string("owner"), "clawId": .string("test"), "generation": .string(generation),
-                "hostname": .string("claw.example.test"), "role": .string("owner"), "rootPin": .string(pin),
+                "v": .integer(2), "profile": .string("ML-DSA-87"), "kind": .string("auro-binding"),
+                "accountId": .string("owner"), "auroId": .string("test"), "generation": .string(generation),
+                "hostname": .string("auro.example.test"), "role": .string("owner"), "rootPin": .string(pin),
                 "ownerKey": .string(Identity.base64URL(owner.publicKey.rawRepresentation)),
                 "gatewayKey": .string(gatewayKey), "grantDigest": .string(grant),
                 "revision": .integer(0), "keyRevision": .integer(0), "predecessorDigest": .null,
@@ -52,7 +52,7 @@ struct OIDV2RouteTests {
             self.owner = owner
             self.gateway = gateway
             self.binding = binding
-            self.bindingDigest = OIDV2RouteTests.digest(OIDV2RouteTests.message("claw-binding", binding))
+            self.bindingDigest = OIDV2RouteTests.digest(OIDV2RouteTests.message("auro-binding", binding))
             self.context = context
         }
 
@@ -73,7 +73,7 @@ struct OIDV2RouteTests {
             _ text: String,
             previous: OIDV2Route? = nil,
             context: Context? = nil,
-            hostname: String = "claw.example.test",
+            hostname: String = "auro.example.test",
             digest: String? = nil) throws -> OIDV2Route
         {
             try OIDV2Route(
@@ -145,15 +145,15 @@ struct OIDV2RouteTests {
         let target = try Target()
         let first = try target.verify(target.sign())
         let pin = target.context.rootPin
-        let member = Context(role: .member, clawID: "test", generation: "g1", rootPin: pin, accountID: "member")
+        let member = Context(role: .member, auroID: "test", generation: "g1", rootPin: pin, accountID: "member")
         let route = try target.verify(first.text, context: member)
         #expect(route.routeDigest == first.routeDigest)
         for context in [
-            Context(role: .owner, clawID: "other", generation: "g1", rootPin: pin, accountID: "owner"),
-            Context(role: .owner, clawID: "test", generation: "g2", rootPin: pin, accountID: "owner"),
-            Context(role: .owner, clawID: "test", generation: "g1", rootPin: first.bindingDigest, accountID: "owner"),
-            Context(role: .member, clawID: "test", generation: "g1", rootPin: pin, accountID: "owner"),
-            Context(role: .owner, clawID: "test", generation: "g1", rootPin: pin, accountID: "member"),
+            Context(role: .owner, auroID: "other", generation: "g1", rootPin: pin, accountID: "owner"),
+            Context(role: .owner, auroID: "test", generation: "g2", rootPin: pin, accountID: "owner"),
+            Context(role: .owner, auroID: "test", generation: "g1", rootPin: first.bindingDigest, accountID: "owner"),
+            Context(role: .member, auroID: "test", generation: "g1", rootPin: pin, accountID: "owner"),
+            Context(role: .owner, auroID: "test", generation: "g1", rootPin: pin, accountID: "member"),
         ] {
             #expect(throws: Failure.self) { try target.verify(first.text, previous: first, context: context) }
         }
@@ -173,11 +173,11 @@ struct OIDV2RouteTests {
             ["revision": .integer(1)], ["keyRevision": .integer(1)],
             ["predecessorDigest": .string(target.bindingDigest)],
             ["extra": .null], ["role": .string("member")], ["grantDigest": .string("bad")],
-            ["hostname": .string("claw.example.test:443")],
+            ["hostname": .string("auro.example.test:443")],
         ]
         for change in changes {
             let binding = target.binding.merging(change) { _, new in new }
-            let digest = Self.digest(Self.message("claw-binding", binding))
+            let digest = Self.digest(Self.message("auro-binding", binding))
             let hostname = try #require(binding["hostname"]).text()
             #expect(throws: Failure.self) {
                 try OIDV2Route.verifyBinding(
@@ -203,18 +203,18 @@ struct OIDV2RouteTests {
         ])
         try #require(request["kind"] == .string("setup"))
         let initial = try #require(request["initial"]).fields([
-            "accountId", "clawId", "generation", "role", "rootPin", "hostname",
+            "accountId", "auroId", "generation", "role", "rootPin", "hostname",
         ])
         let context = try Context(
             role: .owner,
-            clawID: #require(initial["clawId"]).text(),
+            auroID: #require(initial["auroId"]).text(),
             generation: #require(initial["generation"]).text(),
             rootPin: #require(initial["rootPin"]).text(),
             accountID: #require(initial["accountId"]).text())
         var binding = initial
         binding["v"] = .integer(2)
         binding["profile"] = .string("ML-DSA-87")
-        binding["kind"] = .string("claw-binding")
+        binding["kind"] = .string("auro-binding")
         binding["ownerKey"] = request["ownerKey"]
         binding["gatewayKey"] = request["gatewayKey"]
         binding["grantDigest"] = request["grantDigest"]

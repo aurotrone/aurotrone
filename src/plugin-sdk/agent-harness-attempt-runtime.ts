@@ -2,8 +2,8 @@ import path from "node:path";
 import {
   MAX_TIMER_TIMEOUT_MS,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import { projectChatErrorDetail } from "../../packages/gateway-protocol/src/schema/logs-chat.js";
 import { resolveAgentWorkspaceDir } from "../agents/agent-scope-config.js";
 import {

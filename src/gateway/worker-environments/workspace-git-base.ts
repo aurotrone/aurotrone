@@ -1,6 +1,6 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import {
   commandError,
   gitEnvironment,

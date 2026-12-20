@@ -310,7 +310,7 @@ describe("full release candidate contract", () => {
   it("rejects a canonical manifest larger than 32 KiB", () => {
     const requiredPrepublishPluginPackages = Array.from(
       { length: 1_000 },
-      (_, index) => `@o/candidate-${String(index).padStart(4, "0")}-${"x".repeat(16)}`,
+      (_, index) => `@aurotrone/candidate-${String(index).padStart(4, "0")}-${"x".repeat(16)}`,
     );
     const value = manifest({
       preparation: {
@@ -333,7 +333,7 @@ describe("full release candidate contract", () => {
           preparation: { ...value.preparation, requiredPrepublishPluginPackages },
         }).stderr,
       ).toContain(error);
-    rejects(["aurotrone", "@o/codex"], "ascending ASCII order");
+    rejects(["aurotrone", "@aurotrone/codex"], "ascending ASCII order");
     rejects([], "does not match the request");
   });
 });

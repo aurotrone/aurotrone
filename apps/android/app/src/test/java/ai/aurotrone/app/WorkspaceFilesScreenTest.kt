@@ -2,7 +2,7 @@ package ai.o.app
 
 import ai.o.app.gateway.ErrorShape
 import ai.o.app.ui.WorkspaceFilesScreen
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.provider.Settings
 import androidx.compose.runtime.getValue
@@ -68,7 +68,7 @@ class WorkspaceFilesScreenTest {
     models.put("files", model)
     model.setForeground(true)
     compose.setContent {
-      ClawDesignTheme(dark = false) {
+      AuroDesignTheme(dark = false) {
         if (showScreen) WorkspaceFilesScreen(model, onBack = {})
       }
     }

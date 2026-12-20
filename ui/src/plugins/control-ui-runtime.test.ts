@@ -390,7 +390,7 @@ it.each(["bundled first", "reversed catalog", "gateway first", "bundled failed"]
     const gateway = pluginDescriptor("two");
     const bundled = {
       ...gateway,
-      bundledDistribution: { packageName: "@o/review", packageVersion: "1.0.0" },
+      bundledDistribution: { packageName: "@aurotrone/review", packageVersion: "1.0.0" },
     };
     packaged.push({ ...bundled, entry: "/assets/review.js", imports: [] });
     request.mockResolvedValueOnce(
@@ -610,7 +610,7 @@ it.each(["cross-origin", "authenticated HTTP", "pending import"])(
       pluginId: "workboard",
       name: "Workboard",
       revision: "same-bytes",
-      bundledDistribution: { packageName: "@o/workboard", packageVersion: "1.0.0" },
+      bundledDistribution: { packageName: "@aurotrone/workboard", packageVersion: "1.0.0" },
       entry: new URL("/assets/plugins/workboard/same-bytes/index.js", location.href).href,
       styles: [new URL("/assets/plugins/workboard/same-bytes/index.css", location.href).href],
       imports: [],

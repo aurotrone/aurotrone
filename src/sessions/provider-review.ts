@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { readProviderRefusalReview } from "@o/llm-core/diagnostics";
+import { readProviderRefusalReview } from "@aurotrone/llm-core/diagnostics";
 import type { SessionProviderReview } from "../config/sessions/provider-review.types.js";
 import type { SessionEntry } from "../config/sessions/types.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";

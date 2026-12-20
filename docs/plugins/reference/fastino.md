@@ -14,8 +14,8 @@ Native GLiDE Boolean, Choice and Score decisions.
 
 ## Distribution
 
-- Package: `@o/fastino-provider`
-- Install route: npm or ClawHub: `@o/fastino-provider`
+- Package: `@aurotrone/fastino-provider`
+- Install route: npm or AuroHub: `@aurotrone/fastino-provider`
 
 ## Surface
 

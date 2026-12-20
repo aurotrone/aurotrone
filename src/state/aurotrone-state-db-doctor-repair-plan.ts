@@ -17,7 +17,7 @@ import { readSqliteUserVersion } from "../infra/sqlite-user-version.js";
 import { hasLegacyCronRunLogs } from "../infra/state-legacy-cron-presence.js";
 import { hasPreJournalStateSchema } from "./agent-deletion-journal-history.js";
 import { hasODatabaseQuarantineClearWork } from "./o-quarantine-store.js";
-import { CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS } from "./o-state-db-additive-columns.js";
+import { AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS } from "./o-state-db-additive-columns.js";
 import { hasCanonicalAuditEventsSchema } from "./o-state-db-audit-migration.js";
 import {
   DOCTOR_OWNED_STATE_TABLES,
@@ -179,7 +179,7 @@ const STATE_SCHEMA_REPAIR_CONDITIONS: ReadonlyArray<{
             ...LAZY_ADDITIVE_STATE_TABLES,
             ...(journalOptional ? DOCTOR_OWNED_STATE_TABLES : []),
           ],
-          allowedMissingColumns: CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS.map(
+          allowedMissingColumns: AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS.map(
             ({ tableName, columnName }) => `${tableName}.${columnName}`,
           ),
         }).length > 0

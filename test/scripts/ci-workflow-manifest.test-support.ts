@@ -10,7 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { createChangedCiLintPlan } from "../../scripts/check-changed.mts";
 import { SOURCE_CHANNEL_TEST_POLICY } from "../../scripts/lib/ci-node-test-plan.mts";
 import { startupCorpusTestFiles } from "../vitest/vitest.startup-corpus-paths.mjs";

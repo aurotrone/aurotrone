@@ -167,7 +167,7 @@ export const reefSetupWizard = {
         const existing = handles.find((entry) => entry.handle === handle);
         if (!existing) {
           throw new Error(
-            `Handle @${handle} is owned by this claw's keys, but the setup session belongs to a different relay account`,
+            `Handle @${handle} is owned by this auro's keys, but the setup session belongs to a different relay account`,
             { cause: error },
           );
         }

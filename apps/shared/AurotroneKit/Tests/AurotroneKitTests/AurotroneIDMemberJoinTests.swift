@@ -68,7 +68,7 @@ struct OIDMemberJoinTests {
         let peer = try vectors.identity("peer_seed_hex")
         let redemption = try OIDMemberJoinClient.redemption(
             link: &link,
-            clawID: vectors.text("claw_id"),
+            auroID: vectors.text("auro_id"),
             accountID: vectors.text("account_id"),
             device: device,
             peer: peer,
@@ -116,13 +116,13 @@ struct OIDMemberJoinTests {
             http: discovery,
             now: { (try? vectors.now) ?? 0 })
         var link = try OIDInviteLink(vectors.text("invite", "link"))
-        let clawID = try await client.clawID(hostname: link.hostname, session: Self.session)
-        #expect(try clawID == vectors.text("claw_id"))
+        let auroID = try await client.auroID(hostname: link.hostname, session: Self.session)
+        #expect(try auroID == vectors.text("auro_id"))
         try await client.bind(
             session: Self.session, device: vectors.identity("device_seed_hex"), peer: peer, label: "Example Mac")
         try await client.redeem(
             &link,
-            clawID: clawID,
+            auroID: auroID,
             session: Self.session,
             device: vectors.identity("device_seed_hex"),
             peer: peer,
@@ -135,24 +135,24 @@ struct OIDMemberJoinTests {
         #expect(payload["kind"] == .string("invite_redemption"))
         let sent = try #require(payload["redemption"]).fields(["v", "type", "body", "signer", "alg", "sig"])["body"]
         #expect(try sent?.fields([
-            "claw_id", "invite_id", "account_id", "device_pub", "peer_key", "label", "proof", "requested_at",
+            "auro_id", "invite_id", "account_id", "device_pub", "peer_key", "label", "proof", "requested_at",
         ])["label"] == .string("Example Mac"))
         let redemption = try #require(payload["redemption"])
         _ = try OIDNodeTrust.envelope(redemption, type: "InviteRedemption", signer: devicePub)
-        // Pending: the account does not belong to the claw yet, then an approval lists W.
+        // Pending: the account does not belong to the auro yet, then an approval lists W.
         let pending = try await client.admitted(
             hostname: link.hostname,
-            clawID: clawID,
+            auroID: auroID,
             rootFingerprint: link.rootFingerprint,
             session: Self.session,
             peer: peer)
         #expect(pending == nil)
         #expect(await trust.saved == nil)
-        // Roles are opaque names; a claw-defined role is listed like any other.
+        // Roles are opaque names; a auro-defined role is listed like any other.
         try await discovery.approve(role: "participant")
         let joined = try await client.admitted(
             hostname: link.hostname,
-            clawID: clawID,
+            auroID: auroID,
             rootFingerprint: link.rootFingerprint,
             session: Self.session,
             peer: peer)
@@ -160,7 +160,7 @@ struct OIDMemberJoinTests {
         #expect(await trust.saved?.peerKey == peer.peerKey)
     }
 
-    @Test func `a claw under another root never pins the member`() async throws {
+    @Test func `a auro under another root never pins the member`() async throws {
         let vectors = try Vectors()
         let peer = try vectors.identity("peer_seed_hex")
         let discovery = try Discovery(vectors: vectors, peer: peer.peerKey)
@@ -174,7 +174,7 @@ struct OIDMemberJoinTests {
         await #expect(throws: OIDNodeEnrollmentError.rootMismatch) {
             try await client.admitted(
                 hostname: vectors.text("hostname"),
-                clawID: vectors.text("claw_id"),
+                auroID: vectors.text("auro_id"),
                 rootFingerprint: "fp:" + String(repeating: "ab", count: 32),
                 session: Self.session,
                 peer: peer)
@@ -183,11 +183,11 @@ struct OIDMemberJoinTests {
     }
 
     @Test(arguments: [OIDAdmission.member, .owner])
-    func `a claw Discovery hides is a removal only for a member`(admission: OIDAdmission) async throws {
+    func `a auro Discovery hides is a removal only for a member`(admission: OIDAdmission) async throws {
         let vectors = try Vectors()
         let trust = TrustStore()
         try await trust.observe(hostname: vectors.text("hostname"), state: .init(
-            clawID: vectors.text("claw_id"),
+            auroID: vectors.text("auro_id"),
             rootFingerprint: vectors.text("invite", "root_fp"),
             bindingSequence: 1,
             snapshotSequence: 1,
@@ -218,7 +218,7 @@ struct OIDMemberJoinTests {
         let vectors = try Vectors()
         let trust = TrustStore()
         try await trust.observe(hostname: vectors.text("hostname"), state: .init(
-            clawID: vectors.text("claw_id"), rootFingerprint: vectors.text("invite", "root_fp"), bindingSequence: 1,
+            auroID: vectors.text("auro_id"), rootFingerprint: vectors.text("invite", "root_fp"), bindingSequence: 1,
             snapshotSequence: 1, snapshotIssuedAt: vectors.now, snapshotBindingSequence: 1))
         let refresh = { (session: @escaping () async throws -> OIDDiscoverySession?) in
             try await OIDDeviceRoute.refresh(
@@ -264,7 +264,7 @@ struct OIDMemberJoinTests {
         }
     }
 
-    /// A scripted Discovery: the account reaches the claw only through a join ticket until an owner
+    /// A scripted Discovery: the account reaches the auro only through a join ticket until an owner
     /// approves, then lists it and serves its descriptor and a snapshot naming this W as a member.
     private actor Discovery: OIDNodeEnrollmentHTTP {
         private let vectors: Vectors
@@ -284,25 +284,25 @@ struct OIDMemberJoinTests {
         }
 
         func send(_ request: URLRequest) async throws -> OIDNodeEnrollmentHTTPResponse {
-            let clawID = try self.vectors.text("claw_id")
+            let auroID = try self.vectors.text("auro_id")
             let hostname = try self.vectors.text("hostname")
             let ok = { (body: OIDCanonicalJSON) in
                 OIDNodeEnrollmentHTTPResponse(status: 200, body: body.encoded)
             }
             let hidden = OIDNodeEnrollmentHTTPResponse(status: 404, body: Data())
             switch (request.httpMethod ?? "GET", request.url?.path ?? "") {
-            case ("GET", "/v1/claws"):
-                let claws: [OIDCanonicalJSON] = self.role.map { role in [.object([
-                    "claw_id": .string(clawID), "hostname": .string(hostname), "relationship": .string("member"),
+            case ("GET", "/v1/auros"):
+                let auros: [OIDCanonicalJSON] = self.role.map { role in [.object([
+                    "auro_id": .string(auroID), "hostname": .string(hostname), "relationship": .string("member"),
                     "role": .string(role), "online": .bool(true),
                 ])] } ?? []
-                return ok(.object(["claws": .array(claws)]))
+                return ok(.object(["auros": .array(auros)]))
             case ("POST", "/v1/join-tickets"):
                 let body = try OIDCanonicalJSON.parse(request.httpBody ?? Data()).fields(["hostname"])
                 guard body["hostname"] == .string(hostname) else { return hidden }
                 return .init(status: 201, body: OIDCanonicalJSON.object([
                     "ticket": .string("dt_unused"), "origin": .string("https://\(hostname)"),
-                    "expires_at": .integer(1), "claw_id": .string(clawID),
+                    "expires_at": .integer(1), "auro_id": .string(auroID),
                 ]).encoded)
             case ("POST", "/v1/devices"):
                 #expect(request.value(forHTTPHeaderField: "o-signature") != nil)
@@ -310,7 +310,7 @@ struct OIDMemberJoinTests {
                     .fields(["device_pub", "peer_key", "label", "ts", "peer_key_proof"])
                 try self.bound.append(body["device_pub"]!.text())
                 return .init(status: 201, body: Data("{}".utf8))
-            case let ("POST", path) where path == "/v1/claws/\(clawID)/mailbox":
+            case let ("POST", path) where path == "/v1/auros/\(auroID)/mailbox":
                 #expect(request.value(forHTTPHeaderField: "o-signature") != nil)
                 let mail = try OIDCanonicalJSON.parse(request.httpBody ?? Data())
                 try self.mail.append(mail.fields(["to", "payload"]))
@@ -330,7 +330,7 @@ struct OIDMemberJoinTests {
             let binding = try OIDStatement.sign(
                 "ServerBinding",
                 body: .object([
-                    "claw_id": .string(self.vectors.text("claw_id")),
+                    "auro_id": .string(self.vectors.text("auro_id")),
                     "hostname": .string(self.vectors.text("hostname")),
                     "k_srv": .string("iroh:" + String(repeating: "5", count: 64)),
                     "k_gw": .string(gateway),
@@ -339,7 +339,7 @@ struct OIDMemberJoinTests {
                 ]),
                 signer: self.vectors.root)
             return try .object([
-                "v": .integer(1), "claw_id": .string(self.vectors.text("claw_id")), "transport": .string("iroh"),
+                "v": .integer(1), "auro_id": .string(self.vectors.text("auro_id")), "transport": .string("iroh"),
                 "relay_url": .string("https://relay.example.test"), "root_pub": .string(self.vectors.root.signingKey),
                 "binding": binding, "published_at": .integer(now),
             ])
@@ -347,7 +347,7 @@ struct OIDMemberJoinTests {
 
         private func snapshot() throws -> OIDCanonicalJSON {
             let body = try OIDCanonicalJSON.object([
-                "claw_id": .string(self.vectors.text("claw_id")), "seq": .integer(2), "binding_seq": .integer(1),
+                "auro_id": .string(self.vectors.text("auro_id")), "seq": .integer(2), "binding_seq": .integer(1),
                 "issued_at": .integer(self.vectors.now), "owner_devices": .array([]), "owner_peer_keys": .array([]),
                 "node_peer_keys": .array([]),
                 "members": .array([.object([

@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { cloneEnvWithPlatformSemantics } from "../../config/config-env-vars.js";
 import { resolveStateDir } from "../../config/paths.js";
 import { resolveSqliteInspectionSignal } from "../../infra/sqlite-readonly-worker-context.js";

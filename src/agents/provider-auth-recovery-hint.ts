@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { formatCliCommand } from "../cli/command-format.js";
 import type { OConfig } from "../config/types.o.js";
 import { resolveManifestProviderAuthChoices } from "../plugins/provider-auth-choices.js";

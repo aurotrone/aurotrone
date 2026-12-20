@@ -49,16 +49,16 @@ export class PluginTrustRefusalError extends Error {
     };
     const remedy =
       trust.reason === "provenance-missing"
-        ? "Run aurotrone doctor --fix to repair proven legacy official provenance; if it cannot be verified, reinstall from the official npm package or ClawHub listing."
+        ? "Run aurotrone doctor --fix to repair proven legacy official provenance; if it cannot be verified, reinstall from the official npm package or AuroHub listing."
         : trust.reason === "record-missing"
-          ? "Compare this registryPath with aurotrone plugins inspect <plugin-id> --json. If the CLI and Gateway state paths differ, align the service environment; otherwise reinstall from the official npm package or ClawHub listing."
+          ? "Compare this registryPath with aurotrone plugins inspect <plugin-id> --json. If the CLI and Gateway state paths differ, align the service environment; otherwise reinstall from the official npm package or AuroHub listing."
           : trust.reason === "origin-path"
-            ? "Install the official npm package or ClawHub listing and remove the local override from plugins.load.paths; --link and --force do not grant hook agent-turn authority."
+            ? "Install the official npm package or AuroHub listing and remove the local override from plugins.load.paths; --link and --force do not grant hook agent-turn authority."
             : trust.reason === "third-party-npm"
               ? "This third-party npm plugin is not official and cannot dispatch hook agent turns. Reinstalling the same package will not change that; use an official package if you need that authority."
               : trust.reason === "third-party-git"
                 ? "This Git plugin is not official and cannot dispatch hook agent turns. Pinning a commit does not grant that authority; use an official package if you need it."
-                : "Reinstall from the official npm package or ClawHub listing; local paths, archives, ambiguous ownership, and inconsistent install records do not grant hook agent-turn authority.";
+                : "Reinstall from the official npm package or AuroHub listing; local paths, archives, ambiguous ownership, and inconsistent install records do not grant hook agent-turn authority.";
     super(
       `dispatchHookAgentTurn is only available for trusted plugins in this release. Plugin ${JSON.stringify(params.pluginId)} loaded from ${JSON.stringify(params.source)} with origin ${JSON.stringify(params.origin ?? "unknown")}; ${formatPluginTrustDiagnostic(trust)}. ${remedy}`,
     );

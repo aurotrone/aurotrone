@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { dayKeyFor } from "./day.js";
 import { LogbookStore } from "./store.js";

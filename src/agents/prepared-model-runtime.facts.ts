@@ -3,8 +3,8 @@ import { setImmediate as nextTurn } from "node:timers/promises";
 import {
   collectConfiguredModelRefs,
   type ConfiguredModelRef,
-} from "@o/model-catalog-core/configured-model-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/configured-model-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { hashRuntimeConfigValue } from "../config/runtime-snapshot.js";
 import { projectConfigOntoRuntimeSourceSnapshot } from "../config/runtime-source-projection.js";
 import { prepareMediaCapabilityProviders } from "../plugins/capability-provider-runtime.js";

@@ -13,7 +13,7 @@ vi.mock("../../components/solid/select-picker.tsx", async () => ({
   Picker: (await import("./role-picker.test-support.tsx")).TestPicker,
 }));
 
-const link = { linked: true, clawId: "claw-1" };
+const link = { linked: true, auroId: "auro-1" };
 
 it("offers Signed-in devices on a v2 owner tunnel", () => {
   const status: OIdStatusResult = {
@@ -57,7 +57,7 @@ function setup(member = false) {
   const head = { revision: 5, digest: "reviewed" };
   const inventory = {
     ...head,
-    clawId: link.clawId,
+    auroId: link.auroId,
     accountId: member ? "member" : "owner",
     role: member ? "member" : "owner",
     currentPeerKey: "current",

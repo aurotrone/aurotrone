@@ -1,6 +1,6 @@
 // oxfmt-ignore
 import { installGitHubPublicationTestHarness } from "./github-publication.test-support.js";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { setRuntimeConfigSnapshot } from "../config/runtime-snapshot.js";
 import {
@@ -44,14 +44,14 @@ const principal: OIdTunnelPrincipal = {
   peerKey: `iroh:${"ab".repeat(32)}`,
   accountId: "publication-member",
   role: "maintainer",
-  authority: { clawId: "publication-claw", rootPub: "publication-root", listedSeq: 1 },
+  authority: { auroId: "publication-auro", rootPub: "publication-root", listedSeq: 1 },
 };
 
 const ownerPrincipal: OIdTunnelPrincipal = {
   kind: "owner",
   peerKey: `iroh:${"cd".repeat(32)}`,
   authority: {
-    clawId: "publication-claw",
+    auroId: "publication-auro",
     rootPub: "publication-root",
     listedSeq: 1,
     ownerDevice: "publication-owner-device",
@@ -376,7 +376,7 @@ describe("member publication authority", () => {
     await setCanonicalUserProfileRole(f.guestProfile, "maintainer");
     const authority = Object.freeze({
       v: 2 as const,
-      clawId: "publication-claw",
+      auroId: "publication-auro",
       generation: "g1",
       grantId: "owner-grant",
     });

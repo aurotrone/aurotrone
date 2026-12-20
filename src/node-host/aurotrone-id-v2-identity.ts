@@ -24,9 +24,9 @@ export async function loadNodeV2Identity(
   pin: NodeV2Pin | NodeV2Target,
   stateDir = resolveStateDir(),
 ) {
-  const { clawId, generation, bindingDigest, inviteId } = pin;
+  const { auroId, generation, bindingDigest, inviteId } = pin;
   const id = createHash("sha256")
-    .update(JSON.stringify([clawId, generation, bindingDigest, inviteId]))
+    .update(JSON.stringify([auroId, generation, bindingDigest, inviteId]))
     .digest("hex");
   const dir = path.join(stateDir, "node-o-id", "v2", id);
   const saved = "v" in pin ? pin : undefined;
@@ -73,7 +73,7 @@ export async function loadNodeV2Identity(
       sign: async (context: BrowserDeviceContext) => {
         if (
           context.role !== "node" ||
-          context.clawId !== clawId ||
+          context.auroId !== auroId ||
           !sameGeneration(context, { generation }) ||
           (context.purpose !== "channel" && context.purpose !== "enroll")
         ) {

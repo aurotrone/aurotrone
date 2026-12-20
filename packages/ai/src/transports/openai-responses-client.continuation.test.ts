@@ -1,7 +1,7 @@
 import { Hash } from "node:crypto";
 import path from "node:path";
-import type { AssistantMessage, Context, Model } from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { AssistantMessage, Context, Model } from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { toToolDefinitions } from "../../../../src/agents/agent-tool-definition-adapter.js";

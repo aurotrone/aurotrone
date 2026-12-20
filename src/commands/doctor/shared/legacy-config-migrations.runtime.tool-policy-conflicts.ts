@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { hasAgentRosterProperty } from "../../../agents/agent-roster.js";
 import {
   normalizeToolProviderPolicyKey,

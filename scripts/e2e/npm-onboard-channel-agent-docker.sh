@@ -163,13 +163,13 @@ dump_debug_logs() {
 }
 o_e2e_enable_failure_diagnostics
 
-required_plugins='["@o/codex"]'
+required_plugins='["@aurotrone/codex"]'
 if [ "${AUROTRONE_NPM_ONBOARD_USE_SOURCE_PLUGIN_PACKAGE:-0}" = "1" ] && [ "$CHANNEL" != "telegram" ]; then
   if [ -z "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ]; then
     echo "source channel fixture requires AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR with the matching candidate companion" >&2
     exit 1
   fi
-  required_plugins="[\"@o/codex\",\"@o/$CHANNEL\"]"
+  required_plugins="[\"@aurotrone/codex\",\"@aurotrone/$CHANNEL\"]"
 fi
 if [ -n "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ]; then
   o_prepublish_plugin_registry_start_mounted \
@@ -196,7 +196,7 @@ if [ -n "$fixture_consent" ]; then
   codex_install_args=(codex)
   if [ -n "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ]; then
     candidate_version="${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_CANDIDATE_VERSION:?missing candidate version}"
-    codex_install_args=("npm:@o/codex@$candidate_version" --pin)
+    codex_install_args=("npm:@aurotrone/codex@$candidate_version" --pin)
   fi
   # Published packages use the official catalog's source selection;
   # mounted candidates use only the exact companion verified above.
@@ -235,7 +235,7 @@ if [ "$CHANNEL_PACKAGE_MODE" = "external" ] && [ -n "$fixture_consent" ]; then
   if [ "${AUROTRONE_NPM_ONBOARD_USE_SOURCE_PLUGIN_PACKAGE:-0}" = "1" ] && [ "$CHANNEL" != "telegram" ]; then
     # The verified registry preserves candidate bytes through the official npm
     # installer; a local archive would not establish official plugin provenance.
-    channel_install_args=("npm:@o/$CHANNEL@$candidate_version" --pin)
+    channel_install_args=("npm:@aurotrone/$CHANNEL@$candidate_version" --pin)
   fi
   o_e2e_fixture_plugin_command aurotrone -- plugins install "${channel_install_args[@]}" \
     >/tmp/o-channel-plugin-install.log 2>&1

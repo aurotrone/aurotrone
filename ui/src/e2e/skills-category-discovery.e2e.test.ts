@@ -25,7 +25,7 @@ function listing(displayName: string, summary: string, category?: string) {
     summary,
     categories: category ? [category] : [],
     score: 1,
-    registry: "https://clawhub.ai",
+    registry: "https://aurohub.ai",
     ownerHandle: "fieldnotes",
     installRef: `@fieldnotes/${slug}`,
   };
@@ -243,12 +243,12 @@ suite.define(() => {
         for (const [section, skill] of [
           ["Research", notebook],
           ["Development", index],
-          ["ClawHub", handoff],
+          ["AuroHub", handoff],
         ] as const) {
           const group = shelf(page, section);
           await group.getByRole("heading", { name: skill.displayName, exact: true }).waitFor();
           const actions = group.getByRole("button", { name: "View all", exact: true });
-          expect(await actions.count()).toBe(section === "ClawHub" ? 0 : 1);
+          expect(await actions.count()).toBe(section === "AuroHub" ? 0 : 1);
         }
         expect(await gateway.getRequests("skills.search")).toHaveLength(1);
         expect(await gateway.getRequests("skills.categories")).toHaveLength(1);
@@ -314,7 +314,7 @@ suite.define(() => {
       await search.focus();
       await page.keyboard.type("cit");
       await gateway.waitForRequest("skills.search", { match: { query: "cit" } });
-      await shelf(page, "ClawHub").getByRole("heading", { name: notebook.displayName }).waitFor();
+      await shelf(page, "AuroHub").getByRole("heading", { name: notebook.displayName }).waitFor();
       await page.keyboard.type("ations");
       expect(await search.inputValue()).toBe("citations");
       expect(await search.evaluate((input) => input === document.activeElement)).toBe(true);

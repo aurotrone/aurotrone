@@ -467,7 +467,7 @@ extension OChatView {
     private var subagentWaitRow: some View {
         if let wait = self.viewModel.subagentWait {
             HStack(spacing: 7) {
-                ChatWorkingClawView(parked: true)
+                ChatWorkingAuroView(parked: true)
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Waiting on subagents")
                         .font(OChatTypography.caption)

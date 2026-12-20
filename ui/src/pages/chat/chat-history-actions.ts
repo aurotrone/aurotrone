@@ -1,10 +1,10 @@
-import { estimateBase64DecodedBytes, isValidBase64 } from "@o/media-core/base64";
+import { estimateBase64DecodedBytes, isValidBase64 } from "@aurotrone/media-core/base64";
 import {
   MAX_AUDIO_BYTES,
   MAX_DOCUMENT_BYTES,
   MAX_VIDEO_BYTES,
   mediaKindFromMime,
-} from "@o/media-core/constants";
+} from "@aurotrone/media-core/constants";
 import type { SessionsRewindResult } from "../../api/types.ts";
 import type { ChatAttachment } from "../../lib/chat/chat-types.ts";
 import { formatUiError } from "../../lib/format-error.ts";

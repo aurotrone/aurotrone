@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { resolveSessionAgentId } from "../../agents/agent-scope.js";
 import { getLoadedChannelPluginForRead } from "../../channels/plugins/registry-loaded.js";
 import { deliveryContextFromConversation } from "../../channels/route-projection.js";

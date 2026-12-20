@@ -1,4 +1,4 @@
-import type { DesktopAvailability, EnvironmentSummary } from "@o/gateway-protocol";
+import type { DesktopAvailability, EnvironmentSummary } from "@aurotrone/gateway-protocol";
 import type { JSX } from "@solidjs/web";
 import { For, Show, createMemo, createUniqueId, onSettled } from "solid-js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

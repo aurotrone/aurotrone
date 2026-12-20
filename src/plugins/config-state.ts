@@ -1,4 +1,4 @@
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { isDeeplyFrozenPlainData } from "../shared/immutable-data.js";
 import {

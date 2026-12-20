@@ -5,8 +5,8 @@ import path from "node:path";
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import { resolveStateDir } from "../config/state-dir.js";
 import type { OConfig } from "../config/types.o.js";

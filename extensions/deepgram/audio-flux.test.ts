@@ -1,5 +1,5 @@
 import { writeFile } from "node:fs/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import type {
   AudioTranscriptionRequest,

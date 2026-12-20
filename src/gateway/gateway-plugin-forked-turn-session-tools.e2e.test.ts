@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import { SessionManager } from "../agents/sessions/session-manager.js";
 import { resolveSessionStorePathCore } from "../config/sessions/paths.js";

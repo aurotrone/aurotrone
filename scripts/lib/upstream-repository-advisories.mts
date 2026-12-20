@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import type { Result } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { Result } from "@aurotrone/normalization-core/result";
 import semver from "semver";
 import { runTasksWithConcurrency } from "../../src/utils/run-with-concurrency.js";
 import { withAdvisoryRequestTimeout } from "../pre-commit/pnpm-audit-prod.mjs";

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { requireNodeSqlite } from "./node-sqlite.js";

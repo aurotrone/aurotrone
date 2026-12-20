@@ -160,7 +160,7 @@ Switching channels with `aurotrone update` also syncs plugin sources:
 
 - `dev` switches installed plugins that have a bundled counterpart back to
   their bundled (git checkout) source.
-- `stable` and `beta` restore npm-installed or ClawHub-installed plugin
+- `stable` and `beta` restore npm-installed or AuroHub-installed plugin
   packages.
 - `extended-stable` resolves eligible official npm plugins with bare/default
   or `latest` intent to the exact installed core version. It does not query
@@ -169,7 +169,7 @@ Switching channels with `aurotrone update` also syncs plugin sources:
   uses plugin `YYYY.M.P`).
 - npm-installed plugins are updated after the core update completes.
 - `beta` uses the same newest-of-`beta`/`latest` rule for managed npm plugins,
-  including official plugins such as `@o/codex`. Exact version and range
+  including official plugins such as `@aurotrone/codex`. Exact version and range
   pins retain their selector. Startup repair keeps an already-current plugin
   instead of reinstalling it and requiring another restart.
 
@@ -224,4 +224,4 @@ Beta and dev builds may **not** include a macOS app release. That is fine:
 
 - [Updating](/install/updating)
 - [Installer internals](/install/installer)
-- [Release policy](https://github.com/o/o/blob/main/contributing/reference/RELEASING.md) - how releases are cut and published into these channels
+- [Release policy](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/RELEASING.md) - how releases are cut and published into these channels

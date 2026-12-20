@@ -144,7 +144,7 @@ export async function startNodeTunnelTransport(options: {
         const raw = await nodeDiscoveryCall({
           origin: target.discoveryUrl,
           signer,
-          clawId: target.pin.claw_id,
+          auroId: target.pin.auro_id,
           endpoint: "getNodeDescriptor",
           signal,
         });
@@ -183,7 +183,7 @@ export async function startNodeTunnelTransport(options: {
             options.onRefusal(
               error instanceof NodeDiscoveryError && error.code === "forbidden"
                 ? new Error(
-                    "Discovery does not list this node for the claw; retrying. If the owner removed this node, re-join it with a new link.",
+                    "Discovery does not list this node for the auro; retrying. If the owner removed this node, re-join it with a new link.",
                   )
                 : error,
             );

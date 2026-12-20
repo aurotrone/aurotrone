@@ -1,4 +1,4 @@
-import { MAX_IMAGE_BYTES } from "@o/media-core/constants";
+import { MAX_IMAGE_BYTES } from "@aurotrone/media-core/constants";
 import { describe, expect, it, vi } from "vitest";
 import { decodeDataUrl } from "./image-data-url.js";
 

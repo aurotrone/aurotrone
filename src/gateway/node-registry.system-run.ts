@@ -4,9 +4,9 @@ import {
   addTimerTimeoutGraceMs,
   resolveExpiresAtMsFromDurationMs,
   isFutureDateTimestampMs,
-} from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionEventTarget } from "../auto-reply/reply/session-event-contract.js";
 import { DEFAULT_ACCOUNT_ID } from "../routing/account-id.js";
 import type { DeliveryContext } from "../utils/delivery-context.types.js";

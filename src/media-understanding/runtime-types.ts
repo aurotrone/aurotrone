@@ -1,4 +1,4 @@
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { ActiveMediaModel } from "../../packages/media-understanding-common/src/active-model.js";
 import type {
   ImageDescriptionResult,

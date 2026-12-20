@@ -5,7 +5,7 @@ when available for maintainer credential locators. Core package publishing is
 GitHub OIDC trusted publishing; never substitute `NPM_TOKEN` or plugin OTP
 commands. GitHub's `npm-release` environment must be approved by
 `@aurotrone/release-managers-aurotrone` once on the parent. Its attested approval
-receipt lets npm and ClawHub children skip their human gates. npm trusted
+receipt lets npm and AuroHub children skip their human gates. npm trusted
 publishers use `npm-publish`, which admits only protected `release-publish/*`
 tags. Direct human npm recovery keeps a separate `npm-release` approval job.
 Branch-based manual npm recovery (for example `--ref main`) is retired: mint or
@@ -18,12 +18,12 @@ still live; a parent that completed, with any conclusion, refuses publication.
 The regular and extended-stable publish parent runs from the protected
 `release-publish/<tooling-sha12>-<epoch>` tag minted at the pinned Tooling SHA;
 use the regular candidate helper's printed command or the extended-stable
-publication reference for that track. Do not dispatch npm/plugin/ClawHub
+publication reference for that track. Do not dispatch npm/plugin/AuroHub
 publication from a moving main parent. Docker-only recovery may use main.
 Extended-stable direct npm workflow recovery also uses a protected tooling tag;
 follow [trusted-main npm recovery](extended-stable-publish.md#trusted-main-npm-recovery)
 for plugin source inputs and the matching core evidence handoff. It does not use
-the shared publish parent or authorize ClawHub publication.
+the shared publish parent or authorize AuroHub publication.
 
 ### Audit, bind, or revoke a plugin npm trusted publisher
 
@@ -147,7 +147,7 @@ finalization from that evidence. Never rerun publication for bytes already
 published. A failed postpublish confidence lane does not authorize unpublishing.
 Keep the selected publisher's finalization checks intact while recovering.
 The normal direct and prepared routes verify their required npm and Docker
-evidence before activation; neither waits for ClawHub downloads. Do not manually
+evidence before activation; neither waits for AuroHub downloads. Do not manually
 un-draft a release to bypass a failed gate. The direct publisher's explicit
 `finalize_release_before_docker=true` option changes that ordering, not the validation requirements.
 
@@ -183,7 +183,7 @@ Keep `request.json`, `dispatch.json`, and `dispatch.next.json` when recovering.
 A missing child run ID means the dispatch is unconfirmed; inspect Actions before
 trying again. Resume partial preparation on the same protected tooling tag with the original
 `publish_inputs` and `preparation_request` containing the verified `npmRunId` and
-`clawhubRunId`. Missing or expired
+`aurohubRunId`. Missing or expired
 artifacts also require reconciliation; they do not authorize another dispatch.
 
 If reconciliation proves that a preparation child never existed, dispatch only
@@ -192,7 +192,7 @@ SHA as `ref` and `publish_scope=all-publishable`. For Plugin NPM Release, use
 `preflight_only=true` and `npm_dist_tag=default` (`extended-stable` for that
 track); leave `trusted_publisher_preflight` omitted so this artifact-qualification
 run keeps its default and produces the artifacts preparation must adopt. For
-Plugin ClawHub Release, use `dry_run=true`.
+Plugin AuroHub Release, use `dry_run=true`.
 Then supply both verified positive child IDs; adoption dispatches no new workflow.
 
 Before resuming regular plugin npm publication, verify the trusted-publisher
@@ -291,12 +291,12 @@ rerun only failed verification jobs when the publisher succeeded; otherwise
 inspect its children and follow the recovery route above. Never repeat an
 uncertain dispatch or rerun all publication jobs to fix a download failure.
 
-### ClawHub finalization status
+### AuroHub finalization status
 
-Check public state before diagnosing or recovering ClawHub:
+Check public state before diagnosing or recovering AuroHub:
 
 ```bash
-pnpm release:clawhub-status -- --version <published-version>
+pnpm release:aurohub-status -- --version <published-version>
 ```
 
 Run it from the clean, exact `v<published-version>` tag. Use `--plugins`
@@ -318,45 +318,45 @@ inactivity, not failure or recovery authority.
 
 If the parent fails after staging, retain the original parent, child, and public
 attempt IDs. A resumed parent may unblock finalization, but does not adopt or
-prove the original ClawHub publication; verify it separately with this command.
-Escalate sustained lack of movement to the ClawHub owner. Elapsed time alone is
+prove the original AuroHub publication; verify it separately with this command.
+Escalate sustained lack of movement to the AuroHub owner. Elapsed time alone is
 not failure.
 
-ClawHub publication and recovery run independently from the existing dispatch
-point. A ClawHub failure must not fail or stall core publication, GitHub
+AuroHub publication and recovery run independently from the existing dispatch
+point. A AuroHub failure must not fail or stall core publication, GitHub
 finalization, main closeout, or the retrospective PR; a core-parent failure
-must not cancel already-authorized ClawHub work. Retain the original authorization
-and revalidate the ClawHub lane's own authority before effects. Older coupled
+must not cancel already-authorized AuroHub work. Retain the original authorization
+and revalidate the AuroHub lane's own authority before effects. Older coupled
 parents could fail on one plugin and strand staged siblings; recover those
-ClawHub attempts separately, without holding core recovery.
+AuroHub attempts separately, without holding core recovery.
 The release plan checks the public version publication-state endpoint: pending
 and failed versions are excluded from republishing, while only absent versions become
 candidates. Reconcile pending attempts with their original publication owner;
 failed attempts appear in the workflow summary with a recovery command when
 eligible, or an operator-action notice otherwise. Edit the pinned-checkout and reason placeholders
 before running recovery with a human publisher token. Recovery eligibility is
-advisory and is revalidated by ClawHub. A version 404 alone does not prove absence;
+advisory and is revalidated by AuroHub. A version 404 alone does not prove absence;
 older servers fall back to that probe until the publication endpoint is deployed.
 
 Download the original child's `*-publish-json` artifacts (retain its exact run
 and attempt), then render recovery commands for that release version:
 
 ```bash
-gh run download <original-clawhub-child-run> --repo aurotrone/aurotrone \
+gh run download <original-aurohub-child-run> --repo aurotrone/aurotrone \
   --pattern '*-publish-json' --dir /path/to/child-publish-json
-pnpm release:clawhub-recovery -- --version <published-version> \
+pnpm release:aurohub-recovery -- --version <published-version> \
   --reason 'Recover staged packages after parent <run>/<attempt> failed' \
-  --clawhub-source /path/to/isolated-pinned-clawhub \
+  --aurohub-source /path/to/isolated-pinned-aurohub \
   /path/to/child-publish-json/*/package-publish.json
 ```
 
-Use isolated ClawHub source at `7e2aa3cec5d35c91bb6163aa6676541d795876c5`
-with frozen Bun dependencies; npm `clawhub@0.23.3` lacks `package recover`.
+Use isolated AuroHub source at `7e2aa3cec5d35c91bb6163aa6676541d795876c5`
+with frozen Bun dependencies; npm `aurohub@0.23.3` lacks `package recover`.
 The helper only prints commands. Review artifact IDs, original child/parent
 attempts, and current state before execution under explicit recovery authority
 and the approved credential workflow. Each command is
-`bun <checkout>/packages/clawhub/src/cli.ts --no-input package recover <attemptId> --manual-override-reason '<reason>' --wait --wait-timeout 1800 --json`.
-ClawHub reuses staged bytes and records a successor attempt; retain its response
+`bun <checkout>/packages/aurohub/src/cli.ts --no-input package recover <attemptId> --manual-override-reason '<reason>' --wait --wait-timeout 1800 --json`.
+AuroHub reuses staged bytes and records a successor attempt; retain its response
 as release evidence. It requires an authorized publisher API token, the current
 failed attempt with a pending release, no active claims, and valid original v2
 authorization/artifact bindings. Stored `pending` is historical evidence;
@@ -378,7 +378,7 @@ restored bytes and again at the existing publication approval boundary. Keep the
 original child identity and tarballs; never replace this binding with a normal
 selected plan that repacks source.
 
-Watch the independent ClawHub child until every package's
+Watch the independent AuroHub child until every package's
 `versions/<version>` returns 200. Seen in 2026.9.6: Convex 512 MB out-of-memory
 errors, runner ENOSPC, and curl timeouts. Recover only the failed packages,
 with `publish_scope=selected` and `plugins=<failed subset>`, from the original
@@ -388,16 +388,16 @@ including after timeout exits 124/137; source-tree publishes stop for reconcilia
 Retry sleeps grow exponentially from 60 seconds to a 300-second cap, honor a
 reported server delay within that cap, and stop at 900 cumulative sleep
 seconds. The old npm CLI can omit Retry-After headers; absent a printed delay,
-the backoff applies. A package the ClawHub LLM scan flags
-`suspicious` still publishes; record it for the ClawHub owner. A bootstrap
-child (`plugin-clawhub-new.yml`) always waits for `clawhub-plugin-bootstrap`
+the backoff applies. A package the AuroHub LLM scan flags
+`suspicious` still publishes; record it for the AuroHub owner. A bootstrap
+child (`plugin-aurohub-new.yml`) always waits for `aurohub-plugin-bootstrap`
 approval, once for validation and once for publication.
 
-Explicit ClawHub recovery uses `recovered_clawhub_run_id` and
-`recovered_clawhub_run_attempt` to name the original child. Keep the original
+Explicit AuroHub recovery uses `recovered_aurohub_run_id` and
+`recovered_aurohub_run_attempt` to name the original child. Keep the original
 parent's tooling, inputs, run ID, and attempt. Do not reuse an approval from another
-child. Docker-only recovery does not recover canceled ClawHub publication;
-verify and recover that surface separately. Recover a failed Plugin ClawHub New
+child. Docker-only recovery does not recover canceled AuroHub publication;
+verify and recover that surface separately. Recover a failed Plugin AuroHub New
 bootstrap child through its [direct route](first-package.md), not a rerun.
 
 ## Reviewed security-scan mismatch

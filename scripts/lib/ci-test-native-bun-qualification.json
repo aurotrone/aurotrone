@@ -88,7 +88,7 @@
     "src/infra/approval-display-paths.test.ts": "89232645cfd17d65c56459055302095a96e97c63b81d089f0ae97d4fb8f2645d",
     "src/infra/approval-errors.test.ts": "e35de1447fb17daea181c0061e612070b5bd4f35751f26de9a75a3cc69f3b950",
     "src/infra/approval-resolution-ref.test.ts": "33cb9b7bf1c6ca3134ebdd20201bd9e030ca8dc1d79569ec6bac6080978dfd21",
-    "src/infra/clawhub-spec.test.ts": "82aada336e72305ede28762a623105c8e1bdc0d97657043c15383bc20b41e657",
+    "src/infra/aurohub-spec.test.ts": "82aada336e72305ede28762a623105c8e1bdc0d97657043c15383bc20b41e657",
     "src/infra/deep-merge.test.ts": "69908bcf5be403d8882631424944b7aa31c1d629347a6d082d1a06e960a32ad5",
     "src/infra/diagnostic-llm-content.test.ts": "7e4cdfc3808424b63acc2e91c2ed210a44f83e04f5df9dc8d23579a6a51400e8",
     "src/infra/fetch-headers.test.ts": "9d3bd263c66765d4047f218973e6b9afd3fb366c0fb76a369eba3e2c363a895b",

@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { STREAM_ERROR_FALLBACK_TEXT } from "@o/ai/internal/shared";
+import { STREAM_ERROR_FALLBACK_TEXT } from "@aurotrone/ai/internal/shared";
 import {
   asOptionalObjectRecord,
   asOptionalRecord,
-} from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { avoidTrailingHighSurrogateBreak } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { avoidTrailingHighSurrogateBreak } from "@aurotrone/normalization-core/utf16-slice";
 import type { ChatCompletionChunk } from "openai/resources/chat/completions.js";
 import { z } from "zod";
 import type { ClientToolDefinition } from "../agents/command/shared-types.js";

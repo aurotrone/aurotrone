@@ -1,4 +1,4 @@
-import type { SessionsFilesAssetsResult } from "@o/gateway-protocol";
+import type { SessionsFilesAssetsResult } from "@aurotrone/gateway-protocol";
 import { bytesToBase64 } from "../../../lib/bytes-base64.ts";
 
 const ASSET_MAX_BYTES = 1024 * 1024;

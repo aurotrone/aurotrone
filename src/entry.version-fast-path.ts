@@ -1,4 +1,4 @@
-import { formatErrorStackWithMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorStackWithMessage } from "@aurotrone/normalization-core/error-coercion";
 import { isRootVersionInvocation } from "./cli/argv.js";
 import { resolveCliContainerTarget } from "./cli/container-target.js";
 

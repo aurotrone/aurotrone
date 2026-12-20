@@ -6,7 +6,7 @@ import net from "node:net";
 import path from "node:path";
 import { StringDecoder } from "node:string_decoder";
 import { fileURLToPath } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { prepareGatewayMatrixProcessOwner } from "../../scripts/lib/code-mode-matrix-process-owner.js";
 import {
   BUILD_STAMP_FILE,

@@ -134,7 +134,7 @@ const runPath = "repos/o/o/actions/runs/33155056361";
 const scanned = calls.some((call) => call[1]?.startsWith("repos/o/o/actions/jobs/"));
 const currentGraphql = scanned && fixture.afterAliasScan !== undefined ? fixture.afterAliasScan : fixture.graphql;
 if (args[0] === "browse") {
-  console.log("https://github.com/o/o");
+  console.log("https://github.com/aurotrone/aurotrone");
   process.exit(0);
 }
 else if (args.includes("repos/o/o/pulls/42")) {
@@ -254,7 +254,7 @@ const pr = {
   ...(runReads >= 2 ? ${JSON.stringify(afterRun)} : {}),
 };
 if (args[0] === "browse") {
-  console.log("https://github.com/o/o");
+  console.log("https://github.com/aurotrone/aurotrone");
   process.exit(0);
 } else if (args.includes("repos/o/o/pulls/42")) {
   value = { state: "open", mergeable: true, head: { sha: "${sha}" } };
@@ -374,7 +374,7 @@ const checkPages = current.checkPages ?? [{ total_count: 1, check_runs: [${JSON.
 const page = Number(new URLSearchParams(args[1]?.split("?")[1]).get("page") ?? 1);
 const collected = calls.some((call) => call[1]?.includes("/check-suites?"));
 if (args[0] === "browse") {
-  console.log("https://github.com/o/o");
+  console.log("https://github.com/aurotrone/aurotrone");
   process.exit(0);
 } else if (args.includes("repos/o/o/pulls/42")) {
   value = { state: "open", merged_at: null, mergeable: true, head: { sha: "${sha}" },
@@ -477,14 +477,14 @@ describe("watch-pr-ci", () => {
       const result = await runWatcher(
         `#!/usr/bin/env bash
 case "$1 $2" in
-  "browse "*) printf 'https://github.com/o/o\\n' ;;
+  "browse "*) printf 'https://github.com/aurotrone/aurotrone\\n' ;;
   "api --hostname")
     if [ "$4" = "repos/o/o/actions/runs/201" ]; then
       printf 'HTTP/2 200 OK\\r\\n\\r\\n{"id":201,"head_sha":"${sha}","run_attempt":1,"status":"completed","conclusion":"success"}\\n'
       exit 0
     fi
     if [ "$4" != "repos/o/o/pulls/42" ]; then exit 2; fi
-    printf '{"state":"open","html_url":"https://github.com/o/o/pull/42","mergeable":true,"head":{"sha":"${sha}"}}\\n'
+    printf '{"state":"open","html_url":"https://github.com/aurotrone/aurotrone/pull/42","mergeable":true,"head":{"sha":"${sha}"}}\\n'
     ;;
   "api --method")
     case " $* " in
@@ -531,10 +531,10 @@ esac
     const result = await replayGh(
       `
 if (args[0] === "browse") {
-  console.log("https://github.com/o/o");
+  console.log("https://github.com/aurotrone/aurotrone");
   process.exit(0);
 } else if (args.includes("repos/o/o/pulls/42")) {
-  value = { state: "open", html_url: "https://github.com/o/o/pull/42", mergeable: true, head: { sha: ${JSON.stringify(sha)} } };
+  value = { state: "open", html_url: "https://github.com/aurotrone/aurotrone/pull/42", mergeable: true, head: { sha: ${JSON.stringify(sha)} } };
 } else if (args.includes("repos/o/o/actions/workflows/ci.yml/runs")) {
   value = { workflow_runs: [{ id: 201 }] };
 } else if (args[0] === "run" && args[1] === "view") {
@@ -1125,7 +1125,7 @@ if (phase === ${JSON.stringify(phase)}) {
 const args = process.argv.slice(2);
 let value;
 if (args[0] === "browse") {
-  console.log("https://github.com/o/o");
+  console.log("https://github.com/aurotrone/aurotrone");
   process.exit(0);
 }
 else if (args.includes("repos/o/o/pulls/42")) value = { state: "open", mergeable: true, head: { sha: "${sha}" } };
@@ -1200,7 +1200,7 @@ console.log(JSON.stringify(value));
         const result = await replayGh(
           `
 const run = { id: 201, workflow_id: 10, check_suite_id: 20_000, event: "pull_request", head_sha: "${sha}", pull_requests: [{ number: 42, head: { sha: "${sha}" } }], status: "completed", conclusion: fixture.cancelledCi ? "cancelled" : "success" };
-if (args[0] === "browse") { console.log("https://github.com/o/o"); process.exit(0); }
+if (args[0] === "browse") { console.log("https://github.com/aurotrone/aurotrone"); process.exit(0); }
 else if (args.includes("repos/o/o/pulls/42")) value = { state: "open", merged_at: null, mergeable: true, head: { sha: "${sha}" } };
 else if (args.includes("repos/o/o/actions/workflows/ci.yml/runs")) value = { workflow_runs: [run] };
 else if (args[0] === "run" && args[1] === "view") value = run;
@@ -1702,12 +1702,12 @@ if (metadataRead && ${Boolean(afterMetadataState)}) pr.statusCheckRollup.state =
 const runs = ${JSON.stringify(listedRuns)};
 const previousRuns = ${JSON.stringify(previousRuns)};
 if (args[0] === "browse") {
-  console.log("https://github.com/o/o");
+  console.log("https://github.com/aurotrone/aurotrone");
   process.exit(0);
 }
 else if (args.includes("repos/o/o/pulls/42")) {
   if (${slowWatchPr} && calls.some((call) => call.includes("repos/o/o/pulls/42"))) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2_000);
-  value = { state: pr.state.toLowerCase(), html_url: "https://github.com/o/o/pull/42", mergeable: pr.mergeable, head: { sha: pr.headRefOid } };
+  value = { state: pr.state.toLowerCase(), html_url: "https://github.com/aurotrone/aurotrone/pull/42", mergeable: pr.mergeable, head: { sha: pr.headRefOid } };
 }
 else if (args[0] === "run" && args[1] === "view") {
   if (${slowFinalRun} && calls.some((call) => call[0] === "run" && call[1] === "view")) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2_000);

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { WEBSOCKET_NON_RETRYABLE_CLOSE_ERROR_CODE } from "@o/ai/diagnostics";
+import { WEBSOCKET_NON_RETRYABLE_CLOSE_ERROR_CODE } from "@aurotrone/ai/diagnostics";
 import { APIError } from "openai/core/error";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

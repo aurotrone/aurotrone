@@ -1,7 +1,7 @@
 import path from "node:path";
 import type { SQLInputValue } from "node:sqlite";
 import { setTimeout as delay, setImmediate as yieldImmediate } from "node:timers/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { formatSqliteSessionFileMarker } from "../config/sessions/legacy-sqlite-marker.js";
 import type { TranscriptEvent } from "../config/sessions/session-accessor.sqlite-contract.js";

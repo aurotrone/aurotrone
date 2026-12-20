@@ -14,8 +14,8 @@ Radius model gateway provider.
 
 ## Distribution
 
-- Package: `@o/radius-provider`
-- Install route: npm or ClawHub: `@o/radius-provider`
+- Package: `@aurotrone/radius-provider`
+- Install route: npm or AuroHub: `@aurotrone/radius-provider`
 
 ## Surface
 

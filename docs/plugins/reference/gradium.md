@@ -14,8 +14,8 @@ Adds text-to-speech provider support.
 
 ## Distribution
 
-- Package: `@o/gradium-speech`
-- Install route: npm or ClawHub: `@o/gradium-speech`
+- Package: `@aurotrone/gradium-speech`
+- Install route: npm or AuroHub: `@aurotrone/gradium-speech`
 
 ## Surface
 

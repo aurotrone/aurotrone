@@ -20,8 +20,8 @@ import { loadPendingDeliveries } from "./delivery-queue.test-helpers.js";
 const storeSpy = vi.hoisted(() => ({
   onMove: null as ((from: string, to: string, rootDir: string) => void) | null,
 }));
-vi.mock("@o/fs-safe/store", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/store")>();
+vi.mock("@aurotrone/fs-safe/store", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/store")>();
   return {
     ...actual,
     fileStore: (options: Parameters<typeof actual.fileStore>[0]) => {

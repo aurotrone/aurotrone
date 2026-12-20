@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { convertToLlm } from "../../../packages/agent-core/src/harness/messages.js";
 import { projectSessionEntryMessage } from "../../../packages/agent-core/src/harness/session/session.js";

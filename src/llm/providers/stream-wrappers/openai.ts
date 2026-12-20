@@ -1,12 +1,12 @@
-import { markModelPayloadObserver } from "@o/ai/internal/model-request-body";
+import { markModelPayloadObserver } from "@aurotrone/ai/internal/model-request-body";
 import {
   codeModeToolSurfaceObserver,
   type CodeModeToolSurfaceObservation,
   hasResponsesWebSearchTool,
   resolveOpenAIReasoningEffortForModel,
   supportsOpenAIReasoningEffort,
-} from "@o/ai/internal/openai";
-import { clearOpenAICompletionsToolFields } from "@o/ai/internal/openai-completions-compat";
+} from "@aurotrone/ai/internal/openai";
+import { clearOpenAICompletionsToolFields } from "@aurotrone/ai/internal/openai-completions-compat";
 import {
   filterCodeModePayloadTools,
   isCodeModeModelVisibleToolName,
@@ -15,13 +15,13 @@ import {
   stripCompletionMessagesToRoleContent,
   applyOpenAIResponsesPayloadPolicy,
   resolveOpenAIResponsesPayloadPolicy,
-} from "@o/ai/transports";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/ai/transports";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeFastMode,
   normalizeOptionalLowercaseString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   patchCodexNativeWebSearchPayload,
   resolveCodexNativeSearchActivation,

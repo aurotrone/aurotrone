@@ -1,7 +1,7 @@
 import {
   filterStringEntries,
   normalizeUniqueTrimmedStringList,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import type { Context } from "../../llm/types.js";
 import { renderDocumentTruncationNotice } from "../../media/document-extraction-metadata.js";
 import type { PdfExtractedContent } from "../../media/pdf-extract.js";

@@ -1,4 +1,4 @@
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { listAgentIds, resolveAgentOperationAgentId } from "../agents/agent-scope-config.js";
 import { formatCliCommand } from "../cli/command-format.js";

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { withinTest } from "../../test/helpers/promise.js";
 import { createAdmittedRunOperatorAuthority } from "../agents/admitted-run-context.js";
@@ -993,7 +993,7 @@ it("recovers a current owner certificate independently of the linked profile's r
     const principal = {
       kind: "owner" as const,
       peerKey: `iroh:${"ab".repeat(32)}`,
-      authority: { clawId: "claw", rootPub: "root", listedSeq: 1, ownerDevice: "owner-device" },
+      authority: { auroId: "auro", rootPub: "root", listedSeq: 1, ownerDevice: "owner-device" },
     };
     setOIdTunnelPrincipalLookup(() => principal);
     try {

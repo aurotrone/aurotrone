@@ -1,5 +1,5 @@
-import { supportsNativeOpenAIResponsesEndpoint } from "@o/ai/internal/openai-responses-payload-policy";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { supportsNativeOpenAIResponsesEndpoint } from "@aurotrone/ai/internal/openai-responses-payload-policy";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { OConfig } from "../config/types.o.js";
 import type { Model } from "../llm/types.js";
 import type { ProviderFastModePolicyContext } from "../plugin-sdk/provider-model-types.js";

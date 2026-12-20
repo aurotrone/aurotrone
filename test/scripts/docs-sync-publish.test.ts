@@ -27,14 +27,14 @@ const navFixture = (tab: string, name: string, pages: NavGroup["pages"]) => ({
 });
 function publisherFixture(
   version = sourceSlugifyVersion,
-  { sourceSha, index }: { sourceSha?: string; index?: string } = { index: "# ClawHub\n" },
+  { sourceSha, index }: { sourceSha?: string; index?: string } = { index: "# AuroHub\n" },
 ) {
   const root = tempDirs.make("o-docs-sync-");
   const publishRoot = path.join(root, "publish");
-  const clawhubRoot = path.join(root, "clawhub");
-  fs.mkdirSync(path.join(clawhubRoot, "docs"), { recursive: true });
+  const aurohubRoot = path.join(root, "aurohub");
+  fs.mkdirSync(path.join(aurohubRoot, "docs"), { recursive: true });
   if (index !== undefined) {
-    files(clawhubRoot).write("docs/index.md", index);
+    files(aurohubRoot).write("docs/index.md", index);
   }
   writePublisherDependencies(publishRoot, publisherDependencies(version));
   const sync = (env?: NodeJS.ProcessEnv) =>
@@ -44,8 +44,8 @@ function publisherFixture(
         "scripts/docs-sync-publish.mjs",
         "--target",
         publishRoot,
-        "--clawhub-repo",
-        clawhubRoot,
+        "--aurohub-repo",
+        aurohubRoot,
         ...(sourceSha ? ["--source-sha", sourceSha] : []),
       ],
       { stdio: "pipe", ...(env && { env }) },
@@ -103,7 +103,7 @@ function collectPages(entry: NavEntry | NavEntry[] | undefined): string[] {
 const authoredEnglish = (files("docs").json("docs.json") as DocsConfig).navigation.languages.find(
   (entry) => entry.language === "en",
 )!;
-const englishTabs = authoredEnglish.tabs.filter((tab) => tab.tab !== "ClawHub");
+const englishTabs = authoredEnglish.tabs.filter((tab) => tab.tab !== "AuroHub");
 
 it("reuses only exact successful page checks and checks docs.json on warm runs", () => {
   const root = fs.realpathSync(tempDirs.make("o-mdx-cache-"));
@@ -305,9 +305,9 @@ it("rejects missing docs sync option values", () => {
     "--target",
     "--source-repo",
     "--source-sha",
-    "--clawhub-repo",
-    "--clawhub-source-repo",
-    "--clawhub-source-sha",
+    "--aurohub-repo",
+    "--aurohub-source-repo",
+    "--aurohub-source-sha",
   ]) {
     for (const tail of [[], ["--target", "generated-docs"], ["-h"]]) {
       expect(() => parseArgs([flag, ...tail])).toThrow(`${flag} requires a value`);
@@ -318,11 +318,11 @@ it("rejects missing docs sync option values", () => {
 it("defers orphan locale deletion to translation finalization", () => {
   const docsDir = tempDirs.make("o-docs-sync-");
   const { write, exists } = files(docsDir);
-  write("clawhub/api.md", "# ClawHub API\n");
-  write("de/clawhub/api.md", "# ClawHub-API\n");
+  write("aurohub/api.md", "# AuroHub API\n");
+  write("de/aurohub/api.md", "# AuroHub-API\n");
   write("de/removed.md", "# Removed\n");
   expect(reportOrphanLocaleDocs(docsDir)).toBe(1);
-  expect([exists("de/clawhub/api.md"), exists("de/removed.md")]).toEqual([true, true]);
+  expect([exists("de/aurohub/api.md"), exists("de/removed.md")]).toEqual([true, true]);
 });
 
 it("overlays deep groups without changing the input or ambiguously labeling siblings", () => {

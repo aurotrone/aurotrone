@@ -1,11 +1,11 @@
-import { projectRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+import { projectRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 import type { AnyAgentTool } from "./tools/common.js";
 
-export { projectRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+export { projectRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 export type {
   RuntimeToolInputSchemaJson,
   RuntimeToolInputSchemaProjection,
-} from "@o/ai/internal/tool-schema";
+} from "@aurotrone/ai/internal/tool-schema";
 
 export type RuntimeToolSchemaDiagnostic = {
   readonly toolName: string;

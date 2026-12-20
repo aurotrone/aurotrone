@@ -1,6 +1,6 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { hasExactConfiguredProviderModel } from "../../agents/configured-provider-model.js";
 import type { ModelCatalogSnapshot } from "../../agents/model-catalog.types.js";
 import { modelKey, type ModelRef } from "../../agents/model-ref-shared.js";

@@ -7,7 +7,7 @@ import {
   TUI_KEYBINDINGS,
   KeybindingsManager as TuiKeybindingsManager,
 } from "@earendil-works/pi-tui";
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { createInvalidConfigError } from "../../config/io.invalid-config.js";
 import { getAgentDir } from "../config.js";
 

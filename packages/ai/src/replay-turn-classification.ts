@@ -1,5 +1,5 @@
-import { REPETITIVE_OUTPUT_ERROR_CODE } from "@o/llm-core/types";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { REPETITIVE_OUTPUT_ERROR_CODE } from "@aurotrone/llm-core/types";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 
 type AssistantTurnLike = {
   role?: unknown;

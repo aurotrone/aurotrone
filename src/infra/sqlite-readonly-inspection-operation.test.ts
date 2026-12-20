@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
-import { expectDefined } from "@o/normalization-core";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import "../test-utils/prepare-compiled-subprocesses.js";
 import { createDeferred } from "../../test/helpers/promise.js";

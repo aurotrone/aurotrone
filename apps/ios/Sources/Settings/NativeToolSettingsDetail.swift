@@ -181,7 +181,7 @@ struct NativeToolSettingsDetail: View {
     }
 
     private static func skillByline(_ skill: SkillStatus) -> String? {
-        if let owner = skill.clawhub?.ownerHandle?.trimmedNonEmpty {
+        if let owner = skill.aurohub?.ownerHandle?.trimmedNonEmpty {
             return "@" + owner.trimmingCharacters(in: CharacterSet(charactersIn: "@"))
         }
         return Self.sourceLabel(skill.source)

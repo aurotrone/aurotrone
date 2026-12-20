@@ -1,5 +1,5 @@
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import { validateApprovalPresentation } from "../../packages/gateway-protocol/src/approval-result-validators.js";
 import { isWellFormedApprovalId } from "../../packages/gateway-protocol/src/schema/approval-id.js";
 import type { ApprovalPresentation } from "../../packages/gateway-protocol/src/schema/approvals.js";

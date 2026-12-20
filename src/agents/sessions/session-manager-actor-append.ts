@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import type {
   SessionActor,
   SessionActorAppend,

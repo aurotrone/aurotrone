@@ -1,8 +1,8 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import pLimit from "p-limit";
 import type {
   ModelChoice,

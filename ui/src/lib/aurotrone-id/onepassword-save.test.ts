@@ -20,7 +20,7 @@ describe("official 1Password kit adapter lifecycle", () => {
             username: "Aurotrone recovery kit · demo",
             code: "SYNTHETIC-UNUSED-KIT",
             notes: "Recovery kit ID: synthetic; Set up this browser",
-            url: "https://demo.claws.test",
+            url: "https://demo.auros.test",
           },
           enabled,
         );

@@ -1,6 +1,6 @@
-import { withoutAnthropicProgressUpdateSignature } from "@o/ai/internal/anthropic";
-import { parseDateFirstTimestampMs } from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { withoutAnthropicProgressUpdateSignature } from "@aurotrone/ai/internal/anthropic";
+import { parseDateFirstTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AgentMessage } from "../runtime/index.js";
 import { isThinkingLikeBlock } from "../thinking-block.js";
 import { isAssistantMessageWithContent } from "../thinking-signatures.js";

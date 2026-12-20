@@ -1,7 +1,7 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { normalizeAnyChannelId } from "../../channels/registry.js";
 import type { OConfig } from "../../config/types.o.js";
 import type { CommandAuthorization } from "../command-auth.js";

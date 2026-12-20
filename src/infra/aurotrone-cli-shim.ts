@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { normalizeProfileName } from "../cli/profile-utils.js";
 import { quoteCliArg } from "../cli/quote-cli-arg.js";
 import { resolveStateDir } from "../config/paths.js";

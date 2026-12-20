@@ -1,5 +1,5 @@
 import { basename, dirname, join } from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, assert, beforeEach, expect, it, vi } from "vitest";
 import {
   createCronRegressionState,

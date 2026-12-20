@@ -230,7 +230,7 @@ try {
             localStorage.setItem(
               storageKey,
               JSON.stringify({
-                theme: "claw",
+                theme: "auro",
                 themeMode: theme,
                 sidebarAgentsMode: "chip",
                 railShortcuts: pins,

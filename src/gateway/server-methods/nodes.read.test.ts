@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { prepareDevicePairingBinding } from "../../infra/device-pairing-binding.js";
 import { resolveNodePairingState, type PairedDevice } from "../../infra/device-pairing.js";

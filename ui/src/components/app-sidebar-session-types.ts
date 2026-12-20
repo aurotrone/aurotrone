@@ -1,5 +1,5 @@
-import { gatewayOriginScope } from "@o/gateway-client/browser";
-import { asNullableObjectRecord } from "@o/normalization-core/record-coerce";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
+import { asNullableObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionParticipant } from "../../../packages/gateway-protocol/src/schema/session-participant.js";
 import type {
   SessionPlacementDiskSpace,

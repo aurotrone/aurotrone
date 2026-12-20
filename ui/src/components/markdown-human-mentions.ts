@@ -1,4 +1,4 @@
-import type { HumanMention } from "@o/gateway-protocol";
+import type { HumanMention } from "@aurotrone/gateway-protocol";
 import type { MarkdownIt, Token } from "markdown-it";
 import { findMarkdownCodeSpans } from "../../../packages/markdown-core/src/markdown-code-regions.js";
 import { escapeHtml } from "../../../src/shared/html-escape.js";

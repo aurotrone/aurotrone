@@ -4,7 +4,7 @@ import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { PassThrough } from "node:stream";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { runtimeProcessEntrypoints } from "../../infra/runtime-process-entrypoints.js";
 import { runtimeProcessScriptEntrypoints } from "../../infra/runtime-process-manifest.js";
 import type { UpdateAdmissionContext } from "../../infra/update-admission-contract.js";

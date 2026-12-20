@@ -1,8 +1,8 @@
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { normalizeUniqueSingleOrTrimmedStringList } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeUniqueSingleOrTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginManifestRecord } from "./manifest-registry.types.js";
 import type { PluginManifestProviderEndpoint } from "./manifest-types.js";

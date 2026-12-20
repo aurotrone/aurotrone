@@ -1,7 +1,7 @@
 import nodePath from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { setImmediate as yieldToEventLoop } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import {
   decodeMemoryEmbedding,
   ensureSqliteLibrarySelected,

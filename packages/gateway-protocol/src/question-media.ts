@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { QuestionResourcePreview } from "./schema/questions.js";
 
 export function isQuestionThumbnail(value: unknown): value is string {

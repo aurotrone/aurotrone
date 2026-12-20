@@ -14,10 +14,10 @@ supporting paired host/plugin release; the older installation floor alone does
 not establish V2 compatibility.
 
 ```sh
-aurotrone plugins install @o/typesafe
+aurotrone plugins install @aurotrone/typesafe
 ```
 
-The ClawHub install spec is `clawhub:@o/typesafe`. First publication is
+The AuroHub install spec is `aurohub:@aurotrone/typesafe`. First publication is
 pending a supporting release. Enable the plugin, configure a protected TypeSafe credential, and select
 `typesafe/jev-latest` as your agent's `decisionModel`. With that selection,
 `decision_evaluate` sends supplied evidence to TypeSafe AI and incurs its normal

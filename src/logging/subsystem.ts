@@ -1,10 +1,10 @@
 import util from "node:util";
-import { expectDefined } from "@o/normalization-core";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { Chalk } from "chalk";
 import type { Logger as TsLogger } from "tslog";
 import { clearActiveProgressLine } from "../../packages/terminal-core/src/progress-line.js";

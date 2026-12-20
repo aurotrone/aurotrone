@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
-import { ensureManagedCrabboxBinary } from "@o/crabbox-provider/cli-runtime-api.js";
+import { ensureManagedCrabboxBinary } from "@aurotrone/crabbox-provider/cli-runtime-api.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type CommandRunner,
@@ -14,7 +14,7 @@ import { runMantisDesktopBrowserSmoke } from "./desktop-browser-smoke.runtime.js
 import { writeMantisArtifacts } from "./run.test-support.js";
 
 // mock-isolation: Preserve actual module exports and create a fresh managed-binary mock per suite.
-vi.mock("@o/crabbox-provider/cli-runtime-api.js", async () =>
+vi.mock("@aurotrone/crabbox-provider/cli-runtime-api.js", async () =>
   (await import("./run.test-support.js")).mockManagedCrabboxBinary(),
 );
 

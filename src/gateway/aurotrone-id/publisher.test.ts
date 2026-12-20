@@ -8,27 +8,27 @@ import {
   type IrohEndpointKey,
 } from "../../../packages/o-id-protocol/src/index.js";
 import { DiscoveryRequestError } from "./discovery-client.js";
-import { linkedClaw, nowSeconds } from "./o-id.test-support.js";
-import { isRetryableDiscoveryError, publishClaw } from "./publisher.js";
+import { linkedAuro, nowSeconds } from "./o-id.test-support.js";
+import { isRetryableDiscoveryError, publishAuro } from "./publisher.js";
 
 async function setup(publishedBindingSeq: number, pending = false) {
-  const claw = await linkedClaw();
-  await claw.authority.recordDiscovery({
+  const auro = await linkedAuro();
+  await auro.authority.recordDiscovery({
     owner_account_id: "acct-owner",
     published_binding_seq: publishedBindingSeq,
     published_snapshot_seq: 1,
     publish_pending: pending,
   });
   const client = {
-    registerClaw: vi.fn(),
+    registerAuro: vi.fn(),
     publishDescriptor: vi.fn(async (): Promise<void> => {
       throw new DiscoveryRequestError(503, "unavailable", "temporary failure");
     }),
     publishSnapshot: vi.fn(async (): Promise<void> => {}),
   };
   const publish = async () =>
-    await publishClaw({
-      record: claw.authority.current()!,
+    await publishAuro({
+      record: auro.authority.current()!,
       relayUrl: "https://relay.example.test/",
       client: client as never,
       signer: await generateEd25519Signer(),
@@ -36,7 +36,7 @@ async function setup(publishedBindingSeq: number, pending = false) {
   return { client, publish };
 }
 
-describe("publishClaw", () => {
+describe("publishAuro", () => {
   it.each([false, true])(
     "retains pending label changes after a same-second stale snapshot (pending=%s)",
     async (pending) => {
@@ -75,18 +75,18 @@ describe("publishClaw", () => {
   });
 });
 
-describe("publishClaw first registration", () => {
+describe("publishAuro first registration", () => {
   it("reports the registered account when the snapshot fails after registration", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const client = {
-      registerClaw: vi.fn(async () => ({ owner_account_id: "acct-new" })),
+      registerAuro: vi.fn(async () => ({ owner_account_id: "acct-new" })),
       publishDescriptor: vi.fn(),
       publishSnapshot: vi.fn(async (): Promise<void> => {
         throw new TypeError("fetch failed");
       }),
     };
-    const outcome = await publishClaw({
-      record: claw.authority.current()!,
+    const outcome = await publishAuro({
+      record: auro.authority.current()!,
       relayUrl: "https://relay.example.test/",
       client: client as never,
       signer: await generateEd25519Signer(),
@@ -96,16 +96,16 @@ describe("publishClaw first registration", () => {
   });
 
   it("does not report an account when registration itself failed", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const client = {
-      registerClaw: vi.fn(async () => {
+      registerAuro: vi.fn(async () => {
         throw new DiscoveryRequestError(503, "unavailable", "x");
       }),
       publishDescriptor: vi.fn(),
       publishSnapshot: vi.fn(),
     };
-    const outcome = await publishClaw({
-      record: claw.authority.current()!,
+    const outcome = await publishAuro({
+      record: auro.authority.current()!,
       relayUrl: "https://relay.example.test/",
       client: client as never,
       signer: await generateEd25519Signer(),
@@ -132,10 +132,10 @@ describe("isRetryableDiscoveryError", () => {
   });
 });
 
-describe("publishClaw after a re-bind", () => {
+describe("publishAuro after a re-bind", () => {
   async function rebound() {
-    const claw = await linkedClaw();
-    await claw.authority.recordDiscovery({
+    const auro = await linkedAuro();
+    await auro.authority.recordDiscovery({
       owner_account_id: "acct-owner",
       published_binding_seq: 1,
       published_snapshot_seq: 1,
@@ -145,7 +145,7 @@ describe("publishClaw after a re-bind", () => {
       kSrv: formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey,
       kGw: formatEd25519PublicKey(kGw.publicKey),
     };
-    const prep = await claw.authority.prepareRebind(keys);
+    const prep = await auro.authority.prepareRebind(keys);
     if ("ok" in prep) {
       throw new Error(prep.detail);
     }
@@ -153,25 +153,25 @@ describe("publishClaw after a re-bind", () => {
     const binding = await signStatement(
       "ServerBinding",
       { ...body, issued_at: nowSeconds() },
-      claw.root,
+      auro.root,
     );
-    expect(await claw.authority.commitRebind(binding, "local_operator", keys)).toMatchObject({
+    expect(await auro.authority.commitRebind(binding, "local_operator", keys)).toMatchObject({
       ok: true,
     });
     const client = {
-      registerClaw: vi.fn(),
+      registerAuro: vi.fn(),
       publishDescriptor: vi.fn(async (): Promise<void> => {}),
       publishSnapshot: vi.fn(async (): Promise<void> => {}),
     };
     const publish = async (enrollmentCode: string | null = "LINK-CODE") =>
-      await publishClaw({
-        record: claw.authority.current()!,
+      await publishAuro({
+        record: auro.authority.current()!,
         relayUrl: "https://relay.example.test/",
         client: client as never,
         signer: kGw,
         ...(enrollmentCode ? { enrollmentCode } : {}),
       });
-    return { claw, client, publish, keys };
+    return { auro, client, publish, keys };
   }
 
   it("publishes the new binding, its snapshot and the owner's code in one write", async () => {
@@ -216,8 +216,8 @@ describe("publishClaw after a re-bind", () => {
   });
 
   it("goes back to separate writes once Discovery has the binding", async () => {
-    const { claw, client, publish } = await rebound();
-    await claw.authority.recordDiscovery({ published_binding_seq: 2 });
+    const { auro, client, publish } = await rebound();
+    await auro.authority.recordDiscovery({ published_binding_seq: 2 });
     expect(await publish()).toMatchObject({ state: "published" });
     expect(client.publishDescriptor).toHaveBeenCalledWith(expect.anything());
     expect(client.publishDescriptor.mock.calls[0]).toHaveLength(1);
@@ -225,15 +225,15 @@ describe("publishClaw after a re-bind", () => {
   });
 });
 
-describe("publishClaw on a machine Discovery has moved past", () => {
+describe("publishAuro on a machine Discovery has moved past", () => {
   async function refusedWith(code: "stale_binding" | "conflict", signer?: "other root") {
-    const claw = await linkedClaw();
-    await claw.authority.recordDiscovery({
+    const auro = await linkedAuro();
+    await auro.authority.recordDiscovery({
       owner_account_id: "acct-owner",
       published_binding_seq: 1,
       published_snapshot_seq: 1,
     });
-    const ours = claw.authority.current()!.binding!.body;
+    const ours = auro.authority.current()!.binding!.body;
     const published = await signStatement(
       "ServerBinding",
       {
@@ -242,17 +242,17 @@ describe("publishClaw on a machine Discovery has moved past", () => {
         k_srv: formatIrohEndpointKey(randomBytes(32)),
         k_gw: formatEd25519PublicKey((await generateEd25519Signer()).publicKey),
       },
-      signer ? await generateEd25519Signer() : claw.root,
+      signer ? await generateEd25519Signer() : auro.root,
     );
     const client = {
-      registerClaw: vi.fn(),
+      registerAuro: vi.fn(),
       publishDescriptor: vi.fn(async (): Promise<void> => {
         throw new DiscoveryRequestError(409, code, "refused", published);
       }),
       publishSnapshot: vi.fn(async (): Promise<void> => {}),
     };
-    return await publishClaw({
-      record: claw.authority.current()!,
+    return await publishAuro({
+      record: auro.authority.current()!,
       relayUrl: "https://relay.example.test/",
       client: client as never,
       signer: await generateEd25519Signer(),

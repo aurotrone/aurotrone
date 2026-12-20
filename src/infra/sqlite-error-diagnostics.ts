@@ -4,8 +4,8 @@ import {
   coerceErrorMessage,
   collectNestedErrorCandidates,
   extractErrorCode,
-} from "@o/normalization-core/error-coercion";
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/error-coercion";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { StateDatabaseAccessError } from "./gateway-state-owner-errors.js";
 import { POSTGRES_QUERY_CANCELED_ERROR_NAME } from "./postgres-sync/protocol.js";

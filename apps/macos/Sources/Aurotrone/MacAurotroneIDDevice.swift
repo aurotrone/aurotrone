@@ -1,24 +1,24 @@
 import Foundation
 import OKit
 
-/// This Mac as an Aurotrone ID device of one claw. Preferences select it; D, W and W_node live in
+/// This Mac as an Aurotrone ID device of one auro. Preferences select it; D, W and W_node live in
 /// their own Keychain items and the pin and restart inputs in the native trust store.
 struct MacOIDDevice: Equatable {
     enum Approval: String { case device, recoveryKit, invite, recoveryV2 }
 
     let hostname: String
-    let clawID: String
+    let auroID: String
     let discoveryOrigin: URL
     /// Selects D, W and the device's trust row.
     var deviceEnrollmentID: UUID
-    /// Selects W_node and its trust row while this Mac runs tools for the claw.
+    /// Selects W_node and its trust row while this Mac runs tools for the auro.
     var nodeEnrollmentID: UUID?
     let approvedWith: Approval
     /// The invite's role when this Mac joined as a member; nil for an owner device. Members have
     /// no node and none of the owner's device actions.
     var memberRole: String?
     /// The Aurotrone ID account a member device joined for. Only its Discovery session can tell that
-    /// the claw no longer lists this member; another account's session is asked to sign in again.
+    /// the auro no longer lists this member; another account's session is asked to sign in again.
     var memberAccountID: String?
     var ownerAccountID: String?
 
@@ -34,14 +34,14 @@ struct MacOIDDevice: Equatable {
 }
 
 enum MacOIDSignInAgainError: Error, Equatable {
-    case differentAccount(claw: String)
+    case differentAccount(auro: String)
 }
 
 /// A member join waiting for an owner's approval. D and W are already in the Keychain under
-/// `deviceEnrollmentID`; the redemption is with the claw's Gateway.
+/// `deviceEnrollmentID`; the redemption is with the auro's Gateway.
 struct MacOIDPendingJoin: Equatable {
     let hostname: String
-    let clawID: String
+    let auroID: String
     let rootFingerprint: String
     let discoveryOrigin: URL
     let deviceEnrollmentID: UUID
@@ -56,7 +56,7 @@ struct MacOIDPendingJoin: Equatable {
     }
 }
 
-/// Owns which claw this Mac is an owner or member device of, its Discovery session and the Keychain keys.
+/// Owns which auro this Mac is an owner or member device of, its Discovery session and the Keychain keys.
 /// The node worker only ever receives W_node through the node coordinator's selection.
 @MainActor
 final class MacOIDDeviceStore {
@@ -115,7 +115,7 @@ final class MacOIDDeviceStore {
         guard device.approvedWith == .recoveryV2, pending?.deviceEnrollmentID == previousID,
               device.deviceEnrollmentID != previousID else { throw OIDNodeEnrollmentError.notAdmitted }
         if let pending {
-            guard pending.hostname == device.hostname, pending.clawID == device.clawID,
+            guard pending.hostname == device.hostname, pending.auroID == device.auroID,
                   pending.discoveryOrigin == device.discoveryOrigin
             else { throw OIDNodeEnrollmentError.notAdmitted }
         }
@@ -131,14 +131,14 @@ final class MacOIDDeviceStore {
 
     private func readDevice(_ key: String) -> MacOIDDevice? {
         guard let fields = self.defaults.dictionary(forKey: key) as? [String: String],
-              let hostname = fields["hostname"], let clawID = fields["clawID"],
+              let hostname = fields["hostname"], let auroID = fields["auroID"],
               let origin = fields["discoveryOrigin"].flatMap(URL.init(string:)),
               let device = fields["deviceEnrollmentID"].flatMap(UUID.init(uuidString:)),
               let approval = fields["approvedWith"].flatMap(MacOIDDevice.Approval.init(rawValue:))
         else { return nil }
         return .init(
             hostname: hostname,
-            clawID: clawID,
+            auroID: auroID,
             discoveryOrigin: origin,
             deviceEnrollmentID: device,
             nodeEnrollmentID: fields["nodeEnrollmentID"].flatMap(UUID.init(uuidString:)),
@@ -148,8 +148,8 @@ final class MacOIDDeviceStore {
             ownerAccountID: fields["ownerAccountID"])
     }
 
-    func requiresV2(hostname: String, clawID: String) -> Bool {
-        self.v2Devices.contains { $0.hostname == hostname || $0.clawID == clawID }
+    func requiresV2(hostname: String, auroID: String) -> Bool {
+        self.v2Devices.contains { $0.hostname == hostname || $0.auroID == auroID }
     }
 
     var holdsV2: Bool {
@@ -172,7 +172,7 @@ final class MacOIDDeviceStore {
     private func writeDevice(_ device: MacOIDDevice, key: String) {
         var fields = [
             "hostname": device.hostname,
-            "clawID": device.clawID,
+            "auroID": device.auroID,
             "discoveryOrigin": device.discoveryOrigin.absoluteString,
             "deviceEnrollmentID": device.deviceEnrollmentID.uuidString,
             "approvedWith": device.approvedWith.rawValue,
@@ -186,7 +186,7 @@ final class MacOIDDeviceStore {
 
     func pendingJoin() -> MacOIDPendingJoin? {
         guard let fields = self.defaults.dictionary(forKey: self.pendingKey),
-              let hostname = fields["hostname"] as? String, let clawID = fields["clawID"] as? String,
+              let hostname = fields["hostname"] as? String, let auroID = fields["auroID"] as? String,
               let root = fields["rootFingerprint"] as? String,
               let origin = (fields["discoveryOrigin"] as? String).flatMap(URL.init(string:)),
               let device = (fields["deviceEnrollmentID"] as? String).flatMap(UUID.init(uuidString:)),
@@ -194,7 +194,7 @@ final class MacOIDDeviceStore {
         else { return nil }
         return .init(
             hostname: hostname,
-            clawID: clawID,
+            auroID: auroID,
             rootFingerprint: root,
             discoveryOrigin: origin,
             deviceEnrollmentID: device,
@@ -209,7 +209,7 @@ final class MacOIDDeviceStore {
             return
         }
         var fields: [String: Any] = [
-            "hostname": join.hostname, "clawID": join.clawID, "rootFingerprint": join.rootFingerprint,
+            "hostname": join.hostname, "auroID": join.auroID, "rootFingerprint": join.rootFingerprint,
             "discoveryOrigin": join.discoveryOrigin.absoluteString,
             "deviceEnrollmentID": join.deviceEnrollmentID.uuidString, "accountID": join.accountID,
             "requestedAt": join.requestedAt.timeIntervalSince1970,
@@ -336,7 +336,7 @@ final class MacOIDDeviceStore {
                 enrollmentID: $0,
                 databaseURL: self.databaseURL,
                 identityStore: OIDNodeIdentityKeychainStore(enrollmentID: $0, purpose: .node),
-                clawID: device.approvedWith == .recoveryV2 ? device.clawID : nil,
+                auroID: device.approvedWith == .recoveryV2 ? device.auroID : nil,
                 discoveryOrigin: device.approvedWith == .recoveryV2 ? device.discoveryOrigin : nil)
         }
     }
@@ -356,7 +356,7 @@ final class MacOIDDeviceStore {
                 let enrolled = try await OIDV2Credential.restore(
                     enrollmentID: device.deviceEnrollmentID,
                     hostname: device.hostname,
-                    clawID: device.clawID,
+                    auroID: device.auroID,
                     discoveryOrigin: device.discoveryOrigin,
                     store: store)
                 await store.close()
@@ -470,8 +470,8 @@ final class MacOIDDeviceStore {
         return nil
     }
 
-    /// Whether only a new sign-in lets `device` re-read its claw. A v1 owner device with a node key
-    /// reads the claw without a session; a v2 device always reads it with a session.
+    /// Whether only a new sign-in lets `device` re-read its auro. A v1 owner device with a node key
+    /// reads the auro without a session; a v2 device always reads it with a session.
     func needsSignIn(_ device: MacOIDDevice) -> Bool {
         (device.approvedWith == .recoveryV2 || device.nodeEnrollmentID == nil) && self.signInEnded(for: device)
     }
@@ -491,7 +491,7 @@ final class MacOIDDeviceStore {
         return saved.refreshToken == nil && saved.expiresAt <= now + OIDDeviceRoute.minimumSessionLifetime
     }
 
-    /// Signs the person in again for this device's claw and reconnects. A sign-in already running
+    /// Signs the person in again for this device's auro and reconnects. A sign-in already running
     /// is joined rather than started twice.
     func signInAgain() async throws {
         try await self.signInAgain(authenticate: { freshLogin in
@@ -517,7 +517,7 @@ final class MacOIDDeviceStore {
             let session = try await authenticate(self.rejectedAccount)
             if let device = self.load(), Self.readable(session, by: device) == nil {
                 self.rejectedAccount = true
-                throw MacOIDSignInAgainError.differentAccount(claw: device.hostname)
+                throw MacOIDSignInAgainError.differentAccount(auro: device.hostname)
             }
             self.rejectedAccount = false
             self.saveSession(session)
@@ -583,7 +583,7 @@ final class MacOIDV2Route {
         try await self.resolve { try await self.persist($0) }
     }
 
-    func resolve(persist: @Sendable (OIDV2Claw) async throws -> Void) async throws -> OIDV2Channel {
+    func resolve(persist: @Sendable (OIDV2Auro) async throws -> Void) async throws -> OIDV2Channel {
         try self.requireSelected()
         let session: OIDDiscoverySession?
         do {
@@ -610,13 +610,13 @@ final class MacOIDV2Route {
         return channel
     }
 
-    private func persist(_ claw: OIDV2Claw) async throws {
+    private func persist(_ auro: OIDV2Auro) async throws {
         let previous = self.device
         let id = try await OIDV2Credential.updateRoute(
-            .discovered(claw),
+            .discovered(auro),
             enrollmentID: previous.deviceEnrollmentID,
             hostname: previous.hostname,
-            clawID: previous.clawID,
+            auroID: previous.auroID,
             discoveryOrigin: previous.discoveryOrigin,
             databaseURL: self.store.databaseURL)
         guard id != previous.deviceEnrollmentID else { return }
@@ -626,7 +626,7 @@ final class MacOIDV2Route {
         }
         self.device = current
         self.device.deviceEnrollmentID = id
-        self.device.memberRole = claw.memberRole
+        self.device.memberRole = auro.memberRole
         self.store.save(self.device)
         self.store.movePendingTools(from: previous.deviceEnrollmentID, to: id)
         MacOIDOperatorRoute.shared.didRefreshRoute(from: previous.deviceEnrollmentID, to: id)

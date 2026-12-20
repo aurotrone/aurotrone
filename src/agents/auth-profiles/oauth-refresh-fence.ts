@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import { raceWithTimeout } from "@o/retry";
-import { retainCurrentWorkerNativeSection } from "@o/worker-runtime/worker";
+import { raceWithTimeout } from "@aurotrone/retry";
+import { retainCurrentWorkerNativeSection } from "@aurotrone/worker-runtime/worker";
 import { sleepWithAbort } from "../../infra/backoff.js";
 import { toErrorObject } from "../../infra/errors.js";
 import { trackAsyncWork } from "../../shared/async-work-scope.js";

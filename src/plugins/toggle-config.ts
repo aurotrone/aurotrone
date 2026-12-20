@@ -1,4 +1,4 @@
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import { normalizeChatChannelId } from "../channels/ids.js";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginEntryConfig } from "../config/types.plugins.js";

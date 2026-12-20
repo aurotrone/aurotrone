@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { compileSafeRegex } from "../security/safe-regex.js";
 import { normalizeLowercaseStringSet } from "../shared/normalized-string-set.js";
 import { normalizePluginId } from "./config-state.js";

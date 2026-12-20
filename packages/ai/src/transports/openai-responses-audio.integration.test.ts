@@ -1,4 +1,4 @@
-import type { Context, Model } from "@o/llm-core";
+import type { Context, Model } from "@aurotrone/llm-core";
 import { expect, it, onTestFinished, vi } from "vitest";
 import {
   PROVIDER_CONTEXT_HANDOFF,

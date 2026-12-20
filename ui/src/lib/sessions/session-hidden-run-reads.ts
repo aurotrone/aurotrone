@@ -1,4 +1,4 @@
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import { SESSIONS_PATCH_MANY_MAX_TARGETS } from "../../../../packages/gateway-protocol/src/schema/sessions-patch.js";
 import type { GatewaySessionRow } from "../../api/types.ts";
 import { formatUiError } from "../format-error.ts";

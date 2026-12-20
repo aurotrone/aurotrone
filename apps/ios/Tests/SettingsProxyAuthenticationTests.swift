@@ -25,16 +25,16 @@ struct SettingsProxyAuthenticationTests {
                     return Self.response(
                         status: "401 Unauthorized", headers: "WWW-Authenticate: Basic realm=\"fixture\"\r\n")
                 }
-                if target == "/claw/inside" { return Self.response(body: "inside") }
+                if target == "/auro/inside" { return Self.response(body: "inside") }
                 return Self.response(body: "<html><body>Mounted Settings</body></html>")
             })
         defer { server.stop() }
         let view = AuthenticatedControlUIWebView(
-            url: server.url("/claw/settings"), authScript: nil, tls: identity.pin,
+            url: server.url("/auro/settings"), authScript: nil, tls: identity.pin,
             basicProxyCredentialProvider: {
                 URLCredential(user: "fixture", password: "synthetic-password", persistence: .none)
             },
-            basicProxyDestination: server.url("/claw"),
+            basicProxyDestination: server.url("/auro"),
             accessAdmissionIsCurrent: { true })
         let controller = UIHostingController(rootView: view)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -51,14 +51,14 @@ struct SettingsProxyAuthenticationTests {
         var mounted: WKWebView?
         try await TestWait.state("mounted proxy WebView") {
             mounted = Self.findWebView(in: controller.view)
-            return mounted?.url == server.url("/claw/settings") && mounted?.isLoading == false
+            return mounted?.url == server.url("/auro/settings") && mounted?.isLoading == false
         }
         let webView = try #require(mounted)
         defer { webView.stopLoading() }
         #expect(try await webView.callAsyncJavaScript(
-            "return await fetch('/claw/inside').then(r => r.status);",
+            "return await fetch('/auro/inside').then(r => r.status);",
             arguments: [:], in: nil, contentWorld: .page) as? Int == 200)
-        for path in ["/outside", "/CLAW/outside", "/claw/%252e%252e/outside"] {
+        for path in ["/outside", "/AURO/outside", "/auro/%252e%252e/outside"] {
             #expect(try await webView.callAsyncJavaScript(
                 "return await fetch(path).then(() => false).catch(() => true);",
                 arguments: ["path": path], in: nil, contentWorld: .page) as? Bool == true)

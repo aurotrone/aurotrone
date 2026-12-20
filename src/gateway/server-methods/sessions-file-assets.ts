@@ -1,5 +1,5 @@
 import path from "node:path";
-import { detectMime } from "@o/media-core/mime";
+import { detectMime } from "@aurotrone/media-core/mime";
 import {
   SESSIONS_FILES_ASSET_MAX_BYTES,
   SESSIONS_FILES_ASSETS_MAX_TOTAL_BYTES,

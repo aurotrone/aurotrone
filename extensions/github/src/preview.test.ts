@@ -180,7 +180,7 @@ describe("loadControlUiGitHubPreview", () => {
       expect(settled).toHaveBeenCalledExactlyOnceWith(
         ["repository", "body"].includes(stage)
           ? { error: expect.objectContaining({ retryable: true }) }
-          : { preview: expect.objectContaining({ login: "steipete" }) },
+          : { preview: expect.objectContaining({ login: "aarav" }) },
       );
       await pending;
       const calls = fetchMock.mock.calls.length;
@@ -379,7 +379,7 @@ describe("loadControlUiGitHubPreview", () => {
       "Co-authored-by: Someone <someone@example.com>",
     ].map((message) => ({ commit: { message } }));
     messages.push(
-      ...coauthorTrailers(["Mira", 7], ["steipete", 58493], ["Alan", 31], ["Grace", 99]),
+      ...coauthorTrailers(["Mira", 7], ["aarav", 58493], ["Alan", 31], ["Grace", 99]),
     );
     const fetchMock = previewFetch((url) => fixtureResponse(url, {}, messages));
 
@@ -462,7 +462,7 @@ describe("loadControlUiGitHubPreview", () => {
 
     const preview = await loadPreview(previewTarget(88201, "pull"), identity, fetchMock);
 
-    expect(preview.login).toBe("steipete");
+    expect(preview.login).toBe("aarav");
     expect(preview.coAuthors).toBeUndefined();
     expect(visibilityChecks).toContain("https://api.github.com/repos/o/secret");
     expect(
@@ -650,7 +650,7 @@ describe("GitHub preview decoration cache", () => {
         await vi.advanceTimersByTimeAsync(0);
         deadlines[0]!.abort(new DOMException("Timed out", "TimeoutError"));
         const expired = await older;
-        expect(expired.login).toBe("steipete");
+        expect(expired.login).toBe("aarav");
         expect(expired.avatarDataUrl).toBeUndefined();
         expect(deadlines[1]!.signal.aborted).toBe(false);
         expect(avatarSignal).toHaveProperty("aborted", false);

@@ -1,7 +1,7 @@
 package ai.o.app.ui.chat
 
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -129,17 +129,17 @@ class ChatMarkdownListLayoutTest {
   private fun show() {
     composeRule.setContent {
       CompositionLocalProvider(LocalDensity provides Density(1f, fontScale.value)) {
-        ClawDesignTheme(dark = true) {
+        AuroDesignTheme(dark = true) {
           Box(
             Modifier
               .size(360.dp, 800.dp)
-              .background(ClawTheme.colors.canvas)
+              .background(AuroTheme.colors.canvas)
               .testTag("list-viewport")
               .verticalScroll(rememberScrollState())
               .padding(horizontal = 16.dp, vertical = 16.dp),
           ) {
             ChatMessageTextSurface(user = false) {
-              ChatMarkdown(text = markdown.value, textColor = ClawTheme.colors.text, bodyStyle = ClawTheme.type.body.copy(fontWeight = FontWeight.Normal))
+              ChatMarkdown(text = markdown.value, textColor = AuroTheme.colors.text, bodyStyle = AuroTheme.type.body.copy(fontWeight = FontWeight.Normal))
             }
           }
         }

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { captureEnv, deleteTestEnvValue, setTestEnvValue } from "./env.js";
 
 const HOME_ENV_KEYS = [

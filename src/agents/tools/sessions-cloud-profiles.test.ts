@@ -1,4 +1,4 @@
-import { validateToolArguments } from "@o/ai/validation";
+import { validateToolArguments } from "@aurotrone/ai/validation";
 import { expect, it, vi } from "vitest";
 import { createSessionsTool } from "./sessions-tool.js";
 

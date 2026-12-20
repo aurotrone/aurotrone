@@ -36,15 +36,15 @@ function parseSpecOrThrow(spec: string) {
 }
 
 describe("npm registry spec validation", () => {
-  it.each(["@o/voice-call@1.2.3"])("accepts %s", (spec) => {
+  it.each(["@aurotrone/voice-call@1.2.3"])("accepts %s", (spec) => {
     expect(validateRegistryNpmSpec(spec)).toBeNull();
   });
 
   it.each([
-    ["@o/voice-call@^1.2.3", "exact version or dist-tag"],
+    ["@aurotrone/voice-call@^1.2.3", "exact version or dist-tag"],
     ["https://npmjs.org/pkg.tgz", "URLs are not allowed"],
-    ["@o/voice-call@", "missing version/tag after @"],
-    ["@o/voice-call@../beta", "invalid version/tag"],
+    ["@aurotrone/voice-call@", "missing version/tag after @"],
+    ["@aurotrone/voice-call@../beta", "invalid version/tag"],
   ])("rejects %s", (spec, expected) => {
     expect(validateRegistryNpmSpec(spec)).toContain(expected);
   });
@@ -92,10 +92,10 @@ describe("npm registry spec parsing helpers", () => {
 
 describe("npm prerelease resolution policy", () => {
   it.each([
-    ["@o/voice-call", "1.2.3-beta.1", false],
-    ["@o/voice-call@latest", "1.2.3-rc.1", false],
-    ["@o/voice-call@latest", "2026.5.3-1", true],
-    ["@o/voice-call@1.2.3-beta.1", "1.2.3-beta.1", true],
+    ["@aurotrone/voice-call", "1.2.3-beta.1", false],
+    ["@aurotrone/voice-call@latest", "1.2.3-rc.1", false],
+    ["@aurotrone/voice-call@latest", "2026.5.3-1", true],
+    ["@aurotrone/voice-call@1.2.3-beta.1", "1.2.3-beta.1", true],
   ])("decides prerelease resolution for %s -> %s", (spec, resolvedVersion, expected) => {
     expect(
       isPrereleaseResolutionAllowed({
@@ -106,9 +106,9 @@ describe("npm prerelease resolution policy", () => {
   });
 
   it.each([
-    ["@o/voice-call", "1.2.3-beta.1", `Use "npm:@o/voice-call@beta"`],
+    ["@aurotrone/voice-call", "1.2.3-beta.1", `Use "npm:@aurotrone/voice-call@beta"`],
     [
-      "@o/voice-call@beta",
+      "@aurotrone/voice-call@beta",
       "1.2.3-rc.1",
       "Use an explicit prerelease tag or exact prerelease version",
     ],

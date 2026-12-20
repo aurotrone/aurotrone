@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { truncateWithMarker } from "@o/normalization-core/utf16-slice";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateWithMarker } from "@aurotrone/normalization-core/utf16-slice";
 import {
   scanReasoningTags,
   stripReasoningTagsFromMarkdown,

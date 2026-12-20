@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import type {
   OpenBlobStoreOptions,

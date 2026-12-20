@@ -30,8 +30,8 @@ describe("resolveSlackInstallationIdentity", () => {
   it.each([
     [
       "human workspace name",
-      { auth: { team: "Local Claw", team_id: "T123", is_enterprise_install: false } },
-      { kind: "workspace", teamId: "T123", teamName: "Local Claw" },
+      { auth: { team: "Local Auro", team_id: "T123", is_enterprise_install: false } },
+      { kind: "workspace", teamId: "T123", teamName: "Local Auro" },
     ],
     [
       "enterprise without app_id",

@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { resolveSessionEntryCandidateTarget, type SessionEntry } from "../../config/sessions.js";
 import { resolveSessionEntryCandidateTargetForRuntime } from "../../config/sessions/session-accessor.entry.js";
 import type { OConfig } from "../../config/types.o.js";

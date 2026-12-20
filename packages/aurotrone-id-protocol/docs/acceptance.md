@@ -1,7 +1,7 @@
 # Spec section 11 acceptance tests (v1-draft, OCF-274)
 
 **Status: v1-draft.** The catalog is `SPEC_11_ACCEPTANCE` in `src/testing/acceptance.ts`
-(exported from `@o/o-id-protocol/testing`). Protocol-level coverage lives in
+(exported from `@aurotrone/o-id-protocol/testing`). Protocol-level coverage lives in
 `src/acceptance/` and the supporting suites named below. Acceptance suites use
 `acceptanceTitle(id)` as their describe title, so failures name the spec test.
 Run: `pnpm test packages/o-id-protocol`.
@@ -12,13 +12,13 @@ every spec test has protocol coverage or a named integration test.
 
 | #   | Spec test                                     | Protocol level (this package)                                                                                                                                                                                      | Needs the full system (name, owner)                                                                            |
 | --- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| 1   | Descriptor substitution                       | `transport.test.ts`: re-signed binding -> `wrong_signer`; swapped root -> `root_mismatch`; other host -> `host_mismatch`; other claw -> `wrong_claw`; only verified K_srv is returned                              | `id-e2e: substituted descriptor opens no iroh connection and reads no stored token` (loader)                   |
+| 1   | Descriptor substitution                       | `transport.test.ts`: re-signed binding -> `wrong_signer`; swapped root -> `root_mismatch`; other host -> `host_mismatch`; other assistant -> `wrong_auro`; only verified K_srv is returned                              | `id-e2e: substituted descriptor opens no iroh connection and reads no stored token` (loader)                   |
 | 2   | SAS relay in the middle                       | key substitution gives different codes and an unopenable handoff; a revealed key or start field that does not match the commitment is rejected                                                                     | `id-e2e: SAS mismatch through the Discovery mailbox aborts on both screens` (control-ui)                       |
 | 3   | Discovery forges MembershipChange / InviteCap | unknown or removed signer -> `not_an_owner`; tampered body -> `bad_signature`; genuine change via mailbox -> `not_direct`; replay -> `seq_conflict`; forged cap -> `not_an_owner`; cap via mailbox -> `not_direct` | `id-e2e: forged statements injected into the real mailbox are refused and logged` (gateway)                    |
 | 4   | Discovery withholds a revocation              | removal makes `isAdmitted` false while a stale snapshot still lists the member; owner-device revocation also drops devices it certified                                                                            | `id-e2e: removed member is refused by the tunnel child while Discovery serves a stale snapshot` (tunnel-child) |
 | 5   | Token replayed from a different W             | - (token binding lives in the Gateway's auth)                                                                                                                                                                      | `id-e2e: device token presented with another W is refused and logged as a security event` (gateway)            |
 | 6   | Binding rollback                              | lower binding_seq -> `rollback`; also the shared pin vectors                                                                                                                                                       | `id-e2e: loader refuses a rolled-back binding and keeps its stored pin` (loader)                               |
-| 7   | Relayed root ceremony                         | `linkClaw` over `tunnel` or `mailbox` -> `not_local_operator`                                                                                                                                                      | `id-e2e: root ceremony through the tunnel child is refused; direct loopback succeeds` (gateway)                |
+| 7   | Relayed root ceremony                         | `linkAuro` over `tunnel` or `mailbox` -> `not_local_operator`                                                                                                                                                      | `id-e2e: root ceremony through the tunnel child is refused; direct loopback succeeds` (gateway)                |
 | 8   | Kit enrollment                                | kit decode -> R; new device recorded as approved by `root`; `kit_used` notice event; new device admitted                                                                                                           | `id-e2e: kit enrollment notifies every online owner device` (control-ui)                                       |
 | 9   | Root changes only by owner reset              | another root's binding -> `root_mismatch`; `root_epoch` other than 1 or `RootRotation` -> `malformed`; another root's signature -> `not_an_owner`; K_gw-vouched reset -> `owner_reset` (`reset.test.ts`)           | `id-e2e: a descriptor naming a new root is refused by the loader` (loader)                                     |
 | 10  | Invite link                                   | `invites.test.ts`: fragment-only secret and `/join` request target; `authority/invite-replay.test.ts`: second pending redemption -> `invite_used`                                                                  | `id-e2e: invite fragment never appears in Gateway, tunnel child, Discovery or relay logs` (discovery)          |
@@ -48,7 +48,7 @@ not enable a runtime handler.
 These are protocol proofs, not claims of deployed transport integration. Required integration
 proof belongs to the consuming stack:
 
-- Discovery: node-auth route restrictions, source/W/claw rate limits, retry deduplication,
+- Discovery: node-auth route restrictions, source/W/assistant rate limits, retry deduplication,
   current-binding snapshot checks, admitted descriptor/snapshot reads and relay admission.
 - Gateway: node-only principals, one-time node pairing/capability approval, manual removal
   suppression and removal of pairings on node revocation/inactivity. Initial commands and caps

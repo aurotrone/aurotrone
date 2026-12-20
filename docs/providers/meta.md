@@ -13,7 +13,7 @@ plugin.
 | Property                   | Value                              |
 | -------------------------- | ---------------------------------- |
 | Provider id                | `meta`                             |
-| Plugin                     | `@o/meta-provider`          |
+| Plugin                     | `@aurotrone/meta-provider`          |
 | Auth env var               | `MODEL_API_KEY`                    |
 | Onboarding flag            | `--auth-choice meta-api-key`       |
 | Direct CLI flag            | `--meta-api-key <key>`             |
@@ -27,7 +27,7 @@ plugin.
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/meta-provider
+    aurotrone plugins install @aurotrone/meta-provider
     ```
 
     Installation applies to a running Gateway automatically; otherwise it takes effect
@@ -179,7 +179,7 @@ separately.
 
 By default, `meta/*` models run on the built-in Aurotrone runtime through the
 Responses API. To run them through Meta's Muse Code CLI instead, install the
-`@o/muse` plugin and set `agentRuntime: { id: "muse" }` on the model or
+`@aurotrone/muse` plugin and set `agentRuntime: { id: "muse" }` on the model or
 provider. See [Muse Code agent runtime](/plugins/muse).
 
 In **Settings → Models**, choose **Connect provider → Meta → Muse Code** to sign

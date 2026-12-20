@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { AgentDeletionCommitUncertainError } from "../../agents/agent-lifecycle-registry.js";
 import { sameScheduleLineage } from "../../gateway/o-id/schedule-lineage.js";
 import { scheduleLineageSchema } from "../../gateway/o-id/tunnel-principal-schema.js";

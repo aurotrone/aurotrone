@@ -1,5 +1,5 @@
 import type { Writable } from "node:stream";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { settlesWithin } from "../shared/settle-within.js";
 import { recordUnobservedProcessExecution } from "./process-execution-witness.js";
 import { createChildAdapter } from "./supervisor/adapters/child.js";

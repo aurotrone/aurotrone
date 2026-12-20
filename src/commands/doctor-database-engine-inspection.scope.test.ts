@@ -4,7 +4,7 @@ import {
   createWorkerNativeSectionState,
   createWorkerTaskControl,
   type WorkerTaskHandler,
-} from "@o/worker-runtime/worker";
+} from "@aurotrone/worker-runtime/worker";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { openNodeSqliteDatabase } from "../infra/node-sqlite.js";

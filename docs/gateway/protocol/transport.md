@@ -18,14 +18,14 @@ verified stable release, exact-version commands, and compatibility guidance.
 Package release versions are separate from the wire protocol version and the
 root `aurotrone` CLI release.
 
-- [`@o/gateway-protocol`](https://www.npmjs.com/package/@o/gateway-protocol)
+- [`@aurotrone/gateway-protocol`](https://www.npmjs.com/package/@aurotrone/gateway-protocol)
   publishes the schemas, validators, TypeScript types, lightweight frame and error
   helpers, and version constants. Its tarball includes the generated
-  [`protocol.schema.json`](https://unpkg.com/@o/gateway-protocol@2026.8.1/protocol.schema.json)
+  [`protocol.schema.json`](https://unpkg.com/@aurotrone/gateway-protocol@2026.8.1/protocol.schema.json)
   machine-readable contract as a downloadable file, not an exported import subpath.
-- [`@o/gateway-client`](https://www.npmjs.com/package/@o/gateway-client)
+- [`@aurotrone/gateway-client`](https://www.npmjs.com/package/@aurotrone/gateway-client)
   publishes the reference Node client and a browser-safe entry at
-  `@o/gateway-client/browser`.
+  `@aurotrone/gateway-client/browser`.
 
 For application lifecycle guidance, see
 [Building a Gateway client](/gateway/clients). For apps
@@ -238,11 +238,11 @@ missing-scope details:
 
 Clients should read `details` first and use the legacy message only as a compatibility
 fallback. `readMissingScopeError` and `readMissingScopeErrorDetails` are exported from
-`@o/gateway-protocol/gateway-error-details`; the browser-safe gateway client
-re-exports them from `@o/gateway-client/browser`.
+`@aurotrone/gateway-protocol/gateway-error-details`; the browser-safe gateway client
+re-exports them from `@aurotrone/gateway-client/browser`.
 
 The schemas are exported as `GatewayErrorDetailsSchema`,
-`MissingScopeErrorDetailsSchema` from `@o/gateway-protocol/schema`.
+`MissingScopeErrorDetailsSchema` from `@aurotrone/gateway-protocol/schema`.
 HTTP scope failures mirror the `MISSING_SCOPE` object under `error.details` and
 use HTTP status `403`.
 

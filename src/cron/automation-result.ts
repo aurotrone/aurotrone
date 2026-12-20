@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AutomationResult } from "../../packages/gateway-protocol/src/schema/cron-automation-result.js";
 import type { AutomationChecks } from "./automation-checks-schema.js";
 import { isAutomationCheckList, isAutomationResult } from "./persisted-validators.generated.js";

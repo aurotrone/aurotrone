@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: xiaomi-mimo-2-6-pro
   sources:
-    - uri: https://github.com/o/o/blob/f53e7ad353ef3853238ad72c33414a44543fa35b/extensions/xiaomi/index.ts#L52-L57
+    - uri: https://github.com/aurotrone/aurotrone/blob/f53e7ad353ef3853238ad72c33414a44543fa35b/extensions/xiaomi/index.ts#L52-L57
       revision: f53e7ad353ef3853238ad72c33414a44543fa35b
 extends: o/base
 appliesTo:

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { GATEWAY_CLIENT_CAPS } from "../../../packages/gateway-protocol/src/client-info.js";
 import { awaitGateBeforeSettlement } from "../../../test/helpers/promise.js";
@@ -85,7 +85,7 @@ describe("plugin.approval.request delivery routing (real gateway)", () => {
     await fs.writeFile(
       path.join(pluginDir, "package.json"),
       JSON.stringify({
-        name: "@o/approval-route-probe",
+        name: "@aurotrone/approval-route-probe",
         version: "1.0.0",
         type: "commonjs",
         main: "index.cjs",

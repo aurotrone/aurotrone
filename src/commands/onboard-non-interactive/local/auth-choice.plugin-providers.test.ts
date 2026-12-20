@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../../../config/config.js";
 import type { ModelProviderConfig } from "../../../config/types.models.js";
@@ -283,7 +283,7 @@ describe("applyNonInteractivePluginProviderChoice", () => {
         choiceLabel: "Groq API key",
         label: "Groq",
         origin: "bundled",
-        install: { npmSpec: "@o/groq-provider", defaultChoice: "npm" },
+        install: { npmSpec: "@aurotrone/groq-provider", defaultChoice: "npm" },
       },
     ]);
     ensureOnboardingPluginInstalled.mockResolvedValue({
@@ -327,7 +327,7 @@ describe("applyNonInteractivePluginProviderChoice", () => {
       choiceLabel: "Qwen API key",
       label: "Qwen",
       origin: "bundled" as const,
-      install: { npmSpec: "@o/qwen-provider" },
+      install: { npmSpec: "@aurotrone/qwen-provider" },
     };
     resolveProviderInstallCatalogEntries.mockReturnValue([
       { ...choice, choiceId: "modelstudio-api-key" },

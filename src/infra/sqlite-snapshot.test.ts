@@ -3,7 +3,7 @@ import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import type { FileHandle } from "node:fs/promises";
 import path from "node:path";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import { assert, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { requireNodeSqlite } from "./node-sqlite.js";
 import {
@@ -25,8 +25,8 @@ const durabilityTestState = vi.hoisted(() => ({
     | undefined,
 }));
 
-vi.mock("@o/fs-safe/durability", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/durability")>();
+vi.mock("@aurotrone/fs-safe/durability", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/durability")>();
   return {
     ...actual,
     publishFileExclusive: async (...args: Parameters<typeof actual.publishFileExclusive>) => {

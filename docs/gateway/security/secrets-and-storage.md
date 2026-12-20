@@ -12,7 +12,7 @@ sidebarTitle: "Secrets and storage"
 
 - Full-disk encryption on the gateway host; prefer a dedicated OS user account for the Gateway if the host is shared.
 - Published package dependencies: `pnpm-lock.yaml` is the reviewed source dependency graph. Plugin packages bundle runtime dependencies by default; native-heavy plugins resolve them at install time from exact-pinned direct dependencies, and the root `aurotrone` package also resolves dependencies at install time. Root and plugin tarballs ship neither `npm-shrinkwrap.json` nor `package-lock.json`. See [Dependency locking](/gateway/security/dependency-locking).
-- Secure file operations: Aurotrone uses `@o/fs-safe` for root-bounded file access, atomic writes, archive extraction, temp workspaces, and secret-file helpers. Native mode defaults **off** on macOS/Linux and **auto** on Windows, where secure credential reads require the matching native helper. Explicit mode settings remain supported; disabling or omitting the Windows helper makes those reads unavailable. Details: [Secure file operations](/gateway/security/secure-file-operations).
+- Secure file operations: Aurotrone uses `@aurotrone/fs-safe` for root-bounded file access, atomic writes, archive extraction, temp workspaces, and secret-file helpers. Native mode defaults **off** on macOS/Linux and **auto** on Windows, where secure credential reads require the matching native helper. Explicit mode settings remain supported; disabling or omitting the Windows helper makes those reads unavailable. Details: [Secure file operations](/gateway/security/secure-file-operations).
 - Shared Slack workspace risk: if everyone in Slack can message the bot, the core risk is delegated tool authority - any allowed sender can induce tool calls (`exec`, browser, network/file tools) within the agent's policy, prompt/content injection from one sender can affect shared state/devices/outputs, and if the shared agent has sensitive credentials/files, any allowed sender can potentially drive exfiltration via tool usage. Use separate agents/gateways with minimal tools for team workflows; keep personal-data agents private.
 - Company-shared agent (acceptable pattern): fine when everyone using the agent is in the same trust boundary (for example one company team) and the agent is strictly business-scoped. Run it on a dedicated machine/VM/container, use a dedicated OS user + dedicated browser/profile/accounts, and do not sign that runtime into personal Apple/Google accounts or personal password-manager/browser profiles. Mixing personal and company identities on the same runtime collapses the separation and increases personal-data exposure risk.
 
@@ -59,7 +59,7 @@ Hardening: keep permissions tight (`700` on dirs, `600` on files); use full-disk
 
 ### Aurotrone ID identity keys
 
-On a claw with members, [sandbox their tools](/gateway/sandboxing), keep the
+On a assistant with members, [sandbox their tools](/gateway/sandboxing), keep the
 state directory out of sandbox mounts, and restrict host and elevated execution.
 Anyone who can run commands as the Gateway's OS user can read its keys, including
 members who can ask an unsandboxed agent to run those commands. File permissions
@@ -76,8 +76,8 @@ block shell commands, plugins, or other programs with access to the files.
 
 A stolen v2 Gateway signing key can take remote access offline by publishing a
 forged newer state. While the real Gateway does not hold the registration, the
-key holder can impersonate the claw. The key alone cannot read data, change
-roles or membership, or approve devices on the real claw. If the key may have
+key holder can impersonate the assistant. The key alone cannot read data, change
+roles or membership, or approve devices on the real assistant. If the key may have
 leaked, secure the host and **reset all remote access**. Restarting the Gateway
 or removing a member does not replace the signing key.
 

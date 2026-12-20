@@ -1,7 +1,7 @@
 import type {
   WorkboardSessionFacts,
   WorkboardSessionsBoardSpec,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { runTasksWithConcurrency } from "o/plugin-sdk/concurrency-runtime";
 import { createSubsystemLogger } from "o/plugin-sdk/runtime-env";
 import type { OPluginApi } from "../api.js";

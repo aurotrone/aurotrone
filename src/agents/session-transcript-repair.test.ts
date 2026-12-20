@@ -1,5 +1,5 @@
-import type { Context } from "@o/llm-core";
-import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@o/llm-core/types";
+import type { Context } from "@aurotrone/llm-core";
+import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@aurotrone/llm-core/types";
 import type { AgentMessage } from "o/plugin-sdk/agent-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as pairing from "../../packages/agent-core/src/harness/session/tool-result-pairing.js";

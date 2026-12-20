@@ -1,4 +1,4 @@
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { formatCliCommand } from "../../cli/command-format.js";
 import type { OConfig } from "../../config/types.o.js";
 import { resolveChannelAccountKey } from "../../routing/account-lookup.js";

@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { shouldHandleTextCommands } from "../auto-reply/commands-text-routing.js";
 import { isRestartEnabled } from "../config/commands.flags.js";
 import { resolveNativeCommandsEnabled } from "../config/commands.js";

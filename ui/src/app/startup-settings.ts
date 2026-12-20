@@ -1,11 +1,11 @@
 import {
   normalizeGatewayClientId,
   normalizeGatewayClientMode,
-} from "@o/gateway-protocol/client-info";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
-import { buildControlUiFocusPath } from "@o/session-url-contract";
-import type { RouteLocation } from "@o/uirouter";
+} from "@aurotrone/gateway-protocol/client-info";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
+import { buildControlUiFocusPath } from "@aurotrone/session-url-contract";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import {
   CONTROL_UI_BOOTSTRAP_PROFILE_FRAGMENT_PARAM,
   CONTROL_UI_OWNER_BOOTSTRAP_PROFILE_HINT,

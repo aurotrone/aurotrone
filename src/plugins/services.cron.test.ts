@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { CronAgentSelectionRequiredError } from "../cron/agent-id.js";
 import { CronService } from "../cron/service.js";

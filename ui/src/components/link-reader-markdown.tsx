@@ -1,4 +1,4 @@
-import { parseCanonicalIpAddress } from "@o/net-policy/ip";
+import { parseCanonicalIpAddress } from "@aurotrone/net-policy/ip";
 import type { JSX } from "@solidjs/web";
 import createDOMPurify from "dompurify";
 import { createMemo, For, onSettled } from "solid-js";

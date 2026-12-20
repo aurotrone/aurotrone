@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import {
   agentRouteFromPath,
   INTERNAL_AGENT_PATH_PARAM,

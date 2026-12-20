@@ -1,5 +1,5 @@
 import path from "node:path";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
 import { PLUGIN_CAPABILITY_CONSENT_REQUIRED } from "../../packages/gateway-protocol/src/capability-consent-error-details.js";
 import { stripAnsi } from "../../packages/terminal-core/src/ansi.js";
 import type { PostCorePluginUpdateResult } from "../cli/update-cli/update-command-plugins-internals.js";

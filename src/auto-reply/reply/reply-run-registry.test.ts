@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterEach, expect, it, vi, type MockInstance } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { QuestionAnswerUnconfirmedError } from "../../agents/harness/gateway-question-dispatch.js";

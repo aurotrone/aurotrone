@@ -2,7 +2,7 @@ import {
   WORKBOARD_STATUSES,
   WORKBOARD_VERIFICATION_OUTCOMES,
   type WorkboardCard,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { jsonResult, readStringParam } from "o/plugin-sdk/core";
 import { resolveIntegerOption } from "o/plugin-sdk/number-runtime";
 import type { AnyAgentTool, OPluginToolContext } from "o/plugin-sdk/plugin-entry";

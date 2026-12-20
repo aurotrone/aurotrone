@@ -323,8 +323,8 @@ it("persists installs even when runtime cache invalidation fails", async () => {
 it("removes a replaced managed install directory before refreshing the registry", async () => {
   mockEnabledPlugin("codex");
   const previousInstall = {
-    source: "clawhub" as const,
-    spec: "clawhub:@o/codex",
+    source: "aurohub" as const,
+    spec: "aurohub:@aurotrone/codex",
     installPath: "/tmp/o/extensions/codex",
   };
   mockReplacedInstall("codex", previousInstall);
@@ -334,7 +334,7 @@ it("removes a replaced managed install directory before refreshing the registry"
   });
 
   await persistNpm("codex", {
-    install: npmInstall("@o/codex", "/tmp/o/npm/node_modules/@o/codex"),
+    install: npmInstall("@aurotrone/codex", "/tmp/o/npm/node_modules/@aurotrone/codex"),
   });
 
   expect(removeDirectory.mock.calls.map(([removal]) => removal)).toEqual([
@@ -356,14 +356,14 @@ it.runIf(process.platform !== "win32")(
     const alias = path.join(directory.root, "state-alias");
     fs.symlinkSync(path.join(directory.root, "state"), alias);
     mockReplacedInstall("foo", {
-      source: "clawhub",
-      spec: "clawhub:foo",
+      source: "aurohub",
+      spec: "aurohub:foo",
       installPath: realInstall,
     });
     await persistNpm("foo", {
       install: {
-        source: "clawhub",
-        spec: "clawhub:foo",
+        source: "aurohub",
+        spec: "aurohub:foo",
         installPath: path.join(alias, "extensions", "foo"),
       },
     });
@@ -376,19 +376,19 @@ it("preserves replaced npm install directories across generation updates", async
   using directory = temporaryInstall("o-plugin-persist-");
   const tempRoot = directory.root;
   const previousProjectRoot = path.join(tempRoot, "npm", "projects", "codex-v1");
-  const previousInstallPath = path.join(previousProjectRoot, "node_modules/@o/codex");
-  const nextInstallPath = path.join(tempRoot, "npm/projects/codex-v2/node_modules/@o/codex");
+  const previousInstallPath = path.join(previousProjectRoot, "node_modules/@aurotrone/codex");
+  const nextInstallPath = path.join(tempRoot, "npm/projects/codex-v2/node_modules/@aurotrone/codex");
   fs.mkdirSync(previousInstallPath, { recursive: true });
-  const previousInstall = npmInstall("@o/codex@1.0.0", previousInstallPath);
+  const previousInstall = npmInstall("@aurotrone/codex@1.0.0", previousInstallPath);
   mockReplacedInstall("codex", previousInstall, {
     kind: "npm",
     npmRoot: previousProjectRoot,
-    packageName: "@o/codex",
+    packageName: "@aurotrone/codex",
     rootKind: "isolated-project",
   });
 
   await persistNpm("codex", {
-    install: npmInstall("@o/codex@2.0.0", nextInstallPath),
+    install: npmInstall("@aurotrone/codex@2.0.0", nextInstallPath),
   });
 
   expect(removeDirectory).not.toHaveBeenCalled();
@@ -397,10 +397,10 @@ it("preserves replaced npm install directories across generation updates", async
 
 it("does not warn when the config-selected source is inside the npm install path", async () => {
   mockEnabledPlugin("discord");
-  mockActiveSource("discord", "/tmp/o/npm/node_modules/@o/discord/dist/index.js");
+  mockActiveSource("discord", "/tmp/o/npm/node_modules/@aurotrone/discord/dist/index.js");
 
   await persistNpm("discord", {
-    install: npmInstall("@o/discord", "/tmp/o/npm/node_modules/@o/discord"),
+    install: npmInstall("@aurotrone/discord", "/tmp/o/npm/node_modules/@aurotrone/discord"),
   });
 
   expect(pluginsCliRuntimeLogs.join("\n")).not.toContain("is not the active source");
@@ -410,13 +410,13 @@ it("restores runtime child policy when reinstalling its package owner", async ()
     plugins: { allow: ["memory-core"], deny: ["demo-plugin-npm", "other"] },
   };
   setInstalledPluginIndexInstallRecords({
-    "demo-package": { source: "npm", spec: "@o/demo-package@0.0.1" },
+    "demo-package": { source: "npm", spec: "@aurotrone/demo-package@0.0.1" },
   });
   setManifests({ id: "demo-plugin-npm", owner: "demo-package" });
 
   const next = await persistNpm("demo-package", {
     config: baseConfig,
-    install: npmInstall("@o/demo-package@0.0.1", "/tmp/demo-package"),
+    install: npmInstall("@aurotrone/demo-package@0.0.1", "/tmp/demo-package"),
   });
 
   expect(next.plugins).toMatchObject({
@@ -563,7 +563,7 @@ it("delivers deferred source cleanup warnings to the live batch consumer", async
   const lateWarning = vi.fn();
   const warning = "Previous plugin source could not be removed";
   mockReplacedInstall("workboard", {
-    source: "clawhub",
+    source: "aurohub",
     installPath: "/private/previous-source/workboard",
   });
   removeDirectory.mockResolvedValueOnce({
@@ -590,8 +590,8 @@ it("keeps sensitive install details appropriate for the management audience", as
   const refreshDetail = "PRIVATE_REFRESH_MARKER /private/registry-source/workboard";
   const configuredSource = "/private/configured-source/workboard/index.js";
   mockReplacedInstall("workboard", {
-    source: "clawhub",
-    spec: "clawhub:community/workboard",
+    source: "aurohub",
+    spec: "aurohub:community/workboard",
     installPath: "/private/previous-source/workboard",
   });
   removeDirectory.mockResolvedValueOnce({

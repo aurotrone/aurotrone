@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { awaitGateBeforeSettlement, createDeferred } from "../../../test/helpers/promise.js";
 import { createTestOperatorAuthority } from "../../agents/admitted-run-context.test-support.js";

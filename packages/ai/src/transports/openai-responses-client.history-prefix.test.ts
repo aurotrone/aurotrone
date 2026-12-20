@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import type { Context } from "@o/llm-core";
-import { stableStringify } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { Context } from "@aurotrone/llm-core";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import {
   assertStableProviderPrefix,
@@ -175,14 +175,14 @@ it.each([true, false])(
   },
 );
 
-it("replays an unstored ClawRouter Persistent tool turn and drops timing after capability removal", async () => {
+it("replays an unstored AuroRouter Persistent tool turn and drops timing after capability removal", async () => {
   const astra = createModel({
-    provider: "clawrouter",
-    baseUrl: "https://clawrouter.example/v1",
+    provider: "aurorouter",
+    baseUrl: "https://aurorouter.example/v1",
     params: {
       persistentReasoning: {
         api: "openai-responses",
-        baseUrl: "https://clawrouter.example/v1",
+        baseUrl: "https://aurorouter.example/v1",
         deadline: "24h",
       },
     },

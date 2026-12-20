@@ -1,4 +1,4 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import { theme } from "../../../packages/terminal-core/src/theme.js";
 import { GATEWAY_SERVICE_RUNTIME_PID_ENV, isGatewayServiceEnv } from "../../daemon/constants.js";
 import { ScheduledTaskInspectionError } from "../../daemon/schtasks-state-probe.js";

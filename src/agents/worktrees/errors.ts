@@ -1,7 +1,7 @@
 import {
   collectNestedErrorCandidates,
   extractErrorCode,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import type { PreservedSessionWorktree } from "../../../packages/gateway-protocol/src/schema/sessions-delete.js";
 import { hasCommandProcessCleanupError } from "../../process/exec-result.js";
 import type { WorktreeRegistryPredicate } from "./types.js";

@@ -139,7 +139,7 @@ precedence, and terminal targets keep their own welcome guidance rather than
 borrowing an agent's metadata.
 
 [Templates](/cli/templates#welcome-description-and-conversation-starters) declare
-the same fields under `agent` in `CLAW.md`, not in a profile file. Recommended
+the same fields under `agent` in `AUROTRONE.md`, not in a profile file. Recommended
 prompts share plugin metadata limits: at most three strings, each at most 128
 Unicode code points; whitespace is normalized. This metadata only customizes
 the installed agent's welcome; the Template page and bootstrap flow are unchanged.

@@ -1,4 +1,4 @@
-import type { WhatsAppQaDriverObservedMessage } from "@o/whatsapp/api.js";
+import type { WhatsAppQaDriverObservedMessage } from "@aurotrone/whatsapp/api.js";
 import { formatErrorMessage } from "o/plugin-sdk/error-runtime";
 import { sleep } from "o/plugin-sdk/runtime-env";
 import type {

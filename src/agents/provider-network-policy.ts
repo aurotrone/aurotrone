@@ -3,7 +3,7 @@ import {
   isLinkLocalIpAddress,
   isRfc8215LocalUseNat64Ipv6Address,
   parseCanonicalIpAddress,
-} from "@o/net-policy/ip";
+} from "@aurotrone/net-policy/ip";
 import {
   mergeSsrFPolicies,
   ssrfPolicyFromHttpBaseUrlFakeIpHostnameAllowlist,

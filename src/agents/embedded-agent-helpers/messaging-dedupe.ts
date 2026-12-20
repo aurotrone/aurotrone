@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 
 export const deliveredMessageTextKey = Symbol.for("o.messageDelivery.deliveredText");
 export const progressPostKey = Symbol.for("o.messageDelivery.progressPost");

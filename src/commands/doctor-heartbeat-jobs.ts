@@ -1,5 +1,5 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { z } from "zod";
 import { readDefaultProactiveJobReceiptInDatabase } from "../cron/proactive-job-receipt.kernel.js";
 import { resolveCronStoreKeyInDatabase } from "../cron/store/paths.js";

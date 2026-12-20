@@ -1,5 +1,5 @@
 import { copyFile, rename, stat } from "node:fs/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import {
   resolveExecApprovalRequestAllowedDecisions,

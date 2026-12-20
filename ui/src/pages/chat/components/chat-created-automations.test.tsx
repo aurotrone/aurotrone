@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import type { CronJob } from "../../../api/types.ts";
 import type { AutomationCreationRow } from "../../../lib/chat/automation-creation-card.ts";

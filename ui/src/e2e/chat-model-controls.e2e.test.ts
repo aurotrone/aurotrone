@@ -156,15 +156,15 @@ suite.define(() => {
   it("hides the routed-model suffix and standard-only speed controls without changing the route", async () => {
     await suite.withPage({ viewport: { width: 1280, height: 900 } }, async ({ page }) => {
       const id = "anthropic/claude-opus-5-5";
-      const name = "Claude Opus 5.5 via ClawRouter";
+      const name = "Claude Opus 5.5 via AuroRouter";
       await installMockGateway(page, {
-        agentModel: `clawrouter/${id}`,
+        agentModel: `aurorouter/${id}`,
         models: [
           {
             id,
             name,
             alias: name,
-            provider: "clawrouter",
+            provider: "aurorouter",
             reasoning: true,
             thinkingLevels: ["low", "medium", "high", "xhigh", "max"].map((level) => ({
               id: level,
@@ -180,11 +180,11 @@ suite.define(() => {
               key: "agent:main:main",
               kind: "direct",
               model: id,
-              modelProvider: "clawrouter",
+              modelProvider: "aurorouter",
               thinkingLevel: "medium",
               updatedAt: 1,
             },
-            { model: id, modelProvider: "clawrouter" },
+            { model: id, modelProvider: "aurorouter" },
           ),
         },
       });
@@ -194,12 +194,12 @@ suite.define(() => {
       await trigger.waitFor({ state: "visible" });
       const triggerLabel = trigger.locator(".chat-controls__inline-select-label");
       await expect.poll(() => triggerLabel.textContent()).toBe("Opus 5.5");
-      await composer.screenshot({ path: `${suite.artifactDir}/clawrouter-model-label.png` });
+      await composer.screenshot({ path: `${suite.artifactDir}/aurorouter-model-label.png` });
       await trigger.click();
-      const option = page.locator(`[data-chat-model-option="clawrouter/${id}"]`);
+      const option = page.locator(`[data-chat-model-option="aurorouter/${id}"]`);
       await option.waitFor({ state: "visible" });
       expect(await option.textContent()).toContain("Claude Opus 5.5");
-      expect(await option.textContent()).not.toContain("via ClawRouter");
+      expect(await option.textContent()).not.toContain("via AuroRouter");
       expect(await option.getAttribute("aria-selected")).toBe("true");
       await page.keyboard.press("Escape");
       await evaluateControlUiContext(page, async (app) => {
@@ -225,12 +225,12 @@ suite.define(() => {
       await suite.withPage({ viewport: { width, height: 844 } }, async ({ page }) => {
         const name = "Example Large";
         const direct = "anthropic/example-large";
-        const routed = `clawrouter/${direct}`;
+        const routed = `aurorouter/${direct}`;
         await installMockGateway(page, {
           agentModel: routed,
-          sessionInfo: { model: direct, modelProvider: "clawrouter" },
+          sessionInfo: { model: direct, modelProvider: "aurorouter" },
           models: [
-            { id: direct, name, provider: "clawrouter" },
+            { id: direct, name, provider: "aurorouter" },
             { id: "example-large", name, provider: "anthropic" },
           ],
         });
@@ -238,7 +238,7 @@ suite.define(() => {
         const composer = page.locator(".agent-chat__input").first();
         const trigger = composer.locator("[data-chat-model-select]");
         for (const [provider, icon] of [
-          ["ClawRouter", "clawrouter"],
+          ["AuroRouter", "aurorouter"],
           ["Anthropic", "claude"],
         ]) {
           if (provider === "Anthropic") {
@@ -251,7 +251,7 @@ suite.define(() => {
           expect(await trigger.locator(".chat-controls__inline-select-label").textContent()).toBe(
             name,
           );
-          if (provider === "ClawRouter") {
+          if (provider === "AuroRouter") {
             await composer.screenshot({ path: `${suite.artifactDir}/${route}-${icon}.png` });
           }
         }

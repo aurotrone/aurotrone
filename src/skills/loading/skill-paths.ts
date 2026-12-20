@@ -1,6 +1,6 @@
 import os from "node:os";
 import path from "node:path";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { resolveAgentDir } from "../../agents/agent-scope-config.js";
 import type { OConfig } from "../../config/types.o.js";
 import { resolveOsHomeDir } from "../../infra/home-dir.js";

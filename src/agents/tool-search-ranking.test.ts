@@ -1,4 +1,4 @@
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 import { afterEach, expect, it, vi } from "vitest";
 import { createStubTool } from "./test-helpers/agent-tool-stubs.js";
 import {

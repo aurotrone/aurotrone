@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { streamSimpleAnthropic } from "@o/ai/internal/anthropic";
-import { expectDefined } from "@o/normalization-core";
+import { streamSimpleAnthropic } from "@aurotrone/ai/internal/anthropic";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { parseAgentProfileV2Yaml } from "agentprofiles";
 import { afterEach, expect, it, vi } from "vitest";
 import { prepareCandidateModelProfile } from "../../src/agents/model-profile-selection.js";

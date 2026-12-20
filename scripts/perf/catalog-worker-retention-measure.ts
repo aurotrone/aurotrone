@@ -7,7 +7,7 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import workerThreads from "node:worker_threads";
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
 import { prepareModelCatalogWorkerContext } from "../../src/agents/prepared-model-catalog-fingerprints.js";
 
 const { values } = parseArgs({

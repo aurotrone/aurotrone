@@ -176,10 +176,10 @@ describe("runGatewayConversationList", () => {
       const target = direct ? "reef:peer-id-123" : `channel:${peerId}`;
       const sourceId = direct ? "peer-id-123" : target;
       const name = direct ? "Friendly Lobster" : "Private room";
-      const query = direct ? "@molty" : undefined;
+      const query = direct ? "@auro" : undefined;
       const entryKind = direct ? "user" : "group";
       const list = vi.fn(async (): Promise<ChannelDirectoryEntry[]> => [
-        { kind: entryKind, id: sourceId, name, ...(direct ? { handle: "@molty" } : {}) },
+        { kind: entryKind, id: sourceId, name, ...(direct ? { handle: "@auro" } : {}) },
       ]);
       const fixture = directoryFixture(
         "reef",

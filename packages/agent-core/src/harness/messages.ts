@@ -5,9 +5,9 @@ import {
   type ImageContent,
   type Message,
   type TextContent,
-} from "@o/llm-core/types";
-import { parseDateStringTimestampMs as parseSessionTimestampMs } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/llm-core/types";
+import { parseDateStringTimestampMs as parseSessionTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getOSystemUpdateKind } from "../operator-messages.js";
 import type {
   AgentMessage,

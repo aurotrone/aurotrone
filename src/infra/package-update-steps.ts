@@ -1,5 +1,5 @@
 import path from "node:path";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import { LEGACY_PACKAGE_INSTALL_GUARD_RELATIVE_PATH } from "../../scripts/lib/package-lifecycle-marker.mjs";
 import { hasCommandProcessCleanupError } from "../process/exec-result.js";
 import { UPDATE_GLOBAL_PERMISSION_REASON } from "../shared/update-outcome.js";

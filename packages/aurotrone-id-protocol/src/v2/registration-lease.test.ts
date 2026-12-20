@@ -5,7 +5,7 @@ import {
   canonicalize,
   nativeMlDsa87,
   nativeRecoveryMlDsa87,
-  prepareClawBinding,
+  prepareAuroBinding,
   signRegistrationLease,
   verifyRegistrationLease,
 } from "../index.js";
@@ -15,7 +15,7 @@ async function fixture() {
   if (request.kind !== "setup" || request.initial.role !== "owner") {
     throw new Error("Expected owner setup fixture");
   }
-  const plan = await prepareClawBinding({
+  const plan = await prepareAuroBinding({
     ...request,
     kind: request.kind,
     initial: { ...request.initial, role: request.initial.role },
@@ -43,7 +43,7 @@ describe("v2 registration lease", () => {
       const text = await signRegistrationLease(pin, request, sign);
       expect(await verifyRegistrationLease(pin, text, nativeMlDsa87)).toEqual(request);
       expect(JSON.parse(text)).toMatchObject({
-        clawId: pin.binding.clawId,
+        auroId: pin.binding.auroId,
         bindingDigest: pin.bindingDigest,
       });
     }
@@ -75,7 +75,7 @@ describe("v2 registration lease", () => {
       { audience: "https://other.example" },
       { challenge: bytesToBase64url(new Uint8Array(32).fill(8)) },
       { holder: "1f8fad5b-d9cb-469f-a165-70867728950e" },
-      { clawId: "other" },
+      { auroId: "other" },
       { extra: true },
     ]) {
       expect(

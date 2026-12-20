@@ -1,6 +1,6 @@
 import { once } from "node:events";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { expectDefined } from "@o/normalization-core";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WebSocket, WebSocketServer } from "ws";
 import {

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { describe, expect, it } from "vitest";
 import { setRuntimeConfigSnapshot } from "../config/runtime-snapshot.js";
 import { assignSessionOwner, upsertSessionEntryCore } from "../config/sessions/session-accessor.js";

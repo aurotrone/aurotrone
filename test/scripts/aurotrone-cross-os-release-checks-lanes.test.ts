@@ -33,8 +33,8 @@ const lane: LaneState = {
   phaseTimings: [],
 };
 const companions = [
-  { name: "@o/codex", tarballPath: "/tmp/o-codex.tgz" },
-  { name: "@o/discord", tarballPath: "/tmp/o-discord.tgz" },
+  { name: "@aurotrone/codex", tarballPath: "/tmp/o-codex.tgz" },
+  { name: "@aurotrone/discord", tarballPath: "/tmp/o-discord.tgz" },
 ];
 const env = { HOME: lane.homeDir };
 const installArgs = ["plugins", "install"];

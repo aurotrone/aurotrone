@@ -37,7 +37,7 @@ const hooks = registerHooks({
         return { url: catalogUrl.href, shortCircuit: true };
       }
       if (specifier === "o/plugin-sdk/string-coerce-runtime") {
-        return next("@o/normalization-core/record-coerce", context);
+        return next("@aurotrone/normalization-core/record-coerce", context);
       }
     }
     return context.parentURL === catalogUrl.href && specifier.endsWith("/agent-scope.js")

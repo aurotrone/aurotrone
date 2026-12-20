@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { normalizeDeviceAuthScopes } from "../shared/device-auth.js";
 import { roleScopesAllow } from "../shared/operator-scope-compat.js";
 import type {

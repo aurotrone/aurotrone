@@ -1,5 +1,5 @@
 import "o/plugin-sdk/compiled-subprocess-testing";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { withServer } from "o/plugin-sdk/test-env";
 import { raceWithTimeout } from "o/plugin-sdk/time-runtime";
 import { beforeEach, describe, expect, it, vi } from "vitest";

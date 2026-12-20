@@ -60,7 +60,7 @@ export const pluginSyncResult = (
   config,
   summary: {
     switchedToBundled: [],
-    switchedToClawHub: [],
+    switchedToAuroHub: [],
     switchedToNpm: [],
     warnings: [],
     errors: [],

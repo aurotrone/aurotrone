@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { note } from "../../packages/terminal-core/src/note.js";
 import { listAgentIds, resolveAgentDir } from "../agents/agent-scope.js";
 import { AUTH_STORE_VERSION } from "../agents/auth-profiles/constants.js";

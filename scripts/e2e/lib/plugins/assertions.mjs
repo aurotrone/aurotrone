@@ -7,9 +7,9 @@ import {
 } from "../../../lib/bounded-response.mjs";
 import { createTimeoutError } from "../../../lib/timeout-error.mjs";
 import {
-  assertClawHubArtifactMetadata,
-  assertClawHubExternalInstallContract,
-} from "../clawhub-artifact-assertions.mjs";
+  assertAuroHubArtifactMetadata,
+  assertAuroHubExternalInstallContract,
+} from "../aurohub-artifact-assertions.mjs";
 import { readPositiveIntEnv } from "../env-limits.mjs";
 import { readJson } from "../fixtures/common.mjs";
 import { assertRealPathInside, resolveHomePath } from "../o-state-paths.mjs";
@@ -26,14 +26,14 @@ const scratchRoot = process.env.AUROTRONE_PLUGINS_TMP_DIR || os.tmpdir();
 const scratchFile = (name) => path.join(scratchRoot, name);
 const ERROR_DETAIL_TAIL_BYTES = 16 * 1024;
 
-function readClawHubPreflightLimits() {
-  const timeoutMs = readPositiveIntEnv("AUROTRONE_PLUGINS_E2E_CLAWHUB_PREFLIGHT_TIMEOUT_MS", 30_000);
+function readAuroHubPreflightLimits() {
+  const timeoutMs = readPositiveIntEnv("AUROTRONE_PLUGINS_E2E_AUROHUB_PREFLIGHT_TIMEOUT_MS", 30_000);
   if (timeoutMs > 2_147_483_647) {
-    throw new Error(`invalid AUROTRONE_PLUGINS_E2E_CLAWHUB_PREFLIGHT_TIMEOUT_MS: ${timeoutMs}`);
+    throw new Error(`invalid AUROTRONE_PLUGINS_E2E_AUROHUB_PREFLIGHT_TIMEOUT_MS: ${timeoutMs}`);
   }
   return {
     bodyMaxBytes: readPositiveIntEnv(
-      "AUROTRONE_PLUGINS_E2E_CLAWHUB_PREFLIGHT_BODY_MAX_BYTES",
+      "AUROTRONE_PLUGINS_E2E_AUROHUB_PREFLIGHT_BODY_MAX_BYTES",
       1024 * 1024,
     ),
     timeoutMs,
@@ -304,8 +304,8 @@ function assertSlashInstall() {
   }
 }
 
-function parseClawHubPackageName(rawSpec) {
-  const value = rawSpec.slice("clawhub:".length).trim();
+function parseAuroHubPackageName(rawSpec) {
+  const value = rawSpec.slice("aurohub:".length).trim();
   const slashIndex = value.lastIndexOf("/");
   const atIndex = value.lastIndexOf("@");
   return atIndex > 0 && atIndex > slashIndex ? value.slice(0, atIndex) : value;
@@ -558,10 +558,10 @@ function assertNpmPlugin() {
   if (record.source !== "npm") {
     throw new Error(`unexpected npm install source: ${record.source}`);
   }
-  if (record.spec !== "@o/demo-plugin-npm@0.0.1") {
+  if (record.spec !== "@aurotrone/demo-plugin-npm@0.0.1") {
     throw new Error(`unexpected npm spec: ${record.spec}`);
   }
-  if (record.resolvedName !== "@o/demo-plugin-npm") {
+  if (record.resolvedName !== "@aurotrone/demo-plugin-npm") {
     throw new Error(`unexpected npm resolved name: ${record.resolvedName}`);
   }
   if (record.resolvedVersion !== "0.0.1") {
@@ -703,23 +703,23 @@ function assertGitPluginUpdated() {
   );
 }
 
-async function assertClawHubPreflight() {
-  const spec = process.env.CLAWHUB_PLUGIN_SPEC;
-  if (!spec?.startsWith("clawhub:")) {
-    throw new Error(`expected clawhub: spec, got ${spec}`);
+async function assertAuroHubPreflight() {
+  const spec = process.env.AUROHUB_PLUGIN_SPEC;
+  if (!spec?.startsWith("aurohub:")) {
+    throw new Error(`expected aurohub: spec, got ${spec}`);
   }
 
-  const limits = readClawHubPreflightLimits();
-  const packageName = parseClawHubPackageName(spec);
+  const limits = readAuroHubPreflightLimits();
+  const packageName = parseAuroHubPackageName(spec);
   const baseUrl = (
-    process.env.AUROTRONE_CLAWHUB_URL ||
-    process.env.CLAWHUB_URL ||
-    "https://clawhub.ai"
+    process.env.AUROTRONE_AUROHUB_URL ||
+    process.env.AUROHUB_URL ||
+    "https://aurohub.ai"
   ).replace(/\/+$/, "");
-  const token = process.env.CLAWHUB_TOKEN || process.env.CLAWHUB_AUTH_TOKEN || "";
+  const token = process.env.AUROHUB_TOKEN || process.env.AUROHUB_AUTH_TOKEN || "";
   const preflightUrl = `${baseUrl}/api/v1/packages/${encodeURIComponent(packageName)}`;
   const response = await withTimeout(
-    `ClawHub package preflight for ${packageName}`,
+    `AuroHub package preflight for ${packageName}`,
     limits.timeoutMs,
     (signal) =>
       fetch(preflightUrl, {
@@ -728,129 +728,129 @@ async function assertClawHubPreflight() {
       }),
   );
   const rawDetail = await withTimeout(
-    `ClawHub package preflight response for ${packageName}`,
+    `AuroHub package preflight response for ${packageName}`,
     limits.timeoutMs,
     (_signal, timeoutPromise) =>
       readBoundedResponseText(
         response,
-        `ClawHub package preflight response for ${packageName}`,
+        `AuroHub package preflight response for ${packageName}`,
         limits.bodyMaxBytes,
         { createTooLargeError: createBoundedResponseTooLargeError, timeoutPromise },
       ),
   );
   if (!response.ok) {
     throw new Error(
-      `ClawHub package preflight failed for ${packageName}: ${response.status} ${rawDetail}`,
+      `AuroHub package preflight failed for ${packageName}: ${response.status} ${rawDetail}`,
     );
   }
   const detail = JSON.parse(rawDetail);
   const family = detail.package?.family;
   if (family !== "code-plugin" && family !== "bundle-plugin") {
-    throw new Error(`ClawHub package ${packageName} is not installable as a plugin: ${family}`);
+    throw new Error(`AuroHub package ${packageName} is not installable as a plugin: ${family}`);
   }
-  if (detail.package?.runtimeId && detail.package.runtimeId !== process.env.CLAWHUB_PLUGIN_ID) {
+  if (detail.package?.runtimeId && detail.package.runtimeId !== process.env.AUROHUB_PLUGIN_ID) {
     throw new Error(
-      `ClawHub package ${packageName} runtimeId ${detail.package.runtimeId} does not match expected ${process.env.CLAWHUB_PLUGIN_ID}`,
+      `AuroHub package ${packageName} runtimeId ${detail.package.runtimeId} does not match expected ${process.env.AUROHUB_PLUGIN_ID}`,
     );
   }
-  console.log(`Using ClawHub package ${packageName} (${family}).`);
+  console.log(`Using AuroHub package ${packageName} (${family}).`);
 }
 
-function assertClawHubInstalled() {
-  const pluginId = process.env.CLAWHUB_PLUGIN_ID;
-  const spec = process.env.CLAWHUB_PLUGIN_SPEC;
-  const packageName = parseClawHubPackageName(spec);
-  const list = readJson(scratchFile("plugins-clawhub-installed.json"));
-  const inspect = readJson(scratchFile("plugins-clawhub-inspect.json"));
+function assertAuroHubInstalled() {
+  const pluginId = process.env.AUROHUB_PLUGIN_ID;
+  const spec = process.env.AUROHUB_PLUGIN_SPEC;
+  const packageName = parseAuroHubPackageName(spec);
+  const list = readJson(scratchFile("plugins-aurohub-installed.json"));
+  const inspect = readJson(scratchFile("plugins-aurohub-inspect.json"));
   const plugin = (list.plugins || []).find((entry) => entry.id === pluginId);
   if (!plugin) {
-    throw new Error(`ClawHub plugin not found after install: ${pluginId}`);
+    throw new Error(`AuroHub plugin not found after install: ${pluginId}`);
   }
   if (plugin.status !== "loaded") {
-    throw new Error(`unexpected ClawHub plugin status for ${pluginId}: ${plugin.status}`);
+    throw new Error(`unexpected AuroHub plugin status for ${pluginId}: ${plugin.status}`);
   }
   if (inspect.plugin?.id !== pluginId) {
-    throw new Error(`unexpected ClawHub inspect plugin id: ${inspect.plugin?.id}`);
+    throw new Error(`unexpected AuroHub inspect plugin id: ${inspect.plugin?.id}`);
   }
 
   const installRecords = getInstallRecords();
   const record = installRecords[pluginId];
   if (!record) {
-    throw new Error(`missing ClawHub install record for ${pluginId}`);
+    throw new Error(`missing AuroHub install record for ${pluginId}`);
   }
-  if (record.source !== "clawhub") {
-    throw new Error(`unexpected ClawHub install source for ${pluginId}: ${record.source}`);
+  if (record.source !== "aurohub") {
+    throw new Error(`unexpected AuroHub install source for ${pluginId}: ${record.source}`);
   }
-  if (record.clawhubPackage !== packageName) {
+  if (record.aurohubPackage !== packageName) {
     throw new Error(
-      `unexpected ClawHub package for ${pluginId}: ${record.clawhubPackage}, expected ${packageName}`,
+      `unexpected AuroHub package for ${pluginId}: ${record.aurohubPackage}, expected ${packageName}`,
     );
   }
-  if (record.clawhubFamily !== "code-plugin" && record.clawhubFamily !== "bundle-plugin") {
-    throw new Error(`unexpected ClawHub family for ${pluginId}: ${record.clawhubFamily}`);
+  if (record.aurohubFamily !== "code-plugin" && record.aurohubFamily !== "bundle-plugin") {
+    throw new Error(`unexpected AuroHub family for ${pluginId}: ${record.aurohubFamily}`);
   }
   if (typeof record.installPath !== "string" || record.installPath.length === 0) {
-    throw new Error(`missing ClawHub install path for ${pluginId}`);
+    throw new Error(`missing AuroHub install path for ${pluginId}`);
   }
-  assertClawHubArtifactMetadata(record, {
-    legacyZip: `missing ClawHub legacy ZIP artifact metadata for ${pluginId}`,
-    artifact: `missing ClawHub artifact metadata for ${pluginId}`,
-    clawpack: `missing ClawHub ClawPack metadata for ${pluginId}`,
-    npm: `missing ClawHub npm artifact metadata for ${pluginId}`,
+  assertAuroHubArtifactMetadata(record, {
+    legacyZip: `missing AuroHub legacy ZIP artifact metadata for ${pluginId}`,
+    artifact: `missing AuroHub artifact metadata for ${pluginId}`,
+    auropack: `missing AuroHub AuroPack metadata for ${pluginId}`,
+    npm: `missing AuroHub npm artifact metadata for ${pluginId}`,
   });
 
   const installPath = resolveHomePath(record.installPath);
   if (!fs.existsSync(installPath)) {
-    throw new Error(`ClawHub install path missing on disk: ${installPath}`);
+    throw new Error(`AuroHub install path missing on disk: ${installPath}`);
   }
   const extensionsRoot = path.join(process.env.HOME, ".aurotrone", "extensions");
-  assertRealPathInside(extensionsRoot, installPath, "ClawHub install path");
+  assertRealPathInside(extensionsRoot, installPath, "AuroHub install path");
   if (record.artifactKind === "npm-pack") {
-    assertClawHubExternalInstallContract(installPath, "ClawHub");
+    assertAuroHubExternalInstallContract(installPath, "AuroHub");
   }
-  fs.writeFileSync(scratchFile("plugins-clawhub-install-path.txt"), installPath, "utf8");
+  fs.writeFileSync(scratchFile("plugins-aurohub-install-path.txt"), installPath, "utf8");
 }
 
-function assertClawHubRemoved() {
-  const pluginId = process.env.CLAWHUB_PLUGIN_ID;
+function assertAuroHubRemoved() {
+  const pluginId = process.env.AUROHUB_PLUGIN_ID;
   const installPath = fs
-    .readFileSync(scratchFile("plugins-clawhub-install-path.txt"), "utf8")
+    .readFileSync(scratchFile("plugins-aurohub-install-path.txt"), "utf8")
     .trim();
-  const list = readJson(scratchFile("plugins-clawhub-uninstalled.json"));
+  const list = readJson(scratchFile("plugins-aurohub-uninstalled.json"));
   if ((list.plugins || []).some((entry) => entry.id === pluginId)) {
-    throw new Error(`ClawHub plugin still listed after uninstall: ${pluginId}`);
+    throw new Error(`AuroHub plugin still listed after uninstall: ${pluginId}`);
   }
 
   const installRecords = getInstallRecords();
   if (installRecords[pluginId]) {
-    throw new Error(`ClawHub install record still present after uninstall: ${pluginId}`);
+    throw new Error(`AuroHub install record still present after uninstall: ${pluginId}`);
   }
 
   const configAfterUninstallPath = path.join(process.env.HOME, ".aurotrone", "aurotrone.json");
   const configAfterUninstall = fs.existsSync(configAfterUninstallPath)
     ? readJson(configAfterUninstallPath)
     : {};
-  assertPluginUninstallConfigState(configAfterUninstall, pluginId, `ClawHub ${pluginId}`);
+  assertPluginUninstallConfigState(configAfterUninstall, pluginId, `AuroHub ${pluginId}`);
   if ((configAfterUninstall.plugins?.allow || []).includes(pluginId)) {
-    throw new Error(`ClawHub allowlist entry still present after uninstall: ${pluginId}`);
+    throw new Error(`AuroHub allowlist entry still present after uninstall: ${pluginId}`);
   }
   if ((configAfterUninstall.plugins?.deny || []).includes(pluginId)) {
-    throw new Error(`ClawHub denylist entry still present after uninstall: ${pluginId}`);
+    throw new Error(`AuroHub denylist entry still present after uninstall: ${pluginId}`);
   }
   if (fs.existsSync(installPath)) {
     throw new Error(
-      `ClawHub managed install directory still exists after uninstall: ${installPath}`,
+      `AuroHub managed install directory still exists after uninstall: ${installPath}`,
     );
   }
 }
 
-function assertClawHubUpdated() {
+function assertAuroHubUpdated() {
   assertTextFileIncludes(
-    scratchFile("plugins-clawhub-update.log"),
-    `${process.env.CLAWHUB_PLUGIN_ID} already at `,
-    "ClawHub update output",
+    scratchFile("plugins-aurohub-update.log"),
+    `${process.env.AUROHUB_PLUGIN_ID} already at `,
+    "AuroHub update output",
   );
-  assertClawHubInstalled();
+  assertAuroHubInstalled();
 }
 
 const commands = {
@@ -881,10 +881,10 @@ const commands = {
   "marketplace-installed": assertMarketplaceInstalled,
   "marketplace-records": assertMarketplaceRecords,
   "marketplace-updated": assertMarketplaceUpdated,
-  "clawhub-preflight": assertClawHubPreflight,
-  "clawhub-installed": assertClawHubInstalled,
-  "clawhub-updated": assertClawHubUpdated,
-  "clawhub-removed": assertClawHubRemoved,
+  "aurohub-preflight": assertAuroHubPreflight,
+  "aurohub-installed": assertAuroHubInstalled,
+  "aurohub-updated": assertAuroHubUpdated,
+  "aurohub-removed": assertAuroHubRemoved,
 };
 
 const fn = commands[command];

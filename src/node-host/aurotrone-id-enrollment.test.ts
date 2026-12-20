@@ -36,7 +36,7 @@ const description: NodeDescription = {
 const linkText = buildNodeJoinLink({
   invite_id: "12".repeat(16),
   secret,
-  claw_id: world.binding.body.claw_id,
+  auro_id: world.binding.body.auro_id,
   root_fp: await fingerprint(world.rootPub),
   hostname: world.binding.body.hostname,
   relay_url: "https://relay.example/",
@@ -71,7 +71,7 @@ beforeAll(async () => {
           }
           res.setHeader("content-type", "application/json");
           if (req.method === "POST") {
-            expect(req.url).toBe(`/v1/claws/${world.binding.body.claw_id}/mailbox/node`);
+            expect(req.url).toBe(`/v1/auros/${world.binding.body.auro_id}/mailbox/node`);
             receipt = JSON.parse(body.toString()) as SendNodeMailRequest;
             if (refusal) {
               res.writeHead(410).end(JSON.stringify({ error: { code: refusal } }));
@@ -84,7 +84,7 @@ beforeAll(async () => {
               }),
             );
           } else {
-            expect(req.url).toBe(`/v1/claws/${world.binding.body.claw_id}/node/descriptor`);
+            expect(req.url).toBe(`/v1/auros/${world.binding.body.auro_id}/node/descriptor`);
             reads++;
             if ((!receipt && !listedBeforeMail) || reads === 2) {
               res.writeHead(403).end(JSON.stringify({ error: { code: "forbidden" } }));
@@ -115,7 +115,7 @@ beforeEach(async () => {
   descriptor = {
     descriptor: {
       v: 1,
-      claw_id: world.binding.body.claw_id,
+      auro_id: world.binding.body.auro_id,
       transport: "iroh",
       relay_url: "https://relay.example/",
       root_pub: world.rootPub,
@@ -125,7 +125,7 @@ beforeEach(async () => {
     snapshot: await signStatement(
       "MembershipSnapshot",
       {
-        claw_id: world.binding.body.claw_id,
+        auro_id: world.binding.body.auro_id,
         seq: 1,
         binding_seq: world.binding.body.binding_seq,
         owner_devices: [],
@@ -160,7 +160,7 @@ test("signs accountless mail, waits for approval, and returns only verified pinn
   const proofKey = await deriveInviteProofKey(secret);
   expect(redemption.body.proof).toBe(
     await computeNodeRedemptionProof(proofKey, {
-      claw_id: redemption.body.claw_id,
+      auro_id: redemption.body.auro_id,
       invite_id: redemption.body.invite_id,
       peer_key: redemption.body.peer_key,
     }),
@@ -173,7 +173,7 @@ test("signs accountless mail, waits for approval, and returns only verified pinn
   expect(sleepWithAbort).toHaveBeenCalledWith(1000, expect.any(AbortSignal));
   expect(target.discoveryUrl).toBe(origin);
   expect(target.pin).toEqual({
-    claw_id: world.binding.body.claw_id,
+    auro_id: world.binding.body.auro_id,
     root_fp: await fingerprint(world.rootPub),
     binding_seq: world.binding.body.binding_seq,
     k_gw: world.gateway.pub,
@@ -181,7 +181,7 @@ test("signs accountless mail, waits for approval, and returns only verified pinn
 });
 test("refuses a Discovery root substitution", async () => {
   descriptor.descriptor.root_pub = world.mallory.pub;
-  await expect(join()).rejects.toThrow("Possible claw substitution: root_mismatch");
+  await expect(join()).rejects.toThrow("Possible auro substitution: root_mismatch");
 });
 test("refuses a replayed stale snapshot", async () => {
   descriptor.snapshot = await signStatement(
@@ -211,15 +211,15 @@ test("refuses re-enrollment while old membership still lists W, before spending 
   expect(receipt).toBeUndefined();
 });
 
-test("refuses another claw even when the pinned root signed its binding", async () => {
-  const claw_id = "34".repeat(16);
-  descriptor.descriptor.claw_id = claw_id;
+test("refuses another auro even when the pinned root signed its binding", async () => {
+  const auro_id = "34".repeat(16);
+  descriptor.descriptor.auro_id = auro_id;
   descriptor.descriptor.binding = await signStatement(
     "ServerBinding",
-    { ...world.binding.body, claw_id },
+    { ...world.binding.body, auro_id },
     world.root,
   );
-  await expect(join()).rejects.toThrow("Possible claw substitution: wrong_claw");
+  await expect(join()).rejects.toThrow("Possible auro substitution: wrong_auro");
 });
 
 test("cancellation while waiting stops before another descriptor read", async () => {
@@ -241,7 +241,7 @@ test("cancellation while waiting stops before another descriptor read", async ()
   expect(reads).toBe(2);
 });
 
-test("preserves the highest verified binding sequence when rejoining the same claw", async () => {
+test("preserves the highest verified binding sequence when rejoining the same auro", async () => {
   const link = parseNodeJoinLink(linkText)!;
   await expect(
     enrollNode({
@@ -255,7 +255,7 @@ test("preserves the highest verified binding sequence when rejoining the same cl
         target: {
           hostname: link.hostname,
           pin: {
-            claw_id: link.claw_id,
+            auro_id: link.auro_id,
             root_fp: link.root_fp,
             binding_seq: world.binding.body.binding_seq + 1,
           },
@@ -306,7 +306,7 @@ test("retains stronger verified authority before refusing a rejoin", async () =>
       buildNodeJoinLink({
         invite_id: "34".repeat(16),
         secret: new Uint8Array(32).fill(43),
-        claw_id: saved.pin.claw_id,
+        auro_id: saved.pin.auro_id,
         root_fp: saved.pin.root_fp,
         hostname: saved.hostname,
         relay_url: saved.relayUrl,

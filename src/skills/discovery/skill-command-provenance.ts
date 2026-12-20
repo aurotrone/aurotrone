@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import type { SkillFileHost } from "../skill-file-host.js";
 import type { ExplicitSkillSelection, SkillCommandSpec } from "../types.js";
 

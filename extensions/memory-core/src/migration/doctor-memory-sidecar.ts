@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { walkDirectory } from "@o/fs-safe/walk";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
 import { reclaimDefinitelyStaleFileLock } from "o/plugin-sdk/file-lock";
 import { resolveUserPath } from "o/plugin-sdk/memory-core-host-engine-fs";
 import { normalizeAgentId } from "o/plugin-sdk/routing";

@@ -3,7 +3,7 @@ import fsSync, { constants, type Stats } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { runCommandWithTimeout } from "../process/exec.js";
 import { parsePackageOSchemaVersions } from "../state/o-schema-versions.js";
 import { requireDirectorySync, syncDirectory, syncDirectorySync } from "./directory-durability.js";

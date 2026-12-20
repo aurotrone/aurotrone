@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { readRegularFile } from "@o/fs-safe/advanced";
+import { readRegularFile } from "@aurotrone/fs-safe/advanced";
 import { normalizeProfileName } from "../cli/profile-utils.js";
 import { isExecutableFile } from "../infra/executable-path.js";
 import { servingGitReleaseSlot } from "../infra/git-release-paths.js";

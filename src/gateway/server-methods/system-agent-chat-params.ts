@@ -1,4 +1,4 @@
-import { normalizeSystemAgentPluginReference } from "@o/gateway-protocol/system-agent-context";
+import { normalizeSystemAgentPluginReference } from "@aurotrone/gateway-protocol/system-agent-context";
 
 const SYSTEM_AGENT_UI_CONTEXT_PAGE_PATTERN = /^[A-Za-z0-9/_-]{1,64}$/u;
 

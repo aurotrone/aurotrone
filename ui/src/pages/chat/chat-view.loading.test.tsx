@@ -38,7 +38,7 @@ it("shows a late pull request without remounting the composer", async () => {
         branch: "demo",
         title: "Publish the demo",
         state: "open",
-        url: "https://github.com/o/o/pull/42",
+        url: "https://github.com/aurotrone/aurotrone/pull/42",
       },
     ],
   });

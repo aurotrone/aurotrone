@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, For, onSettled, Show } from "solid-js";
 import { SettingsRow, SettingsStatus } from "../../components/solid/settings-ui.tsx";
 import { projectCallbackOwner } from "../../lib/reactive/callback-owner.ts";

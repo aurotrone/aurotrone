@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Worker } from "node:worker_threads";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterAll, afterEach, expect, it, vi } from "vitest";
 import { encodeSessionArchiveContent } from "../config/sessions/archive-compression.js";
 import {

@@ -57,7 +57,7 @@ describe("worker deploy build plugin", () => {
   it("tracks the pinned fs-safe manifest and lock before relocation", () => {
     expect(resolveWorkerDeployGeneratorInputs()).toEqual(
       expect.arrayContaining([
-        fs.realpathSync(path.resolve("node_modules/@o/fs-safe/package.json")),
+        fs.realpathSync(path.resolve("node_modules/@aurotrone/fs-safe/package.json")),
         path.resolve("pnpm-lock.yaml"),
         path.resolve("extensions/code-mode-quickjs/o.plugin.json"),
         fs.realpathSync(
@@ -76,7 +76,7 @@ describe("worker deploy build plugin", () => {
     "rejects changed fs-safe native manifest lookup shape %#",
     (code) => {
       const nativePath = fs.realpathSync(
-        path.resolve("node_modules/@o/fs-safe/dist/native.js"),
+        path.resolve("node_modules/@aurotrone/fs-safe/dist/native.js"),
       );
       expect(() =>
         createWorkerDeployBuildPlugin().transform.handler.call({ error: fail }, code, nativePath),
@@ -231,13 +231,13 @@ export { createRealtimeTranscriptionWebSocketSession } from "../realtime-transcr
 export { runDesktopWebSocketRuntimeProbe } from "../gateway/desktop/websocket-runtime.test-support.js";
 export { loadActivatedBundledPluginPublicSurfaceModuleSync, listImportedBundledPluginFacadeIds } from "../plugin-sdk/facade-runtime.js";
 export { setRuntimeConfigSnapshot } from "../config/runtime-snapshot.js";
-export { getFsSafeNativeConfig } from "@o/fs-safe/config";
-export { getNativeFallbackDiagnostic } from ${JSON.stringify(pathToFileURL(fs.realpathSync(path.resolve("node_modules/@o/fs-safe/dist/native.js"))).href)};
-import { readOwnerAndDaclBatch as readBatch } from "@o/fs-safe/permissions";
+export { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+export { getNativeFallbackDiagnostic } from ${JSON.stringify(pathToFileURL(fs.realpathSync(path.resolve("node_modules/@aurotrone/fs-safe/dist/native.js"))).href)};
+import { readOwnerAndDaclBatch as readBatch } from "@aurotrone/fs-safe/permissions";
 export function readOwnerAndDaclBatch(paths: readonly string[]) {
   return readBatch(paths);
 }
-export { inspectDarwinAcl } from "@o/fs-safe/permissions";
+export { inspectDarwinAcl } from "@aurotrone/fs-safe/permissions";
 export { loadOrCreateDeviceIdentity } from "../infra/device-identity.js";
 export { applyCodeModeCatalog, createCodeModeTools } from "../agents/code-mode.js";
 export { disposeAllCodeModeRuns } from "../agents/code-mode-state.js";
@@ -445,7 +445,7 @@ try {
           ).toEqual(
             fs.readFileSync(
               path.resolve(
-                "node_modules/@o/fs-safe/dist",
+                "node_modules/@aurotrone/fs-safe/dist",
                 WORKER_BUNDLE_WINDOWS_SECURITY_HELPER_PATH,
               ),
             ),
@@ -573,7 +573,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 const [entry, fault] = process.argv.slice(1);
 const require = createRequire(pathToFileURL(entry));
-assert.throws(() => require.resolve("@o/fs-safe-darwin-" + process.arch), { code: "MODULE_NOT_FOUND" });
+assert.throws(() => require.resolve("@aurotrone/fs-safe-darwin-" + process.arch), { code: "MODULE_NOT_FOUND" });
 process.argv = [process.execPath, entry, "--internal-worker-prewarm"];
 const { loadOrCreateDeviceIdentity, getNativeFallbackDiagnostic } = await import(pathToFileURL(entry).href);
 assert.throws(() => loadOrCreateDeviceIdentity(), error => {
@@ -627,7 +627,7 @@ console.log("archive-owned native credentials refused " + fault);
           fs.writeFileSync(
             path.join(pluginRoot, "package.json"),
             JSON.stringify({
-              name: "@o/worker-facade-fixture",
+              name: "@aurotrone/worker-facade-fixture",
               version: "0.0.0",
               type: "module",
               aurotrone: { extensions: ["./index.js"] },
@@ -690,7 +690,7 @@ if (process.platform === "darwin") {
 const diagnostic = getNativeFallbackDiagnostic("inspectDarwinAcl");
 assert.equal(diagnostic.reason, process.platform === "darwin" ? "loaded" : "disabled");
 if (diagnostic.packageName) {
-  const versions = ${JSON.stringify(JSON.parse(fs.readFileSync(path.resolve("node_modules/@o/fs-safe/package.json"), "utf8")).optionalDependencies)};
+  const versions = ${JSON.stringify(JSON.parse(fs.readFileSync(path.resolve("node_modules/@aurotrone/fs-safe/package.json"), "utf8")).optionalDependencies)};
   assert.equal(diagnostic.packageVersion, versions[diagnostic.packageName]);
 }
 assert.deepEqual(await readOwnerAndDaclBatch([]), []);
@@ -1204,13 +1204,13 @@ export async function createAttachedBrowserToolRuntime(params) {
   it.each([
     {
       name: "fs-safe watch worker",
-      modulePath: "node_modules/@o/fs-safe/dist/watch-io.js",
+      modulePath: "node_modules/@aurotrone/fs-safe/dist/watch-io.js",
       mutate: (source: string) => source.replace("./watch-io-worker.js", "./changed-worker.js"),
       error: "fs-safe watch worker bootstrap changed",
     },
     {
       name: "fs-safe native batch",
-      modulePath: "node_modules/@o/fs-safe/dist/windows-security-command.js",
+      modulePath: "node_modules/@aurotrone/fs-safe/dist/windows-security-command.js",
       mutate: (source: string) =>
         source.replace("if (options.native) {", "if (options.nativeBatch) {"),
       error: "fs-safe native batch bootstrap changed",

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { replaceFileAtomic } from "@o/fs-safe/atomic";
+import { replaceFileAtomic } from "@aurotrone/fs-safe/atomic";
 import { z } from "zod";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import { resolveStateDir } from "../config/paths.js";

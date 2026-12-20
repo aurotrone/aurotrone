@@ -3077,7 +3077,7 @@ async function inspectPublicationStatus(options) {
     parseLinuxDispatch,
     observeLinuxAdmission,
     observeWindowsMarker,
-    parseClawHubDispatch,
+    parseAuroHubDispatch,
   } = policy;
   function requireArtifactUploadJob(jobs, jobName, stepName) {
     const matches = jobs.filter((job) => job.name === jobName);
@@ -3226,40 +3226,40 @@ async function inspectPublicationStatus(options) {
       }
     }
     authenticatingRelationship = false;
-    const clawHub = await reader.readArtifact(
+    const auroHub = await reader.readArtifact(
       publisher,
       `o-release-children-${publisher.id}-${publisher.run_attempt}`,
       "dispatch.json",
       PUBLICATION_LIMITS.diagnosticBytes,
     );
-    if (clawHub.state === "available") {
-      const dispatch = parseClawHubDispatch(clawHub.value, publisher, plan.targetSha);
-      const supplied = diagnostic?.children.pluginClawHub.suppliedRunId;
-      requirePublication(!supplied || supplied === dispatch.normalClawHubRunId);
+    if (auroHub.state === "available") {
+      const dispatch = parseAuroHubDispatch(auroHub.value, publisher, plan.targetSha);
+      const supplied = diagnostic?.children.pluginAuroHub.suppliedRunId;
+      requirePublication(!supplied || supplied === dispatch.normalAuroHubRunId);
       publication.dispatches.push({
-        scope: "normal-clawhub",
-        state: dispatch.normalClawHubRunId ? "acknowledged" : "not-dispatched",
+        scope: "normal-aurohub",
+        state: dispatch.normalAuroHubRunId ? "acknowledged" : "not-dispatched",
         runId: String(publisher.id),
         runAttempt: publisher.run_attempt,
-        artifactId: clawHub.artifactId,
+        artifactId: auroHub.artifactId,
       });
-      if (dispatch.normalClawHubRunId) {
-        const run = await reader.getRun(dispatch.normalClawHubRunId);
-        await reader.authenticate(run, PUBLICATION_CHILDREN.pluginClawHub.workflow);
-        const recordedRef = diagnostic?.selection.clawHubWorkflowRef?.replace(
+      if (dispatch.normalAuroHubRunId) {
+        const run = await reader.getRun(dispatch.normalAuroHubRunId);
+        await reader.authenticate(run, PUBLICATION_CHILDREN.pluginAuroHub.workflow);
+        const recordedRef = diagnostic?.selection.auroHubWorkflowRef?.replace(
           /^refs\/(?:heads|tags)\//u,
           "",
         );
         requirePublication(
           run.head_sha === publisher.head_sha &&
             (!recordedRef || run.head_branch === recordedRef) &&
-            run.run_attempt >= Number(dispatch.normalClawHubRunAttempt),
+            run.run_attempt >= Number(dispatch.normalAuroHubRunAttempt),
         );
         observePublicationChild(
           publication,
-          "clawHub",
+          "auroHub",
           run,
-          Number(dispatch.normalClawHubRunAttempt),
+          Number(dispatch.normalAuroHubRunAttempt),
           "dispatch-record",
         );
       }
@@ -4085,7 +4085,7 @@ function print(value, json) {
     );
   }
   if (value.finalRunId) {
-    console.log(`final run: https://github.com/o/o/actions/runs/${value.finalRunId}`);
+    console.log(`final run: https://github.com/aurotrone/aurotrone/actions/runs/${value.finalRunId}`);
   }
 }
 

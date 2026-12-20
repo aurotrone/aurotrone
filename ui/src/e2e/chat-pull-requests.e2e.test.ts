@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { BrowserContextOptions, Locator } from "playwright";
 import { expect, it } from "vitest";
 import {
@@ -70,7 +70,7 @@ function pullRequest(
     repo: "aurotrone",
     branch: "fix/example",
     title: `Example ${number}`,
-    url: `https://github.com/o/o/pull/${number}`,
+    url: `https://github.com/aurotrone/aurotrone/pull/${number}`,
     state: "merged",
     ...fields,
   };
@@ -166,7 +166,7 @@ suite.define(() => {
       requestId: "publication-lifecycle",
       publisher: sharedPublisher,
       status: "published",
-      url: "https://github.com/o/o/pull/4321",
+      url: "https://github.com/aurotrone/aurotrone/pull/4321",
       repository: "o/o",
       branch: "o/lifecycle",
       headCommit: "a".repeat(40),
@@ -238,7 +238,7 @@ suite.define(() => {
       requestId: "publication-hide",
       publisher: sharedPublisher,
       status: "published",
-      url: "https://github.com/o/o/pull/4500",
+      url: "https://github.com/aurotrone/aurotrone/pull/4500",
       repository: "o/o",
       branch: "o/hide",
       headCommit: "b".repeat(40),
@@ -291,7 +291,7 @@ suite.define(() => {
           additions: 4,
           deletions: 3,
           checks: { state: "passing", passed: 65, failed: 0, skipped: 31, running: 0 },
-          checksUrl: "https://github.com/o/o/pull/103469/checks",
+          checksUrl: "https://github.com/aurotrone/aurotrone/pull/103469/checks",
         }),
         pullRequest(103438, {
           branch: "claude/browser-tabs-web-ui-756a64",
@@ -494,7 +494,7 @@ suite.define(() => {
       }
       for (let index = 0; index < 3; index++) {
         const chip = chips.nth(index);
-        const expectedUrl = `https://github.com/o/o/pull/${index + 1}`;
+        const expectedUrl = `https://github.com/aurotrone/aurotrone/pull/${index + 1}`;
         if (mobile) {
           await chip.click();
           const detail = page.locator(
@@ -558,7 +558,7 @@ suite.define(() => {
           additions: 2819,
           deletions: 205,
           createUrl:
-            "https://github.com/o/o/pull/new/claude/cloud-workers-live-events",
+            "https://github.com/aurotrone/aurotrone/pull/new/claude/cloud-workers-live-events",
         },
         rateLimited: true,
         status: "rate-limited",
@@ -705,7 +705,7 @@ suite.define(() => {
       requestId: "publication-1",
       publisher: sharedPublisher,
       status: "published",
-      url: "https://github.com/o/o/pull/125200",
+      url: "https://github.com/aurotrone/aurotrone/pull/125200",
       repository: "o/o",
       branch: "o/reconciled-publication",
       headCommit: "a".repeat(40),
@@ -713,7 +713,7 @@ suite.define(() => {
     const publishedGroup = await openDetailsPullRequests(page);
     const open = publishedGroup.getByRole("link", { name: "Open PR" });
     await open.waitFor();
-    await pollAttr(open, "href").toBe("https://github.com/o/o/pull/125200");
+    await pollAttr(open, "href").toBe("https://github.com/aurotrone/aurotrone/pull/125200");
     const environment = page.locator(".chat-environment__branch");
     expect(await environment.locator(".chat-pr__diff, .chat-pr__publication-actions").count()).toBe(
       0,
@@ -736,7 +736,7 @@ suite.define(() => {
         branch: "o/reconciled-publication",
         additions: 3,
         deletions: 0,
-        createUrl: "https://github.com/o/o/pull/new/o/reconciled-publication",
+        createUrl: "https://github.com/aurotrone/aurotrone/pull/new/o/reconciled-publication",
       },
       rateLimited: false,
       status: "ok",
@@ -744,7 +744,7 @@ suite.define(() => {
     await openDetailsPullRequests(page);
     await pollCount(
       publishedGroup.locator(
-        'a.chat-pr__link[href="https://github.com/o/o/pull/125200"]',
+        'a.chat-pr__link[href="https://github.com/aurotrone/aurotrone/pull/125200"]',
       ),
     ).toBe(1);
     expect(await environment.locator(".chat-pr__diff, .chat-pr__publication-actions").count()).toBe(
@@ -766,7 +766,7 @@ suite.define(() => {
         branch: "o/reconciled-publication",
         additions: 3,
         deletions: 0,
-        createUrl: "https://github.com/o/o/pull/new/o/reconciled-publication",
+        createUrl: "https://github.com/aurotrone/aurotrone/pull/new/o/reconciled-publication",
       },
       rateLimited: false,
       status: "ok",
@@ -838,7 +838,7 @@ suite.define(() => {
     await gateway.resolveDeferred("sessions.github.publish", {
       requestId: "publication-a",
       status: "published",
-      url: "https://github.com/o/o/pull/125301",
+      url: "https://github.com/aurotrone/aurotrone/pull/125301",
       repository: "o/o",
       branch: "o/publication-a",
       headCommit: "a".repeat(40),
@@ -846,7 +846,7 @@ suite.define(() => {
     await openChatPublication(page);
     await expect.poll(publishingBState).toEqual({ count: 1, disabled: [true] });
     expect(
-      await page.locator('a[href="https://github.com/o/o/pull/125301"]').count(),
+      await page.locator('a[href="https://github.com/aurotrone/aurotrone/pull/125301"]').count(),
     ).toBe(0);
     expect(await page.locator('.chat-pr__publication-outcome[data-state="failed"]').count()).toBe(
       0,
@@ -855,13 +855,13 @@ suite.define(() => {
     await gateway.resolveDeferred("sessions.github.publish", {
       requestId: "publication-b",
       status: "published",
-      url: "https://github.com/o/o/pull/125302",
+      url: "https://github.com/aurotrone/aurotrone/pull/125302",
       repository: "o/o",
       branch: "o/publication-b",
       headCommit: "b".repeat(40),
     });
     await pollAttr(page.getByRole("link", { name: "Open PR" }), "href").toBe(
-      "https://github.com/o/o/pull/125302",
+      "https://github.com/aurotrone/aurotrone/pull/125302",
     );
   });
 
@@ -878,7 +878,7 @@ suite.define(() => {
       gateway,
       watchedKey,
       publicationState(branch, {
-        createUrl: "https://github.com/o/o/pull/new/o/retry-publication",
+        createUrl: "https://github.com/aurotrone/aurotrone/pull/new/o/retry-publication",
       }),
     );
 
@@ -910,7 +910,7 @@ suite.define(() => {
     expect(
       await page
         .locator(
-          'a[href="https://github.com/o/o/pull/new/o/retry-publication"]',
+          'a[href="https://github.com/aurotrone/aurotrone/pull/new/o/retry-publication"]',
         )
         .count(),
     ).toBe(0);

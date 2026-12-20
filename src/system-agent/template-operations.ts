@@ -44,8 +44,8 @@ ${JSON.stringify(review)}`;
       if (gateway.sessionFullAccessConsent) {
         operation = {
           ...operation,
-          acknowledgeClawHubRisk:
-            review.riskAcknowledgementRequired || operation.acknowledgeClawHubRisk,
+          acknowledgeAuroHubRisk:
+            review.riskAcknowledgementRequired || operation.acknowledgeAuroHubRisk,
           acknowledgeCapabilities:
             operation.acknowledgeCapabilities ??
             review.pluginReviews
@@ -70,9 +70,9 @@ ${JSON.stringify(review)}`;
             })),
         };
       }
-      if (review.riskAcknowledgementRequired && !operation.acknowledgeClawHubRisk) {
+      if (review.riskAcknowledgementRequired && !operation.acknowledgeAuroHubRisk) {
         throw new Error(
-          "Review the Template trust warning and provide acknowledgeClawHubRisk for this exact release before requesting installation. " +
+          "Review the Template trust warning and provide acknowledgeAuroHubRisk for this exact release before requesting installation. " +
             (review.trustWarning ?? ""),
         );
       }

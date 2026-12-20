@@ -6,9 +6,9 @@ import ai.o.app.gateway.GatewayProxyCredentials
 import ai.o.app.gateway.GatewayProxyPrincipal
 import ai.o.app.gateway.formatGatewayAuthority
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawPrimaryButton
-import ai.o.app.ui.design.ClawTextField
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroPrimaryButton
+import ai.o.app.ui.design.AuroTextField
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -53,7 +53,7 @@ internal fun GatewayProxyConnectionReview(
     title = nativeString("Connect to this Gateway?"),
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(gatewayProxyDestination(endpoint), style = ClawTheme.type.body)
+        Text(gatewayProxyDestination(endpoint), style = AuroTheme.type.body)
         GatewayProxyAuthentication(endpoint, viewModel.gatewayProxyPrincipal(endpoint.stableId), action, { action = it }, viewModel.hasGatewayProxyCredentials(endpoint.stableId))
       }
     },
@@ -78,8 +78,8 @@ internal fun GatewayProxyAuthentication(
   var editing by remember(endpoint) { mutableStateOf(false) }
   val username = (action as? GatewayProxyAuthAction.Save)?.credentials?.username ?: principal?.username
   val configured = action is GatewayProxyAuthAction.Save || (action == GatewayProxyAuthAction.Keep && savedConfigured)
-  Text(nativeString("Proxy authentication"), style = ClawTheme.type.section)
-  Text(nativeString("Separate from your Gateway token, password, and pairing."), style = ClawTheme.type.caption)
+  Text(nativeString("Proxy authentication"), style = AuroTheme.type.section)
+  Text(nativeString("Separate from your Gateway token, password, and pairing."), style = AuroTheme.type.caption)
   var basicSelected by remember(endpoint, configured) { mutableStateOf(configured) }
   val destinationSupported =
     remember(endpoint) {
@@ -101,18 +101,18 @@ internal fun GatewayProxyAuthentication(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
         RadioButton(selected = basicSelected == basic, onClick = null, enabled = enabled && (!basic || destinationSupported))
-        Text(if (basic) nativeString("HTTP Basic") else nativeString("None"), style = ClawTheme.type.body)
+        Text(if (basic) nativeString("HTTP Basic") else nativeString("None"), style = AuroTheme.type.body)
       }
     }
   }
   if (basicSelected) {
-    Text(nativeString("If chat works but images do not load, update the Gateway and ask the administrator to forward X-O-Gateway-Authorization."), style = ClawTheme.type.caption)
+    Text(nativeString("If chat works but images do not load, update the Gateway and ask the administrator to forward X-O-Gateway-Authorization."), style = AuroTheme.type.caption)
     TextButton(onClick = { editing = true }, enabled = enabled && destinationSupported) {
       Text(if (!configured) nativeString("Configure") else nativeString("Edit"))
     }
   }
   if (!destinationSupported) {
-    Text(nativeString("HTTP Basic requires a verified HTTPS connection."), style = ClawTheme.type.caption)
+    Text(nativeString("HTTP Basic requires a verified HTTPS connection."), style = AuroTheme.type.caption)
   }
   if (editing) {
     GatewayProxyCredentialDialog(
@@ -164,16 +164,16 @@ internal fun GatewayProxyCredentialDialog(
     title = nativeString("Proxy login"),
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(gatewayProxyDestination(endpoint), style = ClawTheme.type.body, modifier = Modifier.testTag("proxy-destination"))
-        Text(nativeString("These credentials authenticate to the HTTPS proxy. Gateway permissions and pairing still apply."), style = ClawTheme.type.caption)
-        ClawTextField(value = usernameInput, onValueChange = { usernameInput = it }, label = nativeString("Username"), placeholder = "", modifier = Modifier.testTag("proxy-username"), enabled = !saving && !usernameLocked, maxLines = 1, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, autoCorrectEnabled = false))
-        if (usernameLocked) Text(gatewayProxyAccountLockedMessage(), style = ClawTheme.type.caption)
-        ClawTextField(value = passwordInput, onValueChange = { passwordInput = it }, label = if (configured) nativeString("Replacement password") else nativeString("Password"), placeholder = "", secret = true, modifier = Modifier.testTag("proxy-password"), enabled = !saving, maxLines = 1)
+        Text(gatewayProxyDestination(endpoint), style = AuroTheme.type.body, modifier = Modifier.testTag("proxy-destination"))
+        Text(nativeString("These credentials authenticate to the HTTPS proxy. Gateway permissions and pairing still apply."), style = AuroTheme.type.caption)
+        AuroTextField(value = usernameInput, onValueChange = { usernameInput = it }, label = nativeString("Username"), placeholder = "", modifier = Modifier.testTag("proxy-username"), enabled = !saving && !usernameLocked, maxLines = 1, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, autoCorrectEnabled = false))
+        if (usernameLocked) Text(gatewayProxyAccountLockedMessage(), style = AuroTheme.type.caption)
+        AuroTextField(value = passwordInput, onValueChange = { passwordInput = it }, label = if (configured) nativeString("Replacement password") else nativeString("Password"), placeholder = "", secret = true, modifier = Modifier.testTag("proxy-password"), enabled = !saving, maxLines = 1)
         if (!destinationSupported) {
-          Text(nativeString("HTTP Basic requires a verified HTTPS connection."), style = ClawTheme.type.caption, color = ClawTheme.colors.warning)
+          Text(nativeString("HTTP Basic requires a verified HTTPS connection."), style = AuroTheme.type.caption, color = AuroTheme.colors.warning)
         }
-        error?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.warning) }
-        ClawPrimaryButton(
+        error?.let { Text(it, style = AuroTheme.type.caption, color = AuroTheme.colors.warning) }
+        AuroPrimaryButton(
           text = saveLabel,
           enabled = !saving && destinationSupported && credentials != null,
           onClick = { credentials?.let(onSave) },

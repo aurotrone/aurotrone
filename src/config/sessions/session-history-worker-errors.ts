@@ -1,4 +1,4 @@
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { SqliteJsonlReadBudgetExceededError } from "../../infra/sqlite-jsonl-budget-error.js";
 import {
   encodeOStateWorkerError,

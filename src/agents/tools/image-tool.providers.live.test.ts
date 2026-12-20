@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { coerceErrorMessage as formatLiveError } from "@o/normalization-core";
+import { coerceErrorMessage as formatLiveError } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it } from "vitest";
 import type { ModelApi } from "../../config/types.models.js";
 import type { OConfig } from "../../config/types.o.js";

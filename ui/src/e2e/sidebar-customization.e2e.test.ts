@@ -1,5 +1,5 @@
 import path from "node:path";
-import { withTimeout } from "@o/fs-safe/advanced";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
 import type { Locator } from "playwright";
 import { expect, it } from "vitest";
 import { createControlUiE2eArtifactDir } from "../test-helpers/control-ui-e2e-artifacts.ts";

@@ -9,7 +9,7 @@ export async function captureBrokerCommandHandlers(bootstrap: BrokerBootstrap) {
   const canReadFiles = !bootstrap.nativeResource;
   const [{ startBrokerExeca }, file, page] = await Promise.all([
     import("./execa-worker.js"),
-    canReadFiles ? import("@o/fs-safe/advanced") : undefined,
+    canReadFiles ? import("@aurotrone/fs-safe/advanced") : undefined,
     canReadFiles ? import("../../agents/sessions/tools/read-file-page.js") : undefined,
   ]);
   return {

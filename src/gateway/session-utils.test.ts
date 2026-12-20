@@ -2,7 +2,7 @@ import fs from "node:fs";
 import "./session-utils-provider.test-support.js";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 import { resolveLegacyInheritedAuthAgentId } from "../agents/legacy-inherited-auth-dir.js";
 import { configFor, modelDefinition } from "../agents/model-auth.fixtures.test-support.js";
@@ -235,28 +235,28 @@ describe("gateway session utils", () => {
   test("projects configured agent identity while tolerating legacy session-key actor ids", () => {
     const cfg = {
       agents: {
-        entries: { roboclaw: { identity: { name: "Roboclaw", avatar: "avatar.png" } } },
+        entries: { roboauro: { identity: { name: "Roboauro", avatar: "avatar.png" } } },
       },
       gateway: { controlUi: { basePath: "/control" } },
     } as OConfig;
 
-    expect(projectSessionActor({ type: "agent", id: "roboclaw" }, new Map(), cfg)).toEqual({
+    expect(projectSessionActor({ type: "agent", id: "roboauro" }, new Map(), cfg)).toEqual({
       type: "agent",
-      id: "roboclaw",
-      identity: { type: "agent", id: "roboclaw" },
-      label: "Roboclaw",
-      avatarUrl: "/control/avatar/roboclaw",
+      id: "roboauro",
+      identity: { type: "agent", id: "roboauro" },
+      label: "Roboauro",
+      avatarUrl: "/control/avatar/roboauro",
     });
     expect(
       projectSessionActor(
-        { type: "agent", id: "agent:roboclaw:discord:channel:123" },
+        { type: "agent", id: "agent:roboauro:discord:channel:123" },
         new Map(),
         cfg,
       ),
     ).toEqual({
       type: "agent",
-      id: "agent:roboclaw:discord:channel:123",
-      identity: { type: "agent", id: "agent:roboclaw:discord:channel:123" },
+      id: "agent:roboauro:discord:channel:123",
+      identity: { type: "agent", id: "agent:roboauro:discord:channel:123" },
     });
   });
 

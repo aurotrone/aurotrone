@@ -1,10 +1,10 @@
 import path from "node:path";
-import { isRecord, omitUndefinedFields } from "@o/normalization-core/record-coerce";
+import { isRecord, omitUndefinedFields } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
-import { normalizeOptionalTrimmedStringList } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { normalizeOptionalTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import {
   resolveChannelSetupFieldCliAttributeName,
   type ChannelSetupFieldMetadata,

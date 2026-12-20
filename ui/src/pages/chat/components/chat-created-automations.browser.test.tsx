@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, onTestFinished } from "vitest";
 import type { AutomationCreationRow } from "../../../lib/chat/automation-creation-card.ts";
 import { createCronJob } from "../../../test-helpers/cron.ts";

@@ -145,7 +145,7 @@ export function createDefaultVoiceStates() {
   return [
     ["u-owner", "peter", "Peter"],
     ["u-friend", "sam", "Sam"],
-    ["bot-user", "molty", "Molty"],
+    ["bot-user", "auro", "Auro"],
   ].map(([userId, username, name]) => ({
     guild_id: "g1",
     user_id: userId,

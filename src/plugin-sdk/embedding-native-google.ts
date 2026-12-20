@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { formatEmbeddingTaskText } from "../../packages/memory-host-sdk/src/host/embedding-inputs.js";
 import { sanitizeAndNormalizeEmbedding } from "../../packages/memory-host-sdk/src/host/embedding-vectors.js";
 import { normalizeEmbeddingModelWithPrefixes } from "../../packages/memory-host-sdk/src/host/embeddings-model-normalize.js";

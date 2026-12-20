@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { MessageChannel, receiveMessageOnPort } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { WorkspaceFilesystemEvidence } from "../agents/workspace-state-guard.js";
 import type { SessionStoreReadCustody } from "../config/sessions/session-store-read-candidates.js";
 import { SqliteWorkerOpenRefusedError } from "../infra/sqlite-worker-contract.js";

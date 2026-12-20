@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { isTranscriptArtifactProvider } from "../../../packages/agent-core/src/harness/session/transcript-model.js";
 import type { SessionEntry as TranscriptEntry } from "../../agents/sessions/session-manager-types.js";
 import type { CliSessionBinding, CliSessionReseedReceipt } from "./cli-session-binding.types.js";

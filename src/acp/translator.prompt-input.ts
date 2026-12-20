@@ -1,7 +1,7 @@
 import os from "node:os";
 import type { PromptRequest } from "@agentclientprotocol/sdk";
-import type { AcpServerOptions, AcpSession } from "@o/acp-core/types";
-import { parseAgentSessionKeyParts } from "@o/session-url-contract";
+import type { AcpServerOptions, AcpSession } from "@aurotrone/acp-core/types";
+import { parseAgentSessionKeyParts } from "@aurotrone/session-url-contract";
 import type { CommandsListResult } from "../../packages/gateway-protocol/src/index.js";
 import {
   matchesNormalizedTextAlias,

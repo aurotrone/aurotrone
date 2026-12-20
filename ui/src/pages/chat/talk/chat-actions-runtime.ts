@@ -1,4 +1,4 @@
-import type { TalkVoiceChangeEvent } from "@o/gateway-protocol";
+import type { TalkVoiceChangeEvent } from "@aurotrone/gateway-protocol";
 import type { GatewayBrowserClient } from "../../../api/gateway.ts";
 import { loadSettings, patchSettings } from "../../../app/settings.ts";
 import { formatUiError, formatUiExternalText } from "../../../lib/format-error.ts";

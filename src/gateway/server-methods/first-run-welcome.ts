@@ -17,7 +17,7 @@ import {
   firstRunWelcomeCopy,
   firstRunWelcomePrompt,
   withFirstRunWelcomeCards,
-  MOLTY_IDENTITY,
+  AURO_IDENTITY,
 } from "../../shared/first-run-welcome.js";
 import { isReservedSystemAgentId } from "../../system-agent/agent-id.js";
 import { waitForAgentJob } from "../agent-turn/agent-job.js";
@@ -81,7 +81,7 @@ export const openFirstRunWelcome = defineValidatedGatewayHandler(
       ...agent.identity,
     };
     const authoredName = agent.name ?? identity.name;
-    const agentName = authoredName ?? MOLTY_IDENTITY.name;
+    const agentName = authoredName ?? AURO_IDENTITY.name;
     if (!authoredName) {
       let named = false;
       await agentsHandlers["agents.update"]!({
@@ -89,8 +89,8 @@ export const openFirstRunWelcome = defineValidatedGatewayHandler(
         req: { ...options.req, method: "agents.update" },
         params: {
           agentId,
-          name: MOLTY_IDENTITY.name,
-          ...(identity.avatar || identity.emoji ? {} : { avatar: MOLTY_IDENTITY.avatar }),
+          name: AURO_IDENTITY.name,
+          ...(identity.avatar || identity.emoji ? {} : { avatar: AURO_IDENTITY.avatar }),
         },
         respond: (ok, payload, error, meta) => {
           if (ok) {

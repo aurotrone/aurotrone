@@ -1,4 +1,4 @@
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { isSessionBoundaryCommandText } from "../../auto-reply/command-detection.js";
 import type { HistoryEntry } from "../../auto-reply/reply/history.types.js";
 import { normalizeInboundTextNewlines } from "../../auto-reply/reply/inbound-text.js";

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { FsSafeError } from "@o/fs-safe/errors";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import type {
   WorkspaceFilesystemCommand,
   WorkspaceFilesystemReadCommand,

@@ -24,7 +24,7 @@ const peerKey = `iroh:${"a3".repeat(32)}`;
 const principal: OIdTunnelPrincipal = {
   kind: "node",
   peerKey,
-  authority: { clawId: "node-access", rootPub: `ed25519:${"a4".repeat(32)}`, listedSeq: 2 },
+  authority: { auroId: "node-access", rootPub: `ed25519:${"a4".repeat(32)}`, listedSeq: 2 },
 };
 let server: Awaited<ReturnType<typeof createGatewaySuiteHarness>>;
 const header = "x-test-tunnel-peer";

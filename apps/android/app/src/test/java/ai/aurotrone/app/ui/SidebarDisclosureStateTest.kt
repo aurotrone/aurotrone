@@ -13,7 +13,7 @@ import ai.o.app.SessionCatalogState
 import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.i18n.NativeStringResources
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.provider.Settings
 import androidx.compose.runtime.mutableStateOf
@@ -183,7 +183,7 @@ class SidebarDisclosureStateTest {
   private fun showSidebar() {
     composeRule.setContent {
       if (mounted.value) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           OSidebar(
             viewModel = model,
             agents = emptyList(),

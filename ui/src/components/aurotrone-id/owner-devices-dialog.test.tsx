@@ -95,7 +95,7 @@ describe("approved by", () => {
     async (confirmed) => {
       const toast = document.body.appendChild(document.createElement("o-toast-host"));
       vi.stubGlobal("indexedDB", new IDBFactory());
-      const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner("claw-1")).publicKey);
+      const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner("auro-1")).publicKey);
       const device = (name: string, approvedBy: string, devicePub = `ed25519:${name}`) => ({
         devicePub,
         deviceFp: `fp:${name}`,
@@ -120,7 +120,7 @@ describe("approved by", () => {
           return { status: "applied" };
         }
         return method === "oId.people"
-          ? { link: { linked: true, clawId: "claw-1", seq: 1, ownerDevices } }
+          ? { link: { linked: true, auroId: "auro-1", seq: 1, ownerDevices } }
           : { channel: "tunnel" };
       });
       vi.stubGlobal("matchMedia", () => ({ matches: true }));

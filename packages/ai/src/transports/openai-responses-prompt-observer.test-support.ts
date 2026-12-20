@@ -1,5 +1,5 @@
 import { zstdDecompressSync } from "node:zlib";
-import type { Api, AssistantMessage, Context, Model, UserMessage } from "@o/llm-core";
+import type { Api, AssistantMessage, Context, Model, UserMessage } from "@aurotrone/llm-core";
 import { makeProviderModel } from "../providers/provider-model.test-support.js";
 import { createZeroUsage } from "../usage.test-support.js";
 import { OPENAI_RESPONSES_REASONING_REPLAY_META_KEY } from "./openai-responses-contracts.js";

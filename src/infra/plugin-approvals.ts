@@ -1,4 +1,4 @@
-import { truncateCodePoints } from "@o/normalization-core/code-points";
+import { truncateCodePoints } from "@aurotrone/normalization-core/code-points";
 import { summarizeApprovalScope, type ApprovalScope } from "./approval-scope.js";
 import { EXEC_APPROVAL_DECISIONS, type ExecApprovalDecision } from "./exec-approvals-core.js";
 

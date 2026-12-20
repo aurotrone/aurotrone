@@ -1,5 +1,5 @@
-import { stableStringify } from "@o/normalization-core";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import {
   ErrorCodes,
   errorShape,

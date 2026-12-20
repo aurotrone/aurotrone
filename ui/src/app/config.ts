@@ -1,5 +1,5 @@
-import { isHttpUrl } from "@o/net-policy/url-protocol";
-import { normalizeRouteBasePath } from "@o/uirouter";
+import { isHttpUrl } from "@aurotrone/net-policy/url-protocol";
+import { normalizeRouteBasePath } from "@aurotrone/uirouter";
 import {
   CONTROL_UI_BOOTSTRAP_CONFIG_PATH,
   CONTROL_UI_BOOTSTRAP_CONFIG_ATTRIBUTE,

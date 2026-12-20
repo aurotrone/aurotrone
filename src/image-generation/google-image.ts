@@ -1,9 +1,9 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { GeneratedImageAsset } from "./asset-types.js";
 import { generatedImageAssetFromBase64 } from "./image-assets.js";
 import type { ImageGenerationRequest } from "./provider-types.js";

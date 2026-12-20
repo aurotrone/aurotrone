@@ -1,4 +1,4 @@
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { ReplyPayload } from "../auto-reply/types.js";
 import {
   getLoadedChannelPlugin,

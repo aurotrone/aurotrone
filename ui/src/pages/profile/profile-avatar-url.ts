@@ -1,4 +1,4 @@
-import { normalizeRouteBasePath } from "@o/uirouter";
+import { normalizeRouteBasePath } from "@aurotrone/uirouter";
 import { buildControlUiUserAvatarPath } from "../../../../src/gateway/control-ui-user-avatar-route.js";
 
 export function userProfileAvatarUrl(

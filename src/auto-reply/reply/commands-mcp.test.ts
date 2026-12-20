@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, expect, it, vi } from "vitest";
 import { REDACTED_SENTINEL } from "../../config/redact-snapshot.js";
 import { OutboundDeliveryError } from "../../infra/outbound/deliver-types.js";

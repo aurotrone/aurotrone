@@ -45,7 +45,7 @@ describe("continuePostCoreUpdateInFreshProcess", () => {
       const argvPath = path.join(root, "argv.json");
       const handoffPath = path.join(root, "handoff-observation.json");
       const pluginInstallRecords: Record<string, PluginInstallRecord> = {
-        demo: { source: "npm", spec: "@o/demo@1.0.0" },
+        demo: { source: "npm", spec: "@aurotrone/demo@1.0.0" },
       };
       const preUpdateConfig = {
         sourceConfig: { gateway: { port: 18789 } },
@@ -214,7 +214,7 @@ describe("readPostCorePluginInstallRecordsFile", () => {
     const records = createPluginInstallRecordMap<PluginInstallRecord>();
     setPluginInstallRecordMapEntry(records, "__proto__", {
       source: "npm",
-      spec: "@o/demo@1.0.0",
+      spec: "@aurotrone/demo@1.0.0",
       futureMetadata: { retained: true },
     } as PluginInstallRecord);
     await writePostCorePluginInstallRecordsFile(filePath, records);

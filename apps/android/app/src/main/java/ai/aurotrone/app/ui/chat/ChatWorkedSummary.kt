@@ -3,7 +3,7 @@ package ai.o.app.ui.chat
 import ai.o.app.chat.ChatMessage
 import ai.o.app.chat.ChatToolActivity
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -365,7 +365,7 @@ internal fun ChatWorkedSummary(
   item: ChatTimelineItem.WorkedSummary,
   onToggle: () -> Unit,
 ) {
-  val color = ClawTheme.colors.textMuted
+  val color = AuroTheme.colors.textMuted
   Column(modifier = Modifier.fillMaxWidth()) {
     Column(
       modifier =
@@ -377,7 +377,7 @@ internal fun ChatWorkedSummary(
       verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
       Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(workedSummaryLabel(item.durationMs), style = ClawTheme.type.body, color = color)
+        Text(workedSummaryLabel(item.durationMs), style = AuroTheme.type.body, color = color)
         Icon(
           if (item.expanded) Icons.Default.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
           contentDescription = null,
@@ -387,9 +387,9 @@ internal fun ChatWorkedSummary(
       }
       val outcomes = WorkedToolOutcome.entries.mapNotNull { outcome -> item.outcomes[outcome]?.let { workedToolOutcomeLabel(outcome, it) } }
       if (outcomes.isNotEmpty()) {
-        Text(outcomes.joinToString(" · "), style = ClawTheme.type.caption, color = ClawTheme.colors.warning)
+        Text(outcomes.joinToString(" · "), style = AuroTheme.type.caption, color = AuroTheme.colors.warning)
       }
     }
-    HorizontalDivider(color = ClawTheme.colors.border)
+    HorizontalDivider(color = AuroTheme.colors.border)
   }
 }

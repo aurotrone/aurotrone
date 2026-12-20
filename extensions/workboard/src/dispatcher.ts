@@ -4,7 +4,7 @@ import type {
   WorkboardExecution,
   WorkboardLaunchState,
   WorkboardWorkspace,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { resolveSessionAgentId } from "o/plugin-sdk/agent-scope-runtime";
 import { formatErrorMessage } from "o/plugin-sdk/error-runtime";
 import {

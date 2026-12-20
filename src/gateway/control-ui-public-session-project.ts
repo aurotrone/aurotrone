@@ -1,5 +1,5 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { unwrapToolCallForDisplay } from "../agents/tool-display-call.js";
 import { parseCanvasDocumentHttpPath } from "../canvas/documents.js";
 import { extractCanvasFromRecord, extractCanvasShortcodes } from "../chat/canvas-render.js";

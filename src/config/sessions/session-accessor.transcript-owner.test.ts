@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
 import { withTempHome } from "o/plugin-sdk/test-env";
 import { expect, it, vi } from "vitest";
 import { captureThrown } from "../../../test/helpers/capture-thrown.js";

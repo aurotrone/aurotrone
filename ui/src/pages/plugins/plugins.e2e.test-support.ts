@@ -59,7 +59,7 @@ const pluginMethods = [
 const workboardDisabled = {
   id: "workboard",
   name: "Workboard",
-  packageName: "@o/workboard",
+  packageName: "@aurotrone/workboard",
   description: "Dashboard workboard for agent-owned issues and sessions.",
   version: "2026.7.9",
   kind: ["productivity"],
@@ -90,7 +90,7 @@ const lobsterPlugin = {
   state: "not-installed",
   featured: true,
   order: 50,
-  install: { source: "clawhub", packageName: "@o/lobster" },
+  install: { source: "aurohub", packageName: "@aurotrone/lobster-plugin" },
 } satisfies PluginCatalogItem;
 
 const remoteIconPlugin = {
@@ -105,7 +105,7 @@ const remoteIconPlugin = {
   featured: true,
   order: 60,
   hasIcon: true,
-  install: { source: "clawhub", packageName: "@o/firecrawl" },
+  install: { source: "aurohub", packageName: "@aurotrone/firecrawl" },
 } satisfies PluginCatalogItem;
 
 const calendarPlugin = {
@@ -126,7 +126,7 @@ const calendarPlugin = {
 const telegramPlugin = {
   id: "telegram",
   name: "Telegram",
-  packageName: "@o/telegram",
+  packageName: "@aurotrone/telegram",
   description: "Chat with your agent from Telegram groups and direct messages.",
   version: "1.4.0",
   kind: ["channel"],
@@ -178,10 +178,10 @@ const installResult = {
 
 const installPolicyWarning = {
   installPolicyCode: "install_policy_warning_acknowledgement_required",
-  targetName: "@o/lobster",
+  targetName: "@aurotrone/lobster-plugin",
   targetType: "plugin",
   requestMode: "install",
-  reason: "ClawScan found issues to review.",
+  reason: "AuroScan found issues to review.",
   findings: [
     {
       ruleId: "semgrep-finding",
@@ -195,7 +195,7 @@ const installPolicyWarning = {
 
 const changedInstallPolicyWarning = {
   ...installPolicyWarning,
-  reason: "ClawScan returned a changed warning after the fresh check.",
+  reason: "AuroScan returned a changed warning after the fresh check.",
   findings: [
     {
       ruleId: "dependency-finding",
@@ -252,14 +252,14 @@ const lobsterInspection = {
     installed: false,
     enabled: false,
   },
-  source: { kind: "npm", packageName: "@o/lobster" },
+  source: { kind: "npm", packageName: "@aurotrone/lobster-plugin" },
 } satisfies PluginsInspectResult;
 
 const calendarInspection = {
   ...workboardInspection,
   reviewToken: "c".repeat(64),
   plugin: { ...calendarPlugin, installed: false, enabled: false },
-  source: { kind: "clawhub", packageName: "calendar-plus" },
+  source: { kind: "aurohub", packageName: "calendar-plus" },
   declared: { ...workboardInspection.declared, tools: ["calendar_create"] },
 } satisfies PluginsInspectResult;
 
@@ -269,7 +269,7 @@ const matrixDetail = {
     catalog: { ...matrixDiscoveryPlugin.catalog, latestVersion: "2.1.0" },
   },
   detail: {
-    origin: "clawhub",
+    origin: "aurohub",
     packageName: "matrix",
     author: { handle: "aurotrone", displayName: "Aurotrone" },
     topics: ["Matrix", "Messaging"],
@@ -316,7 +316,7 @@ const matrixDetail = {
     security: {
       status: "clean",
       verdict: "benign",
-      auditUrl: "https://clawhub.ai/o/plugins/matrix/security-audit",
+      auditUrl: "https://aurohub.ai/o/plugins/matrix/security-audit",
       summary: "Capabilities match the stated purpose.",
       guidance: "Review the access token before enabling.",
       checkedAt: 1_780_000_000_000,
@@ -339,7 +339,7 @@ const calendarDiscoveryPlugin = {
 const calendarDetail = {
   plugin: calendarDiscoveryPlugin,
   detail: {
-    origin: "clawhub",
+    origin: "aurohub",
     packageName: "calendar-plus",
     topics: [],
     configuration: [],
@@ -417,7 +417,7 @@ const localOnlyDetail = {
   plugin: localOnlyDiscoveryPlugin,
   detail: {
     origin: "local",
-    packageName: "@o/local-calendar",
+    packageName: "@aurotrone/local-calendar",
     topics: [],
     configuration: [],
     mcpServers: [],
@@ -429,7 +429,7 @@ const localOnlyDetail = {
 const localCalendarDisabled = {
   id: "local-calendar",
   name: "Local Calendar",
-  packageName: "@o/local-calendar",
+  packageName: "@aurotrone/local-calendar",
   description: "Coordinate work using the included calendar plugin.",
   version: "1.0.0",
   kind: ["productivity"],
@@ -633,7 +633,7 @@ function pluginMethodResponses() {
       cases: [
         {
           match: {
-            source: "clawhub",
+            source: "aurohub",
             packageName: "calendar-plus",
             acknowledgeCapabilities: { reviewToken: calendarInspection.reviewToken },
           },

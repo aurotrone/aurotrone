@@ -1,8 +1,8 @@
-import { AGENT_MODEL_CONFIG_KEYS } from "@o/model-catalog-core/configured-model-refs";
+import { AGENT_MODEL_CONFIG_KEYS } from "@aurotrone/model-catalog-core/configured-model-refs";
 import {
   normalizeConfiguredProviderCatalogModelId,
   type ManifestModelIdNormalizationProvider,
-} from "@o/model-catalog-core/provider-model-id-normalization";
+} from "@aurotrone/model-catalog-core/provider-model-id-normalization";
 import { parseConfigPathArrayIndex } from "../shared/path-array-index.js";
 import { isRecord } from "../utils.js";
 import {

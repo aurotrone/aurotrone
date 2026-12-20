@@ -1,5 +1,5 @@
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { ErrorCodes } from "../../../packages/gateway-protocol/src/index.js";
 import { MCP_EVENTS_PROTOCOL_VERSION, requestMcpEvent } from "../../agents/mcp-event-request.js";
 import {

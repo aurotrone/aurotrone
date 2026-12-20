@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { randomUUID } from "node:crypto";
-import { GatewayProtocolRequestTimeoutError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestTimeoutError } from "@aurotrone/gateway-client/browser";
 import { beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { GATEWAY_STARTUP_ADMISSION_WAIT_MS } from "../../../../packages/gateway-protocol/src/startup-unavailable.js";
 import {

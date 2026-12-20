@@ -211,7 +211,7 @@ sent, so your own requests and promises are read before anyone replies.
 ### The Notion plugin
 
 Learn from Notion reads pages with the tools of the Notion plugin
-(`@o/notion` from ClawHub), which signs in to Notion's hosted MCP server.
+(`@aurotrone/notion` from AuroHub), which signs in to Notion's hosted MCP server.
 **The connection belongs to the Gateway:** every agent on the Gateway reads
 Notion as the person who signed in, and "you" in the options below means that
 Notion account. The scribe saves only to the store of the agent it runs for.

@@ -1,11 +1,11 @@
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord as readRecord } from "@o/normalization-core/record-coerce";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
   normalizeOptionalStringifiedId,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { ReplyMediaAttachment } from "../auto-reply/reply-payload.js";
 import { getChannelPlugin, normalizeChannelId } from "../channels/plugins/index.js";
 import type { ChannelMessageActionName } from "../channels/plugins/types.public.js";

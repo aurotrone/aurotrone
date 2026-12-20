@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { git, gitIdentity } from "../../agents/worktrees/git-fixture.test-support.js";
 import * as packageMetadata from "../../infra/update-check-package-target.js";

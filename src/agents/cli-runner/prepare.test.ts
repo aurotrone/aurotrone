@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@o/ai/internal/shared";
-import { expectDefined } from "@o/normalization-core";
+import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@aurotrone/ai/internal/shared";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Type } from "typebox";
 import {
   afterAll,

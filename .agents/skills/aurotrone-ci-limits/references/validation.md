@@ -32,10 +32,10 @@ After merge, watch at least one fresh main cycle and the adjacent repos:
 
 ```bash
 gh run list -R aurotrone/aurotrone --limit 20 --json databaseId,status,conclusion,workflowName,event,headBranch,createdAt,updatedAt,url
-for repo in aurotrone/clawsweeper aurotrone/clawhub aurotrone/clownfish aurotrone/aurotrone-rtt aurotrone/clawbench; do
+for repo in aurotrone/aurosweeper aurotrone/aurohub aurotrone/clownfish aurotrone/aurotrone-rtt aurotrone/aurobench; do
   gh run list -R "$repo" --limit 12 --json databaseId,status,conclusion,workflowName,event,headBranch,createdAt,updatedAt,url
 done
-curl -fsS https://clawsweeper.aurotrone.eu.cc/api/exact-review-queue | jq '.'
+curl -fsS https://aurosweeper.aurotrone.eu.cc/api/exact-review-queue | jq '.'
 ```
 
 Report:
@@ -46,7 +46,7 @@ Report:
 - queued job labels, runner assignment, and dependency state for any outlier;
 - Blacksmith Actions runner evidence separately from Testbox control-plane
   health;
-- ClawSweeper queue pending, dispatching, leased, oldest pending age;
+- AuroSweeper queue pending, dispatching, leased, oldest pending age;
 - publication net drain/dead letters, state-writer queued/waiting, and state
   append rows/bytes/oldest item;
 - any real failures that remain outside runner registration.

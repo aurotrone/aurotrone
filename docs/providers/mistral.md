@@ -14,7 +14,7 @@ media understanding (Voxtral batch transcription), realtime STT for Voice Call
 | Property         | Value                                       |
 | ---------------- | ------------------------------------------- |
 | Provider id      | `mistral`                                   |
-| Package          | `@o/mistral-provider`                |
+| Package          | `@aurotrone/mistral-provider`                |
 | Auth env var     | `MISTRAL_API_KEY` (Bearer header)           |
 | Onboarding flag  | `--auth-choice mistral-api-key`             |
 | Direct CLI flag  | `--mistral-api-key <key>`                   |

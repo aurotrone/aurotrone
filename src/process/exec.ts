@@ -2,7 +2,7 @@ import {
   asPositiveFiniteNumber,
   resolveOptionalIntegerOption,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { decodeWindowsOutputBuffer } from "../infra/windows-encoding.js";
 import { createDeferredCore } from "../shared/deferred.js";
 import { hasChildProcessExited, releaseChildProcessOutputAfterExit } from "./child-process.js";

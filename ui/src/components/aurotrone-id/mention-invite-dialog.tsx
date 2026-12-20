@@ -1,6 +1,6 @@
 import "../../pages/access/access-page.css";
-import type { UsersMentionableResult } from "@o/gateway-protocol";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import type { UsersMentionableResult } from "@aurotrone/gateway-protocol";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createSignal, latest, onSettled, Show } from "solid-js";
 import type { MemberRole } from "../../../../packages/o-id-protocol/src/index.ts";
 import type { GatewayBrowserClient, GatewayEventListener } from "../../api/gateway.ts";

@@ -1,4 +1,4 @@
-import { bucketRelativeTimeMs } from "@o/normalization-core";
+import { bucketRelativeTimeMs } from "@aurotrone/normalization-core";
 
 export function formatTimeAgo(
   durationMs: number | null | undefined,

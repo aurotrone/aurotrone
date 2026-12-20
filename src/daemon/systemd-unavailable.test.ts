@@ -234,7 +234,7 @@ esac`,
     }
   });
 
-  describe.each(["clawdbot", "aurotrone"])("%s cleanup", (prefix) => {
+  describe.each(["aurotrone", "aurotrone"])("%s cleanup", (prefix) => {
     const unitName = `${prefix}-gateway.service`;
     it.each(["failure", "success", "missing"])("cleanup %s", async (mode) => {
       const disableFails = mode === "failure";

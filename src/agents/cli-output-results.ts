@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { PluginTextReplacement } from "../plugins/cli-backend.types.js";
 import type { CliOutput } from "./cli-output-contracts.js";
 import { applyPluginTextReplacements } from "./plugin-text-transforms.js";

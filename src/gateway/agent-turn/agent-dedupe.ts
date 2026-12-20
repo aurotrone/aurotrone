@@ -1,6 +1,6 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import {
   getRpcSourceForGateway,
   hasUnretiredRpcSource,

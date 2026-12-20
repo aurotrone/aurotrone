@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { detectBundleManifestFormat, loadBundleManifest } from "../plugins/bundle-manifest.js";
 import { loadPluginManifest } from "../plugins/manifest.js";
 import { resolvePackageExtensionEntries } from "../plugins/package-manifest.js";

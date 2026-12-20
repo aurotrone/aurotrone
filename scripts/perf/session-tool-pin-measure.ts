@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { Session } from "node:inspector/promises";
 import { loadavg } from "node:os";
 import { parseArgs } from "node:util";
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import {
   persistSessionSystemPrompt,

@@ -2,7 +2,7 @@ package ai.o.app.ui
 
 import ai.o.app.GatewayChannelsSummary
 import ai.o.app.GatewaySummaryState
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -32,7 +32,7 @@ class ChannelsSettingsScreenTest {
     var refreshes = 0
     composeRule.setContent {
       if (mounted) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           ChannelsSettingsScreen(state = state, isConnected = connected, onRefresh = { refreshes++ }, onBack = {})
         }
       }

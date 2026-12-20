@@ -1,14 +1,14 @@
-import { safeParseJson } from "@o/normalization-core/json-coercion";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
 import {
   asSafeIntegerInRange,
   MAX_DATE_TIMESTAMP_MS,
-} from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalString,
   readNonBlankString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { FAILOVER_REASONS } from "../../packages/gateway-protocol/src/failover-reasons.js";
 import { parseAutomationResult } from "./automation-result.js";
 import { resolveCronCompletionStatus } from "./completion-status.js";

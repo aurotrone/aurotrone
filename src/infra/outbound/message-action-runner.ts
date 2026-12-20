@@ -1,8 +1,8 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveSendableOutboundReplyParts } from "o/plugin-sdk/reply-payload";
 import { resolveAgentWorkspaceDir, resolveSessionAgentId } from "../../agents/agent-scope.js";
 import type { AgentToolResult } from "../../agents/runtime/index.js";
@@ -26,7 +26,7 @@ import { readBooleanParam } from "../../plugin-sdk/boolean-param.js";
 import { hasPollCreationParams } from "../../poll-params.js";
 import { normalizeOptionalAccountId } from "../../routing/account-id.js";
 import { withChannelReadAuthority } from "../../shared/channel-read-authority.js";
-import { CLAWHUB_RECOMMENDATIONS_CHANNEL_DATA_KEY } from "../../shared/clawhub-recommendations.js";
+import { AUROHUB_RECOMMENDATIONS_CHANNEL_DATA_KEY } from "../../shared/aurohub-recommendations.js";
 import { createLazyRuntimeModule } from "../../shared/lazy-runtime.js";
 import { INTERNAL_MESSAGE_CHANNEL, normalizeMessageChannel } from "../../utils/message-channel.js";
 import { formatErrorMessage, toErrorObject } from "../errors.js";
@@ -75,8 +75,8 @@ import { getRuntimeVisibleChannelPlugin } from "./runtime-visible-channels.js";
 const loadInternalSourceReplyPersistence = createLazyRuntimeModule(
   () => import("../../gateway/internal-source-reply-persistence.js"),
 );
-const loadClawHubRecommendations = createLazyRuntimeModule(
-  () => import("./clawhub-recommendations.js"),
+const loadAuroHubRecommendations = createLazyRuntimeModule(
+  () => import("./aurohub-recommendations.js"),
 );
 
 export function getToolResult(result: MessageActionResult): AgentToolResult<unknown> | undefined {
@@ -303,19 +303,19 @@ async function handleInternalSourceReplySendAction(
   const agentId = input.agentId;
   let recommendations:
     | Awaited<
-        ReturnType<typeof import("./clawhub-recommendations.js").resolveClawHubRecommendations>
+        ReturnType<typeof import("./aurohub-recommendations.js").resolveAuroHubRecommendations>
       >
     | undefined;
-  if (params.clawhub !== undefined) {
+  if (params.aurohub !== undefined) {
     if (
       normalizeMessageChannel(input.toolContext?.currentChannelProvider) !==
       INTERNAL_MESSAGE_CHANNEL
     ) {
-      throw new Error("ClawHub recommendation cards require the current Control UI conversation.");
+      throw new Error("AuroHub recommendation cards require the current Control UI conversation.");
     }
-    const { resolveClawHubRecommendations } = await loadClawHubRecommendations();
-    recommendations = await resolveClawHubRecommendations({
-      request: params.clawhub,
+    const { resolveAuroHubRecommendations } = await loadAuroHubRecommendations();
+    recommendations = await resolveAuroHubRecommendations({
+      request: params.aurohub,
       config: input.cfg,
       agentId,
       workspaceDir:
@@ -372,7 +372,7 @@ async function handleInternalSourceReplySendAction(
     resolvedChannelData: recommendations?.cards.length
       ? {
           ...asOptionalRecord(params.channelData),
-          [CLAWHUB_RECOMMENDATIONS_CHANNEL_DATA_KEY]: recommendations.cards,
+          [AUROHUB_RECOMMENDATIONS_CHANNEL_DATA_KEY]: recommendations.cards,
         }
       : undefined,
   });
@@ -536,8 +536,8 @@ export async function runMessageAction(
     agentId: resolvedAgentId,
     action,
   });
-  if (params.clawhub !== undefined && action !== "send") {
-    throw new Error('ClawHub recommendations require action="send".');
+  if (params.aurohub !== undefined && action !== "send") {
+    throw new Error('AuroHub recommendations require action="send".');
   }
   if (action === "broadcast") {
     return handleBroadcastAction({ ...input, agentId: resolvedAgentId }, params);
@@ -553,9 +553,9 @@ export async function runMessageAction(
   ) {
     return handleInternalSourceReplySendAction({ ...input, agentId: resolvedAgentId }, params);
   }
-  if (params.clawhub !== undefined) {
+  if (params.aurohub !== undefined) {
     throw new Error(
-      'ClawHub recommendation cards require action="send" to the current Control UI conversation; omit channel and target.',
+      'AuroHub recommendation cards require action="send" to the current Control UI conversation; omit channel and target.',
     );
   }
 

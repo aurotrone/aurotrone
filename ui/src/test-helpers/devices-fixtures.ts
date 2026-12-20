@@ -1,4 +1,4 @@
-import type { EnvironmentSummary, SystemInfoResult } from "@o/gateway-protocol";
+import type { EnvironmentSummary, SystemInfoResult } from "@aurotrone/gateway-protocol";
 import { createInitialDevicesState } from "../lib/nodes/page-operations.ts";
 import type { DevicesProps } from "../pages/devices/view.types.ts";
 

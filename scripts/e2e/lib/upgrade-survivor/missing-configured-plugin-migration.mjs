@@ -222,7 +222,7 @@ function pending(stage) {
     requests.some((request) => request.blocked),
     "No Codex install request reached the fixture",
   );
-  assert(requests.every((request) => !request.blocked || request.package === "@o/codex"));
+  assert(requests.every((request) => !request.blocked || request.package === "@aurotrone/codex"));
   writeJson(path.join(evidenceRoot, `${stage}.json`), {
     receipt: report,
     preserved: fixture.specimens,
@@ -338,7 +338,7 @@ function resumed(expectedVersion) {
   const installed = readPluginInstallRecords().codex;
   assert(installed?.installPath, "Doctor did not install the configured Codex plugin");
   const packageJson = readJson(path.join(installed.installPath, "package.json"));
-  assert.equal(packageJson.name, "@o/codex");
+  assert.equal(packageJson.name, "@aurotrone/codex");
   assert.equal(packageJson.version, expectedVersion, "Doctor installed a different Codex version");
   const fixture = readJson(fixturePath);
   const imported = readDatabase(databasePath, (db) => {
@@ -423,8 +423,8 @@ function resumed(expectedVersion) {
   });
 }
 
-async function serve([portFile, npmUpstream, clawhubUpstream]) {
-  assert(portFile && npmUpstream && clawhubUpstream, "Missing fixture registry endpoints");
+async function serve([portFile, npmUpstream, aurohubUpstream]) {
+  assert(portFile && npmUpstream && aurohubUpstream, "Missing fixture registry endpoints");
   let available = false;
   write(requestPath, "");
   async function proxy(upstream, label) {
@@ -441,7 +441,7 @@ async function serve([portFile, npmUpstream, clawhubUpstream]) {
       const blocked = codex && !available;
       fs.appendFileSync(
         requestPath,
-        `${JSON.stringify({ registry: label, path: decoded, package: codex ? "@o/codex" : null, blocked })}\n`,
+        `${JSON.stringify({ registry: label, path: decoded, package: codex ? "@aurotrone/codex" : null, blocked })}\n`,
       );
       if (blocked) {
         response.writeHead(404, { "content-type": "application/json" });
@@ -475,7 +475,7 @@ async function serve([portFile, npmUpstream, clawhubUpstream]) {
   }
   const endpoints = {
     npm: await proxy(npmUpstream, "npm"),
-    clawhub: await proxy(clawhubUpstream, "clawhub"),
+    aurohub: await proxy(aurohubUpstream, "aurohub"),
   };
   writeJson(`${portFile}.tmp`, endpoints);
   fs.renameSync(`${portFile}.tmp`, portFile);

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { snapshotBody } from "../authority/state.js";
 import { fingerprint } from "../keys.js";
 import { signStatement } from "../statements/envelope.js";
-import { verifyBindingForPin, type ClawPin } from "../statements/pin.js";
+import { verifyBindingForPin, type AuroPin } from "../statements/pin.js";
 import { verifyMembershipSnapshot } from "../statements/verify.js";
 import { buildWorld, WORLD_HOST, WORLD_NOW, worldKey } from "../testing/world.js";
 
@@ -10,8 +10,8 @@ const context = { now: WORLD_NOW, host: WORLD_HOST };
 
 async function rebound() {
   const world = await buildWorld();
-  const pin: ClawPin = {
-    claw_id: world.state.claw_id,
+  const pin: AuroPin = {
+    auro_id: world.state.auro_id,
     root_fp: await fingerprint(world.rootPub),
     binding_seq: 1,
     k_gw: world.gateway.pub,
@@ -113,7 +113,7 @@ describe("re-bind to new machine keys under the same root", () => {
     const statement = await signStatement(
       "RootReset",
       {
-        claw_id: world.state.claw_id,
+        auro_id: world.state.auro_id,
         new_root_pub: attackerRoot.pub,
         binding_seq: 3,
         issued_at: WORLD_NOW,

@@ -1,10 +1,10 @@
 {
-  "name": "@o/googlechat",
+  "name": "@aurotrone/googlechat",
   "version": "2026.12.15",
   "description": "Aurotrone Google Chat channel plugin for spaces and direct messages.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -12,7 +12,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -133,8 +133,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/googlechat",
-      "npmSpec": "@o/googlechat",
+      "aurohubSpec": "aurohub:@aurotrone/googlechat",
+      "npmSpec": "@aurotrone/googlechat",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.8"
     },
@@ -145,7 +145,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

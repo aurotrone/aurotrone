@@ -1,5 +1,5 @@
 import { realpath } from "node:fs/promises";
-import { readByteStreamWithLimit } from "@o/media-core/read-byte-stream-with-limit";
+import { readByteStreamWithLimit } from "@aurotrone/media-core/read-byte-stream-with-limit";
 import { CRON_JOB_SCRATCH_MAX_BYTES } from "../../cron/scratch-contract.js";
 import { isErrno } from "../../infra/errno.js";
 import { FsSafeError, readRegularFile } from "../../infra/fs-safe.js";

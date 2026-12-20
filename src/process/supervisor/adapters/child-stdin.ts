@@ -1,6 +1,6 @@
 import { Socket } from "node:net";
 import type { Writable } from "node:stream";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import type { ManagedRunStdin } from "../types.js";
 
 export function submitChildInput(

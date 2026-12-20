@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { withPluginHostCleanupTimeout } from "./host-hook-cleanup-timeout.js";
 

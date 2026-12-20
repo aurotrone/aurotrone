@@ -1,4 +1,4 @@
-import { createRouter } from "@o/uirouter";
+import { createRouter } from "@aurotrone/uirouter";
 import { createComponent } from "solid-js";
 import { vi } from "vitest";
 import { retainGatewayResponsePayload } from "../../../../packages/gateway-client/src/protocol-request.js";
@@ -33,7 +33,7 @@ const roster: AgentsListResult = {
 };
 
 export const workflowOperator = {
-  packageName: "@o/workflow-operator",
+  packageName: "@aurotrone/workflow-operator",
   displayName: "Workflow Operator",
   summary: "Runs approved work across your tools.",
   latestVersion: "1.2.0",
@@ -51,7 +51,7 @@ type PageOptions = {
   templateIconUrl?: string;
   workspaceFileNames?: string[];
   riskConsentRequired?: boolean;
-  clawHubTrustWarning?: string;
+  auroHubTrustWarning?: string;
   applyWait?: Promise<void>;
 };
 
@@ -151,18 +151,18 @@ export function createPage(options: PageOptions = {}) {
             instructions,
             skills: [
               {
-                name: "@o/research",
-                source: "clawhub",
-                ref: "@o/research",
+                name: "@aurotrone/research",
+                source: "aurohub",
+                ref: "@aurotrone/research",
                 version: "1.2.0",
               },
             ],
             integrations: [
               {
-                name: "@o/workflow-tools",
+                name: "@aurotrone/workflow-tools",
                 kind: "plugin",
-                source: "clawhub",
-                ref: "@o/workflow-tools",
+                source: "aurohub",
+                ref: "@aurotrone/workflow-tools",
                 version: "1.2.0",
               },
             ],
@@ -181,14 +181,14 @@ export function createPage(options: PageOptions = {}) {
     if (method === "templates.add.apply") {
       const agentId = "agentId" in args ? String(args.agentId) : "";
       await options.applyWait;
-      const acknowledged = "acknowledgeClawHubRisk" in args && args.acknowledgeClawHubRisk === true;
+      const acknowledged = "acknowledgeAuroHubRisk" in args && args.acknowledgeAuroHubRisk === true;
       if (options.riskConsentRequired && !acknowledged) {
         const refusal = new GatewayRequestError({
           code: "INVALID_REQUEST",
-          message: "Explicit acknowledgement is required for this ClawHub release.",
+          message: "Explicit acknowledgement is required for this AuroHub release.",
           details: {
-            code: "CLAWHUB_RISK_ACKNOWLEDGEMENT_REQUIRED",
-            warning: options.clawHubTrustWarning ?? "Review this ClawHub release before adding it.",
+            code: "AUROHUB_RISK_ACKNOWLEDGEMENT_REQUIRED",
+            warning: options.auroHubTrustWarning ?? "Review this AuroHub release before adding it.",
           },
         });
         retainGatewayResponsePayload(refusal, undefined);

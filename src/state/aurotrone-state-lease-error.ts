@@ -1,4 +1,4 @@
-import { extractErrorCode, toErrorObject } from "@o/normalization-core/error-coercion";
+import { extractErrorCode, toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import {
   formatSqliteErrorCodeSuffix,
   isSqliteLockError,

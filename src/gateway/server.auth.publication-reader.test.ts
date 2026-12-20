@@ -1,7 +1,7 @@
 import { X509Certificate } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { describe, expect, test } from "vitest";
 import type { WebSocket } from "ws";
 import type { HelloOk } from "../../packages/gateway-protocol/src/index.js";

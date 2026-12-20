@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createMessageReceiptFromOutboundResults } from "o/plugin-sdk/channel-outbound";
 import { describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../api.js";

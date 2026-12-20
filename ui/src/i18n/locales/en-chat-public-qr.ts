@@ -6,7 +6,7 @@ const enChatPublicQr = {
     publicQr: {
       label: "QR code for the public link",
       scan: "Scan to open the public link on another device.",
-      clawLabel: "Claw QR code for the public link",
+      auroLabel: "Auro QR code for the public link",
     },
   },
 } satisfies TranslationMap;

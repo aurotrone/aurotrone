@@ -1,6 +1,6 @@
 /// <reference lib="es2024.object" />
 
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   usageDailyModelIdentity,
   usageModelIdentity,

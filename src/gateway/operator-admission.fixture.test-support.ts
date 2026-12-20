@@ -356,8 +356,8 @@ async function durableDrain(fixture: AdmissionFixture, c: AdmissionCase) {
     });
     expect(c.queuedCalls).toBe(0);
     if (c.scenario === "owner-unavailable") {
-      assert(c.claw);
-      const authority = c.claw.authority;
+      assert(c.auro);
+      const authority = c.auro.authority;
       setOIdTunnelPrincipalLookup((key) => authority.currentPeer(key));
     }
     if (c.scenario === "plugin-owner-unavailable") {

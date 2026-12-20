@@ -1,12 +1,12 @@
-import type { ProcessAncestry, ProcessIdentity } from "@o/proc-safe/identity";
+import type { ProcessAncestry, ProcessIdentity } from "@aurotrone/proc-safe/identity";
 import { beforeEach, expect, it, vi } from "vitest";
 import { createManagedHandoffProcessIdentityReader } from "./update-managed-service-handoff-process.js";
 
 const readProcessAncestry = vi.hoisted(() =>
-  vi.fn<typeof import("@o/proc-safe/identity").readProcessAncestry>(),
+  vi.fn<typeof import("@aurotrone/proc-safe/identity").readProcessAncestry>(),
 );
-vi.mock("@o/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/identity")>()),
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/identity")>()),
   readProcessAncestry,
 }));
 vi.mock("../shared/pid-alive.js", async (importOriginal) => ({

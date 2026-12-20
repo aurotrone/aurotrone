@@ -5,7 +5,7 @@ import type {
   PortalListResult,
   PortalSummary,
   UiPortalPresentation,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { onCleanup, onSettled } from "solid-js";
 import type { ApplicationContext } from "../../app/context.ts";
 import { gatewayPresentationScope } from "../../app/gateway-presentation-scope.ts";

@@ -5,7 +5,7 @@ import type {
   QuestionRecord,
   QuestionResolveParams,
   QuestionResolveResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GatewayClientRequestError } from "../../packages/gateway-client/src/request-error.js";
 import { stripAnsi } from "../../packages/terminal-core/src/ansi.js";

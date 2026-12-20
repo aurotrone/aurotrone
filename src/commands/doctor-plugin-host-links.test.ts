@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { note } from "../../packages/terminal-core/src/note.js";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
@@ -46,7 +46,7 @@ function makePlugin({
   const staleHostDir = path.join(packageDir, "node_modules", "aurotrone");
   fs.mkdirSync(staleHostDir, { recursive: true });
   writeJson(packageDir, {
-    name: `@clawemail/${pluginId}`,
+    name: `@auroemail/${pluginId}`,
     version: "2026.7.1",
     peerDependencies: { aurotrone: ">=2026.7.1" },
     aurotrone: { extensions: ["./index.js"] },
@@ -167,7 +167,7 @@ it("relinks a cloned plugin without changing the source host link or package", a
   const clonedPackage = path.join(clonedState, "extensions", "email");
   fs.cpSync(packageDir, clonedPackage, { recursive: true, verbatimSymlinks: true });
   await writeInstallRecords(clonedState, {
-    email: { source: "clawhub", installPath: clonedPackage },
+    email: { source: "aurohub", installPath: clonedPackage },
   });
 
   await maybeRepairPluginRegistryState(doctorParams(clonedState, true));
@@ -209,7 +209,7 @@ it("reports a stale registered extensions-root host without changing it in read-
 });
 
 it.each([
-  ["an external registry-owned install", "external-owner/email", "clawhub"],
+  ["an external registry-owned install", "external-owner/email", "aurohub"],
   ["a developer-controlled path install", "extensions/email", "path"],
 ] as const)("does not repair %s", async (_name, relativePath, source) => {
   const stateDir = tempDirs.make("o-doctor-plugin-host-links-");
@@ -240,7 +240,7 @@ it.runIf(process.platform !== "win32").each([
   const packageDir = path.join(stateDir, "extensions", "email");
   fs.mkdirSync(path.dirname(packageDir), { recursive: true });
   fs.symlinkSync(targetDir, packageDir, "dir");
-  await writeInstallRecords(stateDir, { email: { source: "clawhub", installPath: packageDir } });
+  await writeInstallRecords(stateDir, { email: { source: "aurohub", installPath: packageDir } });
 
   await maybeRepairPluginRegistryState(doctorParams(stateDir, true));
 
@@ -253,8 +253,8 @@ it("reports a malformed registered package and still repairs its valid sibling",
   const email = makePlugin({ stateDir });
   fs.writeFileSync(path.join(broken.packageDir, "package.json"), "{", "utf8");
   await writeInstallRecords(stateDir, {
-    broken: { source: "clawhub", installPath: broken.packageDir },
-    email: { source: "clawhub", installPath: email.packageDir },
+    broken: { source: "aurohub", installPath: broken.packageDir },
+    email: { source: "aurohub", installPath: email.packageDir },
   });
 
   const issues = await detectPluginRegistryHealthIssues(doctorParams(stateDir, false));

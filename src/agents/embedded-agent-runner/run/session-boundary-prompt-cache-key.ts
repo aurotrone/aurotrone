@@ -1,4 +1,4 @@
-import { sha256HexPrefixCore } from "@o/normalization-core/node-crypto";
+import { sha256HexPrefixCore } from "@aurotrone/normalization-core/node-crypto";
 
 export function resolveSessionBoundaryPromptCacheKey(params: {
   api: string;

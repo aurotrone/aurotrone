@@ -1,7 +1,7 @@
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { parseConfiguredAcpSessionKey } from "../../acp/persistent-bindings.types.js";
 import type { OConfig } from "../../config/types.o.js";
 import type { ConversationRef } from "../../infra/outbound/session-binding-service.js";

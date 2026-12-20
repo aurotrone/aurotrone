@@ -1,6 +1,6 @@
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { ViteDevServer } from "vite";
 import { expect, it } from "vitest";
 import { captureRuntimeConfigAsyncReader } from "../../../src/config/config.ts";
@@ -36,7 +36,7 @@ const suite = createControlUiE2eSuite({
 const sessionKey = "agent:main:slack-inline-identity-proof";
 const authenticatedUser = "slack-proof-patrick@example.test";
 const source =
-  "<@U1111111111> (Slack Alice), ask <@U2222222222> (Roboclaw) to open a PR. Unknown: <@U3333333333>. Code: `<@U1111111111>`.";
+  "<@U1111111111> (Slack Alice), ask <@U2222222222> (Roboauro) to open a PR. Unknown: <@U3333333333>. Code: `<@U1111111111>`.";
 
 suite.define(() => {
   it("renders linked people and bot fallbacks through a real Gateway without rewriting code", async () => {
@@ -162,7 +162,7 @@ suite.define(() => {
               await mkdir(path.dirname(capture), { recursive: true });
               await transcript.screenshot({ path: capture });
             }
-            expect(await transcript.textContent()).toContain("@Gateway Alice, ask @Roboclaw");
+            expect(await transcript.textContent()).toContain("@Gateway Alice, ask @Roboauro");
             expect(await transcript.textContent()).toContain("<@U3333333333>");
             expect(await transcript.locator("code").textContent()).toBe("<@U1111111111>");
             await withTranscriptWriteSequence(scope, async (transcriptWriter) => {
@@ -196,7 +196,7 @@ suite.define(() => {
             });
             await expect
               .poll(() => transcript.textContent(), { timeout: 30_000 })
-              .toContain("Live: @Gateway Alice, ask @Roboclaw");
+              .toContain("Live: @Gateway Alice, ask @Roboauro");
           },
         );
       },

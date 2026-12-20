@@ -35,7 +35,7 @@ suite.define(() => {
               email: "member@example.test",
               displayName: "Member",
             },
-        link: { linked: true, hostname: "studio.claws.example.test" },
+        link: { linked: true, hostname: "studio.auros.example.test" },
         services: { issuerUrl: null, discoveryUrl: null, loaderDomain: null },
       };
       const scenario = {

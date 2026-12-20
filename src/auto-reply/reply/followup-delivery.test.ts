@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { describe, expect, it, vi } from "vitest";
 import { createRunEntryCandidatePlanner } from "../../agents/embedded-agent-runner/run-entry-runtime.js";
 import { createChatSendLateFollowupDisposition } from "../../gateway/server-methods/chat-send-late-followup.js";

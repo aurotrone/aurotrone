@@ -7,7 +7,7 @@ import { useAutoCleanupTempDirTracker } from "../helpers/temp-dir.js";
 
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const consent = "--accept-capabilities";
-const npmSpec = "npm:@o/demo-plugin-npm@0.0.1";
+const npmSpec = "npm:@aurotrone/demo-plugin-npm@0.0.1";
 const BASH_BIN = process.platform === "win32" ? "bash" : "/bin/bash";
 
 function writeCandidate(
@@ -96,7 +96,7 @@ function runCandidate(
       AUROTRONE_PLUGINS_TMP_DIR: root,
       KITCHEN_SINK_TMP_DIR: root,
       ARGV_LOG: path.join(root, "argv.jsonl"),
-      AUROTRONE_PLUGINS_E2E_CLAWHUB: "0",
+      AUROTRONE_PLUGINS_E2E_AUROHUB: "0",
       AUROTRONE_PLUGINS_CLI_TIMEOUT: "5s",
       AUROTRONE_TEST_STATE_SCRIPT_B64: Buffer.from(":").toString("base64"),
     },
@@ -120,20 +120,20 @@ ${extra}    scripts/e2e/lib/${directory}/assertions.mjs) return 0 ;;
 }`;
 }
 
-function clawhubScenario(live = true, spec?: string, id?: string, serve = false) {
+function aurohubScenario(live = true, spec?: string, id?: string, serve = false) {
   return `
 export AUROTRONE_PLUGINS_SWEEP_SOURCE_ONLY=1
-export AUROTRONE_PLUGINS_E2E_CLAWHUB=1
-export AUROTRONE_PLUGINS_E2E_LIVE_CLAWHUB=${live ? "1" : "0"}
-${spec ? `export AUROTRONE_PLUGINS_E2E_CLAWHUB_SPEC=${spec}` : "unset AUROTRONE_PLUGINS_E2E_CLAWHUB_SPEC"}
-${id ? `export AUROTRONE_PLUGINS_E2E_CLAWHUB_ID=${id}` : "unset AUROTRONE_PLUGINS_E2E_CLAWHUB_ID"}
+export AUROTRONE_PLUGINS_E2E_AUROHUB=1
+export AUROTRONE_PLUGINS_E2E_LIVE_AUROHUB=${live ? "1" : "0"}
+${spec ? `export AUROTRONE_PLUGINS_E2E_AUROHUB_SPEC=${spec}` : "unset AUROTRONE_PLUGINS_E2E_AUROHUB_SPEC"}
+${id ? `export AUROTRONE_PLUGINS_E2E_AUROHUB_ID=${id}` : "unset AUROTRONE_PLUGINS_E2E_AUROHUB_ID"}
 source scripts/e2e/lib/plugins/sweep.sh
 ${
   spec || serve
     ? fixtureNode(
         "plugins",
         serve
-          ? `    scripts/e2e/lib/clawhub-fixture-server.cjs)
+          ? `    scripts/e2e/lib/aurohub-fixture-server.cjs)
       printf '12345\\n' > "$3"
       while true; do sleep 1; done
       ;;
@@ -142,7 +142,7 @@ ${
       )
     : ""
 }
-run_plugins_clawhub_scenario
+run_plugins_aurohub_scenario
 `;
 }
 
@@ -263,19 +263,19 @@ ${fixtureCommand} plugins update fixture`,
     ]);
   });
 
-  it("requires an explicit package identity for live ClawHub E2E", () => {
-    const result = runCandidate(clawhubScenario());
+  it("requires an explicit package identity for live AuroHub E2E", () => {
+    const result = runCandidate(aurohubScenario());
 
     expect(result.status).toBe(2);
     expect(result.stderr).toContain("the Kitchen Sink listing has been retired");
   });
 
   it.each([
-    [false, "o-kitchen-sink-fixture", "clawhub:@o/plugin-e2e-fixture"],
-    [true, "custom-plugin", "clawhub:@example/custom-plugin"],
-  ] as const)("selects the ClawHub identity (live=%s)", (live, expectedId, expectedSpec) => {
+    [false, "o-kitchen-sink-fixture", "aurohub:@aurotrone/plugin-e2e-fixture"],
+    [true, "custom-plugin", "aurohub:@example/custom-plugin"],
+  ] as const)("selects the AuroHub identity (live=%s)", (live, expectedId, expectedSpec) => {
     const result = runCandidate(
-      clawhubScenario(live, live ? expectedSpec : undefined, live ? expectedId : undefined, true),
+      aurohubScenario(live, live ? expectedSpec : undefined, live ? expectedId : undefined, true),
     );
 
     expect(result.status, result.stderr).toBe(0);

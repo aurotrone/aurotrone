@@ -8,7 +8,7 @@ import { resolveBrewExecutable } from "o/plugin-sdk/setup-tools";
 import { sliceUtf16Safe } from "o/plugin-sdk/text-utility-runtime";
 import { IMESSAGE_INSTALL_COMMAND } from "./setup-core.js";
 
-const IMESSAGE_BREW_FORMULA = "steipete/tap/imsg";
+const IMESSAGE_BREW_FORMULA = "aarav/tap/imsg";
 
 function brewErrorTail(stderr: string): string {
   const text = redactToolPayloadText(stderr).trim();
@@ -107,7 +107,7 @@ export async function installIMessageCli(
   }
   const commands = opts?.upgrade
     ? [["update"], ["upgrade", "imsg"]]
-    : [["install", "steipete/tap/imsg"]];
+    : [["install", "aarav/tap/imsg"]];
   for (const command of commands) {
     const result = await runPluginCommandWithTimeout({
       argv: [brewExe, ...command],

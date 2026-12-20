@@ -1,4 +1,4 @@
-import { resolveAcpSessionCwd } from "@o/acp-core/runtime/session-identifiers";
+import { resolveAcpSessionCwd } from "@aurotrone/acp-core/runtime/session-identifiers";
 import type { AgentRunTerminalOutcome } from "../../agents/agent-run-terminal-outcome.js";
 import { persistAcpTurnTranscript } from "../../agents/command/transcript-persistence.js";
 import { resolveSessionStorePathCore } from "../../config/sessions.js";

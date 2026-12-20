@@ -1,5 +1,5 @@
 import path from "node:path";
-import { root, type Root } from "@o/fs-safe";
+import { root, type Root } from "@aurotrone/fs-safe";
 import { runOStateWriteTransaction } from "../state/o-state-db.js";
 import {
   executeSqliteQuerySync,

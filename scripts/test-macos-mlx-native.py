@@ -908,7 +908,7 @@ class Proof:
         self.begin(f"{name}: immutable source acquisition")
         exists = subprocess.run(["git", "cat-file", "-e", revision + "^{commit}"], cwd=self.checkout, env=self.env, capture_output=True).returncode == 0
         if not exists:
-            self.command(["git", "-c", "maintenance.auto=false", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-auto-maintenance", "--no-write-commit-graph", "--no-tags", "--no-prune", "--no-prune-tags", "--no-write-fetch-head", "--no-recurse-submodules", "--refmap=", "https://github.com/o/o.git", revision], 120)
+            self.command(["git", "-c", "maintenance.auto=false", "-c", "gc.auto=0", "fetch", "--depth=1", "--no-auto-maintenance", "--no-write-commit-graph", "--no-tags", "--no-prune", "--no-prune-tags", "--no-write-fetch-head", "--no-recurse-submodules", "--refmap=", "https://github.com/aurotrone/aurotrone.git", revision], 120)
         target = self.scratch / name
         target.mkdir()
         entries = self.git("ls-tree", "-r", revision, "--", PACKAGE, PROTOCOL).splitlines()

@@ -73,19 +73,19 @@ struct ShareDraftComposerTests {
     }
 
     @Test func `a shared link leaves only distinct text in the editable draft`() throws {
-        let url = try #require(URL(string: "https://github.com/o/o"))
+        let url = try #require(URL(string: "https://github.com/aurotrone/aurotrone"))
         let payload = SharedContentPayload(title: "o/o", url: url, text: "Shared from iOS.\nLook at this")
         #expect(ShareDraftComposer.draft(from: payload) == "Look at this")
         #expect(ShareDraftComposer.draft(from: SharedContentPayload(title: "T", url: url, text: nil)).isEmpty)
     }
 
     @Test func `the sent message keeps the page title and address after the typed words`() throws {
-        let url = try #require(URL(string: "https://github.com/o/o"))
+        let url = try #require(URL(string: "https://github.com/aurotrone/aurotrone"))
         let payload = SharedContentPayload(title: " o/o ", url: url, text: nil)
         #expect(ShareDraftComposer.message(draft: " Summarize this week ", payload: payload) ==
-            "Summarize this week\n\no/o\n\nhttps://github.com/o/o")
+            "Summarize this week\n\no/o\n\nhttps://github.com/aurotrone/aurotrone")
         #expect(ShareDraftComposer.message(draft: "", payload: payload) ==
-            "o/o\n\nhttps://github.com/o/o")
+            "o/o\n\nhttps://github.com/aurotrone/aurotrone")
     }
 
     @Test func `without a link the message is the draft`() {

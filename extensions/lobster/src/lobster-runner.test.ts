@@ -39,7 +39,7 @@ describe("createEmbeddedLobsterRunner", () => {
   beforeEach(() => {
     runRequest.mockReset();
     resumeRequest.mockReset();
-    vi.doMock("@clawdbot/lobster/core", () => ({
+    vi.doMock("@aurotrone/lobster/core", () => ({
       runToolRequest: runRequest,
       resumeToolRequest: resumeRequest,
     }));

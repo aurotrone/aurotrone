@@ -1,4 +1,4 @@
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { t } from "../../i18n/index.ts";
 import { registerSkillWorkshopEnglish } from "../../i18n/locales/en-skill-workshop.ts";
 import { resolveEditableSnapshotConfig } from "../../lib/config/config-state-model.ts";

@@ -109,7 +109,7 @@ stages.subscribe(observe);
 const request = {
   repository: {
     agentId: "main",
-    url: "https://github.com/o/o.git",
+    url: "https://github.com/aurotrone/aurotrone.git",
     baseCommit: values.commit,
   },
   executionMode: "worker-turn" as const,

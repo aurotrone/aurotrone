@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core";
 import {
   isDefaultAgentRuntimeId,
   normalizeOptionalAgentRuntimeId,

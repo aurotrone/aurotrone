@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import type { Root } from "@o/fs-safe";
-import { readRegularFileSync } from "@o/fs-safe/advanced";
+import type { Root } from "@aurotrone/fs-safe";
+import { readRegularFileSync } from "@aurotrone/fs-safe/advanced";
 import { pathMayExistSync } from "./path-existence.js";
 import {
   moveLegacyMigrationFileNoReplace,

@@ -1,5 +1,5 @@
 import { CallToolResultSchema } from "@modelcontextprotocol/core";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runWithAgentToolExecutionContext } from "../../packages/agent-core/src/tool-execution-context.js";
 import { GatewayClientRequestError } from "../../packages/gateway-client/src/request-error.js";

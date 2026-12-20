@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { MsgContext } from "../auto-reply/templating.js";
 import type { OConfig } from "../config/types.js";
 import { logVerbose, shouldLogVerbose } from "../globals.js";

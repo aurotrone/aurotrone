@@ -1,4 +1,4 @@
-import type { BoardGetParams } from "@o/gateway-protocol";
+import type { BoardGetParams } from "@aurotrone/gateway-protocol";
 export type ControlUiComponentHandle<T> = {
   update: (props: T) => void;
   dispose: () => void;

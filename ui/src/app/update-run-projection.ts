@@ -1,4 +1,4 @@
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { UPDATE_RUN_PHASES } from "../../../packages/gateway-protocol/src/update-run-vocabulary.js";
 import {
   formatDurationCompact,

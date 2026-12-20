@@ -1,6 +1,6 @@
 import { channel } from "node:diagnostics_channel";
 import { MessageChannel, MessagePort, receiveMessageOnPort } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import * as admission from "../../infra/sqlite-worker-operation-admission.js";
 import { sessionChanges, type SessionRowFacts } from "../../sessions/session-row-changes.js";

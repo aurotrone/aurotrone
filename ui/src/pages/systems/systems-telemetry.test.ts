@@ -1,4 +1,4 @@
-import type { EnvironmentSummary } from "@o/gateway-protocol";
+import type { EnvironmentSummary } from "@aurotrone/gateway-protocol";
 import { describe, expect, it } from "vitest";
 import type { SystemsInventoryRow } from "./systems-data.ts";
 import {

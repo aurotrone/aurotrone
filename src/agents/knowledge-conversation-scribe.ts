@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export class ConversationScribeWork {
   private readonly listed = new Map<string, number | undefined>();

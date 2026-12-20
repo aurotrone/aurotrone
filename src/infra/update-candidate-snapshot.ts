@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { ensureAbsoluteDirectory } from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { ensureAbsoluteDirectory } from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { redactSupportString } from "../logging/diagnostic-support-redaction.js";
 import { hasCommandProcessCleanupError } from "../process/exec-result.js";

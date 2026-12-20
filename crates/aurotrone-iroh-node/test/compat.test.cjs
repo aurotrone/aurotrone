@@ -70,16 +70,16 @@ describe("compat via a local iroh-relay", { skip: noRelay }, () => {
         await ts?.stop();
       });
 
-      test("GET /claw/hello -> 200 JSON", async () => {
-        const r = await tunnelFetch(conn, { path: "/claw/hello" });
+      test("GET /auro/hello -> 200 JSON", async () => {
+        const r = await tunnelFetch(conn, { path: "/auro/hello" });
         assert.equal(r.head.status, 200);
         assert.equal(JSON.parse(r.body).ok, true);
         assert.equal(conn.pathKind(), "relay");
       });
 
-      test("GET /claw/blob 5 MiB, every byte = i % 251", async () => {
+      test("GET /auro/blob 5 MiB, every byte = i % 251", async () => {
         const n = 5 << 20;
-        const r = await tunnelFetch(conn, { path: "/claw/blob?n=" + n });
+        const r = await tunnelFetch(conn, { path: "/auro/blob?n=" + n });
         assert.equal(r.body.length, n);
         for (let i = 0; i < n; i++) {
           if (r.body[i] !== i % 251) {
@@ -88,20 +88,20 @@ describe("compat via a local iroh-relay", { skip: noRelay }, () => {
         }
       });
 
-      test("POST /claw/echo 3 MiB intact", async () => {
+      test("POST /auro/echo 3 MiB intact", async () => {
         const data = crypto.randomBytes(3 << 20);
-        const r = await tunnelFetch(conn, { method: "POST", path: "/claw/echo" }, data);
+        const r = await tunnelFetch(conn, { method: "POST", path: "/auro/echo" }, data);
         assert.equal(sha256(r.body), sha256(data));
       });
 
-      test("/claw/fail -> stream reset code 3", async () => {
-        await assert.rejects(tunnelFetch(conn, { path: "/claw/fail" }), /3/);
+      test("/auro/fail -> stream reset code 3", async () => {
+        await assert.rejects(tunnelFetch(conn, { path: "/auro/fail" }), /3/);
       });
 
       test("WS echo: text, binary, close", async () => {
         const { send, recv } = await conn.openBi();
         await send.write(
-          frame(Buffer.from(JSON.stringify({ kind: "ws", path: "/claw", headers: [] }))),
+          frame(Buffer.from(JSON.stringify({ kind: "ws", path: "/auro", headers: [] }))),
         );
         const fr = new Frames(recv);
         assert.equal(JSON.parse((await fr.next()).toString()).status, 101);

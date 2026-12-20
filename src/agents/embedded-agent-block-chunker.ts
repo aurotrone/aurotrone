@@ -1,8 +1,8 @@
 import {
   findGraphemeChunkEnd,
   firstGraphemeClusterLength,
-} from "@o/normalization-core/grapheme";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/grapheme";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { FenceSpan } from "../../packages/markdown-core/src/fences.js";
 import {
   findFenceSpanAt,

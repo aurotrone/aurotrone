@@ -1,4 +1,4 @@
-import { normalizeMainKey, parseAgentSessionKeyParts } from "@o/session-url-contract";
+import { normalizeMainKey, parseAgentSessionKeyParts } from "@aurotrone/session-url-contract";
 import { createMemo } from "solid-js";
 import { projectGateway } from "../reactive/application.ts";
 import { useOptionalApplication } from "../reactive/context.ts";

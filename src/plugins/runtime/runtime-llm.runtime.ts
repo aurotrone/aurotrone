@@ -1,5 +1,5 @@
-import { asFiniteNumber } from "@o/normalization-core";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asFiniteNumber } from "@aurotrone/normalization-core";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { splitTrailingAuthProfile } from "../../agents/model-ref-profile.js";
 import type { ModelRef } from "../../agents/model-ref-shared.js";
 import { normalizeModelRef } from "../../agents/model-selection-normalize.js";

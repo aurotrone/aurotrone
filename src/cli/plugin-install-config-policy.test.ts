@@ -47,7 +47,7 @@ it.each([
   ["official-demo", false, true],
   ["@fixture/recovery", true, false],
   ["@fixture/recovery@1.2.3", true, false],
-  ["clawhub:@fixture/recovery@1.2.3", true, false],
+  ["aurohub:@fixture/recovery@1.2.3", true, false],
 ] as const)("respects %s source ownership (recovery=%s)", (spec, allowed, ownsRecovery) => {
   catalog(allowed);
   expect(resolvePluginInstallRequestContext({ rawSpec: spec })).toEqual({
@@ -66,7 +66,7 @@ it.each([
   expect(parse(spec)).toBe(ownsRecovery && allowed);
 });
 
-it.each(["npm", "clawhub"] as const)(
+it.each(["npm", "aurohub"] as const)(
   "honors explicit %s source over catalog identity",
   (source) => {
     catalog();

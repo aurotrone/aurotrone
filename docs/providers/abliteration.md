@@ -14,7 +14,7 @@ auth, and config; Abliteration-specific values are below.
 | Property        | Value                                         |
 | --------------- | --------------------------------------------- |
 | Provider id     | `abliteration`                                |
-| Package         | `@o/abliteration-provider`             |
+| Package         | `@aurotrone/abliteration-provider`             |
 | Auth env vars   | `ABLITERATION_API_KEY` (primary), `ABLIT_KEY` |
 | Onboarding flag | `--auth-choice abliteration-api-key`          |
 | Direct CLI flag | `--abliteration-api-key <key>`                |

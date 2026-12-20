@@ -21,7 +21,7 @@ For frame shapes, the handshake, errors, and the complete method surface, read t
 Install the verified stable release, `2026.8.1`, with exact version pins:
 
 ```bash
-npm install --save-exact @o/gateway-client@2026.8.1 @o/gateway-protocol@2026.8.1
+npm install --save-exact @aurotrone/gateway-client@2026.8.1 @aurotrone/gateway-protocol@2026.8.1
 ```
 
 If an existing lockfile still pins either package to the reserved `0.0.0`
@@ -35,16 +35,16 @@ its own package versions and dist-tags. Pin and test the client and Gateway
 versions together, and check the [wire-version rules](/gateway/clients#track-protocol-versions)
 before upgrading. The `2026.8.1` client pins protocol package `2026.8.1` exactly.
 
-- [`@o/gateway-protocol`](https://www.npmjs.com/package/@o/gateway-protocol)
+- [`@aurotrone/gateway-protocol`](https://www.npmjs.com/package/@aurotrone/gateway-protocol)
   provides schemas, runtime validators, TypeScript types, client identity and
   capability registries, structured error readers, and protocol version constants.
   Its npm tarball also includes the generated
-  [`protocol.schema.json`](https://unpkg.com/@o/gateway-protocol@2026.8.1/protocol.schema.json)
+  [`protocol.schema.json`](https://unpkg.com/@aurotrone/gateway-protocol@2026.8.1/protocol.schema.json)
   machine-readable contract. Download it as a file; it is not an exported package
   import subpath.
-- [`@o/gateway-client`](https://www.npmjs.com/package/@o/gateway-client)
+- [`@aurotrone/gateway-client`](https://www.npmjs.com/package/@aurotrone/gateway-client)
   is the reference connection implementation. Import the package root for the Node
-  client and `@o/gateway-client/browser` for the browser-safe protocol,
+  client and `@aurotrone/gateway-client/browser` for the browser-safe protocol,
   device-auth, and reconnect helpers.
 
 These package releases declare Node.js `>=22.19.0`. The Node entry includes the `ws`
@@ -100,7 +100,7 @@ not grant authorization. Import names from `GATEWAY_CLIENT_CAPS` instead of
 duplicating string literals:
 
 ```ts
-import { GATEWAY_CLIENT_CAPS } from "@o/gateway-protocol/client-info";
+import { GATEWAY_CLIENT_CAPS } from "@aurotrone/gateway-protocol/client-info";
 
 const caps = [GATEWAY_CLIENT_CAPS.TOOL_EVENTS];
 ```
@@ -349,7 +349,7 @@ release-vintage metadata and required scope metadata for core methods, but a wir
 version bump is still an explicit breaking event for third-party clients. Pin the
 package versions you test, upgrade the client and Gateway together when the wire
 version changes, and review the
-[Aurotrone changelog](https://github.com/o/o/blob/main/CHANGELOG.md)
+[Aurotrone changelog](https://github.com/aurotrone/aurotrone/blob/main/CHANGELOG.md)
 before each upgrade.
 
 ## Related

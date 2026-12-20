@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { hasErrnoCode } from "../errno.js";
 import { parseGatewayLockPayload } from "../gateway-lock-payload.js";
 import { decodeGatewayOwnerLease } from "../gateway-owner-lease.read.js";

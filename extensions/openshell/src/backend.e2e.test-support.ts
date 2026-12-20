@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { SandboxBackendHandle, SandboxFsBridge } from "o/plugin-sdk/sandbox";
 import { expect } from "vitest";
 import { z } from "zod";

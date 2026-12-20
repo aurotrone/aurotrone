@@ -16,7 +16,7 @@ Turns without a source conversation, such as operator CLI turns, return their fi
 
 ## Requirements
 
-- The official `@o/codex` plugin installed. Include `codex` in
+- The official `@aurotrone/codex` plugin installed. Include `codex` in
   `plugins.allow` if your config uses an allowlist.
 - Managed Codex app-server `0.160.0` or newer. The plugin ships `@openai/codex` `0.179.0` and can use a [newer installed Codex](/plugins/codex-harness/app-server-transport#newer-installed-codex) from `PATH`.
 - Custom, remote, and macOS desktop-owned app-servers must report version `0.149.0` or newer. Newer versions continue with a compatibility warning.
@@ -30,7 +30,7 @@ For every setting, see [Codex plugin config fields](/plugins/codex-harness/confi
 Install the official plugin, then sign in with Codex OAuth:
 
 ```bash
-aurotrone plugins install @o/codex
+aurotrone plugins install @aurotrone/codex
 aurotrone models auth login --provider openai
 ```
 
@@ -236,5 +236,5 @@ After included usage is exhausted, ordinary requests may consume credits under y
 - [OpenAI provider](/providers/openai)
 - [OpenAI Codex help](https://help.openai.com/en/collections/14937394-codex)
 - [Agent harness plugins](/plugins/sdk-agent-harness)
-- [Testing](https://github.com/o/o/blob/main/contributing/help/testing-live.md#live-codex-app-server-harness-smoke)
+- [Testing](https://github.com/aurotrone/aurotrone/blob/main/contributing/help/testing-live.md#live-codex-app-server-harness-smoke)
 - [ACP agents — setup](/tools/acp-agents-setup) — configuring this harness as an ACP agent

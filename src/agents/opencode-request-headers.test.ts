@@ -3,9 +3,9 @@ import {
   createApiRegistry,
   createNodeLlmRuntime,
   runWithAiTransportHost,
-} from "@o/ai";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
-import { createBoundaryAwareStreamFnForModel } from "@o/ai/transports";
+} from "@aurotrone/ai";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
+import { createBoundaryAwareStreamFnForModel } from "@aurotrone/ai/transports";
 import { afterEach, expect, it, vi } from "vitest";
 import { createAnthropicResponse } from "../../packages/ai/src/provider-transport-parity.test-support.js";
 import { createSseResponse } from "../../packages/ai/src/transports/anthropic-transport-stream.test-support.js";

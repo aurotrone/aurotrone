@@ -1,10 +1,10 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { finiteSecondsToTimerSafeMilliseconds } from "@o/normalization-core/number-coercion";
+import { finiteSecondsToTimerSafeMilliseconds } from "@aurotrone/normalization-core/number-coercion";
 import {
   asOptionalObjectRecord,
   asOptionalRecord,
-} from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { composeSessionSourceAssertion } from "../../../config/sessions/session-source-authority.js";
 import type { AgentRuntimeIdentity } from "../../../gateway/agent-runtime-identity-token.js";
 import { withInProcessAgentRuntimeIdentity } from "../../../gateway/in-process-agent-runtime-identity.js";

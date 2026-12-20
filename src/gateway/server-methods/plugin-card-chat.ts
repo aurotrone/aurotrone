@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { runOutsideAsyncWorkScope } from "../../shared/async-work-scope.js";
 import { handleTrustedInternalChatSend } from "./chat-send-handler.js";
 import { bindGatewayRequestHandlerMutationAuthority } from "./session-mutation-guards.js";

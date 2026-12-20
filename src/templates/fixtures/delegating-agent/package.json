@@ -2,5 +2,5 @@
   "name": "@acme/delegating-agent",
   "version": "1.0.0",
   "type": "module",
-  "aurotrone": { "template": "CLAW.md" }
+  "aurotrone": { "template": "AURO.md" }
 }

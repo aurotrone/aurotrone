@@ -157,7 +157,7 @@ describe("plugin HTTP route runtime scopes", () => {
       const device = {
         kind: "owner" as const,
         peerKey: `iroh:${"ef".repeat(32)}`,
-        authority: { clawId: "route-claw", rootPub: "route-root", listedSeq: 1 },
+        authority: { auroId: "route-auro", rootPub: "route-root", listedSeq: 1 },
       };
       let scope: RuntimeScope;
       const response = await invoke(

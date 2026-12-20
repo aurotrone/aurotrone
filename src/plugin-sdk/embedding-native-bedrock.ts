@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { sanitizeAndNormalizeEmbedding } from "../../packages/memory-host-sdk/src/host/embedding-vectors.js";
 
 export type BedrockEmbeddingFamily =

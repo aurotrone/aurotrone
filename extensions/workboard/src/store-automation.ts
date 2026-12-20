@@ -1,4 +1,4 @@
-import type { WorkboardAutomation, WorkboardWorkspaceAccess } from "@o/workboard-contract";
+import type { WorkboardAutomation, WorkboardWorkspaceAccess } from "@aurotrone/workboard-contract";
 import type { WorkboardLinkedCreateInput } from "./store-inputs.js";
 import { normalizeAutomation, normalizeBoundedString } from "./store-normalizers.js";
 import { isAbsoluteWorkspacePath } from "./workspace-path.js";

@@ -16,13 +16,13 @@ struct DashboardDownloadNavigationTests {
         <!doctype html><html><head><title>File download</title>
         <style>body{font:18px system-ui;background:#202427;color:#eee;padding:80px 50px}
         button{font:inherit;padding:12px 24px}p{color:#bbc0c6}</style></head>
-        <body><h1>ghost-claw-theme.zip</h1><p>Download the theme archive.</p>
+        <body><h1>ghost-auro-theme.zip</h1><p>Download the theme archive.</p>
         <button id="download">Download</button><script>
         document.querySelector('button').onclick = () => {
           const bytes = Uint8Array.from(atob('\(bytes.base64EncodedString())'), c => c.charCodeAt(0));
           const url = URL.createObjectURL(new Blob([bytes], {type:'text/plain'}));
           const link = document.createElement('a');
-          link.href = url; link.download = 'ghost-claw-theme.zip'; link.click();
+          link.href = url; link.download = 'ghost-auro-theme.zip'; link.click();
           setTimeout(() => URL.revokeObjectURL(url), 0);
         };
         </script></body></html>
@@ -48,7 +48,7 @@ struct DashboardDownloadNavigationTests {
         let panel = try #require(
             controller.window?.attachedSheet as? NSSavePanel,
             "Download must present Save instead of navigating to ZIP bytes")
-        #expect(panel.nameFieldStringValue == "ghost-claw-theme.zip")
+        #expect(panel.nameFieldStringValue == "ghost-auro-theme.zip")
         if proof {
             // The OS hosts Save out of process. A VM UI driver must confirm the real dialog.
             FileHandle.standardOutput.write(Data("DOWNLOAD_PROOF_READY_FOR_SAVE\n".utf8))
@@ -66,7 +66,7 @@ struct DashboardDownloadNavigationTests {
         #expect(controller.webView.url == server.url())
         #expect(try await controller.webView
             .evaluateJavaScript("document.querySelector('h1')?.textContent") as? String ==
-            "ghost-claw-theme.zip")
+            "ghost-auro-theme.zip")
         if proof { try await Task.sleep(for: .seconds(4)) }
     }
 }

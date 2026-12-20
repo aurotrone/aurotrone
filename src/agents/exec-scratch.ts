@@ -1,4 +1,4 @@
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
 import { resolveStateDir } from "../config/state-dir.js";
 import {
   assertFsSafeFilesystemSuccess,

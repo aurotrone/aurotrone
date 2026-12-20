@@ -1,4 +1,4 @@
-import type { ModelCatalogModel } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelCatalogModel } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { expect, it } from "vitest";
 import { projectModelProfileDefaultValue } from "./provider-manifest-defaults-values.js";
 

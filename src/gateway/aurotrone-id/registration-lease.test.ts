@@ -6,9 +6,9 @@ type LeasePin = NonNullable<ReturnType<LeaseParams["signer"]["pin"]>>;
 type LeaseTransport = LeaseParams["transport"];
 type LeaseAnswer = Awaited<ReturnType<LeaseTransport["lease"]>>;
 
-const pin: LeasePin = { clawId: "claw-1", bindingDigest: "d".repeat(43) };
+const pin: LeasePin = { auroId: "auro-1", bindingDigest: "d".repeat(43) };
 const binding = {
-  clawId: pin.clawId,
+  auroId: pin.auroId,
   generation: "g1",
   rootPin: "r".repeat(43),
   bindingDigest: pin.bindingDigest,
@@ -20,7 +20,7 @@ function harness(answers: Array<LeaseAnswer | Error>) {
   let pinned: LeasePin | null = pin;
   const transport: LeaseTransport = {
     challenge: async () => "c".repeat(43),
-    async lease(_clawId, statement) {
+    async lease(_auroId, statement) {
       requests.push(JSON.parse(statement));
       const next = answers.shift() ?? new Error("unplanned lease request");
       if (next instanceof Error) {
@@ -67,7 +67,7 @@ describe("registration lease", () => {
       lease.start();
       await vi.advanceTimersByTimeAsync(held ? 3000 : 0);
       expect(lease.current(binding)).toBeNull();
-      expect(lease.status()).toEqual({ state: "unlinked", clawId: pin.clawId });
+      expect(lease.status()).toEqual({ state: "unlinked", auroId: pin.auroId });
       setPin(null);
       await vi.advanceTimersByTimeAsync(1000);
       expect(lease.status()).toEqual({ state: "checking" });
@@ -76,14 +76,14 @@ describe("registration lease", () => {
     },
   );
 
-  it("accepts only a retirement response for the requested claw from the lease endpoint", async () => {
+  it("accepts only a retirement response for the requested auro from the lease endpoint", async () => {
     const lease = (body: unknown, status = 410) =>
       createLeaseTransport("https://discovery.test", async () =>
         Response.json(body, { status }),
-      ).lease(pin.clawId, "statement", new AbortController().signal);
-    const result = { status: "unlinked", clawId: pin.clawId };
+      ).lease(pin.auroId, "statement", new AbortController().signal);
+    const result = { status: "unlinked", auroId: pin.auroId };
     await expect(lease(result)).resolves.toEqual({ status: "unlinked" });
-    await expect(lease({ ...result, clawId: "other" })).rejects.toThrow();
+    await expect(lease({ ...result, auroId: "other" })).rejects.toThrow();
     await expect(lease({})).rejects.toThrow();
     await expect(lease(result, 404)).rejects.toThrow();
   });
@@ -285,7 +285,7 @@ describe("registration lease", () => {
     const lease = createRegistrationLease({
       transport: {
         challenge: async () => "c".repeat(43),
-        lease: (_clawId, statement, signal) => {
+        lease: (_auroId, statement, signal) => {
           const op = JSON.parse(statement).op;
           ops.push(op);
           if (op === "renew" && stall) {
@@ -339,7 +339,7 @@ describe("registration lease", () => {
     const lease = createRegistrationLease({
       transport: {
         challenge: async () => "c".repeat(43),
-        lease: async (_clawId, statement) => {
+        lease: async (_auroId, statement) => {
           ops.push(JSON.parse(statement).op);
           return { status: "granted", holder, validForMs: 3_000, current: "head" };
         },

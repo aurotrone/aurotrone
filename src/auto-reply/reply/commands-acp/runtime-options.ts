@@ -1,6 +1,6 @@
-import { resolveAcpSessionIdentifierLinesFromIdentity } from "@o/acp-core/runtime/session-identifiers";
-import { timestampMsToIsoString } from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { resolveAcpSessionIdentifierLinesFromIdentity } from "@aurotrone/acp-core/runtime/session-identifiers";
+import { timestampMsToIsoString } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { getAcpSessionManager } from "../../../acp/control-plane/manager.js";
 import {
   parseRuntimeTimeoutSecondsInput,

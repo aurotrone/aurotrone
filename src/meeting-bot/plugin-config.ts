@@ -1,8 +1,8 @@
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   buildMeetingConfigAudioCommands,
   resolveMeetingChromeConfig,

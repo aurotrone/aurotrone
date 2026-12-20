@@ -234,7 +234,7 @@ canonical_release_body_matches "$NOTES_FILE"
             "This release is Aurotrone from the end of August 2026, plus critical security updates, " +
             "reliability and performance fixes, and features like new model support. " +
             "The latest version of Aurotrone at the time of this release is " +
-            "[2026.9.6](https://github.com/o/o/releases#release-v2026.9.6)\n\n",
+            "[2026.9.6](https://github.com/aurotrone/aurotrone/releases#release-v2026.9.6)\n\n",
         ),
       ).toBe(true);
     } else {

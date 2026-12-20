@@ -1,23 +1,23 @@
 import { randomUUID } from "node:crypto";
-import { attachmentClassFromMime } from "@o/media-core/attachment-classify";
+import { attachmentClassFromMime } from "@aurotrone/media-core/attachment-classify";
 import {
   detectMime,
   FILE_TYPE_SNIFF_MAX_BYTES,
   getFileExtension,
   mimeTypeFromFilePath,
-} from "@o/media-core/mime";
+} from "@aurotrone/media-core/mime";
 import {
   asPositiveFiniteNumber,
   resolveIntegerOption,
   resolveOptionalIntegerOption,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/string-coerce";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { Type, type Static } from "typebox";
 import type { OConfig } from "../../config/types.o.js";
 import { sha256Hex } from "../../infra/crypto-digest.js";

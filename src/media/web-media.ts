@@ -1,19 +1,19 @@
 import { createHash } from "node:crypto";
 import { lstat, realpath } from "node:fs/promises";
 import path from "node:path";
-import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@o/fs-safe/advanced";
-import { maxBytesForKind, type MediaKind } from "@o/media-core/constants";
-import { basenameFromAnyPath, extnameFromAnyPath } from "@o/media-core/file-name";
+import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@aurotrone/fs-safe/advanced";
+import { maxBytesForKind, type MediaKind } from "@aurotrone/media-core/constants";
+import { basenameFromAnyPath, extnameFromAnyPath } from "@aurotrone/media-core/file-name";
 import {
   detectMime,
   extensionForMime,
   kindFromMime,
   mimeTypeFromFilePath,
   normalizeMimeType,
-} from "@o/media-core/mime";
-import { hasHttpUrlPrefix } from "@o/net-policy/url-protocol";
-import { floorPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { uniqueValues } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/media-core/mime";
+import { hasHttpUrlPrefix } from "@aurotrone/net-policy/url-protocol";
+import { floorPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { uniqueValues } from "@aurotrone/normalization-core/string-normalization";
 import { resolveCanvasHttpPathToLocalPath } from "../canvas/documents.js";
 import { logVerbose } from "../globals.js";
 import { formatErrorMessage } from "../infra/errors.js";

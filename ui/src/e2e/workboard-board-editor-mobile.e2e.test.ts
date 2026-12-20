@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { createDefaultWorkboardSessionsBoardSpec } from "@o/workboard-contract";
+import { createDefaultWorkboardSessionsBoardSpec } from "@aurotrone/workboard-contract";
 import { expect, it } from "vitest";
 import { createControlUiE2eArtifactDir } from "../test-helpers/control-ui-e2e-artifacts.ts";
 import {

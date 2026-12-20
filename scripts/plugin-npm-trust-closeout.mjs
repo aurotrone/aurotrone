@@ -100,7 +100,7 @@ export function planPluginNpmTrustCloseout(input) {
       continue;
     }
     const packageName = new RegExp(
-      "^Publish plugin npm package [(](@o/[a-z0-9][a-z0-9._-]*)[)]$",
+      "^Publish plugin npm package [(](@aurotrone/[a-z0-9][a-z0-9._-]*)[)]$",
       "u",
     ).exec(job.name)?.[1];
     requireValue(

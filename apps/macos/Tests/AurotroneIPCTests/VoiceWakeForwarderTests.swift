@@ -33,12 +33,12 @@ import Testing
             transcript: "hello world",
             sessionKey: entry.key,
             routeEntries: [entry],
-            voiceWakeTrigger: "open claw")
+            voiceWakeTrigger: "open auro")
 
         #expect(opts.sessionKey == "agent:main:telegram:group:6812765697")
         #expect(opts.channel == .telegram)
         #expect(opts.to == "telegram:6812765697")
-        #expect(opts.voiceWakeTrigger == "open claw")
+        #expect(opts.voiceWakeTrigger == "open auro")
         #expect(opts.thinking == nil)
         #expect(opts.deliver == true)
     }

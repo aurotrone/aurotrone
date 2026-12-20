@@ -1,4 +1,4 @@
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
 import { parseGitPluginSpec } from "../plugins/git-source-spec.js";
 import {
   pluginInstallRequiresLocalHost,
@@ -11,10 +11,10 @@ export function validateSystemAgentPluginInstallSpec(spec: string): string | nul
     return "Plugin install spec is required.";
   }
   if (/\s/.test(trimmed)) {
-    return "Aurotrone plugin install accepts one npm, ClawHub, or git: package spec.";
+    return "Aurotrone plugin install accepts one npm, AuroHub, or git: package spec.";
   }
   if (/^(?:\.{1,2}\/|\/|~\/|file:|https?:)/i.test(trimmed)) {
-    return "Aurotrone plugin install accepts npm, ClawHub, or remote git: specs, not local paths or archive URLs.";
+    return "Aurotrone plugin install accepts npm, AuroHub, or remote git: specs, not local paths or archive URLs.";
   }
   const plan = resolvePluginInstallSourcePlan({ raw: trimmed, mode: "install" });
   if (!plan.ok) {

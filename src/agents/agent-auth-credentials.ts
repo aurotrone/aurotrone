@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { parseSecretRef } from "../config/types.secrets.js";
 import type {

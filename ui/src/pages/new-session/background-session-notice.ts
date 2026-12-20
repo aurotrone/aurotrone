@@ -1,4 +1,4 @@
-import { sleepWithAbort } from "@o/retry";
+import { sleepWithAbort } from "@aurotrone/retry";
 import type { AgentWaitResult } from "../../../../src/agents/run-wait.types.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { ApplicationContext } from "../../app/context.ts";

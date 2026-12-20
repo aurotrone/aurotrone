@@ -66,7 +66,7 @@ describe("root command descriptions", () => {
     expect([...commands.keys()]).toEqual(
       expect.arrayContaining(["setup", "crestodian", "mcp", "agent", "agents", "templates"]),
     );
-    for (const retired of ["tasks", "claws"]) {
+    for (const retired of ["tasks", "auros"]) {
       expect(commands.has(retired), retired).toBe(false);
     }
     for (const descriptor of [...getCoreCliCommandDescriptors(), ...getSubCliEntriesCore()]) {
@@ -104,7 +104,7 @@ describe("root command descriptions", () => {
   });
 
   it("keeps startup policy catalog paths registered or explicitly reserved", async () => {
-    vi.stubEnv("AUROTRONE_EXPERIMENTAL_CLAWS", "");
+    vi.stubEnv("AUROTRONE_EXPERIMENTAL_AUROS", "");
     const program = await registerAllBuiltInCommands();
 
     vi.stubEnv("AUROTRONE_ENABLE_PRIVATE_QA_CLI", "1");

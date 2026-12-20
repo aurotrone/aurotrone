@@ -2,7 +2,7 @@ import { z } from "zod";
 import { isMemberRole } from "../../../packages/o-id-protocol/src/statements/validate.js";
 
 const listingLineageSchema = z.strictObject({
-  clawId: z.string().min(1).max(256),
+  auroId: z.string().min(1).max(256),
   rootPub: z.string().min(1).max(256),
 });
 const sourceFields = {
@@ -33,7 +33,7 @@ const identity = z
   .refine((value) => Boolean(value.trim()) && value.isWellFormed());
 export const generationLineageSchema = z.strictObject({
   v: z.literal(2),
-  clawId: identity,
+  auroId: identity,
   generation: identity,
 });
 export const scheduleLineageSchema = z.union([listingLineageSchema, generationLineageSchema]);

@@ -560,7 +560,7 @@ it("canonicalizes undefined fields and preserves empty instruction snapshots in 
   const mutate = mutationExpectations(store, identity);
   const contextEngine = {
     schemaVersion: 1 as const,
-    engineId: "lossless-claw",
+    engineId: "lossless-auro",
     policyFingerprint: "policy-1",
   };
 

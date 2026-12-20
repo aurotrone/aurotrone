@@ -14,8 +14,8 @@ Connect Aurotrone agents to Buzz rooms.
 
 ## Distribution
 
-- Package: `@o/buzz`
-- Install route: npm or ClawHub: `@o/buzz`
+- Package: `@aurotrone/buzz`
+- Install route: npm or AuroHub: `@aurotrone/buzz`
 
 ## Surface
 

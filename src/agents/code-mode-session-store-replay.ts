@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export const CODE_MODE_STORE_CUSTOM_TYPE = "o.code-mode-store";
 export type CodeModeStoreWrites = Map<string, { value: unknown; networkContent: boolean } | null>;

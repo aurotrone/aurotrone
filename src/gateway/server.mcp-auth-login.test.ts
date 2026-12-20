@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { WebSocket } from "ws";
 import type { McpAuthLoginLinkResult } from "../../packages/gateway-protocol/src/index.js";

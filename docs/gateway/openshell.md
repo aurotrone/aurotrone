@@ -62,7 +62,7 @@ reach a background service.
 ## Quick start
 
 ```bash
-aurotrone plugins install @o/openshell-sandbox
+aurotrone plugins install @aurotrone/openshell-sandbox
 ```
 
 ```json5
@@ -541,7 +541,7 @@ aurotrone logs --follow
 ```
 
 - **Plugin missing or backend unavailable:** Install
-  `@o/openshell-sandbox`, set `plugins.entries.openshell.enabled: true`,
+  `@aurotrone/openshell-sandbox`, set `plugins.entries.openshell.enabled: true`,
   validate the config, and restart the Aurotrone Gateway. Run
   `aurotrone plugins inspect openshell --runtime --json` to check the running
   Gateway rather than only the on-disk plugin registration.

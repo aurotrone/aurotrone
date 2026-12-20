@@ -167,7 +167,7 @@ selected isolated session. Never use an operator Gateway or daily-use simulator.
 recognized mode skips; the ordinary unpaired test skips while the flag is set.
 
 Prepare owned copies of the fixtures and Gateway recipe from the
-[qualification artifacts](https://github.com/o/o/pull/191514#issuecomment-6596234392),
+[qualification artifacts](https://github.com/aurotrone/aurotrone/pull/191514#issuecomment-6596234392),
 recording any checkout/hold-path adaptations and hashes. For `wire`, start
 `node share-wire-fixture.cjs` on `127.0.0.1:19876` and manually prepare the Share
 relay for that fixture. For `gateway`, start `node share-provider-fixture.cjs` and
@@ -415,7 +415,7 @@ Gateway send pushes only to iOS devices paired with it.
 - Gateway connection via discovery or manual host/port with TLS fingerprint trust prompt.
 - One Chat surface for text, realtime voice, dictation, and voice notes through the operator gateway session.
 - Chat availability follows its operator connection independently of the device/node connection. Transient node failures remain available in Settings while chat is connected. Dismissed connection banners stay dismissed through identical retry failures; a changed problem or recovery resets dismissal. Authentication and pairing warnings remain visible.
-- Two distinct Watch voice paths: iPhone-relayed **Talk to Claw**, and opt-in **Talk on Watch** with native UDP media and Gateway-owned agent/tool control. Physical-Watch voice and endurance validation remain separate from simulator coverage.
+- Two distinct Watch voice paths: iPhone-relayed **Talk to Aurotrone**, and opt-in **Talk on Watch** with native UDP media and Gateway-owned agent/tool control. Physical-Watch voice and endurance validation remain separate from simulator coverage.
 - iOS node commands in foreground: camera snap/clip, screen record, location, contacts, calendar, reminders, photos, motion, local notifications.
 - Authenticated background `node.presence.alive` beacons that update gateway last-seen metadata when iOS wakes the app in the background (silent push, background refresh, significant location), without treating suspended sockets as connected.
 - Connected nodes publish CPU count and memory immediately and every 60 seconds through `node.host.stats`, supplying the Control UI Devices meters. iOS reports neither load averages nor disk capacity (Apple's required-reason API policy does not allow sending disk-space values off-device). Reporting stops when the node route disconnects or changes, and iOS suspension can pause updates.

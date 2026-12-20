@@ -107,6 +107,6 @@ export function sandboxUnavailableDetail(
 ): string {
   const engine = readiness.backend === "podman" ? "Podman" : "Docker";
   return readiness.reason === "engine_unavailable"
-    ? `The ${role} role requires a sandbox, but ${engine} is not reachable on this claw. Set up sandboxing, then try again.`
-    : `The ${role} role requires a sandbox, but its sandbox image ${readiness.image} is missing on this claw. Set up sandboxing, then try again.`;
+    ? `The ${role} role requires a sandbox, but ${engine} is not reachable on this auro. Set up sandboxing, then try again.`
+    : `The ${role} role requires a sandbox, but its sandbox image ${readiness.image} is missing on this auro. Set up sandboxing, then try again.`;
 }

@@ -1,11 +1,11 @@
 {
-  "name": "@o/elevenlabs-speech",
+  "name": "@aurotrone/elevenlabs-speech",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone ElevenLabs speech plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

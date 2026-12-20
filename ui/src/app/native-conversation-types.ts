@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import type { StoredSidebarSessionFacts } from "../lib/chat/outbox-store-projection.ts";
 
 export type NativeConversationBridge = {

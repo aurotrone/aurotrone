@@ -1,5 +1,5 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
-import { normalizeStringEntriesLower } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeStringEntriesLower } from "@aurotrone/normalization-core/string-normalization";
 import type { ChatType } from "../channels/chat-type.js";
 import { supportsThreadBindingSpawn } from "../channels/conversation-resolution.js";
 import { getChannelPlugin } from "../channels/plugins/index.js";

@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import type { WorkerTaskControl } from "@o/worker-runtime/worker";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { WorkerTaskControl } from "@aurotrone/worker-runtime/worker";
 import type { WorkerTaskChannel } from "../../infra/worker-task-server.js";
 import type { SessionTranscriptActiveContextReadOptions } from "./session-accessor.sqlite-active-context-read.js";
 import type { SessionCompactionPreparation } from "./session-history-read.types.js";

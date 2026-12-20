@@ -54,7 +54,7 @@ export function writeExternalSetupChannelPlugin(
   const writeJson = (name: string, value: unknown) =>
     fs.writeFileSync(path.join(pluginDir, name), JSON.stringify(value, null, 2), "utf-8");
   writeJson("package.json", {
-    name: options.bundled ? `@o/${pluginId}` : `@example/o-${pluginId}`,
+    name: options.bundled ? `@aurotrone/${pluginId}` : `@example/o-${pluginId}`,
     version: "1.0.0",
     ...(options.bundled ? { type: "commonjs" } : {}),
     aurotrone: {

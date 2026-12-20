@@ -8,7 +8,7 @@ import Testing
 struct BrowserTunnelStatusTests {
     @Test func `Connection follows the admitted browser tunnel without a native operator hello`() async throws {
         try await TestIsolation.withIsolatedState {
-            let url = try #require(URL(string: "wss://claw.example.test/"))
+            let url = try #require(URL(string: "wss://auro.example.test/"))
             let endpoint = StatusEndpoint()
             let tunnel = try OIDNodeTunnel(
                 endpoint: endpoint,
@@ -62,7 +62,7 @@ struct BrowserTunnelStatusTests {
     }
 
     @Test func `Settings test passes when liveness verifies a changed server key`() async throws {
-        let url = try #require(URL(string: "wss://claw.example.test/"))
+        let url = try #require(URL(string: "wss://auro.example.test/"))
         let endpoint = StatusEndpoint()
         let serverKey = LockIsolated("server")
         let revision = LockIsolated<UInt64>(1)

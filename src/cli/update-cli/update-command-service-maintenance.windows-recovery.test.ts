@@ -1,7 +1,7 @@
 import "./update-command-service-maintenance.test-support.js";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import * as schtasksExec from "../../daemon/schtasks-exec.js";
 import type { GatewayService } from "../../daemon/service.js";

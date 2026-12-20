@@ -1,5 +1,5 @@
 import net from "node:net";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { formatCliCommand } from "../cli/command-format.js";
 import { splitArgsPreservingQuotes } from "../daemon/arg-split.js";
 import { parseWindowsNativeCommandLine } from "../process/windows-command-line.js";

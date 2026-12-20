@@ -94,7 +94,7 @@ describe("portable theme definition", () => {
     [{ brandName: "hello\ud800" }, "theme.brandName"],
     [{ workingIndicator: "spinner" }, "theme.workingIndicator"],
     [{ lobsterdex: "false" }, "theme.lobsterdex"],
-    [{ mascot: "robot" }, "theme.mascot must be one of claw, none"],
+    [{ mascot: "robot" }, "theme.mascot must be one of auro, none"],
     [
       { workingPhrases: Array.from({ length: 25 }, (_, i) => `Working ${i}`) },
       "at most 24 entries",
@@ -138,7 +138,7 @@ describe("portable theme definition", () => {
   });
 
   it.each([
-    ["claw", true],
+    ["auro", true],
     ["user/xenovessel", true],
     ["space/../neon", false],
     [`${"a".repeat(252)}/neon`, false],
@@ -147,12 +147,12 @@ describe("portable theme definition", () => {
   });
 });
 
-it("resolves omitted branding to the claw without critters or a hat and retains authored branding", () => {
+it("resolves omitted branding to the auro without critters or a hat and retains authored branding", () => {
   const defaults = {
-    mascot: "claw",
+    mascot: "auro",
     brandName: "Aurotrone",
-    brandIcon: "claw",
-    workingIndicator: "claw",
+    brandIcon: "auro",
+    workingIndicator: "auro",
     lobsterdex: true,
     communityLinks: true,
     workingPhrases: undefined,
@@ -187,7 +187,7 @@ it("keeps explicit branding independent from mascot defaults", () => {
     artwork: { icons: { rocket: { url: "/icon" } } },
   } as const;
   expect(resolveThemeBranding(source)).toMatchObject(source);
-  expect(resolveThemeBranding({ mascot: "claw", workingIndicator: "none" }).workingIndicator).toBe(
+  expect(resolveThemeBranding({ mascot: "auro", workingIndicator: "none" }).workingIndicator).toBe(
     "none",
   );
 });

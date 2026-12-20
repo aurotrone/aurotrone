@@ -51,7 +51,7 @@ describe("bundled plugin build entries", () => {
     ];
     writeFile("extensions/demo/o.plugin.json", { id: "demo" });
     writeFile("extensions/demo/package.json", {
-      name: "@o/demo",
+      name: "@aurotrone/demo",
       aurotrone: { extensions: ["./index.ts"] },
     });
     for (const name of [...names, "deleted.ts", "probe.test.ts", "types.d.ts"]) {
@@ -125,7 +125,7 @@ describe("bundled plugin build entries", () => {
   it("retains manifest-owned config repairs independently of runtime package exclusions", () => {
     const { cwd, writePlugin } = excludedPluginFixture("o-config-doctor-entries-");
     writePlugin("package.json", {
-      name: "@o/external-owner",
+      name: "@aurotrone/external-owner",
       aurotrone: { build: { bundledDist: false } },
     });
     const manifest = {
@@ -290,7 +290,7 @@ describe("bundled plugin build entries", () => {
     expect(sources).toContain("extensions/msteams/index.ts");
     expect(sources).toContain("extensions/whatsapp/index.ts");
     expect(sources).toContain("extensions/whatsapp/setup-entry.ts");
-    expect(sources).toContain("extensions/clawrouter/index.ts");
+    expect(sources).toContain("extensions/aurorouter/index.ts");
     expect(sources.findIndex((entry) => entry.startsWith("extensions/clickclack/"))).toBeLessThan(
       sources.findIndex((entry) => entry.startsWith("extensions/slack/")),
     );
@@ -309,7 +309,7 @@ describe("bundled plugin build entries", () => {
       write(repoDir, `extensions/${pluginId}/index.ts`, "export default {};\n");
       write(repoDir, `extensions/${pluginId}/o.plugin.json`, { id: pluginId });
       write(repoDir, `extensions/${pluginId}/package.json`, {
-        name: `@o/${pluginId}`,
+        name: `@aurotrone/${pluginId}`,
         aurotrone: { extensions: ["./index.ts"], build: { bundledDist: false } },
       });
     }

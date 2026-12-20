@@ -1,4 +1,4 @@
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
 import { readOfflineStorageScope, type OfflineStorageClient } from "../../app/boot-record.ts";
 import {
   DEFAULT_MAIN_KEY,

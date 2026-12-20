@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { ok, type Result } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { ok, type Result } from "@aurotrone/normalization-core/result";
 import type { OAgentDatabase } from "../../state/o-agent-db-contract.js";
 import type {
   SessionTranscriptWriteScope,

@@ -1,6 +1,6 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { stripOMcpToolPrefix } from "../../../../src/agents/tool-display-call.js";
 import {
   isToolCallContentType,

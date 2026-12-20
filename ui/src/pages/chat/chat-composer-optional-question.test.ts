@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it } from "vitest";
 import { waitForSolid } from "../../test-helpers/solid-settle.ts";
 import {

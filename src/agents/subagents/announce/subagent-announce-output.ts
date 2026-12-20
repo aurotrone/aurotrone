@@ -1,10 +1,10 @@
-import { formatCompactTokenCount, safeParseJsonRecord } from "@o/normalization-core";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+import { formatCompactTokenCount, safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import {
   asOptionalObjectRecord,
   asOptionalRecord,
   isRecord,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import {
   findTranscriptEvent,
   type SessionTranscriptRuntimeTarget,

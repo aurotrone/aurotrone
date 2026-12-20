@@ -1,4 +1,4 @@
-import { asOptionalRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isGatewayProtocolResponseError } from "../../packages/gateway-client/src/protocol-request.js";
 
 export function acceptSupersededHistoryRead(error: unknown): void {

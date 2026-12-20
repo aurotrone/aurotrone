@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { HealthCheck, HealthFinding } from "./health-checks.js";
 
 const CHECK_ID = "core/doctor/native-status";
@@ -14,9 +14,9 @@ export const nativeStatusCheck: HealthCheck = {
       { getProcSafeNativeStatus },
       { isSupported: isNativeChildReapingSupported },
     ] = await Promise.all([
-      import("@o/fs-safe"),
-      import("@o/proc-safe"),
-      import("@o/proc-safe/reaper"),
+      import("@aurotrone/fs-safe"),
+      import("@aurotrone/proc-safe"),
+      import("@aurotrone/proc-safe/reaper"),
     ]);
     const statuses = await Promise.all([
       getFsSafeNativeStatus({ probe: true }),

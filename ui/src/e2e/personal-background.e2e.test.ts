@@ -132,7 +132,7 @@ async function updateSnapshot(
   preference: BackgroundPreference | null,
   asset: UserBackgroundAsset | null,
   mode: "light" | "dark" | null,
-  theme = "claw",
+  theme = "auro",
 ) {
   await gateway.setMethodResponse(
     "users.prefs.get",
@@ -273,7 +273,7 @@ suite.define(() => {
           ],
           methodResponses: {
             "config.get": configResponse({ themeMode: "light" }, "personal-background"),
-            "users.prefs.get": preferenceReply({ "ui.theme": "claw", "ui.themeMode": "light" }),
+            "users.prefs.get": preferenceReply({ "ui.theme": "auro", "ui.themeMode": "light" }),
             "users.prefs.set": { status: "ok" },
           },
         });
@@ -408,7 +408,7 @@ suite.define(() => {
       const artwork = page.locator(".session-background__image--theme");
       await artwork.waitFor({ state: "visible" });
       expect(await artwork.evaluate((node) => getComputedStyle(node).backgroundImage)).toMatch(
-        /claw-light[^/]*.webp/u,
+        /auro-light[^/]*.webp/u,
       );
       await visitAppearance(page);
       await changePreference(

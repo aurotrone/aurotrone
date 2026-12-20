@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: ollama-cloud-thinking
   sources:
-    - uri: https://github.com/o/o/blob/2ef78902915270e10c7d575d187f0c988f5048bb/extensions/ollama/provider-policy-api.ts#L70-L73
+    - uri: https://github.com/aurotrone/aurotrone/blob/2ef78902915270e10c7d575d187f0c988f5048bb/extensions/ollama/provider-policy-api.ts#L70-L73
       revision: 2ef78902915270e10c7d575d187f0c988f5048bb
 extends: o/base
 appliesTo:

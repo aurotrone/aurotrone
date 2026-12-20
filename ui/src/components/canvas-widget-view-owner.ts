@@ -3,10 +3,10 @@ import {
   GatewayProtocolRequestTimeoutError,
   resolveSafeTimeoutDelayMs,
   type GatewaySessionMessageSubscription,
-} from "@o/gateway-client/browser";
-import type { CanvasDocumentViewResult } from "@o/gateway-protocol";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/gateway-client/browser";
+import type { CanvasDocumentViewResult } from "@aurotrone/gateway-protocol";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { ApplicationContext } from "../app/context.ts";
 import { hasOperatorReadAccess, hasOperatorSelfReadAccess } from "../app/operator-access.ts";
 import { getCanvasWidgetFrameConnectionGeneration } from "../lib/chat/canvas-widget-frame-generation.ts";

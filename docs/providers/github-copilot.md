@@ -50,12 +50,12 @@ provider or agent runtime in three different ways.
   </Tab>
 
   <Tab title="Copilot SDK harness plugin (copilot)">
-    Install the external `@o/copilot` plugin when you want GitHub's
+    Install the external `@aurotrone/copilot` plugin when you want GitHub's
     Copilot CLI and SDK to own the low-level agent loop for selected
     `github-copilot/*` models.
 
     ```bash
-    aurotrone plugins install @o/copilot
+    aurotrone plugins install @aurotrone/copilot
     ```
 
     Then opt a model or provider into the runtime:

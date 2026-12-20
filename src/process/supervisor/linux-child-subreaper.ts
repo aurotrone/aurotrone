@@ -5,7 +5,7 @@ import {
   inspectChildWaitState,
   isChildSubreaper,
   reapChild,
-} from "@o/proc-safe/reaper";
+} from "@aurotrone/proc-safe/reaper";
 import { runtimeHasSourceLoader } from "../../../cli-invocation.mjs";
 import { hasErrnoCode, ignoreMissingPath } from "../../infra/errno.ts";
 

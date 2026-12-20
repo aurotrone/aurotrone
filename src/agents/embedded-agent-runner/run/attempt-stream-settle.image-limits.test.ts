@@ -1,12 +1,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { defaultLlmRuntime } from "@o/ai/internal/runtime";
+import { defaultLlmRuntime } from "@aurotrone/ai/internal/runtime";
 import {
   PROVIDER_MODEL_INPUT,
   resolveProviderContext,
   type ProviderContext,
   type ProviderStreamOptions,
-} from "@o/ai/provider-types";
+} from "@aurotrone/ai/provider-types";
 import type { AudioContent } from "o/plugin-sdk/llm";
 import { describe, expect, it, vi } from "vitest";
 import { createSolidPngBuffer } from "../../../../test/helpers/image-fixtures.js";

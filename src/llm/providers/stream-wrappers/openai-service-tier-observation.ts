@@ -1,6 +1,6 @@
-import { responsesServiceTierObserver } from "@o/ai/internal/openai";
-import type { StreamFn } from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { responsesServiceTierObserver } from "@aurotrone/ai/internal/openai";
+import type { StreamFn } from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ModelServiceTierObservation } from "../../../agents/prepared-model-runtime-auth.js";
 import { createSubsystemLogger } from "../../../logging/subsystem.js";
 import { supportsOpenAIResponsesFastMode } from "../openai-fast-mode.js";

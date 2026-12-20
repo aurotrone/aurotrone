@@ -1,4 +1,4 @@
-import type { WorkerDesktopAppId } from "@o/gateway-protocol";
+import type { WorkerDesktopAppId } from "@aurotrone/gateway-protocol";
 import type { JSX } from "@solidjs/web";
 import { For, Show, createMemo, createSignal, createUniqueId, onSettled } from "solid-js";
 import { registerDesktopEnglish } from "../../i18n/locales/en-desktop.ts";

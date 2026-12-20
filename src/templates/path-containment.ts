@@ -1,5 +1,5 @@
 import { relative } from "node:path";
-import { isPathRelativeEscape } from "@o/fs-safe/path";
+import { isPathRelativeEscape } from "@aurotrone/fs-safe/path";
 import type { Root } from "../infra/fs-safe.js";
 
 export function templateContainedRelativePath(root: string, target: string): string | undefined {

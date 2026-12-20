@@ -1,8 +1,8 @@
 import { fork } from "node:child_process";
 import { existsSync } from "node:fs";
-import type { FileIdentityStat } from "@o/fs-safe/advanced";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import type { FileIdentityStat } from "@aurotrone/fs-safe/advanced";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import {
   assertChildRuntimeAvailable,
   observeChildRuntime,

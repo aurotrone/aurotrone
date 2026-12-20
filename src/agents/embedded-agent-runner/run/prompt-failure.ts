@@ -1,4 +1,4 @@
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
 import type { ThinkLevel } from "../../../auto-reply/thinking.js";
 import { formatErrorMessage, toErrorObject } from "../../../infra/errors.js";
 import { formatRoleOrderingError } from "../../../shared/assistant-error-format.js";

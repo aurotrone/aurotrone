@@ -1,18 +1,18 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { stableStringify } from "@o/normalization-core";
+import { stableStringify } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { closeOStateDatabaseForTest } from "../state/o-state-db.js";
 import { inspectTemplatePluginCapabilities } from "../templates/plugin-capability-probe.js";
 import { withEnvAsync } from "../test-utils/env.js";
-import { clawHubSecurityResponse } from "./clawhub.test-fixtures.js";
-import { createClawHubArchiveFactory } from "./clawhub.test-support.js";
+import { auroHubSecurityResponse } from "./aurohub.test-fixtures.js";
+import { createAuroHubArchiveFactory } from "./aurohub.test-support.js";
 import { resolveDefaultPluginExtensionsDir } from "./install-paths.js";
 import { readPersistedInstalledPluginIndexInstallRecordsAsync } from "./installed-plugin-index-records.js";
 import { installManagedPlugin } from "./management-mutations.js";
 
-const clawhub = vi.hoisted(() => ({
+const aurohub = vi.hoisted(() => ({
   detail: vi.fn(),
   artifact: vi.fn(),
   security: vi.fn(),
@@ -20,23 +20,23 @@ const clawhub = vi.hoisted(() => ({
   officialCatalog: vi.fn(async () => ({ source: "hosted" as const, entries: [] })),
 }));
 
-vi.mock("../infra/clawhub-packages.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: clawhub.detail,
-  fetchClawHubPackageArtifact: clawhub.artifact,
-  fetchClawHubPackageSecurity: clawhub.security,
+vi.mock("../infra/aurohub-packages.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: aurohub.detail,
+  fetchAuroHubPackageArtifact: aurohub.artifact,
+  fetchAuroHubPackageSecurity: aurohub.security,
 }));
-vi.mock("../infra/clawhub-artifacts.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-artifacts.js")>()),
-  downloadClawHubPackageArchive: clawhub.download,
+vi.mock("../infra/aurohub-artifacts.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-artifacts.js")>()),
+  downloadAuroHubPackageArchive: aurohub.download,
 }));
 vi.mock("./official-external-plugin-catalog.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./official-external-plugin-catalog.js")>()),
-  loadConfiguredHostedOfficialExternalPluginCatalogEntries: clawhub.officialCatalog,
+  loadConfiguredHostedOfficialExternalPluginCatalogEntries: aurohub.officialCatalog,
 }));
 
 const dirs = useAutoCleanupTempDirTracker(afterEach);
-const createClawHubArchive = createClawHubArchiveFactory(afterEach);
+const createAuroHubArchive = createAuroHubArchiveFactory(afterEach);
 afterEach(() => closeOStateDatabaseForTest());
 
 async function createEnv(root: string) {
@@ -57,7 +57,7 @@ function manifest(id: string, tools: string[]) {
 
 const acceptReview = async ({ reviewToken }: { reviewToken: string }) => ({ reviewToken });
 
-async function expectUnpublished(env: NodeJS.ProcessEnv, id = "claw-audit") {
+async function expectUnpublished(env: NodeJS.ProcessEnv, id = "auro-audit") {
   await expect(
     fs.stat(path.join(resolveDefaultPluginExtensionsDir(env), id)),
   ).rejects.toMatchObject({ code: "ENOENT" });
@@ -68,15 +68,15 @@ async function writeJson(root: string, file: string, value: unknown) {
   await fs.writeFile(path.join(root, file), JSON.stringify(value));
 }
 
-function packageManifest(extensions = ["./index.js"], name = "@example/claw-audit") {
+function packageManifest(extensions = ["./index.js"], name = "@example/auro-audit") {
   return { name, version: "1.0.0", aurotrone: { extensions } };
 }
 
 async function readInstalled(env: NodeJS.ProcessEnv) {
-  const dir = path.join(resolveDefaultPluginExtensionsDir(env), "claw-audit");
+  const dir = path.join(resolveDefaultPluginExtensionsDir(env), "auro-audit");
   return {
     artifact: await fs.readFile(path.join(dir, "o.plugin.json")),
-    record: (await readPersistedInstalledPluginIndexInstallRecordsAsync({ env }))?.["claw-audit"],
+    record: (await readPersistedInstalledPluginIndexInstallRecordsAsync({ env }))?.["auro-audit"],
   };
 }
 
@@ -84,7 +84,7 @@ async function writePluginSource(root: string, tool: string): Promise<string> {
   const sourceDir = path.join(root, "source");
   await fs.mkdir(sourceDir, { recursive: true });
   await writeJson(sourceDir, "package.json", packageManifest(["./index.js"]));
-  await writeJson(sourceDir, "o.plugin.json", manifest("claw-audit", [tool]));
+  await writeJson(sourceDir, "o.plugin.json", manifest("auro-audit", [tool]));
   await fs.writeFile(path.join(sourceDir, "index.js"), "export {};\n");
   return sourceDir;
 }
@@ -95,7 +95,7 @@ type InstallOptions = Omit<
 > & { mode?: "update" };
 
 async function localFixture() {
-  const root = dirs.make("o-claw-plugin-");
+  const root = dirs.make("o-auro-plugin-");
   const sourceDir = await writePluginSource(root, "audit.read");
   const env = await createEnv(root);
   const install = ({ mode, ...options }: InstallOptions = {}) =>
@@ -107,7 +107,7 @@ async function localFixture() {
     });
   const deny = (options: InstallOptions = {}) =>
     expect(install(options)).rejects.toMatchObject({
-      capabilityConsent: { pluginId: "claw-audit" },
+      capabilityConsent: { pluginId: "auro-audit" },
     });
   return { root, sourceDir, env, install, deny };
 }
@@ -132,20 +132,20 @@ async function replaceStagedTools(env: NodeJS.ProcessEnv, tools: string[]) {
   await writeJson(
     await findStagedPluginArtifactDir(env),
     "o.plugin.json",
-    manifest("claw-audit", tools),
+    manifest("auro-audit", tools),
   );
 }
 
-it("denies an official ClawHub plugin before artifact and record commit, then installs after review", async () => {
-  const root = dirs.make("o-official-claw-plugin-consent-");
-  const archive = await createClawHubArchive({
-    "package.json": JSON.stringify(packageManifest(undefined, "@o/diffs")),
+it("denies an official AuroHub plugin before artifact and record commit, then installs after review", async () => {
+  const root = dirs.make("o-official-auro-plugin-consent-");
+  const archive = await createAuroHubArchive({
+    "package.json": JSON.stringify(packageManifest(undefined, "@aurotrone/diffs")),
     "o.plugin.json": JSON.stringify(manifest("diffs", ["audit.read"])),
     "index.js": "export {};\n",
   });
-  clawhub.detail.mockResolvedValue({
+  aurohub.detail.mockResolvedValue({
     package: {
-      name: "@o/diffs",
+      name: "@aurotrone/diffs",
       displayName: "Diffs",
       family: "code-plugin",
       channel: "official",
@@ -156,19 +156,19 @@ it("denies an official ClawHub plugin before artifact and record commit, then in
       updatedAt: 0,
     },
   });
-  clawhub.artifact.mockResolvedValue({
+  aurohub.artifact.mockResolvedValue({
     version: { version: "1.0.0", sha256hash: archive.integrity },
   });
-  clawhub.download.mockResolvedValue({ ...archive, cleanup: async () => {} });
-  clawhub.security.mockResolvedValue(clawHubSecurityResponse("@o/diffs", "1.0.0"));
+  aurohub.download.mockResolvedValue({ ...archive, cleanup: async () => {} });
+  aurohub.security.mockResolvedValue(auroHubSecurityResponse("@aurotrone/diffs", "1.0.0"));
   const env = {
     ...(await createEnv(root)),
-    AUROTRONE_CLAWHUB_URL: undefined,
-    CLAWHUB_URL: undefined,
+    AUROTRONE_AUROHUB_URL: undefined,
+    AUROHUB_URL: undefined,
   };
   const request = {
-    source: "clawhub" as const,
-    packageName: "@o/diffs",
+    source: "aurohub" as const,
+    packageName: "@aurotrone/diffs",
     version: "1.0.0",
     expectedIntegrity: archive.integrity,
   };
@@ -191,8 +191,8 @@ it("denies an official ClawHub plugin before artifact and record commit, then in
     expect(
       (await readPersistedInstalledPluginIndexInstallRecordsAsync({ env }))?.diffs,
     ).toMatchObject({
-      source: "clawhub",
-      clawhubPackage: "@o/diffs",
+      source: "aurohub",
+      aurohubPackage: "@aurotrone/diffs",
       integrity: archive.integrity,
     });
   });
@@ -201,10 +201,10 @@ it("denies an official ClawHub plugin before artifact and record commit, then in
 it("plans the conversation-access grant that the install review approves", async () => {
   await withLocalFixture(async ({ sourceDir, env, install }) => {
     await writeJson(sourceDir, "o.plugin.json", {
-      ...manifest("claw-audit", ["audit.read"]),
+      ...manifest("auro-audit", ["audit.read"]),
       contracts: { tools: ["audit.read"], conversationAccess: ["read"] },
     });
-    const planned = inspectTemplatePluginCapabilities(sourceDir, "claw-audit", env);
+    const planned = inspectTemplatePluginCapabilities(sourceDir, "auro-audit", env);
     expect(planned.grants.hooks.allowConversationAccess).toEqual({ effective: true });
     await install({
       onCapabilityConsent: async (review) => {
@@ -271,11 +271,11 @@ it("rejects sibling-entry drift even when the merged capability token is unchang
       await writeJson(
         sourceDir,
         name + "/o.plugin.json",
-        manifest("claw-audit-" + name, ["audit.child"]),
+        manifest("auro-audit-" + name, ["audit.child"]),
       );
     }
 
-    const expected = inspectTemplatePluginCapabilities(sourceDir, "claw-audit", env);
+    const expected = inspectTemplatePluginCapabilities(sourceDir, "auro-audit", env);
     let changed: ReturnType<typeof inspectTemplatePluginCapabilities> | undefined;
     const pending = install({
       onCapabilityConsent: acceptReview,
@@ -301,7 +301,7 @@ it("rejects sibling-entry drift even when the merged capability token is unchang
           "package.json",
           packageManifest(["./index.js", "./other/other.js"]),
         );
-        changed = inspectTemplatePluginCapabilities(stagedArtifactDir, "claw-audit", env);
+        changed = inspectTemplatePluginCapabilities(stagedArtifactDir, "auro-audit", env);
       },
     });
     await expect(pending).rejects.toThrow("effective capability grants changed after planning");

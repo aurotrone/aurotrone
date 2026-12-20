@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { ImageContent, UserMessage } from "../../../llm/types.js";
 import { isImageMediaFact, type MediaFact } from "../../../media/media-facts.js";
 import type { AgentRunSessionTarget } from "../../run-session-target.types.js";

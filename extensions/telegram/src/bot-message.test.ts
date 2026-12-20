@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { buildChannelInboundEventContext } from "o/plugin-sdk/channel-inbound";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";

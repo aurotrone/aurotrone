@@ -194,7 +194,7 @@ export function registerSessionInitializationAdmissionTests({
         ...entry,
         initializationPending: true,
         templateInitialization: {
-          source: { packageName: "@o/admission-fixture", version: "1.0.0" },
+          source: { packageName: "@aurotrone/admission-fixture", version: "1.0.0" },
           agentConfig: {},
           workspaceIdentity: "verified-workspace",
         },

@@ -5,7 +5,7 @@ Official Aurotrone channel plugin for ClickClack.
 ## Install
 
 ```sh
-aurotrone plugins install @o/clickclack
+aurotrone plugins install @aurotrone/clickclack
 ```
 
 ## Setup

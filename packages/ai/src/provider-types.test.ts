@@ -7,7 +7,7 @@ import type {
   TextContent,
   ToolResultMessage,
   UserMessage,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import {
   PROVIDER_CONTEXT_HANDOFF,

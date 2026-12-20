@@ -1,4 +1,4 @@
-import { normalizeOptionalString as readString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as readString } from "@aurotrone/normalization-core/string-coerce";
 import type { z } from "zod";
 import type { SchemaContract } from "../../packages/gateway-protocol/src/schema-contract.js";
 import type { OSchemaShape } from "../config/zod-schema.root-shape.js";

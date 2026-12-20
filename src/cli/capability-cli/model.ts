@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { detectMime, normalizeMimeType } from "@o/media-core/mime";
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
+import { detectMime, normalizeMimeType } from "@aurotrone/media-core/mime";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
 import {
   normalizeOptionalString,
   normalizeStringifiedOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { Command } from "commander";
 import {
   GATEWAY_CLIENT_CAPS,
@@ -141,7 +141,7 @@ export function registerModelCapabilityCommands(capability: Command): void {
         }
         if (opts.promptStdin) {
           const { readByteStreamWithLimit } =
-            await import("@o/media-core/read-byte-stream-with-limit");
+            await import("@aurotrone/media-core/read-byte-stream-with-limit");
           prompt = decodeUtf8Input(
             await readByteStreamWithLimit(process.stdin, { maxBytes: 1_048_576 }),
             "--prompt-stdin",
@@ -333,7 +333,7 @@ export function registerModelCapabilityCommands(capability: Command): void {
                       const {
                         hasOnlyAssistantReasoningContent,
                         isReasoningOnlyLengthAssistantTurn,
-                      } = await import("@o/ai/internal/shared");
+                      } = await import("@aurotrone/ai/internal/shared");
                       const completedWithoutError =
                         (result.stopReason === "stop" || result.stopReason === "length") && !detail;
                       if (completedWithoutError && hasOnlyAssistantReasoningContent(result)) {

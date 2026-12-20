@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import type { OpenKeyedStoreOptions } from "o/plugin-sdk/plugin-state-runtime";
 import {
   createPluginStateKeyedStoreForTests,

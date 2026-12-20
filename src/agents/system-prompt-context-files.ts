@@ -1,5 +1,5 @@
-import { stripSystemPromptCacheBoundary } from "@o/ai/internal/shared";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { stripSystemPromptCacheBoundary } from "@aurotrone/ai/internal/shared";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { EmbeddedContextFile } from "./embedded-agent-helpers/context-file.js";
 
 export const PERSONAL_USER_CONTEXT_INSTRUCTIONS =

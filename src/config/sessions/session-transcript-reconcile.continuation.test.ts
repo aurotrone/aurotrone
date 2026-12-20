@@ -1,5 +1,5 @@
 import type { WorkerOptions } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it, vi } from "vitest";
 import { runInDetachedAsyncContext } from "../../shared/detached-async-context.js";
 import {

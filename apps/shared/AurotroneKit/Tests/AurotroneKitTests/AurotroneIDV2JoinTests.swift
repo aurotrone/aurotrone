@@ -14,13 +14,13 @@ struct OIDV2JoinTests {
 
     private static func link(node: Bool, digest: String) -> String {
         let scheme = node ? "o-node" : "https"
-        return "\(scheme)://claw.example.test/join#v=2&clawId=test&generation=g1&bindingDigest=\(digest)" +
+        return "\(scheme)://auro.example.test/join#v=2&auroId=test&generation=g1&bindingDigest=\(digest)" +
             "&inviteId=be6d608a-6460-4a87-83f6-7b40a3dbc31e&secret=\(self.secret)"
     }
 
     @Test func `invitation parsing rejects mixed schemes, duplicate fields and missing pins`() throws {
         let link = Self.link(node: false, digest: Identity.base64URL(Data(repeating: 4, count: 32)))
-        #expect(try OIDV2Invitation(link, kind: .member).clawID == "test")
+        #expect(try OIDV2Invitation(link, kind: .member).auroID == "test")
         #expect(throws: Failure.self) { try OIDV2Invitation(link, kind: .node) }
         for invalid in [
             link + "&v=2", link + "&extra=1", link.replacingOccurrences(of: "#", with: "?"),
@@ -66,9 +66,9 @@ struct OIDV2JoinTests {
             #expect(request.url?.fragment == nil)
             if self.nodeRoute {
                 #expect(request.httpMethod == "GET")
-                #expect(request.url?.path == "/v2/claws/test/node-route/receipt")
+                #expect(request.url?.path == "/v2/auros/test/node-route/receipt")
             } else {
-                #expect(request.url?.path == "/v2/claws/test/join-requests" + (post ? "" : "/receipt"))
+                #expect(request.url?.path == "/v2/auros/test/join-requests" + (post ? "" : "/receipt"))
             }
             if post {
                 let body = try JSON.parse(#require(request.httpBody))
@@ -88,7 +88,7 @@ struct OIDV2JoinTests {
             using: SymmetricKey(data: Data(repeating: 7, count: 32)))
         #expect(fields["proof"] == .string(Identity.base64URL(Data(mac))))
         let body = try request.fields([
-            "clawId",
+            "auroId",
             "generation",
             "bindingDigest",
             "keys",
@@ -104,7 +104,7 @@ struct OIDV2JoinTests {
         #expect(body["peerKey"] != .string("iroh:" + Identity.hex(ed.rawRepresentation)))
         let statement = JSON.object([
             "v": .integer(2), "profile": .string("Ed25519+ML-DSA-87"), "keys": pair,
-            "clawId": .string("test"), "generation": .string("g1"), "role": .string(node ? "node" : "member"),
+            "auroId": .string("test"), "generation": .string("g1"), "role": .string(node ? "node" : "member"),
             "purpose": .string("enroll"), "payload": .string(Identity.base64URL(payload)),
         ])
         let domain = node ? "o/node-device/v2\0" : "o/browser-device/v2\0"
@@ -151,7 +151,7 @@ struct OIDV2JoinTests {
             -> OIDDiscoveryAccount
         {
             let response = JSON.object([
-                "claw": .object(Self.listing(target, route: route)),
+                "auro": .object(Self.listing(target, route: route)),
                 "result": .object([
                     "ok": .bool(true), "grantId": .string(grant), "scopeDigest": .string(Self.nodeScope),
                 ]),
@@ -175,7 +175,7 @@ struct OIDV2JoinTests {
                 evidence: evidence,
                 secret: keys.secret,
                 hostname: link.hostname,
-                clawID: link.clawID,
+                auroID: link.auroID,
                 nodeRoute: {
                     try OIDV2NodeRoute(
                         read: { stored.withLock { $0 } },
@@ -253,7 +253,7 @@ struct OIDV2JoinTests {
         if !node { row["memberRole"] = .string("viewer") }
         func result(_ scope: String) -> OIDDiscoveryAccount {
             .init(origin: origin, http: Relay(node: node, response: .object([
-                "claw": .object(row), "result": .object([
+                "auro": .object(row), "result": .object([
                     "ok": .bool(true), "grantId": .string("new"), "scopeDigest": .string(scope),
                 ]),
             ])))
@@ -268,16 +268,16 @@ struct OIDV2JoinTests {
         let record = try pending.fields(["seed", "hostname", "origin", "join", "requestId"])
         let secret = try SymmetricKey(data: Identity.decodeBase64URL(#require(record["seed"]).text(), count: 96))
         let credential = try OIDV2Credential.restore(
-            evidence: evidence, secret: secret, hostname: link.hostname, clawID: link.clawID)
+            evidence: evidence, secret: secret, hostname: link.hostname, auroID: link.auroID)
         #expect(credential.isNode == node)
         #expect(!credential.matchesOperator(memberAccountID: nil))
         #expect(credential.matchesOperator(memberAccountID: "member") == !node)
         if !node {
             row["memberRole"] = .string("editor")
-            let updated = try OIDV2Claw(.object(row), accountID: "member")
+            let updated = try OIDV2Auro(.object(row), accountID: "member")
             let revised = try credential.updatingRoute(.discovered(updated), evidence: evidence)
             let restored = try OIDV2Credential.restore(
-                evidence: revised, secret: secret, hostname: link.hostname, clawID: link.clawID)
+                evidence: revised, secret: secret, hostname: link.hostname, auroID: link.auroID)
             #expect(restored.channel.scopeDigest == updated.memberScope)
             #expect(restored.channel.grantID == credential.channel.grantID)
         }

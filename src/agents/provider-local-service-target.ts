@@ -1,4 +1,4 @@
-import { isCanonicalDottedDecimalIPv4, isLoopbackIpAddress } from "@o/net-policy/ip";
+import { isCanonicalDottedDecimalIPv4, isLoopbackIpAddress } from "@aurotrone/net-policy/ip";
 import type {
   ModelProviderConfig,
   ModelProviderLocalServiceConfig,

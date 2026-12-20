@@ -51,7 +51,7 @@ describe("config schema regressions", () => {
       );
     }
   });
-  it.each(["clawson", "A", "0_team-name", "a".repeat(64)])(
+  it.each(["auroson", "A", "0_team-name", "a".repeat(64)])(
     "accepts repository branch prefix %j through canonical config validation",
     (repositoryBranchPrefix) => {
       const result = validateConfigObject({ repositoryBranchPrefix });
@@ -68,8 +68,8 @@ describe("config schema regressions", () => {
     "refs/heads",
     "-option",
     "has space",
-    " clawson",
-    "clawson\n",
+    " auroson",
+    "auroson\n",
     "é",
     "a".repeat(65),
   ])("rejects unsafe repository branch prefix %j", (repositoryBranchPrefix) => {

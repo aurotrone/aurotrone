@@ -207,7 +207,7 @@ describe("failover-error", () => {
     const message =
       '{"error":{"type":"rate_limit_reached","message":"Insufficient account balance. Please recharge your Moonshot account."}}';
     expectReason({ provider: "moonshot", status: 429, message }, "billing");
-    expect(resolveFailoverReasonFromError({ status: 429, message }, "kimi-claw")).toBe("billing");
+    expect(resolveFailoverReasonFromError({ status: 429, message }, "kimi-auro")).toBe("billing");
     expectReason(
       { provider: "moonshot", status: 429, message: "Rate limit reached for requests per min." },
       "rate_limit",

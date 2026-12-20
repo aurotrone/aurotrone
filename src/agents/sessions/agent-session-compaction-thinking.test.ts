@@ -1,4 +1,4 @@
-import { PersistentResponsesTurn } from "@o/ai/internal/openai";
+import { PersistentResponsesTurn } from "@aurotrone/ai/internal/openai";
 import { expect, it } from "vitest";
 import type { ProviderRuntimeModel } from "../../plugins/provider-runtime-model.types.js";
 import { normalizeResolvedModel } from "../embedded-agent-runner/model.provider-hooks.js";

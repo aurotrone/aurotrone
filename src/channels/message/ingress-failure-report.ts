@@ -1,4 +1,4 @@
-import { raceWithTimeout } from "@o/retry";
+import { raceWithTimeout } from "@aurotrone/retry";
 import { INGRESS_QUEUE_CAP_DROP_REASONS } from "./ingress-queue-cap-drop.js";
 import type { ChannelIngressQueueClaim } from "./ingress-queue.types.js";
 import type { IngressNonRetryableFailure } from "./ingress-retry-policy.js";

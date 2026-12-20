@@ -1,4 +1,4 @@
-import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@o/ai/internal/shared";
+import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@aurotrone/ai/internal/shared";
 import type { Api } from "o/plugin-sdk/llm";
 import { describe, expect, it } from "vitest";
 import {

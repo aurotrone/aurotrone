@@ -1,5 +1,5 @@
-import { GatewayPayloadLimitError } from "@o/gateway-client/browser";
-import { sleepWithAbort } from "@o/retry";
+import { GatewayPayloadLimitError } from "@aurotrone/gateway-client/browser";
+import { sleepWithAbort } from "@aurotrone/retry";
 import type {
   SessionPlacement,
   SessionsDispatchResult,

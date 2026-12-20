@@ -1,5 +1,5 @@
-import { canonicalizeBase64 } from "@o/media-core/base64";
-import { expectDefined } from "@o/normalization-core";
+import { canonicalizeBase64 } from "@aurotrone/media-core/base64";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { RastermillUnavailableError } from "rastermill";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -19,8 +19,8 @@ vi.mock("../media/image-ops.js", async (importOriginal) => {
   return { ...actual, resizeToJpeg: vi.fn(actual.resizeToJpeg) };
 });
 
-vi.mock("@o/media-core/base64", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/media-core/base64")>();
+vi.mock("@aurotrone/media-core/base64", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/media-core/base64")>();
   return { ...actual, canonicalizeBase64: vi.fn(actual.canonicalizeBase64) };
 });
 

@@ -1,6 +1,6 @@
 import path from "node:path";
-import { tempWorkspace, withTempWorkspace } from "@o/fs-safe/temp";
-import { basenameFromAnyPath } from "@o/media-core/file-name";
+import { tempWorkspace, withTempWorkspace } from "@aurotrone/fs-safe/temp";
+import { basenameFromAnyPath } from "@aurotrone/media-core/file-name";
 import { writeExternalFileWithinRoot } from "../infra/fs-safe.js";
 import { resolvePreferredOTmpDir } from "../infra/tmp-o-dir.js";
 import { runCommandWithTimeout } from "../process/exec.js";

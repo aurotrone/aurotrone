@@ -1,6 +1,6 @@
 /** @vitest-environment node */
-import type { EventFrame, SessionRowFull } from "@o/gateway-client/browser";
-import { SESSION_ROW_DELTA_MAX_ENTRIES } from "@o/gateway-protocol/session-row-deltas";
+import type { EventFrame, SessionRowFull } from "@aurotrone/gateway-client/browser";
+import { SESSION_ROW_DELTA_MAX_ENTRIES } from "@aurotrone/gateway-protocol/session-row-deltas";
 import { beforeEach, expect, it, vi } from "vitest";
 import { GatewayChatEvents } from "./gateway-chat-events.ts";
 

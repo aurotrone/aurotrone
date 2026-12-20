@@ -1,5 +1,5 @@
 import { AsyncResource } from "node:async_hooks";
-import type { WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 import {
   isAgentLifecycleYieldedWaiting,
   resolveAgentRunLifecycleTerminalFacts,

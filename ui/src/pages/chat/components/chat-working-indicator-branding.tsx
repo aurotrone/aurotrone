@@ -7,14 +7,14 @@ import { t } from "../../../lib/reactive/i18n.ts";
 
 export function WorkingBrandGlyph(props: {
   branding: ThemeBranding;
-  claw: "workingClaw" | "lobster";
+  auro: "workingAuro" | "lobster";
 }) {
   return (
     <Show
-      when={props.branding.brandIcon === "claw" || props.branding.brandIcon === "mark"}
+      when={props.branding.brandIcon === "auro" || props.branding.brandIcon === "mark"}
       fallback={<ThemeBrandIcon branding={props.branding} />}
     >
-      <Icon name={props.branding.brandIcon === "claw" ? props.claw : "mark"} />
+      <Icon name={props.branding.brandIcon === "auro" ? props.auro : "mark"} />
     </Show>
   );
 }

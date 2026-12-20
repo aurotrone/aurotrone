@@ -1,5 +1,5 @@
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { readNonEmptyStringPreservingWhitespace as readNonEmptyString } from "@o/normalization-core/string-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonEmptyStringPreservingWhitespace as readNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveSdkLifecycleEventType } from "./run-terminal.js";
 import type { OEvent } from "./types.js";
 

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../../config/types.o.js";
 import { rememberBoundedKey } from "../../infra/dedupe.js";
 import { logWarn } from "../../logger.js";

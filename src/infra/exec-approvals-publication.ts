@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OStateWorkerContext } from "../state/o-state-worker-context.types.js";
 import { createStateDomainPublication } from "../state/state-domain-publication.js";
 import { parsePersistedExecApprovals } from "./exec-approvals-config.js";

@@ -25,7 +25,7 @@ export async function discoveryNoticeTarget(params: {
     return undefined;
   }
   return {
-    clawId: record.claw_id,
+    auroId: record.auro_id,
     client: createDiscoveryClient({ baseUrl: config.discoveryUrl, signer: key.signer, signal }),
   };
 }
@@ -33,7 +33,7 @@ export async function discoveryNoticeTarget(params: {
 export async function sendOwnerNotices(params: {
   events: readonly AuthorityEvent[];
   target: () => Promise<
-    { clawId: string; client: Pick<DiscoveryClient, "sendOwnerNotice"> } | undefined
+    { auroId: string; client: Pick<DiscoveryClient, "sendOwnerNotice"> } | undefined
   >;
   log: NoticeLogger;
 }): Promise<void> {
@@ -52,7 +52,7 @@ export async function sendOwnerNotices(params: {
       continue;
     }
     try {
-      await target.client.sendOwnerNotice(target.clawId, {
+      await target.client.sendOwnerNotice(target.auroId, {
         kind: "notice",
         event: notice.event,
         ref: notice.ref,

@@ -1,6 +1,6 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterAll, it, expect } from "vitest";
 import { makeTextToolResult } from "../../../test/helpers/text-tool-result.js";
 import { makeAgentAssistantMessage } from "../../agents/test-helpers/agent-message-fixtures.js";

@@ -1,4 +1,4 @@
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { stripAnsi } from "../../packages/terminal-core/src/ansi.js";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import {

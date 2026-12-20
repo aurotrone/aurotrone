@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { gunzipSync } from "node:zlib";
-import { sha256Hex as sha256 } from "@o/normalization-core/node-crypto";
+import { sha256Hex as sha256 } from "@aurotrone/normalization-core/node-crypto";
 import { expect } from "vitest";
 import type { SqlConnection } from "../infra/sql-connection.js";
 import { CLIENT_CREDENTIAL_CUTOVER_SCHEMA_VERSION } from "./o-state-db-contract.js";

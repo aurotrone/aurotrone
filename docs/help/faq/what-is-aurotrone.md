@@ -69,7 +69,7 @@ read_when:
 
     Anonymous feature statistics are opt-in. Identifier-free installation counts and update outcomes can be sent without feature opt-in when the receiver advertises support. Gateway update telemetry does not send prompts, messages, model names, credentials, file paths, or persistent install or machine identifiers.
 
-    Set `update.checkOnStart: false` or `AUROTRONE_NO_AUTO_UPDATE=1` to stop Gateway update telemetry and automatic updates. Manual updates still work. [ClawHub and other controls](/gateway/telemetry#telemetry-controls) are separate, as is traffic to the model providers and chat platforms you configure. See [Is all data used with Aurotrone saved locally?](/help/faq/where-things-live-on-disk#is-all-data-used-with-o-saved-locally).
+    Set `update.checkOnStart: false` or `AUROTRONE_NO_AUTO_UPDATE=1` to stop Gateway update telemetry and automatic updates. Manual updates still work. [AuroHub and other controls](/gateway/telemetry#telemetry-controls) are separate, as is traffic to the model providers and chat platforms you configure. See [Is all data used with Aurotrone saved locally?](/help/faq/where-things-live-on-disk#is-all-data-used-with-o-saved-locally).
 
   </Accordion>
 

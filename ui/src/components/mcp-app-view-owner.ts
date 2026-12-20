@@ -1,7 +1,7 @@
 import { PostMessageTransport } from "@modelcontextprotocol/ext-apps/app-bridge";
-import { isMcpAppViewExpiredError } from "@o/gateway-protocol/gateway-error-details";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { raceWithTimeout } from "@o/retry";
+import { isMcpAppViewExpiredError } from "@aurotrone/gateway-protocol/gateway-error-details";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { raceWithTimeout } from "@aurotrone/retry";
 import type { ApplicationContext } from "../app/context.ts";
 import { gatewayPresentationScope } from "../app/gateway-presentation-scope.ts";
 import { navigateMcpAppLink } from "../app/mcp-app-routing.ts";

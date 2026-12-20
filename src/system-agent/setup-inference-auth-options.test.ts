@@ -21,7 +21,7 @@ const metaEntry: ProviderInstallCatalogEntry = {
   onboardingScopes: ["text-inference"],
   label: "Meta",
   origin: "bundled",
-  install: { npmSpec: "@o/meta-provider", defaultChoice: "npm" },
+  install: { npmSpec: "@aurotrone/meta-provider", defaultChoice: "npm" },
 };
 const presentation = {
   id: "meta-api-key",

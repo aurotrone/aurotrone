@@ -10,7 +10,7 @@ struct MacOIDOwnerToolsConnectionTests {
     private func device() throws -> MacOIDDevice {
         try MacOIDDevice(
             hostname: "studio.example.test",
-            clawID: "studio",
+            auroID: "studio",
             discoveryOrigin: #require(URL(string: "https://discovery.example.test")),
             deviceEnrollmentID: UUID(),
             nodeEnrollmentID: nil,
@@ -92,7 +92,7 @@ struct MacOIDOwnerToolsConnectionTests {
         }
     }
 
-    @Test func `settings rejects an unbound or wrong claw endpoint before dialing`() async throws {
+    @Test func `settings rejects an unbound or wrong auro endpoint before dialing`() async throws {
         let wire = OwnerToolsWire(loseSocket: false)
         let tunnel = try OIDNodeTunnel(
             endpoint: wire,

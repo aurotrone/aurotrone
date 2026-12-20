@@ -61,7 +61,7 @@ it("replays the executable prepared button with its original receipt identity, w
       full_release_validation_run_attempt: "1",
       fast_track_request: exception,
     }),
-    plugins: { npm, clawhub: descriptor("clawhub") },
+    plugins: { npm, aurohub: descriptor("aurohub") },
   };
   const preparedArtifact = {
     ...npm,
@@ -102,8 +102,8 @@ it("replays the executable prepared button with its original receipt identity, w
     write(`lib/${name}.mjs`, `export * from ${moduleUrl(`lib/${name}.mjs`)};`);
   }
   write(
-    "clawhub-prepared-artifact.mjs",
-    `export * from ${moduleUrl("clawhub-prepared-artifact.mjs")};`,
+    "aurohub-prepared-artifact.mjs",
+    `export * from ${moduleUrl("aurohub-prepared-artifact.mjs")};`,
   );
   write(
     "lib/actions-artifact-archive.mjs",

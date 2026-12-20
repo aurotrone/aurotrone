@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { decodeMountInfoPath } from "@o/normalization-core/mountinfo-path";
+import { decodeMountInfoPath } from "@aurotrone/normalization-core/mountinfo-path";
 import { listLegacyAuthProfileSources } from "../agents/auth-profiles/legacy-source-files.js";
 import { inspectSharedAuthStoreOwnership } from "../agents/auth-profiles/path-resolve.native.js";
 import {

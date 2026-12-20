@@ -1,6 +1,6 @@
-import { AGENT_MODEL_CONFIG_KEYS } from "@o/model-catalog-core/configured-model-refs";
-import { asOptionalRecord as asMutableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString as normalizeString } from "@o/normalization-core/string-coerce";
+import { AGENT_MODEL_CONFIG_KEYS } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { asOptionalRecord as asMutableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString as normalizeString } from "@aurotrone/normalization-core/string-coerce";
 import { ensureRecord } from "../../../config/legacy.shared.js";
 import type { OConfig } from "../../../config/types.o.js";
 import { listMutableCodexRouteAgentEntries } from "./codex-route-agent-entries.js";

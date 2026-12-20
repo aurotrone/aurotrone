@@ -1,4 +1,4 @@
-import type { EnvironmentSummary, SessionPlacement } from "@o/gateway-protocol";
+import type { EnvironmentSummary, SessionPlacement } from "@aurotrone/gateway-protocol";
 import { afterEach, expect, it, vi } from "vitest";
 import { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { GatewaySessionRow } from "../../api/types.ts";

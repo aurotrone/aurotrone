@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import { pathForRoute } from "../../ui/src/app-route-paths.ts";
 import { prepareInteractionNavigation } from "./control-ui-interaction-navigation.ts";

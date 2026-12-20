@@ -9,9 +9,9 @@ const UNSUPPORTED_PROXY_PROTOCOL_MESSAGE =
   "Unsupported proxy protocol. SOCKS and PAC proxy URLs are not supported; use an HTTP or HTTPS proxy URL.";
 
 type NodeProxyProtocol = "http" | "https";
-type ProxylineNodeAgent = import("@o/proxyline").ProxylineNodeProxyAgent;
-type ProxylineTlsOptions = import("@o/proxyline").ProxylineTlsOptions;
-type ProxylineProxyConnectOptions = import("@o/proxyline").ProxyConnectOptions;
+type ProxylineNodeAgent = import("@aurotrone/proxyline").ProxylineNodeProxyAgent;
+type ProxylineTlsOptions = import("@aurotrone/proxyline").ProxylineTlsOptions;
+type ProxylineProxyConnectOptions = import("@aurotrone/proxyline").ProxyConnectOptions;
 type NodeProxyAgentOptions = HttpAgentOptions & HttpsAgentOptions;
 
 export type CreateNodeProxyAgentOptions =

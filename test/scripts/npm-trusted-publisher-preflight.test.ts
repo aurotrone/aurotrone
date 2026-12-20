@@ -12,7 +12,7 @@ let advanceSource: () => void;
 const githubRequestToken = "github-request-secret";
 const githubOidcToken = "github-oidc-secret";
 const npmToken = "npm-exchange-secret";
-const packageName = "@o/fish-audio-speech";
+const packageName = "@aurotrone/fish-audio-speech";
 const preflight = () => preflightNpmTrustedPublisher(packageName);
 const requestUrl = "https://token.actions.githubusercontent.com/request?job=123";
 const auth = (token: string) => ({ Accept: "application/json", Authorization: `Bearer ${token}` });
@@ -135,7 +135,7 @@ describe("npm trusted-publisher preflight", () => {
       ],
     ]);
     expect(log).toHaveBeenCalledWith(
-      "npm trusted-publisher OIDC exchange verified for @o/fish-audio-speech.",
+      "npm trusted-publisher OIDC exchange verified for @aurotrone/fish-audio-speech.",
     );
   });
 

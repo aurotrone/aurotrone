@@ -1,4 +1,4 @@
-import { resolveExpiresAtMsFromDurationMs } from "@o/normalization-core/number-coercion";
+import { resolveExpiresAtMsFromDurationMs } from "@aurotrone/normalization-core/number-coercion";
 import type { AuthProfileFailureReason, ModelCooldown, ProfileUsageStats } from "./types.js";
 import {
   hasPermanentSignInFailure,

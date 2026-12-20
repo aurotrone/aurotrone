@@ -1,4 +1,4 @@
-import { ErrorCodes, GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { ErrorCodes, GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import type { GatewayBrowserClient } from "../api/gateway.ts";
 import type { GatewaySessionRow, SessionsListResult } from "../api/types.ts";
 import type { ApplicationContext } from "../app/context.ts";

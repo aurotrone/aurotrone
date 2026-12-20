@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
 import { coerceSecretRef } from "../config/types.secrets.js";

@@ -1,7 +1,7 @@
 import { toUSVString } from "node:util";
 import { serialize } from "node:v8";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { assertSessionEntriesCurrentAdmission } from "../config/sessions/session-entry-current-admission.js";
 import type {
   SessionEntryCurrentCheck,

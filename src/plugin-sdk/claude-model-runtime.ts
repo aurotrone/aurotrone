@@ -11,5 +11,5 @@ export {
   resolveClaudeSonnet55ModelIdentity,
   supportsClaudeAdaptiveThinking,
   supportsClaudeFastMode,
-} from "@o/llm-core/model-contracts/anthropic";
+} from "@aurotrone/llm-core/model-contracts/anthropic";
 export { resolveClaudeThinkingProfile } from "../plugins/provider-claude-thinking.js";

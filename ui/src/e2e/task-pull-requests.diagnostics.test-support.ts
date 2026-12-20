@@ -1,5 +1,5 @@
 import { channel } from "node:diagnostics_channel";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import {
   recordControlUiE2eFailureFacts,

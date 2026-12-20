@@ -1,4 +1,4 @@
-import { expectDefined, isRecord } from "@o/normalization-core";
+import { expectDefined, isRecord } from "@aurotrone/normalization-core";
 import * as textChunking from "o/plugin-sdk/text-chunking";
 import { expect, it, vi } from "vitest";
 import { chunkDiscordTextWithMode } from "./chunk.js";

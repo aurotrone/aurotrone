@@ -1,4 +1,4 @@
-import type { ModelDecisionCapabilities } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelDecisionCapabilities } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { expect, it, vi } from "vitest";
 import { supportsDecisionInput, supportsDecisionRequirements } from "./capabilities.js";
 import type { DecisionBatchV2 } from "./types-v2.js";

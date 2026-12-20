@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isHardlinkFallbackError, publishFileExclusive } from "@o/fs-safe/durability";
+import { isHardlinkFallbackError, publishFileExclusive } from "@aurotrone/fs-safe/durability";
 import {
   probePathSuffixAliasesSync,
   sameFileIdentity,

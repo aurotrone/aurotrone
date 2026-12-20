@@ -1,4 +1,4 @@
-import type { SessionMemberPermissionLevel } from "@o/gateway-protocol";
+import type { SessionMemberPermissionLevel } from "@aurotrone/gateway-protocol";
 import { createMemo, createUniqueId, For } from "solid-js";
 import { Menu, type MenuHandle } from "../../../components/solid/menu.tsx";
 import { registerChatSessionSharingEnglish } from "../../../i18n/locales/en-chat-session-sharing.ts";

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { z } from "zod";
 import { ALLOW_OLDER_BINARY_DESTRUCTIVE_ACTIONS_ENV } from "../../config/future-version-guard.js";
 import type { PackageUpdateTransaction } from "../../infra/package-update-swap-contract.js";

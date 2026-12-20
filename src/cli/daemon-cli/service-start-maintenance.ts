@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { readProcessAncestry } from "@o/proc-safe/identity";
+import { readProcessAncestry } from "@aurotrone/proc-safe/identity";
 import { resolveGatewayStartupTiming } from "../../commands/gateway-startup-timing.js";
 import { createConfigReadError, isConfigReadFailure } from "../../config/io.invalid-config.js";
 import type { ConfigFileSnapshot } from "../../config/types.js";

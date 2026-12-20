@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
 import http, { type IncomingMessage } from "node:http";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import type { WebSocket } from "ws";
 import { createEnteredGate } from "../agents/entered-gate.test-support.js";
@@ -785,7 +785,7 @@ describe("Aurotrone ID tunnel devices on a token-mode Gateway", () => {
     try {
       expect(res.ok).toBe(false);
       expect(res.error?.message).toMatch(
-        _reason === "removed" ? /no longer has access to this claw/ : /access-record-inactive/,
+        _reason === "removed" ? /no longer has access to this auro/ : /access-record-inactive/,
       );
     } finally {
       ws.close();

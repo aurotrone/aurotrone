@@ -9,11 +9,11 @@ The package has no Gateway or provider-plugin runtime dependency.
 From a source checkout with its frozen dependencies installed:
 
 ```sh
-pnpm --filter @o/normalization-core build
-pnpm --filter @o/model-catalog-core build
+pnpm --filter @aurotrone/normalization-core build
+pnpm --filter @aurotrone/model-catalog-core build
 mkdir -p .artifacts/model-catalog-packages
-pnpm --filter @o/normalization-core pack --pack-destination "$PWD/.artifacts/model-catalog-packages"
-pnpm --filter @o/model-catalog-core pack --pack-destination "$PWD/.artifacts/model-catalog-packages"
+pnpm --filter @aurotrone/normalization-core pack --pack-destination "$PWD/.artifacts/model-catalog-packages"
+pnpm --filter @aurotrone/model-catalog-core pack --pack-destination "$PWD/.artifacts/model-catalog-packages"
 ```
 
 The canonical workspace builder emits ESM and declarations for each exported
@@ -22,7 +22,7 @@ the workspace: model catalog core depends on normalization core, and neither
 private package is published to the registry. Packing replaces the workspace
 dependency with the normalization package's version.
 
-Consumers import `@o/model-catalog-core` or a subpath listed in
+Consumers import `@aurotrone/model-catalog-core` or a subpath listed in
 `package.json`. Use these entry points instead of importing source files from an
 Aurotrone checkout. This local packaging workflow does not publish either package
 or establish a public release contract.

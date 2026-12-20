@@ -1,5 +1,5 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { note } from "../../packages/terminal-core/src/note.js";
 import { normalizeChatChannelId } from "../channels/ids.js";
 import { resolveReadOnlyChannelPluginsForConfig } from "../channels/plugins/read-only.js";

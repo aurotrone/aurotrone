@@ -1,4 +1,4 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import { resolveAgentDir, resolveSessionAgentId } from "../../agents/agent-scope.js";
 import {
   resolveModelAuthLabel,

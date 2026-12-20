@@ -4,8 +4,8 @@ import {
   GatewayProtocolRequestError,
   GatewayProtocolRequestTimeoutError,
   readMissingScopeError,
-} from "@o/gateway-client/browser";
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client/browser";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   SETUP_ADMISSION_BUSY_ERROR_CODE,
   WIZARD_NOT_FOUND_ERROR_CODE,

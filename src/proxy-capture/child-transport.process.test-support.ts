@@ -1,5 +1,5 @@
 import { get } from "node:http";
-import { createAmbientNodeProxyAgent } from "@o/proxyline";
+import { createAmbientNodeProxyAgent } from "@aurotrone/proxyline";
 import {
   captureWsEventAsync,
   finalizeDebugProxyCaptureAsync,

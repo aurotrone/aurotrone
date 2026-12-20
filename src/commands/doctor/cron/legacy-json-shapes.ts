@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalString,
   normalizeOptionalStringifiedId,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { coerceFiniteScheduleNumber } from "../../../cron/schedule-number.js";
 import { normalizeCronStaggerMs } from "../../../cron/stagger.js";
 import { decodeUtf8Input } from "../../../infra/utf8-input.js";

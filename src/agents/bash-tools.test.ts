@@ -1,6 +1,6 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, assert, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import type { SessionEventReceipt } from "../auto-reply/reply/session-event-contract.js";
 import * as sessionEvents from "../auto-reply/reply/session-event-handoff.js";

@@ -28,7 +28,7 @@ async function planApplication(
       name: "@acme/market-analyst",
       version: "1.0.0",
       packageRoot: root,
-      manifestPath: join(root, "CLAW.md"),
+      manifestPath: join(root, "AURO.md"),
       integrityKind: "development-snapshot",
       integrity: "sha256:test",
       byteLength: 0,
@@ -64,7 +64,7 @@ function extensionPreflight(
 }
 
 describe("Template application schema v1", () => {
-  it("accepts inline native settings and exact ClawHub requirements without a schema bump", () => {
+  it("accepts inline native settings and exact AuroHub requirements without a schema bump", () => {
     expect(
       parseTemplateManifest({
         schemaVersion: 1,

@@ -220,7 +220,7 @@ function inspectDirectory(
                 .map((entry) => `${name}/${entry}`)
             : [name];
           for (const dependency of names) {
-            if (dependency !== "aurotrone" && dependency !== "@o/plugin-sdk") {
+            if (dependency !== "aurotrone" && dependency !== "@aurotrone/plugin-sdk") {
               visit(
                 path.join(modules, dependency),
                 path.join(relative, "node_modules", dependency),

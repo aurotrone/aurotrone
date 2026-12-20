@@ -1,6 +1,6 @@
 import { isPromise } from "node:util/types";
 import type { Transferable } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assertWorkspaceFilesystemEvidence } from "../agents/workspace-state-guard.js";
 import { assertSessionStoreReadCandidate } from "../config/sessions/session-store-read-candidates.js";
 import type { SearchSchema } from "../infra/database-engine/contract.js";

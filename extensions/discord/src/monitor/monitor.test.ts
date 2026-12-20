@@ -662,7 +662,7 @@ describe("discord component interactions", () => {
     expect(dispatchReplyMock).not.toHaveBeenCalled();
   });
 
-  it("does not fall through to Claw when a plugin Discord interaction already replied", async () => {
+  it("does not fall through to Auro when a plugin Discord interaction already replied", async () => {
     await registerEntries([createButtonEntry({ callbackData: "codex:approve" })]);
     dispatchPluginInteractiveHandlerMock.mockImplementation(async (params: unknown) => {
       const typedParams = params as {
@@ -823,7 +823,7 @@ describe("discord component interactions", () => {
     },
   );
 
-  it("resolves plugin binding approvals without falling through to Claw", async () => {
+  it("resolves plugin binding approvals without falling through to Auro", async () => {
     await registerEntries([
       createButtonEntry({
         callbackData: buildPluginBindingApprovalCustomId("approval-1", "allow-once"),

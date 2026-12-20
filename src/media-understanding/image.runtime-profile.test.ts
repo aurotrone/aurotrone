@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createApiKeyCredential } from "../agents/auth-profiles/credential-fixtures.test-support.js";
 import type { OConfig } from "../config/types.o.js";

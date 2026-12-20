@@ -52,7 +52,7 @@ it.each([
         code: "MODULE_NOT_FOUND",
       }),
     }),
-    expected: "install @o/discord (Error: import failed)",
+    expected: "install @aurotrone/discord (Error: import failed)",
   },
   {
     name: "keeps unrelated failures verbatim",
@@ -70,5 +70,5 @@ it.each([
     expected: "Error: hostile",
   },
 ])("$name", ({ error, expected }) => {
-  expect(recordError(error, "bundled", "install @o/discord")).toBe(expected);
+  expect(recordError(error, "bundled", "install @aurotrone/discord")).toBe(expected);
 });

@@ -147,7 +147,7 @@ describe("X routed mention replies", () => {
   Object.assign(cfg.channels!.x!, { guests: { enabled: true }, failureRoute });
   const mention = (id: string, authorId: string) => ({
     ...post(id, authorId),
-    entities: { mentions: [{ id: "100", username: "roboclawbot" }] },
+    entities: { mentions: [{ id: "100", username: "roboaurobot" }] },
   });
   type Reply = { sessionKey?: string; to: string; text: string };
   const routes = {
@@ -305,7 +305,7 @@ describe("X work-origin replies", () => {
       const posts = ["500", "600"].map((conversation_id, index) =>
         Object.assign(post(String(502 + index), "10"), {
           conversation_id,
-          entities: { mentions: [{ id: "100", username: "roboclawbot" }] },
+          entities: { mentions: [{ id: "100", username: "roboaurobot" }] },
         }),
       );
       const test = await originFixture(posts);
@@ -336,7 +336,7 @@ describe("X work-origin replies", () => {
 
   it("keeps front-door sends unrestricted by child origins, rejecting only declared failures", async () => {
     const test = await originFixture([
-      { ...post("503", "10"), entities: { mentions: [{ id: "100", username: "roboclawbot" }] } },
+      { ...post("503", "10"), entities: { mentions: [{ id: "100", username: "roboaurobot" }] } },
     ]);
     const reply = (text: string) => send("agent:maintainer:x:group:500", "x:503", text);
     await expect(reply("[[x_failure]] Could not finish.")).rejects.toThrow(

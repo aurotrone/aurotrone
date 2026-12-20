@@ -1,8 +1,8 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { readNonEmptyStringPreservingWhitespace as readNonEmptyString } from "@o/normalization-core/string-coerce";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonEmptyStringPreservingWhitespace as readNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import { formatErrorMessage } from "../infra/errors.js";
 import { copyOwnedBuffer } from "../shared/owned-buffer.js";
 import type { MeetingAudioRuntime } from "./audio-backend.js";

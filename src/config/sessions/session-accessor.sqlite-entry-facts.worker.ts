@@ -1,6 +1,6 @@
 import { toUSVString } from "node:util";
-import { expectDefined } from "@o/normalization-core/expect";
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import { expressionBuilder } from "kysely";
 import { jsonArrayValue, jsonOrderedArray } from "../../infra/database-engine/json-values.js";
 import { executeSqliteQuerySync, sqliteStringSet } from "../../infra/kysely-sync.js";

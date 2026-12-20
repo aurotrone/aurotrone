@@ -144,7 +144,7 @@ const scenarioConfigSteps = new Map<string, ConfigStep[]>([
           "acpx-o-tools-bridge",
           "plugins",
         ),
-        prepublishPluginPackages: ["@o/acpx"],
+        prepublishPluginPackages: ["@aurotrone/acpx"],
       },
     ],
   ],

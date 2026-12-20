@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { realpath } from "node:fs/promises";
 import path from "node:path";
-import { WORKBOARD_CHANGED_EVENT } from "@o/workboard-contract";
+import { WORKBOARD_CHANGED_EVENT } from "@aurotrone/workboard-contract";
 import type { Page } from "playwright";
 import type { GatewaySessionRow } from "../../ui/src/api/types.ts";
 import { pathForWorkboardBoard } from "../../ui/src/app-route-paths.ts";

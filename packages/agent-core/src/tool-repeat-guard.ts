@@ -1,4 +1,4 @@
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { prepareDispatchArguments, readDispatchCall } from "./dispatch-call.js";
 import { copyInternalToolResultState, getInternalToolRepeatArguments } from "./internal-hooks.js";
 import type { AgentTool, AgentToolCall, AgentToolResult, ToolRepeatable } from "./types.js";

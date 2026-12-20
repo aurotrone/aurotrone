@@ -1,5 +1,5 @@
-import type { ErrorShape, EventFrame, HelloOk } from "@o/gateway-protocol";
-import type { GatewayClientMode, GatewayClientName } from "@o/gateway-protocol/client-info";
+import type { ErrorShape, EventFrame, HelloOk } from "@aurotrone/gateway-protocol";
+import type { GatewayClientMode, GatewayClientName } from "@aurotrone/gateway-protocol/client-info";
 import type { GatewayProtocolRequestTiming, GatewayRequestTrace } from "./pending-request.js";
 import type { GatewayProtocolRequestError } from "./protocol-request.js";
 

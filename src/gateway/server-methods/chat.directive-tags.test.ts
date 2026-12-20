@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { asOptionalRecord, expectDefined } from "@o/normalization-core";
+import { asOptionalRecord, expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   GATEWAY_CLIENT_CAPS,

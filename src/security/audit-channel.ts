@@ -1,6 +1,6 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { AgentSelectionRequiredError } from "../agents/agent-scope-config.js";
 import { resolveChannelAccount, resolvePluginDmPolicy } from "../channels/account-resolution.js";
 import {

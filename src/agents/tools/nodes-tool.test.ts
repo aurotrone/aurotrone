@@ -326,25 +326,25 @@ it("requests the encoding a caller-supplied outPath already promises", async () 
     path: filePath,
   }));
   const result = await onNode("screen_snapshot", {
-    node: "miniclaw",
-    outPath: "/workspace/miniclaw-screen-2026-07-28.png",
+    node: "miniauro",
+    outPath: "/workspace/miniauro-screen-2026-07-28.png",
   });
 
   expect(gatewayMocks.callGatewayTool.mock.calls[0]?.[2].params.format).toBe("png");
   expect(screenMocks.writeScreenSnapshotToFile).toHaveBeenCalledWith(
-    "/workspace/miniclaw-screen-2026-07-28.png",
+    "/workspace/miniauro-screen-2026-07-28.png",
     "ZmFrZQ==",
   );
   expect(screenMocks.screenSnapshotTempPath).not.toHaveBeenCalled();
   expect(result.content).toEqual([
-    { type: "text", text: "FILE:/workspace/miniclaw-screen-2026-07-28.png" },
+    { type: "text", text: "FILE:/workspace/miniauro-screen-2026-07-28.png" },
   ]);
 });
 
 it("refuses to write snapshot bytes that contradict the outPath extension", async () => {
   gatewayPayload({ ...snapshot, format: "jpeg" });
   await expect(
-    onNode("screen_snapshot", { node: "miniclaw", outPath: "/workspace/shot.png" }),
+    onNode("screen_snapshot", { node: "miniauro", outPath: "/workspace/shot.png" }),
   ).rejects.toThrow("screen.snapshot returned jpg; outPath must use a matching extension");
   expect(screenMocks.writeScreenSnapshotToFile).not.toHaveBeenCalled();
 });

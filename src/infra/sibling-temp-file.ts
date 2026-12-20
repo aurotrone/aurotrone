@@ -1,7 +1,7 @@
 import {
   writeSiblingTempFile as writeSiblingTempFileBase,
   type WriteSiblingTempFileOptions,
-} from "@o/fs-safe/advanced";
+} from "@aurotrone/fs-safe/advanced";
 
 export async function writeSiblingTempFile<T>(options: WriteSiblingTempFileOptions<T>) {
   return await writeSiblingTempFileBase({

@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { DecisionEntry, DecisionReasoning } from "./input-types.js";
 import { validateDecisionBatchV2 } from "./input-validation.js";
 import type { ProviderDecisionOutcomeV2 } from "./provider-outcomes.js";

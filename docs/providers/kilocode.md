@@ -15,7 +15,7 @@ and config; Kilo-specific values are below. Create an API key at
 | Property        | Value                              |
 | --------------- | ---------------------------------- |
 | Provider id     | `kilocode` (alias: `kilo`)         |
-| Package         | `@o/kilocode-provider`      |
+| Package         | `@aurotrone/kilocode-provider`      |
 | Auth env var    | `KILOCODE_API_KEY`                 |
 | Onboarding flag | `--auth-choice kilocode-api-key`   |
 | Direct CLI flag | `--kilocode-api-key <key>`         |

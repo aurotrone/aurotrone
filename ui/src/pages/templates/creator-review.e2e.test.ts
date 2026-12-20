@@ -1,6 +1,6 @@
 import { mkdir, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { chromium, type Browser, type Page } from "playwright";
 import { expect, inject, it } from "vitest";
 import type { OTestInstance } from "../../../../test/helpers/o-test-instance.ts";
@@ -282,7 +282,7 @@ it.skipIf(!chromiumAvailable).each([
           },
         ],
         files: [
-          { path: "CLAW.md", content: "Portable release instructions" },
+          { path: "AURO.md", content: "Portable release instructions" },
           { path: optionalFile, content: "Check each date and citation.\n\n".repeat(50) },
         ],
         scope,
@@ -355,7 +355,7 @@ it.skipIf(!chromiumAvailable).each([
           "templates.drafts.publish": {
             name: reviewed.name,
             version: reviewed.version,
-            url: "https://clawhub.ai/maker/templates/release-brief",
+            url: "https://aurohub.ai/maker/templates/release-brief",
             publicationStatus: "pending",
           },
         },
@@ -523,10 +523,10 @@ it.skipIf(!process.env.AUROTRONE_TEMPLATE_CREATOR_AUTHORITY_PROOF)(
         });
         instances.push(instance);
         for (const key of [
-          "CLAWHUB_TOKEN",
-          "CLAWHUB_AUTH_TOKEN",
-          "CLAWHUB_CONFIG_PATH",
-          "CLAWDHUB_CONFIG_PATH",
+          "AUROHUB_TOKEN",
+          "AUROHUB_AUTH_TOKEN",
+          "AUROHUB_CONFIG_PATH",
+          "AURODHUB_CONFIG_PATH",
         ]) {
           delete instance.env[key];
         }

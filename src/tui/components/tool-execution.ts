@@ -1,8 +1,8 @@
 import { Box, Container, Spacer, Text, truncateToWidth } from "@earendil-works/pi-tui";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { AgentActivityItem as AgentItemEventData } from "../../../packages/gateway-protocol/src/schema/logs-chat.js";
 import { unwrapToolCallForDisplay } from "../../agents/tool-display-call.js";
 import { formatToolDetail, resolveToolDisplay } from "../../agents/tool-display.js";

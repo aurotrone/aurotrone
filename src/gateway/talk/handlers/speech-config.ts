@@ -1,8 +1,8 @@
-import { filterStringRecord } from "@o/normalization-core/record-coerce";
+import { filterStringRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveActiveTalkProviderConfig } from "../../../config/talk.js";
 import type { TalkProviderConfig } from "../../../config/types.gateway.js";
 import type { OConfig, TtsConfig, TtsProviderConfigMap } from "../../../config/types.js";

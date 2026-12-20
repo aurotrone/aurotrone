@@ -25,7 +25,7 @@ describe("repository session workspace", () => {
           kind: "direct",
           repositoryWorkspaceId: "repository-1",
           repository: {
-            url: "https://github.com/o/o.git",
+            url: "https://github.com/aurotrone/aurotrone.git",
             branch: "o/cloud-task",
           },
         },

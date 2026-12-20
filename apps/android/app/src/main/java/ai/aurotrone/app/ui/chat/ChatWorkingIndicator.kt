@@ -40,7 +40,7 @@ import kotlin.random.Random
 internal const val WORKING_PHRASE_SHOW_AFTER_MS = 30_000L
 internal const val WORKING_PHRASE_ROTATE_EVERY_MS = 45_000L
 
-private val clawBodyPath by lazy {
+private val auroBodyPath by lazy {
   PathParser()
     .parsePathString(
       "M8.2 10 A5.2 5.2 0 1 0 8.2 20.4 A5.2 5.2 0 0 0 8.2 10 Z " +
@@ -48,7 +48,7 @@ private val clawBodyPath by lazy {
         "L17.5 14.6 L16 12.9 L14.3 14.5 L13.5 13 L11.5 14.2 Z",
     ).toPath()
 }
-private val clawJawPath by lazy {
+private val auroJawPath by lazy {
   PathParser()
     .parsePathString(
       "M5.6 12.2 C5.2 5.6 10.4 1.4 15.6 2 C19.4 2.6 21.8 5.2 22.6 8.2 " +
@@ -57,7 +57,7 @@ private val clawJawPath by lazy {
     ).toPath()
 }
 
-internal enum class WorkingClawStance(
+internal enum class WorkingAuroStance(
   val weight: Int,
   val cycleMs: Long = 2_400L,
 ) {
@@ -78,7 +78,7 @@ internal enum class WorkingClawStance(
 
 private val processStanceSalt = Random.nextInt()
 
-internal fun workingClawHash(value: String): Int {
+internal fun workingAuroHash(value: String): Int {
   var hash = 0x811c9dc5.toInt()
   value.forEach { character ->
     hash = (hash xor character.code) * 0x01000193
@@ -86,20 +86,20 @@ internal fun workingClawHash(value: String): Int {
   return hash
 }
 
-internal fun pickWorkingClawStance(
+internal fun pickWorkingAuroStance(
   runKey: String,
   salt: Int = processStanceSalt,
-): WorkingClawStance {
-  var roll = ((workingClawHash(runKey) xor salt).toUInt().toLong() % 1_000L).toInt()
-  WorkingClawStance.entries.forEach { stance ->
+): WorkingAuroStance {
+  var roll = ((workingAuroHash(runKey) xor salt).toUInt().toLong() % 1_000L).toInt()
+  WorkingAuroStance.entries.forEach { stance ->
     val buckets = stance.weight * 10
     if (roll < buckets) return stance
     roll -= buckets
   }
-  return WorkingClawStance.Default
+  return WorkingAuroStance.Default
 }
 
-private data class ClawKeyframe(
+private data class AuroKeyframe(
   val phase: Float,
   val value: Float,
 )
@@ -143,10 +143,10 @@ private val fakeOutRotationFrames =
 private val fakeOutJawFrames =
   frames(0f to -10f, 0.06f to -10f, 0.10f to -26f, 0.55f to -26f, 0.58f to 4f, 0.62f to -24f, 0.66f to 4f, 0.70f to -22f, 0.74f to 4f, 0.80f to -10f, 1f to -10f)
 
-private fun frames(vararg values: Pair<Float, Float>): List<ClawKeyframe> = values.map { (phase, value) -> ClawKeyframe(phase, value) }
+private fun frames(vararg values: Pair<Float, Float>): List<AuroKeyframe> = values.map { (phase, value) -> AuroKeyframe(phase, value) }
 
 private fun sampleFrames(
-  keyframes: List<ClawKeyframe>,
+  keyframes: List<AuroKeyframe>,
   phase: Float,
   easing: CubicBezierEasing = easeOut,
 ): Float {
@@ -160,7 +160,7 @@ private fun sampleFrames(
   return previous.value + (next.value - previous.value) * progress
 }
 
-internal data class WorkingClawPose(
+internal data class WorkingAuroPose(
   val rotationZ: Float = 0f,
   val rotationY: Float = 0f,
   val translationXDp: Float = 0f,
@@ -171,47 +171,47 @@ internal data class WorkingClawPose(
   val powScale: Float = 0.4f,
 )
 
-private data class ClawPoseFrames(
-  val jaw: List<ClawKeyframe>,
-  val rotation: List<ClawKeyframe>? = null,
-  val x: List<ClawKeyframe>? = null,
-  val y: List<ClawKeyframe>? = null,
-  val scale: List<ClawKeyframe>? = null,
+private data class AuroPoseFrames(
+  val jaw: List<AuroKeyframe>,
+  val rotation: List<AuroKeyframe>? = null,
+  val x: List<AuroKeyframe>? = null,
+  val y: List<AuroKeyframe>? = null,
+  val scale: List<AuroKeyframe>? = null,
   val scaleEasing: CubicBezierEasing = easeOut,
-  val powAlpha: List<ClawKeyframe>? = null,
-  val powScale: List<ClawKeyframe>? = null,
+  val powAlpha: List<AuroKeyframe>? = null,
+  val powScale: List<AuroKeyframe>? = null,
 )
 
-private val defaultPoseFrames = ClawPoseFrames(jaw = snipFrames, rotation = flexFrames)
+private val defaultPoseFrames = AuroPoseFrames(jaw = snipFrames, rotation = flexFrames)
 private val stancePoseFrames =
   mapOf(
-    WorkingClawStance.Spin to ClawPoseFrames(jaw = snipFrames),
-    WorkingClawStance.Shadowbox to
-      ClawPoseFrames(
+    WorkingAuroStance.Spin to AuroPoseFrames(jaw = snipFrames),
+    WorkingAuroStance.Shadowbox to
+      AuroPoseFrames(
         jaw = comboJawFrames,
         rotation = comboRotationFrames,
         x = comboXFrames,
         powAlpha = powAlphaFrames,
         powScale = powScaleFrames,
       ),
-    WorkingClawStance.Backflip to ClawPoseFrames(jaw = snipFrames, rotation = backflipRotationFrames, y = backflipYFrames),
-    WorkingClawStance.Zen to ClawPoseFrames(jaw = zenJawFrames, scale = zenScaleFrames, scaleEasing = easeInOut),
-    WorkingClawStance.Drummer to ClawPoseFrames(jaw = drummerJawFrames, rotation = drummerRotationFrames),
-    WorkingClawStance.Peekaboo to ClawPoseFrames(jaw = peekabooJawFrames, y = peekabooYFrames, scale = peekabooScaleFrames),
-    WorkingClawStance.NodOff to ClawPoseFrames(jaw = nodOffJawFrames, rotation = nodOffRotationFrames, y = nodOffYFrames),
-    WorkingClawStance.Curious to ClawPoseFrames(jaw = curiousJawFrames, rotation = curiousRotationFrames),
-    WorkingClawStance.OmNom to ClawPoseFrames(jaw = omNomJawFrames, x = omNomXFrames),
-    WorkingClawStance.FakeOut to ClawPoseFrames(jaw = fakeOutJawFrames, rotation = fakeOutRotationFrames),
+    WorkingAuroStance.Backflip to AuroPoseFrames(jaw = snipFrames, rotation = backflipRotationFrames, y = backflipYFrames),
+    WorkingAuroStance.Zen to AuroPoseFrames(jaw = zenJawFrames, scale = zenScaleFrames, scaleEasing = easeInOut),
+    WorkingAuroStance.Drummer to AuroPoseFrames(jaw = drummerJawFrames, rotation = drummerRotationFrames),
+    WorkingAuroStance.Peekaboo to AuroPoseFrames(jaw = peekabooJawFrames, y = peekabooYFrames, scale = peekabooScaleFrames),
+    WorkingAuroStance.NodOff to AuroPoseFrames(jaw = nodOffJawFrames, rotation = nodOffRotationFrames, y = nodOffYFrames),
+    WorkingAuroStance.Curious to AuroPoseFrames(jaw = curiousJawFrames, rotation = curiousRotationFrames),
+    WorkingAuroStance.OmNom to AuroPoseFrames(jaw = omNomJawFrames, x = omNomXFrames),
+    WorkingAuroStance.FakeOut to AuroPoseFrames(jaw = fakeOutJawFrames, rotation = fakeOutRotationFrames),
   )
 
-internal fun workingClawPose(
-  stance: WorkingClawStance,
+internal fun workingAuroPose(
+  stance: WorkingAuroStance,
   phase: Float,
-): WorkingClawPose {
+): WorkingAuroPose {
   val frames = stancePoseFrames[stance] ?: defaultPoseFrames
-  return WorkingClawPose(
+  return WorkingAuroPose(
     rotationZ = frames.rotation?.let { sampleFrames(it, phase) } ?: 0f,
-    rotationY = if (stance == WorkingClawStance.Spin) phase * 360f else 0f,
+    rotationY = if (stance == WorkingAuroStance.Spin) phase * 360f else 0f,
     translationXDp = frames.x?.let { sampleFrames(it, phase) } ?: 0f,
     translationYDp = frames.y?.let { sampleFrames(it, phase) } ?: 0f,
     scale = frames.scale?.let { sampleFrames(it, phase, frames.scaleEasing) } ?: 1f,
@@ -222,13 +222,13 @@ internal fun workingClawPose(
 }
 
 @Composable
-internal fun WorkingClawIcon(
+internal fun WorkingAuroIcon(
   runKey: String,
   color: Color,
   modifier: Modifier = Modifier,
   parked: Boolean = false,
 ) {
-  val stance = remember(runKey, parked) { if (parked) WorkingClawStance.Default else pickWorkingClawStance(runKey) }
+  val stance = remember(runKey, parked) { if (parked) WorkingAuroStance.Default else pickWorkingAuroStance(runKey) }
   val density = LocalDensity.current
   val animationsEnabled = rememberSystemAnimationsEnabled() && !parked
   val cycleMs = stance.cycleMs
@@ -249,11 +249,11 @@ internal fun WorkingClawIcon(
   }
   val pose =
     when {
-      parked -> WorkingClawPose(rotationZ = 8f, jawRotation = -4f)
-      animationsEnabled -> workingClawPose(stance, phase)
-      else -> WorkingClawPose()
+      parked -> WorkingAuroPose(rotationZ = 8f, jawRotation = -4f)
+      animationsEnabled -> workingAuroPose(stance, phase)
+      else -> WorkingAuroPose()
     }
-  val iconWidth = if (stance == WorkingClawStance.Shadowbox) 30.dp else 18.dp
+  val iconWidth = if (stance == WorkingAuroStance.Shadowbox) 30.dp else 18.dp
   Box(modifier = modifier.size(width = iconWidth, height = 20.dp), contentAlignment = Alignment.CenterStart) {
     Canvas(
       modifier =
@@ -264,20 +264,20 @@ internal fun WorkingClawIcon(
             rotationY = pose.rotationY
             translationX = with(density) { pose.translationXDp.dp.toPx() }
             translationY = with(density) { pose.translationYDp.dp.toPx() }
-            scaleX = pose.scale * if (stance == WorkingClawStance.Southpaw) -1f else 1f
+            scaleX = pose.scale * if (stance == WorkingAuroStance.Southpaw) -1f else 1f
             scaleY = pose.scale
             cameraDistance = with(density) { 60.dp.toPx() }
           },
     ) {
       val scale = size.minDimension / 24f
       withTransform({ scale(scale, scale, pivot = Offset.Zero) }) {
-        drawPath(path = clawBodyPath, color = color)
+        drawPath(path = auroBodyPath, color = color)
         withTransform({ rotate(pose.jawRotation, pivot = Offset(8.6f, 11f)) }) {
-          drawPath(path = clawJawPath, color = color)
+          drawPath(path = auroJawPath, color = color)
         }
       }
     }
-    if (stance == WorkingClawStance.Shadowbox && animationsEnabled) {
+    if (stance == WorkingAuroStance.Shadowbox && animationsEnabled) {
       Text(
         text = nativeStringResource("✦"),
         color = color,
@@ -395,8 +395,8 @@ internal fun workingPhraseIndex(
   bucket: Long,
 ): Int {
   val length = WORKING_PHRASE_COUNT
-  val offset = workingClawHash("$seed:offset").toUInt().toLong() % length
-  val stride = 1L + (workingClawHash("$seed:stride").toUInt().toLong() % (length - 1))
+  val offset = workingAuroHash("$seed:offset").toUInt().toLong() % length
+  val stride = 1L + (workingAuroHash("$seed:stride").toUInt().toLong() % (length - 1))
   return ((offset + (bucket % length) * stride) % length).toInt()
 }
 
@@ -422,7 +422,7 @@ private fun localizedWorkingPhrase(index: Int): String =
   when (index) {
     0 -> nativeStringResource("Shelling")
     1 -> nativeStringResource("Scuttling")
-    2 -> nativeStringResource("Clawing")
+    2 -> nativeStringResource("Auroing")
     3 -> nativeStringResource("Pinching")
     4 -> nativeStringResource("Molting")
     5 -> nativeStringResource("Bubbling")

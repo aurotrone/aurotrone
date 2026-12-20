@@ -1,4 +1,4 @@
-import { isFutureDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { isFutureDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { isActiveEmbeddedRunId } from "../agents/embedded-agent-runner/runs.js";
 import { resolveSessionStorePathCore } from "../config/sessions/paths.js";
 import { SqliteSessionMutationConflictError } from "../config/sessions/session-mutation-conflict-error.js";

@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { OConfig } from "../config/types.o.js";
 import type { ProviderSyntheticAuthResult } from "../plugins/provider-external-auth.types.js";
 import { prepareSyntheticAuthWithProvider } from "../plugins/provider-synthetic-auth.js";

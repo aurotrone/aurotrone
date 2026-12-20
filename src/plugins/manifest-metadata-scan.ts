@@ -1,6 +1,6 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString as normalizeTrimmedString } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString as normalizeTrimmedString } from "@aurotrone/normalization-core/string-coerce";
 import { formatErrorMessage } from "../infra/errors.js";
 import { resolveHomeRelativePath } from "../infra/home-dir.js";
 import { INSTALL_TRANSACTION_DIR_PREFIX } from "../infra/install-safe-path.js";

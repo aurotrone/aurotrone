@@ -1,5 +1,5 @@
-import { createApiRegistry, createNodeLlmRuntime } from "@o/ai";
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
+import { createApiRegistry, createNodeLlmRuntime } from "@aurotrone/ai";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
 import { detectAndLoadAgentHarnessPromptImages } from "o/plugin-sdk/agent-harness-runtime";
 import { getApiProvider, type Context, type SimpleStreamOptions } from "o/plugin-sdk/llm";
 import {

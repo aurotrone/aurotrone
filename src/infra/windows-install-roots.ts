@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { escapeRegExp } from "../shared/regexp.js";
 import { canAccessSync } from "./path-existence.js";
 import { resolveDiagnosticProcessEnv } from "./process-env.js";

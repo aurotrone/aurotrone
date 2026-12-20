@@ -1,4 +1,4 @@
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   INTERNAL_RUNTIME_CONTEXT_BEGIN,
   INTERNAL_RUNTIME_CONTEXT_END,

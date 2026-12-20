@@ -153,7 +153,7 @@ describe("resolveNpmSpecMetadata", () => {
   it("reports which required metadata fields are missing", async () => {
     mockPackCommandResult({ stdout: JSON.stringify({ version: "2026.6.11" }) });
 
-    await expect(resolveNpmSpecMetadata({ spec: "@o/codex" })).resolves.toEqual({
+    await expect(resolveNpmSpecMetadata({ spec: "@aurotrone/codex" })).resolves.toEqual({
       ok: false,
       error: "npm view produced incomplete package metadata (missing: name)",
       category: "metadata-env",
@@ -221,13 +221,13 @@ describe("packNpmSpecToArchive", () => {
   it("returns friendly error for 404 (package not on npm)", async () => {
     mockPackCommandResult({
       stdout: "",
-      stderr: "npm error code E404\nnpm error 404  '@o/whatsapp@*' is not in this registry.",
+      stderr: "npm error code E404\nnpm error 404  '@aurotrone/whatsapp@*' is not in this registry.",
       code: 1,
     });
 
-    expectPackError(await runPack("@o/whatsapp"), [
+    expectPackError(await runPack("@aurotrone/whatsapp"), [
       "Package not found on npm",
-      "@o/whatsapp",
+      "@aurotrone/whatsapp",
       "docs.o.ai/tools/plugin",
     ]);
   });
@@ -246,13 +246,13 @@ describe("packNpmSpecToArchive", () => {
     mockPackCommandResult({
       stdout:
         "npm notice creating package\n" +
-        JSON.stringify([{ id: "@o/plugin-demo@2.0.0", filename }]),
+        JSON.stringify([{ id: "@aurotrone/plugin-demo@2.0.0", filename }]),
     });
 
-    expect(await runPack("@o/plugin-demo@2.0.0")).toEqual({
+    expect(await runPack("@aurotrone/plugin-demo@2.0.0")).toEqual({
       ok: true,
       archivePath,
-      metadata: { resolvedSpec: "@o/plugin-demo@2.0.0" },
+      metadata: { resolvedSpec: "@aurotrone/plugin-demo@2.0.0" },
     });
   });
 });

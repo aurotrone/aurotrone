@@ -1,6 +1,6 @@
-import { createSessionProjection, reduceSessionProjection } from "@o/gateway-client/browser";
-import type { BoardGetParams } from "@o/gateway-protocol";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { createSessionProjection, reduceSessionProjection } from "@aurotrone/gateway-client/browser";
+import type { BoardGetParams } from "@aurotrone/gateway-protocol";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   Errored,
   For,

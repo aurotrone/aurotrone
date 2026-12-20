@@ -45,7 +45,7 @@ describe("gateway publication notification", () => {
     const output = join(root, "outputs");
     const packages = [
       ["aurotrone", "2026.9.9", "o_publication"],
-      ["@o/gateway-protocol", "2026.9.8-beta.1", "gateway_protocol_publication"],
+      ["@aurotrone/gateway-protocol", "2026.9.8-beta.1", "gateway_protocol_publication"],
     ] as const;
     for (const [name, version, key] of packages) {
       writeFileSync(join(root, "package", "package.json"), JSON.stringify({ name, version }));
@@ -59,10 +59,10 @@ describe("gateway publication notification", () => {
         tarballName: "o_publication.tgz",
         corePackageTarballs: [
           {
-            packageName: "@o/gateway-protocol",
+            packageName: "@aurotrone/gateway-protocol",
             tarballName: "gateway_protocol_publication.tgz",
           },
-          { packageName: "@o/unrelated", tarballName: "not-a-notification.tgz" },
+          { packageName: "@aurotrone/unrelated", tarballName: "not-a-notification.tgz" },
         ],
       }),
     );
@@ -93,7 +93,7 @@ describe("gateway publication notification", () => {
   });
 
   it("sends both exact package identities only to the fixed receiver", async () => {
-    const values = [publication(), publication("@o/gateway-protocol", "2026.9.8-beta.1")];
+    const values = [publication(), publication("@aurotrone/gateway-protocol", "2026.9.8-beta.1")];
     const fetchMock = vi.fn<typeof fetch>();
     for (const value of values) {
       fetchMock
@@ -156,7 +156,7 @@ describe("gateway publication notification", () => {
   });
 
   it.each([
-    { name: "@o/gateway-protocol", version: "2026.9.9", dist: { integrity: digest } },
+    { name: "@aurotrone/gateway-protocol", version: "2026.9.9", dist: { integrity: digest } },
     { name: "aurotrone", version: "2026.9.10", dist: { integrity: digest } },
     { name: "aurotrone", version: "2026.9.9", dist: { integrity: "sha512-wrong" } },
   ])("refuses inconsistent registry readback: %j", async (metadata) => {
@@ -169,7 +169,7 @@ describe("gateway publication notification", () => {
   it.each(["rejected", "ambiguous", "summary"])(
     "attempts both packages without retrying after %s failure",
     async (fault) => {
-      const protocol = publication("@o/gateway-protocol", "2026.9.8");
+      const protocol = publication("@aurotrone/gateway-protocol", "2026.9.8");
       const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(registry());
       if (fault === "ambiguous") {
         fetchMock.mockRejectedValueOnce(new Error(token));
@@ -234,7 +234,7 @@ it.each(["core", "protocol"])("stops publication after %s failure", (fault) => {
       "-c",
       `
     npm() { return 1; }
-    jq() { printf '@o/gateway-protocol\tprotocol.tgz\n'; }
+    jq() { printf '@aurotrone/gateway-protocol\tprotocol.tgz\n'; }
     node() {
       if [[ "$1" == "-p" ]]; then echo 2026.9.9; return 0; fi
     }

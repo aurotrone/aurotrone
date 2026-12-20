@@ -14,8 +14,8 @@ import {
   type RebindPreparation,
 } from "../../packages/o-id-protocol/src/index.js";
 import { resolveStateDir } from "../config/state-dir.js";
-import { readStoredClaw, writeStoredClaw } from "./o-id/claw-store.js";
-import { linkedClaw, memoryStore } from "./o-id/o-id.test-support.js";
+import { readStoredAuro, writeStoredAuro } from "./o-id/auro-store.js";
+import { linkedAuro, memoryStore } from "./o-id/o-id.test-support.js";
 import { loadIrohBinding } from "./o-id/tunnel-child/addon.js";
 import { ed25519PublicKeyHex } from "./o-id/tunnel-child/keyfile.js";
 import { oIdHandlers } from "./server-methods/o-id.js";
@@ -82,14 +82,14 @@ afterAll(() => {
 const keyDir = () => path.join(resolveStateDir(), "o-id");
 const fileKey = (name: string) => fs.readFileSync(path.join(keyDir(), name));
 
-async function storeClawWithLostKeys() {
+async function storeAuroWithLostKeys() {
   const store = memoryStore();
-  const claw = await linkedClaw(store);
-  await claw.authority.recordDiscovery({
+  const auro = await linkedAuro(store);
+  await auro.authority.recordDiscovery({
     owner_account_id: "acct-owner",
     published_binding_seq: 1,
   });
-  await writeStoredClaw((await store.read())!);
+  await writeStoredAuro((await store.read())!);
   fs.rmSync(keyDir(), { recursive: true, force: true });
   const record = (await store.read())!;
   const binding = await signStatement(
@@ -100,18 +100,18 @@ async function storeClawWithLostKeys() {
       k_gw: formatEd25519PublicKey(randomBytes(32)),
       binding_seq: 4,
     },
-    claw.root,
+    auro.root,
   );
   published = {
     v: 1,
-    claw_id: claw.clawId,
+    auro_id: auro.auroId,
     transport: "iroh",
     relay_url: "http://127.0.0.1:9/",
     root_pub: record.authority!.anchor.root_pub,
     binding,
     published_at: Math.floor(Date.now() / 1000),
   };
-  return { claw, kit: claw.kit };
+  return { auro, kit: auro.kit };
 }
 
 async function withOIdGateway(
@@ -139,12 +139,12 @@ async function withOIdGateway(
 
 describe.skipIf(!hasBinding)("Aurotrone ID re-bind", () => {
   test("id-e2e: re-bind over the tunnel is refused; direct loopback succeeds", async () => {
-    const { claw, kit } = await storeClawWithLostKeys();
+    const { auro, kit } = await storeAuroWithLostKeys();
 
     let refusal: string | undefined;
     await oIdHandlers["oId.authority"]!({
       params: { action: "rebind_prepare" },
-      client: { internal: { isLocalClient: true, oIdPeerKey: claw.w1 } },
+      client: { internal: { isLocalClient: true, oIdPeerKey: auro.w1 } },
       respond: (_ok: boolean, _payload: unknown, error?: { details?: { code?: string } }) => {
         refusal = error?.details?.code;
       },
@@ -215,14 +215,14 @@ describe.skipIf(!hasBinding)("Aurotrone ID re-bind", () => {
       await call("oId.authority", { action: "publish" });
       expect(recorded.filter((r) => r.body?.payload?.event === "rebind")).toHaveLength(1);
 
-      const stored = await readStoredClaw();
-      expect(stored?.authority?.seq).toBe(claw.authority.current()?.authority?.seq);
+      const stored = await readStoredAuro();
+      expect(stored?.authority?.seq).toBe(auro.authority.current()?.authority?.seq);
       expect(stored?.discovery.published_binding_seq).toBe(5);
     });
   }, 60_000);
 
   test("id-e2e: a crash after the re-bind commit finishes promotion on the next start", async () => {
-    const { kit } = await storeClawWithLostKeys();
+    const { kit } = await storeAuroWithLostKeys();
     let prep!: RebindPreparation;
     await withOIdGateway(async (call) => {
       prep = await call("oId.authority", { action: "rebind_prepare", code: "LINK-CODE" });
@@ -231,8 +231,8 @@ describe.skipIf(!hasBinding)("Aurotrone ID re-bind", () => {
     if (!signed.ok) {
       throw new Error("kit refused");
     }
-    const record = (await readStoredClaw())!;
-    await writeStoredClaw({ ...record, binding: signed.binding });
+    const record = (await readStoredAuro())!;
+    await writeStoredAuro({ ...record, binding: signed.binding });
     expect(fs.existsSync(path.join(keyDir(), "gateway.key.next"))).toBe(true);
 
     await withOIdGateway(async (call) => {

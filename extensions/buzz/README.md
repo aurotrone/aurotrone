@@ -1,4 +1,4 @@
-# @o/buzz
+# @aurotrone/buzz
 
 Official Buzz channel plugin for O. It connects an Aurotrone agent to approved Buzz rooms for text conversations and threaded replies.
 
@@ -73,4 +73,4 @@ aurotrone message send \
 
 Full documentation: https://docs.o.ai/channels/buzz
 
-Package: `@o/buzz` · Plugin ID: `buzz`
+Package: `@aurotrone/buzz` · Plugin ID: `buzz`

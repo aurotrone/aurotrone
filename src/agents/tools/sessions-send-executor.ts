@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { finiteSecondsToTimerSafeMilliseconds } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { finiteSecondsToTimerSafeMilliseconds } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { readAcpSessionMetaForEntryAsync } from "../../acp/runtime/session-meta-readonly.js";
 import { resolveSessionThreadInfo } from "../../channels/plugins/session-conversation.js";
 import { tryResolveLegacyCompatibilityAgentId } from "../../config/legacy.default-agent-owner.js";

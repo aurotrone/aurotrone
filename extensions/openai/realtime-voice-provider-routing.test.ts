@@ -363,19 +363,19 @@ describe("OpenAI realtime voice provider routing", () => {
   it("advertises GA Gateway control from the requested agent's Platform auth", async () => {
     isProviderAuthProfileConfiguredMock.mockImplementation(
       ({ agentDir, profileTypes }: { agentDir?: string; profileTypes?: readonly string[] }) =>
-        agentDir === "/tmp/o-molty-agent" && profileTypes?.includes("api_key") === true,
+        agentDir === "/tmp/o-auro-agent" && profileTypes?.includes("api_key") === true,
     );
     const { capabilities } = browserFixture();
     const cfg = {
       agents: {
         entries: {
           helper: { agentDir: "/tmp/o-helper-agent" },
-          molty: { agentDir: "/tmp/o-molty-agent" },
+          auro: { agentDir: "/tmp/o-auro-agent" },
         },
       },
     } as never;
     const context = { cfg, providerConfig: {}, model: GA_MODEL };
-    expect(await capabilities({ ...context, agentId: "molty" })).toMatchObject({
+    expect(await capabilities({ ...context, agentId: "auro" })).toMatchObject({
       supportsGatewayControl: true,
     });
     expect(await capabilities(context)).not.toHaveProperty("supportsGatewayControl");

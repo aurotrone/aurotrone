@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { floorPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { floorPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import {
   isStandaloneRuntimeExecutable,
   resolveOCliInvocation,

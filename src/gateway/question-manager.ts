@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import {
   resolveExpiresAtMsFromDurationMs,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import type {
   Question,
   QuestionAnswers,

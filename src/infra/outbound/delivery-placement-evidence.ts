@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { deliveryRoutesShareConversation } from "../../channels/conversation-resolution.js";
 import { listMessageReceiptSourceTargets } from "../../channels/message/receipt.js";
 import { loadOptionalBundledChannelPublicArtifact } from "../../channels/plugins/optional-public-artifact.js";

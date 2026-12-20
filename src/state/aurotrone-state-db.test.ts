@@ -268,7 +268,7 @@ const LEGACY_AMBIENT_WATCH_PREFIX = "ambient-group-watch:";
 const FOLDED_STATE_TABLES_V12 = [
   "skill_curator_state",
   "update_check_state",
-  "clawhub_promotions_feed_state",
+  "aurohub_promotions_feed_state",
   "model_catalog_remote",
   "voicewake_triggers",
   "voicewake_routing_config",
@@ -1038,7 +1038,7 @@ describe("aurotrone state database", () => {
         INSERT INTO skill_curator_state (
           id, last_attempt_at_ms, last_success_at_ms, last_error, last_result_json
         ) VALUES (1, 10, 20, NULL, '{"cached":true}');
-        INSERT INTO clawhub_promotions_feed_state (
+        INSERT INTO aurohub_promotions_feed_state (
           state_key, payload_json, updated_at_ms
         ) VALUES ('default', '{"cached":true}', 30);
         INSERT INTO model_catalog_remote (
@@ -1151,7 +1151,7 @@ describe("aurotrone state database", () => {
     });
     expect(readConfigMachineState("tui.lastSession.cached-scope", options)).toBeUndefined();
     expect(readConfigMachineState("skills.curatorState", options)).toBeUndefined();
-    expect(readConfigMachineState("clawhub.promotionsFeed", options)).toBeUndefined();
+    expect(readConfigMachineState("aurohub.promotionsFeed", options)).toBeUndefined();
     expect(readConfigMachineState("modelCatalog.remote", options)).toBeUndefined();
     expectMigrations(options, databasePath).excludes("singleton-state-foldin-v12");
   });
@@ -2429,12 +2429,12 @@ describe("aurotrone state database", () => {
     insertRow(legacyDb, "template_package_refs", {
       agent_id: "incident",
       package_kind: "plugin",
-      package_source: "clawhub",
+      package_source: "aurohub",
       package_ref: "@owner/audit",
       package_version: "2.0.1",
       package_integrity: "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       schema_version: "o.templatePackageRef.v1",
-      template_name: "incident-claw",
+      template_name: "incident-auro",
       package_status: "complete",
       relationship: "referenced",
       origin: "template-introduced",

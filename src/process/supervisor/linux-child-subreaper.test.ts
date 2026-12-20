@@ -8,7 +8,7 @@ const native = vi.hoisted(() => ({
   inspectChildWaitState: vi.fn(() => ({ kind: "none" })),
   reapChild: vi.fn(),
 }));
-vi.mock("@o/proc-safe/reaper", () => native);
+vi.mock("@aurotrone/proc-safe/reaper", () => native);
 vi.mock("node:fs", async (importOriginal) => ({
   ...(await importOriginal<typeof import("node:fs")>()),
   readdirSync: (path: string) => (path === "/proc/self/task" ? ["1"] : [String(process.pid)]),

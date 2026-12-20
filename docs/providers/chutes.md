@@ -15,7 +15,7 @@ and config; Chutes-specific values are below.
 | Property        | Value                                                                                         |
 | --------------- | --------------------------------------------------------------------------------------------- |
 | Provider id     | `chutes`                                                                                      |
-| Package         | `@o/chutes-provider`                                                                   |
+| Package         | `@aurotrone/chutes-provider`                                                                   |
 | Auth env vars   | `CHUTES_API_KEY` ([get a key](https://chutes.ai/app/settings/api-keys)), `CHUTES_OAUTH_TOKEN` |
 | Onboarding flag | `--auth-choice chutes` (OAuth) or `--auth-choice chutes-api-key`                              |
 | Direct CLI flag | `--chutes-api-key <key>`                                                                      |

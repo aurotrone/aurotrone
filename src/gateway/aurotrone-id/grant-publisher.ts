@@ -4,7 +4,7 @@ import {
   MAX_OWNER_DEVICE_PEER_KEYS,
   nativeMlDsa87,
   prepareGrantSnapshot,
-  prepareClawBinding,
+  prepareAuroBinding,
   signDiscoveryProjection,
   signDiscoveryRoute,
   signGrantPublication,
@@ -32,9 +32,9 @@ type PublicationSource = LiveGrantSource & { readonly publication?: GrantPublish
 export type GrantPublisher = {
   inputs(binding: ClientTrust["binding"]): Listing | null;
   sign(bindingDigest: string, message: Bytes): Promise<Bytes>;
-  read(clawId: string, signal: AbortSignal): Promise<DeliveryHead | null>;
+  read(auroId: string, signal: AbortSignal): Promise<DeliveryHead | null>;
   send(
-    clawId: string,
+    auroId: string,
     evidence: DeliveryEvidence,
     signal: AbortSignal,
     receipt?: string,
@@ -159,7 +159,7 @@ export async function deliver(
 ) {
   const publisher = source.publication;
   const binding = trust.publicBinding;
-  const { clawId, bindingDigest } = trust.binding;
+  const { auroId, bindingDigest } = trust.binding;
   const pending = trust.delivery?.pending;
   check(publisher && binding && pending && !trust.pendingReset);
   const { target, evidence } = pending;
@@ -168,14 +168,14 @@ export async function deliver(
     target.checkpoint.bindingDigest === bindingDigest &&
       target.route.bindingDigest === bindingDigest,
   );
-  const remote = await publisher.read(clawId, signal);
+  const remote = await publisher.read(auroId, signal);
   if (equal(remote, target)) {
     return target;
   }
   check(equal(remote, previous));
   if (!previous) {
     check(pending.request?.kind === "setup" && pending.receipt);
-    const setup = await prepareClawBinding(pending.request);
+    const setup = await prepareAuroBinding(pending.request);
     check(
       setup.bindingDigest === bindingDigest && (await setup.verify(pending.receipt, nativeMlDsa87)),
     );
@@ -231,7 +231,7 @@ export async function deliver(
   check(
     equal(
       await publisher.send(
-        clawId,
+        auroId,
         structuredClone(evidence),
         signal,
         pending.receipt,

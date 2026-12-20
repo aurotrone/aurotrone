@@ -108,4 +108,4 @@ export function redactSensitiveText(value: string): string {
   return redacted.replaceAll(structuredAuthMarker, "[REDACTED]");
 }
 
-export { stringifyNonErrorCause } from "@o/normalization-core/error-coercion";
+export { stringifyNonErrorCause } from "@aurotrone/normalization-core/error-coercion";

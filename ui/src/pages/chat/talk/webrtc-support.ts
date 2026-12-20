@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { normalizeRealtimeVoiceResponseOutcome } from "../../../../../src/talk/provider-types.js";
 import { readResponseTextWithLimit } from "../../../lib/response-body.ts";
 import type { RealtimeTalkTranscriptItem, RealtimeTalkWebRtcSdpSessionResult } from "./shared.ts";

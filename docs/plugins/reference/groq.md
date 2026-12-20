@@ -14,8 +14,8 @@ Adds Groq model provider support to O.
 
 ## Distribution
 
-- Package: `@o/groq-provider`
-- Install route: npm or ClawHub: `@o/groq-provider`
+- Package: `@aurotrone/groq-provider`
+- Install route: npm or AuroHub: `@aurotrone/groq-provider`
 
 ## Surface
 

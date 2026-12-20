@@ -54,8 +54,8 @@ if [[ ${1:-} == --vm ]]; then
   if [[ -n "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ]]; then
     source "$(dirname "$0")/lib/prepublish-plugin-registry.sh"
     required_packages="$(tar -xOf "$payload/candidate.tgz" package/package.json | jq -c '
-      if (.bundleDependencies // .bundledDependencies // [] | index("@o/ai"))
-      then [] else ["@o/ai"] end
+      if (.bundleDependencies // .bundledDependencies // [] | index("@aurotrone/ai"))
+      then [] else ["@aurotrone/ai"] end
     ')"
     AUROTRONE_NPM_REGISTRY_DIST_TAGS="" AUROTRONE_NPM_REGISTRY_MERGE_UPSTREAM=1 \
       o_prepublish_plugin_registry_start_mounted "$payload/registry" registry_pid "$required_packages"
@@ -80,7 +80,7 @@ if [[ $(id -un) != o-e2e || -e "$HOME/.aurotrone" || $(field LoadState) != not-f
   exit 1
 fi
 export npm_config_prefix="$HOME/.local" PATH="$HOME/.local/bin:$PATH"
-claw="$HOME/.local/bin/o"
+auro="$HOME/.local/bin/o"
 build_info="$HOME/.local/lib/node_modules/o/dist/build-info.json"
 expected="$(tar -xOf "$pkg" package/dist/build-info.json)"
 build="$(jq -er '.buildId | select(length > 0)' <<< "$expected")"
@@ -90,13 +90,13 @@ ready() {
   curl -fsS --retry-all-errors --retry 60 --retry-delay 1 --max-time 5 "http://127.0.0.1:$port/readyz" >/dev/null
 }
 rpc() {
-  "$claw" gateway status --url "ws://127.0.0.1:$port" --token "$token" --require-rpc --timeout 30000 --json
+  "$auro" gateway status --url "ws://127.0.0.1:$port" --token "$token" --require-rpc --timeout 30000 --json
 }
 reinstall() {
   setsid --wait bash "$installer" --install-method npm --version "$pkg" "$@" </dev/null 2>&1 | tee "$HOME/installer.log"
 }
 candidate_cli() {
-  "$claw" --version | grep -F " $version"
+  "$auro" --version | grep -F " $version"
   jq -e --arg build "$build" '.buildId == $build' "$build_info" >/dev/null
 }
 
@@ -106,9 +106,9 @@ if [[ ${3:-} == published-running ]]; then
   baseline=2026.11.33
 fi
 npm install --global --no-audit --no-fund "o@$baseline"
-"$claw" config set gateway "$(jq -nc --argjson port "$port" --arg token "$token" \
+"$auro" config set gateway "$(jq -nc --argjson port "$port" --arg token "$token" \
   '{mode: "local", bind: "loopback", port: $port, auth: {mode: "token", token: $token}}')" --strict-json
-"$claw" gateway install --force --runtime node --port "$port" --token "$token"
+"$auro" gateway install --force --runtime node --port "$port" --token "$token"
 
 stopped() {
   test "$(field ActiveState):$(field MainPID):$(field UnitFileState)" = inactive:0:enabled

@@ -1,4 +1,4 @@
-import type { MessageReactionSummary, SessionSharingIdentity } from "@o/gateway-protocol";
+import type { MessageReactionSummary, SessionSharingIdentity } from "@aurotrone/gateway-protocol";
 import type { createControlUiSessionFixtures } from "./control-ui-session-fixtures.ts";
 
 export function createControlUiMockReactions(

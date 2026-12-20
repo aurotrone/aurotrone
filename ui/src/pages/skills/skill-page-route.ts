@@ -1,9 +1,9 @@
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { createMemo, createSignal } from "solid-js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { SkillStatusEntry, SkillStatusReport } from "../../api/types.ts";
 import {
-  pathForClawHubSkill,
+  pathForAuroHubSkill,
   pathForInstalledSkill,
   pathForRoute,
   type SkillPageRef,
@@ -26,7 +26,7 @@ function createSkillPageRoute(options: {
       (left?.kind === "installed" &&
         right?.kind === "installed" &&
         left.skillKey === right.skillKey) ||
-      (left?.kind === "clawhub" && right?.kind === "clawhub" && left.ref === right.ref),
+      (left?.kind === "aurohub" && right?.kind === "aurohub" && left.ref === right.ref),
   });
   const listRoute = (): "skills" | "skill-settings" =>
     options.surface() === "discovery" ? "skills" : "skill-settings";
@@ -40,13 +40,13 @@ function createSkillPageRoute(options: {
   };
   const installedPath = (skillKey: string) =>
     pathForInstalledSkill(skillKey, options.surface(), context.basePath);
-  const clawHubPath = (ref: string) => pathForClawHubSkill(ref, context.basePath);
+  const auroHubPath = (ref: string) => pathForAuroHubSkill(ref, context.basePath);
   return {
     page,
     setLocation,
     listHref: () => `${pathForRoute(listRoute(), context.basePath)}${agentSearch(listRoute())}`,
     installedHref: (skillKey: string) => installedPath(skillKey) + agentSearch(listRoute()),
-    clawHubHref: (ref: string) => clawHubPath(ref) + agentSearch("skills"),
+    auroHubHref: (ref: string) => auroHubPath(ref) + agentSearch("skills"),
     openInstalled(this: void, skillKey: string) {
       context.navigate(listRoute(), {
         pathname: installedPath(skillKey),
@@ -55,7 +55,7 @@ function createSkillPageRoute(options: {
     },
     AurotroneHub(this: void, ref: string) {
       context.navigate("skills", {
-        pathname: clawHubPath(ref),
+        pathname: auroHubPath(ref),
         search: agentSearch("skills"),
       });
     },
@@ -80,19 +80,19 @@ function createSkillPageReads(options: {
   openedKey: () => string | null;
   openInstalled: (skillKey: string | null) => void;
   loadCard: (skillKey: string) => void;
-  clawhubRef: () => string | null;
+  aurohubRef: () => string | null;
   AurotroneHub: (ref: string) => void;
-  closeClawHub: () => void;
+  closeAuroHub: () => void;
 }) {
   let cardScope = "";
-  let clawhubScope = "";
+  let aurohubScope = "";
   const readSnapshot = () => {
     const page = options.page();
     return {
       page,
       ...options.scope(),
       openedKey: options.openedKey(),
-      clawhubRef: options.clawhubRef(),
+      aurohubRef: options.aurohubRef(),
       skill: page?.kind === "installed" ? options.cardSkill(page.skillKey) : undefined,
     };
   };
@@ -117,17 +117,17 @@ function createSkillPageReads(options: {
       options.loadCard(skillKey);
     }
     cardScope = cardRequest;
-    const ref = page?.kind === "clawhub" ? page.ref : null;
+    const ref = page?.kind === "aurohub" ? page.ref : null;
     if (!ref) {
-      clawhubScope = "";
-      if (current.clawhubRef) {
-        options.closeClawHub();
+      aurohubScope = "";
+      if (current.aurohubRef) {
+        options.closeAuroHub();
       }
       return;
     }
     const detailRequest = `${ref}\u0000${scope}`;
-    if (current.client && current.agentId && detailRequest !== clawhubScope) {
-      clawhubScope = detailRequest;
+    if (current.client && current.agentId && detailRequest !== aurohubScope) {
+      aurohubScope = detailRequest;
       options.AurotroneHub(ref);
     }
   };
@@ -136,7 +136,7 @@ function createSkillPageReads(options: {
     synchronizeReads,
     reset() {
       cardScope = "";
-      clawhubScope = "";
+      aurohubScope = "";
     },
   };
 }
@@ -154,9 +154,9 @@ export function createSkillPages(options: {
   openedKey: () => string | null;
   setOpenedKey: (skillKey: string | null) => void;
   loadCard: (skillKey: string) => void;
-  clawhubRef: () => string | null;
+  aurohubRef: () => string | null;
   AurotroneHub: (ref: string) => void;
-  closeClawHub: () => void;
+  closeAuroHub: () => void;
 }) {
   const route = createSkillPageRoute(options);
   const reads = createSkillPageReads({

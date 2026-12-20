@@ -1,5 +1,5 @@
-import type { TransportStream } from "@o/ai/transports";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import type { TransportStream } from "@aurotrone/ai/transports";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { streamWithPayloadPatch } from "../llm/providers/stream-wrappers/stream-payload-utils.js";
 import { log } from "./embedded-agent-runner/logger.js";
 import { resolveAliasedParamValue, sanitizeExtraParamsRecord } from "./model-extra-params.js";

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Type } from "typebox";
 import { afterEach, expect, it, vi } from "vitest";
 import { setPluginToolMeta } from "../plugins/tool-metadata.js";

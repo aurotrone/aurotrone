@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { LEGACY_WORKSPACE_ATTESTATION_HEADER } from "../agents/workspace-legacy-state.js";
 import {
   WORKSPACE_LEGACY_STATE_MIGRATION_KIND,

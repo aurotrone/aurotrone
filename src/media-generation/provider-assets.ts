@@ -1,6 +1,6 @@
-import { maxBytesForKind } from "@o/media-core/constants";
-import { extensionForMime } from "@o/media-core/mime";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { maxBytesForKind } from "@aurotrone/media-core/constants";
+import { extensionForMime } from "@aurotrone/media-core/mime";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { readProviderBinaryResponse } from "../agents/provider-http-errors.js";
 import { readResponseWithLimit } from "../infra/http-body.js";
 import type { PinnedDispatcherPolicy } from "../infra/net/ssrf.js";

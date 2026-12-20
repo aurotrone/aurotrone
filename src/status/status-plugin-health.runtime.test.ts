@@ -187,9 +187,9 @@ describe("runtime plugin health snapshot", () => {
     inState(async () => {
       await resetContextEngineRuntimeQuarantineForTests();
       const quarantine = engineQuarantine(
-        "lossless-claw",
+        "lossless-auro",
         "intentional bootstrap failure",
-        "plugin:lossless-claw",
+        "plugin:lossless-auro",
       );
       await recordEngine(quarantine);
 

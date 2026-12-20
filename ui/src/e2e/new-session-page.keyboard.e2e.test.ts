@@ -25,7 +25,7 @@ suite.define(() => {
       methodResponses: {
         "agents.list": {
           agents: [
-            { id: "main", name: "Roboclaw", workspace: "/workspace/o", workspaceGit: true },
+            { id: "main", name: "Roboauro", workspace: "/workspace/o", workspaceGit: true },
             { id: "research", name: "Research", workspace: "/workspace/research" },
           ],
           defaultId: "main",

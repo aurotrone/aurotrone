@@ -1,4 +1,4 @@
-import { gatewayOriginScope } from "@o/gateway-client/browser";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
 import { getSafeLocalStorage } from "../local-storage.ts";
 import type { SidebarEmptyGroupsMode } from "./app-sidebar-session-types.ts";
 

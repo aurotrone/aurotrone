@@ -1,22 +1,22 @@
 {
-  "name": "@o/llama-cpp-provider",
+  "name": "@aurotrone/llama-cpp-provider",
   "version": "2026.12.15",
   "description": "Aurotrone provider for managed and external llama.cpp servers",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/llama-cpp-provider",
-      "npmSpec": "@o/llama-cpp-provider",
+      "aurohubSpec": "aurohub:@aurotrone/llama-cpp-provider",
+      "npmSpec": "@aurotrone/llama-cpp-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.6.2"
     },
@@ -28,11 +28,11 @@
     },
     "release": {
       "bundleRuntimeDependencies": false,
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
   "dependencies": {
-    "@o/fs-safe": "0.28.2"
+    "@aurotrone/fs-safe": "0.28.2"
   }
 }

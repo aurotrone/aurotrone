@@ -13,7 +13,7 @@ import {
 import { createOIdAuthority } from "./authority.js";
 import { applyMailboxMessage, startMailboxReader, type MailboxSink } from "./mailbox-reader.js";
 import {
-  linkedClaw,
+  linkedAuro,
   memoryStore,
   ownerInvite,
   redemptionMail,
@@ -21,7 +21,7 @@ import {
 
 const rootMail: MailboxMessage = {
   message_id: "m1",
-  claw_id: "c1",
+  auro_id: "c1",
   to: "gateway",
   from: {
     account_id: "a",
@@ -61,7 +61,7 @@ describe("mailbox reader callbacks", () => {
     const onConnected = vi.fn();
     const onRefused = vi.fn(async () => {});
     reader = startMailboxReader({
-      clawId: "c1",
+      auroId: "c1",
       client: client as never,
       cursor: null,
       sink: {
@@ -88,13 +88,13 @@ describe("mailbox reader callbacks", () => {
   it("quietly accepts an approved browser replay after reload and diagnoses new keys", async () => {
     const store = memoryStore();
     const write = vi.fn(store.write);
-    const claw = await linkedClaw({ ...store, write });
-    const invite = await ownerInvite(claw, { email: "bob@example.test" });
+    const auro = await linkedAuro({ ...store, write });
+    const invite = await ownerInvite(auro, { email: "bob@example.test" });
     expect(
-      await claw.authority.registerInvite({ cap: invite.cap, proofKey: invite.proofKey }, "tunnel"),
+      await auro.authority.registerInvite({ cap: invite.cap, proofKey: invite.proofKey }, "tunnel"),
     ).toMatchObject({ ok: true });
     const params = {
-      clawId: claw.clawId,
+      auroId: auro.auroId,
       inviteId: invite.inviteId,
       proofKey: invite.proofKey,
       accountId: "acct-bob",
@@ -102,16 +102,16 @@ describe("mailbox reader callbacks", () => {
     };
     const mail = await redemptionMail(params);
     const sink: Pick<MailboxSink, "submit" | "redeem" | "redeemNode"> = {
-      submit: (statement) => claw.authority.submit(statement, "mailbox"),
-      redeem: (redemption, sender) => claw.authority.redeem(redemption, sender),
-      redeemNode: (redemption) => claw.authority.redeemNode(redemption),
+      submit: (statement) => auro.authority.submit(statement, "mailbox"),
+      redeem: (redemption, sender) => auro.authority.redeem(redemption, sender),
+      redeemNode: (redemption) => auro.authority.redeemNode(redemption),
     };
     expect(await applyMailboxMessage(mail.message, sink)).toMatchObject([
       { ok: true, status: "pending" },
     ]);
     expect(
-      await claw.authority.submit(
-        await claw.sign({
+      await auro.authority.submit(
+        await auro.sign({
           op: "add",
           account_id: params.accountId,
           role: "operator",
@@ -132,7 +132,7 @@ describe("mailbox reader callbacks", () => {
     const settled = Promise.withResolvers<void>();
     const ackMail = vi.fn(async () => {});
     reader = startMailboxReader({
-      clawId: claw.clawId,
+      auroId: auro.auroId,
       cursor: null,
       client: {
         receiveMail: vi
@@ -160,7 +160,7 @@ describe("mailbox reader callbacks", () => {
     );
     expect(write).not.toHaveBeenCalled();
     expect(authority.current()).toBe(before);
-    expect(ackMail).toHaveBeenCalledExactlyOnceWith(claw.clawId, "replayed");
+    expect(ackMail).toHaveBeenCalledExactlyOnceWith(auro.auroId, "replayed");
     expect(log.warn).toHaveBeenCalledTimes(1);
     const warning = log.warn.mock.calls[0]?.[0];
     expect(warning).toContain(`invite_id=${invite.inviteId}`);
@@ -188,7 +188,7 @@ describe("mailbox reader callbacks", () => {
           redemption: await signStatement(
             "NodeRedemption",
             {
-              claw_id: "a".repeat(32),
+              auro_id: "a".repeat(32),
               invite_id: "b".repeat(32),
               peer_key: formatIrohEndpointKey(node.publicKey),
               requested_at: 0,
@@ -215,7 +215,7 @@ describe("mailbox reader callbacks", () => {
         order.push("refused");
       });
       reader = startMailboxReader({
-        clawId: "c1",
+        auroId: "c1",
         cursor: null,
         client: {
           receiveMail: vi
@@ -273,7 +273,7 @@ describe("mailbox reader callbacks", () => {
     };
     const submit = vi.fn(async () => ({ ok: false as const, code: "unused", detail: "unused" }));
     reader = startMailboxReader({
-      clawId: "c1",
+      auroId: "c1",
       client: client as never,
       cursor: null,
       sink: { submit, redeem: vi.fn(), redeemNode: vi.fn(), saveCursor: vi.fn(async () => {}) },
@@ -338,7 +338,7 @@ describe("mailbox reader callbacks", () => {
 
 it("settles accountless member redemptions as refused without blocking the next valid message", async () => {
   const { message } = await redemptionMail({
-    clawId: "a".repeat(32),
+    auroId: "a".repeat(32),
     inviteId: "b".repeat(32),
     proofKey: new Uint8Array(32),
     accountId: "acct-bob",
@@ -382,7 +382,7 @@ it("settles accountless member redemptions as refused without blocking the next 
 
 describe("mailbox revocation replay", () => {
   it("refuses a captured revocation replayed after the device is approved again", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const now = Math.floor(Date.now() / 1000);
     const laptop = await generateEd25519Signer();
     const peer = formatIrohEndpointKey(randomBytes(32));
@@ -396,32 +396,32 @@ describe("mailbox revocation replay", () => {
       expires_at: null,
       root_epoch: ROOT_EPOCH,
     };
-    const cert = await signStatement("OwnerDeviceCert", body, claw.device);
+    const cert = await signStatement("OwnerDeviceCert", body, auro.device);
     const approve = async () =>
       expect(
-        await claw.authority.submit(await claw.sign({ op: "add_owner_device", cert }), "tunnel"),
+        await auro.authority.submit(await auro.sign({ op: "add_owner_device", cert }), "tunnel"),
       ).toMatchObject({ ok: true });
     await approve();
     const revocation = await signStatement(
       "Revocation",
       {
-        claw_id: claw.clawId,
-        seq: (await claw.authority.load())!.authority!.seq,
+        auro_id: auro.auroId,
+        seq: (await auro.authority.load())!.authority!.seq,
         target_fp: await fingerprint(body.device_pub),
         target_kind: "owner_device" as const,
         reason: "lost",
         root_epoch: ROOT_EPOCH,
         issued_at: now,
       },
-      claw.device,
+      auro.device,
     );
     const message = {
       ...rootMail,
-      claw_id: claw.clawId,
+      auro_id: auro.auroId,
       payload: { kind: "revocation" as const, revocation },
     };
     const sink = {
-      submit: (s: unknown) => claw.authority.submit(s, "mailbox"),
+      submit: (s: unknown) => auro.authority.submit(s, "mailbox"),
       redeem: vi.fn(),
       redeemNode: vi.fn(),
     };
@@ -434,6 +434,6 @@ describe("mailbox revocation replay", () => {
     await approve();
     const [replayed] = await applyMailboxMessage(message, sink);
     expect(replayed).toMatchObject({ ok: false, code: "seq_conflict" });
-    expect((await claw.authority.admittedPeerKeys()).admitted).toContain(peer);
+    expect((await auro.authority.admittedPeerKeys()).admitted).toContain(peer);
   });
 });

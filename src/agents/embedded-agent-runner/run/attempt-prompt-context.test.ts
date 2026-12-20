@@ -1,4 +1,4 @@
-import { supportsNativeOpenAIResponsesEndpoint } from "@o/ai/internal/openai-responses-payload-policy";
+import { supportsNativeOpenAIResponsesEndpoint } from "@aurotrone/ai/internal/openai-responses-payload-policy";
 import { QUEUED_USER_MESSAGE_MARKER } from "o/plugin-sdk/agent-runtime-test-contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {

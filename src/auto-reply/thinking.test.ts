@@ -869,10 +869,10 @@ describe("Persistent turn selection", () => {
     },
   );
 
-  it("offers Persistent only when ClawRouter Responses advertises the deadline", () => {
+  it("offers Persistent only when AuroRouter Responses advertises the deadline", () => {
     const routed = {
       ...row,
-      provider: "clawrouter",
+      provider: "aurorouter",
       id: `openai/${model}`,
       baseUrl: "https://router.example/v1/native/openai/v1",
       params: {

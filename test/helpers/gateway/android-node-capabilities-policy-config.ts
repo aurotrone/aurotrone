@@ -1,4 +1,4 @@
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../../../src/config/config.js";
 
 export function unwrapRemoteConfigSnapshot(raw: unknown): OConfig {

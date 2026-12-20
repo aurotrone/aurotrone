@@ -91,7 +91,7 @@ it.each([
       async (origin) => {
         const model = makeProviderModelFixture({
           api: "google-generative-ai",
-          provider: "clawrouter",
+          provider: "aurorouter",
           id: "gemini-3.5-flash",
           baseUrl: `${origin}/v1/native/google-gemini/v1beta`,
         });

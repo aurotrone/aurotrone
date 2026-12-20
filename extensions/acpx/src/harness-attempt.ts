@@ -4,7 +4,7 @@ import type {
   AcpRuntimeOptions,
   AcpRuntimeEvent as AcpxRuntimeEvent,
   AcpRuntimeTurnInput as AcpxRuntimeTurnInput,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import {
   consumeAcpTurnStream,
   createLazyAcpElicitationHandler,

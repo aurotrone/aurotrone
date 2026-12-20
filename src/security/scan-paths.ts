@@ -1,4 +1,4 @@
-export { isPathInside, isPathInsideWithRealpath } from "@o/fs-safe/path";
+export { isPathInside, isPathInsideWithRealpath } from "@aurotrone/fs-safe/path";
 
 export function extensionUsesSkippedScannerPath(entry: string): boolean {
   const segments = entry.split(/[\\/]+/).filter(Boolean);

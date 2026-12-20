@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { createTestOperatorAuthority } from "./admitted-run-context.test-support.js";
 import { createOCodingTools } from "./agent-tools.js";

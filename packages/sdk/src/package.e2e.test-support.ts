@@ -129,10 +129,10 @@ async function collectWorkspacePackages(repoRoot: string): Promise<WorkspacePack
   const visitedNames = new Set<string>();
 
   async function visit(expectedName: string): Promise<PackageManifest> {
-    if (!expectedName.startsWith("@o/")) {
+    if (!expectedName.startsWith("@aurotrone/")) {
       throw new Error(`unsupported workspace package name: ${expectedName}`);
     }
-    const packageRoot = path.join(repoRoot, "packages", expectedName.slice("@o/".length));
+    const packageRoot = path.join(repoRoot, "packages", expectedName.slice("@aurotrone/".length));
     const manifest: PackageManifest = JSON.parse(
       await fs.readFile(path.join(packageRoot, "package.json"), "utf8"),
     );
@@ -157,7 +157,7 @@ async function collectWorkspacePackages(repoRoot: string): Promise<WorkspacePack
     return manifest;
   }
 
-  await visit("@o/sdk");
+  await visit("@aurotrone/sdk");
   return packages;
 }
 
@@ -192,16 +192,16 @@ async function packPackage(
 }
 
 export async function installPackedSdkConsumer(packages: PackedPackage[], root: string) {
-  const sdkTarball = packages.find((pkg) => pkg.manifest.name === "@o/sdk")?.tarball;
+  const sdkTarball = packages.find((pkg) => pkg.manifest.name === "@aurotrone/sdk")?.tarball;
   if (!sdkTarball) {
-    throw new Error("packed @o/sdk tarball was not created");
+    throw new Error("packed @aurotrone/sdk tarball was not created");
   }
   await writeJson(root, "package.json", {
     private: true,
     type: "module",
     overrides: Object.fromEntries(
       packages
-        .filter(({ manifest }) => manifest.name !== "@o/sdk")
+        .filter(({ manifest }) => manifest.name !== "@aurotrone/sdk")
         .map(({ manifest, tarball }) => [
           `${manifest.name}@${manifest.version}`,
           `file:${tarball}`,

@@ -6,7 +6,7 @@ Before editing, read the installed Solid 2 `solid-js/CHEATSHEET.md`, especially 
 
 `pnpm check:control-ui-controllers` is the enforced native-AST census for
 production `ui/src` and the bundled Workboard, Memory Core, Nostr, WhatsApp,
-ClawRouter, and X view directories. Tests and test helpers are excluded.
+AuroRouter, and X view directories. Tests and test helpers are excluded.
 Unlike the quick grep below, it counts generic calls,
 optional calls, computed literal method names, and named import aliases. It
 enforces zero feature-code render effects, zero direct TSX listeners, and zero

@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { isDeepStrictEqual } from "node:util";
 import { getEnvironmentData, setEnvironmentData } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   ensureSqliteLibrarySelected,
   SQLITE_NATIVE_RUNTIME_ADMISSION_KEY,

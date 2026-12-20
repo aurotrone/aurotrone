@@ -1,6 +1,6 @@
-import { asPositiveSafeInteger } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asPositiveSafeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { isPreAdmissionRetryStopReason } from "../../../../src/shared/chat-send-ack-status.js";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";
 import { t } from "../../i18n/index.ts";

@@ -550,7 +550,7 @@ function createLinkedCheckoutFixture() {
 }
 
 function linkCheckoutTools(root: string) {
-  for (const name of ["tsx", "@o/fs-safe"]) {
+  for (const name of ["tsx", "@aurotrone/fs-safe"]) {
     const target = path.join(root, "node_modules", name);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.symlinkSync(path.join(sourceRoot, "node_modules", name), target, "junction");

@@ -6,24 +6,24 @@ import {
   createAsyncLock,
   readFileHandleBounded,
   sanitizeUntrustedFileName,
-} from "@o/fs-safe/advanced";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { fileStore, type FileStorePruneOptions } from "@o/fs-safe/store";
+} from "@aurotrone/fs-safe/advanced";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { fileStore, type FileStorePruneOptions } from "@aurotrone/fs-safe/store";
 import {
   basenameFromAnyPath,
   extnameFromAnyPath,
   nameFromAnyPath,
-} from "@o/media-core/file-name";
+} from "@aurotrone/media-core/file-name";
 import {
   detectMime,
   extensionForMime,
   getFileExtension,
   isZipContainerMime,
   normalizeMimeType,
-} from "@o/media-core/mime";
-import { hasHttpUrlPrefix } from "@o/net-policy/url-protocol";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
-import { DEFAULT_WORKER_PENDING_BYTES, WorkerTaskError } from "@o/worker-runtime";
+} from "@aurotrone/media-core/mime";
+import { hasHttpUrlPrefix } from "@aurotrone/net-policy/url-protocol";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
+import { DEFAULT_WORKER_PENDING_BYTES, WorkerTaskError } from "@aurotrone/worker-runtime";
 import {
   assertFsSafeFilesystemSuccess,
   runFsSafeFilesystemTask,

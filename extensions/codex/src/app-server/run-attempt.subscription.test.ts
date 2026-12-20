@@ -480,9 +480,9 @@ describe("Codex attempt subscription recovery", () => {
           : {}),
         contextEngine: {
           schemaVersion: 1,
-          engineId: "lossless-claw",
+          engineId: "lossless-auro",
           policyFingerprint:
-            '{"schemaVersion":1,"engineId":"lossless-claw","ownsCompaction":true,"contextTokenBudget":400000,"projectionMaxChars":1000000}',
+            '{"schemaVersion":1,"engineId":"lossless-auro","ownsCompaction":true,"contextTokenBudget":400000,"projectionMaxChars":1000000}',
           projection: {
             schemaVersion: 1,
             mode: "thread_bootstrap",

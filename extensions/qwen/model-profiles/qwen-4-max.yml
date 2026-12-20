@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: qwen-4-max
   sources:
-    - uri: https://github.com/o/o/blob/af42b39f7aa22bd10c0b305d8bc039d4014a2821/extensions/qwen/index.ts
+    - uri: https://github.com/aurotrone/aurotrone/blob/af42b39f7aa22bd10c0b305d8bc039d4014a2821/extensions/qwen/index.ts
       revision: af42b39f7aa22bd10c0b305d8bc039d4014a2821
 extends: o/base
 appliesTo:

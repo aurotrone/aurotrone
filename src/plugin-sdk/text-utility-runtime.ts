@@ -2,10 +2,10 @@ import type { BaseProbeResult } from "../channels/plugins/types.public.js";
 import { withTimeout } from "../infra/fs-safe.js";
 import { monotonicNow } from "../shared/monotonic-time.js";
 
-export { estimateStringChars } from "@o/normalization-core/cjk-chars";
-export { truncateCodePoints } from "@o/normalization-core/code-points";
-export { findGraphemeChunkEnd } from "@o/normalization-core/grapheme";
-export { formatInternationalPhoneNumber } from "@o/normalization-core/phone-presentation";
+export { estimateStringChars } from "@aurotrone/normalization-core/cjk-chars";
+export { truncateCodePoints } from "@aurotrone/normalization-core/code-points";
+export { findGraphemeChunkEnd } from "@aurotrone/normalization-core/grapheme";
+export { formatInternationalPhoneNumber } from "@aurotrone/normalization-core/phone-presentation";
 
 export {
   estimateToolResultTextChars,

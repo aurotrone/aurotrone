@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { OwnedWorkerTask } from "@o/worker-runtime";
+import type { OwnedWorkerTask } from "@aurotrone/worker-runtime";
 import { afterEach, beforeEach, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createOwnedWorkerTaskPoolMock } from "../infra/worker-task-pool.mock.test-support.js";

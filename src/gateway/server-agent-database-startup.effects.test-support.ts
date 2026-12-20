@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createApiRegistry, createLlmRuntime } from "@o/ai";
+import { createApiRegistry, createLlmRuntime } from "@aurotrone/ai";
 import { vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { resolveAgentWorkspaceDir } from "../agents/agent-scope.js";

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { chromium, type Browser, type Page } from "playwright";
 import { afterAll, beforeAll, describe, expect } from "vitest";
 import { readStyleSheet } from "../../../test/helpers/ui-style-fixtures.js";

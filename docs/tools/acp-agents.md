@@ -71,7 +71,7 @@ See also [Sub-agents](/tools/subagents).
 For Claude Code through ACP, the stack is:
 
 1. Aurotrone ACP session control plane.
-2. Official `@o/acpx` runtime plugin.
+2. Official `@aurotrone/acpx` runtime plugin.
 3. Claude ACP adapter.
 4. Claude-side runtime/session machinery.
 

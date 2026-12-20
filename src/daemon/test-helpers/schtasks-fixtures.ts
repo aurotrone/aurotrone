@@ -3,7 +3,7 @@ import { EventEmitter } from "node:events";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { vi } from "vitest";
 import type { PortUsage } from "../../infra/ports-types.js";
 import type { killProcessTree as killProcessTreeImpl } from "../../process/kill-tree.js";
@@ -62,7 +62,7 @@ export async function writeGatewayScript(
 ) {
   return writeScript(resolveTaskScriptPath(env), [
     `set "AUROTRONE_GATEWAY_PORT=${port}"`,
-    `"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\steipete\\AppData\\Roaming\\npm\\node_modules\\aurotrone\\dist\\index.js" gateway --port ${port}`,
+    `"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\aarav\\AppData\\Roaming\\npm\\node_modules\\aurotrone\\dist\\index.js" gateway --port ${port}`,
   ]);
 }
 

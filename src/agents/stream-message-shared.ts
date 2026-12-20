@@ -1,4 +1,4 @@
-import { STREAM_ERROR_FALLBACK_TEXT } from "@o/ai/internal/shared";
+import { STREAM_ERROR_FALLBACK_TEXT } from "@aurotrone/ai/internal/shared";
 import type { AssistantMessage, StopReason, Usage } from "../llm/types.js";
 
 type StreamModelDescriptor = {

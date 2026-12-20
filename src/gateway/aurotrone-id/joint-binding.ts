@@ -2,13 +2,13 @@ import { isDeepStrictEqual } from "node:util";
 import {
   bytesToBase64url,
   nativeMlDsa87,
-  prepareClawBinding,
+  prepareAuroBinding,
   prepareGrantSnapshot,
   randomBytes,
   type BindingRequest,
   type GrantInventory,
 } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import type { RecoveryAuthority } from "./client-recovery.js";
 import type { ClientTrust } from "./client-trust.js";
 import type { RegistrationForRun } from "./exclusive-registration.js";
@@ -75,7 +75,7 @@ export function matchesInventory(
 }
 
 export async function prepareJointBinding(
-  current: StoredClaw | undefined,
+  current: StoredAuro | undefined,
   source: (LiveGrantSource & { readonly binding?: LocalBindingOwner }) | undefined,
   registrationFor: RegistrationForRun,
 ) {
@@ -103,7 +103,7 @@ export async function prepareJointBinding(
     if (
       trust ||
       (current &&
-        (current.claw_id !== input.initial.clawId ||
+        (current.auro_id !== input.initial.auroId ||
           (current.hostname && current.hostname !== input.initial.hostname))) ||
       inventory.subjects.length !== 1 ||
       inventory.subjects[0]?.devices.length ||
@@ -111,10 +111,10 @@ export async function prepareJointBinding(
     ) {
       return null;
     }
-    const { role, accountId, clawId, generation, rootPin, hostname } = input.initial;
+    const { role, accountId, auroId, generation, rootPin, hostname } = input.initial;
     predecessor = {
       kind: "setup",
-      initial: { role, accountId, clawId, generation, rootPin, hostname },
+      initial: { role, accountId, auroId, generation, rootPin, hostname },
     };
   } else {
     const prior = trust?.publicBinding;
@@ -153,7 +153,7 @@ export async function prepareJointBinding(
     grantDigest: snapshot.grantDigest,
     challenge: bytesToBase64url(randomBytes(32)),
   };
-  const plan = await prepareClawBinding(request);
+  const plan = await prepareAuroBinding(request);
   const approval: BindingApproval = {
     request,
     bindingDigest: plan.bindingDigest,

@@ -15,7 +15,7 @@ in [Search modes](#search-modes). It also has built-in content extraction
 ## Install plugin
 
 ```bash
-aurotrone plugins install @o/exa-plugin
+aurotrone plugins install @aurotrone/exa-plugin
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes effect

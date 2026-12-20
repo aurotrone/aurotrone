@@ -5,11 +5,11 @@ Before changing CI, collect current pressure:
 ```bash
 gh api rate_limit --jq '{core:.resources.core,graphql:.resources.graphql,search:.resources.search,actions_runner_registration:.resources.actions_runner_registration}'
 gh run list -R aurotrone/aurotrone --limit 20 --json databaseId,status,conclusion,workflowName,event,headBranch,createdAt,updatedAt,url
-gh run list -R aurotrone/clawsweeper --limit 20 --json databaseId,status,conclusion,workflowName,event,headBranch,createdAt,updatedAt,url
-gh api repos/aurotrone/clawsweeper/actions/runs/<run-id>/jobs --paginate --jq '.jobs[] | {id,name,status,conclusion,labels,created_at,started_at,completed_at,runner_name,runner_group_name}'
+gh run list -R aurotrone/aurosweeper --limit 20 --json databaseId,status,conclusion,workflowName,event,headBranch,createdAt,updatedAt,url
+gh api repos/aurotrone/aurosweeper/actions/runs/<run-id>/jobs --paginate --jq '.jobs[] | {id,name,status,conclusion,labels,created_at,started_at,completed_at,runner_name,runner_group_name}'
 blacksmith testbox list --all
-curl -fsS https://clawsweeper.aurotrone.eu.cc/api/status | jq '{generated_at,fleet,diagnostics:{errors:.diagnostics.errors}}'
-curl -fsS https://clawsweeper.aurotrone.eu.cc/api/exact-review-queue | jq '{generated_at,review:.lanes.review,publication:.lanes.publication,state_writer,state_append}'
+curl -fsS https://aurosweeper.aurotrone.eu.cc/api/status | jq '{generated_at,fleet,diagnostics:{errors:.diagnostics.errors}}'
+curl -fsS https://aurosweeper.aurotrone.eu.cc/api/exact-review-queue | jq '{generated_at,review:.lanes.review,publication:.lanes.publication,state_writer,state_append}'
 node scripts/ci-run-timings.mjs --latest-main
 node scripts/ci-run-timings.mjs --recent 10
 ```
@@ -59,10 +59,10 @@ Classify the issue before changing caps:
   Use `$aurotrone-test-performance` instead of runner tuning.
 - **Real failing CI:** one job fails after starting. Use `$github:gh-fix-ci` or
   `$aurotrone-testing`, not this skill.
-- **ClawSweeper review backlog:** review pending/ready grows while publication
+- **AuroSweeper review backlog:** review pending/ready grows while publication
   and state writers remain healthy. Tune review admission/workers in
-  `aurotrone/clawsweeper`.
-- **ClawSweeper publication backlog:** publication pending/ready and oldest age
+  `aurotrone/aurosweeper`.
+- **AuroSweeper publication backlog:** publication pending/ready and oldest age
   grow, net drain is zero or negative, or dead letters rise. Inspect publication
   batches, state-writer coordination, and GitHub mutation latency first.
 - **State materializer/append backlog:** `state_append.pending_rows`,
@@ -94,7 +94,7 @@ admission wave, not every intermediate merge.
 Reject a change unless the org-level worst case stays below about 60% of the
 live bucket. With the current 10,000-registration bucket, keep planned
 Blacksmith burst load under 6,000 registrations per 5 minutes with headroom for
-ClawSweeper, ClawHub, Clownfish, Aurotrone RTT, and Clawbench.
+AuroSweeper, AuroHub, Clownfish, Aurotrone RTT, and Aurobench.
 
 Native compact plans admit 90 rows and GitHub-hosted plans 96; final Node caps remain 70 push and 130 PR rows.
 Reserve 84 non-Node rows (historical union 71 plus 13 spare): `4 × 154 + 21 × 214 = 5,110` for four main and 21 PR arrivals, 890 below the 6,000 reference target.

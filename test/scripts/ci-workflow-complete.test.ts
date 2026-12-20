@@ -8,7 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../helpers/temp-dir.js";
 import { runCiManifestFixture } from "./ci-workflow-manifest.test-support.js";
@@ -339,7 +339,7 @@ describe("CI check failure collection", () => {
     ],
     ["check-docs", "Check config docs baseline", "node_setup"],
     ["check-docs", "Check plugin inventory", "node_setup"],
-    ["check-docs", "Check docs", "clawhub_docs"],
+    ["check-docs", "Check docs", "aurohub_docs"],
     ["skills-python", "Test skill Python scripts", "python_tooling"],
     ["security-fast", "Audit changed GitHub workflows with zizmor", "security_scanners"],
     ["security-fast", "Detect committed private keys", "scanner_config"],
@@ -630,22 +630,22 @@ ${ciStep("macos-swift-packages", "OKit tests").run}
     {
       phase: "packages",
       nativeOwner: false,
-      filters: ["@o/mermaid-renderer...", "@o/gateway-protocol..."],
+      filters: ["@aurotrone/mermaid-renderer...", "@aurotrone/gateway-protocol..."],
     },
     {
       phase: "release",
       nativeOwner: false,
-      filters: ["@o/mermaid-renderer...", "@o/gateway-protocol..."],
+      filters: ["@aurotrone/mermaid-renderer...", "@aurotrone/gateway-protocol..."],
     },
     {
       phase: "tests",
       nativeOwner: false,
-      filters: ["@o/mermaid-renderer...", "@o/gateway-protocol..."],
+      filters: ["@aurotrone/mermaid-renderer...", "@aurotrone/gateway-protocol..."],
     },
     {
       phase: "tests",
       nativeOwner: true,
-      filters: ["@o/mermaid-renderer...", "@o/gateway-protocol...", "o..."],
+      filters: ["@aurotrone/mermaid-renderer...", "@aurotrone/gateway-protocol...", "o..."],
     },
   ])("installs the full settings source graph while preserving ordinary filters for %j", (row) => {
     const root = fixture();

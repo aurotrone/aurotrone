@@ -1,6 +1,6 @@
 import type { IncomingMessage } from "node:http";
 import net from "node:net";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { resolveControlUiAllowedOrigins } from "../config/gateway-control-ui-origins.js";
 import type { OConfig } from "../config/types.o.js";
 import { normalizeLowercaseStringSet } from "../shared/normalized-string-set.js";
@@ -16,7 +16,7 @@ import {
   normalizeHostHeader,
   resolveHostName,
 } from "./net.js";
-import { isOIdClawOrigin } from "./o-id/claw-origin.js";
+import { isOIdAuroOrigin } from "./o-id/auro-origin.js";
 import type {
   GatewayWsBrowserOrigin,
   RemoteControlUiIngressContext,
@@ -26,8 +26,8 @@ export function checkGatewayWsBrowserOrigin(
   origin: GatewayWsBrowserOrigin,
   cfg: OConfig,
 ): OriginCheckResult {
-  if (origin.oIdTunnel === true && isOIdClawOrigin(origin.origin)) {
-    return { ok: true, matchedBy: "o-id-claw" };
+  if (origin.oIdTunnel === true && isOIdAuroOrigin(origin.origin)) {
+    return { ok: true, matchedBy: "o-id-auro" };
   }
   return checkBrowserOrigin({
     ...origin,
@@ -45,7 +45,7 @@ type OriginCheckResult =
         | "host-header-fallback"
         | "private-same-origin"
         | "local-loopback"
-        | "o-id-claw";
+        | "o-id-auro";
     }
   | { ok: false; reason: string };
 

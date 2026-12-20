@@ -167,7 +167,7 @@ describe("onboard (non-interactive): gateway and remote auth", () => {
       recovery(["doctor --fix"], { detail: "unauthorized: invalid token", json: false }),
       recovery(["doctor --fix"], { detail: "Cannot find module sqlite-vec" }),
       recovery(["doctor --fix"], {
-        lastError: "Cannot find package '@o/example' imported from /app/plugin.mjs",
+        lastError: "Cannot find package '@aurotrone/example' imported from /app/plugin.mjs",
       }),
       recovery(["gateway install --force"], { loaded: false }),
       recovery(["gateway restart"], { runtimeStatus: "stopped" }),

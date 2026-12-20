@@ -29,7 +29,7 @@ export type ResolvePreferredOTmpDirOptions = {
 export class UnsafeTempDirectoryError extends Error {}
 
 type ResolveSecureTempRoot =
-  typeof import("@o/fs-safe/secure-temp-root").resolveSecureTempRoot;
+  typeof import("@aurotrone/fs-safe/secure-temp-root").resolveSecureTempRoot;
 
 let resolveSecureTempRootRuntime: ResolveSecureTempRoot | undefined;
 declare const SEALED_RUNTIME_BUILD: boolean;
@@ -51,7 +51,7 @@ function loadResolveSecureTempRoot(): ResolveSecureTempRoot {
   }
   const require = process.getBuiltinModule("module").createRequire(import.meta.url);
   const fsSafeTemp =
-    require("@o/fs-safe/secure-temp-root") as typeof import("@o/fs-safe/secure-temp-root");
+    require("@aurotrone/fs-safe/secure-temp-root") as typeof import("@aurotrone/fs-safe/secure-temp-root");
   resolveSecureTempRootRuntime = fsSafeTemp.resolveSecureTempRoot;
   return resolveSecureTempRootRuntime;
 }

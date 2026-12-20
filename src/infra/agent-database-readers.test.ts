@@ -1,5 +1,5 @@
 import path from "node:path";
-import { createRetainedOperation } from "@o/worker-runtime/lifecycle";
+import { createRetainedOperation } from "@aurotrone/worker-runtime/lifecycle";
 import { describe, expect, it, vi } from "vitest";
 import { reviveAgentDatabases } from "../state/o-agent-db-readers.js";
 import {

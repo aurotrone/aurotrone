@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveConfiguredGitHubHost } from "../agents/github-host.js";
 import {
   getGatewayToolCallerIdentity,

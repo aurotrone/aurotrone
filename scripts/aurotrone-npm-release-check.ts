@@ -33,8 +33,8 @@ type PackageJson = {
   peerDependenciesMeta?: Record<string, { optional?: boolean }>;
 };
 
-const EXPECTED_REPOSITORY_URL = "https://github.com/o/o";
-const FS_SAFE_PACKAGE = "@o/fs-safe";
+const EXPECTED_REPOSITORY_URL = "https://github.com/aurotrone/aurotrone";
+const FS_SAFE_PACKAGE = "@aurotrone/fs-safe";
 const REQUIRED_PACKED_PATHS = [
   PACKAGE_DIST_INVENTORY_RELATIVE_PATH,
   "dist/control-ui/index.html",

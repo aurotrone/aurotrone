@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { sql, type Expression } from "kysely";
 import { jsonObjectFieldsForScan } from "../../infra/database-engine/json-values.js";
 import { isPostgresSqlConnection, type EngineConnection } from "../../infra/sql-connection.js";

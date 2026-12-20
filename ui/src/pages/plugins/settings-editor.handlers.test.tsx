@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
 import { setTimeout as nextTask } from "node:timers/promises";
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { createSignal, flush } from "solid-js";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferredCore } from "../../../../src/shared/deferred.ts";

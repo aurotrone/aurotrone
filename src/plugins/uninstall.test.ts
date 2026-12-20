@@ -208,7 +208,7 @@ function createKitchenSinkInstallConfig(
     installs: {
       "o-kitchen-sink-fixture": {
         source: "npm",
-        spec: "@o/kitchen-sink@1.0.0",
+        spec: "@aurotrone/kitchen-sink@1.0.0",
         installPath,
       },
     },
@@ -815,12 +815,12 @@ describe("uninstallPlugin", () => {
         : fixture.generationKey
           ? resolvePluginNpmGenerationProjectDir({
               npmDir: npmBaseDir,
-              packageName: "@o/kitchen-sink",
+              packageName: "@aurotrone/kitchen-sink",
               generationKey: fixture.generationKey,
             })
           : resolvePluginNpmProjectDir({
               npmDir: npmBaseDir,
-              packageName: "@o/kitchen-sink",
+              packageName: "@aurotrone/kitchen-sink",
             });
     const pluginDir = path.join(npmRoot, "node_modules", "@o", "kitchen-sink");
     const hoistedDir = path.join(npmRoot, "node_modules", "is-number");
@@ -829,7 +829,7 @@ describe("uninstallPlugin", () => {
     await writePackageJson(npmRoot, {
       private: true,
       dependencies: {
-        "@o/kitchen-sink": "1.0.0",
+        "@aurotrone/kitchen-sink": "1.0.0",
         "is-number": "7.0.0",
       },
     });
@@ -851,7 +851,7 @@ describe("uninstallPlugin", () => {
       cleanup: {
         kind: "npm",
         npmRoot,
-        packageName: "@o/kitchen-sink",
+        packageName: "@aurotrone/kitchen-sink",
         rootKind: fixture.rootKind,
       },
     });
@@ -861,7 +861,7 @@ describe("uninstallPlugin", () => {
     expect(applied).toEqual({ directoryRemoved: true, warnings: [] });
     await expectPathAccessState(pluginDir, "missing");
     if (fixture.rootKind === "legacy-shared") {
-      expectNpmUninstallCommand({ packageName: "@o/kitchen-sink", npmRoot });
+      expectNpmUninstallCommand({ packageName: "@aurotrone/kitchen-sink", npmRoot });
     } else {
       expect(runCommandWithTimeoutMock).not.toHaveBeenCalled();
       await expectPathAccessState(npmRoot, "missing");
@@ -875,7 +875,7 @@ describe("uninstallPlugin", () => {
       `${path.basename(
         resolvePluginNpmProjectDir({
           npmDir: "/managed/npm",
-          packageName: "@o/kitchen-sink",
+          packageName: "@aurotrone/kitchen-sink",
         }),
       )}-lookalike`,
     ],
@@ -884,21 +884,21 @@ describe("uninstallPlugin", () => {
       `${path.basename(
         resolvePluginNpmProjectDir({
           npmDir: "/managed/npm",
-          packageName: "@o/kitchen-sink",
+          packageName: "@aurotrone/kitchen-sink",
         }),
       )}__o-generation_g-0123456789abcdef`,
     ],
     [
       "short generation suffix",
-      `${resolvePluginNpmGenerationProjectDirPrefix("@o/kitchen-sink")}g-0123456789abcde`,
+      `${resolvePluginNpmGenerationProjectDirPrefix("@aurotrone/kitchen-sink")}g-0123456789abcde`,
     ],
     [
       "uppercase generation suffix",
-      `${resolvePluginNpmGenerationProjectDirPrefix("@o/kitchen-sink")}g-0123456789abcdeF`,
+      `${resolvePluginNpmGenerationProjectDirPrefix("@aurotrone/kitchen-sink")}g-0123456789abcdeF`,
     ],
     [
       "generation suffix lookalike",
-      `${resolvePluginNpmGenerationProjectDirPrefix("@o/kitchen-sink")}g-0123456789abcdef-extra`,
+      `${resolvePluginNpmGenerationProjectDirPrefix("@aurotrone/kitchen-sink")}g-0123456789abcdef-extra`,
     ],
   ])("preserves a noncanonical npm project root ($name)", async (_name, projectName) => {
     const npmRoot = path.join(stateDir, "npm", "projects", projectName);
@@ -908,7 +908,7 @@ describe("uninstallPlugin", () => {
     await writePackageJson(npmRoot, {
       private: true,
       dependencies: {
-        "@o/kitchen-sink": "1.0.0",
+        "@aurotrone/kitchen-sink": "1.0.0",
       },
     });
     await fs.writeFile(path.join(pluginDir, "package.json"), "{}");
@@ -929,7 +929,7 @@ describe("uninstallPlugin", () => {
       cleanup: {
         kind: "npm",
         npmRoot,
-        packageName: "@o/kitchen-sink",
+        packageName: "@aurotrone/kitchen-sink",
         rootKind: "isolated-project",
       },
     });
@@ -950,7 +950,7 @@ describe("uninstallPlugin", () => {
     await fs.symlink(outsideProjectsDir, path.join(npmDir, "projects"), "dir");
     const projectRoot = resolvePluginNpmProjectDir({
       npmDir,
-      packageName: "@o/kitchen-sink",
+      packageName: "@aurotrone/kitchen-sink",
     });
     const pluginDir = path.join(projectRoot, "node_modules", "@o", "kitchen-sink");
     const sentinel = path.join(projectRoot, "must-remain.txt");
@@ -964,7 +964,7 @@ describe("uninstallPlugin", () => {
     const npmDir = path.join(stateDir, "npm");
     const projectRoot = resolvePluginNpmProjectDir({
       npmDir,
-      packageName: "@o/kitchen-sink",
+      packageName: "@aurotrone/kitchen-sink",
     });
     const outsideProjectRoot = path.join(tempDir, "outside-project");
     const pluginDir = path.join(projectRoot, "node_modules", "@o", "kitchen-sink");
@@ -987,7 +987,7 @@ describe("uninstallPlugin", () => {
     const npmDir = path.join(stateDir, "npm");
     const projectRoot = resolvePluginNpmProjectDir({
       npmDir,
-      packageName: "@o/kitchen-sink",
+      packageName: "@aurotrone/kitchen-sink",
     });
     const pluginDir = path.join(projectRoot, "node_modules", "@o", "kitchen-sink");
     const packageTarget = path.join(projectRoot, "node_modules", "package-target");
@@ -1023,7 +1023,7 @@ describe("uninstallPlugin", () => {
         layout === "canonical"
           ? resolvePluginNpmProjectDir({
               npmDir,
-              packageName: "@o/kitchen-sink",
+              packageName: "@aurotrone/kitchen-sink",
             })
           : path.join(npmDir, "projects", "noncanonical-race");
       const pluginDir = path.join(projectRoot, "node_modules", "@o", "kitchen-sink");
@@ -1065,7 +1065,7 @@ describe("uninstallPlugin", () => {
         layout === "canonical"
           ? resolvePluginNpmProjectDir({
               npmDir,
-              packageName: "@o/kitchen-sink",
+              packageName: "@aurotrone/kitchen-sink",
             })
           : path.join(npmDir, "projects", "noncanonical-manifest");
       const pluginDir = path.join(npmRoot, "node_modules", "@o", "kitchen-sink");
@@ -1259,7 +1259,7 @@ describe("uninstallPlugin", () => {
       await expect(
         pruneManagedNpmPeerDependenciesAfterUninstall({
           npmRoot,
-          packageName: "@o/kitchen-sink",
+          packageName: "@aurotrone/kitchen-sink",
           managedOverrides: {
             axios: "1.18.1",
             hono: "4.12.32",
@@ -1325,12 +1325,12 @@ describe("uninstallPlugin", () => {
     await expect(
       pruneManagedNpmPeerDependenciesAfterUninstall({
         npmRoot,
-        packageName: "@o/kitchen-sink",
+        packageName: "@aurotrone/kitchen-sink",
         managedOverrides: { axios: "1.18.1" },
         runCommand,
       }),
     ).resolves.toContain(
-      "Failed to prune managed peer dependencies after uninstalling @o/kitchen-sink: npm error code EINVALIDTAGNAME",
+      "Failed to prune managed peer dependencies after uninstalling @aurotrone/kitchen-sink: npm error code EINVALIDTAGNAME",
     );
     expect(cleanupAttempts).toBe(1);
   });
@@ -1575,36 +1575,36 @@ describe("uninstallPlugin", () => {
     });
   });
 
-  it("deletes managed ClawHub install directories", async () => {
-    const installPath = resolvePluginInstallDir("clawpack-demo", stateExtensionsDir);
-    await writePluginDir(installPath, "// clawhub plugin");
+  it("deletes managed AuroHub install directories", async () => {
+    const installPath = resolvePluginInstallDir("auropack-demo", stateExtensionsDir);
+    await writePluginDir(installPath, "// aurohub plugin");
 
     const result = await uninstallPlugin({
       config: createPluginConfig({
-        entries: createSinglePluginEntries("clawpack-demo"),
+        entries: createSinglePluginEntries("auropack-demo"),
         installs: {
-          "clawpack-demo": {
-            source: "clawhub",
-            spec: "clawhub:clawpack-demo@2026.5.1-beta.2",
+          "auropack-demo": {
+            source: "aurohub",
+            spec: "aurohub:auropack-demo@2026.5.1-beta.2",
             installPath,
-            clawhubUrl: "https://clawhub.ai",
-            clawhubPackage: "clawpack-demo",
-            clawhubFamily: "code-plugin",
-            clawhubChannel: "official",
+            aurohubUrl: "https://aurohub.ai",
+            aurohubPackage: "auropack-demo",
+            aurohubFamily: "code-plugin",
+            aurohubChannel: "official",
             artifactKind: "npm-pack",
             artifactFormat: "tgz",
-            npmIntegrity: "sha512-clawpack",
+            npmIntegrity: "sha512-auropack",
             npmShasum: "1".repeat(40),
-            npmTarballName: "clawpack-demo-2026.5.1-beta.2.tgz",
-            clawpackSha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-            clawpackSpecVersion: 1,
-            clawpackManifestSha256:
+            npmTarballName: "auropack-demo-2026.5.1-beta.2.tgz",
+            auropackSha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            auropackSpecVersion: 1,
+            auropackManifestSha256:
               "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-            clawpackSize: 4096,
+            auropackSize: 4096,
           },
         },
       }),
-      pluginId: "clawpack-demo",
+      pluginId: "auropack-demo",
       deleteFiles: true,
       extensionsDir: stateExtensionsDir,
     });

@@ -1,6 +1,6 @@
-import { flattenMarkdownToPlainText } from "@o/normalization-core/markdown-plain-text";
-import { err, type Result } from "@o/normalization-core/result";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { flattenMarkdownToPlainText } from "@aurotrone/normalization-core/markdown-plain-text";
+import { err, type Result } from "@aurotrone/normalization-core/result";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   ErrorCodes,
   errorShape,

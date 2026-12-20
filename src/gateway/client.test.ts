@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer";
 import { EventEmitter } from "node:events";
-import type { ProxylineOptions } from "@o/proxyline";
+import type { ProxylineOptions } from "@aurotrone/proxyline";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {

@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { z } from "zod";
 import { GatewayProtocolRequestError } from "../../packages/gateway-client/src/protocol-request.js";
 import { throwIfSettledRejected } from "../infra/error-graph-internal.js";

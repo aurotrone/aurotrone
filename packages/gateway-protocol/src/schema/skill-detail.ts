@@ -1,5 +1,5 @@
 import { Type } from "typebox";
-import { ClawHubDownloadabilitySchema, ClawHubSelectedReleaseSchema } from "./clawhub-listing.js";
+import { AuroHubDownloadabilitySchema, AuroHubSelectedReleaseSchema } from "./aurohub-listing.js";
 import { closedObject } from "./closed-object.js";
 import { NonEmptyString } from "./primitives.js";
 
@@ -16,10 +16,10 @@ const SkillDetailUnavailableSchema = closedObject({
 
 export const SkillsDetailResultSchema = closedObject({
   registry: Type.Optional(NonEmptyString),
-  source: Type.Optional(Type.Literal("clawhub")),
+  source: Type.Optional(Type.Literal("aurohub")),
   installRef: Type.Optional(NonEmptyString),
-  selectedRelease: Type.Optional(Type.Union([ClawHubSelectedReleaseSchema, Type.Null()])),
-  downloadability: Type.Optional(ClawHubDownloadabilitySchema),
+  selectedRelease: Type.Optional(Type.Union([AuroHubSelectedReleaseSchema, Type.Null()])),
+  downloadability: Type.Optional(AuroHubDownloadabilitySchema),
   card: Type.Optional(
     Type.Union([
       closedObject({ status: Type.Literal("available"), content: Type.String() }),

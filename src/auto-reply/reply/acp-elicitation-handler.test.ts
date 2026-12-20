@@ -1,4 +1,4 @@
-import type { AcpElicitationRequest } from "@o/acp-core/runtime/types";
+import type { AcpElicitationRequest } from "@aurotrone/acp-core/runtime/types";
 import { beforeEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import type { AgentHarnessQuestionGatewayCall } from "../../agents/harness/gateway-question-dispatch.js";

@@ -26,10 +26,10 @@ import {
 import { createWorkerSessionPlacementStore } from "./worker-environments/placement-store.js";
 
 const mocks = githubPublicationTestMocks();
-const url = "https://github.com/o/o/pull/125200";
+const url = "https://github.com/aurotrone/aurotrone/pull/125200";
 const human = "Co-authored-by: alice <7+alice@users.noreply.github.com>";
 const marker = "O-Publication: previous-writer";
-const publisher = "roboclaw-bot <42+roboclaw-bot@users.noreply.github.com>";
+const publisher = "roboauro-bot <42+roboauro-bot@users.noreply.github.com>";
 let f: Awaited<ReturnType<typeof historyFixture>>;
 
 async function historyFixture() {

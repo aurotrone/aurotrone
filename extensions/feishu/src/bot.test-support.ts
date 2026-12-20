@@ -5,13 +5,13 @@ import type {
 } from "o/plugin-sdk/conversation-runtime";
 import type { ResolvedAgentRoute } from "o/plugin-sdk/routing";
 import { vi } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import type { FeishuMessageEvent } from "./bot.js";
 import { FeishuConfigSchema } from "./config-schema.js";
 import type { parseMergeForwardContent } from "./message-content.js";
 import type { getMessageFeishu } from "./send.js";
 
-type FeishuConfig = NonNullable<NonNullable<ClawdbotConfig["channels"]>["feishu"]>;
+type FeishuConfig = NonNullable<NonNullable<AurotroneConfig["channels"]>["feishu"]>;
 type FeishuMessage = FeishuMessageEvent["message"];
 type FeishuSender = FeishuMessageEvent["sender"];
 type TestConfigBase = Record<string, unknown> & { channels?: Record<string, unknown> };
@@ -19,7 +19,7 @@ type FeishuSecretRefPolicyCase = {
   name: string;
   provider: string;
   defaultEnv?: string;
-  providers: NonNullable<NonNullable<ClawdbotConfig["secrets"]>["providers"]>;
+  providers: NonNullable<NonNullable<AurotroneConfig["secrets"]>["providers"]>;
   configured: boolean;
 };
 
@@ -59,8 +59,8 @@ export const feishuSecretRefPolicyCases: FeishuSecretRefPolicyCase[] = [
 export function createFeishuTestConfig(
   feishu: FeishuConfig,
   base: TestConfigBase = {},
-): ClawdbotConfig {
-  return { ...base, channels: { ...base.channels, feishu } } as ClawdbotConfig;
+): AurotroneConfig {
+  return { ...base, channels: { ...base.channels, feishu } } as AurotroneConfig;
 }
 
 export function sentMessage(
@@ -79,7 +79,7 @@ export function sentMessage(
   };
 }
 
-export function withFeishuRuntimeDefaults(cfg: ClawdbotConfig): ClawdbotConfig {
+export function withFeishuRuntimeDefaults(cfg: AurotroneConfig): AurotroneConfig {
   const defaults = FeishuConfigSchema.parse({});
   return {
     ...cfg,
@@ -103,7 +103,7 @@ export function createFeishuSecretRefPolicyConfig({
   provider,
   providers,
   defaultEnv,
-}: FeishuSecretRefPolicyCase): ClawdbotConfig {
+}: FeishuSecretRefPolicyCase): AurotroneConfig {
   const account = (appId: string, id: string, providerAlias: string) => ({
     appId,
     appSecret: { source: "env" as const, provider: providerAlias, id },

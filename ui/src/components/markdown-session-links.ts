@@ -1,6 +1,6 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
-import type { ControlUiSessionNamespace } from "@o/session-url-contract";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
+import type { ControlUiSessionNamespace } from "@aurotrone/session-url-contract";
 import type { MarkdownIt, Token } from "markdown-it";
 import { resolveGatewayPublicOrigin } from "../../../src/config/gateway-public-origin.js";
 import { templateCatalogPackageNameFromPath } from "../app-route-paths.ts";

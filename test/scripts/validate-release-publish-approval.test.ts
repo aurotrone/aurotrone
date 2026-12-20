@@ -146,7 +146,7 @@ function runAndroidApproval({
     path: `.github/workflows/o-release-publish.yml@${fullRef}`,
     status: "in_progress",
     conclusion: null,
-    html_url: "https://github.com/o/o/actions/runs/123",
+    html_url: "https://github.com/aurotrone/aurotrone/actions/runs/123",
     ...run,
   };
   const tooling =
@@ -308,19 +308,19 @@ function approvalRun(overrides: Record<string, unknown> = {}) {
     headBranch: "release/2026.6.21",
     repository: "o/o",
     status: "in_progress",
-    url: "https://github.com/o/o/actions/runs/123",
+    url: "https://github.com/aurotrone/aurotrone/actions/runs/123",
     workflowName: "Aurotrone Release Publish",
     path: ".github/workflows/o-release-publish.yml",
     ...overrides,
   };
 }
 
-function writeClawHubApproval(overrides: Record<string, unknown> = {}) {
-  const tempRoot = tempRoots.make("o-clawhub-bootstrap-approval-");
+function writeAuroHubApproval(overrides: Record<string, unknown> = {}) {
+  const tempRoot = tempRoots.make("o-aurohub-bootstrap-approval-");
   const approvalPath = path.join(tempRoot, "approval.json");
   writeJson(approvalPath, {
     version: 2,
-    kind: "clawhub-bootstrap",
+    kind: "aurohub-bootstrap",
     repository: "o/o",
     workflow: "Aurotrone Release Publish",
     parentRunId: "123",
@@ -330,24 +330,24 @@ function writeClawHubApproval(overrides: Record<string, unknown> = {}) {
     bootstrapWorkflowSha: "b".repeat(40),
     releaseTag: "v2026.7.1-beta.3",
     targetSha: "a".repeat(40),
-    packages: ["@o/meta-provider", "@o/voice-call"],
+    packages: ["@aurotrone/meta-provider", "@aurotrone/voice-call"],
     ...overrides,
   });
   return approvalPath;
 }
 
-function runClawHubApproval(
+function runAuroHubApproval(
   env: Parameters<typeof runApprovalScript>[1] = {},
   approval: Record<string, unknown> = {},
 ) {
   return runApprovalScript(
     approvalRun({ headBranch: "main", headSha: "d".repeat(40), runAttempt: 2 }),
     {
-      APPROVAL_PATH: writeClawHubApproval(approval),
+      APPROVAL_PATH: writeAuroHubApproval(approval),
       EXPECTED_WORKFLOW_BRANCH: "main",
       EXPECTED_RUN_ATTEMPT: "2",
-      RELEASE_APPROVAL_KIND: "clawhub-bootstrap",
-      RELEASE_PACKAGES: "@o/voice-call,@o/meta-provider",
+      RELEASE_APPROVAL_KIND: "aurohub-bootstrap",
+      RELEASE_PACKAGES: "@aurotrone/voice-call,@aurotrone/meta-provider",
       RELEASE_TAG: "v2026.7.1-beta.3",
       ...env,
     },
@@ -357,7 +357,7 @@ function runClawHubApproval(
 describe("scripts/validate-release-publish-approval.mjs", () => {
   it.each([
     "Aurotrone Release Publish [v2026.11.5-beta.2]",
-    "ClawHub registry update [v2026.11.5-beta.2]",
+    "AuroHub registry update [v2026.11.5-beta.2]",
   ])("accepts the trusted workflow with dynamic run name %s", (workflowName) => {
     const result = runApprovalScript(approvalRun({ workflowName }));
     expect(result.status, result.stderr).toBe(0);
@@ -391,7 +391,7 @@ describe("scripts/validate-release-publish-approval.mjs", () => {
       status,
       stdout: status
         ? ""
-        : expect.stringContaining("https://github.com/o/o/actions/runs/123"),
+        : expect.stringContaining("https://github.com/aurotrone/aurotrone/actions/runs/123"),
       stderr: status ? expect.stringContaining("Referenced release publish run 123") : "",
     });
     if (status) {
@@ -532,15 +532,15 @@ describe("scripts/validate-release-publish-approval.mjs", () => {
     [
       { APPROVAL_PATH: "" },
       {},
-      expect.stringContaining("ClawHub bootstrap approval requires an attested approval artifact."),
+      expect.stringContaining("AuroHub bootstrap approval requires an attested approval artifact."),
     ],
     [
       {},
-      { packages: ["@o/meta-provider"] },
-      expect.stringMatching(/Attested ClawHub bootstrap approval does not match|must use attempt/u),
+      { packages: ["@aurotrone/meta-provider"] },
+      expect.stringMatching(/Attested AuroHub bootstrap approval does not match|must use attempt/u),
     ],
-  ])("rejects ClawHub bootstrap with env %j and artifact %j", (env, approval, message) => {
-    const result = runClawHubApproval(env, approval);
+  ])("rejects AuroHub bootstrap with env %j and artifact %j", (env, approval, message) => {
+    const result = runAuroHubApproval(env, approval);
     expect(result).toMatchObject({ status: 1, stderr: message });
   });
 });

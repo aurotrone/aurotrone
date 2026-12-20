@@ -13,7 +13,7 @@ import { createControlUiE2eSuite } from "./control-ui-e2e-suite.test-support.ts"
 
 const suite = createControlUiE2eSuite({ name: "Link hover previews" });
 const url = "https://example.com/field-guide";
-const repositoryUrl = "https://github.com/o/o";
+const repositoryUrl = "https://github.com/aurotrone/aurotrone";
 const pullUrl = `${repositoryUrl}/pull/42`;
 const readerMethods = [...defaultControlUiFeatureMethods, "forge.preview", "forge.detail"];
 const historyMessages = [
@@ -21,7 +21,7 @@ const historyMessages = [
   {
     role: "assistant",
     content:
-      "Start with the [Field guide](https://example.com/field-guide) for a practical introduction.\n\nExplore the [Aurotrone repository](https://github.com/o/o). The [project update](https://github.com/o/o/pull/42) has the implementation details.\n\nYou can also read the [reference notes](https://example.org/notes).",
+      "Start with the [Field guide](https://example.com/field-guide) for a practical introduction.\n\nExplore the [Aurotrone repository](https://github.com/aurotrone/aurotrone). The [project update](https://github.com/aurotrone/aurotrone/pull/42) has the implementation details.\n\nYou can also read the [reference notes](https://example.org/notes).",
     timestamp: 2000,
   },
 ];
@@ -268,7 +268,7 @@ suite.define(() => {
 
   it("preserves detail-only, internal, session, file and explicit external-panel links", () =>
     suite.withPage({}, async ({ page }) => {
-      const commitUrl = "https://github.com/o/o/commit/" + "a".repeat(40);
+      const commitUrl = "https://github.com/aurotrone/aurotrone/commit/" + "a".repeat(40);
       const gateway = await openPreviewPage(page, {
         historyMessages: [
           {

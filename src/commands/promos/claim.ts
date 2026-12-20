@@ -6,8 +6,8 @@ import { readConfigFileSnapshotForWrite, replaceConfigFile } from "../../config/
 import { formatConfigIssueLines } from "../../config/issue-format.js";
 import type { AgentModelEntryConfig } from "../../config/types.agent-defaults.js";
 import type { OConfig } from "../../config/types.o.js";
-import { ClawHubRequestError } from "../../infra/clawhub-client.js";
-import { fetchClawHubPromotion, type ClawHubPromotion } from "../../infra/clawhub-promotions.js";
+import { AuroHubRequestError } from "../../infra/aurohub-client.js";
+import { fetchAuroHubPromotion, type AuroHubPromotion } from "../../infra/aurohub-promotions.js";
 import { enablePluginWithCapabilityConsent } from "../../plugins/enable.js";
 import { loadManifestMetadataSnapshot } from "../../plugins/manifest-contract-eligibility.js";
 import { applyAuthChoiceLoadedPluginProvider } from "../../plugins/provider-auth-choice.js";
@@ -29,7 +29,7 @@ type PromosClaimOptions = {
   setDefault?: boolean;
 };
 
-function resolvePromotionModelTarget(promotion: ClawHubPromotion, modelRef: string) {
+function resolvePromotionModelTarget(promotion: AuroHubPromotion, modelRef: string) {
   const provider = promotion.provider ?? "";
   const prefix = `${provider}/`;
   if (!modelRef.startsWith(prefix) || modelRef.length <= prefix.length) {
@@ -40,11 +40,11 @@ function resolvePromotionModelTarget(promotion: ClawHubPromotion, modelRef: stri
   return { provider, model: modelRef.slice(prefix.length) };
 }
 
-async function fetchLivePromotion(slug: string): Promise<ClawHubPromotion> {
+async function fetchLivePromotion(slug: string): Promise<AuroHubPromotion> {
   try {
-    return await fetchClawHubPromotion({ slug });
+    return await fetchAuroHubPromotion({ slug });
   } catch (error) {
-    if (error instanceof ClawHubRequestError && error.status === 404) {
+    if (error instanceof AuroHubRequestError && error.status === 404) {
       throw new Error(
         `Promotion "${slug}" was not found or is not live. See ${formatCliCommand("aurotrone promos list")}.`,
         { cause: error },
@@ -54,7 +54,7 @@ async function fetchLivePromotion(slug: string): Promise<ClawHubPromotion> {
   }
 }
 
-function requireLiveWindow(promotion: ClawHubPromotion) {
+function requireLiveWindow(promotion: AuroHubPromotion) {
   const now = Date.now();
   if (now > promotion.endsAt) {
     throw new Error(
@@ -66,7 +66,7 @@ function requireLiveWindow(promotion: ClawHubPromotion) {
   }
 }
 
-function promotionClaimContract(promotion: ClawHubPromotion): string {
+function promotionClaimContract(promotion: AuroHubPromotion): string {
   return JSON.stringify({
     slug: promotion.slug,
     startsAt: promotion.startsAt,
@@ -82,7 +82,7 @@ function promotionClaimContract(promotion: ClawHubPromotion): string {
   });
 }
 
-function resolveAuthChoice(promotion: ClawHubPromotion, provider: string, cfg: OConfig) {
+function resolveAuthChoice(promotion: AuroHubPromotion, provider: string, cfg: OConfig) {
   const authChoiceId = promotion.authChoiceId?.trim();
   if (!authChoiceId) {
     return undefined;
@@ -126,7 +126,7 @@ function resolveAuthChoice(promotion: ClawHubPromotion, provider: string, cfg: O
       catalogEntry.installSource?.npm?.packageName;
     packageNames = [
       ...new Set(
-        [npmPackage, catalogEntry.installSource?.clawhub?.packageName].filter(
+        [npmPackage, catalogEntry.installSource?.aurohub?.packageName].filter(
           (name): name is string => Boolean(name),
         ),
       ),
@@ -150,7 +150,7 @@ async function readValidConfigWriteSnapshot() {
 }
 
 async function ensureProviderAuth(params: {
-  promotion: ClawHubPromotion;
+  promotion: AuroHubPromotion;
   provider: string;
   authChoice: ReturnType<typeof resolveAuthChoice> | undefined;
   prepared: Awaited<ReturnType<typeof readValidConfigWriteSnapshot>>;

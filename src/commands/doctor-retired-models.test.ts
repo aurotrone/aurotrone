@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
 import { expect, it, vi } from "vitest";
 import { resolveAgentModelFallbacksOverride } from "../agents/agent-scope.js";
 import { loadPersistedAuthProfileStore } from "../agents/auth-profiles/persisted.js";

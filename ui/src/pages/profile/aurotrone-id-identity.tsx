@@ -3,7 +3,7 @@ import {
   GatewayRequestError,
   resolveGatewayErrorDetailCode,
 } from "../../api/gateway-connect-errors.ts";
-import { clawNameFromHostname } from "../../components/o-id/claw-name.ts";
+import { auroNameFromHostname } from "../../components/o-id/auro-name.ts";
 import { RetryAction, SettingsRow, SettingsStatus } from "../../components/solid/settings-ui.tsx";
 import { registerProfileEnglish } from "../../i18n/locales/en-profile.ts";
 import { formatUiError } from "../../lib/format-error.ts";
@@ -21,7 +21,7 @@ type RowState =
   | { kind: "off" }
   | { kind: "unavailable" }
   | { kind: "failed" }
-  | { kind: "ready"; links: Link[]; claw: string | null; canLink: boolean };
+  | { kind: "ready"; links: Link[]; auro: string | null; canLink: boolean };
 
 export function OIdIdentity() {
   const context = useApplication();
@@ -54,7 +54,7 @@ export function OIdIdentity() {
       kind: "ready",
       links: linked,
       canLink,
-      claw: status.link.hostname ? clawNameFromHostname(status.link.hostname) : null,
+      auro: status.link.hostname ? auroNameFromHostname(status.link.hostname) : null,
     });
   };
   const reload = () => {
@@ -104,9 +104,9 @@ export function OIdIdentity() {
     run(async () => {
       await client()?.request("oId.account", { action: "unlink" });
     });
-  const label = (linked: Link, claw: string | null) => {
+  const label = (linked: Link, auro: string | null) => {
     const email = linked.email ?? t("profilePage.oId.title");
-    return linked.owner && claw ? t("profilePage.oId.ownerOf", { email, claw }) : email;
+    return linked.owner && auro ? t("profilePage.oId.ownerOf", { email, auro }) : email;
   };
   const ready = () => {
     const current = state();
@@ -153,7 +153,7 @@ export function OIdIdentity() {
                   <span class="identity-emails">
                     <For each={current().links}>
                       {(linked) => (
-                        <span class="identity-account">{label(linked, current().claw)}</span>
+                        <span class="identity-account">{label(linked, current().auro)}</span>
                       )}
                     </For>
                   </span>

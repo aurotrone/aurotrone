@@ -26,7 +26,7 @@ const CORNER_CASES = [
   ...corners(
     "20px",
     "25px",
-    ".card, .exec-approval-card, .code-block-wrapper, .chat-assistant-attachment-card, .chat-image-frame, .automation-card, .chat-source-card, .chat-tool-msg-body, .chat-clawhub-card, o-youtube-video .card",
+    ".card, .exec-approval-card, .code-block-wrapper, .chat-assistant-attachment-card, .chat-image-frame, .automation-card, .chat-source-card, .chat-tool-msg-body, .chat-aurohub-card, o-youtube-video .card",
   ),
   ...COMPOSER_CASES,
   ...corners("10px", "12.5px", ".slash-menu-item, .chat-reply-context-menu button"),
@@ -65,7 +65,7 @@ const markup = `<main>
   <div class="chat-bubble"><div class="chat-assistant-attachment-card"></div><div class="chat-image-frame"></div>
     <div class="automation-card chat-created-automations"></div><div class="code-block-wrapper"></div>
     <button class="chat-source-card"></button><div class="chat-tool-msg-body"></div>
-    <div class="card chat-clawhub-card"></div><o-youtube-video><div class="card"></div></o-youtube-video>
+    <div class="card chat-aurohub-card"></div><o-youtube-video><div class="card"></div></o-youtube-video>
   </div>
   <div class="sidebar-recent-session">Surface</div><a class="nav-item" href="#/chat">Chat</a>
   <div class="slash-menu" role="listbox"><div class="slash-menu__scroll"><div class="slash-menu-group"><div class="slash-menu-item" role="option">Item</div></div></div></div>
@@ -103,7 +103,7 @@ const css = readStyles(
   "components/automation-card",
   "styles/chat/source-previews",
   "styles/chat/tool-cards",
-  "styles/chat/clawhub-card",
+  "styles/chat/aurohub-card",
   "pages/chat/components/youtube-video-card",
   "styles/chat/composer-surface",
   "styles/chat/composer",

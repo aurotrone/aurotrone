@@ -213,7 +213,7 @@ it("runs workspace bootstrap with a sterile env instead of maintainer credential
 it.each([
   {
     id: "broken",
-    install: { npmSpec: "@o/broken", minHostVersion: "2026.3.14" },
+    install: { npmSpec: "@aurotrone/broken", minHostVersion: "2026.3.14" },
     errors: [
       "bundled extension 'broken' manifest invalid | o.install.minHostVersion must use a semver floor in the form \">=x.y.z[-prerelease][+build]\"",
     ],
@@ -279,7 +279,7 @@ it("normalizes npm <=11 arrays and npm 12 name-keyed objects", () => {
   expect(resolveNpmJsonEntries([entry])).toEqual([entry]);
   expect(resolveNpmJsonEntries(entry)).toEqual([entry]);
   expect(resolveNpmJsonEntries({ aurotrone: entry })).toEqual([entry]);
-  expect(resolveNpmJsonEntries({ "@o/demo": entry })).toEqual([entry]);
+  expect(resolveNpmJsonEntries({ "@aurotrone/demo": entry })).toEqual([entry]);
 });
 
 it("rejects path-like npm pack tarball filenames", () => {

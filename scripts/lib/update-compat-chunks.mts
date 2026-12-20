@@ -428,7 +428,7 @@ function consumedExports(node: ts.CallExpression): string[] | undefined {
   return undefined;
 }
 
-const PATH_GUARD = { module: "@o/fs-safe/path", symbol: "isPathInside" };
+const PATH_GUARD = { module: "@aurotrone/fs-safe/path", symbol: "isPathInside" };
 
 function chunkOrigin(graph: ModuleGraph, file: string, exported: string) {
   const binding = graph.binding(file, exported);

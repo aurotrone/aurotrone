@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { serialize } from "node:v8";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { runRetentionNodeScript } from "../../../test/helpers/run-node-script.js";
 import { runSqliteImmediateTransactionSync } from "../../infra/sqlite-transaction.js";

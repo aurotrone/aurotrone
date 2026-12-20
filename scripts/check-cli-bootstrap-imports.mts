@@ -25,10 +25,10 @@ const NATIVE_HOOK_RELAY_FORBIDDEN_STATIC_MARKERS = [
   "requestDeferredPluginToolApproval",
   "runBeforeToolCallHook",
 ];
-const NATIVE_HOOK_RELAY_ALLOWED_EXTERNAL_IMPORTS = ["kysely", "@o/fs-safe"];
+const NATIVE_HOOK_RELAY_ALLOWED_EXTERNAL_IMPORTS = ["kysely", "@aurotrone/fs-safe"];
 const NATIVE_HOOK_RELAY_ALLOWED_EXTERNAL_SUBPATHS = new Set([
-  "@o/proc-safe/errors",
-  "@o/proc-safe/identity",
+  "@aurotrone/proc-safe/errors",
+  "@aurotrone/proc-safe/identity",
 ]);
 const WORKER_DEPLOY_ENTRYPOINTS = WORKER_BUNDLE_ARTIFACT_PATHS.map(
   (entry) => `dist/worker/${entry}`,

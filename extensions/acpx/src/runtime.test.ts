@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { RequestedModelUnsupportedError } from "acpx/runtime";
+import { RequestedModelUnsupportedError } from "@aurotrone/acpx-cli/runtime";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { useAutoCleanupTempDirTracker } from "o/plugin-sdk/test-env";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

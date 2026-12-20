@@ -1,7 +1,7 @@
-import { mimeTypeFromFilePath } from "@o/media-core/mime";
-import { expectDefined } from "@o/normalization-core";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { mimeTypeFromFilePath } from "@aurotrone/media-core/mime";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { MediaAttachment } from "../../media-understanding/types.js";
 import type { MsgContext } from "../templating.js";
 

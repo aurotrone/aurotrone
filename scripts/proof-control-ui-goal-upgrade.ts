@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { chromium, type Page } from "playwright";
 import { createSessionGoalFixture } from "../src/gateway/session-goal.test-support.js";
 import {

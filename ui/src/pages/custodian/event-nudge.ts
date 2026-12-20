@@ -1,4 +1,4 @@
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import {

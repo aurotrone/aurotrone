@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import JSZip from "jszip";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
@@ -112,11 +112,11 @@ function fixture() {
 describe("release approval receipt", () => {
   it("binds explicit beta deferrals to source, version, package and failure job", () => {
     const deferred = {
-      packageName: "@o/demo",
+      packageName: "@aurotrone/demo",
       version: releaseTag.slice(1),
       sourceSha: targetSha,
       reason: "npm-trusted-publisher-exchange-http-404",
-      evidence: "https://github.com/o/o/actions/runs/12/job/34",
+      evidence: "https://github.com/aurotrone/aurotrone/actions/runs/12/job/34",
     };
     const create = (entries: unknown, override = {}) =>
       createReleaseApprovalReceipt(
@@ -188,7 +188,7 @@ describe("release approval receipt", () => {
     [
       {},
       /approved npm-release environment/u,
-      [approved(undefined, "rejected"), approved(undefined, "approved", "clawhub-plugin-release")],
+      [approved(undefined, "rejected"), approved(undefined, "approved", "aurohub-plugin-release")],
     ],
     [{ GITHUB_EVENT_NAME: "push" }, /workflow_dispatch/u],
     [{ GITHUB_WORKFLOW_REF: `${repository}/${workflow}@refs/heads/other` }, /workflow ref/u],
@@ -211,7 +211,7 @@ describe("release approval receipt", () => {
 
   const ref = "release-publish/aaaaaaaaaaaa-42";
   const protectedTooling = { toolingRef: ref, toolingFullRef: `refs/tags/${ref}` };
-  const alphaRef = "tideclaw/alpha/2026-09-24-1200Z";
+  const alphaRef = "tideauro/alpha/2026-09-24-1200Z";
   it.each<[Record<string, unknown>, RegExp | string | undefined]>([
     [{ releaseTag: "v2026.9.24-alpha.1" }, "Alpha releases are retired;"],
     [{ npmDistTag: "alpha" }, "Alpha releases are retired;"],
@@ -472,11 +472,11 @@ it.each([
   ["wait-npm-authorization", "in_progress", null, 0, artifactName],
   ["wait-npm-authorization", "completed", "success", 1, artifactName],
   [
-    "wait-clawhub-authorization",
+    "wait-aurohub-authorization",
     "completed",
     "success",
     0,
-    "o-clawhub-parent-authorization-v2-10-2-30-1",
+    "o-aurohub-parent-authorization-v2-10-2-30-1",
   ],
 ] as const)(
   "%s checks its exact artifact with parent %s/%s",

@@ -1,5 +1,5 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { createMemo, createSignal } from "solid-js";
 import { tryResolveCronJobEffectiveAgentId } from "../../../../src/cron/agent-id.js";
 import type { AgentsListResult } from "../../api/types.ts";

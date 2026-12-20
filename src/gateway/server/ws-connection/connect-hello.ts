@@ -50,7 +50,7 @@ import { projectHealthSummary } from "../../health/presentation.js";
 import { getRemoteControlUiIngressContext } from "../../ingress-attribution.js";
 import { ADMIN_SCOPE } from "../../method-scopes.js";
 import { scheduleNodeConnectionNotification } from "../../node-connection-notifications.js";
-import { resolveOIdClawOrigin } from "../../o-id/claw-origin.js";
+import { resolveOIdAuroOrigin } from "../../o-id/auro-origin.js";
 import {
   resolveGatewayOperatorRoleActor,
   resolveOperatorRolePolicy,
@@ -176,10 +176,10 @@ export async function sendGatewayHello(
   const controlUiLocation = ingress
     ? { origin: ingress.publicOrigin, basePath: controlUiBasePath }
     : resolveControlUiLinkLocation(context.configSnapshot);
-  const clawOrigin =
+  const auroOrigin =
     context.handler.ingressAttribution.kind === "o-id-tunnel" &&
     context.configSnapshot.gateway?.controlUi?.enabled !== false
-      ? resolveOIdClawOrigin()
+      ? resolveOIdAuroOrigin()
       : undefined;
   const controlUiBuildSource = context.configSnapshot.gateway?.controlUi?.root
     ? ("configured" as const)
@@ -317,7 +317,7 @@ export async function sendGatewayHello(
     ...(controlUiLocation
       ? { controlUiUrl: `${controlUiLocation.origin}${controlUiLocation.basePath}` }
       : {}),
-    ...(clawOrigin ? { controlUiClawUrl: `${clawOrigin}${controlUiBasePath}` } : {}),
+    ...(auroOrigin ? { controlUiAuroUrl: `${auroOrigin}${controlUiBasePath}` } : {}),
     ...(controlUiBasePath && context.configSnapshot.gateway?.controlUi?.enabled !== false
       ? { controlUiBasePath }
       : {}),

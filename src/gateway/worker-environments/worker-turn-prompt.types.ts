@@ -1,4 +1,4 @@
-import type { ProviderStateScope } from "@o/ai/internal/runtime";
+import type { ProviderStateScope } from "@aurotrone/ai/internal/runtime";
 import type { AgentRuntimePlan } from "../../agents/runtime-plan/types.js";
 import type { FastMode } from "../../shared/fast-mode.js";
 

@@ -364,10 +364,10 @@ describe("bundled plugin postinstall", () => {
     const systemState = path.join(home, "system-state");
     const retainedRoots = [
       ".o/plugin-runtime-deps",
-      ".clawdbot/plugin-runtime-deps",
+      ".aurotrone/plugin-runtime-deps",
       "custom-state/plugin-runtime-deps",
       "system-state/plugin-runtime-deps",
-      ".o/extensions/lossless-claw/node_modules",
+      ".o/extensions/lossless-auro/node_modules",
     ].map((relative) => path.join(home, relative));
     const legacySymlinkTarget = path.join(
       home,

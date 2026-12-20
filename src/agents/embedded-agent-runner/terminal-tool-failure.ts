@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { type ToolGrant, toolGrantNames } from "../../shared/tool-grant.js";
 import { CODE_MODE_EXEC_TOOL_NAME, CODE_MODE_WAIT_TOOL_NAME } from "../code-mode-control-tools.js";
 import { TOOL_CALL_RAW_TOOL_NAME } from "../core-tool-facts.js";

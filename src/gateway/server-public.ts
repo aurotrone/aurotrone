@@ -1,4 +1,4 @@
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import type { AmbientEnvTriggerPolicy } from "../channels/config-presence.js";
 import type { GatewayActiveWorkSnapshot } from "../infra/gateway-active-work.js";
 import type { GatewaySuspendHandoffOwner } from "../infra/gateway-suspend-coordinator.js";

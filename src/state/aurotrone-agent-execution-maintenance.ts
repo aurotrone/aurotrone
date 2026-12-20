@@ -1,5 +1,5 @@
 import { threadId } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type {
   ReclamationDatabaseOptions,
   SessionMaintenanceMetadataCommand,

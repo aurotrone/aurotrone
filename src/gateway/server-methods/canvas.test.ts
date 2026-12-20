@@ -16,7 +16,7 @@ import {
 } from "../ingress-attribution.js";
 import { createCoreGatewayMethodDescriptors } from "../methods/core-method-policy.js";
 import { createGatewayMethodRegistry } from "../methods/registry.js";
-import { setOIdClawOriginResolver } from "../o-id/claw-origin.js";
+import { setOIdAuroOriginResolver } from "../o-id/auro-origin.js";
 import { resolveGatewayWsBrowserOrigin } from "../server/ws-origin-policy.js";
 import { prepareTailscalePublishedOrigin } from "../tailscale-published-origin.js";
 import { canvasHandlers } from "./canvas.js";
@@ -68,7 +68,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   resetGatewayWorkAdmission();
-  setOIdClawOriginResolver(undefined);
+  setOIdAuroOriginResolver(undefined);
 });
 
 describe("canvas.document.view", () => {
@@ -488,13 +488,13 @@ describe.each(["canvas.document.view", "canvas.document.preview"])(
       const direct = (await invoke(params)).mock.calls[0]![1];
       client.browserOrigin = { oIdTunnel: true };
       expect((await invoke(params)).mock.calls[0]![1]).toEqual(direct);
-      setOIdClawOriginResolver(() => "https://studio-k7x2q.crabd.xyz");
+      setOIdAuroOriginResolver(() => "https://studio-k7x2q.crabd.xyz");
       const tunnel = (await invoke(params)).mock.calls[0]![1];
       const url = new URL(tunnel.sandboxUrl);
       expect(url.origin).toBe("https://sbx--5hc3teeyegqctvmnit76geymerpsvbtq.crabd.xyz");
       expect(url.pathname).toBe("/mcp-app-sandbox");
       expect(url.searchParams.get("cspv")).toBe("1");
-      expect(url.searchParams.get("claw")).toBe("studio-k7x2q");
+      expect(url.searchParams.get("auro")).toBe("studio-k7x2q");
       expect(tunnel.sandboxOrigin).toBe(url.origin);
       expect(tunnel.sandboxShellHtml).toBe(
         buildSandboxHostDocument(decodeSandboxHostCsp(url.searchParams.get("csp"))).html,

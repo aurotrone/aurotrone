@@ -1,4 +1,4 @@
-import type { GATEWAY_CLIENT_CAPS } from "@o/gateway-protocol/client-info";
+import type { GATEWAY_CLIENT_CAPS } from "@aurotrone/gateway-protocol/client-info";
 import type { GatewayHelloOk } from "./gateway-connect-plan.ts";
 
 const CAPABILITY =

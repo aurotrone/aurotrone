@@ -10,9 +10,9 @@ import {
   resolveRootPath,
   safeFileURLToPath,
   type PathAliasPolicy,
-} from "@o/fs-safe/advanced";
-import { isWindowsDrivePath } from "@o/fs-safe/archive";
-import { isPassThroughRemoteMediaSource } from "@o/media-core/media-source-url";
+} from "@aurotrone/fs-safe/advanced";
+import { isWindowsDrivePath } from "@aurotrone/fs-safe/archive";
+import { isPassThroughRemoteMediaSource } from "@aurotrone/media-core/media-source-url";
 import { respellUnderRoot } from "../infra/path-containment.js";
 import { canAccess } from "../infra/path-existence.js";
 import { isPathInside } from "../infra/path-guards.js";

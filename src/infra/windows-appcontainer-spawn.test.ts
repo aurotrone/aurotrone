@@ -12,7 +12,7 @@ vi.mock("node:module", async (importOriginal) => {
     createRequire: (filename: string | URL) => {
       const require = actual.createRequire(filename);
       return Object.assign(
-        (id: string) => (id === "@o/proc-safe/windows-token" ? loadToken(id) : require(id)),
+        (id: string) => (id === "@aurotrone/proc-safe/windows-token" ? loadToken(id) : require(id)),
         require,
       );
     },

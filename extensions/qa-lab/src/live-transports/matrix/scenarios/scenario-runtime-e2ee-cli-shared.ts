@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { chmod, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { MatrixVerificationSummary } from "@o/matrix/test-api.js";
+import type { MatrixVerificationSummary } from "@aurotrone/matrix/test-api.js";
 import { z } from "zod";
 import { createMatrixQaClient } from "../substrate/client.js";
 import type { MatrixQaE2eeScenarioId } from "./scenario-contract.js";

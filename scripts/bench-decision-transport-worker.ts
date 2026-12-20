@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { createServer } from "node:http";
 import type { Socket } from "node:net";
-import { normalizeModelCatalog } from "@o/model-catalog-core/model-catalog-normalize";
+import { normalizeModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-normalize";
 import type { OConfig } from "../src/config/types.o.js";
 import type { DecisionProviderContextV2 } from "../src/decisions/provider-context.js";
 import type { ProviderDecisionOutcomeV2 } from "../src/decisions/provider-outcomes.js";

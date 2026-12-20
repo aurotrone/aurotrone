@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { WebClient } from "@slack/web-api";
 import type { PluginRuntime } from "o/plugin-sdk/channel-core";
 import { createDeferred } from "o/plugin-sdk/extension-shared";

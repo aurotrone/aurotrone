@@ -49,7 +49,7 @@ try {
     });
     const page = await context.newPage();
     page.setDefaultTimeout(30_000);
-    const config = { ui: { prefs: { theme: "claw", themeMode: mode } } };
+    const config = { ui: { prefs: { theme: "auro", themeMode: mode } } };
     await installMockGateway(page, {
       ...(remoteExec
         ? {

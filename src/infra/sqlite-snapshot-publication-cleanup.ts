@@ -1,8 +1,8 @@
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sameFileIdentity, type FileIdentityStat } from "@o/fs-safe/advanced";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { sameFileIdentity, type FileIdentityStat } from "@aurotrone/fs-safe/advanced";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import { getChildLogger } from "../logging/logger.js";
 import { registerProcessExitCleanup } from "./process-exit-cleanup.js";
 

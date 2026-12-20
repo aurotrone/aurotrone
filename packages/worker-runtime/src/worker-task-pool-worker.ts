@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { WorkerLifecycle } from "./worker-lifecycle.js";
 import { workerTaskUnavailableError } from "./worker-task-error.js";
 import type { WorkerTaskHost } from "./worker-task-host.js";

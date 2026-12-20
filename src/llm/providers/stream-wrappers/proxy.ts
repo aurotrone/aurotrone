@@ -1,15 +1,15 @@
-import { resolveOpenAIModelReasoningEfforts } from "@o/ai/internal/openai";
+import { resolveOpenAIModelReasoningEfforts } from "@aurotrone/ai/internal/openai";
 import {
   applyAnthropicEphemeralCacheControlMarkers,
   applyCompletionsAnthropicCacheControl,
   resolveAnthropicEphemeralCacheControl,
-} from "@o/ai/transports";
-import { normalizeOpenRouterModelFamilyId } from "@o/model-catalog-core/provider-model-id-normalize";
-import { parseStrictFiniteNumber } from "@o/normalization-core/number-coercion";
+} from "@aurotrone/ai/transports";
+import { normalizeOpenRouterModelFamilyId } from "@aurotrone/model-catalog-core/provider-model-id-normalize";
+import { parseStrictFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeOptionalLowercaseString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveProviderRequestPolicy } from "../../../agents/provider-attribution.js";
 import {
   getModelProviderRequestRouteFacts,

@@ -1,6 +1,6 @@
-import { safeParseJsonRecord } from "@o/normalization-core";
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 
 export function execNodeLabel(value: unknown): string | undefined {

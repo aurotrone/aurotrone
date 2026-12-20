@@ -14,7 +14,7 @@ metadata:
             {
               "id": "brew",
               "kind": "brew",
-              "formula": "steipete/tap/sag",
+              "formula": "aarav/tap/sag",
               "bins": ["sag"],
               "label": "Install sag (brew)",
             },
@@ -73,7 +73,7 @@ When the user asks for a "voice" reply (e.g., "crazy scientist voice", "explain 
 
 ```bash
 dir=$(mktemp -d) || exit 1
-sag -v Clawd -o "$dir/reply.mp3" "Your message here" && test -s "$dir/reply.mp3"
+sag -v Aurod -o "$dir/reply.mp3" "Your message here" && test -s "$dir/reply.mp3"
 ```
 
 Only after generation succeeds, attach that request’s file to the reply.
@@ -88,4 +88,4 @@ Voice character tips:
 - Calm: Use `[whispers]` or slower pacing
 - Dramatic: Use `[sings]` or `[shouts]` sparingly
 
-Default voice for Clawd: `lj2rcrvANS3gaWWnczSX` (or just `-v Clawd`)
+Default voice for Aurod: `lj2rcrvANS3gaWWnczSX` (or just `-v Aurod`)

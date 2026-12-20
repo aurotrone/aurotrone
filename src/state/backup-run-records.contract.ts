@@ -1,5 +1,5 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type {
   BackupRunRecord,
   BackupRunLocation,

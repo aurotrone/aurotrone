@@ -1,5 +1,5 @@
-import { getAiTransportHost } from "@o/ai";
-import { createAzureOpenAIResponsesTransportStreamFn } from "@o/ai/transports";
+import { getAiTransportHost } from "@aurotrone/ai";
+import { createAzureOpenAIResponsesTransportStreamFn } from "@aurotrone/ai/transports";
 import { afterEach, assert, describe, expect, it, vi } from "vitest";
 import { createAssistantOutput } from "../../packages/ai/src/transports/assistant-output.js";
 import {

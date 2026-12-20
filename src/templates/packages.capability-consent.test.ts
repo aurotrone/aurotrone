@@ -66,7 +66,7 @@ describe("Template plugin install consent", () => {
     const review = buildPluginCapabilityConsentReview({
       pluginId: "audit",
       manifest: { name: "Audit" },
-      record: { source: "clawhub", spec: "clawhub:@owner/audit@2.0.1", integrity },
+      record: { source: "aurohub", spec: "aurohub:@owner/audit@2.0.1", integrity },
       config: {},
     });
     const onCapabilityConsent = vi.fn(async (received: typeof review) => ({

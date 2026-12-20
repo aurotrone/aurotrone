@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { cliNativeReplyKey } from "../agents/cli-runner/assistant-identity.js";
 import type { AgentAssistantSourceReceipt } from "../infra/agent-events.js";
 import { extractAssistantPhaseText } from "../shared/chat-message-content.js";

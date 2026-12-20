@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeToolParameterSchema } from "@o/ai/internal/tool-schema";
+import { normalizeToolParameterSchema } from "@aurotrone/ai/internal/tool-schema";
 import { afterAll, assert, beforeAll, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import type { Model } from "../../llm/types.js";

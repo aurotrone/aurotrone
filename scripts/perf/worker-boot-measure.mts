@@ -9,7 +9,7 @@ import { loadavg } from "node:os";
 import path from "node:path";
 import { setTimeout as delayLaunch } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { WebSocketServer } from "ws";
 import {
   WORKER_PROTOCOL_FEATURES,

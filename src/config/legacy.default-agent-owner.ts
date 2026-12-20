@@ -1,4 +1,4 @@
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { tryResolveLegacyDataOwnerAgentId } from "../agents/agent-scope-config.js";
 import {
   getRetainedLegacyDefaultAgentId,

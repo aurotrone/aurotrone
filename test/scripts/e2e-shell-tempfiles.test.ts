@@ -36,7 +36,7 @@ const maintainedSkillText = [
   "name: gifgrep",
   "description: Search GIF providers with CLI/TUI, download results, and extract stills/sheets.",
   "homepage: https://gifgrep.com",
-  'metadata: {"clawdbot":{"emoji":"\u{1f9f2}","requires":{"bins":["gifgrep"]},"install":[{"id":"brew","kind":"brew","formula":"steipete/tap/gifgrep","bins":["gifgrep"],"label":"Install gifgrep (brew)"},{"id":"go","kind":"go","module":"github.com/steipete/gifgrep/cmd/gifgrep@latest","bins":["gifgrep"],"label":"Install gifgrep (go)"}]}}',
+  'metadata: {"aurotrone":{"emoji":"\u{1f9f2}","requires":{"bins":["gifgrep"]},"install":[{"id":"brew","kind":"brew","formula":"aarav/tap/gifgrep","bins":["gifgrep"],"label":"Install gifgrep (brew)"},{"id":"go","kind":"go","module":"github.com/aurotrone/gifgrep/cmd/gifgrep@latest","bins":["gifgrep"],"label":"Install gifgrep (go)"}]}}',
   "---",
   "",
   "# gifgrep",
@@ -84,20 +84,20 @@ const maintainedSkillText = [
 
 const maintainedRawRow = {
   slug: "gifgrep",
-  ownerHandle: "steipete",
-  source: "clawhub",
-  install: { kind: "clawhub", reference: "steipete/gifgrep" },
+  ownerHandle: "aarav",
+  source: "aurohub",
+  install: { kind: "aurohub", reference: "aarav/gifgrep" },
 };
 const searchArgs = (query = "gifgrep") => ["skills", "search", query, "--limit", "8", "--json"];
-const installArgs = ["skills", "install", "@steipete/gifgrep", "--version", "1.0.1", "--force"];
+const installArgs = ["skills", "install", "@aarav/gifgrep", "--version", "1.0.1", "--force"];
 const candidate = (slug: string, installRef: string) => ({ slug, installRef });
 const writeExecutable = (file: string, contents: string) =>
   writeFile(file, contents, { mode: 0o755 });
 
 const maintainedMappedRow = {
   slug: "gifgrep",
-  ownerHandle: "steipete",
-  installRef: "@steipete/gifgrep",
+  ownerHandle: "aarav",
+  installRef: "@aarav/gifgrep",
 };
 
 async function installFixture(prefix: string) {
@@ -108,7 +108,7 @@ async function installFixture(prefix: string) {
   return { root, bin, scratch };
 }
 
-async function runClawhubInstallProof(options: {
+async function runAurohubInstallProof(options: {
   results: Record<string, unknown>[];
   overrides?: Record<string, string>;
   origin?: Record<string, unknown>;
@@ -118,7 +118,7 @@ async function runClawhubInstallProof(options: {
   rejectedSlug?: string;
   escapedInfo?: boolean;
 }) {
-  const { root, bin, scratch } = await installFixture("o-clawhub-maintained-");
+  const { root, bin, scratch } = await installFixture("o-aurohub-maintained-");
   const callsPath = path.join(root, "calls.jsonl");
   const fixturePath = path.join(root, "fixture.json");
   const redactorPath = path.join(root, "redactor.mjs");
@@ -151,25 +151,25 @@ switch (args[1]) {
       if (fixture.refusal === "unrelated") {
         console.error("network connection reset");
       } else if (fixture.refusal === "frozen") {
-        console.error("╭─ ClawHub Security Audit ─╮");
+        console.error("╭─ AuroHub Security Audit ─╮");
         console.error("│ Outcome: Blocked        │");
       } else {
-        console.error("ClawHub found security risks in " + slug + "@1.0.1");
-        console.error("Update cancelled; rerun with --acknowledge-clawhub-risk");
+        console.error("AuroHub found security risks in " + slug + "@1.0.1");
+        console.error("Update cancelled; rerun with --acknowledge-aurohub-risk");
       }
       process.exit(1);
     }
     const versionIndex = args.indexOf("--version");
     const version = versionIndex < 0 ? "9.9.9" : args[versionIndex + 1];
-    fs.mkdirSync(path.join(skillDir, ".clawhub"), { recursive: true });
-    fs.mkdirSync(path.join(workspace, ".clawhub"), { recursive: true });
+    fs.mkdirSync(path.join(skillDir, ".aurohub"), { recursive: true });
+    fs.mkdirSync(path.join(workspace, ".aurohub"), { recursive: true });
     fs.writeFileSync(path.join(skillDir, "SKILL.md"), fixture.skillText);
-    fs.writeFileSync(path.join(skillDir, ".clawhub/origin.json"), JSON.stringify({
-      slug, registry: "https://clawhub.ai", ownerHandle: "steipete",
+    fs.writeFileSync(path.join(skillDir, ".aurohub/origin.json"), JSON.stringify({
+      slug, registry: "https://aurohub.ai", ownerHandle: "aarav",
       installedVersion: version, ...fixture.origin,
     }));
-    fs.writeFileSync(path.join(workspace, ".clawhub/lock.json"), JSON.stringify({
-      skills: { [slug]: { version, ownerHandle: "steipete", ...fixture.lock } },
+    fs.writeFileSync(path.join(workspace, ".aurohub/lock.json"), JSON.stringify({
+      skills: { [slug]: { version, ownerHandle: "aarav", ...fixture.lock } },
     }));
     break;
   }
@@ -184,7 +184,7 @@ switch (args[1]) {
   );
   const result = spawnSync(
     process.platform === "darwin" ? "/bin/bash" : "bash",
-    ["scripts/e2e/lib/skills/clawhub-install-proof.sh"],
+    ["scripts/e2e/lib/skills/aurohub-install-proof.sh"],
     {
       encoding: "utf8",
       timeout: 10_000,
@@ -225,7 +225,7 @@ async function listShellScripts(dir: string): Promise<string[]> {
 }
 
 function runInstall(bin: string, scratch: string) {
-  return spawnSync("bash", ["scripts/e2e/lib/skills/clawhub-install-proof.sh"], {
+  return spawnSync("bash", ["scripts/e2e/lib/skills/aurohub-install-proof.sh"], {
     cwd: process.cwd(),
     encoding: "utf8",
     env: {
@@ -449,9 +449,9 @@ exit "$status"
     expect(result.stderr).not.toContain("probe should not run");
   });
 
-  it("removes fallback ClawHub skill install HOME on failure", async () => {
+  it("removes fallback AuroHub skill install HOME on failure", async () => {
     const { bin: fakeBin, scratch: scratchRoot } = await installFixture(
-      "o-clawhub-home-test-",
+      "o-aurohub-home-test-",
     );
     await writeExecutable(path.join(fakeBin, "pnpm"), "#!/usr/bin/env bash\nexit 42\n");
 
@@ -464,14 +464,14 @@ exit "$status"
     ).toEqual([]);
   });
 
-  it("selects a non-suspicious ClawHub search result without weakening explicit requests", async () => {
+  it("selects a non-suspicious AuroHub search result without weakening explicit requests", async () => {
     const results = [
       { ...candidate("preferred", "@owner/preferred"), native: { skill: { isSuspicious: true } } },
       candidate("fallback", "@owner/fallback"),
       candidate("homeassistant-safe", "@owner/homeassistant-safe"),
     ];
     const run = (explicit: boolean) =>
-      runClawhubInstallProof({
+      runAurohubInstallProof({
         results,
         overrides: {
           AUROTRONE_SKILL_INSTALL_E2E_PREFERRED_SLUG: "preferred",
@@ -489,9 +489,9 @@ exit "$status"
     expect(installed(explicitResult.calls)).toEqual(["@owner/preferred"]);
   });
 
-  it("falls through a search candidate rejected by live ClawHub security", async () => {
+  it("falls through a search candidate rejected by live AuroHub security", async () => {
     const runRisk = (refusal: true | "frozen" | "unrelated", explicit = false) =>
-      runClawhubInstallProof({
+      runAurohubInstallProof({
         results: [candidate("risky", "risky"), candidate("safe", "safe")],
         overrides: {
           AUROTRONE_SKILL_INSTALL_E2E_PREFERRED_SLUG: "risky",
@@ -509,7 +509,7 @@ exit "$status"
       const result = await runRisk(mode);
       expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
       expect(result.stdout).toContain(
-        "Skipping live ClawHub skill with current security findings: risky",
+        "Skipping live AuroHub skill with current security findings: risky",
       );
       expect(result.stdout).toContain("E2E_OK installed=safe version=1.0.0");
       expect(attempts(result.calls)).toEqual(["risky", "safe"]);
@@ -527,8 +527,8 @@ exit "$status"
     { shape: "raw", row: maintainedRawRow },
     { shape: "mapped", row: maintainedMappedRow },
     { shape: "consistent hybrid", row: { ...maintainedRawRow, ...maintainedMappedRow } },
-  ])("pins the maintained $shape ClawHub fixture", async ({ row }) => {
-    const result = await runClawhubInstallProof({
+  ])("pins the maintained $shape AuroHub fixture", async ({ row }) => {
+    const result = await runAurohubInstallProof({
       overrides:
         row === maintainedRawRow
           ? {
@@ -567,20 +567,20 @@ exit "$status"
     ["external source", { ...maintainedRawRow, source: "skills.sh" }],
     [
       "external kind",
-      { ...maintainedRawRow, install: { kind: "github", reference: "steipete/gifgrep" } },
+      { ...maintainedRawRow, install: { kind: "github", reference: "aarav/gifgrep" } },
     ],
     [
       "wrong raw ref",
-      { ...maintainedRawRow, install: { kind: "clawhub", reference: "other/gifgrep" } },
+      { ...maintainedRawRow, install: { kind: "aurohub", reference: "other/gifgrep" } },
     ],
     ["null install", { ...maintainedRawRow, install: null }],
     ["contradictory hybrid", { ...maintainedRawRow, installRef: "@other/gifgrep" }],
-    ["mapped trust verdict", { ...maintainedMappedRow, trust: { clawHubVerdict: "suspicious" } }],
+    ["mapped trust verdict", { ...maintainedMappedRow, trust: { auroHubVerdict: "suspicious" } }],
     ["native suspicious flag", { ...maintainedRawRow, native: { skill: { isSuspicious: true } } }],
   ] as const)("rejects maintained fixture search identity: %s", async (_name, row) => {
-    const result = await runClawhubInstallProof({ results: [row] });
+    const result = await runAurohubInstallProof({ results: [row] });
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain("Maintained ClawHub fixture");
+    expect(result.stderr).toContain("Maintained AuroHub fixture");
     expect(result.calls).toEqual([searchArgs()]);
   });
 
@@ -595,11 +595,11 @@ exit "$status"
     { name: "changed source", skillText: "name: gifgrep\nchanged: true\n" },
     { name: "security refusal", refusal: true },
   ])("rejects maintained fixture $name without an alternate install", async (fault) => {
-    const result = await runClawhubInstallProof({ results: [maintainedRawRow], ...fault });
+    const result = await runAurohubInstallProof({ results: [maintainedRawRow], ...fault });
     expect(result.status).toBe(1);
     expect(`${result.stdout}\n${result.stderr}`).not.toContain("E2E_OK");
     expect(result.calls.filter((args) => args[1] === "install")).toEqual([installArgs]);
-    expect(result.stdout).not.toContain("Skipping live ClawHub skill");
+    expect(result.stdout).not.toContain("Skipping live AuroHub skill");
   });
 
   it.each([
@@ -607,7 +607,7 @@ exit "$status"
     "AUROTRONE_SKILL_INSTALL_E2E_SLUG",
     "AUROTRONE_SKILL_INSTALL_E2E_PREFERRED_SLUG",
   ])("preserves custom behavior for %s alone", async (key) => {
-    const result = await runClawhubInstallProof({
+    const result = await runAurohubInstallProof({
       results: [{ slug: "custom", installRef: "@another-owner/custom" }],
       overrides: { [key]: "custom" },
       origin: { ownerHandle: "another-owner" },
@@ -656,12 +656,12 @@ docker_e2e_run_with_harness() { printf '%s\\n' "$@"; }
     expect(args.slice(-3)).toEqual([
       "fixture-image",
       "bash",
-      "scripts/e2e/lib/skills/clawhub-install-proof.sh",
+      "scripts/e2e/lib/skills/aurohub-install-proof.sh",
     ]);
   });
 
-  it("rejects ClawHub skill info paths that only share a resolved prefix", async () => {
-    const result = await runClawhubInstallProof({
+  it("rejects AuroHub skill info paths that only share a resolved prefix", async () => {
+    const result = await runAurohubInstallProof({
       results: [candidate("demo", "demo")],
       overrides: { AUROTRONE_SKILL_INSTALL_E2E_SLUG: "demo" },
       skillText: "name: Demo\n",

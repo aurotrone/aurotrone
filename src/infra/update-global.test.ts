@@ -617,7 +617,7 @@ console.log(process.argv.includes("--version") ? "12.1.0" : process.argv.include
     async (inventory) => {
       const packageRoot = dirs.make("o-update-global-sidecars-");
       await writeGlobalPackageJson(packageRoot, inventory ? "2026.4.15" : "1.0.0");
-      await writeBundledPluginPackageJson(packageRoot, "telegram", "@o/telegram");
+      await writeBundledPluginPackageJson(packageRoot, "telegram", "@aurotrone/telegram");
       if (inventory) {
         await writePackageDistInventory(packageRoot);
       }

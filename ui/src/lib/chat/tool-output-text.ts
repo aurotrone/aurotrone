@@ -1,5 +1,5 @@
-import { safeParseJson } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJson } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { t } from "../../i18n/index.ts";
 import { registerChatToolLabelsEnglish } from "../../i18n/locales/en-chat-tool-labels.ts";
 import type { ToolCard } from "./chat-types.ts";

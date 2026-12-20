@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { prerelease as parseSemverPrerelease, satisfies as satisfiesSemver } from "semver";
 import { PLUGIN_INSTALL_ERROR_CODE, type PluginInstallFailureResult } from "./install-types.js";
 import { checkMinHostVersion } from "./min-host-version.js";

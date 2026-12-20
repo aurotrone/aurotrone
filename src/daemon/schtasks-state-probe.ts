@@ -1,7 +1,7 @@
 import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import fs from "node:fs/promises";
-import { resolvePositiveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { resolvePositiveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { hasErrnoCode, isErrno } from "../infra/errno.js";
 import { GATEWAY_SERVICE_STOP_TIMEOUT_MS } from "../infra/gateway-shutdown-budget.js";
 import { getWindowsPowerShellExePath } from "../infra/windows-install-roots.js";

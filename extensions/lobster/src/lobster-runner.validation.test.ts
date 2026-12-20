@@ -18,7 +18,7 @@ const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 afterEach(() => vi.unstubAllEnvs());
 
 it("validates fixed contracts and Unicode lengths without runtime code generation", () => {
-  const core = createRequire(import.meta.url).resolve("@clawdbot/lobster/core");
+  const core = createRequire(import.meta.url).resolve("@aurotrone/lobster/core");
   execFileSync(
     process.execPath,
     [

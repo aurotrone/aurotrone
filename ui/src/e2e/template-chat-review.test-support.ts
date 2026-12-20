@@ -1,4 +1,4 @@
-import type { TemplatesDraftsReviewResult } from "@o/gateway-protocol";
+import type { TemplatesDraftsReviewResult } from "@aurotrone/gateway-protocol";
 
 export const sessionKey = "agent:main:dashboard:template-request";
 const draftId = "ec8f46b0-4ca3-4991-8a73-dfdcc8764087";
@@ -28,7 +28,7 @@ export const reviewed: TemplatesDraftsReviewResult = {
     {
       id: "skill:release",
       kind: "skill",
-      requirement: { source: "clawhub", ref: "@maker/release-notes", version: "1.2.3" },
+      requirement: { source: "aurohub", ref: "@maker/release-notes", version: "1.2.3" },
       label: "Release notes",
       detail: "Read releases and prepare a concise summary.",
       included: true,
@@ -36,7 +36,7 @@ export const reviewed: TemplatesDraftsReviewResult = {
     {
       id: "plugin:github",
       kind: "plugin",
-      requirement: { source: "clawhub", ref: "@maker/github", version: "2.0.0" },
+      requirement: { source: "aurohub", ref: "@maker/github", version: "2.0.0" },
       label: "GitHub",
       detail: "github@1.0.0",
       included: true,
@@ -68,7 +68,7 @@ export const reviewed: TemplatesDraftsReviewResult = {
     },
   ],
   files: [
-    { path: "CLAW.md", content: "Summarize the supplied repository. Read only." },
+    { path: "AURO.md", content: "Summarize the supplied repository. Read only." },
     {
       path: "workspace/AGENTS.md",
       workspacePaths: ["AGENTS.md", "TOOLS.md"],

@@ -127,7 +127,7 @@ export function createFakeSession(): ChromeMcpSession {
       const pageLines = [
         "## Pages",
         `1: ${currentUrl} [selected]`,
-        "2: https://github.com/o/o/pull/45318",
+        "2: https://github.com/aurotrone/aurotrone/pull/45318",
       ];
       return textResult(pageLines.join("\n"));
     }

@@ -1,5 +1,5 @@
-import { createApiRegistry } from "@o/ai";
-import { assignTransportErrorDetails } from "@o/ai/transports";
+import { createApiRegistry } from "@aurotrone/ai";
+import { assignTransportErrorDetails } from "@aurotrone/ai/transports";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import { createPluginMetadataSnapshotFixture } from "../plugins/plugin-metadata.test-support.js";

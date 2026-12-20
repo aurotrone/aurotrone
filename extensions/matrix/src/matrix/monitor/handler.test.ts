@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { projectAgentToolActivity } from "o/plugin-sdk/agent-harness-runtime";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import type { GetReplyOptions, ReplyPayload } from "o/plugin-sdk/reply-runtime";

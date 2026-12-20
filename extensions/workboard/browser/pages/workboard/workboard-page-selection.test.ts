@@ -1,5 +1,5 @@
 import "../../test/dom.setup.ts";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred } from "o/plugin-sdk/concurrency-runtime";
 import { expect, it, vi } from "vitest";
 import { setWorkboardCards } from "../../lib/workboard/card-state.ts";

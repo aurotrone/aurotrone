@@ -1,4 +1,4 @@
-import { applyAnthropicEphemeralCacheControlMarkers } from "@o/ai/transports";
+import { applyAnthropicEphemeralCacheControlMarkers } from "@aurotrone/ai/transports";
 import { describe, expect, it } from "vitest";
 
 describe("applyAnthropicEphemeralCacheControlMarkers", () => {

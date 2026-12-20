@@ -43,7 +43,7 @@ class VisibilityObserver {
   }
 }
 
-const href = (number: number) => `https://github.com/o/o/issues/${number}`;
+const href = (number: number) => `https://github.com/aurotrone/aurotrone/issues/${number}`;
 let container: HTMLDivElement;
 let provider: HTMLElement;
 let idleCallbacks: Map<number, IdleRequestCallback>;

@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import type { OConfig } from "../config/types.o.js";
 import { normalizePluginsConfig, resolveEffectiveEnableState } from "./config-state.js";

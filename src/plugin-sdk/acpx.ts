@@ -29,7 +29,7 @@ export type {
   AcpRuntimeTurnResult,
   AcpRuntimeTurnResultError,
   AcpSessionUpdateTag,
-} from "@o/acp-core/runtime/types";
+} from "@aurotrone/acp-core/runtime/types";
 
 const dispatch = createLazyRuntimeMethod(
   createLazyRuntimeModule(() => import("../auto-reply/reply/dispatch-acp-sdk.js")),

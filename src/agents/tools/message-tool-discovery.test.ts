@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import { Value } from "typebox/value";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -670,14 +670,14 @@ describe("channel-owned message tool fields", () => {
   });
 
   it.each([
-    { name: "WebChat", params: { currentChannelProvider: "webchat" }, clawhub: true },
-    { name: "a scheduled run", params: { isScheduledRun: true }, clawhub: false },
-  ])("keeps configured channels' fields for $name", ({ params, clawhub }) => {
+    { name: "WebChat", params: { currentChannelProvider: "webchat" }, aurohub: true },
+    { name: "a scheduled run", params: { isScheduledRun: true }, aurohub: false },
+  ])("keeps configured channels' fields for $name", ({ params, aurohub }) => {
     const { properties } = run({ cfg: {}, ...params });
     for (const field of ["guildId", "emojiName", "components", "targetAuthorUuid", "effectId"]) {
       expect(properties, field).toHaveProperty(field);
     }
-    expect(Object.hasOwn(properties, "clawhub")).toBe(clawhub);
+    expect(Object.hasOwn(properties, "aurohub")).toBe(aurohub);
     for (const field of ["openId", "unionId", "memberIdType", "gifPlayback"]) {
       expect(properties, field).not.toHaveProperty(field);
     }

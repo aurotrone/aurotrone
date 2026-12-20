@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ConfigSnapshot } from "../../api/types.ts";
 import { resolveEditableSnapshotConfig } from "../config/config-state-model.ts";
 import { storedSecretSource, type StoredSecretSource } from "../config/stored-secret-source.ts";

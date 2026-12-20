@@ -1,16 +1,16 @@
 {
-  "name": "@o/matrix",
+  "name": "@aurotrone/matrix",
   "version": "2026.12.15",
   "description": "Aurotrone Matrix channel plugin for rooms and direct messages.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
     "@matrix-org/matrix-sdk-crypto-nodejs": "0.6.6",
     "@matrix-org/matrix-sdk-crypto-wasm": "18.9.2",
-    "@o/fs-safe": "0.28.2",
+    "@aurotrone/fs-safe": "0.28.2",
     "fake-indexeddb": "6.2.8",
     "markdown-it": "15.0.3",
     "matrix-js-sdk": "44.0.0",
@@ -19,7 +19,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -167,8 +167,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/matrix",
-      "npmSpec": "@o/matrix",
+      "aurohubSpec": "aurohub:@aurotrone/matrix",
+      "npmSpec": "@aurotrone/matrix",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.4.10",
       "allowInvalidConfigRecovery": true
@@ -181,7 +181,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

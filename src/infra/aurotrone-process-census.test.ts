@@ -1,6 +1,6 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { ProcSafeError } from "@o/proc-safe/errors";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { mockProcessPlatform } from "../test-utils/vitest-spies.js";
 
@@ -59,7 +59,7 @@ vi.mock("../process/supervisor/darwin-process-command.js", () => ({
   readDarwinProcessCommand: darwinCommand,
 }));
 // mock-isolation: Native ancestry would otherwise read real host PIDs behind the synthetic table.
-vi.mock("@o/proc-safe/identity", () => ({ readProcessAncestry: ancestry }));
+vi.mock("@aurotrone/proc-safe/identity", () => ({ readProcessAncestry: ancestry }));
 import {
   type HandoffReferences,
   inspectOtherOProcesses,

@@ -1,4 +1,4 @@
-import type { SystemAgentChatParams, SystemAgentChatResult } from "@o/gateway-protocol";
+import type { SystemAgentChatParams, SystemAgentChatResult } from "@aurotrone/gateway-protocol";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import { sameRouteLocation } from "../../app-route-paths.ts";
 import type { ApplicationContext } from "../../app/context.ts";

@@ -1,5 +1,5 @@
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
-import type { RouteLocation } from "@o/uirouter";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { onCleanup } from "solid-js";
 import type { AuditRunInspectResult } from "../../../../packages/gateway-protocol/src/schema/audit-run.js";
 import { createDeferredCore } from "../../../../src/shared/deferred.js";

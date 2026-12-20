@@ -294,11 +294,11 @@ export function registryRecord(source = sourceFact()) {
         },
       },
     ],
-    clawhub: [],
+    aurohub: [],
     pendingAuthority: [],
     plans: {
       npm: { all: [], candidates: [], skippedPublished: [], warnings: [] },
-      clawhub: {
+      aurohub: {
         all: [],
         candidates: [],
         skippedPublished: [],

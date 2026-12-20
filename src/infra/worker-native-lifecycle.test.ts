@@ -3,7 +3,7 @@ import { ChildProcess, execFile } from "node:child_process";
 import { once } from "node:events";
 import { promisify } from "node:util";
 import { MessageChannel, Worker, type Transferable } from "node:worker_threads";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import * as spawnBroker from "../process/spawn-broker/host.js";

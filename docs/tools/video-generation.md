@@ -266,7 +266,7 @@ each attempt.
     result reports that model.
   </Accordion>
   <Accordion title="BytePlus plugin">
-    Requires `@o/byteplus-provider`. Provider id: `byteplus`.
+    Requires `@aurotrone/byteplus-provider`. Provider id: `byteplus`.
     Models: `seedance-1-0-pro-250528` (default), `seedance-1-5-pro-251215`.
 
     Supports up to 2 input images (`first_frame` + `last_frame`), positional or
@@ -275,7 +275,7 @@ each attempt.
 
   </Accordion>
   <Accordion title="BytePlus Seedance 1.5 and 2.0">
-    Requires the external [`@o/byteplus-modelark`](https://www.npmjs.com/package/@o/byteplus-modelark)
+    Requires the external [`@aurotrone/byteplus-modelark`](https://www.npmjs.com/package/@aurotrone/byteplus-modelark)
     plugin. All inputs must be remote `https://` URLs. `audio: true` enables
     generated audio, and `providerOptions.seed` (number) is forwarded.
 

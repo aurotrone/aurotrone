@@ -78,7 +78,7 @@ async function readJsonObject(req: IncomingMessage): Promise<Record<string, unkn
 }
 
 function routeOf(url: string | undefined): Route | undefined {
-  const pathname = new URL(url ?? "/", "http://claw.invalid").pathname;
+  const pathname = new URL(url ?? "/", "http://auro.invalid").pathname;
   if (!pathname.startsWith(TUNNEL_API_PREFIX)) {
     return undefined;
   }

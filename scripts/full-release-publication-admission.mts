@@ -181,11 +181,11 @@ function projectSource(
     "npm",
     extended ? { npmDistTag: "extended-stable", rootVersion: plan.version } : {},
   );
-  const clawhub = extended
+  const aurohub = extended
     ? []
-    : collectPublishablePluginPackagesFromCandidates(candidates, "clawhub");
+    : collectPublishablePluginPackagesFromCandidates(candidates, "aurohub");
   const all = [
-    ...new Map([...npm, ...clawhub].map((plugin) => [plugin.packageName, plugin])).values(),
+    ...new Map([...npm, ...aurohub].map((plugin) => [plugin.packageName, plugin])).values(),
   ];
   const selected = resolveSelectedPublishablePluginPackages({ plugins: all, selection: names });
   assertPluginReleaseVersionFloors(selected, "FRV source admission");

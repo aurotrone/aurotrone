@@ -1,6 +1,6 @@
 import os from "node:os";
-import { isOpenAIResponsesApi } from "@o/ai/transports";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { isOpenAIResponsesApi } from "@aurotrone/ai/transports";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import {
   resolveAgentConfig,
   resolveAgentDir,

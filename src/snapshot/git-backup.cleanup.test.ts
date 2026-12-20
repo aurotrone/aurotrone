@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { TempWorkspace, TempWorkspaceCleanupResult } from "@o/fs-safe/temp";
+import type { TempWorkspace, TempWorkspaceCleanupResult } from "@aurotrone/fs-safe/temp";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createGitBackup, restoreGitBackupRef, verifyGitBackupRef } from "./git-backup.js";
@@ -16,8 +16,8 @@ const workspaceCleanup = vi.hoisted(() => ({
     | undefined,
   handles: [] as TempWorkspace[],
 }));
-vi.mock("@o/fs-safe/temp", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/temp")>();
+vi.mock("@aurotrone/fs-safe/temp", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/temp")>();
   return {
     ...actual,
     tempWorkspace: async (...args: Parameters<typeof actual.tempWorkspace>) => {

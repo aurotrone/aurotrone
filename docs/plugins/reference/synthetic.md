@@ -14,8 +14,8 @@ Adds Synthetic model provider support to O.
 
 ## Distribution
 
-- Package: `@o/synthetic-provider`
-- Install route: npm or ClawHub: `@o/synthetic-provider`
+- Package: `@aurotrone/synthetic-provider`
+- Install route: npm or AuroHub: `@aurotrone/synthetic-provider`
 
 ## Surface
 

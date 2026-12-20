@@ -3,7 +3,7 @@ import type { McpServer } from "@modelcontextprotocol/server";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { EventFrame } from "../../packages/gateway-protocol/src/index.js";
 import type { OConfig } from "../config/types.o.js";
 import type { GatewayClient } from "../gateway/client.js";

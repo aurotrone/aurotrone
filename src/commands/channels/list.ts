@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { formatDocsLink } from "../../../packages/terminal-core/src/links.js";
 import { sanitizeTerminalText } from "../../../packages/terminal-core/src/safe-text.js";
 import { theme } from "../../../packages/terminal-core/src/theme.js";

@@ -1,6 +1,6 @@
-import { isRecord as isPlainRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { isRecord as isPlainRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { z } from "zod";
 import { getBlockedNetworkModeReason } from "../agents/sandbox/network-mode.js";
 import type { ExecAsk, ExecMode, ExecSecurity } from "../infra/exec-approvals-core.js";

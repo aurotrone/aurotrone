@@ -14,7 +14,7 @@ xAI provider for Grok models, Grok web and X search, code execution, speech, and
 
 ## Distribution
 
-- Package: `@o/xai-plugin`
+- Package: `@aurotrone/xai-plugin`
 - Install route: included in Aurotrone
 
 ## Surface

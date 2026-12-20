@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { Command } from "commander";
 import { afterEach, expect, it, vi } from "vitest";
 import { createWizardPrompter } from "../../../test/helpers/wizard-prompter.js";
@@ -105,7 +105,7 @@ it("registered configure continues with canonical config after the committed-pat
       const catalogEntry = {
         id: "telegram",
         meta: plugin.meta,
-        install: { npmSpec: "@o/test-channel" },
+        install: { npmSpec: "@aurotrone/test-channel" },
       };
       mocks.listPlugins.mockReturnValue([plugin]);
       mocks.discover.mockReturnValue({

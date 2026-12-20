@@ -37,8 +37,8 @@ export async function withGateway(
       env: {
         AUROTRONE_DISABLE_BUNDLED_PLUGINS: "1",
         AUROTRONE_DISABLE_BUNDLED_SOURCE_OVERLAYS: "1",
-        AUROTRONE_CLAWHUB_URL: undefined,
-        CLAWHUB_URL: undefined,
+        AUROTRONE_AUROHUB_URL: undefined,
+        AUROHUB_URL: undefined,
       },
     },
     async (state) => {

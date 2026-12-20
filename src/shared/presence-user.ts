@@ -1,4 +1,4 @@
-import { normalizeOptionalString as normalized } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as normalized } from "@aurotrone/normalization-core/string-coerce";
 import type { PresenceEntry } from "../../packages/gateway-protocol/src/schema/snapshot.js";
 
 function firstSorted(values: Iterable<string | null | undefined>): string | undefined {

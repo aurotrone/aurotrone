@@ -25,7 +25,7 @@ struct MacNodeOIDSelectionStoreTests {
         #expect(selected.hostname == "node.example.invalid")
         #expect(selected.enrollmentID == id)
         #expect(selected.databaseURL == database)
-        #expect(selected.clawID == nil)
+        #expect(selected.auroID == nil)
         #expect(selected.discoveryOrigin == nil)
         #expect(defaults.dictionary(forKey: "o.mac.node.AurotroneID.target")?.keys.sorted() == [
             "enrollmentID", "hostname",
@@ -46,7 +46,7 @@ struct MacNodeOIDSelectionStoreTests {
             enrollmentID: id,
             databaseURL: database,
             identityStore: OIDNodeIdentityKeychainStore(enrollmentID: id),
-            clawID: "test-claw",
+            auroID: "test-auro",
             discoveryOrigin: #require(URL(string: "https://discovery.example.invalid")))
         MacNodeOIDSelectionStore(defaults: defaults, databaseURL: database).save(target)
         let reopened = try MacNodeOIDSelectionStore(
@@ -55,17 +55,17 @@ struct MacNodeOIDSelectionStoreTests {
         #expect(selected.matches(target))
         #expect(selected.databaseURL == database)
         #expect(defaults.dictionary(forKey: "o.mac.node.AurotroneID.target")?.keys.sorted() == [
-            "clawID", "discoveryOrigin", "enrollmentID", "hostname",
+            "auroID", "discoveryOrigin", "enrollmentID", "hostname",
         ])
         reopened.save(nil)
         #expect(try reopened.load() == nil)
     }
 
     @Test(arguments: [
-        ["clawID": "test-claw"],
+        ["auroID": "test-auro"],
         ["discoveryOrigin": "https://discovery.example.invalid"],
-        ["clawID": "", "discoveryOrigin": "https://discovery.example.invalid"],
-        ["clawID": "test-claw", "discoveryOrigin": "https://discovery.example.invalid/path"],
+        ["auroID": "", "discoveryOrigin": "https://discovery.example.invalid"],
+        ["auroID": "test-auro", "discoveryOrigin": "https://discovery.example.invalid/path"],
     ])
     func `damaged v2 selectors never reopen as legacy or direct`(fields: [String: String]) throws {
         let suite = "NodeSelectionV2InvalidTests.\(UUID().uuidString)"

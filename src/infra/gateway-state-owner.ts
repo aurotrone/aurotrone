@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { resolveGatewayLockDir } from "../config/paths.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import {

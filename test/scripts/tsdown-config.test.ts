@@ -1081,7 +1081,7 @@ assert.equal(process.env.AUROTRONE_FIXTURE_LAZY_LOADED, "yes");
             .split("/")
             .slice(0, specifier.startsWith("@") ? 2 : 1)
             .join("/");
-          expect(packageName, specifier).not.toBe("@o/ai");
+          expect(packageName, specifier).not.toBe("@aurotrone/ai");
           expect(Object.hasOwn(dependencies, packageName), specifier).toBe(true);
           const destination = path.join(root, "node_modules", packageName);
           if (!fs.existsSync(destination)) {
@@ -1404,7 +1404,7 @@ const { renderPublicSessionCardPng } = await import(pathToFileURL(process.argv[1
 const png = renderPublicSessionCardPng({
   title: "A packaged public session",
   quote: "Render a card after relocating the installed package.",
-  agentName: "Claw",
+  agentName: "Auro",
   host: "example.test",
   messageCount: 3,
   status: "Done",
@@ -1586,8 +1586,8 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
               ]
             : []),
           `export { root } from ${JSON.stringify(sdkSource)};`,
-          `export { configureFsSafeNative, getFsSafeNativeConfig } from ${JSON.stringify(worker ? require.resolve("@o/fs-safe/config") : "@o/fs-safe/config")};`,
-          `export { FsSafeError } from ${JSON.stringify(worker ? require.resolve("@o/fs-safe/errors") : "@o/fs-safe/errors")};`,
+          `export { configureFsSafeNative, getFsSafeNativeConfig } from ${JSON.stringify(worker ? require.resolve("@aurotrone/fs-safe/config") : "@aurotrone/fs-safe/config")};`,
+          `export { FsSafeError } from ${JSON.stringify(worker ? require.resolve("@aurotrone/fs-safe/errors") : "@aurotrone/fs-safe/errors")};`,
         ].join("\n"),
       );
       const selected = worker
@@ -1768,9 +1768,9 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
         "@lancedb/lancedb",
         "@larksuiteoapi/node-sdk",
         "@matrix-org/matrix-sdk-crypto-nodejs",
-        "@o/ai",
-        "@o/crabline",
-        "@o/fs-safe",
+        "@aurotrone/ai",
+        "@aurotrone/crabline",
+        "@aurotrone/fs-safe",
         "@vitest/expect",
         "jimp",
         "matrix-js-sdk",
@@ -1816,7 +1816,7 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
             !bundleAll &&
             packageName === name &&
             name !== "@lancedb/lancedb" &&
-            name !== "@o/crabline" &&
+            name !== "@aurotrone/crabline" &&
             (name !== "zod" || declarations)
           ) {
             expectedImports.push(...imports);
@@ -1909,7 +1909,7 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
 
   it("preserves relay imports with live bindings and third-party side effects", async () => {
     const require = createRequire(import.meta.url);
-    for (const dependency of ["@o/fs-safe", "@o/proc-safe"]) {
+    for (const dependency of ["@aurotrone/fs-safe", "@aurotrone/proc-safe"]) {
       expect(require(`${dependency}/package.json`)).toMatchObject({ sideEffects: false });
     }
     const root = fs.realpathSync(createTempDir("o-relay-imports-"));
@@ -1917,11 +1917,11 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
     const entry = path.join(root, "relay.ts");
     fs.writeFileSync(
       entry,
-      'import "dotenv/config";\nimport "@o/ai/internal/runtime";\nimport "@o/fs-safe/walk";\nexport { readProcessIdentity } from "@o/proc-safe/identity";\n',
+      'import "dotenv/config";\nimport "@aurotrone/ai/internal/runtime";\nimport "@aurotrone/fs-safe/walk";\nexport { readProcessIdentity } from "@aurotrone/proc-safe/identity";\n',
     );
     const { bare, all } = await buildRelayImports(SERVICE_RELAY_ENTRY, entry);
-    expect(bare.toSorted()).toEqual(["@o/ai/internal/runtime", "dotenv/config"]);
-    expect(all).toContain("@o/proc-safe/identity");
+    expect(bare.toSorted()).toEqual(["@aurotrone/ai/internal/runtime", "dotenv/config"]);
+    expect(all).toContain("@aurotrone/proc-safe/identity");
   });
 
   it("keeps excluded plugins out of the unified graph without dropping host helpers", () => {
@@ -2008,7 +2008,7 @@ worker.once("message", value => { assert.equal(value, 42); console.log("relocate
                   "node_modules/highlight.js/lib/index.js",
                 ),
                 "worker/worker-chunk-fs-safe-watch-io": path.resolve(
-                  "node_modules/@o/fs-safe/dist/watch-io-worker.js",
+                  "node_modules/@aurotrone/fs-safe/dist/watch-io-worker.js",
                 ),
               }
             : {}),

@@ -113,11 +113,11 @@ export function InviteForm(props: {
             >
               <label class="ocid-access__profile-select">
                 <span>
-                  Existing person on this claw <span class="ocid-access__hint">(optional)</span>
+                  Existing person on this auro <span class="ocid-access__hint">(optional)</span>
                 </span>
                 <select
                   class="settings-input"
-                  aria-label="Existing person on this claw"
+                  aria-label="Existing person on this auro"
                   value={existingProfileId()}
                   disabled={props.disabled}
                   onChange={(event) => setExistingProfileId(event.currentTarget.value)}

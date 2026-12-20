@@ -4,7 +4,7 @@ import ai.o.app.GatewayConnectionDisplay
 import ai.o.app.MainViewModel
 import ai.o.app.gateway.GatewayRegistryEntry
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -122,11 +122,11 @@ internal fun SidebarGatewayControl(
   ) {
     Icon(Icons.Outlined.Storage, contentDescription = null, tint = palette.muted, modifier = Modifier.size(20.dp))
     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-      Text(label, style = ClawTheme.type.body, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Text(label, style = AuroTheme.type.body, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
       if (entries.isNotEmpty()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
           GatewayStatus(connection, palette, Modifier.weight(1f, fill = false))
-          Text(savedGatewayCount(entries.size), style = ClawTheme.type.caption, color = palette.muted, maxLines = 1)
+          Text(savedGatewayCount(entries.size), style = AuroTheme.type.caption, color = palette.muted, maxLines = 1)
         }
       }
     }
@@ -235,7 +235,7 @@ private fun GatewayPickerSheet(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
               ) {
                 Icon(Icons.Outlined.Settings, contentDescription = null, tint = palette.muted, modifier = Modifier.size(20.dp))
-                Text(nativeString("Manage Gateways"), style = ClawTheme.type.body)
+                Text(nativeString("Manage Gateways"), style = AuroTheme.type.body)
               }
             }
           }
@@ -247,8 +247,8 @@ private fun GatewayPickerSheet(
                   verticalAlignment = Alignment.CenterVertically,
                 ) {
                   Column(Modifier.weight(1f)) {
-                    Text(nativeString("Gateways"), style = ClawTheme.type.title)
-                    Text(savedGatewayCount(entries.size), style = ClawTheme.type.caption, color = palette.muted)
+                    Text(nativeString("Gateways"), style = AuroTheme.type.title)
+                    Text(savedGatewayCount(entries.size), style = AuroTheme.type.caption, color = palette.muted)
                   }
                   TextButton(onClick = onAdd, colors = ButtonDefaults.textButtonColors(contentColor = palette.text)) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -277,7 +277,7 @@ private fun GatewayPickerSheet(
                     Modifier
                       .padding(horizontal = 12.dp, vertical = 2.dp)
                       .fillMaxWidth()
-                      .clip(RoundedCornerShape(ClawTheme.radii.row))
+                      .clip(RoundedCornerShape(AuroTheme.radii.row))
                       .background(if (selected) palette.selection else Color.Transparent)
                       .selectable(selected = selected, enabled = selectionEnabled, role = Role.RadioButton) { onSelect(entry.stableId) }
                       .semantics { if (selected) stateDescription = gatewayStatusLabel(connection) }
@@ -288,8 +288,8 @@ private fun GatewayPickerSheet(
                 ) {
                   Icon(Icons.Outlined.Storage, contentDescription = null, tint = palette.muted, modifier = Modifier.size(20.dp))
                   Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(entry.displayName, style = ClawTheme.type.body, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(entry.address, style = ClawTheme.type.caption, color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(entry.displayName, style = AuroTheme.type.body, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(entry.address, style = AuroTheme.type.caption, color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (selected) {
                       GatewayStatus(connection, palette)
                     }
@@ -318,13 +318,13 @@ private fun GatewayStatus(
       Modifier
         .size(6.dp)
         .clip(CircleShape)
-        .background(if (connection.isConnected) ClawTheme.colors.success else palette.muted)
+        .background(if (connection.isConnected) AuroTheme.colors.success else palette.muted)
         .clearAndSetSemantics {},
     )
     Text(
       gatewayStatusLabel(connection),
       modifier = Modifier.weight(1f, fill = false),
-      style = ClawTheme.type.caption,
+      style = AuroTheme.type.caption,
       color = palette.muted,
       maxLines = 1,
       overflow = TextOverflow.Ellipsis,

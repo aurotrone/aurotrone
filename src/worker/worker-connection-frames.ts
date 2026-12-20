@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { toStructuredErrorObject } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { toStructuredErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { WebSocket } from "ws";
 import type { ProtocolValidator } from "../../packages/gateway-protocol/src/protocol-validator.js";
 import {

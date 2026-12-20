@@ -26,7 +26,7 @@ const TERMINAL_PANEL_ELEMENT_NAME = defineTestTerminalPanelElement(createGhostty
 
 describe("OTerminalPanel reconnect", () => {
   beforeAll(async () => {
-    await import("@o/libterminal/browser");
+    await import("@aurotrone/libterminal/browser");
   });
 
   beforeEach(async () => {

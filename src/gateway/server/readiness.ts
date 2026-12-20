@@ -1,4 +1,4 @@
-import { isFutureDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { isFutureDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import type { ChannelAccountSnapshot } from "../../channels/plugins/types.public.js";
 import {
   prepareChildRuntimeViability,

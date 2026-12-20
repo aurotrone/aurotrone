@@ -105,7 +105,7 @@ describe("diagnostic support redaction", () => {
   it.each([
     ['"dist/index.js": fields=size,mtimeNs,ctimeNs,sha256', true],
     ['"node_modules/.package-lock.json": fields=added', true],
-    ['"node_modules/@o/fs-safe/index.js": fields=sha256', true],
+    ['"node_modules/@aurotrone/fs-safe/index.js": fields=sha256', true],
     ['".": fields=dev:ino,mode', true],
     ['"/private/state.js": fields=sha256', false],
     ['"../private/state.js": fields=sha256', false],
@@ -479,7 +479,7 @@ describe("diagnostic support redaction", () => {
     }
   });
 
-  it.each(["@o/codex", "@o/codex@latest", "@o/codex@2026.9.3"])(
+  it.each(["@aurotrone/codex", "@aurotrone/codex@latest", "@aurotrone/codex@2026.9.3"])(
     "preserves install guidance for %s beside private diagnostics across support handoffs",
     (packageSpec) => {
       const redaction = { env: {}, stateDir: tempDir };

@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { isEmbeddedStandaloneModule } from "../../cli-invocation.mjs";
 import { redactSupportString } from "../logging/diagnostic-support-redaction.js";
 import { runUtf8CommandWithTimeout } from "../process/exec.js";

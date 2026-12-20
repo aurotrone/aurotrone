@@ -319,7 +319,7 @@ function initializeFixture(root: string) {
   git(seed, "remote", "add", "origin", "../origin.git");
   git(seed, "push", "-u", "origin", "main");
   git(root, "clone", `--template=${gitTemplate}`, origin, mirror);
-  const canonicalOrigin = "https://github.com/o/o.git";
+  const canonicalOrigin = "https://github.com/aurotrone/aurotrone.git";
   git(mirror, "remote", "set-url", "origin", canonicalOrigin);
   return { root, mirror, origin, seed };
 }
@@ -946,7 +946,7 @@ console.log(JSON.stringify({ ok: true, channels: {} }));
           mirror,
           "config",
           `url.${origin}.insteadOf`,
-          "https://github.com/o/o.git",
+          "https://github.com/aurotrone/aurotrone.git",
         ),
     ],
     [
@@ -990,7 +990,7 @@ console.log(JSON.stringify({ ok: true, channels: {} }));
     const snapshot = path.join(runtimeRoot, `gateway-${head.slice(0, 7)}`);
     mkdirSync(runtimeRoot, { recursive: true });
     git(runtimeRoot, "clone", origin, snapshot);
-    git(snapshot, "remote", "set-url", "origin", "https://github.com/o/o.git");
+    git(snapshot, "remote", "set-url", "origin", "https://github.com/aurotrone/aurotrone.git");
     git(snapshot, "checkout", "--detach", head);
     chmodSync(path.join(snapshot, ".git/HEAD"), 0o600);
     chmodSync(path.join(snapshot, ".git/config"), 0o600);

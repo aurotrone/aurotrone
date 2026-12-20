@@ -647,7 +647,7 @@ describe("maybeCompactCodexAppServerSession", () => {
             cwd: tempDir,
             contextEngine: {
               schemaVersion: 1,
-              engineId: "lossless-claw",
+              engineId: "lossless-auro",
               policyFingerprint: "policy-2",
               projection: {
                 schemaVersion: 1,
@@ -1054,7 +1054,7 @@ describe("maybeCompactCodexAppServerSession", () => {
   it("requires a Codex binding instead of delegating to an owning context engine", async () => {
     const compact = vi.fn();
     const contextEngine: ContextEngine = {
-      info: { id: "lossless-claw", name: "Lossless Claw", ownsCompaction: true },
+      info: { id: "lossless-auro", name: "Lossless Auro", ownsCompaction: true },
       assemble: vi.fn() as never,
       ingest: vi.fn() as never,
       compact,

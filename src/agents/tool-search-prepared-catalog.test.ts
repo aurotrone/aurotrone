@@ -1,4 +1,4 @@
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 import { describe, expect, it } from "vitest";
 import { prepareToolSearchCatalogDescriptors } from "./tool-search-prepared-catalog.js";
 import type { ToolSearchCatalogEntry } from "./tool-search-types.js";

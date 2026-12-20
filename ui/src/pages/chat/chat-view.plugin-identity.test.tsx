@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { BoardGetParams } from "@o/gateway-protocol";
+import type { BoardGetParams } from "@aurotrone/gateway-protocol";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import type {
   ControlUiSurface,

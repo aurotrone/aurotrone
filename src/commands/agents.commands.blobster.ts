@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import {
   MAX_BLOBSTER_DESIGN_CHARS,

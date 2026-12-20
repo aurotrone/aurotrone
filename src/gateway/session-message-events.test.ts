@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import type { RawData } from "ws";

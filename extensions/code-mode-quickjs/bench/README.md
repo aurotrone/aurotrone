@@ -33,7 +33,7 @@ out-of-memory failure was demonstrated by this investigation.
   committed May 15, 2026.
 - `09e06495a3980cd74623951442d6e8ce4b777779` separated the Node and bundled QuickJS
   executors on September 21, 2026. See
-  [the executor change](https://github.com/o/o/pull/154522).
+  [the executor change](https://github.com/aurotrone/aurotrone/pull/154522).
 - Current selection is in `src/agents/code-mode-runtime.ts`; continuation and
   bridge ownership are in `code-mode-execution.ts` and `code-mode-state.ts`.
 - The plugin already compiles and retains the WASM module and encoding extension
@@ -422,7 +422,7 @@ migration first; silently falling back to Node would change the trust boundary.
 ## Integrated validation follow-up
 
 The October 28 follow-up starts from frozen baseline
-[`b61ab6deb40cc640aec077b6e6a7b93a44b5422c`](https://github.com/o/o/commit/b61ab6deb40cc640aec077b6e6a7b93a44b5422c).
+[`b61ab6deb40cc640aec077b6e6a7b93a44b5422c`](https://github.com/aurotrone/aurotrone/commit/b61ab6deb40cc640aec077b6e6a7b93a44b5422c).
 It includes the merged controller, scheduling and dependency changes. The earlier
 timings remain measurements of their recorded inputs, not this integrated tree.
 
@@ -473,7 +473,7 @@ checkpoint disposals and attempts host and scheduler cleanup independently.
 It preserves workload and cleanup errors and clears both timers after cleanup
 settles. Three deterministic failure-path tests target this ownership boundary;
 they mock the executor and do not establish VM behavior. The initial
-[CI execution](https://github.com/o/o/actions/runs/40708711969/job/122888857460)
+[CI execution](https://github.com/aurotrone/aurotrone/actions/runs/40708711969/job/122888857460)
 passed all three tests under a Bun host. This does not establish Node-host
 coverage. A follow-up Testbox allocation was also stopped while queued and
 supplied no execution proof.
@@ -599,18 +599,18 @@ the execution owner. The earlier results do not qualify that refreshed owner.
 Its focused Testbox attempt was stopped while queued and supplied no runtime
 execution proof.
 
-Fresh [candidate CI](https://github.com/o/o/actions/runs/40807505089),
+Fresh [candidate CI](https://github.com/aurotrone/aurotrone/actions/runs/40807505089),
 attempt 1, passed for published head
 `5a022cae0a8328ed7566d1ca7d201096533c60ff`. Its actual checkout was merge
 `5ce6a28a2d92f26c3afc414b316dc8ae8f7fd9e9`, tree
 `93ab079bd3a429aa3ff94d6a086d7062d99869d8`, with ordered parents
 `7e75d4900ebea39e593b12680875b38fdc6e84de` and
 `5a022cae0a8328ed7566d1ca7d201096533c60ff`.
-The [real lifecycle shard](https://github.com/o/o/actions/runs/40807505089/job/123230380823)
+The [real lifecycle shard](https://github.com/aurotrone/aurotrone/actions/runs/40807505089/job/123230380823)
 completed 22/22 cases on Node, then 22/22 on Bun, retaining both guest executors
 and the original cold order. The same job passed TTS-delivery 4/4 and
 source-reply-loop 8/8 on Bun. The
-[host-denial shard](https://github.com/o/o/actions/runs/40807505089/job/123230380752)
+[host-denial shard](https://github.com/aurotrone/aurotrone/actions/runs/40807505089/job/123230380752)
 passed 21/21 on Bun, including the explicit late-settlement deadline.
 Fresh runtime-planner tests, 57 shard-runner cases, tooling-test types and the
 CI types/lint/ratchet lanes also passed.
@@ -627,17 +627,17 @@ public stack objects without
 treating a later main revision as measured:
 
 - Start a clean, task-owned checkout at
-  [069613ae61b962c4a0796098edf084c4e78a4972](https://github.com/o/o/commit/069613ae61b962c4a0796098edf084c4e78a4972).
+  [069613ae61b962c4a0796098edf084c4e78a4972](https://github.com/aurotrone/aurotrone/commit/069613ae61b962c4a0796098edf084c4e78a4972).
   Its parent is the public baseline `2a37974b97338c9ff354bbc734f7639e2d23ab78`;
   its only changes are the 3.6.3 manifest and lockfile pin. Use Node 24.22.1,
   pinned pnpm 12.15.0 and a qualified frozen install.
 - Use the same owner probe from public
-  [05c474f67d5fd79331ce1e55eda1d0750c2240a2](https://github.com/o/o/commit/05c474f67d5fd79331ce1e55eda1d0750c2240a2)
+  [05c474f67d5fd79331ce1e55eda1d0750c2240a2](https://github.com/aurotrone/aurotrone/commit/05c474f67d5fd79331ce1e55eda1d0750c2240a2)
   for both arms. Its SHA-256 is
   `aa5013a745c9fca6d780ffb5b36cd333fdb1a255a3e756a6bc625f4d4dbcb8a6`.
 - Overlay only the five runtime files listed in Candidate qualification from
   baseline `2a37974b97338c9ff354bbc734f7639e2d23ab78` or public candidate
-  [443b2e3ebe0f5255dca6bd531d88641aec99ab4a](https://github.com/o/o/commit/443b2e3ebe0f5255dca6bd531d88641aec99ab4a).
+  [443b2e3ebe0f5255dca6bd531d88641aec99ab4a](https://github.com/aurotrone/aurotrone/commit/443b2e3ebe0f5255dca6bd531d88641aec99ab4a).
   Those candidate files match all five recorded hashes. The baseline files match
   the historical baseline `53d9e6412c05d1ff315b590c81240d6250b914a7`.
 

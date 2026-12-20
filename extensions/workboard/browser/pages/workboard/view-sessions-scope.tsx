@@ -1,6 +1,6 @@
 /** @jsxImportSource @solidjs/web */
-import type { ProjectsListResult, SessionsGroupsListResult } from "@o/gateway-protocol";
-import type { WorkboardSessionsBoardSpec } from "@o/workboard-contract";
+import type { ProjectsListResult, SessionsGroupsListResult } from "@aurotrone/gateway-protocol";
+import type { WorkboardSessionsBoardSpec } from "@aurotrone/workboard-contract";
 import { createMemo, For, Show } from "solid-js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import { SelectPicker } from "../../components/host-components.tsx";

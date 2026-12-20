@@ -59,7 +59,7 @@ it("derives bundled migration authority from the supplied candidate root", async
   fs.mkdirSync(pluginRoot, { recursive: true });
   for (const [name, content] of Object.entries({
     "package.json": {
-      name: "@o/candidate-only",
+      name: "@aurotrone/candidate-only",
       version: "0.0.0-test",
       aurotrone: { extensions: ["./index.js"] },
     },

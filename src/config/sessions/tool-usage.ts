@@ -1,5 +1,5 @@
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { err, ok } from "@o/normalization-core/result";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { err, ok } from "@aurotrone/normalization-core/result";
 import {
   TOOL_USAGE_RETENTION_MS,
   type ToolUsageCatalogEntry,

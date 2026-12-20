@@ -1,4 +1,4 @@
-import { readRootJsonObjectSync } from "@o/fs-safe/json";
+import { readRootJsonObjectSync } from "@aurotrone/fs-safe/json";
 import { valid as validSemver } from "semver";
 import { compareOReleaseVersions } from "./npm-registry-spec.js";
 import { compareValidSemver } from "./semver.js";

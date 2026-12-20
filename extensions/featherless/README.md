@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Featherless AI's OpenAI-compatible API.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/featherless-provider
+aurotrone plugins install @aurotrone/featherless-provider
 aurotrone gateway restart
 ```
 

@@ -165,7 +165,7 @@ function humanizeId(value: string) {
     ["aws", "AWS"],
     ["azure", "Azure"],
     ["byteplus", "BytePlus"],
-    ["clawrouter", "ClawRouter"],
+    ["aurorouter", "AuroRouter"],
     ["codex", "Codex"],
     ["cli", "CLI"],
     ["comfy", "ComfyUI"],
@@ -371,29 +371,29 @@ function resolveInstallRoute(packageJson: PluginPackageJson, status: PluginStatu
       return "included in Aurotrone";
     }
     const release = packageJson.aurotrone?.release;
-    if (release?.publishToClawHub === true || release?.publishToNpm === true) {
+    if (release?.publishToAuroHub === true || release?.publishToNpm === true) {
       return `included in Aurotrone, and also from ${resolveInstallRoute(packageJson, "external")}`;
     }
     return "included in Aurotrone";
   }
   const install = packageJson.aurotrone?.install;
   const release = packageJson.aurotrone?.release;
-  const clawhubSpec =
-    typeof install?.clawhubSpec === "string"
-      ? `: \`${install.clawhubSpec.replace(/^clawhub:/, "")}\``
+  const aurohubSpec =
+    typeof install?.aurohubSpec === "string"
+      ? `: \`${install.aurohubSpec.replace(/^aurohub:/, "")}\``
       : "";
   const npmSpec =
     typeof install?.npmSpec === "string" && install.npmSpec !== packageJson.name
       ? `: \`npm:${install.npmSpec}\``
       : "";
-  if (release?.publishToClawHub === true && release?.publishToNpm === true) {
-    if (install?.defaultChoice === "clawhub") {
-      return clawhubSpec ? `ClawHub${clawhubSpec} or npm${npmSpec}` : `ClawHub + npm${npmSpec}`;
+  if (release?.publishToAuroHub === true && release?.publishToNpm === true) {
+    if (install?.defaultChoice === "aurohub") {
+      return aurohubSpec ? `AuroHub${aurohubSpec} or npm${npmSpec}` : `AuroHub + npm${npmSpec}`;
     }
-    return clawhubSpec ? `npm${npmSpec} or ClawHub${clawhubSpec}` : `npm${npmSpec} or ClawHub`;
+    return aurohubSpec ? `npm${npmSpec} or AuroHub${aurohubSpec}` : `npm${npmSpec} or AuroHub`;
   }
-  if (release?.publishToClawHub === true) {
-    return `ClawHub${clawhubSpec || npmSpec}`;
+  if (release?.publishToAuroHub === true) {
+    return `AuroHub${aurohubSpec || npmSpec}`;
   }
   if (release?.publishToNpm === true || typeof install?.npmSpec === "string") {
     return `npm${npmSpec}`;
@@ -685,7 +685,7 @@ and release automation.
 ## Definitions
 
 - **Core npm package:** built into the \`aurotrone\` npm package and available without a separate plugin install.
-- **Official external package:** O-maintained plugin omitted from the core npm package, kept in this official inventory, and installed on demand through ClawHub and/or npm.
+- **Official external package:** O-maintained plugin omitted from the core npm package, kept in this official inventory, and installed on demand through AuroHub and/or npm.
 - **Source checkout only:** repo-local plugin omitted from published npm artifacts and not advertised as an installable package.
 
 Source checkouts are different from npm installs: after \`pnpm install\`, bundled
@@ -702,14 +702,14 @@ local Gateway without restarting it; start the Gateway if it was stopped.
 For example, Discord is an official external package:
 
 \`\`\`bash
-aurotrone plugins install @o/discord
+aurotrone plugins install @aurotrone/discord
 aurotrone plugins inspect discord --runtime --json
 \`\`\`
 
-Package specs, including \`@o/*\`, install from ClawHub by default. Only
+Package specs, including \`@aurotrone/*\`, install from AuroHub by default. Only
 bare plugin ids without a version or tag retain bundled and official catalog
-shortcuts. Use \`clawhub:@o/discord\`
-or \`npm:@o/discord\` when you need an explicit source. After install,
+shortcuts. Use \`aurohub:@aurotrone/discord\`
+or \`npm:@aurotrone/discord\` when you need an explicit source. After install,
 follow the plugin's setup doc, such as [Discord](/channels/discord), to add
 credentials and channel config. See
 [Manage plugins](/plugins/manage-plugins) for update, uninstall, and publishing

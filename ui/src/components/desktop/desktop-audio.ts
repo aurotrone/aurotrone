@@ -1,4 +1,4 @@
-import type { DesktopObserveResult } from "@o/gateway-protocol";
+import type { DesktopObserveResult } from "@aurotrone/gateway-protocol";
 import { onSettled } from "solid-js";
 import { resolveGatewayWebSocketUrl } from "../../lib/gateway-websocket-url.ts";
 import { listen } from "../../lib/reactive/listener.ts";

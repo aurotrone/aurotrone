@@ -1,6 +1,6 @@
 import fsp from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type * as harness from "o/plugin-sdk/agent-harness-runtime";
 import { expect, it, vi, type Mock } from "vitest";
 import { copilotAttemptOverrides } from "./attempt-selectors.test-support.js";

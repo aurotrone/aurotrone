@@ -92,7 +92,7 @@ export function createSyntheticPublicationTransport(params: {
   let pullRequestCreated = false;
   let publicationMessage = "";
   const pullRequest = {
-    html_url: "https://github.com/o/o/pull/125200",
+    html_url: "https://github.com/aurotrone/aurotrone/pull/125200",
     number: 125200,
     user: { id: 42 },
     state: "open",
@@ -331,7 +331,7 @@ export async function createRealPublicationWorkspace(params: {
       ) {
         return json({
           ...publicationPullRequestResponse(pr),
-          user: { id: pr.userId, login: "roboclaw-bot" },
+          user: { id: pr.userId, login: "roboauro-bot" },
           draft: pr.draft,
           merged: false,
           maintainer_can_modify: false,

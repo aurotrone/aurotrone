@@ -2,7 +2,7 @@
 import {
   normalizeWorkboardSessionsBoardSpec,
   type WorkboardSessionsBoardSpec,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { action, createOptimistic, createSignal, Show, For, onSettled } from "solid-js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import { AppearancePicker, Dialog } from "../../components/host-components.tsx";

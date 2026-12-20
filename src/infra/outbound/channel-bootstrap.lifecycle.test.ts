@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { sendDurableMessageBatchCore } from "../../channels/message/send.js";
 import type { OConfig } from "../../config/types.o.js";

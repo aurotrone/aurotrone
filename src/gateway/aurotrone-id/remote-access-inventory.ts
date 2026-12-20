@@ -1,7 +1,7 @@
 import type { AuthorityState } from "../../../packages/o-id-protocol/src/index.js";
 import type { ScheduledWorkImpact } from "../../cron/service/o-id-impact.js";
 import type { AuthorityRefusal } from "./authority-result.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import {
   scheduleLineageOfBinding,
   type ClientRecoveryTrustSource,
@@ -71,7 +71,7 @@ export function clientResetImpact(
   const inventory = source?.resetInventory?.(trust.binding, nowMs);
   const lineage = scheduleLineageOfBinding(trust.binding);
   return {
-    claw_id: trust.binding.clawId,
+    auro_id: trust.binding.auroId,
     hostname: inventory?.hostname ?? null,
     members: inventory?.members ?? null,
     ownerDevices: inventory?.ownerDevices ?? null,
@@ -85,7 +85,7 @@ export function clientResetImpact(
 }
 
 export function resetImpact(
-  record: StoredClaw | undefined,
+  record: StoredAuro | undefined,
   now: number,
   scheduledWorkImpact?: ScheduledWorkImpact,
 ) {
@@ -93,13 +93,13 @@ export function resetImpact(
     return {
       ok: false,
       code: "not_linked",
-      detail: "this claw is not linked",
+      detail: "this auro is not linked",
     } satisfies AuthorityRefusal;
   }
   const state = record.authority;
   const invites = [...Object.values(state.invites), ...Object.values(state.node_invites)];
   return {
-    claw_id: record.claw_id,
+    auro_id: record.auro_id,
     hostname: record.hostname,
     ...remoteAccessCounts(state),
     openInvites: invites.filter((invite) => invite.status === "open" && invite.cap.expires_at > now)
@@ -108,6 +108,6 @@ export function resetImpact(
       ({ kind }) => kind === "member-join" || kind === "node-join" || kind === "browser-request",
     ).length,
     scheduledWork:
-      scheduledWorkImpact?.({ clawId: state.claw_id, rootPub: state.anchor.root_pub }) ?? null,
+      scheduledWorkImpact?.({ auroId: state.auro_id, rootPub: state.anchor.root_pub }) ?? null,
   };
 }

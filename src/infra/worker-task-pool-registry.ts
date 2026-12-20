@@ -1,4 +1,4 @@
-import { joinOwnedWorkerTasks, type ResourceOwningPool } from "@o/worker-runtime";
+import { joinOwnedWorkerTasks, type ResourceOwningPool } from "@aurotrone/worker-runtime";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { assertOAgentWriterReleased } from "../state/o-agent-write-admission-state.js";
 import { throwIfSettledRejected } from "./error-graph-internal.js";

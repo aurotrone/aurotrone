@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { raceWithTimeout } from "@o/retry";
+import { raceWithTimeout } from "@aurotrone/retry";
 import { classifyGatewayStorageFailure } from "../../infra/sqlite-error-diagnostics.js";
 import { trackAsyncWork } from "../../shared/async-work-scope.js";
 import { captureOStateWorkerContext } from "../../state/o-state-worker-context.js";

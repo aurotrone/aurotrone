@@ -1,4 +1,4 @@
-import type { BoardSnapshot } from "@o/gateway-protocol";
+import type { BoardSnapshot } from "@aurotrone/gateway-protocol";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";
 import { buildWidgetDocument } from "../../../src/canvas/wrap.js";

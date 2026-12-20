@@ -1,7 +1,7 @@
 import {
   DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS,
   GatewayProtocolRequestTimeoutError,
-} from "@o/gateway-client/browser";
+} from "@aurotrone/gateway-client/browser";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";
 import { formatUiError } from "../format-error.ts";
 import { isAgentDatabaseInspectionPendingError } from "../gateway-availability.ts";

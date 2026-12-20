@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { measureGatewayBootstrapStep } from "../cli/startup-trace.js";
 import type { DoctorStartupMigration } from "../commands/doctor-startup-migrations.js";
 import type { LegacyConfigUpdatePlan } from "../commands/doctor/legacy-config-repair.js";

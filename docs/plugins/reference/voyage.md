@@ -14,8 +14,8 @@ Adds embedding provider support, including memory search.
 
 ## Distribution
 
-- Package: `@o/voyage-provider`
-- Install route: npm or ClawHub: `@o/voyage-provider`
+- Package: `@aurotrone/voyage-provider`
+- Install route: npm or AuroHub: `@aurotrone/voyage-provider`
 
 ## Surface
 

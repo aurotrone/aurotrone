@@ -4,7 +4,7 @@ import {
   GATEWAY_CLIENT_CAPS,
   GATEWAY_SERVER_CAPS,
   type ConnectParams,
-} from "@o/gateway-client/browser";
+} from "@aurotrone/gateway-client/browser";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { validatePreviousConnectParams } from "../../../packages/gateway-protocol/src/connect-compatibility.test-support.js";
 import { validateConnectParams } from "../../../packages/gateway-protocol/src/validators/workers.js";

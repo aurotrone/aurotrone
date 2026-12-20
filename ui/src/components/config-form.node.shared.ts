@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Accessor } from "@solidjs/signals";
 import type { JSX } from "@solidjs/web";
 import { isSensitiveConfigPath } from "../../../src/config/sensitive-paths.js";

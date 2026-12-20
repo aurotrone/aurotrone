@@ -1,5 +1,5 @@
-import { findNormalizedProviderValue } from "@o/model-catalog-core/provider-id";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { findNormalizedProviderValue } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import {
   collectProviderApiKeysForExecution,
   executeWithApiKeyRotation,

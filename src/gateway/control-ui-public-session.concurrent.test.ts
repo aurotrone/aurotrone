@@ -1,4 +1,4 @@
-import { buildControlUiPublicSessionSharePath } from "@o/session-url-contract/public-share";
+import { buildControlUiPublicSessionSharePath } from "@aurotrone/session-url-contract/public-share";
 import { expect, it, vi } from "vitest";
 import * as httpFixtures from "../../test/helpers/gateway-integration-fixtures.js";
 import { setRuntimeConfigSnapshot } from "../config/runtime-snapshot.js";

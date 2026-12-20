@@ -56,16 +56,16 @@ import { registerClonedProjectRegistry } from "./project-registry.test-support.j
 const execFileAsync = promisify(execFile);
 const tempDirs = createTempDirTracker();
 it.each([
-  ["https://github.com/o/o.git", "ghe.example.test"],
+  ["https://github.com/aurotrone/aurotrone.git", "ghe.example.test"],
   ["file:///tmp/o.git"],
   ["ssh://git@github.com:2222/o/o.git"],
   ["/tmp/o"],
   ["--upload-pack=touch-pwned"],
-  ["https://token@github.com/o/o.git"],
-  ["https://github.com/o/o.git?config=evil"],
-  ["https://github.com/o/o/extra"],
+  ["https://token@github.com/aurotrone/aurotrone.git"],
+  ["https://github.com/aurotrone/aurotrone.git?config=evil"],
+  ["https://github.com/aurotrone/aurotrone/extra"],
   ["git@github.com:../../tmp/o.git"],
-  ["https://github.com/o/o.git --config=evil"],
+  ["https://github.com/aurotrone/aurotrone.git --config=evil"],
 ])("rejects unsafe project clone URL %s", (input, host?: string) => {
   expect(parseProjectGitUrl(input, host)).toBeNull();
 });

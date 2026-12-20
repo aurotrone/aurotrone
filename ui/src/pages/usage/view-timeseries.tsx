@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { For, Show, onSettled } from "solid-js";
 import { SettingsSegmented } from "../../components/solid/settings-ui.tsx";
 import { createMsFormatter, formatTimeMs } from "../../lib/format.ts";

@@ -1,7 +1,7 @@
-import { createLlmRuntime } from "@o/ai";
-import { onLlmRequestActivity } from "@o/ai/internal/runtime";
-import { createAssistantMessageEventStream, EventStream } from "@o/llm-core/event-stream";
-import type { AssistantMessageEvent } from "@o/llm-core/types";
+import { createLlmRuntime } from "@aurotrone/ai";
+import { onLlmRequestActivity } from "@aurotrone/ai/internal/runtime";
+import { createAssistantMessageEventStream, EventStream } from "@aurotrone/llm-core/event-stream";
+import type { AssistantMessageEvent } from "@aurotrone/llm-core/types";
 import type { ChatCompletionChunk } from "openai/resources/chat/completions.js";
 import { afterEach, expect, it, vi } from "vitest";
 import {

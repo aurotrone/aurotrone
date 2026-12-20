@@ -1,6 +1,6 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { listRawChannelPluginCatalogEntries } from "../../../channels/plugins/catalog.js";
 import { resolveIsNixMode } from "../../../config/paths.js";
 import type { OConfig } from "../../../config/types.o.js";
@@ -119,7 +119,7 @@ function collectInstalledPluginMissingRequiredDependencies(params: {
 
 export type DownloadableInstallCandidate = Pick<
   PluginPackageInstall,
-  "npmSpec" | "clawhubSpec" | "expectedIntegrity" | "defaultChoice"
+  "npmSpec" | "aurohubSpec" | "expectedIntegrity" | "defaultChoice"
 > & {
   pluginId: string;
   label: string;
@@ -545,15 +545,15 @@ export function collectDownloadableInstallCandidates(params: {
     trustedSourceLinkedOfficialInstall?: boolean;
   }): void {
     const npmSpec = candidate.install.npmSpec?.trim();
-    const clawhubSpec = candidate.install.clawhubSpec?.trim();
-    if (!npmSpec && !clawhubSpec) {
+    const aurohubSpec = candidate.install.aurohubSpec?.trim();
+    if (!npmSpec && !aurohubSpec) {
       return;
     }
     candidates.set(candidate.pluginId, {
       pluginId: candidate.pluginId,
       label: candidate.label,
       ...(npmSpec ? { npmSpec } : {}),
-      ...(clawhubSpec ? { clawhubSpec } : {}),
+      ...(aurohubSpec ? { aurohubSpec } : {}),
       ...(candidate.install.expectedIntegrity
         ? { expectedIntegrity: candidate.install.expectedIntegrity }
         : {}),

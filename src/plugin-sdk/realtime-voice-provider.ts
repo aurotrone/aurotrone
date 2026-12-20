@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import type WebSocket from "ws";
 import { sleepWithAbort } from "../infra/backoff.js";
 import { materializeErrorStack } from "../infra/error-graph-internal.js";
@@ -651,7 +651,7 @@ export {
   type RealtimeVoiceAgentConsultTranscriptEntry,
 } from "../talk/agent-consult-tool.js";
 
-export { canonicalizeBase64 } from "@o/media-core/base64";
+export { canonicalizeBase64 } from "@aurotrone/media-core/base64";
 export { rawDataToString } from "../infra/ws.js";
 export {
   coerceErrorMessage,
@@ -659,10 +659,10 @@ export {
   readErrorName,
   toErrorObject,
   toStringifiedError,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 export { sleepWithAbort } from "../infra/backoff.js";
 
-export { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+export { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 export { buildRealtimeVoiceAgentControlSpeechMessage } from "../talk/agent-run-control-shared.js";
 
 export {

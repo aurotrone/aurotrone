@@ -1,7 +1,7 @@
 import {
   normalizeSortedUniqueTrimmedStringList,
   normalizeTrimmedStringList,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import {
   ErrorCodes,
   errorShape,
@@ -15,21 +15,21 @@ import {
 } from "../../../packages/gateway-protocol/src/index.js";
 import { listAgentIds, resolveAgentWorkspaceDir } from "../../agents/agent-scope-config.js";
 import { redactConfigObject } from "../../config/redact-snapshot.js";
-import { fetchClawHubSkillCategories } from "../../infra/clawhub-skill-categories.js";
-import { fetchClawHubSkillDetail, searchClawHubSkillsPage } from "../../infra/clawhub-skills.js";
+import { fetchAuroHubSkillCategories } from "../../infra/aurohub-skill-categories.js";
+import { fetchAuroHubSkillDetail, searchAuroHubSkillsPage } from "../../infra/aurohub-skills.js";
 import { formatErrorMessage } from "../../infra/errors.js";
-import { registerClawHubCatalogIconUrls } from "../../plugins/catalog-icon-registry.js";
+import { registerAuroHubCatalogIconUrls } from "../../plugins/catalog-icon-registry.js";
 import {
   SkillApiKeyReferenceError,
   updateSkillConfigEntry,
 } from "../../skills/config/mutations.js";
-import { parseRequestedClawHubSkillRef } from "../../skills/lifecycle/clawhub-store.js";
-import { updateSkillsFromClawHub } from "../../skills/lifecycle/clawhub.js";
+import { parseRequestedAuroHubSkillRef } from "../../skills/lifecycle/aurohub-store.js";
+import { updateSkillsFromAuroHub } from "../../skills/lifecycle/aurohub.js";
 import { prepareWorkspaceSkillEntries } from "../../skills/loading/workspace-skill-loader.js";
 import {
-  collectClawHubVerdictTargets,
+  collectAuroHubVerdictTargets,
   fetchOSkillSecurityVerdicts,
-} from "../../skills/security/clawhub-verdicts.js";
+} from "../../skills/security/aurohub-verdicts.js";
 import { respondError } from "./response.js";
 import { skillsFilesHandlers } from "./skills-files.js";
 import { handleSkillsInstall } from "./skills-install.js";
@@ -58,7 +58,7 @@ export const skillsHandlers: GatewayRequestHandlers = {
       }
       try {
         const { report } = await buildRemoteAwareWorkspaceSkillStatus(resolved);
-        const targets = collectClawHubVerdictTargets(report);
+        const targets = collectAuroHubVerdictTargets(report);
         const items = targets.length === 0 ? [] : await fetchOSkillSecurityVerdicts(targets);
         respond(true, { schema: "o.skills.security-verdicts.v1", items }, undefined);
       } catch (error) {
@@ -136,7 +136,7 @@ export const skillsHandlers: GatewayRequestHandlers = {
   "skills.categories": defineValidatedGatewayHandler(
     "skills.categories",
     validateSkillsCategoriesParams,
-    async ({ respond }) => respond(true, await fetchClawHubSkillCategories(), undefined),
+    async ({ respond }) => respond(true, await fetchAuroHubSkillCategories(), undefined),
     (error) => errorShape(ErrorCodes.UNAVAILABLE, formatErrorMessage(error)),
   ),
   "skills.search": defineValidatedGatewayHandler(
@@ -147,12 +147,12 @@ export const skillsHandlers: GatewayRequestHandlers = {
         respondError(
           respond,
           ErrorCodes.INVALID_REQUEST,
-          "ClawHub text search does not support a cursor.",
+          "AuroHub text search does not support a cursor.",
         );
         return;
       }
-      const page = await searchClawHubSkillsPage(params);
-      registerClawHubCatalogIconUrls(page.results.map((result) => result.icon ?? undefined));
+      const page = await searchAuroHubSkillsPage(params);
+      registerAuroHubCatalogIconUrls(page.results.map((result) => result.icon ?? undefined));
       respond(true, page, undefined);
     },
     (error) => errorShape(ErrorCodes.UNAVAILABLE, formatErrorMessage(error)),
@@ -161,22 +161,22 @@ export const skillsHandlers: GatewayRequestHandlers = {
     "skills.detail",
     validateSkillsDetailParams,
     async ({ params, respond }) => {
-      const requested = parseRequestedClawHubSkillRef(params.slug);
+      const requested = parseRequestedAuroHubSkillRef(params.slug);
       if (requested.requestedReference) {
         respondError(
           respond,
           ErrorCodes.INVALID_REQUEST,
-          `ClawHub cannot return details for ${requested.requestedReference}; external skill sources are install-only. Install it directly, or run "aurotrone skills install ${requested.requestedReference}".`,
+          `AuroHub cannot return details for ${requested.requestedReference}; external skill sources are install-only. Install it directly, or run "aurotrone skills install ${requested.requestedReference}".`,
         );
         return;
       }
-      const detail = await fetchClawHubSkillDetail({
+      const detail = await fetchAuroHubSkillDetail({
         slug: requested.slug,
         includeInspection: true,
         ...(params.version ? { version: params.version } : {}),
         ...(requested.ownerHandle ? { ownerHandle: requested.ownerHandle } : {}),
       });
-      registerClawHubCatalogIconUrls([
+      registerAuroHubCatalogIconUrls([
         detail.skill?.icon ?? undefined,
         detail.owner?.image ?? undefined,
       ]);
@@ -196,8 +196,8 @@ export const skillsHandlers: GatewayRequestHandlers = {
           respond,
           ErrorCodes.INVALID_REQUEST,
           p.slug
-            ? 'clawhub skills.update accepts either "slug" or "all", not both'
-            : 'clawhub skills.update requires "slug" or "all"',
+            ? 'aurohub skills.update accepts either "slug" or "all", not both'
+            : 'aurohub skills.update requires "slug" or "all"',
         );
         return;
       }
@@ -206,7 +206,7 @@ export const skillsHandlers: GatewayRequestHandlers = {
         respond(false, undefined, resolved.error);
         return;
       }
-      const results = await updateSkillsFromClawHub({
+      const results = await updateSkillsFromAuroHub({
         workspaceDir: resolved.workspaceDir,
         slug: p.slug,
         ...(p.force ? { force: true } : {}),
@@ -221,7 +221,7 @@ export const skillsHandlers: GatewayRequestHandlers = {
           ok: errors.length === 0,
           skillKey: p.slug ?? "*",
           config: {
-            source: "clawhub",
+            source: "aurohub",
             results,
           },
         },

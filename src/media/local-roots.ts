@@ -1,6 +1,6 @@
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { resolveAgentWorkspaceDir } from "../agents/agent-scope.js";
 import { resolveEffectiveToolFsRootExpansionAllowed } from "../agents/tool-fs-policy.js";
 import { resolveDeliveryQueueMediaDir, resolveStateDir } from "../config/paths.js";

@@ -30,8 +30,8 @@ import { sendChatAndWait } from "./gateway-chat-fixture.test-support.js";
 import { closeProvider, listenProvider } from "./gateway-provider-fixture.test-support.js";
 import { checkAuthenticatedHttpUserProfile } from "./http-auth-user-profile.js";
 import { markGatewayIngressTransport } from "./ingress-attribution.js";
-import { readStoredClaw, writeStoredClaw } from "./o-id/claw-store.js";
-import { linkedClaw } from "./o-id/o-id.test-support.js";
+import { readStoredAuro, writeStoredAuro } from "./o-id/auro-store.js";
+import { linkedAuro } from "./o-id/o-id.test-support.js";
 import type { OperatorScope } from "./operator-scopes.js";
 import { startGatewayServerCore } from "./server-start.js";
 import { connectGatewayClient } from "./test-helpers.e2e.js";
@@ -210,13 +210,13 @@ async function fixture(row: Row, column: Column, signal: AbortSignal, password =
         accountId: "acct-scope-member",
         email: targetEmail,
       });
-      const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
-      peers.set(ownerOrigin, claw.w1);
+      const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
+      peers.set(ownerOrigin, auro.w1);
       const peerKey = formatIrohEndpointKey((await generateEd25519Signer()).publicKey);
       peers.set(tunnelOrigin, peerKey);
       expect(
-        await claw.authority.submit(
-          await claw.sign({
+        await auro.authority.submit(
+          await auro.sign({
             op: "add",
             account_id: "acct-scope-member",
             role: "operator",
@@ -226,7 +226,7 @@ async function fixture(row: Row, column: Column, signal: AbortSignal, password =
           "tunnel",
         ),
       ).toMatchObject({ ok: true });
-      await claw.authority.bindToken("scope-seed", "operator", peerKey);
+      await auro.authority.bindToken("scope-seed", "operator", peerKey);
     }
     const claim = await acquireTestPortBlock({ offsets: [0, 1, 2, 3, 4], signal });
     const { port } = claim;

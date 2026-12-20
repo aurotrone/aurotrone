@@ -1,8 +1,8 @@
 import {
   parseStrictPositiveInteger,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { GatewayConfig } from "../config/types.gateway.js";
 import { normalizeApnsRelayBaseUrl } from "./push-apns-relay-url.js";
 

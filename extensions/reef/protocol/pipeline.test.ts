@@ -18,7 +18,7 @@ import {
 } from "./pipeline.js";
 
 const githubCommit = "430f975aacee445525c4663aa88ed1590f2f08b1";
-const githubBlob = `https://github.com/o/o/blob/${githubCommit}/.agents/skills/o-pr-maintainer/SKILL.md#review-and-publish`;
+const githubBlob = `https://github.com/aurotrone/aurotrone/blob/${githubCommit}/.agents/skills/o-pr-maintainer/SKILL.md#review-and-publish`;
 
 const now = 1_752_300_000;
 const auditKey = Uint8Array.from({ length: 32 }, (_, index) => index + 1);
@@ -151,7 +151,7 @@ describe("pipeline", () => {
   );
 
   it("accepts and deduplicates an authenticated inbound envelope", async () => {
-    const text = `Tree: https://github.com/o/o/tree/${githubCommit}/.agents`;
+    const text = `Tree: https://github.com/aurotrone/aurotrone/tree/${githubCommit}/.agents`;
     const classify = vi.spyOn(guard, "classify");
     const options = inbound(text);
     const result = await composeInbound(options);

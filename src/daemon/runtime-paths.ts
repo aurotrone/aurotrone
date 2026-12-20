@@ -1,8 +1,8 @@
 import { constants as fsConstants } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import {
   getEmbeddedStandaloneRuntimeRoot,
   isStandaloneRuntimeExecutable,

@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { text as readText } from "node:stream/consumers";
 import { isDeepStrictEqual } from "node:util";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { describe, expect, it } from "vitest";
 import { WebSocket } from "ws";
 import { buildDeviceAuthPayloadV3 } from "../../../packages/gateway-client/src/device-auth.js";

@@ -1,10 +1,10 @@
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
-import { canonicalizeBase64, estimateBase64DecodedBytes } from "@o/media-core/base64";
-import { parseMediaContentLength } from "@o/media-core/content-length";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { canonicalizeBase64, estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
+import { parseMediaContentLength } from "@aurotrone/media-core/content-length";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import { toErrorObject } from "../infra/errors.js";
 import { cancelUnreadResponseBody } from "../infra/http-body.js";
 import { fetchWithSsrFGuard } from "../infra/net/fetch-guard.js";

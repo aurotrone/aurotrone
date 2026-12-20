@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { RequestFrame } from "@o/gateway-protocol";
+import type { RequestFrame } from "@aurotrone/gateway-protocol";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { GatewayPendingRequests } from "../../../../packages/gateway-client/src/pending-request.ts";
 import { createDeferredCore } from "../../../../src/shared/deferred.js";

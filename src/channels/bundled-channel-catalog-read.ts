@@ -1,6 +1,6 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveOPackageRootSync } from "../infra/o-root.js";
 import { resolveBundledPluginsDir } from "../plugins/bundled-dir.js";
 import type { PluginPackageChannel } from "../plugins/manifest.js";

@@ -1,6 +1,6 @@
-import { extractBalancedJsonPrefix } from "@o/normalization-core";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { extractBalancedJsonPrefix } from "@aurotrone/normalization-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readNodePermissionRequest } from "../../../../packages/gateway-protocol/src/node-permissions.js";
 import { readMcpConnectAction } from "../../../../src/agents/mcp-connect-action.js";
 import { stripOMcpToolPrefix } from "../../../../src/agents/tool-display-call.js";

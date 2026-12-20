@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import type { Model, StreamFn } from "@o/ai";
+import type { Model, StreamFn } from "@aurotrone/ai";
 import { expect } from "vitest";
 
 export const COLD_RUNNER_HTTP_TEST_TIMEOUT_MS = 300_000;

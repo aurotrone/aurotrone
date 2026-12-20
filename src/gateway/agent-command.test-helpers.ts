@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { sleep } from "../utils/sleep.js";

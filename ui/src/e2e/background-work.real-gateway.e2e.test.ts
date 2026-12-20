@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { GatewaySessionMessageSubscription } from "@o/gateway-client/browser";
+import type { GatewaySessionMessageSubscription } from "@aurotrone/gateway-client/browser";
 import type { Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import type {

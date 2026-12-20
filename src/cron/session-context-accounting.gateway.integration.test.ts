@@ -1,8 +1,8 @@
 import { writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
-import { resolveCompactionThreshold } from "@o/ai/internal/shared";
-import { expectDefined } from "@o/normalization-core/expect";
+import { resolveCompactionThreshold } from "@aurotrone/ai/internal/shared";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, expect, it } from "vitest";
 import { isCompactionSummaryRequest } from "../../test/helpers/compaction-summary-request.js";
 import { writeOpenAiResponsesItem } from "../../test/helpers/openai-responses-item.test-support.js";

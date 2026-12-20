@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveStateDir } from "../config/paths.js";
 import type { OConfig } from "../config/types.o.js";
 import { normalizeAgentId } from "../routing/session-key.js";

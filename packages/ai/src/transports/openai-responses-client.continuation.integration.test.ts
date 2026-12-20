@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import type { Context, Model, SimpleStreamOptions, StreamOptions, Tool } from "@o/llm-core";
-import { normalizeModelCatalog } from "@o/model-catalog-core/model-catalog-normalize";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { Context, Model, SimpleStreamOptions, StreamOptions, Tool } from "@aurotrone/llm-core";
+import { normalizeModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-normalize";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assert, describe, expect, it, onTestFinished } from "vitest";
 import { awaitGateBeforeSettlement, createDeferred } from "../../../../test/helpers/promise.js";
 import { makeTextToolResult } from "../../../../test/helpers/text-tool-result.js";

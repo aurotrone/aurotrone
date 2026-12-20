@@ -125,7 +125,7 @@ export function createDeviceEnrollment(inputs: {
       try {
         assertCurrent();
         const proof = await inputs.relay.readProof(
-          entry.request.clawId,
+          entry.request.auroId,
           holder,
           entry.id,
           signal ?? AbortSignal.timeout(10000),
@@ -159,8 +159,8 @@ export function createDeviceEnrollment(inputs: {
       if (!relay || !holder || !trust || trust.pendingReset || !signer) {
         return;
       }
-      const { clawId } = trust.binding;
-      const items = await relay.listEnrollments(clawId, holder, signal);
+      const { auroId } = trust.binding;
+      const items = await relay.listEnrollments(auroId, holder, signal);
       const assertHolder = () => {
         signal.throwIfAborted();
         if (
@@ -211,7 +211,7 @@ export function createDeviceEnrollment(inputs: {
           continue;
         }
         if (committed || (operationId && subject?.pending?.operationId !== operationId)) {
-          await relay.postResult(clawId, holder, item.requestId, { ok: committed }, signal);
+          await relay.postResult(auroId, holder, item.requestId, { ok: committed }, signal);
           open.delete(item.accountId);
           continue;
         }
@@ -247,7 +247,7 @@ export function createDeviceEnrollment(inputs: {
             const signature = bytesToBase64url(
               await signer.sign(enrollmentChallengeBytes(request)),
             );
-            await relay.postChallenge(clawId, holder, id, request, signature, signal);
+            await relay.postChallenge(auroId, holder, id, request, signature, signal);
           }
           const code =
             request.method === "approval" ? await deviceEnrollmentCode(request) : undefined;
@@ -261,7 +261,7 @@ export function createDeviceEnrollment(inputs: {
           if (entry.request.method === "approval") {
             return;
           }
-          const proof = await relay.readProof(clawId, holder, id, signal);
+          const proof = await relay.readProof(auroId, holder, id, signal);
           if (proof === null || !current(entry)) {
             return;
           }
@@ -278,7 +278,7 @@ export function createDeviceEnrollment(inputs: {
         if (!current(entry) || !settled || (entry.result && !publishedAtRevision(settled))) {
           return;
         }
-        await relay.postResult(clawId, holder, id, { ok: entry.result }, signal);
+        await relay.postResult(auroId, holder, id, { ok: entry.result }, signal);
         open.delete(item.accountId);
       }
     },

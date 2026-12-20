@@ -1,8 +1,8 @@
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { SessionScope } from "../config/types.base.js";
 import type { OConfig } from "../config/types.o.js";
 import { resolveChannelAccountEntry } from "../routing/account-lookup.js";

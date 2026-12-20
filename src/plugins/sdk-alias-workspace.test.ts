@@ -50,7 +50,7 @@ describe("plugin workspace package export aliases", () => {
     fs.writeFileSync(
       path.join(fixture.root, "packages/llm-core/package.json"),
       JSON.stringify({
-        name: "@o/llm-core",
+        name: "@aurotrone/llm-core",
         exports: {
           ".": { default: "./dist/entry.mjs" },
           "./renamed": { import: "./dist/nested/import.mjs", default: "./dist/nested/default.mjs" },
@@ -73,14 +73,14 @@ describe("plugin workspace package export aliases", () => {
     );
 
     for (const [alias, stem] of [
-      ["@o/llm-core", "entry"],
-      ["@o/llm-core/renamed", "nested/import"],
-      ["@o/llm-core/string", "string-entry"],
+      ["@aurotrone/llm-core", "entry"],
+      ["@aurotrone/llm-core/renamed", "nested/import"],
+      ["@aurotrone/llm-core/string", "string-entry"],
     ] as const) {
       expect(fs.realpathSync(aliases[alias] ?? "")).toBe(fs.realpathSync(targets[stem] ?? ""));
     }
     for (const subpath of ["require-only", "types-only", "missing", "../invalid"]) {
-      expect(aliases[`@o/llm-core/${subpath}`]).toBeUndefined();
+      expect(aliases[`@aurotrone/llm-core/${subpath}`]).toBeUndefined();
     }
   });
 });

@@ -1,5 +1,5 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 
 export const MODEL_FALLBACK_NOTICE_KIND = "model-fallback" as const;
 

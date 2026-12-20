@@ -81,7 +81,7 @@ function makePlugin(
   const root = path.join(repoRoot, "extensions", id);
   writeFiles(root, {
     "package.json": {
-      name: `@o/${id}`,
+      name: `@aurotrone/${id}`,
       version: "1.0.0",
       type: "module",
       aurotrone: {

@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { asNullableObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { asNullableObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { note } from "../../packages/terminal-core/src/note.js";
 import { readAgentRosterProperty } from "../agents/agent-scope-config.js";
 import { formatCliCommand } from "../cli/command-format.js";

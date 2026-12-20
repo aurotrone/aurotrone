@@ -1,7 +1,7 @@
 import {
   asDateTimestampMs,
   isFutureDateTimestampMs,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import type { InferResult, Kysely } from "kysely";
 import {
   executeSqliteQuerySync,

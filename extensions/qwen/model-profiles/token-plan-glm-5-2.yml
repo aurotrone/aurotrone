@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: qwen-token-plan-glm-5-2
   sources:
-    - uri: https://github.com/o/o/blob/28093c2ab78246e82ffa5c3c2423e07d158fc16b/extensions/qwen/index.ts
+    - uri: https://github.com/aurotrone/aurotrone/blob/28093c2ab78246e82ffa5c3c2423e07d158fc16b/extensions/qwen/index.ts
       revision: 28093c2ab78246e82ffa5c3c2423e07d158fc16b
 extends: o/base
 appliesTo:

@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { PluginJsonValue } from "../plugins/host-hook-json.js";
 
 export const PLUGIN_INLINE_VIEW_MAX_BYTES = 16 * 1024;

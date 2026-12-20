@@ -113,7 +113,7 @@ Computer control on these platforms is off until you enable the `cua-computer` p
 
 The Windows MSIX `aurotrone` alias runs in an **IsolationSession**, even from your terminal. `computer.act` and `screen.snapshot` then use an isolated agent desktop that you may not be able to see. The node host warns on stderr when this applies.
 
-[Windows Hub](/platforms/windows#alternative-windows-hub) is the supported node for your interactive Windows desktop, but **Hub does not currently implement `computer.act`**; see [o/o-windows-node#1871](https://github.com/o/o-windows-node/issues/1871). A separately installed npm CLI node running as the interactive user is an **unsupported workaround**.
+[Windows Hub](/platforms/windows#alternative-windows-hub) is the supported node for your interactive Windows desktop, but **Hub does not currently implement `computer.act`**; see [o/o-windows-node#1871](https://github.com/aurotrone/aurotrone-windows-node/issues/1871). A separately installed npm CLI node running as the interactive user is an **unsupported workaround**.
 
 #### Experimental SDK setup
 

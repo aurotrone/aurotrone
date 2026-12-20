@@ -1,7 +1,7 @@
 import type {
   TemplatesDraftsSignInParams,
   TemplatesDraftsSignInResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { TemplateReviewTarget, TemplateSignInPresentation } from "./creator-publication.ts";
 
@@ -107,7 +107,7 @@ export class TemplateCreatorSignIn {
       }
       const url = URL.parse(result.verificationUrl);
       if (!url || !["https:", "http:"].includes(url.protocol)) {
-        throw new Error("Invalid ClawHub approval URL");
+        throw new Error("Invalid AuroHub approval URL");
       }
       this.apply(target, { ...result, verificationUrl: url.href });
     } catch {

@@ -1,8 +1,8 @@
-import type { Model, ModelRequestHeaders } from "@o/llm-core";
-import { consumeResponseBytes } from "@o/normalization-core";
+import type { Model, ModelRequestHeaders } from "@aurotrone/llm-core";
+import { consumeResponseBytes } from "@aurotrone/normalization-core";
 import { raceWithTimeout } from "../../../retry/src/index.js";
 import { getAiTransportHost } from "../host.js";
-export { redactIdentifier, sha256Hex } from "@o/normalization-core/node-crypto";
+export { redactIdentifier, sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 export { createAbortError } from "../../../retry/src/index.js";
 export { parseRetryAfterHeadersSeconds as parseRetryAfterSeconds } from "../internal/retry-after.js";
 export { parsePositiveInteger } from "./positive-integer.js";

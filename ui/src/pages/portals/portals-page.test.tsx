@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import type * as Protocol from "@o/gateway-protocol";
+import type * as Protocol from "@aurotrone/gateway-protocol";
 import { lazy, Loading } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";

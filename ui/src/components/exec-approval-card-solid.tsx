@@ -1,6 +1,6 @@
 import "../styles/exec-approval-card.css";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { For, Show, createMemo, createSignal, createUniqueId, onSettled } from "solid-js";
 import type { GatewaySessionRow } from "../api/types.ts";
 import {

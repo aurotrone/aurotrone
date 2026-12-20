@@ -172,7 +172,7 @@ describe("manifest theme artwork", () => {
   const invalid = (artwork: Record<string, unknown>, error?: string) => ({ artwork, error });
   it.each([
     invalid({ icons: [] }),
-    invalid({ icons: { claw: "rocket.svg" } }),
+    invalid({ icons: { auro: "rocket.svg" } }),
     invalid({ icons: entries("icon", "rocket.svg") }),
     invalid({ hats: { Beret: "beret.svg" } }),
     invalid({ hats: { fedora: "beret.svg" } }),

@@ -306,7 +306,7 @@ describe("doctor-contract-registry module loader", () => {
       "module.exports = { resolveSessionStoreAgentIds: ({ cfg }) => [cfg.plugins.entries.demo.config.agentId, 'voice', ' '] };\n",
       "doctor-contract-api.cjs",
     );
-    mockDoctorPlugins({ id: "test-plugin", packageName: "@o/demo", rootDir: pluginRoot });
+    mockDoctorPlugins({ id: "test-plugin", packageName: "@aurotrone/demo", rootDir: pluginRoot });
 
     expect(
       await doctor.readPluginDoctorContracts({
@@ -314,7 +314,7 @@ describe("doctor-contract-registry module loader", () => {
         config: { plugins: { entries: { demo: { config: { agentId: "cards" } } } } },
         workspaceDir: pluginRoot,
         env: {},
-        pluginIds: ["@o/demo"],
+        pluginIds: ["@aurotrone/demo"],
       }),
     ).toEqual(["cards", "voice"]);
   });
@@ -894,7 +894,7 @@ it.each([
     trusted = true,
     declared = true,
     enabled = true,
-    packageName = "@o/demo",
+    packageName = "@aurotrone/demo",
     refuses = false,
   }) => {
     const stateDir = makeTempDir();
@@ -907,7 +907,7 @@ it.each([
       findSources: () => [source],
     });
     retainedConfigDoctorMock.mockReturnValue({
-      packageName: "@o/demo",
+      packageName: "@aurotrone/demo",
       stateMigrations: [migration],
     });
     const owner = createPluginManifestRecordFixture({

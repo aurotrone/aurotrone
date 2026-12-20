@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import { setRuntimeConfigSnapshot } from "../config/config.js";
 import type { GatewayRequestContext } from "../gateway/server-methods/types.js";

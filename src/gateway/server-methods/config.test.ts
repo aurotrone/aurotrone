@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { configFor, modelDefinition } from "../../agents/model-auth.fixtures.test-support.js";
 import { ConfigMutationConflictError } from "../../config/mutation-conflict.js";
@@ -427,7 +427,7 @@ describe("config.patch hash-free ui.prefs LWW", () => {
     { name: "ui deletion", raw: { ui: null } },
     { name: "scalar ui.prefs", raw: { ui: { prefs: "stale-container" } } },
   ])("rejects hash-free container operation: $name", async ({ raw }) => {
-    storedConfig = { ui: { prefs: { theme: "claw" } } };
+    storedConfig = { ui: { prefs: { theme: "auro" } } };
 
     const { respond } = await invokeConfigPatch({ raw });
 
@@ -436,14 +436,14 @@ describe("config.patch hash-free ui.prefs LWW", () => {
   });
 
   it("allows a hash-free per-key null deletion below ui.prefs", async () => {
-    storedConfig = { ui: { prefs: { chatFollowUpMode: "queue", theme: "claw" } } };
+    storedConfig = { ui: { prefs: { chatFollowUpMode: "queue", theme: "auro" } } };
 
     const { respond } = await invokeConfigPatch({
       raw: { ui: { prefs: { chatFollowUpMode: null } } },
     });
 
     expectSuccess(respond, expect.objectContaining({ hash: "next-hash-1" }));
-    expect(storedConfig.ui?.prefs).toEqual({ theme: "claw" });
+    expect(storedConfig.ui?.prefs).toEqual({ theme: "auro" });
   });
 
   it("keeps destructive array replacement explicit for hash-free patches", async () => {

@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { resolveChannelAccountEntry } from "../routing/account-lookup.js";
 import { isAccountEnabled } from "../shared/account-enabled.js";

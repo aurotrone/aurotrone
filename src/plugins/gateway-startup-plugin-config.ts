@@ -1,6 +1,6 @@
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { splitTrailingAuthProfile } from "../agents/model-ref-profile.js";
 import {
   listExplicitlyDisabledChannelIdsForConfig,

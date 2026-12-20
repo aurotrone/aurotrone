@@ -1,4 +1,4 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 
 export type DirectDmPreCryptoGuardPolicy = {
   allowedKinds: readonly number[];

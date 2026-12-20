@@ -1,5 +1,5 @@
-import type { AssistantHistoryMessage, AssistantMessage, Context, Model } from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { AssistantHistoryMessage, AssistantMessage, Context, Model } from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { BaseOpenAIStreamOptions } from "../provider-options.js";
 import { resolveFailedAssistantReplay } from "../replay-turn-classification.js";
 import {

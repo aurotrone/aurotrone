@@ -37,7 +37,7 @@ function skill(owner: string, official?: boolean) {
 function trackedSkill(owner: string, skillRegistry = registry, requestedReference?: string) {
   return {
     skillKey: owner,
-    clawhub: {
+    aurohub: {
       valid: true,
       registry: skillRegistry,
       slug: "same-slug",
@@ -97,13 +97,13 @@ function installedPlugin(id: string, enabled: boolean, metadata: Params) {
 }
 
 beforeEach(() => {
-  vi.stubEnv("AUROTRONE_CLAWHUB_URL", registry);
-  vi.stubEnv("CLAWHUB_TOKEN", "fixture-catalog-token");
+  vi.stubEnv("AUROTRONE_AUROHUB_URL", registry);
+  vi.stubEnv("AUROHUB_TOKEN", "fixture-catalog-token");
   local.plugins.mockReset().mockResolvedValue({
     mutationAllowed: true,
     plugins: [
       installedPlugin("local-bundle", true, { origin: "bundled" }),
-      installedPlugin("installed", false, { clawhubPackage: "official-plugin" }),
+      installedPlugin("installed", false, { aurohubPackage: "official-plugin" }),
     ],
   });
   local.skills.mockReset().mockImplementation(async (_dir, options) => ({

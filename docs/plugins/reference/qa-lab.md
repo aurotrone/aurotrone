@@ -14,7 +14,7 @@ Aurotrone QA lab plugin with private debugger UI and scenario runner.
 
 ## Distribution
 
-- Package: `@o/qa-lab`
+- Package: `@aurotrone/qa-lab`
 - Install route: source checkout only
 
 ## Surface

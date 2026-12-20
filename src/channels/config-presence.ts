@@ -3,8 +3,8 @@ import os from "node:os";
 import {
   hasNonEmptyString,
   normalizeOptionalLowercaseString,
-} from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { hasMeaningfulChannelConfig } from "../config/channel-config-activation.js";
 import { resolveStateDir } from "../config/paths.js";
 import type { OConfig } from "../config/types.o.js";

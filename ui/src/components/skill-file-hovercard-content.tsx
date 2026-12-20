@@ -1,4 +1,4 @@
-import type { SkillsFileGetResult } from "@o/gateway-protocol";
+import type { SkillsFileGetResult } from "@aurotrone/gateway-protocol";
 import { createMemo, For, onSettled } from "solid-js";
 import type { GatewayBrowserClient } from "../api/gateway.ts";
 import { t } from "../lib/reactive/i18n.ts";

@@ -14,8 +14,8 @@ import {
 } from "./prepublish-plugin-registry.fixture.js";
 
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
-const DISCORD = "@o/discord";
-const RUNTIME = "@o/z-runtime";
+const DISCORD = "@aurotrone/discord";
+const RUNTIME = "@aurotrone/z-runtime";
 const PACKAGES = [DISCORD, RUNTIME];
 const SCRIPT = path.resolve("scripts/prepublish-plugin-registry-artifact.mjs");
 

@@ -2,8 +2,8 @@ import { existsSync } from "node:fs";
 import {
   collectConfiguredModelRefs,
   visitModelSelectorRefs,
-} from "@o/model-catalog-core/configured-model-refs";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/model-catalog-core/configured-model-refs";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { listAgentIds } from "../../../agents/agent-scope.js";
 import { scanDoctorSessionEntriesTolerant } from "../../../config/sessions/session-accessor.js";
 import { prepareSqliteTargetFromSessionStorePath } from "../../../config/sessions/session-sqlite-target.js";

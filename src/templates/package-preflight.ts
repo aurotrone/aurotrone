@@ -1,6 +1,6 @@
 import type { OConfig } from "../config/types.o.js";
 import { preflightPluginInstall } from "../plugins/plugin-install-preflight.js";
-import { preflightSkillFromClawHub } from "../skills/lifecycle/clawhub.js";
+import { preflightSkillFromAuroHub } from "../skills/lifecycle/aurohub.js";
 import { preflightBundledTemplatePlugin } from "./bundled-plugin.js";
 import { preflightBundledTemplateSkill } from "./bundled-skill.js";
 import {
@@ -53,7 +53,7 @@ export async function preflightTemplatePackage(
           };
   }
   if (pkg.kind === "skill") {
-    const result = await preflightSkillFromClawHub({
+    const result = await preflightSkillFromAuroHub({
       workspaceDir,
       slug: pkg.ref,
       version: pkg.version,

@@ -1,6 +1,6 @@
 import { serialize } from "node:v8";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { estimateWorkerInputBytes } from "../../infra/worker-input-bytes.js";
 import type { WorkerTaskResponse } from "../../infra/worker-task-pool.types.js";
 import type { OConfig } from "../types.o.js";

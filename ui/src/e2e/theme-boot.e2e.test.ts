@@ -24,7 +24,7 @@ const scenario = {
 const ready = (page: Page) =>
   page.getByText("Theme continuity is ready.", { exact: true }).waitFor();
 const appearance = (theme: string, mode: string) => ({
-  theme: theme === "claw" ? mode : mode === "light" ? `${theme}-light` : theme,
+  theme: theme === "auro" ? mode : mode === "light" ? `${theme}-light` : theme,
   mode,
 });
 const variants = [
@@ -147,7 +147,7 @@ async function checkStartup({
       viewport: { width, height: 900 },
     },
     async ({ page }) => {
-      const theme = saved ? "rose" : "claw";
+      const theme = saved ? "rose" : "auro";
       const resolvedMode = mode === "system" ? system : mode;
       const config = saved ? { ui: { prefs: { theme: "absolutely", themeMode: system } } } : {};
       const profileResponse = {
@@ -290,7 +290,7 @@ suite.define(() => {
           const frame = await takeControlUiScreenshotFrame(
             page,
             page.locator("o-app"),
-            [page.locator(".settings-theme-card--claw")],
+            [page.locator(".settings-theme-card--auro")],
             { animations: "disabled" },
           );
           await writeFile(path.join(suite.artifactDir, `${name}.png`), frame.png);
@@ -343,7 +343,7 @@ suite.define(() => {
         await page.goto(`${suite.server.baseUrl}chat`);
         await page.getByText("Chrome colors are ready.", { exact: true }).waitFor();
         for (const prefs of [
-          { theme: "claw", themeMode: "light", accent: "#123456" },
+          { theme: "auro", themeMode: "light", accent: "#123456" },
           { theme: "rose", themeMode: "light", accent: "#123456" },
           { theme: "rose", themeMode: "dark", accent: "#123456" },
           { theme: "rose", themeMode: "dark", accent: "#abcdef" },
@@ -401,7 +401,7 @@ suite.define(() => {
           entries: { "ui.theme": "rose", "ui.themeMode": "dark" },
         };
         const config = {
-          ui: { prefs: { theme: "claw", themeMode: "light", chatShowThinking: true } },
+          ui: { prefs: { theme: "auro", themeMode: "light", chatShowThinking: true } },
         };
         await installMockGateway(page, {
           ...scenario,

@@ -1,6 +1,6 @@
 import { rmdir } from "node:fs/promises";
 import { resolve } from "node:path";
-import { coerceErrorMessage } from "@o/normalization-core";
+import { coerceErrorMessage } from "@aurotrone/normalization-core";
 import { listAgentIds } from "../agents/agent-scope-config.js";
 import { isToolAllowedByPolicyName } from "../agents/tool-policy-match.js";
 import type { OConfig } from "../config/types.o.js";
@@ -18,7 +18,7 @@ import {
   type StatelessTemplateAddOptions,
 } from "./add-stateless.js";
 import { TemplateAddMutationError } from "./add.js";
-import { withResolvedClawHubSource, type PrefetchedClawHubSource } from "./clawhub-source.js";
+import { withResolvedAuroHubSource, type PrefetchedAuroHubSource } from "./aurohub-source.js";
 import { readTemplateSetupDeclarations, type TemplateSetupReport } from "./conversation.js";
 import {
   resumeTemplateCheckpoint,
@@ -39,7 +39,7 @@ import type { TemplateAddPlan, TemplateReadResult } from "./types.js";
 type VerifiedTemplateSource = Extract<TemplateReadResult, { ok: true }>;
 type TemplateAgentConfig = TemplateAddPlan["agent"]["config"];
 
-const MANIFEST_FILE = "CLAW.md";
+const MANIFEST_FILE = "AURO.md";
 const SETUP_TOOLS = ["read", "automations", "plugins", "message"];
 
 function allowSetupTools(
@@ -116,7 +116,7 @@ export async function createTemplateAgentFromChat(
   admitted: AdmittedTemplateAgent | undefined,
   sessionKey: string | undefined,
   stateContext: OStateWorkerContext,
-  prefetched?: PrefetchedClawHubSource,
+  prefetched?: PrefetchedAuroHubSource,
 ): Promise<GatewayTemplateAddApplyResult> {
   if (!admitted || !sessionKey) {
     throw new Error("Chat-based Template Add requires an agent id and a chat owner.");
@@ -252,10 +252,10 @@ export async function createTemplateAgentFromChat(
   let configured = false;
   let finished = false;
   try {
-    await withResolvedClawHubSource({
+    await withResolvedAuroHubSource({
       coordinate: input.source,
       mode: "apply",
-      ...(input.acknowledgeClawHubRisk ? { acknowledgeClawHubRisk: true } : {}),
+      ...(input.acknowledgeAuroHubRisk ? { acknowledgeAuroHubRisk: true } : {}),
       ...(input.baseUrl ? { baseUrl: input.baseUrl } : {}),
       ...(input.token ? { token: input.token } : {}),
       ...(input.timeoutMs ? { timeoutMs: input.timeoutMs } : {}),

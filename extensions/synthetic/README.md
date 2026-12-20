@@ -6,7 +6,7 @@ API.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/synthetic-provider
+aurotrone plugins install @aurotrone/synthetic-provider
 aurotrone gateway restart
 ```
 

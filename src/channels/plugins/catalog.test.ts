@@ -217,8 +217,8 @@ describe("channel plugin catalog", () => {
     listChannelCatalogEntriesMock.mockReturnValue([
       catalogEntry({ origin: "config" }),
       catalogEntry({
-        packageName: "@o/telegram",
-        install: { npmSpec: "@o/telegram@1.0.0" },
+        packageName: "@aurotrone/telegram",
+        install: { npmSpec: "@aurotrone/telegram@1.0.0" },
       }),
     ]);
 

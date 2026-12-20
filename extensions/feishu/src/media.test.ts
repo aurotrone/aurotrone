@@ -10,7 +10,7 @@ import {
 } from "o/plugin-sdk/media-runtime";
 import { withEnvAsync, withTempDir } from "o/plugin-sdk/test-env";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { saveMessageResourceFeishu, sendMediaFeishu } from "./media.js";
 import { withFeishuSendContext } from "./send-context.js";
 
@@ -48,7 +48,7 @@ const messageResourceGetMock = vi.hoisted(() =>
 );
 
 const FEISHU_MEDIA_HTTP_TIMEOUT_MS = 120_000;
-const emptyConfig: ClawdbotConfig = {};
+const emptyConfig: AurotroneConfig = {};
 const validPngImage = Buffer.from(
   "89504e470d0a1a0a0000000d4948445200000001000000010802000000907753de",
   "hex",

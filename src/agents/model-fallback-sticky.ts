@@ -1,4 +1,4 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import { pruneMapToMaxSize } from "../infra/map-size.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { resolveGlobalMap } from "../shared/global-singleton.js";

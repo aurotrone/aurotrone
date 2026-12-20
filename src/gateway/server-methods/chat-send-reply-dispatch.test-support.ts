@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { vi } from "vitest";
 import { captureRuntimeConfigAsyncReader, getRuntimeConfig } from "../../config/io.js";
 import { prepareQualifiedSessionEntryTarget } from "../../config/sessions/session-accessor.entry.js";

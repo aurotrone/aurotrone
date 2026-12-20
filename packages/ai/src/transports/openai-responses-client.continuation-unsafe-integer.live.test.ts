@@ -1,4 +1,4 @@
-import type { Context, Model } from "@o/llm-core";
+import type { Context, Model } from "@aurotrone/llm-core";
 import { afterEach, describe, expect, it } from "vitest";
 import { writerState } from "../provider-state.test-support.js";
 import { makeProviderModel } from "../providers/provider-model.test-support.js";

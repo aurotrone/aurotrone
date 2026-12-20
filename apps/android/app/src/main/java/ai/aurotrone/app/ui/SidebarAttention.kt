@@ -6,7 +6,7 @@ import ai.o.app.chat.ChatQuestionStatus
 import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.resolveNativeText
 import ai.o.app.takeUtf16Safe
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -179,7 +179,7 @@ internal fun SidebarAttentionIndicator(
               }
             },
       ) {
-        Icon(if (attention.first.kind == SidebarAttentionKind.Question) Icons.AutoMirrored.Outlined.HelpOutline else Icons.Outlined.Shield, contentDescription = null, tint = ClawTheme.colors.primary, modifier = Modifier.size(17.dp))
+        Icon(if (attention.first.kind == SidebarAttentionKind.Question) Icons.AutoMirrored.Outlined.HelpOutline else Icons.Outlined.Shield, contentDescription = null, tint = AuroTheme.colors.primary, modifier = Modifier.size(17.dp))
       }
     }
     if (showingDetails) {
@@ -195,9 +195,9 @@ internal fun SidebarAttentionIndicator(
             .testTag("sidebar-attention-detail"),
           verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-          Text(attention.status, color = palette.text, style = ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold))
-          if (attention.first.preview.isNotBlank()) Text(attention.first.preview, color = palette.text, style = ClawTheme.type.caption)
-          attention.more?.let { Text(it, color = palette.muted, style = ClawTheme.type.caption) }
+          Text(attention.status, color = palette.text, style = AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold))
+          if (attention.first.preview.isNotBlank()) Text(attention.first.preview, color = palette.text, style = AuroTheme.type.caption)
+          attention.more?.let { Text(it, color = palette.muted, style = AuroTheme.type.caption) }
         }
       }
     }

@@ -21,15 +21,15 @@ The [Control UI](/web/control-ui) already highlights inline tool diffs and sessi
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/diffs
+    aurotrone plugins install @aurotrone/diffs
     ```
 
     Installation applies to a running Gateway automatically; otherwise it takes effect
     on the next startup. See [Apply changes and inspect](/plugins/manage-plugins#apply-changes-and-inspect).
 
     `diffs` and its language pack ship as separate packages rather than with
-    O. The package name selects ClawHub by default. Use
-    `npm:@o/diffs` to install directly from npm.
+    O. The package name selects AuroHub by default. Use
+    `npm:@aurotrone/diffs` to install directly from npm.
 
   </Step>
   <Step title="Enable the plugin">
@@ -164,7 +164,7 @@ Common aliases (`js`, `ts`, `bash`, `md`, `yml`, `c++`, `dockerfile`, `rb`, `kt`
 Install the Diffs Language Pack plugin for more languages (Astro, Vue, Svelte, MDX, GraphQL, Terraform/HCL, Nix, Clojure, Elixir, Haskell, OCaml, Scala, Zig, Solidity, Verilog/VHDL, Fortran, MATLAB, LaTeX, Mermaid, Sass/Less/SCSS, Nginx, Apache, CSV, dotenv, INI, diff, and more):
 
 ```bash
-aurotrone plugins install @o/diffs-language-pack
+aurotrone plugins install @aurotrone/diffs-language-pack
 ```
 
 Without the pack, unsupported languages still render as readable plain text. See [Diffs Language Pack plugin](/plugins/reference/diffs-language-pack) and [Shiki languages](https://shiki.style/languages) for the upstream catalog.

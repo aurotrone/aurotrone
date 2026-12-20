@@ -89,7 +89,7 @@ vi.mock("../../plugins/official-external-plugin-repair-hints.js", () => ({
       .map((channelId) => ({
         channelId,
         label: "Feishu",
-        installCommand: "aurotrone plugins install @o/feishu",
+        installCommand: "aurotrone plugins install @aurotrone/feishu",
         doctorFixCommand: "aurotrone doctor --fix",
       })),
 }));
@@ -214,7 +214,7 @@ describe("buildChannelsTable", () => {
 
   it.each`
     kind         | id            | label         | detail
-    ${"missing"} | ${"feishu"}   | ${"Feishu"}   | ${"plugin not installed - run aurotrone plugins install @o/feishu or aurotrone doctor --fix"}
+    ${"missing"} | ${"feishu"}   | ${"Feishu"}   | ${"plugin not installed - run aurotrone plugins install @aurotrone/feishu or aurotrone doctor --fix"}
     ${"failed"}  | ${"telegram"} | ${"telegram"} | ${"plugin load failed: dependency tree corrupted; run aurotrone doctor --fix"}
     ${"blocked"} | ${"feishu"}   | ${"Feishu"}   | ${null}
   `(

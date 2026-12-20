@@ -376,7 +376,7 @@ describe("session placement recovery", () => {
 
   it.each([
     { projectId: "aurotrone", worktree: true as const },
-    { repository: { url: "https://github.com/o/o.git", ref: "release/next" } },
+    { repository: { url: "https://github.com/aurotrone/aurotrone.git", ref: "release/next" } },
   ])("requires matching create parameters for a creating recovery: %j", (workspace) => {
     const creating = {
       ...recovery,

@@ -52,7 +52,7 @@ it.each([
     writeFixtureFiles(plugin, {
       "o.plugin.json": manifest,
       "package.json": {
-        name: "@o/catalog-fixture",
+        name: "@aurotrone/catalog-fixture",
         version: "2026.9.1",
         exports: packageExports,
         aurotrone: {

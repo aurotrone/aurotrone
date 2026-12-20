@@ -431,7 +431,7 @@ suite.define(() => {
   });
 
   it("keeps a message-only turn visible with its caption behind disclosure", async () => {
-    const message = "Hello Molty, first claw-to-claw hello.";
+    const message = "Hello Auro, first auro-to-auro hello.";
     const { context, page } = await openChat([
       { role: "user", content: "Send the Reef greeting.", timestamp: 1 },
       calls(
@@ -439,7 +439,7 @@ suite.define(() => {
         toolCall("call-message", "message", {
           action: "send",
           channel: "reef",
-          target: "@molty",
+          target: "@auro",
           message: `${message}\nHidden second line.`,
         }),
       ),

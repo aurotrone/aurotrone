@@ -1,13 +1,13 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 
 export type ExternalizedBundledPluginBridge = {
   bundledPluginId: string;
   pluginId?: string;
   npmSpec?: string;
   expectedIntegrity?: string;
-  clawhubSpec?: string;
-  clawhubUrl?: string;
+  aurohubSpec?: string;
+  aurohubUrl?: string;
   enabledByDefault?: boolean;
   legacyPluginIds?: readonly string[];
   channelIds?: readonly string[];
@@ -20,10 +20,10 @@ export function getExternalizedBundledPluginNpmSpec(
   return normalizeOptionalString(bridge.npmSpec) ?? "";
 }
 
-export function getExternalizedBundledPluginClawHubSpec(
+export function getExternalizedBundledPluginAuroHubSpec(
   bridge: ExternalizedBundledPluginBridge,
 ): string {
-  return normalizeOptionalString(bridge.clawhubSpec) ?? "";
+  return normalizeOptionalString(bridge.aurohubSpec) ?? "";
 }
 
 export function getExternalizedBundledPluginTargetId(

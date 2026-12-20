@@ -125,7 +125,7 @@ enabled in the **node host's** Aurotrone configuration. `--session-host` alone d
 install or enable this plugin. On the node, install it if missing, then enable it:
 
 ```bash
-aurotrone plugins install @o/codex
+aurotrone plugins install @aurotrone/codex
 aurotrone plugins enable codex
 aurotrone node restart
 ```

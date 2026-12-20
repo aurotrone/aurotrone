@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { createRouter, definePage } from "@o/uirouter";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { createRouter, definePage } from "@aurotrone/uirouter";
 import { createSignal, flush } from "solid-js";
 import { afterEach, beforeEach, expect, vi } from "vitest";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

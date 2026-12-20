@@ -1,4 +1,4 @@
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import {
   isExactSemverVersion,
   isPrereleaseSemverVersion,
@@ -9,14 +9,14 @@ import {
 } from "../infra/npm-registry-spec.js";
 import { selectNpmChannelVersion, type UpdateChannel } from "../infra/update-channels.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
-import { CLAWHUB_INSTALL_ERROR_CODE, isUnavailableClawHubTarget } from "./clawhub-error-codes.js";
+import { AUROHUB_INSTALL_ERROR_CODE, isUnavailableAuroHubTarget } from "./aurohub-error-codes.js";
 import { isUnavailableNpmTarget, PLUGIN_INSTALL_ERROR_CODE } from "./install-types.js";
 import type { PluginPackageInstall } from "./package-manifest.types.js";
 
 const log = createSubsystemLogger("plugins");
 
 export type PluginInstallSource = {
-  source: "npm" | "clawhub";
+  source: "npm" | "aurohub";
   spec: string;
   expectedIntegrity?: string;
 };
@@ -26,12 +26,12 @@ export function resolvePluginInstallSources(
   explicitSource?: PluginInstallSource["source"],
 ): PluginInstallSource[] {
   const sources: PluginInstallSource[] = [];
-  for (const source of ["npm", "clawhub"] as const) {
-    const spec = (source === "npm" ? install.npmSpec : install.clawhubSpec)?.trim();
+  for (const source of ["npm", "aurohub"] as const) {
+    const spec = (source === "npm" ? install.npmSpec : install.aurohubSpec)?.trim();
     if (!spec || (explicitSource && source !== explicitSource)) {
       continue;
     }
-    const integritySource = install.npmSpec?.trim() ? "npm" : "clawhub";
+    const integritySource = install.npmSpec?.trim() ? "npm" : "aurohub";
     sources.push({
       source,
       spec,
@@ -53,9 +53,9 @@ export function isUnavailablePluginSource(
   return source === "npm"
     ? result.code === PLUGIN_INSTALL_ERROR_CODE.RELEASE_COHORT_UNAVAILABLE ||
         isUnavailableNpmTarget({ ok: false, code: result.code })
-    : isUnavailableClawHubTarget({ ok: false, code: result.code }) ||
-        result.code === CLAWHUB_INSTALL_ERROR_CODE.ARTIFACT_UNAVAILABLE ||
-        result.code === CLAWHUB_INSTALL_ERROR_CODE.ARTIFACT_DOWNLOAD_UNAVAILABLE;
+    : isUnavailableAuroHubTarget({ ok: false, code: result.code }) ||
+        result.code === AUROHUB_INSTALL_ERROR_CODE.ARTIFACT_UNAVAILABLE ||
+        result.code === AUROHUB_INSTALL_ERROR_CODE.ARTIFACT_DOWNLOAD_UNAVAILABLE;
 }
 
 export async function installWithSourceFallback<T>(params: {
@@ -84,7 +84,7 @@ type NpmChannelInstallSpecs = {
   minimumStableVersion?: string;
 };
 
-type ClawHubChannelInstallSpecs = {
+type AuroHubChannelInstallSpecs = {
   installSpec: string;
   recordSpec: string;
   fallbackSpec?: string;
@@ -117,7 +117,7 @@ export function resolveStableOfficialPluginSpec(params: {
   const parsed = parseRegistryNpmSpec(params.spec);
   return params.updateChannel === "stable" &&
     parsed?.name === params.officialPackageName &&
-    parsed?.name.startsWith("@o/") &&
+    parsed?.name.startsWith("@aurotrone/") &&
     parsed?.selectorKind === "tag" &&
     /^(latest|alpha|beta|next|rc|canary|nightly|dev)$/i.test(parsed.selector ?? "")
     ? `${parsed.name}@latest`
@@ -295,7 +295,7 @@ async function resolveNewestCompatibleBetaChannelVersion(params: {
   });
 }
 
-export async function resolveClawHubInstallSpecsForUpdateChannel(params: {
+export async function resolveAuroHubInstallSpecsForUpdateChannel(params: {
   spec: string;
   updateChannel?: UpdateChannel;
   baseUrl?: string;
@@ -305,8 +305,8 @@ export async function resolveClawHubInstallSpecsForUpdateChannel(params: {
   versionBoundToCore?: boolean;
   preferCoreVersion?: boolean;
   followStableChannel?: boolean;
-}): Promise<ClawHubChannelInstallSpecs> {
-  const parsed = parseClawHubPluginSpec(params.spec);
+}): Promise<AuroHubChannelInstallSpecs> {
+  const parsed = parseAuroHubPluginSpec(params.spec);
   if (
     parsed &&
     params.officialPackageName === parsed.name &&
@@ -321,7 +321,7 @@ export async function resolveClawHubInstallSpecsForUpdateChannel(params: {
       },
       params.preferCoreVersion || params.followStableChannel,
     );
-    const installSpec = npmSpec ? `clawhub:${npmSpec}` : params.spec;
+    const installSpec = npmSpec ? `aurohub:${npmSpec}` : params.spec;
     return {
       installSpec,
       recordSpec: params.spec,
@@ -345,10 +345,10 @@ export async function resolveClawHubInstallSpecsForUpdateChannel(params: {
       recordSpec: params.spec,
     };
   }
-  const { fetchClawHubPackageDetail, resolveLatestVersionFromPackage } =
-    await import("../infra/clawhub-packages.js");
+  const { fetchAuroHubPackageDetail, resolveLatestVersionFromPackage } =
+    await import("../infra/aurohub-packages.js");
   try {
-    const detail = await fetchClawHubPackageDetail({
+    const detail = await fetchAuroHubPackageDetail({
       name: parsed.name,
       baseUrl: params.baseUrl,
       timeoutMs: params.timeoutMs,
@@ -359,7 +359,7 @@ export async function resolveClawHubInstallSpecsForUpdateChannel(params: {
       return { installSpec: params.spec, recordSpec: params.spec };
     }
   } catch {}
-  const betaSpec = `clawhub:${parsed.name}@beta`;
+  const betaSpec = `aurohub:${parsed.name}@beta`;
   return {
     installSpec: betaSpec,
     recordSpec: params.spec,

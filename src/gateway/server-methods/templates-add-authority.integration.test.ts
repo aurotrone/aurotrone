@@ -14,14 +14,14 @@ import { readSessionEntryReadOnlyInWorker } from "../../config/sessions/session-
 import { resolveSessionWorkStartError } from "../../config/sessions/session-work-start.js";
 import type { OConfig } from "../../config/types.o.js";
 import { copyPackageDirInstallTransactionRequest } from "../../infra/install-package-dir.js";
-import { clawHubSecurityResponse } from "../../plugins/clawhub.test-fixtures.js";
-import { createClawHubArchiveFactory } from "../../plugins/clawhub.test-support.js";
+import { auroHubSecurityResponse } from "../../plugins/aurohub.test-fixtures.js";
+import { createAuroHubArchiveFactory } from "../../plugins/aurohub.test-support.js";
 import { resolveDefaultPluginExtensionsDir } from "../../plugins/install-paths.js";
 import { readPersistedInstalledPluginIndexInstallRecordsAsync } from "../../plugins/installed-plugin-index-records.js";
 import type { PluginLifecycleRuntimeApply } from "../../plugins/lifecycle.js";
 import { closeOStateDatabaseAsync } from "../../state/o-state-db.js";
 import { TemplateAddMutationError } from "../../templates/add-mutation-error.js";
-import type { withResolvedClawHubSource } from "../../templates/clawhub-source.js";
+import type { withResolvedAuroHubSource } from "../../templates/aurohub-source.js";
 import {
   buildGatewayTemplateAddPlan,
   planTemplateAddForGateway,
@@ -115,16 +115,16 @@ vi.mock("../../infra/fs-safe.js", async (original) => {
 });
 // mock-isolation: Fixed registry responses only; all probes, artifact transactions,
 
-vi.mock("../../infra/clawhub-packages.js", async (original) => ({
-  ...(await original<typeof import("../../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: pluginIo.detail,
-  fetchClawHubPackageArtifact: pluginIo.artifact,
-  fetchClawHubPackageSecurity: pluginIo.security,
-  reportClawHubPluginInstallTelemetry: vi.fn(async () => {}),
+vi.mock("../../infra/aurohub-packages.js", async (original) => ({
+  ...(await original<typeof import("../../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: pluginIo.detail,
+  fetchAuroHubPackageArtifact: pluginIo.artifact,
+  fetchAuroHubPackageSecurity: pluginIo.security,
+  reportAuroHubPluginInstallTelemetry: vi.fn(async () => {}),
 }));
-vi.mock("../../infra/clawhub-artifacts.js", async (original) => ({
-  ...(await original<typeof import("../../infra/clawhub-artifacts.js")>()),
-  downloadClawHubPackageArchive: pluginIo.download,
+vi.mock("../../infra/aurohub-artifacts.js", async (original) => ({
+  ...(await original<typeof import("../../infra/aurohub-artifacts.js")>()),
+  downloadAuroHubPackageArchive: pluginIo.download,
 }));
 vi.mock("../../plugins/official-external-plugin-catalog.js", async (original) => ({
   ...(await original<typeof import("../../plugins/official-external-plugin-catalog.js")>()),
@@ -156,10 +156,10 @@ vi.mock("../../plugins/install.runtime.js", async (original) => {
 });
 // mock-isolation: Registry delivery is held external I/O. Request authority, planning,
 
-vi.mock("../../templates/clawhub-source.js", async (original) => ({
-  ...(await original<typeof import("../../templates/clawhub-source.js")>()),
-  withResolvedClawHubSource: resolveSource,
-  prefetchClawHubSource: () => ({ discard: async () => {} }),
+vi.mock("../../templates/aurohub-source.js", async (original) => ({
+  ...(await original<typeof import("../../templates/aurohub-source.js")>()),
+  withResolvedAuroHubSource: resolveSource,
+  prefetchAuroHubSource: () => ({ discard: async () => {} }),
 }));
 // mock-isolation: No model runs here; canonical session preparation/finalization is real.
 vi.mock("./agents-onboarding.js", async (original) => ({
@@ -179,12 +179,12 @@ const coordinate = { packageName: "@fixture/authority-template", version: "1.0.0
 const trust = {
   riskAcknowledgementRequired: false,
   trustRecord: {
-    clawhubTrustDisposition: "clean" as const,
-    clawhubTrustCheckedAt: "2026-11-09T00:00:00.000Z",
+    aurohubTrustDisposition: "clean" as const,
+    aurohubTrustCheckedAt: "2026-11-09T00:00:00.000Z",
   },
 };
 
-const createPluginArchive = createClawHubArchiveFactory(afterEach);
+const createPluginArchive = createAuroHubArchiveFactory(afterEach);
 
 it.each([
   "allowed",
@@ -219,7 +219,7 @@ it.each([
       JSON.stringify({
         name: coordinate.packageName,
         version: coordinate.version,
-        aurotrone: { template: "CLAW.md" },
+        aurotrone: { template: "AURO.md" },
       }),
     );
     await fs.writeFile(path.join(root, "SOUL.md"), "Only verified Template instructions.\n");
@@ -237,7 +237,7 @@ it.each([
     if (upgrade) {
       await fs.writeFile(path.join(root, script.source), "print(1)");
     }
-    const manifestPath = path.join(root, "CLAW.md");
+    const manifestPath = path.join(root, "AURO.md");
     await fs.writeFile(
       manifestPath,
       "---\n" +
@@ -275,7 +275,7 @@ it.each([
     let delivered = source;
     let downloadFailed = false;
     resolveSource.mockImplementation(
-      async (input: Parameters<typeof withResolvedClawHubSource>[0]) => {
+      async (input: Parameters<typeof withResolvedAuroHubSource>[0]) => {
         if (boundary === "source-retry" && !downloadFailed) {
           downloadFailed = true;
           throw new Error("Temporary registry download failure");
@@ -519,8 +519,8 @@ it("publishes a Template plugin artifact through its original request", async ()
       env: {
         AUROTRONE_DISABLE_BUNDLED_PLUGINS: "1",
         AUROTRONE_DISABLE_BUNDLED_SOURCE_OVERLAYS: "1",
-        AUROTRONE_CLAWHUB_URL: undefined,
-        CLAWHUB_URL: undefined,
+        AUROTRONE_AUROHUB_URL: undefined,
+        AUROHUB_URL: undefined,
       },
     },
     async (state) => {
@@ -554,7 +554,7 @@ it("publishes a Template plugin artifact through its original request", async ()
       pluginIo.artifact.mockResolvedValue({
         version: { version: "1.0.0", sha256hash: archive.integrity },
       });
-      pluginIo.security.mockResolvedValue(clawHubSecurityResponse(pluginPackage, "1.0.0"));
+      pluginIo.security.mockResolvedValue(auroHubSecurityResponse(pluginPackage, "1.0.0"));
       pluginIo.download.mockResolvedValue({ ...archive, cleanup: async () => {} });
       let config: OConfig = {
         gateway: { controlUi: { experimental: { templates: true } } },
@@ -572,10 +572,10 @@ it("publishes a Template plugin artifact through its original request", async ()
         JSON.stringify({
           name: coordinate.packageName,
           version: coordinate.version,
-          aurotrone: { template: "CLAW.md" },
+          aurotrone: { template: "AURO.md" },
         }),
       );
-      const manifestPath = path.join(root, "CLAW.md");
+      const manifestPath = path.join(root, "AURO.md");
       await fs.writeFile(
         manifestPath,
         "---\n" +
@@ -606,7 +606,7 @@ it("publishes a Template plugin artifact through its original request", async ()
       expect(review.blockers).toEqual([]);
       expect(review.pluginReviews).toHaveLength(1);
       resolveSource.mockImplementation(
-        async (input: Parameters<typeof withResolvedClawHubSource>[0]) => ({
+        async (input: Parameters<typeof withResolvedAuroHubSource>[0]) => ({
           value: await input.run(source, trust, async () => source),
           ...trust,
         }),
@@ -709,8 +709,8 @@ it("publishes a Template plugin artifact through its original request", async ()
           pluginManifest,
         );
         expect(record).toMatchObject({
-          source: "clawhub",
-          clawhubPackage: pluginPackage,
+          source: "aurohub",
+          aurohubPackage: pluginPackage,
           integrity: archive.integrity,
         });
         expect(stored.plugins?.entries?.[pluginId]?.enabled).toBe(true);

@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectBytesEqual, expectFilesEqual } from "../../test/helpers/file-snapshots.js";
 import {

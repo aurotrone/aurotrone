@@ -1,8 +1,8 @@
-import { estimateStringChars } from "@o/normalization-core/cjk-chars";
+import { estimateStringChars } from "@aurotrone/normalization-core/cjk-chars";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { SessionEntryCreationOperation } from "../config/sessions/session-accessor.sqlite-entry-cache.types.js";
 import type { CronJob } from "../cron/types.js";
 import { channelRouteDedupeKey } from "../plugin-sdk/channel-route.js";

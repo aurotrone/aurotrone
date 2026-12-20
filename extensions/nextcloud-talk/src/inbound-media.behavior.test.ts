@@ -187,7 +187,7 @@ it.each([
   const { core, receive, inbound, media } = install();
   const mentioned = text.startsWith("@o");
   roomKindMock.mockResolvedValue(group ? "group" : "direct");
-  core.channel.mentions.buildMentionRegexes = vi.fn(() => [/@o/i]);
+  core.channel.mentions.buildMentionRegexes = vi.fn(() => [/@aurotrone/i]);
   core.channel.mentions.matchesMentionPatterns = vi.fn(() => mentioned);
   const account = createAllowlistedAccount({
     mediaAllowFrom: [...senders],
@@ -246,7 +246,7 @@ it.each([
 it("gates mention-required attachments", async () => {
   const { core, receive, media } = install();
   roomKindMock.mockResolvedValue("group");
-  core.channel.mentions.buildMentionRegexes = vi.fn(() => [/@o/i]);
+  core.channel.mentions.buildMentionRegexes = vi.fn(() => [/@aurotrone/i]);
   core.channel.mentions.matchesMentionPatterns = vi.fn(() => false);
   const account = createAllowlistedAccount({
     groupAllowFrom: ["user-1"],

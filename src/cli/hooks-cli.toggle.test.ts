@@ -255,7 +255,7 @@ describe("hooks CLI metadata config keys", () => {
         os: ["linux"],
       },
       install: [
-        { id: "demo-npm", kind: "npm", label: "Install @o/demo-hook (npm)", bins: [] },
+        { id: "demo-npm", kind: "npm", label: "Install @aurotrone/demo-hook (npm)", bins: [] },
       ],
     };
     mocks.buildWorkspaceHookStatus.mockReturnValue({ ...report, hooks: [ineligibleHook] });
@@ -263,7 +263,7 @@ describe("hooks CLI metadata config keys", () => {
     await expectToggleFailure(
       "enable",
       "display-name",
-      'Error: Hook "display-name" is not eligible; missing bins: missing-bin; anyBins: missing-any-a, missing-any-b; env: MISSING_ENV; config: hooks.demo.enabled; os: linux. Install options: Install @o/demo-hook (npm). Run `aurotrone hooks info display-name` for details.',
+      'Error: Hook "display-name" is not eligible; missing bins: missing-bin; anyBins: missing-any-a, missing-any-b; env: MISSING_ENV; config: hooks.demo.enabled; os: linux. Install options: Install @aurotrone/demo-hook (npm). Run `aurotrone hooks info display-name` for details.',
     );
   });
 

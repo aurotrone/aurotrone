@@ -27,7 +27,7 @@ const design = {
   id: "garden-keeper",
   name: "Garden Keeper",
   description: "A gardener with a sprout.",
-  palette: { shell: "#87b891", claw: "#5b9471", glint: "#fff0b3" },
+  palette: { shell: "#87b891", auro: "#5b9471", glint: "#fff0b3" },
   layers: { back: "", left_prop: "", right_prop: "", shell_overlay: overlay, accessory: "" },
 };
 const operatorAuthority = {} as AdmittedRunOperatorAuthority;
@@ -47,7 +47,7 @@ beforeEach(() => {
   complete.mockReset().mockResolvedValue({ text: JSON.stringify(design) });
 });
 
-it("uses the agent's selected text model without tools or ClawHub", async () => {
+it("uses the agent's selected text model without tools or AuroHub", async () => {
   const result = await generate();
   expect(prepare).toHaveBeenCalledWith({ cfg, agentId: "garden", useUtilityModel: false });
   expect(complete).toHaveBeenCalledWith(

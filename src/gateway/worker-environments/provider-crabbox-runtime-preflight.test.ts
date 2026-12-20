@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OPluginApi, WorkerProvider } from "o/plugin-sdk/plugin-entry";
 import { createTestPluginApi } from "o/plugin-sdk/plugin-test-api";
 import * as processRuntime from "o/plugin-sdk/process-runtime";

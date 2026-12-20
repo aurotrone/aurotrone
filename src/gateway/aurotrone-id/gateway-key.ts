@@ -18,8 +18,8 @@ export class GatewayKeyRefusedError extends Error {
   constructor(readonly reason: BoundKeyRefusal) {
     super(
       reason === "keys_missing"
-        ? "the Gateway key this claw is bound to is missing"
-        : "the Gateway key file is not the key this claw is bound to",
+        ? "the Gateway key this auro is bound to is missing"
+        : "the Gateway key file is not the key this auro is bound to",
     );
   }
 }

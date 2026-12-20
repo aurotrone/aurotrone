@@ -9,8 +9,8 @@ import type { StatementVectors } from "../testing/vectors.js";
 import {
   checkDescriptorConsistency,
   descriptorEvidence,
-  parseClawDescriptor,
-  type ClawDescriptor,
+  parseAuroDescriptor,
+  type AuroDescriptor,
 } from "./descriptor.js";
 import {
   peerKeyProofInput,
@@ -22,9 +22,9 @@ import {
 const vectors = fixture as unknown as StatementVectors;
 const binding = vectors.valid.find((entry) => entry.name === "root signs server binding seq 1")!
   .statement as SignedStatement<"ServerBinding">;
-const descriptor: ClawDescriptor = {
+const descriptor: AuroDescriptor = {
   v: 1,
-  claw_id: binding.body.claw_id,
+  auro_id: binding.body.auro_id,
   transport: "iroh",
   relay_url: "https://relay.example.test/",
   root_pub: vectors.kit.root_pub,
@@ -32,14 +32,14 @@ const descriptor: ClawDescriptor = {
   published_at: vectors.now,
 };
 
-describe("ClawDescriptor", () => {
+describe("AuroDescriptor", () => {
   it("parses, passes the Discovery consistency check, and verifies against a client pin", async () => {
-    expect(parseClawDescriptor(descriptor)).toEqual({ ok: true, descriptor });
+    expect(parseAuroDescriptor(descriptor)).toEqual({ ok: true, descriptor });
     await expect(
       checkDescriptorConsistency(descriptor, { now: vectors.now }),
     ).resolves.toMatchObject({ ok: true });
     const pin = {
-      claw_id: null,
+      auro_id: null,
       root_fp: vectors.kit.root_fp as `fp:${string}`,
       binding_seq: 0,
     };
@@ -51,16 +51,16 @@ describe("ClawDescriptor", () => {
   });
 
   it("rejects unknown fields, foreign bindings and plain-HTTP remote relays", () => {
-    expect(parseClawDescriptor({ ...descriptor, endpointId: "x" })).toMatchObject({ ok: false });
-    expect(parseClawDescriptor({ ...descriptor, claw_id: "f".repeat(32) })).toMatchObject({
+    expect(parseAuroDescriptor({ ...descriptor, endpointId: "x" })).toMatchObject({ ok: false });
+    expect(parseAuroDescriptor({ ...descriptor, auro_id: "f".repeat(32) })).toMatchObject({
       ok: false,
-      detail: "binding is for another claw",
+      detail: "binding is for another auro",
     });
     expect(
-      parseClawDescriptor({ ...descriptor, relay_url: "http://relay.example.test/" }),
+      parseAuroDescriptor({ ...descriptor, relay_url: "http://relay.example.test/" }),
     ).toMatchObject({ ok: false });
     expect(
-      parseClawDescriptor({ ...descriptor, relay_url: "http://127.0.0.1:47341/" }),
+      parseAuroDescriptor({ ...descriptor, relay_url: "http://127.0.0.1:47341/" }),
     ).toMatchObject({ ok: true });
   });
 });
@@ -70,7 +70,7 @@ describe("signed Discovery requests", () => {
     const gateway = await ed25519SignerFromSeed(hexToBytes(vectors.keys.gateway!.seed_hex));
     const parts = {
       method: "PUT",
-      path: `/v1/claws/${descriptor.claw_id}/snapshot`,
+      path: `/v1/auros/${descriptor.auro_id}/snapshot`,
       body: utf8('{"snapshot":{}}'),
     };
     const header = await signDiscoveryRequest({ ...parts, ts: vectors.now }, gateway);
@@ -82,7 +82,7 @@ describe("signed Discovery requests", () => {
       verifyDiscoveryRequest({ ...parts, body: utf8("{}") }, header, vectors.now),
     ).resolves.toMatchObject({ ok: false });
     await expect(
-      verifyDiscoveryRequest({ ...parts, path: "/v1/claws" }, header, vectors.now),
+      verifyDiscoveryRequest({ ...parts, path: "/v1/auros" }, header, vectors.now),
     ).resolves.toMatchObject({ ok: false });
     await expect(verifyDiscoveryRequest(parts, header, vectors.now + 301)).resolves.toMatchObject({
       ok: false,

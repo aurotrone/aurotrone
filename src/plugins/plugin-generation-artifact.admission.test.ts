@@ -38,8 +38,8 @@ import { createPluginSourceAdmissionPublisher } from "./plugin-source-admission-
 import type { PluginSourceAdmissionReceipt } from "./plugin-source-admission.types.js";
 import { writeArtifacts as writeTree } from "./public-surface.test-support.js";
 
-vi.mock("@o/fs-safe/advanced", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/advanced")>()),
+vi.mock("@aurotrone/fs-safe/advanced", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/advanced")>()),
 }));
 
 type NativeIo = ReturnType<ReturnType<typeof observeFileIo>["measure"]>["io"];
@@ -299,7 +299,7 @@ it.each(["retained", "partial"] as const)(
   },
 );
 
-it.each(["npm", "clawhub"] as const)(
+it.each(["npm", "aurohub"] as const)(
   "admits %s native bytes once across captures and a fresh cache reading persisted receipts",
   async (source) => {
     await withOTestState({ label: "native-admission-managed" }, async (state) => {

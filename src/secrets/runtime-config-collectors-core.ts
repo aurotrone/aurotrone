@@ -1,8 +1,8 @@
 import {
   findNormalizedProviderKey,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentEntriesWithSource } from "../agents/agent-scope-config.js";
 import {
   resolveConfiguredTalkRealtimeProviderId,

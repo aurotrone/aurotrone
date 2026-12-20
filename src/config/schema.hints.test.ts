@@ -1,4 +1,4 @@
-import { SENSITIVE_URL_HINT_TAG } from "@o/net-policy/redact-sensitive-url";
+import { SENSITIVE_URL_HINT_TAG } from "@aurotrone/net-policy/redact-sensitive-url";
 import { expect, it } from "vitest";
 import { z } from "zod";
 import { mapSensitivePaths } from "./schema.hints.js";

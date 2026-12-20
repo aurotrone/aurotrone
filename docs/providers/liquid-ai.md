@@ -15,7 +15,7 @@ TypeSafe credential is required.
 
 The `liquid-ai` plugin is an unpublished candidate. These instructions require a
 development checkout containing this plugin and the Decision V2 contract;
-the package metadata alone does not mean it is available on npm or ClawHub.
+the package metadata alone does not mean it is available on npm or AuroHub.
 
 ## Set up the provider
 

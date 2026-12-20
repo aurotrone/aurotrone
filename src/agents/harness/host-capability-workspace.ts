@@ -1,4 +1,4 @@
-import { isPathInsideWithRealpath } from "@o/fs-safe/path";
+import { isPathInsideWithRealpath } from "@aurotrone/fs-safe/path";
 import type { OConfig } from "../../config/config.js";
 import { createRuntimeConfigReader } from "../../config/runtime-snapshot.js";
 import { getPluginToolMeta } from "../../plugins/tool-metadata.js";

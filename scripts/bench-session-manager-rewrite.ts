@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { setTimeout as delay } from "node:timers/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { SessionManager } from "../src/agents/sessions/session-manager.js";
 import {
   loadTranscriptEvents,

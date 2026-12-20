@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { parentPort, workerData } from "node:worker_threads";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import { syncDirectoryBestEffortSync } from "../../infra/directory-durability.js";
 import { hasErrnoCode } from "../../infra/errno.js";
 import {

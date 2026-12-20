@@ -1,5 +1,5 @@
 import type { DatabaseSync, SQLInputValue, SQLOutputValue } from "node:sqlite";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 
 export function assertSyncTransactionResult(value: unknown): void {
   if (isPromiseLike(value)) {

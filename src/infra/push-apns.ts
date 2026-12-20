@@ -1,12 +1,12 @@
 import { createHash, createPrivateKey, sign as signJwt } from "node:crypto";
-import { readSecretFile } from "@o/fs-safe/secret";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { readSecretFile } from "@aurotrone/fs-safe/secret";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { ChannelApprovalKind } from "./approval-types.js";
 import { loadOrCreateProcessDeviceIdentityAsync } from "./device-identity-async.js";
 import { signDevicePayload } from "./device-identity.js";

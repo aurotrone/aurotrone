@@ -3,10 +3,10 @@ import path from "node:path";
 import {
   assertDirectoryIdentitySync,
   resolvePathViaExistingAncestorSync,
-} from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { isPathInside } from "@o/fs-safe/path";
-import { root as createRoot } from "@o/fs-safe/root";
+} from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { isPathInside } from "@aurotrone/fs-safe/path";
+import { root as createRoot } from "@aurotrone/fs-safe/root";
 import type { Skill } from "../loading/skill-contract.js";
 import { SKILL_READ_CHANGED_MESSAGE, SKILL_READ_UNAVAILABLE_MESSAGE } from "../skill-read-error.js";
 

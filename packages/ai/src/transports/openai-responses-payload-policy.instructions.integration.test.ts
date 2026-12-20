@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { promisify } from "node:util";
-import type { Context } from "@o/llm-core";
+import type { Context } from "@aurotrone/llm-core";
 import { afterEach, describe, expect, it } from "vitest";
 import { listenLoopback } from "../../../../test/helpers/gateway-integration-fixtures.js";
 import { cleanupSessionResources } from "../session-resources.js";

@@ -102,7 +102,7 @@ process.stdout.write(${JSON.stringify(Buffer.from(JSON.stringify({ version: main
         TARGET_SHA: "a".repeat(40),
         RELEASE_NPM_DIST_TAG: "extended-stable",
         PUBLISH_AUROTRONE_NPM: "true",
-        CLAWHUB_ONLY: "false",
+        AUROHUB_ONLY: "false",
         RUNNER_TEMP: root,
         BYPASS_EXTENDED_STABLE_GUARD: "true",
       },

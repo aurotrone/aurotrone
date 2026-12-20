@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import {
   normalizeNullableString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   ErrorCodes,
   errorShape,

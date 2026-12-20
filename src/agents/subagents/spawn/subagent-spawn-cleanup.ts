@@ -1,4 +1,4 @@
-import { asNullableRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { asNullableRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionEntry } from "../../../config/sessions/types.js";
 import { bindGatewayLifecycleRequest } from "../../../gateway/server-lifecycle-runtime-context.js";
 import type { GatewayContextResolver } from "../../../gateway/server-methods/types.js";

@@ -1,4 +1,4 @@
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { GatewaySessionRow, ModelCatalogResult } from "../../../api/types.ts";
 import type { ApplicationGateway } from "../../../app/gateway.ts";
 import { formatCompactTokenCount } from "../../../lib/format.ts";

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { createAgentIdentityCapability } from "../../lib/agents/identity.ts";
 import { flush, waitForSolid } from "../../test-helpers/solid-settle.ts";

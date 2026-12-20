@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import * as lancedb from "@lancedb/lancedb";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { listDirectoryTreeStrict } from "o/plugin-sdk/file-access-runtime";
 import { createTestPluginApi } from "o/plugin-sdk/plugin-test-api";
 import type {

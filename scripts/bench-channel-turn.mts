@@ -566,7 +566,7 @@ async function measureToolInvocations() {
   ] = await Promise.all([
     import("node:inspector/promises"),
     import("typebox"),
-    import("@o/normalization-core/record-coerce"),
+    import("@aurotrone/normalization-core/record-coerce"),
     import("../src/agents/agent-tools.before-tool-call.wrapper.js"),
     import("../src/agents/agent-tools.before-tool-call.diagnostics.js"),
     import("../src/agents/agent-tools.before-tool-call.state.js"),

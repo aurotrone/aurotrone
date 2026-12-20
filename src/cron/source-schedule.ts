@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { stableStringify } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { cronStreamScheduleKey } from "./stream-schedule.js";
 import type { CronJob, CronSchedule, CronStoredJob } from "./types.js";
 

@@ -228,7 +228,7 @@ it("normalizes shorthand repositories and keeps documentation separate", () => {
   const links = [...all(".plugin-metadata__link-value a")];
   expect(links.map((link) => link.getAttribute("href"))).toEqual([repository, documentation]);
   expect(links.every((link) => link.getAttribute("rel") === "noopener noreferrer")).toBe(true);
-  expect(container.textContent).not.toContain("View on ClawHub");
+  expect(container.textContent).not.toContain("View on AuroHub");
   expect(query(`a[href="${documentation}"]`)).not.toBeNull();
 });
 
@@ -241,7 +241,7 @@ it("omits absent publishers and only badges authoritative publisher status", () 
   render(() => publisher(undefined, "Local publisher"), container);
   expect(text("strong")).toBe("Local publisher");
   render(() => publisher(result), container);
-  expect(query('a[href="https://clawhub.ai/acme"]')).not.toBeNull();
+  expect(query('a[href="https://aurohub.ai/acme"]')).not.toBeNull();
   expect(query('[aria-label="Official"]')).toBeNull();
   result.detail.author.official = true;
   render(() => publisher(result), container);
@@ -253,8 +253,8 @@ it.each([
   ["review", 2],
   ["malicious", 1],
   ["unknown", 0],
-] as const)("shows %s audit with %i bars and the exact ClawHub link", (verdict, count) => {
-  const url = "https://clawhub.ai/acme/plugins/demo/security-audit?version=1.0";
+] as const)("shows %s audit with %i bars and the exact AuroHub link", (verdict, count) => {
+  const url = "https://aurohub.ai/acme/plugins/demo/security-audit?version=1.0";
   const result = createDiscoveryDetail();
   result.detail.security = { status: verdict, verdict, auditUrl: url };
   const { all, attr } = render(() => metadata(result));

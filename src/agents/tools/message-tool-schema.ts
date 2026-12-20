@@ -11,7 +11,7 @@ import {
 } from "../schema/typebox.js";
 import { gatewayCallOptionSchemaProperties } from "./gateway-schema.js";
 type MessageToolSchemaOptions = {
-  includeClawHub?: boolean;
+  includeAuroHub?: boolean;
   includePresentation: boolean;
   includeDeliveryPin: boolean;
   includeBestEffort: boolean;
@@ -177,8 +177,8 @@ function buildSendSchema(options: MessageToolSchemaOptions) {
       "Text send to another existing conversation only: also start its session with this text; the answer posts there. Needs sessions_send.",
     ),
   };
-  if (options.includeClawHub) {
-    props.clawhub = Type.Optional(
+  if (options.includeAuroHub) {
+    props.aurohub = Type.Optional(
       Type.Object(
         {
           query: Type.Optional(
@@ -202,7 +202,7 @@ function buildSendSchema(options: MessageToolSchemaOptions) {
         {
           additionalProperties: false,
           description:
-            "ClawHub plugin/skill cards in current chat; user chooses install. Give query or plugin, not both.",
+            "AuroHub plugin/skill cards in current chat; user chooses install. Give query or plugin, not both.",
         },
       ),
     );
@@ -500,7 +500,7 @@ const messageToolSchemas = createCachedToolSchema({
   key: ({ actions, options }: { actions: readonly string[]; options: MessageToolSchemaOptions }) =>
     JSON.stringify([
       actions,
-      options.includeClawHub === true,
+      options.includeAuroHub === true,
       options.includePresentation,
       options.includeDeliveryPin,
       options.includeBestEffort,

@@ -1,4 +1,4 @@
-import type { GatewayRequestTrace } from "@o/gateway-client/browser";
+import type { GatewayRequestTrace } from "@aurotrone/gateway-client/browser";
 
 /** `sent` starts the wait; the response and the run's chat events settle it. */
 export type ChatReplyStage = "sent" | "accepted" | "delta" | "final" | "error" | "aborted";

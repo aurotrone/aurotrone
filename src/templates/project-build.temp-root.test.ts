@@ -30,14 +30,14 @@ it.runIf(process.platform !== "win32")(
     await fs.chmod(tempRoot.shared, 0o1777);
     const source = tempDirs.make("o-template-artifact-source-");
     await fs.mkdir(path.join(source, "package"));
-    await fs.writeFile(path.join(source, "package", "CLAW.md"), "artifact content");
+    await fs.writeFile(path.join(source, "package", "AURO.md"), "artifact content");
     const artifact = path.join(source, "template.tgz");
     await tar.c({ cwd: source, file: artifact, gzip: true }, ["package"]);
     vi.stubEnv("TMPDIR", tempRoot.shared);
 
     const extracted = await extractBuiltTemplateArtifact(artifact);
     try {
-      await expect(fs.readFile(path.join(extracted.packageRoot, "CLAW.md"), "utf8")).resolves.toBe(
+      await expect(fs.readFile(path.join(extracted.packageRoot, "AURO.md"), "utf8")).resolves.toBe(
         "artifact content",
       );
       expect(path.dirname(path.dirname(extracted.packageRoot))).toBe(tempRoot.private);

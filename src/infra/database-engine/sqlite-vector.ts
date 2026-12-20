@@ -1,5 +1,5 @@
 import type { DatabaseSync, SQLInputValue } from "node:sqlite";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { createQueryId, sql, SqliteQueryCompiler, type RootOperationNode } from "kysely";
 import { sqliteStringSetEntries } from "../kysely-sync.js";
 import { createSqliteMemoryVectorSchema } from "./sqlite-memory-vector-schema.js";

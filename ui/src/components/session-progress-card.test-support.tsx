@@ -1,4 +1,4 @@
-import type { ProgressCard } from "@o/gateway-protocol";
+import type { ProgressCard } from "@aurotrone/gateway-protocol";
 import { Virtualizer } from "@tanstack/virtual-core";
 import { flush, Show } from "solid-js";
 import { afterEach, beforeEach, vi } from "vitest";

@@ -1,7 +1,7 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { McpCatalogTool } from "./agent-bundle-mcp-catalog.types.js";
 
 const TOOL_NAME_SAFE_RE = /[^A-Za-z0-9_-]/g;

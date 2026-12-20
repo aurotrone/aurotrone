@@ -1,7 +1,7 @@
 import { fork, type ChildProcess } from "node:child_process";
 import { rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import { getEmbeddedStandaloneRuntimeRoot } from "../../../cli-invocation.mjs";
 import { resolveRuntimeProcessEntrypointUrl } from "../../infra/runtime-process-url.js";
 import {

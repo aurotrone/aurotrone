@@ -25,7 +25,7 @@ import { acquireTestPortBlock, type TestPortClaim } from "../test-utils/port-cla
 import { GATEWAY_CLIENT_MODES, GATEWAY_CLIENT_NAMES } from "../utils/message-channel.js";
 import type { GatewayClient, GatewayClientOptions } from "./client.js";
 import { closeProvider } from "./gateway-provider-fixture.test-support.js";
-import type { LinkedClaw } from "./o-id/o-id.test-support.js";
+import type { LinkedAuro } from "./o-id/o-id.test-support.js";
 import {
   setOIdMemberAccountLookup,
   setOIdTunnelPrincipalLookup,
@@ -80,7 +80,7 @@ export class AdmissionCase {
   latestRunId?: string;
   queuedRunId?: string;
   peerKey?: IrohEndpointKey;
-  claw?: LinkedClaw;
+  auro?: LinkedAuro;
   consentCurrent = true;
   preparedHeld = false;
   restarting = false;
@@ -232,8 +232,8 @@ export class AdmissionFixture {
     );
     this.config = next;
     const c = this.current;
-    if (c?.claw && next.gateway?.oId?.enabled !== false) {
-      const authority = c.claw.authority;
+    if (c?.auro && next.gateway?.oId?.enabled !== false) {
+      const authority = c.auro.authority;
       setOIdTunnelPrincipalResolver((key) => authority.resolvePeer(key));
       setOIdTunnelPrincipalLookup((key) => authority.currentPeer(key));
       setOIdMemberAccountLookup((id) => id === c.id);

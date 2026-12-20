@@ -1,4 +1,4 @@
-import type { RouteLoaderOptions, RouteLocation } from "@o/uirouter";
+import type { RouteLoaderOptions, RouteLocation } from "@aurotrone/uirouter";
 import { describe, expect, it } from "vitest";
 import type { ApplicationContext } from "../../app/context.ts";
 import { createRouteLoaderOptions } from "../../test-helpers/route-loader-options.ts";

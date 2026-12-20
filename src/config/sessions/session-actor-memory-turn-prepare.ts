@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createSessionActorMemoryEvents } from "./session-actor-memory-events.js";
 import { createSessionActorMemoryMessages } from "./session-actor-memory-messages.js";
 import type { SessionActorMemoryStorageContext } from "./session-actor-memory-storage-context.js";

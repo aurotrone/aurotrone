@@ -26,7 +26,7 @@ const LAZY_GROUP_HELP_CASES = [
   { group: "backup", usageCommand: "backup", registry: "core" },
   { group: "capability", usageCommand: "infer|capability", registry: "subcli" },
   { group: "channels", usageCommand: "channels", registry: "subcli" },
-  { group: "clawbot", usageCommand: "clawbot", registry: "subcli" },
+  { group: "aurobot", usageCommand: "aurobot", registry: "subcli" },
   { group: "daemon", usageCommand: "daemon", registry: "subcli" },
   { group: "hooks", usageCommand: "hooks", registry: "subcli" },
   { group: "migrate", usageCommand: "migrate", registry: "core" },

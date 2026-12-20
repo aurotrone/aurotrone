@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { ensureAuthProfileStore } from "o/plugin-sdk/agent-runtime";
 import type {
   OConfig,

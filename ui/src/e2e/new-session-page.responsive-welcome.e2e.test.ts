@@ -41,7 +41,7 @@ suite.define(() => {
         "agents.list": {
           agents: (
             [
-              ["main", "Roboclaw", "/workspace/o"],
+              ["main", "Roboauro", "/workspace/o"],
               ["research", "Research", "/workspace/research"],
             ] as const
           )

@@ -1,4 +1,4 @@
-import { streamOpenAICompletions } from "@o/ai/internal/openai";
+import { streamOpenAICompletions } from "@aurotrone/ai/internal/openai";
 import { Type } from "typebox";
 import { describe, expect, it } from "vitest";
 import {

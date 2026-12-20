@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import net from "node:net";
-import { floorPositiveFiniteNumber as normalizedTimeout } from "@o/normalization-core/number-coercion";
-import { isRecord as isObjectRecord } from "@o/normalization-core/record-coerce";
+import { floorPositiveFiniteNumber as normalizedTimeout } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord as isObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { addActiveManagedProxyTlsOptions } from "./proxy/managed-proxy-undici.js";
 import { withUndiciErrorDiagnostics } from "./undici-error-diagnostics.js";
 import { resolveUndiciAutoSelectFamilyConnectOptions } from "./undici-family-policy.js";

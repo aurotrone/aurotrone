@@ -76,9 +76,9 @@ final class ModelSignInFixture {
         case "models.probe" where self.isProviderDetail:
             return Data(#"{"status":"ok"}"#.utf8)
         case "models.authSetApiKey" where self.isProviderDetail:
-            guard params["provider"]?.stringValue == "clawrouter", params["apiKey"]?.stringValue == "fixture-key"
+            guard params["provider"]?.stringValue == "aurorouter", params["apiKey"]?.stringValue == "fixture-key"
             else { throw CancellationError() }
-            return Data(#"{"provider":"clawrouter","profileId":"clawrouter:default"}"#.utf8)
+            return Data(#"{"provider":"aurorouter","profileId":"aurorouter:default"}"#.utf8)
         case "models.authLogin":
             guard let id = params["sessionId"]?.stringValue,
                   let login = Login(rawValue: params["authChoice"]?.stringValue ?? "")
@@ -264,7 +264,7 @@ final class ModelSignInFixture {
                     "logoutSupported": true,
                 ])
             }
-            var capabilities: [[String: Any]] = [["provider": "clawrouter", "apiKeySupported": true]]
+            var capabilities: [[String: Any]] = [["provider": "aurorouter", "apiKeySupported": true]]
             if self.scenario == "provider-detail-actions" {
                 capabilities.append([
                     "provider": "anthropic",
@@ -286,10 +286,10 @@ final class ModelSignInFixture {
             }
             return ["providers": [
                 [
-                    "provider": "clawrouter",
-                    "displayName": "ClawRouter",
+                    "provider": "aurorouter",
+                    "displayName": "AuroRouter",
                     "status": "static",
-                    "profiles": [["profileId": "clawrouter:default", "type": "api_key", "status": "static"]],
+                    "profiles": [["profileId": "aurorouter:default", "type": "api_key", "status": "static"]],
                 ],
                 [
                     "provider": "claude-cli",

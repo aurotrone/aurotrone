@@ -1,7 +1,7 @@
 import { channel } from "node:diagnostics_channel";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, expect, it } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { reconcileNodePairingOnConnect as reconcile } from "../gateway/node-connect-reconcile.js";

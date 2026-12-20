@@ -32,19 +32,19 @@ export async function createDeviceMail(
   signal: AbortSignal,
 ) {
   const context = await readOwnerApprovalContext(currentClient());
-  const clawId = context.link.clawId;
-  const signer = clawId ? await loadOwnerDeviceSigner(clawId) : undefined;
+  const auroId = context.link.auroId;
+  const signer = auroId ? await loadOwnerDeviceSigner(auroId) : undefined;
   const pub = signer ? formatEd25519PublicKey(signer.publicKey) : null;
   const own = context.link.ownerDevices?.find((device) => device.devicePub === pub);
-  if (!clawId || !signer || !own?.cert.body.caps.includes("approve_device")) {
+  if (!auroId || !signer || !own?.cert.body.caps.includes("approve_device")) {
     throw new Error("This browser does not hold an active owner device key.");
   }
-  const mail = signedDeviceMail(currentClient, clawId, signer, own.cert, signal);
+  const mail = signedDeviceMail(currentClient, auroId, signer, own.cert, signal);
   const account = AurotroneIdAccount();
   if (!account) {
     throw new Error("Sign in with Aurotrone ID to approve another device.");
   }
-  const peer = await loadMailboxPeerSigner(clawId);
+  const peer = await loadMailboxPeerSigner(auroId);
   const ts = Math.floor(Date.now() / 1000);
   const parts = {
     account_id: account.sub,
@@ -59,12 +59,12 @@ export async function createDeviceMail(
     label: own.label,
     peer_key_proof: proof,
   });
-  return { ...mail, signer, own: own.cert, context, clawId };
+  return { ...mail, signer, own: own.cert, context, auroId };
 }
 
 function signedDeviceMail(
   currentClient: () => GatewayBrowserClient,
-  clawId: string,
+  auroId: string,
   signer: StatementSigner,
   certificate: SignedStatement<"OwnerDeviceCert">,
   signal: AbortSignal,
@@ -76,7 +76,7 @@ function signedDeviceMail(
       if (!account) {
         throw new Error("Aurotrone ID sign-in expired. Sign in again to continue.");
       }
-      const route = deviceMailRoute(operation, clawId, after);
+      const route = deviceMailRoute(operation, auroId, after);
       const body = payload === undefined ? "" : JSON.stringify(payload);
       const signature = await signDiscoveryRequest(
         { ...route, body: new TextEncoder().encode(body), ts: Math.floor(Date.now() / 1000) },

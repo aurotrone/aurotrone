@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { applyMergePatch } from "../../config/merge-patch.js";
 import type { SessionToolOverrides } from "../../config/sessions/types.js";
 import type { OConfig } from "../../config/types.o.js";

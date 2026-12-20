@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import { resolveGatewayLockDirForCanonicalStateDir } from "../config/paths.js";
 import { resolveOStateDirForDatabasePath } from "../state/o-state-db.paths.js";
 import { sha256HexPrefixCore } from "./crypto-digest.js";

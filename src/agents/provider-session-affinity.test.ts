@@ -1,6 +1,6 @@
 import { createServer, type IncomingHttpHeaders } from "node:http";
-import { createApiRegistry, createLlmRuntime } from "@o/ai";
-import type { Model, StreamOptions } from "@o/llm-core";
+import { createApiRegistry, createLlmRuntime } from "@aurotrone/ai";
+import type { Model, StreamOptions } from "@aurotrone/llm-core";
 import { describe, expect, it } from "vitest";
 import {
   closeHttpServer,

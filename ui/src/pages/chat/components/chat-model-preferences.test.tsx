@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createSignal } from "solid-js";
 import { beforeAll, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import type { CyberAccessProgram } from "../../../api/types.ts";

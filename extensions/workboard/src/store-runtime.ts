@@ -4,7 +4,7 @@ import type {
   WorkboardBoardSummary,
   WorkboardChange,
   WorkboardListResult,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import type {
   WorkboardCardStore,
   WorkboardKeyedStore,

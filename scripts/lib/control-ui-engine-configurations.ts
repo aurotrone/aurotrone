@@ -18,7 +18,7 @@ export type EngineConfiguration = {
 };
 
 const defaults: Omit<EngineConfiguration, "name"> = {
-  theme: "claw",
+  theme: "auro",
   themeMode: "light",
   locale: "en",
   deviceScaleFactor: 1,
@@ -66,7 +66,7 @@ export function resolveEngineConfigurations(selection: string): EngineConfigurat
     const name = entry.trim();
     return name === "all"
       ? ["default"].concat(
-          BUILTIN_THEME_IDS.filter((theme) => theme !== "claw").map(
+          BUILTIN_THEME_IDS.filter((theme) => theme !== "auro").map(
             (theme) => `theme:${theme}:light`,
           ),
           BUILTIN_THEME_IDS.map((theme) => `theme:${theme}:dark`),

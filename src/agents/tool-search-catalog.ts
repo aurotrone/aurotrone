@@ -1,6 +1,6 @@
-import { getPublishedRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
-import { stableStringify } from "@o/normalization-core";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { getPublishedRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { getRuntimeConfigSnapshot } from "../config/runtime-snapshot.js";
 import { generateSecureHex } from "../infra/secure-random.js";
 import {

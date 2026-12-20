@@ -4,8 +4,8 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import tls from "node:tls";
 import { pathToFileURL } from "node:url";
-import { GatewayClient, GatewayClientRequestError } from "@o/gateway-client";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { GatewayClient, GatewayClientRequestError } from "@aurotrone/gateway-client";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   QA_EVIDENCE_FILENAME,
   type QaEvidenceSummaryJson,

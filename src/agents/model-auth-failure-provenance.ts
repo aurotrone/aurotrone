@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { formatCliCommand } from "../cli/command-format.js";
 import type { OConfig } from "../config/types.o.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";

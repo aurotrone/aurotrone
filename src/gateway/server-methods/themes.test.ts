@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { GATEWAY_CLIENT_IDS } from "../../../packages/gateway-protocol/src/client-info.js";
 import type { ErrorShape } from "../../../packages/gateway-protocol/src/index.js";
@@ -284,7 +284,7 @@ it("imports and applies in one durable profile mutation, preserving other prefer
 it("validates and persists theme selection with accompanying appearance changes as one batch", async () => {
   pluginThemes.push(pluginTheme());
   const original = {
-    ...themePreferences("claw", "light"),
+    ...themePreferences("auro", "light"),
     "ui.accent": "#aabbcc",
     "ui.fontUi": "geist",
     "ui.fontChat": "lora",
@@ -326,17 +326,17 @@ it("clears theme overrides against Gateway defaults while retaining saved custom
   const definition = themeDefinition();
   await expectRpc(importTheme("dark", { definition, apply: true, mode: "dark" }));
   await expectRpc(setTheme({ id: null, mode: "light" }), {
-    current: { id: "claw", mode: "light", overrides: { mode: "light" } },
+    current: { id: "auro", mode: "light", overrides: { mode: "light" } },
   });
   await expectRpc(setTheme({ mode: null }, defaultMode("dark")), {
-    current: { id: "claw", mode: "dark", overrides: {} },
+    current: { id: "auro", mode: "dark", overrides: {} },
   });
   preferences({ "ui.themeDefinition.dark": definition });
 });
 
 it("selects a dark-only imported theme in one call and refuses explicit incompatible modes without writes", async () => {
   const definition = themeDefinition();
-  const original = themePreferences("claw", "light");
+  const original = themePreferences("auro", "light");
   seedPreferences(original);
   const params = { id: "xenovessel", definition, apply: true };
   const incompatible = { message: expect.stringContaining("does not provide light mode") };
@@ -357,13 +357,13 @@ it("selects a dark-only imported theme in one call and refuses explicit incompat
 it("does not change another client's new selection when reimporting a previously selected theme", async () => {
   const original = themeDefinition();
   await expectRpc(importTheme("adaptive", { definition: original, apply: true, mode: "dark" }));
-  changePreferencesAfterSnapshot(themePreferences("claw"));
+  changePreferencesAfterSnapshot(themePreferences("auro"));
   const replacement = daylight();
   await expectError(importTheme("adaptive", { definition: replacement }), {
     code: "INVALID_REQUEST",
   });
   preferences({
-    ...themePreferences("claw"),
+    ...themePreferences("auro"),
     "ui.themeDefinition.adaptive": original,
   });
 });
@@ -380,8 +380,8 @@ it("preserves independent concurrent imports and atomically settles competing se
   const expected: Record<string, unknown> = { "chat.showThinking": true };
   seedPreferences(expected);
   for (let round = 0; round < 2; round += 1) {
-    Object.assign(expected, themePreferences("claw", "system"));
-    seedPreferences(themePreferences("claw", "system"));
+    Object.assign(expected, themePreferences("auro", "system"));
+    seedPreferences(themePreferences("auro", "system"));
     const ids = [`independent-${round}-a`, `independent-${round}-b`];
     const definitions = ids.map((name) => themeDefinition({ name }));
     const imports = await withConcurrentPreferenceSnapshots(ids.length, () =>
@@ -470,7 +470,7 @@ it("reads and writes through a merged profile alias and notifies both identities
 });
 
 it("does not redirect a prepared import when its profile merges before the write", async () => {
-  seedPreferences({ "ui.theme": "claw" });
+  seedPreferences({ "ui.theme": "auro" });
   const targetPreferences = themePreferences("tide", "light");
   seedPreferences(targetPreferences, otherId);
   afterSnapshot(() => {
@@ -487,7 +487,7 @@ it("does not redirect a prepared import when its profile merges before the write
 it("rolls back an import at the profile key limit while allowing replacement at capacity", async () => {
   const expected: Record<string, unknown> = {
     ...Object.fromEntries(Array.from({ length: 125 }, (_, index) => [`retained-${index}`, index])),
-    ...themePreferences("claw"),
+    ...themePreferences("auro"),
   };
   const entries = Object.entries(expected);
   for (let offset = 0; offset < entries.length; offset += 32) {
@@ -520,7 +520,7 @@ it("retains a missing plugin selection and resumes it when the catalog is republ
   pluginThemes.length = 0;
   await expectRpc(invoke("themes.get", {}), {
     current: {
-      id: "claw",
+      id: "auro",
       requestedId: "space-pack/xenovessel",
       overrides: { id: "space-pack/xenovessel" },
     },

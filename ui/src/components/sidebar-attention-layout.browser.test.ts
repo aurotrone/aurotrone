@@ -494,7 +494,7 @@ it.each([
               channel: "tunnel",
               owner: true,
               status: { state: "on" },
-              link: { linked: true, clawId: "test-claw", rootPub: "ed25519:root" },
+              link: { linked: true, auroId: "test-auro", rootPub: "ed25519:root" },
             }
           : { link: { browserRequests: [request] } },
       ),

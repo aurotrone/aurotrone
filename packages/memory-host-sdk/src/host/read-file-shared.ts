@@ -1,5 +1,5 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { MemoryReadResult } from "./types.js";
 
 const DEFAULT_MEMORY_READ_LINES = 120;

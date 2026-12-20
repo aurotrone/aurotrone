@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { afterEach, beforeEach, vi } from "vitest";
 import type { LegacyStateDetection } from "../infra/state-migrations.types.js";
 import type * as DoctorContractRegistry from "../plugins/doctor-contract-registry.js";

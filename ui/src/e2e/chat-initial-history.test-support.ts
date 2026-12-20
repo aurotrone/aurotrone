@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { MockGatewayControls } from "../test-helpers/control-ui-e2e.ts";
 
 export async function getInitialHistoryRequests(gateway: MockGatewayControls, key?: string) {

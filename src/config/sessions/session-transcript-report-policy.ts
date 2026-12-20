@@ -1,4 +1,4 @@
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { CustomMessageEntry } from "../../agents/sessions/session-manager-types.js";
 import {
   readSessionTranscriptFailureRunId,

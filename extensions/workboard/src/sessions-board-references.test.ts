@@ -1,4 +1,4 @@
-import { createDefaultWorkboardSessionsBoardSpec } from "@o/workboard-contract";
+import { createDefaultWorkboardSessionsBoardSpec } from "@aurotrone/workboard-contract";
 import { createDeferred } from "o/plugin-sdk/concurrency-runtime";
 import { beforeEach, expect, it, vi } from "vitest";
 import {

@@ -1,5 +1,5 @@
-import { markModelPayloadObserver } from "@o/ai/internal/model-request-body";
-import { clampThinkingLevel } from "@o/ai/internal/runtime";
+import { markModelPayloadObserver } from "@aurotrone/ai/internal/model-request-body";
+import { clampThinkingLevel } from "@aurotrone/ai/internal/runtime";
 import { setInternalToolRepeatPolicy } from "../../../packages/agent-core/src/internal-hooks.js";
 import { sameSessionTranscriptTargetBinding } from "../../config/sessions/transcript-target-binding.js";
 import type { SessionMetadataCommit } from "../../config/sessions/transcript-write-context-store.js";

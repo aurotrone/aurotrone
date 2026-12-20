@@ -1,4 +1,4 @@
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import type { WebSocket } from "ws";
 import type { EventFrame } from "../../packages/gateway-protocol/src/index.js";
 

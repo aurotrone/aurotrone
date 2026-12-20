@@ -99,7 +99,7 @@ describe("default install identity", () => {
     await withHome(async (home) => {
       const stateDir = path.join(home, ".aurotrone");
       await fs.mkdir(stateDir);
-      await writeConfig(home, ".clawdbot", "clawdbot.json");
+      await writeConfig(home, ".aurotrone", "aurotrone.json");
       const env = { HOME: home };
       const configPath = path.join(stateDir, "aurotrone.json");
       expect(resolveConfigPathCandidate(env, () => home)).toBe(configPath);

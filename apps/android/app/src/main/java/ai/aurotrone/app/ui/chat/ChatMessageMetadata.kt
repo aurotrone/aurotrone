@@ -3,7 +3,7 @@ package ai.o.app.ui.chat
 import ai.o.app.chat.ChatMessage
 import ai.o.app.chat.isTranscriptOnlyOAssistant
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -71,14 +71,14 @@ internal fun ChatMessageTimestamp(
   Box(modifier) {
     Text(
       text = label,
-      style = ClawTheme.type.caption.copy(lineHeight = 14.sp, fontWeight = FontWeight.Normal),
-      color = ClawTheme.colors.textSubtle,
+      style = AuroTheme.type.caption.copy(lineHeight = 14.sp, fontWeight = FontWeight.Normal),
+      color = AuroTheme.colors.textSubtle,
       modifier =
         if (metadata.isEmpty()) {
           Modifier.semantics { contentDescription = absolute }
         } else {
           Modifier
-            .sizeIn(minWidth = ClawTheme.spacing.touchTarget, minHeight = ClawTheme.spacing.touchTarget)
+            .sizeIn(minWidth = AuroTheme.spacing.touchTarget, minHeight = AuroTheme.spacing.touchTarget)
             .clickable(role = Role.Button, onClickLabel = nativeString("Message information")) { expanded = !expanded }
             .padding(vertical = 8.dp)
             .semantics {
@@ -90,9 +90,9 @@ internal fun ChatMessageTimestamp(
     DropdownMenu(expanded = expanded && metadata.isNotEmpty(), onDismissRequest = { expanded = false }) {
       CompositionLocalProvider(LocalDensity provides density) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-          Text(absolute, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+          Text(absolute, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
           metadata.forEach { (name, value) ->
-            Text(nativeString("\$label: \$value", name, value), style = ClawTheme.type.caption, color = ClawTheme.colors.text)
+            Text(nativeString("\$label: \$value", name, value), style = AuroTheme.type.caption, color = AuroTheme.colors.text)
           }
         }
       }

@@ -64,7 +64,7 @@ it.each<{
         enabled: false,
         entries: {
           "voice-call": { config: { store: path.join(home, "first") } },
-          "@o/voice-call": { config: { store: path.join(home, "second") } },
+          "@aurotrone/voice-call": { config: { store: path.join(home, "second") } },
         },
       },
     },

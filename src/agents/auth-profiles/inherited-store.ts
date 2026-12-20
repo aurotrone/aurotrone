@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import {
   AgentDatabaseAdmissionError,
   readAgentDatabaseReadAdmissionRefusal,

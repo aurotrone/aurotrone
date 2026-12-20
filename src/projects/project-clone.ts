@@ -3,7 +3,7 @@ import path from "node:path";
 import {
   collectNestedErrorCandidates,
   extractErrorCode,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import { resolveConfiguredGitHubHost } from "../agents/github-host.js";
 import { slugifyWorktreeTitle } from "../agents/worktrees/name.js";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";

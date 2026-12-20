@@ -30,12 +30,12 @@ it.each([
   ).toBe(build);
 });
 
-it("prepares the cold ClawRouter catalog E2E worker runtime", () => {
+it("prepares the cold AuroRouter catalog E2E worker runtime", () => {
   expect(
     resolveVitestPretestBuildMode([
       {
         configs: ["test/vitest/vitest.e2e.config.ts"],
-        includePatterns: ["src/agents/clawrouter-catalog-discovery.e2e.test.ts"],
+        includePatterns: ["src/agents/aurorouter-catalog-discovery.e2e.test.ts"],
       },
     ]),
   ).toBe("runtime");

@@ -42,7 +42,7 @@ async function writeLocalizedCommandPlugin(params: { repoRoot: string; workspace
   const writePluginJson = (name: string, value: unknown) =>
     fs.writeFile(path.join(pluginDir, name), `${JSON.stringify(value, null, 2)}\n`);
   await writePluginJson("package.json", {
-    name: `@o/${LOCALIZED_PLUGIN_ID}`,
+    name: `@aurotrone/${LOCALIZED_PLUGIN_ID}`,
     version: "0.0.0",
     type: "module",
     aurotrone: { extensions: ["./index.js"] },

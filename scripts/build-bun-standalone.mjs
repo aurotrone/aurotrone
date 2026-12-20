@@ -213,7 +213,7 @@ for (const packageDir of WORKSPACE_PACKAGE_EXPORT_DIRS) {
   }
   workspaceEntries.push(
     ...workspacePackageExportAliasEntries({
-      packageName: `@o/${packageDir}`,
+      packageName: `@aurotrone/${packageDir}`,
       packageDir,
       exports: manifest.exports,
     }),
@@ -261,7 +261,7 @@ moduleEntries = native.discover(metadataEntries, {
   selectRuntimeEntries: sourceEntries?.selectRuntimeEntries,
   scanOnlyEntries: [pluginLoader.modulePath],
 });
-for (const packageName of ["@o/fs-safe", "@o/proc-safe", "sqlite-vec", "ws"]) {
+for (const packageName of ["@aurotrone/fs-safe", "@aurotrone/proc-safe", "sqlite-vec", "ws"]) {
   const manifest = fs.realpathSync(
     path.join(runtimeRoot, "node_modules", packageName, "package.json"),
   );

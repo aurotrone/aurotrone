@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import path from "node:path";
-import { streamOpenAICompletions } from "@o/ai/internal/openai";
+import { streamOpenAICompletions } from "@aurotrone/ai/internal/openai";
 import { beforeAll, expect, it } from "vitest";
 import {
   createApiKeyCredential,

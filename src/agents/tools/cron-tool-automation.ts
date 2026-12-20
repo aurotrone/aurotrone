@@ -1,4 +1,4 @@
-import { avoidTrailingHighSurrogateBreak } from "@o/normalization-core/utf16-slice";
+import { avoidTrailingHighSurrogateBreak } from "@aurotrone/normalization-core/utf16-slice";
 import type {
   CronScratchGetResult,
   CronScratchSetResult,

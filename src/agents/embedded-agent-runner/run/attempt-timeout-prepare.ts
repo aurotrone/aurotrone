@@ -1,4 +1,4 @@
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { createChangeListeners } from "../../../shared/listeners.js";
 import { monotonicNow } from "../../../shared/monotonic-time.js";
 import { observeAgentRunApprovalWait } from "../../agent-run-approval-wait.js";

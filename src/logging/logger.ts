@@ -1,8 +1,8 @@
 import os from "node:os";
 import path from "node:path";
-import { isPathInside } from "@o/fs-safe/path";
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { isPathInside } from "@aurotrone/fs-safe/path";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { Logger as TsLogger } from "tslog";
 import type { OConfig } from "../config/types.js";
 import { hasInternalDiagnosticEventInterest } from "../infra/diagnostic-event-listener-presence.js";

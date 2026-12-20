@@ -65,9 +65,9 @@ serve the configured `ba-ea` agent).
 
 Runtime uses `~/.aurotrone/aurotrone.json` unless you select explicit paths.
 Doctor resolves the default layout from `HOME` or `USERPROFILE`, falling back to
-the operating system home. For a default-layout install with only `~/.clawdbot`,
+the operating system home. For a default-layout install with only `~/.aurotrone`,
 Doctor stops the managed Gateway and renames that directory to `~/.aurotrone`, and
-renames `clawdbot.json` inside it to `aurotrone.json` when that file is absent.
+renames `aurotrone.json` inside it to `aurotrone.json` when that file is absent.
 These are same-filesystem moves; `.env` and other files stay in the directory.
 
 If both directories exist, Doctor names both and leaves them for manual

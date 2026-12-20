@@ -1,5 +1,5 @@
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
-import { expectDefined } from "@o/normalization-core";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { attachModelProviderRequestTransport } from "o/plugin-sdk/agent-harness-runtime";
 import {

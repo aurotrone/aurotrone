@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { isSafeToCopyOAuthRoutingScope } from "./oauth-identity.js";
 import { isSameOAuthRefreshGeneration } from "./oauth-refresh-marker.js";
 import { isSafeToAdoptMainStoreOAuthIdentity } from "./oauth-shared.js";

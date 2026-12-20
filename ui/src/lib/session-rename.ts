@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { GatewaySessionRow } from "../api/types.ts";
 import { resolveSessionTitleText } from "./session-display.ts";
 import { isDashboardSessionKey } from "./sessions/session-key.ts";

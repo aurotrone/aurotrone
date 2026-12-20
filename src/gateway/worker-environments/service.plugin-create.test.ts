@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { requireGit } from "../../agents/worktrees/git.js";
 import type { GatewayRequestHandlerOptions as CoreHandler } from "../../plugin-sdk/core.js";

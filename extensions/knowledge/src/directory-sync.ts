@@ -1,4 +1,4 @@
-import { syncDirectorySync } from "@o/fs-safe/durability";
+import { syncDirectorySync } from "@aurotrone/fs-safe/durability";
 
 export function syncKnowledgeDirectory(directory: string): void {
   const outcome = syncDirectorySync(directory, { label: "Knowledge directory" });

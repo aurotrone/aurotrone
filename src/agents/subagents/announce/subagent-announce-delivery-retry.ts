@@ -1,6 +1,6 @@
-import { collectErrorGraphCandidates } from "@o/normalization-core/error-coercion";
-import { clampTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { collectErrorGraphCandidates } from "@aurotrone/normalization-core/error-coercion";
+import { clampTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../../../config/types.o.js";
 
 const DEFAULT_SUBAGENT_ANNOUNCE_TIMEOUT_MS = 120_000;

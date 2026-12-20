@@ -30,7 +30,7 @@ describe("AppSidebar agent menu scope", () => {
     async (count) => {
       const { dom, open } = await mountAgentMenu({
         ...TWO_AGENTS,
-        agents: count === 0 ? [] : [{ id: "main", identity: { name: "Molty", emoji: "🦞" } }],
+        agents: count === 0 ? [] : [{ id: "main", identity: { name: "Auro", emoji: "🦞" } }],
       });
       await dom.update({ connected: true });
       const menu = await open();

@@ -1,4 +1,4 @@
-import type { ModelCatalogSuppression } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelCatalogSuppression } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { vi } from "vitest";
 import { createPluginMetadataSnapshot } from "../../config/plugin-auto-enable.test-helpers.js";
 import type { OConfig } from "../../config/types.o.js";

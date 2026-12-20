@@ -18,7 +18,7 @@ const missing = { bins: ["missing-tool"], anyBins: [], env: [], config: [], os: 
 describe("skills formatting", () => {
   afterEach(() => vi.unstubAllEnvs());
 
-  it("preserves the named profile on every human ClawHub hint", () => {
+  it("preserves the named profile on every human AuroHub hint", () => {
     vi.stubEnv("AUROTRONE_PROFILE", "work");
     vi.stubEnv("AUROTRONE_CONTAINER_HINT", "");
     const empty = report([]);

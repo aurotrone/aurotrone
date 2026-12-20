@@ -13,10 +13,10 @@ import {
 } from "./node-invites.js";
 
 describe("node join link and proof", () => {
-  it("decodes the exact claw pin/routing fields and reproduces the HMAC vector", async () => {
+  it("decodes the exact auro pin/routing fields and reproduces the HMAC vector", async () => {
     const link = parseNodeJoinLink(fixture.node_invite.link)!;
     expect(link).toMatchObject({
-      claw_id: "0123456789abcdef0123456789abcdef",
+      auro_id: "0123456789abcdef0123456789abcdef",
       root_fp: fixture.kit.root_fp,
       hostname: "studio-k7x2q.crabd.me",
       relay_url: "https://relay.example.test/",
@@ -27,7 +27,7 @@ describe("node join link and proof", () => {
     expect(bytesToHex(proofKey)).toBe(fixture.node_invite.proof_key_hex);
     expect(
       await computeNodeRedemptionProof(proofKey, {
-        claw_id: link.claw_id,
+        auro_id: link.auro_id,
         invite_id: link.invite_id,
         peer_key: `iroh:${fixture.keys.node.ed25519.slice(8)}`,
       }),
@@ -36,7 +36,7 @@ describe("node join link and proof", () => {
 
   it("matches the independent six-digit code vector and binds the complete approved description", async () => {
     const parts = {
-      claw_id: "0123456789abcdef0123456789abcdef",
+      auro_id: "0123456789abcdef0123456789abcdef",
       invite_id: "ffeeddccbbaa99887766554433221100",
       peer_key: formatIrohEndpointKey(hexToBytes(fixture.keys.node.ed25519.slice(8))),
       description: {
@@ -49,7 +49,7 @@ describe("node join link and proof", () => {
     expect(await nodeVerificationCode(parts)).toBe("168017");
     expect(fixture.node_invite.verification_code).toBe("168017");
     for (const changed of [
-      { ...parts, claw_id: "00".repeat(16) },
+      { ...parts, auro_id: "00".repeat(16) },
       { ...parts, invite_id: "00".repeat(16) },
       { ...parts, peer_key: formatIrohEndpointKey(new Uint8Array(32)) },
       { ...parts, description: { ...parts.description, commands: ["camera.snap"] } },
@@ -98,11 +98,11 @@ describe("node join link and proof", () => {
     }
   });
 
-  it("uses W for bearerless Discovery request signatures bound to exact claw/path/body", async () => {
+  it("uses W for bearerless Discovery request signatures bound to exact auro/path/body", async () => {
     const signer = await ed25519SignerFromSeed(hexToBytes(fixture.keys.node.seed_hex));
     const parts = {
       method: "POST",
-      path: "/v1/claws/0123456789abcdef0123456789abcdef/mailbox/node",
+      path: "/v1/auros/0123456789abcdef0123456789abcdef/mailbox/node",
       body: utf8('{"payload":"node"}'),
       ts: fixture.now,
     };

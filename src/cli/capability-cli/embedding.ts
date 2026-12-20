@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { Command } from "commander";
 import { getAsyncWorkSignal } from "../../shared/async-work-scope.js";
 import { throwExpectedCliError } from "../expected-cli-error.js";

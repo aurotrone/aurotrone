@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { validateToolCall } from "@o/llm-core/validation";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { validateToolCall } from "@aurotrone/llm-core/validation";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type, type TSchema } from "typebox";
 import { Compile } from "typebox/compile";
 import { afterEach, beforeEach, assert, describe, expect, it, vi } from "vitest";

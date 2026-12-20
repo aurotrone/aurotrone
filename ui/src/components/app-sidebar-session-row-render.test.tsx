@@ -38,7 +38,7 @@ import { installTitleTooltips } from "./tooltip-title.ts";
 const emptySnapshot: SidebarSnapshotModel = {
   ...sidebarBootSnapshot(null),
   mode: "chip",
-  brand: { name: "Harbor", avatar: null, icon: "claw", environment: null },
+  brand: { name: "Harbor", avatar: null, icon: "auro", environment: null },
 };
 
 function createHost(mode: "chip" | "roster" = "roster", snapshot?: Partial<SidebarSnapshotModel>) {

@@ -1,5 +1,5 @@
-import { isHttpUrl } from "@o/net-policy/url-protocol";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { isHttpUrl } from "@aurotrone/net-policy/url-protocol";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
 export function normalizeHttpWebhookUrl(value: unknown): string | null {
   const trimmed = normalizeOptionalString(value);

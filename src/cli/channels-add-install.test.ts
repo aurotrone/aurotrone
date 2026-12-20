@@ -19,7 +19,7 @@ vi.mock("../version.js", async (importOriginal) => ({
 afterEach(restoreMocksAndEnvs);
 
 async function expectInstallFailure(
-  install: { npmSpec?: string; clawhubSpec?: string; localPath?: string },
+  install: { npmSpec?: string; aurohubSpec?: string; localPath?: string },
   cause: string,
   privateText?: string,
 ) {
@@ -42,7 +42,7 @@ async function expectInstallFailure(
     );
     vi.stubEnv("AUROTRONE_CONFIG_PATH", configPath);
     vi.stubEnv("AUROTRONE_PLUGIN_CATALOG_PATHS", catalogPath);
-    vi.stubEnv("CLAWHUB_CONFIG_PATH", path.join(home, "clawhub.json"));
+    vi.stubEnv("AUROHUB_CONFIG_PATH", path.join(home, "aurohub.json"));
     const stderr = vi.spyOn(console, "error").mockImplementation(() => {});
     const argv = [
       "node",
@@ -105,7 +105,7 @@ async function withRegistry(handler: http.RequestListener, run: () => Promise<vo
     createListener: () => http.createServer(handler),
   });
   try {
-    vi.stubEnv("AUROTRONE_CLAWHUB_URL", "http://127.0.0.1:" + registry.claim.port);
+    vi.stubEnv("AUROTRONE_AUROHUB_URL", "http://127.0.0.1:" + registry.claim.port);
     await run();
   } finally {
     try {
@@ -119,8 +119,8 @@ async function withRegistry(handler: http.RequestListener, run: () => Promise<vo
 it("fails channel addition with the registry cause and leaves config unchanged", async () => {
   const fixtureToken = "synthetic-fixture-token-only-2026";
   let sentAuthorization: string | undefined;
-  vi.stubEnv("CLAWHUB_TOKEN", fixtureToken);
-  vi.stubEnv("CLAWHUB_AUTH_TOKEN", undefined);
+  vi.stubEnv("AUROHUB_TOKEN", fixtureToken);
+  vi.stubEnv("AUROHUB_AUTH_TOKEN", undefined);
   await withRegistry(
     (request, response) => {
       sentAuthorization = request.headers.authorization;
@@ -130,7 +130,7 @@ it("fails channel addition with the registry cause and leaves config unchanged",
     },
     () =>
       expectInstallFailure(
-        { clawhubSpec: "clawhub:@fixture/fixture-chat" },
+        { aurohubSpec: "aurohub:@fixture/fixture-chat" },
         "Fixture registry denied the package.",
         fixtureToken,
       ),
@@ -155,8 +155,8 @@ it.each([false, true])(
         },
         () =>
           expectInstallFailure(
-            { clawhubSpec: "clawhub:@fixture/fixture-chat", localPath: "plugins/fixture-chat" },
-            "Package not found on ClawHub.",
+            { aurohubSpec: "aurohub:@fixture/fixture-chat", localPath: "plugins/fixture-chat" },
+            "Package not found on AuroHub.",
           ),
       );
     } finally {

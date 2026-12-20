@@ -69,7 +69,7 @@ it.each([true, false])(
     expect(f.authorize("authorize").status).toBe(0);
     const beta = f.consume("consume-beta", 1);
     expect(beta.status, beta.stderr).toBe(0);
-    expect(readFileSync(beta.output, "utf8")).toContain("package_name=@o/beta\n");
+    expect(readFileSync(beta.output, "utf8")).toContain("package_name=@aurotrone/beta\n");
     const betaAuthorization = f.authorize("authorize-beta", true, 1);
     expect(betaAuthorization.status, betaAuthorization.stderr).toBe(0);
     const counts = Object.fromEntries(
@@ -143,7 +143,7 @@ it.each(["authorize", "consume"])(
   async (command) => {
     const f = await createNpmCliProcessFixture(
       tempDirs.make("npm-parent-authorize-"),
-      "@o/alpha",
+      "@aurotrone/alpha",
     );
     const run = (invocation: string) =>
       command === "consume"
@@ -236,7 +236,7 @@ it("keeps non-FRV preparation carrierless with the full admission budget", async
 it.each([true, false])("binds every handoff to its exact operation (parent=%s)", async (parent) => {
   const f = await createNpmCliProcessFixture(
     tempDirs.make("npm-binding-"),
-    "@o/alpha",
+    "@aurotrone/alpha",
     2,
     parent,
   );
@@ -257,7 +257,7 @@ it.each([true, false])("binds every handoff to its exact operation (parent=%s)",
     { PREPARED_NPM_FRV_RUN_ID: "99" },
     { PREPARED_NPM_FRV_RUN_ATTEMPT: "2" },
     { GITHUB_RUN_ATTEMPT: "1" },
-    { PREPARED_NPM_PLUGINS: "@o/beta" },
+    { PREPARED_NPM_PLUGINS: "@aurotrone/beta" },
     { PREPARED_NPM_SELECTION_MODE: "all-publishable" },
     { PREPARED_NPM_DIST_TAG: "extended-stable" },
     {

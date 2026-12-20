@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { expectDefined } from "@o/normalization-core/expect";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred, withinTest } from "../../test/helpers/promise.js";
 import type { agentCommand } from "../agents/agent-command.js";

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { flush } from "../../test-helpers/solid-settle.ts";
@@ -278,7 +278,7 @@ describe("sessions view", () => {
       createRow("agent:main:spawned", {
         label: "Spawned",
         updatedAt: 1,
-        createdActor: { type: "agent", id: "main", label: "Molty" },
+        createdActor: { type: "agent", id: "main", label: "Auro" },
       }),
       createRow("agent:main:unknown-person", {
         label: "Unidentified person",

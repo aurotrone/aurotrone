@@ -5,7 +5,7 @@ Official Aurotrone plugin for DuckDuckGo web search.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/duckduckgo-plugin
+aurotrone plugins install @aurotrone/duckduckgo-plugin
 aurotrone gateway restart
 ```
 

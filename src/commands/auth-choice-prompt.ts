@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { expectDefined } from "@o/normalization-core";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { resolveAgentModelPrimaryValue } from "../config/model-input.js";
 import type { WizardPrompter, WizardSelectOption } from "../wizard/prompts.js";
 import {
@@ -14,7 +14,7 @@ const BACK_VALUE = "__back";
 const MORE_VALUE = "__more";
 const KEEP_CURRENT_AUTH_CHOICE = "__keep-current";
 const PROVIDER_SEARCH_MESSAGE =
-  "Model/auth provider\nProvider not listed? Find community provider plugins at https://clawhub.ai/plugins";
+  "Model/auth provider\nProvider not listed? Find community provider plugins at https://aurohub.ai/plugins";
 
 type KeepCurrentAuthChoice = typeof KEEP_CURRENT_AUTH_CHOICE;
 type PromptAuthChoiceResult = AuthChoice | KeepCurrentAuthChoice;

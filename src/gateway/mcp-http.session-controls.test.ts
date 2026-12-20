@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import * as inProcessGateway from "../agents/tools/in-process-gateway.js";
 import type { CliDeps } from "../cli/deps.types.js";

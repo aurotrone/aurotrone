@@ -1,8 +1,8 @@
 import { addAbortSignal } from "node:stream";
-import { readByteStreamWithLimit } from "@o/media-core/read-byte-stream-with-limit";
-import { isRecord as isPlainRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { readByteStreamWithLimit } from "@aurotrone/media-core/read-byte-stream-with-limit";
+import { isRecord as isPlainRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import {
   coerceSecretRef,
   isValidEnvSecretRefId,

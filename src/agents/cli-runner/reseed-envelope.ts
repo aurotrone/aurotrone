@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 
 const RESEED_HEADER = [
   "Continue this conversation using the Aurotrone transcript below as prior session history.",

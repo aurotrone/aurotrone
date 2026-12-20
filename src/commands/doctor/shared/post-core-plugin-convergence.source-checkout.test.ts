@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../../../test/helpers/temp-dir.js";
 import { runPluginUpdateCommand } from "../../../cli/plugins-update-command.js";
@@ -76,13 +76,13 @@ const writeJson = (filePath: string, value: unknown) => writeText(filePath, JSON
 
 function writeCodexPackage(root: string, sdkExport: string, version = HOST_VERSION): string {
   writeJson(path.join(root, "package.json"), {
-    name: "@o/codex",
+    name: "@aurotrone/codex",
     version,
     type: "module",
     peerDependencies: { aurotrone: ">=2026.9.4" },
     aurotrone: {
       extensions: ["./dist/index.js"],
-      install: { npmSpec: "@o/codex", defaultChoice: "npm" },
+      install: { npmSpec: "@aurotrone/codex", defaultChoice: "npm" },
       compat: { pluginApi: ">=2026.9.4" },
       build: { oVersion: HOST_VERSION },
     },
@@ -157,11 +157,11 @@ it.each([
     writeCodexPackage(bundledDir, NEW_EXPORT);
     const npmRoot = resolvePluginNpmGenerationProjectDir({
       npmDir: path.join(stateDir, "npm"),
-      packageName: "@o/codex",
-      generationKey: `@o/codex@${version}`,
+      packageName: "@aurotrone/codex",
+      generationKey: `@aurotrone/codex@${version}`,
     });
     writeJson(path.join(npmRoot, "package.json"), {
-      dependencies: { "@o/codex": version },
+      dependencies: { "@aurotrone/codex": version },
     });
     const npmDir = path.join(npmRoot, "node_modules", "@o", "codex");
     const npmPackage = path.join(npmDir, "package.json");
@@ -188,12 +188,12 @@ it.each([
     const records: Record<string, PluginInstallRecord> = {
       codex: {
         source: "npm",
-        spec: "@o/codex",
+        spec: "@aurotrone/codex",
         installPath: npmDir,
         version,
-        resolvedName: "@o/codex",
+        resolvedName: "@aurotrone/codex",
         resolvedVersion: version,
-        resolvedSpec: `@o/codex@${version}`,
+        resolvedSpec: `@aurotrone/codex@${version}`,
       },
     };
     try {
@@ -274,14 +274,14 @@ const { version: discordPackageVersion } = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), "extensions", "discord", "package.json"), "utf8"),
 ) as { version: string };
 const discordInstallSpec = isPrereleaseSemverVersion(discordPackageVersion)
-  ? `@o/discord@${discordPackageVersion}`
-  : "@o/discord";
+  ? `@aurotrone/discord@${discordPackageVersion}`
+  : "@aurotrone/discord";
 const DISCORD_CORE_VERSION = "2026.9.6";
 const DISCORD_CONFIG: OConfig = { channels: { discord: { enabled: true, token: "x" } } };
 
 function writeDiscordPackage(root: string, version: string): void {
   writeJson(path.join(root, "package.json"), {
-    name: "@o/discord",
+    name: "@aurotrone/discord",
     version,
     type: "module",
     aurotrone: { extensions: ["./index.js"] },
@@ -339,14 +339,14 @@ describe("retired source-checkout plugin path records", () => {
         source: "path",
         sourcePath: checkoutPluginDir,
         installPath: checkoutPluginDir,
-        spec: "@o/discord@2026.9.2",
+        spec: "@aurotrone/discord@2026.9.2",
         version: "2026.9.2",
       },
     };
     const metadata = {
-      name: "@o/discord",
+      name: "@aurotrone/discord",
       version: DISCORD_CORE_VERSION,
-      resolvedSpec: `@o/discord@${DISCORD_CORE_VERSION}`,
+      resolvedSpec: `@aurotrone/discord@${DISCORD_CORE_VERSION}`,
     };
     mocks.resolveNpmSpecMetadata.mockResolvedValue({ ok: true, metadata });
     mocks.installPluginFromNpmSpec.mockImplementation(async (installOptions) => {

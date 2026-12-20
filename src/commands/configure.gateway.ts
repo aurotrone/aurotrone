@@ -1,10 +1,10 @@
-import { parseIpAddressOrCidr } from "@o/net-policy/ip";
-import { validateDottedDecimalIPv4Input } from "@o/net-policy/ipv4";
+import { parseIpAddressOrCidr } from "@aurotrone/net-policy/ip";
+import { validateDottedDecimalIPv4Input } from "@aurotrone/net-policy/ipv4";
 import {
   normalizeOptionalString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { note } from "../../packages/terminal-core/src/note.js";
 import { resolveGatewayPort } from "../config/config.js";
 import type { GatewayAuthConfig, GatewayTrustedProxyConfig } from "../config/types.gateway.js";

@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isStringArray } from "@o/normalization-core/record-coerce";
+import { isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { execFileUtf8 } from "./exec-file.js";
 import type { SystemdBusQuery } from "./systemd-bus-query.js";
 

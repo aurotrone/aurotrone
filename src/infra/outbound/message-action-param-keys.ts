@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
 const STANDARD_MESSAGE_ACTION_PARAM_KEYS = new Set([
   "accountId",
@@ -11,7 +11,7 @@ const STANDARD_MESSAGE_ACTION_PARAM_KEYS = new Set([
   "caption",
   "channel",
   "channelId",
-  "clawhub",
+  "aurohub",
   "contentType",
   "delivery",
   "dryRun",

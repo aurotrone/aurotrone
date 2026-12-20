@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { getLineInfo } from "acorn";
 import { decodeHTMLAttribute } from "entities";
 import { validateWidgetScript } from "./widget-script-validation.js";

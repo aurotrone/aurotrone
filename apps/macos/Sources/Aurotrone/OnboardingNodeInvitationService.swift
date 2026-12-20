@@ -45,7 +45,7 @@ final class OnboardingNodeInvitationService: OnboardingOIDService {
                 }
                 return link
             },
-            requiresV2: { MacOIDDeviceStore.shared.requiresV2(hostname: $0, clawID: $1) },
+            requiresV2: { MacOIDDeviceStore.shared.requiresV2(hostname: $0, auroID: $1) },
             describeNode: { try await MacNodeModeCoordinator.shared.AurotroneIDEnrollmentDescription() },
             install: {
                 MacNodeModeCoordinator.shared.selectOIDTarget($0)
@@ -94,7 +94,7 @@ final class OnboardingNodeInvitationService: OnboardingOIDService {
             self.description = description
             self.hostname = pending.join.hostname
             return .compareCode(
-                claw: pending.join.hostname, device: description.displayName, code: pending.join.code, approvalURL: nil)
+                auro: pending.join.hostname, device: description.displayName, code: pending.join.code, approvalURL: nil)
         case .connect: return .signIn
         case .makeReachable: throw CocoaError(.featureUnsupported)
         }
@@ -125,12 +125,12 @@ final class OnboardingNodeInvitationService: OnboardingOIDService {
                 self.hostname = link.hostname
                 self.description = description
                 return .addMac(
-                    claw: link.hostname,
+                    auro: link.hostname,
                     device: description.displayName,
                     capabilities: description.commands.joined(separator: ", "))
             }
             let link = try OIDNodeEnrollmentLink(invitation)
-            guard !self.requiresV2(link.hostname, link.clawID) else {
+            guard !self.requiresV2(link.hostname, link.auroID) else {
                 throw OIDNodeEnrollmentError.unsupportedVersion
             }
             guard let origin = entered ?? link.discoveryOrigin else {
@@ -143,7 +143,7 @@ final class OnboardingNodeInvitationService: OnboardingOIDService {
             self.hostname = link.hostname
             self.description = description
             return .addMac(
-                claw: link.hostname,
+                auro: link.hostname,
                 device: description.displayName,
                 capabilities: description.commands.joined(separator: ", "))
         case .requestNode where self.invitationV2 != nil || self.pendingV2 != nil:
@@ -190,7 +190,7 @@ final class OnboardingNodeInvitationService: OnboardingOIDService {
             var iterator = codes.stream.makeAsyncIterator()
             guard let code = try await iterator.next() else { throw CancellationError() }
             try authority.check()
-            return .compareCode(claw: hostname, device: description.displayName, code: code, approvalURL: nil)
+            return .compareCode(auro: hostname, device: description.displayName, code: code, approvalURL: nil)
         case .checkApproval where self.pendingV2 != nil:
             return try await self.checkV2()
         case .checkApproval:
@@ -204,7 +204,7 @@ final class OnboardingNodeInvitationService: OnboardingOIDService {
                 self.install(target)
                 self.installedTarget = target
             }
-            return .nodeConnection(claw: target.hostname, connected: self.isConnected(target))
+            return .nodeConnection(auro: target.hostname, connected: self.isConnected(target))
         default:
             throw CocoaError(.featureUnsupported)
         }
@@ -229,7 +229,7 @@ final class OnboardingNodeInvitationService: OnboardingOIDService {
         }
         self.pendingV2 = (pending.id, request)
         return .compareCode(
-            claw: request.hostname,
+            auro: request.hostname,
             device: description.displayName,
             code: request.code,
             approvalURL: nil)
@@ -241,7 +241,7 @@ final class OnboardingNodeInvitationService: OnboardingOIDService {
         }
         try authority.check()
         if let target = self.installedTarget {
-            return .nodeConnection(claw: target.hostname, connected: self.isConnected(target))
+            return .nodeConnection(auro: target.hostname, connected: self.isConnected(target))
         }
         let discoveryOrigin = try OIDNodeEnrollmentLink.discoveryOrigin(origin)
         guard let relay = MacOIDConfiguration.current()?.relayURL else {
@@ -263,19 +263,19 @@ final class OnboardingNodeInvitationService: OnboardingOIDService {
         }
         guard let approved else {
             return .compareCode(
-                claw: request.hostname, device: description.displayName, code: request.code, approvalURL: nil)
+                auro: request.hostname, device: description.displayName, code: request.code, approvalURL: nil)
         }
         let target = MacNodeOIDTarget(
             hostname: approved.hostname,
             enrollmentID: pending.id,
             databaseURL: self.databaseURL,
             identityStore: self.identityStore(pending.id),
-            clawID: approved.clawID,
+            auroID: approved.auroID,
             discoveryOrigin: discoveryOrigin)
         self.install(target)
         self.pendingStore?.clearPendingNode(pending.id)
         self.installedTarget = target
-        return .nodeConnection(claw: target.hostname, connected: self.isConnected(target))
+        return .nodeConnection(auro: target.hostname, connected: self.isConnected(target))
     }
 
     func cancel() {

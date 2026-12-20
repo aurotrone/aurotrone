@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { addAbortListener } from "node:events";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { MAX_IMAGE_BYTES } from "@o/media-core/constants";
+import { MAX_IMAGE_BYTES } from "@aurotrone/media-core/constants";
 import { expect, it, vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import * as sessionMeta from "../acp/runtime/session-meta.js";

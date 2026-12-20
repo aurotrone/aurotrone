@@ -1,4 +1,4 @@
-import { isStringArray } from "@o/normalization-core/record-coerce";
+import { isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { coerceRequiredSqliteNumber as sqliteNumber } from "../infra/sqlite-number.js";
 import type { DB } from "../state/o-state-db.generated.js";
 import type {

@@ -1,10 +1,10 @@
 {
-  "name": "@o/slack",
+  "name": "@aurotrone/slack",
   "version": "2026.12.15",
   "description": "Aurotrone Slack channel plugin for channels, DMs, commands, and app events.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -17,7 +17,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -147,8 +147,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/slack",
-      "npmSpec": "@o/slack",
+      "aurohubSpec": "aurohub:@aurotrone/slack",
+      "npmSpec": "@aurotrone/slack",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.8",
       "allowInvalidConfigRecovery": true
@@ -161,7 +161,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

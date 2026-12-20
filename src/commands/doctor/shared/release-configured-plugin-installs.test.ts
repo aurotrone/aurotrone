@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stampConfigWriteMetadata } from "../../../config/io.meta.js";
 import type { OConfigWithLegacyRoster } from "../../../config/legacy.roster.js";
@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
 
 function useOfficialLobsterCatalog() {
   mocks.getOfficialExternalPluginCatalogEntry.mockImplementation((pluginId: string) =>
-    pluginId === "lobster" ? { name: "@o/lobster" } : undefined,
+    pluginId === "lobster" ? { name: "@aurotrone/lobster-plugin" } : undefined,
   );
 }
 
@@ -234,7 +234,7 @@ describe("configured plugin install release step", () => {
   );
 
   it("repairs used plugin installs and touches config only on success", async () => {
-    const reviewNotice = "REVIEW RECOMMENDED - ClawHub has not completed a fresh clean check";
+    const reviewNotice = "REVIEW RECOMMENDED - AuroHub has not completed a fresh clean check";
     mocks.repairMissingPluginInstallsForIds.mockResolvedValue({
       changes: ['Installed missing configured plugin "codex".'],
       warnings: [],

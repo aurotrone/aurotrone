@@ -15,7 +15,7 @@ import {
 } from "./visual-task.runtime.js";
 
 // mock-isolation: Preserve actual module exports and create a fresh managed-binary mock per suite.
-vi.mock("@o/crabbox-provider/cli-runtime-api.js", async () =>
+vi.mock("@aurotrone/crabbox-provider/cli-runtime-api.js", async () =>
   (await import("./run.test-support.js")).mockManagedCrabboxBinary(),
 );
 

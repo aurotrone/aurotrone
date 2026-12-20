@@ -1,5 +1,5 @@
 import util from "node:util";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { stripAnsi } from "../../packages/terminal-core/src/ansi-strip.js";
 import { clearActiveProgressLine } from "../../packages/terminal-core/src/progress-line.js";
 import { exitAfterSignalExitBarriers } from "../cli/signal-exit-barrier.js";

@@ -1,11 +1,11 @@
 {
-  "name": "@o/mcp-relay",
+  "name": "@aurotrone/mcp-relay",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone outbound MCP relay plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

@@ -1,4 +1,4 @@
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 
 export function resolveCronRunTimeoutOverrideMs(timeoutSeconds?: number): number | undefined {
   const timeoutMs = Math.floor((timeoutSeconds ?? 0) * 1000);

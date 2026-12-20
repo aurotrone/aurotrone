@@ -1,4 +1,4 @@
-import type { ModelCostConfig } from "@o/llm-core";
+import type { ModelCostConfig } from "@aurotrone/llm-core";
 import type { OConfig } from "../config/types.o.js";
 import {
   captureModelCostPricing,

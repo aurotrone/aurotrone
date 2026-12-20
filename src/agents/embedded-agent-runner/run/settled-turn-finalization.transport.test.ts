@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { promisify } from "node:util";
-import { createOpenAIResponsesTransportStreamFn } from "@o/ai/transports";
+import { createOpenAIResponsesTransportStreamFn } from "@aurotrone/ai/transports";
 import { Type } from "typebox";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { WebSocketServer } from "ws";

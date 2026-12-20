@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, vi } from "vitest";
 import { GATEWAY_OWNER_PROFILE_ID } from "../../../packages/gateway-protocol/src/schema/users.js";
 import { createEnteredGate } from "../../agents/entered-gate.test-support.js";
@@ -12,8 +12,8 @@ import {
   readUserProfileSnapshot,
 } from "../../state/user-profile-list.js";
 import * as profileWrites from "../../state/user-profile-writes.js";
-import { readStoredClaw, writeStoredClaw } from "../o-id/claw-store.js";
-import { linkedClaw, serviceFor, TEST_K_SRV } from "../o-id/o-id.test-support.js";
+import { readStoredAuro, writeStoredAuro } from "../o-id/auro-store.js";
+import { linkedAuro, serviceFor, TEST_K_SRV } from "../o-id/o-id.test-support.js";
 import { setOIdTunnelPrincipalLookup } from "../o-id/tunnel-principal.js";
 import { startExactAuthorizationRequest } from "../server-methods.authorization.test-support.js";
 import { handleGatewayRequest } from "../server-methods.js";
@@ -27,14 +27,14 @@ import { usersHandlers } from "./users.js";
 const it = stateTest("users-member-role-persistence");
 
 async function memberFixture() {
-  const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
+  const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
   const member = await profileWrites.ensureCanonicalUserProfileForOIdIdentity({
     accountId: "acct-member",
     email: "member@example.test",
   });
   expect(
-    await claw.authority.submit(
-      await claw.sign({
+    await auro.authority.submit(
+      await auro.sign({
         op: "add",
         account_id: "acct-member",
         role: "operator",
@@ -45,7 +45,7 @@ async function memberFixture() {
     ),
   ).toMatchObject({ ok: true });
   const other = await profileWrites.ensureCanonicalUserProfileForEmail("other@example.test");
-  const { service } = serviceFor(claw.authority);
+  const { service } = serviceFor(auro.authority);
   const context = createContext([], () => ({
     gateway: {
       roles: {
@@ -58,7 +58,7 @@ async function memberFixture() {
   }));
   context.oIdService = service;
   context.disconnectClientsForUserProfile = vi.fn();
-  return { authority: claw.authority, member, other, service, context };
+  return { authority: auro.authority, member, other, service, context };
 }
 
 function setRole(context: GatewayRequestContext, profileId: string, role: string | null) {

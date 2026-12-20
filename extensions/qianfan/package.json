@@ -1,22 +1,22 @@
 {
-  "name": "@o/qianfan-provider",
+  "name": "@aurotrone/qianfan-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Qianfan provider plugin.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/qianfan-provider",
-      "npmSpec": "@o/qianfan-provider",
+      "aurohubSpec": "aurohub:@aurotrone/qianfan-provider",
+      "npmSpec": "@aurotrone/qianfan-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.6.8"
     },
@@ -28,7 +28,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

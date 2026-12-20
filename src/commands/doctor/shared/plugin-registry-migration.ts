@@ -12,8 +12,8 @@ import {
 } from "../../../plugins/installed-plugin-index-store.js";
 import {
   isTrustedOfficialPluginInstallRecord,
-  resolveTrustedOfficialClawHubPackageName,
-  resolveTrustedSourceLinkedOfficialClawHubInstall,
+  resolveTrustedOfficialAuroHubPackageName,
+  resolveTrustedSourceLinkedOfficialAuroHubInstall,
 } from "../../../plugins/official-external-install-records.js";
 
 export function migrateOfficialPluginInstallProvenance(
@@ -22,20 +22,20 @@ export function migrateOfficialPluginInstallProvenance(
   const migrated = copyPluginInstallRecordMap(records);
   for (const [pluginId, record] of Object.entries(records)) {
     if (
-      record.source !== "clawhub" ||
-      record.clawhubUrl !== undefined ||
-      record.clawhubChannel !== undefined ||
+      record.source !== "aurohub" ||
+      record.aurohubUrl !== undefined ||
+      record.aurohubChannel !== undefined ||
       record.sourcePath !== undefined ||
-      !resolveTrustedSourceLinkedOfficialClawHubInstall({ pluginId, record })
+      !resolveTrustedSourceLinkedOfficialAuroHubInstall({ pluginId, record })
     ) {
       continue;
     }
     const normalized: PluginInstallRecord = {
       ...record,
-      clawhubUrl: "https://clawhub.ai",
-      clawhubChannel: "official",
+      aurohubUrl: "https://aurohub.ai",
+      aurohubChannel: "official",
     };
-    const packageName = resolveTrustedOfficialClawHubPackageName(normalized);
+    const packageName = resolveTrustedOfficialAuroHubPackageName(normalized);
     if (isTrustedOfficialPluginInstallRecord({ pluginId, packageName, record: normalized })) {
       setPluginInstallRecordMapEntry(migrated, pluginId, normalized);
     }

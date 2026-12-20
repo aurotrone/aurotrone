@@ -2,8 +2,8 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import {
   addTimerTimeoutGraceMs,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { MCP_ELICITATION_TIMEOUT_MS } from "../agents/mcp-client-elicitation.js";
 import { GatewayClientRequestError } from "../gateway/client.js";
 import type { GatewayClientRequestOptions } from "../gateway/client.js";

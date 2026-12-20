@@ -14,7 +14,7 @@ Adds Bifrost model provider support to O.
 
 ## Distribution
 
-- Package: `@o/bifrost-provider`
+- Package: `@aurotrone/bifrost-provider`
 - Install route: included in Aurotrone
 
 ## Surface

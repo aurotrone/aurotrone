@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getRuntimeConfigWriteApplication } from "../../config/runtime-write-application.js";
 import { GitHubCliUnavailableError } from "../github-cli-preflight.js";
@@ -201,8 +201,8 @@ describe("tools.github handlers", () => {
       async (params: {
         commitConfig: (account: { accountId: number; login: string }) => Promise<void>;
       }) => {
-        await params.commitConfig({ accountId: 123, login: "roboclaw-bot" });
-        return { accountId: 123, login: "roboclaw-bot", avatarUrl: null };
+        await params.commitConfig({ accountId: 123, login: "roboauro-bot" });
+        return { accountId: 123, login: "roboauro-bot", avatarUrl: null };
       },
     );
 
@@ -219,8 +219,8 @@ describe("tools.github handlers", () => {
       identity: {
         profileId: "ghp_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         gitAuthor: {
-          name: "roboclaw-bot",
-          email: "123+roboclaw-bot@users.noreply.github.com",
+          name: "roboauro-bot",
+          email: "123+roboauro-bot@users.noreply.github.com",
         },
       },
       expectedIdentity: null,

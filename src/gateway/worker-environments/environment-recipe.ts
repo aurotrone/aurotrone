@@ -1,5 +1,5 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import JSON5 from "json5";
 import { z } from "zod";
 

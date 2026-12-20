@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import {
   collectErrorGraphCandidates,
   readErrorCauses,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import { racePromiseWithAbortSignal } from "../infra/abort-signal.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import {

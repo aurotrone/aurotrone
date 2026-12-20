@@ -1,15 +1,15 @@
-import { normalizeAtHashSlug } from "@o/normalization-core/string-normalization";
+import { normalizeAtHashSlug } from "@aurotrone/normalization-core/string-normalization";
 import {
   inferControlUiFocusBasePath,
   matchControlUiCatalogSharePath,
   SESSION_UUID_SUFFIX_RE,
-} from "@o/session-url-contract";
+} from "@aurotrone/session-url-contract";
 import {
   normalizeRouteBasePath as normalizeBasePath,
   normalizeRoutePath as normalizePath,
-} from "@o/uirouter";
-import type { RouteLocation } from "@o/uirouter";
-import { isValidWorkboardBoardId } from "@o/workboard-contract";
+} from "@aurotrone/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
+import { isValidWorkboardBoardId } from "@aurotrone/workboard-contract";
 import {
   pluginCatalogIdFromRouteSuffix,
   pluginCatalogRouteSuffix,
@@ -392,13 +392,13 @@ export function pluginCatalogIdFromPath(pathname: string, basePath = ""): string
 }
 
 export function pathForTemplateCatalogEntry(packageName: string, basePath = ""): string {
-  if (!isClawCatalogPackageName(packageName)) {
+  if (!isAuroCatalogPackageName(packageName)) {
     throw new Error("Invalid Template package name for a route path.");
   }
   return `${pathForRoute("templates", basePath)}/packages/${encodeURIComponent(packageName)}`;
 }
 
-function isClawCatalogPackageName(value: string): boolean {
+function isAuroCatalogPackageName(value: string): boolean {
   return /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/u.test(value);
 }
 
@@ -406,9 +406,9 @@ export function templateCatalogPackageNameFromPath(pathname: string, basePath = 
   const slug = routePathSuffix(pathname, "templates", basePath);
   if (slug?.startsWith("packages/")) {
     const packageName = decodeRouteSegment(slug.slice("packages/".length));
-    return packageName && isClawCatalogPackageName(packageName) ? packageName : null;
+    return packageName && isAuroCatalogPackageName(packageName) ? packageName : null;
   }
-  return slug && /^[a-z0-9][a-z0-9._-]*$/u.test(slug) ? `@o/${slug}` : null;
+  return slug && /^[a-z0-9][a-z0-9._-]*$/u.test(slug) ? `@aurotrone/${slug}` : null;
 }
 
 export function pathForPluginSettings(pluginId: string, basePath = ""): string {
@@ -431,7 +431,7 @@ export function pluginSettingsIdFromPath(pathname: string, basePath = ""): strin
 
 export type SkillPageRef =
   | { kind: "installed"; skillKey: string }
-  | { kind: "clawhub"; ref: string };
+  | { kind: "aurohub"; ref: string };
 
 function encodeSkillSegment(value: string): string {
   return encodeURIComponent(value).replaceAll(".", "%2E");
@@ -455,15 +455,15 @@ export function pathForInstalledSkill(
     : `${pathForRoute("skills", basePath)}/installed/${encodeSkillSegment(skillKey)}`;
 }
 
-export function pathForClawHubSkill(ref: string, basePath = ""): string {
+export function pathForAuroHubSkill(ref: string, basePath = ""): string {
   const segments = ref.split("/");
   if (!ref.trim() || segments.some((segment) => !segment || segment === "." || segment === "..")) {
-    throw new Error("Invalid ClawHub skill reference for a route path.");
+    throw new Error("Invalid AuroHub skill reference for a route path.");
   }
   const encoded = segments.map((segment) =>
     encodeSkillSegment(segment).replaceAll("%40", "@").replaceAll("%3A", ":"),
   );
-  return `${pathForRoute("skills", basePath)}/clawhub/${encoded.join("/")}`;
+  return `${pathForRoute("skills", basePath)}/aurohub/${encoded.join("/")}`;
 }
 
 export function skillPageFromPath(pathname: string, basePath = ""): SkillPageRef | null {
@@ -481,10 +481,10 @@ export function skillPageFromPath(pathname: string, basePath = ""): SkillPageRef
     const skillKey = decodeSkillSegment(rest[0]);
     return skillKey ? { kind: "installed", skillKey } : null;
   }
-  if (namespace === "clawhub" && rest.length > 0) {
+  if (namespace === "aurohub" && rest.length > 0) {
     const segments = rest.map(decodeSkillSegment);
     return segments.every((segment) => segment !== null)
-      ? { kind: "clawhub", ref: segments.join("/") }
+      ? { kind: "aurohub", ref: segments.join("/") }
       : null;
   }
   return null;

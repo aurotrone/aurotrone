@@ -39,7 +39,7 @@ const installed = {
   id: "treg",
   name: "treg",
   packageName,
-  clawhubPackage: packageName,
+  aurohubPackage: packageName,
   catalogId,
   description: catalog.catalog.summary,
   enabled: false,
@@ -48,7 +48,7 @@ const installed = {
 const catalogDetail = {
   plugin: catalog,
   detail: {
-    origin: "clawhub",
+    origin: "aurohub",
     packageName,
     author: { handle: "superdesigndev" },
     topics: [],
@@ -70,7 +70,7 @@ describeControlUiE2e("catalog-backed plugin removal", () => {
         "plugins.inspect": {
           ...calendarInspection,
           plugin: installed,
-          source: { kind: "clawhub", packageName },
+          source: { kind: "aurohub", packageName },
           declared: { ...calendarInspection.declared, tools: [] },
         },
       },
@@ -109,7 +109,7 @@ describeControlUiE2e("catalog-backed plugin removal", () => {
     await gateway.deferNext("plugins.install");
     await card.getByRole("button", { name: "Install treg", exact: true }).click();
     expect((await gateway.waitForRequest("plugins.install")).params).toEqual({
-      source: "clawhub",
+      source: "aurohub",
       packageName,
     });
     const connects = (await gateway.getRequests("connect")).length;

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 /* @vitest-environment-options {"url":"http://127.0.0.1:18789/new"} */
-import { gatewayCredentialScope, PROTOCOL_VERSION } from "@o/gateway-client/browser";
+import { gatewayCredentialScope, PROTOCOL_VERSION } from "@aurotrone/gateway-client/browser";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { takeEarlyGatewaySubscription } from "../api/gateway-boot.ts";
 import {

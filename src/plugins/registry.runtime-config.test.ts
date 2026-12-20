@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { setImmediate } from "node:timers/promises";
 import { queryObjects } from "node:v8";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   listRegisteredAgentHarnesses,
@@ -484,9 +484,9 @@ describe("plugin registry runtime config scope", () => {
 
   it("binds native compaction to the official global Codex harness", async () => {
     const { builder, api, owner } = registered("codex", {
-      source: "/plugins/node_modules/@o/codex/index.js",
+      source: "/plugins/node_modules/@aurotrone/codex/index.js",
       origin: "global",
-      packageName: "@o/codex",
+      packageName: "@aurotrone/codex",
     });
     const nativeCompaction = vi.fn(async () => ({ ok: true, compacted: true }));
     const options = { nativeCompaction };

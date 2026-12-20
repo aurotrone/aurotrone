@@ -1,6 +1,6 @@
-import type { QuestionRecord } from "@o/gateway-client/browser";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { QuestionRecord } from "@aurotrone/gateway-client/browser";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type {
   QuestionAnswers,
   QuestionRequestedEvent,

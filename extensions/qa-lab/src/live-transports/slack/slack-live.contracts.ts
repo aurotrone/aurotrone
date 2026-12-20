@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { QaGatewayChild } from "../../gateway-child.js";
 import { splitQaModelRef } from "../../model-selection.js";
 
-type SlackQaRuntime = typeof import("@o/slack/test-api.js");
+type SlackQaRuntime = typeof import("@aurotrone/slack/test-api.js");
 type CreateSlackWebClient = SlackQaRuntime["createSlackWebClient"];
 
 export type SlackQaWebClient = ReturnType<CreateSlackWebClient>;

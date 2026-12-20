@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { makeAssistantMessage } from "../../packages/agent-core/src/agent-loop.test-support.js";
 import { runWithAgentToolExecutionContext } from "../../packages/agent-core/src/tool-execution-context.js";

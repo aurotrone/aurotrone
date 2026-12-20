@@ -1,4 +1,4 @@
-import type { WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 import type { WorkboardDispatchResult } from "./store-inputs.js";
 
 export function redactClaimToken(card: WorkboardCard): WorkboardCard {

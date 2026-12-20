@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { hasSqliteWorkerOutcomeUnknown } from "../../infra/sqlite-worker-contract.js";
 import type { SqliteWorkerOperationAdmission } from "../../infra/sqlite-worker-operation-admission.js";
 import { createSqliteWorkerWriteAdmission } from "../../infra/sqlite-worker-store.js";

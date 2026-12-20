@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { z } from "zod";
 import { hasCommandProcessCleanupError } from "../process/exec-result.js";
 import { runUtf8CommandWithTimeout } from "../process/exec.js";

@@ -43,20 +43,20 @@ export function installPolicyConfig(): OConfig {
   };
 }
 
-export function clawHubRecord() {
+export function auroHubRecord() {
   return {
-    source: "clawhub",
-    clawhubUrl: "https://clawhub.ai",
-    clawhubPackage: "demo-plugin",
-    clawhubFamily: "code-plugin",
-    clawhubChannel: "official",
+    source: "aurohub",
+    aurohubUrl: "https://aurohub.ai",
+    aurohubPackage: "demo-plugin",
+    aurohubFamily: "code-plugin",
+    aurohubChannel: "official",
     version: "2026.5.2",
-    integrity: "sha256-clawpack",
+    integrity: "sha256-auropack",
     resolvedAt: "2026-05-02T00:00:00.000Z",
-    clawpackSha256: "a".repeat(64),
-    clawpackSpecVersion: 1,
-    clawpackManifestSha256: "b".repeat(64),
-    clawpackSize: 4096,
+    auropackSha256: "a".repeat(64),
+    auropackSpecVersion: 1,
+    auropackManifestSha256: "b".repeat(64),
+    auropackSize: 4096,
   };
 }
 
@@ -85,7 +85,7 @@ export function firstCall<T extends unknown[]>(mock: { mock: { calls: T[] } }): 
   return requireCapturedPrompt(mock.mock.calls[0]);
 }
 
-export type InstallChoice = "clawhub" | "npm" | "local" | "skip";
+export type InstallChoice = "aurohub" | "npm" | "local" | "skip";
 export type InstallPrompt = Parameters<OnboardingPluginInstallOptions["prompter"]["select"]>[0];
 export type NpmPackInstallCall = Parameters<
   typeof import("../plugins/install.js").installPluginFromNpmPackArchive
@@ -93,8 +93,8 @@ export type NpmPackInstallCall = Parameters<
 export type NpmSpecInstallCall = Parameters<
   typeof import("../plugins/install.js").installPluginFromNpmSpec
 >[0];
-export type ClawHubInstallCall = Parameters<
-  typeof import("../plugins/clawhub.js").installPluginFromClawHub
+export type AuroHubInstallCall = Parameters<
+  typeof import("../plugins/aurohub.js").installPluginFromAuroHub
 >[0];
 
 export const skipOption = { value: "skip", label: "Skip for now" };

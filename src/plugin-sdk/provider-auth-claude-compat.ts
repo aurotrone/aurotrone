@@ -3,7 +3,7 @@ import { createHash, createHmac, randomBytes } from "node:crypto";
 import fs from "node:fs";
 import { userInfo } from "node:os";
 import path from "node:path";
-import { asNonArrayRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asNonArrayRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { normalizeOptionalString } from "../../packages/normalization-core/src/string-coerce.js";
 import { resolveOsHomeRelativePath } from "../infra/home-dir.js";
 import { loadJsonFileThroughSymlink } from "../infra/json-file.js";

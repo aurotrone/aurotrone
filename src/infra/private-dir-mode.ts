@@ -1,7 +1,7 @@
 import fsSync, { constants as fsConstants } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { DirectoryMode } from "@o/fs-safe/atomic";
+import type { DirectoryMode } from "@aurotrone/fs-safe/atomic";
 
 const OPEN_DIR_FLAGS = fsConstants.O_RDONLY | fsConstants.O_NOFOLLOW | fsConstants.O_DIRECTORY;
 

@@ -3,14 +3,14 @@ import {
   withoutSpentInvites,
   type AuthorityEvent,
 } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw, InviteReport } from "./claw-store.js";
+import type { StoredAuro, InviteReport } from "./auro-store.js";
 import { expirePendingRedemptions } from "./invite-expiry.js";
 
 export function withSweptInvites(
-  record: StoredClaw & { authority: NonNullable<StoredClaw["authority"]> },
+  record: StoredAuro & { authority: NonNullable<StoredAuro["authority"]> },
   now: number,
 ): {
-  record: StoredClaw & { authority: NonNullable<StoredClaw["authority"]> };
+  record: StoredAuro & { authority: NonNullable<StoredAuro["authority"]> };
   events: AuthorityEvent[];
 } {
   const swept = expirePendingRedemptions(record.authority, now);
@@ -37,9 +37,9 @@ export function withSweptInvites(
 }
 
 function withoutReports(
-  reports: StoredClaw["invite_reports"],
+  reports: StoredAuro["invite_reports"],
   inviteIds: readonly string[],
-): StoredClaw["invite_reports"] {
+): StoredAuro["invite_reports"] {
   if (!reports || inviteIds.length === 0) {
     return reports;
   }
@@ -48,11 +48,11 @@ function withoutReports(
 }
 
 export function resolveReport(
-  reports: StoredClaw["invite_reports"],
+  reports: StoredAuro["invite_reports"],
   inviteId: string,
   resolution: NonNullable<InviteReport["resolution"]>,
   now: number,
-): StoredClaw["invite_reports"] {
+): StoredAuro["invite_reports"] {
   const report = reports?.[inviteId] ?? { email: null, display_name: null, location_hint: null };
   return { ...reports, [inviteId]: { ...report, resolution, resolved_at: now } };
 }

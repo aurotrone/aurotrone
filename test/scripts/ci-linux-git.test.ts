@@ -49,9 +49,9 @@ const resetProfiles = (
     ["android", "Checkout", `+${candidate}:refs/remotes/origin/ci-target`, "fixture/checkout"],
     [
       "check-docs",
-      "Checkout ClawHub docs source",
+      "Checkout AuroHub docs source",
       "+refs/heads/main:refs/remotes/origin/checkout",
-      "o/clawhub",
+      "o/aurohub",
     ],
   ] as const
 ).map(([job, step, target, remote]) => ({ job, step, target, remote }));
@@ -62,7 +62,7 @@ linuxIt.for(resetProfiles)(
     expect(report).toMatchObject({ code: 0, fetches: length(1), checkouts: length(1) });
     expect(report.fetches[0]).toMatchObject({
       args: expect.arrayContaining([target, "--depth=1", "--no-tags", "--no-recurse-submodules"]),
-      cwd: job === "android" ? report.workspace : path.join(report.workspace, "clawhub-source"),
+      cwd: job === "android" ? report.workspace : path.join(report.workspace, "aurohub-source"),
     });
     expect(
       report.commands
@@ -736,22 +736,22 @@ posixIt.for([
 });
 
 posixIt.for([0, 23, "cleanup-failure"] satisfies FetchResult[])(
-  "docs ClawHub HEAD is owned before Node consumption (%s)",
+  "docs AuroHub HEAD is owned before Node consumption (%s)",
   async (revParseResult, { signal }) => {
     const report = await runDocs(signal, "Sync docs into publish repo", { revParseResult });
     expect(report.code, report.output).toBe(
       revParseResult === "cleanup-failure" ? 125 : revParseResult,
     );
     expect(gitArgs(report)).toEqual([["rev-parse", "HEAD"]]);
-    expect(report.commands[0]?.cwd).toBe(path.join(report.workspace, "clawhub-source"));
+    expect(report.commands[0]?.cwd).toBe(path.join(report.workspace, "aurohub-source"));
     const syncCommand = [
       "scripts/docs-sync-publish.mjs",
       "--target",
       path.join(report.workspace, "publish"),
       ...command(`--source-repo fixture/checkout --source-sha ${candidate}`),
-      "--clawhub-repo",
-      path.join(report.workspace, "clawhub-source"),
-      ...command(`--clawhub-source-repo o/clawhub --clawhub-source-sha ${candidate}`),
+      "--aurohub-repo",
+      path.join(report.workspace, "aurohub-source"),
+      ...command(`--aurohub-source-repo o/aurohub --aurohub-source-sha ${candidate}`),
     ];
     expect(toolArgs(report, "node")).toEqual(revParseResult === 0 ? [syncCommand] : []);
   },

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ErrorCodes,
@@ -423,12 +423,12 @@ describe("gateway send conversation ownership", () => {
 
   it("uses the resolved runtime config when the source snapshot matches", async () => {
     const sourceAccount = {
-      token: { source: "env", provider: "default", id: "DISCORD_BOT_TOKEN_DRCLAW" },
+      token: { source: "env", provider: "default", id: "DISCORD_BOT_TOKEN_DRAURO" },
     } as const;
-    const sourceConfig = { channels: { discord: { accounts: { drclaw: sourceAccount } } } };
+    const sourceConfig = { channels: { discord: { accounts: { drauro: sourceAccount } } } };
     const runtimeAccount = { token: "resolved-token" };
     const runtimeConfig = {
-      channels: { discord: { enabled: true, accounts: { drclaw: runtimeAccount } } },
+      channels: { discord: { enabled: true, accounts: { drauro: runtimeAccount } } },
       plugins: { allow: ["discord"] },
     };
     setRuntimeConfigSnapshot(runtimeConfig, sourceConfig);
@@ -436,7 +436,7 @@ describe("gateway send conversation ownership", () => {
       {
         channel: "discord",
         action: "channel-info",
-        params: { channelId: "123", accountId: "drclaw" },
+        params: { channelId: "123", accountId: "drauro" },
       },
       null,
       makeContext(() => sourceConfig),

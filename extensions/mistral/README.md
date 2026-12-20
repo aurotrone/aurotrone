@@ -6,7 +6,7 @@ Mistral memory embeddings.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/mistral-provider
+aurotrone plugins install @aurotrone/mistral-provider
 aurotrone gateway restart
 ```
 

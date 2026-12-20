@@ -1,5 +1,5 @@
-import { isPassThroughRemoteMediaSource } from "@o/media-core/media-source-url";
-import { isAudioFileName } from "@o/media-core/mime";
+import { isPassThroughRemoteMediaSource } from "@aurotrone/media-core/media-source-url";
+import { isAudioFileName } from "@aurotrone/media-core/mime";
 import { isCloudWorkerPlacementState } from "../../../packages/gateway-protocol/src/schema/session-placement-state.js";
 import { resolveAgentWorkspaceDir } from "../../agents/agent-scope.js";
 import { resolveSessionPermissionCoreToolPolicy } from "../../agents/session-permission-exec-mode.js";

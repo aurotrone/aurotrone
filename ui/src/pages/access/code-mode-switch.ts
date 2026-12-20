@@ -1,5 +1,5 @@
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export function quickjsExecutorPatch(
   base: Readonly<Record<string, unknown>>,

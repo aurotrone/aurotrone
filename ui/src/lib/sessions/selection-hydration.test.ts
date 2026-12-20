@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { createRequireRecord } from "../../../../test/helpers/record.js";

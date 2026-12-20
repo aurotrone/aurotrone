@@ -3,8 +3,8 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import fs, { readFileSync as read } from "node:fs";
 import path from "node:path";
-import { expectDefined as required } from "@o/normalization-core";
-import * as processIdentity from "@o/proc-safe/identity";
+import { expectDefined as required } from "@aurotrone/normalization-core";
+import * as processIdentity from "@aurotrone/proc-safe/identity";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { migrationStepInput } from "../infra/state-migrations.step.test-support.js";
 import { restoreMocksAndEnvs } from "../test-utils/mock-cleanup.js";
@@ -48,8 +48,8 @@ const { resolveInitialDoctorHealthContributions } =
   await import("./doctor-health-contributions-initial.js");
 const { runDoctorHealthFlow } = await import("./doctor-health.js");
 
-vi.mock("@o/proc-safe/identity", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/proc-safe/identity")>();
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/proc-safe/identity")>();
   return { ...actual, readProcessAncestry: vi.fn(actual.readProcessAncestry) };
 });
 
@@ -97,7 +97,7 @@ function readCapturedConfig(directory: string, sourcePath: string) {
 
 it("preserves original config bytes before Doctor relocates and repairs legacy state", async () => {
   await withDoctorState(async (state) => {
-    const legacyRoot = path.join(state.home, ".clawdbot");
+    const legacyRoot = path.join(state.home, ".aurotrone");
     const legacyConfig = path.join(legacyRoot, "aurotrone.json");
     const original = Buffer.from("// original operator formatting\n{ gateway: { port: 19101 } }\n");
     fs.writeFileSync(state.configPath, original);
@@ -209,8 +209,8 @@ it("reuses the admitted original capture and refuses changed evidence before Doc
           originalRecoveryCapture: { runId: run.runId, installRoot, ref },
         });
       const { readProcessAncestry: readAncestry } = await vi.importActual<
-        typeof import("@o/proc-safe/identity")
-      >("@o/proc-safe/identity");
+        typeof import("@aurotrone/proc-safe/identity")
+      >("@aurotrone/proc-safe/identity");
       vi.mocked(processIdentity.readProcessAncestry).mockImplementation((pid, options) => {
         const observed = readAncestry(pid, { ...options, throughPid: process.pid });
         if (!observed || options?.throughPid === process.pid) {

@@ -2,7 +2,7 @@
 import { input as baseInput, observed } from "./session-transcript-worker-lanes.test-support.js";
 import assert from "node:assert/strict";
 import { channel } from "node:diagnostics_channel";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { awaitGateBeforeSettlement, withinTest } from "../../../test/helpers/promise.js";
 import {

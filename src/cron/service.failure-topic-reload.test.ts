@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import type { CronConfig } from "../config/types.cron.js";
 import { assertValidCronUpdatePatch } from "../gateway/server-methods/cron-input-validation.js";

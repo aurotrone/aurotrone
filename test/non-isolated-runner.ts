@@ -1,6 +1,6 @@
 import path from "node:path";
 import { inspect } from "node:util";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import type {
   EvaluatedModuleNode as ViteEvaluatedModuleNode,
   EvaluatedModules as ViteEvaluatedModules,

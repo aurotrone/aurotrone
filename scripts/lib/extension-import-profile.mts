@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { asNullableRecord, readStringField } from "@o/normalization-core/record-coerce";
+import { asNullableRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
 
 export const RESOURCE_MARKER = "__AUROTRONE_IMPORT_RESOURCES__=";
 

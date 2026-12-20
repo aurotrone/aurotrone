@@ -3,7 +3,7 @@ import {
   flatMapRetainedOperation,
   mapRetainedOperation,
   type RetainedOperation,
-} from "@o/worker-runtime/lifecycle";
+} from "@aurotrone/worker-runtime/lifecycle";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { SqliteSnapshotCleanupError } from "./sqlite-lifecycle-errors.js";
 import { retainSnapshotWork } from "./sqlite-readonly-location-cleanup.js";

@@ -19,7 +19,7 @@ describe("Template package reviewed access", () => {
         packageInstallPlan([
           {
             kind: "skill",
-            source: "clawhub",
+            source: "aurohub",
             ref: "@owner/triage",
             version: "1.2.3",
             integrity: skillIntegrity,

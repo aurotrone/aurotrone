@@ -1259,7 +1259,7 @@ describe("createTelegramBot", () => {
     try {
       await createTelegramBot({ buildContext: buildChannelInboundEventContext, token: "tok" });
       const handler = getMessageHandler();
-      const fragments = ["A".repeat(4090) + " @open", "claw_bot help"];
+      const fragments = ["A".repeat(4090) + " @open", "auro_bot help"];
       for (const [index, text] of fragments.entries()) {
         const replay = await dispatchSpooledPrivateText(handler, {
           updateId: 8300 + index,

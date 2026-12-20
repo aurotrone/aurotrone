@@ -1,7 +1,7 @@
 import "o/plugin-sdk/image-generation";
 import "o/plugin-sdk/media-generation-runtime";
 import "o/plugin-sdk/provider-http";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { generateImage } from "o/plugin-sdk/image-generation-runtime";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { buildOpenAIImageGenerationProvider } from "./image-generation-provider.js";

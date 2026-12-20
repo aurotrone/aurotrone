@@ -1,5 +1,5 @@
 import { Writable } from "node:stream";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { supportsOscProgress } from "../../packages/terminal-core/src/osc-progress.js";
 import { theme } from "../../packages/terminal-core/src/theme.js";

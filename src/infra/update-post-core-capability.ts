@@ -1,4 +1,4 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { runUtf8CommandWithTimeout } from "../process/exec.js";
 import { runtimeProcessEntrypoints } from "./runtime-process-entrypoints.js";
 import { resolveRuntimeWorkerArgv, resolveRuntimeWorkerUrl } from "./runtime-worker-url.js";

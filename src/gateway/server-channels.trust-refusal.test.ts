@@ -103,7 +103,7 @@ it("records a path plugin's wrapped hook refusal once without restarting its cha
       lastError: expect.stringContaining(source),
     });
     expect(account?.lastError).toContain('installSource="path"');
-    expect(account?.lastError).toContain("official npm package or ClawHub listing");
+    expect(account?.lastError).toContain("official npm package or AuroHub listing");
     expect(
       collectChannelStatusIssues({ channelAccounts: { discord: [account] } }, [plugin]),
     ).toContainEqual(expect.objectContaining({ message: account?.lastError }));

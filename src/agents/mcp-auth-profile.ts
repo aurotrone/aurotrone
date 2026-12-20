@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import type { FetchLike } from "@modelcontextprotocol/client";
-import { filterStringRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { filterStringRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import type { BundleMcpConfig, BundleMcpServerConfig } from "../plugins/bundle-mcp.types.js";
 import { createLazyRuntimeMethod } from "../shared/lazy-runtime.js";

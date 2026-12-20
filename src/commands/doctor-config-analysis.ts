@@ -1,6 +1,6 @@
 import path from "node:path";
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
-import { resolvePrimaryStringValue } from "@o/normalization-core/string-coerce";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { resolvePrimaryStringValue } from "@aurotrone/normalization-core/string-coerce";
 import { note } from "../../packages/terminal-core/src/note.js";
 import {
   listAgentEntries,

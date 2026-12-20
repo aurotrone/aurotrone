@@ -1,4 +1,4 @@
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createGoogleGenerativeAiTransportStreamFn } from "../extensions/google/api.js";
 import {

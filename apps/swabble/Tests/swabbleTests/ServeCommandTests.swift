@@ -37,9 +37,9 @@ final class ServeCommandTests: XCTestCase {
         let stream = AsyncStream<SpeechSegment> { continuation in
             for (text, isFinal) in [
                 ("background speech", false),
-                ("clawd tiny", false),
-                ("clawd run me", false),
-                ("clawd run next", true),
+                ("aurod tiny", false),
+                ("aurod run me", false),
+                ("aurod run next", true),
             ] {
                 continuation.yield(SpeechSegment(text: text, isFinal: isFinal))
             }

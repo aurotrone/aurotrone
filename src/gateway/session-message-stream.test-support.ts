@@ -1,5 +1,5 @@
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect } from "vitest";
 import type { RawData, WebSocket } from "ws";
 import { GATEWAY_CLIENT_CAPS } from "../../packages/gateway-protocol/src/client-info.js";

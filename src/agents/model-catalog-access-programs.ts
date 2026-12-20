@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { CyberAccessProgram } from "../../packages/gateway-protocol/src/schema/sessions-row.js";
 import type { OConfig } from "../config/types.o.js";
 import {

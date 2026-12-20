@@ -2,8 +2,8 @@ import path from "node:path";
 import {
   asOptionalObjectRecord,
   readStringField,
-} from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { extractApplyPatchTargetPaths } from "./apply-patch-paths.js";
 import { countNewlines } from "./line-endings.js";
 import type { FileMutationToolName } from "./tool-mutation-names.js";

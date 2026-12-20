@@ -105,7 +105,7 @@ describe("conversation completion through the real delivery queue", () => {
               normalizeTarget: (raw) => raw.trim(),
               inferTargetChatType: () => "direct",
               targetResolver: {
-                looksLikeId: (raw) => raw === "molty" || raw === conversation.target,
+                looksLikeId: (raw) => raw === "auro" || raw === conversation.target,
               },
             },
           }),

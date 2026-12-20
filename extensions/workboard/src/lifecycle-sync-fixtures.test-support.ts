@@ -1,4 +1,4 @@
-import type { WorkboardExecution } from "@o/workboard-contract";
+import type { WorkboardExecution } from "@aurotrone/workboard-contract";
 import { vi } from "vitest";
 import type { OPluginService } from "../api.js";
 import type { createWorkboardLifecycleService } from "./lifecycle-sync.js";

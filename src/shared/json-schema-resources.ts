@@ -5,8 +5,8 @@ import {
   prepareJsonSchemaFormats,
   type JsonSchemaRefinement,
   type JsonSchemaValue,
-} from "@o/normalization-core/json-schema";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/json-schema";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import fastUri from "fast-uri";
 import { splitResourceRef } from "./json-schema-defaults.js";
 

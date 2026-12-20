@@ -1,7 +1,7 @@
 package ai.o.app.ui
 
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -58,10 +58,10 @@ class SidebarAnimationTest {
     var contentX = 0f
     composeRule.setContent {
       CompositionLocalProvider(LocalLayoutDirection provides direction) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           val drawer = rememberDrawerState(DrawerValue.Closed)
           val coroutineScope = rememberCoroutineScope()
-          background = ClawTheme.colors.canvas
+          background = AuroTheme.colors.canvas
           expectedWidth = with(LocalDensity.current) { 360.dp.roundToPx() }
           rootWidth = with(LocalDensity.current) { 400.dp.roundToPx() }
           SideEffect {

@@ -1,4 +1,4 @@
-import { getAiTransportHost } from "@o/ai";
+import { getAiTransportHost } from "@aurotrone/ai";
 import { afterEach, expect, it, vi } from "vitest";
 import { resolveAgentReasoningOption } from "../../../packages/agent-core/src/reasoning.js";
 import { createAnthropicResponse } from "../../../packages/ai/src/provider-transport-parity.test-support.js";

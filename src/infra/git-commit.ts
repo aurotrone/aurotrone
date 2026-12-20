@@ -1,8 +1,8 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { isMissingPathError } from "./errors.js";
 import { readGitHead, readGitMetadataPrefix } from "./git-root.js";
 import { LruCache } from "./lru-cache.js";

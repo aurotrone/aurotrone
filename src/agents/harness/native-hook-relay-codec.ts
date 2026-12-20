@@ -1,4 +1,4 @@
-import { stableStringify } from "@o/normalization-core";
+import { stableStringify } from "@aurotrone/normalization-core";
 import { isPluginJsonValue } from "../../plugins/host-hook-json.js";
 import { normalizeToolPolicyName } from "../tool-policy.js";
 import {

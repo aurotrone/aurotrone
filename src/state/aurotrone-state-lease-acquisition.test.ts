@@ -4,7 +4,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it, vi } from "vitest";
 import * as backoff from "../infra/backoff.js";
 import * as nodeSqlite from "../infra/node-sqlite.js";
@@ -16,7 +16,7 @@ import { createWarnLogCapture } from "../logging/test-helpers/warn-log-capture.j
 import { withProjectCheckoutLifecycle } from "../projects/project-checkout.js";
 import { requireNativeSqliteDatabase } from "../test-utils/native-sqlite.js";
 import { withOTestState } from "../test-utils/o-test-state.js";
-import { acquireClawPackageLifecycleLease } from "./claw-package-lifecycle-lease.js";
+import { acquireAuroPackageLifecycleLease } from "./auro-package-lifecycle-lease.js";
 import { withAgentDatabaseMaintenanceLease } from "./o-agent-db-maintenance-lease.js";
 import {
   createODatabaseMaintenanceScope,
@@ -186,10 +186,10 @@ it("passes the exact persisted owner identity to the lease callback", async () =
 });
 
 it("holds an exact Template package owner until async release completes", async () => {
-  await withOTestState({ label: "claw-package-lease-owner" }, async (state) => {
-    const artifact = { kind: "plugin", source: "clawhub", ref: "sample/plugin" } as const;
+  await withOTestState({ label: "auro-package-lease-owner" }, async (state) => {
+    const artifact = { kind: "plugin", source: "aurohub", ref: "sample/plugin" } as const;
     const options = { env: state.env, required: true };
-    const lease = await acquireClawPackageLifecycleLease(artifact, options);
+    const lease = await acquireAuroPackageLifecycleLease(artifact, options);
     if (!lease) {
       throw new Error("Expected the package lease to be acquired");
     }
@@ -205,11 +205,11 @@ it("holds an exact Template package owner until async release completes", async 
           owner: "not-the-package-owner",
         }),
       ).toBeUndefined();
-      await expect(acquireClawPackageLifecycleLease(artifact, options)).rejects.toThrow();
+      await expect(acquireAuroPackageLifecycleLease(artifact, options)).rejects.toThrow();
     } finally {
       await lease.release();
     }
-    const next = await acquireClawPackageLifecycleLease(artifact, options);
+    const next = await acquireAuroPackageLifecycleLease(artifact, options);
     if (!next) {
       throw new Error("Expected the released package lease to be reacquired");
     }

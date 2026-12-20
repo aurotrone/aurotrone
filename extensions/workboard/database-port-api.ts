@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { WorkboardDatabasePortApi } from "@o/workboard-contract";
+import type { WorkboardDatabasePortApi } from "@aurotrone/workboard-contract";
 import type { DatabaseEngineInput } from "o/plugin-sdk/database-engine-worker-runtime";
 import {
   admitSqliteSchema,

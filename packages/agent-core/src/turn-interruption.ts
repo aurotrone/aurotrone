@@ -1,5 +1,5 @@
-import type { AssistantMessage, Model } from "@o/llm-core";
-import { coerceErrorMessage, extractErrorCode } from "@o/normalization-core/error-coercion";
+import type { AssistantMessage, Model } from "@aurotrone/llm-core";
+import { coerceErrorMessage, extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import { temporaryAuthorizationFailureKind } from "./errors.js";
 import type { AgentEvent, AgentMessage } from "./types.js";
 

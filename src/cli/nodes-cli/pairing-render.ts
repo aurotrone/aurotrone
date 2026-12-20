@@ -1,4 +1,4 @@
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { terminalText } from "../../../packages/terminal-core/src/safe-text.js";
 import { renderTable } from "../../../packages/terminal-core/src/table.js";
 import { formatTimeAgo } from "../../infra/format-time/format-relative.ts";

@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { LruCache } from "../../infra/lru-cache.js";
 import { estimateRetainedDataSize } from "../../infra/retained-data-size.js";
 import {

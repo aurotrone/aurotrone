@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { iterateSessionContextMessages } from "../../packages/agent-core/src/harness/session/session.js";
 import { sessionManagerReadTranscriptBranch } from "../agents/sessions/session-manager-view-types.js";
 import { SessionManager } from "../agents/sessions/session-manager.js";

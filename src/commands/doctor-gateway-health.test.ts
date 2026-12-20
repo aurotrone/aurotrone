@@ -221,7 +221,7 @@ describe("checkGatewayHealth", () => {
       ["matrix", "missing-main-entry", "dist/index.js is missing"],
     ];
     const message =
-      'Plugin "feishu" loaded from "/fixture/plugins-local/feishu/index.js"; installSource="path". Install the official npm package or ClawHub listing.';
+      'Plugin "feishu" loaded from "/fixture/plugins-local/feishu/index.js"; installSource="path". Install the official npm package or AuroHub listing.';
     const fix = "resolve the reported channel error, then restart the channel";
     callGateway
       .mockResolvedValueOnce({

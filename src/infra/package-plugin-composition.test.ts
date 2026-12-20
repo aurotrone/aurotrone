@@ -37,7 +37,7 @@ describe("selected plugin package composition", () => {
         {
           id: "openai",
           packageJson: {
-            name: "@o/openai-provider",
+            name: "@aurotrone/openai-provider",
             version: "2026.10.6",
             dependencies: { "@shinyoshiaki/binary-data": "0.6.1", werift: "0.25.0" },
             bundleDependencies: ["@shinyoshiaki/binary-data"],
@@ -46,16 +46,16 @@ describe("selected plugin package composition", () => {
         {
           id: "qa-lab",
           packageJson: {
-            name: "@o/qa-lab",
+            name: "@aurotrone/qa-lab",
             version: "2026.10.6",
-            dependencies: { "@o/crabline": "0.1.31" },
-            bundledDependencies: ["@o/crabline"],
+            dependencies: { "@aurotrone/crabline": "0.1.31" },
+            bundledDependencies: ["@aurotrone/crabline"],
           },
         },
       ],
     );
     expect(result.bundleDependencies).toEqual([
-      "@o/crabline",
+      "@aurotrone/crabline",
       "@shinyoshiaki/binary-data",
       "chrome-devtools-mcp",
     ]);
@@ -63,7 +63,7 @@ describe("selected plugin package composition", () => {
       "chrome-devtools-mcp": "1.12.0",
       "@shinyoshiaki/binary-data": "0.6.1",
       werift: "0.25.0",
-      "@o/crabline": "0.1.31",
+      "@aurotrone/crabline": "0.1.31",
     });
   });
 });

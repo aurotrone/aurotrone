@@ -6,7 +6,7 @@ import {
   AcpxRuntime as BaseAcpxRuntime,
   RequestedModelUnsupportedError,
   type AcpSessionStore,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import {
   resolveRuntimeWorkerArgv,

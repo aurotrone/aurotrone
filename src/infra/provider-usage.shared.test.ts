@@ -1,4 +1,4 @@
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterEach, expect, it, vi } from "vitest";
 import { restoreTimersAndMocks } from "../test-utils/mock-cleanup.js";
 import { clampPercent, raceUsageTimeout, resolveUsageProviderId } from "./provider-usage.shared.js";

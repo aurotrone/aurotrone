@@ -770,7 +770,7 @@ jobs:
             mutationCapabilities: {
               npmPublish: false,
               npmDistTag: false,
-              clawHub: false,
+              auroHub: false,
               environmentApproval: false,
               oidcWrite: false,
               secretRead: false,
@@ -1056,7 +1056,7 @@ jobs:
             mutationCapabilities: {
               npmPublish: false,
               npmDistTag: false,
-              clawHub: false,
+              auroHub: false,
               environmentApproval: false,
               oidcWrite: false,
               secretRead: false,

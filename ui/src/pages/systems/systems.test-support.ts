@@ -1,4 +1,4 @@
-import type { SystemInfoResult } from "@o/gateway-protocol";
+import type { SystemInfoResult } from "@aurotrone/gateway-protocol";
 
 export const systemInfo: SystemInfoResult = {
   machineName: "Test Gateway",

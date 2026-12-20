@@ -1,4 +1,4 @@
-import { createRouter, definePage } from "@o/uirouter";
+import { createRouter, definePage } from "@aurotrone/uirouter";
 import type { JSX } from "@solidjs/web";
 import { createComponent, createRoot, Show } from "solid-js";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";

@@ -43,7 +43,7 @@ export function assertMemberRoleDefined(input: unknown) {
   ) {
     throw new MemberRoleRefusal(
       "role_undefined",
-      `The role ${role} is not defined on this claw. Choose another role on the Access page.`,
+      `The role ${role} is not defined on this auro. Choose another role on the Access page.`,
     );
   }
   return target;

@@ -1,7 +1,7 @@
-import type { GatewayClientRequestOptions } from "@o/gateway-client";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import type { GatewayClientRequestOptions } from "@aurotrone/gateway-client";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import { buildAssistantMediaUrl } from "../../app/assistant-media.ts";

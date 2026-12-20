@@ -1,4 +1,4 @@
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { readAcpSessionEntryAsync } from "../../acp/runtime/session-meta.js";
 import type { OConfig } from "../../config/types.o.js";
 import { readAgentSelfHeldRefusal } from "../../gateway/agent-turn/agent-admission-refusal.js";

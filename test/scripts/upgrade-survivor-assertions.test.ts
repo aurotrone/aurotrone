@@ -321,14 +321,14 @@ function withPluginResult(patch: Record<string, unknown>) {
   };
 }
 
-function missingCodexUpdateResult(source: "npm" | "clawhub" | "fallback") {
+function missingCodexUpdateResult(source: "npm" | "aurohub" | "fallback") {
   const finalMessage =
     source === "npm"
-      ? 'Failed to install missing configured plugin "codex" from @o/codex: Package not found on npm: @o/codex@2026.9.4. See https://docs.o.ai/tools/plugin for installable plugins.'
-      : 'Failed to install missing configured plugin "codex" from clawhub:@o/codex: Package not found on ClawHub.';
+      ? 'Failed to install missing configured plugin "codex" from @aurotrone/codex: Package not found on npm: @aurotrone/codex@2026.9.4. See https://docs.o.ai/tools/plugin for installable plugins.'
+      : 'Failed to install missing configured plugin "codex" from aurohub:@aurotrone/codex: Package not found on AuroHub.';
   const messages =
     source === "fallback"
-      ? ["@o/codex unavailable; using clawhub:@o/codex instead.", finalMessage]
+      ? ["@aurotrone/codex unavailable; using aurohub:@aurotrone/codex instead.", finalMessage]
       : [finalMessage];
   const outcomes: PluginUpdateOutcome[] = [
     ...["discord", "whatsapp"].map((pluginId): PluginUpdateOutcome => ({
@@ -1055,17 +1055,17 @@ function assertConfiguredPluginState(params: { installPath?: string } = {}): voi
     writeMigratedSessionState(stateDir);
     writeSharedRuntimeCaches(stateDir);
     writeJson(join(matrixInstallDir, "package.json"), {
-      name: "@o/matrix",
+      name: "@aurotrone/matrix",
       version: "2026.11.5-beta.1",
     });
     writeJson(join(stateDir, "plugins", "installs.json"), {
       installRecords: {
         matrix: {
-          source: "clawhub",
-          spec: "clawhub:@o/matrix@beta",
+          source: "aurohub",
+          spec: "aurohub:@aurotrone/matrix@beta",
           installPath: matrixInstallDir,
-          clawhubPackage: "@o/matrix",
-          clawhubChannel: "official",
+          aurohubPackage: "@aurotrone/matrix",
+          aurohubChannel: "official",
           artifactKind: "npm-pack",
         },
       },
@@ -1188,15 +1188,15 @@ function assertCompanionPluginRecords(
     );
     const whatsappInstallPath = join(stateDir, "extensions", "whatsapp");
     for (const [installPath, packageName] of [
-      [discordInstallPath, "@o/discord"],
-      [whatsappInstallPath, "@o/whatsapp"],
-      [codexInstallPath, "@o/codex"],
+      [discordInstallPath, "@aurotrone/discord"],
+      [whatsappInstallPath, "@aurotrone/whatsapp"],
+      [codexInstallPath, "@aurotrone/codex"],
     ] as const) {
       mkdirSync(installPath, { recursive: true });
       writeJson(join(installPath, "package.json"), { name: packageName, version });
     }
     const npmIntegrity = "sha512-upgrade-survivor";
-    const clawpackSha256 = "a".repeat(64);
+    const auropackSha256 = "a".repeat(64);
     const consent = (integrity: string) => ({
       acceptedSurface: ACCEPTED_SURFACE,
       acceptedSurfaceHash: acceptedSurfaceHash(),
@@ -1206,8 +1206,8 @@ function assertCompanionPluginRecords(
     const records: Record<string, PluginInstallRecord> = {
       discord: {
         source: "npm",
-        spec: `@o/discord@${version}`,
-        resolvedName: "@o/discord",
+        spec: `@aurotrone/discord@${version}`,
+        resolvedName: "@aurotrone/discord",
         resolvedVersion: version,
         integrity: npmIntegrity,
         installPath: discordInstallPath,
@@ -1220,21 +1220,21 @@ function assertCompanionPluginRecords(
           : {}),
       },
       whatsapp: {
-        source: "clawhub",
-        spec: `clawhub:@o/whatsapp@${version}`,
+        source: "aurohub",
+        spec: `aurohub:@aurotrone/whatsapp@${version}`,
         version,
-        clawhubPackage: "@o/whatsapp",
-        clawhubChannel: "official",
-        clawhubUrl: "http://127.0.0.1:18765",
+        aurohubPackage: "@aurotrone/whatsapp",
+        aurohubChannel: "official",
+        aurohubUrl: "http://127.0.0.1:18765",
         artifactKind: "npm-pack",
-        clawpackSha256,
+        auropackSha256,
         installPath: whatsappInstallPath,
-        ...(capabilityConsentSupported ? consent(clawpackSha256) : {}),
+        ...(capabilityConsentSupported ? consent(auropackSha256) : {}),
       },
       codex: {
         source: "npm",
-        spec: `@o/codex@${version}`,
-        resolvedName: "@o/codex",
+        spec: `@aurotrone/codex@${version}`,
+        resolvedName: "@aurotrone/codex",
         resolvedVersion: version,
         integrity: npmIntegrity,
         installPath: codexInstallPath,
@@ -2003,28 +2003,28 @@ process.stdout.write(sessionDir + "\\n");
       error: /discord plugin accepted surface missing/,
     },
     {
-      name: "custom ClawHub consent without integrity",
+      name: "custom AuroHub consent without integrity",
       mutate: (records) => {
         Reflect.deleteProperty(records.whatsapp!, "acceptedSurfaceIntegrity");
       },
       error: /whatsapp plugin consent integrity/,
     },
     {
-      name: "custom ClawHub consent with a changed hash",
+      name: "custom AuroHub consent with a changed hash",
       mutate: (records) => {
         records.whatsapp!.acceptedSurfaceHash = "incorrect";
       },
       error: /whatsapp plugin consent hash changed/,
     },
     {
-      name: "custom ClawHub consent without its surface",
+      name: "custom AuroHub consent without its surface",
       mutate: (records) => {
         Reflect.deleteProperty(records.whatsapp!, "acceptedSurface");
       },
       error: /whatsapp plugin accepted surface missing/,
     },
     {
-      name: "unaccepted custom ClawHub record",
+      name: "unaccepted custom AuroHub record",
       mutate: (records) => {
         for (const field of [
           "acceptedSurface",
@@ -2047,14 +2047,14 @@ process.stdout.write(sessionDir + "\\n");
     {
       name: "official-looking file spec",
       mutate: (records) => {
-        records.discord!.spec = "@o/discord@file:payload";
+        records.discord!.spec = "@aurotrone/discord@file:payload";
       },
       error: /discord plugin accepted surface missing/,
     },
     {
       name: "official-looking git resolvedSpec",
       mutate: (records) => {
-        records.discord!.resolvedSpec = "@o/discord@git+https://example.invalid/discord.git";
+        records.discord!.resolvedSpec = "@aurotrone/discord@git+https://example.invalid/discord.git";
       },
       error: /discord plugin accepted surface missing/,
     },
@@ -2075,7 +2075,7 @@ process.stdout.write(sessionDir + "\\n");
       error: /discord plugin version changed/,
     },
     {
-      name: "ClawHub record without its source-native version",
+      name: "AuroHub record without its source-native version",
       mutate: (records) => {
         records.whatsapp!.resolvedVersion = records.whatsapp!.version;
         Reflect.deleteProperty(records.whatsapp!, "version");
@@ -2086,7 +2086,7 @@ process.stdout.write(sessionDir + "\\n");
       name: "installed package version differing from its record",
       mutate: (_records, installPaths) => {
         writeJson(join(installPaths.discord, "package.json"), {
-          name: "@o/discord",
+          name: "@aurotrone/discord",
           version: "2026.8.0",
         });
       },
@@ -2145,25 +2145,25 @@ process.stdout.write(sessionDir + "\\n");
         (records, paths) => {
           records.matrix = {
             ...records.whatsapp!,
-            clawhubPackage: "@o/matrix",
-            spec: "clawhub:@o/matrix@2026.8.1",
+            aurohubPackage: "@aurotrone/matrix",
+            spec: "aurohub:@aurotrone/matrix@2026.8.1",
           };
           writeJson(join(paths.whatsapp, "package.json"), {
-            name: "@o/matrix",
+            name: "@aurotrone/matrix",
             version: "2026.8.1",
           });
           delete records.whatsapp;
           const bravePath = join(paths.codex, "..", "brave-plugin");
           mkdirSync(bravePath, { recursive: true });
           writeJson(join(bravePath, "package.json"), {
-            name: "@o/brave-plugin",
+            name: "@aurotrone/brave-plugin",
             version: "2026.8.1",
           });
           records.brave = {
             ...records.codex!,
             installPath: bravePath,
-            resolvedName: "@o/brave-plugin",
-            spec: "@o/brave-plugin@2026.8.1",
+            resolvedName: "@aurotrone/brave-plugin",
+            spec: "@aurotrone/brave-plugin@2026.8.1",
           };
         },
         true,
@@ -2436,7 +2436,7 @@ process.stdout.write(JSON.stringify(result));
     ).toThrow(/retained retired sessionFile metadata/);
   });
 
-  it("accepts ClawHub npm-pack installs only inside the managed extensions root", () => {
+  it("accepts AuroHub npm-pack installs only inside the managed extensions root", () => {
     expect(() => assertConfiguredPluginState()).not.toThrow();
     withTempDirSync({ prefix: "o-upgrade-survivor-outside-" }, (root) => {
       expect(() =>

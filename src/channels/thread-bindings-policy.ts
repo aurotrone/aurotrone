@@ -1,8 +1,8 @@
 import {
   asNonNegativeFiniteNumber,
   MAX_DATE_TIMESTAMP_MS,
-} from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { resolveChannelAccountEntry } from "../routing/account-lookup.js";
 import { normalizeAccountId } from "../routing/session-key.js";

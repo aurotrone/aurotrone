@@ -13,8 +13,8 @@ import ai.o.app.chat.ChatController
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.drainWithMainLooper
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.content.Context
 import android.graphics.Bitmap
 import android.provider.Settings
@@ -173,8 +173,8 @@ class ChatCompletedWorkLayoutTest {
     // Select through the real owner rather than changing the shared screenshot session constant.
     model.switchChatSession(SESSION, "main")
     composeRule.setContent {
-      ClawDesignTheme {
-        Box(Modifier.size(width = 360.dp, height = 800.dp).background(ClawTheme.colors.canvas).clipToBounds()) {
+      AuroDesignTheme {
+        Box(Modifier.size(width = 360.dp, height = 800.dp).background(AuroTheme.colors.canvas).clipToBounds()) {
           if (chatVisible.value) {
             ChatScreen(
               viewModel = model,

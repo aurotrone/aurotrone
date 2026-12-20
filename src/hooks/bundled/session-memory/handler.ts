@@ -2,13 +2,13 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { formatErrorStackWithMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorStackWithMessage } from "@aurotrone/normalization-core/error-coercion";
 import {
   normalizeOptionalString,
   normalizeLowercaseStringOrEmpty,
   readNonBlankString,
-} from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   resolveAgentIdByWorkspacePath,
   resolveAgentDir,

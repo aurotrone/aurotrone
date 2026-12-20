@@ -1,7 +1,7 @@
-import type { ProviderRefusalReview } from "@o/llm-core/diagnostics";
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import type { AgentRunTimeoutPhase } from "@o/normalization-core/agent-run-terminal-outcome";
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import type { ProviderRefusalReview } from "@aurotrone/llm-core/diagnostics";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import type { AgentRunTimeoutPhase } from "@aurotrone/normalization-core/agent-run-terminal-outcome";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type { ReplyPayload } from "../../auto-reply/reply-payload.js";
 import type {
   CliSessionBinding,

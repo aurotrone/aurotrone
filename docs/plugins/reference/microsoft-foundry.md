@@ -14,7 +14,7 @@ Adds Microsoft Foundry model provider support to O.
 
 ## Distribution
 
-- Package: `@o/microsoft-foundry`
+- Package: `@aurotrone/microsoft-foundry`
 - Install route: included in Aurotrone
 
 ## Surface

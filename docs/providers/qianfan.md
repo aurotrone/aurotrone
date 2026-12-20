@@ -14,7 +14,7 @@ and config; Qianfan-specific values are below.
 | Property        | Value                                    |
 | --------------- | ---------------------------------------- |
 | Provider id     | `qianfan`                                |
-| Package         | `@o/qianfan-provider`             |
+| Package         | `@aurotrone/qianfan-provider`             |
 | Auth env var    | `QIANFAN_API_KEY` (`bce-v3/ALTAK-...`)   |
 | Onboarding flag | `--auth-choice qianfan-api-key`          |
 | Direct CLI flag | `--qianfan-api-key <key>`                |

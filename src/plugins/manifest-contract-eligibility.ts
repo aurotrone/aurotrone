@@ -1,4 +1,4 @@
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../config/types.o.js";
 import { isBundledProviderCompatContract } from "./bundled-provider-compat.js";
 import { normalizePluginsConfig } from "./config-state.js";

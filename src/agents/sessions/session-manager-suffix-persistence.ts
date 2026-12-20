@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   BACKGROUND_RESULT_PLACEMENT_CUSTOM_TYPE,
   isPendingBackgroundResultMessage,

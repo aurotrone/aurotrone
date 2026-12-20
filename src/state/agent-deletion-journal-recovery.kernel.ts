@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { DuplicateAgentError } from "../agents/agent-create-error.js";
 import { isTransientSqliteBackupPath } from "../infra/backup-volatile-filter.js";
 import { readLegacyMigrationReceiptFromDatabase } from "../infra/state-migrations.receipts.js";

@@ -1,4 +1,4 @@
-# @o/imessage
+# @aurotrone/imessage
 
 Official iMessage channel plugin for Aurotrone, using `imsg` on a signed-in Mac.
 
@@ -9,7 +9,7 @@ available.
 ## Install
 
 ```bash
-aurotrone plugins install @o/imessage
+aurotrone plugins install @aurotrone/imessage
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -25,5 +25,5 @@ enabling private API actions, and configuring local or remote-Mac operation:
 
 - Plugin id: `imessage`
 - Channel id: `imessage`
-- Package: `@o/imessage`
+- Package: `@aurotrone/imessage`
 - Minimum Aurotrone host: `2026.7.2`

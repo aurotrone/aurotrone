@@ -2,7 +2,7 @@ import { listAgentRoles } from "../agents/agent-roles.js";
 import { parseConfigSetPath, parseConfigSetValue } from "../cli/config-cli-path.js";
 import { DEFAULT_SECRET_PROVIDER_ALIAS } from "../config/types.secrets.js";
 import { escapeApprovalReviewJson } from "../infra/exec-approval-text-sanitize.js";
-import { formatNonClawHubInstallWarning } from "../plugins/install-provenance.js";
+import { formatNonAuroHubInstallWarning } from "../plugins/install-provenance.js";
 import { resolvePluginInstallSourcePlan } from "../plugins/install-source-plan.js";
 import { normalizeAgentIdStrict } from "../routing/session-key.js";
 import { isValidSecretRef } from "../secrets/ref-contract.js";
@@ -80,9 +80,9 @@ const SET_MODEL_RE =
 const GATEWAY_RE =
   /^(?:gateway\s+(?<sub>status|start|stop|restart)|(?<verb>start|stop|restart)\s+(?:the\s+)?gateway)$/i;
 const PLUGIN_SEARCH_RE =
-  /^(?:(?:plugins?|clawhub)\s+search|search\s+plugins?(?:\s+for)?)\s+(?<query>.+)$/i;
+  /^(?:(?:plugins?|aurohub)\s+search|search\s+plugins?(?:\s+for)?)\s+(?<query>.+)$/i;
 const PLUGIN_INSTALL_RE =
-  /^(?:plugins?\s+install|install\s+(?:(?<source>npm|clawhub)\s+)?plugins?)\s+(?<spec>\S+)$/i;
+  /^(?:plugins?\s+install|install\s+(?:(?<source>npm|aurohub)\s+)?plugins?)\s+(?<spec>\S+)$/i;
 const PLUGIN_UNINSTALL_RE =
   /^(?:plugins?\s+(?:uninstall|remove)|(?:uninstall|remove)\s+plugins?)\s+(?<pluginId>[A-Za-z0-9_.@/-]+)$/i;
 const CHANNEL_CONNECT_RE =
@@ -111,7 +111,7 @@ const SIMPLE_COMMANDS: ReadonlyArray<readonly [readonly string[] | RegExp, Syste
     ],
     [["tui", "open tui", "chat"], { kind: "open-tui" }],
     [["quit", "exit"], { kind: "none", message: "Aurotrone retracts into shell. Bye." }],
-    [/^(?:(?:plugins?|clawhub)\s+list|list\s+plugins?)$/i, { kind: "plugin-list" }],
+    [/^(?:(?:plugins?|aurohub)\s+list|list\s+plugins?)$/i, { kind: "plugin-list" }],
     [/^(?:channels|list\s+channels|show\s+channels)$/i, { kind: "channel-list" }],
     [/^(?:configure|set\s*up|setup)\s+skills$/i, { kind: "skills-setup" }],
     [
@@ -239,7 +239,7 @@ export function parseSystemAgentOperation(input: string): SystemAgentOperation {
   if (!trimmed) {
     return {
       kind: "none",
-      message: "Tiny claw tap: say status, doctor, models, agents, or talk to agent.",
+      message: "Tiny auro tap: say status, doctor, models, agents, or talk to agent.",
     };
   }
   for (const [commands, operation] of SIMPLE_COMMANDS) {
@@ -460,7 +460,7 @@ export function describeSystemAgentPersistentOperation(operation: SystemAgentOpe
       return [
         `install plugin ${spec}`,
         plan.ok && plan.acknowledgement
-          ? formatNonClawHubInstallWarning({ ...plan.acknowledgement, spec })
+          ? formatNonAuroHubInstallWarning({ ...plan.acknowledgement, spec })
           : undefined,
         operation.capabilityReview?.description,
       ]
@@ -468,7 +468,7 @@ export function describeSystemAgentPersistentOperation(operation: SystemAgentOpe
         .join("\n\n");
     }
     case "template-install":
-      return `add ClawHub Template ${operation.source.packageName}@${operation.source.version} as agent ${operation.agentId} using reviewed plan ${operation.planIntegrity}`;
+      return `add AuroHub Template ${operation.source.packageName}@${operation.source.version} as agent ${operation.agentId} using reviewed plan ${operation.planIntegrity}`;
     case "plugin-activate-artifact":
       return `install the trusted plugin artifact ${operation.path} (SHA256 ${operation.sha256}), including its declared capabilities and native UI; restart the Gateway to load it`;
     case "plugin-uninstall":

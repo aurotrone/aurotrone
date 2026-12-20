@@ -17,7 +17,7 @@ import {
 type Source = Parameters<typeof sessionPersonalProfileId>[0];
 const creator: SessionCreatedActor = { type: "human", source: "profile", id: "profile-creator" };
 const human = (id?: string, label?: string): SessionActor => ({ type: "human", id, label });
-const spawningAgent: SessionCreatedActor = { type: "agent", id: "roboclaw" };
+const spawningAgent: SessionCreatedActor = { type: "agent", id: "roboauro" };
 const owned = (actor: SessionActor, createdActor: SessionCreatedActor = creator): Source => ({
   owner: { actor },
   createdActor,

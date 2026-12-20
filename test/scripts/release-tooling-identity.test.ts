@@ -135,8 +135,8 @@ describe("release tooling identity", () => {
     });
   });
 
-  it("rejects retired Tideclaw tooling even when prevalidated", () => {
-    const identity = executing("tideclaw/alpha/2026-08-21-1200Z");
+  it("rejects retired Tideauro tooling even when prevalidated", () => {
+    const identity = executing("tideauro/alpha/2026-08-21-1200Z");
     expect(() => resolveReleaseToolingIdentity({ ...identity, workflowContract: "2" })).toThrow(
       "Alpha releases are retired;",
     );

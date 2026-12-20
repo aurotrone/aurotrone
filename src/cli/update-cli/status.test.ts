@@ -794,7 +794,7 @@ it.each([true, false])("unreadable migration preserves availability (JSON: %s)",
       {
         pluginId: "codex",
         reason: "The configured plugin package is missing.",
-        command: "aurotrone plugins install @o/codex",
+        command: "aurotrone plugins install @aurotrone/codex",
       },
     ],
   });

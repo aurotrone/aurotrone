@@ -1,5 +1,5 @@
 import path from "node:path";
-import { resolvePathPrefix } from "@o/fs-safe/advanced";
+import { resolvePathPrefix } from "@aurotrone/fs-safe/advanced";
 import { resolveRootPath } from "../infra/boundary-path.js";
 import { resolveFilesystemPathPair } from "../infra/fs-safe-filesystem-worker.js";
 import { FsSafeError } from "../infra/fs-safe.js";

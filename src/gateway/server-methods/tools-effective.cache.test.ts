@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { commandResult } from "../../agents/github-identity.test-support.js";
 import {

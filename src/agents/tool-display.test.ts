@@ -268,7 +268,7 @@ describe("tool display details", () => {
       ["git status", "/Users/peter/Projects/o", "check git status (repo)"],
       [
         "command -v discrawl",
-        "/root/.aurotrone/sandboxes/agent-clawsweeper-sandbox-discor-766423d0",
+        "/root/.aurotrone/sandboxes/agent-aurosweeper-sandbox-discor-766423d0",
         "command -v discrawl",
       ],
     ] as const) {

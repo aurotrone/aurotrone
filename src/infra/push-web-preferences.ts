@@ -1,7 +1,7 @@
-import { asSafeIntegerInRange } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asSafeIntegerInRange } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type {
   NotificationSessionScope,
   WebPushDetailLevel,

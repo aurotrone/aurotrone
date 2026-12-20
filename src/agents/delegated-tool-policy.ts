@@ -1,4 +1,4 @@
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { createRuntimeConfigReader } from "../config/runtime-snapshot.js";
 import type { SessionEntry } from "../config/sessions/types.js";
 import type { AgentConfig } from "../config/types.agents.js";

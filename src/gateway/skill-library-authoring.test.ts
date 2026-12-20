@@ -25,7 +25,7 @@ import {
   prepareGatewaySkillLibraryTurn,
 } from "./skill-library-authoring.js";
 
-// mock-isolation: ordinary authoring must not load archive or ClawHub import machinery.
+// mock-isolation: ordinary authoring must not load archive or AuroHub import machinery.
 vi.mock("../skills/library/import.js", () => {
   throw new Error("ordinary skill authoring must not load archive import runtime");
 });

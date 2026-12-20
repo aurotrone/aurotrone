@@ -1521,7 +1521,7 @@ describe("Codex app-server thread lifecycle bindings", () => {
     await expect(retainThread(client, started)).resolves.toBe(true);
 
     params.contextEngine = {
-      info: { id: "lossless-claw", name: "Lossless Claw", ownsCompaction: true },
+      info: { id: "lossless-auro", name: "Lossless Auro", ownsCompaction: true },
       assemble: vi.fn(),
       compact: vi.fn(),
     } as never;
@@ -1537,7 +1537,7 @@ describe("Codex app-server thread lifecycle bindings", () => {
     ]);
     expect(rotated).toMatchObject({
       threadId: "thread-warm-context-2",
-      contextEngine: { engineId: "lossless-claw" },
+      contextEngine: { engineId: "lossless-auro" },
       lifecycle: { action: "started", rotatedContextEngineBinding: true },
     });
   });
@@ -2975,9 +2975,9 @@ describe("Codex app-server thread lifecycle bindings", () => {
     await writeEmptyToolsBinding(sessionFile, workspaceDir, {
       contextEngine: {
         schemaVersion: 1,
-        engineId: "lossless-claw",
+        engineId: "lossless-auro",
         policyFingerprint:
-          '{"schemaVersion":1,"engineId":"lossless-claw","ownsCompaction":true,"contextTokenBudget":400000,"projectionMaxChars":1000000}',
+          '{"schemaVersion":1,"engineId":"lossless-auro","ownsCompaction":true,"contextTokenBudget":400000,"projectionMaxChars":1000000}',
       },
     });
 

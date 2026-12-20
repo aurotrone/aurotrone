@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { configureFsSafeNative } from "@o/fs-safe/config";
+import { configureFsSafeNative } from "@aurotrone/fs-safe/config";
 import { readInstalledSkill } from "../../agents/installed-skill-catalog.js";
 import { prepareInstalledSkillCatalog } from "../../agents/installed-skill-runtime.js";
 import { resolveSkillDiscoveryLimits } from "../loading/skill-root-discovery.js";

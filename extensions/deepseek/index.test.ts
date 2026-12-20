@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred } from "o/plugin-sdk/concurrency-runtime";
 import type { Context, Model, StreamFunction } from "o/plugin-sdk/llm";
 import { createAssistantMessageEventStream } from "o/plugin-sdk/llm";

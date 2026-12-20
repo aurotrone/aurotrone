@@ -228,7 +228,7 @@ describe("scheduled mobile store release notifications", () => {
       redirect: "error",
       abortable: true,
       body: {
-        content: `✅ **${platform} release uploaded successfully**\n${detail}\n[**View run ↗**](https://github.com/o/o/actions/runs/123/attempts/1)`,
+        content: `✅ **${platform} release uploaded successfully**\n${detail}\n[**View run ↗**](https://github.com/aurotrone/aurotrone/actions/runs/123/attempts/1)`,
         flags: 4,
         allowed_mentions: { parse: [] },
       },
@@ -339,7 +339,7 @@ describe("scheduled mobile store release notifications", () => {
     });
     expect(result.status, result.output).toBe(0);
     expect(result.posts[0]?.body?.content).toBe(
-      "⚠️ **Android release needs attention**\nThe workflow failed during Qualify phone and controlled Wear boundary. The store release job was skipped; upload was not started.\n[**View run ↗**](https://github.com/o/o/actions/runs/123/attempts/1)",
+      "⚠️ **Android release needs attention**\nThe workflow failed during Qualify phone and controlled Wear boundary. The store release job was skipped; upload was not started.\n[**View run ↗**](https://github.com/aurotrone/aurotrone/actions/runs/123/attempts/1)",
     );
   });
 

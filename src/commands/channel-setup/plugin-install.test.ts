@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createRequireRecord, bundledPluginRoot } from "o/plugin-sdk/test-fixtures";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../../test/helpers/temp-dir.js";
@@ -105,7 +105,7 @@ import {
   loadChannelSetupPluginRegistrySnapshotForChannel,
 } from "./plugin-install.js";
 
-const bundledChatNpmSpec = "@o/bundled-chat@1.2.3";
+const bundledChatNpmSpec = "@aurotrone/bundled-chat@1.2.3";
 const bundledChatIntegrity = "sha512-bundled-chat";
 const bundledChatForkNpmSpec = "@vendor/bundled-chat-fork@1.2.3";
 const bundledChatForkIntegrity = "sha512-vendor-bundled-chat-fork";
@@ -450,7 +450,7 @@ describe("ensureChannelSetupPluginInstalled", () => {
     {
       scenario: "falls back to local path when the npm target is not published",
       code: PLUGIN_INSTALL_ERROR_CODE.NPM_PACKAGE_NOT_FOUND,
-      error: "Package not found on npm: @o/bundled-chat@1.2.3",
+      error: "Package not found on npm: @aurotrone/bundled-chat@1.2.3",
       fallback: true,
     },
     {
@@ -532,7 +532,7 @@ describe("ensureChannelSetupPluginInstalled", () => {
           blurb: "WeCom channel",
         },
         install: {
-          npmSpec: "@o/wecom@2026.4.23",
+          npmSpec: "@aurotrone/wecom@2026.4.23",
         },
       };
       installPluginFromNpmSpec.mockResolvedValue({

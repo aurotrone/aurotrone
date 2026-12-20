@@ -1,10 +1,10 @@
-import { MAX_IMAGE_BYTES } from "@o/media-core/constants";
-import { timestampMsToIsoString } from "@o/normalization-core/number-coercion";
+import { MAX_IMAGE_BYTES } from "@aurotrone/media-core/constants";
+import { timestampMsToIsoString } from "@aurotrone/normalization-core/number-coercion";
 import {
   sliceUtf16Safe,
   truncateUtf16Safe,
   truncateWithMarker,
-} from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/utf16-slice";
 import {
   buildSessionContext,
   iterateSessionContextEntries,

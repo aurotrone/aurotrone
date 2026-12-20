@@ -1,5 +1,5 @@
 import childProcess from "node:child_process";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { shortenHomeInString, shortenHomePath } from "../utils.js";
 import { hasErrnoCode } from "./errno.js";

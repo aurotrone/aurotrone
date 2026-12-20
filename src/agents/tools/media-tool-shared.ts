@@ -1,9 +1,9 @@
 import path from "node:path";
-import { safeFileURLToPath } from "@o/fs-safe/advanced";
-import { normalizeInboundPathRoots } from "@o/media-core/inbound-path-policy";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { safeFileURLToPath } from "@aurotrone/fs-safe/advanced";
+import { normalizeInboundPathRoots } from "@aurotrone/media-core/inbound-path-policy";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import {
   findCapabilityProviderById,
   resolveCapabilityModelRefForProviders,

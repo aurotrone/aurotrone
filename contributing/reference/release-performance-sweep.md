@@ -18,7 +18,7 @@ Two audits are combined here:
   `profile=smoke`, mock-provider lane. Most tag rows are one sample; the
   `v2026.5.27` and `v2026.5.28` rows use the latest repeat-3 release-branch
   artifacts.
-- **Earlier April context:** published `clawgrit-reports` mock-provider
+- **Earlier April context:** published `aurogrit-reports` mock-provider
   baselines from `v2026.4.1` through `v2026.5.2`, used only to avoid treating
   the broken late-April releases as the public performance baseline.
 - **Install footprint sweep:** fresh `npm install --ignore-scripts` installs
@@ -32,7 +32,7 @@ Two audits are combined here:
 The main performance sweep uses one smoke sample per tag, except the
 `v2026.5.27` and `v2026.5.28` rows, which use the latest repeat-3
 release-branch artifacts. Earlier April context uses published repeat-3
-medians from `clawgrit-reports`. Treat the numbers as trend evidence and
+medians from `aurogrit-reports`. Treat the numbers as trend evidence and
 regression-hunting signal, not as release-gate statistics.
 </Warning>
 
@@ -109,7 +109,7 @@ Do not use the late-April broken rows as public performance baselines.
 `14x`-style deltas mostly describe the recovery from a bad release line.
 
 For the blog narrative, use the earlier April published baseline as scale.
-The baseline is `v2026.4.14` from the published `clawgrit-reports`
+The baseline is `v2026.4.14` from the published `aurogrit-reports`
 mock-provider run (repeat 3; that run failed only because the diagnostic
 timeline was not emitted, so the cold, warm, and RSS medians are still useful
 as rough scale). Treat this as narrative context, not a release-gate

@@ -14,8 +14,8 @@ Aurotrone ClickClack channel plugin.
 
 ## Distribution
 
-- Package: `@o/clickclack`
-- Install route: npm or ClawHub: `@o/clickclack`
+- Package: `@aurotrone/clickclack`
+- Install route: npm or AuroHub: `@aurotrone/clickclack`
 
 ## Surface
 

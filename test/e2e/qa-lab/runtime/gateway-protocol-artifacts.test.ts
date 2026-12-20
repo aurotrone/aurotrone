@@ -61,8 +61,8 @@ describe("Gateway protocol artifact producer", () => {
   it("loads installed artifacts through their public package specifiers", () => {
     const script = buildInstalledProtocolInspectionScript();
 
-    expect(script).toContain('from "@o/gateway-protocol"');
-    expect(script).toContain('from "@o/gateway-protocol/schema"');
+    expect(script).toContain('from "@aurotrone/gateway-protocol"');
+    expect(script).toContain('from "@aurotrone/gateway-protocol/schema"');
     expect(script).not.toContain("dist/index.mjs");
     expect(script).not.toContain("dist/schema.mjs");
   });

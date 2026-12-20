@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { AsyncLocalStorage, AsyncResource } from "node:async_hooks";
 import { promiseHooks } from "node:v8";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import { createDeferredCore } from "../shared/deferred.js";
 import { collectForRetentionCheck } from "../test-utils/retention.js";

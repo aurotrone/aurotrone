@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
-import { expectDefined } from "@o/normalization-core";
-import { asPositiveSafeInteger } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asPositiveSafeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { captureSessionActorTranscriptRead } from "../config/sessions/session-actor-transcript-read.js";
 import type {
   PaginatedSessionHistory,

@@ -49,7 +49,7 @@ describe("approved invite re-redemption", () => {
       {
         ...body,
         proof: await computeRedemptionProof(f.proofKey, {
-          claw_id: body.claw_id,
+          auro_id: body.auro_id,
           invite_id: body.invite_id,
           account_id: body.account_id,
           device_pub: body.device_pub,

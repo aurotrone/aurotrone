@@ -1,4 +1,4 @@
-import { isRecord as isProxyTlsRecord } from "@o/normalization-core/record-coerce";
+import { isRecord as isProxyTlsRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveActiveManagedProxyTlsOptions } from "./active-managed-proxy-tls.js";
 import type { ManagedProxyTlsOptions } from "./proxy-tls.js";
 

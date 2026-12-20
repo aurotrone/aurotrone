@@ -34,7 +34,7 @@ describe("MSIX isolated desktop diagnostics", () => {
   const platform = Object.getOwnPropertyDescriptor(process, "platform")!;
   beforeEach(() => {
     Object.defineProperty(process, "platform", { ...platform, value: "win32" });
-    vi.stubEnv("CLAWCTL_GATEWAY_ISOLATION", "enabled");
+    vi.stubEnv("AUROCTL_GATEWAY_ISOLATION", "enabled");
   });
   afterEach(() => {
     Object.defineProperty(process, "platform", platform);
@@ -57,7 +57,7 @@ describe("MSIX isolated desktop diagnostics", () => {
           expect(stderr).toHaveBeenCalledWith(expect.stringContaining("Windows Hub"));
           expect(stderr).toHaveBeenCalledWith(
             expect.stringContaining(
-              "computer.act support is pending: https://github.com/o/o-windows-node/issues/1871",
+              "computer.act support is pending: https://github.com/aurotrone/aurotrone-windows-node/issues/1871",
             ),
           );
           expect(stdout).not.toHaveBeenCalled();
@@ -76,7 +76,7 @@ describe("MSIX isolated desktop diagnostics", () => {
     { platform: "win32", isolation: "enabled", commands: ["system.which"] },
   ] as const)("does not warn for an unaffected node (%j)", async (scenario) => {
     Object.defineProperty(process, "platform", { ...platform, value: scenario.platform });
-    vi.stubEnv("CLAWCTL_GATEWAY_ISOLATION", scenario.isolation);
+    vi.stubEnv("AUROCTL_GATEWAY_ISOLATION", scenario.isolation);
     mocks.nodeHostCommands = [...scenario.commands];
     const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
     await expectStartupTimeout();

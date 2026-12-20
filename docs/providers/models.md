@@ -62,7 +62,7 @@ For the full provider catalog and advanced configuration, see
 
 ## Additional provider variants
 
-- `anthropic-vertex` - install `@o/anthropic-vertex-provider` for implicit Anthropic on Google Vertex support. That support applies when Vertex credentials are available. There is no separate onboarding auth choice.
+- `anthropic-vertex` - install `@aurotrone/anthropic-vertex-provider` for implicit Anthropic on Google Vertex support. That support applies when Vertex credentials are available. There is no separate onboarding auth choice.
 - `copilot-proxy` - local VS Code Copilot Proxy bridge. Use `aurotrone onboard --auth-choice copilot-proxy`.
 - `google-gemini-cli` - optional explicit runtime for standard `google/*` models. It requires a local `gemini` install and a supported Gemini API key profile. New Gemini CLI or Antigravity OAuth setup is not offered.
 

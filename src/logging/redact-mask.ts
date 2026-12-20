@@ -1,4 +1,4 @@
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 
 const DEFAULT_REDACT_MIN_LENGTH = 18;
 const DEFAULT_REDACT_KEEP_START = 6;

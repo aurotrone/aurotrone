@@ -18,7 +18,7 @@ import {
 import { seedInstalledPluginIndex } from "./test-helpers/installed-plugin-index.js";
 import { writeManagedNpmPlugin } from "./test-helpers/managed-npm-plugin.js";
 
-const PACKAGE_NAME = "@o/discord";
+const PACKAGE_NAME = "@aurotrone/discord";
 const PLUGIN_ID = "discord";
 const managedPlugin = { packageName: PACKAGE_NAME, pluginId: PLUGIN_ID };
 const tempDirs = useAutoCleanupTempDirTracker((cleanup) =>
@@ -146,7 +146,7 @@ describe("managed npm generation-dir loader precedence", () => {
     orderInstalls(olderPackageDir, recentPackageDir);
     writeManagedNpmPlugin({
       stateDir,
-      packageName: "@o/unrelated",
+      packageName: "@aurotrone/unrelated",
       pluginId: "unrelated",
       version: "1.0.0",
       layout: "legacy",

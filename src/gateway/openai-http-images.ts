@@ -1,9 +1,9 @@
-import { estimateBase64DecodedBytes } from "@o/media-core/base64";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { ImageContent } from "../agents/command/types.js";
 import { extractImageContentFromSource, type InputImageSource } from "../media/input-files.js";
 import type { resolveOpenAiChatCompletionsLimits } from "./openai-compatible-input-limits.js";

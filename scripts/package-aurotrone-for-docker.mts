@@ -42,7 +42,7 @@ const DEFAULT_TIMEOUT_KILL_AFTER_MS = 5_000;
 const PROCESS_GROUP_EXIT_POLL_MS = 25;
 const POST_FORCE_KILL_WAIT_MS = 1_000;
 const DEFAULT_CAPTURED_STDOUT_MAX_BYTES = 1024 * 1024;
-const AI_RUNTIME_PACKAGE = "@o/ai";
+const AI_RUNTIME_PACKAGE = "@aurotrone/ai";
 const AI_RUNTIME_BACKUP_DIR = ".aurotrone-ai-package-backup";
 
 type KillChild = (signal: NodeJS.Signals) => void;
@@ -537,10 +537,10 @@ export async function prepareBundledAiRuntimePackage(
     return async () => {};
   }
   if (!hasAiRuntimeWorkspace) {
-    throw new Error("@o/ai dependency requires the packages/ai workspace");
+    throw new Error("@aurotrone/ai dependency requires the packages/ai workspace");
   }
   if (typeof aiRuntimeDependency !== "string") {
-    throw new Error("root package.json must declare @o/ai as a dependency");
+    throw new Error("root package.json must declare @aurotrone/ai as a dependency");
   }
 
   try {
@@ -627,7 +627,7 @@ export async function prepareBundledAiRuntimePackage(
       .map((filename) => path.join(outputDir, filename));
     if (packedAiTarballs.length !== 1) {
       throw new Error(
-        `expected one packed @o/ai tarball in ${outputDir}, found ${packedAiTarballs.length}`,
+        `expected one packed @aurotrone/ai tarball in ${outputDir}, found ${packedAiTarballs.length}`,
       );
     }
 
@@ -654,11 +654,11 @@ export async function prepareBundledAiRuntimePackage(
       version?: unknown;
     };
     if (typeof stagedPackageJson.version !== "string" || !stagedPackageJson.version) {
-      throw new Error("packed @o/ai package must declare a version");
+      throw new Error("packed @aurotrone/ai package must declare a version");
     }
     const alignedDependencies = validateBundledPackageDependencyAlignment({
       bundledDependencies: stagedPackageJson.dependencies,
-      bundledPackageLabel: "packed @o/ai",
+      bundledPackageLabel: "packed @aurotrone/ai",
       rootDependencies: packageJson.dependencies,
     });
     for (const [name, version] of alignedDependencies) {

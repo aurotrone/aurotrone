@@ -1,5 +1,5 @@
 {
-  "name": "@o/github",
+  "name": "@aurotrone/github",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone GitHub link reader plugin",
@@ -10,11 +10,11 @@
   "homepage": "https://docs.o.ai/plugins/github",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o",
+    "url": "https://github.com/aurotrone/aurotrone",
     "directory": "extensions/github"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

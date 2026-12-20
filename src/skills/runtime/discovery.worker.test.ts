@@ -408,8 +408,8 @@ it("preserves programmatic native policy across filesystem worker reuse", async 
       import assert from "node:assert/strict";
       import fs from "node:fs/promises";
       import path from "node:path";
-      import { configureFsSafeNative } from "@o/fs-safe/config";
-      import { FsSafeError } from "@o/fs-safe/errors";
+      import { configureFsSafeNative } from "@aurotrone/fs-safe/config";
+      import { FsSafeError } from "@aurotrone/fs-safe/errors";
       const refresh = await import(process.argv[1]);
       const { getTrackedWorkerLifecycleSnapshot } = await import(process.argv[2]);
       const directory = process.argv[3];

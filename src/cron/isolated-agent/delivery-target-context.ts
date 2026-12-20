@@ -1,4 +1,4 @@
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { resolveSessionThreadInfo } from "../../channels/plugins/session-conversation.js";
 import { extractDeliveryInfoBatch } from "../../config/sessions/delivery-info.js";
 import { resolveAgentMainSessionKey } from "../../config/sessions/main-session.js";

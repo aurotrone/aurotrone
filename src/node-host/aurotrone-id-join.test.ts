@@ -50,7 +50,7 @@ const world = await buildWorld();
 const target = {
   hostname: world.binding.body.hostname,
   pin: {
-    claw_id: world.binding.body.claw_id,
+    auro_id: world.binding.body.auro_id,
     root_fp: await fingerprint(world.rootPub),
     binding_seq: 1,
   },
@@ -61,7 +61,7 @@ const target = {
 const link = buildNodeJoinLink({
   invite_id: "12".repeat(16),
   secret: new Uint8Array(32).fill(42),
-  claw_id: target.pin.claw_id,
+  auro_id: target.pin.auro_id,
   root_fp: target.pin.root_fp,
   hostname: target.hostname,
   relay_url: target.relayUrl,
@@ -122,7 +122,7 @@ test("--service connects once then installs the saved target with the selected c
   );
 });
 test("failed admission preserves the saved endpoint and never installs", async () => {
-  mocks.enroll.mockRejectedValueOnce(new Error("Possible claw substitution"));
+  mocks.enroll.mockRejectedValueOnce(new Error("Possible auro substitution"));
   await expect(runNodeJoin(link, { service: true })).rejects.toThrow("substitution");
   expect(mocks.run).not.toHaveBeenCalled();
   expect(mocks.install).not.toHaveBeenCalled();
@@ -156,7 +156,7 @@ test("does not install after a runner exits without a successful first hello", a
   expect(mocks.install).not.toHaveBeenCalled();
 });
 
-const v2Link = `o-node://build.example/join#${new URLSearchParams({ v: "2", clawId: "c:build", generation: "g2", bindingDigest: "A".repeat(43), inviteId: "fbcf4bfb-3a7f-46b8-b817-22218c9f69bf", secret: "B".repeat(42) + "A" })}`;
+const v2Link = `o-node://build.example/join#${new URLSearchParams({ v: "2", auroId: "c:build", generation: "g2", bindingDigest: "A".repeat(43), inviteId: "fbcf4bfb-3a7f-46b8-b817-22218c9f69bf", secret: "B".repeat(42) + "A" })}`;
 
 test("v2 service join passes the selected manifest and does not hand off the invitation or request capability", async () => {
   const enrolled = { v: 2, requestId: "synthetic-request-capability" };
@@ -169,7 +169,7 @@ test("v2 service join passes the selected manifest and does not hand off the inv
   });
   expect(mocks.enrollV2).toHaveBeenCalledWith(
     expect.objectContaining({
-      link: expect.objectContaining({ clawId: "c:build", generation: "g2" }),
+      link: expect.objectContaining({ auroId: "c:build", generation: "g2" }),
       description: { display_name: "Build", platform: process.platform, ...prepared.manifest },
       discoveryUrl: "https://v2.example",
     }),
@@ -207,7 +207,7 @@ test("v2 never falls back to legacy enrollment or service install on refusal", a
 const savedV2 = {
   v: 2,
   hostname: "build.example",
-  clawId: "c:build",
+  auroId: "c:build",
   generation: "g2",
   discoveryUrl: "https://v2.example",
 };
@@ -238,7 +238,7 @@ test("v2 join keeps the saved node when its admission cannot be confirmed", asyn
   expect(mocks.run).not.toHaveBeenCalled();
 });
 
-test("v2 join enrolls again after the owner removed the node or reset the claw", async () => {
+test("v2 join enrolls again after the owner removed the node or reset the auro", async () => {
   const enrolled = { v: 2, requestId: "synthetic-request-capability" };
   mocks.enrollV2.mockResolvedValue(enrolled);
   mocks.load.mockResolvedValueOnce({

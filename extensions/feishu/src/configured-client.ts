@@ -1,9 +1,9 @@
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { resolveFeishuRuntimeAccount } from "./accounts.js";
 import { createFeishuClient } from "./client.js";
 
 export function createConfiguredFeishuClient(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   accountId?: string;
 }): ReturnType<typeof createFeishuClient> {
   const account = resolveFeishuRuntimeAccount(params);

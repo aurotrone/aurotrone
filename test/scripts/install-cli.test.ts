@@ -254,7 +254,7 @@ case "$*" in
 esac
 `,
     );
-    const prefix = join(f.root, "it's home", "open claw");
+    const prefix = join(f.root, "it's home", "open auro");
     const binDir = join(prefix, "bin");
     const originalPath = pathReady ? `${binDir}:/usr/bin:/bin` : "/usr/bin:/bin";
     const result = f.run(
@@ -846,7 +846,7 @@ esac
                 name: "aurotrone",
                 status: "start",
                 method: "git",
-                repo: "https://github.com/o/o.git",
+                repo: "https://github.com/aurotrone/aurotrone.git",
               },
               { event: "step", name: "aurotrone", status: "ok", method: "git" },
             ],

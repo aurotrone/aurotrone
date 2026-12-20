@@ -14,8 +14,8 @@ Aurotrone iMessage channel plugin using imsg on a signed-in Mac.
 
 ## Distribution
 
-- Package: `@o/imessage`
-- Install route: npm or ClawHub: `@o/imessage`
+- Package: `@aurotrone/imessage`
+- Install route: npm or AuroHub: `@aurotrone/imessage`
 
 ## Surface
 

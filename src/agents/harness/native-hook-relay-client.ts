@@ -1,5 +1,5 @@
 import { request as httpRequest } from "node:http";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { isSqliteLockError } from "../../infra/sqlite-error-diagnostics.js";
 import { isPidDefinitelyDead } from "../../shared/pid-alive.js";
 import { sleep } from "../../utils/sleep.js";

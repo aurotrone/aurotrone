@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { confirm } from "@clack/prompts";
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { stylePromptMessage } from "../../packages/terminal-core/src/prompt-style.js";
 import { createAgentCleanupScope } from "../agents/run-cleanup-timeout.js";
 import { callGatewayFromCliWithTransport } from "../cli/gateway-rpc.js";

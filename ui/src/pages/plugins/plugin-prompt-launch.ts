@@ -307,7 +307,7 @@ export function createPluginPromptLaunch(host: {
         reportLookupFailure();
         return;
       }
-      if (catalog.detail.origin !== "clawhub") {
+      if (catalog.detail.origin !== "aurohub") {
         return;
       }
       const encoder = new TextEncoder();

@@ -1,5 +1,5 @@
-import type { UnifiedModelCatalogEntry } from "@o/model-catalog-core/model-catalog-types";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import type { UnifiedModelCatalogEntry } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { MediaGenerationCatalogKind } from "../../packages/media-generation-core/src/catalog.js";
 import type { AuthProfileStore } from "../agents/auth-profiles/types.js";
 import {

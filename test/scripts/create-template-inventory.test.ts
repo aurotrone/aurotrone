@@ -72,7 +72,7 @@ it("uses agent-scoped skills, resolved install records, and the single request d
           name: "managed",
           source: "o-managed",
           eligible: true,
-          clawhub: { valid: true, slug: "brief", ownerHandle: "vendor", installedVersion: "1.0.2" },
+          aurohub: { valid: true, slug: "brief", ownerHandle: "vendor", installedVersion: "1.0.2" },
         },
         {
           name: "local",
@@ -85,11 +85,11 @@ it("uses agent-scoped skills, resolved install records, and the single request d
           source: "o-managed",
           eligible: true,
           blockedByAgentFilter: true,
-          clawhub: { valid: true, slug: "hidden", installedVersion: "1.0.0" },
+          aurohub: { valid: true, slug: "hidden", installedVersion: "1.0.0" },
         },
       ],
     },
-    "plugins inspect": ["clawhub:DemoAlias@latest", "clawhub:demo"].map((spec, index) => ({
+    "plugins inspect": ["aurohub:DemoAlias@latest", "aurohub:demo"].map((spec, index) => ({
       plugin: {
         id: "adapter" + index,
         origin: "global",
@@ -97,9 +97,9 @@ it("uses agent-scoped skills, resolved install records, and the single request d
         trust: { installSpec: spec },
       },
       install: {
-        source: "clawhub",
+        source: "aurohub",
         spec,
-        clawhubPackage: "@vendor/adapter" + index,
+        aurohubPackage: "@vendor/adapter" + index,
         version: "2.1.3",
       },
     })),
@@ -185,10 +185,10 @@ it("uses agent-scoped skills, resolved install records, and the single request d
     draftPath: path,
     skills: {
       workspace: [{ name: "local", path: "skills/actual-dir" }],
-      clawhub: [{ name: "managed", ref: "@vendor/brief", version: "1.0.2" }],
+      aurohub: [{ name: "managed", ref: "@vendor/brief", version: "1.0.2" }],
     },
     plugins: {
-      clawhub: [0, 1].map((i) => ({
+      aurohub: [0, 1].map((i) => ({
         id: "adapter" + i,
         ref: "@vendor/adapter" + i,
         version: "2.1.3",
@@ -256,8 +256,8 @@ it("uses agent-scoped skills, resolved install records, and the single request d
   );
   const reviewedManifest = (snapshot: typeof review) =>
     parseTemplateMarkdown(
-      Buffer.from(snapshot.files.find((file) => file.path === "CLAW.md")!.content!),
-      "CLAW.md",
+      Buffer.from(snapshot.files.find((file) => file.path === "AURO.md")!.content!),
+      "AURO.md",
     );
   expect(reviewedManifest(review)).toMatchObject({
     value: {

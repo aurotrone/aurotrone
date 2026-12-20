@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { expectDefined, isRecord } from "@o/normalization-core";
+import { expectDefined, isRecord } from "@aurotrone/normalization-core";
 import { expect, vi } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import { createPluginStateKeyedStore } from "../../plugin-state/plugin-state-store.js";

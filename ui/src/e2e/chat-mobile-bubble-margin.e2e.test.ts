@@ -139,8 +139,8 @@ suite.define(() => {
       const measure = () => measureMargin(page, testCase);
       const imageSize = "imageSize" in testCase ? testCase.imageSize : undefined;
       await page.bringToFront();
-      if (testCase.id === "clawhub") {
-        await expectBrowser(activePane.locator(".chat-thread .chat-clawhub-card")).toHaveAttribute(
+      if (testCase.id === "aurohub") {
+        await expectBrowser(activePane.locator(".chat-thread .chat-aurohub-card")).toHaveAttribute(
           "aria-busy",
           "false",
         );
@@ -181,8 +181,8 @@ suite.define(() => {
             )
             .toBe(true);
         }
-        if (testCase.id === "clawhub") {
-          await expectBrowser(activePane.locator(".chat-clawhub-card")).toHaveAttribute(
+        if (testCase.id === "aurohub") {
+          await expectBrowser(activePane.locator(".chat-aurohub-card")).toHaveAttribute(
             "aria-busy",
             "false",
           );

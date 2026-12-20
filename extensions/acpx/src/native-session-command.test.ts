@@ -1,4 +1,4 @@
-import { listAgentSessions } from "acpx/runtime";
+import { listAgentSessions } from "@aurotrone/acpx-cli/runtime";
 import type { PluginCommandContext } from "o/plugin-sdk/plugin-entry";
 import { createTestPluginApi } from "o/plugin-sdk/plugin-test-api";
 import { createPluginRuntimeMock } from "o/plugin-sdk/plugin-test-runtime";
@@ -9,8 +9,8 @@ import { AcpRuntimeError, type OPluginApi } from "../runtime-api.js";
 import { createAcpNativeSessionControls } from "./harness.js";
 import { createAcpxNativeSessionCommand, type AcpxSessionAgent } from "./native-session-command.js";
 
-vi.mock("acpx/runtime", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("acpx/runtime")>()),
+vi.mock("@aurotrone/acpx-cli/runtime", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/acpx-cli/runtime")>()),
   listAgentSessions: vi.fn(),
 }));
 

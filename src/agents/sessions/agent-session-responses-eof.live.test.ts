@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
 import type { ResponseStreamEvent } from "openai/resources/responses/responses.js";
 import type { Context, Model } from "o/plugin-sdk/llm";
 import { Type } from "typebox";

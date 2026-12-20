@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { attachInternalToolResultContentSource } from "../../../packages/agent-core/src/internal-hooks.js";
 import { runCliAgentWithLifecycle } from "../../auto-reply/reply/agent-runner-cli-dispatch.js";

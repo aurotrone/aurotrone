@@ -249,7 +249,7 @@ describe("plugins cli list", () => {
   });
 
   it.each([
-    ["codex", "missing", "aurotrone plugins install npm:@o/codex"],
+    ["codex", "missing", "aurotrone plugins install npm:@aurotrone/codex"],
     ["acpx", "blocked", "Set plugins.entries.acpx.enabled=true"],
     ["codex", "enabled", cleanDoctorMessage],
     ["codex", "disabled", 'Enable the "codex" plugin'],
@@ -294,7 +294,7 @@ describe("plugins cli list", () => {
         "No plugin install-tree issues detected; configuration warnings remain.",
       );
     } else {
-      expect(output).not.toContain(`aurotrone plugins install npm:@o/${id}`);
+      expect(output).not.toContain(`aurotrone plugins install npm:@aurotrone/${id}`);
       expect(output).not.toContain('Run "aurotrone doctor --fix" to install');
       if (id === "acpx") {
         expect(output).toContain("disable ACP/acpx in acp config");

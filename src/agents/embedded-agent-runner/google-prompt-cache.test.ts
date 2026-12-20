@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@o/ai/internal/shared";
-import { expectDefined } from "@o/normalization-core";
+import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@aurotrone/ai/internal/shared";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { Type } from "typebox";
 import { describe, expect, it, vi } from "vitest";

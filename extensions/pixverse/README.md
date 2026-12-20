@@ -1,4 +1,4 @@
-# @o/pixverse-provider
+# @aurotrone/pixverse-provider
 
 Official PixVerse video generation provider plugin for O.
 
@@ -7,7 +7,7 @@ This plugin registers PixVerse as a `video_generate` provider for text-to-video 
 ## Install
 
 ```bash
-aurotrone plugins install @o/pixverse-provider
+aurotrone plugins install @aurotrone/pixverse-provider
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -23,5 +23,5 @@ Full setup and model/provider examples:
 ## Package
 
 - Plugin id: `pixverse`
-- Package: `@o/pixverse-provider`
+- Package: `@aurotrone/pixverse-provider`
 - Minimum Aurotrone host: `2026.5.26`

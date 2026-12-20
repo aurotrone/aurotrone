@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { isSummaryProviderError } from "../../../packages/agent-core/src/harness/types.js";
 import { isSqliteTranscriptMutationConflict } from "../../config/sessions/session-mutation-conflict-error.js";
 import { formatErrorMessage } from "../../infra/errors.js";

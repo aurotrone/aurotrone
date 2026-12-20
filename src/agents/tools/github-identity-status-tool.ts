@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import type { ToolsGitHubStatusResult } from "../../../packages/gateway-protocol/src/index.js";
 import { bindAgentToolAvailability } from "../agent-tool-availability.js";

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
-import { normalizeMimeType } from "@o/media-core/mime";
+import { normalizeMimeType } from "@aurotrone/media-core/mime";
 import { isSelfContainedSvg } from "../../packages/gateway-protocol/src/svg-image.js";
 import { matchesHttpIfNoneMatch } from "./http-conditional.js";
 

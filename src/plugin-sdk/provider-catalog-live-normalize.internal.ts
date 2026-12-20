@@ -1,8 +1,8 @@
-import { normalizeUpstreamModelPricing } from "@o/model-catalog-core/model-catalog-pricing";
-import { asPositiveSafeInteger } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { commonPrefixLength } from "@o/normalization-core/string-normalization";
+import { normalizeUpstreamModelPricing } from "@aurotrone/model-catalog-core/model-catalog-pricing";
+import { asPositiveSafeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { commonPrefixLength } from "@aurotrone/normalization-core/string-normalization";
 import {
   resolveOpenAICompatibleModelDefaults,
   resolveVendorModelFacts,

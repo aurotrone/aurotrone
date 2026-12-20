@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { findSnapshotModelDisplayName } from "../agents/model-catalog-manifest.js";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import type { OConfig } from "../config/types.o.js";

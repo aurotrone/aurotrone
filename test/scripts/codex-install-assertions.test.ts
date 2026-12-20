@@ -517,11 +517,11 @@ function createCodexInstallFixture(root: string) {
   const stateDir = path.join(root, "state");
   const npmRoot = path.join(stateDir, "npm");
   const installPath = path.join(npmRoot, "projects", "codex", "node_modules", "@o", "codex");
-  const projectRoot = npmProjectRootForInstalledPackage(installPath, "@o/codex");
+  const projectRoot = npmProjectRootForInstalledPackage(installPath, "@aurotrone/codex");
   const target = currentCodexPlatformTarget();
   const pluginPackageJson = path.join(installPath, "package.json");
   writeJson(pluginPackageJson, {
-    name: "@o/codex",
+    name: "@aurotrone/codex",
     dependencies: { "@openai/codex": CODEX_VERSION },
     aurotrone: { install: { requiredPlatformPackages: [target.alias] } },
   });
@@ -563,7 +563,7 @@ function createCodexInstallFixture(root: string) {
         codex: {
           installPath,
           source: "npm",
-          spec: "npm:@o/codex",
+          spec: "npm:@aurotrone/codex",
         },
       },
     },
@@ -672,9 +672,9 @@ describe("Codex install helpers", () => {
           codex: {
             installPath,
             source: "npm",
-            spec: "@o/codex",
+            spec: "@aurotrone/codex",
             resolvedVersion: "2026.7.2",
-            resolvedSpec: "@o/codex@2026.7.2",
+            resolvedSpec: "@aurotrone/codex@2026.7.2",
           },
         },
       },
@@ -695,7 +695,7 @@ describe("Codex install helpers", () => {
       diagnostics: [],
     });
 
-    const result = runCodexInstallAssertions(root, "assert-plugin", "npm:@o/codex");
+    const result = runCodexInstallAssertions(root, "assert-plugin", "npm:@aurotrone/codex");
 
     expect(result.status, result.stderr).toBe(0);
     expect(result.stderr).toBe("");
@@ -713,7 +713,7 @@ describe("Codex install helpers", () => {
       "@o",
       "codex",
     );
-    const projectRoot = npmProjectRootForInstalledPackage(packageRoot, "@o/codex");
+    const projectRoot = npmProjectRootForInstalledPackage(packageRoot, "@aurotrone/codex");
     const dependencyPackage = path.join(
       projectRoot,
       "node_modules",
@@ -798,7 +798,7 @@ describe("Codex install helpers", () => {
 
     expect(result.status).not.toBe(0);
     expect(result.stderr).toContain(
-      `@o/codex must depend on @openai/codex ${String(candidatePin)}; found ${String(pluginPin)}`,
+      `@aurotrone/codex must depend on @openai/codex ${String(candidatePin)}; found ${String(pluginPin)}`,
     );
   });
 

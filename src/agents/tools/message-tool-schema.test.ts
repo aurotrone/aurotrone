@@ -1,4 +1,4 @@
-import { normalizeToolParameterSchema } from "@o/ai/internal/tool-schema";
+import { normalizeToolParameterSchema } from "@aurotrone/ai/internal/tool-schema";
 import { Type } from "typebox";
 import { Value } from "typebox/value";
 import { describe, expect, it } from "vitest";
@@ -52,7 +52,7 @@ describe("message schema variants", () => {
   });
 
   it.each([
-    "includeClawHub",
+    "includeAuroHub",
     "includePresentation",
     "includeDeliveryPin",
     "includeBestEffort",
@@ -63,12 +63,12 @@ describe("message schema variants", () => {
     expect(buildMessageToolSchemaFromActions(["send"], { ...options, [flag]: true })).toBe(changed);
   });
 
-  it("admits a ClawHub search or one exact plugin package name", () => {
+  it("admits a AuroHub search or one exact plugin package name", () => {
     const schema = buildMessageToolSchemaFromActions(["send"], {
       ...options,
-      includeClawHub: true,
+      includeAuroHub: true,
     });
-    const check = (clawhub: unknown) => Value.Check(schema, { action: "send", clawhub });
+    const check = (aurohub: unknown) => Value.Check(schema, { action: "send", aurohub });
     expect(check({ query: "Gmail", kind: "app" })).toBe(true);
     expect(check({ query: "whatsapp", kind: "plugin" })).toBe(true);
     expect(check({ plugin: "@scope/name" })).toBe(true);

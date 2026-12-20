@@ -1,5 +1,5 @@
-import type { FsSafeNativeMode } from "@o/fs-safe/config";
-import type { FsSafeErrorCode, FsSafeErrorDetails } from "@o/fs-safe/errors";
+import type { FsSafeNativeMode } from "@aurotrone/fs-safe/config";
+import type { FsSafeErrorCode, FsSafeErrorDetails } from "@aurotrone/fs-safe/errors";
 import type { SandboxFsPreparation } from "../../agents/sandbox/fs-bridge.types.js";
 import type {
   resolveSandboxFsPreparation,

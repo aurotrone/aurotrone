@@ -3,7 +3,7 @@ import type {
   MessageCreateParams,
   MessageCreateParamsStreaming,
 } from "@anthropic-ai/sdk/resources/messages.js";
-import type { Model } from "@o/llm-core";
+import type { Model } from "@aurotrone/llm-core";
 import { getAiTransportHost } from "../host.js";
 import type { AnthropicOptions } from "../provider-options.js";
 import { markEncodedModelRequestBody } from "./model-request-body.js";

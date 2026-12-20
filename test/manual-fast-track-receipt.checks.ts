@@ -175,11 +175,11 @@ it("binds the whole fast-track packet to the existing receipt and rejects missin
       PREPARED_PUBLICATION_INPUT: JSON.stringify({
         corePluginDeferrals: [
           {
-            packageName: "@o/demo",
+            packageName: "@aurotrone/demo",
             version: releaseTag.slice(1),
             sourceSha: target,
             reason: "npm-eneedauth",
-            evidence: "https://github.com/o/o/actions/runs/12/job/34",
+            evidence: "https://github.com/aurotrone/aurotrone/actions/runs/12/job/34",
           },
         ],
       }),

@@ -9,7 +9,7 @@ import {
 
 const gatewayVersion = "2026.3.24-beta.2";
 
-describe("@o/plugin-package-contract", () => {
+describe("@aurotrone/plugin-package-contract", () => {
   it("publishes the controlled plugin category taxonomy", () => {
     expect(PLUGIN_CATEGORY_SLUGS).toEqual(
       "channels models agent-runtimes memory context voice web computer-use media security integrations developer-tools infrastructure documents-files inbox-collaboration productivity scheduling finance-payments sales-marketing data-analytics agent-orchestration research other".split(

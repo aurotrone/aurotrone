@@ -132,9 +132,9 @@ function formatRawCatalogLabel(entry: ModelCatalogEntry): string {
 function resolveCatalogDisplayName(entry: ModelCatalogEntry): string {
   let name = entry.name.trim();
   let alias = entry.alias?.trim();
-  if (normalizeChatModelProviderId(entry.provider) === "clawrouter") {
-    name = name.replace(/\s+via\s+clawrouter$/iu, "");
-    alias = alias?.replace(/\s+via\s+clawrouter$/iu, "");
+  if (normalizeChatModelProviderId(entry.provider) === "aurorouter") {
+    name = name.replace(/\s+via\s+aurorouter$/iu, "");
+    alias = alias?.replace(/\s+via\s+aurorouter$/iu, "");
   }
   if (!name || !alias) {
     return name || alias || "";

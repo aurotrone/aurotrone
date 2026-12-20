@@ -206,12 +206,12 @@ fn handle_deep_links(app: &AppHandle, urls: Vec<Url>) {
                     tray::show_window(&current_app);
                     if let Err(error) = current_app
                         .state::<gateway_windows::GatewayWindows>()
-                        .open_clawhub_review(&current_app, &review)
+                        .open_aurohub_review(&current_app, &review)
                     {
                         gateway_windows::show_error(&current_app, "main", &error);
                     }
                 }) {
-                    eprintln!("Could not open ClawHub review: {error}");
+                    eprintln!("Could not open AuroHub review: {error}");
                 }
             }
             deep_links::DeepLinkRoute::FocusOnly => tray::show_window(app),

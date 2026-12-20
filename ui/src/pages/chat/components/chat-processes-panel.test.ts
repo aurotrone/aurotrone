@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, onTestFinished, vi } from "vitest";
 import type { SessionsProcessesListResult } from "../../../../../packages/gateway-protocol/src/schema/session-processes.js";
 import { createDeferred } from "../../../../../test/helpers/promise.js";

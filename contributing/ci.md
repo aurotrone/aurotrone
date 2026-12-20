@@ -5,7 +5,7 @@ read_when:
   - You need to understand why a CI job did or did not run
   - You are debugging a failing GitHub Actions check
   - You are coordinating a release validation run or rerun
-  - You are changing ClawSweeper dispatch or GitHub activity forwarding
+  - You are changing AuroSweeper dispatch or GitHub activity forwarding
 ---
 
 Blacksmith Linux x64 jobs now request their measured physical size. The planner
@@ -670,7 +670,7 @@ Frozen-target CI loads its Node shard planner, planning helpers, and measured
 costs from the pinned `workflow_sha` checkout. Test discovery and execution still
 use the candidate source, so current shard budgets do not replace release bytes.
 
-The npm/ClawHub release decision treats normal CI tests, plugin prerelease,
+The npm/AuroHub release decision treats normal CI tests, plugin prerelease,
 cross-OS, performance, and QA lanes as advisory recorded evidence. Artifact,
 install-smoke, survivor, all first-hop compatibility, pack/npm qualification,
 package-integrity, and target-resolution proofs remain required. Aggregators follow required inputs;
@@ -684,11 +684,11 @@ operator-supplied acknowledgement, and the sealed waiver applies only while the
 repository variable still holds the same text. Publishers still validate live authority,
 artifact bytes, and registry state at the mutation boundary.
 
-Flaky tests never block npm/ClawHub publication: record advisory failures and
+Flaky tests never block npm/AuroHub publication: record advisory failures and
 investigate their owners without waiting for a green rerun. A passing replay
 alone does not prove a fix. Required artifact, install, update, target, and
 provenance proofs remain enforced. Native app publication is fully decoupled
-from npm/ClawHub, GitHub finalization, and main closeout; report each platform's
+from npm/AuroHub, GitHub finalization, and main closeout; report each platform's
 readiness separately. The approximately 20-minute validation and one-hour
 publication targets require hosted timing evidence before being claimed.
 
@@ -722,7 +722,7 @@ concurrency limits. Missing group capacity queues jobs. Shared workflows receive
 an optional `runner_group` from their release caller, including `docker-release.yml`
 and `vercel-container-registry-publish.yml` from Release Publish; `docker-image-refresh.yml`,
 ordinary CI, scheduled performance, and unrelated reusable callers retain their routing.
-Approval and credentialed publish jobs (npm trusted publishing, ClawHub, Docker,
+Approval and credentialed publish jobs (npm trusted publishing, AuroHub, Docker,
 and GitHub App-backed release dispatch)
 keep their default GitHub-hosted labels, and the hourly plugin npm preview routes
 only when Release Publish dispatches it.
@@ -787,7 +787,7 @@ The complete [startup corpus](ci/pipeline.md) uses eight state test files so exi
 | [CI runner classes](ci/runners.md)                               | Trust-based runner routing, preflight and ratchet admission, Blacksmith classes, and runner backend modes.          |
 | [CI capacity and shard weights](ci/capacity.md)                  | Runner registration, bounded PR concurrency, and measured shard packing.                                            |
 | [Release validation workflows](ci/release-validation.md)         | Full Release Validation, live and E2E shards, Package Acceptance, install smoke, Docker E2E, and Plugin Prerelease. |
-| [Scheduled and maintenance workflows](ci/scheduled-workflows.md) | Aurotrone Performance, QA Lab, CodeQL, the maintenance jobs, and ClawSweeper activity forwarding.                    |
+| [Scheduled and maintenance workflows](ci/scheduled-workflows.md) | Aurotrone Performance, QA Lab, CodeQL, the maintenance jobs, and AuroSweeper activity forwarding.                    |
 | [Local checks and Testbox](ci/local-proof.md)                    | Reproduce a lane locally, run baseline ratchets, and collect Crabbox or Testbox proof.                              |
 
 ## Where each section moved
@@ -803,7 +803,7 @@ Every section heading from the previous single-page version keeps its anchor her
 - <a id="checkout-ownership" />[Checkout ownership](ci/checkout.md#checkout-ownership)
 - <a id="scope-and-routing" />[Scope and routing](ci/scope-and-routing.md#scope-and-routing)
 - <a id="measured-shard-weights" />[Measured shard weights](ci/capacity.md#measured-shard-weights)
-- <a id="clawsweeper-activity-forwarding" />[ClawSweeper activity forwarding](ci/scheduled-workflows.md#clawsweeper-activity-forwarding)
+- <a id="aurosweeper-activity-forwarding" />[AuroSweeper activity forwarding](ci/scheduled-workflows.md#aurosweeper-activity-forwarding)
 - <a id="manual-dispatches" />[Manual dispatches](ci/scope-and-routing.md#manual-dispatches)
 - <a id="windows-testbox-probe" />[Windows Testbox Check](ci/scope-and-routing.md#windows-testbox-probe)
 - <a id="runners" />[Runners](ci/runners.md#runners)

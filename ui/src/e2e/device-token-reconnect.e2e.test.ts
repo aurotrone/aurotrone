@@ -1,5 +1,5 @@
 import path from "node:path";
-import { gatewayCredentialScope, gatewayOriginScope } from "@o/gateway-client/browser";
+import { gatewayCredentialScope, gatewayOriginScope } from "@aurotrone/gateway-client/browser";
 import type { BrowserContext, Page } from "playwright";
 import { beforeEach, expect, it } from "vitest";
 import { createRequireRecord } from "../../../test/helpers/record.js";

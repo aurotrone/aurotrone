@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Value } from "typebox/value";
 import { bindAgentToolSourceExecutionGuard } from "../../agents/agent-tool-source-execution-guard.js";
 import { rewrapToolWithBeforeToolCallHook } from "../../agents/agent-tools.before-tool-call.wrapper.js";

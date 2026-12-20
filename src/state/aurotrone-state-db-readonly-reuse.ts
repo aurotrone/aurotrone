@@ -1,4 +1,4 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { SqliteCoordinatorError } from "../infra/sqlite-lifecycle-errors.js";
 import { runSqliteReadOperationSync } from "../infra/sqlite-schema-facts.js";
 import { assertExistingDatabaseIdentity } from "../infra/sqlite-worker-identity.js";

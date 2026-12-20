@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { isCanonicalDottedDecimalIPv4, isLoopbackIpAddress } from "@o/net-policy/ip";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { isCanonicalDottedDecimalIPv4, isLoopbackIpAddress } from "@aurotrone/net-policy/ip";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import {
   createConfiguredProviderModelResolver,
   resolveMergedModelProviderConfig,

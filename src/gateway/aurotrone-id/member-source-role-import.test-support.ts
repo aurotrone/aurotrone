@@ -22,7 +22,7 @@ export function legacyMemberSnapshot(): OperatorRunRecoverySnapshot {
       accountId: memberRoleImport.accountId,
       role: memberRoleImport.role,
       peerKey: `iroh:${"a".repeat(64)}`,
-      authority: { clawId: "claw", rootPub: "root", listedSeq: 7 },
+      authority: { auroId: "auro", rootPub: "root", listedSeq: 7 },
     },
     scopes: ["operator.read", "operator.write"],
     assignedRole: null,

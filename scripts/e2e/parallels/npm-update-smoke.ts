@@ -9,9 +9,9 @@ import {
   addTimerTimeoutGraceMs,
   clampTimerTimeoutMs,
   finiteSecondsToTimerSafeMilliseconds,
-} from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { readStringValue } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import { stripLeadingPackageManagerSeparator } from "../../lib/arg-utils.mts";
 import { resolveProviderConfig } from "../../lib/cross-os-release-checks/config.ts";
 import { formatDurationElapsed } from "../../lib/format-duration.mts";

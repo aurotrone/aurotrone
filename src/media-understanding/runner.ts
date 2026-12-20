@@ -1,9 +1,9 @@
-import { findNormalizedProviderValue } from "@o/model-catalog-core/provider-id";
+import { findNormalizedProviderValue } from "@aurotrone/model-catalog-core/provider-id";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { ActiveMediaModel } from "../../packages/media-understanding-common/src/active-model.js";
 import { formatDecisionSummary } from "../../packages/media-understanding-common/src/format.js";
 import {

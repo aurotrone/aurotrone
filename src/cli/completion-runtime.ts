@@ -7,13 +7,13 @@ import {
   readRegularFileSync,
   resolvePathPrefixSync,
   sameFileIdentity,
-} from "@o/fs-safe/advanced";
-import { replaceFileAtomic } from "@o/fs-safe/atomic";
-import { isPathInside } from "@o/fs-safe/path";
+} from "@aurotrone/fs-safe/advanced";
+import { replaceFileAtomic } from "@aurotrone/fs-safe/atomic";
+import { isPathInside } from "@aurotrone/fs-safe/path";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { hasTerminalControl, terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { resolveStateDir } from "../config/paths.js";
 import { isErrno } from "../infra/errors.js";

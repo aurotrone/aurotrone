@@ -1,5 +1,5 @@
-import { estimateBase64DecodedBytes } from "@o/media-core/base64";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { formatMediaSize } from "./store.shared.js";
 
 export function decodeDataUrl(

@@ -41,8 +41,8 @@ vi.mock("../../plugins/install-security-scan.js", () => ({
   evaluateSkillInstallPolicy: installSecurityScanState.evaluateSkillInstallPolicy,
 }));
 
-vi.mock("@o/fs-safe/atomic", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/atomic")>();
+vi.mock("@aurotrone/fs-safe/atomic", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/atomic")>();
   return {
     ...actual,
     movePathWithCopyFallback: async (

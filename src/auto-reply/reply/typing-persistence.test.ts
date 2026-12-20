@@ -1,4 +1,4 @@
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { createTypingController } from "./typing.js";

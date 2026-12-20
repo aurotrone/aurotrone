@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolvePreauthHandshakeTimeoutMs } from "../../packages/gateway-client/src/timeouts.js";
 import type { EventFrame } from "../../packages/gateway-protocol/src/frame-guards.js";
 import { isVitestRuntimeEnv } from "../infra/env.js";

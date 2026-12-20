@@ -1,5 +1,5 @@
-import { asOptionalObjectRecord as asRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { asOptionalObjectRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import {
   groupToolCalls,
   type ToolCallGroup,

@@ -1,6 +1,6 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { readStringValue } from "@o/normalization-core/string-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { isMessagingToolSendAction } from "../../agents/embedded-agent-messaging.js";
 import type { RunEmbeddedAgentParams } from "../../agents/embedded-agent-runner/run/params.js";
 import { normalizeAgentPlanSteps } from "../../channels/streaming.js";

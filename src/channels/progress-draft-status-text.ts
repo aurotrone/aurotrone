@@ -1,4 +1,4 @@
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { formatReasoningMessage } from "../agents/embedded-agent-utils.js";
 import { compactProgressText } from "../shared/text-truncate.js";
 import { type CodeRegion, findCodeRegions, isInsideCode } from "../shared/text/code-regions.js";

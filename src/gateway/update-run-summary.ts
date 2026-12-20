@@ -1,5 +1,5 @@
-import { asRecord, readStringField } from "@o/normalization-core/record-coerce";
-import { sliceUtf16Safe, truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
+import { sliceUtf16Safe, truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 
 export const DEFAULT_UPDATE_TIMEOUT_MS = 20 * 60 * 1000;
 

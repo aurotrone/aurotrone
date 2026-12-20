@@ -1,5 +1,5 @@
 import type { SetSessionModeRequest } from "@agentclientprotocol/sdk";
-import { createInMemorySessionStore } from "@o/acp-core/session";
+import { createInMemorySessionStore } from "@aurotrone/acp-core/session";
 import { describe, expect, it } from "vitest";
 import type { GatewayClient } from "../gateway/client.js";
 import {

@@ -86,7 +86,7 @@ describe("Aurotrone ID with the Labs switch off", () => {
     expect(log.warn).not.toHaveBeenCalled();
   });
 
-  it("reads only the local claw record for saved token bindings at Gateway start", async () => {
+  it("reads only the local auro record for saved token bindings at Gateway start", async () => {
     const { createOIdAuthority } = await import("./authority.js");
     const { memoryStore } = await import("./o-id.test-support.js");
     const service = createOIdService({

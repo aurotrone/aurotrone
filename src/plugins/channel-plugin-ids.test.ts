@@ -241,7 +241,7 @@ function createManifestRegistryFixture(): PluginManifestRegistry {
       contracts: { trustedToolPolicies: ["workflow-budget"] },
     },
     {
-      id: "lossless-claw",
+      id: "lossless-auro",
       kind: "context-engine",
       origin: "installed" as PluginManifestRecord["origin"],
     },
@@ -795,10 +795,10 @@ describe("resolveGatewayStartupPluginPlanFromRegistry", () => {
     [
       "includes the selected context-engine slot plugin in startup scope even without activation.onStartup (#76576)",
       createStartupConfig({
-        enabledPluginIds: ["lossless-claw"],
-        contextEngine: "lossless-claw",
+        enabledPluginIds: ["lossless-auro"],
+        contextEngine: "lossless-auro",
       }),
-      ["demo-channel", "browser", "memory-core", "lossless-claw"],
+      ["demo-channel", "browser", "memory-core", "lossless-auro"],
     ],
     [
       "does not include required agent harness owner plugins when they are explicitly disabled",

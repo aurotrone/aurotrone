@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
-import { stableStringify } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { createJwt } from "../../packages/ai/src/providers/openai-chatgpt-responses.test-helpers.js";
 import {

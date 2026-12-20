@@ -3,7 +3,7 @@ import path from "node:path";
 export function createVitestSourcePackageAliases(repoRoot: string) {
   function sourcePackageAlias(packageId: string, subpath?: string) {
     return {
-      find: `@o/${packageId}${subpath ? `/${subpath}` : ""}`,
+      find: `@aurotrone/${packageId}${subpath ? `/${subpath}` : ""}`,
       replacement: path.join(
         repoRoot,
         "packages",

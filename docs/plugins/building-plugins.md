@@ -14,14 +14,14 @@ channel, model provider, local CLI backend, agent tool, hook, media provider,
 or another plugin-owned capability.
 
 You do not need to add an external plugin to the Aurotrone repository. Publish
-the package to [ClawHub](/clawhub) and users install it with:
+the package to [AuroHub](/aurohub) and users install it with:
 
 ```bash
 aurotrone plugins install <package-name>
 ```
 
-Package specs install from ClawHub by default. Use `npm:<package>` to install
-from npm, or `clawhub:<package>` to select ClawHub explicitly.
+Package specs install from AuroHub by default. Use `npm:<package>` to install
+from npm, or `aurohub:<package>` to select AuroHub explicitly.
 
 ## Requirements
 
@@ -221,7 +221,7 @@ local proof.
 
     Do not use a raw archive/path install as the final proof for official or
     privileged plugin behavior. Raw sources are useful for local debugging, but
-    they do not prove the same dependency path as npm or ClawHub installs. If
+    they do not prove the same dependency path as npm or AuroHub installs. If
     your plugin relies on trusted official plugin status, add a second proof
     through a catalog-backed official install or a published package path that
     records official trust. See
@@ -231,22 +231,22 @@ local proof.
   </Step>
 
   <Step title="Publish">
-    Publishing uses the separate `clawhub` CLI. Install and sign in first, then
+    Publishing uses the separate `aurohub` CLI. Install and sign in first, then
     validate the package before publishing:
 
     ```bash
-    npm i -g clawhub
-    clawhub login
-    clawhub package publish your-org/your-plugin --dry-run
-    clawhub package publish your-org/your-plugin
+    npm i -g aurohub
+    aurohub login
+    aurohub package publish your-org/your-plugin --dry-run
+    aurohub package publish your-org/your-plugin
     ```
 
-    Shared ClawHub package snippets live in `docs/snippets/plugin-publish/`.
+    Shared AuroHub package snippets live in `docs/snippets/plugin-publish/`.
 
   </Step>
 
   <Step title="Install">
-    Install the published package through ClawHub:
+    Install the published package through AuroHub:
 
     ```bash
     aurotrone plugins install your-org/your-plugin
@@ -477,7 +477,7 @@ Oxlint is not type-aware, so it cannot enforce these annotations.
 
 ## Test against beta releases
 
-1. Watch [o/o](https://github.com/o/o/releases) releases (`Watch` > `Releases`). Beta tags look like `v2026.3.N-beta.1`. You can also follow [@o](https://x.com/o) on X for release announcements.
+1. Watch [o/o](https://github.com/aurotrone/aurotrone/releases) releases (`Watch` > `Releases`). Beta tags look like `v2026.3.N-beta.1`. You can also follow [@o](https://x.com/o) on X for release announcements.
 2. Test your plugin against the beta tag as soon as it appears. The window before stable is typically only a few hours.
 3. Post in your plugin's thread in the `plugin-forum` Discord channel ([Aurotrone Discord](https://o.ai/discord?from=docs-plugins-building-plugins)) after testing, with either `all good` or what broke. Create a thread if you do not have one yet.
 4. If something breaks, open or update an issue titled `Beta blocker: <plugin-name> - <summary>` and apply the `beta-blocker` label. Link the issue in your thread.

@@ -1,5 +1,5 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { raceWithTimeout } from "@o/retry";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { raceWithTimeout } from "@aurotrone/retry";
 import type {
   QuestionAnswers,
   QuestionRequestQuestion,

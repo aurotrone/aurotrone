@@ -520,7 +520,7 @@ describe("runEmbeddedAgentEntry", () => {
     [selected, "anthropic/gpt-5.6-sol", true],
     ["openai/gpt-5.6-luna", "gpt-5.6-luna", true],
   ] as const)("classifies router receipt %s → %s", async (model, responseModel, rerouted) => {
-    const route = { provider: "clawrouter", model: selected };
+    const route = { provider: "aurorouter", model: selected };
     const result = await runReceipt("router-receipt", { cfg: {}, ...route }, model, responseModel);
     expect(result.terminal.metadata.terminalReceipt).toMatchObject({
       requested: route,

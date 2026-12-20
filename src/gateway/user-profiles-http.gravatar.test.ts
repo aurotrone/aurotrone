@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import { createServer, request, type ClientRequest, type ServerResponse } from "node:http";
 import { setImmediate } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   listenLoopback,

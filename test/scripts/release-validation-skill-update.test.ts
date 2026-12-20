@@ -5,7 +5,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { afterEach, expect, test } from "vitest";
-import { digestClawHubSkillTree } from "../../src/skills/lifecycle/skill-tree-digest.js";
+import { digestAuroHubSkillTree } from "../../src/skills/lifecycle/skill-tree-digest.js";
 import { resolveTestNodeExecPath } from "../../src/test-utils/node-process.js";
 import { useAutoCleanupTempDirTracker } from "../helpers/temp-dir.js";
 
@@ -17,7 +17,7 @@ const checkerSource = path.resolve(
 );
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const writeJson = (file: string, value: unknown) => writeFile(file, JSON.stringify(value));
-const updateCommand = ["aurotrone", "skills", "update", "@o/release-validation", "--global"];
+const updateCommand = ["aurotrone", "skills", "update", "@aurotrone/release-validation", "--global"];
 
 function expectNoUpdate(result: Awaited<ReturnType<typeof runChecker>>, status: string) {
   expect(result.status).toBe(status);
@@ -35,7 +35,7 @@ async function runChecker(
     `globalThis.fetch = async (input) => {
       const url = new URL(input instanceof Request ? input.url : String(input));
       if (url.searchParams.get("ownerHandle") !== "aurotrone") {
-        throw new Error("missing owner-qualified ClawHub detail lookup");
+        throw new Error("missing owner-qualified AuroHub detail lookup");
       }
       return new Response(JSON.stringify({
         latestVersion: { version: "0.1.7" },
@@ -55,7 +55,7 @@ async function runChecker(
   };
 }
 
-test.each([".clawhub", ".clawdhub"])(
+test.each([".aurohub", ".aurodhub"])(
   "%s metadata: updates require a core-valid link and preserve the global target",
   async (metadataDirectory) => {
     const fixture = tempDirs.make("release-validation-update-check-");
@@ -73,7 +73,7 @@ test.each([".clawhub", ".clawdhub"])(
     await writeFile(scriptPath, await readFile(checkerSource));
     const check = (env?: NodeJS.ProcessEnv) => runChecker(scriptPath, workspace, env);
 
-    const fileTreeSha256 = await digestClawHubSkillTree(skillDirectory);
+    const fileTreeSha256 = await digestAuroHubSkillTree(skillDirectory);
     const skillFile = {
       path: "SKILL.md",
       sha256: createHash("sha256").update("# Release validation\n").digest("hex"),
@@ -84,7 +84,7 @@ test.each([".clawhub", ".clawdhub"])(
     const origin = {
       ...receipt,
       version: 1,
-      registry: "https://clawhub.ai",
+      registry: "https://aurohub.ai",
       slug: "release-validation",
       installedVersion: "0.1.6",
     };
@@ -124,7 +124,7 @@ test.each([".clawhub", ".clawdhub"])(
 
     await writeJson(originPath, {
       ...origin,
-      registry: " https://clawhub.ai/ ",
+      registry: " https://aurohub.ai/ ",
       ownerHandle: " Aurotrone ",
     });
     expect(await check()).toMatchObject({
@@ -142,13 +142,13 @@ test.each([".clawhub", ".clawdhub"])(
       expectNoUpdate(await check(), status);
     }
     await writeLock(lockEntry);
-    const primaryOriginPath = path.join(skillDirectory, ".clawhub", "origin.json");
+    const primaryOriginPath = path.join(skillDirectory, ".aurohub", "origin.json");
     await mkdir(path.dirname(primaryOriginPath), { recursive: true });
     await writeFile(primaryOriginPath, "{not json");
     expectNoUpdate(await check(), "check-failed");
 
     await writeJson(primaryOriginPath, origin);
-    const primaryLockPath = path.join(workspace, ".clawhub", "lock.json");
+    const primaryLockPath = path.join(workspace, ".aurohub", "lock.json");
     await mkdir(path.dirname(primaryLockPath), { recursive: true });
     await writeJson(primaryLockPath, { version: 2, skills: {} });
     expectNoUpdate(await check(), "check-failed");
@@ -162,8 +162,8 @@ test.each([".clawhub", ".clawdhub"])(
       path.join(linkedWorkspace, "skills", "release-validation"),
       process.platform === "win32" ? "junction" : "dir",
     );
-    await mkdir(path.join(linkedWorkspace, ".clawhub"));
-    await writeLock(lockEntry, path.join(linkedWorkspace, ".clawhub", "lock.json"));
+    await mkdir(path.join(linkedWorkspace, ".aurohub"));
+    await writeLock(lockEntry, path.join(linkedWorkspace, ".aurohub", "lock.json"));
     const symlinkedRoot = await runChecker(
       path.join(linkedWorkspace, "skills", "release-validation", "scripts", "check-update.mjs"),
       linkedWorkspace,

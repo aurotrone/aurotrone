@@ -56,13 +56,13 @@ jobs:
             scripts
             .github/codex/prompts
 
-      - name: Checkout ClawHub docs source
+      - name: Checkout AuroHub docs source
         if: env.AUROTRONE_DOCS_SYNC_TOKEN != ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: aurotrone/clawhub
+          repository: aurotrone/aurohub
           ref: main
-          path: clawhub-source
+          path: aurohub-source
           fetch-depth: 1
           persist-credentials: false
           token: ${{ env.AUROTRONE_DOCS_SYNC_TOKEN || github.token }}
@@ -110,14 +110,14 @@ jobs:
         if: env.AUROTRONE_DOCS_SYNC_TOKEN != ''
         run: |
           set -euo pipefail
-          clawhub_sha="$(cd "$GITHUB_WORKSPACE/clawhub-source" && python3 -I -S "$CI_GIT_OWNER" --checkout-git 0 rev-parse HEAD)"
+          aurohub_sha="$(cd "$GITHUB_WORKSPACE/aurohub-source" && python3 -I -S "$CI_GIT_OWNER" --checkout-git 0 rev-parse HEAD)"
           node scripts/docs-sync-publish.mjs \
             --target "$GITHUB_WORKSPACE/publish" \
             --source-repo "$GITHUB_REPOSITORY" \
             --source-sha "$GITHUB_SHA" \
-            --clawhub-repo "$GITHUB_WORKSPACE/clawhub-source" \
-            --clawhub-source-repo "aurotrone/clawhub" \
-            --clawhub-source-sha "$clawhub_sha"
+            --aurohub-repo "$GITHUB_WORKSPACE/aurohub-source" \
+            --aurohub-source-repo "aurotrone/aurohub" \
+            --aurohub-source-sha "$aurohub_sha"
 
       # This is a disposable compiler artifact, not a dependency/runtime cache.
       # The combined action saves only after a successful trusted-main job.

@@ -1,4 +1,4 @@
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
 import { formatCommandOwnerHint } from "../../commands/doctor-command-owner.js";
 import {
   isCommandFlagEnabled,

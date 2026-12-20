@@ -83,11 +83,11 @@ describe("session PR actions through the agent tool and registered Gateway metho
           status: "posted",
           url: `${f.publication.url}#issuecomment-123`,
           message:
-            "ClawSweeper re-review request posted; review acceptance and completion are not confirmed.",
+            "AuroSweeper re-review request posted; review acceptance and completion are not confirmed.",
         },
       });
       expect(f.writes).toEqual([
-        { action: "request_review", input: { body: "@clawsweeper re-review" } },
+        { action: "request_review", input: { body: "@aurosweeper re-review" } },
       ]);
       expect(checkpoint.mock.calls.length).toBe(checkpointsBefore);
     },
@@ -98,9 +98,9 @@ describe("session PR actions through the agent tool and registered Gateway metho
     const args = { action: "request_review", ...f.expected };
     for (const extra of [
       { publishingSessionKey: "agent:main:child" },
-      { body: "@clawsweeper re-review focus on permissions" },
+      { body: "@aurosweeper re-review focus on permissions" },
       { title: "Unexpected metadata edit" },
-      { command: "@clawsweeper stop" },
+      { command: "@aurosweeper stop" },
       { repository: "other/repo" },
       { mergeMethod: "merge" },
     ]) {
@@ -113,7 +113,7 @@ describe("session PR actions through the agent tool and registered Gateway metho
                 String.raw`^invalid sessions\.github\.action params:.*unexpected property '${Object.keys(extra)[0]}'`,
                 "u",
               )
-            : /request_review only posts the fixed ClawSweeper command/u,
+            : /request_review only posts the fixed AuroSweeper command/u,
         );
       }
     }
@@ -246,7 +246,7 @@ describe("session PR actions through the agent tool and registered Gateway metho
               : JSON.stringify({
                   id: 123,
                   html_url: `${f.publication.url}#issuecomment-123`,
-                  body: "@clawsweeper re-review",
+                  body: "@aurosweeper re-review",
                   user: { id: 42 },
                 }),
           failure === "rejected" ? 1 : 0,
@@ -259,7 +259,7 @@ describe("session PR actions through the agent tool and registered Gateway metho
         /may already have been posted.*Read the PR comments.*do not retry blindly/u,
       );
       expect(f.writes, failure).toEqual([
-        { action: "request_review", input: { body: "@clawsweeper re-review" } },
+        { action: "request_review", input: { body: "@aurosweeper re-review" } },
       ]);
     }
   });
@@ -610,15 +610,15 @@ describe("session PR actions through the agent tool and registered Gateway metho
       {
         type: "User",
         id: 42,
-        name: "roboclaw-bot",
-        email: "42+roboclaw-bot@users.noreply.github.com",
+        name: "roboauro-bot",
+        email: "42+roboauro-bot@users.noreply.github.com",
         message: [
           "fix: publish work",
           "",
           "Co-authored-by: dev <129+dev@users.noreply.github.com>",
           "Co-authored-by: alice <7+Alice@users.noreply.github.com>",
           "Co-authored-by: ci[bot] <9+ci[bot]@users.noreply.github.com>",
-          "Co-authored-by: roboclaw-bot <42+roboclaw-bot@users.noreply.github.com>",
+          "Co-authored-by: roboauro-bot <42+roboauro-bot@users.noreply.github.com>",
           "Co-authored-by: Project <42+project@example.org>",
         ].join("\n"),
       },

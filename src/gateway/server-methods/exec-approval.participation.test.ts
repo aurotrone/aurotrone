@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { getAdmittedRunDelegatedAuthority } from "../../agents/admitted-run-context.js";
 import { captureActiveEmbeddedRunParticipation } from "../../agents/embedded-agent-runner/run-state.js";

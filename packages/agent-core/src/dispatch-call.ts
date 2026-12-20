@@ -1,4 +1,4 @@
-import { asNonArrayRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asNonArrayRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 const DISPATCH_SELECTOR_KEYS = ["id", "toolId", "name"] as const;
 

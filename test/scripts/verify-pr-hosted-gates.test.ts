@@ -12,7 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import {
   collectHostedGateEvidence as collectHostedGateEvidenceRaw,
@@ -102,7 +102,7 @@ function makeRun(
       typeof updatedAt === "number"
         ? `2026-06-17T10:${String(updatedAt).padStart(2, "0")}:00Z`
         : updatedAt,
-    html_url: `https://github.com/o/o/actions/runs/${id}`,
+    html_url: `https://github.com/aurotrone/aurotrone/actions/runs/${id}`,
     ...overrides,
   };
 }
@@ -434,7 +434,7 @@ else { console.error("Unexpected GitHub request:", endpoint); process.exit(1); }
           compilerOptions: {
             baseUrl: ".",
             paths: {
-              "@o/normalization-core/*": ["packages/normalization-core/src/*"],
+              "@aurotrone/normalization-core/*": ["packages/normalization-core/src/*"],
             },
           },
         }),

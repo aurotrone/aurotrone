@@ -32,7 +32,7 @@ command -v sox
 Install the plugin in the VM, where it is enabled by default, and start the node host:
 
 ```bash
-aurotrone plugins install @o/google-meet
+aurotrone plugins install @aurotrone/google-meet
 aurotrone node run --host <gateway-host> --port 18789 --display-name parallels-macos
 ```
 
@@ -110,7 +110,7 @@ If `chromeNode.node` is omitted, Aurotrone auto-selects only when exactly one co
 | Symptom                                                  | Fix                                                                                                                                                                                                                                                                                   |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Configured Google Meet node ... is not usable: offline` | The pinned node is known but unavailable. Report the setup blocker; do not silently fall back to another transport unless asked.                                                                                                                                                      |
-| `No connected Google Meet-capable node`                  | Install `npm:@o/google-meet` in the VM, run `aurotrone plugins enable browser`, start `aurotrone node run`, and approve pairing. If Google Meet was explicitly disabled, enable it too. Confirm `gateway.nodes.commands.allow` includes `googlemeet.chrome` and `browser.proxy`. |
+| `No connected Google Meet-capable node`                  | Install `npm:@aurotrone/google-meet` in the VM, run `aurotrone plugins enable browser`, start `aurotrone node run`, and approve pairing. If Google Meet was explicitly disabled, enable it too. Confirm `gateway.nodes.commands.allow` includes `googlemeet.chrome` and `browser.proxy`. |
 | `BlackHole 2ch audio device not found`                   | On macOS, install `blackhole-2ch` on the host being checked and reboot.                                                                                                                                                                                                               |
 | `PipeWire-Pulse is unavailable`                          | On Linux, start the desktop user's `pipewire-pulse` service and install `pulseaudio-utils`; do not run the node as root or outside the Chrome user's audio session.                                                                                                                   |
 | Chrome opens but cannot join                             | Sign in to the browser profile in the VM, or keep `chrome.guestName` set. Guest auto-join uses Aurotrone browser automation through the node browser proxy; point the node's `browser.defaultProfile` (or a named existing-session profile) at the profile you want.                   |

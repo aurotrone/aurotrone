@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import JSZip from "jszip";
 import * as tar from "tar/raw";
 import { expect } from "vitest";
@@ -14,7 +14,7 @@ export const sourceSha = "b".repeat(40);
 export const workflowSha = "a".repeat(40);
 const repository = "o/o";
 const workflowPath = ".github/workflows/plugin-npm-release.yml";
-export const packageName = "@o/demo";
+export const packageName = "@aurotrone/demo";
 export const version = "2026.9.2-beta.1";
 const publisherName = `Publish plugin npm package (${packageName})`;
 const preflightName = `Preflight plugin npm package (${packageName})`;
@@ -129,7 +129,7 @@ export async function createNpmPublicationReadbackFixture(
   const producerAttempt = prepared ? 3 : mode === "retained-qualification" ? 1 : publisherAttempt;
   const mixed = ["missing-planned-job", "existing-package"].includes(fault);
   const selected = (mixed ? ["demo", "existing"] : ["demo"]).map((extensionId) => ({
-    packageName: `@o/${extensionId}`,
+    packageName: `@aurotrone/${extensionId}`,
     packageDir: `extensions/${extensionId}`,
     version,
   }));
@@ -174,7 +174,7 @@ export async function createNpmPublicationReadbackFixture(
   if (mixed || fault === "archive-identity") {
     const existingTarball = join(root, "existing.tgz");
     await packNpmFixture(join(root, "packed-existing"), existingTarball, {
-      "package.json": JSON.stringify({ name: "@o/existing", version }),
+      "package.json": JSON.stringify({ name: "@aurotrone/existing", version }),
       "o.plugin.json": JSON.stringify({ id: "existing" }),
     });
     existingBytes = readFileSync(existingTarball);
@@ -342,7 +342,7 @@ export async function createNpmPublicationReadbackFixture(
                 version,
                 sourceSha: fault === "deferred-invalid" ? "c".repeat(40) : sourceSha,
                 reason: "npm-trusted-publisher-exchange-http-404",
-                evidence: "https://github.com/o/o/actions/runs/12/job/34",
+                evidence: "https://github.com/aurotrone/aurotrone/actions/runs/12/job/34",
               },
             ],
           }
@@ -463,11 +463,11 @@ export async function createNpmPublicationReadbackFixture(
       if (deferredAuth) {
         throw new Error("Deferred package registry readback must stay owned by recovery.");
       }
-      const name = decodeURIComponent(url).endsWith("/@o/existing")
-        ? "@o/existing"
+      const name = decodeURIComponent(url).endsWith("/@aurotrone/existing")
+        ? "@aurotrone/existing"
         : packageName;
       const registryBytes =
-        name === "@o/existing" || fault === "archive-identity" ? existingBytes : bytes;
+        name === "@aurotrone/existing" || fault === "archive-identity" ? existingBytes : bytes;
       return Response.json(npmRegistryPackument(name, version, registryBytes, distTagVersion));
     }
     throw new Error(`Unexpected transfer: ${url}`);

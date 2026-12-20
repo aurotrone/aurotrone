@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { getRuntimeConfigSnapshot } from "../config/config.js";
 import { resolveMergedModelProviderConfig } from "../config/model-provider-config.js";
 import type { OConfig } from "../config/types.o.js";

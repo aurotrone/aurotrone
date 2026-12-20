@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { realpathSync } from "node:fs";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { hasErrnoCode } from "../infra/errno.js";
 import type { EngineConnection } from "../infra/sql-connection.js";
 import { normalizeDatabasePath } from "../infra/sqlite-worker-identity.js";

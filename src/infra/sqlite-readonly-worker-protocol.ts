@@ -3,9 +3,9 @@ import { toUSVString } from "node:util";
 import {
   coerceErrorMessage,
   collectNestedErrorCandidates,
-} from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { PreservedOrphanTaskDelivery } from "../state/o-state-db-task-delivery-recovery-preservation.js";
 import type { BackupEngine } from "./database-engine/types.js";
 import { markPrivateDirectoryCreationRefused } from "./private-directory-creation.js";

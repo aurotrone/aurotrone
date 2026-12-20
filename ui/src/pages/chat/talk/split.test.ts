@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import { expectDefined } from "@o/normalization-core/expect";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { GATEWAY_STARTUP_ADMISSION_WAIT_MS } from "../../../../../packages/gateway-protocol/src/startup-unavailable.js";
 import { createDeferred } from "../../../../../test/helpers/promise.js";

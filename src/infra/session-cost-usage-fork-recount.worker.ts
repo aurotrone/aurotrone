@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getSessionKysely } from "../config/sessions/session-accessor.sqlite-scope.js";
 import { readInheritedThrough } from "../config/sessions/transcript-header.js";
 import type { DB } from "../state/o-agent-db.generated.js";

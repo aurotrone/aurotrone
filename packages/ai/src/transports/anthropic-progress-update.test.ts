@@ -1,4 +1,4 @@
-import type { AssistantMessage, Context } from "@o/llm-core";
+import type { AssistantMessage, Context } from "@aurotrone/llm-core";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeUserMessage } from "../../../../test/helpers/user-message.js";
 import { getAiTransportHost } from "../host.js";

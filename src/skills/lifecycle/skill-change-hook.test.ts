@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   initializeGlobalHookRunner,
@@ -54,19 +54,19 @@ describe("committed skill artifact snapshots", () => {
     const binary = Buffer.alloc(64 * 1024 + 7, 0xab);
     await fs.mkdir(path.join(skillDir, "empty-directory"));
     await writeFiles(skillDir, {
-      ".clawhub/ignored.txt": "ignored",
-      ".clawdhub/ignored.txt": "ignored",
+      ".aurohub/ignored.txt": "ignored",
+      ".aurodhub/ignored.txt": "ignored",
       ".aurotrone/ignored.txt": "ignored",
       "z.bin": binary,
       "SKILL.MD": legacyContent,
       "assets/empty.txt": "",
-      "assets/.clawhub/retained.bin": nestedMetadata,
+      "assets/.aurohub/retained.bin": nestedMetadata,
       "skills.md": content,
       "~/support.txt": literalTildeContent,
     });
     const expectedFiles = [
       { path: "SKILL.MD", sha256: digest(legacyContent), sizeBytes: legacyContent.byteLength },
-      { path: "assets/.clawhub/retained.bin", sha256: digest(nestedMetadata), sizeBytes: 3 },
+      { path: "assets/.aurohub/retained.bin", sha256: digest(nestedMetadata), sizeBytes: 3 },
       { path: "assets/empty.txt", sha256: digest(""), sizeBytes: 0 },
       { path: "skills.md", sha256: digest(content), sizeBytes: content.byteLength },
       { path: "z.bin", sha256: digest(binary), sizeBytes: binary.byteLength },
@@ -79,7 +79,7 @@ describe("committed skill artifact snapshots", () => {
 
     await expect(
       snapshot(skillDir, {
-        source: "clawhub",
+        source: "aurohub",
         sourceVersion: "release-7",
       }),
     ).resolves.toEqual({
@@ -88,7 +88,7 @@ describe("committed skill artifact snapshots", () => {
       description: "Test skill",
       skillFile: path.join(skillDir, "skills.md"),
       skillDir,
-      source: "clawhub",
+      source: "aurohub",
       revision: {
         declaredVersion: "1.2.3",
         contentSha256: `sha256:${digest(content)}`,

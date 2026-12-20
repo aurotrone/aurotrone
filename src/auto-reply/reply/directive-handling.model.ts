@@ -1,7 +1,7 @@
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveAuthStorePathForDisplayAsync } from "../../agents/auth-profiles/paths.js";
 import { resolveConfiguredModelEntries } from "../../agents/configured-model-entries.js";
 import { dedupeModelCatalogEntries } from "../../agents/model-selection-shared.js";

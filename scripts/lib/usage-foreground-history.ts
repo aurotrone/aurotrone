@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { setTimeout as delay } from "node:timers/promises";
-import { gatewayOriginScope } from "@o/gateway-client/browser";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
 import { generateStoredDeviceIdentity } from "../../src/infra/device-identity-store.ts";
 import { acquireGatewayTestClient } from "../../test/helpers/gateway-client.ts";
 

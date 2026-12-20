@@ -4794,7 +4794,7 @@ there is no request/reply correlation map or retained payload. This table overla
 the transport groups and must not be added to their totals. Replies rejected before
 task/status validation are absent from this table. `sourceHooks` lists the source
 modules actually instrumented, including the package task-pool core reached by
-normal `@o/worker-runtime` imports.
+normal `@aurotrone/worker-runtime` imports.
 
 Re-serialization adds allocation and CPU work: use that pass to locate traffic,
 then unset the flag for allocation, retained-heap, promotion, GC, and latency
@@ -5682,9 +5682,9 @@ attributing GC or pause differences. Never compare profiled and unprofiled runs.
 
 ## Measure transcript replica size memoization
 
-The [original runbook](https://github.com/o/o/blob/0a9f690aecabe31da54e45d1eea806faa383ae79/scripts/perf/README.md#measure-transcript-replica-size-memoization)
+The [original runbook](https://github.com/aurotrone/aurotrone/blob/0a9f690aecabe31da54e45d1eea806faa383ae79/scripts/perf/README.md#measure-transcript-replica-size-memoization)
 contains the matching driver, estimator and commands for the
-[replica byte-accounting experiment](https://github.com/o/o/pull/183869).
+[replica byte-accounting experiment](https://github.com/aurotrone/aurotrone/pull/183869).
 Use that revision to replay its table, CPU or allocation measurements.
 
 ### SessionManager initial-context residency

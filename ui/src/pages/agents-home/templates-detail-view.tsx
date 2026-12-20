@@ -26,17 +26,17 @@ import "../../styles/sidebar-markdown.css";
 import "../../styles/templates-catalog.css";
 import type { TemplatesCatalogViewProps } from "./templates-catalog-view-props.ts";
 
-type ClawHubAudit = {
+type AuroHubAudit = {
   release: string;
   outcome: string;
   overview: string;
   details: string;
 };
 
-function parseClawHubAudit(warning: string): ClawHubAudit | null {
+function parseAuroHubAudit(warning: string): AuroHubAudit | null {
   const lines = warning.trim().split(/\r?\n/u);
   if (
-    !/^╭─ ClawHub Security Audit ─+╮$/u.test(lines[0] ?? "") ||
+    !/^╭─ AuroHub Security Audit ─+╮$/u.test(lines[0] ?? "") ||
     !/^╰─+╯$/u.test(lines.at(-1) ?? "")
   ) {
     return null;
@@ -68,7 +68,7 @@ function httpUrl(value: string): string | null {
 }
 
 function renderTemplateTrustWarning(warning: string) {
-  const audit = parseClawHubAudit(warning);
+  const audit = parseAuroHubAudit(warning);
   const detailsUrl = audit ? httpUrl(audit.details) : null;
   const title =
     audit?.outcome.toLowerCase() === "review"
@@ -257,7 +257,7 @@ function TemplateContents(props: { view: TemplatesCatalogViewProps }) {
           name:
             item.kind === "plugin" ? (
               <TemplatePluginName
-                name={item.source === "clawhub" ? item.ref : item.name}
+                name={item.source === "aurohub" ? item.ref : item.name}
                 presentation={props.view.readPluginPresentation(item)}
               />
             ) : (
@@ -281,7 +281,7 @@ function TemplateContents(props: { view: TemplatesCatalogViewProps }) {
               </Show>
             ) : undefined,
           onOpen:
-            item.kind === "plugin" && item.source === "clawhub"
+            item.kind === "plugin" && item.source === "aurohub"
               ? () => plugin.open(item)
               : undefined,
           details:

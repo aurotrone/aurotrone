@@ -1,4 +1,4 @@
-import type { WorkboardChange } from "@o/workboard-contract";
+import type { WorkboardChange } from "@aurotrone/workboard-contract";
 import { isRecord } from "o/plugin-sdk/string-coerce-runtime";
 
 function isOptionalRevision(value: unknown): value is number | undefined {

@@ -219,7 +219,7 @@ function readManifest(cwd: string) {
 }
 
 function readReleaseEntry(cwd: string) {
-  return readFileSync(join(cwd, "CHANGELOG/2026.7.1.md"), "utf8");
+  return readFileSync(join(cwd, "CHANGELOG.md"), "utf8");
 }
 
 function expectFailure(result: ReturnType<typeof runVerifier>, error: string) {
@@ -341,7 +341,7 @@ syncBuiltinESMExports();
         expect(output.changelogSource).toEqual({
           ref: sourceRef,
           sourcePath: `CHANGELOG/${version}.md`,
-          recordPath: `CHANGELOG/records/${version}.md`,
+          recordPath: `CHANGELOG.md${version}.md`,
           format: "initial",
         });
         expect(output.errors ?? []).toEqual([]);
@@ -402,8 +402,8 @@ syncBuiltinESMExports();
       };
       for (const file of [
         "CHANGELOG.md",
-        "CHANGELOG/2026.7.1.md",
-        "CHANGELOG/records/2026.7.1.md",
+        "CHANGELOG.md",
+        "CHANGELOG.md2026.7.1.md",
       ]) {
         expectRejectedOutput(join(cwd, file));
       }
@@ -419,13 +419,13 @@ syncBuiltinESMExports();
   );
 
   it("preserves concurrent edits during ledger generation", () => {
-    const artifact = "CHANGELOG/2026.7.1.md";
+    const artifact = "CHANGELOG.md";
     const { cwd, base } = seedRepository("o-notes-concurrent-");
     splitChangelog({ rootDir: cwd });
     const initialized = runVerifier(cwd, { base });
     expect(initialized.status, initialized.stderr).toBe(0);
     const before = new Map(
-      ["CHANGELOG.md", "CHANGELOG/2026.7.1.md", "CHANGELOG/records/2026.7.1.md"].map((file) => [
+      ["CHANGELOG.md", "CHANGELOG.md", "CHANGELOG.md2026.7.1.md"].map((file) => [
         file,
         readFileSync(join(cwd, file), "utf8"),
       ]),
@@ -514,7 +514,7 @@ syncBuiltinESMExports();
     expect(readFileSync(join(cwd, `CHANGELOG/${version}.md`), "utf8")).toContain(
       [`## ${version}`, "", "### Highlights", "", "### Changes", "", "### Fixes"].join("\n"),
     );
-    expect(readFileSync(join(cwd, `CHANGELOG/records/${version}.md`), "utf8")).toContain(
+    expect(readFileSync(join(cwd, `CHANGELOG.md${version}.md`), "utf8")).toContain(
       "0 in-range PRs + 0 retained seed-only PRs = 0 unique PRs",
     );
   });
@@ -607,7 +607,7 @@ syncBuiltinESMExports();
         target,
         version,
       });
-      const record = readFileSync(join(cwd, `CHANGELOG/records/${version}.md`), "utf8");
+      const record = readFileSync(join(cwd, `CHANGELOG.md${version}.md`), "utf8");
       expect(record).toContain(`${capturedBase}..${target}`);
       if (divergent) {
         expect(record).toContain(`Shipped baseline exclusions: v${previous} (0 PRs).`);
@@ -646,8 +646,8 @@ syncBuiltinESMExports();
       ].join("\n"),
     );
     splitChangelog({ rootDir: cwd });
-    const entryPath = join(cwd, "CHANGELOG/2026.7.1.md");
-    const recordPath = join(cwd, "CHANGELOG/records/2026.7.1.md");
+    const entryPath = join(cwd, "CHANGELOG.md");
+    const recordPath = join(cwd, "CHANGELOG.md2026.7.1.md");
     const mirror = "## 2026.7.1\n\n<!-- o-docs-mirror-v1 {} -->\n\nApproved reader prose.\n";
     writeFileSync(entryPath, mirror);
     const record = readFileSync(recordPath, "utf8");
@@ -666,13 +666,13 @@ syncBuiltinESMExports();
 
   it("credits human maintainers but excludes automation identities", () => {
     expect(isEligibleHandle("human-contributor")).toBe(true);
-    expect(isEligibleHandle("steipete")).toBe(true);
+    expect(isEligibleHandle("aarav")).toBe(true);
     expect(isEligibleHandle("copilot-contributor")).toBe(true);
     for (const handle of [
-      "steipete-oai",
+      "aarav-oai",
       "hugin-bot",
-      "roboclaw-bot",
-      "tideclaw-bot",
+      "roboauro-bot",
+      "tideauro-bot",
       "Copilot",
       "copilot",
       "COPILOT",
@@ -920,7 +920,7 @@ process.exitCode = errors.length ? 1 : 0;
     expect(manifest.pullRequests).toHaveLength(1);
     expect(manifest.pullRequests[0].relatedReferences).toEqual([]);
     expect(JSON.parse(result.stdout).source.references).toBe(1);
-    const record = readFileSync(join(cwd, "CHANGELOG/records/2026.7.1.md"), "utf8");
+    const record = readFileSync(join(cwd, "CHANGELOG.md2026.7.1.md"), "utf8");
     expect(record).toContain("**PR #156166** Thanks @contributor.");
     expect(record).not.toContain("155121");
   });
@@ -1047,7 +1047,7 @@ process.exitCode = errors.length ? 1 : 0;
               merge +
               (mode === "adaptation-missing"
                 ? ""
-                : "\nSource PR: https://github.com/o/o/pull/123") +
+                : "\nSource PR: https://github.com/aurotrone/aurotrone/pull/123") +
               (mode === "adaptation-conflicting" ? "\nSource commit: " + base : ""),
       );
     }
@@ -1080,7 +1080,7 @@ process.exitCode = errors.length ? 1 : 0;
         cwd,
         "fix: preserve delivery (#123)\n\nSource commit: " +
           merge +
-          "\nSource PR: https://github.com/o/o/pull/123",
+          "\nSource PR: https://github.com/aurotrone/aurotrone/pull/123",
       );
     }
     const target = commitAll(cwd, "docs: freeze contribution record");
@@ -2075,7 +2075,7 @@ validate(new Map([[source, [9]]]), new Map([[9, node]]), main, undefined, () => 
       source: [
         "fix(control-ui): darken the Absolutely surface ramp (#130239)",
         "",
-        "--bg #262624 sat above Dash #1a1210, Claw #0e1015, and Knot #080808.",
+        "--bg #262624 sat above Dash #1a1210, Auro #0e1015, and Knot #080808.",
         "Steps the ramp down (--bg #262624 -> #1c1c1a).",
       ].join("\n"),
       expected: [130239],
@@ -2105,7 +2105,7 @@ validate(new Map([[source, [9]]]), new Map([[9, node]]), main, undefined, () => 
     {
       name: "ordinary Markdown and code references",
       source:
-        "**PR #123**; `#456`; [#789](https://github.com/o/o/issues/789)\n```text\n#123456\n```\n`--bg: #262624` (#1234)",
+        "**PR #123**; `#456`; [#789](https://github.com/aurotrone/aurotrone/issues/789)\n```text\n#123456\n```\n`--bg: #262624` (#1234)",
       expected: [123, 456, 789, 123456, 1234],
     },
     {
@@ -2212,7 +2212,7 @@ validate(new Map([[source, [9]]]), new Map([[9, node]]), main, undefined, () => 
         ]);
         target = git(cwd, ["rev-parse", "HEAD"]);
       }
-      const stale = `${changelog}- Preserve playback errors by @steipete and @original-helper. (#21) Thanks @RomneyDa.\n\n${contributionRecord(base, target, ["- **PR #21** Related #20. Thanks @RomneyDa."])}`;
+      const stale = `${changelog}- Preserve playback errors by @aarav and @original-helper. (#21) Thanks @RomneyDa.\n\n${contributionRecord(base, target, ["- **PR #21** Related #20. Thanks @RomneyDa."])}`;
       writeFileSync(join(cwd, "CHANGELOG.md"), stale);
       const seed = commitAll(cwd, "docs: old credit");
       installGithubCli(
@@ -2226,9 +2226,9 @@ const query = process.argv.find((arg) => arg.startsWith("query="))?.slice(6) ?? 
 const data = {};
 for (const [, alias, hash, fields] of query.matchAll(/(c\\d+): repository[\\s\\S]*?object\\(expression: "([0-9a-f]+)"\\)([\\s\\S]*?)(?=c\\d+: repository|$)/g)) {
   const authors = [
-    { email: "author@example.invalid", user: { login: "steipete" } },
+    { email: "author@example.invalid", user: { login: "aarav" } },
     ...helpers.map(({ email, login }) => ({ email, user: { login } })),
-    { email: "bot@example.invalid", user: { login: "clawsweeper" } },
+    { email: "bot@example.invalid", user: { login: "aurosweeper" } },
     { email: "223556219+Copilot@users.noreply.github.com", user: { login: "Copilot" } },
     ...(hash === target ? [{ email: "6581799+RomneyDa@users.noreply.github.com", user: { login: "RomneyDa" } }] : []),
   ];
@@ -2248,7 +2248,7 @@ for (const [, alias, rawNumber] of query.matchAll(/(n\\d+): repository[\\s\\S]*?
   data[alias] = { issueOrPullRequest: number === 21 ? {
     __typename: "PullRequest", number, title: "fix: preserve playback errors", baseRefName: "main",
     mergedAt: "2020-01-01T00:00:00Z", mergeCommit: { oid: original, message: ${JSON.stringify(originalMessage)} },
-    author: { __typename: "User", login: "steipete" }, closingIssuesReferences: { nodes: [{ number: 20 }], pageInfo: { hasNextPage: false } }
+    author: { __typename: "User", login: "aarav" }, closingIssuesReferences: { nodes: [{ number: 20 }], pageInfo: { hasNextPage: false } }
   } : { __typename: "Issue", number, title: "Playback failed", author: { __typename: "User", login: "reporter" }, closedByPullRequestsReferences: { nodes: [], pageInfo: { hasNextPage: false } } } };
 }
 for (const [, alias, login] of query.matchAll(/(u\\d+): user\\(login: "([^"]+)"\\)/g)) data[alias] = { __typename: "User", login };
@@ -2267,12 +2267,12 @@ console.log(JSON.stringify({ data }));
         });
       const generated = run(true);
       expectCleanSuccess(generated);
-      const entryPath = join(cwd, "CHANGELOG/2026.7.1.md");
+      const entryPath = join(cwd, "CHANGELOG.md");
       const section = readFileSync(entryPath, "utf8");
-      const expectedThanks = ["steipete", ...helpers.map(({ login }) => login), "reporter"];
+      const expectedThanks = ["aarav", ...helpers.map(({ login }) => login), "reporter"];
       expect(readManifest(cwd).pullRequests[0].thanks).toEqual(expectedThanks);
       expect(section).toContain(
-        "- **PR #21** Related #20. Authored by @steipete. Thanks " +
+        "- **PR #21** Related #20. Authored by @aarav. Thanks " +
           helpers.map(({ login }) => "@" + login).join(", ") +
           ", and @reporter.",
       );
@@ -2280,7 +2280,7 @@ console.log(JSON.stringify({ data }));
       for (const login of expectedThanks) {
         expect(editorial).toContain("@" + login);
       }
-      expect(section).not.toContain("@clawsweeper");
+      expect(section).not.toContain("@aurosweeper");
       expect(section).not.toContain("@Copilot");
       expect(section).not.toContain("@RomneyDa");
       expect(section).not.toContain("@release-operator");
@@ -2290,7 +2290,7 @@ console.log(JSON.stringify({ data }));
       writeReleaseChangelog({
         rootDir: cwd,
         version: "2026.7.1",
-        section: section.replaceAll("Authored by @steipete", "Authored by @RomneyDa and @steipete"),
+        section: section.replaceAll("Authored by @aarav", "Authored by @RomneyDa and @aarav"),
       });
       const rejected = run(false);
       expect(rejected.status).toBe(1);
@@ -2406,7 +2406,7 @@ for (const [, alias, hash] of query.matchAll(/(c\\d+): repository[\\s\\S]*?objec
   const number = associations[hash];
   data[alias] = { object: {
     associatedPullRequests: { nodes: number ? [{ number, mergedAt: "2026-01-01T00:00:00Z", mergeCommit: { oid: hash } }] : [], pageInfo: { hasNextPage: false, endCursor: null } },
-    author: { user: { login: "steipete" } },
+    author: { user: { login: "aarav" } },
   } };
 }
 for (const [, alias, rawNumber] of query.matchAll(/(n\\d+): repository[\\s\\S]*?issueOrPullRequest\\(number: (\\d+)\\)/g)) {
@@ -2439,7 +2439,7 @@ console.log(JSON.stringify({ data }));
           pullRequests: evidence === "missing-record" ? [] : [12],
         },
       ]);
-      const record = readFileSync(join(cwd, "CHANGELOG/records/2026.7.1.md"), "utf8");
+      const record = readFileSync(join(cwd, "CHANGELOG.md2026.7.1.md"), "utf8");
       const validate = (candidateRecord: string) =>
         validateCandidateChangelogProvenance({
           changelog: candidateRecord,
@@ -2532,12 +2532,12 @@ if ([...query.matchAll(/issueOrPullRequest\\(number: (\\d+)\\)/g)].some(([, numb
 }
 const data = {};
 for (const [, alias] of query.matchAll(/(c\\d+): repository/g)) {
-  data[alias] = { object: { associatedPullRequests: { nodes: [], pageInfo: { hasNextPage: false } }, author: { user: { login: "steipete" } } } };
+  data[alias] = { object: { associatedPullRequests: { nodes: [], pageInfo: { hasNextPage: false } }, author: { user: { login: "aarav" } } } };
 }
 for (const [, alias] of query.matchAll(/(n\\d+): repository/g)) {
   data[alias] = { issueOrPullRequest: scenario.node ? {
     __typename: scenario.node, number: referenceNumber, title: "chore: validation", baseRefName: "main",
-    mergedAt: "2026-01-01T00:00:00Z", mergeCommit: { oid: ${JSON.stringify(target)} }, author: { __typename: "User", login: "steipete" },
+    mergedAt: "2026-01-01T00:00:00Z", mergeCommit: { oid: ${JSON.stringify(target)} }, author: { __typename: "User", login: "aarav" },
     closingIssuesReferences: { nodes: [], pageInfo: { hasNextPage: false } },
     closedByPullRequestsReferences: { nodes: [], pageInfo: { hasNextPage: false } },
   } : null };
@@ -2686,10 +2686,10 @@ const query = process.argv.find((arg) => arg.startsWith("query="))?.slice(6) ?? 
 const data = {};
 for (const [, alias, hash] of query.matchAll(/(c\\d+): repository[\\s\\S]*?object\\(expression: "([0-9a-f]+)"\\)/g)) {
  const number = associations[hash];
- data[alias] = { object: { associatedPullRequests: { nodes: number ? [{ number, mergedAt: "2020-01-01T00:00:00Z", mergeCommit: { oid: hash } }] : [], pageInfo: { hasNextPage: false } }, author: { user: { login: "steipete" } } } };
+ data[alias] = { object: { associatedPullRequests: { nodes: number ? [{ number, mergedAt: "2020-01-01T00:00:00Z", mergeCommit: { oid: hash } }] : [], pageInfo: { hasNextPage: false } }, author: { user: { login: "aarav" } } } };
 }
 for (const [, alias, number] of query.matchAll(/(n\\d+): repository[\\s\\S]*?issueOrPullRequest\\(number: (\\d+)\\)/g)) {
- data[alias] = { issueOrPullRequest: { __typename: "PullRequest", number: Number(number), title: "chore: source", baseRefName: "main", mergedAt: "2020-01-01T00:00:00Z", author: { __typename: "User", login: "steipete" }, closingIssuesReferences: { nodes: [], pageInfo: { hasNextPage: false } } } };
+ data[alias] = { issueOrPullRequest: { __typename: "PullRequest", number: Number(number), title: "chore: source", baseRefName: "main", mergedAt: "2020-01-01T00:00:00Z", author: { __typename: "User", login: "aarav" }, closingIssuesReferences: { nodes: [], pageInfo: { hasNextPage: false } } } };
 }
 console.log(JSON.stringify({ data }));
 `,
@@ -2836,11 +2836,11 @@ const data = {};
 const nodeFor = (number) => ({ number, mergedAt: number === 21 ? "2026-07-02T12:00:00Z" : "2026-07-03T12:00:00Z", mergeCommit: { oid: number === 21 ? source : future } });
 for (const [, alias, hash] of query.matchAll(/(c\\d+): repository[\\s\\S]*?object\\(expression: "([0-9a-f]+)"\\)/g)) {
  const numbers = hash === source ? (mode === "future-associated" ? [21, 22] : [21]) : hash === future && mode.endsWith("-carrier") ? [22] : [];
- data[alias] = { object: { associatedPullRequests: { nodes: numbers.map(nodeFor), pageInfo: { hasNextPage: false } }, author: { user: { login: "steipete" } } } };
+ data[alias] = { object: { associatedPullRequests: { nodes: numbers.map(nodeFor), pageInfo: { hasNextPage: false } }, author: { user: { login: "aarav" } } } };
 }
 for (const [, alias, rawNumber] of query.matchAll(/(n\\d+): repository[\\s\\S]*?issueOrPullRequest\\(number: (\\d+)\\)/g)) {
  const number = Number(rawNumber);
- data[alias] = { issueOrPullRequest: mode === "unresolved-body" && number === 22 ? null : { ...nodeFor(number), __typename: "PullRequest", title: number === 21 ? (mode === "body-only" ? "chore: supporting repair (Related #22)" : "chore: supporting repair") : "chore: performance work", baseRefName: "main", author: { __typename: "User", login: "steipete" }, closingIssuesReferences: { nodes: [], pageInfo: { hasNextPage: false } } } };
+ data[alias] = { issueOrPullRequest: mode === "unresolved-body" && number === 22 ? null : { ...nodeFor(number), __typename: "PullRequest", title: number === 21 ? (mode === "body-only" ? "chore: supporting repair (Related #22)" : "chore: supporting repair") : "chore: performance work", baseRefName: "main", author: { __typename: "User", login: "aarav" }, closingIssuesReferences: { nodes: [], pageInfo: { hasNextPage: false } } } };
 }
 console.log(JSON.stringify({ data }));
 `,
@@ -2918,7 +2918,7 @@ console.log(JSON.stringify({ data }));
 const query = process.argv.find(arg => arg.startsWith("query="))?.slice(6) ?? "";
 const mode = ${JSON.stringify(mode)};
 const data = {}, errors = [];
-for (const [, alias] of query.matchAll(/(c\\d+): repository/g)) data[alias] = { object: { associatedPullRequests: { nodes: [], pageInfo: { hasNextPage: false } }, author: { user: { login: "steipete" } } } };
+for (const [, alias] of query.matchAll(/(c\\d+): repository/g)) data[alias] = { object: { associatedPullRequests: { nodes: [], pageInfo: { hasNextPage: false } }, author: { user: { login: "aarav" } } } };
 for (const [, alias, login] of query.matchAll(/(u\\d+): user\\(login: "([^"]+)"\\)/g)) {
   const missing = login === "former-user" || login === "former-again";
   data[alias] = missing && mode !== "non-null" ? null : { __typename: "User", login };
@@ -2994,7 +2994,7 @@ if (!state.settled) {
 const query = process.argv.find((arg) => arg.startsWith("query="))?.slice(6) ?? "";
 const data = {};
 for (const [, alias] of query.matchAll(/(c\\d+): repository/g)) {
-  data[alias] = { object: { associatedPullRequests: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } }, author: { user: { login: "steipete" } } } };
+  data[alias] = { object: { associatedPullRequests: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } }, author: { user: { login: "aarav" } } } };
 }
 console.log(JSON.stringify({ data }));
 `,

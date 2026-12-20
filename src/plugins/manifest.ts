@@ -1,11 +1,11 @@
 import path from "node:path";
-import { normalizeModelCatalog } from "@o/model-catalog-core/model-catalog-normalize";
+import { normalizeModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-normalize";
 import type {
   ModelCatalog,
   ModelCatalogModel,
   ModelDecisionCapabilities,
-} from "@o/model-catalog-core/model-catalog-types";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { validatePluginUiCapabilities } from "../../packages/gateway-protocol/src/plugin-ui-capabilities.js";
 import { normalizeOptionalString } from "../../packages/normalization-core/src/string-coerce.js";
 import { normalizeTrimmedStringList } from "../../packages/normalization-core/src/string-normalization.js";

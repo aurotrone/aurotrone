@@ -1,5 +1,5 @@
-import { normalizeConfiguredProviderCatalogModelId } from "@o/model-catalog-core/provider-model-id-normalization";
-import { normalizeLowercaseStringOrEmpty as normalizeString } from "@o/normalization-core/string-coerce";
+import { normalizeConfiguredProviderCatalogModelId } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
+import { normalizeLowercaseStringOrEmpty as normalizeString } from "@aurotrone/normalization-core/string-coerce";
 import { splitTrailingAuthProfile } from "../../../agents/model-ref-profile.js";
 import { normalizeAgentModelRefForConfig } from "../../../config/model-input.js";
 

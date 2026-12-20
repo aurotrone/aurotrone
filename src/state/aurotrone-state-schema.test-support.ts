@@ -33,11 +33,11 @@ export function restorePreTemplateStateIdentifiersForTest(database: EngineConnec
     const columns: readonly (readonly [string, string])[] =
       current === "template_installs"
         ? [
-            ["template_name", "claw_name"],
-            ["template_version", "claw_version"],
+            ["template_name", "auro_name"],
+            ["template_version", "auro_version"],
           ]
         : current === "template_package_refs"
-          ? [["template_name", "claw_name"]]
+          ? [["template_name", "auro_name"]]
           : [];
     for (const [column, oldColumn] of columns) {
       database.exec(
@@ -56,16 +56,16 @@ export function restorePreTemplateStateIdentifiersForTest(database: EngineConnec
       continue;
     }
     const rewrite: readonly [string, string, string] | undefined =
-      table === "claw_package_refs" || table === "claw_mcp_server_refs"
-        ? ["origin", "template-introduced", "claw-introduced"]
+      table === "auro_package_refs" || table === "auro_mcp_server_refs"
+        ? ["origin", "template-introduced", "auro-introduced"]
         : table === "agent_provenance"
-          ? ["created_via", "template", "claw"]
+          ? ["created_via", "template", "auro"]
           : undefined;
     const renamedColumns =
-      table === "claw_installs"
-        ? ["claw_name", "claw_version"]
-        : table === "claw_package_refs"
-          ? ["claw_name"]
+      table === "auro_installs"
+        ? ["auro_name", "auro_version"]
+        : table === "auro_package_refs"
+          ? ["auro_name"]
           : [];
     const open = findSqlCharacter(definition, "(");
     const close = findSqlClosingParenthesis(definition, open);

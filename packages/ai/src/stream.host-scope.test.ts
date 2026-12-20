@@ -2,11 +2,11 @@ import type {
   AssistantMessage,
   AssistantMessageEventStreamContract,
   Model,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import {
   createAssistantMessageEventStream,
   getEventStreamCompletion,
-} from "@o/llm-core/event-stream";
+} from "@aurotrone/llm-core/event-stream";
 import { afterEach, describe, expect, it, vi, type Mock } from "vitest";
 import { createApiRegistry, type ApiStreamFunction } from "./api-registry.js";
 import {

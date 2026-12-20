@@ -1,5 +1,5 @@
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
 import type { Model } from "o/plugin-sdk/llm";
 import type { ProviderWrapStreamFnContext } from "o/plugin-sdk/plugin-entry";
 import { registerSingleProviderPlugin } from "o/plugin-sdk/plugin-test-runtime";

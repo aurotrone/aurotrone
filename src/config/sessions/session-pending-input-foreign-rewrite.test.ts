@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it } from "vitest";
 import { SessionManager } from "../../agents/sessions/session-manager.js";
 import type { GatewayRequestContext } from "../../gateway/server-methods/shared-types.js";

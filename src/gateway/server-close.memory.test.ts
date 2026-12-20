@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { Worker } from "node:worker_threads";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { expect, it, vi } from "vitest";
 import { createEnteredGate, waitForGate } from "../agents/entered-gate.test-support.js";
 import type { OConfig } from "../config/types.o.js";

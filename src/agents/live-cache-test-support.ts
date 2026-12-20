@@ -1,4 +1,4 @@
-import { parseStrictInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictInteger } from "@aurotrone/normalization-core/number-coercion";
 import { captureRuntimeConfigAsyncReader } from "../config/config.js";
 import { isTruthyEnvValue } from "../infra/env.js";
 import type { completeSimple } from "../llm/stream.js";

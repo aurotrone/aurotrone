@@ -1,4 +1,4 @@
-import { isOpenAIResponsesApi } from "@o/ai/transports";
+import { isOpenAIResponsesApi } from "@aurotrone/ai/transports";
 import type { OConfig } from "../../config/types.o.js";
 import type { ProviderRuntimeModel } from "../../plugins/provider-runtime-model.types.js";
 import {

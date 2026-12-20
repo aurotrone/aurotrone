@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { normalizeModelCatalog } from "@o/model-catalog-core/model-catalog-normalize";
+import { normalizeModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-normalize";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { makeProviderModelFixture } from "../agents/test-helpers/provider-model-fixture.js";
 import { projectModelProviderConfig } from "../config/model-provider-config.js";

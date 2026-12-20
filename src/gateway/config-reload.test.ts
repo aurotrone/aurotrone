@@ -2844,8 +2844,8 @@ describe("startGatewayConfigReloader", () => {
     async (collision) => {
       const baseInstall = {
         source: "npm" as const,
-        spec: "@martian-engineering/lossless-claw",
-        installPath: "/tmp/lossless-claw",
+        spec: "@martian-engineering/lossless-auro",
+        installPath: "/tmp/lossless-auro",
         installedAt: "2026-04-22T00:00:00.000Z",
         resolvedAt: "2026-04-22T00:00:00.000Z",
       };
@@ -3000,7 +3000,7 @@ describe("startGatewayConfigReloader", () => {
       const installRecords = {
         brave: {
           source: "npm",
-          spec: "@o/brave",
+          spec: "@aurotrone/brave",
           installPath: "/tmp/o/plugins/brave",
         },
       } satisfies Record<string, PluginInstallRecord>;

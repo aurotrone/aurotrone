@@ -11,11 +11,11 @@ import {
   type StatementSigner,
 } from "../../../packages/o-id-protocol/src/index.js";
 import type { AuthorityAccepted, AuthorityRefusal } from "./authority-result.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import { remoteAccessCounts } from "./remote-access-inventory.js";
 
 export type UnlinkPreview = {
-  claw_id: string;
+  auro_id: string;
   hostname: string;
   people: number;
   devices: number;
@@ -24,19 +24,19 @@ export type UnlinkPreview = {
   nodes: number;
 };
 
-type PendingUnlink = NonNullable<StoredClaw["pending_unlinks"]>[number];
+type PendingUnlink = NonNullable<StoredAuro["pending_unlinks"]>[number];
 
 const refusal = (code: string, detail: string): AuthorityRefusal => ({ ok: false, code, detail });
 
-type LinkedRecord = StoredClaw & {
+type LinkedRecord = StoredAuro & {
   authority: AuthorityState;
-  binding: NonNullable<StoredClaw["binding"]>;
+  binding: NonNullable<StoredAuro["binding"]>;
   hostname: string;
 };
 
-function linkedRecord(record: StoredClaw | undefined): LinkedRecord | AuthorityRefusal {
+function linkedRecord(record: StoredAuro | undefined): LinkedRecord | AuthorityRefusal {
   if (!record?.authority || !record.binding || !record.hostname) {
-    return refusal("not_linked", "this claw is not linked");
+    return refusal("not_linked", "this auro is not linked");
   }
   const bindingSeq = record.binding.body.binding_seq;
   if (
@@ -46,7 +46,7 @@ function linkedRecord(record: StoredClaw | undefined): LinkedRecord | AuthorityR
   ) {
     return refusal(
       "binding_unpublished",
-      "Discovery doesn't have this claw's current keys yet: publish them first (aurotrone id status, aurotrone id publish --code <link-code>), then unlink",
+      "Discovery doesn't have this auro's current keys yet: publish them first (aurotrone id status, aurotrone id publish --code <link-code>), then unlink",
     );
   }
   return {
@@ -60,7 +60,7 @@ function linkedRecord(record: StoredClaw | undefined): LinkedRecord | AuthorityR
 function preview(record: LinkedRecord): UnlinkPreview {
   const { members, ownerDevices, memberDevices, nodes } = remoteAccessCounts(record.authority);
   return {
-    claw_id: record.claw_id,
+    auro_id: record.auro_id,
     hostname: record.hostname,
     people: members,
     devices: ownerDevices + memberDevices + nodes,
@@ -98,7 +98,7 @@ function unlinkEvents(record: LinkedRecord): AuthorityEvent[] {
 
 export type PendingUnlinkSummary = { hostname: string; refused?: string };
 
-export function pendingUnlinkHosts(record: StoredClaw | undefined): {
+export function pendingUnlinkHosts(record: StoredAuro | undefined): {
   pendingUnlinks?: PendingUnlinkSummary[];
 } {
   const pending = (record?.pending_unlinks ?? []).map(({ hostname, refused }) =>
@@ -109,9 +109,9 @@ export function pendingUnlinkHosts(record: StoredClaw | undefined): {
 
 export function createUnlinkOperations(owner: {
   serialize: <T>(work: () => Promise<T>) => Promise<T>;
-  load: () => Promise<StoredClaw | undefined>;
-  commit: (record: StoredClaw, assertCurrent?: () => void) => Promise<void>;
-  emptyRecord: (clawId: string) => StoredClaw;
+  load: () => Promise<StoredAuro | undefined>;
+  commit: (record: StoredAuro, assertCurrent?: () => void) => Promise<void>;
+  emptyRecord: (auroId: string) => StoredAuro;
 }) {
   const { serialize, load, commit } = owner;
   return {
@@ -124,13 +124,13 @@ export function createUnlinkOperations(owner: {
 
     commitUnlink(
       channel: Channel | undefined,
-      clawId: string,
+      auroId: string,
       gateway: StatementSigner,
       gatewayPub: string,
       discoveryUrl: string | undefined,
     ): Promise<
       | (AuthorityAccepted & {
-          unlink: SignedStatement<"ClawUnlink">;
+          unlink: SignedStatement<"AuroUnlink">;
           removed: UnlinkPreview;
           neverRegistered: boolean;
         })
@@ -144,15 +144,15 @@ export function createUnlinkOperations(owner: {
         if ("ok" in record) {
           return record;
         }
-        if (record.claw_id !== clawId) {
-          return refusal("claw_changed", "this claw changed since the warning: check it again");
+        if (record.auro_id !== auroId) {
+          return refusal("auro_changed", "this auro changed since the warning: check it again");
         }
         if (gatewayPub !== record.binding.body.k_gw) {
-          return refusal("key_mismatch", "this computer's Gateway key isn't the claw's");
+          return refusal("key_mismatch", "this computer's Gateway key isn't the auro's");
         }
         const unlink = await signStatement(
-          "ClawUnlink",
-          { claw_id: record.claw_id, binding_seq: record.binding.body.binding_seq },
+          "AuroUnlink",
+          { auro_id: record.auro_id, binding_seq: record.binding.body.binding_seq },
           gateway,
         );
         const neverRegistered =
@@ -163,7 +163,7 @@ export function createUnlinkOperations(owner: {
             ? [{ statement: unlink, hostname: record.hostname, discovery_url: discoveryUrl }]
             : []),
         ];
-        const next: StoredClaw = {
+        const next: StoredAuro = {
           ...owner.emptyRecord(bytesToHex(randomBytes(16))),
           ...(record.token_bindings?.length ? { token_bindings: record.token_bindings } : {}),
           ...(pending.length ? { pending_unlinks: pending } : {}),
@@ -180,10 +180,10 @@ export function createUnlinkOperations(owner: {
       });
     },
 
-    registrationSending(clawId: string): Promise<boolean> {
+    registrationSending(auroId: string): Promise<boolean> {
       return serialize(async () => {
         const current = await load();
-        if (current?.claw_id !== clawId || !current.authority) {
+        if (current?.auro_id !== auroId || !current.authority) {
           return false;
         }
         if (current.discovery.registration_unsent) {
@@ -197,7 +197,7 @@ export function createUnlinkOperations(owner: {
     },
 
     settlePendingUnlink(
-      statement: SignedStatement<"ClawUnlink">,
+      statement: SignedStatement<"AuroUnlink">,
       outcome: { kind: "confirmed" } | { kind: "refused"; code: string },
     ): Promise<void> {
       return serialize(async () => {

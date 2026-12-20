@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { inspectPathPermissions } from "@o/fs-safe/permissions";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { inspectPathPermissions } from "@aurotrone/fs-safe/permissions";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { parseDocument } from "yaml";
 import { readSecureFile } from "../infra/fs-safe.js";
 import { resolveConfiguredGitHubHost } from "./github-host.js";

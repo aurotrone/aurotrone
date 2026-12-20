@@ -1,6 +1,6 @@
 package ai.o.app.ui.chat
 
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.CompositionLocalProvider
@@ -39,7 +39,7 @@ class ChatMessageMetadataWindowTest {
     val scale = mutableStateOf(1.4f)
     composeRule.setContent {
       CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, scale.value)) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           ChatMessageTimestamp(1_789_776_060_000, listOf("Model" to "example-model"))
         }
       }
@@ -79,7 +79,7 @@ class ChatMessageMetadataWindowTest {
     ) = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.LONG, locale).format(Date(time))
     composeRule.setContent {
       CompositionLocalProvider(LocalConfiguration provides configuration.value) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           Column {
             ChatMessageTimestamp(timestamp, listOf("Model" to "example-model"))
             ChatMessageTimestamp(timestamp + 60_000, emptyList())

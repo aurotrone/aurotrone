@@ -1,5 +1,5 @@
 {
-  "name": "@o/o-id-protocol",
+  "name": "@aurotrone/o-id-protocol",
   "version": "0.0.0-private",
   "private": true,
   "description": "Aurotrone ID remote access protocol contracts (v1-draft).",

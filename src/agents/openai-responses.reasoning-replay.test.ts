@@ -1,5 +1,5 @@
 import "../test-utils/prepare-compiled-subprocesses.js";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AssistantMessage } from "o/plugin-sdk/llm";
 import { stream } from "o/plugin-sdk/llm";
 import { Type } from "typebox";

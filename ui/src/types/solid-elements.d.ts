@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { ControlUiSessionPullRequest } from "../../../src/gateway/control-ui-contract.js";
 import type { ControlUiSurfaceProps } from "../../../src/plugin-sdk/control-ui.js";
-import type { ClawHubRecommendation } from "../../../src/shared/clawhub-recommendations.js";
+import type { AuroHubRecommendation } from "../../../src/shared/aurohub-recommendations.js";
 import type { ApplicationGateway } from "../app/gateway.ts";
 import type { LobsterPetProps } from "../components/lobster-pet-contract.ts";
 import type { MascotMood } from "../components/mascot-pose.ts";
@@ -118,8 +118,8 @@ declare module "@solidjs/web" {
           "prop:presented": boolean;
         };
       "o-message-reaction-picker": HTMLAttributes<HTMLElement>;
-      "o-chat-clawhub-card": HTMLAttributes<HTMLElement> & {
-        "prop:recommendation"?: ClawHubRecommendation;
+      "o-chat-aurohub-card": HTMLAttributes<HTMLElement> & {
+        "prop:recommendation"?: AuroHubRecommendation;
         "prop:agentId"?: string;
       };
       "resizable-divider": Omit<HTMLAttributes<HTMLElement>, "onResize"> & {

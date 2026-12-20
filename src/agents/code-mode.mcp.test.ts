@@ -4,9 +4,9 @@ import {
   GetPromptResultSchema as LegacyGetPromptResultSchema,
   type CallToolResult as LegacyCallToolResult,
 } from "@modelcontextprotocol/sdk/types.js";
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { typeCheckSources } from "../../test/helpers/typescript.js";
 import {

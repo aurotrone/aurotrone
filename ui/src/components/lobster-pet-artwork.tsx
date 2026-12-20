@@ -26,7 +26,7 @@ import {
   PIXEL_LOBSTER,
   RETRO_ANTENNAE,
   RETRO_FACE,
-  RETRO_MEGA_CLAW,
+  RETRO_MEGA_AURO,
   SAILOR_CAP,
   seleneMoon,
   SPLIT_HALF,
@@ -46,7 +46,7 @@ const MICROPHONE = staticSprite(`
 <path class="lob-microphone" d="M106 23 L114 25 M105 27 L113 29" fill="none" stroke="#e7e7f0" stroke-width="1.5" stroke-linecap="round"></path>
 `);
 
-const PALETTE_RIGHT_CLAW_PROPS: Partial<Record<LobsterPetPaletteId, () => JSX.Element>> = {
+const PALETTE_RIGHT_AURO_PROPS: Partial<Record<LobsterPetPaletteId, () => JSX.Element>> = {
   taylorpinch: MICROPHONE,
   shellvis: MICROPHONE,
   leonardodepinchy: staticSprite(`
@@ -61,17 +61,17 @@ const PALETTE_RIGHT_CLAW_PROPS: Partial<Record<LobsterPetPaletteId, () => JSX.El
 <path class="lob-telephone-receiver" d="M103 30 Q110 34 116 30" fill="none" stroke="#bc955c" stroke-width="2" stroke-linecap="round"></path>
 <path class="lob-telephone-receiver" d="M105 56 Q101 63 108 65 Q115 67 110 71 Q106 74 112 77" fill="none" stroke="#574631" stroke-width="1.8" stroke-linecap="round"></path>
 `),
-  santaclaws: staticSprite(`
+  santaauros: staticSprite(`
 <path class="lob-candy-cane" d="M104 58 L109.5 25 Q111.5 16 117.5 17.5 Q122 19 120 25" fill="none" stroke="#f6f1e8" stroke-width="4.5" stroke-linecap="round"></path>
 <path class="lob-candy-cane" d="M104 58 L109.5 25 Q111.5 16 117.5 17.5 Q122 19 120 25" fill="none" stroke="#c41f2b" stroke-width="4.5" stroke-dasharray="3 3"></path>
 `),
-  clawnadian: staticSprite(`
+  auronadian: staticSprite(`
 <path class="lob-hockey-stick" d="M97 66 L100.6 66.5 L111.6 15.5 L108 14.6 Z" fill="#d6a15d"></path>
 <path class="lob-hockey-stick" d="M99.6 64 L110 16" fill="none" stroke="#a8733a" stroke-width="1" stroke-linecap="round"></path>
 <path class="lob-hockey-stick" d="M108 14.6 L111.6 15.5 Q114.5 12.8 119.5 11.2 Q121.6 10.2 120.6 7.6 Q115 7.8 108.6 11 Z" fill="#d6a15d"></path>
 <path class="lob-hockey-stick" d="M111.4 11.4 L113 14.4 M113.9 10.2 L115.5 13.1 M116.4 9.2 L118 12 M118.9 8.3 L120.4 10.8" fill="none" stroke="#26252b" stroke-width="1.5" stroke-linecap="round"></path>
 `),
-  clawlombian: staticSprite(`
+  aurolombian: staticSprite(`
 <path class="lob-maraca" d="M110.5 30.7 L104.1 54.8 L100.6 53.9 L107.1 29.7 Z" fill="#b5793f"></path>
 <path class="lob-maraca" d="M117.8 23.8 A7 9 15 1 1 103.9 22.5 A7 9 15 1 1 117.8 23.8 Z" fill="#ce1126"></path>
 <path class="lob-maraca" d="M117.8 23.8 L117.4 24.9 L117.3 25.1 L104 21.6 L104 21.3 L104.2 20.2 L104.6 19.1 L104.8 18.7 L118.1 22.2 L118 22.7 Z" fill="#fcd116"></path>
@@ -148,23 +148,23 @@ const PALETTE_PATTERNS: Partial<Record<LobsterPetPaletteId, (() => JSX.Element) 
   <path d="M16 100 H104" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"></path>
 </g>
 `),
-  clawnstantine: staticSprite(`
-<g class="lob-clawnstantine">
+  auronstantine: staticSprite(`
+<g class="lob-auronstantine">
   <path d="M18 48 Q60 62 102 48 L104 52 C104 72 90 90 76 95 Q60 98 44 95 C30 90 16 72 16 52 Z" fill="#4e296e"></path>
   <path d="M28 61 Q30 72 39 78 M70 88 Q82 82 91 65" fill="none" stroke="#a576c4" stroke-width="1.6" stroke-linecap="round"></path>
   <path d="M81.5 45.5 C70 64 50 78 29.9 85.444 C32.971 88.632 36.349 91.249 39.814 93.121 C62 85 81 68 90.5 50.5 Z" fill="#e5bc62"></path>
   <path d="M84 51 C73 68 57 80 39 87" fill="none" stroke="#fff0bc" stroke-width="1.6" stroke-linecap="round"></path>
   <circle cx="85" cy="49" r="6" fill="#e5bc62"></circle>
   <circle cx="85" cy="49" r="3" fill="#58c8b5"></circle>
-  <g class="lob-clawnstantine__laurel" fill="#e5bc62" stroke="#bd8a38" stroke-width="0.6">
+  <g class="lob-auronstantine__laurel" fill="#e5bc62" stroke="#bd8a38" stroke-width="0.6">
     <path d="M31 27 Q31 15 50 11 M89 27 Q89 15 70 11" fill="none" stroke="#e5bc62" stroke-width="2"></path>
     <path d="M33 25 Q23 21 28 15 Q35 17 33 25 Z M37 19 Q28 13 34 9 Q41 12 37 19 Z M43 14 Q38 7 44 6 Q49 9 43 14 Z"></path>
     <path d="M87 25 Q97 21 92 15 Q85 17 87 25 Z M83 19 Q92 13 86 9 Q79 12 83 19 Z M77 14 Q82 7 76 6 Q71 9 77 14 Z"></path>
   </g>
 </g>
 `),
-  clawiestardust: staticSprite(`
-<g class="lob-clawiestardust">
+  auroiestardust: staticSprite(`
+<g class="lob-auroiestardust">
   <path d="M72 14 L57 49 L70 43 L51 89 L85 38 L72 44 L83 18 Z" fill="#4dc8eb" transform="translate(2.5 0)"></path>
   <path d="M72 14 L57 49 L70 43 L51 89 L85 38 L72 44 L83 18 Z" fill="#e6393d"></path>
 </g>
@@ -183,8 +183,8 @@ const PALETTE_PATTERNS: Partial<Record<LobsterPetPaletteId, (() => JSX.Element) 
   </g>
 </g>
 `),
-  clawtoodeetoo: staticSprite(`
-<g class="lob-clawtoodeetoo">
+  aurotoodeetoo: staticSprite(`
+<g class="lob-aurotoodeetoo">
   <path d="M27 26 C35 14 45 8 60 8 C75 8 85 14 93 26 Q60 19 27 26 Z" fill="#b8c3cf"></path>
   <g fill="#2d5cbd">
     <path d="M37 17 L46 12 L46 22 L34 24 Z M54 9 H66 L67 21 H53 Z M74 12 L84 17 L86 24 L74 22 Z"></path>
@@ -236,8 +236,8 @@ const PALETTE_PATTERNS: Partial<Record<LobsterPetPaletteId, (() => JSX.Element) 
   <circle cx="60" cy="91" r="1.8" fill="#bc955c"></circle>
 </g>
 `),
-  santaclaws: staticSprite(`
-<g class="lob-santaclaws">
+  santaauros: staticSprite(`
+<g class="lob-santaauros">
   <path d="M56 82 L64 82 L64 96.6 Q60 97.3 56 96.6 Z" fill="#f6f1e8"></path>
   <path d="M21.8 74 Q60 78 98.2 74 L95.4 80 Q60 84 24.6 80 Z" fill="#26252b"></path>
   <rect x="53.5" y="75.2" width="13" height="7.6" rx="1.5" fill="none" stroke="#e8b422" stroke-width="2"></rect>
@@ -256,8 +256,8 @@ const PALETTE_PATTERNS: Partial<Record<LobsterPetPaletteId, (() => JSX.Element) 
   <circle cx="16" cy="25.5" r="5" fill="#f6f1e8"></circle>
 </g>
 `),
-  clawnadian: staticSprite(`
-<g class="lob-clawnadian">
+  auronadian: staticSprite(`
+<g class="lob-auronadian">
   <path d="M18 48 L44 47 L60 60 L76 47 L102 48 L104 52 C104 72 90 90 76 95 Q60 98 44 95 C30 90 16 72 16 52 Z" fill="#c41f2b"></path>
   <g fill="#1d1416" opacity="0.6">
     <path d="M18 48 L24 47.8 L24 77.9 L22.6 75.7 L20.7 72.2 L19.1 68.4 L17.8 64.5 L16.8 60.4 L16.2 56.3 L16 52 Z M32 47.5 L40 47.2 L40 93.2 L38 92.1 L35.1 90.1 L32.3 87.8 L32 87.5 Z M48 50.2 L56 56.8 L56 96.4 L53.6 96.3 L50.4 96 L48 95.6 Z M64 56.8 L72 50.2 L72 95.6 L69.6 96 L66.4 96.3 L64 96.4 Z M80 47.2 L88 47.5 L88 87.5 L87.7 87.8 L84.9 90.1 L82 92.1 L80 93.2 Z M96 47.8 L102 48 L104 52 L103.8 56.3 L103.2 60.4 L102.2 64.5 L100.9 68.4 L99.3 72.2 L97.4 75.7 L96 77.9 Z"></path>
@@ -280,8 +280,8 @@ const PALETTE_PATTERNS: Partial<Record<LobsterPetPaletteId, (() => JSX.Element) 
   <circle cx="60" cy="-1.5" r="5.5" fill="#f6f1e8"></circle>
 </g>
 `),
-  clawlombian: staticSprite(`
-<g class="lob-clawlombian">
+  aurolombian: staticSprite(`
+<g class="lob-aurolombian">
   <path d="M18 48 L20.5 47.5 L23 47 L25.5 46.5 L27.9 46.1 L30.4 45.8 L32.9 45.5 L35.3 45.2 L37.8 45 L40.2 44.8 L42.6 44.7 L45 44.6 L47.4 44.6 L49.8 44.6 L52.2 44.7 L54.6 44.8 L57 45 L55.6 73 L21.1 73 L20.1 70.9 L19.2 68.7 L18.4 66.5 L17.7 64.1 L17.1 61.8 L16.6 59.4 L16.3 57 L16.1 54.5 L16 52 Z M104 52 L103.9 54.5 L103.7 57 L103.4 59.4 L102.9 61.8 L102.3 64.1 L101.6 66.5 L100.8 68.7 L99.9 70.9 L98.9 73 L64.4 73 L63 45 L65.4 44.8 L67.8 44.7 L70.2 44.6 L72.6 44.6 L75 44.6 L77.4 44.7 L79.8 44.8 L82.2 45 L84.7 45.2 L87.1 45.5 L89.6 45.8 L92.1 46.1 L94.5 46.5 L97 47 L99.5 47.5 L102 48 Z" fill="#fcd116"></path>
   <path d="M55.6 73 L55.1 85 L29.5 85 L29 84.5 L27.5 82.8 L26.1 81 L24.8 79.1 L23.5 77.2 L22.3 75.2 L21.2 73.1 L21.1 73 Z M98.9 73 L98.8 73.1 L97.7 75.2 L96.5 77.2 L95.2 79.1 L93.9 81 L92.5 82.8 L91 84.5 L90.5 85 L64.9 85 L64.4 73 Z" fill="#003893"></path>
   <path d="M55.1 85 L54.5 96.3 L54 96.3 L53 96.2 L52 96.1 L51 96 L50 95.9 L49 95.8 L48 95.7 L47 95.5 L46 95.4 L45 95.2 L44 95 L42.3 94.3 L40.5 93.5 L38.8 92.5 L37.1 91.5 L35.4 90.3 L33.7 89 L32.1 87.6 L30.5 86.1 L29.5 85 Z M90.5 85 L89.5 86.1 L87.9 87.6 L86.3 89 L84.6 90.3 L82.9 91.5 L81.2 92.5 L79.5 93.5 L77.7 94.3 L76 95 L75 95.2 L74 95.4 L73 95.5 L72 95.7 L71 95.8 L70 95.9 L69 96 L68 96.1 L67 96.2 L66 96.3 L65.5 96.3 L64.9 85 Z" fill="#ce1126"></path>
@@ -302,7 +302,7 @@ const PALETTE_PATTERNS: Partial<Record<LobsterPetPaletteId, (() => JSX.Element) 
   <path d="M47 18 L49.6 15.2 L52.2 18 L54.8 15.2 L57.4 18 L60 15.2 L62.6 18 L65.2 15.2 L67.8 18 L70.4 15.2 L73 18" fill="none" stroke="#f3e9cf" stroke-width="1.1" stroke-linejoin="round"></path>
 </g>
 `),
-  clawtron: staticSprite(`
+  aurotron: staticSprite(`
 <g class="lob-mecha">
   <g fill="none" stroke="#5f6a75" stroke-width="1.5">
     <path d="M28 56 Q60 66 92 56"></path>
@@ -438,7 +438,7 @@ const PALETTE_GEOMETRY: Partial<Record<LobsterPetPaletteId, typeof PIXEL_LOBSTER
 
 const ReadingBook = staticSprite(`
 <g class="lob-reading-book" transform="translate(0 2)">
-  <path d="M25 62 Q43 56 59 66 L59 92 Q43 82 25 86 Z M61 66 Q77 56 95 62 L95 86 Q77 82 61 92 Z" fill="var(--lob-claw)" stroke="color-mix(in srgb, var(--lob-claw) 72%, #0a1014)" stroke-width="2.5" stroke-linejoin="round"></path>
+  <path d="M25 62 Q43 56 59 66 L59 92 Q43 82 25 86 Z M61 66 Q77 56 95 62 L95 86 Q77 82 61 92 Z" fill="var(--lob-auro)" stroke="color-mix(in srgb, var(--lob-auro) 72%, #0a1014)" stroke-width="2.5" stroke-linejoin="round"></path>
   <path d="M29 62 Q44 58 59 68 L59 88 Q44 79 29 82 Z" fill="#fffaf0"></path>
   <path d="M61 68 Q76 58 91 62 L91 82 Q76 79 61 88 Z" fill="#fffaf0"></path>
   <path d="M60 67 L60 89" stroke="#d7cfc0" stroke-width="1.5"></path>
@@ -469,8 +469,8 @@ export function LobsterSvg(props: LobsterSvgProps) {
   const paletteGeometry = () => PALETTE_GEOMETRY[props.look.palette.id];
   const PaletteGeometry = dynamic(() => PALETTE_GEOMETRY[props.look.palette.id]);
   const hasRetroGeometry = () => RETRO_GEOMETRY_PALETTES.has(props.look.palette.id);
-  const clawProp = () =>
-    props.shell ? undefined : PALETTE_RIGHT_CLAW_PROPS[props.look.palette.id];
+  const auroProp = () =>
+    props.shell ? undefined : PALETTE_RIGHT_AURO_PROPS[props.look.palette.id];
   const eyesClosed = () => props.shell || (props.sleeping && !props.reading);
   const openEyeStyle = () => (eyesClosed() ? "display:none" : "");
   const closedEyeStyle = () =>
@@ -490,18 +490,18 @@ export function LobsterSvg(props: LobsterSvgProps) {
           <>
             {hasRetroGeometry() ? RETRO_ANTENNAE() : ANTENNAE_SPRITES[props.look.antennae]()}
             {props.look.tailFan ? TAIL_FAN() : null}
-            <g class="lob-claw lob-claw--l">
+            <g class="lob-auro lob-auro--l">
               <path
                 d="M20 42 C5 37 0 47 5 57 C10 67 20 62 25 52 C28 45 25 42 20 42 Z"
-                fill="var(--lob-claw)"
+                fill="var(--lob-auro)"
               />
             </g>
             {hasRetroGeometry() ? null : (
-              <g class="lob-claw lob-claw--r">
-                {clawProp()?.() ?? null}
+              <g class="lob-auro lob-auro--r">
+                {auroProp()?.() ?? null}
                 <path
                   d="M100 42 C115 37 120 47 115 57 C110 67 100 62 95 52 C92 45 95 42 100 42 Z"
-                  fill="var(--lob-claw)"
+                  fill="var(--lob-auro)"
                 />
               </g>
             )}
@@ -546,7 +546,7 @@ export function LobsterSvg(props: LobsterSvgProps) {
         {hasRetroGeometry() ? (
           <>
             {RETRO_FACE()}
-            <g class="lob-claw lob-claw--r">{RETRO_MEGA_CLAW()}</g>
+            <g class="lob-auro lob-auro--r">{RETRO_MEGA_AURO()}</g>
           </>
         ) : null}
         {props.grumpy &&
@@ -557,7 +557,7 @@ export function LobsterSvg(props: LobsterSvgProps) {
         {props.look.accessory === "none" || props.shell || isFlatpack()
           ? null
           : ACCESSORY_SPRITES[props.look.accessory]()}
-        {props.bindle && !hasRetroGeometry() && !isFlatpack() && !clawProp() ? BINDLE() : null}
+        {props.bindle && !hasRetroGeometry() && !isFlatpack() && !auroProp() ? BINDLE() : null}
         {props.sailorCap &&
         !props.shell &&
         !isFlatpack() &&

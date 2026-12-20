@@ -1,4 +1,4 @@
-import { toErrorObject } from "@o/normalization-core";
+import { toErrorObject } from "@aurotrone/normalization-core";
 import { fetchControlUiResource } from "../../../app/browser-http.ts";
 import { t } from "../../../i18n/index.ts";
 import { registerChatComposerEnglish } from "../../../i18n/locales/en-chat-composer.ts";

@@ -68,7 +68,7 @@ suite.define(() => {
       await suite.withPage(
         { viewport: { width: 1280, height: 900 }, colorScheme: "dark" },
         async ({ page }) => {
-          const opus = "clawrouter/anthropic/claude-opus-5-5";
+          const opus = "aurorouter/anthropic/claude-opus-5-5";
           const gpt = "openai/gpt-5.5";
           const fixture = scenario();
           await installMockGateway(page, {
@@ -84,9 +84,9 @@ suite.define(() => {
                 contextWindow: 1_000_000,
               },
               {
-                provider: "clawrouter",
+                provider: "aurorouter",
                 id: "anthropic/claude-opus-5-5",
-                name: "Claude Opus 5.5 via ClawRouter",
+                name: "Claude Opus 5.5 via AuroRouter",
                 contextWindow: 1_000_000,
                 recommended: true,
               },

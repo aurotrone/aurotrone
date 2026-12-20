@@ -571,8 +571,8 @@ suite.define(() => {
               { type: "image", url: swatch("#8e2b2b") },
               { type: "image", url: swatch("#1f1f1f") },
               document("Back_Isometric_on_Black.jpg", "image/jpeg"),
-              document("ClawCon_Shenzhen_Isometric_Concept_11.pdf", "application/pdf"),
-              document("ClawCon_Shenzhen_Isometric_Artwork_11.zip", "application/zip"),
+              document("AuroCon_Shenzhen_Isometric_Concept_11.pdf", "application/pdf"),
+              document("AuroCon_Shenzhen_Isometric_Artwork_11.zip", "application/zip"),
             ],
           },
           {
@@ -581,7 +581,7 @@ suite.define(() => {
             content: [
               { type: "image", url: swatch("#2b5f8e"), alt: "Silicon_Front_Detail.png" },
               { type: "image", url: swatch("#e8e2d6") },
-              document("ClawCon_Shenzhen_Silicon_Concept_12.pdf", "application/pdf"),
+              document("AuroCon_Shenzhen_Silicon_Concept_12.pdf", "application/pdf"),
             ],
           },
         ],
@@ -615,11 +615,11 @@ suite.define(() => {
         "Image (1 of 3)",
         "Image (2 of 3)",
         "Back_Isometric_on_Black.jpg",
-        "ClawCon_Shenzhen_Isometric_Concept_11.pdf",
-        "ClawCon_Shenzhen_Isometric_Artwork_11.zip",
+        "AuroCon_Shenzhen_Isometric_Concept_11.pdf",
+        "AuroCon_Shenzhen_Isometric_Artwork_11.zip",
         "Silicon_Front_Detail.png",
         "Image (3 of 3)",
-        "ClawCon_Shenzhen_Silicon_Concept_12.pdf",
+        "AuroCon_Shenzhen_Silicon_Concept_12.pdf",
       ]);
       const panel = page.locator('[data-panel-slot="workspace"]:not([hidden])');
       const capture = async (stage: string) => {
@@ -661,15 +661,15 @@ suite.define(() => {
       await expect
         .poll(labels)
         .toEqual([
-          "ClawCon_Shenzhen_Isometric_Artwork_11.zip",
+          "AuroCon_Shenzhen_Isometric_Artwork_11.zip",
           "Back_Isometric_on_Black.jpg",
           "Image (1 of 3)",
           "Image (2 of 3)",
           "Image (3 of 3)",
           "Silicon_Front_Detail.png",
           "/tmp/outputs/notes.md",
-          "ClawCon_Shenzhen_Isometric_Concept_11.pdf",
-          "ClawCon_Shenzhen_Silicon_Concept_12.pdf",
+          "AuroCon_Shenzhen_Isometric_Concept_11.pdf",
+          "AuroCon_Shenzhen_Silicon_Concept_12.pdf",
         ]);
       await capture("grid-by-type");
 
@@ -680,13 +680,13 @@ suite.define(() => {
         .toEqual([
           "Silicon_Front_Detail.png",
           "Image (3 of 3)",
-          "ClawCon_Shenzhen_Silicon_Concept_12.pdf",
+          "AuroCon_Shenzhen_Silicon_Concept_12.pdf",
           "/tmp/outputs/notes.md",
           "Image (1 of 3)",
           "Image (2 of 3)",
           "Back_Isometric_on_Black.jpg",
-          "ClawCon_Shenzhen_Isometric_Concept_11.pdf",
-          "ClawCon_Shenzhen_Isometric_Artwork_11.zip",
+          "AuroCon_Shenzhen_Isometric_Concept_11.pdf",
+          "AuroCon_Shenzhen_Isometric_Artwork_11.zip",
         ]);
 
       await page.reload();

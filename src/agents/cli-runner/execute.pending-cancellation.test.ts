@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import * as privateTempWorkspace from "@o/fs-safe/temp";
+import * as privateTempWorkspace from "@aurotrone/fs-safe/temp";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import { createDeferred, withinTest } from "../../../test/helpers/promise.js";
 import { useAutoCleanupTempDirTracker } from "../../../test/helpers/temp-dir.js";
@@ -23,8 +23,8 @@ import type { PreparedCliRunContext } from "./types.js";
 const executePreparedCliRun = wrapPreparedCliRunWithTestAdmission(executePreparedCliRunImpl);
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 
-vi.mock("@o/fs-safe/temp", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/temp")>()),
+vi.mock("@aurotrone/fs-safe/temp", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/temp")>()),
 }));
 
 type ChildAdapterFactory =

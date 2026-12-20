@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import { resolveChannelAccount } from "../channels/account-resolution.js";
 import { resolveChannelDefaultAccountId } from "../channels/plugins/helpers.js";

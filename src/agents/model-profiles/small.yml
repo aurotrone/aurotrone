@@ -6,7 +6,7 @@ metadata:
   sources:
     - uri: https://github.com/o/rfcs/commit/499bacec231c89d57ac8b278e8deb7ec5cc9bb1c
       revision: 499bacec231c89d57ac8b278e8deb7ec5cc9bb1c
-    - uri: https://github.com/o/o/blob/b11c5018a75926e1c59ea4db7b7f03ec3fd0c0a4/src/agents/system-prompt-policy-sections.ts
+    - uri: https://github.com/aurotrone/aurotrone/blob/b11c5018a75926e1c59ea4db7b7f03ec3fd0c0a4/src/agents/system-prompt-policy-sections.ts
       revision: b11c5018a75926e1c59ea4db7b7f03ec3fd0c0a4
 extends: o/base
 appliesTo:

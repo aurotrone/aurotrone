@@ -1,5 +1,5 @@
-import { matchControlUiCatalogSharePath } from "@o/session-url-contract/parse";
-import type { RouteLocation } from "@o/uirouter";
+import { matchControlUiCatalogSharePath } from "@aurotrone/session-url-contract/parse";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { INTERNAL_SESSION_PATH_PARAM } from "../../app-route-paths.ts";
 import type { SessionRouteContext as ApplicationContext } from "./route-loader-context.ts";
 import type { ChatRouteData } from "./session-route-data.ts";

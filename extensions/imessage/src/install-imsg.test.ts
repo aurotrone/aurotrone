@@ -67,13 +67,13 @@ it.each([false, true])("installs with Homebrew (upgrade=%s)", async (upgrade) =>
     await writeCli(cliPath);
   }
   mockCommandOutputs(
-    ...(upgrade ? ["steipete/tap/imsg\n", `${cliPath}\n`, `${cellar}\n`, ""] : []),
+    ...(upgrade ? ["aarav/tap/imsg\n", `${cliPath}\n`, `${cellar}\n`, ""] : []),
     "",
     `${brewPrefix}\n`,
   );
   expect(await install(upgrade)).toEqual({ ok: true, cliPath });
   expect(commands().slice(upgrade ? 3 : 0, -1)).toEqual(
-    (upgrade ? [["update"], ["upgrade", "imsg"]] : [["install", "steipete/tap/imsg"]]).map((args) =>
+    (upgrade ? [["update"], ["upgrade", "imsg"]] : [["install", "aarav/tap/imsg"]]).map((args) =>
       ["/opt/homebrew/bin/brew"].concat(args),
     ),
   );
@@ -83,7 +83,7 @@ it.each([false, true])("preserves unmanaged imsg (installed=%s)", async (install
   await writeCli(cliPath);
   await fs.mkdir(path.join(cellar, "imsg"), { recursive: true });
   mockCommandOutputs(
-    ...(installed ? ["steipete/tap/imsg\n", `${cliPath}\n`, `${cellar}\n`] : ["wget\n"]),
+    ...(installed ? ["aarav/tap/imsg\n", `${cliPath}\n`, `${cellar}\n`] : ["wget\n"]),
   );
 
   expect(await install(true)).toEqual({ ok: true });
@@ -106,7 +106,7 @@ it("keeps the Homebrew error after long warnings", async () => {
   runCommandMock.mockResolvedValueOnce({ code: 1, stdout: "", stderr });
   expect(await install()).toEqual({
     ok: false,
-    error: `brew install steipete/tap/imsg failed (exit 1): ...${"w".repeat(166)}\nError: imsg: no bottle available!`,
+    error: `brew install aarav/tap/imsg failed (exit 1): ...${"w".repeat(166)}\nError: imsg: no bottle available!`,
   });
 });
 

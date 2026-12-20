@@ -1,7 +1,7 @@
-import { stripSystemPromptCacheBoundary } from "@o/ai/internal/shared";
-import { stableStringify } from "@o/normalization-core";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { stripSystemPromptCacheBoundary } from "@aurotrone/ai/internal/shared";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { normalizeTranscriptJsonValue } from "../../config/sessions/transcript-json-normalize.js";
 import { pruneMapToMaxSize } from "../../infra/map-size.js";
 import type { ToolResultMessage } from "../../llm/types.js";

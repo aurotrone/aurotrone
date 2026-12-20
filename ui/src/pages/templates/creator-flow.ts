@@ -5,8 +5,8 @@ import type {
   TemplatesDraftsPublishResult,
   TemplatesDraftsReadResult,
   TemplatesDraftsReviewResult,
-} from "@o/gateway-protocol";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-protocol";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createChangeListeners } from "../../../../src/shared/listeners.js";
 import { GatewayRequestError, type GatewayBrowserClient } from "../../api/gateway.ts";
 import type { ApplicationContext } from "../../app/context.ts";
@@ -111,7 +111,7 @@ export class TemplateCreatorFlow implements TemplateCreator {
   readonly subscribe = this.listeners.subscribe;
 
   private readonly changed = this.listeners.publish;
-  private readonly clawHubSignIn = new TemplateCreatorSignIn(this.changed, () => {
+  private readonly auroHubSignIn = new TemplateCreatorSignIn(this.changed, () => {
     const target = this.target;
     if (!target) {
       return;
@@ -123,18 +123,18 @@ export class TemplateCreatorFlow implements TemplateCreator {
   });
 
   get signIn() {
-    return this.clawHubSignIn.state;
+    return this.auroHubSignIn.state;
   }
 
-  startClawHubSignIn() {
+  startAuroHubSignIn() {
     if (this.target) {
-      void this.clawHubSignIn.start(this.target);
+      void this.auroHubSignIn.start(this.target);
     }
   }
 
-  cancelClawHubSignIn() {
+  cancelAuroHubSignIn() {
     if (this.target) {
-      void this.clawHubSignIn.cancel(this.target);
+      void this.auroHubSignIn.cancel(this.target);
     }
   }
 
@@ -148,7 +148,7 @@ export class TemplateCreatorFlow implements TemplateCreator {
 
   retirePresentation() {
     this.presentationActive = false;
-    this.clawHubSignIn.retire();
+    this.auroHubSignIn.retire();
     if (this.pollTimer) {
       clearTimeout(this.pollTimer);
     }
@@ -186,7 +186,7 @@ export class TemplateCreatorFlow implements TemplateCreator {
   private reset(target: Target | null) {
     this.retirePendingStart();
     this.retirePresentation();
-    this.clawHubSignIn.reset();
+    this.auroHubSignIn.reset();
     this.generation += 1;
     this.reviewRequest += 1;
     if (this.pollTimer) {
@@ -307,7 +307,7 @@ export class TemplateCreatorFlow implements TemplateCreator {
     }
     if (this.matches({ agentId, draftId, sessionKey })) {
       if (this.canSignIn()) {
-        this.clawHubSignIn.show(this.target!);
+        this.auroHubSignIn.show(this.target!);
       }
       this.inlineReview = true;
       this.presentationActive = true;
@@ -329,7 +329,7 @@ export class TemplateCreatorFlow implements TemplateCreator {
     const target = { agentId, draftId, sessionKey, client };
     const generation = this.reset(target);
     if (this.canSignIn()) {
-      this.clawHubSignIn.show(target);
+      this.auroHubSignIn.show(target);
     }
     this.inlineReview = true;
     this.presentationActive = true;
@@ -377,7 +377,7 @@ export class TemplateCreatorFlow implements TemplateCreator {
           this.reviewCurrent = false;
         }
         this.seenRevision = draft.revision;
-        if (!this.signIn && !this.clawHubSignIn.checking && hasCompleteScope(draft.content)) {
+        if (!this.signIn && !this.auroHubSignIn.checking && hasCompleteScope(draft.content)) {
           await this.refreshReview(target, generation);
         } else if (this.review) {
           this.changed();
@@ -428,8 +428,8 @@ export class TemplateCreatorFlow implements TemplateCreator {
         const details =
           error instanceof GatewayRequestError ? asOptionalRecord(error.details) : null;
         if (this.canSignIn() && asOptionalRecord(details?.templateSignIn)?.required === true) {
-          this.clawHubSignIn.require();
-          this.clawHubSignIn.show(target);
+          this.auroHubSignIn.require();
+          this.auroHubSignIn.show(target);
           this.error = null;
         } else {
           this.error = formatUiError(error);

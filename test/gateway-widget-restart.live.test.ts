@@ -1,6 +1,6 @@
 import { access, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { chromium, type Browser } from "playwright";
 import { expect, it, vi } from "vitest";
 import {

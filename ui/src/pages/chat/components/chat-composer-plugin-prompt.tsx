@@ -1,4 +1,4 @@
-import type { PluginCatalogEntry, PluginsListResult } from "@o/gateway-protocol";
+import type { PluginCatalogEntry, PluginsListResult } from "@aurotrone/gateway-protocol";
 import { createMemo, createSignal, Errored, Loading, onSettled, Show } from "solid-js";
 import { canCallGatewayMethod } from "../../../lib/gateway-methods.ts";
 import { projectGateway } from "../../../lib/reactive/application.ts";

@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import type { HostDesktopStatus } from "../gateway/desktop/host-source.js";
 import { redactSecretDegradationReason } from "../secrets/runtime-degraded-state.js";

@@ -263,7 +263,7 @@ export function resolveLobsterLoadIdentity(
         scale: 3,
         accessory: "barnacle",
         personality: "sleepy",
-        clawSize: "mighty",
+        auroSize: "mighty",
         crusherSide: null,
       },
     };
@@ -312,7 +312,7 @@ export const LOBSTER_BOTTLE_FORTUNES = [
   "no current lasts forever",
   "bury your treasure in version control",
   "the crab was a lobster all along",
-  "small claws, firm grip",
+  "small auros, firm grip",
   "rest is also progress",
   "what washes away was never pinned",
 ] as const;

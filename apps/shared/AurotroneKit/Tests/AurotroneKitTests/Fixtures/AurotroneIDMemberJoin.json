@@ -1,7 +1,7 @@
 {
   "source": "packages/o-id-protocol (aurotrone main at 2c8ffdcfd7af): invites.ts buildInviteLink, parseInviteFragment, deriveInviteProofKey, computeRedemptionProof; envelope.ts signStatement; verified with verifyInviteRedemption",
   "now": 1793318400,
-  "claw_id": "0123456789abcdef0123456789abcdef",
+  "auro_id": "0123456789abcdef0123456789abcdef",
   "hostname": "team-k7x2q.crabd.me",
   "account_id": "acct_bob",
   "label": "Example Mac",
@@ -24,7 +24,7 @@
     "v": 1,
     "type": "InviteRedemption",
     "body": {
-      "claw_id": "0123456789abcdef0123456789abcdef",
+      "auro_id": "0123456789abcdef0123456789abcdef",
       "invite_id": "00112233445566778899aabbccddeeff",
       "account_id": "acct_bob",
       "device_pub": "ed25519:d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",

@@ -5,7 +5,7 @@ import {
   flatMapRetainedOperation,
   mapRetainedOperation,
   type RetainedOperation,
-} from "@o/worker-runtime/lifecycle";
+} from "@aurotrone/worker-runtime/lifecycle";
 import { runInDetachedAsyncContext } from "../shared/detached-async-context.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import type { OStateWorkerErrorPayload } from "../state/o-state-worker-error.js";

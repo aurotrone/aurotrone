@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 
 const TUI_FULL_MESSAGE_READ_CONCURRENCY = 4;
 

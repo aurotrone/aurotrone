@@ -520,7 +520,7 @@ describe("CI changed lint", () => {
     "extensions/memory-core/browser/index.tsx",
     "extensions/nostr/browser/controller.ts",
     "extensions/whatsapp/browser/settings.tsx",
-    "extensions/clawrouter/src/control-ui.tsx",
+    "extensions/aurorouter/src/control-ui.tsx",
     "extensions/x/src/control-ui.tsx",
     "config/plugin-ui-createEffect-baseline.txt",
   ])("retains the controller guard and staged scope when CI splits lint for %s", (file) => {

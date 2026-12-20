@@ -1,4 +1,4 @@
-import { truncateCodePoints } from "@o/normalization-core/code-points";
+import { truncateCodePoints } from "@aurotrone/normalization-core/code-points";
 import { isNativeOpenAIEndpoint } from "../transports/openai-completions-compat.js";
 import type { CacheRetention, Model, OpenAICompletionsCompat, StreamOptions } from "../types.js";
 

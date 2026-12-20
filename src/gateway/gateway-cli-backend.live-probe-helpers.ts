@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
-import { asNullableRecord as asLoopbackSchemaRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { asNullableRecord as asLoopbackSchemaRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { renderCatFacePngBase64 } from "../../test/helpers/live-image-probe.js";
 import { AUTOMATIONS_TOOL_NAME } from "../agents/tools/automations-tool-name.js";
 import { isTruthyEnvValue } from "../infra/env.js";

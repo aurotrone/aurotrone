@@ -2345,7 +2345,7 @@ describe("combined security review entry point", () => {
           body: "/allow-dependencies-change\n/allow-security-sensitive-change",
           created_at: "2026-01-01T00:01:00Z",
           updated_at: "2026-01-01T00:01:00Z",
-          html_url: "https://github.com/o/o/pull/7#issuecomment-3",
+          html_url: "https://github.com/aurotrone/aurotrone/pull/7#issuecomment-3",
         },
       ],
     });

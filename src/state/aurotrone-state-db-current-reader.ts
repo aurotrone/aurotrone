@@ -1,4 +1,4 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { requireNativeDatabaseFile } from "../infra/database-engine/physical-facts.js";
 import { isPostgresSqlConnection } from "../infra/sql-connection.js";
 import {

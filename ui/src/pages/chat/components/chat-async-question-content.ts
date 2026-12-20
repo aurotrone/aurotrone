@@ -1,5 +1,5 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { QuestionDraft } from "../../../app/question-prompt.ts";
 import type { AsyncQuestions } from "./chat-async-question.types.ts";
 

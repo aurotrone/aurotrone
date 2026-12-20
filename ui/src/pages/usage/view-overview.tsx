@@ -1,5 +1,5 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { For, Show, createMemo } from "solid-js";
 import {
   addCostUsageTotals,

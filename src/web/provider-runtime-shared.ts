@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { coerceSecretRef, isLegacySecretRefEnvMarker } from "../config/types.secrets.js";
 import type { PluginWebSearchProviderEntry } from "../plugins/web-provider-types.js";

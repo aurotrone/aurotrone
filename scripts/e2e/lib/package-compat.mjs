@@ -12,7 +12,7 @@ if (isDirectRunUrl(process.argv[1], import.meta.url)) {
   console.log(
     process.argv[2] === "fixture-consent"
       ? fixtureCapabilityConsentArgs(readFileSync(0, "utf8")).join("\n")
-      : process.argv[2] === "--clawhub-release-security-mode"
+      : process.argv[2] === "--aurohub-release-security-mode"
         ? "required"
         : "0",
   );

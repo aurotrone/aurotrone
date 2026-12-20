@@ -1,7 +1,7 @@
 import {
   normalizeOptionalString,
   normalizeOptionalThreadValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { ChatType } from "../channels/chat-type.js";
 import type { ReplyToMode } from "../config/types.base.js";
 import type { OConfig } from "../config/types.o.js";

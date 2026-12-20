@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { MessageChannel, type MessagePort } from "node:worker_threads";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import { runtimeProcessEntrypoints } from "../../infra/runtime-process-entrypoints.js";
 import { resolveRuntimeWorkerUrl } from "../../infra/runtime-worker-url.js";
 import { observeWorkerMessage } from "../../infra/worker-message-metrics.js";

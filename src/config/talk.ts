@@ -1,11 +1,11 @@
-import { findNormalizedProviderKey } from "@o/model-catalog-core/provider-id";
-import { parseBoolean } from "@o/normalization-core/boolean-coercion";
-import { asFiniteNumberInRange } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { findNormalizedProviderKey } from "@aurotrone/model-catalog-core/provider-id";
+import { parseBoolean } from "@aurotrone/normalization-core/boolean-coercion";
+import { asFiniteNumberInRange } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeFastMode,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { normalizeThinkLevel } from "../auto-reply/thinking.shared.js";
 import { isBlockedObjectKey } from "../infra/prototype-keys.js";
 import type {

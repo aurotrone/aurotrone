@@ -108,9 +108,9 @@ it.each([
         ? {}
         : {
             ...isolatedEnv(tempHome),
-            CLAWHUB_CONFIG_PATH: path.join(tempHome, "missing-clawhub.json"),
-            CLAWHUB_TOKEN: "",
-            CLAWHUB_AUTH_TOKEN: "",
+            AUROHUB_CONFIG_PATH: path.join(tempHome, "missing-aurohub.json"),
+            AUROHUB_TOKEN: "",
+            AUROHUB_AUTH_TOKEN: "",
           },
       { execArgv: preloadArgs(source) },
     );

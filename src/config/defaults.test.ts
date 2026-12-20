@@ -1,5 +1,5 @@
-import { normalizeModelCostConfig } from "@o/llm-core";
-import { expectDefined } from "@o/normalization-core";
+import { normalizeModelCostConfig } from "@aurotrone/llm-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, assert, beforeEach, describe, expect, it, vi } from "vitest";
 import { listAgentIds } from "../agents/agent-roster.js";
 import { createManifestRecord } from "../agents/embedded-agent-runner/model.static-catalog.test-helpers.js";

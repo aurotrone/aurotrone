@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createPluginRuntimeMock } from "o/plugin-sdk/channel-test-helpers";
 import type { unlinkIfExists as unlinkIfExistsType } from "o/plugin-sdk/media-runtime";
 import { beforeEach, describe, expect, it, vi } from "vitest";

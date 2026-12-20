@@ -53,7 +53,7 @@ it("declares an installed-native Apple Silicon plugin at the current host contra
     [pkg.peerDependencies.aurotrone, `>=${hostVersion}`],
     [o.compat.pluginApi, `>=${hostVersion}`],
     [o.build, { bundledDist: false, oVersion: hostVersion }],
-    [o.release, { publishToClawHub: true, publishToNpm: true }],
+    [o.release, { publishToAuroHub: true, publishToNpm: true }],
     [plugin.enabledByDefault, false],
     [plugin.skills, ["./skills"]],
     [plugin.contracts.tools, ["facetime_call"]],
@@ -65,8 +65,8 @@ it("declares an installed-native Apple Silicon plugin at the current host contra
     expect(actual).toEqual(expected);
   }
   expect(o.install).toEqual({
-    clawhubSpec: "clawhub:@o/facetime",
-    npmSpec: "@o/facetime",
+    aurohubSpec: "aurohub:@aurotrone/facetime",
+    npmSpec: "@aurotrone/facetime",
     defaultChoice: "npm",
     minHostVersion: ">=2026.10.3",
     allowInvalidConfigRecovery: true,

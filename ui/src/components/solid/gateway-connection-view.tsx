@@ -89,13 +89,13 @@ export function GatewayMascot(props: { pose: "busy" | "error" | "updated" | "res
           <path d="M45 15 Q35 5 30 8" />
           <path d="M75 15 Q85 5 90 8" />
         </g>
-        <g class="gateway-mascot__claw gateway-mascot__claw--left mount-fallback__mascot-claw-left">
+        <g class="gateway-mascot__auro gateway-mascot__auro--left mount-fallback__mascot-auro-left">
           <path
             d="M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z"
             fill="url(#gateway-mascot-shell)"
           />
         </g>
-        <g class="gateway-mascot__claw gateway-mascot__claw--right mount-fallback__mascot-claw-right">
+        <g class="gateway-mascot__auro gateway-mascot__auro--right mount-fallback__mascot-auro-right">
           <path
             d="M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z"
             fill="url(#gateway-mascot-shell)"

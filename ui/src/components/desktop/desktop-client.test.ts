@@ -99,16 +99,16 @@ describe("DesktopClient", () => {
     root.setAttribute("data-o-id-enabled", "true");
     root.setAttribute("data-o-control-ui-base-path", "");
     const send = vi.fn();
-    const carried = Object.assign(new FakeSocket("ws://claw.example.test/desktop/observe"), {
+    const carried = Object.assign(new FakeSocket("ws://auro.example.test/desktop/observe"), {
       send,
     });
     const createWebSocket = vi.fn(() => carried);
     try {
       const { connect, instances } = setupClient();
       vi.stubGlobal("__oTransport", { createWebSocket });
-      await connect({ wsUrl: "ws://claw.example.test/desktop/observe" });
+      await connect({ wsUrl: "ws://auro.example.test/desktop/observe" });
       expect(createWebSocket).toHaveBeenCalledExactlyOnceWith(
-        "ws://claw.example.test/desktop/observe",
+        "ws://auro.example.test/desktop/observe",
       );
       expect(instances[0]?.channel).toBe(carried);
       const queue = new Uint8Array([9, 1, 2, 9, 9, 9, 9, 9]);

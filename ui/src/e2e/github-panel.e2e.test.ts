@@ -15,7 +15,7 @@ import { createControlUiE2eSuite } from "./control-ui-e2e-suite.test-support.ts"
 const imageUrl = "https://user-images.githubusercontent.com/1/github-sidebar-proof.png";
 const fallbackImageUrl = "https://images.example/existing-reader-image.png";
 const sha = "abcdef1234567890abcdef1234567890abcdef12";
-const repoUrl = "https://github.com/o/o";
+const repoUrl = "https://github.com/aurotrone/aurotrone";
 const timestamp = "2026-09-13T11:00:00Z";
 const issueUrl = `${repoUrl}/issues/42`;
 const pullUrl = `${repoUrl}/pull/43`;

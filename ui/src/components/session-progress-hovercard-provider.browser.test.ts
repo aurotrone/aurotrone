@@ -1,4 +1,4 @@
-import type { ProgressCard } from "@o/gateway-protocol";
+import type { ProgressCard } from "@aurotrone/gateway-protocol";
 import { afterEach, expect, it, vi } from "vitest";
 import { flush, waitForSolid } from "../test-helpers/solid-settle.ts";
 import { createHovercard } from "./session-progress-hovercard.test-support.ts";

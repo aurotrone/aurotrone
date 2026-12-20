@@ -19,7 +19,7 @@ export async function writeManifestFile(
   value: unknown = minimalManifest,
 ): Promise<string> {
   const dir = tempDirs.make("o-templates-cli-");
-  const path = join(dir, "CLAW.md");
+  const path = join(dir, "AURO.md");
   await writeFile(path, `---\n${JSON.stringify(value)}\n---\n`);
   return path;
 }
@@ -33,10 +33,10 @@ export async function writePackageFixture(tempDirs: {
   await writeFixtureJson(join(root, "package.json"), {
     name: "@acme/demo-agent",
     version: "1.2.3",
-    aurotrone: { template: "CLAW.md" },
+    aurotrone: { template: "AURO.md" },
   });
   await writeFile(
-    join(root, "CLAW.md"),
+    join(root, "AURO.md"),
     `---\n${JSON.stringify({
       schemaVersion: 1,
       agent: { id: "demo-agent", name: "Demo Agent" },
@@ -79,7 +79,7 @@ export async function mockRegistryPackage(
     const url = new URL(input instanceof Request ? input.url : String(input));
     const route = decodeURIComponent(url.pathname);
     if (route.endsWith("/artifact/download")) {
-      return new Response(bytes, { headers: { "X-ClawHub-Artifact-Sha256": sha256 } });
+      return new Response(bytes, { headers: { "X-AuroHub-Artifact-Sha256": sha256 } });
     }
     if (route.endsWith("/artifact")) {
       return Response.json({ package: pkg, version: "1.2.3", artifact });
@@ -94,7 +94,7 @@ export async function mockRegistryPackage(
           npmIntegrity,
         },
         overview: "Synthetic security review.",
-        securityAuditUrl: "https://clawhub.ai/acme/templates/demo-agent/security-audit",
+        securityAuditUrl: "https://aurohub.ai/acme/templates/demo-agent/security-audit",
         verdict: failure === "trust" ? "suspicious" : "benign",
         trust: {
           scanStatus: "clean",

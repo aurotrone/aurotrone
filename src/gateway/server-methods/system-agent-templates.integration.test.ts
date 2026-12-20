@@ -31,7 +31,7 @@ import {
   createSystemAgentPluginMetadataTestSnapshot,
   createSystemAgentVerifiedInferenceTestFixture,
 } from "../../system-agent/system-agent.test-helpers.js";
-import type { withResolvedClawHubSource } from "../../templates/clawhub-source.js";
+import type { withResolvedAuroHubSource } from "../../templates/aurohub-source.js";
 import { readTemplateManifestFile } from "../../templates/reader.js";
 import { withOTestState } from "../../test-utils/o-test-state.js";
 import { createTestApprovalManager } from "../exec-approval-manager.test-support.js";
@@ -46,9 +46,9 @@ const { registry, greeting } = vi.hoisted(() => ({
 }));
 // mock-isolation: Only the external registry's verified bytes/trust and the subsequent
 
-vi.mock("../../templates/clawhub-source.js", async (original) => ({
-  ...(await original<typeof import("../../templates/clawhub-source.js")>()),
-  withResolvedClawHubSource: registry,
+vi.mock("../../templates/aurohub-source.js", async (original) => ({
+  ...(await original<typeof import("../../templates/aurohub-source.js")>()),
+  withResolvedAuroHubSource: registry,
 }));
 vi.mock("./agents-onboarding.js", async (original) => ({
   ...(await original<typeof import("./agents-onboarding.js")>()),
@@ -111,10 +111,10 @@ it.for([
       await state.writeJson("published-release/package.json", {
         name: source.packageName,
         version: source.version,
-        aurotrone: { template: "CLAW.md" },
+        aurotrone: { template: "AURO.md" },
       });
       await state.writeText(
-        "published-release/CLAW.md",
+        "published-release/AURO.md",
         `---\nschemaVersion: 1\nagent:\n  id: setup-template\n  name: ${scenario === "direct" ? untrustedTemplateName : "Setup Template"}\n---\n\nOnly fixture instructions.\n`,
       );
       const artifact = await readTemplateManifestFile(root);
@@ -134,12 +134,12 @@ it.for([
           ? { trustWarning: "Fixture release requires explicit trust consent." }
           : {}),
         trustRecord: {
-          clawhubTrustDisposition: "clean" as const,
-          clawhubTrustCheckedAt: "2026-11-14T00:00:00.000Z",
+          aurohubTrustDisposition: "clean" as const,
+          aurohubTrustCheckedAt: "2026-11-14T00:00:00.000Z",
         },
       };
       registry.mockImplementation(
-        async (input: Parameters<typeof withResolvedClawHubSource>[0]) => {
+        async (input: Parameters<typeof withResolvedAuroHubSource>[0]) => {
           if (scenario === "unavailable") {
             throw new Error("Fixture private registry diagnostic");
           }
@@ -198,7 +198,7 @@ it.for([
                   agentId: modelReview.target.agentId,
                   planIntegrity: scenario === "changed" ? "stale-plan" : modelReview.planIntegrity,
                   approved: true,
-                  ...(scenario === "trust-approved" ? { acknowledgeClawHubRisk: true } : {}),
+                  ...(scenario === "trust-approved" ? { acknowledgeAuroHubRisk: true } : {}),
                 };
               }
               const directiveRef: { current?: SystemAgentToolDirective } = {};
@@ -284,7 +284,7 @@ it.for([
               if (scenario === "trust" || scenario === "changed") {
                 const blocked = await engine.handle("Install this Template");
                 expect(blocked.text).toContain(
-                  scenario === "trust" ? "acknowledgeClawHubRisk" : "changed since review",
+                  scenario === "trust" ? "acknowledgeAuroHubRisk" : "changed since review",
                 );
                 expect(engine.getPendingOperatorProposal()).toBeNull();
                 return;

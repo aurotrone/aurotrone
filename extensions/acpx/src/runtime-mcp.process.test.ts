@@ -5,7 +5,7 @@ import {
   createAgentRegistry,
   createFileSessionStore,
   type AcpSessionStore,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import { withServer } from "o/plugin-sdk/test-env";
 import { withOTestState } from "o/plugin-sdk/test-state";
 import { expect, it, vi } from "vitest";

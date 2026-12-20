@@ -1,8 +1,8 @@
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { isMainThread, threadId, type Worker } from "node:worker_threads";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
-import { WorkerTaskError } from "@o/worker-runtime";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import {
   getDatabaseEngineInput,
   getDatabaseEngineSelection,

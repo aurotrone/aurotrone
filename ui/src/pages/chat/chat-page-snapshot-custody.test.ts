@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { createRouter } from "@o/uirouter";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { createRouter } from "@aurotrone/uirouter";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";

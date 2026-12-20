@@ -1,7 +1,7 @@
-import { expectDefined } from "@o/normalization-core";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString as readString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString as readString } from "@aurotrone/normalization-core/string-coerce";
 import { MESSAGE_TOOL_DELIVERY_HINTS } from "../plugin-sdk/message-tool-delivery-hints.js";
 import { isSilentAssistantTranscriptMessage } from "../shared/chat-message-content.js";
 import {

@@ -1,4 +1,4 @@
-import { computeBackoff } from "@o/retry";
+import { computeBackoff } from "@aurotrone/retry";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { ChatHost } from "./chat-send-contract.ts";

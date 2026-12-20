@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { activateContextEngineRegistrations } from "../context-engine/registry.js";
 import { recordPluginCandidateInstallOwner } from "./candidate-install-owner.js";
 import { omitRetiredDreamingConfig } from "./config-normalization-shared.js";

@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { createEnteredGate } from "../../agents/entered-gate.test-support.js";
 import type { OConfig } from "../../config/types.o.js";

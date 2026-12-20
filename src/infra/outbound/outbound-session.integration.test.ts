@@ -342,7 +342,7 @@ describe("outbound session persistence", () => {
   });
 
   it.each([
-    ["existing alias", "agent:main:main", "@molty", "discord"],
+    ["existing alias", "agent:main:main", "@auro", "discord"],
     ["newer threadless address", "agent:main:main", "reef:peer-agent", "reef"],
     ["missing peer", "agent:main:reef:direct:peer-agent", "reef:peer-agent", false],
   ] as const)(

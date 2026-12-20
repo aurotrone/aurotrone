@@ -171,7 +171,7 @@ suite.define(() => {
       );
       await installMockGateway(page, {
         sessionKey,
-        assistantName: "Roboclaw",
+        assistantName: "Roboauro",
         sessions: [
           {
             key: sessionKey,

@@ -369,7 +369,7 @@ it("updates a tracked hook pack selected by npm package name", async () => {
 });
 
 it("rejects invalid config snapshots before updater side effects", async () => {
-  const cfg = createTrackedPluginConfig("alpha", "@o/alpha@1.0.0");
+  const cfg = createTrackedPluginConfig("alpha", "@aurotrone/alpha@1.0.0");
   primeUpdateConfigSnapshot({ config: cfg, valid: false });
   setInstalledPluginIndexInstallRecords(cfg.plugins?.installs ?? {});
 
@@ -381,15 +381,15 @@ it("rejects invalid config snapshots before updater side effects", async () => {
 
 it("allows index-only legacy id migration when an included plugins section has no references", async () => {
   const cfg = { plugins: {} } as OConfig;
-  const pluginRecords = createTrackedPluginConfig("voice-call", "@o/voice-call@1.0.0")
+  const pluginRecords = createTrackedPluginConfig("voice-call", "@aurotrone/voice-call@1.0.0")
     .plugins?.installs;
   const nextConfig = withRecords(cfg, {
-    "@o/voice-call": { source: "npm", spec: "@o/voice-call@1.1.0" },
+    "@aurotrone/voice-call": { source: "npm", spec: "@aurotrone/voice-call@1.1.0" },
   }) as OConfig;
   primeBlockedPluginConfig(cfg);
   setInstalledPluginIndexInstallRecords(pluginRecords ?? {});
-  primePluginUpdate(nextConfig, [updated("@o/voice-call")], true, undefined, {
-    "voice-call": "@o/voice-call",
+  primePluginUpdate(nextConfig, [updated("@aurotrone/voice-call")], true, undefined, {
+    "voice-call": "@aurotrone/voice-call",
   });
 
   await update("--all");
@@ -411,14 +411,14 @@ it("commits a moved managed npm load path with its replacement record", async ()
   const previousRecords = {
     brave: {
       source: "npm" as const,
-      spec: "@o/brave-plugin@1.0.0",
+      spec: "@aurotrone/brave-plugin@1.0.0",
       installPath: previousInstallPath,
     },
   };
   const nextRecords = {
     brave: {
       ...previousRecords.brave,
-      spec: "@o/brave-plugin@2.0.0",
+      spec: "@aurotrone/brave-plugin@2.0.0",
       installPath: nextInstallPath,
     },
   };
@@ -490,9 +490,9 @@ it.each(["config changed", "include changed", "invalid config"])(
     });
     const record = (version: string, installPath: string) => ({
       source: "npm" as const,
-      spec: `@o/brave-plugin@${version}`,
+      spec: `@aurotrone/brave-plugin@${version}`,
       installPath,
-      resolvedName: "@o/brave-plugin",
+      resolvedName: "@aurotrone/brave-plugin",
       resolvedVersion: version,
     });
     const previousRecords = { brave: record("2026.6.11-beta.2", "/tmp/brave-beta") };
@@ -573,7 +573,7 @@ it.each([
   },
 );
 
-it.each(["orphan path", "missing ClawHub metadata"] as const)(
+it.each(["orphan path", "missing AuroHub metadata"] as const)(
   "skips %s without mutating include-owned config",
   async (kind) => {
     const orphan = kind === "orphan path";
@@ -581,7 +581,7 @@ it.each(["orphan path", "missing ClawHub metadata"] as const)(
     const records = {
       [id]: orphan
         ? { source: "path" as const, sourcePath: "/tmp/linked", installPath: "/tmp/linked" }
-        : { source: "clawhub" as const, spec: "clawhub:demo", installPath: "/tmp/demo" },
+        : { source: "aurohub" as const, spec: "aurohub:demo", installPath: "/tmp/demo" },
     };
     const cfg = orphan
       ? withRecords({}, records)
@@ -594,7 +594,7 @@ it.each(["orphan path", "missing ClawHub metadata"] as const)(
         status: "skipped",
         message: orphan
           ? "Skipping linked."
-          : 'Skipping "demo" (missing ClawHub package metadata).',
+          : 'Skipping "demo" (missing AuroHub package metadata).',
       },
     ]);
     const indexSpy = orphan
@@ -728,8 +728,8 @@ it("shares invocation-wide install-policy acknowledgement across bulk plugin and
 
 it("keeps durable state when transaction cleanup fails after the write", async () => {
   const cfg = { plugins: { entries: { alpha: { enabled: true } } } } as OConfig;
-  const previousRecords = { alpha: { source: "npm" as const, spec: "@o/alpha@1.0.0" } };
-  const nextRecords = { alpha: { source: "npm" as const, spec: "@o/alpha@1.1.0" } };
+  const previousRecords = { alpha: { source: "npm" as const, spec: "@aurotrone/alpha@1.0.0" } };
+  const nextRecords = { alpha: { source: "npm" as const, spec: "@aurotrone/alpha@1.1.0" } };
   const runtimeConfig = {
     ...cfg,
     messages: { ackReactionScope: "group-mentions" },
@@ -776,13 +776,13 @@ it("keeps durable state when transaction cleanup fails after the write", async (
 
 it("persists successful bulk updates before reporting errors", async () => {
   const records = {
-    alpha: { source: "npm" as const, spec: "@o/alpha@1.0.0" },
-    beta: { source: "npm" as const, spec: "@o/beta@1.0.0" },
+    alpha: { source: "npm" as const, spec: "@aurotrone/alpha@1.0.0" },
+    beta: { source: "npm" as const, spec: "@aurotrone/beta@1.0.0" },
   };
   const cfg = { plugins: { installs: records } };
   const nextConfig = {
     plugins: {
-      installs: { ...records, alpha: { ...records.alpha, spec: "@o/alpha@1.1.0" } },
+      installs: { ...records, alpha: { ...records.alpha, spec: "@aurotrone/alpha@1.1.0" } },
     },
   };
   configMock.mockReturnValue(cfg);
@@ -814,22 +814,22 @@ it("persists successful bulk updates before reporting errors", async () => {
   expect(logs).not.toContain("Failed to update beta: registry timeout");
 });
 
-it("fails a blocked ClawHub update without persisting replacement state", async () => {
+it("fails a blocked AuroHub update without persisting replacement state", async () => {
   const config = withRecords(
     {},
     {
       demo: {
-        source: "clawhub",
-        spec: "clawhub:@o/plugin-demo",
-        clawhubPackage: "@o/plugin-demo",
+        source: "aurohub",
+        spec: "aurohub:@aurotrone/plugin-demo",
+        aurohubPackage: "@aurotrone/plugin-demo",
       },
     },
   );
   configMock.mockReturnValue(config);
   setInstalledPluginIndexInstallRecords(config.plugins?.installs ?? {});
-  const message = "ClawHub blocked this release; existing plugin unchanged.";
+  const message = "AuroHub blocked this release; existing plugin unchanged.";
   primePluginUpdate(config, [
-    { pluginId: "demo", status: "skipped", code: "clawhub_download_blocked", message },
+    { pluginId: "demo", status: "skipped", code: "aurohub_download_blocked", message },
   ]);
   await expect(update("demo")).rejects.toThrow("__exit__:1");
   expect(writeInstallRecords).not.toHaveBeenCalled();

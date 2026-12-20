@@ -1,5 +1,5 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { Type } from "typebox";
 import type { ChatType } from "../../channels/chat-type.js";
 import { resolveChannelDefaultAccountId } from "../../channels/plugins/helpers.js";
@@ -608,7 +608,7 @@ function* buildMessageToolSchemaSteps(
       : undefined,
   });
   return buildMessageToolSchemaFromActions(schemaActions, {
-    includeClawHub:
+    includeAuroHub:
       normalizeMessageChannel(params.currentChannelProvider) === INTERNAL_MESSAGE_CHANNEL,
     includePresentation,
     includeDeliveryPin,

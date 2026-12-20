@@ -170,14 +170,14 @@ describe("ShellGatewayOwner profile appearance integration", () => {
         configSnapshot: { config: { ui: { prefs: { theme: "knot" } } } },
       });
     });
-    patchSettings({ theme: "claw", accent: "#112233" });
+    patchSettings({ theme: "auro", accent: "#112233" });
     const ready = owner.ensureRuntimeConfig(snapshot, context.runtimeConfig);
     await readStarted.promise;
     const applied = createDeferred();
     refreshTheme.mockImplementationOnce(applied.resolve);
     reply.resolve(profileAppearanceReply("#336699"));
     await applied.promise;
-    expect(loadSettings()).toMatchObject({ theme: "claw", accent: "#336699", sidebarEntries: [] });
+    expect(loadSettings()).toMatchObject({ theme: "auro", accent: "#336699", sidebarEntries: [] });
     config.resolve();
     await ready;
     expect(loadSettings()).toMatchObject({ theme: "knot", accent: "#336699", sidebarEntries: [] });
@@ -269,7 +269,7 @@ describe("ShellGatewayOwner profile appearance integration", () => {
       vi.useFakeTimers();
       vi.spyOn(console, "error").mockImplementation(() => undefined);
       const { context, owner, snapshot, request } = createProfileAppearanceGateway("profile-owner");
-      patchSettings({ theme: "claw", themeMode: "system" });
+      patchSettings({ theme: "auro", themeMode: "system" });
       const saved: UsersPrefsGetResult = {
         status: "ok",
         entries: {
@@ -287,7 +287,7 @@ describe("ShellGatewayOwner profile appearance integration", () => {
         request.mockResolvedValueOnce({ status: "no_durable_identity" });
       }
       await owner.ensureRuntimeConfig(snapshot, context.runtimeConfig);
-      expect(loadSettings()).toMatchObject({ theme: "claw", themeMode: "system" });
+      expect(loadSettings()).toMatchObject({ theme: "auro", themeMode: "system" });
       owner.synchronizeGateway(snapshot);
       await owner.ensureRuntimeConfig(snapshot, context.runtimeConfig);
       expect(request).toHaveBeenCalledOnce();

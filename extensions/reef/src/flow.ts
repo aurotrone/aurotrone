@@ -383,7 +383,7 @@ export class ReefMessageFlow {
           this.options.authoritySignal?.throwIfAborted();
           settlement.assertCurrent();
           await this.options.onOwnerNotice(
-            `Reef message ${id} to @${peer} was delivered after the earlier delay notice; the peer's claw is reachable again.`,
+            `Reef message ${id} to @${peer} was delivered after the earlier delay notice; the peer's auro is reachable again.`,
           );
         }
         if ((await settlement.consume()) === "rejected") {

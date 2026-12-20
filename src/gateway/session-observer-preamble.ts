@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { SessionObserverDigest } from "../../packages/gateway-protocol/src/schema/sessions.js";
 import { sanitizeProgressStatusText } from "../channels/progress-draft-status-text.js";
 import { stripMarkdown } from "../shared/text/strip-markdown.js";

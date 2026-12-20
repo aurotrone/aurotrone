@@ -14,8 +14,8 @@ Aurotrone Nostr channel plugin for NIP-04 encrypted direct messages.
 
 ## Distribution
 
-- Package: `@o/nostr`
-- Install route: npm or ClawHub: `@o/nostr`
+- Package: `@aurotrone/nostr`
+- Install route: npm or AuroHub: `@aurotrone/nostr`
 
 ## Surface
 

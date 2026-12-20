@@ -3,7 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { assertDirectoryIdentitySync, readDirectoryIdentity } from "@o/fs-safe/advanced";
+import { assertDirectoryIdentitySync, readDirectoryIdentity } from "@aurotrone/fs-safe/advanced";
 import { isMissingPathError } from "./errno.js";
 import { formatErrorMessage } from "./errors.js";
 import { root as openFsRoot } from "./fs-safe.js";
@@ -49,10 +49,10 @@ type LocalOverrideRuntime = {
 function resolveLocalOverrideRuntime(): LocalOverrideRuntime {
   return {
     entryUrl: resolveRuntimeProcessEntrypointUrl("packageLocalOverrides").href,
-    configUrl: import.meta.resolve("@o/fs-safe/config"),
-    rootUrl: import.meta.resolve("@o/fs-safe/root"),
-    durabilityUrl: import.meta.resolve("@o/fs-safe/durability"),
-    errorsUrl: import.meta.resolve("@o/fs-safe/errors"),
+    configUrl: import.meta.resolve("@aurotrone/fs-safe/config"),
+    rootUrl: import.meta.resolve("@aurotrone/fs-safe/root"),
+    durabilityUrl: import.meta.resolve("@aurotrone/fs-safe/durability"),
+    errorsUrl: import.meta.resolve("@aurotrone/fs-safe/errors"),
   };
 }
 

@@ -1,4 +1,4 @@
-import type { AcpRuntimeEvent } from "@o/acp-core/runtime/types";
+import type { AcpRuntimeEvent } from "@aurotrone/acp-core/runtime/types";
 import { expect, it, vi } from "vitest";
 import { awaitGateBeforeSettlement } from "../../../test/helpers/promise.js";
 import { createTestAdmittedRunContext } from "../../agents/admitted-run-context.test-support.js";

@@ -1,5 +1,5 @@
-import { parseStrictNonNegativeInteger } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString as toOptionalString } from "@o/normalization-core/string-coerce";
+import { parseStrictNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString as toOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeTerminalText, terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import {
   buildAgentRunTerminalOutcomeFromLifecycleEvent,

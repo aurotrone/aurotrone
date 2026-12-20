@@ -1,5 +1,5 @@
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { SessionActivitySummary as ActivitySummaryView } from "../../packages/gateway-protocol/src/schema/sessions-activity-summary.js";
 import type { AdmittedRunOperatorAuthority } from "../agents/admitted-run-context.js";
 import { isDefinitiveRunLifecycle } from "../agents/agent-run-terminal-outcome.js";

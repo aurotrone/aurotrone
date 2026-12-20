@@ -780,7 +780,7 @@ const sinks = new Map<string, number>([
     1,
   ],
   [key("src/secrets/store/secret-store-github-handoff.worker.ts", "githubSetup.consume"), 1],
-  [key("src/secrets/store/secret-store-clawhub-template.worker.ts", "templateClawHub.write"), 1],
+  [key("src/secrets/store/secret-store-aurohub-template.worker.ts", "templateAuroHub.write"), 1],
   [
     key(
       "src/secrets/store/secret-store-expiry.kernel.ts",
@@ -901,8 +901,8 @@ function conflictUpdateMayIncludeAuthKey(
 
 const credentialCommandOwners = new Map([
   [
-    "templateClawHub.write",
-    key("src/secrets/store/secret-store-clawhub-template.ts", "savePersonalTemplateClawHubToken"),
+    "templateAuroHub.write",
+    key("src/secrets/store/secret-store-aurohub-template.ts", "savePersonalTemplateAuroHubToken"),
   ],
   [
     "machineState.write",

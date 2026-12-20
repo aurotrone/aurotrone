@@ -1,4 +1,4 @@
-import type { AgentMessage } from "@o/agent-core";
+import type { AgentMessage } from "@aurotrone/agent-core";
 import {
   createToolCallOccurrenceQueue,
   extractToolCallsFromAssistant,

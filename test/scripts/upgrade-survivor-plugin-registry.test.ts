@@ -781,7 +781,7 @@ printf '%s\\n' "$baseline_version" >"$CAPTURE_DIR/core-version"
     const unavailable = errorCode === "E404";
     const summary = JSON.parse(readFileSync(join(root, "artifacts", "summary.json"), "utf8"));
     expect(summary.baselineCompanion).toEqual({
-      package: "@o/discord",
+      package: "@aurotrone/discord",
       version: pluginVersion,
       availability: unavailable ? "unavailable" : "available",
       reason: unavailable ? "Exact companion version is not published on npm (E404)." : null,
@@ -794,7 +794,7 @@ printf '%s\\n' "$baseline_version" >"$CAPTURE_DIR/core-version"
       expect(read(root, "registry-args")).toContain("aurotrone\n2026.9.4\n");
       return;
     }
-    expect(read(root, "packed-spec")).toBe(`@o/discord@${pluginVersion}\n`);
+    expect(read(root, "packed-spec")).toBe(`@aurotrone/discord@${pluginVersion}\n`);
     for (const { file, expectedVersion } of [
       { file: "baseline-dist-tags", expectedVersion: pluginVersion },
       { file: "dist-tags", expectedVersion: "2026.9.4" },
@@ -807,12 +807,12 @@ printf '%s\\n' "$baseline_version" >"$CAPTURE_DIR/core-version"
       );
       expect(tags[tag]).toBe(expectedVersion);
     }
-    expect(read(root, "baseline-registry-args")).toContain(`@o/discord\n${pluginVersion}\n`);
+    expect(read(root, "baseline-registry-args")).toContain(`@aurotrone/discord\n${pluginVersion}\n`);
     expect(read(root, "assert-args")).toBe(
       `scripts/e2e/lib/upgrade-survivor/assertions.mjs\nassert-baseline-plugin\n${pluginVersion}\ndiscord\n${tag}\n`,
     );
     expect(read(root, "install-args")).toBe(
-      `aurotrone\n--\nplugins\ninstall\n@o/discord@${tag}\n--force\n`,
+      `aurotrone\n--\nplugins\ninstall\n@aurotrone/discord@${tag}\n--force\n`,
     );
     expect(read(root, "core-version")).toBe(`${baseline}\n`);
   },

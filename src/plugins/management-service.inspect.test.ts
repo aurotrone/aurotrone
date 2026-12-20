@@ -26,9 +26,9 @@ const mocks = vi.hoisted(() => ({
   remoteDetail: vi.fn(),
 }));
 
-vi.mock("../infra/clawhub-plugin-catalog.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-plugin-catalog.js")>()),
-  fetchClawHubPluginDetail: (...args: unknown[]) => mocks.remoteDetail(...args),
+vi.mock("../infra/aurohub-plugin-catalog.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-plugin-catalog.js")>()),
+  fetchAuroHubPluginDetail: (...args: unknown[]) => mocks.remoteDetail(...args),
 }));
 
 vi.mock("../agents/mcp-oauth.js", () => ({
@@ -66,7 +66,7 @@ describe("managed plugin inspection", () => {
   });
 
   it.each([true, false])(
-    "inspects an arbitrary selected ClawHub release with manifest available: %s",
+    "inspects an arbitrary selected AuroHub release with manifest available: %s",
     async (manifestAvailable) => {
       mocks.metadata.mockReturnValue(metadataSnapshot({ enabled: true, id: "community-plugin" }));
       mocks.remoteDetail.mockResolvedValue({
@@ -102,12 +102,12 @@ describe("managed plugin inspection", () => {
           },
         },
         env: {},
-        clawhub: { packageName: "community/plugin", version: "1.2.3" },
+        aurohub: { packageName: "community/plugin", version: "1.2.3" },
       });
 
       expect(inspection).toMatchObject({
         plugin: { name: "Community Plugin", version: "1.2.3", installed: false, enabled: false },
-        source: { kind: "clawhub", packageName: "community/plugin" },
+        source: { kind: "aurohub", packageName: "community/plugin" },
         declaredSurfaceStatus: manifestAvailable ? "partial" : "unavailable",
         declared: {
           tools: manifestAvailable ? ["research_lookup"] : [],
@@ -138,9 +138,9 @@ describe("managed plugin inspection", () => {
           id: "community-plugin",
           origin: "global",
           installRecord: {
-            source: "clawhub",
-            clawhubPackage: "community/plugin",
-            clawhubUrl: "https://clawhub.ai",
+            source: "aurohub",
+            aurohubPackage: "community/plugin",
+            aurohubUrl: "https://aurohub.ai",
             installPath: "/tmp/community-plugin",
           },
         }),
@@ -170,7 +170,7 @@ describe("managed plugin inspection", () => {
           },
         },
         env: {},
-        clawhub: { packageName: "community/plugin", version: "2.0.0" },
+        aurohub: { packageName: "community/plugin", version: "2.0.0" },
       });
 
       expect(inspection).toMatchObject({
@@ -467,20 +467,20 @@ describe("managed plugin inspection", () => {
         enabled: false,
         origin: "global",
         installRecord: {
-          source: "clawhub",
+          source: "aurohub",
           installPath: "/tmp/community-plugin",
-          spec: "clawhub:community/plugin",
-          resolvedSpec: "clawhub:community/plugin@1.2.3",
-          clawhubPackage: "community/plugin",
+          spec: "aurohub:community/plugin",
+          resolvedSpec: "aurohub:community/plugin@1.2.3",
+          aurohubPackage: "community/plugin",
           integrity: "sha512-primary",
           npmIntegrity: "sha512-secondary",
-          clawpackSha256: "archive-digest",
-          clawhubTrustDisposition: "review-required",
-          clawhubTrustReasons: ["Install script"],
-          clawhubTrustCheckedAt: "2026-08-25T00:00:00.000Z",
-          clawhubTrustAcknowledgedAt: "2026-08-25T01:00:00.000Z",
-          clawhubTrustPending: false,
-          clawhubTrustStale: true,
+          auropackSha256: "archive-digest",
+          aurohubTrustDisposition: "review-required",
+          aurohubTrustReasons: ["Install script"],
+          aurohubTrustCheckedAt: "2026-08-25T00:00:00.000Z",
+          aurohubTrustAcknowledgedAt: "2026-08-25T01:00:00.000Z",
+          aurohubTrustPending: false,
+          aurohubTrustStale: true,
         },
       }),
     );
@@ -504,8 +504,8 @@ describe("managed plugin inspection", () => {
     expect(inspection).toMatchObject({
       plugin: { id: "community-plugin", name: "Community Plugin", enabled: false },
       source: {
-        kind: "clawhub",
-        spec: "clawhub:community/plugin@1.2.3",
+        kind: "aurohub",
+        spec: "aurohub:community/plugin@1.2.3",
         packageName: "community/plugin",
         integrity: "sha512-primary",
         integrityKind: "ssri",
@@ -553,7 +553,7 @@ describe("managed plugin inspection", () => {
 
     expect(inspection.source).toEqual({
       kind: "npm",
-      packageName: "@o/community-plugin",
+      packageName: "@aurotrone/community-plugin",
     });
   });
 
@@ -621,8 +621,8 @@ describe("managed plugin inspection", () => {
         },
         source: {
           kind: "official-catalog",
-          packageName: npm ? "@vendor/diffs-npm" : "@o/diffs",
-          spec: npm ? "@vendor/diffs-npm@1.2.3" : "clawhub:@o/diffs@2026.6.11",
+          packageName: npm ? "@vendor/diffs-npm" : "@aurotrone/diffs",
+          spec: npm ? "@vendor/diffs-npm@1.2.3" : "aurohub:@aurotrone/diffs@2026.6.11",
           integrity: npm ? "sha512-bnBtLXBpbg==" : expect.stringMatching(/^sha256-/),
           integrityKind: npm ? "ssri" : "sha256",
         },

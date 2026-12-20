@@ -175,7 +175,7 @@ async function dispatchPrepare(revokeBeforeDispatch: boolean) {
 }
 
 describe("dispatch-prepare authentic candidate-owned Q != P CLI", () => {
-  it("adopts original Q descriptor and dispatches only ClawHub at P", async () => {
+  it("adopts original Q descriptor and dispatches only AuroHub at P", async () => {
     const result = await dispatchPrepare(false);
     expect(result.qualification.q).not.toBe(result.qualification.p);
     expect(result.status, result.errors.join("\n")).toBe(0);
@@ -185,12 +185,12 @@ describe("dispatch-prepare authentic candidate-owned Q != P CLI", () => {
       sourceSha: result.qualification.q,
       tooling: result.tooling,
       npmArtifact: result.originalDescriptor,
-      clawhubRunId: 9400,
+      aurohubRunId: 9400,
     });
     const endpoint =
       "repos/" +
       result.qualification.repository +
-      "/actions/workflows/plugin-clawhub-release.yml/dispatches";
+      "/actions/workflows/plugin-aurohub-release.yml/dispatches";
     expect(result.posts).toEqual([
       {
         endpoint,
@@ -212,10 +212,10 @@ describe("dispatch-prepare authentic candidate-owned Q != P CLI", () => {
         ],
       },
     ]);
-    expect(readFileSync(result.githubOutput, "utf8")).toContain("clawhub_run_id=9400");
+    expect(readFileSync(result.githubOutput, "utf8")).toContain("aurohub_run_id=9400");
   });
 
-  it("denies ClawHub after live authority is revoked at the dispatch boundary", async () => {
+  it("denies AuroHub after live authority is revoked at the dispatch boundary", async () => {
     const result = await dispatchPrepare(true);
     expect(result.revokedAtEffect, result.errors.join("\n")).toBe(true);
     expect(result.tagReads).toBe(2);
@@ -230,7 +230,7 @@ describe("dispatch-prepare authentic candidate-owned Q != P CLI", () => {
       sourceSha: result.qualification.q,
       tooling: result.tooling,
       npmArtifact: result.originalDescriptor,
-      clawhubRunId: null,
+      aurohubRunId: null,
     });
     expect(existsSync(result.githubOutput)).toBe(false);
   });

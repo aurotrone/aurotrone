@@ -173,16 +173,16 @@ describe("LobsterdexPage discovery", () => {
 
   it.each`
     id                        | name                        | hint                                         | flavor
-    ${"clawnstantine"}        | ${"Clawnstantine"}          | ${"All tides lead here."}                    | ${"Built an empire. Still rules from the ledge."}
-    ${"clawiestardust"}       | ${"Clawie Stardust"}        | ${"Something electric washed ashore."}       | ${"Changes shells. Never changes style."}
+    ${"auronstantine"}        | ${"Auronstantine"}          | ${"All tides lead here."}                    | ${"Built an empire. Still rules from the ledge."}
+    ${"auroiestardust"}       | ${"Auroie Stardust"}        | ${"Something electric washed ashore."}       | ${"Changes shells. Never changes style."}
     ${"taylorpinch"}          | ${"Taylor Pinch"}           | ${"Someone is shaking off the sand."}        | ${"Turns every tide into an era."}
-    ${"clawtoodeetoo"}        | ${"Clawtoo Deetoo"}         | ${"A resourceful little droid."}             | ${"Speaks fluent beep. Fixes things anyway."}
+    ${"aurotoodeetoo"}        | ${"Aurotoo Deetoo"}         | ${"A resourceful little droid."}             | ${"Speaks fluent beep. Fixes things anyway."}
     ${"leonardodepinchy"}     | ${"Leonardo DaPinchy"}      | ${"A little Renaissance is washing ashore."} | ${"Every shell is a canvas."}
-    ${"shellvis"}             | ${"Shellvis"}               | ${"Someone brought blue suede claws."}       | ${"The king of rock and claw."}
+    ${"shellvis"}             | ${"Shellvis"}               | ${"Someone brought blue suede auros."}       | ${"The king of rock and auro."}
     ${"alexandergrahamshell"} | ${"Alexander Graham Shell"} | ${"A familiar ringing from the shore."}      | ${"Good ideas ring a bell."}
-    ${"santaclaws"}           | ${"Santa Claws"}            | ${"A jolly knock on the chimney."}           | ${"Makes a list. Pinches it twice."}
-    ${"clawnadian"}           | ${"Clawnadian"}             | ${"A polite knock from up north."}           | ${"Says sorry when you poke it."}
-    ${"clawlombian"}          | ${"Clawlombian"}            | ${"A cumbia beat drifts in on the tide."}    | ${"Dances cumbia sideways. Naturally."}
+    ${"santaauros"}           | ${"Santa Auros"}            | ${"A jolly knock on the chimney."}           | ${"Makes a list. Pinches it twice."}
+    ${"auronadian"}           | ${"Auronadian"}             | ${"A polite knock from up north."}           | ${"Says sorry when you poke it."}
+    ${"aurolombian"}          | ${"Aurolombian"}            | ${"A cumbia beat drifts in on the tide."}    | ${"Dances cumbia sideways. Naturally."}
   `(
     "discovers $id by palette, preserving first visitor and shiny sightings",
     ({ id, name, hint, flavor }: Record<"id" | "name" | "hint" | "flavor", string>) => {

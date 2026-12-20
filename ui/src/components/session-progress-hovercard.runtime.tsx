@@ -1,5 +1,5 @@
 import "../styles/session-progress-hovercard.css";
-import type { ProgressCard, ProgressCardGetParams } from "@o/gateway-protocol";
+import type { ProgressCard, ProgressCardGetParams } from "@aurotrone/gateway-protocol";
 import { render, spread } from "@solidjs/web";
 import { createMemo, onSettled, runWithOwner, Show } from "solid-js";
 import type { GatewayBrowserClient } from "../api/gateway.ts";

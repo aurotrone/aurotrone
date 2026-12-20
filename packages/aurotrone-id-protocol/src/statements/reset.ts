@@ -51,8 +51,8 @@ export async function verifyRootReset(
     return verified;
   }
   const after = next.binding.body;
-  if (after.claw_id !== before.claw_id) {
-    return failure("wrong_claw", "the new binding is for another claw");
+  if (after.auro_id !== before.auro_id) {
+    return failure("wrong_auro", "the new binding is for another auro");
   }
   if (after.hostname !== before.hostname) {
     return failure("host_mismatch", "a reset keeps the hostname");

@@ -1,14 +1,14 @@
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import {
   clampPositiveTimerTimeoutMs,
   MAX_TIMER_TIMEOUT_MS,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { err, ok, type Result } from "@o/normalization-core/result";
+} from "@aurotrone/normalization-core/number-coercion";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { normalizeMediaExecutionProviderId } from "../../packages/media-understanding-common/src/provider-id.js";
 import {
   mergeProviderRequestHeaders,

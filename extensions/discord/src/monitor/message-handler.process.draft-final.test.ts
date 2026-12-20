@@ -719,7 +719,7 @@ describe("processDiscordMessage draft streaming reasoning", () => {
       });
       await params?.replyOptions?.onItemEvent?.({ progressText: "done" });
       await elapseProgressDraftStartDelay();
-      expect(draftStream.update).toHaveBeenCalledWith("Clawing...\n\n🛠️ Exec: running\n• done", {
+      expect(draftStream.update).toHaveBeenCalledWith("Auroing...\n\n🛠️ Exec: running\n• done", {
         complete: true,
       });
       await params?.replyOptions?.onReasoningStream?.({
@@ -733,7 +733,7 @@ describe("processDiscordMessage draft streaming reasoning", () => {
       await elapseProgressDraftStartDelay();
       return createNoQueuedDispatchResult();
     });
-    await runProgressScenario({ toolProgress: true, label: "Clawing..." });
+    await runProgressScenario({ toolProgress: true, label: "Auroing..." });
 
     expect(draftStream.update.mock.calls.at(-1)?.[0]).toContain("_Reading Checking_");
     const updates = draftStream.update.mock.calls.map((call) => call[0]);

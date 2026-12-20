@@ -19,7 +19,7 @@ import {
 function mergedPull(number: number, ref: string, sha: string) {
   return pullListItem({
     number,
-    html_url: `https://github.com/o/o/pull/${number}`,
+    html_url: `https://github.com/aurotrone/aurotrone/pull/${number}`,
     state: "closed",
     merged_at: "2026-09-01T00:00:00Z",
     head: { ref, sha: sha.repeat(40) },
@@ -77,7 +77,7 @@ describe("session PR mention isolation", () => {
       );
 
       await appendTranscriptMessage(scope, {
-        message: textAssistant("For comparison only: https://github.com/o/o/pull/42"),
+        message: textAssistant("For comparison only: https://github.com/aurotrone/aurotrone/pull/42"),
       });
       const afterMention = await load();
       expect(afterMention.pullRequests).toEqual(initial.pullRequests);

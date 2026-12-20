@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { createComponent } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { resolveThemeBranding } from "../../../../../packages/gateway-protocol/src/theme.ts";
@@ -98,7 +98,7 @@ describe("chat transcript invalidation", () => {
   it.each(["ready", "delayed"])(
     "updates settled avatars when only the theme hat changes with a %s palette",
     async (palette) => {
-      const branding = resolveThemeBranding({ mascot: "claw", critters: [], avatarHat: "fedora" });
+      const branding = resolveThemeBranding({ mascot: "auro", critters: [], avatarHat: "fedora" });
       const agentId = Array.from({ length: 100 }, (_, index) => `agent-${index}`).find((id) =>
         resolveAvatarHat(id, branding),
       )!;
@@ -165,7 +165,7 @@ describe("chat transcript invalidation", () => {
       props.userId = self.identity.id;
       props.userName = self.label;
       props.selectedSession = selectedSession(props, {
-        participants: [self, { identity: { type: "agent", id: "main" }, label: "Molty" }],
+        participants: [self, { identity: { type: "agent", id: "main" }, label: "Auro" }],
         participantCount: 2,
       });
       const { transcript, container } = threadFixture(props);

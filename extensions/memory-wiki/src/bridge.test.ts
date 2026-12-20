@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import {
   clearMemoryPluginState,
   type MemoryPluginPublicArtifact,

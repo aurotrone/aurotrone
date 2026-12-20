@@ -1,5 +1,5 @@
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { expectDefined } from "@o/normalization-core";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { createStaticModelIdMatcher } from "../agents/embedded-agent-runner/model.static-id.js";
 import {

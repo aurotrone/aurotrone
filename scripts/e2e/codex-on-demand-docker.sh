@@ -129,17 +129,17 @@ o_e2e_install_package /tmp/o-install.log
 command -v aurotrone >/dev/null
 o_e2e_enable_o_cli_timeout
 
-o_e2e_assert_dep_absent "@o/codex" "$HOME/.aurotrone" "$NPM_CONFIG_PREFIX"
+o_e2e_assert_dep_absent "@aurotrone/codex" "$HOME/.aurotrone" "$NPM_CONFIG_PREFIX"
 o_e2e_assert_dep_absent "@openai/codex" "$HOME/.aurotrone" "$NPM_CONFIG_PREFIX"
 
 o_prepublish_plugin_registry_start_mounted \
-  /tmp/o-codex-registry plugin_registry_pid '["@o/codex"]'
+  /tmp/o-codex-registry plugin_registry_pid '["@aurotrone/codex"]'
 
 # Non-interactive onboarding cannot grant capabilities. Use the shared fixture
 # consent flow and the exact companion when testing an unpublished candidate.
-codex_install_args=("@o/codex")
+codex_install_args=("@aurotrone/codex")
 if [ -n "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ]; then
-  codex_install_args=("npm:@o/codex@${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_CANDIDATE_VERSION:?missing candidate version}" --pin)
+  codex_install_args=("npm:@aurotrone/codex@${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_CANDIDATE_VERSION:?missing candidate version}" --pin)
 fi
 echo "Installing Codex on demand with explicit capability consent..."
 o_e2e_fixture_plugin_command aurotrone -- plugins install "${codex_install_args[@]}" \

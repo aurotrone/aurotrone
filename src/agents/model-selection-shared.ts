@@ -1,10 +1,10 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { stripSelfProviderModelPrefix } from "@o/model-catalog-core/provider-model-id-normalization";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { stripSelfProviderModelPrefix } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveAgentModelPrimaryValue } from "../config/model-input.js";
 import {
   computeModelPolicyAllowlist,
@@ -65,7 +65,7 @@ import { createModelCatalogIdentityKeyResolver } from "./openai-model-routes.js"
 import { ToolAuthorizationError } from "./tool-input-error.js";
 import { readUtilityModelSetting } from "./utility-model-setting.js";
 
-export { resolvePrimaryStringValue as normalizeModelSelection } from "@o/normalization-core/string-coerce";
+export { resolvePrimaryStringValue as normalizeModelSelection } from "@aurotrone/normalization-core/string-coerce";
 
 const OPENROUTER_COMPAT_FREE_ALIAS = "openrouter:free";
 type ModelManifestPlugins = ModelManifestNormalizationContext["manifestPlugins"];

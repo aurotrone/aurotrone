@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { setImmediate as yieldToGateway, setTimeout as delay } from "node:timers/promises";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { computeBackoffSchedule } from "../../../packages/retry/src/index.js";
 import { createAbortError, racePromiseWithAbortSignal } from "../../infra/abort-signal.js";
 import { isGatewayExternallySupervised } from "../../infra/gateway-supervision.js";

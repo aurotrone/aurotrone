@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
-import { isRecord, omitUndefinedFields } from "@o/normalization-core/record-coerce";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { isRecord, omitUndefinedFields } from "@aurotrone/normalization-core/record-coerce";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import type { Expression, Property } from "acorn";
 import {
   isThemeId,

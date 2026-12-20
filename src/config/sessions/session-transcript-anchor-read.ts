@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { readSqliteNativeMutationRevision } from "../../infra/sqlite-schema-facts.js";
 import { resolveAgentIdFromSessionKey } from "../../routing/session-key.js";
 import { getOAgentDatabaseIfOpen } from "../../state/o-agent-db.js";

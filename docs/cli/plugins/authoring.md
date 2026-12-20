@@ -122,7 +122,7 @@ npm run validate
 
 Provider scaffolds create a generic OpenAI-compatible model provider plugin
 with API-key auth plumbing, a `npm run validate` script that runs
-`clawhub package validate`, ClawHub package metadata, and a manually
+`aurohub package validate`, AuroHub package metadata, and a manually
 dispatched GitHub Actions workflow for future trusted publishing via GitHub
 OIDC. Provider scaffolds do not generate skills and do not use
 `aurotrone plugins build`/`validate`; those commands are for the tool
@@ -135,4 +135,4 @@ from the model.
 
 Before publishing, replace the placeholder API base URL, model catalog, docs
 route, credential text, and README copy with real provider details. Use the
-generated README for first-time ClawHub publishing and trusted-publisher setup.
+generated README for first-time AuroHub publishing and trusted-publisher setup.

@@ -15,7 +15,7 @@ and config; GMI-specific values are below.
 | Property        | Value                                    |
 | --------------- | ---------------------------------------- |
 | Provider id     | `gmi` (aliases: `gmi-cloud`, `gmicloud`) |
-| Package         | `@o/gmi-provider`                 |
+| Package         | `@aurotrone/gmi-provider`                 |
 | Auth env var    | `GMI_API_KEY`                            |
 | Onboarding flag | `--auth-choice gmi-api-key`              |
 | Direct CLI flag | `--gmi-api-key <key>`                    |

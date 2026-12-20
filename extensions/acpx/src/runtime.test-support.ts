@@ -4,7 +4,7 @@ import type {
   AcpSessionStore,
   AcpRuntimeOptions,
   AcpProcessLaunch,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import { vi } from "vitest";
 import type { AcpRuntime, AcpRuntimeTurn } from "../runtime-api.js";
 import { splitCommandParts, type AcpxAgentCommand } from "./command-line.js";

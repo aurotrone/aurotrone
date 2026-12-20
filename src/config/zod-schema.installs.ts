@@ -4,7 +4,7 @@ const InstallSourceSchema = z.union([
   z.literal("npm"),
   z.literal("archive"),
   z.literal("path"),
-  z.literal("clawhub"),
+  z.literal("aurohub"),
   z.literal("git"),
 ]);
 
@@ -21,13 +21,13 @@ const InstallRecordShape = {
   shasum: z.string().optional(),
   resolvedAt: z.string().optional(),
   installedAt: z.string().optional(),
-  clawhubUrl: z.string().optional(),
-  clawhubPackage: z.string().optional(),
-  clawhubFamily: z.union([z.literal("code-plugin"), z.literal("bundle-plugin")]).optional(),
-  clawhubChannel: z
+  aurohubUrl: z.string().optional(),
+  aurohubPackage: z.string().optional(),
+  aurohubFamily: z.union([z.literal("code-plugin"), z.literal("bundle-plugin")]).optional(),
+  aurohubChannel: z
     .union([z.literal("official"), z.literal("community"), z.literal("private")])
     .optional(),
-  clawhubTrustDisposition: z
+  aurohubTrustDisposition: z
     .union([
       z.literal("clean"),
       z.literal("review-recommended"),
@@ -35,22 +35,22 @@ const InstallRecordShape = {
       z.literal("blocked"),
     ])
     .optional(),
-  clawhubTrustScanStatus: z.string().optional(),
-  clawhubTrustModerationState: z.string().optional(),
-  clawhubTrustReasons: z.array(z.string()).optional(),
-  clawhubTrustPending: z.boolean().optional(),
-  clawhubTrustStale: z.boolean().optional(),
-  clawhubTrustCheckedAt: z.string().optional(),
-  clawhubTrustAcknowledgedAt: z.string().optional(),
+  aurohubTrustScanStatus: z.string().optional(),
+  aurohubTrustModerationState: z.string().optional(),
+  aurohubTrustReasons: z.array(z.string()).optional(),
+  aurohubTrustPending: z.boolean().optional(),
+  aurohubTrustStale: z.boolean().optional(),
+  aurohubTrustCheckedAt: z.string().optional(),
+  aurohubTrustAcknowledgedAt: z.string().optional(),
   artifactKind: z.union([z.literal("legacy-zip"), z.literal("npm-pack")]).optional(),
   artifactFormat: z.union([z.literal("zip"), z.literal("tgz")]).optional(),
   npmIntegrity: z.string().optional(),
   npmShasum: z.string().optional(),
   npmTarballName: z.string().optional(),
-  clawpackSha256: z.string().optional(),
-  clawpackSpecVersion: z.number().int().nonnegative().optional(),
-  clawpackManifestSha256: z.string().optional(),
-  clawpackSize: z.number().int().nonnegative().optional(),
+  auropackSha256: z.string().optional(),
+  auropackSpecVersion: z.number().int().nonnegative().optional(),
+  auropackManifestSha256: z.string().optional(),
+  auropackSize: z.number().int().nonnegative().optional(),
   gitUrl: z.string().optional(),
   gitRef: z.string().optional(),
   gitCommit: z.string().optional(),

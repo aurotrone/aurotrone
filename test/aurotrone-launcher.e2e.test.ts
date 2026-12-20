@@ -961,7 +961,7 @@ exec "$0.real" --import 'data:text/javascript,Object.defineProperty(process.vers
           : mode === "tilde"
             ? path.join(home, "oc", ".o", "o.json")
             : mode === "legacy"
-              ? path.join(home, ".clawdbot", "clawdbot.json")
+              ? path.join(home, ".aurotrone", "aurotrone.json")
               : path.join(root, "o.json");
       await fs.mkdir(path.dirname(configPath), { recursive: true });
       await fs.writeFile(

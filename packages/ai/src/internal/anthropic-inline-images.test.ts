@@ -1,4 +1,4 @@
-import type { Context, ToolResultMessage } from "@o/llm-core";
+import type { Context, ToolResultMessage } from "@aurotrone/llm-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { configureAiTransportHost } from "../host.js";
 import {
@@ -11,8 +11,8 @@ import { buildAnthropicRequest } from "../transports/anthropic-messages.js";
 import { makeAnthropicTransportModel } from "../transports/anthropic-transport-stream.test-support.js";
 
 const estimate = vi.hoisted(() => vi.fn());
-vi.mock("@o/media-core/base64", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/media-core/base64")>()),
+vi.mock("@aurotrone/media-core/base64", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/media-core/base64")>()),
   estimateBase64DecodedBytes: estimate,
 }));
 const image = { type: "image" as const, data: "image", mimeType: "image/jpeg" };

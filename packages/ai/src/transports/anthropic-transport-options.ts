@@ -2,7 +2,7 @@ import {
   usesClaude5RequestContract,
   type Model,
   type SimpleStreamOptions,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import type { AnthropicOptions } from "../provider-options.js";
 import {
   defaultsClaudeAdaptiveThinking,

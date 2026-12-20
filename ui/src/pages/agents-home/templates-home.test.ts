@@ -62,9 +62,9 @@ function openCertifiedShelf() {
   const fixture = createPage({ templatesEnabled: false });
   const cards = Array.from({ length: 6 }, (_, index) => ({
     ...workflowOperator,
-    packageName: `@o/card-${index + 1}`,
+    packageName: `@aurotrone/card-${index + 1}`,
     displayName: `Card ${index + 1}`,
-    iconUrl: `https://clawhub.ai/api/v1/skill-icons/${String(index + 1).repeat(64)}`,
+    iconUrl: `https://aurohub.ai/api/v1/skill-icons/${String(index + 1).repeat(64)}`,
   }));
   const original = fixture.request.getMockImplementation()!;
   fixture.request.mockImplementation((method, params, options) =>
@@ -111,7 +111,7 @@ describe("Templates discovery", () => {
 
   it("releases a closed skill preview before transport settles and isolates its replacement", async () => {
     const { detail, request } = createDetail({ templatesEnabled: true });
-    const skill = await within(detail).findByRole("button", { name: "@o/research" });
+    const skill = await within(detail).findByRole("button", { name: "@aurotrone/research" });
     const retired = createDeferredCore<unknown>();
     request.mockReturnValueOnce(retired.promise);
     skill.click();
@@ -135,11 +135,11 @@ describe("Templates discovery", () => {
         detail.querySelector("o-file-preview-modal .body")?.getAttribute("aria-busy"),
       ).toBe("true"),
     );
-    retired.resolve({ preview: { kind: "skill", name: "@o/research", content: "Retired" } });
+    retired.resolve({ preview: { kind: "skill", name: "@aurotrone/research", content: "Retired" } });
     await nextTurn();
     expect(detail.textContent).not.toContain("Retired");
     replacement.resolve({
-      preview: { kind: "skill", name: "@o/research", content: "\tCurrent preview" },
+      preview: { kind: "skill", name: "@aurotrone/research", content: "\tCurrent preview" },
     });
     await waitForSolid(() =>
       expect(detail.querySelector(".detail-body pre code")?.textContent).toBe("Current preview\n"),
@@ -178,7 +178,7 @@ describe("Templates discovery", () => {
     await vi.waitFor(() => expect(page.querySelectorAll("[data-templates-entry]")).toHaveLength(1));
     expect(page.querySelector(".hub-page-header h1.page-title")?.textContent).toBe("Templates");
     const subtitle = page.querySelector(".hub-page-header .page-subtitle");
-    expect(subtitle?.textContent).toBe("Ready-made Claws that get the job done Learn more");
+    expect(subtitle?.textContent).toBe("Ready-made Auros that get the job done Learn more");
     expect(subtitle?.querySelector("a")?.getAttribute("href")).toBe(
       "https://docs.o.ai/concepts/agents-and-templates",
     );
@@ -203,7 +203,7 @@ describe("Templates discovery", () => {
     const decode = stubImageDecode(async () => {});
     const { page, request } = createPage({
       templatesEnabled: true,
-      templateIconUrl: `https://clawhub.ai/api/v1/skill-icons/${"e".repeat(64)}`,
+      templateIconUrl: `https://aurohub.ai/api/v1/skill-icons/${"e".repeat(64)}`,
     });
     const shelf = '[data-catalog-section="productivity"]';
     await waitForSolid(() => expect(page.querySelector(shelf)).not.toBeNull());
@@ -444,7 +444,7 @@ describe("Templates discovery", () => {
         packageName: workflowOperator.packageName,
       }),
     );
-    setPackageName("@o/missing");
+    setPackageName("@aurotrone/missing");
     await waitForSolid(() => expect(find("[role=alert]")).not.toBeNull());
     const error = find("[role=alert]")?.textContent;
     retired.resolve(await original("templates.catalog.detail", {}));
@@ -717,7 +717,7 @@ describe("Templates discovery", () => {
 it.each(["card", "detail"])(
   "shows Template artwork and falls back to the Blobster in the %s",
   async (surface) => {
-    const templateIconUrl = `https://clawhub.ai/api/v1/skill-icons/${"a".repeat(64)}`;
+    const templateIconUrl = `https://aurohub.ai/api/v1/skill-icons/${"a".repeat(64)}`;
     stubImageDecode(() => Promise.resolve());
     const create = (iconUrl?: string) => {
       const options = { templateIconUrl: iconUrl, templatesEnabled: true };
@@ -754,7 +754,7 @@ it.each(["card", "detail"])(
 it.each(["decoded", "failed"] as const)(
   "keeps the catalog placeholders until first-screen artwork has %s",
   async (outcome) => {
-    const templateIconUrl = `https://clawhub.ai/api/v1/skill-icons/${"b".repeat(64)}`;
+    const templateIconUrl = `https://aurohub.ai/api/v1/skill-icons/${"b".repeat(64)}`;
     const artwork = createDeferredCore();
     const decode = stubImageDecode(() => artwork.promise);
     const { page } = createPage({ templateIconUrl, templatesEnabled: true });
@@ -783,7 +783,7 @@ it.each(["decoded", "failed"] as const)(
 it("stops waiting for slow artwork after the reveal budget", async () => {
   vi.useFakeTimers();
   try {
-    const templateIconUrl = `https://clawhub.ai/api/v1/skill-icons/${"c".repeat(64)}`;
+    const templateIconUrl = `https://aurohub.ai/api/v1/skill-icons/${"c".repeat(64)}`;
     stubImageDecode(() => new Promise<void>(() => {}));
     const { page } = createPage({ templateIconUrl, templatesEnabled: true });
     await vi.advanceTimersByTimeAsync(499);

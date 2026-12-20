@@ -1,9 +1,9 @@
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root as fsSafeRoot, type Root } from "@o/fs-safe/root";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
-import { expectDefined } from "@o/normalization-core/expect";
+import { root as fsSafeRoot, type Root } from "@aurotrone/fs-safe/root";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { createEnteredGate, createTestCheckpoint } from "../agents/entered-gate.test-support.js";

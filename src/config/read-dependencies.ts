@@ -1,5 +1,5 @@
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveChannelConfigActivationFacts } from "./channel-config-activation.js";
 import type { OConfig } from "./types.o.js";
 

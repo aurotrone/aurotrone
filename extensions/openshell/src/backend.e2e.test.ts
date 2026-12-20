@@ -4,7 +4,7 @@ import net from "node:net";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { CreateSandboxBackendParams, SandboxBackendHandle } from "o/plugin-sdk/sandbox";
 import { createSandboxTestContext } from "o/plugin-sdk/test-fixtures";
 import { expect, it, vi } from "vitest";

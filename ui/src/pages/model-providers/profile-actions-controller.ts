@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isModelsAuthProfileRenameParams } from "../../../../packages/gateway-protocol/src/compiled/protocol.generated/predicates.js";
 import {
   collectBaseArrayPaths,

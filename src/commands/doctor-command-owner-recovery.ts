@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import JSON5 from "json5";
 import { normalizeChatChannelId } from "../channels/ids.js";
 import { CONFIG_BACKUP_COUNT } from "../config/backup-rotation.js";

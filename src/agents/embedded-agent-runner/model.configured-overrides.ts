@@ -1,17 +1,17 @@
-import { observesStreamedReasoning } from "@o/ai/internal/openai-completions-compat";
-import { normalizeResolvedPricing } from "@o/llm-core";
-import { ownsThinkingProfile } from "@o/model-catalog-core/model-catalog-types";
+import { observesStreamedReasoning } from "@aurotrone/ai/internal/openai-completions-compat";
+import { normalizeResolvedPricing } from "@aurotrone/llm-core";
+import { ownsThinkingProfile } from "@aurotrone/model-catalog-core/model-catalog-types";
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { normalizeConfiguredProviderCatalogModelId } from "@o/model-catalog-core/provider-model-id-normalization";
-import { finiteSecondsToTimerSafeMilliseconds } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord as readModelParams } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeConfiguredProviderCatalogModelId } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
+import { finiteSecondsToTimerSafeMilliseconds } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord as readModelParams } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { mergeModelCost } from "../../config/model-cost.js";
 import { findConfiguredProviderModel } from "../../config/model-provider-config.js";
 import {

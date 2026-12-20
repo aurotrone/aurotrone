@@ -1,4 +1,4 @@
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import type { OConfig } from "../../config/types.o.js";
 import { classifyGatewayStorageFailure } from "../../infra/sqlite-error-diagnostics.js";
 import {

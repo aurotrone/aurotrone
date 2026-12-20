@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { findMarkdownCodeRegions as findCodeRegions } from "../../../packages/markdown-core/src/markdown-code-regions.js";
 
 export { findCodeRegions };

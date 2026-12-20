@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { buildChannelInboundEventContext } from "o/plugin-sdk/channel-inbound";
 import { createPluginRuntimeMock } from "o/plugin-sdk/channel-test-helpers";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
@@ -131,7 +131,7 @@ it("logs identity-derived mention drops once per account and group while preserv
       accountId,
       runtime: { log, error: vi.fn(), exit: vi.fn() },
       groupHistories,
-      cfg: { agents: { entries: { main: { identity: { name: "Claw" } } } } },
+      cfg: { agents: { entries: { main: { identity: { name: "Auro" } } } } },
     });
   const event = (groupId: string) => groupEvent("What up", { groupInfo: { groupId } });
   const handler = createHandler("mention-primary");

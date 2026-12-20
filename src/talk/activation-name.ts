@@ -1,4 +1,4 @@
-import { commonPrefixLength } from "@o/normalization-core/string-normalization";
+import { commonPrefixLength } from "@aurotrone/normalization-core/string-normalization";
 import { levenshteinDistance } from "../shared/levenshtein-distance.js";
 
 const REALTIME_VOICE_ACTIVATION_NAME_MAX_WORDS = 2;

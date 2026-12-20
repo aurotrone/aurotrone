@@ -1,7 +1,7 @@
 import { channel } from "node:diagnostics_channel";
 import type { ServerResponse } from "node:http";
 import type { Socket } from "node:net";
-import type { Model } from "@o/llm-core";
+import type { Model } from "@aurotrone/llm-core";
 import OpenAI from "openai";
 import { describe, expect, it, vi } from "vitest";
 import { cleanupSessionResources } from "../../packages/ai/src/session-resources.js";

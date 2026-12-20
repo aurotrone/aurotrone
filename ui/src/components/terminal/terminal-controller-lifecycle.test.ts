@@ -3,7 +3,7 @@
 import type {
   CreateGhosttyTerminalOptions,
   GhosttyTerminalController,
-} from "@o/libterminal/browser";
+} from "@aurotrone/libterminal/browser";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.ts";
 import { restorePropertyDescriptor } from "../../test-helpers/property-descriptor.ts";
@@ -23,7 +23,7 @@ const runtimeMocks = vi.hoisted(() => ({
   notifyResize: () => {},
 }));
 
-vi.mock("@o/libterminal/browser", () => ({
+vi.mock("@aurotrone/libterminal/browser", () => ({
   createGhosttyTerminal: runtimeMocks.create,
   loadGhosttyRuntime: runtimeMocks.load,
 }));

@@ -64,7 +64,7 @@ clears it.
 
 The migration default does not compare untouched indexes with their tables. An
 index/table mismatch outside the migration scope needs `--full-integrity-check`.
-See [migration integrity checks](https://github.com/o/o/blob/main/contributing/install/updating/implementation-background.md#migration-integrity-checks).
+See [migration integrity checks](https://github.com/aurotrone/aurotrone/blob/main/contributing/install/updating/implementation-background.md#migration-integrity-checks).
 
 ### Admission across restarts
 

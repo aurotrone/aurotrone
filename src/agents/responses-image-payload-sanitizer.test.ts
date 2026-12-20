@@ -1,6 +1,6 @@
-import { sanitizeResponsesImagePayload } from "@o/ai/transports";
+import { sanitizeResponsesImagePayload } from "@aurotrone/ai/transports";
 import "../llm/ai-transport-host.js";
-import type { Context, Model } from "@o/llm-core";
+import type { Context, Model } from "@aurotrone/llm-core";
 import { describe, expect, it, vi } from "vitest";
 import { convertResponsesMessages } from "../../packages/ai/src/transports/openai-responses-replay-messages-internal.js";
 import { freezeJsonSnapshot } from "../shared/immutable-data.js";

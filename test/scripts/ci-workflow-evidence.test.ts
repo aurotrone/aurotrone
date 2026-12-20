@@ -10,7 +10,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import * as qaEvidence from "../../extensions/qa-lab/test-api.js";
 import { useAutoCleanupTempDirTracker } from "../helpers/temp-dir.js";
@@ -496,7 +496,7 @@ function runProtocolSinceFixture(checkout: string, baseSha: string) {
   writeJson(path.join(checkout, "tsconfig.json"), {
     compilerOptions: {
       paths: {
-        "@o/normalization-core/record-coerce": [
+        "@aurotrone/normalization-core/record-coerce": [
           "./packages/normalization-core/src/record-coerce.ts",
         ],
       },
@@ -690,7 +690,7 @@ describe("ci workflow guards", () => {
       const publish = step(job, name);
       expect(publish.if?.replace(/\s+/gu, " ")).toBe(publicationCondition);
       expect(publish.with).toMatchObject({
-        "contents-private-key": "${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}",
+        "contents-private-key": "${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}",
         "pull-request-private-key": "${{ secrets.MANTIS_GITHUB_APP_PRIVATE_KEY }}",
       });
       expect(step(job, "Checkout trusted workflow source").with).toMatchObject({
@@ -704,7 +704,7 @@ describe("ci workflow guards", () => {
       contents: "read",
     });
     expect(JSON.stringify(maturity.jobs.publish)).not.toMatch(
-      /CLAWSWEEPER_APP_PRIVATE_KEY|MANTIS_GITHUB_APP/u,
+      /AUROSWEEPER_APP_PRIVATE_KEY|MANTIS_GITHUB_APP/u,
     );
     expect(step(maturity.jobs.publish, "Require one QA evidence file").run).toContain(
       '[[ ! -f "$evidence_path" || -L "$evidence_path" ]]',

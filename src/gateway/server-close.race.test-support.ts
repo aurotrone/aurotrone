@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { withinTest } from "../../test/helpers/promise.js";
 import { createTestCheckpoint, createEnteredGate } from "../agents/entered-gate.test-support.js";
 import { createGatewayMetadataCloseFixture } from "./server-close.metadata.test-support.js";

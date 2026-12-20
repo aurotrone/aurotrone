@@ -1,4 +1,4 @@
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isIntermediateAssistantTranscriptMessage } from "../agents/embedded-agent-runner/message-visibility.js";
 import { extractStoredAssistantText } from "../agents/tools/chat-history-text.js";
 import type { SessionTranscriptEventMatch } from "../config/sessions/session-history-read.types.js";

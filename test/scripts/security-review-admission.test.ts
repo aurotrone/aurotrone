@@ -12,7 +12,7 @@ const ciProjections: [string, string][] = [
   ["pending", "Waiting for CI; review updates automatically"],
 ];
 const publisher = {
-  url: "https://github.com/o/o/actions/runs/100",
+  url: "https://github.com/aurotrone/aurotrone/actions/runs/100",
   startedAt: "2026-09-27T12:00:00Z",
   completedAt: "2026-09-27T12:01:00Z",
 };
@@ -45,7 +45,7 @@ function fixture(needsApproval = false, projectionState = "failure", projection 
     body: "/allow-dependencies-change\n/allow-security-sensitive-change",
     created_at: "2026-09-27T11:30:00Z",
     updated_at: "2026-09-27T11:30:00Z",
-    html_url: "https://github.com/o/o/pull/7#issuecomment-11",
+    html_url: "https://github.com/aurotrone/aurotrone/pull/7#issuecomment-11",
   };
   const comments = needsApproval
     ? [

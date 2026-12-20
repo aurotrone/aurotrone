@@ -204,7 +204,7 @@ it("ToolsEffectiveResultSchema: keeps tool quarantine notices strict", () => {
   rejects(ToolsEffectiveResultSchema, result);
 });
 
-it("SkillsDetailResultSchema: accepts official ClawHub skill publisher metadata", () => {
+it("SkillsDetailResultSchema: accepts official AuroHub skill publisher metadata", () => {
   const result = {
     skill: {
       slug: "tao-setup-nvidia-gpu-host",

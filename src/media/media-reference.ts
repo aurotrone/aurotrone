@@ -1,5 +1,5 @@
 import path from "node:path";
-import { hasHttpUrlPrefix } from "@o/net-policy/url-protocol";
+import { hasHttpUrlPrefix } from "@aurotrone/net-policy/url-protocol";
 import { realpathViaExistingPrefix } from "../infra/path-containment.js";
 import { relativePathEscapesRoot } from "../infra/path-guards.js";
 import { maybeLocalPathFromSource } from "./inbound-media-path.js";

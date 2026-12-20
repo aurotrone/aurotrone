@@ -1,7 +1,7 @@
 import { isPromise } from "node:util/types";
 import { deserialize, serialize } from "node:v8";
 import { parentPort } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { scheduleOCompileCacheFlush } from "../../node-compile-cache.mjs";
 import { routeLogsToStderr, setConsoleTimestampPrefix } from "../logging/console.js";
 import { flushLogger } from "../logging/logger.js";

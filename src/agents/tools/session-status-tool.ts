@@ -1,4 +1,4 @@
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import { GatewayProtocolRequestTimeoutError } from "../../../packages/gateway-client/src/protocol-request.js";
 import type {
   ElevatedLevel,

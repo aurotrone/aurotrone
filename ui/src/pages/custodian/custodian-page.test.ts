@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
-import type { SystemAgentChatResult, SystemChangesListResult } from "@o/gateway-protocol";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
+import type { SystemAgentChatResult, SystemChangesListResult } from "@aurotrone/gateway-protocol";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildSystemAgentSessionInvalidatedErrorDetails } from "../../../../packages/gateway-protocol/src/system-agent-error-details.ts";
 import { createDeferred } from "../../../../test/helpers/promise.js";

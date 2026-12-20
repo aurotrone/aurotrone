@@ -1,4 +1,4 @@
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
 import type { OConfig } from "../config/types.o.js";
 import { logWarn } from "../logger.js";
 import { classifySessionKeyShape } from "../routing/session-key.js";

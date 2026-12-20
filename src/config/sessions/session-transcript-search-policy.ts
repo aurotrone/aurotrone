@@ -1,4 +1,4 @@
-import { sliceUtf16Safe, truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe, truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { TextQuery } from "../../infra/database-engine/text-contract.js";
 import type {
   SessionTranscriptSearchParams,

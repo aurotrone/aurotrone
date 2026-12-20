@@ -41,16 +41,16 @@ jobs:
           cache-mode: restore
           install-bun: "false"
 
-      - name: Checkout ClawHub docs source
+      - name: Checkout AuroHub docs source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: aurotrone/clawhub
+          repository: aurotrone/aurohub
           ref: main
-          path: clawhub-source
+          path: aurohub-source
           fetch-depth: 1
           persist-credentials: false
 
       - name: Check docs
         env:
-          AUROTRONE_DOCS_SYNC_CLAWHUB_REPO: ${{ github.workspace }}/clawhub-source
+          AUROTRONE_DOCS_SYNC_AUROHUB_REPO: ${{ github.workspace }}/aurohub-source
         run: pnpm check:docs

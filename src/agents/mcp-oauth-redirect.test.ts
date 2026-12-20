@@ -1,4 +1,4 @@
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { operatorMcpOAuthIdentity } from "./mcp-oauth-identity.js";
 import { completeMcpOAuthAuthorization, resolveMcpOAuthAccessToken } from "./mcp-oauth.js";

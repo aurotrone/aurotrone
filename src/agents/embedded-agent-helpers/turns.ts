@@ -1,7 +1,7 @@
-import { projectLegacyRuntimeContextMessage } from "@o/ai/internal/shared";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { projectLegacyRuntimeContextMessage } from "@aurotrone/ai/internal/shared";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { hasRuntimeContextMarker } from "../../llm/types.js";
 import { readSessionForkSource } from "../../sessions/input-provenance.js";
 import type { PersistedUserTurnMessage } from "../../sessions/user-turn-input.types.js";

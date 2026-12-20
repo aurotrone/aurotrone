@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { MAX_PAYLOAD_BYTES } from "../../gateway/payload-limits.js";
 import { jsonNativeFieldsValid } from "../../infra/database-engine/json-values.js";
 import {

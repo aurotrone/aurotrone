@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { err as resultError, ok, type Result } from "@o/normalization-core/result";
+import { err as resultError, ok, type Result } from "@aurotrone/normalization-core/result";
 import type {
   GatewaySuspendHandoffResult,
   GatewaySuspendPrepareParams,

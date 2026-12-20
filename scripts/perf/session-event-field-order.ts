@@ -8,7 +8,7 @@ import { loadavg } from "node:os";
 import path from "node:path";
 import { setImmediate as yieldToLoop } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../../src/config/types.o.js";
 import { SerializedGatewayFrame } from "../../src/gateway/serialized-json.js";
 import type { GatewayWsClient } from "../../src/gateway/server/ws-types.js";

@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import net from "node:net";
 import path from "node:path";
 import { setImmediate } from "node:timers/promises";
-import { consumeResponseBytes } from "@o/normalization-core";
+import { consumeResponseBytes } from "@aurotrone/normalization-core";
 import {
   buildConnector,
   fetch as undiciFetch,

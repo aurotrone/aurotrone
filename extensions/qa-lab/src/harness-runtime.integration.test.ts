@@ -1,4 +1,4 @@
-import { qaChannelPlugin, setQaChannelRuntime } from "@o/qa-channel/api.js";
+import { qaChannelPlugin, setQaChannelRuntime } from "@aurotrone/qa-channel/api.js";
 import {
   createTestRegistry,
   resetPluginRuntimeStateForTest,

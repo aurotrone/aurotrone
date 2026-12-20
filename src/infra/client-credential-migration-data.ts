@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { tableExists } from "../state/o-state-db-schema-helpers.js";
 import type { ClientCredentialReceipt } from "./client-credential-receipt.js";
 import type { ClientCredentialDatabase } from "./client-credential-schema.js";

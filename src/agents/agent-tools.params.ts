@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord as getToolParamsRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord as getToolParamsRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AnyAgentTool } from "./agent-tools.types.js";
 import { preserveAtPrefixedRelativePath } from "./path-policy.js";
 import type { SandboxFsBridge } from "./sandbox/fs-bridge.types.js";

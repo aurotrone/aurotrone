@@ -1,5 +1,5 @@
-import type { ImageContent, TextContent } from "@o/llm-core";
-import { estimateBase64DecodedBytes } from "@o/media-core/base64";
+import type { ImageContent, TextContent } from "@aurotrone/llm-core";
+import { estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
 import { getAiTransportHost } from "../host.js";
 
 const ANTHROPIC_IMAGE_MEDIA_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"] as const;

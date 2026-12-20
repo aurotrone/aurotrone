@@ -44,7 +44,7 @@ Gateway adapters publish to GitHub through `GatewayRequestHandlerOptions.context
 
 Aurotrone classifies loaded plugins as `plain-capability`, `hybrid-capability`, `hook-only`, or `non-capability`. See [Plugin shapes](/plugins/architecture#plugin-shapes), or run `aurotrone plugins inspect <id>`.
 
-Managed agent-database schema extension belongs to private worker backends, not the typed public SDK. Bundled backend authors follow the [private worker schema-extension contract](https://github.com/o/o/blob/main/contributing/reference/database-schemas/worker-access.md#private-worker-schema-extensions).
+Managed agent-database schema extension belongs to private worker backends, not the typed public SDK. Bundled backend authors follow the [private worker schema-extension contract](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/database-schemas/worker-access.md#private-worker-schema-extensions).
 
 ## Offline worker runtime artifacts
 
@@ -163,7 +163,7 @@ The optional `memoryFiles` provider keeps workspace Memory files on the host whi
 
 ### Remote Skills
 
-Task-time Skill preparation uses remote discovery. Workspace-owned sources use the remote provider; bundled, plugin, Library, Workshop, and user-level sources stay on Gateway. Channel-native menus use Gateway-owned Skills only; remote menu support is tracked in [Enterprise #241](https://github.com/o/o-enterprise/issues/241).
+Task-time Skill preparation uses remote discovery. Workspace-owned sources use the remote provider; bundled, plugin, Library, Workshop, and user-level sources stay on Gateway. Channel-native menus use Gateway-owned Skills only; remote menu support is tracked in [Enterprise #241](https://github.com/aurotrone/aurotrone-enterprise/issues/241).
 
 | API                                      | Use                                                                                                                                                                                                                                                                                                                            |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -171,7 +171,7 @@ Task-time Skill preparation uses remote discovery. Workspace-owned sources use t
 | `installSkillDependencies`               | Installs dependencies on the host through the worker's `installDependencies` operation. Gateway selects the recipe and runs install policy. Missing host support fails without installing on Gateway.                                                                                                                          |
 | `watchSkills(request, onChange, signal)` | Reports Skill source changes until aborted. Send `change` after the initial scan and later edits, `unavailable` if watching stops, and `available` only after coverage is restored and missed edits are reconciled. Without it, or after `unavailable`, Skills refresh on each call. `skills.load.watch: false` disables both. |
 
-The paired-node file-transfer adapter connects discovery, resource reads, watching, and dependency installation through `workspace.skills`. It does not implement remote Skill install, update, or remove, or ClawHub operations; see [Enterprise #242](https://github.com/o/o-enterprise/issues/242).
+The paired-node file-transfer adapter connects discovery, resource reads, watching, and dependency installation through `workspace.skills`. It does not implement remote Skill install, update, or remove, or AuroHub operations; see [Enterprise #242](https://github.com/aurotrone/aurotrone-enterprise/issues/242).
 
 ## Agent tool execution availability
 
@@ -307,7 +307,7 @@ A decoder that throws returns an invalid response. Cancellation and admission er
 
 ## OpenAI-compatible Decisions runtime
 
-`o/plugin-sdk/decisions-openai-runtime` supplies the native Decisions codec used by OpenAI, Celeris, Nace, and ClawRouter. Import it only from a lazy decision runtime.
+`o/plugin-sdk/decisions-openai-runtime` supplies the native Decisions codec used by OpenAI, Celeris, Nace, and AuroRouter. Import it only from a lazy decision runtime.
 
 - `evaluateOpenAICompatibleDecision(batch, context, route)` takes a prepared V2 context and a `{ provider, baseUrl, modelId? }` route. `baseUrl` is the API prefix before `/decisions`; `modelId` changes only the wire model. It never discovers credentials or builds conversation history. Check endpoint eligibility first.
 - `supportsOpenAIDecisionBatch(batch, reasoning)` checks protocol kinds, image and question bounds, and automatic reasoning. Malformed contracts throw; valid but unsupported requests return `false`.

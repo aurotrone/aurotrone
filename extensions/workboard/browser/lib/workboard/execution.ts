@@ -1,4 +1,4 @@
-import type { BoardGetParams, SessionsCreateResult } from "@o/gateway-protocol";
+import type { BoardGetParams, SessionsCreateResult } from "@aurotrone/gateway-protocol";
 import {
   isRecord,
   normalizeOptionalString,

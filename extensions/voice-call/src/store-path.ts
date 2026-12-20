@@ -10,7 +10,7 @@ export function resolveDefaultVoiceCallStoreDir(env: NodeJS.ProcessEnv = process
 }
 
 function getVoiceCallConfigStore(config: OConfig): string {
-  for (const pluginId of ["voice-call", "@o/voice-call"]) {
+  for (const pluginId of ["voice-call", "@aurotrone/voice-call"]) {
     const store = resolvePluginConfigObject(config, pluginId)?.store;
     if (typeof store === "string" && store.trim()) {
       return store.trim();

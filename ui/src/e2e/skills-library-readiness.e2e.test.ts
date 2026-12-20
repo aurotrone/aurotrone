@@ -37,7 +37,7 @@ suite.define(() => {
       await searching.waitFor();
       await gateway.resolveDeferred("skills.search");
       await searching.waitFor({ state: "hidden" });
-      const empty = page.getByText("No skills yet. Search ClawHub to add one.", { exact: true });
+      const empty = page.getByText("No skills yet. Search AuroHub to add one.", { exact: true });
       expect
         .soft(await empty.count(), "pending library does not establish empty discovery")
         .toBe(0);

@@ -1,4 +1,4 @@
-import { MAX_DATE_TIMESTAMP_MS } from "@o/normalization-core/number-coercion";
+import { MAX_DATE_TIMESTAMP_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { setCurrentPluginMetadataSnapshot } from "../../plugins/current-plugin-metadata.test-support.js";
 import { createPluginMetadataSnapshotFixture } from "../../plugins/plugin-metadata.test-support.js";

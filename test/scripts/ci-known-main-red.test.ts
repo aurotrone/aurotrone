@@ -651,7 +651,7 @@ describe("known hourly main failures", () => {
     ["truncated diff", { changedCount: 2 }],
     ["non-main event", { mainEvent: "pull_request" }],
     ["main predates merge base", { age: "behind" }],
-    ["unresolved subject alias", { source: 'import { start } from "@o/runtime";' }],
+    ["unresolved subject alias", { source: 'import { start } from "@aurotrone/runtime";' }],
     ["escaped relative module", { source: 'await import("./\\u002e\\u002e/subject.js");' }],
     ["concatenated import subject", { source: 'await import("./subject" + suffix);' }],
     [
@@ -724,8 +724,8 @@ describe("known hourly main failures", () => {
 
   it("guards the verified workspace package", async () => {
     const options = {
-      source: 'import { subject } from "@o/acp-core/runtime/types";',
-      packageNames: { "acp-core": "@o/acp-core" },
+      source: 'import { subject } from "@aurotrone/acp-core/runtime/types";',
+      packageNames: { "acp-core": "@aurotrone/acp-core" },
     };
     await expectKnown(options, true);
     await expectKnown({ ...options, changed: ["packages/acp-core/src/other.ts"] });
@@ -772,8 +772,8 @@ describe("known hourly main failures", () => {
       signatureFile,
       mainReport: lint ? lintReport : typeReport(),
       prReport: lint ? completeLintReport() : typeReport(),
-      source: 'import type { Event } from "@o/acp-core/runtime/types";',
-      packageNames: { "acp-core": "@o/acp-core" },
+      source: 'import type { Event } from "@aurotrone/acp-core/runtime/types";',
+      packageNames: { "acp-core": "@aurotrone/acp-core" },
     };
     const mismatch = lint
       ? completeLintReport("unused variable")
@@ -936,7 +936,7 @@ describe("PR failure reporting", () => {
       failureJobId: "2",
     });
     expect(formatFailureReport(result, prContext)).toContain(
-      "https://github.com/o/o/actions/runs/200/job/20",
+      "https://github.com/aurotrone/aurotrone/actions/runs/200/job/20",
     );
   });
 

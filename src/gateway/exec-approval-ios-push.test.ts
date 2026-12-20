@@ -78,7 +78,7 @@ function pluginApprovalRequest(id: string): PluginApprovalRequest {
     request: {
       title: "Install plugin update",
       description: "Allow the plugin to update its managed package.",
-      detail: '{"package":"@o/example","token":"review-only"}',
+      detail: '{"package":"@aurotrone/example","token":"review-only"}',
     },
     createdAtMs: 1,
     expiresAtMs: 2,

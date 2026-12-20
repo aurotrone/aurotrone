@@ -10,7 +10,7 @@ import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.resolveNativeText
 import ai.o.app.providerDisplayName
 import ai.o.app.providerLoopbackRedirect
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -114,7 +114,7 @@ internal fun ProviderSignInDialog(
         if (state.busy && step == null) CircularProgressIndicator()
         if (done) Text(nativeString("Sign-in complete"))
         state.noticeText?.let { Text(it.resolveNativeText()) }
-        state.errorText?.let { Text(it.resolveNativeText(), color = ClawTheme.colors.warning) }
+        state.errorText?.let { Text(it.resolveNativeText(), color = AuroTheme.colors.warning) }
         if (!state.signInActive) {
           if (state.authStatus?.get("unavailable") == null) {
             (state.authStatus?.get("providers") as? JsonArray).orEmpty().forEach { entry ->
@@ -167,11 +167,11 @@ internal fun ProviderSignInDialog(
           TextButton(enabled = controlsEnabled, onClick = { controller.refresh(refresh = true) }) { Text(nativeString("Refresh")) }
         }
         step?.let {
-          it["title"]?.jsonPrimitive?.content?.let { title -> Text(title, style = ClawTheme.type.title) }
+          it["title"]?.jsonPrimitive?.content?.let { title -> Text(title, style = AuroTheme.type.title) }
           val loopback = providerLoopbackRedirect(state.activeAuthChoice, it)
           if (loopback == null) it["message"]?.jsonPrimitive?.content?.let { message -> Text(message) }
           it["deviceCode"]?.jsonObject?.get("code")?.jsonPrimitive?.content?.let { code ->
-            SelectionContainer { Text(code, style = ClawTheme.type.title) }
+            SelectionContainer { Text(code, style = AuroTheme.type.title) }
           }
           it["externalUrl"]?.jsonPrimitive?.content?.let { url ->
             TextButton(enabled = browserAttempt == null, onClick = {
@@ -216,7 +216,7 @@ internal fun ProviderSignInDialog(
               }
             }) { Text(nativeString("Open sign-in page")) }
             if (loopback != null) {
-              Text(nativeString("If sign-in doesn’t finish, paste the address from your browser."), style = ClawTheme.type.caption)
+              Text(nativeString("If sign-in doesn’t finish, paste the address from your browser."), style = AuroTheme.type.caption)
               TextButton(enabled = browserAttempt == null, onClick = { uriHandler.openUri(url) }) { Text(nativeString("Open in browser")) }
             }
           }
@@ -249,7 +249,7 @@ private fun ProviderSignInAnswer(
   when (step.getValue("type").jsonPrimitive.content) {
     "text" -> {
       val sensitive = step["sensitive"]?.jsonPrimitive?.booleanOrNull == true
-      // The String editor retains its initial password semantics, just like ClawTextField.
+      // The String editor retains its initial password semantics, just like AuroTextField.
       // Recreate only the editor when sensitivity changes; the step still owns its answer.
       key(sensitive) {
         OutlinedTextField(
@@ -287,7 +287,7 @@ private fun ProviderSignInAnswer(
           TextButton(enabled = enabled, onClick = { onAnswer(value) }) {
             Column(Modifier.padding(vertical = 4.dp)) {
               Text(choice.getValue("label").jsonPrimitive.content)
-              choice["hint"]?.jsonPrimitive?.content?.let { Text(it, style = ClawTheme.type.caption) }
+              choice["hint"]?.jsonPrimitive?.content?.let { Text(it, style = AuroTheme.type.caption) }
             }
           }
         }

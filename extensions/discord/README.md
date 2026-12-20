@@ -11,7 +11,7 @@ release the speaker subscription. Continuous capture remains registered.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/discord
+aurotrone plugins install @aurotrone/discord
 ```
 
 Configure a Discord bot token and the channels or servers Aurotrone should handle. The plugin lets Aurotrone agents receive Discord messages and respond through the configured Discord app.

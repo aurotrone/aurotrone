@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, test, vi } from "vitest";
 import type { AgentToolGatewayRequestCaller } from "../agents/tools/in-process-gateway.js";
 import { createSessionsListTool } from "../agents/tools/sessions-list-tool.js";

@@ -1,6 +1,6 @@
 import { MessagePort } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import { saveAuthProfileStore } from "../agents/auth-profiles/store-runtime.js";
 import { receiveAuthProfileUpdateValue } from "../agents/auth-profiles/store-update-transfer.js";

@@ -11,14 +11,14 @@ import { withOAgentDatabaseReadOnly } from "../state/o-agent-db-readonly.js";
 import { runOAgentWriteAdmission } from "../state/o-agent-write-admission.js";
 import { useSessionStoreTempDirs } from "../test-utils/session-state-cleanup.js";
 
-const address = { channel: "reef", accountId: "default", kind: "direct" as const, peerId: "molty" };
+const address = { channel: "reef", accountId: "default", kind: "direct" as const, peerId: "auro" };
 
 export const conversation = {
   ...address,
   conversationRef: buildConversationRef(address),
-  target: "reef:molty",
+  target: "reef:auro",
   sessionId: "reef-session",
-  sessionKey: "agent:main:reef:direct:molty",
+  sessionKey: "agent:main:reef:direct:auro",
   role: "participant" as const,
   firstSeenAt: 100,
   lastSeenAt: 200,

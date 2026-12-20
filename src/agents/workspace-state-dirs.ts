@@ -1,6 +1,6 @@
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { resolveStateDir } from "../config/paths.js";
 import { resolveSessionStorePathCore } from "../config/sessions/paths.js";
 import type { WorkspaceMigrationSessionScope } from "../config/sessions/workspace-migration-inspection.js";

@@ -92,11 +92,11 @@ describe("What chip state", () => {
   });
 
   it.each([
-    ["https://github.com/o/o.git", true],
+    ["https://github.com/aurotrone/aurotrone.git", true],
     ["git@github.com:o/o.git", true],
     ["file:///tmp/o.git", false],
     ["--upload-pack=touch-pwned", false],
-    ["https://github.com/o/o.git --config=evil", false],
+    ["https://github.com/aurotrone/aurotrone.git --config=evil", false],
   ])("recognizes safe clone input %s", (value, expected) => {
     expect(projectCloneInput(value) !== null).toBe(expected);
   });

@@ -1,5 +1,5 @@
 import os from "node:os";
-import { resolveOptionalIntegerOption } from "@o/normalization-core/number-coercion";
+import { resolveOptionalIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 import type { OConfig } from "./types.js";
 
 const MIN_AGENT_MAX_CONCURRENT = 8;

@@ -1,4 +1,4 @@
-import type { SystemChangesListResult } from "@o/gateway-protocol";
+import type { SystemChangesListResult } from "@aurotrone/gateway-protocol";
 import { Portal } from "@solidjs/web";
 import {
   createMemo,

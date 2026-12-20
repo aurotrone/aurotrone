@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, createSignal, onSettled, Show } from "solid-js";
 import type { McpAppMentionResult } from "../../../../../src/shared/mcp-app-extensions.js";
 import { gatewayPresentationScope } from "../../../app/gateway-presentation-scope.ts";

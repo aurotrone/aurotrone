@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect } from "vitest";
 import type { OConfig } from "../../../src/config/types.o.js";
 import type { CronJobCreate } from "../../../src/cron/types.js";

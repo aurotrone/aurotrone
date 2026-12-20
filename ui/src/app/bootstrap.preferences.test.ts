@@ -31,7 +31,7 @@ beforeEach(() => {
         profileId: "synthetic-operator",
         config: { ui: { prefs: { themeMode: "dark", locale: "de" } } },
         entries: {
-          "ui.theme": "claw",
+          "ui.theme": "auro",
           "ui.themeMode": "light",
           "ui.railShortcuts": ["route:sessions"],
           "ui.personalSessionGroups": [
@@ -60,7 +60,7 @@ it("uses the viewer's document preferences before hello without loading editable
   runtime = bootstrapApplication();
   expect(runtime.context.gateway.snapshot.phase).not.toBe("connected");
   expect(runtime.context.theme.settings).toMatchObject({
-    theme: "claw",
+    theme: "auro",
     themeMode: "light",
     locale: "de",
     sidebarEntries: ["route:sessions"],
@@ -91,7 +91,7 @@ it.each([null, "synthetic-native-token"])(
       theme: "space-pack/xenovessel",
       themeMode: "dark",
     });
-    saveSettings({ ...previous, theme: "claw", themeMode: "system" }, { selectGateway: true });
+    saveSettings({ ...previous, theme: "auro", themeMode: "system" }, { selectGateway: true });
     persistSessionToken(target, "synthetic-stored-token");
     window["__AUROTRONE_NATIVE_CONTROL_AUTH__"] = { gatewayUrl: target, token };
     runtime = bootstrapApplication();

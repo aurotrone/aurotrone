@@ -276,14 +276,14 @@ export const navigationIconData = {
       },
     ],
   ]),
-  clawrouter: strokeIconData([
+  aurorouter: strokeIconData([
     ["circle", { cx: "5", cy: "12", r: "2" }],
     ["circle", { cx: "19", cy: "6", r: "2" }],
     ["circle", { cx: "19", cy: "18", r: "2" }],
     ["path", { d: "M7 12h2c3.5 0 3.5-6 8-6" }],
     ["path", { d: "M7 12h2c3.5 0 3.5 6 8 6" }],
   ]),
-  clawrouterFilled: strokeIconData([
+  aurorouterFilled: strokeIconData([
     [
       "mask",
       { id: "cu-router" },
@@ -408,7 +408,7 @@ export const navigationFilledIconNames = {
   access: "accessFilled",
   atSign: "atSignFilled",
   automations: "automationsFilled",
-  clawrouter: "clawrouterFilled",
+  aurorouter: "aurorouterFilled",
   customize: "customizeFilled",
   dashboards: "dashboardsFilled",
   knowledge: "knowledgeFilled",

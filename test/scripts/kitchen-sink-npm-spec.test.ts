@@ -34,7 +34,7 @@ describe("Kitchen Sink npm fixture", () => {
       const recorded = run("");
       if (version === "1.2.3-beta.4") {
         expect(recorded.status, recorded.stderr).toBe(0);
-        expect(recorded.stdout.trim()).toBe("npm:@o/kitchen-sink@1.2.3-beta.4");
+        expect(recorded.stdout.trim()).toBe("npm:@aurotrone/kitchen-sink@1.2.3-beta.4");
       } else {
         expect(recorded.status).not.toBe(0);
         expect(recorded.stderr).toContain(

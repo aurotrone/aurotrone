@@ -10,17 +10,17 @@ import {
 } from "../config/config.js";
 import { ensurePluginAllowlisted } from "../config/plugins-allowlist.js";
 import { composeConfigWriteAssertions } from "../config/write-authority.js";
-import { isDefaultClawHubBaseUrl, resolveClawHubBaseUrl } from "../infra/clawhub-client.js";
-import { reportClawHubPluginInstallTelemetry } from "../infra/clawhub-packages.js";
+import { isDefaultAuroHubBaseUrl, resolveAuroHubBaseUrl } from "../infra/aurohub-client.js";
+import { reportAuroHubPluginInstallTelemetry } from "../infra/aurohub-packages.js";
 import { formatErrorMessage } from "../infra/errors.js";
-import { withClawPackageLifecycleLease } from "../state/claw-package-lifecycle-lease.js";
+import { withAuroPackageLifecycleLease } from "../state/auro-package-lifecycle-lease.js";
 import { shortenHomePath } from "../utils.js";
 import {
   resolvePluginCapabilityConsent,
   type PluginCapabilityConsentAcknowledgment,
   type PluginCapabilityConsentHandler,
 } from "./capability-consent.js";
-import { CLAWHUB_INSTALL_ERROR_CODE } from "./clawhub-error-codes.js";
+import { AUROHUB_INSTALL_ERROR_CODE } from "./aurohub-error-codes.js";
 import { normalizePluginId } from "./config-state.js";
 import { resolvePluginControlPlaneWorkspace } from "./control-plane-workspace.js";
 import { getProcessGatewayPluginMetadataSnapshot } from "./current-plugin-metadata-state.js";
@@ -103,9 +103,9 @@ function throwInstallFailure(
 ): never {
   const unavailable =
     !result.code ||
-    result.code === CLAWHUB_INSTALL_ERROR_CODE.ARTIFACT_UNAVAILABLE ||
-    result.code === CLAWHUB_INSTALL_ERROR_CODE.ARTIFACT_DOWNLOAD_UNAVAILABLE ||
-    result.code === CLAWHUB_INSTALL_ERROR_CODE.CLAWHUB_SECURITY_UNAVAILABLE;
+    result.code === AUROHUB_INSTALL_ERROR_CODE.ARTIFACT_UNAVAILABLE ||
+    result.code === AUROHUB_INSTALL_ERROR_CODE.ARTIFACT_DOWNLOAD_UNAVAILABLE ||
+    result.code === AUROHUB_INSTALL_ERROR_CODE.AUROHUB_SECURITY_UNAVAILABLE;
   throw new ManagedPluginLifecycleError(result.error, {
     kind: unavailable ? "unavailable" : "invalid-request",
     code: result.code,
@@ -132,19 +132,19 @@ export async function installManagedPlugin(
     throw new ManagedPluginLifecycleError(formatErrorMessage(error), { cause: error });
   }
   const env = params.env ?? process.env;
-  const clawhubUrl = resolveClawHubBaseUrl(undefined, env);
+  const aurohubUrl = resolveAuroHubBaseUrl(undefined, env);
   const { installManagedPluginSource } = await import("./management-install.js");
   return await withManagedPluginMutation(params, async (beforePersistentApply, prepareEffect) => {
     const performInstall = async () => {
       const useHostedCatalog =
         params.request.source === "official" ||
-        (params.request.source === "clawhub" && isDefaultClawHubBaseUrl(clawhubUrl));
+        (params.request.source === "aurohub" && isDefaultAuroHubBaseUrl(aurohubUrl));
       const officialCatalog = useHostedCatalog ? await loadOfficialCatalog() : { entries: [] };
       const warnings: string[] = [];
       const request = resolveManagedPluginInstallRequest(
         params.request,
         officialCatalog.entries,
-        clawhubUrl,
+        aurohubUrl,
       );
       if (request.source === "local" && params.localArtifact) {
         request.recordPath = params.localArtifact.sourcePath;
@@ -190,7 +190,7 @@ export async function installManagedPlugin(
       if (request.source === "local" && request.link) {
         request.successMessage = `Linked plugin path: ${shortenHomePath(request.path)}`;
       }
-      if (request.source === "clawhub" && params.confirmInstall) {
+      if (request.source === "aurohub" && params.confirmInstall) {
         request.confirmInstall = params.confirmInstall;
       }
       const captured = params.applyRuntime
@@ -215,7 +215,7 @@ export async function installManagedPlugin(
         onCapabilityConsent: params.onCapabilityConsent,
         requireCapabilityConsent:
           params.templateManaged === true || params.requireCapabilityConsent,
-        requireClawHubTrust: params.templateManaged === true,
+        requireAuroHubTrust: params.templateManaged === true,
         onBeforePluginArtifactCommit: params.onBeforePluginArtifactCommit,
         beforePersistentEffect: prepareEffect,
         ...(params.request.acknowledgeCapabilities
@@ -238,11 +238,11 @@ export async function installManagedPlugin(
       }
       try {
         warnings.push(...(installed.warnings ?? []));
-        if (params.request.source === "clawhub" && installed.clawhub) {
-          await reportClawHubPluginInstallTelemetry({
-            baseUrl: installed.clawhub.clawhubUrl,
-            packageName: installed.clawhub.clawhubPackage,
-            version: installed.clawhub.version,
+        if (params.request.source === "aurohub" && installed.aurohub) {
+          await reportAuroHubPluginInstallTelemetry({
+            baseUrl: installed.aurohub.aurohubUrl,
+            packageName: installed.aurohub.aurohubPackage,
+            version: installed.aurohub.version,
           }).catch(() => undefined);
         }
         const workspace = resolvePluginControlPlaneWorkspace({ config: installed.config, env });
@@ -295,9 +295,9 @@ export async function installManagedPlugin(
         throw new PluginInstallPersistedError(installed.pluginId, error);
       }
     };
-    return params.request.source === "clawhub" && !params.templateManaged
-      ? await withClawPackageLifecycleLease(
-          { kind: "plugin", source: "clawhub", ref: params.request.packageName },
+    return params.request.source === "aurohub" && !params.templateManaged
+      ? await withAuroPackageLifecycleLease(
+          { kind: "plugin", source: "aurohub", ref: params.request.packageName },
           performInstall,
         )
       : await performInstall();

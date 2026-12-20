@@ -1,4 +1,4 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 import { sql } from "kysely";
 import { jsonArrayElements } from "../../infra/database-engine/json-values.js";
 import {

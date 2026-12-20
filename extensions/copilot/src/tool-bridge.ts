@@ -441,7 +441,7 @@ function convertOToolToSdkTool(
       sdk = await loadCopilotSdk();
       if (typeof sdk.convertMcpCallToolResult !== "function") {
         throw new Error(
-          "@microsoft/copilot-sdk is missing convertMcpCallToolResult. Reinstall @o/copilot.",
+          "@microsoft/copilot-sdk is missing convertMcpCallToolResult. Reinstall @aurotrone/copilot.",
         );
       }
     } catch (error) {

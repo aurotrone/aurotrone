@@ -88,18 +88,18 @@ it.each([false, true])("copies credential-free session links (preview=%s)", asyn
   );
 });
 it.each([false, true])(
-  "copies claw-address links for claw members (preview=%s)",
+  "copies auro-address links for auro members (preview=%s)",
   async (preview) => {
     Object.assign(params.context.gateway.snapshot.hello!, {
       controlUiUrl: "https://gateway.example.test/remote",
-      controlUiClawUrl: "https://studio-k7x2q.claws.example.test/remote",
+      controlUiAuroUrl: "https://studio-k7x2q.auros.example.test/remote",
     });
 
     await run(preview ? "copy-session-preview-link" : "copy-session-link");
 
     const href = vi.mocked(copyToClipboard).mock.calls.at(-1)?.[0];
     expect(new URL(href ?? "").origin).toBe(
-      preview ? "https://gateway.example.test" : "https://studio-k7x2q.claws.example.test",
+      preview ? "https://gateway.example.test" : "https://studio-k7x2q.auros.example.test",
     );
   },
 );

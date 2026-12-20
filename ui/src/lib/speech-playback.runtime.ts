@@ -1,4 +1,4 @@
-import type { TtsSpeakResult } from "@o/gateway-protocol";
+import type { TtsSpeakResult } from "@aurotrone/gateway-protocol";
 import { alawByteToLinear, mulawToLinear } from "../../../src/shared/g711.js";
 import { base64ToBytes } from "./bytes-base64.ts";
 import { pcm16Wav } from "./pcm-wav.ts";

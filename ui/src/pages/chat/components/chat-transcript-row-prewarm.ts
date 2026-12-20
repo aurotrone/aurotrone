@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isToolCallContentType } from "../../../../../src/chat/tool-content.js";
 import { parseMarkdownJson } from "../../../components/markdown-json.ts";
 import {

@@ -26,7 +26,7 @@ export function buildDocumentationSection(params: {
     docsPath
       ? `Docs: ${docsPath} (mirror: https://docs.o.ai)`
       : "Docs: https://docs.o.ai",
-    sourcePath ? `Source: ${sourcePath}` : "Source: https://github.com/o/o",
+    sourcePath ? `Source: ${sourcePath}` : "Source: https://github.com/aurotrone/aurotrone",
     "Support: https://community.o.ai/ (docs, Discord chat, GitHub bugs, and security reports are separate).",
     docsPath
       ? `Aurotrone behavior: read docs first${params.readToolName ? ` (\`${params.readToolName}\` or local search)` : ""}. AGENTS.md, workspace files, and memory are not product truth.${sourcePath ? " Read source when docs are silent or stale." : ""}`

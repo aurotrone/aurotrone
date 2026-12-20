@@ -1,5 +1,5 @@
-import { resolvePathPrefixSync } from "@o/fs-safe/advanced";
-import { safeRealpathSync } from "@o/fs-safe/path";
+import { resolvePathPrefixSync } from "@aurotrone/fs-safe/advanced";
+import { safeRealpathSync } from "@aurotrone/fs-safe/path";
 import type { ExecRealpathInput } from "./exec-realpath-worker.js";
 import { withWorkerFsSafeNativeMode } from "./worker-fs-safe.js";
 import { serveWorkerTasks } from "./worker-task-server.js";

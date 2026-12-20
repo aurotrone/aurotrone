@@ -62,10 +62,10 @@ function makePreparationFixture() {
   write("pnpm-workspace.yaml", "packages:\n  - .\n  - packages/*\n  - extensions/*\n  - ui\n");
   write("pnpm-lock.yaml", "lockfileVersion: '9.0'\n");
   json("ui/package.json", { name: "o-control-ui", version: "0.0.0" });
-  json("packages/support/package.json", { name: "@o/support", version: "0.0.0" });
+  json("packages/support/package.json", { name: "@aurotrone/support", version: "0.0.0" });
   json("extensions/isolated/package.json", {
-    name: "@o/isolated",
-    dependencies: { "@o/support": "workspace:*" },
+    name: "@aurotrone/isolated",
+    dependencies: { "@aurotrone/support": "workspace:*" },
     aurotrone: {
       extensions: ["./index.ts"],
       build: { bundledDist: false },

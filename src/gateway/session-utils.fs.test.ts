@@ -4,7 +4,7 @@ import path from "node:path";
 import {
   estimateStringChars,
   estimateTokensFromChars,
-} from "@o/normalization-core/cjk-chars";
+} from "@aurotrone/normalization-core/cjk-chars";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { createNoisyPngBuffer } from "../../test/helpers/image-fixtures.js";

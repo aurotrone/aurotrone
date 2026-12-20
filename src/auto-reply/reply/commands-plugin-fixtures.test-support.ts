@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect } from "vitest";
 import { loadTranscriptEvents } from "../../config/sessions/session-accessor.js";
 import { resetGlobalHookRunner } from "../../plugins/hook-runner-global.js";

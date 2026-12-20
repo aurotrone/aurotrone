@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import { supportsNativeOpenAIResponsesEndpoint } from "@o/ai/internal/openai-responses-payload-policy";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { supportsNativeOpenAIResponsesEndpoint } from "@aurotrone/ai/internal/openai-responses-payload-policy";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { Model } from "../llm/types.js";
 import type { ProviderModelRouteCandidate } from "../plugin-sdk/provider-model-types.js";
 import type { AuthProfileCredential } from "./auth-profiles/types.js";

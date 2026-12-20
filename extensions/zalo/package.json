@@ -1,14 +1,14 @@
 {
-  "name": "@o/zalo",
+  "name": "@aurotrone/zalo",
   "version": "2026.12.15",
   "description": "Aurotrone Zalo channel plugin for bot and webhook chats.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -81,8 +81,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/zalo",
-      "npmSpec": "@o/zalo",
+      "aurohubSpec": "aurohub:@aurotrone/zalo",
+      "npmSpec": "@aurotrone/zalo",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.8"
     },
@@ -93,7 +93,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },

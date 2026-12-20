@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeAll, expect, it as baseIt, vi } from "vitest";
 import type { ModelProviderConfig } from "../config/types.models.js";
 import type { OConfig } from "../config/types.o.js";

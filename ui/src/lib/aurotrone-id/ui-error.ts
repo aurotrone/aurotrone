@@ -23,7 +23,7 @@ const CODE_KEYS: Record<string, string> = {
   already_linked: "errorAlreadyLinked",
   not_linked: "errorNotLinked",
   binding_unpublished: "errorBindingUnpublished",
-  claw_changed: "errorClawChanged",
+  auro_changed: "errorAuroChanged",
   keys_refused: "keysRefusedDetail",
   issuer_unavailable: "errorIssuerUnavailable",
   issuer_invalid: "errorIssuerInvalid",
@@ -37,7 +37,7 @@ const CODE_KEYS: Record<string, string> = {
   target_mismatch: "errorVerification",
   wrong_domain: "errorAddressMismatch",
   registration_mismatch: "errorRegistrationMismatch",
-  wrong_claw: "errorVerification",
+  wrong_auro: "errorVerification",
   root_mismatch: "errorVerification",
   wrong_signer: "errorVerification",
   host_mismatch: "errorVerification",
@@ -90,8 +90,8 @@ export function AurotroneIdUiError(
 ): OIdUiError {
   const code = errorCode(error);
   let key = code && Object.hasOwn(CODE_KEYS, code) ? CODE_KEYS[code] : undefined;
-  if (code === "claw_changed" && context === "unlink") {
-    key = "errorUnlinkClawChanged";
+  if (code === "auro_changed" && context === "unlink") {
+    key = "errorUnlinkAuroChanged";
   }
   if (code === "not_local_operator") {
     key = context === "signIn" ? "signInLocalOnly" : "makeReachableLocalOnly";
@@ -108,7 +108,7 @@ export function AurotroneIdUiError(
   const localMessage =
     error instanceof Error ? error.message : typeof error === "string" ? error : "";
   const localKeys: Record<string, string> = {
-    "This browser is not an owner device for this claw.": "errorNotOwner",
+    "This browser is not an owner device for this auro.": "errorNotOwner",
     "This browser does not hold an active owner device key.": "errorNotOwner",
     "This browser is no longer an active owner device.": "errorNotOwner",
     "Sign in with Aurotrone ID to approve another device.": "errorApprovalSignIn",

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { parseAgentProfileV2Yaml } from "agentprofiles";
 import { expect, it } from "vitest";
 import {

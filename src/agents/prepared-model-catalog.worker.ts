@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parentPort, workerData } from "node:worker_threads";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   copyConfigResolutionFacts,
   restoreConfigResolutionFacts,

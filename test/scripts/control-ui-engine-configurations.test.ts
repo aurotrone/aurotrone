@@ -6,7 +6,7 @@ describe("engine configuration selection", () => {
     const [baseline, control] = resolveEngineConfigurations("default, control");
     expect(baseline).toEqual({
       name: "default",
-      theme: "claw",
+      theme: "auro",
       themeMode: "light",
       locale: "en",
       deviceScaleFactor: 1,

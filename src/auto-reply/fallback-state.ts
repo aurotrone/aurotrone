@@ -1,6 +1,6 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateWithMarker } from "@o/normalization-core/utf16-slice";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateWithMarker } from "@aurotrone/normalization-core/utf16-slice";
 import {
   isProviderRefusalFallbackAttempt,
   PROVIDER_REFUSAL_FAILOVER_LABEL,

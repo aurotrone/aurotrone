@@ -54,7 +54,7 @@ struct WatchInboxView: View {
                 .tag(3)
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
-        .background(WatchClawStyle.background.ignoresSafeArea())
+        .background(WatchAuroStyle.background.ignoresSafeArea())
         .navigationTitle("")
     }
 
@@ -104,7 +104,7 @@ struct WatchInboxView: View {
             NavigationLink {
                 self.chatTimelineDestination
             } label: {
-                WatchPrimaryLabel(title: "Talk to Claw")
+                WatchPrimaryLabel(title: "Talk to Auro")
             }
             .buttonStyle(.plain)
 
@@ -368,9 +368,9 @@ struct WatchInboxView: View {
                     set: { self.directNode.setEnabled($0) }))
                 {
                     Text("Direct connection")
-                        .font(WatchClawType.body(size: 13))
+                        .font(WatchAuroType.body(size: 13))
                 }
-                .tint(WatchClawStyle.accent)
+                .tint(WatchAuroStyle.accent)
                 .padding(.horizontal, 8)
 
                 WatchSecondaryButton(title: "Forget direct setup") {
@@ -577,7 +577,7 @@ struct WatchInboxView: View {
     }
 }
 
-enum WatchClawStyle {
+enum WatchAuroStyle {
     static let accent = Color(red: 1.0, green: 0.2, blue: 0.22)
     static let background = Color(red: 0.015, green: 0.015, blue: 0.02)
     static let surface = Color.white.opacity(0.075)
@@ -593,7 +593,7 @@ enum WatchClawStyle {
 private func watchPanelBackground(
     _ shape: some InsettableShape,
     fill: Color,
-    border: Color = WatchClawStyle.border) -> some View
+    border: Color = WatchAuroStyle.border) -> some View
 {
     shape.fill(fill).overlay {
         shape.strokeBorder(border, lineWidth: 1)
@@ -613,7 +613,7 @@ private struct WatchFaceScroll<Content: View>: View {
             .padding(.bottom, 40)
             .frame(maxWidth: .infinity, alignment: .topLeading)
         }
-        .background(WatchClawStyle.background.ignoresSafeArea())
+        .background(WatchAuroStyle.background.ignoresSafeArea())
         .scrollIndicators(.hidden)
     }
 }
@@ -645,7 +645,7 @@ private enum WatchAvatarSource {
     }
 }
 
-private struct WatchClawAvatar: View {
+private struct WatchAuroAvatar: View {
     var size: CGFloat
     var imageSource: String?
     var text: String?
@@ -662,9 +662,9 @@ private struct WatchClawAvatar: View {
         .clipShape(Circle())
         .overlay {
             Circle()
-                .strokeBorder(WatchClawStyle.accent.opacity(0.32), lineWidth: 1)
+                .strokeBorder(WatchAuroStyle.accent.opacity(0.32), lineWidth: 1)
         }
-        .shadow(color: WatchClawStyle.accent.opacity(0.30), radius: 5, y: 2)
+        .shadow(color: WatchAuroStyle.accent.opacity(0.30), radius: 5, y: 2)
         .task(id: self.imageSource?.trimmedNonEmpty) {
             self.dataImage = WatchAvatarSource.dataImage(from: self.imageSource)
         }
@@ -694,7 +694,7 @@ private struct WatchClawAvatar: View {
     @ViewBuilder private var fallbackContent: some View {
         if let text = text?.trimmedNonEmpty {
             Text(String(text.prefix(3)))
-                .font(WatchClawType.avatar(size: self.size * 0.42))
+                .font(WatchAuroType.avatar(size: self.size * 0.42))
                 .foregroundStyle(.white)
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
@@ -719,21 +719,21 @@ private struct WatchFaceHeader: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 7) {
-            WatchClawAvatar(
+            WatchAuroAvatar(
                 size: 23,
                 imageSource: self.avatarImageSource,
                 text: self.avatarText)
             VStack(alignment: .leading, spacing: 1) {
                 self.section.text
-                    .font(WatchClawType.label(size: 10, weight: .bold))
-                    .foregroundStyle(WatchClawStyle.accent)
+                    .font(WatchAuroType.label(size: 10, weight: .bold))
+                    .foregroundStyle(WatchAuroStyle.accent)
                     .lineLimit(1)
                 self.title.text
-                    .font(WatchClawType.title(size: 18))
+                    .font(WatchAuroType.title(size: 18))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 self.subtitle.text
-                    .font(WatchClawType.caption2)
+                    .font(WatchAuroType.caption2)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
@@ -751,21 +751,21 @@ private struct WatchHeroCard: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .center) {
                 self.label.text
-                    .font(WatchClawType.label(size: 10, weight: .bold))
-                    .foregroundStyle(WatchClawStyle.accent)
+                    .font(WatchAuroType.label(size: 10, weight: .bold))
+                    .foregroundStyle(WatchAuroStyle.accent)
                     .lineLimit(1)
                 Spacer(minLength: 4)
                 self.accessory.text
-                    .font(WatchClawType.label(size: 10, weight: .semibold))
+                    .font(WatchAuroType.label(size: 10, weight: .semibold))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
             self.title.text
-                .font(WatchClawType.title(size: 19))
+                .font(WatchAuroType.title(size: 19))
                 .lineLimit(3)
                 .minimumScaleFactor(0.75)
             self.subtitle.text
-                .font(WatchClawType.body(size: 13))
+                .font(WatchAuroType.body(size: 13))
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
         }
@@ -774,7 +774,7 @@ private struct WatchHeroCard: View {
         .background {
             watchPanelBackground(
                 RoundedRectangle(cornerRadius: 17, style: .continuous),
-                fill: WatchClawStyle.raised)
+                fill: WatchAuroStyle.raised)
         }
     }
 }
@@ -784,7 +784,7 @@ private struct WatchDetailText: View {
 
     var body: some View {
         self.text.text
-            .font(WatchClawType.body(size: 12))
+            .font(WatchAuroType.body(size: 12))
             .foregroundStyle(.secondary)
             .lineLimit(5)
             .fixedSize(horizontal: false, vertical: true)
@@ -808,7 +808,7 @@ private struct WatchCompactStatusStrip: View {
             WatchCompactMetric(label: "Inbox", value: self.inboxCount)
             WatchCompactMetric(label: "Approvals", value: self.approvalCount)
             Text(self.status)
-                .font(WatchClawType.label(size: 10, weight: .medium))
+                .font(WatchAuroType.label(size: 10, weight: .medium))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
@@ -830,10 +830,10 @@ private struct WatchCompactMetric: View {
     var body: some View {
         HStack(spacing: 3) {
             Text(self.label)
-                .font(WatchClawType.label(size: 9, weight: .semibold))
+                .font(WatchAuroType.label(size: 9, weight: .semibold))
                 .foregroundStyle(.secondary)
             Text(self.value)
-                .font(WatchClawType.label(size: 10, weight: .bold))
+                .font(WatchAuroType.label(size: 10, weight: .bold))
         }
         .lineLimit(1)
     }
@@ -847,7 +847,7 @@ private struct WatchPageRail: View {
         HStack(spacing: 5) {
             ForEach(0..<max(self.pageCount, 1), id: \.self) { index in
                 Capsule(style: .continuous)
-                    .fill(index == self.selectedIndex ? WatchClawStyle.accent : Color.white.opacity(0.20))
+                    .fill(index == self.selectedIndex ? WatchAuroStyle.accent : Color.white.opacity(0.20))
                     .frame(width: index == self.selectedIndex ? 13 : 4, height: 4)
             }
         }
@@ -861,7 +861,7 @@ private struct WatchSecondaryLabel: View {
 
     var body: some View {
         Text(self.title)
-            .font(WatchClawType.captionSemiBold)
+            .font(WatchAuroType.captionSemiBold)
             .lineLimit(1)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
@@ -894,14 +894,14 @@ private struct WatchStackCard: View {
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 self.label.text
-                    .font(WatchClawType.label(size: 10, weight: .bold))
-                    .foregroundStyle(WatchClawStyle.accent)
+                    .font(WatchAuroType.label(size: 10, weight: .bold))
+                    .foregroundStyle(WatchAuroStyle.accent)
                     .lineLimit(1)
                 self.title.text
-                    .font(WatchClawType.title(size: 17))
+                    .font(WatchAuroType.title(size: 17))
                     .lineLimit(1)
                 self.subtitle.text
-                    .font(WatchClawType.body(size: 13))
+                    .font(WatchAuroType.body(size: 13))
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
             }
@@ -909,16 +909,16 @@ private struct WatchStackCard: View {
             HStack(spacing: 5) {
                 if let badge {
                     Text(badge)
-                        .font(WatchClawType.label(size: 10, weight: .bold))
+                        .font(WatchAuroType.label(size: 10, weight: .bold))
                         .foregroundStyle(.white)
                         .frame(minWidth: 18, minHeight: 18)
                         .background {
                             Circle()
-                                .fill(WatchClawStyle.accent)
+                                .fill(WatchAuroStyle.accent)
                         }
                 }
                 Image(systemName: "chevron.right")
-                    .font(WatchClawType.symbol(size: 10, weight: .bold))
+                    .font(WatchAuroType.symbol(size: 10, weight: .bold))
                     .foregroundStyle(.secondary)
             }
         }
@@ -928,7 +928,7 @@ private struct WatchStackCard: View {
         .background {
             watchPanelBackground(
                 RoundedRectangle(cornerRadius: 17, style: .continuous),
-                fill: self.isProminent ? WatchClawStyle.raised : WatchClawStyle.surface)
+                fill: self.isProminent ? WatchAuroStyle.raised : WatchAuroStyle.surface)
         }
     }
 }
@@ -958,7 +958,7 @@ private struct WatchDecisionButton: View {
     var body: some View {
         Button(action: self.action) {
             Text(self.title)
-                .font(WatchClawType.captionBold)
+                .font(WatchAuroType.captionBold)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
@@ -978,7 +978,7 @@ private struct WatchTinyStatus: View {
 
     var body: some View {
         Text(self.text)
-            .font(WatchClawType.caption2)
+            .font(WatchAuroType.caption2)
             .foregroundStyle(.secondary)
             .lineLimit(2)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -990,8 +990,8 @@ private struct WatchApprovalWarning: View {
 
     var body: some View {
         Text(self.text)
-            .font(WatchClawType.body(size: 11))
-            .foregroundStyle(WatchClawStyle.accent)
+            .font(WatchAuroType.body(size: 11))
+            .foregroundStyle(WatchAuroStyle.accent)
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -1002,10 +1002,10 @@ private struct WatchApprovalCommandReview: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Command")
-                .font(WatchClawType.label(size: 10, weight: .bold))
+                .font(WatchAuroType.label(size: 10, weight: .bold))
                 .foregroundStyle(.secondary)
             Text(verbatim: self.commandText)
-                .font(WatchClawType.command)
+                .font(WatchAuroType.command)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 8)
@@ -1052,7 +1052,7 @@ private struct WatchChatBubble: View {
     var body: some View {
         HStack(alignment: .bottom, spacing: 6) {
             if !self.isUser {
-                WatchClawAvatar(
+                WatchAuroAvatar(
                     size: 18,
                     imageSource: self.avatarImageSource,
                     text: self.avatarText)
@@ -1062,10 +1062,10 @@ private struct WatchChatBubble: View {
 
             VStack(alignment: self.isUser ? .trailing : .leading, spacing: 3) {
                 Text(self.item.localizedRoleTitle)
-                    .font(WatchClawType.label(size: 9, weight: .bold))
-                    .foregroundStyle(self.isUser ? .secondary : WatchClawStyle.accent)
+                    .font(WatchAuroType.label(size: 9, weight: .bold))
+                    .foregroundStyle(self.isUser ? .secondary : WatchAuroStyle.accent)
                 Text(self.item.text)
-                    .font(WatchClawType.body(size: 13))
+                    .font(WatchAuroType.body(size: 13))
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 9)
@@ -1073,7 +1073,7 @@ private struct WatchChatBubble: View {
             .frame(maxWidth: 132, alignment: self.isUser ? .trailing : .leading)
             .background {
                 RoundedRectangle(cornerRadius: 15, style: .continuous)
-                    .fill(self.isUser ? WatchClawStyle.accent.opacity(0.88) : WatchClawStyle.surface)
+                    .fill(self.isUser ? WatchAuroStyle.accent.opacity(0.88) : WatchAuroStyle.surface)
             }
 
             if self.isUser {
@@ -1185,7 +1185,7 @@ private struct WatchChatTimelineView: View {
                 .padding(.horizontal, 7)
                 .padding(.bottom, 5)
         }
-        .background(WatchClawStyle.background.ignoresSafeArea())
+        .background(WatchAuroStyle.background.ignoresSafeArea())
         .navigationTitle("Chat")
         .onChange(of: self.store.chatCompletion) { _, _ in
             self.handleCompletedVoiceTurn()
@@ -1275,15 +1275,15 @@ private struct WatchChatEmptyState: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("No chat synced")
-                .font(WatchClawType.title(size: 16))
+                .font(WatchAuroType.title(size: 16))
                 .lineLimit(2)
             Text(self.statusText)
-                .font(WatchClawType.body(size: 12))
+                .font(WatchAuroType.body(size: 12))
                 .foregroundStyle(.secondary)
                 .lineLimit(3)
             Text("Tap the message pill below to start from your watch.")
-                .font(WatchClawType.body(size: 11, weight: .medium))
-                .foregroundStyle(WatchClawStyle.accent)
+                .font(WatchAuroType.body(size: 11, weight: .medium))
+                .foregroundStyle(WatchAuroStyle.accent)
                 .lineLimit(2)
         }
         .padding(.horizontal, 10)
@@ -1292,7 +1292,7 @@ private struct WatchChatEmptyState: View {
         .background {
             watchPanelBackground(
                 RoundedRectangle(cornerRadius: 17, style: .continuous),
-                fill: WatchClawStyle.surface)
+                fill: WatchAuroStyle.surface)
         }
     }
 }
@@ -1300,7 +1300,7 @@ private struct WatchChatEmptyState: View {
 private struct WatchMiniUserDot: View {
     var body: some View {
         Text("You")
-            .font(WatchClawType.label(size: 8, weight: .bold))
+            .font(WatchAuroType.label(size: 8, weight: .bold))
             .foregroundStyle(.white.opacity(0.86))
             .frame(width: 22, height: 18)
             .background {
@@ -1325,12 +1325,12 @@ private struct WatchChatComposer: View {
             } label: {
                 HStack(spacing: 5) {
                     Text("Message Aurotrone")
-                        .font(WatchClawType.body(size: 12, weight: .semibold))
+                        .font(WatchAuroType.body(size: 12, weight: .semibold))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     Image(systemName: "text.bubble")
-                        .font(WatchClawType.symbol(size: 12, weight: .semibold))
+                        .font(WatchAuroType.symbol(size: 12, weight: .semibold))
                         .foregroundStyle(.secondary)
                 }
                 .padding(.horizontal, 11)
@@ -1357,10 +1357,10 @@ private struct WatchChatComposer: View {
                 Group {
                     if self.isSpeaking {
                         Image(systemName: "speaker.slash.fill")
-                            .font(WatchClawType.symbol(size: 13, weight: .bold))
+                            .font(WatchAuroType.symbol(size: 13, weight: .bold))
                     } else if self.isAwaitingVoiceReply {
                         Image(systemName: "xmark")
-                            .font(WatchClawType.symbol(size: 13, weight: .bold))
+                            .font(WatchAuroType.symbol(size: 13, weight: .bold))
                     } else {
                         WatchVoiceGlyph()
                     }
@@ -1370,7 +1370,7 @@ private struct WatchChatComposer: View {
                 .padding(8)
                 .background {
                     Circle()
-                        .fill(WatchClawStyle.hotGradient)
+                        .fill(WatchAuroStyle.hotGradient)
                 }
             }
             .buttonStyle(.plain)
@@ -1493,7 +1493,7 @@ private struct WatchExecApprovalDetailView: View {
                         }
 
                         if currentRecord.approval.allowedDecisions.contains(.deny) {
-                            WatchDecisionButton(title: "Deny", color: WatchClawStyle.accent) {
+                            WatchDecisionButton(title: "Deny", color: WatchAuroStyle.accent) {
                                 self.onDecision?(
                                     currentRecord.approvalID,
                                     currentRecord.approval.gatewayStableID,

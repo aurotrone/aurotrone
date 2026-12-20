@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeHomeDirValue } from "@o/normalization-core/home-dir";
+import { normalizeHomeDirValue } from "@aurotrone/normalization-core/home-dir";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import { captureRuntimeConfig } from "../config/runtime-source-projection.js";
 import type { SessionEntryCohortReader } from "../config/sessions/session-entry-read-runtime.types.js";

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
 import { isMissingPathError } from "../infra/errno.js";
 import { readRegularFile } from "../infra/fs-safe.js";
 import { GIT_RELEASE_LAUNCHER, resolveGitReleasePrefix } from "../infra/git-release-paths.js";

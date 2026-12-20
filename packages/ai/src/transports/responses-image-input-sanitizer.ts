@@ -1,5 +1,5 @@
-import { sanitizeInlineImageDataUrl as sanitizeSharedInlineImageDataUrl } from "@o/media-core/inline-image-data-url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { sanitizeInlineImageDataUrl as sanitizeSharedInlineImageDataUrl } from "@aurotrone/media-core/inline-image-data-url";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ResponseInputImage } from "openai/resources/responses/responses.js";
 import type { AiTransportHost } from "../host.js";
 

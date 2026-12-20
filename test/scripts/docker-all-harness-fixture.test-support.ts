@@ -27,7 +27,7 @@ export function setupFixture(
   missingTargetScript = false,
   corepack = false,
   makeTempDir: typeof tempDirs.make = (prefix, root) => tempDirs.make(prefix, root),
-  registryPackages: readonly string[] = ["@o/codex"],
+  registryPackages: readonly string[] = ["@aurotrone/codex"],
 ) {
   const artifactRoot = path.resolve(".artifacts");
   mkdirSync(artifactRoot, { recursive: true });

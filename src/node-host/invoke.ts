@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { formatErrorStackWithMessage } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { formatErrorStackWithMessage } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/string-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { z } from "zod";
 import { validateSystemRunExecutionContext } from "../../packages/gateway-protocol/src/system-run-execution-context.js";
 import {

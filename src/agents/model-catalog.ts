@@ -1,6 +1,6 @@
-import { resolveClaudeFable5ModelIdentity } from "@o/llm-core";
-import { buildModelCatalogMergeKey } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { resolveClaudeFable5ModelIdentity } from "@aurotrone/llm-core";
+import { buildModelCatalogMergeKey } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { OConfig } from "../config/types.o.js";
 import { isDiagnosticFlagEnabled } from "../infra/diagnostic-flags.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";

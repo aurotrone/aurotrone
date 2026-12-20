@@ -32,7 +32,7 @@ agent's prompt. While it is off, the Control UI's Skill workshop page offers
 admins **Turn on Skill Workshop**, which enables the plugin (adding it to
 `plugins.allow` when needed).
 
-Skills you write yourself (workspace, project, managed, ClawHub, plugin, and
+Skills you write yourself (workspace, project, managed, AuroHub, plugin, and
 bundled skills) are not Workshop skills. Edit them at their source; see
 [Creating skills](/tools/skills#create-a-skill). For profile-owned skills on a shared
 Gateway, see [Personal library authoring](/tools/skill-workshop/personal-library).

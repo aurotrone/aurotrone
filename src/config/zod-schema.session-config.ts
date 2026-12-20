@@ -1,4 +1,4 @@
-import { normalizeStringifiedOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeStringifiedOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { z } from "zod";
 import { SESSION_COMMUNICATION_MODES } from "../../packages/gateway-protocol/src/session-communication.js";
 import { parseByteSize } from "../cli/parse-bytes.js";

@@ -1,6 +1,6 @@
-import { formatByteSize } from "@o/normalization-core";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { formatByteSize } from "@aurotrone/normalization-core";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { AgentConfig } from "../../../../src/config/types.agents.js";
 import type {
   AgentToolsConfig,

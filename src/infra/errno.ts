@@ -1,5 +1,5 @@
-import { hasNodeErrorCode as hasErrnoCode } from "@o/fs-safe/path";
-export { isNodeError as isErrno } from "@o/fs-safe/path";
+import { hasNodeErrorCode as hasErrnoCode } from "@aurotrone/fs-safe/path";
+export { isNodeError as isErrno } from "@aurotrone/fs-safe/path";
 export { hasErrnoCode };
 
 export function isMissingPathError(err: unknown): boolean {

@@ -1,7 +1,7 @@
 import { connect, type Socket } from "node:net";
 import type { MessagePort } from "node:worker_threads";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { materializeErrorStack } from "../../infra/error-graph-internal.js";
 import { decodeNativeWorkerFailure } from "../../infra/worker-native-error.js";
 import { createDeferredCore, type Deferred } from "../../shared/deferred.js";

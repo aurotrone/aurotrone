@@ -5,7 +5,7 @@ import type {
   OAuthTokens,
   FetchLike,
 } from "@modelcontextprotocol/client";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { OStateAsyncLeaseContext } from "../state/o-state-lease.js";
 import type { OStateWorkerContext } from "../state/o-state-worker-context.types.js";
 import type { McpOAuthIdentity } from "./mcp-oauth-identity.js";

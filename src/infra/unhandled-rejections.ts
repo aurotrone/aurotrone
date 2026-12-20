@@ -1,6 +1,6 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { installProcessFailureListener } from "../cli/failure-context.js";
 import { exitAfterSignalExitBarriers } from "../cli/signal-exit-barrier.js";
 import { restoreRuntimeTerminalState } from "../runtime.js";

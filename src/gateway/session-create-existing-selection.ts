@@ -1,5 +1,5 @@
-import { stableStringify } from "@o/normalization-core/stable-stringify";
-import { type FastMode, normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
+import { type FastMode, normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   ErrorCodes,
   errorShape,

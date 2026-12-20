@@ -1,4 +1,4 @@
-import { normalizeOptionalStringifiedId } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalStringifiedId } from "@aurotrone/normalization-core/string-coerce";
 import type { ConversationRef } from "../infra/outbound/session-binding-service.js";
 import {
   normalizeDeliveryContext,

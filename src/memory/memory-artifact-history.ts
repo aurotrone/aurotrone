@@ -1,6 +1,6 @@
 import path from "node:path";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   getAgentWorkspaceMemoryResource,
   getAgentWorkspaceMemoryResources,

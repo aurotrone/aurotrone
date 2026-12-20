@@ -1,6 +1,6 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { collectErrorGraphCandidates } from "@o/normalization-core/error-coercion";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { collectErrorGraphCandidates } from "@aurotrone/normalization-core/error-coercion";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   buildAgentRunTerminalOutcomeFromLifecycleEvent,
   classifyAgentRunTerminalOutcome,

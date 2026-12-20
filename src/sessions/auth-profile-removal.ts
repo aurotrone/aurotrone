@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { clearRemovedQueuedAuthProfiles } from "../auto-reply/reply/queue.js";
 import { patchSessionEntryTarget } from "../config/sessions/session-accessor.js";
 import { readSessionEntryPages } from "../config/sessions/session-entry-read-pages.js";

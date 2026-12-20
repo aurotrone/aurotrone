@@ -1,6 +1,6 @@
 import "./missing-configured-plugin-install.suite.test-support.js";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import type { OConfig } from "../../../config/types.js";
 import { channelPluginEntry } from "./missing-configured-plugin-install.test-helpers.js";
@@ -16,7 +16,7 @@ const {
 async function detect(cfg: OConfig, env = testEnv) {
   const issues = await detectConfiguredPluginInstallHealthIssues({ cfg, env });
   for (const mock of [
-    mocks.installPluginFromClawHub,
+    mocks.installPluginFromAuroHub,
     mocks.installPluginFromNpmSpec,
     mocks.resolveNpmSpecMetadata,
     mocks.writePersistedInstalledPluginIndexInstallRecordsWithLease,
@@ -33,7 +33,7 @@ describe("configured plugin install health findings", () => {
     "reports install health without mutation (deferred=%s)",
     async (deferred) => {
       const pluginId = deferred ? "discord" : "matrix";
-      const npmSpec = deferred ? "@o/discord" : "@o/plugin-matrix";
+      const npmSpec = deferred ? "@aurotrone/discord" : "@aurotrone/plugin-matrix";
       const installPath = path.resolve("/missing/discord");
       if (deferred) {
         mocks.loadInstalledPluginIndexInstallRecords.mockResolvedValue({
@@ -80,7 +80,7 @@ describe("configured plugin install health findings", () => {
         target: pluginId,
         ...(deferred
           ? { path: installPath }
-          : { fixHint: "Run `aurotrone doctor --fix` to install @o/plugin-matrix." }),
+          : { fixHint: "Run `aurotrone doctor --fix` to install @aurotrone/plugin-matrix." }),
       });
       expect(configuredPluginInstallIssueToRepairEffect(issue)).toEqual({
         kind: "package",
@@ -93,12 +93,12 @@ describe("configured plugin install health findings", () => {
     },
   );
 
-  const clawhub = "clawhub:demo@1.2.3",
+  const aurohub = "aurohub:demo@1.2.3",
     npm = "@example/demo@1.2.3";
   it.each([
-    ["clawhub", "clawhub:demo@latest", clawhub, clawhub, clawhub],
+    ["aurohub", "aurohub:demo@latest", aurohub, aurohub, aurohub],
     ["npm", npm, undefined, npm, `npm:${npm}`],
-    ["clawhub", undefined, undefined, undefined, undefined],
+    ["aurohub", undefined, undefined, undefined, undefined],
   ] as const)(
     "preserves empty-project identity: %s %s",
     async (source, spec, resolvedSpec, installSpec, command) => {
@@ -145,11 +145,11 @@ describe("configured plugin install health findings", () => {
     async (nixMode) => {
       const installPath = path.resolve("/missing/discord");
       mocks.loadInstalledPluginIndexInstallRecords.mockResolvedValue({
-        discord: { source: "npm", spec: "@o/discord", installPath },
+        discord: { source: "npm", spec: "@aurotrone/discord", installPath },
       });
       mocks.listChannelPluginCatalogEntries.mockReturnValue([
-        channelPluginEntry({ id: "discord", label: "Discord", npmSpec: "@o/discord" }),
-        channelPluginEntry({ id: "matrix", label: "Matrix", npmSpec: "@o/plugin-matrix" }),
+        channelPluginEntry({ id: "discord", label: "Discord", npmSpec: "@aurotrone/discord" }),
+        channelPluginEntry({ id: "matrix", label: "Matrix", npmSpec: "@aurotrone/plugin-matrix" }),
       ]);
 
       const issues = await detect(
@@ -168,7 +168,7 @@ describe("configured plugin install health findings", () => {
           kind: "missing-installed-payload",
           pluginId: "discord",
           installPath,
-          installSpec: "@o/discord",
+          installSpec: "@aurotrone/discord",
           installSource: "npm",
         },
         ...(nixMode
@@ -177,7 +177,7 @@ describe("configured plugin install health findings", () => {
               {
                 kind: "missing-install-record",
                 pluginId: "matrix",
-                installSpec: "@o/plugin-matrix",
+                installSpec: "@aurotrone/plugin-matrix",
               },
             ]),
       ]);

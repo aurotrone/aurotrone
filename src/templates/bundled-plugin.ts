@@ -1,7 +1,7 @@
 import { lstat, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { tempWorkspace } from "@o/fs-safe/temp";
-import { coerceErrorMessage, stableStringify } from "@o/normalization-core";
+import { tempWorkspace } from "@aurotrone/fs-safe/temp";
+import { coerceErrorMessage, stableStringify } from "@aurotrone/normalization-core";
 import { createPluginInstallLogger } from "../cli/plugins-command-helpers.js";
 import { readConfigFileSnapshotForWrite } from "../config/config.js";
 import type { OConfig } from "../config/types.o.js";

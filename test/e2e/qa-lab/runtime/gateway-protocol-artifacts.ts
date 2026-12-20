@@ -66,8 +66,8 @@ export function buildInstalledProtocolInspectionScript() {
 import {
   validateConnectParams,
   validateRequestFrame,
-} from "@o/gateway-protocol";
-import { ProtocolSchemas } from "@o/gateway-protocol/schema";
+} from "@aurotrone/gateway-protocol";
+import { ProtocolSchemas } from "@aurotrone/gateway-protocol/schema";
 
 const requestValid = validateRequestFrame({
   type: "req",
@@ -334,7 +334,7 @@ async function packAndInspectProtocol(params: {
   const packageJson = JSON.parse(
     await fs.readFile(path.join(unpackedRoot, "package.json"), "utf8"),
   ) as { name?: string; version?: string };
-  assert.equal(packageJson.name, "@o/gateway-protocol");
+  assert.equal(packageJson.name, "@aurotrone/gateway-protocol");
   assert.ok(packageJson.version, "packed protocol package version is missing");
 
   const published = JSON.parse(
@@ -401,8 +401,8 @@ async function packAndInspectProtocol(params: {
   return {
     consumer: {
       installed: true,
-      packageSpecifier: "@o/gateway-protocol",
-      schemaSpecifier: "@o/gateway-protocol/schema",
+      packageSpecifier: "@aurotrone/gateway-protocol",
+      schemaSpecifier: "@aurotrone/gateway-protocol/schema",
     },
     definitions: REQUIRED_PROTOCOL_DEFINITIONS.filter((definition) =>
       Object.hasOwn(published.definitions, definition),

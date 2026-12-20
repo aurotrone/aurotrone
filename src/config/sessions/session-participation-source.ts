@@ -1,4 +1,4 @@
-import { parseAgentSessionKey } from "@o/session-url-contract/session-key-normalization";
+import { parseAgentSessionKey } from "@aurotrone/session-url-contract/session-key-normalization";
 import { z } from "zod";
 import { resolveUserPath } from "../../utils.js";
 import { sessionCreatorProfileId, type SessionCreatedActor } from "./session-entry-provenance.js";

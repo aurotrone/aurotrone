@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { asOptionalRecord, isStringRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord, isStringRecord } from "@aurotrone/normalization-core/record-coerce";
 import { hasErrnoCode } from "../infra/errno.js";
 import { LAUNCH_AGENT_EXIT_TIMEOUT_SECONDS } from "../infra/gateway-shutdown-budget.js";
 import { hasCommandProcessCleanupError } from "../process/exec-result.js";

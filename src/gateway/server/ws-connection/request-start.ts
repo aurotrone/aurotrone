@@ -1,6 +1,6 @@
 import { performance } from "node:perf_hooks";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { RequestFrame } from "../../../../packages/gateway-protocol/src/index.js";
 import { racePromiseWithAbortSignal } from "../../../infra/abort-signal.js";
 import { runWithMainThreadTask } from "../../../infra/main-thread-stall.js";

@@ -35,7 +35,7 @@ function inspectNativeDefaults(params: {
       "--eval",
       `
       const options = JSON.parse(process.argv[1]);
-      const config = await import("@o/fs-safe/config");
+      const config = await import("@aurotrone/fs-safe/config");
       if (options.beforeImport) config.configureFsSafeNative({ mode: options.beforeImport });
       const { normalizeFsSafeNativeEnv } = await import(options.envUrl);
       normalizeFsSafeNativeEnv();

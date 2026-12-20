@@ -4,16 +4,16 @@ import type {
   ToolCallLocation,
   ToolKind,
 } from "@agentclientprotocol/sdk";
-import { hasHttpUrlPrefix } from "@o/net-policy/url-protocol";
-import { floorPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { hasHttpUrlPrefix } from "@aurotrone/net-policy/url-protocol";
+import { floorPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   hasNonEmptyString,
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { readParsedField } from "../utils/string-readers.js";
 
 type GatewayAttachment = {

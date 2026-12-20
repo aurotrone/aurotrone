@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { createRuntimeConfigReader } from "../../config/runtime-snapshot.js";
 import type { OConfig } from "../../config/types.o.js";
 import {

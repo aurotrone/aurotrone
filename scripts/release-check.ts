@@ -375,13 +375,13 @@ export function resolveReleaseCheckLocalPackageTarballs(
     .map((entry) => resolve(resolvedDir, entry.name))
     .toSorted((left, right) => left.localeCompare(right));
   const aiTarballs = tarballs.filter(
-    (tarballPath) => localPackageNameForTarball(tarballPath) === "@o/ai",
+    (tarballPath) => localPackageNameForTarball(tarballPath) === "@aurotrone/ai",
   );
   const gatewayProtocolTarballs = tarballs.filter(
-    (tarballPath) => localPackageNameForTarball(tarballPath) === "@o/gateway-protocol",
+    (tarballPath) => localPackageNameForTarball(tarballPath) === "@aurotrone/gateway-protocol",
   );
   const gatewayClientTarballs = tarballs.filter(
-    (tarballPath) => localPackageNameForTarball(tarballPath) === "@o/gateway-client",
+    (tarballPath) => localPackageNameForTarball(tarballPath) === "@aurotrone/gateway-client",
   );
   const recognizedTarballs =
     aiTarballs.length + gatewayProtocolTarballs.length + gatewayClientTarballs.length;
@@ -392,15 +392,15 @@ export function resolveReleaseCheckLocalPackageTarballs(
   }
   const expectedAiTarballs = requiresAi ? 1 : 0;
   const aiTarballRequirement = requiresAi
-    ? "exactly one @o/ai tarball"
-    : "no @o/ai tarballs";
+    ? "exactly one @aurotrone/ai tarball"
+    : "no @aurotrone/ai tarballs";
   if (
     aiTarballs.length !== expectedAiTarballs ||
     gatewayProtocolTarballs.length > 1 ||
     gatewayClientTarballs.length > 1
   ) {
     throw new Error(
-      `release-check: ${RELEASE_CHECK_LOCAL_PACKAGE_TARBALL_DIR_ENV} must contain ${aiTarballRequirement}, at most one @o/gateway-protocol tarball, and at most one @o/gateway-client tarball; found ${aiTarballs.length}, ${gatewayProtocolTarballs.length}, and ${gatewayClientTarballs.length}.`,
+      `release-check: ${RELEASE_CHECK_LOCAL_PACKAGE_TARBALL_DIR_ENV} must contain ${aiTarballRequirement}, at most one @aurotrone/gateway-protocol tarball, and at most one @aurotrone/gateway-client tarball; found ${aiTarballs.length}, ${gatewayProtocolTarballs.length}, and ${gatewayClientTarballs.length}.`,
     );
   }
   return tarballs;
@@ -410,19 +410,19 @@ function rootPackageRequiresLocalAiTarball(): boolean {
   const packageJson = JSON.parse(readFileSync(resolve("package.json"), "utf8")) as {
     dependencies?: Record<string, unknown>;
   };
-  return typeof packageJson.dependencies?.["@o/ai"] === "string";
+  return typeof packageJson.dependencies?.["@aurotrone/ai"] === "string";
 }
 
 function localPackageNameForTarball(tarballPath: string): string | undefined {
   const filename = basename(tarballPath);
   if (/^o-ai(?:-.+)?\.tgz$/.test(filename)) {
-    return "@o/ai";
+    return "@aurotrone/ai";
   }
   if (/^o-gateway-protocol(?:-.+)?\.tgz$/.test(filename)) {
-    return "@o/gateway-protocol";
+    return "@aurotrone/gateway-protocol";
   }
   if (/^o-gateway-client(?:-.+)?\.tgz$/.test(filename)) {
-    return "@o/gateway-client";
+    return "@aurotrone/gateway-client";
   }
   return undefined;
 }
@@ -463,11 +463,11 @@ export function writePackedTarballInstallManifest(
     packageName: localPackageNameForTarball(localPackageTarballPath),
     tarballPath: localPackageTarballPath,
   }));
-  const aiTarballs = localPackages.filter(({ packageName }) => packageName === "@o/ai");
+  const aiTarballs = localPackages.filter(({ packageName }) => packageName === "@aurotrone/ai");
   const expectedAiTarballs = requiresAi ? 1 : 0;
   const aiTarballRequirement = requiresAi
-    ? "exactly one @o/ai tarball"
-    : "no @o/ai tarballs";
+    ? "exactly one @aurotrone/ai tarball"
+    : "no @aurotrone/ai tarballs";
   if (aiTarballs.length !== expectedAiTarballs) {
     throw new Error(
       `release-check: packed install requires ${aiTarballRequirement}; found ${aiTarballs.length}.`,
@@ -672,7 +672,7 @@ export function createPackedPluginSdkTypescriptSmokeProject(params: {
     typescript: "7.0.2",
   };
   if (params.aiPackageSpec) {
-    dependencies["@o/ai"] = params.aiPackageSpec;
+    dependencies["@aurotrone/ai"] = params.aiPackageSpec;
   }
   mkdirSync(join(params.consumerDir, "src"), { recursive: true });
   writeFileSync(
@@ -733,7 +733,7 @@ function runPackedPluginSdkTypescriptSmoke(
   localPackageTarballs: string[],
 ): void {
   const aiTarball = localPackageTarballs.find(
-    (localPackageTarball) => localPackageNameForTarball(localPackageTarball) === "@o/ai",
+    (localPackageTarball) => localPackageNameForTarball(localPackageTarball) === "@aurotrone/ai",
   );
   for (const target of [
     {
@@ -900,7 +900,7 @@ function runPackedBundledChannelEntrySmoke(tarballPath: string, packedRoot: stri
       tarballDir: process.env[RELEASE_CHECK_LOCAL_PACKAGE_TARBALL_DIR_ENV],
     });
     const aiTarball = localPackageTarballs.find(
-      (localPackageTarball) => localPackageNameForTarball(localPackageTarball) === "@o/ai",
+      (localPackageTarball) => localPackageNameForTarball(localPackageTarball) === "@aurotrone/ai",
     );
     if (aiTarball) {
       assertPreparedOAiDependency({

@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { MODEL_APIS } from "../config/types.models.js";
 import type { ProviderConfig } from "./models-config.providers.secrets.js";
 

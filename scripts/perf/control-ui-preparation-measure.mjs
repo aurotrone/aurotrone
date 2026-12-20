@@ -126,7 +126,7 @@ try {
   await copyWorkerNativeArchiveCache(
     root,
     sourceRoot,
-    path.join(sourceRoot, "node_modules/@o/fs-safe/package.json"),
+    path.join(sourceRoot, "node_modules/@aurotrone/fs-safe/package.json"),
   );
   const require = createRequire(path.join(uiRoot, "package.json"));
   const vite = path.join(path.dirname(require.resolve("vite/package.json")), "bin/vite.js");

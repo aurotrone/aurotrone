@@ -12,7 +12,7 @@ read_when:
 Yes, after installing the official ACP runtime plugin:
 
 ```bash
-aurotrone plugins install @o/acpx
+aurotrone plugins install @aurotrone/acpx
 aurotrone config set plugins.entries.acpx.enabled true
 ```
 

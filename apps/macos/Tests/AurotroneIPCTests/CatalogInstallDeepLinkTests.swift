@@ -4,7 +4,7 @@ import XCTest
 @testable import Aurotrone
 
 final class CatalogInstallDeepLinkTests: XCTestCase {
-    func testClawHubLinkOpensTheMatchingCatalogPage() throws {
+    func testAuroHubLinkOpensTheMatchingCatalogPage() throws {
         let link = try XCTUnwrap(CatalogInstallDeepLink(url: XCTUnwrap(URL(
             string: "aurotrone://plugins/install?name=o-hello-world"))))
         XCTAssertEqual(link.packageName, "o-hello-world")
@@ -57,7 +57,7 @@ final class CatalogInstallDeepLinkTests: XCTestCase {
             string: "aurotrone://skills/install?name=%40alice%2Fcalendar"))))
         XCTAssertEqual(link.packageName, "@alice/calendar")
         XCTAssertEqual(link.dashboardPath, "/skills")
-        XCTAssertEqual(link.dashboardSearch, "?clawhub=%40alice%2Fcalendar")
+        XCTAssertEqual(link.dashboardSearch, "?aurohub=%40alice%2Fcalendar")
     }
 
     func testTemplateLinkOpensTheMatchingPublishedPackageReview() throws {
@@ -75,7 +75,7 @@ final class CatalogInstallDeepLinkTests: XCTestCase {
         let base = try XCTUnwrap(URL(string: "https://gateway.example.test/control/#token=fixture-token"))
         for (family, expected) in [
             ("plugins", "/control/plugins/ch_QGFsaWNlL2NhbGVuZGFy"),
-            ("skills", "/control/skills?clawhub=%40alice%2Fcalendar"),
+            ("skills", "/control/skills?aurohub=%40alice%2Fcalendar"),
             ("templates", "/control/templates/packages/%40alice%2Fcalendar"),
         ] {
             let link = try XCTUnwrap(CatalogInstallDeepLink(url: XCTUnwrap(URL(

@@ -74,18 +74,18 @@ export function validatePackageSource({
   });
 
   const rootDependencies = rootManifest.dependencies ?? {};
-  const aiDependency = rootDependencies["@o/ai"];
+  const aiDependency = rootDependencies["@aurotrone/ai"];
   if (aiManifestContent === null) {
     if (aiDependency === undefined) {
       return rootManifest.version;
     }
-    throw new Error(`${ROOT_MANIFEST_PATH} declares @o/ai without ${AI_MANIFEST_PATH}.`);
+    throw new Error(`${ROOT_MANIFEST_PATH} declares @aurotrone/ai without ${AI_MANIFEST_PATH}.`);
   }
 
   const aiManifest = parseManifest(aiManifestContent, AI_MANIFEST_PATH);
   if (aiDependency !== "workspace:*") {
     throw new Error(
-      `${ROOT_MANIFEST_PATH} must depend on @o/ai via workspace:*; found ${JSON.stringify(aiDependency)}.`,
+      `${ROOT_MANIFEST_PATH} must depend on @aurotrone/ai via workspace:*; found ${JSON.stringify(aiDependency)}.`,
     );
   }
   if (aiManifest.version !== rootManifest.version) {

@@ -343,7 +343,7 @@ it.each([false, true])(
       agentId: saved.agentId,
       resume: true,
       source,
-      acknowledgeClawHubRisk: true,
+      acknowledgeAuroHubRisk: true,
     });
     expect(calls("templates.add.plan")).toHaveLength(0);
     expect(calls("chat.send")).toHaveLength(0);
@@ -575,7 +575,7 @@ it("asks for an id its roster does not use and retries the id the Gateway admitt
           agentRetained: true,
           initializationPending: true,
           readiness: { ready: false },
-          error: { code: "template_setup_failed", message: "ClawHub is unavailable" },
+          error: { code: "template_setup_failed", message: "AuroHub is unavailable" },
         })
       : original(method, params, options),
   );

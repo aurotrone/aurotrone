@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { getPostgresPhysicalFacts } from "../infra/database-engine/physical-facts.js";
 import { isPostgresSqlConnection, type EngineConnection } from "../infra/sql-connection.js";
 import type { SqliteSchemaCatalog } from "../infra/sqlite-schema-catalog-types.js";

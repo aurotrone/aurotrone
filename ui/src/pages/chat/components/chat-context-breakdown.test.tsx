@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import { createSignal } from "solid-js";
 import { expect, it, vi } from "vitest";
 import type { SessionSystemPromptReport } from "../../../../../src/config/sessions/session-system-prompt-report.js";

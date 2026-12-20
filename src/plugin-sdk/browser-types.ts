@@ -6,7 +6,7 @@ export type ResolvedBrowserProfileConfig = {
   userDataDir?: string;
   mcpCommand?: string;
   mcpArgs?: string[];
-  driver?: "aurotrone" | "clawd" | "existing-session";
+  driver?: "aurotrone" | "aurod" | "existing-session";
   headless?: boolean;
   executablePath?: string;
   attachOnly?: boolean;

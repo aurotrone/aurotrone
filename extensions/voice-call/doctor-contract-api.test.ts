@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import {
   createPluginStateKeyedStoreForTests,
   resetPluginStateStoreForTests,
@@ -79,7 +79,7 @@ describe("Voice Call speaker migration", () => {
     ["openai", { voice: " " }],
   ] as const)("leaves ambiguous %s fields for review (%j)", (id, previous) => {
     const input = { tts: { provider: id, providers: { [id]: previous } } };
-    for (const pluginId of ["voice-call", "@o/voice-call"]) {
+    for (const pluginId of ["voice-call", "@aurotrone/voice-call"]) {
       const cfg = pluginConfig(input, pluginId);
       const original = structuredClone(cfg);
       const matching = legacyConfigRules.filter(
@@ -153,7 +153,7 @@ describe("Voice Call speaker migration", () => {
     const override = { tts: { providers: { openai: { speakerVoice: "coral" } } } };
     for (const cfg of [
       { ...pluginConfig(input), ...override },
-      pluginConfig({ ...input, numbers: { "+12": override } }, "@o/voice-call"),
+      pluginConfig({ ...input, numbers: { "+12": override } }, "@aurotrone/voice-call"),
     ]) {
       const original = structuredClone(cfg);
       expect(normalizeCompatibilityConfig({ cfg })).toEqual({ config: original, changes: [] });
@@ -204,7 +204,7 @@ describe("voice-call doctor state migration", () => {
       pluginConfig({ agentId: "Voice", numbers: { a: { agentId: "Cards" }, b: {} } }),
       ["cards", "voice"],
     ],
-    [pluginConfig({}, "@o/voice-call"), ["main"]],
+    [pluginConfig({}, "@aurotrone/voice-call"), ["main"]],
     [{ plugins: { entries: { "voice-call": { enabled: true } } } }, ["main"]],
   ] as const)("reports session-store agents for %j", (cfg, expected) => {
     expect(resolveSessionStoreAgentIds({ cfg })).toEqual(expected);

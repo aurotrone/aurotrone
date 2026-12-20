@@ -1,4 +1,4 @@
-import type { Context, Model } from "@o/ai";
+import type { Context, Model } from "@aurotrone/ai";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import "../stream.js";
 import { makeProviderModelFixture } from "../../agents/test-helpers/provider-model-fixture.js";
@@ -37,7 +37,7 @@ describe("Anthropic Cloudflare guard-specific SSRF blocking proof", () => {
       baseUrl: "http://169.254.169.254/v1",
     } satisfies Model<"anthropic-messages">;
 
-    const { streamAnthropic } = await import("@o/ai/internal/anthropic");
+    const { streamAnthropic } = await import("@aurotrone/ai/internal/anthropic");
     const stream = streamAnthropic(blockedModel, context, {
       apiKey: "sk-ant-test",
     });

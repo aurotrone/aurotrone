@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { LEGACY_CONFIG_MIGRATIONS_RUNTIME_ENTRIES } from "../commands/doctor/shared/legacy-config-migrations.runtime.entries.js";
 import { applyImplicitAgentRosterDefaults } from "../config/implicit-agent-roster.js";
 import type { LegacyConfigMigrationContext } from "../config/legacy.shared.js";

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { createServer, type ServerResponse } from "node:http";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import type { ViteDevServer } from "vite";
 import { expect, it } from "vitest";

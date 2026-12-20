@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import type { WorkboardNotificationSubscription } from "@o/workboard-contract";
+import type { WorkboardNotificationSubscription } from "@aurotrone/workboard-contract";
 import { expect, it } from "vitest";
 import { sqliteOnly as test } from "./test/sqlite-only.js";
 import { createWorkboardSqliteTestHarness } from "./test/sqlite-store.js";

@@ -29,7 +29,7 @@ const plugin = (
   downloads?: number,
   overrides: Partial<OfficialExternalPluginCatalogEntry> = {},
 ): OfficialExternalPluginCatalogEntry => ({
-  ...installableEntry(`@o/${title.toLowerCase().replaceAll(" ", "-")}`),
+  ...installableEntry(`@aurotrone/${title.toLowerCase().replaceAll(" ", "-")}`),
   publisher: { id: "aurotrone", trust: "official" },
   title,
   ...(category ? { categories: [category] } : {}),
@@ -75,7 +75,7 @@ const workApps = [
   "Notion Calendar",
   "Google Chrome",
 ];
-const feedUrl = "https://clawhub.ai/v1/feeds/plugins";
+const feedUrl = "https://aurohub.ai/v1/feeds/plugins";
 function catalog(entries: readonly OfficialExternalPluginCatalogEntry[]) {
   const requests: unknown[] = [];
   vi.stubGlobal(
@@ -90,7 +90,7 @@ function catalog(entries: readonly OfficialExternalPluginCatalogEntry[]) {
       ]);
       return Response.json({
         schemaVersion: 1,
-        id: "clawhub-official",
+        id: "aurohub-official",
         generatedAt: "2026-12-08T00:00:00Z",
         sequence: 1,
         entries,
@@ -141,10 +141,10 @@ it.each([
     expect(requests).toEqual([["GET", feedUrl, [], ""]]);
     expect(cards).toEqual(
       shown.map((name) => ({
-        type: "clawhub",
+        type: "aurohub",
         kind: "plugin",
         name,
-        id: "ch_" + Buffer.from("@o/" + name.toLowerCase()).toString("base64url"),
+        id: "ch_" + Buffer.from("@aurotrone/" + name.toLowerCase()).toString("base64url"),
         official: true,
         installed: false,
         loadOn: "interaction",
@@ -203,7 +203,7 @@ it("excludes unavailable, ambiguous, non-plugin and third-party candidates", asy
       { ...notion, type: "skill" },
       {
         ...linear,
-        install: { candidates: [{ sourceRef: "public-clawhub", package: "@other/linear" }] },
+        install: { candidates: [{ sourceRef: "public-aurohub", package: "@other/linear" }] },
       },
     ],
     [
@@ -227,14 +227,14 @@ it("joins the installed package to its local runtime ID without listing enrichme
   metadata.index = {
     ...metadata.index,
     plugins: [
-      recordInstalledPluginIndexInstallOwner({ ...row!, packageName: "@o/notion" }, "owner"),
+      recordInstalledPluginIndexInstallOwner({ ...row!, packageName: "@aurotrone/notion" }, "owner"),
     ],
     installRecords: {
       owner: {
-        source: "clawhub",
-        clawhubChannel: "official",
-        clawhubUrl: "https://clawhub.ai",
-        clawhubPackage: "@o/notion",
+        source: "aurohub",
+        aurohubChannel: "official",
+        aurohubUrl: "https://aurohub.ai",
+        aurohubPackage: "@aurotrone/notion",
       },
     },
   };
@@ -273,7 +273,7 @@ it("refuses unsupported surfaces, remote setup, network ingress and alternate re
   mockProcessPlatform("linux");
   expect(await build()).toEqual([]);
   mockProcessPlatform("darwin");
-  vi.stubEnv("AUROTRONE_CLAWHUB_URL", "https://other.example");
+  vi.stubEnv("AUROTRONE_AUROHUB_URL", "https://other.example");
   expect(await build()).toEqual([]);
   expect(scan).not.toHaveBeenCalled();
   expect(requests).toEqual([]);

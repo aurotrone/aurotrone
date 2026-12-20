@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { acquireFileLock } from "@o/fs-safe/file-lock";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { acquireFileLock } from "@aurotrone/fs-safe/file-lock";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveConfigPath } from "../config/paths.js";
 import { syncDirectoryIfSupported } from "../infra/directory-durability.js";
 import { visitDirectoryTreeStrictSync } from "../infra/directory-walk.js";

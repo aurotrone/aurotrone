@@ -33,5 +33,5 @@ aurotrone gateway status --deep
 
 ## Bugs and security reports
 
-- **Reproducible product defects and documentation bugs:** use the [GitHub issue chooser](https://github.com/o/o/issues/new/choose), with reproduction steps and relevant evidence. Setup questions belong on the support site rather than in GitHub issues.
-- **Security vulnerabilities:** follow the private reporting instructions in [SECURITY.md](https://github.com/o/o/blob/main/SECURITY.md). Do not post vulnerability details in public support topics or public GitHub issues.
+- **Reproducible product defects and documentation bugs:** use the [GitHub issue chooser](https://github.com/aurotrone/aurotrone/issues/new/choose), with reproduction steps and relevant evidence. Setup questions belong on the support site rather than in GitHub issues.
+- **Security vulnerabilities:** follow the private reporting instructions in [SECURITY.md](https://github.com/aurotrone/aurotrone/blob/main/SECURITY.md). Do not post vulnerability details in public support topics or public GitHub issues.

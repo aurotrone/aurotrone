@@ -1,4 +1,4 @@
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
 import { PLUGIN_DECLARED_SURFACE_GROUPS } from "../../packages/gateway-protocol/src/schema/plugin-declared-surface-groups.js";
 import type {
   PluginDeclaredSurface,
@@ -102,7 +102,7 @@ export function resolvePluginPackageDeclaredSurface(
 }
 
 export function resolvePluginInstallRecordIntegrity(
-  record: Pick<PluginInstallRecord, "integrity" | "npmIntegrity" | "clawpackSha256" | "gitCommit">,
+  record: Pick<PluginInstallRecord, "integrity" | "npmIntegrity" | "auropackSha256" | "gitCommit">,
 ):
   | { integrity: string; integrityKind: NonNullable<PluginInspectSource["integrityKind"]> }
   | undefined {
@@ -110,8 +110,8 @@ export function resolvePluginInstallRecordIntegrity(
   if (npmIntegrity) {
     return { integrity: npmIntegrity, integrityKind: "ssri" };
   }
-  if (record.clawpackSha256) {
-    return { integrity: record.clawpackSha256, integrityKind: "sha256" };
+  if (record.auropackSha256) {
+    return { integrity: record.auropackSha256, integrityKind: "sha256" };
   }
   return record.gitCommit
     ? { integrity: record.gitCommit, integrityKind: "git-commit" }
@@ -258,18 +258,18 @@ export type PluginCapabilityConsentReview = Omit<
 export function resolvePluginInstallRecordTrust(
   record: InstalledPluginInstallRecordInfo | undefined,
 ): PluginInstallTrust | undefined {
-  if (!record?.clawhubTrustDisposition) {
+  if (!record?.aurohubTrustDisposition) {
     return undefined;
   }
   return {
-    disposition: record.clawhubTrustDisposition,
-    ...(record.clawhubTrustReasons ? { reasons: [...record.clawhubTrustReasons] } : {}),
-    ...(record.clawhubTrustCheckedAt ? { checkedAt: record.clawhubTrustCheckedAt } : {}),
-    ...(record.clawhubTrustAcknowledgedAt
-      ? { acknowledgedAt: record.clawhubTrustAcknowledgedAt }
+    disposition: record.aurohubTrustDisposition,
+    ...(record.aurohubTrustReasons ? { reasons: [...record.aurohubTrustReasons] } : {}),
+    ...(record.aurohubTrustCheckedAt ? { checkedAt: record.aurohubTrustCheckedAt } : {}),
+    ...(record.aurohubTrustAcknowledgedAt
+      ? { acknowledgedAt: record.aurohubTrustAcknowledgedAt }
       : {}),
-    ...(record.clawhubTrustPending !== undefined ? { pending: record.clawhubTrustPending } : {}),
-    ...(record.clawhubTrustStale !== undefined ? { stale: record.clawhubTrustStale } : {}),
+    ...(record.aurohubTrustPending !== undefined ? { pending: record.aurohubTrustPending } : {}),
+    ...(record.aurohubTrustStale !== undefined ? { stale: record.aurohubTrustStale } : {}),
   };
 }
 
@@ -295,7 +295,7 @@ export function buildPluginCapabilityConsentReview(params: {
   });
   const declared = params.declared ?? summary.declared;
   const spec = record.resolvedSpec ?? record.spec;
-  const packageName = record.clawhubPackage ?? record.resolvedName;
+  const packageName = record.aurohubPackage ?? record.resolvedName;
   const previousDeclared = params.previousDeclared ?? record.acceptedSurface;
   const widened =
     params.widened ??

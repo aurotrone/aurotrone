@@ -1,9 +1,9 @@
 import {
   findNormalizedProviderKey,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import {
   ErrorCodes,
   validateModelsAuthSetApiKeyParams,

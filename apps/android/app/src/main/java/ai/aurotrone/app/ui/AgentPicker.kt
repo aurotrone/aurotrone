@@ -2,8 +2,8 @@ package ai.o.app.ui
 
 import ai.o.app.GatewayAgentSummary
 import ai.o.app.selectableAgents
-import ai.o.app.ui.design.ClawAgentAvatar
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroAgentAvatar
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.agentAvatarSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -78,10 +78,10 @@ internal fun AgentPicker(
   Box(modifier = modifier) {
     Surface(
       onClick = { expanded = true },
-      modifier = Modifier.widthIn(max = 160.dp).heightIn(min = ClawTheme.spacing.touchTarget),
-      shape = RoundedCornerShape(ClawTheme.radii.pill),
-      color = ClawTheme.colors.surfaceRaised.copy(alpha = 0f),
-      contentColor = ClawTheme.colors.text,
+      modifier = Modifier.widthIn(max = 160.dp).heightIn(min = AuroTheme.spacing.touchTarget),
+      shape = RoundedCornerShape(AuroTheme.radii.pill),
+      color = AuroTheme.colors.surfaceRaised.copy(alpha = 0f),
+      contentColor = AuroTheme.colors.text,
       border = null,
     ) {
       Row(
@@ -93,7 +93,7 @@ internal fun AgentPicker(
         Text(
           text = label,
           modifier = Modifier.weight(1f),
-          style = ClawTheme.type.caption,
+          style = AuroTheme.type.caption,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
@@ -108,7 +108,7 @@ internal fun AgentPicker(
     AppDropdownMenu(
       expanded = expanded,
       onDismissRequest = { expanded = false },
-      containerColor = ClawTheme.colors.surfaceRaised,
+      containerColor = AuroTheme.colors.surfaceRaised,
     ) {
       state.agents.forEach { agent ->
         DropdownMenuItem(
@@ -142,14 +142,14 @@ private fun AgentPickerAvatar(
   size: Int,
 ) {
   val avatarSize = size.dp
-  ClawAgentAvatar(source = agentAvatarSource(agent), size = avatarSize) {
+  AuroAgentAvatar(source = agentAvatarSource(agent), size = avatarSize) {
     Box(
-      modifier = Modifier.size(avatarSize).clip(CircleShape).background(ClawTheme.colors.surfacePressed),
+      modifier = Modifier.size(avatarSize).clip(CircleShape).background(AuroTheme.colors.surfacePressed),
       contentAlignment = Alignment.Center,
     ) {
       Text(
         text = agent.emoji?.trim()?.takeIf(String::isNotEmpty) ?: agentPickerName(agent).take(1).uppercase(),
-        style = ClawTheme.type.caption,
+        style = AuroTheme.type.caption,
       )
     }
   }

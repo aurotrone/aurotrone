@@ -1,10 +1,10 @@
 import type { OConfig } from "../config/types.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
 import {
-  fetchClawHubPackageDetail,
+  fetchAuroHubPackageDetail,
   resolveLatestVersionFromPackage,
-} from "../infra/clawhub-packages.js";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+} from "../infra/aurohub-packages.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import {
   parseRegistryNpmSpec,
   resolveOReleaseCohortVersion,
@@ -19,11 +19,11 @@ import { fetchNpmPackageTargetStatus } from "../infra/update-check-package-targe
 import { normalizePluginsConfig, resolveEffectiveEnableState } from "./config-state.js";
 import { checkMinHostVersion } from "./min-host-version.js";
 import {
-  resolveTrustedSourceLinkedOfficialClawHubInstall,
+  resolveTrustedSourceLinkedOfficialAuroHubInstall,
   resolveTrustedSourceLinkedOfficialNpmInstall,
 } from "./official-external-install-records.js";
 import { satisfiesPluginApiRange } from "./package-compat.js";
-import { resolveClawHubUpdateSpecs } from "./update-source.js";
+import { resolveAuroHubUpdateSpecs } from "./update-source.js";
 
 type PluginVersionDriftTargetResolution = {
   packageName: string;
@@ -41,10 +41,10 @@ type PluginVersionDriftEntry = {
   source: PluginInstallRecord["source"];
   packageName?: string;
   spec?: string;
-  clawhubPackage?: string;
-  clawhubOfficialSpec?: string;
-  clawhubUrl?: string;
-  clawhubUpdateChannel?: UpdateChannel;
+  aurohubPackage?: string;
+  aurohubOfficialSpec?: string;
+  aurohubUrl?: string;
+  aurohubUpdateChannel?: UpdateChannel;
   targetResolution?: PluginVersionDriftTargetResolution;
 };
 
@@ -80,7 +80,7 @@ export function resolvePluginVersionDriftUpdateCommand(
   entry: PluginVersionDriftEntry,
 ): string | undefined {
   if (
-    entry.source === "clawhub" &&
+    entry.source === "aurohub" &&
     (entry.targetResolution?.status === "unresolved" ||
       entry.targetResolution?.status === "registry-current")
   ) {
@@ -117,18 +117,18 @@ export function resolvePluginVersionDriftRegistryLag(
     : undefined;
 }
 
-async function fetchClawHubLatestVersion(
+async function fetchAuroHubLatestVersion(
   packageName: string,
   gatewayVersion: string,
   baseUrl: string | undefined,
 ): Promise<{ version: string | null; error?: string }> {
   try {
-    const detail = await fetchClawHubPackageDetail({ name: packageName, baseUrl });
+    const detail = await fetchAuroHubPackageDetail({ name: packageName, baseUrl });
     const compatibility = detail.package?.compatibility;
     if (!satisfiesPluginApiRange(gatewayVersion, compatibility?.pluginApiRange)) {
       return {
         version: null,
-        error: `ClawHub ${packageName} requires plugin API ${compatibility?.pluginApiRange}, but the target Gateway is ${gatewayVersion}`,
+        error: `AuroHub ${packageName} requires plugin API ${compatibility?.pluginApiRange}, but the target Gateway is ${gatewayVersion}`,
       };
     }
     if (
@@ -141,62 +141,62 @@ async function fetchClawHubLatestVersion(
     ) {
       return {
         version: null,
-        error: `ClawHub ${packageName} declares minGatewayVersion ${compatibility.minGatewayVersion}, which the target Gateway ${gatewayVersion} does not satisfy`,
+        error: `AuroHub ${packageName} declares minGatewayVersion ${compatibility.minGatewayVersion}, which the target Gateway ${gatewayVersion} does not satisfy`,
       };
     }
     return {
       version: resolveLatestVersionFromPackage(detail),
     };
   } catch (err) {
-    return { version: null, error: `ClawHub did not resolve ${packageName}: ${String(err)}` };
+    return { version: null, error: `AuroHub did not resolve ${packageName}: ${String(err)}` };
   }
 }
 
-async function resolveClawHubTarget(
+async function resolveAuroHubTarget(
   entry: PluginVersionDriftEntry,
 ): Promise<PluginVersionDriftTargetResolution | undefined> {
-  const packageName = entry.clawhubPackage;
+  const packageName = entry.aurohubPackage;
   if (!packageName) {
     return undefined;
   }
   const requestedTarget = resolveOReleaseCohortVersion(entry.gatewayVersion);
   try {
-    const { installSpec } = await resolveClawHubUpdateSpecs({
+    const { installSpec } = await resolveAuroHubUpdateSpecs({
       record: {
-        source: "clawhub",
+        source: "aurohub",
         spec: entry.spec,
-        clawhubPackage: packageName,
-        clawhubUrl: entry.clawhubUrl,
+        aurohubPackage: packageName,
+        aurohubUrl: entry.aurohubUrl,
       },
-      officialSpec: entry.clawhubOfficialSpec,
-      updateChannel: entry.clawhubUpdateChannel,
+      officialSpec: entry.aurohubOfficialSpec,
+      updateChannel: entry.aurohubUpdateChannel,
       officialPackageName: packageName,
       coreVersion: entry.gatewayVersion,
     });
-    const selectedSpec = installSpec ?? entry.spec ?? `clawhub:${packageName}`;
-    const parsed = parseClawHubPluginSpec(selectedSpec);
+    const selectedSpec = installSpec ?? entry.spec ?? `aurohub:${packageName}`;
+    const parsed = parseAuroHubPluginSpec(selectedSpec);
     if (!parsed || (parsed.version && parsed.version.toLowerCase() !== "latest")) {
       return {
         status: "unresolved",
         packageName,
         requestedTarget,
-        error: `ClawHub latest metadata cannot confirm the selected target ${selectedSpec}`,
+        error: `AuroHub latest metadata cannot confirm the selected target ${selectedSpec}`,
       };
     }
   } catch (err) {
     return { status: "unresolved", packageName, requestedTarget, error: String(err) };
   }
-  const { version: latestVersion, error } = await fetchClawHubLatestVersion(
+  const { version: latestVersion, error } = await fetchAuroHubLatestVersion(
     packageName,
     entry.gatewayVersion,
-    entry.clawhubUrl,
+    entry.aurohubUrl,
   );
   if (!latestVersion) {
     return {
       status: "unresolved",
       packageName,
       requestedTarget,
-      error: error ?? `ClawHub reported no latest version for ${packageName}`,
+      error: error ?? `AuroHub reported no latest version for ${packageName}`,
     };
   }
   if (latestVersion === entry.installedVersion) {
@@ -212,7 +212,7 @@ async function resolveClawHubTarget(
       status: "unresolved",
       packageName,
       requestedTarget,
-      error: `ClawHub latest ${latestVersion} is older than installed ${entry.installedVersion}`,
+      error: `AuroHub latest ${latestVersion} is older than installed ${entry.installedVersion}`,
     };
   }
   return { status: "resolved", packageName, requestedTarget, version: latestVersion };
@@ -221,8 +221,8 @@ async function resolveClawHubTarget(
 async function resolveEntryTarget(
   entry: PluginVersionDriftEntry,
 ): Promise<PluginVersionDriftEntry> {
-  if (entry.source === "clawhub") {
-    const targetResolution = await resolveClawHubTarget(entry);
+  if (entry.source === "aurohub") {
+    const targetResolution = await resolveAuroHubTarget(entry);
     return targetResolution ? { ...entry, targetResolution } : entry;
   }
   const packageName = resolveExactNpmPinPackageName(entry);
@@ -274,18 +274,18 @@ function* officialPluginVersionCandidates(params: {
     }
     const identity = { pluginId, record };
     const officialNpmSpec = resolveTrustedSourceLinkedOfficialNpmInstall(identity)?.npmSpec;
-    const officialClawHubInstall = officialNpmSpec
+    const officialAuroHubInstall = officialNpmSpec
       ? undefined
-      : resolveTrustedSourceLinkedOfficialClawHubInstall(identity);
+      : resolveTrustedSourceLinkedOfficialAuroHubInstall(identity);
     const compareToGateway = officialNpmSpec
       ? parseRegistryNpmSpec(officialNpmSpec)?.selectorKind !== "exact-version"
-      : officialClawHubInstall?.clawhubSpec
-        ? !parseClawHubPluginSpec(officialClawHubInstall.clawhubSpec)?.version
-        : officialClawHubInstall !== undefined &&
-          parseRegistryNpmSpec(officialClawHubInstall.npmSpec ?? "")?.selectorKind !==
+      : officialAuroHubInstall?.aurohubSpec
+        ? !parseAuroHubPluginSpec(officialAuroHubInstall.aurohubSpec)?.version
+        : officialAuroHubInstall !== undefined &&
+          parseRegistryNpmSpec(officialAuroHubInstall.npmSpec ?? "")?.selectorKind !==
             "exact-version";
     if (compareToGateway) {
-      yield { pluginId, record, officialNpmSpec, officialClawHubInstall };
+      yield { pluginId, record, officialNpmSpec, officialAuroHubInstall };
     }
   }
 }
@@ -328,7 +328,7 @@ export function detectPluginVersionDrift(params: {
   const normalizedGateway = resolveOReleaseCohortVersion(gatewayVersion);
   const drifts: PluginVersionDriftEntry[] = [];
 
-  for (const { pluginId, record, officialClawHubInstall } of officialPluginVersionCandidates({
+  for (const { pluginId, record, officialAuroHubInstall } of officialPluginVersionCandidates({
     installRecords,
     config,
   })) {
@@ -339,15 +339,15 @@ export function detectPluginVersionDrift(params: {
     if (resolveOReleaseCohortVersion(installedVersion) === normalizedGateway) {
       continue;
     }
-    const clawhubPackage =
-      record.source === "clawhub"
-        ? (record.clawhubPackage?.trim() ?? parseClawHubPluginSpec(record.spec ?? "")?.name)
+    const aurohubPackage =
+      record.source === "aurohub"
+        ? (record.aurohubPackage?.trim() ?? parseAuroHubPluginSpec(record.spec ?? "")?.name)
         : undefined;
-    const clawhubOfficialSpec = clawhubPackage
+    const aurohubOfficialSpec = aurohubPackage
       ? (
-          officialClawHubInstall ??
-          resolveTrustedSourceLinkedOfficialClawHubInstall({ pluginId, record })
-        )?.clawhubSpec
+          officialAuroHubInstall ??
+          resolveTrustedSourceLinkedOfficialAuroHubInstall({ pluginId, record })
+        )?.aurohubSpec
       : undefined;
     drifts.push({
       pluginId,
@@ -356,13 +356,13 @@ export function detectPluginVersionDrift(params: {
       source: record.source,
       ...(record.resolvedName ? { packageName: record.resolvedName } : {}),
       ...(record.spec ? { spec: record.spec } : {}),
-      ...(clawhubPackage
+      ...(aurohubPackage
         ? {
-            clawhubPackage,
-            ...(clawhubOfficialSpec ? { clawhubOfficialSpec } : {}),
-            spec: record.spec ?? record.resolvedSpec ?? `clawhub:${clawhubPackage}`,
-            clawhubUrl: record.clawhubUrl ?? "https://clawhub.ai",
-            clawhubUpdateChannel:
+            aurohubPackage,
+            ...(aurohubOfficialSpec ? { aurohubOfficialSpec } : {}),
+            spec: record.spec ?? record.resolvedSpec ?? `aurohub:${aurohubPackage}`,
+            aurohubUrl: record.aurohubUrl ?? "https://aurohub.ai",
+            aurohubUpdateChannel:
               normalizeUpdateChannel(config?.update?.channel) ??
               resolveRegistryUpdateChannel({ currentVersion: gatewayVersion }),
           }

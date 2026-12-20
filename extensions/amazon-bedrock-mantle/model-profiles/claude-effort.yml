@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: mantle-claude-effort
   sources:
-    - uri: https://github.com/o/o/blob/ab3af9fa365df007961e0d085f9e5484b944b4cb/extensions/amazon-bedrock-mantle/mantle-anthropic.runtime.ts#L37-L59
+    - uri: https://github.com/aurotrone/aurotrone/blob/ab3af9fa365df007961e0d085f9e5484b944b4cb/extensions/amazon-bedrock-mantle/mantle-anthropic.runtime.ts#L37-L59
       revision: ab3af9fa365df007961e0d085f9e5484b944b4cb
 extends: o/base
 appliesTo:

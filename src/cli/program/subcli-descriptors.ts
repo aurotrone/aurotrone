@@ -187,8 +187,8 @@ const registrations = {
   },
   qr: { register: async (program) => (await import("../qr-cli.js")).registerQrCli(program) },
   pair: { register: async (program) => (await import("../pair-cli.js")).registerPairCli(program) },
-  clawbot: {
-    register: async (program) => (await import("../clawbot-cli.js")).registerClawbotCli(program),
+  aurobot: {
+    register: async (program) => (await import("../aurobot-cli.js")).registerAurobotCli(program),
   },
   pairing: {
     register: async (program, argv) => {

@@ -3,15 +3,15 @@ import { isProxy } from "node:util/types";
 import {
   markModelPayloadObserver,
   modelRequestBodyState,
-} from "@o/ai/internal/model-request-body";
+} from "@aurotrone/ai/internal/model-request-body";
 import {
   PersistentResponsesTurn,
   responsesPromptObserver,
   type ResponsesPromptObservation,
-} from "@o/ai/internal/openai";
-import { isToolChoiceCacheNeutral } from "@o/ai/internal/shared";
-import { stableStringify } from "@o/normalization-core";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+} from "@aurotrone/ai/internal/openai";
+import { isToolChoiceCacheNeutral } from "@aurotrone/ai/internal/shared";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import type { Model } from "o/plugin-sdk/llm";
 import { isOwnedTranscriptPayload } from "../../config/sessions/transcript-json.js";

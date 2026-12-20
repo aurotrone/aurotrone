@@ -7,7 +7,7 @@ import {
   normalizeOptionalString,
   readStringValue as readString,
 } from "o/plugin-sdk/string-coerce-runtime";
-import type { ClawdbotConfig, PluginRuntime, RuntimeEnv, HistoryEntry } from "../runtime-api.js";
+import type { AurotroneConfig, PluginRuntime, RuntimeEnv, HistoryEntry } from "../runtime-api.js";
 import { raceWithTimeoutAndAbort } from "./async.js";
 import { handleFeishuMessage } from "./bot.js";
 import { handleFeishuCardAction, type FeishuCardActionEvent } from "./card-action.js";
@@ -60,7 +60,7 @@ export type FeishuReactionCreatedEvent = {
 };
 
 type ResolveReactionSyntheticEventParams = {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   accountId: string;
   event: FeishuReactionCreatedEvent;
   botOpenId?: string;
@@ -248,7 +248,7 @@ type BotOpenIdSource =
   | { kind: "fetch" };
 
 type MonitorSingleAccountParams = {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   account: ResolvedFeishuAccount;
   channelRuntime?: PluginRuntime["channel"];
   runtime?: RuntimeEnv;

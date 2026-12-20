@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createMockServerResponse } from "o/plugin-sdk/test-env";
 import { describe, expect, it, vi } from "vitest";
 import type { DiagnosticEventPayload } from "../api.js";

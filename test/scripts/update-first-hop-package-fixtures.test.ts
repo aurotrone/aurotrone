@@ -85,7 +85,7 @@ function makePackageFixture({
   writeJson(path.join(root, "package.json"), {
     name: "aurotrone",
     version,
-    dependencies: { "@o/ai": "2026.8.1" },
+    dependencies: { "@aurotrone/ai": "2026.8.1" },
     aurotrone: { schemaVersions, updateAdmissionProtocol: 1 },
   });
   const files = {
@@ -261,7 +261,7 @@ it("packs distinct self-update targets without changing the candidate artifact",
     expect(fs.existsSync(path.join(packageRoot, contentInventory))).toBe(true);
     const pkg = JSON.parse(member(output, "package.json").toString());
     expect(pkg.version).toBe(receipt.targetVersion);
-    expect(pkg.dependencies).toEqual({ "@o/ai": "2026.8.1" });
+    expect(pkg.dependencies).toEqual({ "@aurotrone/ai": "2026.8.1" });
     expect(pkg.o).toEqual({
       schemaVersions: { state: 1, agent: 1 },
       ...(sequence === 2 ? {} : { updateAdmissionProtocol: 1 }),
@@ -470,12 +470,12 @@ it.each([
   ({ target, expected }) => {
     const root = tempDirs.make("o-future-plugin-");
     writeJson(path.join(root, "package/package.json"), {
-      name: "@o/zalo",
+      name: "@aurotrone/zalo",
       version: "2026.11.5",
       aurotrone: { build: { oVersion: "2026.11.5" } },
     });
     const output = path.join(root, "future.tgz");
-    const receipt = packFuturePlugin(archive(root), output, 0, "@o/zalo", target);
+    const receipt = packFuturePlugin(archive(root), output, 0, "@aurotrone/zalo", target);
     const pkg = JSON.parse(member(output, "package.json").toString());
     expect({ version: pkg.version, cohort: pkg.o.build.oVersion }).toEqual({
       version: expected,
@@ -483,8 +483,8 @@ it.each([
     });
     expect(receipt.targetVersion).toBe(expected);
     expect(() =>
-      packFuturePlugin(archive(root), path.join(root, "other.tgz"), 0, "@o/other"),
-    ).toThrow("future plugin fixture requires @o/other");
+      packFuturePlugin(archive(root), path.join(root, "other.tgz"), 0, "@aurotrone/other"),
+    ).toThrow("future plugin fixture requires @aurotrone/other");
   },
 );
 
@@ -504,7 +504,7 @@ it.each(["2026.12.1-beta.1", "2026.12.1-beta.2"])(
     fs.copyFileSync(source, path.join(registryDir, "core.tgz"));
     const pluginRoot = path.join(root, "plugin");
     writeJson(path.join(pluginRoot, "package/package.json"), {
-      name: "@o/codex",
+      name: "@aurotrone/codex",
       version: "2026.11.12",
       aurotrone: { build: { oVersion: "2026.11.12" } },
     });
@@ -517,7 +517,7 @@ it.each(["2026.12.1-beta.1", "2026.12.1-beta.2"])(
       candidateVersion: "2026.11.12",
       packages: [
         {
-          name: "@o/codex",
+          name: "@aurotrone/codex",
           version: "2026.11.12",
           tarball: "codex.tgz",
           sha256: sha256(fs.readFileSync(path.join(registryDir, "codex.tgz"))),
@@ -535,7 +535,7 @@ it.each(["2026.12.1-beta.1", "2026.12.1-beta.2"])(
       expectedCandidateVersion: "2026.11.12",
       expectedManifestSha256: sha256(fs.readFileSync(manifestPath)),
       expectedSourceSha: "a".repeat(40),
-      requiredPackages: ["@o/codex"],
+      requiredPackages: ["@aurotrone/codex"],
     });
     expect(receipt.targetVersion).toBe("2026.12.2-first-hop.0");
     expect(member(receipt.tarball, "dist/index.js")).toEqual(member(source, "dist/index.js"));
@@ -546,7 +546,7 @@ it.each(["2026.12.1-beta.1", "2026.12.1-beta.2"])(
       expectedCandidateVersion: receipt.targetVersion,
       expectedManifestSha256: receipt.manifestSha256!,
       expectedSourceSha: "a".repeat(40),
-      requiredPackages: ["@o/codex"],
+      requiredPackages: ["@aurotrone/codex"],
     });
     expect(verified.manifest.packages.map((entry) => entry.version)).toEqual([
       "2026.12.2-first-hop.0",

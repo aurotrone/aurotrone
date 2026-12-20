@@ -43,7 +43,7 @@ import {
 } from "o/plugin-sdk/string-coerce-runtime";
 import { sanitizeAssistantVisibleText } from "o/plugin-sdk/text-chunking";
 import { jsonResult as jsonActionResult } from "o/plugin-sdk/tool-results";
-import type { ChannelMeta, ChannelPlugin, ClawdbotConfig } from "../runtime-api.js";
+import type { ChannelMeta, ChannelPlugin, AurotroneConfig } from "../runtime-api.js";
 import {
   listFeishuAccountIds,
   resolveDefaultFeishuAccountId,
@@ -335,7 +335,7 @@ async function createFeishuActionClient(account: ResolvedFeishuAccount) {
 }
 
 const collectFeishuSecurityWarnings = createAllowlistProviderGroupPolicyWarningCollector<{
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   accountId?: string | null;
 }>({
   providerConfigPresent: (cfg) => cfg.channels?.feishu !== undefined,

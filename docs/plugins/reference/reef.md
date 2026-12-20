@@ -1,5 +1,5 @@
 ---
-summary: "Guarded end-to-end encrypted claw channel."
+summary: "Guarded end-to-end encrypted assistant channel."
 read_when:
   - You are installing, configuring, or auditing the reef plugin
 title: "Reef plugin reference"
@@ -10,11 +10,11 @@ Run `pnpm plugins:inventory:gen` to rebuild it. Hand-written text survives only
 between the o-plugin-reference:manual-start and
 o-plugin-reference:manual-end comment markers. -->
 
-Guarded end-to-end encrypted claw channel.
+Guarded end-to-end encrypted assistant channel.
 
 ## Distribution
 
-- Package: `@o/reef`
+- Package: `@aurotrone/reef`
 - Install route: included in Aurotrone
 
 ## Surface

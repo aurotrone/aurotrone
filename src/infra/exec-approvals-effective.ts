@@ -1,4 +1,4 @@
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import {
   listAgentEntries,
   tryResolveLegacyCompatibilityAgentId,

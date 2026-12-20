@@ -187,7 +187,7 @@ it.each(["from me", "no mention"])("logs one diagnostic per chat for %s drops", 
   );
 
   const runtime = await monitorMessages(messages, {
-    agents: { entries: { main: { identity: { name: "Claw" } } } },
+    agents: { entries: { main: { identity: { name: "Auro" } } } },
     channels: {
       imessage: {
         dmPolicy: "open",

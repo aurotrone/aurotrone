@@ -1,7 +1,7 @@
 import { lstatSync, realpathSync } from "node:fs";
 import { join, relative, sep } from "node:path";
-import { readRegularFileSync } from "@o/fs-safe/advanced";
-import { hasNodeErrorCode } from "@o/fs-safe/path";
+import { readRegularFileSync } from "@aurotrone/fs-safe/advanced";
+import { hasNodeErrorCode } from "@aurotrone/fs-safe/path";
 import ignore from "ignore";
 
 const IGNORE_FILE_NAMES = [".gitignore", ".ignore", ".fdignore"];

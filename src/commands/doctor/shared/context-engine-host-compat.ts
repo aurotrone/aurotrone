@@ -1,6 +1,6 @@
-import { listModelRefsFromConfigValue } from "@o/model-catalog-core/configured-model-refs";
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { listModelRefsFromConfigValue } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { normalizeEmbeddedAgentRuntime } from "../../../agents/agent-runtime-id.js";
 import {
   listAgentEntriesWithSource,

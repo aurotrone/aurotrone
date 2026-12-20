@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { walkDirectory } from "@o/fs-safe/walk";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { tryReadJson } from "../infra/json-files.js";
 import type { InstalledRuntimePackageGraph } from "./installed-package-runtime-graph.js";

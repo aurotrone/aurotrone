@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildSessionContext } from "../../../packages/agent-core/src/harness/session/session.js";
 import { SYSTEM_PROMPT_UPDATE_HEADER } from "../../../packages/agent-core/src/operator-messages.js";

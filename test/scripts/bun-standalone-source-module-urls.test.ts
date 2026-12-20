@@ -392,7 +392,7 @@ rewriteRootRuntimeImportsToStableAliases({ rootDir });`,
     write(
       "extensions/plugin/package.json",
       JSON.stringify({
-        name: "@o/plugin",
+        name: "@aurotrone/plugin",
         type: "module",
         aurotrone: { build: { staticAssets: [{ source: "./identity.js", output: "identity.js" }] } },
       }),
@@ -501,7 +501,7 @@ rewriteRootRuntimeImportsToStableAliases({ rootDir });`,
     const { root, sourceRoot, write } = fixture();
     const packageDir = path.join(sourceRoot, "extensions/plugin");
     writeJsonFile(path.join(packageDir, "package.json"), {
-      name: "@o/plugin",
+      name: "@aurotrone/plugin",
       version: "1.0.0",
       type: "module",
       aurotrone: { extensions: ["./index.ts"], setupEntry: "./setup-entry.ts" },
@@ -675,7 +675,7 @@ export default defineBundledChannelSetupEntry({ legacySessionSurface: { specifie
     const { root, sourceRoot, write } = fixture();
     const packageDir = path.join(sourceRoot, "extensions/codex");
     writeJsonFile(path.join(packageDir, "package.json"), {
-      name: "@o/codex",
+      name: "@aurotrone/codex",
       type: "module",
       version: "1.0.0",
       aurotrone: {

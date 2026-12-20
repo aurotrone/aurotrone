@@ -3469,7 +3469,7 @@ mod tests {
                     kind: Some("agent".to_string()),
                     name: Some("Configured".to_string()),
                     identity: Some(crate::gateway_ws::GatewayAgentIdentity {
-                        name: Some("Molty".to_string()),
+                        name: Some("Auro".to_string()),
                         emoji: Some("🦞".to_string()),
                         avatar_url: Some("data:image/png;base64,AA==".to_string()),
                     }),
@@ -3490,7 +3490,7 @@ mod tests {
         };
         let agents = build_agents(&catalog).expect("agent list");
 
-        assert_eq!(agents[0].name, "Molty");
+        assert_eq!(agents[0].name, "Auro");
         assert_eq!(agents[0].emoji.as_deref(), Some("🦞"));
         assert_eq!(
             agents[0].avatar_url.as_deref(),

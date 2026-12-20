@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { isRecord as isObjectRecord } from "@o/normalization-core/record-coerce";
+import { isRecord as isObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveConfigEnvVars } from "../config/env-substitution.js";
 import { resolveConfigIncludes, resolveConfigIncludesForTopLevelKey } from "../config/includes.js";
 import { resolveConfigPath, resolveIncludeRoots } from "../config/paths.js";

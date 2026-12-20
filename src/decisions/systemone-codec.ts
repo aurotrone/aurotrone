@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { DecisionBatchV2 } from "./types-v2.js";
 
 export function encodeSystemOneQuestions(batch: DecisionBatchV2) {

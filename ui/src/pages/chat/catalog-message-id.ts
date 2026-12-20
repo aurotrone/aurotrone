@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export function catalogMessageId(message: unknown): string | null {
   const messageId = asNullableRecord(message)?.messageId;

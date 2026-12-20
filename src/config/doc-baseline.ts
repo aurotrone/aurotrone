@@ -1,10 +1,10 @@
 import fsSync from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { replaceFileAtomicSync } from "@o/fs-safe/atomic";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { replaceFileAtomicSync } from "@aurotrone/fs-safe/atomic";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { resolveOPackageRootSync } from "../infra/o-root.js";
 import { createLazyPromise } from "../shared/lazy-runtime.js";
 import { resolveRepoBundledPluginEnv } from "./repo-bundled-plugin-env.js";

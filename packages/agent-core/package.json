@@ -1,5 +1,5 @@
 {
-  "name": "@o/agent-core",
+  "name": "@aurotrone/agent-core",
   "version": "0.0.0-private",
   "private": true,
   "files": [
@@ -63,9 +63,9 @@
     }
   },
   "dependencies": {
-    "@o/ai": "workspace:*",
-    "@o/llm-core": "workspace:*",
-    "@o/normalization-core": "workspace:*",
+    "@aurotrone/ai": "workspace:*",
+    "@aurotrone/llm-core": "workspace:*",
+    "@aurotrone/normalization-core": "workspace:*",
     "typebox": "1.4.5"
   }
 }

@@ -19,9 +19,9 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { copyFileDescriptorSync } from "@o/fs-safe/advanced";
-import { sha256FileSync } from "@o/fs-safe/durability";
-import { FsSafeError } from "@o/fs-safe/errors";
+import { copyFileDescriptorSync } from "@aurotrone/fs-safe/advanced";
+import { sha256FileSync } from "@aurotrone/fs-safe/durability";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import { z } from "zod";
 import {
   mirrorStatStamp,

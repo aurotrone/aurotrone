@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { levenshteinDistance } from "../../../shared/levenshtein-distance.js";
 import { countNewlines, detectLineEnding, normalizeToLF } from "../../line-endings.js";
 import { ToolInputError } from "../../tool-input-error.js";

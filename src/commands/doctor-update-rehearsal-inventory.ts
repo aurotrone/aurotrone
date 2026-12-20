@@ -1,7 +1,7 @@
 import { lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveUserPath } from "../infra/home-dir.js";
 import type { UpdateCandidatePluginCodeLink } from "../infra/update-candidate-plugin-code-links.js";
 import { buildUpdateRehearsalPathEnv } from "../infra/update-rehearsal-paths.js";
@@ -199,7 +199,7 @@ export async function inspectPreparedDoctorRehearsal(params: {
     ...(isRecord(legacyCanvasHost) ? legacyCanvasHost : {}),
     ...(isRecord(pluginCanvasHost) ? pluginCanvasHost : {}),
   }.root;
-  const voiceStore = ["voice-call", "@o/voice-call"]
+  const voiceStore = ["voice-call", "@aurotrone/voice-call"]
     .map((id) => valueAt(parsed, `plugins.entries.${id}.config.store`))
     .find((value) => typeof value === "string" && value.trim());
   const lanceDbPath = valueAt(parsed, "plugins.entries.memory-lancedb.config.dbPath");

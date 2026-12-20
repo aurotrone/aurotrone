@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
 import { MessagePort, threadId } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { openNodeSqliteDatabase } from "./node-sqlite.js";
 import {
   captureSqliteDatabaseAdmissions,

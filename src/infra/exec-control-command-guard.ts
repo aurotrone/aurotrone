@@ -1,9 +1,9 @@
-import { expectDefined } from "@o/normalization-core";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import {
   normalizeStringEntries,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { splitShellArgs } from "../utils/shell-argv.js";
 import { buildCommandPayloadArgvCandidates } from "./command-analysis/risks.js";
 import {

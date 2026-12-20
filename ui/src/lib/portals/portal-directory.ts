@@ -2,7 +2,7 @@ import type {
   ClosedPermanentPortal,
   PortalListResult,
   PortalSummary,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { serializeSidebarEntry } from "../../app-navigation.ts";
 import type { ApplicationContext } from "../../app/context.ts";
 import { canCallGatewayMethod } from "../gateway-methods.ts";

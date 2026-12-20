@@ -17,12 +17,12 @@ export const pullRequest = fixture<ControlUiSessionPullRequest>(() => ({
   repo: "aurotrone",
   branch: "claude/browser-tabs-tighter-header",
   title: "fix(macos): tighten the link-browser tab header",
-  url: "https://github.com/o/o/pull/103469",
+  url: "https://github.com/aurotrone/aurotrone/pull/103469",
   state: "open",
   additions: 4,
   deletions: 3,
   checks: { state: "passing", passed: 5, failed: 0, skipped: 1, running: 0 },
-  checksUrl: "https://github.com/o/o/pull/103469/checks",
+  checksUrl: "https://github.com/aurotrone/aurotrone/pull/103469/checks",
 }));
 
 export const publication = fixture<GitHubPublicationView>(() => ({
@@ -51,7 +51,7 @@ export const sessionBranch = fixture<ControlUiSessionBranch>(() => ({
   branch: "claude/cloud-workers-live-events",
   additions: 2819,
   deletions: 205,
-  createUrl: "https://github.com/o/o/pull/new/claude/cloud-workers-live-events",
+  createUrl: "https://github.com/aurotrone/aurotrone/pull/new/claude/cloud-workers-live-events",
 }));
 
 const views = new WeakMap<HTMLElement, ReturnType<typeof mountSolid<ChatPullRequestsProps>>>();

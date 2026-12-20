@@ -1,10 +1,10 @@
-import type { CacheRetention } from "@o/llm-core";
+import type { CacheRetention } from "@aurotrone/llm-core";
 import {
   CHARS_PER_TOKEN_ESTIMATE,
   estimateStringChars,
-} from "@o/normalization-core/cjk-chars";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/cjk-chars";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { convertMessages } from "../openai-completions-messages.js";
 import { measuredRequestPressure, type OpenAICompletionsOptions } from "../provider-options.js";
 import {

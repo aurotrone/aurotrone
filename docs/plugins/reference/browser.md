@@ -14,7 +14,7 @@ Adds agent-callable tools.
 
 ## Distribution
 
-- Package: `@o/browser-plugin`
+- Package: `@aurotrone/browser-plugin`
 - Install route: included in Aurotrone
 
 ## Surface

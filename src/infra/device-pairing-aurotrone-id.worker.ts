@@ -25,8 +25,8 @@ const receiptKey = ({ peerKey, authority }: NodeListing) =>
     .update(
       JSON.stringify(
         "v" in authority
-          ? [authority.v, authority.clawId, authority.generation, authority.grantId]
-          : [authority.clawId, authority.rootPub, authority.listedSeq],
+          ? [authority.v, authority.auroId, authority.generation, authority.grantId]
+          : [authority.auroId, authority.rootPub, authority.listedSeq],
       ),
     )
     .digest("hex")}`;

@@ -1,4 +1,4 @@
-import { isAudioFileName } from "@o/media-core/mime";
+import { isAudioFileName } from "@aurotrone/media-core/mime";
 import {
   hasOutboundReplyContent,
   resolveSendableOutboundReplyParts,

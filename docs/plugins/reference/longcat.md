@@ -14,8 +14,8 @@ Aurotrone LongCat provider plugin.
 
 ## Distribution
 
-- Package: `@o/longcat-provider`
-- Install route: npm or ClawHub: `@o/longcat-provider`
+- Package: `@aurotrone/longcat-provider`
+- Install route: npm or AuroHub: `@aurotrone/longcat-provider`
 
 ## Surface
 

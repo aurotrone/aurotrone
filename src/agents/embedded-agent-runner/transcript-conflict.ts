@@ -1,7 +1,7 @@
 import {
   collectErrorGraphCandidates,
   readErrorCauses,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import { hasOutboundDeliveryEvidence, type AgentDeliveryEvidence } from "./delivery-evidence.js";
 import { observeReplayMetadata, type EmbeddedRunReplayState } from "./replay-state.js";
 import type { EmbeddedRunAttemptResult } from "./run/types.js";

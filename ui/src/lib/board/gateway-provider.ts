@@ -1,4 +1,4 @@
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import type {
   BoardChangedEvent,
   BoardCommandEvent,
@@ -6,9 +6,9 @@ import type {
   BoardOp,
   BoardSnapshot,
   BoardWidgetAppViewResult,
-} from "@o/gateway-protocol";
-import { truncateCodePoints } from "@o/normalization-core/code-points";
-import { sleepWithAbort } from "@o/retry";
+} from "@aurotrone/gateway-protocol";
+import { truncateCodePoints } from "@aurotrone/normalization-core/code-points";
+import { sleepWithAbort } from "@aurotrone/retry";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import { formatUiError } from "../format-error.ts";
 import { isGatewaySessionTargetChangedError } from "../gateway-errors.ts";

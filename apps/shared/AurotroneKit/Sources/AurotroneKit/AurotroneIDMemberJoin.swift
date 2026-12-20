@@ -21,7 +21,7 @@ public struct OIDInviteLink: Sendable {
                   let key = String(parts[0]).replacingOccurrences(of: "+", with: " ").removingPercentEncoding,
                   let value = String(parts[1]).replacingOccurrences(of: "+", with: " ").removingPercentEncoding
             else { throw OIDNodeEnrollmentError.invalidLink }
-            guard !["v", "generation", "bindingDigest", "clawId", "inviteId", "secret"].contains(key) else {
+            guard !["v", "generation", "bindingDigest", "auroId", "inviteId", "secret"].contains(key) else {
                 throw OIDNodeEnrollmentError.invalidLink
             }
             guard key == "i" || key == "r" else { continue }
@@ -58,7 +58,7 @@ public struct OIDInviteLink: Sendable {
 
 public struct OIDMemberJoined: Sendable, Equatable {
     public let hostname: String
-    public let clawID: String
+    public let auroID: String
     public let rootFingerprint: String
     public let role: String
 }
@@ -79,12 +79,12 @@ public struct OIDMemberJoinClient: Sendable {
         self.now = now
     }
 
-    public func clawID(hostname: String, session: OIDDiscoverySession) async throws -> String {
-        if let claw = try await self.discovery.listClaws(session).first(where: { $0.hostname == hostname }) {
-            return claw.id
+    public func auroID(hostname: String, session: OIDDiscoverySession) async throws -> String {
+        if let auro = try await self.discovery.listAuros(session).first(where: { $0.hostname == hostname }) {
+            return auro.id
         }
         do {
-            return try await self.discovery.joinTicketClawID(session, hostname: hostname)
+            return try await self.discovery.joinTicketAuroID(session, hostname: hostname)
         } catch OIDNodeEnrollmentError.discoveryRejected(404) {
             throw OIDNodeEnrollmentError.wrongHost
         }
@@ -101,7 +101,7 @@ public struct OIDMemberJoinClient: Sendable {
 
     public func redeem(
         _ link: inout OIDInviteLink,
-        clawID: String,
+        auroID: String,
         session: OIDDiscoverySession,
         device: OIDNodeIdentity,
         peer: OIDNodeIdentity,
@@ -109,14 +109,14 @@ public struct OIDMemberJoinClient: Sendable {
     {
         let redemption = try Self.redemption(
             link: &link,
-            clawID: clawID,
+            auroID: auroID,
             accountID: session.accountID,
             device: device,
             peer: peer,
             label: label,
             now: self.now())
         try await self.discovery.send(
-            session, device: device, clawID: clawID, to: "gateway", payload: .object([
+            session, device: device, auroID: auroID, to: "gateway", payload: .object([
                 "kind": .string("invite_redemption"),
                 "redemption": redemption,
             ]))
@@ -124,16 +124,16 @@ public struct OIDMemberJoinClient: Sendable {
 
     public func admitted(
         hostname: String,
-        clawID: String,
+        auroID: String,
         rootFingerprint: String,
         session: OIDDiscoverySession,
         peer: OIDNodeIdentity) async throws -> OIDMemberJoined?
     {
-        guard try await self.discovery.listClaws(session).contains(where: { $0.id == clawID }) else { return nil }
-        let response = try await self.discovery.descriptorAndSnapshot(session, clawID: clawID)
+        guard try await self.discovery.listAuros(session).contains(where: { $0.id == auroID }) else { return nil }
+        let response = try await self.discovery.descriptorAndSnapshot(session, auroID: auroID)
         try await self.trustStore.prepareEnrollment(.init(
             hostname: hostname,
-            clawID: clawID,
+            auroID: auroID,
             rootFingerprint: rootFingerprint,
             discoveryOrigin: self.discovery.origin,
             response: response,
@@ -141,7 +141,7 @@ public struct OIDMemberJoinClient: Sendable {
         let assessment = try await OIDNodeTrust.assessDevice(
             response: response,
             hostname: hostname,
-            pin: (clawID, rootFingerprint),
+            pin: (auroID, rootFingerprint),
             discoveryOrigin: self.discovery.origin,
             listed: (peer.peerKey, .member),
             previous: self.trustStore.load(hostname: hostname),
@@ -155,13 +155,13 @@ public struct OIDMemberJoinClient: Sendable {
         case let .success(target):
             let role = try Self.role(of: peer.peerKey, in: response)
             try await self.trustStore.commit(target)
-            return .init(hostname: hostname, clawID: clawID, rootFingerprint: rootFingerprint, role: role)
+            return .init(hostname: hostname, auroID: auroID, rootFingerprint: rootFingerprint, role: role)
         }
     }
 
     static func redemption(
         link: inout OIDInviteLink,
-        clawID: String,
+        auroID: String,
         accountID: String,
         device: OIDNodeIdentity,
         peer: OIDNodeIdentity,
@@ -169,7 +169,7 @@ public struct OIDMemberJoinClient: Sendable {
         now: Int64) throws -> OIDCanonicalJSON
     {
         let parts: [String: OIDCanonicalJSON] = [
-            "claw_id": .string(clawID),
+            "auro_id": .string(auroID),
             "invite_id": .string(link.inviteID),
             "account_id": .string(accountID),
             "device_pub": .string(device.signingKey),

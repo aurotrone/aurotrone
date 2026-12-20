@@ -3,16 +3,16 @@ import {
   normalizeAgentId,
   normalizeAgentIdSelectorStrict,
   normalizeAgentIdStrict,
-} from "@o/normalization-core/agent-id";
+} from "@aurotrone/normalization-core/agent-id";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   buildAgentMainSessionKey,
   DEFAULT_MAIN_KEY,
   normalizeMainKey,
-} from "@o/session-url-contract";
+} from "@aurotrone/session-url-contract";
 import type { ChatType } from "../channels/chat-type.js";
 import {
   isCronRunSessionKey,

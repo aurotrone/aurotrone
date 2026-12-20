@@ -30,7 +30,7 @@ function inspectFile(plugin?: { enabled: boolean; status: string }) {
   if (plugin) {
     writeFileSync(
       file,
-      `${JSON.stringify({ plugin: { id: "lifecycle-claw", ...plugin } })}\n`,
+      `${JSON.stringify({ plugin: { id: "lifecycle-auro", ...plugin } })}\n`,
       "utf8",
     );
   }
@@ -90,13 +90,13 @@ it.each([
     "disabled but loaded",
     false,
     "loaded",
-    "expected lifecycle-claw inspect status disabled, got loaded",
+    "expected lifecycle-auro inspect status disabled, got loaded",
   ],
   ["missing", true, undefined, "missing"],
 ] as const)("validates %s inspect JSON", (_name, enabled, status, error) => {
   const check = enabled ? assertInspectLoaded : assertInspectDisabled;
   const file = inspectFile(status === undefined ? undefined : { enabled, status });
-  const result = expect(() => check("lifecycle-claw", file));
+  const result = expect(() => check("lifecycle-auro", file));
   if (error) {
     result.toThrow(error === "missing" ? `failed to read JSON from ${file}` : error);
   } else {
@@ -111,7 +111,7 @@ it("rejects unreadable config during uninstall proof", async () => {
   writeFileSync(configFile, "{ malformed\n", "utf8");
 
   expect(() =>
-    assertUninstalled("lifecycle-claw", {
+    assertUninstalled("lifecycle-auro", {
       HOME: dir,
       AUROTRONE_CONFIG_PATH: configFile,
     }),

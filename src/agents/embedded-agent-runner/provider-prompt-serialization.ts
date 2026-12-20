@@ -2,8 +2,8 @@ import { createHash, hash } from "node:crypto";
 import {
   serializeModelRequestBody,
   type EncodedModelRequestBody,
-} from "@o/ai/internal/model-request-body";
-import { sha256Hex, sha256StableValue } from "@o/normalization-core/node-crypto";
+} from "@aurotrone/ai/internal/model-request-body";
+import { sha256Hex, sha256StableValue } from "@aurotrone/normalization-core/node-crypto";
 
 export type ProviderPromptTask = { payload: unknown; encode: boolean };
 type ModelRequestJson = NonNullable<ReturnType<typeof serializeModelRequestBody>["json"]>;

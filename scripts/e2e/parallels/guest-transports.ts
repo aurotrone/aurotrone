@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { addTimerTimeoutGraceMs } from "@o/normalization-core/number-coercion";
+import { addTimerTimeoutGraceMs } from "@aurotrone/normalization-core/number-coercion";
 import { sleep } from "../../lib/sleep.mjs";
 import { run } from "./host-command.ts";
 import { runMacosHostCommand, runWindowsHostCommand } from "./macos-exec.ts";

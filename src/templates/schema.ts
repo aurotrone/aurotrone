@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { z } from "zod";
 import { PROFILE_OPTIONS } from "../agents/core-tool-facts.js";
 import { isToolAllowedByPolicyName } from "../agents/tool-policy-match.js";
@@ -20,7 +20,7 @@ import {
 } from "./manifest-contract.js";
 import {
   conflictsWithTemplatePath,
-  isCanonicalClawHubPackageName,
+  isCanonicalAuroHubPackageName,
   hasFiveCronFields,
   isTemplateMcpEndpoint,
   TEMPLATE_ID_PATTERN,
@@ -81,9 +81,9 @@ const exactVersion = nonEmptyString.refine(
   isExactSemVer,
   "Package version must be an exact semantic version.",
 );
-const clawHubPackageName = nonEmptyString.refine(
-  isCanonicalClawHubPackageName,
-  "ClawHub package references must use their lowercase name.",
+const auroHubPackageName = nonEmptyString.refine(
+  isCanonicalAuroHubPackageName,
+  "AuroHub package references must use their lowercase name.",
 );
 const portableEnvKey = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
@@ -309,7 +309,7 @@ const workspaceSchema = z
 
 const dependencyReferenceSchema = z
   .object({
-    ref: clawHubPackageName,
+    ref: auroHubPackageName,
     version: exactVersion,
   })
   .strict();
@@ -683,7 +683,7 @@ export function parseTemplateManifest(
             phase: "schema",
             path: profilePointer ? "$.metadata.o.config" : `$.${retired[0]}`,
             message:
-              "Move native settings into CLAW.md agent and exact ClawHub references into skills/plugins. Use automations for scheduled work; remove packages, profiles, cronJobs, and metadata.o.config; keep schemaVersion: 1.",
+              "Move native settings into AURO.md agent and exact AuroHub references into skills/plugins. Use automations for scheduled work; remove packages, profiles, cronJobs, and metadata.o.config; keep schemaVersion: 1.",
           },
         ],
       };

@@ -1,6 +1,6 @@
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString as readNonEmptyString } from "@o/normalization-core/string-coerce";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString as readNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentEntries } from "../../agents/agent-scope-config.js";
 import { AUTH_STORE_VERSION } from "../../agents/auth-profiles/constants.js";
 import {

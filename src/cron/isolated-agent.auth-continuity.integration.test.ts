@@ -1,5 +1,5 @@
 import { zstdDecompressSync } from "node:zlib";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { installPrivateUpdateHandoffStore } from "../../test/helpers/private-update-handoff-store.js";
 import { disposeAllSessionMcpRuntimes } from "../agents/agent-bundle-mcp-manager-api.js";

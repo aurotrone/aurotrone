@@ -1,5 +1,5 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { ErrorCodes, errorShape } from "../../../packages/gateway-protocol/src/index.js";
 import { readAcpSessionEntryAsync } from "../../acp/runtime/session-meta.js";
 import { resolvePersistedOverrideModelRef } from "../../agents/model-selection.js";

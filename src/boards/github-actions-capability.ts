@@ -1,4 +1,4 @@
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import { z } from "zod";
 import {
   BOARD_GITHUB_ACTIONS_QUERY_FIELDS,

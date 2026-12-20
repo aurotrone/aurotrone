@@ -98,10 +98,10 @@ vi.mock("./official-external-plugin-catalog.js", async (importOriginal) => ({
     mocks.officialCatalog(...args),
 }));
 
-vi.mock("../infra/clawhub-plugin-catalog.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-plugin-catalog.js")>()),
-  fetchClawHubPluginDetail: async () => ({}),
-  fetchClawHubPluginVersionCategories: (...args: unknown[]) =>
+vi.mock("../infra/aurohub-plugin-catalog.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-plugin-catalog.js")>()),
+  fetchAuroHubPluginDetail: async () => ({}),
+  fetchAuroHubPluginVersionCategories: (...args: unknown[]) =>
     mocks.pluginVersionCategories(...args),
 }));
 
@@ -259,7 +259,7 @@ describe("plugin management service", () => {
       ? {
           discovered: {
             source: "npm",
-            spec: "@o/discovered",
+            spec: "@aurotrone/discovered",
             installPath: "/tmp/registry/discovered",
           },
         }
@@ -444,8 +444,8 @@ describe("plugin management service", () => {
   it("retains files and tracking when authority is revoked during drain", async () => {
     const config = { plugins: { entries: { diffs: { enabled: true } } } };
     const record = {
-      source: "clawhub",
-      spec: "clawhub:@o/diffs",
+      source: "aurohub",
+      spec: "aurohub:@aurotrone/diffs",
       installPath: "/tmp/extensions/diffs",
     };
     mocks.readConfig.mockResolvedValue(configSnapshot(config));

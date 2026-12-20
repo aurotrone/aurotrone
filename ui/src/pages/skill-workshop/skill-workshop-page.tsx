@@ -1,4 +1,4 @@
-import type { SkillsWorkshopReadResult } from "@o/gateway-protocol";
+import type { SkillsWorkshopReadResult } from "@aurotrone/gateway-protocol";
 import { createMemo, createSignal, onSettled } from "solid-js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { ApplicationContext } from "../../app/context.ts";

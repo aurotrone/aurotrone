@@ -14,7 +14,7 @@ Aurotrone uses the `zai` provider with a Z.AI API key.
 | Property | Value                                        |
 | -------- | -------------------------------------------- |
 | Provider | `zai`                                        |
-| Package  | `@o/zai-provider`                     |
+| Package  | `@aurotrone/zai-provider`                     |
 | Auth     | `ZAI_API_KEY` (legacy alias: `Z_AI_API_KEY`) |
 | API      | Z.AI Chat Completions (Bearer auth)          |
 
@@ -28,7 +28,7 @@ refs such as `zai/glm-5.4`: provider `zai`, model id `glm-5.4`.
 Install the provider plugin first:
 
 ```bash
-aurotrone plugins install @o/zai-provider
+aurotrone plugins install @aurotrone/zai-provider
 ```
 
 <Tabs>

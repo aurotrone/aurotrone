@@ -3,7 +3,7 @@ import {
   bytesToBase64url,
   formatIrohEndpointKey,
   randomBytes,
-  type ClawBinding,
+  type AuroBinding,
 } from "../../../packages/o-id-protocol/src/index.js";
 import type { EnrollRelay } from "./ceremony-relay.js";
 import type { ClientTrust, DeliveryHead } from "./client-trust.js";
@@ -13,19 +13,19 @@ const binary = (length = 32) => bytesToBase64url(randomBytes(length));
 const signal = new AbortController().signal;
 
 function restartedAfterCommit() {
-  const binding = { clawId: "claw", generation: "g1", bindingDigest: binary(), rootPin: binary() };
-  const publicBinding: ClawBinding = {
+  const binding = { auroId: "auro", generation: "g1", bindingDigest: binary(), rootPin: binary() };
+  const publicBinding: AuroBinding = {
     v: 2,
-    kind: "claw-binding",
+    kind: "auro-binding",
     profile: "ML-DSA-87",
     accountId: "owner",
-    clawId: binding.clawId,
+    auroId: binding.auroId,
     generation: binding.generation,
     role: "owner",
     rootPin: binding.rootPin,
     ownerKey: binary(),
     gatewayKey: binary(),
-    hostname: "claw.example.test",
+    hostname: "auro.example.test",
     revision: 1,
     keyRevision: 0,
     predecessorDigest: null,
@@ -116,7 +116,7 @@ it("delivers completion for a device committed before a restart once publication
   trust.delivery = { accepted: head(2), pending: null };
   await enrollment.serve(signal);
   expect(postResult).toHaveBeenCalledExactlyOnceWith(
-    "claw",
+    "auro",
     "holder",
     item.requestId,
     { ok: true },
@@ -145,7 +145,7 @@ it("does not report completion when a reset retires the device during the relay 
       predecessor: trust.binding,
       predecessorRevision: trust.revision,
       predecessorDigest: trust.digest,
-      lineage: { v: 2, clawId: trust.binding.clawId, generation: trust.binding.generation },
+      lineage: { v: 2, auroId: trust.binding.auroId, generation: trust.binding.generation },
       storeKey: "store",
     },
   };

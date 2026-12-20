@@ -1,4 +1,4 @@
-# `@o/gateway-client`
+# `@aurotrone/gateway-client`
 
 Reference WebSocket client for the Aurotrone Gateway protocol. It provides the
 connection state machine used by Aurotrone's own Node and browser clients:
@@ -28,7 +28,7 @@ separate from the Gateway's current wire protocol number reported in `hello-ok`.
 Use the verified stable release with exact pins:
 
 ```bash
-npm install --save-exact @o/gateway-client@2026.8.1 @o/gateway-protocol@2026.8.1
+npm install --save-exact @aurotrone/gateway-client@2026.8.1 @aurotrone/gateway-protocol@2026.8.1
 ```
 
 See the [installation guide](https://docs.o.ai/gateway/clients#install-the-packages)
@@ -79,23 +79,23 @@ transport lifetime and retains the host's normal storage admission checks.
 
 ## Entry points
 
-- `@o/gateway-client` exports the Node `GatewayClient`, device-auth
+- `@aurotrone/gateway-client` exports the Node `GatewayClient`, device-auth
   helpers, readiness helpers, and timeout utilities.
-- `@o/gateway-client/browser` exports the browser-safe protocol client,
+- `@aurotrone/gateway-client/browser` exports the browser-safe protocol client,
   browser device-auth lifecycle, reconnect policy, and lightweight protocol
   constants. Its module graph does not import Node built-ins or `ws`.
-- `@o/gateway-client/readiness` exports helpers that delay client startup
+- `@aurotrone/gateway-client/readiness` exports helpers that delay client startup
   until the event loop can process Gateway IO.
-- `@o/gateway-client/timeouts` exports timeout constants and safe timer
+- `@aurotrone/gateway-client/timeouts` exports timeout constants and safe timer
   resolution helpers.
-- `@o/gateway-client/websocket-data` converts every Node `ws` raw-data
+- `@aurotrone/gateway-client/websocket-data` converts every Node `ws` raw-data
   shape to UTF-8 text.
 
 ## Node quickstart
 
 ```ts
-import { GatewayClient } from "@o/gateway-client";
-import { PROTOCOL_VERSION } from "@o/gateway-protocol/version";
+import { GatewayClient } from "@aurotrone/gateway-client";
+import { PROTOCOL_VERSION } from "@aurotrone/gateway-protocol/version";
 
 const connected = Promise.withResolvers<void>();
 const client = new GatewayClient({
@@ -137,7 +137,7 @@ without transport security.
 
 ## Browser clients
 
-Import `@o/gateway-client/browser` when the host owns the WebSocket
+Import `@aurotrone/gateway-client/browser` when the host owns the WebSocket
 adapter and device-key storage. The browser entry includes
 `GatewayProtocolClient` and `GatewayBrowserDeviceAuthLifecycle`; it deliberately
 omits the Node transport, TLS fingerprint handling, and private-network address
@@ -226,7 +226,7 @@ a baseline returns `undefined`; recover the connection instead of displaying
 an incomplete answer. `reduceSessionProjectionRunEvent` uses the same merge
 operation for clients using the shared session projection.
 
-The high-level `@o/sdk` retains reconstructed chat and assistant-item text
+The high-level `@aurotrone/sdk` retains reconstructed chat and assistant-item text
 in its normalized run-event replay, so late readers can recover the text after the initial wire
 snapshot is evicted. Its `rawEvents()` and each normalized event's `raw` field
 still expose the original wire event, including omitted `message` fields.
@@ -275,15 +275,15 @@ a baseline with a known agent owner.
 
 ## Bundled internals
 
-The retry supervisor and the small `@o/net-policy/ip` implementation are
+The retry supervisor and the small `@aurotrone/net-policy/ip` implementation are
 inlined into the published JavaScript and declarations. They are implementation
 details, not public exports or supported API surfaces. `ipaddr.js` remains an
 external dependency because the inlined IP helpers use its public runtime and
 types.
 
-`ws`, `@o/gateway-protocol`, and `ipaddr.js` remain external in the
+`ws`, `@aurotrone/gateway-protocol`, and `ipaddr.js` remain external in the
 published distribution. Consumers should import protocol types and constants
-from `@o/gateway-protocol`, not from bundled implementation paths.
+from `@aurotrone/gateway-protocol`, not from bundled implementation paths.
 
 ## Contract notes
 

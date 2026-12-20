@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { WorkerTaskError } from "@o/worker-runtime";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   loadSessionEntry,

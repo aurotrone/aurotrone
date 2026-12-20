@@ -18,7 +18,7 @@ async function failedCall(failure: Error) {
   relay.failure = failure;
   const warn = vi.fn();
   let response: { ok: boolean; error?: { code: string; retryable?: boolean } } | undefined;
-  const link = { linked: true, clawId: "12".repeat(16), ownerDevices: [] };
+  const link = { linked: true, auroId: "12".repeat(16), ownerDevices: [] };
   await handleOIdDeviceMail(
     {
       params: { operation: "receive", body: "", after: "0", idToken, signature },

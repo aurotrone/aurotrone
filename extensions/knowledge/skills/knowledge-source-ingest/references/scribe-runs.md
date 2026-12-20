@@ -218,7 +218,7 @@ folder with `rm -rf`. Never leave copies of mail anywhere else.
    readable threads and exits non-zero. Leave that thread's entry unchanged so
    a later run retries it, name it in the run report as
    `failed (undecodable)`, and carry on with the readable rows: one bad thread
-   does not stop the batch ([#208280](https://github.com/o/o/issues/208280)).
+   does not stop the batch ([#208280](https://github.com/aurotrone/aurotrone/issues/208280)).
    This is unlike a `gmail-read.mjs` failure, which stops the run.
 5. **Prefilter.** A triage row with a `prefilter` reason (`list-mail`,
    `automated-sender`, `bulk-category`, `calendar-notice`, `spam-or-trash` or

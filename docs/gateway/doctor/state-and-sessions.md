@@ -178,20 +178,20 @@ index from the memory sources and may re-embed them. See
     When sandboxing is enabled, Doctor warns when a selected container image is missing, including after an update changes the default image. This does not block updates, but sandboxed turns still require the image. `aurotrone doctor --fix` can build the default Docker image; updater-driven non-interactive Doctor only reports the command. Doctor does not switch to an older image with different contents. See [Images and setup](/gateway/sandboxing/images-and-setup).
   </Accordion>
   <Accordion title="7b. Plugin install cleanup">
-    **Install trust.** `--fix` backfills source authority on legacy official ClawHub install records only when the original spec and every recorded package identity agree with the official catalog. Otherwise, reinstall the plugin to obtain trust for restricted runtime capabilities. See [Plugin runtime trust refused](/tools/plugin#plugin-runtime-trust-refused).
+    **Install trust.** `--fix` backfills source authority on legacy official AuroHub install records only when the original spec and every recorded package identity agree with the official catalog. Otherwise, reinstall the plugin to obtain trust for restricted runtime capabilities. See [Plugin runtime trust refused](/tools/plugin#plugin-runtime-trust-refused).
 
     **State directory mismatch.** When a local Gateway is unreachable, Doctor compares the CLI state directory with the installed service's environment and prints both when they differ, or reports that the service paths could not be verified. Inspect them with `aurotrone gateway status --deep`, and run Doctor with the Gateway's `AUROTRONE_STATE_DIR` and `AUROTRONE_CONFIG_PATH`. If an unreadable service definition blocks installation or self-update, follow [native service recovery](/cli/gateway#recover-an-unreadable-native-service-definition), preserving service-only environment values first.
 
     **Cleanup.** Doctor keeps shared plugin runtime caches, because another installation or profile can depend on them. `--fix` / `--repair`:
 
     - removes global plugin-runtime symlinks whose targets no longer exist
-    - removes orphaned or recovered managed npm copies of bundled `@o/*` plugins that can shadow the bundled manifest
+    - removes orphaned or recovered managed npm copies of bundled `@aurotrone/*` plugins that can shadow the bundled manifest
     - relinks the host `aurotrone` package into managed npm plugins that declare `peerDependencies.aurotrone`, so `o/plugin-sdk/*` imports resolve
     - retires stale managed npm generations for pruning after Gateway shutdown
 
     The `core/doctor/legacy-plugin-dependencies` lint selector shipped in v2026.8.1 is deprecated and only informational. Use `--severity-min info` to display its notice.
 
-    **Reinstall.** Doctor can reinstall missing downloadable plugins that config references (material `plugins.entries`, configured channel/provider/search settings, configured agent runtimes). It avoids this while an update is swapping the core package; run `aurotrone doctor --fix` again afterwards if a plugin still needs recovery. Gateway startup and config reload never repair packages. For an incomplete recorded install, the hint preserves the recorded selector, for example `aurotrone plugins install clawhub:demo@1.2.3 --force`.
+    **Reinstall.** Doctor can reinstall missing downloadable plugins that config references (material `plugins.entries`, configured channel/provider/search settings, configured agent runtimes). It avoids this while an update is swapping the core package; run `aurotrone doctor --fix` again afterwards if a plugin still needs recovery. Gateway startup and config reload never repair packages. For an incomplete recorded install, the hint preserves the recorded selector, for example `aurotrone plugins install aurohub:demo@1.2.3 --force`.
 
     Doctor also refreshes stale official runtime plugins bound to the current Aurotrone release; an exact npm pin becomes the exact replacement version. Capability consent still applies.
 

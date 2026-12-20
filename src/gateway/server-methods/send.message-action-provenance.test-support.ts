@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, onTestFinished, type Mock } from "vitest";
 import { jsonResult } from "../../agents/tools/common.js";
 import type { dispatchChannelMessageAction } from "../../channels/plugins/message-action-dispatch.js";

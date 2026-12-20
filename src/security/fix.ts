@@ -1,9 +1,9 @@
 import { constants } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { createIcaclsResetCommand, formatIcaclsResetCommand } from "@o/fs-safe/advanced";
-import { inspectPathPermissions, modeBits } from "@o/fs-safe/permissions";
-import { walkDirectory } from "@o/fs-safe/walk";
+import { createIcaclsResetCommand, formatIcaclsResetCommand } from "@aurotrone/fs-safe/advanced";
+import { inspectPathPermissions, modeBits } from "@aurotrone/fs-safe/permissions";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
 import { resolveAuthProfileDatabaseFilePaths } from "../agents/auth-profiles/sqlite.js";
 import type { AnyChannelPlugin as ChannelPlugin } from "../channels/plugins/types.plugin.js";
 import { createConfigIO, replaceConfigFile } from "../config/config.js";

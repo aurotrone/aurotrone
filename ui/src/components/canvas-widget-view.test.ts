@@ -2,8 +2,8 @@
 import {
   GatewayProtocolRequestError,
   GatewayProtocolRequestTimeoutError,
-} from "@o/gateway-client/browser";
-import type { CanvasDocumentViewResult } from "@o/gateway-protocol";
+} from "@aurotrone/gateway-client/browser";
+import type { CanvasDocumentViewResult } from "@aurotrone/gateway-protocol";
 import { createComponent, createSignal } from "solid-js";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.ts";
@@ -98,13 +98,13 @@ describe("Canvas widget view", () => {
     expect(client.request).toHaveBeenCalledOnce();
   });
 
-  it("hands the linked claw shell only to its own bootstrap frame", async () => {
+  it("hands the linked auro shell only to its own bootstrap frame", async () => {
     const origin = "https://sbx--5hc3teeyegqctvmnit76geymerpsvbtq.crabd.xyz";
     const shell = "<p>Trusted shell</p>";
     client.request.mockResolvedValue({
       ...documentView,
       sandboxOrigin: origin,
-      sandboxUrl: origin + "/mcp-app-sandbox?claw=studio-k7x2q&cspv=1",
+      sandboxUrl: origin + "/mcp-app-sandbox?auro=studio-k7x2q&cspv=1",
       sandboxShellHtml: shell,
     });
     const view = mount(client);

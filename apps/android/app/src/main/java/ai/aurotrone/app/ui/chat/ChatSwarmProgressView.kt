@@ -6,7 +6,7 @@ import ai.o.app.chat.ChatSwarmGroup
 import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.resolveNativeTextResource
 import ai.o.app.i18n.verbatimText
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -63,8 +63,8 @@ private fun ChatSwarmGroupCard(group: ChatSwarmGroup) {
   Surface(
     modifier = Modifier.fillMaxWidth(),
     shape = RoundedCornerShape(10.dp),
-    color = ClawTheme.colors.surfaceRaised,
-    border = androidx.compose.foundation.BorderStroke(1.dp, ClawTheme.colors.primary.copy(alpha = 0.2f)),
+    color = AuroTheme.colors.surfaceRaised,
+    border = androidx.compose.foundation.BorderStroke(1.dp, AuroTheme.colors.primary.copy(alpha = 0.2f)),
   ) {
     Column(
       modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
@@ -78,7 +78,7 @@ private fun ChatSwarmGroupCard(group: ChatSwarmGroup) {
       ) {
         Text(
           text = group.label,
-          style = ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
+          style = AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
@@ -90,15 +90,15 @@ private fun ChatSwarmGroupCard(group: ChatSwarmGroup) {
               group.done,
               group.failed,
             ),
-          color = ClawTheme.colors.textMuted,
-          style = ClawTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
         )
       }
       group.narrator?.let { narrator ->
         Text(
           text = narrator,
-          color = ClawTheme.colors.textMuted,
-          style = ClawTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
           maxLines = 2,
           overflow = TextOverflow.Ellipsis,
         )
@@ -108,8 +108,8 @@ private fun ChatSwarmGroupCard(group: ChatSwarmGroup) {
           Text(
             text = phase.title ?: nativeString("Unphased"),
             modifier = Modifier.width(64.dp),
-            color = ClawTheme.colors.textMuted,
-            style = ClawTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
           )
@@ -129,8 +129,8 @@ private fun ChatSwarmGroupCard(group: ChatSwarmGroup) {
               Text(
                 text = verbatimText("+${phase.hidden}").resolveNativeTextResource(),
                 modifier = Modifier.semantics { contentDescription = moreDescription },
-                color = ClawTheme.colors.textMuted,
-                style = ClawTheme.type.caption,
+                color = AuroTheme.colors.textMuted,
+                style = AuroTheme.type.caption,
               )
             }
           }
@@ -145,7 +145,7 @@ private fun ChatSwarmDotView(dot: ChatSwarmDot) {
   val description = verbatimText("${dot.label}: ${nativeString(dot.status.name)}").resolveNativeTextResource()
   when (dot.status) {
     ChatSwarmDotStatus.Queued -> {
-      val color = ClawTheme.colors.textMuted
+      val color = AuroTheme.colors.textMuted
       Canvas(modifier = Modifier.size(9.dp).semantics { contentDescription = description }) {
         drawCircle(color = color, style = Stroke(width = 1.dp.toPx()))
       }
@@ -155,7 +155,7 @@ private fun ChatSwarmDotView(dot: ChatSwarmDot) {
       Surface(
         modifier = Modifier.size(9.dp).semantics { contentDescription = description },
         shape = CircleShape,
-        color = if (dot.status == ChatSwarmDotStatus.Running) ClawTheme.colors.primary else ClawTheme.colors.success,
+        color = if (dot.status == ChatSwarmDotStatus.Running) AuroTheme.colors.primary else AuroTheme.colors.success,
       ) {}
     }
 
@@ -165,7 +165,7 @@ private fun ChatSwarmDotView(dot: ChatSwarmDot) {
           Modifier
             .size(8.dp)
             .rotate(45f)
-            .border(4.dp, ClawTheme.colors.danger, RoundedCornerShape(2.dp))
+            .border(4.dp, AuroTheme.colors.danger, RoundedCornerShape(2.dp))
             .semantics { contentDescription = description },
       )
     }

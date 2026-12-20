@@ -19,7 +19,7 @@ export type EphemeralKey = { privateKey: CryptoKey; publicKey: Bytes };
 
 export type SasStart = {
   request_id: string;
-  claw_id: string;
+  auro_id: string;
   device_pub: string;
   peer_key: string;
   label: string;

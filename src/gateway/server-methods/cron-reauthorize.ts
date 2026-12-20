@@ -111,7 +111,7 @@ export const cronReauthorizeHandler: GatewayRequestHandler = async (request) => 
       undefined,
       errorShape(
         ErrorCodes.FORBIDDEN,
-        "Sign in again on this claw to review your paused automations.",
+        "Sign in again on this auro to review your paused automations.",
       ),
     );
     return;

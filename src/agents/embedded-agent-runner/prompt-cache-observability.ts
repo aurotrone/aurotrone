@@ -1,11 +1,11 @@
-import { registerSessionResourceCleanup } from "@o/ai/internal/runtime";
+import { registerSessionResourceCleanup } from "@aurotrone/ai/internal/runtime";
 import {
   sortPromptCacheToolsByName,
   splitSystemPromptCacheBoundary,
-} from "@o/ai/internal/shared";
-import { getPublishedRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
-import { stableStringify } from "@o/normalization-core";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+} from "@aurotrone/ai/internal/shared";
+import { getPublishedRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { ContextEnginePromptCacheObservationChange as PromptCacheChange } from "../../context-engine/types.js";
 import { createDedupeCache } from "../../infra/dedupe.js";
 import type { Message } from "../../llm/types.js";

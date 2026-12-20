@@ -23,7 +23,7 @@ when a matching `after_tool_call` hook can observe the compacted result.
 Install once:
 
 ```bash
-aurotrone plugins install @o/tokenjuice
+aurotrone plugins install @aurotrone/tokenjuice
 ```
 
 Then enable it:

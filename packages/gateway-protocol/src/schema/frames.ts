@@ -144,7 +144,7 @@ export const HelloOkSchema = closedObject({
   ),
   snapshot: SnapshotSchema,
   controlUiUrl: Type.Optional(NonEmptyString),
-  controlUiClawUrl: Type.Optional(NonEmptyString),
+  controlUiAuroUrl: Type.Optional(NonEmptyString),
   controlUiBasePath: Type.Optional(NonEmptyString),
   controlUiTabs: Type.Optional(Type.Array(ControlUiPluginTabSchema)),
   controlUiWidgetKinds: Type.Optional(Type.Array(ControlUiPluginWidgetKindSchema)),

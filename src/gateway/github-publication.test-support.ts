@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterAll, afterEach, beforeEach, expect, onTestFinished, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { deleteRegistryWorktree, insertRegistryWorktree } from "../agents/worktrees/registry.js";
@@ -350,7 +350,7 @@ export function seedLocalPublication(
     identity_source: "system-configured",
     identity_profile_id: "ghp_11111111111111111111111111111111",
     identity_account_id: 42,
-    identity_login: "roboclaw-bot",
+    identity_login: "roboauro-bot",
     title: "Resume the publication",
     body: "Recovered after Gateway restart.",
     status: params.status,
@@ -520,7 +520,7 @@ export function installGitHubPublicationTestHarness(
     mocks.prepareIdentity.mockResolvedValue({
       source: "system-configured",
       profileId: "ghp_11111111111111111111111111111111",
-      account: { accountId: 42, login: "roboclaw-bot", avatarUrl: null },
+      account: { accountId: 42, login: "roboauro-bot", avatarUrl: null },
       env: {
         GH_CONFIG_DIR: "/private/github-profile",
         GH_TOKEN: "synthetic-shared-publication-token",

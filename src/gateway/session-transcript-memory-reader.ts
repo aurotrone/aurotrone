@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isSubagentSessionFromEntry } from "../agents/subagents/spawn/subagent-depth-policy.js";
 import type { SessionActorMemoryHistoryReads } from "../config/sessions/session-actor-memory-history-contract.js";
 import type { captureSessionActorTranscriptRead } from "../config/sessions/session-actor-transcript-read.js";

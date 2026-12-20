@@ -26,7 +26,7 @@ on:
         required: false
         type: string
       preparation_request:
-        description: Recovery only — retained request JSON with the explicitly identified ClawHub child run ID
+        description: Recovery only — retained request JSON with the explicitly identified AuroHub child run ID
         required: false
         type: string
 
@@ -76,7 +76,7 @@ jobs:
           retention-days: 90
 
   prepare:
-    name: Start or recover exact npm and ClawHub preparation
+    name: Start or recover exact npm and AuroHub preparation
     if: github.repository == 'aurotrone/aurotrone' && inputs.operation == 'prepare'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -134,7 +134,7 @@ jobs:
             {
               echo '## Preparation dispatch needs inspection'
               echo
-              echo 'A null ClawHub child ID is unconfirmed, not proof that no run was created. Inspect Actions before another dispatch. Preserve npmArtifact exactly, fill the exact clawhubRunId in this request, and start Aurotrone Release Prepare with the same publish_inputs plus this preparation_request; recovery adopts that run without rebuilding or redispatching plugin npm.'
+              echo 'A null AuroHub child ID is unconfirmed, not proof that no run was created. Inspect Actions before another dispatch. Preserve npmArtifact exactly, fill the exact aurohubRunId in this request, and start Aurotrone Release Prepare with the same publish_inputs plus this preparation_request; recovery adopts that run without rebuilding or redispatching plugin npm.'
               echo
               echo '```json'
               cat "$RUNNER_TEMP/release-ready/request.json"
@@ -205,7 +205,7 @@ jobs:
             workflowPath: '.github/workflows/aurotrone-release-prepare.yml', workflowEvent: 'workflow_dispatch',
             workflowHeadBranch: env.GITHUB_REF_NAME, workflowSha: env.GITHUB_WORKFLOW_SHA,
             artifactId: artifact.id, artifactName: env.ARTIFACT_NAME, artifactDigest: `sha256:${env.ARTIFACT_DIGEST}`, artifactSizeBytes: artifact.size_in_bytes };
-          appendFileSync(env.GITHUB_STEP_SUMMARY, `## Prepared npm and ClawHub publication\n\nAfter this run succeeds, run **Aurotrone Release Button** at \`${env.GITHUB_REF_NAME}\` with this \`prepared_artifact\` input:\n\n\`\`\`json\n${JSON.stringify(descriptor)}\n\`\`\`\n\nThe button publishes through the existing protected release workflow and waits for canonical ClawHub byte verification. Native app/store and website owners retain their existing release steps.\n`);
+          appendFileSync(env.GITHUB_STEP_SUMMARY, `## Prepared npm and AuroHub publication\n\nAfter this run succeeds, run **Aurotrone Release Button** at \`${env.GITHUB_REF_NAME}\` with this \`prepared_artifact\` input:\n\n\`\`\`json\n${JSON.stringify(descriptor)}\n\`\`\`\n\nThe button publishes through the existing protected release workflow and waits for canonical AuroHub byte verification. Native app/store and website owners retain their existing release steps.\n`);
           NODE
 
   admit_qualification:

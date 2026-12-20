@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join, posix, relative, resolve, sep } from "node:path";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveStateDir } from "../config/state-dir.js";
 import type { OConfig } from "../config/types.o.js";
 import { memoryImportSourceForPath } from "../plugin-sdk/memory-host-markdown.js";

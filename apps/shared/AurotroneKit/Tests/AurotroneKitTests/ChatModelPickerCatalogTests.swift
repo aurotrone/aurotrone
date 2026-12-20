@@ -152,7 +152,7 @@ struct ChatModelPickerCatalogTests {
         let catalog = ChatModelPickerStore.catalog(
             choices: [
                 catalogModel("anthropic/claude-opus-5-5", name: "Opus 5.5"),
-                catalogModel("clawrouter/anthropic/claude-opus-5-5", name: "Claude Opus 5.5"),
+                catalogModel("aurorouter/anthropic/claude-opus-5-5", name: "Claude Opus 5.5"),
                 catalogModel("openai/gpt-6.2-sol", name: "GPT-6.2 Sol"),
                 catalogModel("zai/glm-5.3", name: "GLM 5.3"),
             ],
@@ -161,7 +161,7 @@ struct ChatModelPickerCatalogTests {
             defaultProvider: "anthropic")
 
         #expect(catalog.search("opus").map(\.selectionID) ==
-            ["anthropic/claude-opus-5-5", "clawrouter/anthropic/claude-opus-5-5"])
+            ["anthropic/claude-opus-5-5", "aurorouter/anthropic/claude-opus-5-5"])
         #expect(catalog.search("  SOL ").map(\.selectionID) == ["openai/gpt-6.2-sol"])
         #expect(catalog.search("glm-5").map(\.selectionID) == ["zai/glm-5.3"])
         #expect(catalog.search("Z.AI").map(\.selectionID) == ["zai/glm-5.3"])
@@ -172,7 +172,7 @@ struct ChatModelPickerCatalogTests {
     @Test func `provider names follow the configured name, then the brand table`() {
         let catalog = ChatModelPickerStore.catalog(
             choices: [
-                catalogModel("clawrouter/openai/gpt-6.2-sol"),
+                catalogModel("aurorouter/openai/gpt-6.2-sol"),
                 catalogModel("lmstudio/qwen"),
                 catalogModel("acme-cloud/one"),
                 catalogModel("custom/two", providerName: "Team proxy"),
@@ -180,7 +180,7 @@ struct ChatModelPickerCatalogTests {
             favorites: [],
             recents: [])
 
-        #expect(catalog.providers.map(\.displayName) == ["Acme Cloud", "ClawRouter", "LM Studio", "Team proxy"])
+        #expect(catalog.providers.map(\.displayName) == ["Acme Cloud", "AuroRouter", "LM Studio", "Team proxy"])
     }
 
     @Test func `twenty providers stay sorted with the default first`() {

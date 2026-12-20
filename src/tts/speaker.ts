@@ -1,4 +1,4 @@
-import { normalizeOptionalString as readString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as readString } from "@aurotrone/normalization-core/string-coerce";
 
 type SpeakerSelectionConfig = Record<string, unknown>;
 

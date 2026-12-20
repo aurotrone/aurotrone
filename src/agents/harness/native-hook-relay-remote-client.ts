@@ -1,5 +1,5 @@
 import { Agent, request } from "node:https";
-import { readRegularFile } from "@o/fs-safe/advanced";
+import { readRegularFile } from "@aurotrone/fs-safe/advanced";
 import type {
   InvokeNativeHookRelayParams,
   NativeHookRelayProcessResponse,

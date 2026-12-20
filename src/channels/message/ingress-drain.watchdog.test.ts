@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createInboundDebouncer } from "../../auto-reply/inbound-debounce.js";
 import { enqueueFollowupRun, scheduleFollowupDrain } from "../../auto-reply/reply/queue.js";

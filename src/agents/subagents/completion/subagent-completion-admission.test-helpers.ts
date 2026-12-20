@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, vi } from "vitest";
 import { sha256Hex } from "../../../infra/crypto-digest.js";
 import { loadPendingSessionDeliveries } from "../../../infra/session-delivery-queue-storage.js";

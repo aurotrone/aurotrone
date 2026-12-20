@@ -1,10 +1,10 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import {
   normalizeOptionalLowercaseString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { z } from "zod";
 import { resolveStateDir } from "../config/state-dir.js";
 import { LEGACY_IMPLICIT_AGENT_ID } from "../routing/session-key.js";

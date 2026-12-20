@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { expect, test } from "vitest";
 import type { WebSocket } from "ws";
 import {

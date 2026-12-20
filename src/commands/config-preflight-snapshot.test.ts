@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core";
-import * as retry from "@o/retry";
+import { expectDefined } from "@aurotrone/normalization-core";
+import * as retry from "@aurotrone/retry";
 import { expect, it, vi } from "vitest";
 import { expectBytesEqual, expectFilesEqual } from "../../test/helpers/file-snapshots.js";
 import { createDeferred } from "../../test/helpers/promise.js";

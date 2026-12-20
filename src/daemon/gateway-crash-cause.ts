@@ -1,5 +1,5 @@
 import { constants } from "node:os";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import type { GatewayCrashEvidence, GatewayCrashRecord } from "../infra/gateway-crash.js";
 import { execFileUtf8 } from "./exec-file.js";
 

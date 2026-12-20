@@ -1,8 +1,8 @@
 import { isUtf8 } from "node:buffer";
 import fs from "node:fs";
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { z } from "zod";
 import { note } from "../../packages/terminal-core/src/note.js";
 import type { OConfig } from "../config/types.o.js";

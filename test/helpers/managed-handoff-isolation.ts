@@ -9,9 +9,9 @@ import { threadId } from "node:worker_threads";
 import {
   isPathInsideWithRealpath,
   normalizeWindowsPathForComparison,
-} from "@o/fs-safe/path";
+} from "@aurotrone/fs-safe/path";
 
-type SecureTempResolver = typeof import("@o/fs-safe/secure-temp-root").resolveSecureTempRoot;
+type SecureTempResolver = typeof import("@aurotrone/fs-safe/secure-temp-root").resolveSecureTempRoot;
 type Binding = Readonly<{
   directory: string;
   databasePath: string;
@@ -188,8 +188,8 @@ export function installManagedHandoffTestBinding(binding: Binding) {
       resolve(specifier, context, nextResolve) {
         const original = nextResolve(specifier, context);
         if (
-          specifier !== "@o/fs-safe/temp" &&
-          specifier !== "@o/fs-safe/secure-temp-root"
+          specifier !== "@aurotrone/fs-safe/temp" &&
+          specifier !== "@aurotrone/fs-safe/secure-temp-root"
         ) {
           return original;
         }
@@ -201,8 +201,8 @@ export function installManagedHandoffTestBinding(binding: Binding) {
     });
   }
   const temp = createRequire(import.meta.url)(
-    "@o/fs-safe/secure-temp-root",
-  ) as typeof import("@o/fs-safe/secure-temp-root");
+    "@aurotrone/fs-safe/secure-temp-root",
+  ) as typeof import("@aurotrone/fs-safe/secure-temp-root");
   assert.equal(
     temp.resolveSecureTempRoot({
       preferredDir: "/tmp/o",

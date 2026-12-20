@@ -1,4 +1,4 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import type { SessionArchivedFilter, SessionListOptions } from "../../lib/sessions/index.ts";
 import { parseAgentSessionKey } from "../../lib/sessions/session-key.ts";
 import { SESSIONS_PAGE_DEFAULT_LIMIT } from "../../lib/sessions/session-requests.ts";

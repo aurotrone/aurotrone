@@ -410,14 +410,14 @@ describe("config strict validation", () => {
       const raw = {
         plugins: {
           entries: {
-            "lossless-claw": { config: { summaryModel } },
+            "lossless-auro": { config: { summaryModel } },
           },
         },
       };
       const issues = findLegacyConfigIssues(raw);
 
       expect(issuePaths(issues)).toEqual(expectedPaths);
-      expect(raw.plugins.entries["lossless-claw"].config.summaryModel).toBe(summaryModel);
+      expect(raw.plugins.entries["lossless-auro"].config.summaryModel).toBe(summaryModel);
       expect(raw).not.toHaveProperty("agents");
     },
   );

@@ -1,4 +1,4 @@
-import type { CanvasDocumentViewResult } from "@o/gateway-protocol";
+import type { CanvasDocumentViewResult } from "@aurotrone/gateway-protocol";
 import { Show } from "solid-js";
 import { formatUiError } from "../lib/format-error.ts";
 import { t } from "../lib/reactive/i18n.ts";

@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { resolveRequiredOsHomeDir } from "../../infra/home-dir.js";
 import { readMiniMaxCliCredentialsCached } from "../cli-credentials.js";
 import { EXTERNAL_CLI_SYNC_TTL_MS, MINIMAX_CLI_PROFILE_ID, authProfilesLog } from "./constants.js";

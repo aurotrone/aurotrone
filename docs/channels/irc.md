@@ -14,7 +14,7 @@ Install the official IRC plugin, then configure it under `channels.irc`.
 1. Install the plugin:
 
 ```bash
-aurotrone plugins install @o/irc
+aurotrone plugins install @aurotrone/irc
 ```
 
 2. Set at least host, nick, and the channels to join in `~/.aurotrone/aurotrone.json`:

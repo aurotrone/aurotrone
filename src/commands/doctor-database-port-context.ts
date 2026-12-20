@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { z } from "zod";
 import { collectIncludePathsRecursive } from "../config/includes-scan.js";
 import { readConfigFileSnapshotForWrite } from "../config/io.js";

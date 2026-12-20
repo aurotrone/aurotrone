@@ -118,14 +118,14 @@ function runAssertInstalled({
   env?: NodeJS.ProcessEnv;
   inspectPayload?: ReturnType<typeof fullSurfaceInspectPayload>;
   surfaceMode?: string;
-  source?: "npm" | "clawhub";
+  source?: "npm" | "aurohub";
   installPathRelative?: string;
   standaloneHost?: boolean;
 } = {}) {
   const { parent, home, scratchRoot } = scanFixture();
   const label = "installed";
   const pluginId = "o-kitchen-sink-fixture";
-  const spec = "@o/kitchen-sink@latest";
+  const spec = "@aurotrone/kitchen-sink@latest";
   const installPath =
     source === "npm"
       ? path.join(parent, "install")
@@ -153,15 +153,15 @@ function runAssertInstalled({
       [pluginId]: {
         installPath,
         source,
-        spec: source === "npm" ? spec : `clawhub:${spec}`,
-        resolvedSpec: source === "npm" ? spec : `clawhub:${spec}`,
+        spec: source === "npm" ? spec : `aurohub:${spec}`,
+        resolvedSpec: source === "npm" ? spec : `aurohub:${spec}`,
         resolvedVersion: "1.0.0",
-        ...(source === "clawhub"
+        ...(source === "aurohub"
           ? {
               artifactFormat: "zip",
               artifactKind: "legacy-zip",
-              clawhubFamily: "code-plugin",
-              clawhubPackage: "@o/kitchen-sink",
+              aurohubFamily: "code-plugin",
+              aurohubPackage: "@aurotrone/kitchen-sink",
               integrity: "sha256-test",
               resolvedAt: 1,
               version: "1.0.0",
@@ -169,8 +169,8 @@ function runAssertInstalled({
                 ? {
                     artifactKind: "npm-pack",
                     artifactFormat: "tgz",
-                    clawpackSha256: "digest",
-                    clawpackSize: 0,
+                    auropackSha256: "digest",
+                    auropackSize: 0,
                     npmIntegrity: "integrity",
                     npmShasum: "shasum",
                     npmTarballName: "package.tgz",
@@ -270,9 +270,9 @@ function serverFixture(parent: string) {
   const env = {
     FAKE_BIN: path.join(parent, "bin"),
     SCRATCH_ROOT: path.join(parent, "scratch"),
-    FIXTURE_DIR: path.join(parent, "scratch", "clawhub-fixture"),
+    FIXTURE_DIR: path.join(parent, "scratch", "aurohub-fixture"),
     KITCHEN_SINK_TMP_DIR: path.join(parent, "scratch"),
-    AUROTRONE_CLAWHUB_FIXTURE_WAIT_ATTEMPTS: "1",
+    AUROTRONE_AUROHUB_FIXTURE_WAIT_ATTEMPTS: "1",
   };
   for (const dir of [env.FAKE_BIN, env.FIXTURE_DIR]) {
     mkdirSync(dir, { recursive: true });
@@ -306,7 +306,7 @@ it("bounds expected-failure output before matching failure diagnostics", () => {
     {
       KITCHEN_SINK_EXPECT_FAILURE_OUTPUT_MAX_BYTES: "64",
       KITCHEN_SINK_SOURCE: "npm",
-      KITCHEN_SINK_SPEC: "npm:@o/kitchen-sink@0.0.0",
+      KITCHEN_SINK_SPEC: "npm:@aurotrone/kitchen-sink@0.0.0",
     },
     [outputPath],
   );
@@ -447,19 +447,19 @@ it("keeps inspection failure details private when the canonical redactor fails",
   expect(result.stderr).not.toContain("DO_NOT_DUMP_REDACTOR_ERROR");
 });
 
-it("rejects ClawHub kitchen-sink install paths that resolve outside managed extensions", () => {
+it("rejects AuroHub kitchen-sink install paths that resolve outside managed extensions", () => {
   const result = runAssertInstalled({
-    source: "clawhub",
+    source: "aurohub",
     surfaceMode: "basic",
     installPathRelative: [".o", "extensions", "..", "escaped-kitchen-sink"].join(path.sep),
   });
 
-  expectFailure(result, "kitchen-sink ClawHub install path resolved outside", "stderr");
+  expectFailure(result, "kitchen-sink AuroHub install path resolved outside", "stderr");
 });
 
-it("accepts an external ClawHub package peered to the expected standalone host", () => {
+it("accepts an external AuroHub package peered to the expected standalone host", () => {
   const result = runAssertInstalled({
-    source: "clawhub",
+    source: "aurohub",
     surfaceMode: "basic",
     standaloneHost: true,
   });
@@ -575,9 +575,9 @@ it("includes expected-failure transcripts in the final kitchen-sink log scan", (
 export HOME="$HOME_DIR"
 export KITCHEN_SINK_TMP_DIR="$SCRATCH_ROOT"
 export KITCHEN_SINK_SOURCE=npm
-export KITCHEN_SINK_SPEC=npm:@o/kitchen-sink@0.0.0
+export KITCHEN_SINK_SPEC=npm:@aurotrone/kitchen-sink@0.0.0
 source scripts/e2e/lib/kitchen-sink-plugin/sweep.sh
-run_expect_failure "install/failure" bash -c 'printf "%s\\n" "npm ERR! No matching version @o/kitchen-sink@0.0.0"; exit 1'
+run_expect_failure "install/failure" bash -c 'printf "%s\\n" "npm ERR! No matching version @aurotrone/kitchen-sink@0.0.0"; exit 1'
 test -f "$SCRATCH_ROOT/kitchen-sink-expected-failure-install_failure.log"
 node scripts/e2e/lib/kitchen-sink-plugin/assertions.mjs scan-logs
 `,
@@ -588,8 +588,8 @@ node scripts/e2e/lib/kitchen-sink-plugin/assertions.mjs scan-logs
   expect(result.stdout).toContain("log scan passed");
 });
 
-it("cleans a ClawHub fixture server that times out before readiness", () => {
-  const parent = tempDirs.make("o-kitchen-sink-clawhub-");
+it("cleans a AuroHub fixture server that times out before readiness", () => {
+  const parent = tempDirs.make("o-kitchen-sink-aurohub-");
   const env = serverFixture(parent);
   writeExecutable(path.join(env.FAKE_BIN, "node"), "#!/usr/bin/env bash\nsleep 30\n");
 
@@ -597,11 +597,11 @@ it("cleans a ClawHub fixture server that times out before readiness", () => {
     `
 export PATH="$FAKE_BIN:$PATH"
 source scripts/e2e/lib/kitchen-sink-plugin/sweep.sh
-if start_kitchen_sink_clawhub_fixture_server "$FIXTURE_DIR"; then
+if start_kitchen_sink_aurohub_fixture_server "$FIXTURE_DIR"; then
   echo "fixture unexpectedly became ready" >&2
   exit 1
 fi
-server_pid="$(cat "$FIXTURE_DIR/clawhub-fixture-pid")"
+server_pid="$(cat "$FIXTURE_DIR/aurohub-fixture-pid")"
 kill -0 "$server_pid"
 cleanup_kitchen_sink_sweep
 if kill -0 "$server_pid" 2>/dev/null; then
@@ -615,13 +615,13 @@ test -d "$SCRATCH_ROOT"
   );
 
   expect(result.status).toBe(0);
-  expect(result.output).toContain("Timed out waiting for kitchen-sink ClawHub fixture server.");
+  expect(result.output).toContain("Timed out waiting for kitchen-sink AuroHub fixture server.");
   expect(existsSync(env.FIXTURE_DIR)).toBe(false);
   expect(existsSync(env.SCRATCH_ROOT)).toBe(true);
 });
 
-it("bounds ClawHub fixture server logs on startup timeout", async ({ signal, onTestFinished }) => {
-  const parent = mkdtempSync(path.join(tmpdir(), "o-kitchen-sink-clawhub-log-"));
+it("bounds AuroHub fixture server logs on startup timeout", async ({ signal, onTestFinished }) => {
+  const parent = mkdtempSync(path.join(tmpdir(), "o-kitchen-sink-aurohub-log-"));
   const env = serverFixture(parent);
   const fixtureReadyPath = path.join(parent, "fixture-log-ready");
   let command: ReturnType<typeof runManagedSweep> | undefined;
@@ -636,7 +636,7 @@ it("bounds ClawHub fixture server logs on startup timeout", async ({ signal, onT
     writeExecutable(
       path.join(env.FAKE_BIN, "node"),
       `#!/usr/bin/env bash
-printf 'DO_NOT_DUMP_CLAWHUB_PREFIX\\n'
+printf 'DO_NOT_DUMP_AUROHUB_PREFIX\\n'
 head -c 2048 /dev/zero | tr '\\0' x
 printf '\\nFIXTURE_TAIL_MARKER\\n'
 printf "ready\\n" >&3
@@ -661,7 +661,7 @@ export PATH="$FAKE_BIN:$PATH"
 export AUROTRONE_DOCKER_E2E_LOG_PRINT_BYTES=64
 source scripts/e2e/lib/kitchen-sink-plugin/sweep.sh
 set +e
-start_kitchen_sink_clawhub_fixture_server "$FIXTURE_DIR"
+start_kitchen_sink_aurohub_fixture_server "$FIXTURE_DIR"
 status="$?"
 set -e
 cleanup_kitchen_sink_sweep
@@ -675,7 +675,7 @@ exit "$status"
     expect(result.status).not.toBe(0);
     expect(result.stdout).toContain("truncated: showing last 64");
     expect(result.stdout).toContain("FIXTURE_TAIL_MARKER");
-    expect(result.stdout).not.toContain("DO_NOT_DUMP_CLAWHUB_PREFIX");
+    expect(result.stdout).not.toContain("DO_NOT_DUMP_AUROHUB_PREFIX");
   } finally {
     await close();
   }

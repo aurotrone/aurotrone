@@ -1,5 +1,5 @@
 import { Socket } from "node:net";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { createDeferredCore } from "../../shared/deferred.js";
 import { reclaimAgentExecCgroup } from "../linux-exec-cgroup.js";
 import type { OomSpawnOptions } from "../linux-oom-score-spawn.js";

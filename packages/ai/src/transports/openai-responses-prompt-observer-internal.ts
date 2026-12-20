@@ -1,4 +1,4 @@
-import type { Context } from "@o/llm-core";
+import type { Context } from "@aurotrone/llm-core";
 import type { EasyInputMessage } from "openai/resources/responses/responses.js";
 import { prepareSystemPrompt } from "../utils/system-prompt-cache-boundary.js";
 import {

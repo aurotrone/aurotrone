@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { deserialize } from "node:v8";
 import { MessageChannel, Worker } from "node:worker_threads";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { createDeferred, withTestTimeout } from "../../test/helpers/promise.js";
 import {

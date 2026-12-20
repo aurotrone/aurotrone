@@ -1,4 +1,4 @@
-import { createAiTransportHost, runWithAiTransportHost } from "@o/ai";
+import { createAiTransportHost, runWithAiTransportHost } from "@aurotrone/ai";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
   onTrustedInternalDiagnosticEvent,

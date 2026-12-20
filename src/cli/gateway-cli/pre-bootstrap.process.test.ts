@@ -546,7 +546,7 @@ describe("Gateway config selection before migration admission", () => {
         const pluginDir = path.join(root, "plugins", plugin);
         fs.mkdirSync(pluginDir, { recursive: true });
         writeJson(path.join(pluginDir, "package.json"), {
-          name: `@o/${plugin}`,
+          name: `@aurotrone/${plugin}`,
           version: "1.0.0",
           aurotrone: { extensions: ["./index.js"] },
         });

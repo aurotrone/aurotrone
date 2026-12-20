@@ -31,7 +31,7 @@ it("refuses private route families before hooks and plugin handlers can claim th
   const plugin = responder("plugin");
   const handler = createGatewayHttpRequestHandler({
     clients: new Set(),
-    controlUiBasePath: "/claw",
+    controlUiBasePath: "/auro",
     controlUiEnabled: true,
     resolvedAuth: AUTH_TOKEN,
     getRuntimeConfig: () => ({}),
@@ -41,11 +41,11 @@ it("refuses private route families before hooks and plugin handlers can claim th
   onTestFinished(() => handler.dispose());
   for (const path of [
     "/hooks/wake",
-    "/claw/api/unknown",
-    "/claw/.well-known/o/browser-bootstrap",
+    "/auro/api/unknown",
+    "/auro/.well-known/o/browser-bootstrap",
     "/readyz",
     "/healthz/private",
-    "/claw/sw.js",
+    "/auro/sw.js",
     "/mcp-app",
     "/__o__/worker/ws",
   ]) {
@@ -67,7 +67,7 @@ it("allows declared panels without letting plugin routes claim native documents"
   for (const route of [
     { pluginId: "panel", path: "/reports", match: "prefix", auth: "gateway" },
     { pluginId: "webhook", path: "/webhook", match: "prefix", auth: "plugin" },
-    { pluginId: "webhook", path: "/claw/settings/plugins", match: "exact", auth: "plugin" },
+    { pluginId: "webhook", path: "/auro/settings/plugins", match: "exact", auth: "plugin" },
   ] as const) {
     registry.httpRoutes.push({ ...route, source: "fixture", handler: () => true });
   }
@@ -87,15 +87,15 @@ it("allows declared panels without letting plugin routes claim native documents"
     for (const [path, owner] of [
       ["/reports/asset.js", "plugin-panel"],
       ["/webhook/event", undefined],
-      ["/claw/settings/plugins", "document"],
-      ["/claw/assets/app.js", "document"],
+      ["/auro/settings/plugins", "document"],
+      ["/auro/assets/app.js", "document"],
       ["/api/chat/media/outgoing/file", "outgoing-media"],
       ["/api/artifacts/download/connection/ticket", "artifact"],
       ["/__o__/board/session/widget/index.html", "board"],
-      ["/claw/__o__/plugins/control-ui/plugin/revision/app.js", "native-assets"],
+      ["/auro/__o__/plugins/control-ui/plugin/revision/app.js", "native-assets"],
     ] as const) {
       expect(
-        resolveRemoteControlUiHttpRoute(remoteRequest(path), "/claw", ["operator.read"]),
+        resolveRemoteControlUiHttpRoute(remoteRequest(path), "/auro", ["operator.read"]),
         path,
       ).toBe(owner);
     }

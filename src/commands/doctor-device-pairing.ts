@@ -1,4 +1,4 @@
-import { normalizeUniqueSingleOrTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueSingleOrTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { formatCliCommand } from "../cli/command-format.js";
 import { quoteCliArg } from "../cli/quote-cli-arg.js";

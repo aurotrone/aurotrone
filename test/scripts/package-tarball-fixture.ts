@@ -12,7 +12,7 @@ import { resolveNpmRunner } from "../../scripts/npm-runner.mts";
 import { resolvePnpmRunner } from "../../scripts/pnpm-runner.mts";
 
 export const AI_RUNTIME_PACKAGE_JSON = JSON.stringify({
-  name: "@o/ai",
+  name: "@aurotrone/ai",
   version: "2026.6.11",
   exports: {
     ".": { import: "./dist/index.mjs" },
@@ -25,19 +25,19 @@ export const AI_RUNTIME_PACKAGE_JSON = JSON.stringify({
 });
 export const AI_RUNTIME_FILES = {
   "dist/index.js": "export {};\n",
-  "node_modules/@o/ai/package.json": AI_RUNTIME_PACKAGE_JSON,
-  "node_modules/@o/ai/dist/index.mjs": "export {};\n",
-  "node_modules/@o/ai/dist/providers.mjs": "export {};\n",
-  "node_modules/@o/ai/dist/transports.mjs": "export {};\n",
-  "node_modules/@o/ai/dist/internal/openai-responses-payload-policy.mjs": "export {};\n",
-  "node_modules/@o/ai/dist/internal/runtime.mjs": "export {};\n",
-  "node_modules/@o/ai/dist/internal/tool-schema.mjs": "export {};\n",
-  "node_modules/@o/ai/dist/internal/env-api-keys.mjs": "export {};\n",
+  "node_modules/@aurotrone/ai/package.json": AI_RUNTIME_PACKAGE_JSON,
+  "node_modules/@aurotrone/ai/dist/index.mjs": "export {};\n",
+  "node_modules/@aurotrone/ai/dist/providers.mjs": "export {};\n",
+  "node_modules/@aurotrone/ai/dist/transports.mjs": "export {};\n",
+  "node_modules/@aurotrone/ai/dist/internal/openai-responses-payload-policy.mjs": "export {};\n",
+  "node_modules/@aurotrone/ai/dist/internal/runtime.mjs": "export {};\n",
+  "node_modules/@aurotrone/ai/dist/internal/tool-schema.mjs": "export {};\n",
+  "node_modules/@aurotrone/ai/dist/internal/env-api-keys.mjs": "export {};\n",
 };
 export const BUNDLED_AI_PACKAGE_OPTIONS = {
   packageJson: {
-    dependencies: { "@o/ai": "2026.6.11" },
-    bundleDependencies: ["@o/ai"],
+    dependencies: { "@aurotrone/ai": "2026.6.11" },
+    bundleDependencies: ["@aurotrone/ai"],
   },
 };
 export const CODE_MODE_WORKER_PATH = "dist/agents/code-mode.worker.js";

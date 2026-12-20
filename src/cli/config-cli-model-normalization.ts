@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { normalizeSubmittedConfigModelRefs } from "../config/model-input-normalization.js";
 import { normalizeAgentModelRefForConfig } from "../config/model-input.js";
 import type { OConfig } from "../config/types.o.js";

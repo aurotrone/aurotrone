@@ -286,7 +286,7 @@ test "$NPM_CONFIG_REGISTRY" = https://candidate.example.invalid
     expect(result.stdout.trim().split("\n")).toEqual([
       ...plugins.map(
         (plugin) =>
-          `install:aurotrone -- plugins install @o/${plugin}@${companionVersion} --force`,
+          `install:aurotrone -- plugins install @aurotrone/${plugin}@${companionVersion} --force`,
       ),
       ...(installExit ? [] : ["start"]),
     ]);

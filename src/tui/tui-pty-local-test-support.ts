@@ -300,7 +300,7 @@ export async function prepareLocalAuthProviderFixture(params: {
   await mkdir(pluginDir, { recursive: true });
   await Promise.all([
     writeJsonFixture(path.join(pluginDir, "package.json"), {
-      name: "@o/t05-local-auth-fixture",
+      name: "@aurotrone/t05-local-auth-fixture",
       version: "0.0.0",
       type: "module",
       aurotrone: { extensions: ["./index.js"] },

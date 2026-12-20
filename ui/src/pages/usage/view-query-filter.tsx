@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { createMemo } from "solid-js";
 import type { extractQueryTerms } from "../../../../src/shared/usage-query.js";
 import type { OverlayPlacement } from "../../components/overlay-anchor.ts";

@@ -52,7 +52,7 @@ type BodyScenario = {
 type SourceCommit = NonNullable<BodyScenario["sourceCommits"]>[number];
 const person = (name: string, email = `${name.toLowerCase()}@example.com`) => ({ name, email });
 const contributor = person("Contributor");
-const robot = { name: "roboclaw-bot", email: "309084314+roboclaw-bot@users.noreply.github.com" };
+const robot = { name: "roboauro-bot", email: "309084314+roboauro-bot@users.noreply.github.com" };
 const refreshAuthor = { name: "Refresh Author", email: "refresh@example.com" };
 const source = (
   message: string,
@@ -548,7 +548,7 @@ describePosix("native squash attribution", () => {
           ),
         ],
         previewBody:
-          "Repair summary\n\nCo-authored-by: Takhoffman <781889+Takhoffman@users.noreply.github.com>\nCo-authored-by: roboclaw-bot <309084314+roboclaw-bot@users.noreply.github.com>",
+          "Repair summary\n\nCo-authored-by: Takhoffman <781889+Takhoffman@users.noreply.github.com>\nCo-authored-by: roboauro-bot <309084314+roboauro-bot@users.noreply.github.com>",
         overrideBody:
           "Worked on by:\n- @Takhoffman\n\nCo-authored-by: Takhoffman <781889+Takhoffman@users.noreply.github.com>\n",
       },
@@ -559,7 +559,7 @@ describePosix("native squash attribution", () => {
       {
         sourceCommits: [source("Repair", robot)],
         previewBody:
-          "Repair\n\nCo-authored-by: roboclaw-bot <309084314+roboclaw-bot@users.noreply.github.com>",
+          "Repair\n\nCo-authored-by: roboauro-bot <309084314+roboauro-bot@users.noreply.github.com>",
       },
       "Repair\n",
     ],
@@ -685,7 +685,7 @@ describePosix("native squash attribution", () => {
       {
         sourceCommits: [source("Repair", robot)],
         previewBody:
-          "Repair\n\nCo-authored-by: roboclaw-bot <309084314+roboclaw-bot@users.noreply.github.com>",
+          "Repair\n\nCo-authored-by: roboauro-bot <309084314+roboauro-bot@users.noreply.github.com>",
         previewQueue: true,
       },
       "Cannot queue",
@@ -876,9 +876,9 @@ describePosix("native squash attribution", () => {
 
   it.each([
     { name: "Codex", email: "codex@openai.com" },
-    { name: "roboclaw-bot", email: "309084314+roboclaw-bot@users.noreply.github.com" },
-    { name: "RoboClaw", email: "services+roboclaw@o.org" },
-    { name: "clawsweeper", email: "274271284+clawsweeper[bot]@users.noreply.github.com" },
+    { name: "roboauro-bot", email: "309084314+roboauro-bot@users.noreply.github.com" },
+    { name: "RoboAuro", email: "services+roboauro@o.org" },
+    { name: "aurosweeper", email: "274271284+aurosweeper[bot]@users.noreply.github.com" },
   ])(
     "omits machine author preview credit from a reviewed body while retaining human authors: %j",
     (machine) => {
@@ -900,14 +900,14 @@ describePosix("native squash attribution", () => {
     "Co-authored-by: Amp <amp@ampcode.com>",
     "Co-authored-by: Codex <codex@openai.com>",
     "Co-authored-by: Trae Solo <solo-agent@trae.ai>",
-    "Co-authored-by: roboclaw-bot <309084314+roboclaw-bot@users.noreply.github.com>",
-    "Co-authored-by: RoboClaw <services+roboclaw@o.org>",
-    "Co-authored-by: clawsweeper <274271284+clawsweeper[bot]@users.noreply.github.com>",
+    "Co-authored-by: roboauro-bot <309084314+roboauro-bot@users.noreply.github.com>",
+    "Co-authored-by: RoboAuro <services+roboauro@o.org>",
+    "Co-authored-by: aurosweeper <274271284+aurosweeper[bot]@users.noreply.github.com>",
     "Co-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>",
     "Co-authored-by: Copilot <198982749+Copilot@users.noreply.github.com>",
     "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
     "Co-authored-by: Codex <noreply@openai.com>",
-    "Co-authored-by: Any App <1274271284+clawsweeper[bot]@users.noreply.github.com>",
+    "Co-authored-by: Any App <1274271284+aurosweeper[bot]@users.noreply.github.com>",
   ])("omits imported machine credit while preserving human credit: %j", (machineCredit) => {
     const humanCredit = [
       "Co-authored-by: Claude <claude@example.com>",
@@ -925,21 +925,21 @@ describePosix("native squash attribution", () => {
       "Co-authored-by: Trae Solo <solo-agent@example.com>",
       "Co-authored-by: Human <person@trae.ai>",
       "Co-authored-by: Other <solo-agent@trae.ai.example.org>",
-      "Co-authored-by: roboclaw-bot <human@example.com>",
-      "Co-authored-by: RoboClaw <person@o.org>",
-      "Co-authored-by: Other <services+roboclaw@o.org.example.org>",
+      "Co-authored-by: roboauro-bot <human@example.com>",
+      "Co-authored-by: RoboAuro <person@o.org>",
+      "Co-authored-by: Other <services+roboauro@o.org.example.org>",
       "Co-authored-by: Human <781889+Takhoffman@users.noreply.github.com>",
-      "Co-authored-by: Other <309084314+roboclaw-bot@users.noreply.github.com.example.org>",
-      "Co-authored-by: Other <1309084314+roboclaw-bot@users.noreply.github.com>",
-      "Co-authored-by: Other <309084314+roboclaw-bot-human@users.noreply.github.com>",
-      "Co-authored-by: clawsweeper <human@example.com>",
+      "Co-authored-by: Other <309084314+roboauro-bot@users.noreply.github.com.example.org>",
+      "Co-authored-by: Other <1309084314+roboauro-bot@users.noreply.github.com>",
+      "Co-authored-by: Other <309084314+roboauro-bot-human@users.noreply.github.com>",
+      "Co-authored-by: aurosweeper <human@example.com>",
       "Co-authored-by: Human <274271284+human@users.noreply.github.com>",
-      "Co-authored-by: Other <274271284+clawsweeper[bot]@users.noreply.github.com.example.org>",
+      "Co-authored-by: Other <274271284+aurosweeper[bot]@users.noreply.github.com.example.org>",
       "Co-authored-by: Copilot <copilot@example.com>",
       "Co-authored-by: Human <1223556219+copilot@users.noreply.github.com>",
       "Co-authored-by: Other <person[bot]@example.com>",
       "Co-authored-by: Other <209825114+claude[bot]@users.noreply.github.com.example.org>",
-      "Co-authored-by: Other <274271284+clawsweeperbot@users.noreply.github.com>",
+      "Co-authored-by: Other <274271284+aurosweeperbot@users.noreply.github.com>",
     ].join("\n");
     const server = "Co-authored-by: Server <server@example.com>";
     const result = prepareBody({
@@ -964,9 +964,9 @@ describePosix("native squash attribution", () => {
     "Reviewed correction.\n\nCo-authored-by: Amp <amp@ampcode.com>\n",
     "Reviewed correction.\n\nCo-authored-by: Codex <codex@openai.com>\n",
     "Reviewed correction.\n\nCo-authored-by: Trae Solo <solo-agent@trae.ai>\n",
-    "Reviewed correction.\n\nCo-authored-by: roboclaw-bot <309084314+roboclaw-bot@users.noreply.github.com>\n",
-    "Reviewed correction.\n\nCo-authored-by: RoboClaw <services+roboclaw@o.org>\n",
-    "Reviewed correction.\n\nCo-authored-by: clawsweeper <274271284+clawsweeper[bot]@users.noreply.github.com>\n",
+    "Reviewed correction.\n\nCo-authored-by: roboauro-bot <309084314+roboauro-bot@users.noreply.github.com>\n",
+    "Reviewed correction.\n\nCo-authored-by: RoboAuro <services+roboauro@o.org>\n",
+    "Reviewed correction.\n\nCo-authored-by: aurosweeper <274271284+aurosweeper[bot]@users.noreply.github.com>\n",
   ])("rejects a reviewed body that contains machine credit: %j", (overrideBody) => {
     const machineCredit = "Co-authored-by: Claude <noreply@anthropic.com>";
     const result = prepareBody({

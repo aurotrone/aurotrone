@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { prepareInternalGetReplyOptions } from "../auto-reply/reply/get-reply.types.js";
 import { withAdminIngress } from "../channels/message-access/operator-authority.test-support.js";
@@ -58,7 +58,7 @@ import {
 const principal = (peer: string): OIdTunnelPrincipal => ({
   kind: "owner",
   peerKey: `iroh:${peer.repeat(32)}`,
-  authority: { clawId: "stream-claw", rootPub: "stream-root", listedSeq: 1 },
+  authority: { auroId: "stream-auro", rootPub: "stream-root", listedSeq: 1 },
 });
 const source = (snapshot: OperatorRunRecoverySnapshot) => ({
   version: 1 as const,
@@ -602,7 +602,7 @@ it("refuses OCID recovery without the original private process source", async ()
     kind: "owner",
     peerKey: `iroh:${"dc".repeat(32)}`,
     authority: {
-      clawId: "host-stream-claw",
+      auroId: "host-stream-auro",
       rootPub: "host-stream-root",
       listedSeq: 2,
       ownerDevice: "host-owner",

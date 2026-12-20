@@ -40,10 +40,10 @@ export function assertAppContainerSpawnSupported(stdio?: StdioOptions): void {
   if (!checked) {
     checked = true;
     try {
-      const tokenModule = createRequire(import.meta.url)("@o/proc-safe/windows-token");
+      const tokenModule = createRequire(import.meta.url)("@aurotrone/proc-safe/windows-token");
       const { readCurrentAppContainerSid } =
         // SAFETY: this exact pinned CommonJS subpath implements the imported declaration.
-        tokenModule as typeof import("@o/proc-safe/windows-token");
+        tokenModule as typeof import("@aurotrone/proc-safe/windows-token");
       const sid = readCurrentAppContainerSid();
       const uv = process.versions.uv;
       const major = Number(uv.split(".")[0]);

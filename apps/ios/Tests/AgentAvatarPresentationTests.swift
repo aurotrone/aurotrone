@@ -80,7 +80,7 @@ struct AgentAvatarPresentationTests {
                 if GatewayWebSocketTestSupport.requestMethod(from: message) == "agent.identity.get" {
                     let agentID = try await requests.record(message)
                     let identity = agentID == "main"
-                        ? AgentIdentityResult(agentid: agentID, name: "Molty", namesource: "workspace", avatar: "P")
+                        ? AgentIdentityResult(agentid: agentID, name: "Auro", namesource: "workspace", avatar: "P")
                         : AgentIdentityResult(agentid: agentID, name: "Assistant", namesource: "default", avatar: "A")
                     payload = try String(bytes: JSONEncoder().encode(identity), encoding: .utf8) ?? "{}"
                 }
@@ -116,9 +116,9 @@ struct AgentAvatarPresentationTests {
 
             let live = try #require(model.agentAvatarImage(for: "main"))
             #expect(model.cachedAgentIdentities.images["main"] === live)
-            #expect(model.chatAgentName == "Molty")
-            #expect(model.chatAgentKnownName(for: "main") == "Molty")
-            #expect(model.chatPresentation.presentationAgentName == "Molty")
+            #expect(model.chatAgentName == "Auro")
+            #expect(model.chatAgentKnownName(for: "main") == "Auro")
+            #expect(model.chatPresentation.presentationAgentName == "Auro")
             // The Gateway's "Assistant" placeholder is not an identity; the roster name stays.
             #expect(model.chatAgentDisplayName(for: "ops") == "Operations")
             #expect(await requests.agentIDs.sorted() == ["main", "ops"])
@@ -128,9 +128,9 @@ struct AgentAvatarPresentationTests {
                 Self.agent(id: "main", name: "main", identity: portrait),
                 Self.agent(id: "ops", name: "Ops team", identity: nil),
             ]
-            #expect(model.chatAgentName == "Molty")
+            #expect(model.chatAgentName == "Auro")
             await model.refreshAgentAvatars(model.agentAvatarRequest)
-            #expect(model.chatAgentName == "Molty")
+            #expect(model.chatAgentName == "Auro")
             #expect(model.chatAgentDisplayName(for: "ops") == "Ops team")
             #expect(await requests.agentIDs.sorted() == ["main", "ops", "ops"])
             await model.makeChatOfflineStore()?.storeAgentIdentities([])
@@ -158,7 +158,7 @@ struct AgentAvatarPresentationTests {
             OChatCachedAgentIdentity(
                 agentID: "main",
                 rosterName: "main",
-                identityName: "Molty",
+                identityName: "Auro",
                 emoji: nil,
                 isDefault: true,
                 avatar: portrait),
@@ -178,8 +178,8 @@ struct AgentAvatarPresentationTests {
         // Nothing has come from the Gateway yet, so nothing may draw a placeholder.
         #expect(model.gatewayAgents.isEmpty)
         #expect(model.displayAgents.map(\.id) == ["main", "ops"])
-        #expect(model.chatAgentDisplayName(for: "main") == "Molty")
-        #expect(model.chatAgentDisplayName(for: "") == "Molty")
+        #expect(model.chatAgentDisplayName(for: "main") == "Auro")
+        #expect(model.chatAgentDisplayName(for: "") == "Auro")
         #expect(model.chatAgentDisplayName(for: "ops") == "Operations")
         #expect(model.agentAvatarImage(for: "main")?.size == CGSize(width: 24, height: 24))
         #expect(model.agentAvatarImage(for: "ops") == nil)

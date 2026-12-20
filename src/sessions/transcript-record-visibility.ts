@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { RUNTIME_CONTEXT_CUSTOM_TYPE } from "../llm/types.js";
 
 export function isVisibleTranscriptRecord(value: unknown): value is Record<string, unknown> {

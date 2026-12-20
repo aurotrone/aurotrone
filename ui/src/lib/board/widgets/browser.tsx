@@ -1,5 +1,5 @@
-import type { BoardGetParams } from "@o/gateway-protocol";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import type { BoardGetParams } from "@aurotrone/gateway-protocol";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, createSignal, Errored, Loading, onSettled, Show } from "solid-js";
 import { resolveControlUiAuthToken } from "../../../app/control-ui-auth.ts";
 import {

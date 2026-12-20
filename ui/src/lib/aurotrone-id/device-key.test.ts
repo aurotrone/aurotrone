@@ -14,9 +14,9 @@ describe("owner device key storage", () => {
   });
 
   it("stores the owner key before it is used, and reuses it afterwards", async () => {
-    const first = await ensureOwnerDeviceSigner("synthetic-claw");
-    expect((await loadOwnerDeviceSigner("synthetic-claw"))?.publicKey).toEqual(first.publicKey);
-    expect((await ensureOwnerDeviceSigner("synthetic-claw")).publicKey).toEqual(first.publicKey);
+    const first = await ensureOwnerDeviceSigner("synthetic-auro");
+    expect((await loadOwnerDeviceSigner("synthetic-auro"))?.publicKey).toEqual(first.publicKey);
+    expect((await ensureOwnerDeviceSigner("synthetic-auro")).publicKey).toEqual(first.publicKey);
   });
 
   it("fails when the transaction aborts after the write succeeded", async () => {
@@ -29,7 +29,7 @@ describe("owner device key storage", () => {
       request.addEventListener("success", () => this.transaction.abort());
       return request;
     });
-    await expect(ensureOwnerDeviceSigner("synthetic-claw")).rejects.toThrow();
-    expect(await loadOwnerDeviceSigner("synthetic-claw")).toBeUndefined();
+    await expect(ensureOwnerDeviceSigner("synthetic-auro")).rejects.toThrow();
+    expect(await loadOwnerDeviceSigner("synthetic-auro")).toBeUndefined();
   });
 });

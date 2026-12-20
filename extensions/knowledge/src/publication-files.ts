@@ -1,6 +1,6 @@
 import * as fs from "node:fs";
 import path from "node:path";
-import { retainEntryForPublication } from "@o/fs-safe/advanced";
+import { retainEntryForPublication } from "@aurotrone/fs-safe/advanced";
 import { syncKnowledgeDirectory } from "./directory-sync.js";
 import { RECORD_MAX_BYTES, AUXILIARY_MAX_BYTES } from "./limits.js";
 import { digest, MAX_ENTRIES, stampedScanEntry, type ScanDirectories } from "./scan-primitives.js";

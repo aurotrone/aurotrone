@@ -1,17 +1,17 @@
 import { fingerprint } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import type { PreparedMemberRole } from "./member-profile-role-contract.js";
 import { retainMemberProfiles, type OIdMemberProfiles } from "./member-profiles.js";
 import type { MemberRecoveryUse } from "./member-recovery-use-contract.js";
 import { describeMemberDevices } from "./membership-views.js";
 
 export async function retainMemberRecoveryUses(
-  previous: StoredClaw | undefined,
-  candidate: StoredClaw,
+  previous: StoredAuro | undefined,
+  candidate: StoredAuro,
   profiles: OIdMemberProfiles,
   memberRolesEnabled: () => boolean,
   requestedRoles?: ReadonlyMap<string, string>,
-): Promise<{ record: StoredClaw; roles: PreparedMemberRole[]; assertCurrent: () => void }> {
+): Promise<{ record: StoredAuro; roles: PreparedMemberRole[]; assertCurrent: () => void }> {
   const retained = await retainMemberProfiles(
     previous,
     candidate,

@@ -1,10 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import { expectDefined } from "@o/normalization-core";
-import { ok, type Result } from "@o/normalization-core/result";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { ok, type Result } from "@aurotrone/normalization-core/result";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { MediaUnderstandingSkipError } from "../../packages/media-understanding-common/src/errors.js";
 import { normalizeMediaExecutionProviderId } from "../../packages/media-understanding-common/src/provider-id.js";
 import type {

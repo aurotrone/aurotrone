@@ -1,4 +1,4 @@
-import type { BackupRunRecord, BackupStatusResult } from "@o/gateway-protocol";
+import type { BackupRunRecord, BackupStatusResult } from "@aurotrone/gateway-protocol";
 import { expect, it, vi } from "vitest";
 import { createDeferred, withinTest } from "../../../../test/helpers/promise.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

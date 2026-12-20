@@ -62,7 +62,7 @@ it("summarizes config, agents, model, tools, and gateway", async () => {
   expect(overview.agents.map((agent) => agent.id)).toEqual(["main", "work"]);
   expect(overview.tools.apiKeys).toEqual({ openai: false, anthropic: false });
   expect(overview.references.docsPath).toMatch(/docs$/);
-  expect(overview.references.sourceUrl).toBe("https://github.com/o/o");
+  expect(overview.references.sourceUrl).toBe("https://github.com/aurotrone/aurotrone");
   expect(formatOverview(overview)).toContain('Next: run "gateway status" or "restart gateway"');
   const startup = formatSystemAgentStartupMessage(overview);
   expect(startup).toContain("Hi, I'm Aurotrone — caretaker");
@@ -138,7 +138,7 @@ it("fails closed in startup copy when inference is unavailable", () => {
     config: { path: "/tmp/aurotrone.json", exists: true, valid: true, issues: [], hash: null },
     references: {
       docsUrl: "https://docs.o.ai",
-      sourceUrl: "https://github.com/o/o",
+      sourceUrl: "https://github.com/aurotrone/aurotrone",
     },
     agents: [{ id: "main", isDefault: true }],
     defaultAgentId: "main",

@@ -2,9 +2,9 @@ import {
   ErrorCodes,
   GatewayProtocolRequestError,
   isGatewayProtocolResponseError,
-} from "@o/gateway-client/browser";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/gateway-client/browser";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { CronAddResult } from "../../../../packages/gateway-protocol/src/schema/cron.types.js";
 import { GATEWAY_OWNER_PROFILE_ID } from "../../../../packages/gateway-protocol/src/schema/user-profile-constants.js";
 import type { CronReviewOffer } from "../../../../src/cron/review/review.js";

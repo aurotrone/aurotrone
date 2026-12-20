@@ -3,8 +3,8 @@ import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { walkDirectory } from "@o/fs-safe/walk";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   comparePackageDistContentInventory,
   PACKAGE_DIST_CONTENT_INVENTORY_RELATIVE_PATH,

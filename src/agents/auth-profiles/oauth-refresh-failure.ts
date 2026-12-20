@@ -1,10 +1,10 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import {
   asOptionalObjectRecord,
   asOptionalRecord,
   readStringField,
-} from "@o/normalization-core/record-coerce";
-import { normalizeBoundedOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeBoundedOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeForLog } from "../../../packages/terminal-core/src/ansi.js";
 import { formatCliCommand } from "../../cli/command-format.js";
 import { materializeErrorStack } from "../../infra/error-graph-internal.js";

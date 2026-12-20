@@ -18,8 +18,8 @@ IMAGE_NAME="$(docker_e2e_resolve_image "o-kitchen-sink-plugin-e2e" AUROTRONE_KIT
 AUROTRONE_DOCKER_E2E_LOG_PRINT_BYTES="$(
   docker_e2e_read_positive_int_env AUROTRONE_DOCKER_E2E_LOG_PRINT_BYTES 65536
 )"
-CLAW_HUB_FIXTURE_WAIT_ATTEMPTS="$(
-  docker_e2e_read_positive_int_env AUROTRONE_CLAWHUB_FIXTURE_WAIT_ATTEMPTS 600
+AURO_HUB_FIXTURE_WAIT_ATTEMPTS="$(
+  docker_e2e_read_positive_int_env AUROTRONE_AUROHUB_FIXTURE_WAIT_ATTEMPTS 600
 )"
 
 AUROTRONE_TEST_STATE_SCRIPT_B64="$(docker_e2e_test_state_shell_b64 kitchen-sink-plugin empty)"
@@ -35,9 +35,9 @@ else
     echo "Invalid branch-recorded Kitchen Sink npm version: $KITCHEN_SINK_NPM_VERSION" >&2
     exit 2
   fi
-  KITCHEN_SINK_NPM_SPEC="npm:@o/kitchen-sink@$KITCHEN_SINK_NPM_VERSION"
+  KITCHEN_SINK_NPM_SPEC="npm:@aurotrone/kitchen-sink@$KITCHEN_SINK_NPM_VERSION"
 fi
-KITCHEN_SINK_NPM_MISSING_SPEC="${AUROTRONE_KITCHEN_SINK_NPM_MISSING_SPEC:-npm:@o/kitchen-sink@beta}"
+KITCHEN_SINK_NPM_MISSING_SPEC="${AUROTRONE_KITCHEN_SINK_NPM_MISSING_SPEC:-npm:@aurotrone/kitchen-sink@beta}"
 
 DEFAULT_KITCHEN_SINK_SCENARIOS="$(
   cat <<SCENARIOS
@@ -45,14 +45,14 @@ npm-pinned-full|${KITCHEN_SINK_NPM_SPEC}|o-kitchen-sink-fixture|npm|success|full
 npm-pinned-conformance|${KITCHEN_SINK_NPM_SPEC}|o-kitchen-sink-fixture|npm|success|conformance|conformance
 npm-pinned-adversarial|${KITCHEN_SINK_NPM_SPEC}|o-kitchen-sink-fixture|npm|success|adversarial|adversarial
 npm-beta|${KITCHEN_SINK_NPM_MISSING_SPEC}|o-kitchen-sink-fixture|npm|failure|none
-clawhub-latest|clawhub:@o/kitchen-sink@latest|o-kitchen-sink-fixture|clawhub|success|basic
-clawhub-beta|clawhub:@o/kitchen-sink@beta|o-kitchen-sink-fixture|clawhub|failure|none
-npm-to-clawhub|clawhub:@o/kitchen-sink@latest|o-kitchen-sink-fixture|clawhub|success|basic||${KITCHEN_SINK_NPM_SPEC}
+aurohub-latest|aurohub:@aurotrone/kitchen-sink@latest|o-kitchen-sink-fixture|aurohub|success|basic
+aurohub-beta|aurohub:@aurotrone/kitchen-sink@beta|o-kitchen-sink-fixture|aurohub|failure|none
+npm-to-aurohub|aurohub:@aurotrone/kitchen-sink@latest|o-kitchen-sink-fixture|aurohub|success|basic||${KITCHEN_SINK_NPM_SPEC}
 SCENARIOS
 )"
 KITCHEN_SINK_SCENARIOS="${AUROTRONE_KITCHEN_SINK_PLUGIN_SCENARIOS:-$DEFAULT_KITCHEN_SINK_SCENARIOS}"
-if [[ "${AUROTRONE_KITCHEN_SINK_LIVE_CLAWHUB:-0}" = "1" ]]; then
-  echo "The Aurotrone Kitchen Sink package is delisted from ClawHub; use the default fixture scenarios or npm scenarios." >&2
+if [[ "${AUROTRONE_KITCHEN_SINK_LIVE_AUROHUB:-0}" = "1" ]]; then
+  echo "The Aurotrone Kitchen Sink package is delisted from AuroHub; use the default fixture scenarios or npm scenarios." >&2
   exit 2
 fi
 MAX_MEMORY_MIB="$(
@@ -79,7 +79,7 @@ docker_e2e_build_or_reuse "$IMAGE_NAME" kitchen-sink-plugin
 
 DOCKER_ENV_ARGS=(
   -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-  -e "AUROTRONE_CLAWHUB_FIXTURE_WAIT_ATTEMPTS=$CLAW_HUB_FIXTURE_WAIT_ATTEMPTS"
+  -e "AUROTRONE_AUROHUB_FIXTURE_WAIT_ATTEMPTS=$AURO_HUB_FIXTURE_WAIT_ATTEMPTS"
   -e "AUROTRONE_DOCKER_E2E_LOG_PRINT_BYTES=$AUROTRONE_DOCKER_E2E_LOG_PRINT_BYTES"
   -e "AUROTRONE_TEST_STATE_SCRIPT_B64=$AUROTRONE_TEST_STATE_SCRIPT_B64"
   -e "KITCHEN_SINK_SCENARIOS=$KITCHEN_SINK_SCENARIOS"

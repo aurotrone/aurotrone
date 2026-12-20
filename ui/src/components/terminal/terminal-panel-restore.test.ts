@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
-import type { TerminalAttachResult } from "@o/gateway-protocol";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { TerminalAttachResult } from "@aurotrone/gateway-protocol";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred, withinTest } from "../../../../test/helpers/promise.ts";
 import { refreshControlUiServiceWorker } from "../../app/sw-refresh.runtime.ts";

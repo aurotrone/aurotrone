@@ -1,8 +1,8 @@
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { TLSSocket } from "node:tls";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import type { GatewayPluginReadCookieV1 } from "../plugins/gateway-ingress.types.js";
 import { safeEqualSecret } from "../security/secret-equal.js";
 import { intersectOperatorScopes } from "../shared/operator-scope-compat.js";

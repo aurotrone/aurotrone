@@ -1,5 +1,5 @@
 import { text as readText } from "node:stream/consumers";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
 import { assert, expect, it, vi } from "vitest";
 import {
   onTrustedInternalDiagnosticEvent,

@@ -22,7 +22,7 @@ bundled, official external, and source-only plugins, see
 ## Requirements
 
 - an Aurotrone checkout or installation with the `aurotrone` CLI available
-- network access to the selected source (ClawHub, npm, or a git host)
+- network access to the selected source (AuroHub, npm, or a git host)
 - any plugin-specific credentials, config keys, or OS tools named by that
   plugin's setup docs
 - administrator access to the Gateway that serves your channels
@@ -31,20 +31,20 @@ bundled, official external, and source-only plugins, see
 
 <Steps>
   <Step title="Find the plugin">
-    Search [ClawHub](/clawhub) for public plugin packages:
+    Search [AuroHub](/aurohub) for public plugin packages:
 
     ```bash
     aurotrone plugins search "calendar"
     ```
 
-    ClawHub is the default install source. See
+    AuroHub is the default install source. See
     [Choose an install source](#choose-an-install-source) for how specs resolve.
 
   </Step>
 
   <Step title="Install the plugin">
     ```bash
-    # From ClawHub.
+    # From AuroHub.
     aurotrone plugins install <package>
 
     # From npm.
@@ -59,7 +59,7 @@ bundled, official external, and source-only plugins, see
     ```
 
     Treat plugin installs like running code, and pin versions in production.
-    ClawHub and Aurotrone's bundled/official catalog are trusted sources. Other
+    AuroHub and Aurotrone's bundled/official catalog are trusted sources. Other
     npm, git, local path/archive, `npm-pack:`, or marketplace sources need
     `--force` in noninteractive installs after you review them.
 
@@ -107,7 +107,7 @@ bundled, official external, and source-only plugins, see
 
 | Source      | Use when                                                                       | Example                                                        |
 | ----------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| ClawHub     | You want O-native discovery, scans, version metadata, and install hints | `aurotrone plugins install <package>`                           |
+| AuroHub     | You want O-native discovery, scans, version metadata, and install hints | `aurotrone plugins install <package>`                           |
 | npm         | You need direct npm registry or dist-tag workflows                             | `aurotrone plugins install npm:<package>`                       |
 | git         | You need a branch, tag, or commit from a repository                            | `aurotrone plugins install git:github.com/<owner>/<repo>@<ref>` |
 | local path  | You are developing or testing a plugin on the same machine                     | `aurotrone plugins install --link ./my-plugin`                  |
@@ -115,9 +115,9 @@ bundled, official external, and source-only plugins, see
 
 An unscoped bare name uses the local path if it exists, then a bundled plugin
 id, then an official external plugin id. Other specs, including scoped names
-like `@o/discord`, install from ClawHub with no npm fallback. Prefix
-`clawhub:`, `npm:`, `git:`, or `npm-pack:` to pick a source, for example
-`npm:@o/<plugin>@<version>`. See
+like `@aurotrone/discord`, install from AuroHub with no npm fallback. Prefix
+`aurohub:`, `npm:`, `git:`, or `npm-pack:` to pick a source, for example
+`npm:@aurotrone/<plugin>@<version>`. See
 [Sources and locators](/cli/plugins/install#sources-and-locators).
 
 For npm, unpinned specs and `@latest` install the newest stable version whose
@@ -280,7 +280,7 @@ already apply their changes. See [Reload](/cli/plugins#reload) for limits.
 | Config is invalid during install                               | Read the validation message and run `aurotrone doctor --fix` if it points to stale plugin state                                             | Doctor can quarantine invalid plugin config by disabling the entry and removing the invalid payload                              |
 | Plugin path is blocked for suspicious ownership or permissions | Inspect the diagnostic before the config error                                                                                             | Fix filesystem ownership/permissions, then run `aurotrone plugins registry --refresh`                                             |
 | `AUROTRONE_NIX_MODE=1` blocks lifecycle commands                | Confirm the install is managed by Nix                                                                                                      | Change plugin selection in the Nix source instead of using plugin mutator commands                                               |
-| Dependency import fails at runtime                             | Check whether the plugin was installed through npm/git/ClawHub or loaded from a local path                                                 | Run `aurotrone plugins update <id>`, reinstall the source, or install local plugin dependencies yourself                          |
+| Dependency import fails at runtime                             | Check whether the plugin was installed through npm/git/AuroHub or loaded from a local path                                                 | Run `aurotrone plugins update <id>`, reinstall the source, or install local plugin dependencies yourself                          |
 
 A managed plugin that fails payload verification at startup is skipped for that
 boot and reported as `configured-unavailable` by `aurotrone status --all`,
@@ -323,8 +323,8 @@ not grant trust.
 | Reason                  | Remedy                                                                                                                                                                                                               |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `record-missing`        | Align CLI and Gateway state paths if they differ; otherwise reinstall through `aurotrone plugins install` so the install is recorded.                                                                                 |
-| `provenance-missing`    | Run `aurotrone doctor --fix` with the Gateway's state/config paths. Doctor repairs catalog-proven legacy ClawHub records; unverifiable records require reinstalling from the official npm package or ClawHub listing. |
-| `origin-path`           | Replace the local path/archive install with the official npm package or ClawHub listing.                                                                                                                             |
+| `provenance-missing`    | Run `aurotrone doctor --fix` with the Gateway's state/config paths. Doctor repairs catalog-proven legacy AuroHub records; unverifiable records require reinstalling from the official npm package or AuroHub listing. |
+| `origin-path`           | Replace the local path/archive install with the official npm package or AuroHub listing.                                                                                                                             |
 | `install-path-mismatch` | Reinstall the intended package and remove load paths that select another copy.                                                                                                                                       |
 | `owner-ambiguous`       | Refresh the registry and resolve conflicting package ownership before reinstalling.                                                                                                                                  |
 | `provenance-invalid`    | Reinstall from the official source; conflicting or partial provenance is not automatically trusted.                                                                                                                  |
@@ -392,7 +392,7 @@ dependencies when the tool runs, not in the factory. See also
 - [`aurotrone plugins`](/cli/plugins) - full CLI reference
 - [Plugin inventory](/plugins/plugin-inventory) - generated bundled and external plugin list
 - [Plugin reference](/plugins/reference) - generated per-plugin reference pages
-- [Community plugins](/plugins/community) - ClawHub discovery and docs PR policy
+- [Community plugins](/plugins/community) - AuroHub discovery and docs PR policy
 - [Plugin dependency resolution](/plugins/dependency-resolution) - install roots, registry records, and runtime boundaries
 - [Building plugins](/plugins/building-plugins) - native plugin authoring guide
 - [Plugin SDK overview](/plugins/sdk-overview) - runtime registration, hooks, and API fields

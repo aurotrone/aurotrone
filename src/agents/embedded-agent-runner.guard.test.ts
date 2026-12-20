@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { AgentMessage } from "o/plugin-sdk/agent-core";
 import { SessionManager } from "o/plugin-sdk/agent-sessions";
 import {

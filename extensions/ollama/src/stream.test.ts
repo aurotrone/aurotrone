@@ -1,7 +1,7 @@
 /// <reference lib="esnext.array" />
 
 import type { IncomingHttpHeaders, ServerResponse } from "node:http";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { AssistantMessageEvent } from "o/plugin-sdk/llm";
 import type { ProviderRuntimeModel } from "o/plugin-sdk/plugin-entry";
 import { onLlmRequestActivity } from "o/plugin-sdk/provider-stream-shared";

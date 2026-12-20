@@ -1,4 +1,4 @@
-import type { FsSafeNativeMode } from "@o/fs-safe/config";
+import type { FsSafeNativeMode } from "@aurotrone/fs-safe/config";
 import { resolveGlobalMap } from "../shared/global-singleton.js";
 import { resolveRuntimeProcessEntrypointUrl } from "./runtime-process-url.js";
 import { captureRuntimeWorkerSource } from "./runtime-worker-generation.js";

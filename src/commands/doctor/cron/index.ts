@@ -1,5 +1,5 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { note } from "../../../../packages/terminal-core/src/note.js";
 import { formatCliCommand } from "../../../cli/command-format.js";
 import type { OConfig } from "../../../config/types.o.js";

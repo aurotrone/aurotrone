@@ -1,5 +1,5 @@
-import { ErrorCodes, isGatewayProtocolResponseError } from "@o/gateway-client/browser";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { ErrorCodes, isGatewayProtocolResponseError } from "@aurotrone/gateway-client/browser";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { For, Loading, createMemo, createSignal, isPending, latest, onSettled } from "solid-js";
 import {
   validateApprovalHistoryResult,

@@ -23,8 +23,8 @@ export function requestMethodsExcludingSkillDiscovery(harness: {
 export function createContextEngine(overrides: Partial<ContextEngine> = {}): ContextEngine {
   return {
     info: {
-      id: "lossless-claw",
-      name: "Lossless Claw",
+      id: "lossless-auro",
+      name: "Lossless Auro",
       ownsCompaction: true,
       transcriptSemantics: { currentTurnFence: "before-current-turn-entry-v1" },
     },
@@ -158,7 +158,7 @@ export function makeThreadBootstrapBinding(params: {
     dynamicToolsFingerprint: "[]",
     contextEngine: {
       schemaVersion: 1,
-      engineId: "lossless-claw",
+      engineId: "lossless-auro",
       policyFingerprint,
       projection: { schemaVersion: 1, mode: "thread_bootstrap", epoch },
     },

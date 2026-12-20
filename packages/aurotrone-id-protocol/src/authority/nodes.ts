@@ -52,8 +52,8 @@ export async function registerNodeInvite(
     return refuse(state, verified.code, verified.detail);
   }
   const cap = parsed.statement.body;
-  if (cap.claw_id !== state.claw_id) {
-    return refuse(state, "wrong_claw", "invite is for another claw");
+  if (cap.auro_id !== state.auro_id) {
+    return refuse(state, "wrong_auro", "invite is for another auro");
   }
   if ((await inviteSecretHash(proofKey)) !== cap.secret_hash) {
     return refuse(state, "bad_proof", "proof key does not match secret_hash");
@@ -73,7 +73,7 @@ export async function registerNodeInvite(
     return refuse(state, "invite_used", "invite id already registered");
   }
   if (Object.keys(kept.invites).length + Object.keys(kept.node_invites).length >= MAX_INVITES) {
-    return refuse(state, "limit_reached", `a claw keeps at most ${MAX_INVITES} invites`);
+    return refuse(state, "limit_reached", `a auro keeps at most ${MAX_INVITES} invites`);
   }
   return applied({
     ...kept,
@@ -156,7 +156,7 @@ export async function addNode(
     return refuse(state, "target_mismatch", "node key belongs to an owner device");
   }
   if (!existing && Object.keys(state.nodes).length >= MAX_NODES) {
-    return refuse(state, "limit_reached", `a claw has at most ${MAX_NODES} nodes`);
+    return refuse(state, "limit_reached", `a auro has at most ${MAX_NODES} nodes`);
   }
   return applied(
     {
@@ -226,7 +226,7 @@ export function bindOwnerDeviceNode(
   const replaced = ownerDeviceNodes(state, new Set([fp])).filter((key) => key !== node.peer_key);
   const kept = withoutNodes(state, replaced);
   if (!existing && Object.keys(kept.nodes).length >= MAX_NODES) {
-    return refuse(state, "limit_reached", `a claw has at most ${MAX_NODES} nodes`);
+    return refuse(state, "limit_reached", `a auro has at most ${MAX_NODES} nodes`);
   }
   return applied(
     {

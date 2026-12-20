@@ -4,8 +4,8 @@ import type {
   TranscriptsExportResult,
   TranscriptsGetResult,
   TranscriptsListResult,
-} from "@o/gateway-protocol";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-protocol";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createLoadingBoundary } from "@solidjs/signals";
 import {
   action,

@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
-import { isStringArray } from "@o/normalization-core/record-coerce";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
+import { isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { resolveSystemdUserUnitDir } from "../../node-runtime-env.mjs";
 import { hasErrnoCode } from "../infra/errno.js";
 import { hasCommandProcessCleanupError } from "../process/exec-result.js";

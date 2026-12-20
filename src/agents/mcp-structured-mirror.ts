@@ -1,4 +1,4 @@
-import { stableStringify } from "@o/normalization-core";
+import { stableStringify } from "@aurotrone/normalization-core";
 
 export function createMcpStructuredContentMirrorMatcher(
   structuredContent: Record<string, unknown>,

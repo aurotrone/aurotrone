@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveStateDir } from "../config/state-dir.js";
 import type { OConfig } from "../config/types.o.js";
 import { normalizePluginsConfig, resolveMemorySlotDecision } from "../plugins/config-state.js";

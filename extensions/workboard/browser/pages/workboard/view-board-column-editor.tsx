@@ -1,5 +1,5 @@
 /** @jsxImportSource @solidjs/web */
-import type { WorkboardSessionsBoardSpec } from "@o/workboard-contract";
+import type { WorkboardSessionsBoardSpec } from "@aurotrone/workboard-contract";
 import { For } from "solid-js";
 import { t } from "../../i18n/index.ts";
 import { liveInputValue } from "./view-input-value.ts";

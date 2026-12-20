@@ -14,8 +14,8 @@ Aurotrone Discord channel plugin for channels, DMs, commands, and app events.
 
 ## Distribution
 
-- Package: `@o/discord`
-- Install route: npm or ClawHub: `@o/discord`
+- Package: `@aurotrone/discord`
+- Install route: npm or AuroHub: `@aurotrone/discord`
 
 ## Surface
 

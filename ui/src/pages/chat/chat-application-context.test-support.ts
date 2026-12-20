@@ -198,7 +198,7 @@ export function createSessionContext(
     config: {
       subscribe: () => () => {},
       current: {
-        assistantIdentity: { name: "Molty" },
+        assistantIdentity: { name: "Auro" },
         terminalEnabled: false,
       },
     },

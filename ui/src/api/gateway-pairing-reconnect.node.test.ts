@@ -1,6 +1,6 @@
 /** @vitest-environment node */
 import { webcrypto } from "node:crypto";
-import { PROTOCOL_VERSION } from "@o/gateway-client/browser";
+import { PROTOCOL_VERSION } from "@aurotrone/gateway-client/browser";
 import { expect, it, vi } from "vitest";
 import * as nodes from "../lib/nodes/index.ts";
 import { challengeConnect, useHandshakeHarness } from "./gateway-handshake.test-support.ts";

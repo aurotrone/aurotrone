@@ -17,7 +17,7 @@ import { formatUiError } from "../../lib/format-error.ts";
 import { formatNumber } from "../../lib/format.ts";
 import { handleNavigationClick } from "../../lib/navigation-click.ts";
 import { t } from "../../lib/reactive/i18n.ts";
-import type { ClawHubSearchResult } from "../../lib/skills/clawhub-search.ts";
+import type { AuroHubSearchResult } from "../../lib/skills/aurohub-search.ts";
 import { PluginCatalogGrid } from "../plugins/catalog-grid.tsx";
 import { renderCatalogGridSkeleton } from "../plugins/catalog-skeleton.tsx";
 import { PluginCardSummary, renderPluginOfficialBadge } from "../plugins/plugin-card.tsx";
@@ -40,10 +40,10 @@ type SkillDiscoveryEntry = {
   byline: string;
   skill?: SkillStatusEntry;
   library?: SkillLibraryEntry;
-  remote?: ClawHubSearchResult;
+  remote?: AuroHubSearchResult;
 };
 
-type SkillCategory = NonNullable<SkillsPresentation["clawhubCategory"]>;
+type SkillCategory = NonNullable<SkillsPresentation["aurohubCategory"]>;
 const OVERVIEW_PREVIEW_SIZE = 4;
 
 function groupOverview(rows: SkillDiscoveryEntry[], taxonomy: SkillCategory[]) {
@@ -74,7 +74,7 @@ function groupOverview(rows: SkillDiscoveryEntry[], taxonomy: SkillCategory[]) {
 }
 
 function linkedOwner(skill: SkillStatusEntry): string | null {
-  const link = skill.clawhub;
+  const link = skill.aurohub;
   return link?.valid && link.ownerHandle ? `@${link.ownerHandle}` : null;
 }
 
@@ -87,11 +87,11 @@ function DiscoveryRow(props: {
   const installed = () => Boolean(props.entry.skill || props.entry.library);
   const icon = () => {
     const remote = props.entry.remote;
-    return remote?.icon ? props.skills.state.clawhubIconUrls?.[remote.icon] : undefined;
+    return remote?.icon ? props.skills.state.aurohubIconUrls?.[remote.icon] : undefined;
   };
   const busy = () => {
     const operation = props.skills.state.skillOperation;
-    return operation?.kind === "clawhub" && operation.ref === reference();
+    return operation?.kind === "aurohub" && operation.ref === reference();
   };
   return (
     <article class="plugin-catalog-card plugin-catalog-row" data-skill-id={props.entry.id}>
@@ -110,14 +110,14 @@ function DiscoveryRow(props: {
             href={
               props.entry.skill
                 ? props.skills.installedHref(props.entry.skill.skillKey)
-                : props.skills.clawHubHref(reference())
+                : props.skills.auroHubHref(reference())
             }
             onClick={(event) =>
               handleNavigationClick(event, () => {
                 if (props.entry.skill) {
                   props.skills.onDetailOpen(props.entry.skill.skillKey);
                 } else {
-                  props.skills.onClawHubDetailOpen(reference());
+                  props.skills.onAuroHubDetailOpen(reference());
                 }
               })
             }
@@ -136,7 +136,7 @@ function DiscoveryRow(props: {
             <PluginCardSummary summary={props.entry.description} />
             {props.entry.remote?.trustState && (
               <span class="muted skill-discovery-card__notice">
-                {t("skillsPage.notScannedByClawHub")}
+                {t("skillsPage.notScannedByAuroHub")}
               </span>
             )}
           </div>
@@ -146,7 +146,7 @@ function DiscoveryRow(props: {
                 skill={props.entry.skill ?? { disabled: !props.entry.library!.enabled }}
                 verdict={
                   props.entry.skill
-                    ? verdictForSkill(props.entry.skill, props.skills.state.clawhubVerdicts)
+                    ? verdictForSkill(props.entry.skill, props.skills.state.aurohubVerdicts)
                     : null
                 }
               />
@@ -162,7 +162,7 @@ function DiscoveryRow(props: {
                   props.skills.state.skillOperation !== null
                 }
                 aria-label={t("skillsPage.addNamed", { name: props.entry.name })}
-                onClick={() => props.skills.onClawHubInstall(reference())}
+                onClick={() => props.skills.onAuroHubInstall(reference())}
               >
                 {t(busy() ? "skillsPage.adding" : "skillsPage.add")}
               </button>
@@ -207,13 +207,13 @@ function InstalledShelf(props: { entries: SkillDiscoveryEntry[]; onOpen: () => v
 }
 
 export function SkillDiscovery(props: SkillsProps) {
-  const query = createMemo(() => props.state.clawhubSearchQuery);
+  const query = createMemo(() => props.state.aurohubSearchQuery);
   const connected = createMemo(() => props.state.connected);
-  const epoch = createMemo(() => props.clawhubSearchEpoch);
-  const pending = createMemo(() => isPending(props.readClawHubSearch), { loadingValue: true });
+  const epoch = createMemo(() => props.aurohubSearchEpoch);
+  const pending = createMemo(() => isPending(props.readAuroHubSearch), { loadingValue: true });
   const [scope, setScope] = createSignal<"all" | "installed">("all");
-  const category = createMemo(() => props.state.clawhubCategory);
-  const results = createMemo(() => props.state.clawhubSearchResults);
+  const category = createMemo(() => props.state.aurohubCategory);
+  const results = createMemo(() => props.state.aurohubSearchResults);
   const catalog = createMemo(() => {
     const skills = props.mutationSkills;
     const libraries = props.libraryEntries ?? [];
@@ -276,14 +276,14 @@ export function SkillDiscovery(props: SkillsProps) {
         break;
       }
       const skill = item.skill;
-      if (!skill?.clawhub?.valid) {
+      if (!skill?.aurohub?.valid) {
         continue;
       }
       const ref = installedReference(skill);
       if (ref === null) {
         continue;
       }
-      const identity = `${skill.clawhub.registry}\n${ref}`;
+      const identity = `${skill.aurohub.registry}\n${ref}`;
       const index = unmatched.get(identity);
       if (index !== undefined) {
         item.remote = remoteRows[index]!.remote;
@@ -294,7 +294,7 @@ export function SkillDiscovery(props: SkillsProps) {
     return { installed: items, remote: remoteRows };
   });
   const installed = createMemo(() => {
-    const filter = props.state.clawhubSearchQuery.trim().toLowerCase().normalize("NFC");
+    const filter = props.state.aurohubSearchQuery.trim().toLowerCase().normalize("NFC");
     return catalog().installed.filter(
       (entry) =>
         entry.remote ||
@@ -334,7 +334,7 @@ export function SkillDiscovery(props: SkillsProps) {
     const directory = props.readCategories();
     return directory && groupOverview(remoteRows(), directory.categories);
   });
-  const remoteTitle = () => category()?.label ?? t("skillsPage.clawHub");
+  const remoteTitle = () => category()?.label ?? t("skillsPage.auroHub");
   const groupingPending = () =>
     props.state.connected &&
     scope() === "all" &&
@@ -342,7 +342,7 @@ export function SkillDiscovery(props: SkillsProps) {
     !query().trim() &&
     !props.readCategories();
   const loadingResults = () => (
-    <CatalogDiscoverySection id="clawhub" title={remoteTitle()}>
+    <CatalogDiscoverySection id="aurohub" title={remoteTitle()}>
       {renderCatalogGridSkeleton({ label: t("skillsPage.searching"), cards: 6 })}
     </CatalogDiscoverySection>
   );
@@ -363,16 +363,16 @@ export function SkillDiscovery(props: SkillsProps) {
           autocomplete="off"
           aria-label={t("skillDiscovery.search")}
           placeholder={t("skillDiscovery.search")}
-          value={props.state.clawhubSearchQuery}
+          value={props.state.aurohubSearchQuery}
           onInput={(event) => {
-            props.onClawHubQueryChange(event.currentTarget.value);
+            props.onAuroHubQueryChange(event.currentTarget.value);
             if (event.inputType === "insertFromPaste") {
-              props.onClawHubQuerySubmit?.();
+              props.onAuroHubQuerySubmit?.();
             }
           }}
           onKeyDown={(event) => {
             if (event.key === "Enter" && !event.isComposing) {
-              props.onClawHubQuerySubmit?.();
+              props.onAuroHubQuerySubmit?.();
             }
           }}
         />
@@ -390,7 +390,7 @@ export function SkillDiscovery(props: SkillsProps) {
       <Errored
         fallback={(error, reset) => (
           <Loading fallback={null}>
-            <Show when={!isPending(props.readClawHubSearch)}>
+            <Show when={!isPending(props.readAuroHubSearch)}>
               <InlineAlert tone="danger" role="alert">
                 {formatUiError(error())}{" "}
                 <button
@@ -400,8 +400,8 @@ export function SkillDiscovery(props: SkillsProps) {
                     if (props.nextPage) {
                       props.onLoadMore();
                     } else {
-                      props.onClawHubQueryChange(query());
-                      props.onClawHubQuerySubmit?.();
+                      props.onAuroHubQueryChange(query());
+                      props.onAuroHubQuerySubmit?.();
                     }
                     reset();
                   }}
@@ -414,14 +414,14 @@ export function SkillDiscovery(props: SkillsProps) {
         )}
       >
         <Loading on={[query(), category(), connected(), epoch()]} fallback={null}>
-          {props.readClawHubSearch() && null}
+          {props.readAuroHubSearch() && null}
         </Loading>
       </Errored>
-      {props.state.clawhubInstallMessage && (
+      {props.state.aurohubInstallMessage && (
         <InlineAlert
-          tone={props.state.clawhubInstallMessage!.kind === "error" ? "danger" : "success"}
+          tone={props.state.aurohubInstallMessage!.kind === "error" ? "danger" : "success"}
         >
-          {props.state.clawhubInstallMessage!.text}
+          {props.state.aurohubInstallMessage!.text}
         </InlineAlert>
       )}
       <CatalogDiscoveryChips label={t("skillsPage.categories")} revision={chipsRevision()}>
@@ -523,7 +523,7 @@ export function SkillDiscovery(props: SkillsProps) {
               )}
             </For>
             <Show when={sections()?.ungrouped.length}>
-              <CatalogDiscoverySection id="clawhub" title={remoteTitle()}>
+              <CatalogDiscoverySection id="aurohub" title={remoteTitle()}>
                 <PluginCatalogGrid
                   items={sections()?.ungrouped ?? []}
                   results
@@ -543,7 +543,7 @@ export function SkillDiscovery(props: SkillsProps) {
                   connected() &&
                   scope() === "all" &&
                   sections() &&
-                  props.readClawHubSearch() &&
+                  props.readAuroHubSearch() &&
                   props.nextPage
                 }
                 keyed
@@ -561,7 +561,7 @@ export function SkillDiscovery(props: SkillsProps) {
       </Show>
       <Errored fallback={() => null}>
         <Loading on={[query(), category(), connected(), epoch()]} fallback={null}>
-          {props.readClawHubSearch() &&
+          {props.readAuroHubSearch() &&
             (category() || inventoryReady()) &&
             !props.nextPage &&
             installedSection().length + remoteRows().length === 0 &&

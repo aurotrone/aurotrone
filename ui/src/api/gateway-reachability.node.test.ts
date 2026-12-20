@@ -1,5 +1,5 @@
 /** @vitest-environment node */
-import { DEFAULT_PREAUTH_HANDSHAKE_TIMEOUT_MS } from "@o/gateway-client/browser";
+import { DEFAULT_PREAUTH_HANDSHAKE_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
 import { beforeEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { bindBrowserHttpFailures } from "../app/browser-http.ts";

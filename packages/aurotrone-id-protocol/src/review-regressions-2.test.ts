@@ -7,7 +7,7 @@ import { buildWorld, certBody, signChange, worldKey, WORLD_NOW } from "./testing
 
 const tunnel = { channel: "tunnel" as const, now: WORLD_NOW };
 
-describe("ClawSweeper review regressions, round 2", () => {
+describe("AuroSweeper review regressions, round 2", () => {
   it("returns malformed for a MembershipChange whose op names an Object.prototype member", async () => {
     const world = await buildWorld();
     const change = await signChange(world.state, world.device1.signer, {

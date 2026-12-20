@@ -79,10 +79,10 @@ suite.define(() => {
   it("waits for the current roster before loading the CLI catalog", async () => {
     const page = await openPage({ locale: "en-US", serviceWorkers: "block" });
     const gateway = await installMockGateway(page, {
-      assistantAgentId: "roboclaw",
-      assistantName: "Roboclaw",
+      assistantAgentId: "roboauro",
+      assistantName: "Roboauro",
       cliAgentsEnabled: true,
-      defaultAgentId: "roboclaw",
+      defaultAgentId: "roboauro",
       deferredRequests: [{ method: "agents.list" }],
       featureMethods: [...TERMINAL_START_FEATURE_METHODS],
       methodResponses: {
@@ -102,14 +102,14 @@ suite.define(() => {
     await page.locator(".new-session-page__message").waitFor({ state: "visible" });
     expect(await gateway.getRequests("sessions.catalog.list", { metadataOnly: true })).toEqual([]);
     await gateway.resolveDeferred("agents.list");
-    await page.getByRole("heading", { name: "Roboclaw" }).waitFor();
+    await page.getByRole("heading", { name: "Roboauro" }).waitFor();
     await expect
       .poll(async () => await gateway.getRequests("sessions.catalog.list", { metadataOnly: true }))
       .toHaveLength(1);
     const catalogRequest = (
       await gateway.getRequests("sessions.catalog.list", { metadataOnly: true })
     ).at(0);
-    expect(catalogRequest?.params).toEqual({ agentId: "roboclaw", metadataOnly: true });
+    expect(catalogRequest?.params).toEqual({ agentId: "roboauro", metadataOnly: true });
     await page.locator('[data-chat-model-select="true"]').click();
     await page.locator('[data-chat-model-provider-toggle="target:cliAgents"]').click();
     const cliGroup = page.locator('[data-chat-model-target-group="cliAgents"]');

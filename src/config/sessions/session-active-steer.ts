@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { captureSessionTarget } from "../../sessions/session-controller.lifecycle.js";
 import { captureReplyMessageInjectionTarget } from "../../sessions/session-controller.message-injection.js";
 import { getSessionControllerOperation } from "../../sessions/session-controller.state.js";

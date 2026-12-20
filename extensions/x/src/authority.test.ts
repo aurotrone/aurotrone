@@ -104,7 +104,7 @@ describe("X stored allowlist authority", () => {
         conversation_id: scenario === "unrelated conversation" ? "600" : "500",
         entities: {
           mentions: [
-            { id: "100", username: "roboclawbot" },
+            { id: "100", username: "roboaurobot" },
             { id: "101", username: "other_bot" },
           ],
         },

@@ -1,11 +1,11 @@
 {
-  "name": "@o/runway-provider",
+  "name": "@aurotrone/runway-provider",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone Runway video provider plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

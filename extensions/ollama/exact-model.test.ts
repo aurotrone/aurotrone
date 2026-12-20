@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { capturePluginRegistration } from "o/plugin-sdk/plugin-test-runtime";
 import { withServer } from "o/plugin-sdk/test-env";
 import { expect, it } from "vitest";

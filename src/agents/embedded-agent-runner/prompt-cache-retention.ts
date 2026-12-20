@@ -1,5 +1,5 @@
-import { isOpenAIResponsesApi, resolveOpenAIPromptCacheKeySupport } from "@o/ai/transports";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { isOpenAIResponsesApi, resolveOpenAIPromptCacheKeySupport } from "@aurotrone/ai/transports";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { resolveAnthropicCacheRetentionFamily } from "../../llm/providers/stream-wrappers/anthropic-family-cache-semantics.js";
 import type { OpenAICompletionsCompat } from "../../llm/types.js";
 

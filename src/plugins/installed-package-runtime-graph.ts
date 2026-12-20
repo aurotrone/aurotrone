@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { tryReadJson } from "../infra/json-files.js";
 import { isPackageDependencyName } from "../infra/package-json.js";
 import { statIfExists } from "../infra/path-existence.js";

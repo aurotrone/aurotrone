@@ -4,7 +4,7 @@ import path from "node:path";
 import {
   collectNestedErrorCandidates,
   extractErrorCode,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import type { OConfig } from "../config/types.o.js";
 import { getDatabaseEngineSelection } from "../infra/database-engine/context.js";
 import { hasErrnoCode } from "../infra/errno.js";

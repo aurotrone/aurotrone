@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { GUEST_FILESYSTEM_CREATE_EXISTS_EXIT_CODE } from "@o/fs-safe/guest";
+import { GUEST_FILESYSTEM_CREATE_EXISTS_EXIT_CODE } from "@aurotrone/fs-safe/guest";
 import type { RemoteShellSandboxHandle } from "./remote-fs-bridge.js";
 
 type LocalRemoteShellSpawnResult = {

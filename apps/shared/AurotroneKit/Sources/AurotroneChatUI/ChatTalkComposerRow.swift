@@ -12,7 +12,7 @@ struct ChatTalkPresentation: Equatable {
         /// Moves with the microphone (listening) or the agent's voice (speaking).
         case meter(listening: Bool)
         case muted
-        /// The app's working claw, at rest: the transcript row above it is the one that moves.
+        /// The app's working auro, at rest: the transcript row above it is the one that moves.
         case thinking
         case issue
     }
@@ -204,7 +204,7 @@ struct ChatTalkComposerRow<Trailing: View>: View {
         case .muted:
             TalkWaveformView(phase: .idle, palette: Self.neutralPalette)
         case .thinking:
-            ChatWorkingClawView(parked: true, tint: CleanChatComposerMetrics.footerInk)
+            ChatWorkingAuroView(parked: true, tint: CleanChatComposerMetrics.footerInk)
                 .scaleEffect(0.8)
         case .issue:
             Image(systemName: "exclamationmark.circle")

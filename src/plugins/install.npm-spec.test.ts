@@ -264,7 +264,7 @@ function makePackage(
 }
 function codexPackage(version: string, overrides: Partial<MockNpmPackage> = {}) {
   const major = version.split(".")[0];
-  return makePackage("@o/codex", version, {
+  return makePackage("@aurotrone/codex", version, {
     pluginId: "codex",
     integrity: `sha512-codex-v${major}`,
     shasum: `codexv${major}sha`,
@@ -277,7 +277,7 @@ function whatsappPackage(
   apiVersion = version,
   overrides: Partial<MockNpmPackage> = {},
 ) {
-  return makePackage("@o/whatsapp", version, {
+  return makePackage("@aurotrone/whatsapp", version, {
     pluginId: "whatsapp",
     aurotrone: {
       extensions: ["./dist/index.js"],
@@ -308,7 +308,7 @@ function writeHostProject(root: string, version: string, legacy = false) {
 }
 
 function fishPackage(overrides: Partial<MockNpmPackage> = {}) {
-  return makePackage("@o/fish-audio-speech", "2026.8.1-beta.0", {
+  return makePackage("@aurotrone/fish-audio-speech", "2026.8.1-beta.0", {
     pluginId: "fish-audio-speech",
     legacyPluginIds: ["fish-audio"],
     ...overrides,
@@ -575,7 +575,7 @@ describe("installPluginFromNpmSpec", () => {
     runCommandMock.mockResolvedValue(
       createCommandResult({ code: null, signal: "SIGKILL", killed: true, termination: "signal" }),
     );
-    await expect(installNpm("@o/voice-call@0.0.1")).resolves.toEqual({
+    await expect(installNpm("@aurotrone/voice-call@0.0.1")).resolves.toEqual({
       ok: false,
       error: "npm view failed: signal SIGKILL (no output from npm)",
       code: ERR.NPM_METADATA_FAILURE,
@@ -691,7 +691,7 @@ describe("installPluginFromNpmSpec", () => {
   );
 
   it("does not mutate a retained generation when an exact rollback reuses its artifact key", async () => {
-    const packageName = "@o/codex";
+    const packageName = "@aurotrone/codex";
     const install = (version: string, mode?: "update") =>
       installNpm(`${packageName}@${version}`, { mode });
     mockPackages([
@@ -797,7 +797,7 @@ describe("installPluginFromNpmSpec", () => {
   });
 
   it("allocates a fresh generation when a plain install selects a retained artifact", async () => {
-    const packageName = "@o/codex";
+    const packageName = "@aurotrone/codex";
     const legacyPackageDir = installedPackageDir(npmRoot, packageName);
     const fixture = codexPackage("2.0.0");
     const retainedGenerationPackageDir = path.join(
@@ -983,7 +983,7 @@ describe("installPluginFromNpmSpec", () => {
     async (scenario) => {
       const repair = scenario !== "repair fails";
       const completeInitially = scenario === "X_OK denied with EPERM";
-      const packageName = "@o/codex-fixture";
+      const packageName = "@aurotrone/codex-fixture";
       const platformPackage = "@vendor/codex-platform";
       const platformPackageLocation = path.posix.join(
         "node_modules",
@@ -1134,20 +1134,20 @@ describe("installPluginFromNpmSpec", () => {
     const warnings: string[] = [];
     resolveOPackageRootSyncMock.mockReturnValue(null);
     mockPackage({
-      spec: "@o/codex@2026.5.7",
+      spec: "@aurotrone/codex@2026.5.7",
       version: "2026.5.7",
       peerDependencies: { aurotrone: ">=2026.5.7" },
     });
     const result = await installNpm({
-      spec: "@o/codex@2026.5.7",
+      spec: "@aurotrone/codex@2026.5.7",
       logger: warningLogger(warnings),
     });
-    expectFailure(result, undefined, "@o/codex", "plugin-local node_modules/o link");
+    expectFailure(result, undefined, "@aurotrone/codex", "plugin-local node_modules/o link");
     expect(
       warnings.some((warning) => warning.includes("Could not locate aurotrone package root")),
     ).toBe(true);
-    expectAbsent(installedPackageDir(npmRoot, "@o/codex"));
-    const npmProjectRoot = projectDir("@o/codex");
+    expectAbsent(installedPackageDir(npmRoot, "@aurotrone/codex"));
+    const npmProjectRoot = projectDir("@aurotrone/codex");
     expectAbsent(path.join(npmProjectRoot, "package.json"));
   });
 
@@ -1158,8 +1158,8 @@ describe("installPluginFromNpmSpec", () => {
       const host = prerelease ? "2026.5.28-beta.3" : "2026.5.10-beta.1";
       vi.stubEnv("AUROTRONE_COMPATIBILITY_HOST_VERSION", host);
       const fixture = prerelease
-        ? makePackage("@o/msteams", version, {
-            spec: "@o/msteams@beta",
+        ? makePackage("@aurotrone/msteams", version, {
+            spec: "@aurotrone/msteams@beta",
             pluginId: "msteams",
             versions: ["2026.5.27", version],
             aurotrone: { extensions: ["./dist/index.js"], compat: { pluginApi: `>=${version}` } },
@@ -1185,37 +1185,37 @@ describe("installPluginFromNpmSpec", () => {
   );
 
   it("preserves an existing npm plugin by resolving update metadata to a compatible version", async () => {
-    const npmProjectRoot = projectDir("@o/whatsapp");
+    const npmProjectRoot = projectDir("@aurotrone/whatsapp");
     const warnings: string[] = [];
     fs.mkdirSync(npmProjectRoot, { recursive: true });
     writeJson(path.join(npmProjectRoot, "package.json"), {
       private: true,
-      dependencies: { "@o/whatsapp": "2026.5.26" },
+      dependencies: { "@aurotrone/whatsapp": "2026.5.26" },
     });
     const compatible = whatsappPackage("2026.5.26", "2026.5.10-beta.1");
     writeInstalledNpmPlugin({ ...compatible, npmRoot: npmProjectRoot });
     vi.stubEnv("AUROTRONE_COMPATIBILITY_HOST_VERSION", "2026.5.10-beta.1");
     mockPackages([
       whatsappPackage("2026.5.27", "2026.5.27", {
-        spec: "@o/whatsapp",
+        spec: "@aurotrone/whatsapp",
         versions: ["2026.5.26", "2026.5.27"],
       }),
       { ...compatible, expectedDependencySpec: "2026.5.26" },
     ]);
     const result = await installNpm({
-      spec: "@o/whatsapp",
+      spec: "@aurotrone/whatsapp",
       mode: "update",
       logger: warningLogger(warnings),
     });
     assert(result.ok, JSON.stringify(result));
-    expect(result.npmResolution?.resolvedSpec).toBe("@o/whatsapp@2026.5.26");
-    expect(warnings.join("\n")).toContain("using newest compatible @o/whatsapp@2026.5.26");
+    expect(result.npmResolution?.resolvedSpec).toBe("@aurotrone/whatsapp@2026.5.26");
+    expect(warnings.join("\n")).toContain("using newest compatible @aurotrone/whatsapp@2026.5.26");
     expect(
-      JSON.parse(readText(installedPackageDir(npmRoot, "@o/whatsapp"), "package.json"))
+      JSON.parse(readText(installedPackageDir(npmRoot, "@aurotrone/whatsapp"), "package.json"))
         .version,
     ).toBe("2026.5.26");
     const managedManifest = readManifest(npmProjectRoot);
-    expect(managedManifest.dependencies?.["@o/whatsapp"]).toBe("2026.5.26");
+    expect(managedManifest.dependencies?.["@aurotrone/whatsapp"]).toBe("2026.5.26");
     expect(managedInstalls().length > 0).toBe(true);
   });
 
@@ -1241,20 +1241,20 @@ describe("installPluginFromNpmSpec", () => {
   );
 
   it("repairs stale managed aurotrone root packages before npm plugin installs", async () => {
-    const npmProjectRoot = projectDir("@o/discord");
+    const npmProjectRoot = projectDir("@aurotrone/discord");
     writeHostProject(npmProjectRoot, "2026.5.4", true);
     mockPackage({
-      spec: "@o/discord@beta",
+      spec: "@aurotrone/discord@beta",
       version: "2026.5.5-beta.1",
       pluginId: "discord",
       peerDependencies: { aurotrone: ">=2026.5.5-beta.1" },
       expectedDependencySpec: "2026.5.5-beta.1",
     });
-    const result = await installNpm("@o/discord@beta");
+    const result = await installNpm("@aurotrone/discord@beta");
     expect(result.ok).toBe(true);
     const manifest = readManifest(npmProjectRoot);
     expect(manifest.dependencies).not.toHaveProperty("aurotrone");
-    expect(manifest.dependencies?.["@o/discord"]).toBe("2026.5.5-beta.1");
+    expect(manifest.dependencies?.["@aurotrone/discord"]).toBe("2026.5.5-beta.1");
     const lockfile = readLockfile(npmProjectRoot);
     expect(lockfile.packages?.["node_modules/o"]).toBeUndefined();
     expect(lockfile.dependencies?.aurotrone).toBeUndefined();
@@ -1367,7 +1367,7 @@ describe("installPluginFromNpmSpec", () => {
   });
 
   it("preserves host peer links across a staged npm update ending in failure", async () => {
-    const packageName = "@o/peer-fixture";
+    const packageName = "@aurotrone/peer-fixture";
     const fixture = (version: string) => ({
       spec: `${packageName}@${version}`,
       packageName,
@@ -1423,7 +1423,7 @@ describe("installPluginFromNpmSpec", () => {
       nested: { ...compatible.nested, alias: "npm:@scope/alias@1.0.0" },
       "node-domexception": "npm:@nolyfill/domexception@1.0.28",
     };
-    mockPackage({ spec: "@o/voice-call@0.0.1", version: "0.0.1", pluginId: "voice-call" });
+    mockPackage({ spec: "@aurotrone/voice-call@0.0.1", version: "0.0.1", pluginId: "voice-call" });
     const delegate = npmDelegate();
     let attempts = 0;
     runCommandMock.mockImplementation(async (argv: string[], options?: { cwd?: string }) => {
@@ -1448,7 +1448,7 @@ describe("installPluginFromNpmSpec", () => {
       return delegate(argv, options);
     });
     const warnings: string[] = [];
-    const result = await installNpm("@o/voice-call@0.0.1", {
+    const result = await installNpm("@aurotrone/voice-call@0.0.1", {
       logger: warningLogger(warnings),
     });
     expect({ ok: result.ok, attempts }).toEqual({ ok: true, attempts: 2 });
@@ -1458,7 +1458,7 @@ describe("installPluginFromNpmSpec", () => {
   });
 
   it("rejects a trusted official npm plugin with a malformed manifest", async () => {
-    const packageName = "@o/official-malformed";
+    const packageName = "@aurotrone/official-malformed";
     const expectedPluginId = "official-malformed";
     const npmProjectRoot = projectDir(packageName);
     mockPackage({
@@ -1546,15 +1546,15 @@ describe("installPluginFromNpmSpec", () => {
   });
 
   it("rejects duplicate npm installs unless update mode is requested", async () => {
-    const installRoot = installedPackageDir(npmRoot, "@o/voice-call");
+    const installRoot = installedPackageDir(npmRoot, "@aurotrone/voice-call");
     fs.mkdirSync(installRoot, { recursive: true });
     mockNpmViewMetadataResult(runCommandMock, {
-      name: "@o/voice-call",
+      name: "@aurotrone/voice-call",
       version: "0.0.1",
       integrity: "sha512-plugin-test",
       shasum: "pluginshasum",
     });
-    const result = await installNpm({ spec: "@o/voice-call@0.0.1", mode: "install" });
+    const result = await installNpm({ spec: "@aurotrone/voice-call@0.0.1", mode: "install" });
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.error).toContain("plugin already exists");
@@ -1573,22 +1573,22 @@ describe("installPluginFromNpmSpec", () => {
         "npm ERR! code E404\nnpm ERR! 404 Not Found - GET https://registry.npmjs.org/nope",
       ),
     );
-    const result = await installNpm("@o/not-found");
+    const result = await installNpm("@aurotrone/not-found");
     expect(result).toMatchObject({ ok: false, code: ERR.NPM_PACKAGE_NOT_FOUND });
   });
 
   it("rejects implicit prerelease npm specs with beta guidance", async () => {
     mockNpmViewMetadataResult(runCommandMock, {
-      name: "@o/voice-call",
+      name: "@aurotrone/voice-call",
       version: "0.0.2-beta.1",
       integrity: "sha512-beta",
       shasum: "betashasum",
     });
-    const rejected = await installNpm("@o/voice-call");
+    const rejected = await installNpm("@aurotrone/voice-call");
     expect(rejected.ok).toBe(false);
     if (!rejected.ok) {
       expect(rejected.error).toContain("prerelease version 0.0.2-beta.1");
-      expect(rejected.error).toContain('"npm:@o/voice-call@beta"');
+      expect(rejected.error).toContain('"npm:@aurotrone/voice-call@beta"');
     }
   });
 });

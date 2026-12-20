@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeGooglePreviewModelId } from "@o/model-catalog-core/provider-model-id-normalize";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeGooglePreviewModelId } from "@aurotrone/model-catalog-core/provider-model-id-normalize";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { shouldSkipLiveProviderDrift } from "../agents/live-test-provider-drift.js";
 import { resolveBuiltInModelSuppressionFromManifest } from "../agents/model-suppression.js";
 import {

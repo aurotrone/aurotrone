@@ -11,7 +11,7 @@ import ai.o.app.chat.ChatSessionEntry
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.defaultSidebarPageOrder
 import ai.o.app.i18n.NativeStringResources
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.graphics.Bitmap
 import android.provider.Settings
@@ -364,7 +364,7 @@ class SidebarNavigationAccessibilityTest {
     composeRule.setContent {
       if (mounted.value) {
         inputModeManager = LocalInputModeManager.current
-        ClawDesignTheme {
+        AuroDesignTheme {
           OSidebar(
             viewModel = model,
             agents = emptyList(),

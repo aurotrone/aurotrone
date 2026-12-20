@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isSupportedConfigValueValid } from "./config-form.constraints.ts";
 import type { ConfigNodeRenderParams, ConfigNodeRenderer } from "./config-form.node.shared.ts";
 import { schemaType } from "./config-form.shared.ts";

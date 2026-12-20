@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 /* @vitest-environment jsdom */
 import { getAllByRole, getByRole } from "@solidjs/testing-library";
 import { createMemo, createSignal } from "solid-js";

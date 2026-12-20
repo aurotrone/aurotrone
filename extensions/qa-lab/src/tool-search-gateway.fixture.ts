@@ -156,7 +156,7 @@ async function writeFakePlugin(params: {
     path.join(pluginDir, "package.json"),
     `${JSON.stringify(
       {
-        name: "@o/tool-search-e2e-fixture",
+        name: "@aurotrone/tool-search-e2e-fixture",
         version: "0.0.0",
         type: "module",
         aurotrone: {

@@ -38,7 +38,7 @@ extension OSnapshotUITests {
             "rows-approval-plain": "Rotate the staging keys, Needs approval",
             "rows-screens": "Map the Aurotrone screens, Failed, Request timed out before a response was generated. "
                 + "Please try again, or increase `agents.defaults.timeoutSeconds` in your config.",
-            "rows-rate-limit": "Nightly digest, Failed, clawrouter/anthropic/claude-opus-5-5 is rate-limited. "
+            "rows-rate-limit": "Nightly digest, Failed, aurorouter/anthropic/claude-opus-5-5 is rate-limited. "
                 + "Pick another model in the model picker, or configure Model fallbacks in Settings.",
             "rows-failed-plain": "Import the old notes, Failed",
             "rows-boards": "📐 PRINCIPAL - Boards / Designer, Subagents working",

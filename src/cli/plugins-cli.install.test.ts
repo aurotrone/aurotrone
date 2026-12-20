@@ -21,7 +21,7 @@ import {
   installHooksFromNpmSpecMock as installNpmHooks,
   installHooksFromPathMock as installPathHooks,
   installPluginFromGitSpecMock,
-  installPluginFromClawHubMock as installClawHub,
+  installPluginFromAuroHubMock as installAuroHub,
   installPluginFromMarketplaceMock,
   installPluginFromNpmSpecMock as installNpm,
   installPluginFromPathMock as installPath,
@@ -29,7 +29,7 @@ import {
   readConfigFileSnapshotMock,
   readConfigFileSnapshotForWriteMock as readWriteSnapshot,
   promptYesNoMock,
-  reportClawHubPluginInstallTelemetryMock,
+  reportAuroHubPluginInstallTelemetryMock,
   recordHookInstallMock,
   recordPluginInstallMock,
   pluginLifecycleGatewayMock,
@@ -102,7 +102,7 @@ function createEmptyPluginConfig(): OConfig {
   return { plugins: { entries: {} } };
 }
 
-function createClawHubInstallResult({
+function createAuroHubInstallResult({
   pluginId = "demo",
   packageName = pluginId,
   version = "1.2.3",
@@ -112,19 +112,19 @@ function createClawHubInstallResult({
   packageName?: string;
   version?: string;
   channel?: string;
-} = {}): Awaited<ReturnType<typeof installClawHub>> {
+} = {}): Awaited<ReturnType<typeof installAuroHub>> {
   return {
     ok: true,
     pluginId,
     targetDir: cliInstallPath(pluginId),
     version,
     packageName,
-    clawhub: {
-      source: "clawhub",
-      clawhubUrl: "https://clawhub.ai",
-      clawhubPackage: packageName,
-      clawhubFamily: "code-plugin",
-      clawhubChannel: channel,
+    aurohub: {
+      source: "aurohub",
+      aurohubUrl: "https://aurohub.ai",
+      aurohubPackage: packageName,
+      aurohubFamily: "code-plugin",
+      aurohubChannel: channel,
     },
   };
 }
@@ -159,9 +159,9 @@ function primeNpmInstall(pluginId = "demo") {
   });
 }
 
-function primeSuccessfulClawHubPluginInstall() {
+function primeSuccessfulAuroHubPluginInstall() {
   primeSuccessfulPluginPersistence("demo");
-  installClawHub.mockResolvedValue(createClawHubInstallResult());
+  installAuroHub.mockResolvedValue(createAuroHubInstallResult());
 }
 
 function createEnabledHookConfig(): OConfig {
@@ -312,7 +312,7 @@ describe("plugins cli install", () => {
     ).rejects.toThrow("installation authority closed");
     expectNoCalls(
       installNpm,
-      installClawHub,
+      installAuroHub,
       installNpmHooks,
       configWriteMock,
       recordHookInstallMock,
@@ -387,7 +387,7 @@ describe("plugins cli install", () => {
   it.skipIf(process.platform === "win32")(
     "installs prefix-shaped local hook packs through an explicit path",
     async () => {
-      const localPath = path.join(process.cwd(), `clawhub:demo-hooks-${process.pid}`);
+      const localPath = path.join(process.cwd(), `aurohub:demo-hooks-${process.pid}`);
       const installedCfg = createEnabledHookConfig();
       fs.mkdirSync(localPath);
       blockConfigMutation("plugins");
@@ -398,7 +398,7 @@ describe("plugins cli install", () => {
         await expectBlockedInstall(path.basename(localPath), "plugins", [
           installPath,
           installPathHooks,
-          installClawHub,
+          installAuroHub,
         ]);
         await installAcknowledged(`./${path.basename(localPath)}`);
       } finally {
@@ -409,7 +409,7 @@ describe("plugins cli install", () => {
       expect(installPathHooks).toHaveBeenCalledTimes(2);
       expect(mockCallArg(installPathHooks)).toMatchObject({ inspection: "package-kind" });
       expect(mockCallArg(installPathHooks, 1)).toMatchObject({ expectedPackageKind: "hook-only" });
-      expect(installClawHub).not.toHaveBeenCalled();
+      expect(installAuroHub).not.toHaveBeenCalled();
       expect(configWriteMock).toHaveBeenCalledWith(installedCfg);
     },
   );
@@ -436,7 +436,7 @@ describe("plugins cli install", () => {
     findBundledPluginSourceMock.mockReturnValue(undefined);
     await expect(install("brave")).rejects.toThrow("__exit__:1");
     expect(mockCallArg(installNpmHooks)).toMatchObject({
-      spec: "@o/brave-plugin",
+      spec: "@aurotrone/brave-plugin",
       inspection: "package-kind",
     });
     expectNoCalls(installNpm, configWriteMock);
@@ -473,18 +473,18 @@ describe("plugins cli install", () => {
     expectNoCalls(installPluginFromMarketplaceMock, installNpm, configWriteMock);
   });
 
-  it("requires acknowledgement for noninteractive non-ClawHub plugin installs", async () => {
+  it("requires acknowledgement for noninteractive non-AuroHub plugin installs", async () => {
     setTty(false);
     primeNpmInstall("demo");
 
     await expect(install("npm:demo")).rejects.toThrow("__exit__:1");
 
     expect(installNpm).not.toHaveBeenCalled();
-    expect(runtimeErrors.at(-1)).toContain("outside ClawHub review");
+    expect(runtimeErrors.at(-1)).toContain("outside AuroHub review");
     expect(runtimeErrors.at(-1)).toContain("--force");
   });
 
-  it.each([false, true])("honors interactive non-ClawHub install consent: %s", async (accept) => {
+  it.each([false, true])("honors interactive non-AuroHub install consent: %s", async (accept) => {
     setTty(true);
     promptYesNoMock.mockResolvedValueOnce(accept);
     primeNpmInstall("demo");
@@ -496,18 +496,18 @@ describe("plugins cli install", () => {
       await expect(install("npm:demo")).rejects.toThrow("__exit__:1");
       expect(installNpm).not.toHaveBeenCalled();
     }
-    expect(promptYesNoMock).toHaveBeenCalledWith("Install this non-ClawHub plugin source?");
+    expect(promptYesNoMock).toHaveBeenCalledWith("Install this non-AuroHub plugin source?");
     expect(runtimeLogsContain("Installing plugin from npm registry")).toBe(true);
-    expect(runtimeLogsContain("outside ClawHub review")).toBe(true);
+    expect(runtimeLogsContain("outside AuroHub review")).toBe(true);
   });
 
-  it("rejects unacknowledged noninteractive ClawHub installs before persistence", async () => {
+  it("rejects unacknowledged noninteractive AuroHub installs before persistence", async () => {
     setTty(false);
-    primeSuccessfulClawHubPluginInstall();
+    primeSuccessfulAuroHubPluginInstall();
 
-    await expect(install("clawhub:demo")).rejects.toThrow("--accept-capabilities");
+    await expect(install("aurohub:demo")).rejects.toThrow("--accept-capabilities");
 
-    expectNoCalls(configWriteMock, writeInstallRecords, reportClawHubPluginInstallTelemetryMock);
+    expectNoCalls(configWriteMock, writeInstallRecords, reportAuroHubPluginInstallTelemetryMock);
   });
 
   it.each([
@@ -518,16 +518,16 @@ describe("plugins cli install", () => {
     ["@acme/plugin.js", "@acme/plugin.js", undefined],
     ["owner/plugin.js", "owner/plugin.js", undefined],
     ["@composio/composio", "@composio/composio", undefined],
-    ["@o/diffs", "@o/diffs", undefined],
+    ["@aurotrone/diffs", "@aurotrone/diffs", undefined],
     ["brave@latest", "brave", "latest"],
     ["@composio/composio@beta", "@composio/composio", "beta"],
     ["community/demo@1.2.3", "community/demo", "1.2.3"],
-  ])("installs %s from ClawHub by default and records its source", async (raw, name, version) => {
+  ])("installs %s from AuroHub by default and records its source", async (raw, name, version) => {
     setTty(false);
-    const pluginId = name === "@o/diffs" ? "diffs" : "demo";
+    const pluginId = name === "@aurotrone/diffs" ? "diffs" : "demo";
     primeSuccessfulPluginPersistence(pluginId);
-    installClawHub.mockResolvedValue(
-      createClawHubInstallResult({
+    installAuroHub.mockResolvedValue(
+      createAuroHubInstallResult({
         pluginId,
         packageName: name,
         version: "1.2.3",
@@ -537,49 +537,49 @@ describe("plugins cli install", () => {
 
     await installAccepted(raw);
 
-    if (name === "@o/diffs") {
-      expect(mockCallArg(installClawHub)).toMatchObject({
-        spec: expect.stringMatching(/^clawhub:@o\/diffs@\d/),
+    if (name === "@aurotrone/diffs") {
+      expect(mockCallArg(installAuroHub)).toMatchObject({
+        spec: expect.stringMatching(/^aurohub:@o\/diffs@\d/),
       });
     } else {
-      expect(mockCallArg(installClawHub)).toMatchObject({
-        spec: `clawhub:${name}${version ? `@${version}` : ""}`,
+      expect(mockCallArg(installAuroHub)).toMatchObject({
+        spec: `aurohub:${name}${version ? `@${version}` : ""}`,
       });
     }
     expect(persistedInstallRecord(pluginId)).toMatchObject({
-      source: "clawhub",
-      clawhubPackage: name,
-      spec: `clawhub:${raw}`,
+      source: "aurohub",
+      aurohubPackage: name,
+      spec: `aurohub:${raw}`,
     });
     expect(installNpm).not.toHaveBeenCalled();
     expect(installNpmHooks).not.toHaveBeenCalled();
     expect(promptYesNoMock).not.toHaveBeenCalled();
   });
 
-  it("does not fall back to npm when an unprefixed package is absent from ClawHub", async () => {
-    installClawHub.mockResolvedValue({
+  it("does not fall back to npm when an unprefixed package is absent from AuroHub", async () => {
+    installAuroHub.mockResolvedValue({
       ok: false,
-      error: "ClawHub package not found: demo",
+      error: "AuroHub package not found: demo",
       code: "package_not_found",
     });
 
     await expect(installAccepted("demo")).rejects.toThrow("__exit__:1");
 
-    expect(runtimeErrors.at(-1)).toContain("ClawHub package not found: demo");
+    expect(runtimeErrors.at(-1)).toContain("AuroHub package not found: demo");
     expect(installNpm).not.toHaveBeenCalled();
     expect(installNpmHooks).not.toHaveBeenCalled();
     expect(configWriteMock).not.toHaveBeenCalled();
   });
 
-  it("preserves invocation-wide policy acknowledgement across the ClawHub lifecycle lease", async () => {
+  it("preserves invocation-wide policy acknowledgement across the AuroHub lifecycle lease", async () => {
     setTty(false);
-    primeSuccessfulClawHubPluginInstall();
+    primeSuccessfulAuroHubPluginInstall();
 
-    await installAccepted("clawhub:demo", "--acknowledge-install-policy-warning");
+    await installAccepted("aurohub:demo", "--acknowledge-install-policy-warning");
 
-    const acknowledgement = policyAcknowledgement(installClawHub);
+    const acknowledgement = policyAcknowledgement(installAuroHub);
     if (typeof acknowledgement !== "function") {
-      throw new Error("expected ClawHub install-policy acknowledgement callback");
+      throw new Error("expected AuroHub install-policy acknowledgement callback");
     }
     for (const targetName of ["demo", "demo-dependency"]) {
       await expect(
@@ -593,13 +593,13 @@ describe("plugins cli install", () => {
     }
   });
 
-  it("does not report a ClawHub install when durable persistence fails", async () => {
-    primeSuccessfulClawHubPluginInstall();
+  it("does not report a AuroHub install when durable persistence fails", async () => {
+    primeSuccessfulAuroHubPluginInstall();
     configWriteMock.mockRejectedValueOnce(new Error("persistence failed"));
 
-    await expect(installAccepted("clawhub:demo")).rejects.toThrow("persistence failed");
+    await expect(installAccepted("aurohub:demo")).rejects.toThrow("persistence failed");
 
-    expect(reportClawHubPluginInstallTelemetryMock).not.toHaveBeenCalled();
+    expect(reportAuroHubPluginInstallTelemetryMock).not.toHaveBeenCalled();
   });
 
   it("does not change source or retry latest when the selected explicit npm beta is unavailable", async () => {
@@ -609,22 +609,22 @@ describe("plugins cli install", () => {
       update: { channel: "beta" },
     } as OConfig);
     findBundledPluginSourceMock.mockReturnValue(undefined);
-    mockNpmChannelMetadata("@o/brave-plugin", "2026.8.2-beta.1", "2026.8.1");
+    mockNpmChannelMetadata("@aurotrone/brave-plugin", "2026.8.2-beta.1", "2026.8.1");
     mockInstallFailure(
       installNpm,
-      "npm error code ETARGET No matching version found for @o/brave-plugin@2026.8.2-beta.1",
+      "npm error code ETARGET No matching version found for @aurotrone/brave-plugin@2026.8.2-beta.1",
       "npm_package_not_found",
     );
 
-    await expect(install("npm:@o/brave-plugin")).rejects.toThrow("__exit__:1");
+    await expect(install("npm:@aurotrone/brave-plugin")).rejects.toThrow("__exit__:1");
 
     expect(mockCallArg(installNpm)).toMatchObject({
-      spec: "@o/brave-plugin@2026.8.2-beta.1",
+      spec: "@aurotrone/brave-plugin@2026.8.2-beta.1",
     });
     expect(installNpm).toHaveBeenCalledTimes(1);
-    expectNoCalls(installClawHub, installNpmHooks, configWriteMock);
+    expectNoCalls(installAuroHub, installNpmHooks, configWriteMock);
     expect(runtimeErrors.at(-1)).toContain(
-      "No @o/brave-plugin@2026.8.2-beta.1 release is published for this gateway",
+      "No @aurotrone/brave-plugin@2026.8.2-beta.1 release is published for this gateway",
     );
   });
 
@@ -634,7 +634,7 @@ describe("plugins cli install", () => {
 
     await expect(install("matrix")).rejects.toThrow("__exit__:1");
 
-    expectNoCalls(installClawHub, installNpmHooks, configWriteMock);
+    expectNoCalls(installAuroHub, installNpmHooks, configWriteMock);
     expect(runtimeErrors.at(-1)).toContain("integrity mismatch");
   });
 
@@ -678,7 +678,7 @@ describe("plugins cli install", () => {
     });
     await installAcknowledged(spec);
     expect(mockCallArg(installPluginFromGitSpecMock)).toMatchObject({ spec, mode: "update" });
-    expectNoCalls(installNpm, installClawHub);
+    expectNoCalls(installNpm, installAuroHub);
     expect(persistedInstallRecord("demo")).toMatchObject({
       source: "git",
       spec,
@@ -699,45 +699,45 @@ describe("plugins cli install", () => {
     expect(call.expectedPluginId).toBeUndefined();
     expect(call.trustedSourceLinkedOfficialInstall).toBeUndefined();
     expect(runtimeLogsContain("Installing plugin from npm registry")).toBe(true);
-    expect(runtimeLogsContain("outside ClawHub review")).toBe(true);
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(runtimeLogsContain("outside AuroHub review")).toBe(true);
+    expect(installAuroHub).not.toHaveBeenCalled();
   });
 
-  it("installs scoped package specs from ClawHub even when a bundled copy exists", async () => {
+  it("installs scoped package specs from AuroHub even when a bundled copy exists", async () => {
     primeSuccessfulPluginPersistence("discord");
     const bundledPath = "/app/dist/extensions/discord";
     findBundledPluginSourceMock.mockImplementation((params: unknown) => {
       const { lookup } = params as {
         lookup: { kind: "pluginId" | "npmSpec"; value: string };
       };
-      return (lookup.kind === "npmSpec" && lookup.value === "@o/discord") ||
+      return (lookup.kind === "npmSpec" && lookup.value === "@aurotrone/discord") ||
         (lookup.kind === "pluginId" && lookup.value === "discord")
         ? {
             pluginId: "discord",
             localPath: bundledPath,
-            npmSpec: "@o/discord",
+            npmSpec: "@aurotrone/discord",
             version: "2026.5.24-beta.2",
           }
         : undefined;
     });
-    installClawHub.mockResolvedValue(
-      createClawHubInstallResult({
+    installAuroHub.mockResolvedValue(
+      createAuroHubInstallResult({
         pluginId: "discord",
-        packageName: "@o/discord",
+        packageName: "@aurotrone/discord",
         version: "2026.5.20",
         channel: "official",
       }),
     );
-    await installAccepted("@o/discord@2026.5.20");
+    await installAccepted("@aurotrone/discord@2026.5.20");
 
-    expect(mockCallArg(installClawHub)).toMatchObject({
-      spec: "clawhub:@o/discord@2026.5.20",
+    expect(mockCallArg(installAuroHub)).toMatchObject({
+      spec: "aurohub:@aurotrone/discord@2026.5.20",
     });
     expect(installNpm).not.toHaveBeenCalled();
     expect(persistedInstallRecord("discord")).toMatchObject({
-      source: "clawhub",
-      clawhubPackage: "@o/discord",
-      spec: "clawhub:@o/discord@2026.5.20",
+      source: "aurohub",
+      aurohubPackage: "@aurotrone/discord",
+      spec: "aurohub:@aurotrone/discord@2026.5.20",
     });
   });
 
@@ -783,9 +783,9 @@ describe("plugins cli install", () => {
       "missing_o_hooks",
     );
 
-    await expect(installAcknowledged("npm:@o/whatsapp")).rejects.toThrow("__exit__:1");
+    await expect(installAcknowledged("npm:@aurotrone/whatsapp")).rejects.toThrow("__exit__:1");
 
-    expect(installClawHub).not.toHaveBeenCalled();
+    expect(installAuroHub).not.toHaveBeenCalled();
     expect(runtimeErrors.at(-1)).toContain(
       "one of this plugin's npm dependencies is fetched from a git URL",
     );
@@ -815,11 +815,11 @@ describe("plugins cli install", () => {
           configMock.mockReturnValue({} as OConfig);
           mockInstallFailure(
             installNpm,
-            "plugin already exists: /home/o/.aurotrone/extensions/lossless-claw (delete it first)",
+            "plugin already exists: /home/o/.aurotrone/extensions/lossless-auro (delete it first)",
           );
           mockInstallFailure(installNpmHooks, "package.json missing o.hooks");
 
-          await expect(installAcknowledged("npm:@example/lossless-claw")).rejects.toThrow(
+          await expect(installAcknowledged("npm:@example/lossless-auro")).rejects.toThrow(
             "__exit__:1",
           );
 

@@ -4,8 +4,8 @@ import path from "node:path";
 import { createInterface } from "node:readline";
 import type { DatabaseSync } from "node:sqlite";
 import { Readable } from "node:stream";
-import { assertNoSymlinkParents } from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { assertNoSymlinkParents } from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { TRANSCRIPT_EXPORT_FILE_NAMES } from "../transcripts/store-artifacts.js";
 import { renderTranscriptsMarkdown } from "../transcripts/summary.js";
 import type {

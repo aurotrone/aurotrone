@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { AcpRuntime } from "@o/acp-core/runtime/types";
+import type { AcpRuntime } from "@aurotrone/acp-core/runtime/types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { bindTestChannelParticipantAdmissionEvidence } from "../../../test/helpers/channel-admission-evidence.js";
 import { useAutoCleanupTempDirTracker } from "../../../test/helpers/temp-dir.js";
@@ -471,14 +471,14 @@ describe("/acp command", () => {
 
   it("accepts unicode dash option prefixes in /acp spawn args", async () => {
     const result = await runThreadAcpCommand(
-      "/acp spawn codex \u2014mode oneshot \u2014thread here \u2014cwd /home/bob/clawd \u2014label jeerreview",
+      "/acp spawn codex \u2014mode oneshot \u2014thread here \u2014cwd /home/bob/aurod \u2014label jeerreview",
     );
 
     expectReplyText(result, "Spawned ACP session agent:main:acp:", "Bound this thread to");
     expectMockCallFields(hoisted.initializeSessionMock, {
       agent: "codex",
       mode: "oneshot",
-      cwd: "/home/bob/clawd",
+      cwd: "/home/bob/aurod",
     });
     expectBindingBindCall({
       placement: "current",

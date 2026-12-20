@@ -1,5 +1,5 @@
-import type { AcpRuntime } from "@o/acp-core/runtime/types";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import type { AcpRuntime } from "@aurotrone/acp-core/runtime/types";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { getPluginRuntimeGatewayRequestScope } from "../../plugins/runtime/gateway-request-scope.js";
 import { resolveGlobalSingleton } from "../../shared/global-singleton.js";
 import { AcpRuntimeError } from "./errors.js";

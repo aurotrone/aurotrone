@@ -1,7 +1,7 @@
 import os from "node:os";
 import { setTimeout as sleep } from "node:timers/promises";
-import { isLinkLocalIpAddress, isUnspecifiedIpAddress } from "@o/net-policy/ip";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { isLinkLocalIpAddress, isUnspecifiedIpAddress } from "@aurotrone/net-policy/ip";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { racePromiseWithAbortSignal } from "../../infra/abort-signal.js";
 import { sha256Base64Url } from "../../infra/crypto-digest.js";
 import {

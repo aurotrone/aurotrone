@@ -1,7 +1,7 @@
 import * as path from "node:path";
-import { extnameFromAnyPath } from "@o/media-core/file-name";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { extnameFromAnyPath } from "@aurotrone/media-core/file-name";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import { resolveTempPathParts } from "./nodes-media-utils.js";
 
 export {

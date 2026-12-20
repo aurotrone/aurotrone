@@ -36,7 +36,7 @@ suite.define(() => {
               "plugins.controlUi.report",
             ],
             methodResponses: {
-              "config.get": themeConfigResponse("claw", mode),
+              "config.get": themeConfigResponse("auro", mode),
               "plugins.list": { plugins: [], diagnostics: [], mutationAllowed: true },
               "plugins.controlUi.list": {
                 revision,

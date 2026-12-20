@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { UserMessage } from "../../packages/llm-core/src/types.js";
 import { wrapPromptDataBlock } from "../agents/sanitize-for-prompt.js";
 import {

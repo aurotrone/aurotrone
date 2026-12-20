@@ -6,7 +6,7 @@
   "description": "Bundled fallback feed for official external Aurotrone plugins.",
   "entries": [
     {
-      "name": "@o/acpx",
+      "name": "@aurotrone/acpx",
       "description": "Aurotrone ACP runtime backend",
       "source": "official",
       "kind": "plugin",
@@ -16,15 +16,15 @@
           "label": "ACPX Runtime"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/acpx",
-          "npmSpec": "@o/acpx",
+          "aurohubSpec": "aurohub:@aurotrone/acpx",
+          "npmSpec": "@aurotrone/acpx",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.4.25"
         }
       }
     },
     {
-      "name": "@o/brave-plugin",
+      "name": "@aurotrone/brave-plugin",
       "description": "Aurotrone Brave plugin",
       "source": "official",
       "kind": "plugin",
@@ -53,8 +53,8 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/brave-plugin",
-          "npmSpec": "@o/brave-plugin",
+          "aurohubSpec": "aurohub:@aurotrone/brave-plugin",
+          "npmSpec": "@aurotrone/brave-plugin",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.4.10",
           "allowInvalidConfigRecovery": true
@@ -62,7 +62,7 @@
       }
     },
     {
-      "name": "@o/cloudflare",
+      "name": "@aurotrone/cloudflare",
       "description": "Cloudflare R2 storage for named Aurotrone storage locations.",
       "source": "official",
       "kind": "plugin",
@@ -80,15 +80,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/cloudflare",
-          "npmSpec": "@o/cloudflare",
+          "aurohubSpec": "aurohub:@aurotrone/cloudflare",
+          "npmSpec": "@aurotrone/cloudflare",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.9.7"
         }
       }
     },
     {
-      "name": "@o/codex",
+      "name": "@aurotrone/codex",
       "description": "Aurotrone Codex app-server harness and native session catalog",
       "source": "official",
       "kind": "plugin",
@@ -103,8 +103,8 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/codex",
-          "npmSpec": "@o/codex",
+          "aurohubSpec": "aurohub:@aurotrone/codex",
+          "npmSpec": "@aurotrone/codex",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.5.1-beta.1"
         },
@@ -125,7 +125,7 @@
       }
     },
     {
-      "name": "@o/copilot",
+      "name": "@aurotrone/copilot",
       "description": "Aurotrone GitHub Copilot agent runtime plugin",
       "source": "official",
       "kind": "plugin",
@@ -135,15 +135,15 @@
           "label": "GitHub Copilot agent runtime"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/copilot",
-          "npmSpec": "@o/copilot",
+          "aurohubSpec": "aurohub:@aurotrone/copilot",
+          "npmSpec": "@aurotrone/copilot",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.5.28"
         }
       }
     },
     {
-      "name": "@o/muse",
+      "name": "@aurotrone/muse",
       "description": "Aurotrone Muse Code agent runtime plugin",
       "source": "official",
       "kind": "plugin",
@@ -153,15 +153,15 @@
           "label": "Muse Code"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/muse",
-          "npmSpec": "@o/muse",
+          "aurohubSpec": "aurohub:@aurotrone/muse",
+          "npmSpec": "@aurotrone/muse",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.10.3"
         }
       }
     },
     {
-      "name": "@o/cua-computer",
+      "name": "@aurotrone/cua-computer",
       "description": "Experimental CUA Driver computer control for macOS, Windows, and Linux node hosts",
       "source": "official",
       "kind": "plugin",
@@ -171,15 +171,15 @@
           "label": "CUA Computer"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/cua-computer",
-          "npmSpec": "@o/cua-computer",
-          "defaultChoice": "clawhub",
+          "aurohubSpec": "aurohub:@aurotrone/cua-computer",
+          "npmSpec": "@aurotrone/cua-computer",
+          "defaultChoice": "aurohub",
           "minHostVersion": ">=2026.9.6"
         }
       }
     },
     {
-      "name": "@o/diagnostics-otel",
+      "name": "@aurotrone/diagnostics-otel",
       "description": "Aurotrone diagnostics OpenTelemetry exporter",
       "source": "official",
       "kind": "plugin",
@@ -189,15 +189,15 @@
           "label": "Diagnostics OpenTelemetry"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/diagnostics-otel",
-          "npmSpec": "@o/diagnostics-otel",
+          "aurohubSpec": "aurohub:@aurotrone/diagnostics-otel",
+          "npmSpec": "@aurotrone/diagnostics-otel",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.4.25"
         }
       }
     },
     {
-      "name": "@o/diagnostics-prometheus",
+      "name": "@aurotrone/diagnostics-prometheus",
       "description": "Aurotrone diagnostics Prometheus exporter",
       "source": "official",
       "kind": "plugin",
@@ -207,15 +207,15 @@
           "label": "Diagnostics Prometheus"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/diagnostics-prometheus",
-          "npmSpec": "@o/diagnostics-prometheus",
+          "aurohubSpec": "aurohub:@aurotrone/diagnostics-prometheus",
+          "npmSpec": "@aurotrone/diagnostics-prometheus",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.4.25"
         }
       }
     },
     {
-      "name": "@o/diffs",
+      "name": "@aurotrone/diffs",
       "description": "Aurotrone diff viewer plugin",
       "source": "official",
       "kind": "plugin",
@@ -229,15 +229,15 @@
           "order": 40
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/diffs",
-          "npmSpec": "@o/diffs",
+          "aurohubSpec": "aurohub:@aurotrone/diffs",
+          "npmSpec": "@aurotrone/diffs",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.4.30"
         }
       }
     },
     {
-      "name": "@o/diffs-language-pack",
+      "name": "@aurotrone/diffs-language-pack",
       "description": "Aurotrone diffs viewer syntax highlighting language pack",
       "source": "official",
       "kind": "plugin",
@@ -247,15 +247,15 @@
           "label": "Diff Viewer Language Pack"
         },
         "install": {
-          "npmSpec": "@o/diffs-language-pack",
-          "clawhubSpec": "clawhub:@o/diffs-language-pack",
+          "npmSpec": "@aurotrone/diffs-language-pack",
+          "aurohubSpec": "aurohub:@aurotrone/diffs-language-pack",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.5.27"
         }
       }
     },
     {
-      "name": "@o/duckduckgo-plugin",
+      "name": "@aurotrone/duckduckgo-plugin",
       "description": "Aurotrone DuckDuckGo plugin.",
       "source": "official",
       "kind": "plugin",
@@ -287,15 +287,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/duckduckgo-plugin",
-          "npmSpec": "@o/duckduckgo-plugin",
+          "aurohubSpec": "aurohub:@aurotrone/duckduckgo-plugin",
+          "npmSpec": "@aurotrone/duckduckgo-plugin",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/exa-plugin",
+      "name": "@aurotrone/exa-plugin",
       "description": "Aurotrone Exa plugin.",
       "source": "official",
       "kind": "plugin",
@@ -329,15 +329,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/exa-plugin",
-          "npmSpec": "@o/exa-plugin",
+          "aurohubSpec": "aurohub:@aurotrone/exa-plugin",
+          "npmSpec": "@aurotrone/exa-plugin",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/facetime",
+      "name": "@aurotrone/facetime",
       "description": "Experimental Aurotrone FaceTime realtime voice carrier",
       "source": "official",
       "kind": "plugin",
@@ -352,8 +352,8 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/facetime",
-          "npmSpec": "@o/facetime",
+          "aurohubSpec": "aurohub:@aurotrone/facetime",
+          "npmSpec": "@aurotrone/facetime",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.9.4",
           "allowInvalidConfigRecovery": true
@@ -361,7 +361,7 @@
       }
     },
     {
-      "name": "@o/firecrawl-plugin",
+      "name": "@aurotrone/firecrawl-plugin",
       "description": "Aurotrone Firecrawl plugin.",
       "source": "official",
       "kind": "plugin",
@@ -417,15 +417,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/firecrawl-plugin",
-          "npmSpec": "@o/firecrawl-plugin",
+          "aurohubSpec": "aurohub:@aurotrone/firecrawl-plugin",
+          "npmSpec": "@aurotrone/firecrawl-plugin",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/fish-audio-speech",
+      "name": "@aurotrone/fish-audio-speech",
       "description": "Aurotrone Fish Audio speech plugin.",
       "source": "official",
       "kind": "plugin",
@@ -438,15 +438,15 @@
           "label": "Fish Audio Speech"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/fish-audio-speech",
-          "npmSpec": "@o/fish-audio-speech",
+          "aurohubSpec": "aurohub:@aurotrone/fish-audio-speech",
+          "npmSpec": "@aurotrone/fish-audio-speech",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.7.2"
         }
       }
     },
     {
-      "name": "@o/google-meet",
+      "name": "@aurotrone/google-meet",
       "description": "Aurotrone Google Meet participant plugin",
       "source": "official",
       "kind": "plugin",
@@ -456,15 +456,15 @@
           "label": "Google Meet"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/google-meet",
-          "npmSpec": "@o/google-meet",
+          "aurohubSpec": "aurohub:@aurotrone/google-meet",
+          "npmSpec": "@aurotrone/google-meet",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.4.20"
         }
       }
     },
     {
-      "name": "@o/gradium-speech",
+      "name": "@aurotrone/gradium-speech",
       "description": "Aurotrone Gradium speech plugin.",
       "source": "official",
       "kind": "plugin",
@@ -479,15 +479,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/gradium-speech",
-          "npmSpec": "@o/gradium-speech",
+          "aurohubSpec": "aurohub:@aurotrone/gradium-speech",
+          "npmSpec": "@aurotrone/gradium-speech",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/inworld-speech",
+      "name": "@aurotrone/inworld-speech",
       "description": "Aurotrone Inworld speech plugin.",
       "source": "official",
       "kind": "plugin",
@@ -502,15 +502,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/inworld-speech",
-          "npmSpec": "@o/inworld-speech",
+          "aurohubSpec": "aurohub:@aurotrone/inworld-speech",
+          "npmSpec": "@aurotrone/inworld-speech",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/levanto",
+      "name": "@aurotrone/levanto",
       "description": "Aurotrone Levanto Sage native decision provider",
       "source": "official",
       "kind": "plugin",
@@ -520,15 +520,15 @@
           "label": "Levanto Sage"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/levanto",
-          "npmSpec": "@o/levanto",
+          "aurohubSpec": "aurohub:@aurotrone/levanto",
+          "npmSpec": "@aurotrone/levanto",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.9.6"
         }
       }
     },
     {
-      "name": "@o/lobster",
+      "name": "@aurotrone/lobster-plugin",
       "description": "Lobster workflow tool plugin (typed pipelines + resumable approvals)",
       "source": "official",
       "kind": "plugin",
@@ -542,15 +542,15 @@
           "order": 50
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/lobster",
-          "npmSpec": "@o/lobster",
+          "aurohubSpec": "aurohub:@aurotrone/lobster-plugin",
+          "npmSpec": "@aurotrone/lobster-plugin",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.4.25"
         }
       }
     },
     {
-      "name": "@o/memory-lancedb",
+      "name": "@aurotrone/memory-lancedb",
       "description": "Aurotrone LanceDB-backed long-term memory plugin with auto-recall/capture",
       "source": "official",
       "kind": "plugin",
@@ -564,15 +564,15 @@
           "order": 70
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/memory-lancedb",
-          "npmSpec": "@o/memory-lancedb",
+          "aurohubSpec": "aurohub:@aurotrone/memory-lancedb",
+          "npmSpec": "@aurotrone/memory-lancedb",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.5.31"
         }
       }
     },
     {
-      "name": "@o/llama-cpp-provider",
+      "name": "@aurotrone/llama-cpp-provider",
       "description": "Aurotrone managed llama.cpp server provider plugin",
       "source": "official",
       "kind": "plugin",
@@ -590,15 +590,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/llama-cpp-provider",
-          "npmSpec": "@o/llama-cpp-provider",
+          "aurohubSpec": "aurohub:@aurotrone/llama-cpp-provider",
+          "npmSpec": "@aurotrone/llama-cpp-provider",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.2"
         }
       }
     },
     {
-      "name": "@o/mxc-sandbox",
+      "name": "@aurotrone/mxc-sandbox",
       "description": "Aurotrone MXC sandbox execution plugin for MXC-capable hosts",
       "source": "official",
       "kind": "plugin",
@@ -608,15 +608,15 @@
           "label": "MXC Sandbox Execution"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/mxc-sandbox",
-          "npmSpec": "@o/mxc-sandbox",
+          "aurohubSpec": "aurohub:@aurotrone/mxc-sandbox",
+          "npmSpec": "@aurotrone/mxc-sandbox",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.11"
         }
       }
     },
     {
-      "name": "@o/onnx",
+      "name": "@aurotrone/onnx",
       "description": "Local ONNX decision models for Aurotrone",
       "source": "official",
       "kind": "plugin",
@@ -626,15 +626,15 @@
           "label": "ONNX"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/onnx",
-          "npmSpec": "@o/onnx",
+          "aurohubSpec": "aurohub:@aurotrone/onnx",
+          "npmSpec": "@aurotrone/onnx",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.9.6"
         }
       }
     },
     {
-      "name": "@o/openshell-sandbox",
+      "name": "@aurotrone/openshell-sandbox",
       "description": "Aurotrone OpenShell sandbox backend",
       "source": "official",
       "kind": "plugin",
@@ -644,15 +644,15 @@
           "label": "OpenShell Sandbox"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/openshell-sandbox",
-          "npmSpec": "@o/openshell-sandbox",
+          "aurohubSpec": "aurohub:@aurotrone/openshell-sandbox",
+          "npmSpec": "@aurotrone/openshell-sandbox",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.5.12-beta.1"
         }
       }
     },
     {
-      "name": "@o/parallel-plugin",
+      "name": "@aurotrone/parallel-plugin",
       "description": "Aurotrone Parallel web search plugin.",
       "source": "official",
       "kind": "plugin",
@@ -701,15 +701,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/parallel-plugin",
-          "npmSpec": "@o/parallel-plugin",
+          "aurohubSpec": "aurohub:@aurotrone/parallel-plugin",
+          "npmSpec": "@aurotrone/parallel-plugin",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/perplexity-plugin",
+      "name": "@aurotrone/perplexity-plugin",
       "description": "Aurotrone Perplexity plugin.",
       "source": "official",
       "kind": "plugin",
@@ -754,15 +754,15 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/perplexity-plugin",
-          "npmSpec": "@o/perplexity-plugin",
+          "aurohubSpec": "aurohub:@aurotrone/perplexity-plugin",
+          "npmSpec": "@aurotrone/perplexity-plugin",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.8"
         }
       }
     },
     {
-      "name": "@o/searxng-plugin",
+      "name": "@aurotrone/searxng-plugin",
       "description": "Aurotrone SearXNG plugin",
       "source": "official",
       "kind": "plugin",
@@ -797,8 +797,8 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/searxng-plugin",
-          "npmSpec": "@o/searxng-plugin",
+          "aurohubSpec": "aurohub:@aurotrone/searxng-plugin",
+          "npmSpec": "@aurotrone/searxng-plugin",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.9",
           "allowInvalidConfigRecovery": true
@@ -806,7 +806,7 @@
       }
     },
     {
-      "name": "@o/slack-huddles",
+      "name": "@aurotrone/slack-huddles",
       "description": "Aurotrone Slack huddle browser meeting participant plugin.",
       "source": "official",
       "kind": "plugin",
@@ -824,15 +824,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/slack-huddles",
-          "npmSpec": "@o/slack-huddles",
+          "aurohubSpec": "aurohub:@aurotrone/slack-huddles",
+          "npmSpec": "@aurotrone/slack-huddles",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.9.8"
         }
       }
     },
     {
-      "name": "@o/subq",
+      "name": "@aurotrone/subq",
       "description": "Aurotrone SubQ Snap decision provider",
       "source": "official",
       "kind": "plugin",
@@ -842,15 +842,15 @@
           "label": "SubQ"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/subq",
-          "npmSpec": "@o/subq",
+          "aurohubSpec": "aurohub:@aurotrone/subq",
+          "npmSpec": "@aurotrone/subq",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.10.3"
         }
       }
     },
     {
-      "name": "@o/tavily-plugin",
+      "name": "@aurotrone/tavily-plugin",
       "description": "Aurotrone Tavily plugin",
       "source": "official",
       "kind": "plugin",
@@ -888,8 +888,8 @@
           }
         ],
         "install": {
-          "clawhubSpec": "clawhub:@o/tavily-plugin",
-          "npmSpec": "@o/tavily-plugin",
+          "aurohubSpec": "aurohub:@aurotrone/tavily-plugin",
+          "npmSpec": "@aurotrone/tavily-plugin",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.6.9",
           "allowInvalidConfigRecovery": true
@@ -897,7 +897,7 @@
       }
     },
     {
-      "name": "@o/team-reports",
+      "name": "@aurotrone/team-reports",
       "description": "Aurotrone team activity reports plugin (GitHub org + Discord activity with model summaries)",
       "source": "official",
       "kind": "plugin",
@@ -907,15 +907,15 @@
           "label": "Team Reports"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/team-reports",
-          "npmSpec": "@o/team-reports",
+          "aurohubSpec": "aurohub:@aurotrone/team-reports",
+          "npmSpec": "@aurotrone/team-reports",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.9.2"
         }
       }
     },
     {
-      "name": "@o/teams-meetings",
+      "name": "@aurotrone/teams-meetings",
       "description": "Aurotrone Microsoft Teams browser meeting participant plugin.",
       "source": "official",
       "kind": "plugin",
@@ -933,15 +933,15 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/teams-meetings",
-          "npmSpec": "@o/teams-meetings",
+          "aurohubSpec": "aurohub:@aurotrone/teams-meetings",
+          "npmSpec": "@aurotrone/teams-meetings",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.9.8"
         }
       }
     },
     {
-      "name": "@o/tokenjuice",
+      "name": "@aurotrone/tokenjuice",
       "description": "Aurotrone tokenjuice exec output compaction plugin",
       "source": "official",
       "kind": "plugin",
@@ -955,15 +955,15 @@
           "order": 60
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/tokenjuice",
-          "npmSpec": "@o/tokenjuice",
+          "aurohubSpec": "aurohub:@aurotrone/tokenjuice",
+          "npmSpec": "@aurotrone/tokenjuice",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.5.28"
         }
       }
     },
     {
-      "name": "@o/typesafe",
+      "name": "@aurotrone/typesafe",
       "description": "Aurotrone TypeSafe typed decisions and optional evaluation tool",
       "source": "official",
       "kind": "plugin",
@@ -973,15 +973,15 @@
           "label": "TypeSafe AI"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/typesafe",
-          "npmSpec": "@o/typesafe",
+          "aurohubSpec": "aurohub:@aurotrone/typesafe",
+          "npmSpec": "@aurotrone/typesafe",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.9.6"
         }
       }
     },
     {
-      "name": "@o/voice-call",
+      "name": "@aurotrone/voice-call",
       "description": "Aurotrone voice-call plugin",
       "source": "official",
       "kind": "plugin",
@@ -991,15 +991,15 @@
           "label": "Voice Call"
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/voice-call",
-          "npmSpec": "@o/voice-call",
+          "aurohubSpec": "aurohub:@aurotrone/voice-call",
+          "npmSpec": "@aurotrone/voice-call",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.4.10"
         }
       }
     },
     {
-      "name": "@o/zoom-meetings",
+      "name": "@aurotrone/zoom-meetings",
       "description": "Aurotrone Zoom browser meeting participant plugin.",
       "source": "official",
       "kind": "plugin",
@@ -1017,8 +1017,8 @@
           ]
         },
         "install": {
-          "clawhubSpec": "clawhub:@o/zoom-meetings",
-          "npmSpec": "@o/zoom-meetings",
+          "aurohubSpec": "aurohub:@aurotrone/zoom-meetings",
+          "npmSpec": "@aurotrone/zoom-meetings",
           "defaultChoice": "npm",
           "minHostVersion": ">=2026.9.8"
         }

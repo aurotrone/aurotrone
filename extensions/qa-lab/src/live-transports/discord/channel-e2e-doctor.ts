@@ -1,4 +1,4 @@
-import { DiscordApiError } from "@o/discord/api.js";
+import { DiscordApiError } from "@aurotrone/discord/api.js";
 import type { QaChannelE2eDoctorResult } from "../shared/channel-e2e.types.js";
 import type { DiscordQaRuntimeEnv } from "./discord-live.runtime.js";
 

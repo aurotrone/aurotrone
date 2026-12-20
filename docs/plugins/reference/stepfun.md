@@ -14,8 +14,8 @@ Adds StepFun, StepFun Plan model provider support to O.
 
 ## Distribution
 
-- Package: `@o/stepfun-provider`
-- Install route: npm or ClawHub: `@o/stepfun-provider`
+- Package: `@aurotrone/stepfun-provider`
+- Install route: npm or AuroHub: `@aurotrone/stepfun-provider`
 
 ## Surface
 

@@ -3,7 +3,7 @@ import type {
   AssistantMessageEventStreamLike,
   Model,
   StreamFn,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import { expect, it, vi } from "vitest";
 import { streamAgentResponse } from "../../packages/agent-core/src/agent-stream-response.js";
 import { generateBranchSummary } from "../../packages/agent-core/src/harness/compaction/branch-summarization.js";

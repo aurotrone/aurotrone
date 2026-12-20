@@ -1,5 +1,5 @@
-import { normalizeModelCatalogProviderId } from "@o/model-catalog-core/model-catalog-refs";
-import type { NormalizedModelCatalogRow } from "@o/model-catalog-core/model-catalog-types";
+import { normalizeModelCatalogProviderId } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import type { NormalizedModelCatalogRow } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { OConfig } from "../../config/types.o.js";
 import { planEffectiveModelCatalogRows } from "../../model-catalog/index.js";
 import { isInstalledPluginEnabled } from "../../plugins/installed-plugin-index.js";

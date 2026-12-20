@@ -1100,7 +1100,7 @@ describe("full-release-validation-at-sha", () => {
     expect(result.stdout).not.toContain("validation/target-");
     const fetch = fixture
       .gitCalls()
-      .find((args) => args.includes("https://github.com/o/o.git"));
+      .find((args) => args.includes("https://github.com/aurotrone/aurotrone.git"));
     expect(fetch).toEqual([
       "-C",
       expect.any(String),
@@ -1108,7 +1108,7 @@ describe("full-release-validation-at-sha", () => {
       "--no-tags",
       "--depth=1",
       "--filter=blob:none",
-      "https://github.com/o/o.git",
+      "https://github.com/aurotrone/aurotrone.git",
       fixture.targetSha,
     ]);
     expect(fetch![1]).not.toBe(fixture.checkout);
@@ -1362,7 +1362,7 @@ describe("full-release-validation-at-sha", () => {
       const gitCalls = fixture.gitCalls();
       expect(gitCalls.filter((args) => args[0] === "push")).toEqual([]);
       const fetch = gitCalls.find((args) =>
-        args.includes("https://github.com/o/o.git"),
+        args.includes("https://github.com/aurotrone/aurotrone.git"),
       );
       expect(fetch).toBeDefined();
       expect(existsSync(fetch![1]!)).toBe(false);

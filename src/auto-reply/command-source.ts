@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { MsgContext } from "./templating.js";
 
 export type CommandSourceRange = { start: number; end: number };

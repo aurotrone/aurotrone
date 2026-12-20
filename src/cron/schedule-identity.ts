@@ -1,12 +1,12 @@
-import { stableStringify } from "@o/normalization-core";
+import { stableStringify } from "@aurotrone/normalization-core";
 import {
   asSafeIntegerInRange,
   parseStrictFiniteNumber,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeOptionalString,
   readNonBlankString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { parseCronPacingBounds } from "./pacing.js";
 import { coerceFiniteScheduleNumber } from "./schedule-number.js";
 import { isCronEventSchedule } from "./source-schedule.js";

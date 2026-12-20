@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { raceWithTimeout, sleepWithAbort } from "@o/retry";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { raceWithTimeout, sleepWithAbort } from "@aurotrone/retry";
 import { CONTROL_UI_BUILD_INFO } from "../build-info.ts";
 import { configuredUiDevGateway } from "../dev-gateway.ts";
 import { t } from "../i18n/index.ts";

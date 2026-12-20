@@ -1,13 +1,13 @@
 import {
   findNormalizedProviderValue as findNormalizedProviderValueCore,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/provider-id";
 import {
   normalizeBuiltInProviderModelId,
   normalizeConfiguredProviderCatalogModelRef,
   normalizeStaticProviderModelIdWithPolicies,
-} from "@o/model-catalog-core/provider-model-id-normalization";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/model-catalog-core/provider-model-id-normalization";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { resolveManifestModelIdNormalizationPolicies } from "../plugins/manifest-model-id-normalization.js";
 import { modelKey, stripRedundantProviderPrefix } from "../shared/model-key.js";

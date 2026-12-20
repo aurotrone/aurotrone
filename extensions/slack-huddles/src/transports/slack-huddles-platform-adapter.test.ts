@@ -83,7 +83,7 @@ describe("Slack huddle browser adapter", () => {
         category: "login-required",
         reason: "slack-login-required",
         message:
-          "Sign the Aurotrone Chrome profile into Slack as the claw's Slack account, then retry.",
+          "Sign the Aurotrone Chrome profile into Slack as the auro's Slack account, then retry.",
       });
     },
   );

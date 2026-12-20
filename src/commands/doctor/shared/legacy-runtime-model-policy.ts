@@ -1,5 +1,5 @@
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { getRecord } from "../../../config/legacy.shared.js";
 import {
   computeModelPolicyAllowlist,

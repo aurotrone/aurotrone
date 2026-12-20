@@ -19,7 +19,7 @@ function luminance(color: RenderedColor) {
 
 suite.define(() => {
   it("keeps the new-session action readable through hover and press", async () => {
-    const { page } = await openThemedChat("claw", "light");
+    const { page } = await openThemedChat("auro", "light");
     await page.setViewportSize({ width: 820, height: 900 });
     await page.goto(suite.server.baseUrl + "chat");
     const action = page.locator(".header-new-session");

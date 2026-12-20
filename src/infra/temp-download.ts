@@ -2,8 +2,8 @@ import path from "node:path";
 import {
   buildRandomTempFilePath as buildRandomTempFilePathBase,
   sanitizeTempFileName,
-} from "@o/fs-safe/advanced";
-import { tempWorkspace } from "@o/fs-safe/temp";
+} from "@aurotrone/fs-safe/advanced";
+import { tempWorkspace } from "@aurotrone/fs-safe/temp";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { resolvePreferredOTmpDir } from "./tmp-o-dir.js";
 

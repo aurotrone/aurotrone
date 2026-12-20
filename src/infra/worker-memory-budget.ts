@@ -1,5 +1,5 @@
 import { getEnvironmentData, isMainThread, setEnvironmentData } from "node:worker_threads";
-import type { WorkerPoolMemoryBudget } from "@o/worker-runtime";
+import type { WorkerPoolMemoryBudget } from "@aurotrone/worker-runtime";
 import { setFutureWorkerSemiSpaceMiB } from "../../worker-heap-flag.mjs";
 import type { GatewayConfig } from "../config/types.gateway.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";

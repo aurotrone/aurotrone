@@ -1,6 +1,6 @@
-import { parseStrictNonNegativeInteger } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { parseStrictNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { Option } from "commander";
 import type { OConfig } from "../../config/types.o.js";
 import type { RuntimeEnv } from "../../runtime.js";

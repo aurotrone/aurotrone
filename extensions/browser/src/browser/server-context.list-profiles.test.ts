@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import "./server-context.chrome-test-harness.js";

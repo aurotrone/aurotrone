@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { captureActiveEmbeddedRunParticipation } from "../agents/embedded-agent-runner/run-state.js";
 import { sessionCreatorProfileId } from "../config/sessions/session-entry-provenance.js";
 import { captureSessionEntryView } from "../config/sessions/session-entry-view.js";

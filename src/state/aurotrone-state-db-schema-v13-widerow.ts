@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { safeParseJson } from "@o/normalization-core";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJson } from "@aurotrone/normalization-core";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   createSqliteAuditRecordKernel,
   prepareSqliteAuditRecord,
@@ -9,7 +9,7 @@ import {
 import { deferSqlitePostCommitPublication } from "../infra/sqlite-post-commit.js";
 import { extractSqliteTableSchema, quoteSqliteIdentifier } from "../infra/sqlite-schema-sql.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
-import { CLAW_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS } from "./o-state-db-additive-columns.js";
+import { AURO_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS } from "./o-state-db-additive-columns.js";
 import { repairLegacySubagentRetainedResults } from "./o-state-db-legacy-backfills.js";
 import { tableExists, tableHasColumn } from "./o-state-db-schema-helpers.js";
 import { AUROTRONE_STATE_SCHEMA_SQL } from "./o-state-schema.js";
@@ -110,7 +110,7 @@ function rebuildJsonCanonicalTable(db: DatabaseSync, tableName: string): void {
       column.hidden === 0 && typeof column.name === "string" ? [column.name] : [],
     );
   const projection = columns.map((columnName) => {
-    const additive = CLAW_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS.some(
+    const additive = AURO_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS.some(
       (column) => column.tableName === tableName && column.columnName === columnName,
     );
     return additive && !tableHasColumn(db, tableName, columnName)

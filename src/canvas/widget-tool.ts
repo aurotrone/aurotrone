@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import { truncateCodePoints } from "@o/normalization-core/code-points";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import type { Result } from "@o/normalization-core/result";
+import { truncateCodePoints } from "@aurotrone/normalization-core/code-points";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { Type } from "typebox";
 import { ToolArgumentValidationError } from "../../packages/agent-core/src/errors.js";
 import type {

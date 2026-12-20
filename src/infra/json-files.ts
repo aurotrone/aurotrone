@@ -1,10 +1,10 @@
-import { writeTextAtomic as writeFsSafeTextAtomic } from "@o/fs-safe/atomic";
+import { writeTextAtomic as writeFsSafeTextAtomic } from "@aurotrone/fs-safe/atomic";
 import {
   tryReadJsonSync,
   writeJson as writeFsSafeJson,
   writeJsonSync as writeFsSafeJsonSync,
-} from "@o/fs-safe/json";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/fs-safe/json";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export {
   JsonFileReadError,
@@ -16,7 +16,7 @@ export {
   tryReadJson,
   tryReadJson as readJsonFile,
   tryReadJsonSync,
-} from "@o/fs-safe/json";
+} from "@aurotrone/fs-safe/json";
 
 export const writeJson: typeof writeFsSafeJson = async (filePath, value, options) =>
   writeFsSafeJson(filePath, value, {
@@ -32,7 +32,7 @@ export const writeJsonSync: typeof writeFsSafeJsonSync = (filePath, value, optio
     allowDrvfsRenameRecovery: options?.allowDrvfsRenameRecovery ?? true,
   });
 
-export { createAsyncLock } from "@o/fs-safe/advanced";
+export { createAsyncLock } from "@aurotrone/fs-safe/advanced";
 
 export function tryReadJsonObjectSync(filePath: string): Record<string, unknown> | null {
   return asNullableRecord(tryReadJsonSync(filePath));

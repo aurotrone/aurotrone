@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { upsertSessionEntry } from "o/plugin-sdk/session-store-runtime";
 import { readSessionTranscriptEvents } from "o/plugin-sdk/session-transcript-runtime";
 import { expect, it, vi } from "vitest";

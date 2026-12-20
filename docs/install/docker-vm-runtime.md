@@ -27,7 +27,7 @@ You need:
 From the VM:
 
 ```bash
-git clone https://github.com/o/o.git
+git clone https://github.com/aurotrone/aurotrone.git
 cd aurotrone
 docker --version
 docker compose version

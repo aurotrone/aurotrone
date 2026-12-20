@@ -1,4 +1,4 @@
-import type { TemplateDraftReviewItem } from "@o/gateway-protocol";
+import type { TemplateDraftReviewItem } from "@aurotrone/gateway-protocol";
 import type { JSX } from "@solidjs/web";
 import { createMemo, For } from "solid-js";
 import { registerTemplateCreatorEnglish } from "../../i18n/locales/en-template-creator.ts";

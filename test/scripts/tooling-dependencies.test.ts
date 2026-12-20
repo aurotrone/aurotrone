@@ -84,8 +84,8 @@ it.each([
 });
 
 it.skipIf(process.platform === "win32").each([
-  { selection: "configured", origin: "https://github.com/o/o.git" },
-  { selection: "default", origin: "https://github.com/o/o.git" },
+  { selection: "configured", origin: "https://github.com/aurotrone/aurotrone.git" },
+  { selection: "default", origin: "https://github.com/aurotrone/aurotrone.git" },
   { selection: "default", origin: "builder@mirror.example:team/repo.git" },
   { selection: "default", origin: "builder@[2001:db8::1]:team/repo.git" },
 ])(
@@ -247,7 +247,7 @@ require("node:fs").cpSync(${JSON.stringify(modules)}, "node_modules", {recursive
     } finally {
       chmodSync(root, 0o700);
     }
-    if (selection === "default" && origin === "https://github.com/o/o.git") {
+    if (selection === "default" && origin === "https://github.com/aurotrone/aurotrone.git") {
       git("worktree", "remove", "--force", `${replacement}-2`);
       const before = git("worktree", "list", "--porcelain");
       const attempted = join(root, "install-attempted");

@@ -14,10 +14,10 @@ This is for adding to the threat model, not reporting live vulnerabilities. If y
 
 ## Ways to contribute
 
-**Add a threat.** Open a [documentation issue](https://github.com/o/o/issues/new?template=docs_bug_report.yml) describing the attack scenario in your own words. Helpful but not required:
+**Add a threat.** Open a [documentation issue](https://github.com/aurotrone/aurotrone/issues/new?template=docs_bug_report.yml) describing the attack scenario in your own words. Helpful but not required:
 
 - The attack scenario and how it could be exploited.
-- Which components are affected (CLI, gateway, channels, ClawHub, MCP servers, etc.).
+- Which components are affected (CLI, gateway, channels, AuroHub, MCP servers, etc.).
 - Your estimate of severity (low / medium / high / critical).
 - Links to related research, CVEs, or real-world examples.
 
@@ -70,7 +70,7 @@ Threats are mapped to [MITRE ATLAS](https://atlas.mitre.org/) (Adversarial Threa
 ## Contact
 
 - **Security vulnerabilities:** [Trust page](https://trust.o.ai) for reporting instructions, or `security@o.ai`.
-- **Threat model questions:** open a [documentation issue](https://github.com/o/o/issues/new?template=docs_bug_report.yml).
+- **Threat model questions:** open a [documentation issue](https://github.com/aurotrone/aurotrone/issues/new?template=docs_bug_report.yml).
 - **General chat:** Discord `#security` channel.
 
 ## Recognition

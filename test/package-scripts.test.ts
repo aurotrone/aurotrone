@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import { parseBuildAllArgs, resolveBuildAllSteps } from "../scripts/build-all.mts";
 import { detectChangedScope } from "../scripts/ci-changed-scope.mjs";

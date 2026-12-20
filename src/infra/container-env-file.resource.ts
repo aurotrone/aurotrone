@@ -1,4 +1,4 @@
-import { tempWorkspace } from "@o/fs-safe/temp";
+import { tempWorkspace } from "@aurotrone/fs-safe/temp";
 import { resolvePreferredOTmpDirWithPolicy } from "./tmp-o-dir.js";
 import { encodeNativeWorkerFailure, type NativeWorkerFailure } from "./worker-native-error.js";
 import type {

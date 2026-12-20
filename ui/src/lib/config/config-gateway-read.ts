@@ -1,4 +1,4 @@
-import { err as failure, ok, type Result } from "@o/normalization-core/result";
+import { err as failure, ok, type Result } from "@aurotrone/normalization-core/result";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";
 import type { ConfigSnapshot } from "../../api/types.ts";
 import { hasOperatorReadAccess } from "../../app/operator-access.ts";

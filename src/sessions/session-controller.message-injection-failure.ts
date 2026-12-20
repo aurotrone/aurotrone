@@ -2,8 +2,8 @@ import {
   collectErrorGraphCandidates,
   readErrorCauses,
   toErrorObject,
-} from "@o/normalization-core/error-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/error-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   QuestionAnswerUnconfirmedError,
   QuestionDispatchRefusedError,

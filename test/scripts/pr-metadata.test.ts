@@ -587,7 +587,7 @@ it.each(["complete", "duplicate", "errors"])("requires %s GraphQL comment eviden
     databaseId: 12,
     body: "review",
     url: `${repository.url}/pull/42#issuecomment-12`,
-    author: { databaseId: 274271284, login: "clawsweeper", __typename: "Bot" },
+    author: { databaseId: 274271284, login: "aurosweeper", __typename: "Bot" },
   };
   const page = (nodes: unknown[], hasNextPage: boolean) => pullPage("comments", nodes, hasNextPage);
   const result = fallback(
@@ -607,7 +607,7 @@ it.each(["complete", "duplicate", "errors"])("requires %s GraphQL comment eviden
     expect(comments[0]).toMatchObject({
       id: 12,
       body: "review",
-      user: { id: 274271284, login: "clawsweeper[bot]", type: "Bot" },
+      user: { id: 274271284, login: "aurosweeper[bot]", type: "Bot" },
       html_url: node.url,
     });
   } else {

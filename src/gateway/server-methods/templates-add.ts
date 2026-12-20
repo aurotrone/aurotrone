@@ -35,7 +35,7 @@ import { listManagedPlugins } from "../../plugins/management-service.js";
 import { captureGatewayRootWorkAdmissionContinuationScope } from "../../process/gateway-work-admission.js";
 import { TemplateAddMutationError } from "../../templates/add-mutation-error.js";
 import { assertTemplatesEnabled, TemplatesDisabledError } from "../../templates/availability.js";
-import { ClawHubSourceError } from "../../templates/clawhub-source.js";
+import { AuroHubSourceError } from "../../templates/aurohub-source.js";
 import type { TemplateSetupOpening } from "../../templates/conversation.js";
 import { createTemplateCronGateway } from "../../templates/cron-gateway.js";
 import {
@@ -104,7 +104,7 @@ function templateAddDiagnostic(operation: "plan" | "apply") {
   return (
     stage: "params" | "policy" | TemplateAddDiagnosticStage,
     outcome: "success" | "partial" | "invalid_params" | "forbidden" | "failed",
-    sourceKind?: "local" | "upload" | "clawhub",
+    sourceKind?: "local" | "upload" | "aurohub",
   ) => {
     const metadata = {
       operation,
@@ -147,7 +147,7 @@ export function reportTemplateAddFailure(
   }
   if (
     error instanceof TemplatesDisabledError ||
-    error instanceof ClawHubSourceError ||
+    error instanceof AuroHubSourceError ||
     (operation === "apply" &&
       (error instanceof TemplateGatewayConsentError ||
         error instanceof TemplateSkillConsentError ||
@@ -311,7 +311,7 @@ export async function applyTemplateAddForRequest(
       await applyTemplateAddForGateway({
         onStage: options.onStage,
         ...(params.agentId ? { agentId: params.agentId } : {}),
-        ...(params.acknowledgeClawHubRisk ? { acknowledgeClawHubRisk: true } : {}),
+        ...(params.acknowledgeAuroHubRisk ? { acknowledgeAuroHubRisk: true } : {}),
         ...("mode" in params
           ? {
               mode: params.mode,
@@ -567,7 +567,7 @@ export const templatesAddHandlers: GatewayRequestHandlers = {
           stage = next;
         },
       });
-      diagnostic(stage, "success", "kind" in params.source ? params.source.kind : "clawhub");
+      diagnostic(stage, "success", "kind" in params.source ? params.source.kind : "aurohub");
       respond(true, result);
     } catch (error) {
       const noEffect = { details: { mutationAccepted: false } };
@@ -575,11 +575,11 @@ export const templatesAddHandlers: GatewayRequestHandlers = {
         error instanceof TemplatesDisabledError ||
         error instanceof TemplateGatewayAuthorityError
       ) {
-        diagnostic(stage, "forbidden", "kind" in params.source ? params.source.kind : "clawhub");
+        diagnostic(stage, "forbidden", "kind" in params.source ? params.source.kind : "aurohub");
         respond(false, undefined, errorShape(ErrorCodes.FORBIDDEN, error.message, noEffect));
         return;
       }
-      diagnostic(stage, "failed", "kind" in params.source ? params.source.kind : "clawhub");
+      diagnostic(stage, "failed", "kind" in params.source ? params.source.kind : "aurohub");
       const message = reportTemplateAddFailure(
         error,
         "plan",
@@ -626,7 +626,7 @@ export const templatesAddHandlers: GatewayRequestHandlers = {
       diagnostic(
         stage,
         result.status === "complete" ? "success" : "partial",
-        "kind" in params.source ? params.source.kind : "clawhub",
+        "kind" in params.source ? params.source.kind : "aurohub",
       );
       receipt?.settle({ status: "settled", result });
       respond(true, result);
@@ -645,23 +645,23 @@ export const templatesAddHandlers: GatewayRequestHandlers = {
               error instanceof TemplateGatewayConsentError ||
               error instanceof TemplateSkillConsentError ||
               isTemplateManifestConflict(error) ||
-              (error instanceof ClawHubSourceError &&
-                error.code === "clawhub_risk_acknowledgement_required")
+              (error instanceof AuroHubSourceError &&
+                error.code === "aurohub_risk_acknowledgement_required")
             ? ErrorCodes.INVALID_REQUEST
             : ErrorCodes.UNAVAILABLE;
       diagnostic(
         stage,
         code === ErrorCodes.FORBIDDEN ? "forbidden" : "failed",
-        "kind" in params.source ? params.source.kind : "clawhub",
+        "kind" in params.source ? params.source.kind : "aurohub",
       );
       const wireError = errorShape(
         code,
         message,
-        error instanceof ClawHubSourceError &&
-          error.code === "clawhub_risk_acknowledgement_required"
+        error instanceof AuroHubSourceError &&
+          error.code === "aurohub_risk_acknowledgement_required"
           ? {
               details: {
-                code: GatewayErrorDetailCodes.CLAWHUB_RISK_ACKNOWLEDGEMENT_REQUIRED,
+                code: GatewayErrorDetailCodes.AUROHUB_RISK_ACKNOWLEDGEMENT_REQUIRED,
                 warning: error.warning?.trim() || error.message,
               },
             }

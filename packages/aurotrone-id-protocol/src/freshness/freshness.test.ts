@@ -9,7 +9,7 @@ import {
 } from "../keys.js";
 import { deriveRootSigner, generateKitSecret } from "../kit.js";
 import { signStatement } from "../statements/envelope.js";
-import { verifyBindingForPin, type ClawPin } from "../statements/pin.js";
+import { verifyBindingForPin, type AuroPin } from "../statements/pin.js";
 import type { SignedStatement } from "../statements/types.js";
 import {
   assessFreshness,
@@ -30,7 +30,7 @@ async function world() {
   const root = await deriveRootSigner(generateKitSecret());
   const root_pub = formatEd25519PublicKey(root.publicKey);
   const kgw = await generateEd25519Signer();
-  const claw_id = bytesToHex(randomBytes(16));
+  const auro_id = bytesToHex(randomBytes(16));
   const oldSrv = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
   const newSrv = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
   const k_gw = formatEd25519PublicKey(kgw.publicKey);
@@ -43,7 +43,7 @@ async function world() {
     signStatement(
       "ServerBinding",
       {
-        claw_id,
+        auro_id,
         hostname: HOST,
         k_srv,
         k_gw: formatEd25519PublicKey(gateway.publicKey),
@@ -61,7 +61,7 @@ async function world() {
     signStatement(
       "MembershipSnapshot",
       {
-        claw_id,
+        auro_id,
         seq,
         binding_seq,
         owner_devices: [],
@@ -73,12 +73,12 @@ async function world() {
       },
       opts.signer ?? kgw,
     );
-  const pin: ClawPin = {
-    claw_id,
+  const pin: AuroPin = {
+    auro_id,
     root_fp: await fingerprint(root_pub),
     binding_seq: 4,
   };
-  return { root_pub, claw_id, oldSrv, newSrv, binding, snapshot, pin, kgw, k_gw };
+  return { root_pub, auro_id, oldSrv, newSrv, binding, snapshot, pin, kgw, k_gw };
 }
 type World = Awaited<ReturnType<typeof world>>;
 
@@ -326,14 +326,14 @@ describe("assessFreshness", () => {
   });
 
   it("loads a marker from before per-key order capped and without its unattributable order", async () => {
-    const legacy = { claw_id: "c", snapshot: { seq: 3, issued_at: 1, binding_seq: 99 } };
+    const legacy = { auro_id: "c", snapshot: { seq: 3, issued_at: 1, binding_seq: 99 } };
     expect(clampFreshnessState(legacy, 4)).toEqual({
-      claw_id: "c",
+      auro_id: "c",
       snapshot: { seq: 0, issued_at: 0, binding_seq: 4 },
     });
     expect(clampFreshnessState(null, 4)).toBeNull();
     const keyed = {
-      claw_id: "c",
+      auro_id: "c",
       snapshot: { ...legacy.snapshot, binding_seq: 5, k_gw: "ed25519:x" },
     };
     expect(clampFreshnessState(keyed as never, 4)).toBe(keyed);
@@ -342,7 +342,7 @@ describe("assessFreshness", () => {
   it("a retired key's inflated order in a legacy marker never blocks the replacement key", async () => {
     const w = await world();
     const legacy = {
-      claw_id: w.pin.claw_id!,
+      auro_id: w.pin.auro_id!,
       snapshot: { seq: 1_000_000, issued_at: now - 60, binding_seq: 4 },
     };
     const replacement = await generateEd25519Signer();
@@ -370,7 +370,7 @@ describe("assessFreshness", () => {
     expect(honest.ok).toBe(true);
   });
 
-  it("ignores stored state of another claw", async () => {
+  it("ignores stored state of another auro", async () => {
     const w = await world();
     const r = await gate(
       w,
@@ -378,7 +378,7 @@ describe("assessFreshness", () => {
       { snapshot: await w.snapshot(9, 5) },
       {
         stored: {
-          claw_id: "f".repeat(32),
+          auro_id: "f".repeat(32),
           snapshot: { seq: 99, issued_at: now, binding_seq: 99 },
         },
       },

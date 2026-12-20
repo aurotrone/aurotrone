@@ -14,7 +14,7 @@ Adds NVIDIA model provider support to O.
 
 ## Distribution
 
-- Package: `@o/nvidia-provider`
+- Package: `@aurotrone/nvidia-provider`
 - Install route: included in Aurotrone
 
 ## Surface

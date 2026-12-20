@@ -1,5 +1,5 @@
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { messageSubagentCompletions } from "../../../../src/shared/subagent-completion.js";
 import { AutomationCreationCardBlock } from "../../lib/chat/automation-creation-card.ts";
 import type { ChatItem } from "../../lib/chat/chat-types.ts";

@@ -12,8 +12,8 @@ import { createLifecycleGate } from "./run-loop.test-support.js";
 // mock-isolation: Runtime recovery must inspect fixture service state, never the host service.
 vi.mock("../../daemon/service-state.js", () => ({ readGatewayServiceState: vi.fn() }));
 // mock-isolation: The fixture's systemd capability is independent of the host native addon.
-vi.mock("@o/proc-safe/systemd", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/systemd")>()),
+vi.mock("@aurotrone/proc-safe/systemd", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/systemd")>()),
   isSupported: () => true,
 }));
 

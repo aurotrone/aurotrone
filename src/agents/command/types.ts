@@ -1,4 +1,4 @@
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionPermissionMode } from "../../../packages/gateway-protocol/src/schema/sessions-row.js";
 import type { ConfiguredAcpTarget } from "../../acp/persistent-bindings.types.js";
 import type { AgentInternalEvent } from "../../agents/internal-events.js";

@@ -1,6 +1,6 @@
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { ErrorCodes } from "../../../packages/gateway-protocol/src/index.js";
 import { readResolvedSessionEntryInWorker } from "../../config/sessions/session-accessor.entry.js";
 import { parseAgentSessionKey } from "../../routing/session-key.js";

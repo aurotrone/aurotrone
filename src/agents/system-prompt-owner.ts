@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { truncateUtf8Prefix } from "../utils/utf8-truncate.js";
 import { MAX_OWNER_PROMPT_CONTENT_BYTES, resolveOwnerPromptNumbers } from "./owner-display.js";
 import { sanitizeForPromptLiteral } from "./sanitize-for-prompt.js";

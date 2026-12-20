@@ -614,7 +614,7 @@ def checkout():
             checkout_harness(os.environ["WORKFLOW_SHA"])
         return
     target = "refs/remotes/origin/ci-target" if kind in ("linux-node", "android") else "refs/remotes/origin/checkout"
-    sha = "refs/heads/main" if kind == "clawhub" else os.environ["CHECKOUT_SHA"]
+    sha = "refs/heads/main" if kind == "aurohub" else os.environ["CHECKOUT_SHA"]
     refs = [f"+{sha}:{target}"]
     base = os.environ.get("CHECKOUT_BASE_SHA") if kind == "linux-node" else None
     if base:
@@ -630,7 +630,7 @@ def checkout():
         if not os.access(os.path.join(workspace, "apps/android/gradlew"), os.X_OK):
             raise GitFailure(1)
         return
-    if kind in ("clawhub", "skills"):
+    if kind in ("aurohub", "skills"):
         return
     checkout_harness(sha)
 
@@ -676,10 +676,10 @@ def main():
     if token and os.environ["CHECKOUT_REPO"] == os.environ.get("GITHUB_REPOSITORY"):
         checkout_environment.update(git_auth_environment(remote, token))
     del token
-    if kind == "clawhub":
-        workspace = os.path.join(workspace, "clawhub-source")
-    reset = kind in ("linux-node", "android", "clawhub")
-    label = "ClawHub checkout" if kind == "clawhub" else "checkout"
+    if kind == "aurohub":
+        workspace = os.path.join(workspace, "aurohub-source")
+    reset = kind in ("linux-node", "android", "aurohub")
+    label = "AuroHub checkout" if kind == "aurohub" else "checkout"
     started_at = time.monotonic()
     try:
         for attempt in range(1, 6 if reset else 2):
@@ -687,7 +687,7 @@ def main():
                 checkout()
                 if reset:
                     print(f"{label} attempt {attempt}/5 succeeded", flush=True)
-                if kind == "clawhub":
+                if kind == "aurohub":
                     print(f"{label} completed in {int(time.monotonic() - started_at)}s", flush=True)
                 raise SystemExit(0)
             except (FetchTimeout, GitFailure) as error:

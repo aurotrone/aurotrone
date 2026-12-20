@@ -1,4 +1,4 @@
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
 import { afterEach, expect, it, vi } from "vitest";
 import { applyExtraParamsToAgent } from "../../src/agents/embedded-agent-runner/extra-params.js";
 import { prepareOModelProfiles } from "../../src/agents/model-profile.js";

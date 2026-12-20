@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { DEFAULT_PARTICIPATION_TOOLS } from "../../../../src/shared/participation-tools.js";
 
 export type SessionsOthers = "none" | "invited" | "view" | "suggest" | "write";

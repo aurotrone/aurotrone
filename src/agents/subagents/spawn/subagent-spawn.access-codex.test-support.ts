@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, onTestFinished } from "vitest";
 import { setRuntimeConfigSnapshot } from "../../../config/config.js";
 import { resolveNodeRuntimeExecutable } from "../../../infra/node-runtime-executable.js";

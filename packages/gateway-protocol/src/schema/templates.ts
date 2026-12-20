@@ -76,7 +76,7 @@ const TemplatesCatalogContentsSchema = closedObject({
     Type.Union([
       closedObject({
         name: NonEmptyString,
-        source: Type.Literal("clawhub"),
+        source: Type.Literal("aurohub"),
         ref: TemplatePackageName,
         version: NonEmptyString,
         excerpt: Type.Optional(Type.String()),
@@ -94,7 +94,7 @@ const TemplatesCatalogContentsSchema = closedObject({
       closedObject({
         name: NonEmptyString,
         kind: Type.Literal("plugin"),
-        source: Type.Literal("clawhub"),
+        source: Type.Literal("aurohub"),
         ref: TemplatePackageName,
         version: NonEmptyString,
       }),
@@ -238,7 +238,7 @@ const TemplatePluginReviewProperties = {
 export const TemplatePluginReviewSchema = Type.Union([
   closedObject({
     ...TemplatePluginReviewProperties,
-    source: Type.Literal("clawhub"),
+    source: Type.Literal("aurohub"),
     ref: NonEmptyString,
     version: NonEmptyString,
     integrity: TemplateArtifactIntegrity,
@@ -263,7 +263,7 @@ export const TemplatePluginAcknowledgementSchema = closedObject({
 export const TemplateSkillReviewSchema = Type.Union([
   closedObject({
     actionId: NonEmptyString,
-    source: Type.Literal("clawhub"),
+    source: Type.Literal("aurohub"),
     ref: NonEmptyString,
     version: NonEmptyString,
     integrity: NonEmptyString,
@@ -284,7 +284,7 @@ export const TemplateSkillReviewSchema = Type.Union([
 export const TemplateSkillAcknowledgementSchema = Type.Union([
   closedObject({
     actionId: NonEmptyString,
-    source: Type.Literal("clawhub"),
+    source: Type.Literal("aurohub"),
     ref: NonEmptyString,
     reviewToken: NonEmptyString,
     acknowledgeRiskWarning: Type.Literal(true),
@@ -322,7 +322,7 @@ export const TemplatesAddReviewedApplyParamsSchema = closedObject({
   ]),
   agentId: Type.Optional(NonEmptyString),
   planIntegrity: Type.Optional(NonEmptyString),
-  acknowledgeClawHubRisk: Type.Optional(Type.Boolean()),
+  acknowledgeAuroHubRisk: Type.Optional(Type.Boolean()),
   acknowledgeCapabilities: Type.Optional(Type.Array(TemplatePluginAcknowledgementSchema)),
   acknowledgeSkillWarnings: Type.Optional(Type.Array(TemplateSkillAcknowledgementSchema)),
 });
@@ -334,7 +334,7 @@ export const TemplatesAddApplyParamsSchema = Type.Union([
     source: TemplateCatalogCoordinateSchema,
     agentId: NonEmptyString,
     resume: Type.Optional(Type.Literal(true)),
-    acknowledgeClawHubRisk: Type.Optional(Type.Boolean()),
+    acknowledgeAuroHubRisk: Type.Optional(Type.Boolean()),
   }),
 ]);
 
@@ -412,7 +412,7 @@ export const TemplatesUpdateApplyParamsSchema = closedObject({
   agentId: NonEmptyString,
   source: TemplateCatalogCoordinateSchema,
   planIntegrity: NonEmptyString,
-  acknowledgeClawHubRisk: Type.Optional(Type.Boolean()),
+  acknowledgeAuroHubRisk: Type.Optional(Type.Boolean()),
   acknowledgeCapabilities: Type.Optional(Type.Array(TemplatePluginAcknowledgementSchema)),
   acknowledgeSkillWarnings: Type.Optional(Type.Array(TemplateSkillAcknowledgementSchema)),
 });
@@ -524,7 +524,7 @@ const TemplateOwnershipEffectSchema = closedObject({
 
 const TemplateSkillArtifactSchema = Type.Union([
   closedObject({
-    source: Type.Literal("clawhub"),
+    source: Type.Literal("aurohub"),
     ref: NonEmptyString,
     version: NonEmptyString,
     integrity: TemplateArtifactIntegrity,

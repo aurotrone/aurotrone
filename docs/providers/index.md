@@ -39,7 +39,7 @@ Hosted providers with an OpenAI-compatible API share one setup flow: see
 - [BytePlus (International)](/concepts/model-providers#byteplus-international)
 - [Cerebras](/providers/cerebras)
 - [Chutes](/providers/chutes)
-- [ClawRouter (managed multi-provider routing)](/providers/clawrouter)
+- [AuroRouter (managed multi-provider routing)](/providers/aurorouter)
 - [Cloudflare AI Gateway](/providers/cloudflare-ai-gateway)
 - [Cohere](/providers/cohere)
 - [ComfyUI](/providers/comfy)

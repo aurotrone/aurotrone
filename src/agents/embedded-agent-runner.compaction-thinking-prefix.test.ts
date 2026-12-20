@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
 import { expect, it } from "vitest";
 import { isCompactionSummaryRequest } from "../../test/helpers/compaction-summary-request.js";
 import { setRuntimeConfigSnapshot } from "../config/io.js";

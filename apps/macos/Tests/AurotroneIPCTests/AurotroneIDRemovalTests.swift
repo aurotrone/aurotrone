@@ -19,7 +19,7 @@ struct OIDRemovalTests {
             defaults: defaults, databaseURL: URL(fileURLWithPath: "/unused.sqlite"))
         let device = try MacOIDDevice(
             hostname: "studio.example.test",
-            clawID: "fixture",
+            auroID: "fixture",
             discoveryOrigin: #require(URL(string: "https://id.example.test")),
             deviceEnrollmentID: UUID(),
             nodeEnrollmentID: nil,
@@ -55,7 +55,7 @@ struct OIDRemovalTests {
         let node = UUID()
         // The exact preference shapes main wrote before this change: no member fields.
         defaults.set([
-            "hostname": "studio.example.test", "clawID": "fixture", "discoveryOrigin": "https://id.example.test",
+            "hostname": "studio.example.test", "auroID": "fixture", "discoveryOrigin": "https://id.example.test",
             "deviceEnrollmentID": device.uuidString, "nodeEnrollmentID": node.uuidString, "approvedWith": "device",
         ], forKey: "o.mac.AurotroneID.device")
         let store = MacOIDDeviceStore(defaults: defaults, databaseURL: URL(fileURLWithPath: "/unused.sqlite"))
@@ -79,7 +79,7 @@ struct OIDRemovalTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = MacOIDDeviceStore(defaults: defaults, databaseURL: URL(fileURLWithPath: "/unused.sqlite"))
         let member = try MacOIDDevice(
-            hostname: "team.example.test", clawID: "fixture",
+            hostname: "team.example.test", auroID: "fixture",
             discoveryOrigin: #require(URL(string: "https://id.example.test")), deviceEnrollmentID: UUID(),
             nodeEnrollmentID: nil, approvedWith: .invite, memberRole: "operator")
         store.save(member)
@@ -98,14 +98,14 @@ struct OIDRemovalTests {
     }
 
     @Test(arguments: [(200, "member-account"), (503, "member-account"), (200, "other-account")])
-    func `a member route retires its selection only when its own account no longer lists the claw`(
+    func `a member route retires its selection only when its own account no longer lists the auro`(
         status: Int,
         sessionAccount: String) async throws
     {
         let suite = "ocid-member-delisted-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let http = AccessibleClaws(status: status)
+        let http = AccessibleAuros(status: status)
         let store = MacOIDDeviceStore(
             defaults: defaults,
             databaseURL: URL(fileURLWithPath: "/unused.sqlite"),
@@ -113,7 +113,7 @@ struct OIDRemovalTests {
             http: http)
         let origin = try #require(URL(string: "https://discovery.example.test"))
         let member = MacOIDDevice(
-            hostname: "claw.example.test", clawID: "test-claw", discoveryOrigin: origin,
+            hostname: "auro.example.test", auroID: "test-auro", discoveryOrigin: origin,
             deviceEnrollmentID: UUID(), nodeEnrollmentID: nil, approvedWith: .recoveryV2,
             memberRole: "operator", memberAccountID: "member-account")
         store.save(member)
@@ -149,14 +149,14 @@ struct OIDRemovalTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = MacOIDDeviceStore(defaults: defaults, databaseURL: URL(fileURLWithPath: "/unused.sqlite"))
         let captured = try MacOIDDevice(
-            hostname: "studio.example.test", clawID: "fixture",
+            hostname: "studio.example.test", auroID: "fixture",
             discoveryOrigin: #require(URL(string: "https://id.example.test")), deviceEnrollmentID: UUID(),
             nodeEnrollmentID: UUID(), approvedWith: .device)
         var current = captured
         current.nodeEnrollmentID = UUID()
         store.save(current)
         let reenrolled = MacOIDDevice(
-            hostname: captured.hostname, clawID: captured.clawID, discoveryOrigin: captured.discoveryOrigin,
+            hostname: captured.hostname, auroID: captured.auroID, discoveryOrigin: captured.discoveryOrigin,
             deviceEnrollmentID: UUID(), nodeEnrollmentID: UUID(), approvedWith: .recoveryKit)
         var deleted: MacOIDDevice?
         await store.remove(
@@ -183,7 +183,7 @@ struct OIDRemovalTests {
         let store = MacOIDDeviceStore(defaults: defaults, databaseURL: URL(fileURLWithPath: "/unused.sqlite"))
         let device = try MacOIDDevice(
             hostname: "studio.example.test",
-            clawID: "fixture",
+            auroID: "fixture",
             discoveryOrigin: #require(URL(string: "https://id.example.test")),
             deviceEnrollmentID: UUID(),
             nodeEnrollmentID: nil,
@@ -229,7 +229,7 @@ struct OIDRemovalTests {
             available: false, mode: .unconfigured, transport: .direct, target: "", url: "", removal: removal) == nil)
         #expect(OIDSettingsModel.unenrolledPresentation(
             available: true, mode: .remote, transport: .direct, target: "", url: "wss://studio.ts.net", removal: nil) ==
-            .migrate(claw: "studio.ts.net", route: "Tailscale", address: "studio.ts.net"))
+            .migrate(auro: "studio.ts.net", route: "Tailscale", address: "studio.ts.net"))
     }
 
     @Test(arguments: [MacOIDRemoval.Origin.here, .elsewhere])
@@ -287,7 +287,7 @@ private struct MissingRemovalTrust: OIDNodeTrustStore {
     }
 }
 
-private actor AccessibleClaws: OIDNodeEnrollmentHTTP {
+private actor AccessibleAuros: OIDNodeEnrollmentHTTP {
     private let status: Int
     private(set) var requests = 0
 
@@ -296,7 +296,7 @@ private actor AccessibleClaws: OIDNodeEnrollmentHTTP {
     }
 
     func send(_ request: URLRequest) -> OIDNodeEnrollmentHTTPResponse {
-        #expect(request.url?.path == "/v2/account/claws")
+        #expect(request.url?.path == "/v2/account/auros")
         self.requests += 1
         return .init(status: self.status, body: Data("[]".utf8))
     }

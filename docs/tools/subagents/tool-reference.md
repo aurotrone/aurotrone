@@ -334,7 +334,7 @@ A non-subagent requester with nothing for the user yet may end the turn with exa
 
 Collectors should not yield. A yielded orchestrator, including one spawned by cron,
 continues when its announced children settle and delivers to its original requester. See
-[Subagent yield handoff](https://github.com/o/o/blob/main/contributing/concepts/subagent-yield-handoff.md).
+[Subagent yield handoff](https://github.com/aurotrone/aurotrone/blob/main/contributing/concepts/subagent-yield-handoff.md).
 
 ### Prompt context
 

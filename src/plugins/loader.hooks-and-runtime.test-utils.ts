@@ -45,7 +45,7 @@ function createSetupFailureFixture(params: {
 }) {
   const pluginDir = makePluginLoaderTempDir();
   writeFixtureJson(pluginDir, "package.json", {
-    name: `@o/${params.id}`,
+    name: `@aurotrone/${params.id}`,
     aurotrone: {
       extensions: ["./index.cjs"],
       setupEntry: "./setup-entry.cjs",
@@ -305,7 +305,7 @@ ${channelPluginSource({
         pluginManifest("trusted-global-channel", ["trusted-global-channel"]),
       );
       writeFixtureJson(globalDir, "package.json", {
-        name: "@o/trusted-global-channel",
+        name: "@aurotrone/trusted-global-channel",
         version: "0.0.0-test",
         main: "./index.cjs",
         aurotrone: {
@@ -390,7 +390,7 @@ ${channelPluginSource({
       fixture: {
         id: "setup-entry-test",
         label: "Setup Entry Test",
-        packageName: "@o/setup-entry-test",
+        packageName: "@aurotrone/setup-entry-test",
         fullBlurb: "full entry should not run in setup-only mode",
         setupBlurb: "setup entry",
         configured: false,
@@ -411,7 +411,7 @@ ${channelPluginSource({
       fixture: {
         id: "setup-only-bundled-contract-test",
         label: "Setup Only Bundled Contract Test",
-        packageName: "@o/setup-only-bundled-contract-test",
+        packageName: "@aurotrone/setup-only-bundled-contract-test",
         fullBlurb: "full entry should not run in setup-only mode",
         setupBlurb: "setup-only bundled contract",
         configured: false,
@@ -433,7 +433,7 @@ ${channelPluginSource({
       fixture: {
         id: "setup-runtime-test",
         label: "Setup Runtime Test",
-        packageName: "@o/setup-runtime-test",
+        packageName: "@aurotrone/setup-runtime-test",
         fullBlurb: "full entry should not run while unconfigured",
         setupBlurb: "setup runtime",
         configured: false,
@@ -448,7 +448,7 @@ ${channelPluginSource({
       fixture: {
         id: "setup-runtime-bundled-contract-test",
         label: "Setup Runtime Bundled Contract Test",
-        packageName: "@o/setup-runtime-bundled-contract-test",
+        packageName: "@aurotrone/setup-runtime-bundled-contract-test",
         fullBlurb: "full entry should not run while unconfigured",
         setupBlurb: "setup runtime bundled contract",
         configured: false,
@@ -464,7 +464,7 @@ ${channelPluginSource({
       fixture: {
         id: "setup-runtime-bundled-contract-secrets-test",
         label: "Setup Runtime Bundled Contract Secrets Test",
-        packageName: "@o/setup-runtime-bundled-contract-secrets-test",
+        packageName: "@aurotrone/setup-runtime-bundled-contract-secrets-test",
         fullBlurb: "full entry should not run while unconfigured",
         setupBlurb: "setup runtime bundled contract secrets",
         configured: false,
@@ -482,7 +482,7 @@ ${channelPluginSource({
       fixture: {
         id: "setup-runtime-bundled-contract-runtime-test",
         label: "Setup Runtime Bundled Contract Runtime Test",
-        packageName: "@o/setup-runtime-bundled-contract-runtime-test",
+        packageName: "@aurotrone/setup-runtime-bundled-contract-runtime-test",
         fullBlurb: "full entry should not run while unconfigured",
         setupBlurb: "setup runtime bundled contract runtime",
         configured: false,
@@ -503,7 +503,7 @@ ${channelPluginSource({
       fixture: {
         id: "setup-runtime-bundled-runtime-merge-test",
         label: "Setup Runtime Bundled Runtime Merge Test",
-        packageName: "@o/setup-runtime-bundled-runtime-merge-test",
+        packageName: "@aurotrone/setup-runtime-bundled-runtime-merge-test",
         fullBlurb: "full runtime plugin",
         setupBlurb: "setup runtime override",
         configured: false,
@@ -530,7 +530,7 @@ ${channelPluginSource({
       fixture: {
         id: "setup-runtime-default-full-test",
         label: "Setup Runtime Default Full Test",
-        packageName: "@o/setup-runtime-default-full-test",
+        packageName: "@aurotrone/setup-runtime-default-full-test",
         fullBlurb: "ordinary full runtime",
         setupBlurb: "setup runtime should not load by default",
         configured: false,
@@ -601,7 +601,7 @@ ${channelPluginSource({
     const built = createSetupEntryChannelPluginFixture({
       id: "setup-runtime-order-test",
       label: "Setup Runtime Order Test",
-      packageName: "@o/setup-runtime-order-test",
+      packageName: "@aurotrone/setup-runtime-order-test",
       fullBlurb: "full runtime plugin",
       setupBlurb: "setup runtime override",
       configured: false,
@@ -626,7 +626,7 @@ ${channelPluginSource({
     const built = createSetupEntryChannelPluginFixture({
       id: "setup-runtime-error-test",
       label: "Setup Runtime Error Test",
-      packageName: "@o/setup-runtime-error-test",
+      packageName: "@aurotrone/setup-runtime-error-test",
       fullBlurb: "full runtime plugin",
       setupBlurb: "setup runtime override",
       configured: false,
@@ -662,7 +662,7 @@ ${channelPluginSource({
     const built = createSetupEntryChannelPluginFixture({
       id: "setup-runtime-route-error-test",
       label: "Setup Runtime Route Error Test",
-      packageName: "@o/setup-runtime-route-error-test",
+      packageName: "@aurotrone/setup-runtime-route-error-test",
       fullBlurb: "full runtime plugin",
       setupBlurb: "setup runtime route",
       configured: false,
@@ -702,7 +702,7 @@ ${channelPluginSource({
     const built = createSetupEntryChannelPluginFixture({
       id: "setup-runtime-late-route-test",
       label: "Setup Runtime Late Route Test",
-      packageName: "@o/setup-runtime-late-route-test",
+      packageName: "@aurotrone/setup-runtime-late-route-test",
       fullBlurb: "full runtime plugin",
       setupBlurb: "setup runtime route",
       configured: false,
@@ -732,7 +732,7 @@ ${channelPluginSource({
       id: "setup-runtime-mismatch-test",
       bundledFullEntryId: "wrong-runtime-id",
       label: "Setup Runtime Mismatch Test",
-      packageName: "@o/setup-runtime-mismatch-test",
+      packageName: "@aurotrone/setup-runtime-mismatch-test",
       fullBlurb: "full runtime plugin",
       setupBlurb: "setup runtime override",
       configured: false,
@@ -762,7 +762,7 @@ ${channelPluginSource({
       id: "setup-export-mismatch-test",
       bundledSetupEntryId: "wrong-setup-id",
       label: "Setup Export Mismatch Test",
-      packageName: "@o/setup-export-mismatch-test",
+      packageName: "@aurotrone/setup-export-mismatch-test",
       fullBlurb: "full runtime plugin",
       setupBlurb: "setup runtime override",
       configured: false,

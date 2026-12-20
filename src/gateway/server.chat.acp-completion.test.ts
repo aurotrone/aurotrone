@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { AcpRuntimeEvent } from "@o/acp-core/runtime/types";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import type { AcpRuntimeEvent } from "@aurotrone/acp-core/runtime/types";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterAll, afterEach, describe, expect, test, vi } from "vitest";
 import type { WebSocket } from "ws";
 import { createDeferred, withinTest } from "../../test/helpers/promise.js";

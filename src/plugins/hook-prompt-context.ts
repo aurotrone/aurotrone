@@ -1,9 +1,9 @@
 import {
   CHARS_PER_TOKEN_ESTIMATE,
   estimateStringChars,
-} from "@o/normalization-core/cjk-chars";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/cjk-chars";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { DEFAULT_CONTEXT_TOKENS } from "../agents/defaults.js";
 import { createDedupeCache } from "../infra/dedupe.js";
 import { concatOptionalTextSegments } from "../shared/text/join-segments.js";

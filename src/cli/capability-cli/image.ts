@@ -1,6 +1,6 @@
 import path from "node:path";
-import { detectMime } from "@o/media-core/mime";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { detectMime } from "@aurotrone/media-core/mime";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { Command } from "commander";
 import { normalizeImageGenerationResolution } from "../../image-generation/resolution.js";
 import { resolveFilesystemPath } from "../../infra/home-dir.js";

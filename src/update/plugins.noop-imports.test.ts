@@ -4,9 +4,9 @@ import { expect, it, vi } from "vitest";
 vi.mock("../plugins/install-npm.js", () => {
   throw new Error("Empty plugin maintenance loaded the npm installer");
 });
-// mock-isolation: Evaluating the ClawHub installer fails this cold-import contract.
-vi.mock("../plugins/clawhub.js", () => {
-  throw new Error("Empty plugin maintenance loaded the ClawHub installer");
+// mock-isolation: Evaluating the AuroHub installer fails this cold-import contract.
+vi.mock("../plugins/aurohub.js", () => {
+  throw new Error("Empty plugin maintenance loaded the AuroHub installer");
 });
 // mock-isolation: Evaluating the Git installer fails this cold-import contract.
 vi.mock("../plugins/git-install.js", () => {

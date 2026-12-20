@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Kilo Gateway.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/kilocode-provider
+aurotrone plugins install @aurotrone/kilocode-provider
 aurotrone gateway restart
 ```
 

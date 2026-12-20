@@ -1,6 +1,6 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveSandboxPath } from "../../agents/sandbox-paths.js";
 import type { SandboxStateOwnerPath } from "../../agents/sandbox/state-owner-path.js";
 import type { OConfig } from "../../config/types.o.js";

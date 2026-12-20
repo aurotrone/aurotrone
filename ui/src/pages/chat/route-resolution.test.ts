@@ -26,7 +26,7 @@ import {
 } from "./route-resolution.test-support.ts";
 
 const dashboardPath =
-  "/dashboard/roboclaw/default-mode-with-rare-surprises-1234567890abcdef1234567890abcdef";
+  "/dashboard/roboauro/default-mode-with-rare-surprises-1234567890abcdef1234567890abcdef";
 const literalRow = (id = uuid, prefix = "") =>
   row({ key: `agent:main:${prefix}${id}`, sessionId: id, displayName: undefined });
 function dashboardTarget() {
@@ -63,7 +63,7 @@ describe("gateway-backed session route resolution", () => {
       vi.spyOn(router.getRoute("chat")!, "component").mockResolvedValue({
         renderSolid: () => null,
       });
-      const location = locationFor("/chat/roboclaw");
+      const location = locationFor("/chat/roboauro");
       await startApplicationRouter(
         router,
         { location: () => location, push: () => {}, replace: () => {}, listen: () => () => {} },
@@ -72,7 +72,7 @@ describe("gateway-backed session route resolution", () => {
       );
       expect(router.getState().matches[0]?.data).toMatchObject({
         kind: "session",
-        sessionKey: "agent:roboclaw:main",
+        sessionKey: "agent:roboauro:main",
       });
       expect(request).not.toHaveBeenCalled();
 
@@ -82,12 +82,12 @@ describe("gateway-backed session route resolution", () => {
       await vi.dynamicImportSettled();
       expect(router.getState().matches[0]?.data).toMatchObject({
         kind: "unavailable-home",
-        agentId: "roboclaw",
+        agentId: "roboauro",
       });
       expect(request.mock.calls.filter(([method]) => method === "sessions.resolve")).toEqual([
         [
           "sessions.resolve",
-          { key: "agent:roboclaw:main", agentId: "roboclaw", allowMissing: true },
+          { key: "agent:roboauro:main", agentId: "roboauro", allowMissing: true },
         ],
       ]);
     },
@@ -189,7 +189,7 @@ describe("gateway-backed session route resolution", () => {
     async (normalized) => {
       const { context, dashboardRow, face, target } = dashboardTarget();
       expect(face).toBe("chat");
-      expect(target.options.pathname).toBe("/chat/roboclaw/1234567890abcdef1234567890abcdef");
+      expect(target.options.pathname).toBe("/chat/roboauro/1234567890abcdef1234567890abcdef");
       const location = targetLocation(target);
       if (normalized) {
         const search = new URLSearchParams(location.search);
@@ -212,23 +212,23 @@ describe("gateway-backed session route resolution", () => {
       threadId: "thread-1",
     });
     const catalogRow = row({ key: catalogKey, boardFace: "dashboard" });
-    const { context, request } = contextFor({ ok: true, ...catalogRow, agentId: "roboclaw" });
+    const { context, request } = contextFor({ ok: true, ...catalogRow, agentId: "roboauro" });
     request.mockResolvedValueOnce(null);
     const target = sessionNavigationTarget({
       face: "chat",
       sessionKey: catalogKey,
-      fallbackAgentId: "roboclaw",
+      fallbackAgentId: "roboauro",
       preferenceDerivedFace: true,
     });
 
     await expect(loadRoute(context, targetLocation(target))).resolves.toEqual({
       kind: "session",
-      sessionKey: `agent:roboclaw:${catalogKey}`,
-      agentId: "roboclaw",
+      sessionKey: `agent:roboauro:${catalogKey}`,
+      agentId: "roboauro",
       draft: undefined,
       face: "dashboard",
       canonicalLocation: locationFor(
-        "/dashboard/roboclaw",
+        "/dashboard/roboauro",
         "?catalog=claude&host=gateway%3Alocal&thread=thread-1",
       ),
       canonicalLocationSource: targetLocation(target),
@@ -237,7 +237,7 @@ describe("gateway-backed session route resolution", () => {
 
   it("returns slug ties to the existing disambiguation view", async () => {
     const rows = [
-      row({ key: "agent:roboclaw:thread:12345678-0aaa-4000-8000-000000000001" }),
+      row({ key: "agent:roboauro:thread:12345678-0aaa-4000-8000-000000000001" }),
       row({ key: "agent:research:thread:12345678-0bbb-4000-8000-000000000002" }),
     ];
     const { context, list, request } = contextFor({
@@ -248,19 +248,19 @@ describe("gateway-backed session route resolution", () => {
         displayName: displayName ?? undefined,
       })),
     });
-    const loaded = await loadRoute(context, "/chat/roboclaw/default-mode-with-rare-surprises");
+    const loaded = await loadRoute(context, "/chat/roboauro/default-mode-with-rare-surprises");
 
     expect(loaded).toMatchObject({
       kind: "ambiguous",
       shortId: "default-mode-with-rare-surprises",
       truncated: false,
-      candidates: [{ agentId: "roboclaw" }, { agentId: "research" }],
+      candidates: [{ agentId: "roboauro" }, { agentId: "research" }],
     });
     if (!("kind" in loaded) || loaded.kind !== "ambiguous") {
       throw new Error("expected slug disambiguation");
     }
     expect(loaded.candidates.map((candidate) => candidate.href)).toEqual([
-      "/chat/roboclaw/default-mode-with-rare-surprises-123456780a",
+      "/chat/roboauro/default-mode-with-rare-surprises-123456780a",
       "/chat/research/default-mode-with-rare-surprises-123456780b",
     ]);
     expect(request).toHaveBeenCalledOnce();
@@ -278,7 +278,7 @@ describe("gateway-backed session route resolution", () => {
     ["existing-literal", new Error("lookup unavailable")],
   ] as const)("surfaces current authoritative lookup errors for %s", async (reference, error) => {
     const { context, list, request } = contextFor(error);
-    await expect(loadRoute(context, `/chat/roboclaw/${reference}`)).rejects.toBe(error);
+    await expect(loadRoute(context, `/chat/roboauro/${reference}`)).rejects.toBe(error);
     expect(request).toHaveBeenCalledOnce();
     expect(list).not.toHaveBeenCalled();
   });
@@ -290,8 +290,8 @@ describe("gateway-backed session route resolution", () => {
       const controller = new AbortController();
       const pathname =
         kind === "short"
-          ? "/chat/roboclaw/deploy-monitor-12345678"
-          : "/dashboard/roboclaw/deploy-monitor";
+          ? "/chat/roboauro/deploy-monitor-12345678"
+          : "/dashboard/roboauro/deploy-monitor";
       const navigation = loadChatRoute(
         context,
         locationFor(pathname),
@@ -301,7 +301,7 @@ describe("gateway-backed session route resolution", () => {
       await vi.waitFor(() => expect(request).toHaveBeenCalledOnce());
       const reason = new Error("navigation superseded");
       controller.abort(reason);
-      pending.resolve({ ok: true, key: sessionKey, agentId: "roboclaw" });
+      pending.resolve({ ok: true, key: sessionKey, agentId: "roboauro" });
 
       await expect(navigation).rejects.toBe(reason);
       expect(list).not.toHaveBeenCalled();
@@ -311,7 +311,7 @@ describe("gateway-backed session route resolution", () => {
   it("treats a full ten-candidate response as conservatively truncated", async () => {
     const rows = Array.from({ length: 10 }, (_, index) =>
       row({
-        key: `agent:roboclaw:thread:12345678-${index.toString(16).padStart(4, "0")}-4000-8000-000000000000`,
+        key: `agent:roboauro:thread:12345678-${index.toString(16).padStart(4, "0")}-4000-8000-000000000000`,
         displayName: `Candidate ${index}`,
       }),
     );
@@ -320,7 +320,7 @@ describe("gateway-backed session route resolution", () => {
       ok: false,
       candidates: rows.map(({ key }) => ({ key })),
     });
-    const loaded = await loadRoute(context, "/chat/roboclaw/12345678");
+    const loaded = await loadRoute(context, "/chat/roboauro/12345678");
 
     expect(loaded).toMatchObject({ kind: "ambiguous", shortId: "12345678", truncated: true });
   });
@@ -391,17 +391,17 @@ describe("gateway-backed session route resolution", () => {
     "ignores an obsolete connection's reference %s",
     async (outcome) => {
       const { context, list, request, pending } = pendingContext();
-      const navigation = loadRoute(context, "/chat/roboclaw/existing-literal");
+      const navigation = loadRoute(context, "/chat/roboauro/existing-literal");
       await vi.waitFor(() => expect(request).toHaveBeenCalledOnce());
       context.gateway.snapshot.client = {} as NonNullable<typeof context.gateway.snapshot.client>;
       if (outcome === "response") {
-        pending.resolve({ ok: true, key: sessionKey, agentId: "roboclaw" });
+        pending.resolve({ ok: true, key: sessionKey, agentId: "roboauro" });
       } else {
         pending.reject(new Error("obsolete connection"));
       }
       await expect(navigation).resolves.toEqual({
         kind: "session",
-        sessionKey: "agent:roboclaw:existing-literal",
+        sessionKey: "agent:roboauro:existing-literal",
         draft: undefined,
         face: "chat",
       });

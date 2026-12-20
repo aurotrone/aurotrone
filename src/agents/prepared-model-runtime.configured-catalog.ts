@@ -1,4 +1,4 @@
-import type { ModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginMetadataSnapshot } from "../plugins/plugin-metadata-snapshot.types.js";
 import { groupPluginRecords as groupRecords } from "../plugins/record-groups.js";

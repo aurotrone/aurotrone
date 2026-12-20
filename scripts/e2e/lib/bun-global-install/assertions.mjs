@@ -248,7 +248,7 @@ if (mode === "assert-release-versions") {
   const aiManifest = JSON.parse(fs.readFileSync(aiManifestPath, "utf8"));
   const rootVersion = rootManifest.version;
   const aiVersion = aiManifest.version;
-  const rootAiVersion = rootManifest.dependencies?.["@o/ai"];
+  const rootAiVersion = rootManifest.dependencies?.["@aurotrone/ai"];
   if (
     typeof rootVersion !== "string" ||
     typeof aiVersion !== "string" ||
@@ -256,7 +256,7 @@ if (mode === "assert-release-versions") {
     rootAiVersion !== aiVersion
   ) {
     throw new Error(
-      `candidate version mismatch: aurotrone=${String(rootVersion)}, dependency=${String(rootAiVersion)}, @o/ai=${String(aiVersion)}`,
+      `candidate version mismatch: aurotrone=${String(rootVersion)}, dependency=${String(rootAiVersion)}, @aurotrone/ai=${String(aiVersion)}`,
     );
   }
   process.stdout.write(aiVersion);

@@ -58,7 +58,7 @@ export type VerifyErrorCode =
   | "root_mismatch"
   | "owner_reset"
   | "reset_mismatch"
-  | "wrong_claw"
+  | "wrong_auro"
   | "host_mismatch"
   | "rollback"
   | "bad_proof"
@@ -150,7 +150,7 @@ export async function verifyOwnerStatement<T extends OwnerSignedType>(
         };
       }
     }
-    return failure("not_an_owner", "signer is neither R nor a current owner device of this claw");
+    return failure("not_an_owner", "signer is neither R nor a current owner device of this auro");
   }
   // SAFETY: the ServerBinding member of the union returned above.
   const owned = statement as SignedStatement<Exclude<OwnerSignedType, "ServerBinding">>;
@@ -182,8 +182,8 @@ export async function verifyMembershipSnapshot(
   if (!(await hasValidSignature(statement))) {
     return failure("bad_signature", "envelope signature does not verify");
   }
-  if (statement.body.claw_id !== binding.claw_id) {
-    return failure("wrong_claw", "snapshot is for another claw");
+  if (statement.body.auro_id !== binding.auro_id) {
+    return failure("wrong_auro", "snapshot is for another auro");
   }
   return { ok: true, statement, authority: { kind: "gateway" } };
 }
@@ -198,8 +198,8 @@ export async function verifyRootResetSignature(
   if (!(await hasValidSignature(statement))) {
     return failure("bad_signature", "envelope signature does not verify");
   }
-  if (statement.body.claw_id !== binding.claw_id) {
-    return failure("wrong_claw", "root reset is for another claw");
+  if (statement.body.auro_id !== binding.auro_id) {
+    return failure("wrong_auro", "root reset is for another auro");
   }
   return { ok: true, statement, authority: { kind: "gateway" } };
 }

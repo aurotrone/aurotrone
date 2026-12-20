@@ -5,25 +5,25 @@ import { parseSqliteTableDefinition } from "../infra/sqlite-schema-contract-asse
 import type { SqliteSchemaCompatibility } from "../infra/sqlite-schema-contract.js";
 import { quoteSqliteIdentifier as quote } from "../infra/sqlite-schema-sql.js";
 import {
-  CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS,
+  AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS,
   ORDERED_STARTUP_ADDITIVE_STATE_COLUMNS,
 } from "./o-state-db-additive-columns.js";
 import type { DB } from "./o-state-db.generated.js";
 
 export const TEMPLATE_STATE_TABLE_RENAMES = [
-  ["claw_installs", "template_installs"],
-  ["claw_workspace_files", "template_workspace_files"],
-  ["claw_package_refs", "template_package_refs"],
-  ["claw_cron_refs", "template_cron_refs"],
-  ["claw_mcp_server_refs", "template_mcp_server_refs"],
+  ["auro_installs", "template_installs"],
+  ["auro_workspace_files", "template_workspace_files"],
+  ["auro_package_refs", "template_package_refs"],
+  ["auro_cron_refs", "template_cron_refs"],
+  ["auro_mcp_server_refs", "template_mcp_server_refs"],
 ] as const;
 const columns = [
-  ["template_installs", "claw_name", "template_name"],
-  ["template_installs", "claw_version", "template_version"],
-  ["template_package_refs", "claw_name", "template_name"],
+  ["template_installs", "auro_name", "template_name"],
+  ["template_installs", "auro_version", "template_version"],
+  ["template_package_refs", "auro_name", "template_name"],
 ] as const;
 const targetTables = new Set<string>(TEMPLATE_STATE_TABLE_RENAMES.map(([, name]) => name));
-const additiveColumns = CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS.filter(({ tableName }) =>
+const additiveColumns = AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS.filter(({ tableName }) =>
   targetTables.has(tableName),
 );
 const orderedColumns = [
@@ -45,19 +45,19 @@ const TEMPLATE_RECORD_VERSIONS: readonly (readonly [
   [
     "template_installs",
     [1, 2, 3].map((version): [string, string] => [
-      `o.clawInstallRecord.v${version}`,
+      `o.auroInstallRecord.v${version}`,
       `o.templateInstallRecord.v${version}`,
     ]),
   ],
   [
     "template_workspace_files",
-    [["o.clawWorkspaceFileRecord.v1", "o.templateWorkspaceFileRecord.v1"]],
+    [["o.auroWorkspaceFileRecord.v1", "o.templateWorkspaceFileRecord.v1"]],
   ],
-  ["template_package_refs", [["o.clawPackageRef.v1", "o.templatePackageRef.v1"]]],
-  ["template_cron_refs", [["o.clawCronRef.v1", "o.templateCronRef.v1"]]],
+  ["template_package_refs", [["o.auroPackageRef.v1", "o.templatePackageRef.v1"]]],
+  ["template_cron_refs", [["o.auroCronRef.v1", "o.templateCronRef.v1"]]],
   [
     "template_mcp_server_refs",
-    [["o.clawMcpServerRef.v1", "o.templateMcpServerRef.v1"]],
+    [["o.auroMcpServerRef.v1", "o.templateMcpServerRef.v1"]],
   ],
 ];
 const literal = (value: string) => `'${value.replaceAll("'", "''")}'`;
@@ -80,8 +80,8 @@ export function withLegacyTemplateStateSchema(schema: string): string {
       /\btemplate_(?:installs|workspace_files|package_refs|cron_refs|mcp_server_refs|name|version)\b/gu,
       legacyTemplateStateIdentifier,
     )
-    .replaceAll("'template-introduced'", "'claw-introduced'")
-    .replaceAll("'template'", "'claw'");
+    .replaceAll("'template-introduced'", "'auro-introduced'")
+    .replaceAll("'template'", "'auro'");
 }
 
 export function withLegacyTemplateStateCompatibility(
@@ -184,9 +184,9 @@ function migrateTemplateStateNames(db: DatabaseSync, previousVersion: number): b
   }
   const schema = captureSqliteSchemaFacts(db);
   const values: Readonly<Record<string, readonly [string, string, string]>> = {
-    template_package_refs: ["origin", "claw-introduced", "template-introduced"],
-    template_mcp_server_refs: ["origin", "claw-introduced", "template-introduced"],
-    agent_provenance: ["created_via", "claw", "template"],
+    template_package_refs: ["origin", "auro-introduced", "template-introduced"],
+    template_mcp_server_refs: ["origin", "auro-introduced", "template-introduced"],
+    agent_provenance: ["created_via", "auro", "template"],
   };
   for (const table of ["template_installs", ...Object.keys(values)]) {
     const create = schema.tableSql.get(table);
@@ -282,7 +282,7 @@ BEGIN
       IF left(constraint_name, length(item.old_name) + 1) = item.old_name || '_' THEN
         next_constraint_name := item.new_name || substr(constraint_name, length(item.old_name) + 1);
       END IF;
-      next_constraint_name := replace(replace(next_constraint_name, '_claw_name_', '_template_name_'), '_claw_version_', '_template_version_');
+      next_constraint_name := replace(replace(next_constraint_name, '_auro_name_', '_template_name_'), '_auro_version_', '_template_version_');
       IF next_constraint_name <> constraint_name THEN
         EXECUTE format('ALTER TABLE %I RENAME CONSTRAINT %I TO %I', item.new_name, constraint_name, next_constraint_name);
       END IF;
@@ -292,14 +292,14 @@ BEGIN
     .map(
       (table) => `
     ALTER TABLE ${quote(table)} DROP CONSTRAINT ${quote(`${table}_origin_check`)};
-    UPDATE ${quote(table)} SET origin = 'template-introduced' WHERE origin = 'claw-introduced';
+    UPDATE ${quote(table)} SET origin = 'template-introduced' WHERE origin = 'auro-introduced';
     ALTER TABLE ${quote(table)} ADD CONSTRAINT ${quote(`${table}_origin_check`)}
       CHECK (origin IN ('template-introduced', 'pre-existing'));`,
     )
     .join("\n")}
   IF to_regclass('agent_provenance') IS NOT NULL THEN
     ALTER TABLE agent_provenance DROP CONSTRAINT agent_provenance_created_via_check;
-    UPDATE agent_provenance SET created_via = 'template' WHERE created_via = 'claw';
+    UPDATE agent_provenance SET created_via = 'template' WHERE created_via = 'auro';
     ALTER TABLE agent_provenance ADD CONSTRAINT agent_provenance_created_via_check
       CHECK (created_via IN ('operator', 'agent', 'template'));
   END IF;

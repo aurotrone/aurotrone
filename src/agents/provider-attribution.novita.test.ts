@@ -1,6 +1,6 @@
 import path from "node:path";
-import { createNodeLlmRuntime } from "@o/ai";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
+import { createNodeLlmRuntime } from "@aurotrone/ai";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
 import { assert, describe, expect, it } from "vitest";
 import { loadPluginManifestRegistryCore } from "../plugins/manifest-registry.js";
 import { createPluginMetadataSnapshotFixture } from "../plugins/plugin-metadata.test-support.js";

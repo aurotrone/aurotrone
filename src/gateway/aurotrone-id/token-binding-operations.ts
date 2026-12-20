@@ -1,4 +1,4 @@
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 
 export type DeviceTokenRef = { deviceId: string; role: string; peerKey: string };
 
@@ -6,8 +6,8 @@ const nowSeconds = () => Math.floor(Date.now() / 1000);
 
 export function createTokenBindingOperations(owner: {
   serialize: <T>(work: () => Promise<T>) => Promise<T>;
-  load: () => Promise<StoredClaw | undefined>;
-  commit: (record: StoredClaw) => Promise<void>;
+  load: () => Promise<StoredAuro | undefined>;
+  commit: (record: StoredAuro) => Promise<void>;
 }) {
   const { serialize, load, commit } = owner;
   return {

@@ -1,5 +1,5 @@
-import type { Model } from "@o/llm-core";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import type { Model } from "@aurotrone/llm-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import type { AiTransportHost } from "../host.js";
 import { buildGuardedModelFetch, buildManagedModelFetch } from "./host-policy.js";
 import type { ResponsesRequestLifecycle } from "./openai-responses-request-lifecycle.js";

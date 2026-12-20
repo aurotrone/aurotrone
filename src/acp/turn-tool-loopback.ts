@@ -1,7 +1,7 @@
 import type {
   AcpRuntimeToolLoopback,
   AcpRuntimeToolLoopbackRequest,
-} from "@o/acp-core/runtime/types";
+} from "@aurotrone/acp-core/runtime/types";
 import {
   readAdmittedRunOperatorAuthority,
   type AdmittedRunContext,

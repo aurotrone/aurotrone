@@ -128,7 +128,7 @@ function sanitizeLaneNameSuffix(value: string): string {
   );
 }
 
-const UPGRADE_SURVIVOR_RUNTIME_COMPANION_PACKAGES = ["@o/codex"];
+const UPGRADE_SURVIVOR_RUNTIME_COMPANION_PACKAGES = ["@aurotrone/codex"];
 
 const LEGACY_UPGRADE_SURVIVOR_SCENARIO_CATALOGS = new Map([
   [
@@ -783,9 +783,9 @@ export function requiredPrepublishPluginPackagesForLanes(
       continue;
     }
     if (scenario === "legacy-operator-state") {
-      requiredPackages.add("@o/codex");
-      requiredPackages.add("@o/discord");
-      requiredPackages.add("@o/duckduckgo-plugin");
+      requiredPackages.add("@aurotrone/codex");
+      requiredPackages.add("@aurotrone/discord");
+      requiredPackages.add("@aurotrone/duckduckgo-plugin");
       legacyOperatorProviders ??= legacyOperatorProviderPackages(targetRoot, frozenTarget);
       for (const packageName of legacyOperatorProviders) {
         requiredPackages.add(packageName);

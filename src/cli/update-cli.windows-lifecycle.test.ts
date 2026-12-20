@@ -49,7 +49,7 @@ beforeAll(async () => {
   if (process.platform === "win32") {
     return;
   }
-  const nativeUrl = new URL("native.js", import.meta.resolve("@o/fs-safe/root")).href;
+  const nativeUrl = new URL("native.js", import.meta.resolve("@aurotrone/fs-safe/root")).href;
   const {
     __loadBundledNativeForTest: loadBundledNative,
     __setNativeLoaderForTest: setNativeLoader,

@@ -229,7 +229,7 @@ describe("AppsPage", () => {
     const page = getQueriesForElement(container);
     expect(page.getByRole("heading", { level: 1, name: "Apps" })).toBeTruthy();
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(page.getByRole("heading", { name: "Plugins and ClawHub" })).toBeTruthy();
+    expect(page.getByRole("heading", { name: "Plugins and AuroHub" })).toBeTruthy();
     expect(page.getByText("Chrome extension")).toBeTruthy();
   });
 });

@@ -1,6 +1,6 @@
 import * as crypto from "node:crypto";
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
-import type { Message, Model } from "@o/llm-core";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
+import type { Message, Model } from "@aurotrone/llm-core";
 import { Type } from "typebox";
 import { assert, expect, it, vi } from "vitest";
 import {

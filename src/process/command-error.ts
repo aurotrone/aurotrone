@@ -1,5 +1,5 @@
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { sliceUtf16Safe, truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { sliceUtf16Safe, truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { sanitizeForLog, stripAnsi } from "../../packages/terminal-core/src/ansi-strip.js";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import type { SpawnResult } from "./exec-result.js";

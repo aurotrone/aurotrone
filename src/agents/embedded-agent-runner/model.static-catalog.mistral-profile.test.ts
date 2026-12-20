@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { runWithAiTransportHost } from "@o/ai";
-import { streamSimpleOpenAICompletions } from "@o/ai/internal/openai";
-import { buildOpenAICompletionsParams } from "@o/ai/transports";
-import { expectDefined } from "@o/normalization-core";
+import { runWithAiTransportHost } from "@aurotrone/ai";
+import { streamSimpleOpenAICompletions } from "@aurotrone/ai/internal/openai";
+import { buildOpenAICompletionsParams } from "@aurotrone/ai/transports";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { resolveSupportedThinkingLevel } from "../../auto-reply/thinking.js";
 import type { LiveModelCatalogFetchGuard } from "../../plugin-sdk/provider-catalog-live-runtime.js";

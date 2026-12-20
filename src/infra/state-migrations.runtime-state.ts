@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { asNullableRecord, asRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord, asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { publishConfigHealthChanged } from "../config/io.health-state.kernel.js";
 import type { DB as OStateKyselyDatabase } from "../state/o-state-db.generated.js";
 import { runOStateWriteTransaction } from "../state/o-state-db.js";

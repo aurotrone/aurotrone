@@ -90,7 +90,7 @@ if (args[0] === 'api') {
     if (${JSON.stringify(state)} === 'forbidden') fail('HTTP 403: Forbidden');
     const page = Number(new URL('https://api.github.com/' + endpoint).searchParams.get('page'));
     const release = {id: 7, draft: true, prerelease: false, tag_name: 'v2026.9.5',
-      html_url: 'https://github.com/o/o/releases/tag/v2026.9.5',
+      html_url: 'https://github.com/aurotrone/aurotrone/releases/tag/v2026.9.5',
       target_commitish: ${JSON.stringify(sha)}, body: ${JSON.stringify(body)}, assets: []};
     console.log(JSON.stringify(${JSON.stringify(state)} !== 'draft' ? [] : page === 1
       ? Array.from({length: 100}, (_, index) => ({tag_name: 'other-' + index})) : [release]));
@@ -176,7 +176,7 @@ it("admits the shipped notes and leaves publisher-note drift for main closeout",
         const endpoint = args[1];
         if (endpoint.includes('/releases/tags/')) return JSON.stringify({
           id: 7, tag_name: input.tag, draft: false, prerelease: false,
-          html_url: "https://github.com/o/o/releases/tag/v2026.9.5", target_commitish: input.sourceSha,
+          html_url: "https://github.com/aurotrone/aurotrone/releases/tag/v2026.9.5", target_commitish: input.sourceSha,
           body, assets: [{name: 'o-2026.9.5-dependency-evidence.zip'}],
         });
         if (endpoint.endsWith('git/ref/heads/main')) return JSON.stringify({object:{sha:input.toolingSha}});
@@ -227,7 +227,7 @@ it.each([
       latest,
     );
     const body =
-      "This is a gateway-only `extended-stable` release, published from a retired maintenance line by explicit maintainer decision. This release is Aurotrone from the end of September 2026, plus critical security updates, reliability and performance fixes, and features like new model support. The latest version of Aurotrone at the time of this release is [2026.10.9](https://github.com/o/o/releases#release-v2026.10.9)\n\n## 2026.9.37\n\n### Fixes\n\n- Correct release behavior.";
+      "This is a gateway-only `extended-stable` release, published from a retired maintenance line by explicit maintainer decision. This release is Aurotrone from the end of September 2026, plus critical security updates, reliability and performance fixes, and features like new model support. The latest version of Aurotrone at the time of this release is [2026.10.9](https://github.com/aurotrone/aurotrone/releases#release-v2026.10.9)\n\n## 2026.9.37\n\n### Fixes\n\n- Correct release behavior.";
     const result = evaluate(
       fixture,
       [
@@ -241,7 +241,7 @@ it.each([
           ") throw new Error('Public readback must not follow moving Latest'); return JSON.stringify({tag_name:'v2026.10.9'}); }",
         "if (args[1].includes('/releases/tags/')) {",
         "if (!" + publicPage + ") throw new Error('HTTP 404: Not Found');",
-        "return JSON.stringify({id:1, tag_name:'v2026.9.37', draft:false, prerelease:false, html_url:'https://github.com/o/o/releases/tag/v2026.9.37', target_commitish:input.sourceSha, body:" +
+        "return JSON.stringify({id:1, tag_name:'v2026.9.37', draft:false, prerelease:false, html_url:'https://github.com/aurotrone/aurotrone/releases/tag/v2026.9.37', target_commitish:input.sourceSha, body:" +
           JSON.stringify(body) +
           ", assets:[{name:'o-2026.9.37-dependency-evidence.zip'}]});}",
         "if(args[1].includes('/releases?')) return '[]';",

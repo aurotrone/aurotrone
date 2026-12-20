@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Locator, Page } from "playwright";
 import { assert, expect, it } from "vitest";
 import { takeControlUiScreenshotFrame } from "../test-helpers/control-ui-e2e-screenshot.ts";
@@ -35,7 +35,7 @@ async function seedOwnerDevice(page: Page) {
       open.addEventListener("success", () => {
         const db = open.result;
         const tx = db.transaction("owner-devices", "readwrite");
-        tx.objectStore("owner-devices").put(pair, "synthetic-claw");
+        tx.objectStore("owner-devices").put(pair, "synthetic-auro");
         tx.addEventListener("complete", () => {
           db.close();
           resolve();
@@ -77,7 +77,7 @@ async function openAccess(
   const devicePub = await seedOwnerDevice(page);
   const link = (codeMode: unknown) => ({
     linked: true,
-    clawId: "synthetic-claw",
+    auroId: "synthetic-auro",
     ownerDevices: [{ devicePub, label: "Synthetic browser", peerKeys: [], cert: {} }],
     roles: [guest(codeMode)],
     members: [],

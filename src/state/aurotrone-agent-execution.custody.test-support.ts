@@ -1,5 +1,5 @@
 import type { Worker, WorkerOptions } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { withWorkerPreload } from "../../test/helpers/runtime-preload.js";
 

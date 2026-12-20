@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { canonicalizePathVariant } from "../gateway/security-path.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 

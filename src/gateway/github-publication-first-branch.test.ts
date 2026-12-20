@@ -177,7 +177,7 @@ async function fallbackSession(entry: Partial<SessionEntry>) {
       if (github.refuseCreate) {
         return { ...commandResult("", 1), stderr: Buffer.from("gh: Validation Failed (HTTP 422)") };
       }
-      const url = `https://github.com/o/o/pull/${pulls.length + 1}`;
+      const url = `https://github.com/aurotrone/aurotrone/pull/${pulls.length + 1}`;
       const created = JSON.parse(input!) as { head: string; title: string; body: string };
       titles.push(created.title);
       bodies.push(created.body);

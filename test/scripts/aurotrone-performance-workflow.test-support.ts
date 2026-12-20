@@ -195,7 +195,7 @@ export function preparePerformanceFixture(root: string, options: PerformanceFixt
     INPUT_ROOT: input,
     REPORTS_ROOT: reports,
     DEST_REL: dest,
-    REPORT_URL: `https://github.com/o/clawgrit-reports/tree/main/${dest}`,
+    REPORT_URL: `https://github.com/o/aurogrit-reports/tree/main/${dest}`,
     REPORT_PUBLISH_REQUIRED: "true",
     PUBLISHED_REPORT_MAX_FILE_BYTES: "50000000",
   };

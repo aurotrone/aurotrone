@@ -248,9 +248,9 @@ levels:
     label: Stable
     meaning: Recommended path for normal users. Failures are treated as regressions.
     promotion_bar: Release gate, doctor/troubleshooting path, broad docs, and repeated real-world proof.
-  - id: clawesome
+  - id: auroesome
     code: M5
-    label: Clawesome
+    label: Auroesome
     meaning: Polished, delightful, well-instrumented, and competitive with the best comparable workflow.
     promotion_bar: Stable plus user scorecard pass across representative users.
 surfaces:
@@ -855,7 +855,7 @@ surfaces:
             description: Onboarding can guide the operator through choosing which channels to configure.
           - name: Plugin install sources
             coverageIds: [cli.plugin-install-sources]
-            description: Plugin setup supports bundled, npm, ClawHub, marketplace, git, and local install sources.
+            description: Plugin setup supports bundled, npm, AuroHub, marketplace, git, and local install sources.
           - name: Channel account setup
             coverageIds: [cli.channel-account-setup]
             description: Channel commands support interactive and flag-driven account configuration for supported chat transports.
@@ -1037,10 +1037,10 @@ surfaces:
         id: plugin-npm-release-check
         command: pnpm release:plugins:npm:check
         purpose: Validate publishable plugin npm metadata and release readiness.
-      - name: Plugin ClawHub release check
-        id: plugin-clawhub-release-check
-        command: pnpm release:plugins:clawhub:check
-        purpose: Validate publishable plugin ClawHub metadata and release readiness.
+      - name: Plugin AuroHub release check
+        id: plugin-aurohub-release-check
+        command: pnpm release:plugins:aurohub:check
+        purpose: Validate publishable plugin AuroHub metadata and release readiness.
     categories:
       - name: Authoring and Packaging plugins
         id: authoring-and-packaging-plugins
@@ -1380,9 +1380,9 @@ surfaces:
           - name: Install sources
             coverageIds: [plugins.install-sources]
             description: Supported plugin install sources are explicit and validated.
-          - name: ClawHub publishing
-            coverageIds: [plugins.clawhub-publishing]
-            description: Plugin metadata and workflows support publishing to ClawHub.
+          - name: AuroHub publishing
+            coverageIds: [plugins.aurohub-publishing]
+            description: Plugin metadata and workflows support publishing to AuroHub.
           - name: npm publishing
             coverageIds: [plugins.npm-publishing]
             description: Plugin metadata and workflows support publishing to npm when applicable.
@@ -1398,10 +1398,10 @@ surfaces:
         docs:
           - docs/cli/plugins.md
           - docs/plugins/compatibility.md
-          - docs/clawhub/publishing.md
+          - docs/aurohub/publishing.md
         search_anchors:
           - publishing plugins
-          - clawhub publishing
+          - aurohub publishing
           - npm publishing
           - plugin compatibility
         category_note: distribution-release-and-compatibility.md
@@ -2482,7 +2482,7 @@ surfaces:
             description: "Exact coverage for system agent setup within Setup/onboarding flows."
           - name: Install-on-demand
             coverageIds: [channels.install-on-demand]
-            description: Install-on-demand, downloadable, bundled, official external, local, npm, and ClawHub distinctions
+            description: Install-on-demand, downloadable, bundled, official external, local, npm, and AuroHub distinctions
           - name: Setup wizard metadata
             coverageIds: [channels.setup-wizard-metadata]
             description: Setup wizard metadata and setup-safe plugin entrypoints
@@ -4818,70 +4818,70 @@ surfaces:
       by: codex
       source_ref: null
       process_version: 3
-  - id: clawhub
-    name: ClawHub
+  - id: aurohub
+    name: AuroHub
     family: core
     level: alpha
     level_code: M2
     rationale: Public docs and ecosystem concept exist. Needs install, trust, update, rollback, and compatibility scorecards.
-    completeness_instructions: references/completeness/clawhub-and-external-plugin-distribution.md
+    completeness_instructions: references/completeness/aurohub-and-external-plugin-distribution.md
     categories:
       - name: Publishing
         id: publishing
         features:
-          - name: ClawHub package publishing owner
-            coverageIds: [clawhub.clawhub-package-publishing-owner]
-            description: ClawHub package publishing owner and scope rules
-          - name: Aurotrone-owned package release validation for ClawHub
-            coverageIds: [clawhub.package-release-validation]
-            description: Aurotrone-owned package release validation for ClawHub and npm
+          - name: AuroHub package publishing owner
+            coverageIds: [aurohub.aurohub-package-publishing-owner]
+            description: AuroHub package publishing owner and scope rules
+          - name: Aurotrone-owned package release validation for AuroHub
+            coverageIds: [aurohub.package-release-validation]
+            description: Aurotrone-owned package release validation for AuroHub and npm
           - name: Version bump gates
-            coverageIds: [clawhub.version-bump-gates]
+            coverageIds: [aurohub.version-bump-gates]
             description: Version bump gates for changed publishable plugins
           - name: npm trusted publishing provenance
-            coverageIds: [clawhub.npm-trusted-publishing-provenance]
+            coverageIds: [aurohub.npm-trusted-publishing-provenance]
             description: npm trusted publishing provenance metadata
           - name: External code plugin package contract required
-            coverageIds: [clawhub.external-code-plugin-package-contract-required]
+            coverageIds: [aurohub.external-code-plugin-package-contract-required]
             description: External code plugin package contract required before publish
           - name: Skill package metadata
-            coverageIds: [clawhub.skill-package-metadata]
+            coverageIds: [aurohub.skill-package-metadata]
             description: Publish-ready skill metadata, file limits, versions, and tags.
           - name: Skill publishing flow
-            coverageIds: [clawhub.skill-publishing-flow]
-            description: Owner-scoped ClawHub skill publishing, validation, release, and review.
+            coverageIds: [aurohub.skill-publishing-flow]
+            description: Owner-scoped AuroHub skill publishing, validation, release, and review.
         docs:
-          - docs/clawhub/publishing.md
-          - docs/clawhub/skill-format.md
+          - docs/aurohub/publishing.md
+          - docs/aurohub/skill-format.md
           - docs/tools/skills.md
           - docs/plugins/community.md
         search_anchors:
-          - clawhub publishing release validation
-          - clawhub and npm publishing release validation
+          - aurohub publishing release validation
+          - aurohub and npm publishing release validation
           - SKILL.md format
           - Runtime metadata
           - Release Flow
           - Skill content
-        category_note: clawhub-and-npm-publishing-release-validation.md
+        category_note: aurohub-and-npm-publishing-release-validation.md
         human_lts_override: false
       - name: Catalog Discovery
         id: catalog-discovery
         features:
           - name: Plugin catalog search
-            coverageIds: [clawhub.plugin-catalog-search]
-            description: Aurotrone plugin search resolves ClawHub package lookup results.
+            coverageIds: [aurohub.plugin-catalog-search]
+            description: Aurotrone plugin search resolves AuroHub package lookup results.
           - name: Search result metadata
-            coverageIds: [clawhub.search-result-metadata]
+            coverageIds: [aurohub.search-result-metadata]
             description: Search results include package identity, channel, version, summary, compatibility, and source metadata.
           - name: Plugin and skill search separation
-            coverageIds: [clawhub.plugin-and-skill-search-separation]
-            description: Plugin search and skill search stay distinct even when both use ClawHub metadata.
+            coverageIds: [aurohub.plugin-and-skill-search-separation]
+            description: Plugin search and skill search stay distinct even when both use AuroHub metadata.
           - name: Catalog lookup failure
-            coverageIds: [clawhub.catalog-lookup-failure]
+            coverageIds: [aurohub.catalog-lookup-failure]
             description: Catalog lookup failure and empty-result behavior
           - name: Skill catalog search
-            coverageIds: [clawhub.skill-catalog-search]
-            description: Search, list, inspect, and install ClawHub-tracked skills from the CLI.
+            coverageIds: [aurohub.skill-catalog-search]
+            description: Search, list, inspect, and install AuroHub-tracked skills from the CLI.
         docs:
           - docs/tools/plugin.md
           - docs/cli/plugins.md
@@ -4889,67 +4889,67 @@ surfaces:
           - docs/tools/skills.md
           - docs/plugins/community.md
         search_anchors:
-          - clawhub discovery, catalog metadata, and package lookup
+          - aurohub discovery, catalog metadata, and package lookup
           - aurotrone skills
-          - ClawHub install and sync
-        category_note: clawhub-discovery-catalog-metadata-and-package-lookup.md
+          - AuroHub install and sync
+        category_note: aurohub-discovery-catalog-metadata-and-package-lookup.md
         human_lts_override: false
       - name: Compatibility and Trust
         id: compatibility-and-trust
         features:
           - name: aurotrone.compat.pluginApi
-            coverageIds: [clawhub.aurotrone-compat-pluginapi]
+            coverageIds: [aurohub.aurotrone-compat-pluginapi]
             description: aurotrone.compat.pluginApi, build metadata, and host/gateway minimums
-          - name: ClawHub package compatibility validation
-            coverageIds: [clawhub.clawhub-package-compatibility-validation]
-            description: Check package compatibility with the installed host before activating the selected ClawHub release.
+          - name: AuroHub package compatibility validation
+            coverageIds: [aurohub.aurohub-package-compatibility-validation]
+            description: Check package compatibility with the installed host before activating the selected AuroHub release.
           - name: npm compatibility fallback to the newest
-            coverageIds: [clawhub.npm-compatibility-fallback-to-the-newest]
+            coverageIds: [aurohub.npm-compatibility-fallback-to-the-newest]
             description: npm compatibility fallback to the newest compatible stable version
           - name: Official external plugin catalog behavior
-            coverageIds: [clawhub.official-external-plugin-catalog-behavior]
+            coverageIds: [aurohub.official-external-plugin-catalog-behavior]
             description: Official external plugin catalog behavior and bundled-to-external migration
           - name: Compatibility docs
-            coverageIds: [clawhub.compatibility-docs]
+            coverageIds: [aurohub.compatibility-docs]
             description: Compatibility docs and deprecation registry
           - name: Operator trust model for installing
-            coverageIds: [clawhub.operator-trust-model-for-installing]
+            coverageIds: [aurohub.operator-trust-model-for-installing]
             description: Operator trust model for installing and enabling external code
-          - name: ClawHub archive
-            coverageIds: [clawhub.clawhub-archive]
-            description: ClawHub archive and ClawPack digest verification
+          - name: AuroHub archive
+            coverageIds: [aurohub.aurohub-archive]
+            description: AuroHub archive and AuroPack digest verification
           - name: npm integrity drift
-            coverageIds: [clawhub.npm-integrity-drift]
+            coverageIds: [aurohub.npm-integrity-drift]
             description: npm integrity drift and managed install checks
           - name: Built-in dangerous-code scanner
-            coverageIds: [clawhub.built-in-dangerous-code-scanner]
+            coverageIds: [aurohub.built-in-dangerous-code-scanner]
             description: Built-in dangerous-code scanner and break-glass override semantics
-          - name: ClawHub publishing review/hidden-release behavior as upstream
-            coverageIds: [clawhub.hidden-release-review]
-            description: ClawHub publishing review/hidden-release behavior as upstream trust signal
+          - name: AuroHub publishing review/hidden-release behavior as upstream
+            coverageIds: [aurohub.hidden-release-review]
+            description: AuroHub publishing review/hidden-release behavior as upstream trust signal
           - name: Skill archive safety
-            coverageIds: [clawhub.skill-archive-safety]
+            coverageIds: [aurohub.skill-archive-safety]
             description: Uploaded skill archives are gated and reuse extraction protections.
           - name: Skill audit signals
-            coverageIds: [clawhub.skill-audit-signals]
-            description: ClawHub audit status, risk, findings, and trust metadata apply to skill packages.
+            coverageIds: [aurohub.skill-audit-signals]
+            description: AuroHub audit status, risk, findings, and trust metadata apply to skill packages.
         docs:
           - docs/tools/plugin.md
           - docs/cli/plugins.md
           - docs/plugins/compatibility.md
           - docs/plugins/plugin-inventory.md
-          - docs/clawhub/publishing.md
-          - docs/clawhub/security-audits.md
+          - docs/aurohub/publishing.md
+          - docs/aurohub/security-audits.md
           - docs/tools/skills.md
           - docs/tools/skills-config.md
         search_anchors:
-          - clawhub compatibility gates and official external catalog
+          - aurohub compatibility gates and official external catalog
           - compatibility gates and official external catalog
-          - clawhub external plugin trust, integrity, and install approvals
+          - aurohub external plugin trust, integrity, and install approvals
           - external plugin trust, integrity, and install approvals
           - Treat third-party skills as untrusted code
           - skills.install.allowUploadedArchives
-          - ClawHub security audits
+          - AuroHub security audits
           - Dynamic skills
         category_note: compatibility-gates-and-official-external-catalog.md
         human_lts_override: false
@@ -4957,82 +4957,82 @@ surfaces:
         id: plugin-lifecycle-and-health
         features:
           - name: Source prefixes
-            coverageIds: [clawhub.source-prefixes]
-            description: Source prefixes and shorthand resolution cover ClawHub, npm, local, archive, and marketplace plugin sources.
+            coverageIds: [aurohub.source-prefixes]
+            description: Source prefixes and shorthand resolution cover AuroHub, npm, local, archive, and marketplace plugin sources.
           - name: Bare package launch behavior
-            coverageIds: [clawhub.bare-package-launch-behavior]
+            coverageIds: [aurohub.bare-package-launch-behavior]
             description: Bare package behavior during the launch cutover
           - name: Explicit pinned versions
-            coverageIds: [clawhub.explicit-pinned-versions]
+            coverageIds: [aurohub.explicit-pinned-versions]
             description: Explicit pinned versions, prerelease tags, and stable fallback behavior
           - name: Managed install records that preserve source
-            coverageIds: [clawhub.managed-install-records-that-preserve-source]
+            coverageIds: [aurohub.managed-install-records-that-preserve-source]
             description: Managed install records that preserve source metadata for update/uninstall
           - name: Codex
-            coverageIds: [clawhub.codex]
+            coverageIds: [aurohub.codex]
             description: Codex, Claude, and Cursor-compatible bundle detection
           - name: Local
-            coverageIds: [clawhub.local]
+            coverageIds: [aurohub.local]
             description: Local, archive, and marketplace install paths
           - name: Marketplace list
-            coverageIds: [clawhub.marketplace-list]
+            coverageIds: [aurohub.marketplace-list]
             description: Marketplace list, shortcut, and install flows
           - name: Supported mapped features
-            coverageIds: [clawhub.supported-mapped-features]
+            coverageIds: [aurohub.supported-mapped-features]
             description: Supported mapped features and detected-but-not-executed capabilities
           - name: Remote marketplace path safety
-            coverageIds: [clawhub.remote-marketplace-path-safety]
+            coverageIds: [aurohub.remote-marketplace-path-safety]
             description: Remote marketplace path safety and archive download guards
           - name: Update by plugin id
-            coverageIds: [clawhub.update-by-plugin-id]
-            description: Update by plugin id, npm spec, ClawHub spec, beta channel, and marketplace
+            coverageIds: [aurohub.update-by-plugin-id]
+            description: Update by plugin id, npm spec, AuroHub spec, beta channel, and marketplace
           - name: Reinstall vs update semantics
-            coverageIds: [clawhub.reinstall-vs-update-semantics]
+            coverageIds: [aurohub.reinstall-vs-update-semantics]
             description: Distinguish reinstalling a selected version from resolving an update and preserve the intended install source.
           - name: Downgrade
-            coverageIds: [clawhub.downgrade]
+            coverageIds: [aurohub.downgrade]
             description: Downgrade and pinned selectors
           - name: Uninstall config/index/policy/file cleanup
-            coverageIds: [clawhub.uninstall-config-index-policy-file-cleanup]
+            coverageIds: [aurohub.uninstall-config-index-policy-file-cleanup]
             description: Remove the selected installation and its config, index and policy references without disturbing other installations.
           - name: Gateway restart and reload requirements
-            coverageIds: [clawhub.gateway-restart-and-reload-requirements]
+            coverageIds: [aurohub.gateway-restart-and-reload-requirements]
             description: Gateway restart/reload requirements after install/update/uninstall
           - name: Per-plugin managed npm project
-            coverageIds: [clawhub.per-plugin-managed-npm-project]
+            coverageIds: [aurohub.per-plugin-managed-npm-project]
             description: Per-plugin managed npm project roots
           - name: npm-pack local release-candidate installs
-            coverageIds: [clawhub.npm-pack-local-release-candidate-installs]
+            coverageIds: [aurohub.npm-pack-local-release-candidate-installs]
             description: npm-pack local release-candidate installs through npm semantics
           - name: Dependency ownership between plugin packages
-            coverageIds: [clawhub.dependency-ownership-between-plugin-packages]
+            coverageIds: [aurohub.dependency-ownership-between-plugin-packages]
             description: Dependency ownership between plugin packages and Aurotrone
           - name: Peer dependency relinking
-            coverageIds: [clawhub.peer-dependency-relinking]
+            coverageIds: [aurohub.peer-dependency-relinking]
             description: Peer dependency relinking for aurotrone/plugin-sdk/*
           - name: Legacy dependency root cleanup
-            coverageIds: [clawhub.legacy-dependency-root-cleanup]
+            coverageIds: [aurohub.legacy-dependency-root-cleanup]
             description: Legacy dependency root cleanup and doctor repair
           - name: Plugin inventory commands
-            coverageIds: [clawhub.plugin-inventory-commands]
+            coverageIds: [aurohub.plugin-inventory-commands]
             description: Plugin list, inspect, runtime inspect, and doctor commands expose operator inventory and diagnostics.
           - name: Local plugin index
-            coverageIds: [clawhub.local-plugin-index]
+            coverageIds: [aurohub.local-plugin-index]
             description: Local plugin index and persisted cold registry state
           - name: Troubleshooting stale config
-            coverageIds: [clawhub.troubleshooting-stale-config]
+            coverageIds: [aurohub.troubleshooting-stale-config]
             description: Troubleshooting covers stale config, blocked paths, dependencies, missing plugins, and repair guidance.
           - name: Runtime verification after Gateway
-            coverageIds: [clawhub.runtime-verification-after-gateway]
+            coverageIds: [aurohub.runtime-verification-after-gateway]
             description: Runtime verification after Gateway restart
-          - name: ClawHub skill installs
-            coverageIds: [clawhub.clawhub-skill-installs]
-            description: Install and update ClawHub-tracked workspace or global skills.
+          - name: AuroHub skill installs
+            coverageIds: [aurohub.aurohub-skill-installs]
+            description: Install and update AuroHub-tracked workspace or global skills.
           - name: Skill upload install path
-            coverageIds: [clawhub.skill-upload-install-path]
+            coverageIds: [aurohub.skill-upload-install-path]
             description: Trusted private archive upload and install through skills upload APIs.
           - name: Skill dependency installers
-            coverageIds: [clawhub.skill-dependency-installers]
+            coverageIds: [aurohub.skill-dependency-installers]
             description: Declared Brew, Node, Go, uv, or download installers for skill packages.
         docs:
           - docs/tools/plugin.md
@@ -5043,15 +5043,15 @@ surfaces:
           - docs/plugins/bundles.md
           - docs/plugins/dependency-resolution.md
         search_anchors:
-          - clawhub plugin source selection and install spec resolution
+          - aurohub plugin source selection and install spec resolution
           - plugin source selection and install spec resolution
-          - clawhub marketplace and compatible bundle import support
+          - aurohub marketplace and compatible bundle import support
           - marketplace and compatible bundle import support
-          - clawhub update, rollback, uninstall, and gateway reload lifecycle
+          - aurohub update, rollback, uninstall, and gateway reload lifecycle
           - update, rollback, uninstall, and gateway reload lifecycle
-          - clawhub dependency resolution, managed install roots, and package metadata
+          - aurohub dependency resolution, managed install roots, and package metadata
           - dependency resolution, managed install roots, and package metadata
-          - clawhub operator inventory, inspect, doctor, and troubleshooting
+          - aurohub operator inventory, inspect, doctor, and troubleshooting
           - operator inventory, inspect, doctor, and troubleshooting
           - skills.upload.begin
           - skills.install
@@ -9005,21 +9005,21 @@ surfaces:
           - name: Directory and mutable-id diagnostics
             coverageIds: [google-chat.directory-and-mutable-id-diagnostics]
             description: Covers Directory and mutable-id diagnostics across `accounts`, `defaultAccount`, top-level and account credential inheritance, service account SecretRefs, and related multi account secrets status and diagnostics behavior.
-          - name: NPM and ClawHub install
-            coverageIds: [google-chat.npm-and-clawhub-install]
-            description: Covers NPM and ClawHub install across npm/ClawHub plugin metadata, docs navigation, plugin references, official external plugin catalog, and related plugin distribution operator ui and docs behavior.
+          - name: NPM and AuroHub install
+            coverageIds: [google-chat.npm-and-aurohub-install]
+            description: Covers NPM and AuroHub install across npm/AuroHub plugin metadata, docs navigation, plugin references, official external plugin catalog, and related plugin distribution operator ui and docs behavior.
           - name: Plugin docs and catalog routing
             coverageIds: [google-chat.plugin-docs-and-catalog-routing]
-            description: Covers Plugin docs and catalog routing across npm/ClawHub plugin metadata, docs navigation, plugin references, official external plugin catalog, and related plugin distribution operator ui and docs behavior.
+            description: Covers Plugin docs and catalog routing across npm/AuroHub plugin metadata, docs navigation, plugin references, official external plugin catalog, and related plugin distribution operator ui and docs behavior.
           - name: Channel aliases and labels
             coverageIds: [google-chat.channel-aliases-and-labels]
-            description: Covers Channel aliases and labels across npm/ClawHub plugin metadata, docs navigation, plugin references, official external plugin catalog, and related plugin distribution operator ui and docs behavior.
+            description: Covers Channel aliases and labels across npm/AuroHub plugin metadata, docs navigation, plugin references, official external plugin catalog, and related plugin distribution operator ui and docs behavior.
           - name: Operator status UI
             coverageIds: [google-chat.operator-status-ui]
-            description: Covers Operator status UI across npm/ClawHub plugin metadata, docs navigation, plugin references, official external plugin catalog, and related plugin distribution operator ui and docs behavior.
+            description: Covers Operator status UI across npm/AuroHub plugin metadata, docs navigation, plugin references, official external plugin catalog, and related plugin distribution operator ui and docs behavior.
           - name: Install/update metadata
             coverageIds: [google-chat.install-update-metadata]
-            description: Covers Install/update metadata across npm/ClawHub plugin metadata, docs navigation, plugin references, official external plugin catalog, and related plugin distribution operator ui and docs behavior.
+            description: Covers Install/update metadata across npm/AuroHub plugin metadata, docs navigation, plugin references, official external plugin catalog, and related plugin distribution operator ui and docs behavior.
         docs:
           - docs/channels/googlechat.md
           - docs/plugins/reference/googlechat.md
@@ -9045,7 +9045,7 @@ surfaces:
           - Channel status and probes
           - Directory and mutable-id diagnostics
           - allowFrom
-          - NPM and ClawHub install
+          - NPM and AuroHub install
           - Plugin docs and catalog routing
           - Channel aliases and labels
           - Operator status UI
@@ -9828,8 +9828,8 @@ surfaces:
               occurrence, assertion, cell, package/source/runtime, account/protocol, and proof class.
               Fixture, local-protocol, packaged, and live evidence stay distinct; missing attribution
               remains UNKNOWN/unscored.
-          - name: Zalo ClawBot owner binding
-            coverageIds: [regional-channels.zaloclawbot-owner-binding]
+          - name: Zalo AuroBot owner binding
+            coverageIds: [regional-channels.zaloaurobot-owner-binding]
             description: The shared official account binds a private bot to its owner through QR onboarding. Standard Zalo bot or personal-account login is not proof of this binding.
         docs:
           - docs/channels/pairing.md
@@ -9840,7 +9840,7 @@ surfaces:
           - docs/channels/yuanbao.md
           - docs/channels/zalo.md
           - docs/channels/zalouser.md
-          - docs/channels/zaloclawbot.md
+          - docs/channels/zaloaurobot.md
         search_anchors:
           - feishu, qq bot, wechat, yuanbao, zalo, zalo personal, regional channels access and identity
           - access and identity
@@ -9939,8 +9939,8 @@ surfaces:
               Bind this claim's scenario occurrence, assertion, cell, package/source/runtime,
               account/protocol, and proof class. Fixture, local-protocol, packaged, and live evidence
               stay distinct; missing attribution remains UNKNOWN/unscored.
-          - name: Zalo ClawBot owner delivery
-            coverageIds: [regional-channels.zaloclawbot-owner-delivery]
+          - name: Zalo AuroBot owner delivery
+            coverageIds: [regional-channels.zaloaurobot-owner-delivery]
             description: The external plugin maps a long-polled owner update to the correct local agent and replies through the bound private bot.
         docs:
           - docs/channels/channel-routing.md
@@ -9951,7 +9951,7 @@ surfaces:
           - docs/channels/yuanbao.md
           - docs/channels/zalo.md
           - docs/channels/zalouser.md
-          - docs/channels/zaloclawbot.md
+          - docs/channels/zaloaurobot.md
         search_anchors:
           - feishu, qq bot, wechat, yuanbao, zalo, zalo personal, regional channels conversation routing and delivery
           - conversation routing and delivery

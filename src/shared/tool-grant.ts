@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty as normalizeConcreteToolName } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty as normalizeConcreteToolName } from "@aurotrone/normalization-core/string-coerce";
 
 export type ExactToolGrant<Names extends readonly string[] = string[]> = {
   readonly mode: "exact";

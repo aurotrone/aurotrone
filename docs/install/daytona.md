@@ -216,14 +216,14 @@ Pairing codes expire after 1 hour. Full reference: [Telegram](/channels/telegram
 WhatsApp ships as a separate plugin, so install and enable it first:
 
 ```bash
-aurotrone plugins install @o/whatsapp
+aurotrone plugins install @aurotrone/whatsapp
 aurotrone plugins enable whatsapp
 ```
 
 Installing does not enable a plugin, so the `enable` step is required;
 otherwise the Gateway reports the channel as configured but untrusted. Running
 the login command below without installing first prompts you to download the
-plugin from ClawHub or npm instead.
+plugin from AuroHub or npm instead.
 
 Then link the account by scanning a QR code from the sandbox SSH session:
 

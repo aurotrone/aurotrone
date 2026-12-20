@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { configureFsSafeNative, getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { expectDefined } from "@o/normalization-core";
+import { configureFsSafeNative, getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { assert, afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import {

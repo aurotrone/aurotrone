@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { dirname, join, normalize } from "node:path";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { ModelCompatConfig, ModelProviderConfig } from "../../config/types.models.js";
 import type { OConfig } from "../../config/types.o.js";
 import { isMissingPathError } from "../../infra/errno.js";

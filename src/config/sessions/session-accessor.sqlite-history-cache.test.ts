@@ -1,7 +1,7 @@
 import { channel } from "node:diagnostics_channel";
 import { renameSync } from "node:fs";
 import { backup } from "node:sqlite";
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { trackSqliteStatementExecutions } from "../../../test/helpers/sqlite-statement-execution-counter.js";
 import { createReadonlySessionHistoryReader } from "../../gateway/session-history-readonly-reader.js";

@@ -1,7 +1,7 @@
 import {
   normalizeUniqueStringEntries,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import {
   getRecord,
   type LegacyConfigMigrationSpec,

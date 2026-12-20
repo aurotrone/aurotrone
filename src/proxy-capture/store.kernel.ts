@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { StringDecoder } from "node:string_decoder";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { InferResult } from "kysely";
 import { sha256Hex } from "../infra/crypto-digest.js";
 import { engineLeast } from "../infra/database-engine/scalar.js";

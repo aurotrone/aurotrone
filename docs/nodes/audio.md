@@ -33,7 +33,7 @@ If you have not configured models and `tools.media.audio.enabled` is not `false`
 1. **Active reply model**, when its provider supports audio understanding.
 2. **Configured provider auth** — any provider with auth available (a `models.providers.*` entry, an auth profile, or an environment key) whose plugin supports audio transcription. Bundled and installed plugins both count. This is checked before local CLIs, so a configured API key always wins over a local binary on `PATH`.
    The [provider support matrix](/nodes/media-understanding#provider-support-matrix) lists repository plugins, and `aurotrone infer audio providers` lists the audio providers configured on this host.
-   Order: providers listed under `models.providers` come first, in config order. Other audio providers with auth available follow when their plugin declares an audio auto-detection priority, lowest priority first; ties break alphabetically by provider id. A provider without one, such as ClawRouter, runs only when it is listed under `models.providers` or in `tools.media.models`. To pick a provider yourself, add an audio entry to `tools.media.models`.
+   Order: providers listed under `models.providers` come first, in config order. Other audio providers with auth available follow when their plugin declares an audio auto-detection priority, lowest priority first; ties break alphabetically by provider id. A provider without one, such as AuroRouter, runs only when it is listed under `models.providers` or in `tools.media.models`. To pick a provider yourself, add an audio entry to `tools.media.models`.
 3. **Local CLIs** (only if no provider auth resolved). Aurotrone builds an ordered fallback list:
    - `whisper-cli`, before CPU defaults only when an earlier model invocation in the current process observed Metal or CUDA
    - `sherpa-onnx-offline` on its default CPU provider (requires `SHERPA_ONNX_MODEL_DIR` with `tokens.txt`, `encoder.onnx`, `decoder.onnx`, and `joiner.onnx`)
@@ -60,7 +60,7 @@ Run `aurotrone infer audio providers` to see providers on this host.
 
 | Provider id  | Plugin                                      | Availability                                                    | Manifest default model          |
 | ------------ | ------------------------------------------- | --------------------------------------------------------------- | ------------------------------- |
-| `clawrouter` | [clawrouter](/plugins/reference/clawrouter) | Included in Aurotrone                                            | `gpt-4o-transcribe`             |
+| `aurorouter` | [aurorouter](/plugins/reference/aurorouter) | Included in Aurotrone                                            | `gpt-4o-transcribe`             |
 | `deepgram`   | [deepgram](/plugins/reference/deepgram)     | Included in Aurotrone                                            | `nova-3`                        |
 | `deepinfra`  | [deepinfra](/plugins/reference/deepinfra)   | [Install separately](/plugins/reference/deepinfra#distribution) | `openai/whisper-large-v3-turbo` |
 | `elevenlabs` | [elevenlabs](/plugins/reference/elevenlabs) | Included in Aurotrone                                            | `scribe_v2`                     |

@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Cloudflare AI Gateway.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/cloudflare-ai-gateway-provider
+aurotrone plugins install @aurotrone/cloudflare-ai-gateway-provider
 aurotrone gateway restart
 ```
 

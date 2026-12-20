@@ -1,4 +1,4 @@
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { formatDurationHuman } from "../infra/format-time/format-duration.js";
 import type { ReplyBackendTurnAssessment } from "./session-controller.turn-status.types.js";
 import type { DiagnosticToolAwaiting } from "./session-controller.watchdog.types.js";

@@ -1,4 +1,4 @@
-# @o/comfy-provider
+# @aurotrone/comfy-provider
 
 Official ComfyUI image, video, and music generation provider plugin for
 O.
@@ -6,7 +6,7 @@ O.
 ## Install
 
 ```bash
-aurotrone plugins install @o/comfy-provider
+aurotrone plugins install @aurotrone/comfy-provider
 aurotrone gateway restart
 ```
 
@@ -22,5 +22,5 @@ Full workflow, model, and provider configuration:
 ## Package
 
 - Plugin id: `comfy`
-- Package: `@o/comfy-provider`
+- Package: `@aurotrone/comfy-provider`
 - Minimum Aurotrone host: `2026.7.2`

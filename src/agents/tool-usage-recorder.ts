@@ -1,4 +1,4 @@
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import type { AgentToolUsageAppend } from "../config/sessions/tool-usage.types.js";
 import type { OConfig } from "../config/types.o.js";
 import { trackAsyncWork } from "../shared/async-work-scope.js";

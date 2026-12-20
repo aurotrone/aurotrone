@@ -1,6 +1,6 @@
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord as asRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
 export function resolveWebSearchDetail(record: Record<string, unknown>): string | undefined {
   const queries = collectWebSearchQueries(record);

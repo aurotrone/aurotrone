@@ -1,5 +1,5 @@
-import { isStringArray } from "@o/normalization-core/record-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { isStringArray } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { normalizeAnyChannelId } from "../channels/registry.js";
 import { resolveChannelAccountEntry } from "../routing/account-lookup.js";
 import { normalizeAccountId } from "../routing/session-key.js";

@@ -120,7 +120,7 @@ describe("post-core plugin payload degradation", () => {
     ["integrity", "warning", undefined],
     ["convergence-error", "ok", undefined],
     ["repaired-advisory", "warning", undefined],
-    ["retained-clawhub", "warning", undefined],
+    ["retained-aurohub", "warning", undefined],
     ["invalid-config", "error", "invalid-config"],
     ["config-read-file", "error", "config-read-failed"],
     ["config-read-include", "error", "config-read-failed"],
@@ -129,7 +129,7 @@ describe("post-core plugin payload degradation", () => {
     await withOTestState({ label: `post-core-plugins-${failure}` }, async (state) => {
       await state.writeConfig({ plugins: { enabled: false } });
       const refusal = new Error("original updater authority refused");
-      const retained = failure === "retained-clawhub";
+      const retained = failure === "retained-aurohub";
       const installPath = state.path("fixture");
       const smokeFailure = {
         pluginId: "fixture",
@@ -162,8 +162,8 @@ describe("post-core plugin payload degradation", () => {
                         ...result.config.plugins,
                         installs: {
                           fixture: {
-                            source: "clawhub",
-                            spec: "clawhub:fixture",
+                            source: "aurohub",
+                            spec: "aurohub:fixture",
                             version: "1.0.0",
                             installPath,
                           },

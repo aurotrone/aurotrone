@@ -26,10 +26,10 @@ pipeline rather than just add memory search or hooks.
 import { buildMemorySystemPromptAddition } from "o/plugin-sdk/core";
 
 export default function (api) {
-  api.registerContextEngine("lossless-claw", (ctx) => ({
+  api.registerContextEngine("lossless-assistant", (ctx) => ({
     info: {
-      id: "lossless-claw",
-      name: "Lossless Claw",
+      id: "lossless-assistant",
+      name: "Lossless Aurotrone",
       ownsCompaction: true,
       acceptedHostParams: ["sessionKey"],
     },

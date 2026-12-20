@@ -34,7 +34,7 @@ export type PluginPackageJson = {
       pluginSdkVersion?: string;
     };
     release?: {
-      publishToClawHub?: boolean;
+      publishToAuroHub?: boolean;
       publishToNpm?: boolean;
       requireLatestDependencies?: unknown;
     };
@@ -78,8 +78,8 @@ type PublishablePluginPackageSource = Pick<
   "extensionId" | "packageDir" | "packageName"
 >;
 
-const AUROTRONE_PLUGIN_NPM_REPOSITORY_URL = "https://github.com/o/o";
-const SAFE_CLAWHUB_EXTENSION_ID = /^[a-z0-9][a-z0-9._-]*$/;
+const AUROTRONE_PLUGIN_NPM_REPOSITORY_URL = "https://github.com/aurotrone/aurotrone";
+const SAFE_AUROHUB_EXTENSION_ID = /^[a-z0-9][a-z0-9._-]*$/;
 
 function collectRequiredLatestDependencies(packageJson: PluginPackageJson): {
   dependencies: RequiredLatestDependency[];
@@ -167,9 +167,9 @@ export function collectPublishablePluginPackageErrors(
   const extensions = packageJson.aurotrone?.extensions ?? [];
   const requiredLatestDependencies = collectRequiredLatestDependencies(packageJson);
 
-  if (!packageName.startsWith("@o/")) {
+  if (!packageName.startsWith("@aurotrone/")) {
     errors.push(
-      `package name must start with "@o/"; found "${packageName || "<missing>"}".`,
+      `package name must start with "@aurotrone/"; found "${packageName || "<missing>"}".`,
     );
   }
   if (packageJson.private === true) {
@@ -255,7 +255,7 @@ export function assertUniquePublishablePluginPackageSources(
 
 export function collectPublishablePluginPackagesFromCandidates(
   candidates: readonly PublishablePluginPackageCandidate[],
-  target: "npm" | "clawhub",
+  target: "npm" | "aurohub",
   filters: PublishablePluginPackageFilters = {},
 ): PublishablePluginPackage[] {
   if (filters.rootVersion?.includes("-alpha.")) {
@@ -274,7 +274,7 @@ export function collectPublishablePluginPackagesFromCandidates(
         .filter(
           (candidate) =>
             isPluginPublicationEnabled(candidate.packageJson, "npm") ||
-            isPluginPublicationEnabled(candidate.packageJson, "clawhub"),
+            isPluginPublicationEnabled(candidate.packageJson, "aurohub"),
         )
         .map((candidate) => ({
           extensionId: candidate.extensionId,
@@ -296,9 +296,9 @@ export function collectPublishablePluginPackagesFromCandidates(
     if (!isPluginPublicationEnabled(packageJson, target)) {
       continue;
     }
-    if (target === "clawhub" && !SAFE_CLAWHUB_EXTENSION_ID.test(extensionId)) {
+    if (target === "aurohub" && !SAFE_AUROHUB_EXTENSION_ID.test(extensionId)) {
       validationErrors.push(
-        `${extensionId}: extension directory name must match ^[a-z0-9][a-z0-9._-]*$ for ClawHub publish.`,
+        `${extensionId}: extension directory name must match ^[a-z0-9][a-z0-9._-]*$ for AuroHub publish.`,
       );
       continue;
     }
@@ -352,8 +352,8 @@ export function collectPublishablePluginPackagesFromCandidates(
 
   if (validationErrors.length > 0) {
     const label =
-      target === "clawhub"
-        ? "Publishable ClawHub plugin metadata validation failed"
+      target === "aurohub"
+        ? "Publishable AuroHub plugin metadata validation failed"
         : "Publishable plugin metadata validation failed";
     throw new Error(`${label}:\n${validationErrors.map((error) => `- ${error}`).join("\n")}`);
   }

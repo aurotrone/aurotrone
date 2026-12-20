@@ -1,6 +1,6 @@
-import { isParentOwnedBackgroundAcpSession } from "@o/acp-core/session-interaction-mode";
-import { parseStrictNonNegativeInteger } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { isParentOwnedBackgroundAcpSession } from "@aurotrone/acp-core/session-interaction-mode";
+import { parseStrictNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionEntry } from "../../../config/sessions/types.js";
 import { getSubagentDepth } from "../../../sessions/session-key-utils.js";
 

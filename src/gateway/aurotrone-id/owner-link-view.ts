@@ -5,7 +5,7 @@ import {
 } from "../../../packages/o-id-protocol/src/index.js";
 import { getRuntimeConfigSnapshot } from "../../config/runtime-snapshot.js";
 import type { OIdAuthority } from "./authority.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import { listInviteViews } from "./invites-view.js";
 import { listMemberBrowserRequests } from "./member-browser-requests.js";
 import { describeMemberDevices } from "./membership-views.js";
@@ -28,7 +28,7 @@ export async function readOwnerLinkStatus(params: {
   const { enabled, getAuthority, getEffects, lastPublish, publicationRetry } = params;
   const describeMembers = async (
     members: Record<string, MemberRecord>,
-    approvedAt: StoredClaw["member_approved_at"],
+    approvedAt: StoredAuro["member_approved_at"],
   ) => {
     const effects = await getEffects();
     const profiles = await (await getAuthority()).memberProfiles(Object.keys(members));
@@ -124,7 +124,7 @@ export async function readOwnerLinkStatus(params: {
         }),
     ),
     linked: Boolean(state),
-    clawId: record?.claw_id,
+    auroId: record?.auro_id,
     hostname: record?.hostname ?? undefined,
     rootPub: state?.anchor.root_pub,
     seq: state?.seq,

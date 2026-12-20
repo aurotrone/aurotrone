@@ -1,4 +1,4 @@
-import { sleepWithAbort } from "@o/retry";
+import { sleepWithAbort } from "@aurotrone/retry";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { SdkRunReplay } from "./run-event-replay.js";

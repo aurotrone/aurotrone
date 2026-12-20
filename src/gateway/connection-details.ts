@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeTlsFingerprint } from "../../packages/gateway-client/src/client-address-utils.js";
 import { gatewayOriginScope } from "../../packages/gateway-client/src/gateway-origin-scope.js";
 import { resolveConfigPath, resolveGatewayPort } from "../config/paths.js";

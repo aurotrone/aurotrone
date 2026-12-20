@@ -287,7 +287,7 @@ it.for(["missing", "reduced", "dangling"] as const)(
     await fs.writeFile(stateFile, "remove selected state");
     const historicalClaim = path.join(
       fixture.home,
-      ".clawdbot",
+      ".aurotrone",
       "workspace-attestations",
       `${createHash("sha256").update(fixture.support).digest("hex")}.attested.doctor-importing`,
     );
@@ -539,7 +539,7 @@ it.skipIf(process.platform === "win32")(
     const fixture = await createFixture();
     const before = await contents(fixture.files);
     const foreign = path.join(fixture.home, "foreign-attestations");
-    const historical = path.join(fixture.home, ".clawdbot", "workspace-attestations");
+    const historical = path.join(fixture.home, ".aurotrone", "workspace-attestations");
     await fs.mkdir(foreign);
     await fs.mkdir(path.dirname(historical), { recursive: true });
     await fs.symlink(foreign, historical);

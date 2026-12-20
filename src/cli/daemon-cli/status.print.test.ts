@@ -159,11 +159,11 @@ describe("printDaemonStatus", () => {
       pluginId: "whatsapp",
       installedVersion: "2026.9.1",
       gatewayVersion: "2026.9.4",
-      source: "clawhub",
+      source: "aurohub",
       targetResolution: {
         status: "resolved",
         requestedTarget: "latest",
-        packageName: "@o/whatsapp",
+        packageName: "@aurotrone/whatsapp",
         version: "2026.9.4",
       },
     },
@@ -171,11 +171,11 @@ describe("printDaemonStatus", () => {
       pluginId: "matrix",
       installedVersion: "2026.9.1",
       gatewayVersion: "2026.9.4",
-      source: "clawhub",
+      source: "aurohub",
       targetResolution: {
         status: "resolved",
         requestedTarget: "latest",
-        packageName: "@o/matrix",
+        packageName: "@aurotrone/matrix",
         version: "2026.9.4",
       },
     },
@@ -183,11 +183,11 @@ describe("printDaemonStatus", () => {
       pluginId: "signal",
       installedVersion: "2026.9.3",
       gatewayVersion: "2026.9.4",
-      source: "clawhub",
+      source: "aurohub",
       targetResolution: {
         status: "registry-current",
         requestedTarget: "2026.9.4",
-        packageName: "@o/signal",
+        packageName: "@aurotrone/signal",
         version: "2026.9.3",
       },
     },
@@ -306,11 +306,11 @@ describe("printDaemonStatus", () => {
               installedVersion: "2026.9.1",
               gatewayVersion: "2026.9.4",
               source: "npm",
-              packageName: "@o/brave-plugin",
-              spec: "@o/brave-plugin@2026.9.1",
+              packageName: "@aurotrone/brave-plugin",
+              spec: "@aurotrone/brave-plugin@2026.9.1",
               targetResolution: {
                 status: "unresolved",
-                packageName: "@o/brave-plugin",
+                packageName: "@aurotrone/brave-plugin",
                 requestedTarget: "2026.9.4",
                 error: "synthetic registry unavailable",
               },
@@ -843,7 +843,7 @@ describe("printDaemonStatus", () => {
     );
   }
 
-  function printClawHubDrift(
+  function printAuroHubDrift(
     status: "resolved" | "registry-current",
     installedVersion: string,
     requestedTarget: string,
@@ -852,23 +852,23 @@ describe("printDaemonStatus", () => {
       pluginId: "whatsapp",
       installedVersion,
       gatewayVersion: "2026.9.4",
-      source: "clawhub",
+      source: "aurohub",
       targetResolution: {
         status,
         requestedTarget,
-        packageName: "@o/whatsapp",
+        packageName: "@aurotrone/whatsapp",
         version: "2026.9.3",
       },
     });
   }
 
-  it("prints the confirmed ClawHub target instead of the host version in deep mode", () => {
-    printClawHubDrift("resolved", "2026.9.2", "latest");
+  it("prints the confirmed AuroHub target instead of the host version in deep mode", () => {
+    printAuroHubDrift("resolved", "2026.9.2", "latest");
 
-    expectMockLineContains(runtime.log, "- whatsapp: 2026.9.2 (clawhub)");
+    expectMockLineContains(runtime.log, "- whatsapp: 2026.9.2 (aurohub)");
     expectMockLineContains(
       runtime.log,
-      "expected 2026.9.3; clawhub target @o/whatsapp@2026.9.3",
+      "expected 2026.9.3; aurohub target @aurotrone/whatsapp@2026.9.3",
     );
     expect(output()).not.toContain("expected 2026.9.4");
     expectMockLineContains(
@@ -877,10 +877,10 @@ describe("printDaemonStatus", () => {
     );
   });
 
-  it("explains a registry-current ClawHub target without a repair command in deep mode", () => {
-    printClawHubDrift("registry-current", "2026.9.3", "2026.9.4");
+  it("explains a registry-current AuroHub target without a repair command in deep mode", () => {
+    printAuroHubDrift("registry-current", "2026.9.3", "2026.9.4");
 
-    expectMockLineContains(runtime.log, "- whatsapp: 2026.9.3 (clawhub) → expected 2026.9.4");
+    expectMockLineContains(runtime.log, "- whatsapp: 2026.9.3 (aurohub) → expected 2026.9.4");
     expectMockLineContains(
       runtime.log,
       "registry version 2026.9.3 is already installed; no release reaches 2026.9.4 yet",
@@ -896,13 +896,13 @@ describe("printDaemonStatus", () => {
       installedVersion: "2026.7.1-beta.2",
       gatewayVersion: "2026.7.1-2",
       source: "npm",
-      packageName: "@o/brave-plugin",
-      spec: "@o/brave-plugin@2026.7.1-beta.2",
+      packageName: "@aurotrone/brave-plugin",
+      spec: "@aurotrone/brave-plugin@2026.7.1-beta.2",
       targetResolution: {
         status: "unresolved",
-        packageName: "@o/brave-plugin",
+        packageName: "@aurotrone/brave-plugin",
         requestedTarget: "2026.7.1",
-        error: "npm registry did not resolve @o/brave-plugin@2026.7.1: HTTP 404",
+        error: "npm registry did not resolve @aurotrone/brave-plugin@2026.7.1: HTTP 404",
       },
     });
 
@@ -923,11 +923,11 @@ describe("printDaemonStatus", () => {
               pluginId: "whatsapp",
               installedVersion: "2026.9.2",
               gatewayVersion: "2026.9.4",
-              source: "clawhub",
+              source: "aurohub",
               targetResolution: {
                 status: "resolved",
                 requestedTarget: "latest",
-                packageName: "@o/whatsapp",
+                packageName: "@aurotrone/whatsapp",
                 version: "2026.9.4",
               },
             },
@@ -936,13 +936,13 @@ describe("printDaemonStatus", () => {
               installedVersion: "2026.9.1-beta.2",
               gatewayVersion: "2026.9.4",
               source: "npm",
-              packageName: "@o/brave-plugin",
-              spec: "@o/brave-plugin@2026.9.1-beta.2",
+              packageName: "@aurotrone/brave-plugin",
+              spec: "@aurotrone/brave-plugin@2026.9.1-beta.2",
               targetResolution: {
                 status: "unresolved",
-                packageName: "@o/brave-plugin",
+                packageName: "@aurotrone/brave-plugin",
                 requestedTarget: "2026.9.4",
-                error: "npm registry did not resolve @o/brave-plugin@2026.9.4: HTTP 404",
+                error: "npm registry did not resolve @aurotrone/brave-plugin@2026.9.4: HTTP 404",
               },
             },
           ],

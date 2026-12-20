@@ -128,7 +128,7 @@ export async function runVoyageEmbeddingBatches(
             ...voyageEmbeddingRequestFields("document", params.dimensions),
           },
           metadata: {
-            source: "clawdbot-memory",
+            source: "aurotrone-memory",
             agent: agentId,
           },
         },

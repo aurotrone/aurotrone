@@ -254,7 +254,7 @@ it("resolves config-specific provider capabilities", async () => {
       resolveBrowserSessionCapabilitiesAsync: async ({ providerConfig, agentId, model }) => ({
         ...browserCapabilities,
         supportsVideoFrames: providerConfig.authMode !== "native" && model === "gpt-live-1",
-        supportsGatewayControl: agentId === "molty",
+        supportsGatewayControl: agentId === "auro",
       }),
     },
   });
@@ -268,7 +268,7 @@ it("resolves config-specific provider capabilities", async () => {
       surface: "browser-session",
     });
   expect((await capabilities("native"))?.supportsVideoFrames).toBe(false);
-  const scopedCapabilities = await capabilities("oauth", "molty");
+  const scopedCapabilities = await capabilities("oauth", "auro");
   expect(scopedCapabilities).toMatchObject({
     supportsVideoFrames: true,
     supportsGatewayControl: true,

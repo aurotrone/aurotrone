@@ -1456,28 +1456,28 @@ function assertBaselinePlugin([expectedVersion, pluginId, tag]) {
   const installed =
     record?.source === "npm"
       ? readJson(path.join(resolveHomePath(record.installPath), "package.json"))
-      : assertExternalPluginInstall(records, pluginId, `@o/${pluginId}`);
-  const prefix = record.source === "clawhub" ? "clawhub:" : "";
+      : assertExternalPluginInstall(records, pluginId, `@aurotrone/${pluginId}`);
+  const prefix = record.source === "aurohub" ? "aurohub:" : "";
   assert(
-    record.spec === `${prefix}@o/${pluginId}@${tag}`,
+    record.spec === `${prefix}@aurotrone/${pluginId}@${tag}`,
     "baseline plugin selector changed",
   );
-  assert(installed.name === `@o/${pluginId}`, "baseline plugin package identity changed");
+  assert(installed.name === `@aurotrone/${pluginId}`, "baseline plugin package identity changed");
   assert(installed.version === expectedVersion, "baseline plugin is not the baseline version");
-  console.log(`Baseline plugin: @o/${pluginId}@${expectedVersion}, selector=${tag}.`);
+  console.log(`Baseline plugin: @aurotrone/${pluginId}@${expectedVersion}, selector=${tag}.`);
 }
 
 function assertExternalPluginInstall(records, pluginId, packageName) {
   const record = records[pluginId];
   assert(record, `configured external ${pluginId} plugin install record missing`);
   const installedFromNpm = record.source === "npm";
-  const installedFromOfficialClawHubNpmPack =
-    record.source === "clawhub" &&
-    record.clawhubChannel === "official" &&
+  const installedFromOfficialAuroHubNpmPack =
+    record.source === "aurohub" &&
+    record.aurohubChannel === "official" &&
     record.artifactKind === "npm-pack";
   assert(
-    installedFromNpm || installedFromOfficialClawHubNpmPack,
-    `configured external ${pluginId} plugin must be installed from npm or official ClawHub npm-pack, got: ${record.source}`,
+    installedFromNpm || installedFromOfficialAuroHubNpmPack,
+    `configured external ${pluginId} plugin must be installed from npm or official AuroHub npm-pack, got: ${record.source}`,
   );
   const installPath = resolveHomePath(record.installPath);
   assert(
@@ -1510,19 +1510,19 @@ function assertExternalPluginInstall(records, pluginId, packageName) {
     return packageJson;
   }
   assert(
-    record.clawhubPackage === packageName,
-    `configured external ${pluginId} ClawHub package changed: ${record.clawhubPackage}`,
+    record.aurohubPackage === packageName,
+    `configured external ${pluginId} AuroHub package changed: ${record.aurohubPackage}`,
   );
   const extensionsRoot = path.join(requireEnv("AUROTRONE_STATE_DIR"), "extensions");
   assert(
     isPathInside(extensionsRoot, installPath),
-    `configured external ${pluginId} ClawHub install path outside managed extensions root: ${installPath}`,
+    `configured external ${pluginId} AuroHub install path outside managed extensions root: ${installPath}`,
   );
   return packageJson;
 }
 
 function pluginInstallIntegrity(record) {
-  return record.integrity ?? record.npmIntegrity ?? record.clawpackSha256 ?? record.gitCommit;
+  return record.integrity ?? record.npmIntegrity ?? record.auropackSha256 ?? record.gitCommit;
 }
 
 function acceptedSurfaceHash(surface) {
@@ -1629,11 +1629,11 @@ function assertNpmPluginInstall([
   const archive = fs.readFileSync(expectedTarball);
   const npmIntegrity = `sha512-${createHash("sha512").update(archive).digest("base64")}`;
   const expectedDigests =
-    record.source === "clawhub"
+    record.source === "aurohub"
       ? {
           integrity: `sha256-${createHash("sha256").update(archive).digest("base64")}`,
           npmIntegrity,
-          clawpackSha256: createHash("sha256").update(archive).digest("hex"),
+          auropackSha256: createHash("sha256").update(archive).digest("hex"),
         }
       : { integrity: npmIntegrity };
   const recordedDigests = Object.keys(expectedDigests).filter(
@@ -1654,9 +1654,9 @@ function assertCompanionPluginInstalls([expectedVersion, capabilityConsentSuppor
   );
   const records = readInstalledPluginIndex().installRecords ?? {};
   for (const [pluginId, packageName, source] of [
-    ["discord", "@o/discord", "npm"],
-    ["whatsapp", "@o/whatsapp", "clawhub"],
-    ["codex", "@o/codex", "npm"],
+    ["discord", "@aurotrone/discord", "npm"],
+    ["whatsapp", "@aurotrone/whatsapp", "aurohub"],
+    ["codex", "@aurotrone/codex", "npm"],
   ]) {
     const packageJson = assertExternalPluginInstall(records, pluginId, packageName);
     const record = records[pluginId];
@@ -1678,7 +1678,7 @@ function assertPluginArtifactConsent(
   expectedVersion,
   capabilityConsentSupported,
 ) {
-  const installedVersion = record.source === "clawhub" ? record.version : record.resolvedVersion;
+  const installedVersion = record.source === "aurohub" ? record.version : record.resolvedVersion;
   assert(
     installedVersion === expectedVersion,
     `${pluginId} plugin version changed: ${String(installedVersion)}`,
@@ -1732,7 +1732,7 @@ function assertRecoveredPluginInstalls(args) {
   for (const pluginId of ids) {
     const record = records[pluginId];
     assert(record, `${pluginId} recovered plugin install record missing`);
-    const packageName = record.source === "npm" ? record.resolvedName : record.clawhubPackage;
+    const packageName = record.source === "npm" ? record.resolvedName : record.aurohubPackage;
     assert(
       typeof packageName === "string" && packageName.length > 0,
       `${pluginId} recovered package name missing`,
@@ -1755,11 +1755,11 @@ function assertConfiguredPluginInstalls() {
   const records = index.installRecords ?? {};
   assertOptionalConfiguredPluginIndex(records, index.plugins ?? [], {
     bundled: true,
-    packageName: "@o/matrix",
+    packageName: "@aurotrone/matrix",
     pluginId: "matrix",
   });
   assertOptionalConfiguredPluginIndex(records, index.plugins ?? [], {
-    packageName: "@o/brave-plugin",
+    packageName: "@aurotrone/brave-plugin",
     pluginId: "brave",
   });
   assert(!records.telegram, "internal telegram plugin should not be installed externally");
@@ -1982,25 +1982,25 @@ function assertExpectedMissingCodexOutcomes(result, expectedVersion) {
   );
   const failure = failures.at(-1);
   const missingNpmPackage =
-    `Failed to install missing configured plugin "codex" from @o/codex: ` +
-    `Package not found on npm: @o/codex@${expectedVersion}.`;
-  const missingClawHubPackage =
-    'Failed to install missing configured plugin "codex" from clawhub:@o/codex: Package not found on ClawHub.';
+    `Failed to install missing configured plugin "codex" from @aurotrone/codex: ` +
+    `Package not found on npm: @aurotrone/codex@${expectedVersion}.`;
+  const missingAuroHubPackage =
+    'Failed to install missing configured plugin "codex" from aurohub:@aurotrone/codex: Package not found on AuroHub.';
   assert(
     failure.pluginId === "codex" &&
       failure.code === undefined &&
       typeof failure.message === "string" &&
-      (failure.message.startsWith(missingNpmPackage) || failure.message === missingClawHubPackage),
+      (failure.message.startsWith(missingNpmPackage) || failure.message === missingAuroHubPackage),
     "missing Codex update retained an unexpected plugin failure",
   );
   if (failures.length === 2) {
     const transition = failures[0];
     assert(
-      failure.message === missingClawHubPackage &&
+      failure.message === missingAuroHubPackage &&
         transition.pluginId === "codex" &&
         transition.code === undefined &&
         transition.message ===
-          "@o/codex unavailable; using clawhub:@o/codex instead.",
+          "@aurotrone/codex unavailable; using aurohub:@aurotrone/codex instead.",
       "missing Codex update retained an unexpected source transition",
     );
   }

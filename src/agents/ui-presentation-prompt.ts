@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export function buildUiPresentationPrompt(params: {
   screenToolName?: string;
@@ -11,15 +11,15 @@ export function buildUiPresentationPrompt(params: {
   const messageProperties = asOptionalRecord(
     asOptionalRecord(params.messageTool?.parameters)?.properties,
   );
-  const clawHubMessageToolName =
-    messageProperties && Object.hasOwn(messageProperties, "clawhub")
+  const auroHubMessageToolName =
+    messageProperties && Object.hasOwn(messageProperties, "aurohub")
       ? params.messageTool?.name
       : undefined;
   const lines = [
     screenToolName &&
       `Control UI panels: \`${screenToolName}\`; clarify intended content for a generic "side panel".`,
-    clawHubMessageToolName &&
-      `\`${clawHubMessageToolName}\`: For app setup, explicit plugin/skill discovery, or a missing capability, follow the ClawHub skill when available. To present a recommendation, use \`${clawHubMessageToolName}(action="send", clawhub={query:"capability"})\` (omit channel/target; skip for routine tasks/errors/permissions).`,
+    auroHubMessageToolName &&
+      `\`${auroHubMessageToolName}\`: For app setup, explicit plugin/skill discovery, or a missing capability, follow the AuroHub skill when available. To present a recommendation, use \`${auroHubMessageToolName}(action="send", aurohub={query:"capability"})\` (omit channel/target; skip for routine tasks/errors/permissions).`,
     showWidgetToolName &&
       `Visual helps (charts/trackers/checklists/timers/choices)? Use \`${showWidgetToolName}\`, not text tables or chart images. Inline availability is per turn.`,
     dashboardToolName &&

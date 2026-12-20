@@ -49,7 +49,7 @@ function replaceIndexField(field: string, value: unknown) {
   });
 }
 const installRecord = (id: string, installPath: string) => ({
-  [id]: { source: "npm" as const, spec: `@o/${id}`, installPath },
+  [id]: { source: "npm" as const, spec: `@aurotrone/${id}`, installPath },
 });
 async function withoutParentSqlite(run: () => Promise<void>) {
   const observer = sqlite.observeParentSqlite();
@@ -80,7 +80,7 @@ const writePlugin = (
 ) =>
   writeManagedNpmPlugin({
     stateDir,
-    packageName: `@o/${pluginId}`,
+    packageName: `@aurotrone/${pluginId}`,
     pluginId,
     version: "1.0.0",
     layout,
@@ -93,7 +93,7 @@ it.each(["startup", "current"] as const)(
   withFixture(async ({ state, log }, source) => {
     const project = resolvePluginNpmGenerationProjectDir({
       npmDir: path.join(state.stateDir, "npm"),
-      packageName: "@o/codex",
+      packageName: "@aurotrone/codex",
       generationKey: "previous-release",
     });
     const packageDir = path.join(project, "node_modules", "@o", "codex");

@@ -13,7 +13,7 @@ Status: official plugin, installed separately. Direct messages only; text and ho
 ## Install
 
 ```bash
-aurotrone plugins install @o/synology-chat
+aurotrone plugins install @aurotrone/synology-chat
 ```
 
 Local checkout (when running from a git repo):

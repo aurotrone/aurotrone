@@ -1,4 +1,4 @@
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
 import { afterEach, expect, it, vi } from "vitest";
 import type { Context, Model, SimpleStreamOptions } from "../../llm/types.js";
 import { createEnteredGate } from "../entered-gate.test-support.js";

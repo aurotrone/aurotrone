@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { STREAM_ERROR_FALLBACK_TEXT } from "@o/ai/internal/shared";
+import { STREAM_ERROR_FALLBACK_TEXT } from "@aurotrone/ai/internal/shared";
 import { expect, it } from "vitest";
 import type { ChatHistoryParams } from "../../../packages/gateway-protocol/src/schema/logs-chat.js";
 import { buildCliSessionDriftNote } from "../../agents/cli-session-drift.js";

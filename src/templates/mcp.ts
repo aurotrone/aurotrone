@@ -1,5 +1,5 @@
-import { coerceErrorMessage } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { coerceErrorMessage } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { setConfiguredMcpServer, unsetConfiguredMcpServer } from "../agents/mcp-config-mutation.js";
 import { withMcpLifecycleLease } from "../agents/mcp-lifecycle-lease.js";
 import { migrateLegacyConfiguredMcpServer } from "../config/mcp-config-normalize.js";

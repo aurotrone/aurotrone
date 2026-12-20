@@ -215,7 +215,7 @@ describe("Web Push Aurotrone ID owner alerts", () => {
   it.each([
     ["keys_missing", "Remote access is off: a key file is missing."],
     ["key_mismatch", "Remote access is off: a key file doesn't match."],
-    ["binding_superseded", "Newer keys are in use for this claw."],
+    ["binding_superseded", "Newer keys are in use for this auro."],
   ] as const)("sends %s recovery copy only to owner devices", async (reason, cause) => {
     await withOTestState({ scenario: "minimal" }, async () => {
       const owner = ensureProfileForEmail("push-owner@example.test");
@@ -249,7 +249,7 @@ describe("Web Push Aurotrone ID owner alerts", () => {
 
       createNotificationDelivery([createWebPushNotificationDestination(() => cfg)]).deliver(
         oIdAttentionIntent({
-          item: { kind: "keys", id: `keys:claw:${reason}`, reason },
+          item: { kind: "keys", id: `keys:auro:${reason}`, reason },
           ownerProfileId: owner.id,
           isOwnerCurrent: () => true,
           isCurrent: () => true,
@@ -283,7 +283,7 @@ describe("Web Push Aurotrone ID owner alerts", () => {
         createWebPushNotificationDestination(() => cfg),
       ]);
       const notice = oIdAttentionIntent({
-        item: { kind: "kit-used", id: "claw:operation" },
+        item: { kind: "kit-used", id: "auro:operation" },
         ownerProfileId: owner.id,
         isOwnerCurrent: () => true,
         isCurrent: () => true,

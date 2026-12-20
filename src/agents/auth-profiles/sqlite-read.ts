@@ -1,7 +1,7 @@
 import path from "node:path";
 import { isMainThread, MessagePort } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import type { Result } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { cloneEnvWithPlatformSemantics } from "../../config/config-env-vars.js";
 import {
   getDatabaseEngineInput,

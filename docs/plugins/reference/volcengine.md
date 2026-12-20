@@ -14,8 +14,8 @@ Adds Volcengine, Volcengine Plan model provider support to O.
 
 ## Distribution
 
-- Package: `@o/volcengine-provider`
-- Install route: npm or ClawHub: `@o/volcengine-provider`
+- Package: `@aurotrone/volcengine-provider`
+- Install route: npm or AuroHub: `@aurotrone/volcengine-provider`
 
 ## Surface
 

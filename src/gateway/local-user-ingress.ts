@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { ExecutionIdentityAdmissionFacts } from "../audit/execution-identity-admission.js";
 import { executionIdentitySpawnAdmission } from "../audit/execution-identity-spawn-admission.js";
 import { redactSensitiveText } from "../logging/redact.js";

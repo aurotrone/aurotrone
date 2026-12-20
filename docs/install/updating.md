@@ -719,7 +719,7 @@ matching release. See [Downgrade](/cli/update/repair-and-recovery#downgrade) and
   - <a id="npm-plugin-rollback" />[npm plugin rollback](/cli/update/repair-and-recovery#npm-plugin-rollback)
 - <a id="dev-checkouts-built-between-2026-11-17-and-2026-11-19" />[Dev checkouts built between 2026-11-17 and 2026-11-19](/cli/update/repair-and-recovery#dev-checkouts-built-between-2026-11-17-and-2026-11-19)
 - <a id="inspect-freebsd-service-discovery" />[Inspect FreeBSD service discovery](/cli/update/repair-and-recovery#inspect-freebsd-service-discovery)
-- <a id="update-implementation-contract" />[Update implementation contract](https://github.com/o/o/blob/main/src/update/AGENTS.md#update-implementation-contract) (for contributors)
+- <a id="update-implementation-contract" />[Update implementation contract](https://github.com/aurotrone/aurotrone/blob/main/src/update/AGENTS.md#update-implementation-contract) (for contributors)
 
 ## Related
 

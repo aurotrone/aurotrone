@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   SKILL_LIBRARY_MAX_BUNDLE_BYTES,
   SKILL_LIBRARY_MAX_FILE_BYTES,
 } from "../../../packages/gateway-protocol/src/schema/skill-library.js";
-import { fetchClawHubPluginSkill } from "../../infra/clawhub-plugin-skills.js";
+import { fetchAuroHubPluginSkill } from "../../infra/aurohub-plugin-skills.js";
 import { createPluginCache, withPluginCache } from "../../plugins/plugin-cache.js";
 import { createTrackedTempDirs } from "../../test-utils/tracked-temp-dirs.js";
 import { readPluginSkillBundle } from "./plugin-skill-bundle.js";
@@ -99,7 +99,7 @@ async function fixture(rootPath = "skills/guide") {
       const data = source.get(p);
       return new Response(data ? new Uint8Array(data) : null, { status: data ? 200 : 404 });
     });
-    return fetchClawHubPluginSkill({
+    return fetchAuroHubPluginSkill({
       packageName: "@example/plugin",
       version: "1.0.0",
       skillName: "operator-guide",

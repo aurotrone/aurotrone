@@ -41,7 +41,7 @@ const enPluginManagement = {
     },
   },
   chat: {
-    clawhub: {
+    aurohub: {
       details: "Details",
       manage: "Manage",
       signIn: "Sign in",
@@ -163,7 +163,7 @@ const enPluginManagement = {
       enableContinue: "Enable and continue",
       installContinue: "Install and continue",
       lookupFailed:
-        "Couldn’t load the published example. Reopen the example in ClawHub to try again.",
+        "Couldn’t load the published example. Reopen the example in AuroHub to try again.",
     },
     compatibilityDeprecatedDated:
       "Uses older Aurotrone APIs. Migration date: {date}. Check for a plugin update.",
@@ -428,7 +428,7 @@ const enPluginManagement = {
     featuredTitle: "Featured",
     exploreTitle: "Explore plugins",
     loadingDiscovery: "Loading plugins…",
-    discoveryOffline: "Reconnect to browse plugins from ClawHub.",
+    discoveryOffline: "Reconnect to browse plugins from AuroHub.",
     discoveryDisconnectedTitle: "Plugin catalog unavailable",
     discoveryDisconnectedHint: "Results load when the Gateway reconnects.",
     noDiscoveryResults: "No plugins found.",
@@ -462,7 +462,7 @@ const enPluginManagement = {
     detailSecurity: "Security audit",
     detailSecurityAudit: "View security audit",
     detailSecurityAuditLink: "Audit",
-    detailSecurityInfo: "ClawHub checks each release for vulnerabilities and agentic risk.",
+    detailSecurityInfo: "AuroHub checks each release for vulnerabilities and agentic risk.",
     detailNoReadme: "This plugin does not include a README.",
     detailRequired: "Required",
     detailOptional: "Optional",
@@ -561,7 +561,7 @@ export const registerPluginManagementEnglish = Object.assign(
     const { surface, ...labels } = enPluginManagement.pluginUi;
     Object.assign(en.pluginUi, labels);
     Object.assign(en.pluginUi.surface, surface);
-    Object.assign(en.chat.clawhub, enPluginManagement.chat.clawhub);
+    Object.assign(en.chat.aurohub, enPluginManagement.chat.aurohub);
   },
   { catalog: enPluginManagement },
 );

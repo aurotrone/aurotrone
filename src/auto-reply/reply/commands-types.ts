@@ -1,4 +1,4 @@
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type { QueueMode } from "../../../packages/gateway-protocol/src/schema/logs-chat.js";
 import type { ModelContextTokenProjection } from "../../agents/context-resolution.js";
 import type { BlockReplyChunking } from "../../agents/embedded-agent-block-chunker.js";

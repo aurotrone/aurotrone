@@ -13,7 +13,7 @@ struct OIDNodeStateMigrationTests {
             try old.execute("""
             CREATE TABLE o_id_node_targets (
               hostname TEXT NOT NULL PRIMARY KEY,
-              claw_id TEXT NOT NULL,
+              auro_id TEXT NOT NULL,
               root_fingerprint TEXT NOT NULL,
               binding_sequence INTEGER NOT NULL,
               snapshot_sequence INTEGER NOT NULL,
@@ -33,8 +33,8 @@ struct OIDNodeStateMigrationTests {
               evidence_json TEXT NOT NULL,
               PRIMARY KEY (hostname, enrollment_id)
             ) STRICT;
-            INSERT INTO o_id_node_targets VALUES ('current.example', 'claw', 'old-root', 2, 7, 100, 2, 'current-key');
-            INSERT INTO o_id_node_targets VALUES ('ahead.example', 'claw', 'old-root', 3, 7, 100, 2, 'old-key');
+            INSERT INTO o_id_node_targets VALUES ('current.example', 'auro', 'old-root', 2, 7, 100, 2, 'current-key');
+            INSERT INTO o_id_node_targets VALUES ('ahead.example', 'auro', 'old-root', 3, 7, 100, 2, 'old-key');
             INSERT INTO o_id_node_enrollments VALUES ('current.example', 'id', 'https://discovery.example',
               'https://relay.example', 'server', 'peer', '{}');
             PRAGMA user_version = 1;

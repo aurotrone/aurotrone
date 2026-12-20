@@ -1,4 +1,4 @@
 export {
   createGraphemeChunkEndFinder,
   findGraphemeChunkEnd,
-} from "@o/normalization-core/grapheme";
+} from "@aurotrone/normalization-core/grapheme";

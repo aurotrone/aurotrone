@@ -1,8 +1,8 @@
-import type { AcpRuntimeSessionMode } from "@o/acp-core/runtime/types";
+import type { AcpRuntimeSessionMode } from "@aurotrone/acp-core/runtime/types";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString as normalizeText,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { ChannelId } from "../channels/plugins/types.public.js";
 import { sha256HexPrefixCore } from "../infra/crypto-digest.js";
 import type { SessionBindingRecord } from "../infra/outbound/session-binding-service.js";
@@ -12,7 +12,7 @@ import {
   sanitizeAgentId,
 } from "../routing/session-key.js";
 
-export { normalizeOptionalString as normalizeText } from "@o/normalization-core/string-coerce";
+export { normalizeOptionalString as normalizeText } from "@aurotrone/normalization-core/string-coerce";
 
 export type ConfiguredAcpBindingChannel = ChannelId;
 

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { normalizeModelFamily } from "@o/model-catalog-core/model-catalog-types";
+import { normalizeModelFamily } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { expect, it } from "vitest";
 import { createBundledStaticCatalogModelResolver } from "../../agents/embedded-agent-runner/model.static-catalog.js";
 import { prepareConfiguredRuntimeFacts } from "../../agents/prepared-model-runtime.configured-catalog.js";
@@ -59,7 +59,7 @@ it("authors every bundled family as a canonical token that a developer's own cat
     kimi: "moonshot",
     moonshot: "moonshot",
   });
-  for (const host of ["qwen", "openrouter", "github-copilot", "clawrouter", "venice"]) {
+  for (const host of ["qwen", "openrouter", "github-copilot", "aurorouter", "venice"]) {
     expect(providerFamilies.has(host), host).toBe(false);
   }
 });

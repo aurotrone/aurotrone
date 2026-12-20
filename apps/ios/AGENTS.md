@@ -9,7 +9,7 @@
 
 ## UI / Typography
 
-- Style text at the control, not a distant parent. Use `OType` for iOS, `OChatTypography` for shared chat, `WatchClawType` for watch and `OActivityType` for Live Activities.
+- Style text at the control, not a distant parent. Use `OType` for iOS, `OChatTypography` for shared chat, `WatchAuroType` for watch and `OActivityType` for Live Activities.
 - Prefer explicit branded labels and placeholders. For secure overlays, name the field with `.accessibilityLabel(...)` and hide decorative text from accessibility.
 - System fonts only for SF Symbol sizing or unavoidable platform exceptions. Explain each exception. For text changes run `apps/ios/Tests/OTypographyTests.swift`.
 

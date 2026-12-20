@@ -7,7 +7,7 @@ title: "Synthetic"
 ---
 
 [Synthetic](https://synthetic.new) exposes Anthropic-compatible endpoints.
-Aurotrone provides it through the official `@o/synthetic-provider`
+Aurotrone provides it through the official `@aurotrone/synthetic-provider`
 plugin and uses the Anthropic Messages API.
 
 | Property | Value                                 |
@@ -22,7 +22,7 @@ plugin and uses the Anthropic Messages API.
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/synthetic-provider
+    aurotrone plugins install @aurotrone/synthetic-provider
     ```
 
     Installation applies to a running Gateway automatically; otherwise it takes effect

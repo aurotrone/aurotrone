@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { createRouter, definePage, type RouterHistory } from "@o/uirouter";
+import { createRouter, definePage, type RouterHistory } from "@aurotrone/uirouter";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import type { GatewayBrowserClient } from "../api/gateway.ts";
@@ -22,7 +22,7 @@ import type { ApplicationContext } from "./context.ts";
 import { createApplicationAgent } from "./create-agent.ts";
 import { loadSettings, patchSettings } from "./settings.ts";
 
-const mainAgent = { id: "main", name: "Molty" };
+const mainAgent = { id: "main", name: "Auro" };
 const mainLocation = { pathname: "/chat/main", search: "", hash: "" };
 
 function expectSelected(context: ApplicationContext, id: string | undefined) {

@@ -1,4 +1,4 @@
-import { readCronJobNotFoundError } from "@o/gateway-protocol/gateway-error-details";
+import { readCronJobNotFoundError } from "@aurotrone/gateway-protocol/gateway-error-details";
 import type { GatewayBrowserClient } from "../api/gateway.ts";
 import { getSafeLocalStorage } from "../local-storage.ts";
 import {

@@ -1,10 +1,10 @@
 {
-  "name": "@o/anthropic-vertex-provider",
+  "name": "@aurotrone/anthropic-vertex-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Anthropic Vertex provider plugin for Claude models on Google Vertex AI.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -13,15 +13,15 @@
     "undici": "8.14.1"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/anthropic-vertex-provider",
-      "npmSpec": "@o/anthropic-vertex-provider",
+      "aurohubSpec": "aurohub:@aurotrone/anthropic-vertex-provider",
+      "npmSpec": "@aurotrone/anthropic-vertex-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.5.12-beta.1"
     },
@@ -33,7 +33,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

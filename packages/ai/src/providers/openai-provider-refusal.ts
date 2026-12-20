@@ -1,8 +1,8 @@
 import {
   readProviderRefusalReview,
   type ProviderRefusalReview,
-} from "@o/llm-core/diagnostics";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/llm-core/diagnostics";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export function readOpenAIMisalignmentReview(
   value: unknown,

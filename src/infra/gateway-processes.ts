@@ -1,4 +1,4 @@
-import { uniqueValues } from "@o/normalization-core/string-normalization";
+import { uniqueValues } from "@aurotrone/normalization-core/string-normalization";
 import { getAsyncWorkSignal } from "../shared/async-work-scope.js";
 import { readGatewayLockProcessCmdline } from "./gateway-lock-process.js";
 import { readGatewayOwnerLease, readGatewayOwnerLeaseAsync } from "./gateway-owner-lease.js";

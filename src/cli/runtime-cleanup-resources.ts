@@ -1,4 +1,4 @@
-import { cleanupSessionResources } from "@o/ai/internal/session-resources";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/session-resources";
 import {
   listRegisteredAgentHarnesses,
   disposeRegisteredAgentHarnesses,

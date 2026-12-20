@@ -1,4 +1,4 @@
-import { isStringArray } from "@o/normalization-core/record-coerce";
+import { isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import {
   AVATAR_MAX_BYTES,
   isAvatarImageMimeType,

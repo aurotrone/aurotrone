@@ -1,5 +1,5 @@
 import "./sealed-runtime-bootstrap.js";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import {
   coerceConfig,
@@ -30,7 +30,7 @@ routeLogsToStderr();
 registerSealedRuntimeProcessEntrypoints("managedHandoff", import.meta.url);
 
 export { parseLaunchctlJob } from "../daemon/launchctl-job.js";
-export { formatErrorMessage } from "@o/normalization-core/error-coercion";
+export { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 export { classifyUpdateOutcome } from "../shared/update-outcome-classification.js";
 
 export { AUROTRONE_STATE_SCHEMA_SQL } from "../state/o-state-schema.js";

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { overwriteFileHandle } from "@o/fs-safe/advanced";
+import { overwriteFileHandle } from "@aurotrone/fs-safe/advanced";
 import { sha256Hex } from "o/plugin-sdk/node-crypto-runtime";
 import {
   canonicalPathFromExistingAncestor,

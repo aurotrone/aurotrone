@@ -12,7 +12,7 @@ import {
 import net from "node:net";
 import { duplexPair, type Duplex } from "node:stream";
 import { runInNewContext } from "node:vm";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { JSDOM } from "jsdom";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { WebSocket, WebSocketServer } from "ws";

@@ -20,7 +20,7 @@ const SHA = "a".repeat(40);
 const WORKFLOW_SHA = "b".repeat(40);
 const binding = { targetSha: SHA, workflowSha: WORKFLOW_SHA };
 const WORKFLOW = ".github/workflows/npm-placeholder-bootstrap.yml";
-const packageName = "@o/meta-provider";
+const packageName = "@aurotrone/meta-provider";
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 type Step = { name?: string; env?: Record<string, string>; run?: string };
 type Job = { environment?: string; permissions?: Record<string, string>; steps?: Step[] };
@@ -35,7 +35,7 @@ function packageEntry(dir: string, name: string, fields: Record<string, unknown>
       aurotrone: {
         install: { npmSpec: name },
         build: { bundledDist: false },
-        release: { publishToClawHub: true, publishToNpm: true },
+        release: { publishToAuroHub: true, publishToNpm: true },
       },
       ...fields,
     },
@@ -156,7 +156,7 @@ describe("npm placeholder publication", () => {
   });
 
   it("publishes serially and preserves every non-placeholder dist-tag", async () => {
-    const names = ["@o/byteplus-provider", "@o/meta-provider"] as const;
+    const names = ["@aurotrone/byteplus-provider", "@aurotrone/meta-provider"] as const;
     const tags = { latest: "2026.7.2", beta: "2026.7.2-beta.7" };
     const versions = { "2026.7.2": {} };
     const existingMeta = registryState(tags, undefined, versions);
@@ -202,10 +202,10 @@ describe("npm placeholder publication", () => {
   });
 
   it("rejects malicious package input, duplicate identity, and unsafe manifest paths", () => {
-    expect(() => parseSelectedPackages("@o/good,../../evil")).toThrow(
+    expect(() => parseSelectedPackages("@aurotrone/good,../../evil")).toThrow(
       "Invalid Aurotrone package name",
     );
-    expect(() => parseSelectedPackages("@o/good,@o/good")).toThrow("duplicates");
+    expect(() => parseSelectedPackages("@aurotrone/good,@aurotrone/good")).toThrow("duplicates");
 
     for (const [entries, error] of [
       [[packageEntry("one", packageName), packageEntry("two", packageName)], "must map uniquely"],

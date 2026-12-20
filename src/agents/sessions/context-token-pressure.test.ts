@@ -1,4 +1,4 @@
-import * as cjk from "@o/normalization-core/cjk-chars";
+import * as cjk from "@aurotrone/normalization-core/cjk-chars";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { freezeTrustedJsonSnapshot } from "../../shared/immutable-data.js";
 import type { AgentMessage } from "../runtime/index.js";
@@ -14,7 +14,7 @@ import {
   estimateToolSchemaTokens,
 } from "./context-token-pressure.js";
 
-vi.mock("@o/normalization-core/cjk-chars", async (importOriginal) => {
+vi.mock("@aurotrone/normalization-core/cjk-chars", async (importOriginal) => {
   const actual = await importOriginal<typeof cjk>();
   return { ...actual, estimateStringTokenPressure: vi.fn(actual.estimateStringTokenPressure) };
 });

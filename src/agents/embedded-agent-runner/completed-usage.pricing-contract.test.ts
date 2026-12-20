@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import { planEffectiveModelCatalogRows } from "../../model-catalog/index.js";

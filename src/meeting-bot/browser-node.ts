@@ -1,4 +1,4 @@
-import { addTimerTimeoutGraceMs } from "@o/normalization-core/number-coercion";
+import { addTimerTimeoutGraceMs } from "@aurotrone/normalization-core/number-coercion";
 import type { PluginRuntime } from "../plugins/runtime/types.js";
 import type {
   MeetingBrowserRequestParams,

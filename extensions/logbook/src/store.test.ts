@@ -1,6 +1,6 @@
 import * as fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it } from "vitest";
 import { dayKeyFor } from "./day.js";
 import { LOGBOOK_SCHEMA_VERSION } from "./store-schema.js";

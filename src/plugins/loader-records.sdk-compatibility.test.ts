@@ -22,7 +22,7 @@ it.each([
 ] as const)("diagnoses %s", (_name, nestedSdk, wrapped, diagnosticCode, pluginId) => {
   const project = tempDirs.make("o-sdk-skew-");
   const id = pluginId ?? (nestedSdk ? "third-party-fixture" : "whatsapp");
-  const packageName = nestedSdk ? "@fixture/third-party" : "@o/whatsapp";
+  const packageName = nestedSdk ? "@fixture/third-party" : "@aurotrone/whatsapp";
   const rootDir = path.join(project, "node_modules", packageName);
   const sdkRoot = path.join(nestedSdk ? rootDir : project, "node_modules", "aurotrone");
   const seam = `o/plugin-sdk/${nestedSdk ? "channel-runtime" : "agent-harness-runtime"}`;

@@ -25,7 +25,7 @@ struct MacOIDOwnerTools {
         let currentPeerKey: String?
         let accountId: String
         let hostname: String
-        let clawId: String
+        let auroId: String
         let role: String
         let generation: String
         let bindingDigest: String
@@ -94,7 +94,7 @@ struct MacOIDOwnerTools {
         let saved = try await OIDV2Credential.restore(
             enrollmentID: id,
             hostname: device.hostname,
-            clawID: device.clawID,
+            auroID: device.auroID,
             discoveryOrigin: device.discoveryOrigin,
             store: trust)
         await trust.close()
@@ -114,7 +114,7 @@ struct MacOIDOwnerTools {
         let data = try await self.connection.request("oId.membership", params: ["action": AnyCodable("list")])
         let listing = try JSONDecoder().decode(Listing.self, from: data)
         guard listing.role == "owner", listing.currentPeerKey == self.owner.identity.peerKey,
-              listing.clawId == self.device.clawID, listing.hostname == self.device.hostname,
+              listing.auroId == self.device.auroID, listing.hostname == self.device.hostname,
               self.owner.matchesBinding(
                   digest: listing.bindingDigest, generation: listing.generation, accountID: listing.accountId)
         else {
@@ -127,7 +127,7 @@ struct MacOIDOwnerTools {
         let listing = try await self.list()
         let parent = self.owner.identity.peerKey
         if let staged = try self.store.pendingNode(owner: self.device.deviceEnrollmentID) {
-            guard staged.join.hostname == self.device.hostname, staged.join.clawID == self.device.clawID,
+            guard staged.join.hostname == self.device.hostname, staged.join.auroID == self.device.auroID,
                   staged.origin == self.device.discoveryOrigin else { throw OIDNodeEnrollmentError.wrongHost }
             if listing.invites.contains(where: { $0.inviteId == staged.join.inviteID && $0.parentPeerKey == parent }) ||
                 listing.nodes.contains(where: { $0.peerKey == staged.join.peerKey && $0.parentPeerKey == parent })
@@ -142,7 +142,7 @@ struct MacOIDOwnerTools {
                 expiresAtMs: Int64(Date().addingTimeInterval(1800).timeIntervalSince1970 * 1000)),
             listing: listing)
         let link = try OIDV2Invitation(invite.url, kind: .node)
-        guard link.clawID == listing.clawId, link.hostname == listing.hostname, link.inviteID == invite.inviteId,
+        guard link.auroID == listing.auroId, link.hostname == listing.hostname, link.inviteID == invite.inviteId,
               link.generation == listing.generation, link.bindingDigest == listing.bindingDigest
         else {
             throw OIDNodeEnrollmentError.rootMismatch

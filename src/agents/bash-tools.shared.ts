@@ -1,4 +1,4 @@
-import { parseStrictInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictInteger } from "@aurotrone/normalization-core/number-coercion";
 import { parseEnvValue as stripQuotes } from "../secrets/shared.js";
 import { sliceUtf16Safe } from "../utils.js";
 import type { SandboxBackendHandle } from "./sandbox/backend-handle.types.js";

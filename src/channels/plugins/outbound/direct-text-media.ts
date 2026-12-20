@@ -1,4 +1,4 @@
-import { asOptionalRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { chunkText } from "../../../auto-reply/chunk.js";
 import type { OConfig } from "../../../config/types.o.js";
 import type { OutboundSendDeps } from "../../../infra/outbound/deliver.js";

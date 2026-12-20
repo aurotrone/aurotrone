@@ -14,8 +14,8 @@ Aurotrone Amazon Bedrock provider plugin with model discovery, embeddings, and g
 
 ## Distribution
 
-- Package: `@o/amazon-bedrock-provider`
-- Install route: npm or ClawHub: `@o/amazon-bedrock-provider`
+- Package: `@aurotrone/amazon-bedrock-provider`
+- Install route: npm or AuroHub: `@aurotrone/amazon-bedrock-provider`
 
 ## Surface
 

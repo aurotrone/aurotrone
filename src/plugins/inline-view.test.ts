@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import { describe, expect, it } from "vitest";
 import { projectMcpCallToolResult } from "../agents/mcp-content.js";

@@ -75,7 +75,7 @@ it.each([
 ] as const)(
   "restores stale startup appearance with a %s server baseline",
   async (_name, baseline) => {
-    patchSettings({ theme: "claw", themeMode: "system" });
+    patchSettings({ theme: "auro", themeMode: "system" });
     if (baseline) {
       localStorage.setItem(
         `o.control.serverPrefs.v1:${scope}:profile:${profileId}`,
@@ -100,7 +100,7 @@ it.each(["pending", "read-only"])(
     const entries = { "ui.theme": "knot", "ui.themeMode": "dark" };
     const request = readRequest(entries);
     const { options, refresh } = readProfile(request, config);
-    const local = { theme: "claw", themeMode: "system" } as const;
+    const local = { theme: "auro", themeMode: "system" } as const;
     patchSettings(local);
     const writer = createServerPrefsWriter(
       request,
@@ -119,14 +119,14 @@ it.each(["pending", "read-only"])(
     entries["ui.theme"] = "rose";
     invalidateUserPreferences(options.client);
     await refresh();
-    expect(loadSettings().theme).toBe(intent === "pending" ? "claw" : "rose");
+    expect(loadSettings().theme).toBe(intent === "pending" ? "auro" : "rose");
     expect(loadSettings().themeMode).toBe("system");
     expect(request.mock.calls.every(([method]) => method === "users.prefs.get")).toBe(true);
   },
 );
 
 it("restores each appearance field when its source arrives without replaying settled fields", async () => {
-  patchSettings({ theme: "claw", themeMode: "system" });
+  patchSettings({ theme: "auro", themeMode: "system" });
   localStorage.setItem(
     `o.control.serverPrefs.v1:${scope}:profile:${profileId}`,
     JSON.stringify({ theme: "knot", themeMode: "dark" }),
@@ -142,7 +142,7 @@ it("restores each appearance field when its source arrives without replaying set
 it.each(["pending", "read-only", "legacy"])(
   "restores %s local appearance after a different profile replaces the mirror",
   async (intent) => {
-    const config = configWithPrefs({ theme: "claw" });
+    const config = configWithPrefs({ theme: "auro" });
     const request = readRequest({ "ui.theme": "knot" });
     const { options, refresh } = readProfile(request, config);
     await refresh();
@@ -218,16 +218,16 @@ it("preserves imported definitions and only resets design overrides when activat
   expect(selected).toMatchObject({ ...clearedSelection, theme: "custom", textScale: 125 });
   const customized = patchSettings(design);
   expect(selectThemeSettings("custom", { customTheme })).toEqual(customized);
-  expect(selectThemeSettings("claw", { customTheme: undefined })).toMatchObject({
+  expect(selectThemeSettings("auro", { customTheme: undefined })).toMatchObject({
     ...clearedSelection,
     customTheme: undefined,
   });
   patchSettings({ ...design, customTheme });
-  expect(selectThemeSettings("claw", { customTheme: undefined })).toMatchObject(design);
+  expect(selectThemeSettings("auro", { customTheme: undefined })).toMatchObject(design);
 });
 
 it("retains the boot mirror while the profile is unresolved and unavailable", async () => {
-  const config = configWithPrefs({ theme: "claw", themeMode: "light", chatShowThinking: false });
+  const config = configWithPrefs({ theme: "auro", themeMode: "light", chatShowThinking: false });
   const mirror = { theme: "rose" as const, themeMode: "dark" as const, accent: "#123456" };
   patchSettings(mirror);
   const lastSeenKey = `o.control.serverPrefs.v1:${scope}:profile:${profileId}`;
@@ -339,7 +339,7 @@ it("keeps pending local edits above incoming profile updates", async () => {
   const request = vi.fn(async (method: string) =>
     method === "users.prefs.get" ? response({ "ui.theme": profileTheme }) : await write,
   );
-  const config = configWithPrefs({ theme: "claw" });
+  const config = configWithPrefs({ theme: "auro" });
   const { writer, refresh } = readProfile(request, config);
   await refresh();
   patchSettings({ theme: "dash" });
@@ -356,9 +356,9 @@ it("keeps pending local edits above incoming profile updates", async () => {
   expect(profileState(config, "theme")).toMatchObject({ provenance: "profile", value: "dash" });
   Object.assign(writer.state, { configSnapshot: { config } });
   afterCommit.mockClear();
-  await resetProfile(writer, config, "theme", "claw", afterCommit);
+  await resetProfile(writer, config, "theme", "auro", afterCommit);
   expect(request).toHaveBeenLastCalledWith("themes.set", { id: null, appearance: clearedDesign });
-  expect(profileState(config, "theme")).toMatchObject({ provenance: "synced", value: "claw" });
+  expect(profileState(config, "theme")).toMatchObject({ provenance: "synced", value: "auro" });
 });
 
 it("restores profile appearance across identity switches and a reload during a pending switch", async () => {
@@ -406,7 +406,7 @@ it("restores profile appearance across identity switches and a reload during a p
 it.each([{}, { theme: "knot" }])(
   "finishes an identity switch when delayed operator defaults arrive: %j",
   async (defaults) => {
-    patchSettings({ theme: "claw" });
+    patchSettings({ theme: "auro" });
     let activeProfile = "profile-b";
     const request = vi.fn(async () =>
       response(activeProfile === "profile-a" ? { "ui.theme": "rose" } : { "ui.accent": "#336699" }),
@@ -426,7 +426,7 @@ it.each([{}, { theme: "knot" }])(
     await refreshPrefs(options(null));
     expect(loadSettings()).toMatchObject({ theme: "rose", accent: "#336699" });
     applyServerUiPrefs(config, options(config));
-    expect(loadSettings().theme).toBe("theme" in defaults ? defaults.theme : "claw");
+    expect(loadSettings().theme).toBe("theme" in defaults ? defaults.theme : "auro");
   },
 );
 
@@ -438,7 +438,7 @@ it.each([false, true])("retains device-local appearance when rejected=%s", async
     }
     throw new GatewayRequestError({ code: "INVALID_REQUEST", message: "Missing theme" });
   });
-  const config = configWithPrefs({ theme: "claw" });
+  const config = configWithPrefs({ theme: "auro" });
   const { writer, refresh } = readProfile(request, config);
   await refresh();
   if (rejected) {

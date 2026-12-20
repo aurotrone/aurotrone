@@ -3,7 +3,7 @@ import Foundation
 import OKit
 import Synchronization
 
-/// Loopback HTTP/WebSocket proxy that lets the dashboard WebView reach the claw over the Mac's
+/// Loopback HTTP/WebSocket proxy that lets the dashboard WebView reach the auro over the Mac's
 /// operator tunnel. The tunnel key is the authority, so the proxy admits only requests carrying
 /// its per-launch secret cookie (set in the dashboard's cookie store) and its exact Host. Other
 /// local processes, including commands the node runs, cannot borrow the operator grant.
@@ -163,7 +163,7 @@ final class MacOIDDashboardProxy: Sendable {
     }
 
     /// Admits only the exact loopback Host with this launch's cookie, then presents the request
-    /// to the Gateway as coming from the claw's own origin, without the proxy cookie.
+    /// to the Gateway as coming from the auro's own origin, without the proxy cookie.
     private func admit(_ request: MacNodeOIDBridgeRequest) -> MacNodeOIDBridgeRequest? {
         guard request.values("host") == [self.host] else { return nil }
         // Only the dashboard's own documents may drive the proxy: refuse cross-origin requests

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { ConversationListItem } from "@o/gateway-protocol";
+import type { ConversationListItem } from "@aurotrone/gateway-protocol";
 import { expect, it } from "vitest";
 import { createChannelCapability } from "../../lib/channels/index.ts";
 import { cronListResponse, waitForCronPage } from "./cron-page.test-support.tsx";

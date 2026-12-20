@@ -5,7 +5,7 @@ import path from "node:path";
 import {
   collectNestedErrorCandidates,
   extractErrorCode,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import {
   MCP_WORKSPACE_BINDING_ARGUMENT,
   type McpWorkspaceBindingOwner,

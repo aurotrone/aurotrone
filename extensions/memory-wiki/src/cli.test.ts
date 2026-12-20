@@ -1,7 +1,7 @@
 import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Command } from "commander";
 import { AsyncWorkScope } from "o/plugin-sdk/concurrency-runtime";
 import type { OConfig } from "o/plugin-sdk/config-contracts";

@@ -18,7 +18,7 @@ import {
   type MembershipSnapshotBody,
   type SignedStatement,
 } from "./types.js";
-import { verifyClawUnlink, verifyClawUnlinkForPin } from "./unlink.js";
+import { verifyAuroUnlink, verifyAuroUnlinkForPin } from "./unlink.js";
 import { parseStatement } from "./validate.js";
 import {
   verifyInviteRedemptionSignature,
@@ -60,7 +60,7 @@ async function verify(
                 binding.body,
               )
             : verifier === "unlink"
-              ? await verifyClawUnlink(statement as SignedStatement<"ClawUnlink">, binding2.body)
+              ? await verifyAuroUnlink(statement as SignedStatement<"AuroUnlink">, binding2.body)
               : await verifyOwnerStatement(
                   statement as SignedStatement<"OwnerDeviceCert">,
                   anchor,
@@ -140,7 +140,7 @@ describe("statement vectors", () => {
   it.each(vectors.unlink_pins.map((entry) => [entry.name, entry] as const))(
     "unlink pin: %s",
     async (_name, entry) => {
-      const result = await verifyClawUnlinkForPin(entry.statement, entry.pin);
+      const result = await verifyAuroUnlinkForPin(entry.statement, entry.pin);
       expect(result.ok ? { ok: true } : { ok: false, error: result.code }).toEqual(entry.expected);
     },
   );
@@ -262,7 +262,7 @@ describe("membership snapshot at the caps", () => {
   ): Promise<SignedStatement<"MembershipSnapshot">> {
     const iroh = () => `iroh:${bytesToHex(randomBytes(32))}` as const;
     const body: MembershipSnapshotBody = {
-      claw_id: binding.body.claw_id,
+      auro_id: binding.body.auro_id,
       seq: 1,
       binding_seq: binding.body.binding_seq,
       owner_devices: Array.from({ length: MAX_OWNER_DEVICES }, () => ({

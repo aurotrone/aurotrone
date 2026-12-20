@@ -1,4 +1,4 @@
-import { getRuntimeContextDataRanges, setRuntimeContextDataRanges } from "@o/llm-core/types";
+import { getRuntimeContextDataRanges, setRuntimeContextDataRanges } from "@aurotrone/llm-core/types";
 import type { AssistantMessageEvent, Context, Model, ToolCall } from "o/plugin-sdk/llm";
 import { expect, it } from "vitest";
 import { mergePluginTextTransforms, wrapStreamFnTextTransforms } from "./plugin-text-transforms.js";

@@ -1,5 +1,5 @@
 import { createHook } from "node:async_hooks";
-import type { AssistantMessageEvent } from "@o/llm-core";
+import type { AssistantMessageEvent } from "@aurotrone/llm-core";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { createOwnedInstance } from "../../../plugins/plugin-instance.test-support.js";
 import {

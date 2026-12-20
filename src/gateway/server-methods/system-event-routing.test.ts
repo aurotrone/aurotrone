@@ -1,6 +1,6 @@
 import "../../test-utils/prepare-compiled-subprocesses.js";
 import { randomUUID } from "node:crypto";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   SYSTEM_PRESENCE_CLEAR_LAST_INPUT_TAG,
@@ -251,7 +251,7 @@ describe("system-event routing", () => {
           agents: {
             ownership: "explicit",
             defaults: { systemAgent: { agentId: "main" } },
-            entries: { main: {}, molty: {} },
+            entries: { main: {}, auro: {} },
           },
         },
       );

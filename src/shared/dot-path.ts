@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isBlockedObjectKey } from "../infra/prototype-keys.js";
 import { parseJsonWithJson5Fallback } from "../utils/parse-json-compat.js";
 import { parseConfigPathArrayIndex } from "./path-array-index.js";

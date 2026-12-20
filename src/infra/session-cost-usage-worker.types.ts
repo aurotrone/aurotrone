@@ -1,4 +1,4 @@
-import type { ModelCostConfig } from "@o/llm-core";
+import type { ModelCostConfig } from "@aurotrone/llm-core";
 import type { UserTurnTranscriptAdmissionReceipt } from "../sessions/user-turn-transcript.types.js";
 import type { OStateWorkerErrorPayload } from "../state/o-state-worker-error.js";
 import type { SessionCostUsageRollupRow } from "./session-cost-usage-cache.kernel.js";

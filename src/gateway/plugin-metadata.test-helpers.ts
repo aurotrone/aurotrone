@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { PluginMetadataSnapshot } from "../plugins/plugin-metadata-snapshot.types.js";
 
 function ownerEntries(value: ReadonlyMap<string, readonly string[]>) {

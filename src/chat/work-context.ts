@@ -1,5 +1,5 @@
-import { isRecord, asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { isRecord, asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   CHAT_WORK_CONTEXT_DETAIL_LIMITS,
   CHAT_WORK_CONTEXT_LIMITS,

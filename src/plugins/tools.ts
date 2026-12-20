@@ -1,4 +1,4 @@
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { isKnownCoreToolId } from "../agents/core-tool-facts.js";
 import { compileGlobPatterns, matchesAnyGlobPattern } from "../agents/glob-pattern.js";
 import {

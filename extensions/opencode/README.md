@@ -6,7 +6,7 @@ understanding, and native OpenCode session browsing.
 ## Install
 
 ```sh
-aurotrone plugins install @o/opencode-provider
+aurotrone plugins install @aurotrone/opencode-provider
 aurotrone gateway restart
 ```
 

@@ -6,7 +6,7 @@ OpenAI-compatible API.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/longcat-provider
+aurotrone plugins install @aurotrone/longcat-provider
 aurotrone gateway restart
 ```
 

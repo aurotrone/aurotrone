@@ -1,5 +1,5 @@
 import {
-  type OConfig as ClawdbotConfig,
+  type OConfig as AurotroneConfig,
   createAccountListHelpers,
   hasConfiguredAccountValue,
   normalizeAccountId,
@@ -47,7 +47,7 @@ export class FeishuSecretRefUnavailableError extends Error {
 }
 
 function resolveFeishuSecretLike(params: {
-  cfg?: ClawdbotConfig;
+  cfg?: AurotroneConfig;
   value: unknown;
   path: string;
   mode: FeishuCredentialResolutionMode;
@@ -82,7 +82,7 @@ function resolveFeishuSecretLike(params: {
 function resolveFeishuBaseCredentials(
   cfg: FeishuConfig | undefined,
   mode: FeishuCredentialResolutionMode,
-  rootConfig?: ClawdbotConfig,
+  rootConfig?: AurotroneConfig,
 ) {
   const appId = resolveFeishuSecretLike({
     cfg: rootConfig,
@@ -111,7 +111,7 @@ function resolveFeishuBaseCredentials(
 function resolveFeishuEventSecrets(
   cfg: FeishuConfig | undefined,
   mode: FeishuCredentialResolutionMode,
-  rootConfig?: ClawdbotConfig,
+  rootConfig?: AurotroneConfig,
 ) {
   return {
     encryptKey:
@@ -133,7 +133,7 @@ function resolveFeishuEventSecrets(
 }
 
 export function mergeFeishuAccountConfig(
-  cfg: ClawdbotConfig,
+  cfg: AurotroneConfig,
   accountId: string,
 ): MergedFeishuAccountConfig {
   const feishuCfg = cfg.channels?.feishu as FeishuConfig | undefined;
@@ -156,7 +156,7 @@ export function mergeFeishuAccountConfig(
 
 export function resolveFeishuCredentials(
   cfg?: FeishuConfig,
-  options?: { mode?: FeishuCredentialResolutionMode; rootConfig?: ClawdbotConfig },
+  options?: { mode?: FeishuCredentialResolutionMode; rootConfig?: AurotroneConfig },
 ): {
   appId: string;
   appSecret: string;
@@ -172,12 +172,12 @@ export function resolveFeishuCredentials(
   return { ...base, ...resolveFeishuEventSecrets(cfg, mode, options?.rootConfig) };
 }
 
-export function inspectFeishuCredentials(cfg?: FeishuConfig, rootConfig?: ClawdbotConfig) {
+export function inspectFeishuCredentials(cfg?: FeishuConfig, rootConfig?: AurotroneConfig) {
   return resolveFeishuCredentials(cfg, { mode: "inspect", rootConfig });
 }
 
 function buildResolvedFeishuAccount(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   accountId?: string | null;
   baseMode: FeishuCredentialResolutionMode;
   eventSecretMode: FeishuCredentialResolutionMode;
@@ -210,7 +210,7 @@ function buildResolvedFeishuAccount(params: {
   };
 }
 
-function resolveListedFeishuAccountKey(cfg: ClawdbotConfig, accountId: string): string {
+function resolveListedFeishuAccountKey(cfg: AurotroneConfig, accountId: string): string {
   const trimmed = accountId.trim();
   const listedIds = listFeishuAccountIds(cfg);
   if (listedIds.includes(trimmed)) {
@@ -226,7 +226,7 @@ function resolveListedFeishuAccountKey(cfg: ClawdbotConfig, accountId: string): 
 }
 
 export function resolveFeishuAccount(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   accountId?: string | null;
 }): ResolvedFeishuAccount {
   return buildResolvedFeishuAccount({
@@ -238,7 +238,7 @@ export function resolveFeishuAccount(params: {
 
 export function resolveFeishuRuntimeAccount(
   params: {
-    cfg: ClawdbotConfig;
+    cfg: AurotroneConfig;
     accountId?: string | null;
   },
   options?: { requireEventSecrets?: boolean },
@@ -250,7 +250,7 @@ export function resolveFeishuRuntimeAccount(
   });
 }
 
-export function listEnabledFeishuAccounts(cfg: ClawdbotConfig): ResolvedFeishuAccount[] {
+export function listEnabledFeishuAccounts(cfg: AurotroneConfig): ResolvedFeishuAccount[] {
   return listFeishuAccountIds(cfg)
     .map((accountId) => resolveFeishuAccount({ cfg, accountId }))
     .filter((account) => account.enabled && account.configured);

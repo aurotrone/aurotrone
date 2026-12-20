@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { parseAgentProfileV2Yaml } from "agentprofiles";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {

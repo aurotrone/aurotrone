@@ -1,4 +1,4 @@
-import type { AcpRuntime } from "@o/acp-core/runtime/types";
+import type { AcpRuntime } from "@aurotrone/acp-core/runtime/types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { withPluginRuntimePluginScope } from "../../plugins/runtime/gateway-request-scope.js";
 import { AcpRuntimeError } from "./errors.js";

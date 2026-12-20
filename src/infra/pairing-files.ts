@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveStateDir } from "../config/paths.js";
 import { isMissingPathError } from "./errno.js";
 

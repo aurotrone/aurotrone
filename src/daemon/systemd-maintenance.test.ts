@@ -1,7 +1,7 @@
 import "./service-definition-backup.mocks.test-support.js";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { GATEWAY_SERVICE_STOP_TIMEOUT_MS } from "../infra/gateway-shutdown-budget.js";
 import { CommandProcessCleanupError } from "../process/exec-result.js";

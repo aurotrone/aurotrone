@@ -21,8 +21,8 @@ import { invokePluginArtifactInstallMock } from "./test-helpers/install-fixtures
 
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const mocks = vi.hoisted(() => ({ install: vi.fn(), commit: vi.fn() }));
-vi.mock("./clawhub.js", () => ({
-  installPluginFromClawHub: (...args: unknown[]) => mocks.install(...args),
+vi.mock("./aurohub.js", () => ({
+  installPluginFromAuroHub: (...args: unknown[]) => mocks.install(...args),
 }));
 vi.mock("./git-install.js", () => ({
   installPluginFromGitSpec: (...args: unknown[]) => mocks.install(...args),

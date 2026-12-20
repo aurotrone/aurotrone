@@ -1,4 +1,4 @@
-import { truncateWithMarker } from "@o/normalization-core/utf16-slice";
+import { truncateWithMarker } from "@aurotrone/normalization-core/utf16-slice";
 import {
   compareProcessSessionStartOrder,
   listRunningSessions,

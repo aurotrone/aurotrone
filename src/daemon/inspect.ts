@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { hasErrnoCode, isMissingPathError } from "../infra/errno.js";
 import { findExistingAncestor } from "../infra/fs-safe.js";
 import { WINDOWS_POWERSHELL_COLD_SPAWN_TIMEOUT_MS } from "../infra/windows-powershell-spawn.js";
@@ -127,8 +127,8 @@ async function scanLaunchdDir(params: {
       detail: `plist: ${fullPath}`,
       sourcePath: fullPath,
       scope: params.scope,
-      marker: marker === "unverified" ? "clawdbot" : marker,
-      legacy: marker === "clawdbot",
+      marker: marker === "unverified" ? "aurotrone" : marker,
+      legacy: marker === "aurotrone",
       managedGateway: marker === "aurotrone" && (serviceMarker || executionMarker === "aurotrone"),
       extra:
         params.scope === "system" ||
@@ -251,7 +251,7 @@ async function scanWindowsStartupEntries(
     const name = entry.slice(0, -4);
     const pathname = path.join(directory, entry);
     const pathIdentity = path.win32.normalize(pathname).toLowerCase();
-    let gateway = /(?:aurotrone|clawdbot).*gateway/i.test(name);
+    let gateway = /(?:aurotrone|aurotrone).*gateway/i.test(name);
     let marker: Marker | undefined;
     try {
       const command = await readStartupEntryCommand(pathname, {
@@ -271,7 +271,7 @@ async function scanWindowsStartupEntries(
       marker = serviceMarker ? "aurotrone" : (commandMarker ?? undefined);
       const profile = resolveWindowsServiceCommandProfile(command);
       const label = command.environment?.AUROTRONE_WINDOWS_TASK_NAME?.trim() || name;
-      if (!marker || (!gateway && marker !== "clawdbot")) {
+      if (!marker || (!gateway && marker !== "aurotrone")) {
         continue;
       }
       services.push({
@@ -405,7 +405,7 @@ async function scanGatewayServices(
             detail: `unit backup: ${backupPath}`,
             sourcePath: backupPath,
             scope: "user",
-            marker: "clawdbot",
+            marker: "aurotrone",
             legacy: true,
             extra: true,
             managedGateway: false,
@@ -455,9 +455,9 @@ async function scanGatewayServices(
                 sourcePath: unit.fragmentPath,
                 scope,
                 marker: marker ?? "aurotrone",
-                legacy: marker === "clawdbot",
+                legacy: marker === "aurotrone",
                 extra: true,
-                managedGateway: marker !== "clawdbot",
+                managedGateway: marker !== "aurotrone",
               });
             }
           } catch (error) {

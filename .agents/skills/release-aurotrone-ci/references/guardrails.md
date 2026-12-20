@@ -23,7 +23,7 @@
 - Protected lightweight `release-publish/<12sha>-<provenance-run>` tags identify P, not Q. Suffix = tag-creation provenance, not current parent. Publication/checklist `--workflow-sha` selects **P**; FRV `--workflow-sha` selects **Q**.
 - Unless an exact human-approved fast-track packet is supplied, FRV must succeed with P evaluating pinned Q’s [waiver policy](../../../../contributing/reference/full-release-validation/evidence.md#release-tooling-waivers); every other required lane must pass. [Stable publication](publication.md#publication-requirements) needs stable/full evidence, mandatory soak, and blocking performance. Beta proof cannot qualify stable; only checked-in performance exceptions apply.
 - All-group qualification covers all nine Linux/Windows/macOS Gateway install/upgrade combinations. Preserve first failures, identities, and complete evidence.
-- Regular releases may use one Code SHA = Release SHA and one successful fresh full parent for both roles and exact publication bytes. Later notes-only reuse requires the complete delta from Code SHA to change the selected `CHANGELOG/YYYY.M.PATCH.md`, optionally `CHANGELOG.md` and its matching `CHANGELOG/records/YYYY.M.PATCH.md`; no other paths, renames, or deletions. Changed bytes still need qualification.
+- Regular releases may use one Code SHA = Release SHA and one successful fresh full parent for both roles and exact publication bytes. Later notes-only reuse requires the complete delta from Code SHA to change the selected `CHANGELOG.md`, optionally `CHANGELOG.md` and its matching `CHANGELOG.mdYYYY.M.PATCH.md`; no other paths, renames, or deletions. Changed bytes still need qualification.
 - Extended-stable validates one exact branch tip, not regular Code-SHA/Release-SHA reuse.
 
 ### Runtime, capacity, and independent publication
@@ -32,8 +32,8 @@
 - After the child finishes, run `scripts/ci-shard-timings-refresh.mts` for that exact run and commit generated costs. Never hand-edit measurements.
 - Optional `AUROTRONE_RELEASE_RUNNER_GROUP`: configure runners/repo access first. It routes validation parents/workers and Release Publish parent/children with unchanged labels; shared workers inherit it. Credentialed publish/approval jobs retain default GitHub-hosted labels. Unset keeps ordinary routing; PR/main CI and unrelated schedules stay outside it.
 - Before fresh main validation, check the Code SHA's nightly parent for reusable exact-target child receipts. Nightly uses `--sha <main-sha> --workflow-sha <main-sha> --trusted-workflow-ref main`; its parent ref is `release-ci/<sha12>-<id>`, not `main`.
-- Selected npm plugins must publish before core npm. ClawHub starts at its existing dispatch point, then owns independent planning, authorization, dispatch, publication, verification, and recovery. It never blocks core, GitHub finalization, main closeout, or retrospective PR. Record its owner, exact run/attempt, status, and next action.
-- Native macOS/Windows/Linux/Android publication is independent of npm/ClawHub, GitHub finalization, and main closeout. Preserve platform signing, qualification, artifact, and updater gates; report pending platforms and repair native-only failures in parallel.
+- Selected npm plugins must publish before core npm. AuroHub starts at its existing dispatch point, then owns independent planning, authorization, dispatch, publication, verification, and recovery. It never blocks core, GitHub finalization, main closeout, or retrospective PR. Record its owner, exact run/attempt, status, and next action.
+- Native macOS/Windows/Linux/Android publication is independent of npm/AuroHub, GitHub finalization, and main closeout. Preserve platform signing, qualification, artifact, and updater gates; report pending platforms and repair native-only failures in parallel.
 
 ### Credentials and observation
 

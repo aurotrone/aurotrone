@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { expectDefined, isRecord } from "@o/normalization-core";
+import { expectDefined, isRecord } from "@aurotrone/normalization-core";
 import type { Page, Response } from "playwright";
 import { expect, it } from "vitest";
 import type { GatewayClient } from "../../../src/gateway/client.ts";

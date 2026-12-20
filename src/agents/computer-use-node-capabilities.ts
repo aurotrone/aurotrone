@@ -1,4 +1,4 @@
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import type { GatewayRequestContext } from "../gateway/server-methods/types.js";
 import type {
   ComputerUseCapabilityDescriptor,

@@ -1,4 +1,4 @@
-import { MAX_IMAGE_BYTES } from "@o/media-core/constants";
+import { MAX_IMAGE_BYTES } from "@aurotrone/media-core/constants";
 import type { OConfig } from "../config/types.o.js";
 import { resolveChatAttachmentFrameBudgetBytes } from "../shared/chat-attachment-frame-budget.js";
 import { MAX_PAYLOAD_BYTES } from "./payload-limits.js";

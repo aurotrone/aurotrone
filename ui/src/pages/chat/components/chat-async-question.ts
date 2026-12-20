@@ -1,5 +1,5 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveAssistantMessagePhase } from "../../../../../src/shared/chat-message-content.js";
 import { t } from "../../../i18n/index.ts";
 import { registerChatSessionEnglish } from "../../../i18n/locales/en-chat-session.ts";

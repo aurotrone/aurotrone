@@ -100,7 +100,7 @@ if (args[0] === "run" && args[1] === "download" && args[2] === "77") {
   process.stdout.write("RERUN_GROUP: all\nFAIL_FAST: false\nTARGET_SHA: ${TARGET_SHA}\n");
   process.exit(0);
 } else if (route === "actions/jobs/2/logs") {
-  process.stdout.write("TARGET_SHA: ${TARGET_SHA}\nDispatched ci.yml: https://github.com/o/o/actions/runs/101 (attempt 1)\n");
+  process.stdout.write("TARGET_SHA: ${TARGET_SHA}\nDispatched ci.yml: https://github.com/aurotrone/aurotrone/actions/runs/101 (attempt 1)\n");
   process.exit(0);
 } else if (route?.startsWith("contents/")) {
   value = route.includes("release-validation-waivers.json") ? fixture.waiverSource : fixture.workflow;

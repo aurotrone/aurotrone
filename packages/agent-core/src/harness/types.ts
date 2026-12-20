@@ -1,8 +1,8 @@
-import type { AssistantMessage, ImageContent, TextContent } from "@o/llm-core";
+import type { AssistantMessage, ImageContent, TextContent } from "@aurotrone/llm-core";
 import type { AgentMessage } from "../types.js";
 
-export { err, ok } from "@o/normalization-core/result";
-export type { Result } from "@o/normalization-core/result";
+export { err, ok } from "@aurotrone/normalization-core/result";
+export type { Result } from "@aurotrone/normalization-core/result";
 
 type CompactionErrorCode = "aborted" | "summarization_failed" | "invalid_session" | "unknown";
 

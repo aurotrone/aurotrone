@@ -15,7 +15,7 @@ and config; LongCat-specific values are below. Create a key on the
 | Property        | Value                              |
 | --------------- | ---------------------------------- |
 | Provider id     | `longcat`                          |
-| Package         | `@o/longcat-provider`       |
+| Package         | `@aurotrone/longcat-provider`       |
 | Auth env var    | `LONGCAT_API_KEY`                  |
 | Onboarding flag | `--auth-choice longcat-api-key`    |
 | Direct CLI flag | `--longcat-api-key <key>`          |

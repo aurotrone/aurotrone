@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import type { ChannelMessageActionContext } from "o/plugin-sdk/channel-contract";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { resetPluginStateStoreForTests } from "o/plugin-sdk/plugin-state-test-runtime";

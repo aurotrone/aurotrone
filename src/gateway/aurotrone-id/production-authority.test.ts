@@ -5,7 +5,7 @@ import {
   clientRecoveryPublicKey,
   issueOwnerKit,
   nativeRecoveryMlDsa87,
-  prepareClawBinding,
+  prepareAuroBinding,
   proveOwnership,
 } from "../../../packages/o-id-protocol/src/index.js";
 import type { GatewayOIdConfig } from "../../config/types.gateway.js";
@@ -13,7 +13,7 @@ import { stateTest } from "../../plugin-state/plugin-state-fixtures.test-support
 import { oIdHandlers } from "../server-methods/o-id.js";
 import { createContext } from "../server-plugin-in-process-dispatch.test-support.js";
 import { gatewayConnect } from "../server/client-fixtures.test-support.js";
-import { readStoredClaw } from "./claw-store.js";
+import { readStoredAuro } from "./auro-store.js";
 import { checkDeviceTokenPeer } from "./device-token-binding.js";
 import { createOIdService } from "./service.js";
 import { ed25519PublicKeyHex, loadKeyFile } from "./tunnel-child/keyfile.js";
@@ -181,12 +181,12 @@ it("requires local sign-in and account confirmation for the exact binding before
       expect(new Headers(init?.headers).get("authorization")).toBe("Bearer test-identity");
       return Response.json({ session: "test-session", account_id: account.sub }, { status: 201 });
     }
-    if (target.pathname === "/v2/claws/confirm") {
+    if (target.pathname === "/v2/auros/confirm") {
       expect(new Headers(init?.headers).get("authorization")).toBe("Bearer test-session");
       return new Response(null, { status: approved ? 204 : 403 });
     }
-    if (target.pathname === "/v2/claws") {
-      const pending = (await readStoredClaw())?.client_trust?.delivery?.pending;
+    if (target.pathname === "/v2/auros") {
+      const pending = (await readStoredAuro())?.client_trust?.delivery?.pending;
       if (typeof init?.body !== "string") {
         throw new Error("missing setup publication");
       }
@@ -206,7 +206,7 @@ it("requires local sign-in and account confirmation for the exact binding before
     const storedOwner = {
       kind: "owner",
       peerKey: `iroh:${"ab".repeat(32)}`,
-      authority: { v: 2, clawId: "studio", generation: "g1", grantId: "owner" },
+      authority: { v: 2, auroId: "studio", generation: "g1", grantId: "owner" },
     } as const;
     expect(isOIdScheduledPrincipalCurrent(storedOwner)).toBeNull();
     expect(await owner.linkSummary()).toStrictEqual({ version: 2, linked: false });
@@ -235,7 +235,7 @@ it("requires local sign-in and account confirmation for the exact binding before
     if (!approval || !("request" in approval)) {
       throw new Error("missing approval");
     }
-    const plan = await prepareClawBinding(approval.request);
+    const plan = await prepareAuroBinding(approval.request);
     const commit = {
       action: "setup_commit",
       confirmed: true,
@@ -250,11 +250,11 @@ it("requires local sign-in and account confirmation for the exact binding before
     expect(await run({ ...commit, bindingDigest: "x".repeat(43) })).toBeNull();
     expect(network).not.toHaveBeenCalled();
     expect(await run(commit)).toBeNull();
-    expect(await readStoredClaw()).toBeUndefined();
+    expect(await readStoredAuro()).toBeUndefined();
     approved = true;
-    expect(await run(commit)).toEqual({ published: true, clawId: context.clawId });
+    expect(await run(commit)).toEqual({ published: true, auroId: context.auroId });
     expect(submitted).toBe(true);
-    const saved = await readStoredClaw();
+    const saved = await readStoredAuro();
     expect(JSON.stringify(saved)).not.toContain("test-identity");
     expect(JSON.stringify(saved)).not.toContain("test-code");
     const endpoint = tunnelKeyPath(state.stateDir);

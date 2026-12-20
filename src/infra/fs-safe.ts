@@ -4,41 +4,41 @@ import {
   ensureDirectoryWithinRoot,
   findExistingAncestor,
   readLocalFileFromRoots as readFsSafeLocalFileFromRoots,
-} from "@o/fs-safe/advanced";
-import "@o/fs-safe/errors";
-import { writeExternalFileWithinRoot as writeExternalFileWithinRootBase } from "@o/fs-safe/output";
-import { root as fsSafeRoot, type ReadResult, type RootDefaults } from "@o/fs-safe/root";
+} from "@aurotrone/fs-safe/advanced";
+import "@aurotrone/fs-safe/errors";
+import { writeExternalFileWithinRoot as writeExternalFileWithinRootBase } from "@aurotrone/fs-safe/output";
+import { root as fsSafeRoot, type ReadResult, type RootDefaults } from "@aurotrone/fs-safe/root";
 import type { CompatibleFsSafeRoot, LegacyNonBlockingReadOption } from "./fs-safe-compat.js";
 
-export { FsSafeError, type FsSafeErrorCode } from "@o/fs-safe/errors";
+export { FsSafeError, type FsSafeErrorCode } from "@aurotrone/fs-safe/errors";
 export {
   canonicalPathFromExistingAncestor,
   findExistingAncestor,
   resolveAbsolutePathForRead,
   resolveAbsolutePathForWrite,
-} from "@o/fs-safe/advanced";
-export { isPathInside } from "@o/fs-safe/path";
-export { pathExistsSync } from "@o/fs-safe/advanced";
-export { movePathToTrash } from "@o/fs-safe/advanced";
-export { resolveLocalPathFromRootsSync } from "@o/fs-safe/advanced";
+} from "@aurotrone/fs-safe/advanced";
+export { isPathInside } from "@aurotrone/fs-safe/path";
+export { pathExistsSync } from "@aurotrone/fs-safe/advanced";
+export { movePathToTrash } from "@aurotrone/fs-safe/advanced";
+export { resolveLocalPathFromRootsSync } from "@aurotrone/fs-safe/advanced";
 export {
   appendRegularFile,
   readRegularFile,
   readRegularFileSync,
   statRegularFile,
   statRegularFileSync,
-} from "@o/fs-safe/advanced";
+} from "@aurotrone/fs-safe/advanced";
 export {
   openLocalFileSafely,
   readLocalFileSafely,
   resolveOpenedFileRealPathForHandle,
   type OpenResult,
   type ReadResult,
-} from "@o/fs-safe/root";
-export { sanitizeUntrustedFileName } from "@o/fs-safe/advanced";
-export { readSecureFile } from "@o/fs-safe/secure-file";
-export { walkDirectory, walkDirectorySync } from "@o/fs-safe/walk";
-export { withTimeout } from "@o/fs-safe/advanced";
+} from "@aurotrone/fs-safe/root";
+export { sanitizeUntrustedFileName } from "@aurotrone/fs-safe/advanced";
+export { readSecureFile } from "@aurotrone/fs-safe/secure-file";
+export { walkDirectory, walkDirectorySync } from "@aurotrone/fs-safe/walk";
+export { withTimeout } from "@aurotrone/fs-safe/advanced";
 
 export async function pathExists(filePath: string): Promise<boolean> {
   try {

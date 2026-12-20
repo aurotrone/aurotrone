@@ -1,5 +1,5 @@
 import { json } from "node:stream/consumers";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import {
   loadBundledEntryExportSync,
   type BundledEntryModuleLoadOptions,

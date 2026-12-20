@@ -1,7 +1,7 @@
 import {
   parseStrictPositiveInteger,
   positiveSecondsToSafeMilliseconds,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { CliArgumentError, throwExpectedCliError } from "./expected-cli-error.js";
 
 export function parseUpdateTimeoutMs(

@@ -1,6 +1,6 @@
 /** @jsxImportSource @solidjs/web */
-import type { CronJob } from "@o/gateway-protocol";
-import type { WorkboardSessionsBoardRead } from "@o/workboard-contract";
+import type { CronJob } from "@aurotrone/gateway-protocol";
+import type { WorkboardSessionsBoardRead } from "@aurotrone/workboard-contract";
 import type { JSX } from "@solidjs/web";
 import type { ControlUiHost } from "o/plugin-sdk/control-ui";
 import { asDateTimestampMs } from "o/plugin-sdk/string-coerce-runtime";

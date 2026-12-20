@@ -18,7 +18,7 @@ import { createRuntimeEnv } from "o/plugin-sdk/plugin-test-runtime";
 import { closeOStateDatabaseAsync } from "o/plugin-sdk/sqlite-runtime-testing";
 import { useAutoCleanupTempDirTracker, withServer } from "o/plugin-sdk/test-env";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { createConfiguredFeishuRoute, createFeishuTestConfig } from "./bot.test-support.js";
 import { cardActionReplayGuard, resolvedCardActionChatTypes } from "./card-action-state.js";
 import { handleFeishuCardAction, type FeishuCardActionEvent } from "./card-action.js";
@@ -238,7 +238,7 @@ it.each(["http-error", "nonzero", "missing-data", "missing-type", "visibility-on
         });
       },
       async (origin) => {
-        const cfg: ClawdbotConfig = {
+        const cfg: AurotroneConfig = {
           session: { store: path.join(process.env.AUROTRONE_STATE_DIR!, "sessions.json") },
           channels: {
             feishu: {

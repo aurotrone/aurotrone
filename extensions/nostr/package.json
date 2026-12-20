@@ -1,10 +1,10 @@
 {
-  "name": "@o/nostr",
+  "name": "@aurotrone/nostr",
   "version": "2026.12.15",
   "description": "Aurotrone Nostr channel plugin for NIP-04 encrypted direct messages.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -14,7 +14,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "@solidjs/compiler": "2.0.4",
     "esbuild": "0.28.2",
     "aurotrone": "workspace:*"
@@ -82,8 +82,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/nostr",
-      "npmSpec": "@o/nostr",
+      "aurohubSpec": "aurohub:@aurotrone/nostr",
+      "npmSpec": "@aurotrone/nostr",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.4.10"
     },
@@ -94,7 +94,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     },
     "controlUi": "./browser/index.tsx",

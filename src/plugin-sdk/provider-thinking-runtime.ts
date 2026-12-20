@@ -1,11 +1,11 @@
-import { MODEL_CATALOG_THINKING_LEVELS } from "@o/model-catalog-core/model-catalog-types";
+import { MODEL_CATALOG_THINKING_LEVELS } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { ProviderThinkingProfile } from "../plugins/provider-thinking.types.js";
 export {
   isGoogleGemini3FlashModel,
   isGoogleGemini3ProModel,
   isGoogleGemini3ThinkingLevelModel,
   isGoogleThinkingLevelModel,
-} from "@o/ai/internal/google-model-family";
+} from "@aurotrone/ai/internal/google-model-family";
 
 export function resolveEffortThinkingProfile(
   efforts: readonly string[] | null | undefined,

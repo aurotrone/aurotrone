@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { stripAnsi } from "../../../packages/terminal-core/src/ansi.js";
 import { theme } from "../../../packages/terminal-core/src/theme.js";
 import {
@@ -59,7 +59,7 @@ import {
   resolveExactNpmSpecVersion,
   resolveNpmSpecPackageName,
 } from "../../plugins/update-source.js";
-import { isClawHubTrustSkippedOutcome, type PluginUpdateOutcome } from "../../plugins/update.js";
+import { isAuroHubTrustSkippedOutcome, type PluginUpdateOutcome } from "../../plugins/update.js";
 import { defaultRuntime, type RuntimeEnv } from "../../runtime.js";
 import { formatCliCommand } from "../command-format.js";
 import { resolvePluginCapabilityConsentCliOptions } from "../plugin-capability-consent.js";
@@ -197,7 +197,7 @@ async function updatePluginsAfterCoreUpdateWithLease(
   params.assertCurrent?.();
   const runtime = params.runtime ?? defaultRuntime;
   const referenceSource = prepareDoctorConfigReferenceSource(params.configSnapshot);
-  const clawHubTrustNotices = new Set<string>();
+  const auroHubTrustNotices = new Set<string>();
   const loggedPluginWarnings = new Set<string>();
   const logPluginWarning = (message: string) => {
     const plain = stripAnsi(message);
@@ -216,12 +216,12 @@ async function updatePluginsAfterCoreUpdateWithLease(
     warn: (msg: string) => {
       const plain = stripAnsi(msg);
       if (
-        plain.includes("ClawHub Security Audit") &&
+        plain.includes("AuroHub Security Audit") &&
         (params.json || plain.includes("Outcome: Review"))
       ) {
-        clawHubTrustNotices.add(plain);
+        auroHubTrustNotices.add(plain);
       }
-      if (plain.includes("ClawHub") && plain.includes("╭─")) {
+      if (plain.includes("AuroHub") && plain.includes("╭─")) {
         logPluginWarning(msg);
       }
     },
@@ -265,7 +265,7 @@ async function updatePluginsAfterCoreUpdateWithLease(
       });
     }
     pluginUpdateOutcomes.push(outcome);
-    if (outcome.status !== "error" && !isClawHubTrustSkippedOutcome(outcome)) {
+    if (outcome.status !== "error" && !isAuroHubTrustSkippedOutcome(outcome)) {
       return;
     }
     const includeWarningInReason =
@@ -628,7 +628,7 @@ async function updatePluginsAfterCoreUpdateWithLease(
     params.assertCurrent?.();
   }
 
-  for (const notice of clawHubTrustNotices) {
+  for (const notice of auroHubTrustNotices) {
     if (warnings.some((warning) => warning.reason.includes(notice))) {
       continue;
     }

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 import type { LocalWorkspaceMutation } from "./local-workspace-store.types.js";
 

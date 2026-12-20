@@ -1,4 +1,4 @@
-import type { SkillsSearchParams } from "@o/gateway-protocol";
+import type { SkillsSearchParams } from "@aurotrone/gateway-protocol";
 import { createMemo, createSignal } from "solid-js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import {
@@ -7,7 +7,7 @@ import {
   type PageReadResult,
 } from "../../lib/page-request.ts";
 import { listen } from "../../lib/reactive/listener.ts";
-import { searchClawHub } from "../../lib/skills/clawhub-search.ts";
+import { searchAuroHub } from "../../lib/skills/aurohub-search.ts";
 import type { SkillsState } from "../../lib/skills/index.ts";
 
 export function createSkillsDiscoveryRequest(data: SkillsState) {
@@ -34,11 +34,11 @@ export function createSkillsDiscoveryRequest(data: SkillsState) {
         signal.throwIfAborted();
         submit = undefined;
       }
-      return { page: await searchClawHub(client, params, signal), cursor: params.cursor };
+      return { page: await searchAuroHub(client, params, signal), cursor: params.cursor };
     },
     onComplete: ({ page, cursor }) => {
-      data.clawhubSearchResults = cursor
-        ? [...(data.clawhubSearchResults ?? []), ...page.results]
+      data.aurohubSearchResults = cursor
+        ? [...(data.aurohubSearchResults ?? []), ...page.results]
         : page.results;
       setNextPage(
         page.nextCursor && page.nextCursor !== cursor
@@ -48,7 +48,7 @@ export function createSkillsDiscoveryRequest(data: SkillsState) {
     },
     onError: () => {},
   });
-  const readClawHubSearch = createMemo(() => {
+  const readAuroHubSearch = createMemo(() => {
     const completion = searchCompletion();
     return (completion ?? Promise.resolve(null)).then((result) => {
       if (result) {
@@ -66,14 +66,14 @@ export function createSkillsDiscoveryRequest(data: SkillsState) {
   return {
     reset,
     submit: () => submit?.(),
-    read: readClawHubSearch,
+    read: readAuroHubSearch,
     nextPage,
     run(client: GatewayBrowserClient, params: SkillsSearchParams, debounce: boolean) {
       if (params.cursor && searchRequest.pending) {
         return;
       }
       if (!params.cursor) {
-        data.clawhubSearchResults = null;
+        data.aurohubSearchResults = null;
         setNextPage(null);
       }
       submit = undefined;

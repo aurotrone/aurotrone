@@ -1,4 +1,4 @@
-import { parseControlUiSessionPath } from "@o/session-url-contract/parse";
+import { parseControlUiSessionPath } from "@aurotrone/session-url-contract/parse";
 import { expect, it, vi } from "vitest";
 import { isRetryableGatewayStartupUnavailableError } from "../../packages/gateway-protocol/src/startup-unavailable.js";
 import { setRuntimeConfigSnapshot } from "../config/runtime-snapshot.js";

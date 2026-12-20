@@ -1,4 +1,4 @@
-import type { ControlUiFocusTarget } from "@o/session-url-contract";
+import type { ControlUiFocusTarget } from "@aurotrone/session-url-contract";
 import { createMemo, Show } from "solid-js";
 import type { ApplicationContext } from "../../app/context.ts";
 import { resolveControlUiAuthToken } from "../../app/control-ui-auth.ts";

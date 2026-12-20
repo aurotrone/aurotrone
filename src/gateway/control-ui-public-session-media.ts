@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { MAX_IMAGE_BYTES } from "@o/media-core/constants";
-import { detectMime } from "@o/media-core/mime";
-import { parseControlUiPublicSessionShareUrl } from "@o/session-url-contract/public-share";
+import { MAX_IMAGE_BYTES } from "@aurotrone/media-core/constants";
+import { detectMime } from "@aurotrone/media-core/mime";
+import { parseControlUiPublicSessionShareUrl } from "@aurotrone/session-url-contract/public-share";
 import { isCoreCanvasHostEnabled } from "../canvas/config.js";
 import { readCanvasDocumentHtmlSource } from "../canvas/documents.js";
 import { resolveGatewayPublicOrigin } from "../config/gateway-public-origin.js";

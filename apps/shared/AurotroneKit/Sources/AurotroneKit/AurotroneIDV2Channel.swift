@@ -61,7 +61,7 @@ public struct OIDV2Channel: Sendable {
             "v": .integer(2),
             "alpn": .string(OIDNodeTunnelProtocol.channelALPN),
             "profile": .string("Ed25519+ML-DSA-87"),
-            "clawId": .string(self.context.clawID),
+            "auroId": .string(self.context.auroID),
             "generation": .string(self.context.generation),
             "bindingDigest": .string(self.route.bindingDigest),
             "routeDigest": .string(self.route.routeDigest),

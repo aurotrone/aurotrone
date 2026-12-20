@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { ok } from "@o/normalization-core/result";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { ok } from "@aurotrone/normalization-core/result";
 import { readSessionRowTranscriptFieldsInDatabase } from "../../gateway/session-row-transcript-backfill.worker.js";
 import {
   EMPTY_SESSION_ROW_TRANSCRIPT_PROJECTION,

@@ -1,6 +1,6 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import type { WorkboardCard } from "@o/workboard-contract";
+import { expectDefined } from "@aurotrone/normalization-core";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 import type { Browser, Locator, Page } from "playwright";
 import { expect, it, onTestFinished } from "vitest";
 import { WORKBOARD_STATUSES as statuses } from "../../../../packages/workboard-contract/src/index.js";

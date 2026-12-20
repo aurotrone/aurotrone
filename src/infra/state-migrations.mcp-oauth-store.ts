@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OStateWorkerContext } from "../state/o-state-worker-context.types.js";
 import { runOStateWorkerOperation } from "../state/o-state-worker-store.js";
 import type { SqliteWorkerOperationAdmission } from "./sqlite-worker-operation-admission.js";

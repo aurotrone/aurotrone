@@ -117,7 +117,7 @@ skip_optional_memory_setup() {
 }
 
 o_e2e_install_package "$INSTALL_LOG"
-o_prepublish_plugin_registry_start_mounted "$scenario_tmp/registry" plugin_registry_pid '["@o/codex"]'
+o_prepublish_plugin_registry_start_mounted "$scenario_tmp/registry" plugin_registry_pid '["@aurotrone/codex"]'
 command -v aurotrone >/dev/null
 package_root="$(o_e2e_package_root)"
 entry="$(o_e2e_package_entrypoint "$package_root")"
@@ -152,7 +152,7 @@ if [ -n "$fixture_consent" ]; then
   codex_install_args=(codex)
   if [ -n "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ]; then
     candidate_version="${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_CANDIDATE_VERSION:?missing candidate version}"
-    codex_install_args=("npm:@o/codex@$candidate_version" --pin)
+    codex_install_args=("npm:@aurotrone/codex@$candidate_version" --pin)
   fi
   o_e2e_fixture_plugin_command aurotrone -- plugins install "${codex_install_args[@]}" \
     >"$CODEX_INSTALL_LOG" 2>&1

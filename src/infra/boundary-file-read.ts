@@ -3,8 +3,8 @@ import {
   readFileDescriptorBounded as readFileDescriptorBoundedFsSafe,
   readFileDescriptorBoundedSync as readFileDescriptorBoundedSyncFsSafe,
   type RootFileOpenFailure,
-} from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
+} from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 
 export {
   canUseRootFileOpen,
@@ -13,7 +13,7 @@ export {
   openRootFileSync,
   type RootFileOpenFailure,
   type RootFileOpenResult,
-} from "@o/fs-safe/advanced";
+} from "@aurotrone/fs-safe/advanced";
 
 const MISSING_PATH_ERROR_CODES: ReadonlySet<string> = new Set(["ENOENT", "ENOTDIR"]);
 

@@ -1,10 +1,10 @@
 {
-  "name": "@o/buzz",
+  "name": "@aurotrone/buzz",
   "version": "2026.12.15",
   "description": "Connect Aurotrone agents to Buzz rooms",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -12,7 +12,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -82,8 +82,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/buzz",
-      "npmSpec": "@o/buzz",
+      "aurohubSpec": "aurohub:@aurotrone/buzz",
+      "npmSpec": "@aurotrone/buzz",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.7.2"
     },
@@ -94,7 +94,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

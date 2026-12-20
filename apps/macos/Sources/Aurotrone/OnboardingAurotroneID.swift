@@ -25,7 +25,7 @@ enum OnboardingOIDIntent { case makeReachable, connect, joinNode }
 
 enum OnboardingOIDAction {
     case resumeV2, discardV2
-    case signIn, switchAccount, selectClaw(String), saveRecoveryKit, confirmRecoveryKit, requestNode, checkApproval,
+    case signIn, switchAccount, selectAuro(String), saveRecoveryKit, confirmRecoveryKit, requestNode, checkApproval,
          requestChat
     case pasteNodeInvitation(discoveryOrigin: String), cancelNode
     case approveFromDevice, askOwner, useRecoveryKit, chooseKitFile, retry, back
@@ -37,7 +37,7 @@ enum OnboardingOIDAction {
     case submitRecoveryKit(String)
 }
 
-struct OnboardingClaw: Identifiable, Equatable {
+struct OnboardingAuro: Identifiable, Equatable {
     let id: String
     let name: String
     let relationship: String
@@ -46,61 +46,61 @@ struct OnboardingClaw: Identifiable, Equatable {
 
 enum OnboardingOIDStep: Equatable {
     enum Approver: Equatable {
-        case ownerDevice, memberDevice, clawOwner
+        case ownerDevice, memberDevice, auroOwner
     }
 
     case signIn
     case nodeInvitation
-    case nodeConnection(claw: String, connected: Bool)
-    case claws(account: String, claws: [OnboardingClaw])
+    case nodeConnection(auro: String, connected: Bool)
+    case auros(account: String, auros: [OnboardingAuro])
     // Recovery secrets stay in the service's custody, not in view state or diagnostics.
     case recoveryKit(hostname: String, saved: Bool)
-    case addMac(claw: String, device: String, capabilities: String)
-    case compareCode(claw: String, device: String, code: String, approvalURL: URL?)
-    case chatAccess(claw: String, approvalURL: URL?)
-    case connected(claw: String)
+    case addMac(auro: String, device: String, capabilities: String)
+    case compareCode(auro: String, device: String, code: String, approvalURL: URL?)
+    case chatAccess(auro: String, approvalURL: URL?)
+    case connected(auro: String)
     case reachable(hostname: String)
     /// The Aurotrone ID sign-in window is open.
     case signingIn
-    case requestV2(claw: String, member: Bool)
-    case compareV2(claw: String, code: String, approver: Approver)
-    case kitV2(claw: String)
-    case outstandingV2(claw: String)
-    case pendingV2(claw: String)
-    case connectedV2(claw: String)
+    case requestV2(auro: String, member: Bool)
+    case compareV2(auro: String, code: String, approver: Approver)
+    case kitV2(auro: String)
+    case outstandingV2(auro: String)
+    case pendingV2(auro: String)
+    case connectedV2(auro: String)
     /// The owner picks how this Mac becomes their device.
-    case chooseApproval(claw: String, device: String)
+    case chooseApproval(auro: String, device: String)
     /// A member adds this Mac to their account from another of their devices.
-    case addMemberDevice(claw: String, device: String)
+    case addMemberDevice(auro: String, device: String)
     /// The six digits are shown; the service waits for the approving device on its own, and opens
     /// its handoff only after the person confirmed the match here too. `member`: the approver is
     /// another of the member's devices, not an owner device.
     case deviceCompareCode(
-        claw: String, device: String, code: String, approvalURL: URL?, confirmed: Bool, member: Bool)
-    case recoveryKitEntry(claw: String)
-    case ownerConnected(claw: String, device: String, approvedWith: String)
+        auro: String, device: String, code: String, approvalURL: URL?, confirmed: Bool, member: Bool)
+    case recoveryKitEntry(auro: String)
+    case ownerConnected(auro: String, device: String, approvedWith: String)
     /// A member joins with an owner's invite link.
     case inviteEntry
-    /// The pasted invite is for `claw`; nothing is sent until the person asks to join.
-    case memberRequest(claw: String, device: String, account: String)
-    /// The request is with the claw; the service waits for an owner's approval on its own.
-    case memberPending(claw: String, device: String, code: String? = nil)
+    /// The pasted invite is for `auro`; nothing is sent until the person asks to join.
+    case memberRequest(auro: String, device: String, account: String)
+    /// The request is with the auro; the service waits for an owner's approval on its own.
+    case memberPending(auro: String, device: String, code: String? = nil)
     /// `role`: the invite's role; nil when another of the member's devices approved this Mac, which
     /// then has the account's role.
-    case memberConnected(claw: String, device: String, role: String?)
+    case memberConnected(auro: String, device: String, role: String?)
     case problem(OnboardingOIDProblem)
 }
 
 enum OnboardingOIDProblem: Equatable {
-    case clawOffline(claw: String)
-    case denied(claw: String)
-    case expired(claw: String)
-    case kitInvalid(claw: String)
+    case auroOffline(auro: String)
+    case denied(auro: String)
+    case expired(auro: String)
+    case kitInvalid(auro: String)
     case notInvited(account: String)
-    /// The copied text is not a working invite link, or Discovery does not know its claw.
+    /// The copied text is not a working invite link, or Discovery does not know its auro.
     case inviteInvalid
     /// No owner decided on this Mac's request within the invite's seven days.
-    case inviteExpired(claw: String)
+    case inviteExpired(auro: String)
     case signInFailed
 }
 
@@ -144,7 +144,7 @@ final class OnboardingOIDModel {
     init(
         service: any OnboardingOIDService,
         onNodeConnected: @escaping (String) -> Void = { _ in },
-        onJoined: @escaping (String) throws -> Void = { try MacOIDJoinCompletion.finish(claw: $0) })
+        onJoined: @escaping (String) throws -> Void = { try MacOIDJoinCompletion.finish(auro: $0) })
     {
         self.service = service
         self.onNodeConnected = onNodeConnected
@@ -223,9 +223,9 @@ final class OnboardingOIDModel {
     private func show(_ step: OnboardingOIDStep) throws {
         self.step = step
         switch step {
-        case let .nodeConnection(claw, true): self.onNodeConnected(claw)
-        case let .connectedV2(claw): try self.onJoined(claw)
-        case let .ownerConnected(claw, _, _), let .memberConnected(claw, _, _): try self.onJoined(claw)
+        case let .nodeConnection(auro, true): self.onNodeConnected(auro)
+        case let .connectedV2(auro): try self.onJoined(auro)
+        case let .ownerConnected(auro, _, _), let .memberConnected(auro, _, _): try self.onJoined(auro)
         case .deviceCompareCode, .memberPending: self.awaitApproval()
         default: break
         }

@@ -1,8 +1,8 @@
-import { normalizeModelCatalogProviderRows } from "@o/model-catalog-core/model-catalog-normalize";
+import { normalizeModelCatalogProviderRows } from "@aurotrone/model-catalog-core/model-catalog-normalize";
 import type {
   ModelCatalog,
   ModelCatalogModel,
-} from "@o/model-catalog-core/model-catalog-types";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ModelDefinitionConfig, ModelProviderConfig } from "../config/types.models.js";
 import type { OConfig } from "../config/types.o.js";
@@ -66,7 +66,7 @@ const mocks = vi.hoisted(() => ({
 // mock-isolation: catalog tests supply provider metadata without loading provider runtimes.
 vi.mock("../plugins/provider-runtime.runtime.js", () => mocks);
 vi.mock("../model-catalog/index.js", { spy: true });
-vi.mock("@o/model-catalog-core/model-catalog-normalize", { spy: true });
+vi.mock("@aurotrone/model-catalog-core/model-catalog-normalize", { spy: true });
 
 const metadataSnapshot = createPluginMetadataSnapshotFixture();
 

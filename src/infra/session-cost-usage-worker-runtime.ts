@@ -3,9 +3,9 @@ import path from "node:path";
 import {
   collectErrorGraphCandidates,
   toErrorObject,
-} from "@o/normalization-core/error-coercion";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { WorkerTaskError } from "@o/worker-runtime";
+} from "@aurotrone/normalization-core/error-coercion";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import { resolveAgentDir } from "../agents/agent-scope-config.js";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import {

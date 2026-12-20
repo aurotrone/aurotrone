@@ -107,7 +107,7 @@ extension DashboardWindowController {
         DashboardManager.shared.handleGatewayRequest(request, from: self)
     }
 
-    /// Signs in again for this Mac's claw, then reopens the dashboard in place of the failure page.
+    /// Signs in again for this Mac's auro, then reopens the dashboard in place of the failure page.
     private func signInToOIDAgain() {
         Task { @MainActor [weak self] in
             do {

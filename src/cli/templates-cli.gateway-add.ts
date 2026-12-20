@@ -11,8 +11,8 @@ import { redactSensitiveText } from "../logging/redact.js";
 import { defaultRuntime as runtime, writeRuntimeJson } from "../runtime.js";
 import type { GatewayTemplateAddApplyResult } from "../templates/gateway-add-result.js";
 import {
-  clawHubTemplateRef,
-  isCanonicalClawHubPackageName,
+  auroHubTemplateRef,
+  isCanonicalAuroHubPackageName,
   isExactSemVer,
 } from "../templates/schema-portability.js";
 import type { OwnerRequest } from "./local-state-owner.js";
@@ -26,10 +26,10 @@ export async function runTemplatesAddThroughOwner(
   opts: TemplatesAddOptions,
   requestOwner: OwnerRequest,
 ): Promise<void> {
-  const local = existsSync(sourcePath) || !isCanonicalClawHubPackageName(sourcePath);
+  const local = existsSync(sourcePath) || !isCanonicalAuroHubPackageName(sourcePath);
   if (opts.workspace !== undefined) {
     throw new Error(
-      "The running Gateway chooses the new Template workspace. Omit --workspace to Add this ClawHub package, or use --dry-run to preview a local workspace override.",
+      "The running Gateway chooses the new Template workspace. Omit --workspace to Add this AuroHub package, or use --dry-run to preview a local workspace override.",
     );
   }
   const resolveSource = async () => {
@@ -45,13 +45,13 @@ export async function runTemplatesAddThroughOwner(
       exact.length > 0
         ? exact
         : catalog.entries.filter(
-            (entry) => clawHubTemplateRef(entry.packageName, entry.ownerHandle) === sourcePath,
+            (entry) => auroHubTemplateRef(entry.packageName, entry.ownerHandle) === sourcePath,
           );
     const match = matches.length === 1 ? matches[0] : undefined;
     const version = match?.latestVersion;
     if (!match || !version || !isExactSemVer(version)) {
       throw new Error(
-        "ClawHub did not identify one exact published Template version. Search the catalog and retry.",
+        "AuroHub did not identify one exact published Template version. Search the catalog and retry.",
       );
     }
     return { packageName: match.packageName, version };
@@ -87,7 +87,7 @@ export async function runTemplatesAddThroughOwner(
       (review) => `${"path" in review ? review.path : review.ref}: ${review.riskWarning}`,
     ),
   ];
-  let riskApproved = Boolean(opts.acknowledgeClawhubRisk);
+  let riskApproved = Boolean(opts.acknowledgeAurohubRisk);
   if (plan.riskAcknowledgementRequired || warnings.length > 0) {
     if (!opts.json) {
       for (const warning of warnings) {
@@ -101,10 +101,10 @@ export async function runTemplatesAddThroughOwner(
     }
     if (!riskApproved) {
       const message =
-        "Template and dependency trust warnings require --acknowledge-clawhub-risk or interactive confirmation.";
+        "Template and dependency trust warnings require --acknowledge-aurohub-risk or interactive confirmation.";
       emitTemplateFailure(opts.json, message, {
         status: "failed",
-        error: { code: "clawhub_risk_acknowledgement_required", message },
+        error: { code: "aurohub_risk_acknowledgement_required", message },
         warnings,
       });
       return;
@@ -128,8 +128,8 @@ export async function runTemplatesAddThroughOwner(
         source:
           review.source === "bundled"
             ? { kind: "bundled", spec: review.path, integrity: review.digest }
-            : { kind: "clawhub", packageName: review.ref, integrity: review.integrity },
-        ...(review.source === "clawhub" ? { version: review.version } : {}),
+            : { kind: "aurohub", packageName: review.ref, integrity: review.integrity },
+        ...(review.source === "aurohub" ? { version: review.version } : {}),
       });
       if (consent?.reviewToken !== review.reviewToken) {
         const message =
@@ -162,7 +162,7 @@ export async function runTemplatesAddThroughOwner(
         }
       : {
           actionId: review.actionId,
-          source: "clawhub",
+          source: "aurohub",
           ref: review.ref,
           reviewToken: review.reviewToken,
           acknowledgeRiskWarning: true,
@@ -172,7 +172,7 @@ export async function runTemplatesAddThroughOwner(
     ...input,
     agentId: plan.target.agentId,
     planIntegrity: plan.planIntegrity,
-    ...(riskApproved ? { acknowledgeClawHubRisk: true } : {}),
+    ...(riskApproved ? { acknowledgeAuroHubRisk: true } : {}),
     acknowledgeCapabilities,
     acknowledgeSkillWarnings,
   });

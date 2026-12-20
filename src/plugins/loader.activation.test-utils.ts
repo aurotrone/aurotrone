@@ -985,7 +985,7 @@ describe("loadOPlugins", () => {
     const fullMarker = path.join(pluginDir, "full-loaded.txt");
 
     writeFixtureJson(pluginDir, "package.json", {
-      name: "@o/nested-default-channel",
+      name: "@aurotrone/nested-default-channel",
       aurotrone: {
         extensions: ["./index.cjs"],
       },
@@ -1312,7 +1312,7 @@ ${channelPluginSource({
         pluginManifest("untrusted-global-channel", ["untrusted-global-channel"]),
       );
       writeFixtureJson(globalDir, "package.json", {
-        name: "@o/untrusted-global-channel",
+        name: "@aurotrone/untrusted-global-channel",
         version: "0.0.0-test",
         main: "./index.cjs",
         aurotrone: { extensions: ["./index.cjs"] },

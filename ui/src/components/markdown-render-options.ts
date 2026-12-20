@@ -1,4 +1,4 @@
-import type { HumanMention } from "@o/gateway-protocol";
+import type { HumanMention } from "@aurotrone/gateway-protocol";
 
 export type MarkdownHumanMentionToken = { marker: string; profileId: string; label: string };
 

@@ -1,4 +1,4 @@
-import { asNonArrayRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asNonArrayRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { McpCodexToolApprovalMode, McpServerConfig } from "../config/types.mcp.js";
 import {
   MCP_LOOPBACK_BEARER_HEADER,

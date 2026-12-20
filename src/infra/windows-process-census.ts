@@ -1,7 +1,7 @@
-import { ProcSafeError } from "@o/proc-safe/errors";
-import { readProcessIdentity } from "@o/proc-safe/identity";
-import { listProcesses } from "@o/proc-safe/inspect";
-import { PinnedProcess } from "@o/proc-safe/windows-job";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
+import { readProcessIdentity } from "@aurotrone/proc-safe/identity";
+import { listProcesses } from "@aurotrone/proc-safe/inspect";
+import { PinnedProcess } from "@aurotrone/proc-safe/windows-job";
 
 export function readWindowsProcessCensus(timeoutMs: number) {
   return listProcesses({ timeoutMs, includeCommand: true }).flatMap(

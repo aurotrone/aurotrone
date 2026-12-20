@@ -1,5 +1,5 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import type { CronScheduledToolCallerOrigin } from "../cron/scheduled-tool-policy.js";
 import {

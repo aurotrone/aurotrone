@@ -1,4 +1,4 @@
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
 import { finishBootFrame } from "../app/boot-composer.ts";
 import type { ApplicationGateway } from "../app/gateway.ts";
 import { listen } from "../lib/reactive/listener.ts";

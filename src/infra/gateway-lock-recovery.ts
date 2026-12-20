@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { z } from "zod";
 import { getProcessStartTime } from "../shared/pid-alive.js";
 import { isStatePostgres } from "../state/o-state-db-engine.js";

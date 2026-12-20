@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { isNotFoundPathError } from "@o/fs-safe/path";
-import { root, type Root } from "@o/fs-safe/root";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { isNotFoundPathError } from "@aurotrone/fs-safe/path";
+import { root, type Root } from "@aurotrone/fs-safe/root";
 
 export async function observationPrefixKind(
   authority: Root,

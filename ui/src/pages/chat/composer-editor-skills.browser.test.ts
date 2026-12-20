@@ -21,12 +21,12 @@ import { composerSkillExtension } from "./components/composer-editor-skills.ts";
 function fixture(value: string, person = false) {
   replaceSlashCommands([
     {
-      key: "clawhub",
-      name: "clawhub",
+      key: "aurohub",
+      name: "aurohub",
       description: "Find skills",
       source: "skill",
       skillReferenceable: true,
-      skillDisplayName: "ClawHub",
+      skillDisplayName: "AuroHub",
     },
   ]);
   const surface = document.createElement("div");
@@ -63,7 +63,7 @@ afterEach(() => replaceSlashCommands(buildFallbackSlashCommands()));
 
 it("reveals a fenced session reference when only its opening fence is removed", async () => {
   const f = fixture(
-    "Use $clawhub\n~~~\n[Design notes](/chat?session=agent:main:design-notes)\n~~~",
+    "Use $aurohub\n~~~\n[Design notes](/chat?session=agent:main:design-notes)\n~~~",
   );
   await expect.poll(f.chip).not.toBeNull();
   const session = () => f.surface.querySelector(".markdown-session-link--titled");
@@ -74,7 +74,7 @@ it("reveals a fenced session reference when only its opening fence is removed", 
 });
 
 it("restores the selected draft text as soon as the rich composer regains focus", async () => {
-  const f = fixture("Use $clawhub later");
+  const f = fixture("Use $aurohub later");
   await expect.poll(f.chip).not.toBeNull();
   focusComposerInput(f.input);
   const end = f.input.value.length;
@@ -91,9 +91,9 @@ it("restores the selected draft text as soon as the rich composer regains focus"
 });
 
 it("uses atomic selection, deletion, undo, clipboard text and boundary typing for skill names", async () => {
-  const f = fixture("@Alex use $clawhub now", true);
+  const f = fixture("@Alex use $aurohub now", true);
   await expect.poll(f.chip).not.toBeNull();
-  expect(f.chip()!.textContent).toBe("ClawHub");
+  expect(f.chip()!.textContent).toBe("AuroHub");
   expect(f.chip()!.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
   focusComposerInput(f.input);
   selectComposerInput(f.input, 12, 12);
@@ -101,38 +101,38 @@ it("uses atomic selection, deletion, undo, clipboard text and boundary typing fo
   selectComposerInput(f.input, 10, 18);
   expect(
     f.view().state.sliceDoc(f.view().state.selection.main.from, f.view().state.selection.main.to),
-  ).toBe("$clawhub");
+  ).toBe("$aurohub");
   const clipboard = new DataTransfer();
   f.view().contentDOM.dispatchEvent(
     new ClipboardEvent("copy", { bubbles: true, cancelable: true, clipboardData: clipboard }),
   );
-  expect(clipboard.getData("text/plain")).toBe("$clawhub");
+  expect(clipboard.getData("text/plain")).toBe("$aurohub");
   await userEvent.keyboard("{Backspace}");
   expect(f.input.value).toBe("@Alex use  now");
   expect(f.chip()).toBeNull();
   expect(undo(f.view())).toBe(true);
-  expect(f.chip()!.textContent).toBe("ClawHub");
+  expect(f.chip()!.textContent).toBe("AuroHub");
   expect(redo(f.view())).toBe(true);
   expect(f.chip()).toBeNull();
   undo(f.view());
   selectComposerInput(f.input, 18, 18);
   await userEvent.keyboard("please");
-  expect(f.input.value).toBe("@Alex use $clawhub please now");
-  expect(f.chip()!.textContent).toBe("ClawHub");
+  expect(f.input.value).toBe("@Alex use $aurohub please now");
+  expect(f.chip()!.textContent).toBe("AuroHub");
   expect(f.surface.querySelector(".chat-composer-mention")?.textContent).toContain("Alex");
 });
 
 it("keeps plain typing native, then activates on a completed or pasted known skill", async () => {
   const f = fixture("");
   focusComposerInput(f.input);
-  await userEvent.keyboard("Use $clawhub");
+  await userEvent.keyboard("Use $aurohub");
   expect(readComposerEditor(f.input)).toBeUndefined();
   await userEvent.keyboard(" ");
   await expect.poll(f.chip).not.toBeNull();
-  expect(f.input.value).toBe("Use $clawhub ");
+  expect(f.input.value).toBe("Use $aurohub ");
   const pasted = fixture("");
   focusComposerInput(pasted.input);
-  pasted.input.value = "$clawhub";
+  pasted.input.value = "$aurohub";
   pasted.input.dispatchEvent(
     new InputEvent("input", { bubbles: true, inputType: "insertFromPaste" }),
   );
@@ -140,24 +140,24 @@ it("keeps plain typing native, then activates on a completed or pasted known ski
   expect(undo(pasted.view())).toBe(true);
   expect(pasted.input.value).toBe("");
   expect(redo(pasted.view())).toBe(true);
-  expect(pasted.chip()?.textContent).toBe("ClawHub");
+  expect(pasted.chip()?.textContent).toBe("AuroHub");
 });
 
 it("leaves code, escaped dollars, shell variables and unknown skills literal", async () => {
   const f = fixture(
-    "$HOME $unknown \\$clawhub \u0060$clawhub\u0060\n\u0060\u0060\u0060\n$clawhub\n\u0060\u0060\u0060",
+    "$HOME $unknown \\$aurohub \u0060$aurohub\u0060\n\u0060\u0060\u0060\n$aurohub\n\u0060\u0060\u0060",
   );
   await new Promise<void>((resolve) => {
     requestAnimationFrame(() => resolve());
   });
   expect(readComposerEditor(f.input)).toBeUndefined();
-  f.input.value += "\n$clawhub ";
+  f.input.value += "\n$aurohub ";
   syncComposerInput(f.input);
   await expect.poll(f.chip).not.toBeNull();
   expect(f.surface.querySelectorAll(".chat-composer-skill")).toHaveLength(1);
 });
 
-it.each(["$clawhub ", "`code` $clawhub prose ", "~~~\ncode\n~~~\n\n$clawhub prose "])(
+it.each(["$aurohub ", "`code` $aurohub prose ", "~~~\ncode\n~~~\n\n$aurohub prose "])(
   "retains skill DOM without rescanning ordinary edits in %s",
   async (prefix) => {
     const f = fixture(prefix);
@@ -201,16 +201,16 @@ it.each([false, true])(
     }
     focusComposerInput(f.input);
     selectComposerInput(f.input, f.input.value.length, f.input.value.length);
-    await userEvent.keyboard("Use $clawhub");
+    await userEvent.keyboard("Use $aurohub");
     expect(f.chip()).toBeNull();
     expect(f.input.selectionStart).toBe(f.input.value.length);
-    await userEvent.keyboard("{ArrowLeft}".repeat("$clawhub".length));
-    await expect.poll(() => f.chip()?.textContent).toBe("ClawHub");
+    await userEvent.keyboard("{ArrowLeft}".repeat("$aurohub".length));
+    await expect.poll(() => f.chip()?.textContent).toBe("AuroHub");
     if (!rich) {
       expect(undo(f.view())).toBe(true);
-      expect(f.input.value).toBe("Use $clawhu");
+      expect(f.input.value).toBe("Use $aurohu");
       expect(redo(f.view())).toBe(true);
-      expect(f.input.value).toBe("Use $clawhub");
+      expect(f.input.value).toBe("Use $aurohub");
     }
   },
 );
@@ -272,10 +272,10 @@ it("reconciles unchanged native and rich drafts when the catalog arrives, rename
 });
 
 it("keeps single-line prose edits local and reparses combined indentation", async () => {
-  const f = fixture("$clawhub ");
+  const f = fixture("$aurohub ");
   await expect.poll(f.chip).not.toBeNull();
   const state = EditorState.create({
-    doc: "$clawhub " + "a".repeat(65_536),
+    doc: "$aurohub " + "a".repeat(65_536),
     extensions: composerSkillExtension(f.input),
   });
   const doc = state.doc;
@@ -290,9 +290,9 @@ it("keeps single-line prose edits local and reparses combined indentation", asyn
   } finally {
     read.mockRestore();
   }
-  f.input.value = "Intro\n\n  $clawhub";
+  f.input.value = "Intro\n\n  $aurohub";
   syncComposerInput(f.input);
-  await expect.poll(() => f.view().state.doc.toString()).toBe("Intro\n\n  $clawhub");
+  await expect.poll(() => f.view().state.doc.toString()).toBe("Intro\n\n  $aurohub");
   expect(f.chip()).not.toBeNull();
   f.view().dispatch({
     changes: [
@@ -300,27 +300,27 @@ it("keeps single-line prose edits local and reparses combined indentation", asyn
       { from: 8, insert: " " },
     ],
   });
-  expect(f.input.value).toBe("Intro\n\n    $clawhub");
+  expect(f.input.value).toBe("Intro\n\n    $aurohub");
   expect(f.chip()).toBeNull();
 });
 
 it("matches canonical skill parsing after structural and ordinary owner edits", () => {
   const f = fixture("");
   const documents = [
-    "Intro $clawhub after",
-    "$clawhub" + ":".repeat(64),
-    "\\ $clawhub",
-    "Intro \u0060x\u0060 $clawhub \u0060\u0060tail\u0060\u0060",
-    "Intro\n\n    $clawhub\n\nAfter $clawhub",
-    "~~~ js\n$clawhub\n~~~\n$clawhub",
-    "1. \u0060code\n   $clawhub\u0060\n$clawhub",
-    "Intro \u0060code\n=====\n$clawhub\u0060",
-    "Intro \u0060code\n_____\n$clawhub\u0060",
-    "a | b\n:--- | ---:\n$clawhub | \u0060code\u0060",
-    "![\u0060$clawhub\u0060][label]\n\n[label]: /asset\n$clawhub",
-    "/say $clawhub",
+    "Intro $aurohub after",
+    "$aurohub" + ":".repeat(64),
+    "\\ $aurohub",
+    "Intro \u0060x\u0060 $aurohub \u0060\u0060tail\u0060\u0060",
+    "Intro\n\n    $aurohub\n\nAfter $aurohub",
+    "~~~ js\n$aurohub\n~~~\n$aurohub",
+    "1. \u0060code\n   $aurohub\u0060\n$aurohub",
+    "Intro \u0060code\n=====\n$aurohub\u0060",
+    "Intro \u0060code\n_____\n$aurohub\u0060",
+    "a | b\n:--- | ---:\n$aurohub | \u0060code\u0060",
+    "![\u0060$aurohub\u0060][label]\n\n[label]: /asset\n$aurohub",
+    "/say $aurohub",
   ];
-  const insertions = ["x", " ", "", "\n", "\u0060", "[", "\\", "$clawhub", "   "];
+  const insertions = ["x", " ", "", "\n", "\u0060", "[", "\\", "$aurohub", "   "];
   for (const document of documents) {
     const initial = EditorState.create({
       doc: document,

@@ -1,5 +1,5 @@
 import type { ServerResponse } from "node:http";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { writeOpenAiResponsesSse } from "./openai-responses-sse.js";
 
 export function writeOpenAiResponsesItem(

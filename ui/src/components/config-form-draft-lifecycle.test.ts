@@ -1,4 +1,4 @@
-import * as schemaValidation from "@o/normalization-core/json-schema";
+import * as schemaValidation from "@aurotrone/normalization-core/json-schema";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import {
   connectionSchemaFixture,

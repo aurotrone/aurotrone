@@ -1,4 +1,4 @@
-import { createIcaclsResetCommand, formatIcaclsResetCommand } from "@o/fs-safe/advanced";
+import { createIcaclsResetCommand, formatIcaclsResetCommand } from "@aurotrone/fs-safe/advanced";
 import { describe, expect, it } from "vitest";
 
 const DEFAULT_ICACLS = "C:\\Windows\\System32\\icacls.exe";

@@ -1,5 +1,5 @@
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { readNodePermissionRequest } from "../../../../packages/gateway-protocol/src/node-permissions.js";
 import { isExecLikeToolName } from "../../../../src/agents/tool-error-summary.ts";
 import {

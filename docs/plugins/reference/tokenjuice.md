@@ -14,8 +14,8 @@ Compacts exec and bash tool results with tokenjuice reducers.
 
 ## Distribution
 
-- Package: `@o/tokenjuice`
-- Install route: npm or ClawHub: `@o/tokenjuice`
+- Package: `@aurotrone/tokenjuice`
+- Install route: npm or AuroHub: `@aurotrone/tokenjuice`
 
 ## Surface
 

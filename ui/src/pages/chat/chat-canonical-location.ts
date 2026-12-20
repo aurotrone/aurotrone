@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { sameRouteLocation } from "../../app-route-paths.ts";
 import { locationWithoutDraft } from "./route-draft.ts";
 

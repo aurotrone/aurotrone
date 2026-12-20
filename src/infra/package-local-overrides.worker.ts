@@ -14,15 +14,15 @@ if (
   throw new Error("Local override publication requires its retained runtime and paths");
 }
 
-const { configureFsSafeNative }: typeof import("@o/fs-safe/config") = await import(
+const { configureFsSafeNative }: typeof import("@aurotrone/fs-safe/config") = await import(
   configUrl
 );
 configureFsSafeNative({ mode: "require" });
-const { root }: typeof import("@o/fs-safe/root") = await import(rootUrl);
-const { publishFileExclusive }: typeof import("@o/fs-safe/durability") = await import(
+const { root }: typeof import("@aurotrone/fs-safe/root") = await import(rootUrl);
+const { publishFileExclusive }: typeof import("@aurotrone/fs-safe/durability") = await import(
   durabilityUrl
 );
-const { FsSafeError }: typeof import("@o/fs-safe/errors") = await import(errorsUrl);
+const { FsSafeError }: typeof import("@aurotrone/fs-safe/errors") = await import(errorsUrl);
 const packageFs = await root(rootDir, { hardlinks: "reject", symlinks: "reject" });
 const source = await packageFs.open(sourcePath);
 try {

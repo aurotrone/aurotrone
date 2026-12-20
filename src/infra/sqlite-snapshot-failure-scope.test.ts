@@ -1,4 +1,4 @@
-import { createRetainedOperation } from "@o/worker-runtime/lifecycle";
+import { createRetainedOperation } from "@aurotrone/worker-runtime/lifecycle";
 import { expect, it } from "vitest";
 import { withSqliteSnapshotFailureScope } from "./sqlite-error-diagnostics.js";
 import { settleSqliteSnapshotRequest } from "./sqlite-readonly-location-cleanup.js";

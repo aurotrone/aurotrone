@@ -6,7 +6,7 @@ import {
   canonicalModelFamily,
   canonicalModelKey,
   compareModelRecency,
-} from "@o/model-catalog-core";
+} from "@aurotrone/model-catalog-core";
 import { createTwoFilesPatch } from "diff";
 import { z } from "zod";
 import { resolveRepoRoot } from "./lib/repo-root.mjs";

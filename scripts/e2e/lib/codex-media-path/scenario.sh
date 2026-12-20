@@ -16,9 +16,9 @@ export AUROTRONE_CODEX_MEDIA_PATH_APP_SERVER_LOG="/tmp/o-codex-media-path-app-se
 
 PORT="${PORT:?missing PORT}"
 TOKEN="${AUROTRONE_GATEWAY_TOKEN:?missing AUROTRONE_GATEWAY_TOKEN}"
-PLUGIN_SPEC="${AUROTRONE_CODEX_MEDIA_PATH_PLUGIN_SPEC:-npm:@o/codex}"
+PLUGIN_SPEC="${AUROTRONE_CODEX_MEDIA_PATH_PLUGIN_SPEC:-npm:@aurotrone/codex}"
 if [[ -z "${AUROTRONE_CODEX_MEDIA_PATH_PLUGIN_SPEC:-}" && -n "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ]]; then
-  PLUGIN_SPEC="npm:@o/codex@${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_CANDIDATE_VERSION:?missing candidate version}"
+  PLUGIN_SPEC="npm:@aurotrone/codex@${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_CANDIDATE_VERSION:?missing candidate version}"
 fi
 GATEWAY_LOG="/tmp/o-codex-media-path-gateway.log"
 CLIENT_LOG="/tmp/o-codex-media-path-client.log"
@@ -46,7 +46,7 @@ rm -f "$AUROTRONE_CODEX_MEDIA_PATH_APP_SERVER_LOG"
 
 o_e2e_enable_o_cli_timeout
 o_prepublish_plugin_registry_start_mounted \
-  /tmp/o-codex-media-path-registry plugin_registry_pid '["@o/codex"]'
+  /tmp/o-codex-media-path-registry plugin_registry_pid '["@aurotrone/codex"]'
 
 echo "Installing Codex plugin: $PLUGIN_SPEC"
 o_e2e_fixture_plugin_command aurotrone -- plugins install "$PLUGIN_SPEC" --force >"$PLUGIN_INSTALL_LOG" 2>&1

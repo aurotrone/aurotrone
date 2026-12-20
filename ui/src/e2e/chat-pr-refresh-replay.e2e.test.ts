@@ -40,7 +40,7 @@ suite.define(() => {
       repo: "aurotrone",
       branch: "fixture/review-refresh",
       title: "Synthetic review refresh proof",
-      url: "https://github.com/o/o/pull/111532",
+      url: "https://github.com/aurotrone/aurotrone/pull/111532",
       state: "open",
     };
     const snapshot = async (state: string) => {

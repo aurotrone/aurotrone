@@ -1,6 +1,6 @@
-import { basenameFromAnyPath } from "@o/media-core/file-name";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { basenameFromAnyPath } from "@aurotrone/media-core/file-name";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { ReplyMediaAttachment } from "../shared/reply-payload.types.js";
 import { sanitizeForPromptLiteral } from "./sanitize-for-prompt.js";
 

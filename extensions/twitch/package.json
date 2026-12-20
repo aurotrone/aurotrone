@@ -1,10 +1,10 @@
 {
-  "name": "@o/twitch",
+  "name": "@aurotrone/twitch",
   "version": "2026.12.15",
   "description": "Aurotrone Twitch channel plugin for chat and moderation workflows.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -14,7 +14,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
@@ -25,8 +25,8 @@
       "configPromotion": true
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/twitch",
-      "npmSpec": "@o/twitch",
+      "aurohubSpec": "aurohub:@aurotrone/twitch",
+      "npmSpec": "@aurotrone/twitch",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.4.10"
     },
@@ -58,7 +58,7 @@
     },
     "release": {
       "bundleRuntimeDependencies": false,
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

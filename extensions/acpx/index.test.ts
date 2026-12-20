@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createAcpRuntime } from "acpx/runtime";
+import { createAcpRuntime } from "@aurotrone/acpx-cli/runtime";
 import {
   getAcpRuntimeBackend,
   unregisterAcpRuntimeBackend,
@@ -53,8 +53,8 @@ const { realRuntime, startMock, stopMock, createServiceMock, nativePrograms } = 
   };
 });
 
-vi.mock("acpx/agent-registry", async (importActual) => {
-  const actual = await importActual<typeof import("acpx/agent-registry")>();
+vi.mock("@aurotrone/acpx-cli/agent-registry", async (importActual) => {
+  const actual = await importActual<typeof import("@aurotrone/acpx-cli/agent-registry")>();
   return {
     createAgentRegistry: (options: Parameters<typeof actual.createAgentRegistry>[0]) =>
       actual.createAgentRegistry({
@@ -70,8 +70,8 @@ vi.mock("acpx/agent-registry", async (importActual) => {
   };
 });
 
-vi.mock("acpx/runtime", async (importActual) => {
-  const actual = await importActual<typeof import("acpx/runtime")>();
+vi.mock("@aurotrone/acpx-cli/runtime", async (importActual) => {
+  const actual = await importActual<typeof import("@aurotrone/acpx-cli/runtime")>();
   return { ...actual, createAcpRuntime: vi.fn(actual.createAcpRuntime) };
 });
 

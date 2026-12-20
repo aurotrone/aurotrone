@@ -1,7 +1,7 @@
 {
-  "name": "@o/reef",
+  "name": "@aurotrone/reef",
   "version": "2026.12.15",
-  "description": "Aurotrone Reef channel plugin — guarded end-to-end encrypted claw-to-claw messaging",
+  "description": "Aurotrone Reef channel plugin — guarded end-to-end encrypted auro-to-auro messaging",
   "type": "module",
   "dependencies": {
     "@noble/ciphers": "2.4.0",
@@ -21,10 +21,10 @@
       "id": "reef",
       "label": "Reef",
       "selectionLabel": "Reef",
-      "detailLabel": "Reef guarded claw channel",
+      "detailLabel": "Reef guarded auro channel",
       "docsPath": "/channels/reef",
       "docsLabel": "reef",
-      "blurb": "Guarded end-to-end encrypted claw messaging.",
+      "blurb": "Guarded end-to-end encrypted auro messaging.",
       "systemImage": "message.badge",
       "setup": {
         "fields": []
@@ -32,6 +32,6 @@
     }
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   }
 }

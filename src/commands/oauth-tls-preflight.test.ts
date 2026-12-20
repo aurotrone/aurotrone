@@ -1,4 +1,4 @@
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { runOpenAIOAuthTlsPreflight } from "../plugins/provider-openai-chatgpt-oauth-tls.js";
 

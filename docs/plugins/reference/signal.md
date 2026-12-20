@@ -14,8 +14,8 @@ Aurotrone Signal channel plugin.
 
 ## Distribution
 
-- Package: `@o/signal`
-- Install route: npm or ClawHub: `@o/signal`
+- Package: `@aurotrone/signal`
+- Install route: npm or AuroHub: `@aurotrone/signal`
 
 ## Surface
 

@@ -1,5 +1,5 @@
-import { maxBytesForKind, mediaKindFromMime, type MediaKind } from "@o/media-core/constants";
-import { normalizeMimeType } from "@o/media-core/mime";
+import { maxBytesForKind, mediaKindFromMime, type MediaKind } from "@aurotrone/media-core/constants";
+import { normalizeMimeType } from "@aurotrone/media-core/mime";
 import { WEBCHAT_LOCAL_MEDIA_MAX_BYTES } from "../media/configured-max-bytes.js";
 
 export type ManagedMediaKind = Extract<MediaKind, "image" | "audio" | "video" | "document">;

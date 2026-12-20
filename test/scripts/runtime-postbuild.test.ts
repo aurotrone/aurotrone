@@ -4,7 +4,7 @@ import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { isPathInside } from "@o/fs-safe/path";
+import { isPathInside } from "@aurotrone/fs-safe/path";
 import { create as createTar } from "tar/raw";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { createNativeTypeScriptParser } from "../../scripts/lib/native-typescript.mts";
@@ -95,7 +95,7 @@ function assetPackage(
   options: { name?: string; entry?: string; external?: boolean; dependency?: string } = {},
 ) {
   return JSON.stringify({
-    name: options.name ?? "@o/diffs",
+    name: options.name ?? "@aurotrone/diffs",
     ...(options.dependency ? { dependencies: { [options.dependency]: "1.0.0" } } : {}),
     aurotrone: {
       ...(options.external ? {} : { extensions: [options.entry ?? "./index.ts"] }),
@@ -252,7 +252,7 @@ describe("runtime postbuild static assets", () => {
       packageDir,
       "package.json",
       assetPackage("./assets/runtime.js", "assets/runtime.js", {
-        name: "@o/external-demo",
+        name: "@aurotrone/external-demo",
         external: true,
       }),
     );
@@ -657,7 +657,7 @@ describe("runtime postbuild static assets", () => {
       for (const chunk of release.chunks) {
         const loaded = await load(rootDir, `dist/${chunk.path}`);
         for (const { exported, origin } of chunk.exports) {
-          if (origin.module === "@o/fs-safe/path" && origin.symbol === "isPathInside") {
+          if (origin.module === "@aurotrone/fs-safe/path" && origin.symbol === "isPathInside") {
             // This bridge re-exports the dependency itself, not a fixture stub.
             expect(loaded[exported]).toBe(isPathInside);
             continue;

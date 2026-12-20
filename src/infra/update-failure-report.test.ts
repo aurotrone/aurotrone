@@ -46,7 +46,7 @@ it.each(["created", "not-found", "unavailable"] as const)(
   "reconciles %s without creating an issue",
   async (status) => {
     const prepared = await prepareUpdateFailureReport(failedUpdateRun());
-    const url = "https://github.com/o/o/issues/123";
+    const url = "https://github.com/aurotrone/aurotrone/issues/123";
     vi.spyOn(github, "reconcileGithubIssue").mockResolvedValue(
       status === "created" ? { status, url } : { status },
     );
@@ -62,7 +62,7 @@ it.each(["created", "not-found", "unavailable"] as const)(
 );
 
 it.each([
-  { status: "created", url: "https://github.com/o/o/issues/123" },
+  { status: "created", url: "https://github.com/aurotrone/aurotrone/issues/123" },
   { status: "outcome-unknown", reason: "creation-outcome-unknown" },
   { status: "fallback-unavailable", cause: "cli-unavailable", reason: "fallback-url-too-long" },
 ] as const)("preserves transport outcome $status", async (outcome) => {

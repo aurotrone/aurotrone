@@ -1,5 +1,5 @@
 import "../../styles/logs.css";
-import type { LogsTailResult } from "@o/gateway-protocol";
+import type { LogsTailResult } from "@aurotrone/gateway-protocol";
 import { createMemo, createSignal, createStore, onSettled } from "solid-js";
 import { fnv1aUtf16 } from "../../../../src/shared/fnv1a.js";
 import { gatewayPresentationScope } from "../../app/gateway-presentation-scope.ts";

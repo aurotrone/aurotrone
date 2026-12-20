@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
 import { pathExists } from "../infra/fs-safe.js";
@@ -14,7 +14,7 @@ import type { PluginManifestRecord } from "./manifest-registry.js";
 import type { PluginBundleFormat } from "./manifest-types.js";
 import { resolvePackageExtensionEntries, type PackageManifest } from "./manifest.js";
 import {
-  resolveTrustedSourceLinkedOfficialClawHubInstall,
+  resolveTrustedSourceLinkedOfficialAuroHubInstall,
   resolveTrustedSourceLinkedOfficialNpmInstall,
 } from "./official-external-install-records.js";
 import { validatePackageExtensionEntriesForInstall } from "./package-entry-resolution.js";
@@ -31,7 +31,7 @@ export type PluginPayloadSmokeResult = {
   failures: PluginPayloadSmokeFailure[];
 };
 
-const TRACKED_SOURCES: ReadonlySet<string> = new Set(["npm", "clawhub", "git", "marketplace"]);
+const TRACKED_SOURCES: ReadonlySet<string> = new Set(["npm", "aurohub", "git", "marketplace"]);
 
 export type MissingPluginInstallPayload = {
   pluginId: string;
@@ -72,10 +72,10 @@ export async function collectMissingPluginInstallPayloads(params: {
       pluginId,
       record,
     })?.npmSpec;
-    const officialClawHubSpec = resolveTrustedSourceLinkedOfficialClawHubInstall({
+    const officialAuroHubSpec = resolveTrustedSourceLinkedOfficialAuroHubInstall({
       pluginId,
       record,
-    })?.clawhubSpec;
+    })?.aurohubSpec;
     if (normalizedPluginConfig && params.config) {
       const enableState = resolveEffectiveEnableState({
         id: pluginId,
@@ -83,7 +83,7 @@ export async function collectMissingPluginInstallPayloads(params: {
         config: normalizedPluginConfig,
         rootConfig: params.config,
       });
-      if (!enableState.enabled && !officialNpmSpec && !officialClawHubSpec) {
+      if (!enableState.enabled && !officialNpmSpec && !officialAuroHubSpec) {
         continue;
       }
     }
@@ -201,7 +201,7 @@ export async function runPluginPayloadSmokeCheckForManifestRecords(params: {
       {
         source: plugin.format === "bundle" ? "marketplace" : "npm",
         installPath: plugin.rootDir,
-        ...(plugin.format === "bundle" ? { clawhubFamily: "bundle-plugin" as const } : {}),
+        ...(plugin.format === "bundle" ? { aurohubFamily: "bundle-plugin" as const } : {}),
       } satisfies PluginInstallRecord,
     ]),
   );
@@ -357,7 +357,7 @@ async function validatePackagePayload(params: {
 function isBundleInstallRecord(record: PluginInstallRecord): boolean {
   return (
     // SAFETY: Persisted bundle records may carry legacy format metadata outside the current type.
-    (record as { format?: unknown }).format === "bundle" || record.clawhubFamily === "bundle-plugin"
+    (record as { format?: unknown }).format === "bundle" || record.aurohubFamily === "bundle-plugin"
   );
 }
 

@@ -11,7 +11,7 @@ import {
   memberScopeDigest,
   nativeMlDsa87,
   nativeRecoveryMlDsa87,
-  prepareClawBinding,
+  prepareAuroBinding,
   prepareGrantSnapshot,
   proveJoin,
   randomBytes,
@@ -36,7 +36,7 @@ import { mentionRoles, SESSION_KEY, withMentionInbox } from "../mention-inbox.te
 import { identifiedClient } from "../server-methods/sessions-sharing.test-support.js";
 import { projectSessionMemberProfiles } from "../session-member-profile.js";
 import { createOIdAuthority } from "./authority.js";
-import { emptyRecord, readStoredClaw, writeStoredClaw } from "./claw-store.js";
+import { emptyRecord, readStoredAuro, writeStoredAuro } from "./auro-store.js";
 import { advance, type ClientRecoveryTrustSource } from "./client-recovery-operations.js";
 import { ownerScopeDigest } from "./live-authority-inventory.js";
 import type { MembershipActor } from "./live-membership.js";
@@ -73,7 +73,7 @@ async function setup(config?: ReturnType<typeof mentionRoles>) {
   );
   const gatewayKey = bytesToBase64url((await nativeMlDsa87.generate()).publicKey);
   const { context, kit, publicKey } = await issueOwnerKit(
-    { accountId: "owner", clawId: "claw", generation: "g1" },
+    { accountId: "owner", auroId: "auro", generation: "g1" },
     await gatewayKeyId(gatewayKey),
     nativeRecoveryMlDsa87,
   );
@@ -95,17 +95,17 @@ async function setup(config?: ReturnType<typeof mentionRoles>) {
       nodes: [],
     },
   );
-  const { binding, bindingDigest } = await prepareClawBinding({
+  const { binding, bindingDigest } = await prepareAuroBinding({
     kind: "setup",
-    initial: { ...context, hostname: "claw.example.test" },
+    initial: { ...context, hostname: "auro.example.test" },
     gatewayKey,
     ownerKey: publicKey,
     grantDigest,
     challenge: randomDigest(),
     audience: "discovery.example.test",
   });
-  const { clawId, generation, rootPin } = binding;
-  const trust = await advance(undefined, { clawId, generation, rootPin, bindingDigest }, [
+  const { auroId, generation, rootPin } = binding;
+  const trust = await advance(undefined, { auroId, generation, rootPin, bindingDigest }, [
     { registration: { ...registration, bindingDigest }, devices: [], pending: null },
   ]);
   trust.publicBinding = binding;
@@ -124,15 +124,15 @@ async function setup(config?: ReturnType<typeof mentionRoles>) {
       },
     },
   };
-  await writeStoredClaw({
-    ...emptyRecord(clawId),
+  await writeStoredAuro({
+    ...emptyRecord(auroId),
     hostname: binding.hostname,
     client_trust: trust,
   });
   const run = Symbol("run");
   const instance = Symbol("registration");
   const clientRecovery: ClientRecoveryTrustSource = {
-    exclusiveRegistration: { run, current: () => ({ run, instance, bindingDigest, clawId }) },
+    exclusiveRegistration: { run, current: () => ({ run, instance, bindingDigest, auroId }) },
     authenticatedAccount: () => null,
     approvedRegistration: () => null,
     liveGrant: () => null,
@@ -141,7 +141,7 @@ async function setup(config?: ReturnType<typeof mentionRoles>) {
   const reduced = vi.fn(async (_profileId: string) => {});
   const open = () =>
     createOIdAuthority(
-      { read: readStoredClaw, write: writeStoredClaw, clientRecovery },
+      { read: readStoredAuro, write: writeStoredAuro, clientRecovery },
       () => true,
       reduced,
     );
@@ -175,7 +175,7 @@ async function setup(config?: ReturnType<typeof mentionRoles>) {
     const secret = new URLSearchParams(new URL(created.url).hash.slice(1)).get("secret")!;
     const { signer } = await createBrowserDevice(nativeMlDsa87);
     const request = {
-      clawId,
+      auroId,
       generation,
       bindingDigest,
       inviteId,
@@ -301,9 +301,9 @@ it("preserves same-scope peers and refuses a duplicate endpoint or eleventh devi
   expect(subject().devices[0]).toBe(original);
   expect(subject().devices).toHaveLength(MAX_MEMBER_PEER_KEYS);
   const extra = await invite("reader");
-  const full = await readStoredClaw();
+  const full = await readStoredAuro();
   await expect(extra.approve()).rejects.toThrow(/device/i);
-  expect(await readStoredClaw()).toEqual(full);
+  expect(await readStoredAuro()).toEqual(full);
   expect(reduced).not.toHaveBeenCalled();
 });
 

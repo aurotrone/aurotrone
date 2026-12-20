@@ -14,7 +14,7 @@ const RELEASE_PRIORITY_WORKFLOWS = Object.freeze([
   "CodeQL Android Critical Security",
   "Periphery Dead Code Comment",
   "Workflow Sanity",
-  "ClawSweeper Dispatch",
+  "AuroSweeper Dispatch",
   "Maintainer Command Reactions",
 ]);
 

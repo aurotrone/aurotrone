@@ -122,7 +122,7 @@ ${adapter.bootstrap.replace(builtins.search, builtins.replacement)}
 assert.equal(Module._resolveFilename, resolveFilename);
 assert.equal(globalThis.fixtureLoaderEvaluations, undefined);
 const native = globalThis.__oStandaloneCreateRequire(createRequire, import.meta.url);
-const loaderPath = path.join(root, "node_modules/@o/plugin-loader/index.cjs");
+const loaderPath = path.join(root, "node_modules/@aurotrone/plugin-loader/index.cjs");
 assert.equal(native.cache[loaderPath], undefined);
 assert.equal(native(imageEntry).value, "embedded");
 assert.equal(native.cache[loaderPath], undefined);
@@ -144,7 +144,7 @@ console.log("lazy relocated loader");`,
   expect(fs.existsSync(path.join(moved, "runtime/node_modules/jiti"))).toBe(false);
   expect(
     fs.readFileSync(
-      path.join(moved, "runtime/node_modules/@o/plugin-loader/LICENSE"),
+      path.join(moved, "runtime/node_modules/@aurotrone/plugin-loader/LICENSE"),
       "utf8",
     ),
   ).toBe("fixture license");

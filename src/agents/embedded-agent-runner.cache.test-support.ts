@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
-import { iterateSseFrames } from "@o/ai/internal/shared";
-import { supportsClaudeInHistorySystemMessages } from "@o/llm-core/model-contracts/anthropic";
-import { stableStringify } from "@o/normalization-core";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
+import { iterateSseFrames } from "@aurotrone/ai/internal/shared";
+import { supportsClaudeInHistorySystemMessages } from "@aurotrone/llm-core/model-contracts/anthropic";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AssistantMessage } from "o/plugin-sdk/llm";
 import { expect } from "vitest";
 import {

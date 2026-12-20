@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { Server } from "node:http";
 import path from "node:path";
 import { setImmediate } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { nativeHookRelayState } from "../../agents/harness/native-hook-relay-state.js";
 import {

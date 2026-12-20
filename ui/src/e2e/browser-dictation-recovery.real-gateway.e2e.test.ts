@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { devices, type BrowserContext, type Page } from "playwright";
 import { expect, it } from "vitest";
 import WebSocket from "ws";

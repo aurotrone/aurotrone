@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { expect, it, vi } from "vitest";
 import { setRuntimeConfigSnapshot } from "../config/runtime-snapshot.js";
 import { withOTestState } from "../test-utils/o-test-state.js";
@@ -75,7 +75,7 @@ vi.mock("../process/exec.js", async (original) => {
         }
         const input = JSON.parse(String(options?.input)) as { head: string; base: string };
         const pull = {
-          html_url: `https://github.com/o/o/pull/${github.pulls.length + 1}`,
+          html_url: `https://github.com/aurotrone/aurotrone/pull/${github.pulls.length + 1}`,
           head: input.head,
           base: input.base,
         };
@@ -182,7 +182,7 @@ it("commits the remaining change, pushes HEAD to the session branch and opens on
   await withPublication(async ({ cwd, publish, remoteHead }) => {
     const published = await publish();
 
-    expect(published.url).toBe("https://github.com/o/o/pull/1");
+    expect(published.url).toBe("https://github.com/aurotrone/aurotrone/pull/1");
     expect(published.headCommit).toBe(git(cwd, "rev-parse", "HEAD"));
     expect(remoteHead()).toBe(published.headCommit);
     expect(git(cwd, "status", "--porcelain")).toBe("");
@@ -220,7 +220,7 @@ it("retries after a crash between push and PR creation without a duplicate PR", 
     const retried = await publish(pushed, approved);
 
     expect(retried).toEqual({
-      url: "https://github.com/o/o/pull/1",
+      url: "https://github.com/aurotrone/aurotrone/pull/1",
       headCommit: pushed,
     });
     expect(github.pulls).toHaveLength(1);
@@ -234,7 +234,7 @@ it("finds the PR after a lost response even when GitHub canonicalizes repository
     const published = await publish();
 
     expect(published).toEqual({
-      url: "https://github.com/o/o/pull/1",
+      url: "https://github.com/aurotrone/aurotrone/pull/1",
       headCommit: remoteHead(),
     });
     expect(github.posts).toBe(1);

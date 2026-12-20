@@ -84,7 +84,7 @@ struct ChatReplyPhaseTests {
                 Self.call("edit", at: 5),
                 Self.text("Fixed.", at: 6),
             ],
-            provider: "clawrouter",
+            provider: "aurorouter",
             model: "anthropic/claude-fable-5-2",
             served: "claude-fable-5-2")
         #expect(Self.shape(rows) == ["user", "activity:2", "Found it in the header.", "tool", "Fixed."])
@@ -116,12 +116,12 @@ struct ChatReplyPhaseTests {
 
     @Test func `the served model decides, not the route or the composer`() {
         let routed = OChatMessage(role: "assistant", content: [], timestamp: 1)
-        #expect(routed.answered(by: "clawrouter", model: "openai/gpt-5.6").isRecordedOpenAIModel)
-        #expect(routed.answered(by: "clawrouter", model: "openai/gpt-5.6", served: "gpt-5.6-2026-10-01")
+        #expect(routed.answered(by: "aurorouter", model: "openai/gpt-5.6").isRecordedOpenAIModel)
+        #expect(routed.answered(by: "aurorouter", model: "openai/gpt-5.6", served: "gpt-5.6-2026-10-01")
             .isRecordedOpenAIModel)
-        #expect(!routed.answered(by: "clawrouter", model: "openai/gpt-5.6", served: "claude-opus-5-5")
+        #expect(!routed.answered(by: "aurorouter", model: "openai/gpt-5.6", served: "claude-opus-5-5")
             .isRecordedOpenAIModel)
-        #expect(!routed.answered(by: "clawrouter", model: "openai/gpt-5.6", served: "anthropic/claude-opus-5-5")
+        #expect(!routed.answered(by: "aurorouter", model: "openai/gpt-5.6", served: "anthropic/claude-opus-5-5")
             .isRecordedOpenAIModel)
         #expect(routed.answered(by: "openai-codex", model: "gpt-5.6").isRecordedOpenAIModel)
         #expect(!routed.answered(by: "anthropic", model: "claude-opus-5-5").isRecordedOpenAIModel)

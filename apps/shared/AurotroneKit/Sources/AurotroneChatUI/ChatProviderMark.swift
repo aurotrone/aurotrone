@@ -35,7 +35,7 @@ struct ChatProviderMark: View {
 public enum ChatProviderMarks {
     private static let names: Set<String> = [
         "abacus", "abliteration", "alibaba", "amp", "antigravity", "arcee", "augment", "baseten", "bedrock",
-        "byteplus", "cerebras", "chutes", "claude", "clawrouter", "cloudflare", "codebuff", "codex", "cohere",
+        "byteplus", "cerebras", "chutes", "claude", "aurorouter", "cloudflare", "codebuff", "codex", "cohere",
         "comfy", "commandcode", "copilot", "crof", "crossmodel", "cursor", "deepgram", "deepinfra", "deepseek",
         "devin", "doubao", "elevenlabs", "factory", "fal", "featherless", "fireworks", "gemini", "grok", "groq",
         "huggingface", "jetbrains", "kilo", "kimi", "kiro", "litellm", "llamacpp", "llmproxy", "lmstudio",

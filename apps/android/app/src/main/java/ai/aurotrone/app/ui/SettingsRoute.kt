@@ -2,7 +2,7 @@ package ai.o.app.ui
 
 import ai.o.app.i18n.NativeText
 import ai.o.app.i18n.nativeText
-import ai.o.app.ui.design.ClawIcons
+import ai.o.app.ui.design.AuroIcons
 import androidx.compose.ui.graphics.vector.ImageVector
 
 internal enum class SettingsCategory(
@@ -21,27 +21,27 @@ internal enum class SettingsRoute(
   val icon: ImageVector,
   val category: SettingsCategory?,
 ) {
-  Home(nativeText("Settings"), ClawIcons.Settings, null),
-  Profile(nativeText("Profile"), ClawIcons.Profile, SettingsCategory.Personal),
-  Voice(nativeText("Voice"), ClawIcons.Mic, SettingsCategory.Phone),
-  Agents(nativeText("Agents"), ClawIcons.Agents, SettingsCategory.Workspace),
-  ProvidersModels(nativeText("Providers & Models"), ClawIcons.Providers, SettingsCategory.Configuration),
-  Approvals(nativeText("Approvals"), ClawIcons.Approvals, SettingsCategory.Configuration),
-  CronJobs(nativeText("Automations"), ClawIcons.Automations, SettingsCategory.Workspace),
-  Usage(nativeText("Usage"), ClawIcons.Usage, SettingsCategory.Workspace),
-  Skills(nativeText("Skills"), ClawIcons.Skills, SettingsCategory.Workspace),
-  SystemAgent(nativeText("Aurotrone"), ClawIcons.O, null),
-  NodesDevices(nativeText("Nodes & Devices"), ClawIcons.Devices, SettingsCategory.Connection),
-  Channels(nativeText("Channels"), ClawIcons.Channels, SettingsCategory.Connection),
-  Terminal(nativeText("Terminal"), ClawIcons.Terminal, SettingsCategory.Workspace),
-  Desktop(nativeText("Desktop"), ClawIcons.Desktop, SettingsCategory.Workspace),
-  Notifications(nativeText("Notifications"), ClawIcons.Notifications, SettingsCategory.Phone),
-  PhoneCapabilities(nativeText("Phone Capabilities"), ClawIcons.Permissions, SettingsCategory.Phone),
-  Gateway(nativeText("Gateway"), ClawIcons.Gateway, SettingsCategory.Connection),
-  Appearance(nativeText("Appearance"), ClawIcons.Appearance, SettingsCategory.Personal),
-  Health(nativeText("Health"), ClawIcons.Health, SettingsCategory.System),
-  About(nativeText("About"), ClawIcons.About, SettingsCategory.System),
-  Licenses(nativeText("Licenses"), ClawIcons.Licenses, SettingsCategory.System),
+  Home(nativeText("Settings"), AuroIcons.Settings, null),
+  Profile(nativeText("Profile"), AuroIcons.Profile, SettingsCategory.Personal),
+  Voice(nativeText("Voice"), AuroIcons.Mic, SettingsCategory.Phone),
+  Agents(nativeText("Agents"), AuroIcons.Agents, SettingsCategory.Workspace),
+  ProvidersModels(nativeText("Providers & Models"), AuroIcons.Providers, SettingsCategory.Configuration),
+  Approvals(nativeText("Approvals"), AuroIcons.Approvals, SettingsCategory.Configuration),
+  CronJobs(nativeText("Automations"), AuroIcons.Automations, SettingsCategory.Workspace),
+  Usage(nativeText("Usage"), AuroIcons.Usage, SettingsCategory.Workspace),
+  Skills(nativeText("Skills"), AuroIcons.Skills, SettingsCategory.Workspace),
+  SystemAgent(nativeText("Aurotrone"), AuroIcons.O, null),
+  NodesDevices(nativeText("Nodes & Devices"), AuroIcons.Devices, SettingsCategory.Connection),
+  Channels(nativeText("Channels"), AuroIcons.Channels, SettingsCategory.Connection),
+  Terminal(nativeText("Terminal"), AuroIcons.Terminal, SettingsCategory.Workspace),
+  Desktop(nativeText("Desktop"), AuroIcons.Desktop, SettingsCategory.Workspace),
+  Notifications(nativeText("Notifications"), AuroIcons.Notifications, SettingsCategory.Phone),
+  PhoneCapabilities(nativeText("Phone Capabilities"), AuroIcons.Permissions, SettingsCategory.Phone),
+  Gateway(nativeText("Gateway"), AuroIcons.Gateway, SettingsCategory.Connection),
+  Appearance(nativeText("Appearance"), AuroIcons.Appearance, SettingsCategory.Personal),
+  Health(nativeText("Health"), AuroIcons.Health, SettingsCategory.System),
+  About(nativeText("About"), AuroIcons.About, SettingsCategory.System),
+  Licenses(nativeText("Licenses"), AuroIcons.Licenses, SettingsCategory.System),
   ;
 
   fun isAvailable(desktopObserveAvailable: Boolean): Boolean = this != Desktop || desktopObserveAvailable

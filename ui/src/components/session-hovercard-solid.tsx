@@ -1,4 +1,4 @@
-import type { ProgressCard } from "@o/gateway-protocol";
+import type { ProgressCard } from "@aurotrone/gateway-protocol";
 import type { JSX } from "@solidjs/web";
 import { createMemo, For, Show, useContext } from "solid-js";
 import type { SessionParticipant } from "../../../packages/gateway-protocol/src/schema/session-participant.js";

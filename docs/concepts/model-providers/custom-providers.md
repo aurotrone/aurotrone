@@ -66,7 +66,7 @@ switching weights under the same model ID.
 
 ### Moonshot AI (Kimi)
 
-Install `@o/moonshot-provider` before onboarding. Add an explicit `models.providers.moonshot` entry only when you need to override the base URL or model metadata:
+Install `@aurotrone/moonshot-provider` before onboarding. Add an explicit `models.providers.moonshot` entry only when you need to override the base URL or model metadata:
 
 - Provider: `moonshot`
 - Auth: `MOONSHOT_API_KEY`
@@ -178,7 +178,7 @@ In onboarding/configure model pickers, the Volcengine auth choice prefers both `
 
 BytePlus ARK provides access to the same models as Volcano Engine for international users.
 
-- Plugin: `@o/byteplus-provider`
+- Plugin: `@aurotrone/byteplus-provider`
 - Provider: `byteplus` (coding: `byteplus-plan`)
 - Auth: `BYTEPLUS_API_KEY`
 - Example model: `byteplus-plan/ark-code-latest`
@@ -187,7 +187,7 @@ BytePlus ARK provides access to the same models as Volcano Engine for internatio
 Install the official plugin and restart the Gateway:
 
 ```bash
-aurotrone plugins install @o/byteplus-provider
+aurotrone plugins install @aurotrone/byteplus-provider
 aurotrone gateway restart
 ```
 

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   activeOwnerDevices,
   DEFAULT_INACTIVITY_WINDOWS,
@@ -7,7 +7,7 @@ import {
   isAdmitted,
   isIrohEndpointKey,
   isOwnerDeviceActive,
-  linkClaw,
+  linkAuro,
   nextInactivityDrop,
   nextOwnerExpiry,
   recordSeen,
@@ -31,19 +31,19 @@ import {
   needsAllowlistUpgrade,
   upgradeNodeCollections,
   upgradeToAllowlist,
-} from "./claw-migration.js";
+} from "./auro-migration.js";
 import {
-  assertSameClawIdentity,
-  assertStoredClawText,
-  clawStoreRows,
+  assertSameAuroIdentity,
+  assertStoredAuroText,
+  auroStoreRows,
   emptyRecord,
-  readStoredClaw,
-  writeStoredClaw,
+  readStoredAuro,
+  writeStoredAuro,
   storedOwnerProfile,
   type InviteReport,
   type OIdAccount,
-  type StoredClaw,
-} from "./claw-store.js";
+  type StoredAuro,
+} from "./auro-store.js";
 import {
   createClientRecoveryOperations,
   type ClientRecoveryTrustSource,
@@ -86,7 +86,7 @@ import type { OIdTunnelPrincipal } from "./tunnel-principal.js";
 import { createUnlinkOperations } from "./unlink-operations.js";
 
 export type LinkPreparation = {
-  claw_id: string;
+  auro_id: string;
   hostname: string;
   k_srv: IrohEndpointKey;
   k_gw: Ed25519PublicKey;
@@ -111,10 +111,10 @@ export type RedemptionSender = {
 
 export function createOIdAuthority(
   store: {
-    read: () => Promise<StoredClaw | undefined>;
+    read: () => Promise<StoredAuro | undefined>;
     clear?: (assertCurrent: () => void) => Promise<void>;
     write: (
-      record: StoredClaw,
+      record: StoredAuro,
       assertCurrent?: () => void,
       roles?: readonly PreparedMemberRole[],
       onCommitted?: () => void,
@@ -122,8 +122,8 @@ export function createOIdAuthority(
     profiles?: OIdMemberProfiles;
     clientRecovery?: ClientRecoveryTrustSource;
   } = {
-    read: readStoredClaw,
-    write: writeStoredClaw,
+    read: readStoredAuro,
+    write: writeStoredAuro,
   },
   memberRolesEnabled: () => boolean = () => true,
   onMemberAccessReduced?: (profileId: string) => Promise<void>,
@@ -131,8 +131,8 @@ export function createOIdAuthority(
 ) {
   const held = registrationForRun(store.clientRecovery);
   const profiles = store.profiles ?? createCanonicalMemberProfiles(onMemberAccessReduced);
-  let record: StoredClaw | undefined;
-  let loading: Promise<StoredClaw | undefined> | undefined;
+  let record: StoredAuro | undefined;
+  let loading: Promise<StoredAuro | undefined> | undefined;
   let writeFailure: Error | undefined;
   const peopleListeners = new Set<() => void>();
   let queue: Promise<unknown> = Promise.resolve();
@@ -179,7 +179,7 @@ export function createOIdAuthority(
     }
   };
 
-  const load = async (): Promise<StoredClaw | undefined> => {
+  const load = async (): Promise<StoredAuro | undefined> => {
     assertReadable();
     loading ??= readInitial().then(
       () => record,
@@ -201,8 +201,8 @@ export function createOIdAuthority(
 
   const reconcileRejectedWrite = async (
     error: unknown,
-    previous: StoredClaw | undefined,
-    next: StoredClaw | undefined,
+    previous: StoredAuro | undefined,
+    next: StoredAuro | undefined,
   ) => {
     const failure = new Error(
       "Aurotrone ID storage outcome is uncertain; restart to reload authority",
@@ -220,12 +220,12 @@ export function createOIdAuthority(
     }
     try {
       const stored = await store.read();
-      const rows = stored && clawStoreRows(stored);
-      if (isDeepStrictEqual(rows, next && clawStoreRows(next))) {
+      const rows = stored && auroStoreRows(stored);
+      if (isDeepStrictEqual(rows, next && auroStoreRows(next))) {
         writeFailure = undefined;
         return;
       }
-      if (isDeepStrictEqual(rows, previous && clawStoreRows(previous))) {
+      if (isDeepStrictEqual(rows, previous && auroStoreRows(previous))) {
         record = previous;
         writeFailure = undefined;
       }
@@ -240,7 +240,7 @@ export function createOIdAuthority(
   };
 
   const commit = async (
-    candidate: StoredClaw,
+    candidate: StoredAuro,
     assertCurrent?: () => void,
     requestedRoles?: ReadonlyMap<string, string>,
   ) => {
@@ -305,8 +305,8 @@ export function createOIdAuthority(
     if (!trust || trust.pendingReset) {
       return undefined;
     }
-    const { clawId, generation } = trust.binding;
-    const lineage = (grantId: string) => ({ v: 2 as const, clawId, generation, grantId });
+    const { auroId, generation } = trust.binding;
+    const lineage = (grantId: string) => ({ v: 2 as const, auroId, generation, grantId });
     const node = trust.nodes?.find((n) => n.peerKey === peerKey);
     if (node) {
       return { kind: "node", peerKey, authority: lineage(node.grantId) };
@@ -339,7 +339,7 @@ export function createOIdAuthority(
       ([, device]) =>
         isOwnerDeviceActive(device, now) && device.cert.body.peer_keys.includes(peerKey),
     );
-    const source = { clawId: state.claw_id, rootPub: state.anchor.root_pub };
+    const source = { auroId: state.auro_id, rootPub: state.anchor.root_pub };
     const node = state.nodes[peerKey];
     if (node) {
       return {
@@ -379,10 +379,10 @@ export function createOIdAuthority(
   return {
     load,
 
-    retireClientTrust(clawId: string, assertRetired: () => void) {
+    retireClientTrust(auroId: string, assertRetired: () => void) {
       return serialize(async () => {
         const current = await load();
-        if (!store.clear || !current?.client_trust || current.claw_id !== clawId) {
+        if (!store.clear || !current?.client_trust || current.auro_id !== auroId) {
           return false;
         }
         const guard = () => {
@@ -472,7 +472,7 @@ export function createOIdAuthority(
     memberBrowserRequest: createBrowserRequestHandler({ serialize, load, commit }),
     inviteProfiles: profiles.inviteProfiles,
 
-    current(): StoredClaw | undefined {
+    current(): StoredAuro | undefined {
       return record;
     },
 
@@ -485,7 +485,7 @@ export function createOIdAuthority(
       return serialize(async () => {
         const current = await load();
         if (current?.authority || current?.client_trust) {
-          return { ok: false, code: "already_linked", detail: "this claw is already linked" };
+          return { ok: false, code: "already_linked", detail: "this auro is already linked" };
         }
         const next = current ?? emptyRecord(bytesToHex(randomBytes(16)));
         const hostname = params.hostname;
@@ -493,7 +493,7 @@ export function createOIdAuthority(
           await commit({ ...next, hostname }, params.guard);
         }
         return {
-          claw_id: next.claw_id,
+          auro_id: next.auro_id,
           hostname,
           k_srv: params.kSrv,
           k_gw: params.kGw,
@@ -517,9 +517,9 @@ export function createOIdAuthority(
           return { ok: false, code: "not_prepared", detail: "prepare the link first" };
         }
         if (current.authority || current.client_trust) {
-          return { ok: false, code: "already_linked", detail: "this claw is already linked" };
+          return { ok: false, code: "already_linked", detail: "this auro is already linked" };
         }
-        const linked = linkClaw({ claw_id: current.claw_id, root_pub: input.root_pub }, channel);
+        const linked = linkAuro({ auro_id: current.auro_id, root_pub: input.root_pub }, channel);
         if (!linked.ok) {
           return { ok: false, code: linked.code, detail: "linking needs direct loopback" };
         }
@@ -555,7 +555,7 @@ export function createOIdAuthority(
       return serialize<AuthorityAccepted | AuthorityRefusal>(async () => {
         const stored = await load();
         if (!stored?.authority) {
-          return { ok: false, code: "not_linked", detail: "this claw is not linked" };
+          return { ok: false, code: "not_linked", detail: "this auro is not linked" };
         }
         const now = nowSeconds();
         const { record: current, events: expiry } = withSweptInvites(
@@ -605,7 +605,7 @@ export function createOIdAuthority(
       return serialize<InviteRegistrationResult>(async () => {
         const stored = await load();
         if (!stored?.authority) {
-          return { ok: false, code: "not_linked", detail: "this claw is not linked" };
+          return { ok: false, code: "not_linked", detail: "this auro is not linked" };
         }
         const now = nowSeconds();
         const { record: current, events } = withSweptInvites(
@@ -682,7 +682,7 @@ export function createOIdAuthority(
       return serialize(async () => {
         const stored = await load();
         if (!stored?.authority) {
-          return { ok: false, code: "not_linked", detail: "this claw is not linked" };
+          return { ok: false, code: "not_linked", detail: "this auro is not linked" };
         }
         const now = nowSeconds();
         const { record: current, events } = withSweptInvites(
@@ -877,19 +877,19 @@ export function createOIdAuthority(
       return [...expired].filter((key) => !isAdmitted(state, key, now)).toSorted();
     },
 
-    recordDiscovery(update: Partial<StoredClaw["discovery"]>, expected?: StoredClaw | string) {
+    recordDiscovery(update: Partial<StoredAuro["discovery"]>, expected?: StoredAuro | string) {
       return serialize(async () => {
         for (const field of ["owner_account_id", "mailbox_cursor"] as const) {
           if (Object.hasOwn(update, field)) {
-            assertStoredClawText(update[field], field);
+            assertStoredAuroText(update[field], field);
           }
         }
         const current = await load();
-        if (typeof expected === "string" ? current?.claw_id !== expected : false) {
+        if (typeof expected === "string" ? current?.auro_id !== expected : false) {
           return;
         }
         if (expected && typeof expected !== "string") {
-          assertSameClawIdentity(current, expected);
+          assertSameAuroIdentity(current, expected);
         }
         if (current) {
           const next = { ...current, discovery: { ...current.discovery, ...update } };

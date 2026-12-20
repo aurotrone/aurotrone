@@ -25,7 +25,7 @@ const declared = readTemplateSetupDeclarations({
     },
     { id: "weekly", schedule: { cron: "0 9 * * 1", timezone: "UTC" }, message: "Plan the week." },
   ],
-  plugins: [{ ref: "@o/linear", version: "1.0.1" }, { path: "plugins/local" }],
+  plugins: [{ ref: "@aurotrone/linear", version: "1.0.1" }, { path: "plugins/local" }],
 })!;
 const pending: TemplateSetupOpening = { report: quiet, dependenciesPending: true, declared };
 const lines = (prompt: string, prefix: string) =>
@@ -143,15 +143,15 @@ it("still works from a setup receipt saved before declarations were recorded", (
 
 it("gives plugin states instead of asking for a lookup per plugin", () => {
   const prompt = buildTemplateOpeningMessage(pending, agent, [
-    { packageName: "@o/linear", state: "not-installed" },
+    { packageName: "@aurotrone/linear", state: "not-installed" },
   ]);
-  expect(prompt).toContain('[{"packageName":"@o/linear","state":"not-installed"}]');
-  expect(prompt).toContain('{"action":"send","final":false,"clawhub":{"plugin":"<package name>"}}');
+  expect(prompt).toContain('[{"packageName":"@aurotrone/linear","state":"not-installed"}]');
+  expect(prompt).toContain('{"action":"send","final":false,"aurohub":{"plugin":"<package name>"}}');
   expect(prompt).not.toContain('{"action":"list"');
   expect(prompt).not.toContain("plugins/local");
 
   const unknown = buildTemplateOpeningMessage(pending, agent);
-  expect(unknown).toContain('["@o/linear"]');
+  expect(unknown).toContain('["@aurotrone/linear"]');
   expect(unknown).toContain('{"action":"list","query":"<ref package name>"}');
   const twenty = Array.from({ length: 20 }, (_, index) => ({ ref: `@scope/plugin-${index}` }));
   const all = readTemplateSetupDeclarations({ plugins: twenty })!;

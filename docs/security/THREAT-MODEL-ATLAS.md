@@ -8,7 +8,7 @@ read_when:
 
 **Version:** 1.0-draft | **Framework:** [MITRE ATLAS](https://atlas.mitre.org/) (Adversarial Threat Landscape for AI Systems) + data flow diagrams
 
-This threat model documents adversarial threats to the Aurotrone AI agent platform and ClawHub skill marketplace. It is a living document maintained by the Aurotrone community. See [Contributing to the threat model](/security/CONTRIBUTING-THREAT-MODEL) for how to report new threats, propose attack chains, or suggest mitigations.
+This threat model documents adversarial threats to the Aurotrone AI agent platform and AuroHub skill marketplace. It is a living document maintained by the Aurotrone community. See [Contributing to the threat model](/security/CONTRIBUTING-THREAT-MODEL) for how to report new threats, propose attack chains, or suggest mitigations.
 
 **Key ATLAS resources:** [ATLAS website](https://atlas.mitre.org/) | [ATLAS data and contribution guide](https://github.com/mitre-atlas/atlas-data)
 
@@ -21,11 +21,11 @@ This threat model documents adversarial threats to the Aurotrone AI agent platfo
 | Aurotrone agent runtime | Yes      | Core agent execution, tool calls, sessions       |
 | Gateway                | Yes      | Authentication, routing, channel integration     |
 | Channel integrations   | Yes      | WhatsApp, Telegram, Discord, Signal, Slack, etc. |
-| ClawHub marketplace    | Yes      | Skill publishing, moderation, distribution       |
+| AuroHub marketplace    | Yes      | Skill publishing, moderation, distribution       |
 | MCP servers            | Yes      | External tool providers                          |
 | User devices           | Partial  | Mobile apps, desktop clients                     |
 
-Out-of-scope reports and false-positive patterns (public internet exposure, prompt-injection-only chains without a boundary bypass, mutually untrusted operators sharing one gateway host, and others) are enumerated in [`SECURITY.md`](https://github.com/o/o/blob/main/SECURITY.md); that file is the current source of truth for vulnerability-report scope, not this page.
+Out-of-scope reports and false-positive patterns (public internet exposure, prompt-injection-only chains without a boundary bypass, mutually untrusted operators sharing one gateway host, and others) are enumerated in [`SECURITY.md`](https://github.com/aurotrone/aurotrone/blob/main/SECURITY.md); that file is the current source of truth for vulnerability-report scope, not this page.
 
 ## 2. System architecture
 
@@ -87,7 +87,7 @@ Out-of-scope reports and false-positive patterns (public internet exposure, prom
 ┌─────────────────────────────────────────────────────────────────┐
 │                 TRUST BOUNDARY 5: Supply Chain                   │
 │  ┌──────────────────────────────────────────────────────────┐   │
-│  │                      CLAWHUB                              │   │
+│  │                      AUROHUB                              │   │
 │  │  • Skill publishing (semver, SKILL.md required)           │   │
 │  │  • Static pattern + AST-adjacent moderation scanning      │   │
 │  │  • LLM-based agentic risk review + VirusTotal scanning    │   │
@@ -104,7 +104,7 @@ Out-of-scope reports and false-positive patterns (public internet exposure, prom
 | F2   | Gateway | Agent       | Routed messages      | Session isolation    |
 | F3   | Agent   | Tools       | Tool invocations     | Policy enforcement   |
 | F4   | Agent   | External    | `web_fetch` requests | SSRF blocking        |
-| F5   | ClawHub | Agent       | Skill code           | Moderation, scanning |
+| F5   | AuroHub | Agent       | Skill code           | Moderation, scanning |
 | F6   | Agent   | Channel     | Responses            | Output filtering     |
 
 ---
@@ -126,7 +126,7 @@ The threat catalog is split by ATLAS tactic. Each page below holds the full attr
 
 ---
 
-## 4. ClawHub supply chain analysis
+## 4. AuroHub supply chain analysis
 
 ### 4.1 Current security controls
 
@@ -144,7 +144,7 @@ The threat catalog is split by ATLAS tactic. Each page below holds the full attr
 
 ### 4.2 Moderation limitations
 
-ClawHub's static scanning inspects skill code content directly (not just slug/metadata/frontmatter), covering dangerous exec calls, dynamic code execution, credential harvesting, exfiltration patterns, obfuscated payloads, and more. Known gaps:
+AuroHub's static scanning inspects skill code content directly (not just slug/metadata/frontmatter), covering dangerous exec calls, dynamic code execution, credential harvesting, exfiltration patterns, obfuscated payloads, and more. Known gaps:
 
 - Pattern-based detection can still be bypassed by sufficiently novel obfuscation.
 - LLM-based review and VirusTotal scanning depend on operator-side API keys/config being enabled.
@@ -261,7 +261,7 @@ T-EXEC-002 → T-EXFIL-001 → External exfiltration
 | Term                 | Definition                                                |
 | -------------------- | --------------------------------------------------------- |
 | **ATLAS**            | MITRE's Adversarial Threat Landscape for AI Systems       |
-| **ClawHub**          | Aurotrone's skill marketplace                              |
+| **AuroHub**          | Aurotrone's skill marketplace                              |
 | **Gateway**          | Aurotrone's message routing and authentication layer       |
 | **MCP**              | Model Context Protocol - tool provider interface          |
 | **Prompt injection** | Attack where malicious instructions are embedded in input |

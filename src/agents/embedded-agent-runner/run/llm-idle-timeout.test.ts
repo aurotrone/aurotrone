@@ -1,8 +1,8 @@
 import {
   notifyLlmRequestActivity,
   type FirstStreamEventInternalOptions,
-} from "@o/ai/internal/runtime";
-import { toErrorObject as toLintErrorObject } from "@o/normalization-core/error-coercion";
+} from "@aurotrone/ai/internal/runtime";
+import { toErrorObject as toLintErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import {
   createAssistantMessageEventStream,
   type AssistantMessage,

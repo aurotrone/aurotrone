@@ -6,22 +6,22 @@ struct OIDClientRecoveryKitTests {
     private typealias Context = OIDClientRecoveryContext
 
     private let ownerKit = #"{"accountId":"acct-a","checksum":"38C7oZhJRUdP85IQYSOX_7r-AbeUAgXGofvb7EXmY5M","#
-        + #""clawId":"claw-a","generation":"g1","kind":"client-recovery","#
+        + #""auroId":"auro-a","generation":"g1","kind":"client-recovery","#
         + #""role":"owner","rootPin":"pin-a","#
         + #""secret":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8","v":2}"#
     private let memberKit = #"{"accountId":"acct-a","checksum":"0yFBLOFfLWr_5hN5li8zuFMRL09wfR2Qa7N-4ZZ_Vm4","#
-        + #""clawId":"claw-a","generation":"g1","kind":"client-recovery","#
+        + #""auroId":"auro-a","generation":"g1","kind":"client-recovery","#
         + #""role":"member","rootPin":"pin-a","#
         + #""secret":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8","v":2}"#
 
     private func context(
         _ role: Context.Role,
-        clawID: String = "claw-a",
+        auroID: String = "auro-a",
         generation: String = "g1",
         rootPin: String = "pin-a",
         accountID: String = "acct-a") -> Context
     {
-        Context(role: role, clawID: clawID, generation: generation, rootPin: rootPin, accountID: accountID)
+        Context(role: role, auroID: auroID, generation: generation, rootPin: rootPin, accountID: accountID)
     }
 
     @Test func `matches TypeScript seeds`() throws {
@@ -40,7 +40,7 @@ struct OIDClientRecoveryKitTests {
     @Test func `requires original trust context`() {
         for expected in [
             self.context(.owner),
-            self.context(.member, clawID: "other"),
+            self.context(.member, auroID: "other"),
             self.context(.member, generation: "g2"),
             self.context(.member, rootPin: "other"),
             self.context(.member, accountID: "other"),

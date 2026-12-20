@@ -621,8 +621,8 @@ export function parseArgs(argv: string[]) {
   }
   if (
     args.targetRef.includes("-alpha.") ||
-    args.targetRef.includes("tideclaw/alpha/") ||
-    args.trustedWorkflowRef.includes("tideclaw/alpha/")
+    args.targetRef.includes("tideauro/alpha/") ||
+    args.trustedWorkflowRef.includes("tideauro/alpha/")
   ) {
     throw new Error("Alpha releases are retired; use a beta prerelease instead.");
   }
@@ -2146,7 +2146,7 @@ function waitForWorkflowRun(
           suite.conclusion !== "success"
         ) {
           throw new Error(
-            `Full Release Validation concluded ${stringValue(suite.conclusion).toLowerCase()}: https://github.com/o/o/actions/runs/${parentRunId}`,
+            `Full Release Validation concluded ${stringValue(suite.conclusion).toLowerCase()}: https://github.com/aurotrone/aurotrone/actions/runs/${parentRunId}`,
           );
         }
         if (
@@ -2155,14 +2155,14 @@ function waitForWorkflowRun(
         ) {
           console.log(formatReleaseStateOutcome(releaseDecision));
           console.log(
-            `Full Release Validation remains active: https://github.com/o/o/actions/runs/${parentRunId}`,
+            `Full Release Validation remains active: https://github.com/aurotrone/aurotrone/actions/runs/${parentRunId}`,
           );
           console.log(`Continue with: pnpm frv watch --run ${parentRunId}`);
           return "pending";
         }
         if (releaseDecision && releaseDecisionStopsForeground(releaseDecision.state)) {
           throw new Error(
-            `${formatReleaseStateOutcome(releaseDecision)}\nhttps://github.com/o/o/actions/runs/${parentRunId}`,
+            `${formatReleaseStateOutcome(releaseDecision)}\nhttps://github.com/aurotrone/aurotrone/actions/runs/${parentRunId}`,
           );
         }
         if (releaseDecision?.state === "passed") {
@@ -2175,7 +2175,7 @@ function waitForWorkflowRun(
         return "success";
       }
       throw new Error(
-        `Full Release Validation concluded ${stringValue(suite.conclusion, "unknown").toLowerCase()}: https://github.com/o/o/actions/runs/${parentRunId}`,
+        `Full Release Validation concluded ${stringValue(suite.conclusion, "unknown").toLowerCase()}: https://github.com/aurotrone/aurotrone/actions/runs/${parentRunId}`,
       );
     }
     const now = Date.now();
@@ -2208,7 +2208,7 @@ function waitForWorkflowRun(
     );
   }
   throw new Error(
-    `Timed out after ${FULL_RELEASE_WAIT_TIMEOUT_MINUTES} minutes waiting for Full Release Validation: https://github.com/o/o/actions/runs/${parentRunId}`,
+    `Timed out after ${FULL_RELEASE_WAIT_TIMEOUT_MINUTES} minutes waiting for Full Release Validation: https://github.com/aurotrone/aurotrone/actions/runs/${parentRunId}`,
   );
 }
 
@@ -3123,7 +3123,7 @@ async function executeFrozenDispatch(options: {
       console.log(`dispatch=observed: attempt=${observed.attempt}`);
     }
     if (parentRunId) {
-      console.log(`Parent run: https://github.com/o/o/actions/runs/${parentRunId}`);
+      console.log(`Parent run: https://github.com/aurotrone/aurotrone/actions/runs/${parentRunId}`);
       parentConclusion = waitForWorkflowRun(parentRunId, workflowSha, record);
       if (parentConclusion === "success") {
         verifyReleaseEvidence(

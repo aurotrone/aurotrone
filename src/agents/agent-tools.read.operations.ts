@@ -1,4 +1,4 @@
-import { detectMime } from "@o/media-core/mime";
+import { detectMime } from "@aurotrone/media-core/mime";
 import {
   classifyMediaReferenceSource,
   normalizeMediaReferenceSource,

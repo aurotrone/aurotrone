@@ -1,6 +1,6 @@
 package ai.o.app.ui
 
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.graphics.Rect
@@ -584,7 +584,7 @@ class FoldAwareDropdownMenuTest {
         LocalLayoutDirection provides direction,
         LocalDensity provides Density(densityOverride ?: currentDensity.density, fontScale),
       ) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           Box(Modifier.fillMaxSize(), contentAlignment = AbsoluteAlignment.TopLeft) {
             if (mounted) {
               Box(Modifier.absoluteOffset(x, y).size(40.dp)) {

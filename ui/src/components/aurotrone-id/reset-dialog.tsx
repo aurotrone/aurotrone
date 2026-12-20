@@ -1,6 +1,6 @@
 import "./owner-devices-dialog.css";
 import "./reset-dialog.css";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createSignal, For, onSettled, Show } from "solid-js";
 import {
   canCancelReset,

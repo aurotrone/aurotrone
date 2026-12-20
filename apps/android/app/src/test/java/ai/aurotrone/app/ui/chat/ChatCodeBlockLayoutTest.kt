@@ -4,8 +4,8 @@ import ai.o.app.chat.ChatComposerOwner
 import ai.o.app.chat.ChatController
 import ai.o.app.chat.ChatMessage
 import ai.o.app.chat.ChatMessageContent
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.foundation.layout.Box
@@ -136,7 +136,7 @@ class ChatCodeBlockLayoutTest {
                 }
               }
             CompositionLocalProvider(LocalChatCodeReaderHandoff provides forRow(item)) {
-              ChatMarkdown(markdown, ClawTheme.colors.text, isStreaming = item === live)
+              ChatMarkdown(markdown, AuroTheme.colors.text, isStreaming = item === live)
             }
           }
         }
@@ -263,7 +263,7 @@ class ChatCodeBlockLayoutTest {
   fun quotedFencedCodeUsesTheSameNavigableRenderer() {
     val code = "QUOTED_FIRST\n" + "middle\n".repeat(300) + "QUOTED_LAST\n"
     val markdown = "> ```text\n" + code.trimEnd('\n').lineSequence().joinToString("\n") { "> $it" } + "\n> ```"
-    show { ChatMarkdown(text = markdown, textColor = ClawTheme.colors.text) }
+    show { ChatMarkdown(text = markdown, textColor = AuroTheme.colors.text) }
 
     visibleGlyph("QUOTED_FIRST")
     click("End of code")
@@ -352,7 +352,7 @@ class ChatCodeBlockLayoutTest {
     content: @Composable () -> Unit,
   ) {
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         Box(Modifier.size(360.dp, height).clipToBounds()) { content() }
       }
     }

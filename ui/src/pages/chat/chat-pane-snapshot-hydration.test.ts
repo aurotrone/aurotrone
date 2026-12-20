@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { IDBFactory } from "fake-indexeddb";
 /* @vitest-environment jsdom */
 import { afterEach, describe, expect, it, vi } from "vitest";

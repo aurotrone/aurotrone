@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { truncateWithMarker } from "@o/normalization-core/utf16-slice";
+import { truncateWithMarker } from "@aurotrone/normalization-core/utf16-slice";
 import { z } from "zod";
 import type { InstallPolicyWarningErrorDetails } from "../../packages/gateway-protocol/src/install-policy-warning-error-details.js";
 import { formatErrorMessage } from "../infra/errors.js";

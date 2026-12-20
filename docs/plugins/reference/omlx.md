@@ -14,7 +14,7 @@ Adds Omlx model provider support to O.
 
 ## Distribution
 
-- Package: `@o/omlx-provider`
+- Package: `@aurotrone/omlx-provider`
 - Install route: included in Aurotrone
 
 ## Surface

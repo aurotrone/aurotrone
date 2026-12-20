@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import { withOTestState } from "../../test-utils/o-test-state.js";
 import { WizardSession } from "../../wizard/session.js";

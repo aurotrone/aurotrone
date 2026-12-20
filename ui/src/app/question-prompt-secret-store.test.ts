@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
-import type { Question, QuestionRecord, QuestionResolveResult } from "@o/gateway-protocol";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
+import type { Question, QuestionRecord, QuestionResolveResult } from "@aurotrone/gateway-protocol";
 import { describe, expect, it, vi } from "vitest";
 import { GatewayRequestError } from "../api/gateway-connect-errors.ts";
 import { waitForFast } from "../test-helpers/wait-for.ts";

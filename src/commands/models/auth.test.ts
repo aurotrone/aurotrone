@@ -1,4 +1,4 @@
-import { MAX_DATE_TIMESTAMP_MS } from "@o/normalization-core/number-coercion";
+import { MAX_DATE_TIMESTAMP_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 import type { OConfig } from "../../config/config.js";
 import type { ConfigWriteOptions } from "../../config/io.js";

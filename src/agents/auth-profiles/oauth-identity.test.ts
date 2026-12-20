@@ -1,4 +1,4 @@
-import { MAX_DATE_TIMESTAMP_MS } from "@o/normalization-core/number-coercion";
+import { MAX_DATE_TIMESTAMP_MS } from "@aurotrone/normalization-core/number-coercion";
 import { describe, expect, it, vi } from "vitest";
 import * as facadeLoader from "../../plugin-sdk/facade-loader.js";
 import {

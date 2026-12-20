@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { GatewayScheduler } from "../../infra/gateway-scheduler.js";
 import { sendHttpRequestRejection } from "../../infra/http-request-lifecycle.js";
 import { SystemEventQueueFullError } from "../../infra/system-events.js";

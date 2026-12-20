@@ -142,8 +142,8 @@ function validatePublicationOperation(source, operation) {
         !source.projection?.packages.some(
           (entry) =>
             entry.name === name &&
-            name.startsWith("@o/") &&
-            entry.targets.some((target) => target === "npm" || target === "clawhub"),
+            name.startsWith("@aurotrone/") &&
+            entry.targets.some((target) => target === "npm" || target === "aurohub"),
         ),
     )
   ) {

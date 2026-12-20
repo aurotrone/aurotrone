@@ -1,9 +1,9 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { GatewayErrorDetailCodes } from "../../../packages/gateway-protocol/src/index.js";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { buildSandboxHostDocument } from "../../agents/sandbox-host.js";
-import { setOIdClawOriginResolver } from "../o-id/claw-origin.js";
+import { setOIdAuroOriginResolver } from "../o-id/auro-origin.js";
 
 const mocks = vi.hoisted(() => ({
   scopedRead: vi.fn(),
@@ -665,12 +665,12 @@ describe("MCP App gateway bridge", () => {
     const tunnelView = async () =>
       (await invoke("mcp.app.view", {}, { oIdTunnel: true })).mock.calls[0]![1];
     expect(await tunnelView()).toEqual(direct);
-    setOIdClawOriginResolver(() => "https://studio-k7x2q.crabd.xyz");
-    onTestFinished(() => setOIdClawOriginResolver(undefined));
+    setOIdAuroOriginResolver(() => "https://studio-k7x2q.crabd.xyz");
+    onTestFinished(() => setOIdAuroOriginResolver(undefined));
     expect(await tunnelView()).toEqual({
       ...direct,
       sandboxUrl:
-        "https://sbx--5hc3teeyegqctvmnit76geymerpsvbtq.crabd.xyz/mcp-app-sandbox?claw=studio-k7x2q&cspv=1",
+        "https://sbx--5hc3teeyegqctvmnit76geymerpsvbtq.crabd.xyz/mcp-app-sandbox?auro=studio-k7x2q&cspv=1",
       sandboxOrigin: "https://sbx--5hc3teeyegqctvmnit76geymerpsvbtq.crabd.xyz",
       sandboxShellHtml: buildSandboxHostDocument().html,
     });

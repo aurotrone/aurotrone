@@ -13,8 +13,8 @@ vi.mock(import("./prompt.js"), async (importOriginal) => ({
 }));
 
 const preview = {
-  claw_id: "c".repeat(32),
-  hostname: "studio-k7x2q.claws.example.test",
+  auro_id: "c".repeat(32),
+  hostname: "studio-k7x2q.auros.example.test",
   people: 2,
   devices: 4,
   ownerDevices: 1,
@@ -36,9 +36,9 @@ beforeEach(() => {
     return true;
   });
   vi.mocked(callGatewayFromCli).mockImplementation(async (_method, _opts, raw) => {
-    // SAFETY: runUnlink sends only { action, clawId? } to oId.authority.
-    const params = raw as { action?: string; clawId?: string } | undefined;
-    actions.push(params?.action === "unlink" ? `unlink:${String(params.clawId)}` : params?.action);
+    // SAFETY: runUnlink sends only { action, auroId? } to oId.authority.
+    const params = raw as { action?: string; auroId?: string } | undefined;
+    actions.push(params?.action === "unlink" ? `unlink:${String(params.auroId)}` : params?.action);
     return params?.action === "unlink_preview"
       ? preview
       : { ok: true, unlinked: true, hostname: preview.hostname, discovery };
@@ -56,7 +56,7 @@ const write = (json: unknown, text: string) => {
 
 describe("aurotrone id unlink", () => {
   it("directs v2 owners to fresh account confirmation even with --yes", async () => {
-    const accountUnlinkUrl = "https://claws.example.test/?unlink=example";
+    const accountUnlinkUrl = "https://auros.example.test/?unlink=example";
     vi.mocked(callGatewayFromCli).mockResolvedValueOnce({ accountUnlinkUrl });
     await runUnlink({ yes: true }, write);
     expect(callGatewayFromCli).toHaveBeenCalledTimes(1);
@@ -70,11 +70,11 @@ describe("aurotrone id unlink", () => {
     await runUnlink({}, write);
     expect(output).toContain(
       [
-        "Unlink studio-k7x2q.claws.example.test from Aurotrone ID?",
+        "Unlink studio-k7x2q.auros.example.test from Aurotrone ID?",
         "  - 2 people and 4 devices lose access now (1 owner device, 3 member devices). Members are removed; linking again starts with no one.",
-        "  - https://studio-k7x2q.claws.example.test stops working at once.",
+        "  - https://studio-k7x2q.auros.example.test stops working at once.",
         '  - The name "studio" can never be used again, by any account.',
-        "  - Conversations and everything else on this computer stay. You can link it again later as a new claw.",
+        "  - Conversations and everything else on this computer stay. You can link it again later as a new auro.",
       ].join("\n"),
     );
   });
@@ -91,14 +91,14 @@ describe("aurotrone id unlink", () => {
     vi.mocked(promptYesNo).mockResolvedValue(true);
     await runUnlink({}, write);
     expect(actions).toEqual(["unlink_preview", `unlink:${"c".repeat(32)}`]);
-    expect(output).toContain("Unlinked studio-k7x2q.claws.example.test.");
+    expect(output).toContain("Unlinked studio-k7x2q.auros.example.test.");
     expect(output).toContain("Aurotrone ID couldn't be reached");
   });
 
-  it("reports a never-registered claw as unlinked here only, and a waiting unlink in status", async () => {
+  it("reports a never-registered auro as unlinked here only, and a waiting unlink in status", async () => {
     discovery = "local_only";
     await runUnlink({ yes: true }, write);
-    expect(output).toContain("Aurotrone ID never registered this claw");
+    expect(output).toContain("Aurotrone ID never registered this auro");
     expect(output).not.toMatch(/retired|can't be used again/);
     expect(process.exitCode).toBeUndefined();
     discovery = "pending";

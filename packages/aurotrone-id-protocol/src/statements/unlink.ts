@@ -1,14 +1,14 @@
 import { hasValidSignature } from "./envelope.js";
-import type { ClawPin } from "./pin.js";
-import type { ClawUnlinkBody, ServerBindingBody, SignedStatement } from "./types.js";
+import type { AuroPin } from "./pin.js";
+import type { AuroUnlinkBody, ServerBindingBody, SignedStatement } from "./types.js";
 import { failure, type VerifyFailure } from "./verify.js";
 
-export type ClawUnlinkCheck = { ok: true; unlink: ClawUnlinkBody } | VerifyFailure;
+export type AuroUnlinkCheck = { ok: true; unlink: AuroUnlinkBody } | VerifyFailure;
 
-export async function verifyClawUnlink(
-  statement: SignedStatement<"ClawUnlink">,
+export async function verifyAuroUnlink(
+  statement: SignedStatement<"AuroUnlink">,
   binding: ServerBindingBody,
-): Promise<ClawUnlinkCheck> {
+): Promise<AuroUnlinkCheck> {
   if (statement.signer !== binding.k_gw) {
     return failure("wrong_signer", "unlink is not signed by the current binding's K_gw");
   }
@@ -16,8 +16,8 @@ export async function verifyClawUnlink(
     return failure("bad_signature", "envelope signature does not verify");
   }
   const body = statement.body;
-  if (body.claw_id !== binding.claw_id) {
-    return failure("wrong_claw", "unlink is for another claw");
+  if (body.auro_id !== binding.auro_id) {
+    return failure("wrong_auro", "unlink is for another auro");
   }
   if (body.binding_seq < binding.binding_seq) {
     return failure(
@@ -34,10 +34,10 @@ export async function verifyClawUnlink(
   return { ok: true, unlink: body };
 }
 
-export async function verifyClawUnlinkForPin(
-  statement: SignedStatement<"ClawUnlink">,
-  pin: ClawPin,
-): Promise<ClawUnlinkCheck> {
+export async function verifyAuroUnlinkForPin(
+  statement: SignedStatement<"AuroUnlink">,
+  pin: AuroPin,
+): Promise<AuroUnlinkCheck> {
   if (pin.k_gw === undefined || statement.signer !== pin.k_gw) {
     return failure("wrong_signer", "unlink is not signed by the pinned K_gw");
   }
@@ -45,8 +45,8 @@ export async function verifyClawUnlinkForPin(
     return failure("bad_signature", "envelope signature does not verify");
   }
   const body = statement.body;
-  if (pin.claw_id === null || body.claw_id !== pin.claw_id) {
-    return failure("wrong_claw", "unlink is not for the pinned claw");
+  if (pin.auro_id === null || body.auro_id !== pin.auro_id) {
+    return failure("wrong_auro", "unlink is not for the pinned auro");
   }
   if (body.binding_seq < pin.binding_seq) {
     return failure(

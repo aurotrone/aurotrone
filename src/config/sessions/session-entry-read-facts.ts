@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { toUSVString } from "node:util";
-import { ok } from "@o/normalization-core/result";
+import { ok } from "@aurotrone/normalization-core/result";
 import {
   getSqliteDatabaseAdmissionIdentityForPath,
   readSqliteDatabaseWriteTokenForPath,

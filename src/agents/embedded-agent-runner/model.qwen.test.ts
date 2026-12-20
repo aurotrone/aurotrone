@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
-import { createApiRegistry, createNodeLlmRuntime } from "@o/ai";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
+import { createApiRegistry, createNodeLlmRuntime } from "@aurotrone/ai";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
 import { afterAll, assert, beforeAll, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import { clampThinkingLevel, resolveOpenAIRequestReasoning } from "../../plugin-sdk/llm.js";

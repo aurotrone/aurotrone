@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { z } from "zod";
 import { unwrapToolCallForDisplay } from "../agents/tool-display-call.js";
 import { isAutomationsToolName } from "../agents/tools/automations-tool-name.js";

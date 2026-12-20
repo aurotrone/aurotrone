@@ -72,10 +72,10 @@ struct ChatTypingIndicatorBubble: View {
             if self.showsAssistantAvatar, !self.isRunContent { ChatAssistantAvatar(size: 28) }
             HStack(spacing: self.column.spacing) {
                 #if os(iOS)
-                ChatWorkingClawView(artworkSize: 20)
+                ChatWorkingAuroView(artworkSize: 20)
                     .frame(width: self.column.width)
                 ZStack(alignment: .leading) {
-                    // Keep the line's height while it shows the claw alone.
+                    // Keep the line's height while it shows the auro alone.
                     Text(verbatim: " ").hidden()
                     Text(verbatim: self.visibleStatus ?? "")
                         .lineLimit(1)
@@ -90,7 +90,7 @@ struct ChatTypingIndicatorBubble: View {
                         : self.reduceMotion ? Color(uiColor: .secondaryLabel) : OChatTheme.assistantText))
                 .opacity(self.opacity)
                 #else
-                ChatWorkingClawView().frame(width: self.column.width)
+                ChatWorkingAuroView().frame(width: self.column.width)
                 self.ordinaryStatus.foregroundStyle(.secondary)
                 #endif
             }

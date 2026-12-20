@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { HumanMention } from "@o/gateway-protocol";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import type { HumanMention } from "@aurotrone/gateway-protocol";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { MediaImageLayout } from "../../../agents/embedded-agent-runner/run/prompt-image-metadata.js";
 import { runAgentHarnessBeforeMessageWriteHook } from "../../../agents/harness/hook-helpers.js";
 import { resolveSessionStorePathCore } from "../../../config/sessions.js";

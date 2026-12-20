@@ -305,15 +305,15 @@ it.skipIf(process.platform === "win32")(
 );
 
 it("preserves the configured realtime agent through provider startup", async () => {
-  const fixture = voiceFixture({ agentId: "molty" });
+  const fixture = voiceFixture({ agentId: "auro" });
   const handle = await fixture.start({
     meetingSessionId: "meet-routed-agent",
-    fullConfig: { agents: { entries: { helper: {}, molty: {} } } } as never,
+    fullConfig: { agents: { entries: { helper: {}, auro: {} } } } as never,
   });
   expect(fixture.provider.isConfigured).toHaveBeenCalledWith(
-    expect.objectContaining({ agentId: "molty" }),
+    expect.objectContaining({ agentId: "auro" }),
   );
-  expect(fixture.provider.createBridge.mock.lastCall?.[0].agentId).toBe("molty");
+  expect(fixture.provider.createBridge.mock.lastCall?.[0].agentId).toBe("auro");
   await handle.stop();
 });
 

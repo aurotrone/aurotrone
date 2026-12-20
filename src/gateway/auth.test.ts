@@ -983,13 +983,13 @@ it.each(["ready", "mode", "roles", "user-header", "jwt-header"] as const)(
   },
 );
 
-it.each([undefined, "https://linked-claw.example.test"])(
+it.each([undefined, "https://linked-auro.example.test"])(
   "admits tunnel Control UI reads with origin %s while ambient Tailscale is enabled",
   async (origin) => {
     const peerKey = `iroh:${"ef".repeat(32)}`;
     const principal = { kind: "owner" as const, peerKey };
     setOIdTunnelPrincipalResolver(async () => principal);
-    const req = request({ host: "linked-claw.example.test", ...(origin ? { origin } : {}) });
+    const req = request({ host: "linked-auro.example.test", ...(origin ? { origin } : {}) });
     markGatewayIngressTransport(req, { kind: "o-id-tunnel", peerKey, clientIp: "fd69::1" });
     try {
       await expect(authorizeAvatar(req)).resolves.toMatchObject({

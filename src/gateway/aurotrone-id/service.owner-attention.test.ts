@@ -7,17 +7,17 @@ import { createOIdAuthority } from "./authority.js";
 import type { OIdAuthority } from "./authority.js";
 import { applyMailboxMessage } from "./mailbox-reader.js";
 import {
-  linkedClaw,
+  linkedAuro,
   memoryStore,
   nowSeconds,
   ownerInvite,
   redemptionMail,
   serviceFor,
-  type LinkedClaw,
+  type LinkedAuro,
 } from "./o-id.test-support.js";
 
-async function redeem(claw: LinkedClaw, authority: OIdAuthority, email: string) {
-  const invite = await ownerInvite(claw, { email });
+async function redeem(auro: LinkedAuro, authority: OIdAuthority, email: string) {
+  const invite = await ownerInvite(auro, { email });
   expect(
     await authority.registerInvite(
       { cap: invite.cap, proofKey: invite.proofKey },
@@ -25,7 +25,7 @@ async function redeem(claw: LinkedClaw, authority: OIdAuthority, email: string) 
     ),
   ).toMatchObject({ ok: true });
   const mail = await redemptionMail({
-    clawId: claw.clawId,
+    auroId: auro.auroId,
     inviteId: invite.inviteId,
     proofKey: invite.proofKey,
     accountId: `acct-${email}`,
@@ -43,14 +43,14 @@ async function redeem(claw: LinkedClaw, authority: OIdAuthority, email: string) 
 }
 
 function browserMail(
-  claw: LinkedClaw,
+  auro: LinkedAuro,
   requestId: string,
   action: "request" | "cancel",
 ): MailboxMessage {
   const now = nowSeconds();
   return {
     message_id: `browser-${requestId}-${action}`,
-    claw_id: claw.clawId,
+    auro_id: auro.auroId,
     to: "gateway",
     from: {
       account_id: "member",
@@ -76,14 +76,14 @@ function browserMail(
 describe("Aurotrone ID owner alerts", () => {
   it("raises a member browser request once, named by the member's current profile", async () => {
     const store = memoryStore();
-    const claw = await linkedClaw(store);
+    const auro = await linkedAuro(store);
     const alerts = vi.fn();
-    const { service } = serviceFor(claw.authority, undefined, undefined, {
+    const { service } = serviceFor(auro.authority, undefined, undefined, {
       onOwnerAttention: alerts,
     });
     expect(
-      await claw.authority.submit(
-        await claw.sign({
+      await auro.authority.submit(
+        await auro.sign({
           op: "add",
           account_id: "member",
           role: "viewer",
@@ -96,9 +96,9 @@ describe("Aurotrone ID owner alerts", () => {
     await store.profiles.save({ accountId: "member", name: "Josh", email: "josh@example.test" });
     await service.linkStatus();
 
-    const request = browserMail(claw, "a".repeat(32), "request");
-    await claw.authority.memberBrowserRequest(request);
-    await claw.authority.memberBrowserRequest(request);
+    const request = browserMail(auro, "a".repeat(32), "request");
+    await auro.authority.memberBrowserRequest(request);
+    await auro.authority.memberBrowserRequest(request);
     await vi.waitFor(() => expect(alerts).toHaveBeenCalledOnce());
     const [item, isCurrent] = alerts.mock.calls[0]!;
     expect(item).toMatchObject({
@@ -109,20 +109,20 @@ describe("Aurotrone ID owner alerts", () => {
     });
     expect(isCurrent()).toBe(true);
 
-    await claw.authority.memberBrowserRequest(browserMail(claw, "a".repeat(32), "cancel"));
+    await auro.authority.memberBrowserRequest(browserMail(auro, "a".repeat(32), "cancel"));
     expect(isCurrent()).toBe(false);
     expect(alerts).toHaveBeenCalledOnce();
   });
 
   it("raises a join request once and not again after a restart", async () => {
     const store = memoryStore();
-    const claw = await linkedClaw(store);
+    const auro = await linkedAuro(store);
     const alerts = vi.fn();
-    const { service } = serviceFor(claw.authority, undefined, undefined, {
+    const { service } = serviceFor(auro.authority, undefined, undefined, {
       onOwnerAttention: alerts,
     });
     await service.linkStatus();
-    const first = await redeem(claw, claw.authority, "bob@example.test");
+    const first = await redeem(auro, auro.authority, "bob@example.test");
     expect(alerts.mock.calls.map(([item]) => item)).toEqual([
       expect.objectContaining({ kind: "member-join", name: "Bob", email: "bob@example.test" }),
     ]);
@@ -130,11 +130,11 @@ describe("Aurotrone ID owner alerts", () => {
 
     const restarted = createOIdAuthority(store);
     const restartedAlerts = vi.fn();
-    const { service: restartedService } = serviceFor(restarted, undefined, claw.stateDir, {
+    const { service: restartedService } = serviceFor(restarted, undefined, auro.stateDir, {
       onOwnerAttention: restartedAlerts,
     });
     await restartedService.linkStatus();
-    const second = await redeem(claw, restarted, "carol@example.test");
+    const second = await redeem(auro, restarted, "carol@example.test");
     expect(restartedAlerts.mock.calls.map(([item]) => item.id)).toEqual([
       expect.stringContaining(second),
     ]);

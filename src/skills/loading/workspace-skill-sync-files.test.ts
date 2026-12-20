@@ -1,13 +1,13 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sha256File } from "@o/fs-safe/durability";
+import { sha256File } from "@aurotrone/fs-safe/durability";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferred, nextEventLoopTurn } from "../../../test/helpers/promise.js";
 import { useAutoCleanupTempDirTracker } from "../../../test/helpers/temp-dir.js";
 import { runSkillsSyncFilesystem } from "./workspace-skill-sync-files.js";
 
-vi.mock("@o/fs-safe/durability", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/durability")>()),
+vi.mock("@aurotrone/fs-safe/durability", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/durability")>()),
   sha256File: vi.fn(),
 }));
 const temporary = useAutoCleanupTempDirTracker(afterEach);

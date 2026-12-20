@@ -1,4 +1,4 @@
-import { withTempWorkspace } from "@o/fs-safe/temp";
+import { withTempWorkspace } from "@aurotrone/fs-safe/temp";
 import { withInstallActivity } from "../infra/install-progress.js";
 import { resolveNpmSpecMetadata } from "../infra/install-source-utils.js";
 import { resolveNpmIntegrityDriftWithDefaultMessage } from "../infra/npm-integrity.js";

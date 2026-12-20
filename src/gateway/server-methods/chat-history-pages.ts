@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveClaudeCliProjectsDir } from "../../agents/command/claude-cli-project-dir.js";
 import { getCliSessionBinding } from "../../config/sessions/cli-session-binding.js";
 import { readLegacyCompactionMetrics } from "../../config/sessions/legacy-compaction-history.js";

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { root as fsRoot } from "../infra/fs-safe.js";
 import { gitMaintenanceEnvironment } from "../infra/git-maintenance-env.js";
 import { GITHUB_PUBLICATION_CONFIG_GUARD } from "./github-publication-base.js";

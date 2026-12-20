@@ -1,4 +1,4 @@
-import { WORKBOARD_STATUSES } from "@o/workboard-contract";
+import { WORKBOARD_STATUSES } from "@aurotrone/workboard-contract";
 import type { Locator } from "playwright";
 import { expect, it } from "vitest";
 import { createControlUiE2eSuite } from "../../e2e/control-ui-e2e-suite.test-support.ts";

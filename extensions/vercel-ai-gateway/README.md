@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Vercel AI Gateway.
 ## Install
 
 ```sh
-aurotrone plugins install @o/vercel-ai-gateway-provider
+aurotrone plugins install @aurotrone/vercel-ai-gateway-provider
 ```
 
 ## Docs

@@ -11,7 +11,7 @@ This page summarizes release readiness for 50 Aurotrone surfaces and 280 capabil
 
 ## How to read the scores
 
-- **Level**: the reviewed maturity level of the surface, from M0 Planned to M5 Clawesome. See [maturity levels](/maturity/taxonomy#maturity-levels).
+- **Level**: the reviewed maturity level of the surface, from M0 Planned to M5 Auroesome. See [maturity levels](/maturity/taxonomy#maturity-levels).
 - **Coverage**: the share of coverage IDs with passing QA evidence for the current taxonomy. Unscored means no current-taxonomy evidence exists.
 - **Quality** and **Completeness**: human-reviewed scores. The maturity score is their average.
 - **LTS**: how many of the surface's categories are LTS-supported.
@@ -35,7 +35,7 @@ LTS support: 2 full, 14 partial, 34 none.
 
 | Label        | Score range |
 | ------------ | ----------- |
-| Clawesome    | 95-100%     |
+| Auroesome    | 95-100%     |
 | Stable       | 80-95%      |
 | Beta         | 70-80%      |
 | Alpha        | 50-70%      |
@@ -89,7 +89,7 @@ Ordered by maturity level, completeness, and quality.
 | [Signal](/maturity/taxonomy#signal)                                                                                             | M2 Alpha        | Unscored | Alpha - 59%        | Alpha - 66%        | None               |
 | [TUI](/maturity/taxonomy#tui)                                                                                                   | M2 Alpha        | Unscored | Alpha - 59%        | Alpha - 66%        | None               |
 | [Native Windows](/maturity/taxonomy#native-windows)                                                                             | M2 Alpha        | Unscored | Alpha - 58%        | Alpha - 66%        | Partial - 1 of 4   |
-| [ClawHub](/maturity/taxonomy#clawhub)                                                                                           | M2 Alpha        | Unscored | Alpha - 58%        | Alpha - 62%        | None               |
+| [AuroHub](/maturity/taxonomy#aurohub)                                                                                           | M2 Alpha        | Unscored | Alpha - 58%        | Alpha - 62%        | None               |
 | [Kubernetes hosting](/maturity/taxonomy#kubernetes-hosting)                                                                     | M2 Alpha        | Unscored | Alpha - 55%        | Alpha - 61%        | None               |
 | [Regional channel cohort](/maturity/taxonomy#regional-channel-cohort)                                                           | M2 Alpha        | Unscored | Alpha - 55%        | Alpha - 58%        | None               |
 | [Community channel cohort](/maturity/taxonomy#community-channel-cohort)                                                         | M2 Alpha        | Unscored | Alpha - 53%        | Alpha - 54%        | None               |
@@ -110,8 +110,8 @@ QA profile evidence behind the coverage scores. Historical evidence was recorded
 
 These pages are summaries. The full data lives in the repository:
 
-- [`taxonomy.yaml`](https://github.com/o/o/blob/main/taxonomy.yaml): surfaces, categories, capabilities, coverage IDs, and canonical docs links.
-- [`qa/maturity-scores.yaml`](https://github.com/o/o/blob/main/qa/maturity-scores.yaml): per-category quality, completeness, and LTS review state.
-- [Maturity scorecard workflow](https://github.com/o/o/actions/workflows/maturity-scorecard.yml): QA evidence (`qa-evidence.json`) artifacts. Run `pnpm aurotrone qa coverage --evidence <qa-evidence.json>` for the per-coverage-ID gap report. See [QA reporting](/concepts/qa-e2e-automation/qa-reporting).
+- [`taxonomy.yaml`](https://github.com/aurotrone/aurotrone/blob/main/taxonomy.yaml): surfaces, categories, capabilities, coverage IDs, and canonical docs links.
+- [`qa/maturity-scores.yaml`](https://github.com/aurotrone/aurotrone/blob/main/qa/maturity-scores.yaml): per-category quality, completeness, and LTS review state.
+- [Maturity scorecard workflow](https://github.com/aurotrone/aurotrone/actions/workflows/maturity-scorecard.yml): QA evidence (`qa-evidence.json`) artifacts. Run `pnpm aurotrone qa coverage --evidence <qa-evidence.json>` for the per-coverage-ID gap report. See [QA reporting](/concepts/qa-e2e-automation/qa-reporting).
 
 > Last updated: 2026-09-19

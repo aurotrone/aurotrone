@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { createFixtureLifetime } from "../../test/helpers/fixture-lifetime.js";
 import { createDeferred, withinTest } from "../../test/helpers/promise.js";
@@ -111,7 +111,7 @@ it.for(["plain", "shared"] as const)(
           vi.stubEnv("AUROTRONE_CONFIG_PATH", path.join(root, "aurotrone.json"));
           vi.stubEnv("AUROTRONE_BUNDLED_PLUGINS_DIR", bundledDir);
           writeJsonFile(path.join(pluginDir, "package.json"), {
-            name: "@o/generation-probe",
+            name: "@aurotrone/generation-probe",
             version: "1.0.0",
             type: "commonjs",
             main: "index.cjs",
@@ -196,7 +196,7 @@ it.for(["plain", "shared"] as const)(
 function writeProbePlugin(bundledDir: string, id: string, tool: string, source?: string) {
   const pluginDir = path.join(bundledDir, id);
   writeJsonFile(path.join(pluginDir, "package.json"), {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     version: "1.0.0",
     type: "commonjs",
     main: "index.cjs",

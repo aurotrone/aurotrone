@@ -48,7 +48,7 @@ const LIST_KEYS = {
 } as const;
 const LANDING = "If the raise is intended, a maintainer lands this PR by hand.";
 const STATE_GREEN_PATH =
-  "The shared-state store raises its floor on every version bump, even an additive one, so keep the version and add a table that its owner creates on first use, or a nullable column through the startup-additive owner (`CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS` in `src/state/o-state-db-additive-columns.ts`).";
+  "The shared-state store raises its floor on every version bump, even an additive one, so keep the version and add a table that its owner creates on first use, or a nullable column through the startup-additive owner (`AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS` in `src/state/o-state-db-additive-columns.ts`).";
 
 type Catalog = {
   db: DatabaseSync;

@@ -1,5 +1,5 @@
-import type { AgentRunTimeoutPhase } from "@o/normalization-core/agent-run-terminal-outcome";
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import type { AgentRunTimeoutPhase } from "@aurotrone/normalization-core/agent-run-terminal-outcome";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type { ThinkLevel } from "../../../auto-reply/thinking.js";
 import type {
   SessionContextBudgetStatus,

@@ -1,5 +1,5 @@
 import { inspect } from "node:util";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { AudioTranscriptionRequest } from "o/plugin-sdk/media-understanding";
 import type { AuthProfileStore } from "o/plugin-sdk/provider-auth";
 import { resolveApiKeyForProvider } from "o/plugin-sdk/provider-auth-runtime";

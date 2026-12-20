@@ -220,12 +220,12 @@ struct QuickChatModelTests {
     @Test func `cached agent display survives representation for the same session`() async {
         let model = self.makeModel()
         await self.prepare(model)
-        #expect(model.agentDisplay.name == "Molty")
+        #expect(model.agentDisplay.name == "Auro")
 
         model.endPresentation()
         _ = model.beginPresentation()
 
-        #expect(model.agentDisplay.name == "Molty")
+        #expect(model.agentDisplay.name == "Auro")
     }
 
     @Test func `selected agent resets to refreshed default when missing`() async {
@@ -574,8 +574,8 @@ struct QuickChatModelTests {
     @Test func `agent display parses avatar forms and monogram`() {
         let imageData = Data([0x89, 0x50, 0x4E, 0x47])
         let dataSummary = AgentSummary(
-            id: "molty",
-            name: "Molty",
+            id: "auro",
+            name: "Auro",
             identity: [
                 "emoji": AnyCodable("🦞"),
                 "avatarUrl": AnyCodable("data:image/png;base64,\(imageData.base64EncodedString())"),
@@ -904,10 +904,10 @@ struct QuickChatModelTests {
             draftStore: { _ in draftStore },
             sessionKeyProvider: { fallbackKey },
             agentsProvider: agentsProvider ?? {
-                Self.agentsResult(defaultID: "main", agentIDs: ["main"], names: ["Molty"])
+                Self.agentsResult(defaultID: "main", agentIDs: ["main"], names: ["Auro"])
             },
             agentIdentityProvider: { _ in
-                QuickChatAgentDisplay(id: "main", name: "Molty", emoji: "🦞")
+                QuickChatAgentDisplay(id: "main", name: "Auro", emoji: "🦞")
             },
             sendProvider: sendHandler ?? { _, _, _, _, _, _ in
                 if let sendError { throw sendError }

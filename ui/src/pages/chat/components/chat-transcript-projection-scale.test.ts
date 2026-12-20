@@ -138,7 +138,7 @@ describe("transcript projection", () => {
     vi.useRealTimers();
   });
 
-  it("adds, changes, and clears a yielded wait without showing the working claw", async () => {
+  it("adds, changes, and clears a yielded wait without showing the working auro", async () => {
     const props = threadProps("background-wait", undefined, [
       { role: "user", content: "Wait for the command.", timestamp: 1 },
     ]);

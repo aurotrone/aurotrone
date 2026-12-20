@@ -78,8 +78,8 @@ describe("toSanitizedMarkdownHtml", () => {
     ],
     [
       "escaped authored checkboxes and safe link classes",
-      '- [x] <input class="task-list-item-checkbox" type="checkbox" checked> [PR](https://github.com/o/o/pull/123) [unsafe](javascript:alert(1))',
-      '<ul class="contains-task-list">\n<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> &lt;input class="task-list-item-checkbox" type="checkbox" checked&gt; <a href="https://github.com/o/o/pull/123" class="markdown-github-link" rel="noreferrer noopener" target="_blank">PR</a> unsafe</li>\n</ul>\n',
+      '- [x] <input class="task-list-item-checkbox" type="checkbox" checked> [PR](https://github.com/aurotrone/aurotrone/pull/123) [unsafe](javascript:alert(1))',
+      '<ul class="contains-task-list">\n<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> &lt;input class="task-list-item-checkbox" type="checkbox" checked&gt; <a href="https://github.com/aurotrone/aurotrone/pull/123" class="markdown-github-link" rel="noreferrer noopener" target="_blank">PR</a> unsafe</li>\n</ul>\n',
       false,
     ],
     [

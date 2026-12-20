@@ -3,8 +3,8 @@ import type {
   EnvironmentSummary,
   SessionPlacement,
   SystemInfoResult,
-} from "@o/gateway-protocol";
-import { createRouter, definePage } from "@o/uirouter";
+} from "@aurotrone/gateway-protocol";
+import { createRouter, definePage } from "@aurotrone/uirouter";
 import { createComponent, createSignal } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { NodeListNode } from "../../../../src/shared/node-list-types.js";

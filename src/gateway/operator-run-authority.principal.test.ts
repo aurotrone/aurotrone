@@ -1431,7 +1431,7 @@ it.for([
         }
         now = (cron.getJob(job.id)?.state.nextRunAtMs ?? now + 60_000) + 1;
         const openInbox = async () => {
-          const { sha256Hex } = await import("@o/normalization-core/node-crypto");
+          const { sha256Hex } = await import("@aurotrone/normalization-core/node-crypto");
           const { resolveDefaultCronStorePath } = await import("../cron/store/paths.js");
           const { createCorePluginStateKeyedStore } =
             await import("../plugin-state/plugin-state-store.js");

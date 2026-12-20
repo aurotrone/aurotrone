@@ -43,7 +43,7 @@ To clear the stored MCP credentials while keeping the server definition, run
 Install the official `comfy` plugin for workflow-driven ComfyUI runs:
 
 ```bash
-aurotrone plugins install @o/comfy-provider
+aurotrone plugins install @aurotrone/comfy-provider
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes effect

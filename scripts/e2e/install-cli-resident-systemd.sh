@@ -7,7 +7,7 @@ target="${2:?expected a newer published release}"
 installer="$(dirname "$0")/../install-cli.sh"
 state="$HOME/.aurotrone"
 prefix="$HOME/private-cli"
-claw="$prefix/bin/o"
+auro="$prefix/bin/o"
 unit=o-gateway.service
 if [[ $(id -un) != o-e2e || -e "$prefix" || -e "$state" ||
   $(systemctl --user show "$unit" --property=LoadState --value) != not-found ]]; then
@@ -18,20 +18,20 @@ export PATH="$prefix/bin:$prefix/tools/node/bin:$PATH"
 
 bash "$installer" --node-only --prefix "$state"
 bash "$installer" --npm --prefix "$prefix" --version "$driver"
-installed="$("$claw" --version)"
+installed="$("$auro" --version)"
 rm "$prefix/tools/node/bin/npm"
 bash "$installer" --node-only --prefix "$prefix"
-test "$("$claw" --version)" = "$installed"
-"$claw" config set gateway.mode local
+test "$("$auro" --version)" = "$installed"
+"$auro" config set gateway.mode local
 node="$state/tools/node/bin/node"
-"$claw" gateway install --runtime node --runtime-path "$node"
+"$auro" gateway install --runtime node --runtime-path "$node"
 ready() { curl -fsS --retry-connrefused --retry 12 --retry-delay 1 http://127.0.0.1:18789/readyz >/dev/null; }
 ready
-"$claw" update --yes --tag "$target"
+"$auro" update --yes --tag "$target"
 
 resident_gateway() {
   ready
-  "$claw" gateway status --json | jq -e --arg launcher "$state/git-install/o-launcher.mjs" --arg version "$target" '
+  "$auro" gateway status --json | jq -e --arg launcher "$state/git-install/o-launcher.mjs" --arg version "$target" '
     .service.loaded and (.service.command.programArguments | index($launcher) != null) and
     .service.layout.packageVersion == $version and .rpc.ok'
 }

@@ -1,5 +1,5 @@
-import { stableStringify } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { BoundAgentRunSessionTarget } from "../../agents/run-session-target.types.js";
 import { sanitizeTranscriptMessage } from "../../agents/transcript-sanitize.js";
 import type { SessionTranscriptWriteScope } from "../../config/sessions/session-accessor.sqlite-contract.js";

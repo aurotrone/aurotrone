@@ -1,8 +1,8 @@
 import crypto from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { estimateTokensFromChars } from "@o/normalization-core/cjk-chars";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { estimateTokensFromChars } from "@aurotrone/normalization-core/cjk-chars";
 import { formatInjectedWorkspaceFileLabel } from "../../config/sessions/session-system-prompt-report.js";
 import type { SessionSystemPromptReport } from "../../config/sessions/types.js";
 import { resolvePreferredOTmpDir } from "../../infra/tmp-o-dir.js";

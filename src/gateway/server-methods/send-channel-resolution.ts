@@ -1,4 +1,4 @@
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import { ErrorCodes, errorShape } from "../../../packages/gateway-protocol/src/index.js";
 import { channelDisabledReason } from "../../channels/account-config-enabled.js";
 import type { OConfig } from "../../config/types.o.js";

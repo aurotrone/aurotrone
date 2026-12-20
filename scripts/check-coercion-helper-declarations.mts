@@ -770,7 +770,7 @@ export async function runCoercionHelperDeclarationGuard(
   }
   writeLine(
     io.stderr,
-    "Core/package/UI/workspace-script code: use the matching @o/normalization-core export or module.",
+    "Core/package/UI/workspace-script code: use the matching @aurotrone/normalization-core export or module.",
   );
   writeLine(
     io.stderr,

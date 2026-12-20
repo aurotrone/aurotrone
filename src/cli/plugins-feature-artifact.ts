@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { create as createArchive } from "tar/raw";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { FsSafeError, root, type Root } from "../infra/fs-safe.js";

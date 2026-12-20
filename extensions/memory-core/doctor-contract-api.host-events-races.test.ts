@@ -1,7 +1,7 @@
 import "o/plugin-sdk/compiled-subprocess-testing";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import { useAutoCleanupTempDirTracker } from "o/plugin-sdk/test-env";
 import { afterEach, describe, expect, it } from "vitest";
 import {

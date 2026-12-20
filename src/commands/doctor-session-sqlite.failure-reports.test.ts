@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import * as sqliteImport from "../config/sessions/session-accessor.sqlite-import.js";
 import { prepareGithubIssue } from "../infra/github-issue.js";
@@ -440,7 +440,7 @@ describe("runDoctorSessionSqlite", () => {
       ).toMatchObject({ issue: { ...issue, status: "attempted" }, status: "existing" });
       const receiptJson = fs.readFileSync(manifestPath, "utf8");
       expect(receiptJson).not.toContain(`stable sanitized report v${manifestVersion}`);
-      expect(receiptJson).not.toContain("github.com/o/o/issues/");
+      expect(receiptJson).not.toContain("github.com/aurotrone/aurotrone/issues/");
       expect(receiptJson).not.toContain("aurotrone doctor");
       expect(receiptJson).not.toContain('"body"');
       expect(receiptJson).not.toContain("?body=");

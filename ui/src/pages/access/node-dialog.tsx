@@ -240,7 +240,7 @@ function NodeDialogContent(props: NodeDialogProps) {
       </Show>
       <Show when={state() === "approved"}>
         <p class="callout success" role="status">
-          Node approved. It can now connect to this claw.
+          Node approved. It can now connect to this auro.
         </p>
       </Show>
       <Show when={state() === "denied"}>

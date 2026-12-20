@@ -1,6 +1,6 @@
-import type { ErrorShape, SessionsMessagesSubscribeParams } from "@o/gateway-protocol";
-import { normalizeAgentIdStrict } from "@o/normalization-core/agent-id";
-import { generateUUID } from "@o/normalization-core/uuid";
+import type { ErrorShape, SessionsMessagesSubscribeParams } from "@aurotrone/gateway-protocol";
+import { normalizeAgentIdStrict } from "@aurotrone/normalization-core/agent-id";
+import { generateUUID } from "@aurotrone/normalization-core/uuid";
 import type { GatewayProtocolRequestOptions } from "./protocol-request.js";
 import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "./timeouts.js";
 

@@ -1,5 +1,5 @@
 import { types } from "node:util";
-import { clampTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { clampTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 
 export type FirstStreamEventTimeoutContext = {
   provider?: string;

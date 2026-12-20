@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { LobsterPetPaletteId } from "./lobster-pet-contract.ts";
 
 type LobsterPaletteLore = {
@@ -19,17 +19,17 @@ const RARE_NAMES: Partial<Record<LobsterPetPaletteId, string>> = {
   bee: "Buzz",
   rubberduck: "Debuggy",
   watermelon: "Pips",
-  clawnstantine: "Clawnstantine",
-  clawiestardust: "Clawie Stardust",
+  auronstantine: "Auronstantine",
+  auroiestardust: "Auroie Stardust",
   taylorpinch: "Taylor Pinch",
-  clawtoodeetoo: "Clawtoo Deetoo",
+  aurotoodeetoo: "Aurotoo Deetoo",
   leonardodepinchy: "Leonardo DaPinchy",
   shellvis: "Shellvis",
   alexandergrahamshell: "Alexander Graham Shell",
-  santaclaws: "Santa Claws",
-  clawnadian: "Clawnadian",
-  clawlombian: "Clawlombian",
-  clawtron: "Clawtron",
+  santaauros: "Santa Auros",
+  auronadian: "Auronadian",
+  aurolombian: "Aurolombian",
+  aurotron: "Aurotron",
   selene: "Selene",
   geode: "Amethyst",
   ghost: "Boo",
@@ -64,14 +64,14 @@ const PET_NAMES = [
   "Pinchy",
   "Barnaby",
   "Thermidor",
-  "Clawdette",
+  "Aurodette",
   "Sheldon",
   "Scuttles",
   "Bisque",
   "Crusty",
   "Snips",
   "Bubbles",
-  "Clawdia",
+  "Aurodia",
   "Ferdinand",
   "Maple",
   "Pearl",
@@ -109,7 +109,7 @@ export const LOBSTER_PALETTE_LORE: Record<LobsterPetPaletteId, LobsterPaletteLor
   magma: { flavor: "Fresh from the vent, still cooling.", hint: "Runs hot." },
   oilslick: { flavor: "Black shell, rainbow finish.", hint: "Spilled, not stirred." },
   aurora: {
-    flavor: "Northern lights, southern claws.",
+    flavor: "Northern lights, southern auros.",
     hint: "Best seen on clear nights.",
   },
   nebula: {
@@ -124,11 +124,11 @@ export const LOBSTER_PALETTE_LORE: Record<LobsterPetPaletteId, LobsterPaletteLor
     hint: "Quack.",
   },
   watermelon: { flavor: "Contains 6% lobster.", hint: "Ripe when thumped." },
-  clawnstantine: {
+  auronstantine: {
     flavor: "Built an empire. Still rules from the ledge.",
     hint: "All tides lead here.",
   },
-  clawiestardust: {
+  auroiestardust: {
     flavor: "Changes shells. Never changes style.",
     hint: "Something electric washed ashore.",
   },
@@ -136,7 +136,7 @@ export const LOBSTER_PALETTE_LORE: Record<LobsterPetPaletteId, LobsterPaletteLor
     flavor: "Turns every tide into an era.",
     hint: "Someone is shaking off the sand.",
   },
-  clawtoodeetoo: {
+  aurotoodeetoo: {
     flavor: "Speaks fluent beep. Fixes things anyway.",
     hint: "A resourceful little droid.",
   },
@@ -145,26 +145,26 @@ export const LOBSTER_PALETTE_LORE: Record<LobsterPetPaletteId, LobsterPaletteLor
     hint: "A little Renaissance is washing ashore.",
   },
   shellvis: {
-    flavor: "The king of rock and claw.",
-    hint: "Someone brought blue suede claws.",
+    flavor: "The king of rock and auro.",
+    hint: "Someone brought blue suede auros.",
   },
   alexandergrahamshell: {
     flavor: "Good ideas ring a bell.",
     hint: "A familiar ringing from the shore.",
   },
-  santaclaws: {
+  santaauros: {
     flavor: "Makes a list. Pinches it twice.",
     hint: "A jolly knock on the chimney.",
   },
-  clawnadian: {
+  auronadian: {
     flavor: "Says sorry when you poke it.",
     hint: "A polite knock from up north.",
   },
-  clawlombian: {
+  aurolombian: {
     flavor: "Dances cumbia sideways. Naturally.",
     hint: "A cumbia beat drifts in on the tide.",
   },
-  clawtron: { flavor: "60% rivets, 40% love.", hint: "Beep boop snip." },
+  aurotron: { flavor: "60% rivets, 40% love.", hint: "Beep boop snip." },
   selene: { flavor: "Carries the current moon on its belly.", hint: "Waxes and wanes." },
   geode: { flavor: "Rock outside, amethyst inside.", hint: "Crack the surface." },
   ghost: { flavor: "1 in 100 million, barely there.", hint: "You’d walk right past it." },
@@ -210,7 +210,7 @@ export const LOBSTER_PALETTE_LORE: Record<LobsterPetPaletteId, LobsterPaletteLor
   invisible: { flavor: "It’s right there. Look closer.", hint: "Trust me, it exists." },
   pixel: { flavor: "Rendered in 1987. Still runs.", hint: "Insert coin." },
   retro: {
-    flavor: "The original: big claw, no apologies.",
+    flavor: "The original: big auro, no apologies.",
     hint: "The one that started it all.",
   },
   goldenretro: { flavor: "One in a generation.", hint: "Worth the wait." },

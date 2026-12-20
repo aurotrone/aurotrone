@@ -8,7 +8,7 @@ import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import type { Context, Model } from "@o/llm-core";
+import type { Context, Model } from "@aurotrone/llm-core";
 import type { AgentMessage } from "../../packages/agent-core/src/types.js";
 import { startCollectedHeapSampling } from "../lib/heap-sampling.ts";
 
@@ -135,7 +135,7 @@ if (values.request) {
     await import("../../src/agents/embedded-agent-runner/run/attempt-tool-call-replay-sanitization.js");
   const { transformTransportMessages } =
     await import("../../src/agents/transport-message-transform.js");
-  const { AssistantMessageEventStream } = await import("@o/llm-core/event-stream");
+  const { AssistantMessageEventStream } = await import("@aurotrone/llm-core/event-stream");
   const model: Model<"openai-responses"> = {
     id: "synthetic",
     name: "synthetic",

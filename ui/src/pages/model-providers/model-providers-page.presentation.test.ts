@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { createRouter } from "@o/uirouter";
+import { createRouter } from "@aurotrone/uirouter";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { currentConfigObject } from "../../lib/config/config-state-model.ts";

@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { performance } from "node:perf_hooks";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import type { Static } from "typebox";
 import type { ChatAppContextAttachment } from "../../../packages/gateway-protocol/src/chat-app-context.js";
 import {

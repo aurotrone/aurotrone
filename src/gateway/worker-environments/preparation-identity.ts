@@ -1,5 +1,5 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { NODE_WORKER_WORKSPACE_PREPARE_COMMAND } from "../../infra/node-commands.js";
 import type { WorkerProfile } from "../../plugins/types.js";
 import type { WorkerRetentionPolicy } from "../../plugins/worker-retention.types.js";

@@ -18,7 +18,7 @@ import { rm } from "node:fs/promises";
 import os, { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import {
   decodeNodeTestGroups,
   nodeTestVolumeEnvironment,

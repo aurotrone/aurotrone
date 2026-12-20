@@ -1,4 +1,4 @@
-export { readAssistantThinkingAppend } from "@o/llm-core/event-stream";
+export { readAssistantThinkingAppend } from "@aurotrone/llm-core/event-stream";
 export * from "../providers/simple-options.js";
 export { iterateSseFrames } from "../transports/transport-stream-shared.js";
 export { promptCachePrewarmRefusal } from "../transports/anthropic-prewarm.js";

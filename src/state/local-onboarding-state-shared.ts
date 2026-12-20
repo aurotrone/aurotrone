@@ -1,6 +1,6 @@
 import path from "node:path";
-import { normalizeAgentIdStrict } from "@o/normalization-core/agent-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeAgentIdStrict } from "@aurotrone/normalization-core/agent-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { sha256Hex } from "../infra/crypto-digest.js";
 
 export type LocalOnboardingState = {

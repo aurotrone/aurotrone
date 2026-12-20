@@ -1,4 +1,4 @@
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
 import { sanitizeForLog } from "../../../../packages/terminal-core/src/ansi.js";
 import { MODEL_APIS } from "../../../config/types.models.js";
 import type { OConfig } from "../../../config/types.o.js";

@@ -8,9 +8,9 @@ import { createInterface } from "node:readline";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import type { Readable } from "node:stream";
 import { fileURLToPath } from "node:url";
-import { withTimeout } from "@o/fs-safe/advanced";
-import { expectDefined } from "@o/normalization-core";
-import { asOptionalRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asOptionalRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { formatCliCommand } from "../../src/cli/command-format.js";
 import { formatSqliteSessionFileMarker } from "../../src/config/sessions/legacy-sqlite-marker.js";
 import {

@@ -1,9 +1,9 @@
 import {
   clampPositiveTimerTimeoutMs,
   resolvePositiveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import { resolveConfiguredMcpTransport } from "../config/mcp-config-normalize.js";
 import { createDedupeCache } from "../infra/dedupe.js";

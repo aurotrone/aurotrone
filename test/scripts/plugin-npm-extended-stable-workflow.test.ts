@@ -173,7 +173,7 @@ runpy.run_path(sys.argv[1], run_name="__main__")
       SOURCE_REF: "a".repeat(40),
       NPM_DIST_TAG: "default",
       PUBLISH_SCOPE: "selected",
-      RELEASE_PLUGINS: "@o/example",
+      RELEASE_PLUGINS: "@aurotrone/example",
       ...env,
     },
   });
@@ -182,7 +182,7 @@ runpy.run_path(sys.argv[1], run_name="__main__")
 function runTrustedPublisherPreflightPolicy({
   branchTip = "a".repeat(40),
   npmDistTag = "default",
-  plugins = "@o/example",
+  plugins = "@aurotrone/example",
   publishScope = "selected",
   toolingReachable = true,
   workflowRef = `refs/tags/release-publish/${"b".repeat(12)}-123`,
@@ -240,7 +240,7 @@ function runStableBootstrapAdmission(
     releaseProfile: "stable",
     validationRunId: "456",
     validationRunAttempt: 3,
-    packages: ["@o/team-reports"],
+    packages: ["@aurotrone/team-reports"],
     ...overrides.input,
   });
   const approvalDir = join(root, "npm-stable-bootstrap-approval");
@@ -290,7 +290,7 @@ function runStableBootstrapAdmission(
         RUNNER_TEMP: root,
         GITHUB_REPOSITORY: "o/o",
         GITHUB_ACTOR: "github-actions[bot]",
-        PACKAGE_NAME: "@o/team-reports",
+        PACKAGE_NAME: "@aurotrone/team-reports",
         PACKAGE_VERSION: "2026.9.3",
         PUBLISH_TAG: "latest",
         RELEASE_TARGET_SHA: targetSha,
@@ -397,7 +397,7 @@ it.skipIf(process.platform === "win32")(
 );
 
 it.skipIf(process.platform === "win32").each([
-  ["package scope", { env: { PACKAGE_NAME: "@o/unselected" } }],
+  ["package scope", { env: { PACKAGE_NAME: "@aurotrone/unselected" } }],
   ["version", { env: { PACKAGE_VERSION: "2026.9.4" } }],
   ["selector", { env: { PUBLISH_TAG: "beta" } }],
   ["alpha", { env: { PACKAGE_VERSION: "2026.9.3-alpha.1", PUBLISH_TAG: "alpha" } }],
@@ -591,7 +591,7 @@ fs.appendFileSync(process.env.EVENTS, JSON.stringify({ command: "npm", args, byt
           GITHUB_RUN_ID: "84",
           GITHUB_STEP_SUMMARY: stepSummary,
           NPM_ERROR_CODE: npmErrorCode ?? "",
-          PACKAGE_NAME: "@o/test-plugin",
+          PACKAGE_NAME: "@aurotrone/test-plugin",
           PATH: `${bin}:/usr/bin:/bin`,
           EVENTS: events,
           RUNNER_TEMP: root,
@@ -663,7 +663,7 @@ fs.appendFileSync(process.env.EVENTS, JSON.stringify({ command: "npm", args, byt
           workflow: { runId: 84, runAttempt: 1 },
           parent: { runId: 42, runAttempt: 1 },
           sourceSha: targetSha,
-          package: { name: "@o/test-plugin", publishTag },
+          package: { name: "@aurotrone/test-plugin", publishTag },
           recovery: { publishScope: "selected", requiresParentPublication: false },
         });
         expect(readFileSync(stepSummary, "utf8")).toContain("Core publication may continue");
@@ -808,7 +808,7 @@ it.each([
   ],
   [
     "explicit plugin list",
-    { plugins: "@o/example" },
+    { plugins: "@aurotrone/example" },
     false,
     "without an explicit plugin list",
   ],
@@ -997,7 +997,7 @@ it("binds preflight to an exact source SHA without release-publish approval", ()
 it.each([
   ["refs/heads/main", false, false, false],
   ["refs/heads/release/2026.9.1", false, false, false],
-  ["refs/heads/tideclaw/alpha/2026-09-25-1200Z", false, false, false],
+  ["refs/heads/tideauro/alpha/2026-09-25-1200Z", false, false, false],
   ["refs/tags/release-publish/bbbbbbbbbbbb-123", false, false, true],
   ["refs/heads/main", true, false, true],
   ["refs/heads/main", true, true, false],
@@ -1128,7 +1128,7 @@ it("makes every publication capability unreachable in preflight mode", () => {
     expect(serialized, jobName).not.toContain("plugin-npm-publish.sh --publish");
     expect(serialized, jobName).not.toMatch(/\bnpm publish\b/u);
     expect(serialized, jobName).not.toMatch(/\bnpm dist-tag\b/u);
-    expect(serialized.replaceAll("clawHub: false", ""), jobName).not.toMatch(/\bclawhub\b/iu);
+    expect(serialized.replaceAll("auroHub: false", ""), jobName).not.toMatch(/\baurohub\b/iu);
     expect(serialized, jobName).not.toMatch(/\b(?:android|macos|windows)\b/iu);
   }
 });

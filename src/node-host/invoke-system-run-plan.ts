@@ -1,7 +1,7 @@
 import {
   normalizeNullableString,
   readNonBlankString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { SystemRunApprovalPlan } from "../infra/exec-approvals.js";
 import {
   realpathForExec,

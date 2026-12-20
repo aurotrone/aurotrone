@@ -1,8 +1,8 @@
-import type { ModelCatalogAlias } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelCatalogAlias } from "@aurotrone/model-catalog-core/model-catalog-types";
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/provider-id";
 import type { OConfig } from "../../config/types.o.js";
 import { planManifestModelCatalogSuppressions } from "../../model-catalog/manifest-planner.js";
 import { normalizePluginsConfig } from "../../plugins/config-state.js";

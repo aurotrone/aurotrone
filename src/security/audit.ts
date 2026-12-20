@@ -1,7 +1,7 @@
 import path from "node:path";
-import type { PermissionExec as ExecFn } from "@o/fs-safe/advanced";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import type { PermissionExec as ExecFn } from "@aurotrone/fs-safe/advanced";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   listAgentEntries,
   listAgentIds,

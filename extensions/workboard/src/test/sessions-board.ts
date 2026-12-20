@@ -1,4 +1,4 @@
-import type { WorkboardSessionFacts } from "@o/workboard-contract";
+import type { WorkboardSessionFacts } from "@aurotrone/workboard-contract";
 import { afterEach, vi } from "vitest";
 import type { SessionReferenceGateway } from "../sessions-board-references.js";
 import { createWorkboardSessionsBoardService } from "../sessions-board.js";

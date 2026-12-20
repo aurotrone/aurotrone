@@ -1,6 +1,6 @@
-import { ErrorCodes, isGatewayProtocolResponseError } from "@o/gateway-client/browser";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { err as failure, ok, type Result } from "@o/normalization-core/result";
+import { ErrorCodes, isGatewayProtocolResponseError } from "@aurotrone/gateway-client/browser";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err as failure, ok, type Result } from "@aurotrone/normalization-core/result";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { ConfigSchemaResponse, ConfigSnapshot } from "../../api/types.ts";

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import type {
   SessionCatalogTranscriptItem,
   SessionsCatalogReadResult,

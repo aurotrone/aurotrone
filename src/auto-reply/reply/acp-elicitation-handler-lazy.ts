@@ -1,4 +1,4 @@
-import type { AcpElicitationHandler } from "@o/acp-core/runtime/types";
+import type { AcpElicitationHandler } from "@aurotrone/acp-core/runtime/types";
 import type { AcpElicitationHandlerParams } from "./acp-elicitation-handler.js";
 
 export function createLazyAcpElicitationHandler(

@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { sqlPublicationAnchor } from "../../infra/sql-connection.js";
 import { createSqliteCommitReceipt } from "../../infra/sqlite-commit-receipt.js";
 import {

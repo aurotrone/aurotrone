@@ -103,7 +103,7 @@ run_plugins_shell_logged() {
 
 source scripts/e2e/lib/plugins/fixtures.sh
 source scripts/e2e/lib/plugins/marketplace.sh
-source scripts/e2e/lib/plugins/clawhub.sh
+source scripts/e2e/lib/plugins/aurohub.sh
 
 cleanup_o_plugins_sweep() {
   o_plugins_cleanup_fixture_servers
@@ -202,9 +202,9 @@ npm_registry_dir="$(mktemp -d "$AUROTRONE_PLUGINS_TMP_DIR/o-plugin-npm-registry.
 pack_fixture_archive plugin-cli-registry-dep "$npm_pack_dir" "$AUROTRONE_PLUGINS_TMP_DIR/demo-plugin-npm.tgz" demo-plugin-npm 0.0.1 demo.npm "Demo Plugin NPM" demo-npm "demo-plugin-npm:pong"
 pack_fixture_archive fake-is-number-package "$npm_dep_pack_dir" "$AUROTRONE_PLUGINS_TMP_DIR/is-number-7.0.0.tgz"
 pack_fixture_plugin_with_invalid_extension_entry "$invalid_npm_pack_dir" "$AUROTRONE_PLUGINS_TMP_DIR/demo-plugin-invalid-metadata.tgz" demo-plugin-invalid-metadata 0.0.1 demo.invalid.metadata "Demo Plugin Invalid Metadata"
-start_npm_fixture_registry "@o/demo-plugin-npm" "0.0.1" "$AUROTRONE_PLUGINS_TMP_DIR/demo-plugin-npm.tgz" "$npm_registry_dir" "is-number" "7.0.0" "$AUROTRONE_PLUGINS_TMP_DIR/is-number-7.0.0.tgz" "@o/demo-plugin-invalid-metadata" "0.0.1" "$AUROTRONE_PLUGINS_TMP_DIR/demo-plugin-invalid-metadata.tgz"
+start_npm_fixture_registry "@aurotrone/demo-plugin-npm" "0.0.1" "$AUROTRONE_PLUGINS_TMP_DIR/demo-plugin-npm.tgz" "$npm_registry_dir" "is-number" "7.0.0" "$AUROTRONE_PLUGINS_TMP_DIR/is-number-7.0.0.tgz" "@aurotrone/demo-plugin-invalid-metadata" "0.0.1" "$AUROTRONE_PLUGINS_TMP_DIR/demo-plugin-invalid-metadata.tgz"
 
-run_plugins_fixture_logged install-npm plugins install "npm:@o/demo-plugin-npm@0.0.1" --force
+run_plugins_fixture_logged install-npm plugins install "npm:@aurotrone/demo-plugin-npm@0.0.1" --force
 run_plugins_o_capture "$AUROTRONE_PLUGINS_TMP_DIR/plugins-npm.json" plugins list --json
 run_plugins_o_capture "$AUROTRONE_PLUGINS_TMP_DIR/plugins-npm-inspect.json" plugins inspect demo-plugin-npm --runtime --json
 run_plugins_shell_logged exec-npm-plugin-cli 'node "$AUROTRONE_ENTRY" demo-npm ping >"$AUROTRONE_PLUGINS_TMP_DIR/plugins-npm-cli.txt"'
@@ -218,7 +218,7 @@ run_plugins_o_logged uninstall-npm-retained plugins uninstall demo-plugin-npm --
 run_plugins_o_capture "$AUROTRONE_PLUGINS_TMP_DIR/plugins-npm-retained.json" plugins list --json
 node scripts/e2e/lib/plugins/assertions.mjs plugin-npm-retained
 
-run_plugins_fixture_logged reinstall-npm plugins install "npm:@o/demo-plugin-npm@0.0.1" --force
+run_plugins_fixture_logged reinstall-npm plugins install "npm:@aurotrone/demo-plugin-npm@0.0.1" --force
 if [[ "${AUROTRONE_FROZEN_TARGET_PLUGIN_REINSTALL_MODE:-direct}" == "explicit" ]]; then
   run_plugins_fixture_logged enable-reinstalled-npm plugins enable demo-plugin-npm
 fi
@@ -233,7 +233,7 @@ run_plugins_o_capture "$AUROTRONE_PLUGINS_TMP_DIR/plugins-npm-uninstalled.json" 
 node scripts/e2e/lib/plugins/assertions.mjs plugin-npm-removed
 
 echo "Testing npm install rejects malformed package metadata..."
-if o_e2e_maybe_timeout "$AUROTRONE_PLUGINS_CLI_TIMEOUT" node "$AUROTRONE_ENTRY" plugins install "npm:@o/demo-plugin-invalid-metadata@0.0.1" --force >"$AUROTRONE_PLUGINS_TMP_DIR/plugins-invalid-o-extensions.log" 2>&1; then
+if o_e2e_maybe_timeout "$AUROTRONE_PLUGINS_CLI_TIMEOUT" node "$AUROTRONE_ENTRY" plugins install "npm:@aurotrone/demo-plugin-invalid-metadata@0.0.1" --force >"$AUROTRONE_PLUGINS_TMP_DIR/plugins-invalid-o-extensions.log" 2>&1; then
   cat "$AUROTRONE_PLUGINS_TMP_DIR/plugins-invalid-o-extensions.log"
   echo "Expected malformed package metadata install to fail." >&2
   exit 1
@@ -312,4 +312,4 @@ node scripts/e2e/lib/plugins/assertions.mjs slash-install
 
 run_plugins_marketplace_scenario
 
-run_plugins_clawhub_scenario
+run_plugins_aurohub_scenario

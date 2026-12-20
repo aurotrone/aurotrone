@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { sha256Hex } from "./crypto-digest.js";
 import {
   encodeUsageCostQuarters,

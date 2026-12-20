@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 
 export function splitCommandAction(trimmed: string, defaultAction = "") {
   const actionEnd = trimmed.search(/\s/);

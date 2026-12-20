@@ -1,11 +1,11 @@
 {
-  "name": "@o/fal-provider",
+  "name": "@aurotrone/fal-provider",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone fal provider plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

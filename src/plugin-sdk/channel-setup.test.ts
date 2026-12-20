@@ -35,7 +35,7 @@ describe("createOptionalChannelSetupSurface", () => {
     const setup = createOptionalChannelSetupSurface({
       channel: "example",
       label: "Example",
-      npmSpec: "@o/example",
+      npmSpec: "@aurotrone/example",
       docsPath: "/channels/example",
     });
 
@@ -47,11 +47,11 @@ describe("createOptionalChannelSetupSurface", () => {
         input: {},
       }),
     ).toBe(
-      "Example setup requires @o/example to be installed. Docs: https://docs.o.ai/channels/example",
+      "Example setup requires @aurotrone/example to be installed. Docs: https://docs.o.ai/channels/example",
     );
     expect(setup.setupWizard.channel).toBe("example");
     expect(setup.setupWizard.status.unconfiguredHint).toBe(
-      "Example setup requires @o/example to be installed. Docs: https://docs.o.ai/channels/example",
+      "Example setup requires @aurotrone/example to be installed. Docs: https://docs.o.ai/channels/example",
     );
     await expect(
       runSetupWizardFinalize({
@@ -62,6 +62,6 @@ describe("createOptionalChannelSetupSurface", () => {
           exit: async () => {},
         },
       }),
-    ).rejects.toThrow("@o/example");
+    ).rejects.toThrow("@aurotrone/example");
   });
 });

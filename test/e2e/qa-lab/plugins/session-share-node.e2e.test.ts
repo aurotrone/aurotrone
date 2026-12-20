@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { appendSessionTranscriptMessageByIdentity } from "o/plugin-sdk/session-transcript-runtime";
 import * as transcriptRuntime from "o/plugin-sdk/session-transcript-runtime";
 import { expect, it, vi } from "vitest";

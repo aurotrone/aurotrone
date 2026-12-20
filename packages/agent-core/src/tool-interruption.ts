@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AgentToolPendingInput } from "./tool-execution-context.js";
 
 type InterruptibleToolCall = { toolCallId: string; toolName: string };

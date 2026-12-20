@@ -24,7 +24,7 @@ SHA supplied in `RELEASE_VALIDATION_TAG`,
    themes rather than a misleading sample of links.
 4. Rank exactly three surfaces for each window using change volume, size,
    complexity, impact, upgrade sensitivity, and maturity expectations. A
-   Stable or Clawesome surface carries more regression weight. Duplicate
+   Stable or Auroesome surface carries more regression weight. Duplicate
    surfaces across the two lists are allowed. Do not publish numeric scores.
 5. Render each selected surface as:
 

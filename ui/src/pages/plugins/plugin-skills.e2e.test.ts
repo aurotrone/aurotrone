@@ -97,7 +97,7 @@ function responses(installed: boolean, previewSkill = skill) {
       },
     },
     detail: {
-      origin: "clawhub",
+      origin: "aurohub",
       packageName: "@acme/calendar",
       ...(installed ? { author: { handle: "acme" } } : {}),
       topics: [],

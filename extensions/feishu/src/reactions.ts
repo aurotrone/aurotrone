@@ -1,4 +1,4 @@
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { assertFeishuApiSuccess } from "./api-response.js";
 import { createConfiguredFeishuClient } from "./configured-client.js";
 
@@ -10,7 +10,7 @@ type FeishuReaction = {
 };
 
 export async function addReactionFeishu(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   messageId: string;
   emojiType: string;
   accountId?: string;
@@ -38,7 +38,7 @@ export async function addReactionFeishu(params: {
 }
 
 export async function removeReactionFeishu(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   messageId: string;
   reactionId: string;
   accountId?: string;
@@ -57,7 +57,7 @@ export async function removeReactionFeishu(params: {
 }
 
 export async function listReactionsFeishu(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   messageId: string;
   emojiType?: string;
   accountId?: string;

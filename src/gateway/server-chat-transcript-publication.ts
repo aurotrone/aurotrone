@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getTranscriptMessageRole } from "../agents/embedded-agent-runner/message-visibility.js";
 import {
   emitAgentEventForOwner,

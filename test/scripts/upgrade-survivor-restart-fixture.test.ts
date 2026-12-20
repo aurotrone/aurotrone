@@ -44,10 +44,10 @@ async function fixture() {
   fs.mkdirSync(registry);
   const packages = [];
   for (const name of [
-    "@o/codex",
-    "@o/discord",
-    "@o/matrix",
-    "@o/whatsapp",
+    "@aurotrone/codex",
+    "@aurotrone/discord",
+    "@aurotrone/matrix",
+    "@aurotrone/whatsapp",
     "aurotrone",
   ]) {
     const unpacked = path.join(root, name.replace("/", "-"));
@@ -84,7 +84,7 @@ async function fixture() {
   });
   const config = path.join(root, "config.json");
   json(config, {
-    plugins: { installs: { matrix: { source: "npm", resolvedName: "@o/matrix" } } },
+    plugins: { installs: { matrix: { source: "npm", resolvedName: "@aurotrone/matrix" } } },
   });
   writePluginInstallIndexForE2E(
     {
@@ -93,8 +93,8 @@ async function fixture() {
           id,
           {
             source: "npm",
-            spec: `@o/${id}@${version}`,
-            resolvedName: "@o/" + id,
+            spec: `@aurotrone/${id}@${version}`,
+            resolvedName: "@aurotrone/" + id,
             resolvedVersion: version,
           },
         ]),
@@ -160,7 +160,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 const [registry, root] = process.argv.slice(2);
-for (const name of ["@o/codex", "@o/discord", "@o/whatsapp"]) {
+for (const name of ["@aurotrone/codex", "@aurotrone/discord", "@aurotrone/whatsapp"]) {
   const packageResponse = await fetch(registry + "/" + encodeURIComponent(name));
   assert.equal(packageResponse.status, 200, name + " metadata must be available");
   const packageMetadata = await packageResponse.json();
@@ -183,7 +183,7 @@ const redirected = await fetch(
 );
 assert.equal(redirected.status, 200, "public npm diagnostics must use the synthetic cohort");
 assert.equal((await redirected.json()).version, "2026.10.6-first-hop.0");
-for (const name of ["@o/matrix", "@o/missing-control"]) {
+for (const name of ["@aurotrone/matrix", "@aurotrone/missing-control"]) {
   const response = await fetch(registry + "/" + encodeURIComponent(name) + "/2026.10.6-first-hop.0");
   assert.equal(response.status, 404, "inactive/missing packages must stay unavailable");
   await response.body?.cancel();
@@ -215,8 +215,8 @@ NODE
       expect(
         fs.readFileSync(path.join(root, "restart-plugin-selectors.log"), "utf8").trim().split("\n"),
       ).toEqual([
-        "aurotrone -- plugins update @o/discord@beta",
-        "aurotrone -- plugins update @o/whatsapp@beta",
+        "aurotrone -- plugins update @aurotrone/discord@beta",
+        "aurotrone -- plugins update @aurotrone/whatsapp@beta",
       ]);
       for (const [file, digest] of sealed) {
         expect(hash(file)).toBe(digest);
@@ -229,7 +229,7 @@ NODE
           "restart-" + (id === "codex" ? "runtime" : id) + "-fixture.json",
         );
         expect(readJson(receiptPath)).toMatchObject({
-          name: "@o/" + id,
+          name: "@aurotrone/" + id,
           sourceVersion: version,
           targetVersion: futureVersion,
           sourceSha256: sealed.get(path.join(registry, "o-" + id + ".tgz")),
@@ -241,7 +241,7 @@ NODE
           },
         });
         expect(JSON.parse(member("package.json").toString())).toEqual(
-          pluginManifest("@o/" + id, futureVersion),
+          pluginManifest("@aurotrone/" + id, futureVersion),
         );
         expect(member("index.js").toString()).toBe("export const payload = 'unchanged';\n");
       }
@@ -271,14 +271,14 @@ it.skipIf(process.platform === "win32")(
     expect(runtime.status, runtime.stderr).toBe(0);
     expect(JSON.parse(runtime.stdout)).toMatchObject({
       method: "candidate-same-schema-runtime-fixture",
-      name: "@o/codex",
+      name: "@aurotrone/codex",
       sourceVersion: version,
       targetVersion: futureVersion,
     });
     const rejectedOutput = path.join(root, "rejected.tgz");
     const wrongIdentity = run("discord", rejectedOutput);
     expect(wrongIdentity.status).not.toBe(0);
-    expect(wrongIdentity.stderr).toContain("requires @o/codex");
+    expect(wrongIdentity.stderr).toContain("requires @aurotrone/codex");
     expect(fs.existsSync(rejectedOutput)).toBe(false);
   },
 );

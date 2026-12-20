@@ -1,4 +1,4 @@
-import type { AssistantMessage, Context, Model, ToolResultMessage } from "@o/llm-core";
+import type { AssistantMessage, Context, Model, ToolResultMessage } from "@aurotrone/llm-core";
 import type { ResponseOutputItem } from "openai/resources/responses/responses.js";
 import { expect, it } from "vitest";
 import { makeTextToolResult } from "../../../../test/helpers/text-tool-result.js";

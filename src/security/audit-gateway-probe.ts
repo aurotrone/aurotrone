@@ -1,4 +1,4 @@
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
 import type { OConfig } from "../config/types.o.js";
 import { buildGatewayConnectionDetails } from "../gateway/call.js";
 import { resolveGatewayProbeAuthSafe, resolveGatewayProbeTarget } from "../gateway/probe-auth.js";

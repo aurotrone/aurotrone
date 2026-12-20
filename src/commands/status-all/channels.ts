@@ -1,8 +1,8 @@
 import fs from "node:fs";
-import { sha256HexPrefixCore } from "@o/normalization-core/node-crypto";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sha256HexPrefixCore } from "@aurotrone/normalization-core/node-crypto";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { sanitizeForLog } from "../../../packages/terminal-core/src/ansi.js";
 import {
   resolveInspectedChannelAccount,

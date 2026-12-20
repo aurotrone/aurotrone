@@ -1,4 +1,4 @@
-import type { Model } from "@o/llm-core";
+import type { Model } from "@aurotrone/llm-core";
 import { beforeAll, beforeEach, expect, it, vi } from "vitest";
 import {
   createAssistant,

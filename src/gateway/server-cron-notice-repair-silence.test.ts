@@ -1,5 +1,5 @@
 import "../test-utils/prepare-compiled-subprocesses.js";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import { completionConfig } from "../agents/bash-tools.lifecycle.test-support.js";
 import { buildPreparedCliRunContext } from "../agents/cli-runner.test-helpers.js";

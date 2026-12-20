@@ -2,7 +2,7 @@ package ai.o.app.ui.chat
 
 import ai.o.app.i18n.nativeString
 import ai.o.app.ui.AppDialog
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import android.util.Base64
 import android.view.ViewGroup
 import android.webkit.RenderProcessGoneDetail
@@ -52,7 +52,7 @@ internal fun ChatMermaidPreview(
     Column(modifier = Modifier.fillMaxSize().background(background).windowInsetsPadding(WindowInsets.safeDrawing)) {
       Surface(modifier = Modifier.align(Alignment.End).padding(horizontal = 8.dp), color = background) {
         IconButton(onClick = onDismiss) {
-          Icon(Icons.Default.Close, contentDescription = nativeString("Close diagram preview"), modifier = Modifier.size(24.dp), tint = ClawTheme.colors.text)
+          Icon(Icons.Default.Close, contentDescription = nativeString("Close diagram preview"), modifier = Modifier.size(24.dp), tint = AuroTheme.colors.text)
         }
       }
       Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
@@ -60,7 +60,7 @@ internal fun ChatMermaidPreview(
           Text(
             nativeString("Diagram preview unavailable"),
             modifier = Modifier.align(Alignment.Center).padding(24.dp),
-            color = ClawTheme.colors.text,
+            color = AuroTheme.colors.text,
           )
         } else {
           MermaidSvgView(svg, background, onFailure = { failed = true })

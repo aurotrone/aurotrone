@@ -1,4 +1,4 @@
-import type { TalkCatalogResult, TalkConfigResult } from "@o/gateway-protocol";
+import type { TalkCatalogResult, TalkConfigResult } from "@aurotrone/gateway-protocol";
 import { roleScopesAllow } from "../../../../src/shared/operator-scope-compat.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import { pendingReconnectReply } from "../../app/connection-bootstrap.ts";

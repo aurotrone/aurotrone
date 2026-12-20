@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { getUpdateSchedule } from "../infra/update-status-state.js";
 import { isSecretEgressProxyActive } from "../secrets/egress-proxy/registry.js";

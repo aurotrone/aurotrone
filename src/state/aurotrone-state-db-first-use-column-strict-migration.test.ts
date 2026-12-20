@@ -1,7 +1,7 @@
 import { afterEach, expect, it } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { requireNodeSqlite } from "../infra/node-sqlite.js";
-import { CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS as FIRST_USE_COLUMNS } from "./o-state-db-additive-columns.js";
+import { AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS as FIRST_USE_COLUMNS } from "./o-state-db-additive-columns.js";
 import { AUROTRONE_STATE_SCHEMA_VERSION as SCHEMA_VERSION } from "./o-state-db-contract.js";
 import { expectRow, expectRows, readRows } from "./o-state-db-fixtures.test-support.js";
 import {

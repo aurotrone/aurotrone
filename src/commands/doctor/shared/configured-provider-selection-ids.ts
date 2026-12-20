@@ -1,7 +1,7 @@
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString as normalizeId } from "@o/normalization-core/string-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString as normalizeId } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../../../config/types.o.js";
 
 export function collectConfiguredModelProviderSelectionIds(

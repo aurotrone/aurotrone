@@ -10,8 +10,8 @@ import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.resolveNativeTextResource
 import ai.o.app.i18n.verbatimText
 import ai.o.app.ui.AppDialog
-import ai.o.app.ui.design.ClawPlainIconButton
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroPlainIconButton
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.foldAwareSheet
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -205,7 +205,7 @@ internal fun SessionDiffSheet(
         Modifier
           .fillMaxSize()
           .foldAwareSheet(opening.geometry)
-          .background(ClawTheme.colors.surface)
+          .background(AuroTheme.colors.surface)
           .windowInsetsPadding(WindowInsets.safeDrawing),
     )
   }
@@ -225,50 +225,50 @@ internal fun SessionDiffContent(
 ) {
   var collapsed by remember { mutableStateOf(emptySet<String>()) }
   var showLineNumbers by remember { mutableStateOf(false) }
-  Column(modifier.background(ClawTheme.colors.surface)) {
+  Column(modifier.background(AuroTheme.colors.surface)) {
     Row(
-      Modifier.fillMaxWidth().padding(start = ClawTheme.spacing.sm),
+      Modifier.fillMaxWidth().padding(start = AuroTheme.spacing.sm),
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      Text(nativeString("Review changes"), style = ClawTheme.type.section, color = ClawTheme.colors.text, modifier = Modifier.weight(1f))
-      ClawPlainIconButton(Icons.Default.Refresh, nativeString("Refresh changes"), onRefresh, enabled = !loading)
-      ClawPlainIconButton(Icons.Default.Close, nativeString("Close review"), onClose)
+      Text(nativeString("Review changes"), style = AuroTheme.type.section, color = AuroTheme.colors.text, modifier = Modifier.weight(1f))
+      AuroPlainIconButton(Icons.Default.Refresh, nativeString("Refresh changes"), onRefresh, enabled = !loading)
+      AuroPlainIconButton(Icons.Default.Close, nativeString("Close review"), onClose)
     }
     Row(
-      Modifier.fillMaxWidth().padding(horizontal = ClawTheme.spacing.sm),
-      horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+      Modifier.fillMaxWidth().padding(horizontal = AuroTheme.spacing.sm),
+      horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
       verticalAlignment = Alignment.CenterVertically,
     ) {
       Text(
         nativeString("Uncommitted"),
-        color = ClawTheme.colors.text,
-        style = ClawTheme.type.label,
-        modifier = Modifier.padding(horizontal = ClawTheme.spacing.sm, vertical = ClawTheme.spacing.sm),
+        color = AuroTheme.colors.text,
+        style = AuroTheme.type.label,
+        modifier = Modifier.padding(horizontal = AuroTheme.spacing.sm, vertical = AuroTheme.spacing.sm),
       )
       Text(
         snapshot?.branch.orEmpty(),
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.weight(1f),
       )
       snapshot?.let {
-        Text(verbatimText("+${it.additions}").resolveNativeTextResource(), style = ClawTheme.type.mono, color = ClawTheme.colors.success)
-        Text(verbatimText("−${it.deletions}").resolveNativeTextResource(), style = ClawTheme.type.mono, color = ClawTheme.colors.danger)
+        Text(verbatimText("+${it.additions}").resolveNativeTextResource(), style = AuroTheme.type.mono, color = AuroTheme.colors.success)
+        Text(verbatimText("−${it.deletions}").resolveNativeTextResource(), style = AuroTheme.type.mono, color = AuroTheme.colors.danger)
       }
     }
-    HorizontalDivider(color = ClawTheme.colors.border)
+    HorizontalDivider(color = AuroTheme.colors.border)
     when {
       loading -> {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-          CircularProgressIndicator(color = ClawTheme.colors.textMuted, modifier = Modifier.size(28.dp))
+          CircularProgressIndicator(color = AuroTheme.colors.textMuted, modifier = Modifier.size(28.dp))
         }
       }
 
       error != null -> {
-        Column(Modifier.padding(ClawTheme.spacing.sm)) {
-          Text(error, style = ClawTheme.type.body, color = ClawTheme.colors.danger)
+        Column(Modifier.padding(AuroTheme.spacing.sm)) {
+          Text(error, style = AuroTheme.type.body, color = AuroTheme.colors.danger)
           TextButton(onClick = onRefresh) { Text(nativeString("Try again")) }
         }
       }
@@ -302,8 +302,8 @@ private fun SessionDiffFiles(
 ) {
   val context = LocalContext.current
   val density = LocalDensity.current
-  val monoStyle = ClawTheme.type.mono
-  val codeColor = ClawTheme.colors.codeText
+  val monoStyle = AuroTheme.type.mono
+  val codeColor = AuroTheme.colors.codeText
   val fontSize = with(density) { monoStyle.fontSize.toPx() }
   val codePaint =
     remember(fontSize, codeColor) {
@@ -483,40 +483,40 @@ private fun SessionDiffFiles(
       files.forEach { view ->
         val file = view.file
         item(key = "header:${file.path}", contentType = "file") {
-          Row(Modifier.fillMaxWidth().background(ClawTheme.colors.surfaceRaised), verticalAlignment = Alignment.CenterVertically) {
+          Row(Modifier.fillMaxWidth().background(AuroTheme.colors.surfaceRaised), verticalAlignment = Alignment.CenterVertically) {
             val expandedLabel = if (file.path in collapsed) nativeString("Collapsed") else nativeString("Expanded")
             Row(
               Modifier
                 .weight(1f)
-                .heightIn(min = ClawTheme.spacing.touchTarget)
+                .heightIn(min = AuroTheme.spacing.touchTarget)
                 .clickable(role = Role.Button) { toggle(file.path) }
                 .semantics { stateDescription = expandedLabel }
-                .padding(ClawTheme.spacing.xxs),
+                .padding(AuroTheme.spacing.xxs),
               verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+              horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
             ) {
               Icon(
                 if (file.path in collapsed) Icons.Default.ChevronRight else Icons.Default.ExpandMore,
                 contentDescription = null,
-                modifier = Modifier.size(ClawTheme.spacing.icon),
-                tint = ClawTheme.colors.textMuted,
+                modifier = Modifier.size(AuroTheme.spacing.icon),
+                tint = AuroTheme.colors.textMuted,
               )
               Column(Modifier.weight(1f)) {
-                Text(file.path, style = ClawTheme.type.label, color = ClawTheme.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(file.path, style = AuroTheme.type.label, color = AuroTheme.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (file.oldPath != null) {
                   Text(
                     file.oldPath,
-                    style = ClawTheme.type.caption,
-                    color = ClawTheme.colors.textMuted,
+                    style = AuroTheme.type.caption,
+                    color = AuroTheme.colors.textMuted,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                   )
                 }
               }
-              Text(verbatimText("+${file.additions}").resolveNativeTextResource(), style = ClawTheme.type.caption, color = ClawTheme.colors.success)
-              Text(verbatimText("−${file.deletions}").resolveNativeTextResource(), style = ClawTheme.type.caption, color = ClawTheme.colors.danger)
+              Text(verbatimText("+${file.additions}").resolveNativeTextResource(), style = AuroTheme.type.caption, color = AuroTheme.colors.success)
+              Text(verbatimText("−${file.deletions}").resolveNativeTextResource(), style = AuroTheme.type.caption, color = AuroTheme.colors.danger)
             }
-            ClawPlainIconButton(
+            AuroPlainIconButton(
               Icons.Default.ContentCopy,
               nativeString("Copy patch"),
               { file.patch?.let { patch -> copyChatText(context, patch) } },
@@ -643,7 +643,7 @@ private fun SessionDiffSelectionHandle(
   val latestStart by androidx.compose.runtime.rememberUpdatedState(onStart)
   val latestDrag by androidx.compose.runtime.rememberUpdatedState(onDrag)
   val latestEnd by androidx.compose.runtime.rememberUpdatedState(onEnd)
-  val color = ClawTheme.colors.accent
+  val color = AuroTheme.colors.accent
   val label =
     when {
       start && left -> nativeString("Selection start, left")
@@ -735,7 +735,7 @@ private fun SessionDiffSelectionMenu(
             }
           }
         }.semantics { paneTitle = nativeString("Selection actions") },
-    color = ClawTheme.colors.surfaceRaised,
+    color = AuroTheme.colors.surfaceRaised,
     shape =
       androidx.compose.foundation.shape
         .RoundedCornerShape(12.dp),
@@ -756,7 +756,7 @@ private fun SessionDiffSelectionMenu(
 
 @Composable
 private fun DiffNotice(message: String) {
-  Text(message, Modifier.fillMaxWidth().padding(ClawTheme.spacing.sm), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+  Text(message, Modifier.fillMaxWidth().padding(AuroTheme.spacing.sm), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
 }
 
 @Composable
@@ -774,8 +774,8 @@ private fun SessionDiffCodeRow(
   selectionAlpha: Float,
   selectLine: () -> Unit,
 ) {
-  val colors = ClawTheme.colors
-  val style = ClawTheme.type.mono
+  val colors = AuroTheme.colors
+  val style = AuroTheme.type.mono
   val density = LocalDensity.current
   val rowHeight = with(density) { style.lineHeight.toDp() }
   val gutterPaint = remember(codePaint, colors.textMuted) { Paint(codePaint).apply { color = colors.textMuted.toArgb() } }

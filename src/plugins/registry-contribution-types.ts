@@ -56,7 +56,7 @@ export type MemoryEmbeddingProviderAdapter = Omit<EmbeddingProviderAdapter, "cre
   allowExplicitWhenConfiguredAuto?: boolean;
   /**
    * @deprecated Use `mediaModalities`. A true answer still means image and audio, for
-   * published ClawHub embedding plugins that predate it. Remove once they declare
+   * published AuroHub embedding plugins that predate it. Remove once they declare
    * `mediaModalities`.
    */
   supportsMultimodalEmbeddings?: (params: { model: string }) => boolean;

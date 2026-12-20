@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it, vi } from "vitest";
 import type { ChatEvent } from "../../packages/gateway-protocol/src/index.js";
 import { createChatDisplay } from "../../test/helpers/gateway/chat-display-replay.js";

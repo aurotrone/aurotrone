@@ -5,7 +5,7 @@ import {
   isThirdPartyNpmInstallRecord as isThirdParty,
   isTrustedOfficialCatalogLookupDuplicate as isDuplicate,
   isTrustedOfficialPluginInstallRecord as isTrusted,
-  resolveTrustedSourceLinkedOfficialClawHubInstall as resolveClawHub,
+  resolveTrustedSourceLinkedOfficialAuroHubInstall as resolveAuroHub,
   resolveTrustedSourceLinkedOfficialNpmInstall as resolveNpm,
 } from "./official-external-install-records.js";
 
@@ -26,22 +26,22 @@ function npmInstall(
   };
 }
 
-function clawhubInstall(
+function aurohubInstall(
   packageName: string,
   overrides: Partial<PluginInstallRecord> = {},
 ): PluginInstallRecord {
   return {
-    source: "clawhub",
-    spec: `clawhub:${packageName}`,
-    clawhubPackage: packageName,
-    clawhubUrl: "https://clawhub.ai",
-    clawhubChannel: "official",
+    source: "aurohub",
+    spec: `aurohub:${packageName}`,
+    aurohubPackage: packageName,
+    aurohubUrl: "https://aurohub.ai",
+    aurohubChannel: "official",
     ...overrides,
   };
 }
 
 describe("official plugin install trust", () => {
-  const packageName = "@o/fish-audio-speech";
+  const packageName = "@aurotrone/fish-audio-speech";
   const npmRecord = npmInstall(packageName, "2026.7.2");
   const trusts = (record: PluginInstallRecord) =>
     isTrusted({ pluginId: "fish-audio-speech", packageName, record });
@@ -62,7 +62,7 @@ describe("official plugin install trust", () => {
     { spec: "@vendor/fish-audio-speech" },
     { resolvedName: "@vendor/fish-audio-speech" },
     { resolvedSpec: "@vendor/fish-audio-speech@1.0.0" },
-    { clawhubPackage: "@vendor/fish-audio-speech" },
+    { aurohubPackage: "@vendor/fish-audio-speech" },
     { spec: "file:/tmp/official.tgz" },
     { resolvedName: `${packageName}@2026.7.2` },
     { spec: undefined, resolvedName: undefined, resolvedSpec: undefined },
@@ -81,17 +81,17 @@ describe("official plugin install trust", () => {
 
   it.each<[Partial<PluginInstallRecord>, boolean]>([
     [{}, true],
-    [{ clawhubUrl: undefined }, false],
-    [{ clawhubUrl: "https://example.invalid" }, false],
-    [{ clawhubChannel: "community" }, false],
+    [{ aurohubUrl: undefined }, false],
+    [{ aurohubUrl: "https://example.invalid" }, false],
+    [{ aurohubChannel: "community" }, false],
     [{ resolvedName: "@vendor/acpx" }, false],
-    [{ spec: undefined, clawhubPackage: undefined }, false],
-  ])("requires current ClawHub authority %j: %s", (overrides, trusted) => {
+    [{ spec: undefined, aurohubPackage: undefined }, false],
+  ])("requires current AuroHub authority %j: %s", (overrides, trusted) => {
     expect(
       isTrusted({
         pluginId: "acpx",
-        packageName: "@o/acpx",
-        record: clawhubInstall("@o/acpx", { resolvedName: "@o/acpx", ...overrides }),
+        packageName: "@aurotrone/acpx",
+        record: aurohubInstall("@aurotrone/acpx", { resolvedName: "@aurotrone/acpx", ...overrides }),
       }),
     ).toBe(trusted);
   });
@@ -99,17 +99,17 @@ describe("official plugin install trust", () => {
 
 describe("trusted official npm install records", () => {
   it("preserves canonical official updates for resolved-spec-only evidence", () => {
-    const record: PluginInstallRecord = { source: "npm", resolvedSpec: "@o/acpx@2026.7.2" };
-    expect(resolveNpm({ pluginId: "acpx", record })?.npmSpec).toBe("@o/acpx");
+    const record: PluginInstallRecord = { source: "npm", resolvedSpec: "@aurotrone/acpx@2026.7.2" };
+    expect(resolveNpm({ pluginId: "acpx", record })?.npmSpec).toBe("@aurotrone/acpx");
     record.resolvedSpec = "@synthetic/unrelated@1.0.0";
     expect(resolveNpm({ pluginId: "acpx", record })).toBeUndefined();
   });
 
   it("returns a replacement only for a catalog-declared legacy id", () => {
-    const record = npmInstall("@o/fish-audio-speech", "2026.7.2-beta.7");
+    const record = npmInstall("@aurotrone/fish-audio-speech", "2026.7.2-beta.7");
 
     expect(resolveNpm({ pluginId: "fish-audio", record })).toEqual({
-      npmSpec: "@o/fish-audio-speech",
+      npmSpec: "@aurotrone/fish-audio-speech",
       pluginId: "fish-audio-speech",
       replacementPluginId: "fish-audio-speech",
     });
@@ -117,7 +117,7 @@ describe("trusted official npm install records", () => {
   });
 
   it("rewrites a catalog-declared legacy npm package to the current official spec", () => {
-    const record = npmInstall("@o/qqbot", "1.9.0");
+    const record = npmInstall("@aurotrone/qqbot", "1.9.0");
     const expected = {
       expectedIntegrity: QQBOT_EXPECTED_INTEGRITY,
       npmSpec: "@tencent-connect/o-qqbot@2.0.3",
@@ -143,7 +143,7 @@ describe("trusted official npm install records", () => {
     expect(
       resolveNpm({
         pluginId,
-        record: npmInstall("@o/qqbot", "1.9.0", override),
+        record: npmInstall("@aurotrone/qqbot", "1.9.0", override),
       }),
     ).toBeUndefined();
   });
@@ -165,8 +165,8 @@ describe("trusted official npm install records", () => {
     },
   );
 
-  it("never accepts the legacy Fish Audio id through ClawHub", () => {
-    const record = clawhubInstall("@o/fish-audio-speech");
-    expect(resolveClawHub({ pluginId: "fish-audio", record })).toBeUndefined();
+  it("never accepts the legacy Fish Audio id through AuroHub", () => {
+    const record = aurohubInstall("@aurotrone/fish-audio-speech");
+    expect(resolveAuroHub({ pluginId: "fish-audio", record })).toBeUndefined();
   });
 });

@@ -517,7 +517,7 @@ Author rosters as `agents.entries`, keyed by agent ID, in roster order. Read `cf
 
 Current Doctor refuses a stored `agents.defaults.agentRuntime`; [upgrade through Aurotrone 2026.9.5](/install/updating#upgrading-very-old-versions) first.
 
-Plugins built against SDK releases through 2026.9.x can still read the untyped, non-enumerable runtime `agents.list` projection from [#113146](https://github.com/o/o/pull/113146). It is not serialized or copied by `structuredClone`, adds no warnings, and is scheduled for removal after January 2, 2027. Config mutation drafts must use `agents.entries`.
+Plugins built against SDK releases through 2026.9.x can still read the untyped, non-enumerable runtime `agents.list` projection from [#113146](https://github.com/aurotrone/aurotrone/pull/113146). It is not serialized or copied by `structuredClone`, adds no warnings, and is scheduled for removal after January 2, 2027. Config mutation drafts must use `agents.entries`.
 
 ## How to migrate
 

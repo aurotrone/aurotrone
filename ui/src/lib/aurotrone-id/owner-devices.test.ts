@@ -44,15 +44,15 @@ describe("owner devices", () => {
 });
 
 describe("owner device revocation", () => {
-  it("signs for this claw at the seq it last read, and refuses without one", async () => {
+  it("signs for this auro at the seq it last read, and refuses without one", async () => {
     const signer = await generateEd25519Signer();
     vi.mocked(loadOwnerDeviceSigner).mockResolvedValue(signer);
     const own = { ...device("own", "root"), devicePub: formatEd25519PublicKey(signer.publicKey) };
     const targetKey = formatEd25519PublicKey((await generateEd25519Signer()).publicKey);
     const target = { ...device("laptop", "own"), devicePub: targetKey };
-    const link = { clawId: "c".repeat(32), seq: 7, ownerDevices: [own, target] };
+    const link = { auroId: "c".repeat(32), seq: 7, ownerDevices: [own, target] };
     const signed = await signOwnerDeviceRevocation(link as OIdPeopleLink, target);
-    expect(signed.body).toMatchObject({ claw_id: "c".repeat(32), seq: 7 });
+    expect(signed.body).toMatchObject({ auro_id: "c".repeat(32), seq: 7 });
     const stale = { ...link, seq: undefined } as OIdPeopleLink;
     await expect(signOwnerDeviceRevocation(stale, target)).rejects.toThrow("not an owner device");
   });

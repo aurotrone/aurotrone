@@ -6,7 +6,7 @@ import type { ServerResponse } from "node:http";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
-import { asRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { TRANSCRIPT_CONTINUATION_PROMPT } from "../src/agents/embedded-agent-runner/run/transcript-continuation-prompt.js";
 import { CHECKPOINT_INSTRUCTION_MARKER } from "../src/agents/sessions/compaction/checkpoint.js";

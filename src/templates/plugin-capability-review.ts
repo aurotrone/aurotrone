@@ -5,7 +5,7 @@ import {
 } from "../../packages/gateway-protocol/src/schema/plugins.js";
 import { TemplatePluginGrantsByIdSchema } from "../../packages/gateway-protocol/src/schema/templates.js";
 import type { TemplatePluginReview } from "../../packages/gateway-protocol/src/schema/templates.js";
-import { normalizeClawHubSha256Integrity } from "../infra/clawhub-integrity.js";
+import { normalizeAuroHubSha256Integrity } from "../infra/aurohub-integrity.js";
 import { computeDeclaredSurfaceHash } from "../plugins/declared-surface-hash.js";
 import type { TemplateAddPlan } from "./types.js";
 
@@ -21,7 +21,7 @@ export function projectTemplatePluginCapabilityReviews(
     const details = action.details;
     const integrity =
       typeof details.integrity === "string"
-        ? normalizeClawHubSha256Integrity(details.integrity)
+        ? normalizeAuroHubSha256Integrity(details.integrity)
         : null;
     if (
       typeof details.installId !== "string" ||
@@ -35,7 +35,7 @@ export function projectTemplatePluginCapabilityReviews(
     }
     let source:
       | Pick<
-          Extract<TemplatePluginReview, { source: "clawhub" }>,
+          Extract<TemplatePluginReview, { source: "aurohub" }>,
           "source" | "ref" | "version" | "integrity"
         >
       | Pick<Extract<TemplatePluginReview, { source: "bundled" }>, "source" | "path" | "digest">;
@@ -46,12 +46,12 @@ export function projectTemplatePluginCapabilityReviews(
     ) {
       source = { source: "bundled", path: details.path, digest: action.digest };
     } else if (
-      details.source === "clawhub" &&
+      details.source === "aurohub" &&
       typeof details.ref === "string" &&
       typeof details.version === "string" &&
       integrity
     ) {
-      source = { source: "clawhub", ref: details.ref, version: details.version, integrity };
+      source = { source: "aurohub", ref: details.ref, version: details.version, integrity };
     } else {
       throw new Error(`Plugin action ${JSON.stringify(action.id)} has incomplete review evidence.`);
     }

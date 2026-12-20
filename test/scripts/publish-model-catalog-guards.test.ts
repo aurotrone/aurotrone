@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import * as catalog from "@o/model-catalog-core";
-import { LITELLM_PRICING_URL } from "@o/model-catalog-core/model-catalog-pricing";
+import * as catalog from "@aurotrone/model-catalog-core";
+import { LITELLM_PRICING_URL } from "@aurotrone/model-catalog-core/model-catalog-pricing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   assembleModelCatalogBundle,
@@ -264,7 +264,7 @@ describe("task facts", () => {
       mediaInput: { audio: true, video: true, document: true },
     });
     const hosted = new Set(models.flatMap((m) => (m.inference?.decision ? [m.provider] : [])));
-    const listed = new Set(["baseten", "clawrouter", "google", "openai", "openrouter"]);
+    const listed = new Set(["baseten", "aurorouter", "google", "openai", "openrouter"]);
     const exempt = new Set(["onnx", "rerank", "subq"]);
     const unhosted = manifests.flatMap(({ manifestPath }) => {
       const loaded = loadPluginManifest(path.dirname(manifestPath));

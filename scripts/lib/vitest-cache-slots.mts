@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
-import type { FileLockHandle } from "@o/fs-safe/file-lock";
-import type { Root } from "@o/fs-safe/root";
+import type { FileLockHandle } from "@aurotrone/fs-safe/file-lock";
+import type { Root } from "@aurotrone/fs-safe/root";
 import {
   loadVitestPerformanceConfig,
   resolveVitestFsModuleCacheRoot,
@@ -68,7 +68,7 @@ async function withObservationCache<T extends CacheSpec, R extends { groupJoined
   const directory = path.join(repoRoot, relativeDirectory);
   let cache: Root;
   try {
-    const { root } = await import("@o/fs-safe/root");
+    const { root } = await import("@aurotrone/fs-safe/root");
     cache = await root(repoRoot, { symlinks: "reject", mutationSymlinks: "reject" });
     await cache.mkdir(relativeDirectory);
   } catch {
@@ -114,7 +114,7 @@ async function withObservationCache<T extends CacheSpec, R extends { groupJoined
   };
   let lock: FileLockHandle | undefined;
   try {
-    const { acquireFileLock } = await import("@o/fs-safe/file-lock");
+    const { acquireFileLock } = await import("@aurotrone/fs-safe/file-lock");
     const lockPath = `${directory}.lock`;
     lock = await acquireFileLock(directory, {
       lockPath,

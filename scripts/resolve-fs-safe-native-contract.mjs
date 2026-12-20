@@ -57,7 +57,7 @@ export function resolveFsSafeNativeContract({
     throw new Error("missing fs-safe package source");
   }
   const packageJson = JSON.parse(packageSource);
-  const fsSafeVersion = packageJson.dependencies?.["@o/fs-safe"];
+  const fsSafeVersion = packageJson.dependencies?.["@aurotrone/fs-safe"];
   const bundledNative = hasBundledNativeBinding(fsSafeVersion);
   if (!bundledNative) {
     return "required";

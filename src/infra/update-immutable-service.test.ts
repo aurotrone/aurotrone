@@ -254,7 +254,7 @@ describe("immutable activation service", () => {
       },
       service,
       runtime: { path: node, identity: "synthetic" },
-      source: "https://github.com/o/o.git",
+      source: "https://github.com/aurotrone/aurotrone.git",
     };
   });
 

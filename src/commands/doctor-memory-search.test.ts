@@ -57,7 +57,7 @@ const getMissingLocalMemoryEmbeddingProviderMessage = vi.hoisted(() =>
     () =>
       "Unknown memory embedding provider: local.\n" +
       "Local GGUF embeddings are provided by the official llama.cpp provider plugin.\n" +
-      "Install it with: aurotrone plugins install @o/llama-cpp-provider\n" +
+      "Install it with: aurotrone plugins install @aurotrone/llama-cpp-provider\n" +
       "Then restart Aurotrone and retry: aurotrone memory status --deep",
   ),
 );
@@ -423,7 +423,7 @@ it("uses the memory-core recovery message when the local provider plugin is miss
 
   expectFirstNoteContains(
     "Unknown memory embedding provider: local",
-    "aurotrone plugins install @o/llama-cpp-provider",
+    "aurotrone plugins install @aurotrone/llama-cpp-provider",
     "aurotrone memory status --deep",
   );
   expect(getMissingLocalMemoryEmbeddingProviderMessage).toHaveBeenCalledOnce();
@@ -445,7 +445,7 @@ it("updates a legacy installed provider that has no setup policy artifact", asyn
     "legacy llama.cpp server is unavailable",
     "aurotrone plugins update llama-cpp",
   );
-  expectFirstNoteExcludes("aurotrone plugins install @o/llama-cpp-provider");
+  expectFirstNoteExcludes("aurotrone plugins install @aurotrone/llama-cpp-provider");
 });
 
 it.each([
@@ -471,7 +471,7 @@ it.each([
 
   expectFirstNoteContains(message, "local provider is blocked", fix);
   expectFirstNoteExcludes(
-    "aurotrone plugins install @o/llama-cpp-provider",
+    "aurotrone plugins install @aurotrone/llama-cpp-provider",
     "aurotrone plugins update llama-cpp",
   );
   expect(loadProviderPolicyArtifactsAsync).not.toHaveBeenCalled();
@@ -550,7 +550,7 @@ it.each([true, false])("reports llama.cpp runtime facts (ready=%s)", async (read
     );
     expectFirstNoteExcludes(
       "Gateway check: GGUF load failed",
-      "aurotrone plugins install @o/llama-cpp-provider",
+      "aurotrone plugins install @aurotrone/llama-cpp-provider",
     );
   }
 });

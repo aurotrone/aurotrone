@@ -32,7 +32,7 @@ it("keeps update lint advisory as a configured plugin disappears and recovers", 
     fs.mkdirSync(directory);
     fs.writeFileSync(
       path.join(directory, "package.json"),
-      JSON.stringify({ name: "@o/codex", type: "commonjs" }),
+      JSON.stringify({ name: "@aurotrone/codex", type: "commonjs" }),
     );
   }
   fs.writeFileSync(

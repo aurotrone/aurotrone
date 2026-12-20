@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import type { OConfig } from "../config/types.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";

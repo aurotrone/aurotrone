@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { reasoningTagTextPolicy } from "@o/ai/internal/openai";
-import { defaultLlmRuntime } from "@o/ai/internal/runtime";
+import { reasoningTagTextPolicy } from "@aurotrone/ai/internal/openai";
+import { defaultLlmRuntime } from "@aurotrone/ai/internal/runtime";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { findSourceImportBackedges } from "../../test/helpers/source-import-closure.js";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
@@ -26,8 +26,8 @@ const mocks = vi.hoisted(() => ({
 vi.mock("../llm/stream.js", () => ({ completeSimple: mocks.complete }));
 // mock-isolation: Provider bootstrap is outside the synthetic execution boundary.
 vi.mock("./ai-transport-runtime-host.js", () => ({ configureAiTransportRuntimeHost: () => {} }));
-vi.mock("@o/ai/transports", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/ai/transports")>()),
+vi.mock("@aurotrone/ai/transports", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/ai/transports")>()),
   prepareModelForSimpleCompletion: mocks.prepareModel,
 }));
 

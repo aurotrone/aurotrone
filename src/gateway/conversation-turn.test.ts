@@ -77,9 +77,9 @@ async function createDeps() {
       .mockImplementation(async () => ({
         sessionKey: conversation.sessionKey,
         baseSessionKey: conversation.sessionKey,
-        peer: { kind: "direct" as const, id: "molty" },
+        peer: { kind: "direct" as const, id: "auro" },
         chatType: "direct" as const,
-        from: "reef:molty",
+        from: "reef:auro",
         to: conversation.target,
       })),
     bindOutboundSessionEntry: vi
@@ -280,7 +280,7 @@ describe("runGatewayConversationTurn", () => {
     await expect(
       runTurn("turn-directory-peer", {
         sourceSessionKey: "agent:main:dashboard:restricted-creator",
-        message: "hello molty",
+        message: "hello auro",
         timeoutMs: 1,
       }),
     ).resolves.toMatchObject({ status: "timeout" });
@@ -306,7 +306,7 @@ describe("runGatewayConversationTurn", () => {
     await expect(
       runTurn("turn-revoked-during-bind", {
         readCurrentConfig,
-        message: "hello molty",
+        message: "hello auro",
         timeoutMs: 1,
       }),
     ).rejects.toBeInstanceOf(PlatformMessageNotDispatchedError);
@@ -322,7 +322,7 @@ describe("runGatewayConversationTurn", () => {
       outbound: {
         prepareConversationTurnMessageId: () => {
           competingOperation = beginTurn(deps.scope, "turn-raced", {
-            message: "hello molty",
+            message: "hello auro",
             preparedMessageId: "reef-authoritative-a",
           });
           void competingOperation.catch(() => undefined);
@@ -343,7 +343,7 @@ describe("runGatewayConversationTurn", () => {
     });
 
     const result = await runTurn("turn-raced", {
-      message: "hello molty",
+      message: "hello auro",
     });
     await competingOperation;
     await capture;

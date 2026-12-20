@@ -3,7 +3,7 @@ import {
   collectNestedErrorCandidates,
   extractErrorCode,
   toErrorObject,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import { getDatabaseEngineSelection } from "../infra/database-engine/context.js";
 import { captureStateDatabaseAccess } from "../infra/gateway-state-owner.js";
 import {

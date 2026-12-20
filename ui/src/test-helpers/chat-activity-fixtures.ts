@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { projectAgentHistoryActivity } from "../../../src/infra/agent-activity-events.js";
 import {
   nestedToolActivityContent,

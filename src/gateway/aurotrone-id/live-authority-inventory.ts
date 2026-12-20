@@ -113,15 +113,15 @@ export async function validateLiveTrust(trust: ClientTrust, scopeDigest: string)
   ) {
     throw new Error("Invalid Aurotrone ID inventory");
   }
-  const { clawId, generation, rootPin, accountId } = binding;
+  const { auroId, generation, rootPin, accountId } = binding;
   const { bindingDigest } = trust.binding;
   await checkPinnedBinding(binding, bindingDigest);
   if (
-    !equal(trust.binding, { clawId, generation, rootPin, bindingDigest }) ||
+    !equal(trust.binding, { auroId, generation, rootPin, bindingDigest }) ||
     (binding.revision === 0 &&
       rootPin !==
         (await initialTrustPin(
-          { clawId, generation, accountId },
+          { auroId, generation, accountId },
           await kitKeyId("ownership", binding.ownerKey),
           await gatewayKeyId(binding.gatewayKey),
         ))) ||

@@ -14,8 +14,8 @@ Aurotrone LINE channel plugin for LINE Bot API chats.
 
 ## Distribution
 
-- Package: `@o/line`
-- Install route: npm or ClawHub: `@o/line`
+- Package: `@aurotrone/line`
+- Install route: npm or AuroHub: `@aurotrone/line`
 
 ## Surface
 

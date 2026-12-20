@@ -3,8 +3,8 @@ import {
   decodeLocalSchemaRefFragment,
   normalizeJsonSchemaForTypeBox,
   type JsonSchemaValue,
-} from "@o/normalization-core/json-schema";
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/json-schema";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { Check } from "typebox/schema";
 import { isBlockedObjectKey } from "../infra/prototype-keys.js";
 import { validateSchemaKeywordShapes, validateTypeKeyword } from "./json-schema-keywords.js";

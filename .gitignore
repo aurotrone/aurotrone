@@ -39,7 +39,7 @@ apps/android/benchmark/results/
 *.bun-build
 apps/macos/.build/
 apps/macos-mlx-tts/.build/
-apps/shared/MoltbotKit/.build/
+apps/shared/AurobotKit/.build/
 apps/shared/AurotroneKit/.build/
 apps/shared/*/.build/
 packages/*/dist/
@@ -50,10 +50,10 @@ apps/shared/AurotroneKit/Benchmarks/TranscriptProjection/Package.resolved
 apps/swabble/Package.resolved
 **/ModuleCache/
 bin/
-bin/clawdbot-mac
+bin/aurodbot-mac
 apps/macos/.build-local/
 apps/macos/.swiftpm/
-apps/shared/MoltbotKit/.swiftpm/
+apps/shared/AurobotKit/.swiftpm/
 apps/shared/AurotroneKit/.swiftpm/
 apps/shared/*/.swiftpm/
 Core/
@@ -63,8 +63,8 @@ apps/ios/.swiftpm/
 apps/ios/.derivedData/
 apps/ios/.local-signing.xcconfig
 vendor/
-apps/ios/Clawdbot.xcodeproj/
-apps/ios/Clawdbot.xcodeproj/**
+apps/ios/Aurodbot.xcodeproj/
+apps/ios/Aurodbot.xcodeproj/**
 apps/macos/.build/**
 apps/macos-mlx-tts/.build/**
 **/*.bun-build
@@ -148,7 +148,7 @@ USER.md
 /local/
 /client_secret_*.json
 package-lock.json
-!.github/release/clawhub-cli/package-lock.json
+!.github/release/aurohub-cli/package-lock.json
 !src/commands/copilot-sdk-install-manifest/package-lock.json
 .claude/*
 # Track the shared Claude Code project config (worktree auto-install hook) and the

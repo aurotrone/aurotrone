@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../../../src/config/types.o.js";
 import type { ConfigSnapshot } from "../api/types.ts";
 import type { ControlUiMockGatewayScenario } from "./control-ui-e2e.ts";

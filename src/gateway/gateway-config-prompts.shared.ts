@@ -1,6 +1,6 @@
-import { isIpv6Address, parseCanonicalIpAddress } from "@o/net-policy/ip";
-import { expectDefined } from "@o/normalization-core";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { isIpv6Address, parseCanonicalIpAddress } from "@aurotrone/net-policy/ip";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { formatPortRangeHint } from "../cli/error-format.js";
 import { resolveControlUiAllowedOrigins } from "../config/gateway-control-ui-origins.js";
 import type { OConfig } from "../config/types.o.js";

@@ -59,7 +59,7 @@ Most skills configuration lives under `skills` in
 | -------------------------------------- | ------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `skills.install.preferBrew`            | `boolean`                            | `true`  | Prefer Homebrew installers when `brew` is available.                                                                                 |
 | `skills.install.nodeManager`           | `"npm" \| "pnpm" \| "yarn" \| "bun"` | `"npm"` | Package manager for skill installs only. It does not change the Aurotrone runtime.                                                    |
-| `skills.install.allowUploadedArchives` | `boolean`                            | `false` | Let trusted `operator.admin` Gateway clients install private zips staged through `skills.upload.*`. ClawHub installs do not need it. |
+| `skills.install.allowUploadedArchives` | `boolean`                            | `false` | Let trusted `operator.admin` Gateway clients install private zips staged through `skills.upload.*`. AuroHub installs do not need it. |
 
 `aurotrone setup --node-manager` and `aurotrone onboard --node-manager` accept
 `npm`, `pnpm`, or `bun`; set `"yarn"` directly in config. Setup keeps the
@@ -72,7 +72,7 @@ runtime opt-in.
 Use `security.installPolicy` when operators need a trusted local command to
 approve or block skill and plugin installs with host-specific policy. The
 policy runs after Aurotrone has staged source material and before the install
-or update continues. It applies to ClawHub skills, uploaded skills, Git/local
+or update continues. It applies to AuroHub skills, uploaded skills, Git/local
 skills, skill dependency installers, and plugin install/update sources.
 
 ```json5
@@ -137,7 +137,7 @@ partial review. An over-budget `block` remains terminal with a
 bounded denial, while over-budget findings on `allow` are summarized in bounded
 diagnostic output. Interactive CLI
 plugin and skill commands ask the operator to type the target name using the
-same `install anyway` or `update anyway` copy as suspicious ClawHub releases,
+same `install anyway` or `update anyway` copy as suspicious AuroHub releases,
 then run policy again before continuing. Declined and non-interactive commands
 on the direct CLI may use `--acknowledge-install-policy-warning` as explicit
 approval after review for every warning in that command invocation;
@@ -170,27 +170,27 @@ Example stdin:
   "oVersion": "2026.6.1",
   "targetType": "skill",
   "targetName": "weather",
-  "sourcePath": "/var/folders/.../o-skill-clawhub/root",
+  "sourcePath": "/var/folders/.../o-skill-aurohub/root",
   "sourcePathKind": "directory",
   "source": {
-    "kind": "clawhub",
+    "kind": "aurohub",
     "authority": "aurotrone",
     "mutable": false,
     "network": true
   },
   "origin": {
-    "type": "clawhub",
-    "registry": "https://clawhub.o.ai",
+    "type": "aurohub",
+    "registry": "https://aurohub.o.ai",
     "slug": "weather",
     "version": "1.0.0"
   },
   "request": {
     "kind": "skill-install",
     "mode": "install",
-    "requestedSpecifier": "clawhub:weather@1.0.0"
+    "requestedSpecifier": "aurohub:weather@1.0.0"
   },
   "skill": {
-    "installId": "clawhub"
+    "installId": "aurohub"
   }
 }
 ```

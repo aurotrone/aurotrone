@@ -1,7 +1,7 @@
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
-import { sleepWithAbort } from "@o/retry";
-import { mapRetainedOperation, type RetainedOperation } from "@o/worker-runtime/lifecycle";
+import { sleepWithAbort } from "@aurotrone/retry";
+import { mapRetainedOperation, type RetainedOperation } from "@aurotrone/worker-runtime/lifecycle";
 import { acquireWithWait } from "../infra/acquire-with-wait.js";
 import {
   sameFileMutationFingerprint,

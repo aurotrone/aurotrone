@@ -146,7 +146,7 @@ function createPlugin(
 
 function packageFixture(id: string, entries: PackageEntries, files: string[], manifest = false) {
   const pluginDir = path.join(testRoot, "extensions", id);
-  writePackage(pluginDir, `@o/${id}`, entries);
+  writePackage(pluginDir, `@aurotrone/${id}`, entries);
   if (manifest) {
     writeManifest(pluginDir, id);
   }
@@ -266,8 +266,8 @@ describe("discoverOPlugins", () => {
   it("discovers bind-mounted bundled source overlays before packaged dist bundles", () => {
     const { packageRoot, pluginDir, env } = bundledFixture("synology-chat", true);
     const sourceDir = path.join(packageRoot, "extensions", "synology-chat");
-    createPlugin(pluginDir, "@o/synology-chat", "synology-chat", "index.js");
-    createPlugin(sourceDir, "@o/synology-chat", "synology-chat");
+    createPlugin(pluginDir, "@aurotrone/synology-chat", "synology-chat", "index.js");
+    createPlugin(sourceDir, "@aurotrone/synology-chat", "synology-chat");
     mockLinuxMountInfo([sourceDir]);
     const { candidates, diagnostics } = withOPackageArgv(packageRoot, () =>
       discoverOPlugins({ env }),
@@ -372,7 +372,7 @@ describe("discoverOPlugins", () => {
     const { pluginDir } = bundledFixture("diffs");
     const aliasDir = path.join(testRoot, "diffs-link");
 
-    writePackage(pluginDir, "@o/diffs", { extensions: ["./two.js", "./one.js"] });
+    writePackage(pluginDir, "@aurotrone/diffs", { extensions: ["./two.js", "./one.js"] });
     writeManifest(pluginDir, "diffs");
     for (const entry of ["two.js", "one.js"]) {
       writeEntry(path.join(pluginDir, entry), 'throw new Error("must not evaluate metadata")');
@@ -381,9 +381,9 @@ describe("discoverOPlugins", () => {
     const env = discoveryEnv(testRoot);
     const record: PluginInstallRecord = {
       source: "npm",
-      spec: "@o/diffs",
-      resolvedName: "@o/diffs",
-      resolvedSpec: "@o/diffs@2026.7.16",
+      spec: "@aurotrone/diffs",
+      resolvedName: "@aurotrone/diffs",
+      resolvedSpec: "@aurotrone/diffs@2026.7.16",
       installPath: pluginDir,
       ...scenario.overrides,
     };
@@ -460,7 +460,7 @@ describe("discoverOPlugins", () => {
         const sourcePath = path.join(globalExt, "source-pack");
         const actualSource = linked ? path.join(testRoot, "checkout") : sourcePath;
         const installPath = path.join(testRoot, "installed", "source-pack");
-        writePackage(actualSource, "@o/source-pack", { extensions: ["./src/index.ts"] });
+        writePackage(actualSource, "@aurotrone/source-pack", { extensions: ["./src/index.ts"] });
         writeEntry(path.join(actualSource, "src/index.ts"));
         if (linked) {
           mkdirSafe(globalExt);
@@ -488,7 +488,7 @@ describe("discoverOPlugins", () => {
     const packageDir = path.join(bundledDir, "package");
     writeManifest(plainDir, "plain");
     writeEntry(path.join(plainDir, "index.js"));
-    writePackage(packageDir, "@o/package", { extensions: ["./index.js"] });
+    writePackage(packageDir, "@aurotrone/package", { extensions: ["./index.js"] });
     writeManifest(packageDir, "package");
     writeEntry(path.join(packageDir, "index.js"));
     const installRecords = {
@@ -507,7 +507,7 @@ describe("discoverOPlugins", () => {
     expectSource(result.candidates, "package", path.join(packageDir, "index.js"));
     expectFields(requireCandidate(result.candidates, "package"), {
       origin: "bundled",
-      packageName: "@o/package",
+      packageName: "@aurotrone/package",
       installOwner: "pkg",
     });
 
@@ -611,7 +611,7 @@ describe("discoverOPlugins", () => {
   );
 
   it.each([
-    ["plugin", "@o/package-name-owner", { plugin: { id: "plugin" } }, { idHint: "plugin" }],
+    ["plugin", "@aurotrone/package-name-owner", { plugin: { id: "plugin" } }, { idHint: "plugin" }],
     [
       "channel",
       "@scope/",
@@ -638,9 +638,9 @@ describe("discoverOPlugins", () => {
     for (const [packageName, pluginId, explicitOwner] of [
       [undefined, "blank-one", undefined],
       [42, "blank-two", undefined],
-      ["@o/example-plugin", "example", undefined],
-      ["@o/manifest-derived-package", "manifest", "manifest"],
-      ["@o/channel-derived-package", "channel", "channel"],
+      ["@aurotrone/example-plugin", "example", undefined],
+      ["@aurotrone/manifest-derived-package", "manifest", "manifest"],
+      ["@aurotrone/channel-derived-package", "channel", "channel"],
     ] as const) {
       const pluginDir = path.join(testRoot, "extensions", pluginId);
 
@@ -671,8 +671,8 @@ describe("discoverOPlugins", () => {
   });
 
   it.each([
-    ["@o/pkg", "manifest", "plugin", "channel", ">=2026.5.27-beta.2", "manifest"],
-    ["@o/pkg", undefined, 42, "channel", 20260527, "channel"],
+    ["@aurotrone/pkg", "manifest", "plugin", "channel", ">=2026.5.27-beta.2", "manifest"],
+    ["@aurotrone/pkg", undefined, 42, "channel", 20260527, "channel"],
     [false, undefined, { invalid: true }, ["invalid"], 20260527, "compat"],
   ] as const)(
     "attributes incompatible package API diagnostics for %j",
@@ -704,7 +704,7 @@ describe("discoverOPlugins", () => {
   it("keeps trusted bundled package fallback from missing TypeScript metadata to JavaScript", () => {
     const { pluginDir, env } = bundledFixture("downloadable");
 
-    writePackage(pluginDir, "@o/downloadable", {
+    writePackage(pluginDir, "@aurotrone/downloadable", {
       extensions: ["./index.ts"],
       compat: { pluginApi: ">=2099.1.1" },
     });
@@ -734,7 +734,7 @@ describe("discoverOPlugins", () => {
       [sourceBuiltPluginDir, "shipped", "index.ts"],
       [sourceOnlyPluginDir, "downloadable", "index.ts"],
     ] as const) {
-      createPlugin(root, `@o/${id}`, id, entry);
+      createPlugin(root, `@aurotrone/${id}`, id, entry);
     }
 
     const { candidates } = discoverOPlugins({
@@ -816,7 +816,7 @@ describe("discoverOPlugins", () => {
     }
 
     const pluginDir = path.join(testRoot, "extensions", "pack");
-    writePackage(pluginDir, "@o/pack", {
+    writePackage(pluginDir, "@aurotrone/pack", {
       extensions: [entry],
       ...(runtime ? { runtimeExtensions: [runtime] } : {}),
     });
@@ -860,7 +860,7 @@ describe("discoverOPlugins", () => {
 
     writeEntry(path.join(globalExt, "entry.ts"), "export default {}");
     writeJson(outsideManifest, {
-      name: "@o/pack",
+      name: "@aurotrone/pack",
       aurotrone: { extensions: ["./entry.ts"] },
     });
     try {
@@ -905,7 +905,7 @@ describe("discoverOPlugins", () => {
       const { bundledDir, env } = bundledFixture("unused");
       const outsideDir = path.join(testRoot, "outside");
       mkdirSafe(bundledDir);
-      createPlugin(outsideDir, "@o/codex", "codex", "index.js");
+      createPlugin(outsideDir, "@aurotrone/codex", "codex", "index.js");
       symlinkDirectory(outsideDir, path.join(bundledDir, "codex"));
       for (const extraPaths of [[], [outsideDir]]) {
         const result = discoverOPlugins({ env, extraPaths });
@@ -921,7 +921,7 @@ describe("discoverOPlugins", () => {
     () => {
       createPlugin(
         path.join(testRoot, "extensions", "owner-mismatch"),
-        "@o/owner-mismatch",
+        "@aurotrone/owner-mismatch",
         "owner-mismatch",
       );
 
@@ -955,7 +955,7 @@ describe("discoverOPlugins", () => {
     "applies the Nix-store ownership exception (nix=$nixMode, store=$storeRoot)",
     ({ nixMode, storeRoot, blocked }) => {
       const pluginDir = path.join(testRoot, "extensions", "store-owned");
-      createPlugin(pluginDir, "@o/store-owned", "store-owned");
+      createPlugin(pluginDir, "@aurotrone/store-owned", "store-owned");
       nixStoreAliasRoot = storeRoot ? fs.realpathSync(pluginDir) : undefined;
       using _ = vi.spyOn(process, "getuid").mockReturnValue(process.getuid!() + 1);
       try {
@@ -998,7 +998,7 @@ describe("discoverOPlugins", () => {
 
   it("refreshes same-size bundled package manifests when plugin metadata is reloaded", () => {
     const { pluginDir, env } = bundledFixture("cached");
-    createPlugin(pluginDir, "@o/cache-one", "cached", "index.js");
+    createPlugin(pluginDir, "@aurotrone/cache-one", "cached", "index.js");
     const packageManifestPath = path.join(pluginDir, "package.json");
     const unchangedTimestamp = new Date("2025-01-01T00:00:00.000Z");
     fs.utimesSync(packageManifestPath, unchangedTimestamp, unchangedTimestamp);
@@ -1006,9 +1006,9 @@ describe("discoverOPlugins", () => {
     const workspaceA = path.join(testRoot, "workspace-a");
     const workspaceB = path.join(testRoot, "workspace-b");
     const first = discoverOPlugins({ env, workspaceDir: workspaceA });
-    expect(requireCandidate(first.candidates, "cached").packageName).toBe("@o/cache-one");
+    expect(requireCandidate(first.candidates, "cached").packageName).toBe("@aurotrone/cache-one");
     const originalStat = fs.statSync(packageManifestPath);
-    writePackage(pluginDir, "@o/cache-two", { extensions: ["./index.js"] });
+    writePackage(pluginDir, "@aurotrone/cache-two", { extensions: ["./index.js"] });
     fs.utimesSync(packageManifestPath, unchangedTimestamp, unchangedTimestamp);
     const replacementStat = fs.statSync(packageManifestPath);
     expect(replacementStat.size).toBe(originalStat.size);
@@ -1016,14 +1016,14 @@ describe("discoverOPlugins", () => {
 
     const beforeReload = discoverOPlugins({ env, workspaceDir: workspaceB });
     expect(requireCandidate(beforeReload.candidates, "cached").packageName).toBe(
-      "@o/cache-one",
+      "@aurotrone/cache-one",
     );
 
     clearPluginMetadataLifecycleCaches();
 
     const afterReload = discoverOPlugins({ env, workspaceDir: workspaceB });
     expect(requireCandidate(afterReload.candidates, "cached").packageName).toBe(
-      "@o/cache-two",
+      "@aurotrone/cache-two",
     );
   });
 
@@ -1031,7 +1031,7 @@ describe("discoverOPlugins", () => {
     const { packageRoot, pluginDir: bundledPlugin, env } = bundledFixture("shared", true);
     const installedPlugin = path.join(testRoot, "installed", "shared");
     for (const packageDir of [bundledPlugin, installedPlugin]) {
-      createPlugin(packageDir, "@o/shared", "shared", "index.js");
+      createPlugin(packageDir, "@aurotrone/shared", "shared", "index.js");
     }
     const installRecords = { "installed-owner": installedRecord(installedPlugin) };
     withOPackageArgv(packageRoot, () => {
@@ -1081,7 +1081,7 @@ describe("discoverOPlugins", () => {
       [path.join(workspaceA, ".aurotrone", "extensions"), "workspace-a"],
       [path.join(workspaceB, ".aurotrone", "extensions"), "workspace-b"],
     ] as const) {
-      createPlugin(path.join(root, id), `@o/${id}`, id);
+      createPlugin(path.join(root, id), `@aurotrone/${id}`, id);
     }
 
     const env = { ...bundledEnv, HOME: testRoot };

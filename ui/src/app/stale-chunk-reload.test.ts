@@ -858,7 +858,7 @@ describe("installMissingStylesheetRecovery", () => {
     link.remove();
   }
 
-  it.each(["/fonts/geist.css", "/themes/claw.css", "/plugins/example/style.css"])(
+  it.each(["/fonts/geist.css", "/themes/auro.css", "/plugins/example/style.css"])(
     "ignores optional stylesheet failure: %s",
     async (href) => {
       const replace = stubDocumentNavigation();

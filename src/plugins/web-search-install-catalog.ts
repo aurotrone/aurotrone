@@ -1,5 +1,5 @@
-import { normalizeOptionalString as normalizeString } from "@o/normalization-core/string-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString as normalizeString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../config/types.o.js";
 import { isRecord } from "../utils.js";
 import { enablePluginInConfig } from "./enable.js";

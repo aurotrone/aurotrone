@@ -194,7 +194,7 @@ it("does not retry an HTTP tier denial based on the provider name alone", async 
         requests++;
         return Response.json({ error: { code: "service_tier_not_allowed" } }, { status: 400 });
       },
-      { native: false, provider: "clawrouter" },
+      { native: false, provider: "aurorouter" },
     ),
   ).rejects.toMatchObject({ status: 400, code: "service_tier_not_allowed" });
   expect(requests).toBe(1);

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import "./dynamic-tool-build.test-support.js";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { resolveAgentHarnessBeforePromptBuildResult } from "o/plugin-sdk/agent-harness-runtime";
 import { gateAgentToolExecution } from "o/plugin-sdk/agent-runtime-test-contracts";
 import {

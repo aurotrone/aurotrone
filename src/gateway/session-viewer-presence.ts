@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core";
+import { normalizeOptionalString } from "@aurotrone/normalization-core";
 import { upsertPresence } from "../infra/system-presence.js";
 import { WEBSOCKET_OPEN_READY_STATE } from "./server-constants.js";
 import { buildClientPresence, recordClientPresenceActivity } from "./server/client-presence.js";

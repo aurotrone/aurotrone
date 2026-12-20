@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { assertDirectoryIdentitySync, readDirectoryIdentity } from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { assertDirectoryIdentitySync, readDirectoryIdentity } from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolvePathViaExistingAncestorSync } from "./boundary-path.js";
 import { ignoreMissingPath as ignoreMissingUpdateCandidateFile } from "./errno.js";
 import { root as openRoot } from "./fs-safe.js";

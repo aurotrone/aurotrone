@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { WebSocket, type WebSocketServer } from "ws";
 import { PROTOCOL_VERSION } from "../../packages/gateway-protocol/src/index.js";
 import { createFixtureLifetime } from "../../test/helpers/fixture-lifetime.js";

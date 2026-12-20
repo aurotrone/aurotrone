@@ -1,4 +1,4 @@
-import type { ToolRepeatableTarget } from "@o/agent-core";
+import type { ToolRepeatableTarget } from "@aurotrone/agent-core";
 import { classifyAgentToolSource } from "../plugins/tool-metadata.js";
 import type { ToolSearchCatalogEntry } from "./tool-search-types.js";
 import type { AnyAgentTool } from "./tools/common.js";

@@ -13,7 +13,7 @@ Aurotrone posts to Inworld's streaming TTS endpoint, concatenates the returned b
 | Property      | Value                                                           |
 | ------------- | --------------------------------------------------------------- |
 | Provider id   | `inworld`                                                       |
-| Plugin        | official external package (`@o/inworld-speech`)          |
+| Plugin        | official external package (`@aurotrone/inworld-speech`)          |
 | Contract      | `speechProviders` (TTS only)                                    |
 | Auth env var  | `INWORLD_API_KEY` (HTTP Basic, Base64 dashboard credential)     |
 | Base URL      | `https://api.inworld.ai`                                        |
@@ -26,7 +26,7 @@ Aurotrone posts to Inworld's streaming TTS endpoint, concatenates the returned b
 ## Install plugin
 
 ```bash
-aurotrone plugins install @o/inworld-speech
+aurotrone plugins install @aurotrone/inworld-speech
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes effect

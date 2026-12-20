@@ -798,7 +798,7 @@ describe("resolveApiKeyForProviderCore — per-entry apiKey as profile ID refere
     });
   });
 
-  it("resolves profile reference even when provider sets auth: api-key explicitly (regression for clawsweeper P3)", async () => {
+  it("resolves profile reference even when provider sets auth: api-key explicitly (regression for aurosweeper P3)", async () => {
     const resolved = await resolveAuth({
       provider: "openrouter-minimax",
       cfg: {

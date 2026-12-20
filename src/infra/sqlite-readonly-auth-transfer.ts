@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createJsonFieldReceiver, JSON_FIELD_TRANSFER_BYTES } from "./json-field-transfer.js";
 import type { SqliteReadOnlyOperationResult } from "./sqlite-readonly-operation-types.js";
 import type { SqliteAuthProfileRows } from "./sqlite-readonly-worker-protocol.js";

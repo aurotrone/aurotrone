@@ -1,4 +1,4 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 import { pruneMapToMaxSize } from "../infra/map-size.js";
 
 type FixedWindowState = {

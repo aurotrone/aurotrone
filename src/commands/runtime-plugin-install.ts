@@ -93,7 +93,7 @@ export const CODEX_RUNTIME_PLUGIN_ID = "codex";
 const CODEX_RUNTIME_PLUGIN_DESCRIPTOR: RuntimePluginInstallDescriptor = {
   pluginId: CODEX_RUNTIME_PLUGIN_ID,
   label: "Codex",
-  npmSpec: "@o/codex",
+  npmSpec: "@aurotrone/codex",
   warningLabel: "Codex",
   versionBoundToO: true,
   shouldEnsure: ({ cfg, model, agentId }) =>
@@ -102,7 +102,7 @@ const CODEX_RUNTIME_PLUGIN_DESCRIPTOR: RuntimePluginInstallDescriptor = {
 const COPILOT_RUNTIME_PLUGIN_DESCRIPTOR: RuntimePluginInstallDescriptor = {
   pluginId: "copilot",
   label: "GitHub Copilot agent runtime",
-  npmSpec: "@o/copilot",
+  npmSpec: "@aurotrone/copilot",
   warningLabel: "GitHub Copilot",
   shouldEnsure: ({ cfg, model }) =>
     modelSelectionShouldEnsureCopilotRuntimePlugin({ config: cfg, model }),
@@ -110,7 +110,7 @@ const COPILOT_RUNTIME_PLUGIN_DESCRIPTOR: RuntimePluginInstallDescriptor = {
 const MUSE_RUNTIME_PLUGIN_DESCRIPTOR: RuntimePluginInstallDescriptor = {
   pluginId: "muse",
   label: "Muse Code",
-  npmSpec: "@o/muse",
+  npmSpec: "@aurotrone/muse",
   warningLabel: "Muse Code",
   shouldEnsure: ({ cfg, model, agentId }) =>
     Boolean(

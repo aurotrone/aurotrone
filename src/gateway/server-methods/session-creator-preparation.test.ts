@@ -322,7 +322,7 @@ describe("creator preparation at synchronous fan-out boundaries", () => {
         path.join(stateDir, "agents", "main", "agent", "o-agent.sqlite"),
       );
       await cleanupSessionStateForTest({ stateDir });
-      const legacyRoot = path.join(path.dirname(stateDir), ".clawdbot");
+      const legacyRoot = path.join(path.dirname(stateDir), ".aurotrone");
       fs.renameSync(stateDir, legacyRoot);
       expect(await receive()).toBe(false);
       fs.mkdirSync(stateDir);

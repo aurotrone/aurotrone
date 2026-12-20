@@ -1,8 +1,8 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { formatDocsLink } from "../../../packages/terminal-core/src/links.js";
 import { theme } from "../../../packages/terminal-core/src/theme.js";
 import {

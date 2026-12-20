@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { addAbortListener } from "node:events";
 import { performance } from "node:perf_hooks";
 import { deserialize, serialize } from "node:v8";
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import { resolveStateDir } from "../config/state-dir.js";
 import { materializeErrorStack } from "../infra/error-graph-internal.js";

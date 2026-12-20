@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { sleepWithAbort } from "@o/retry";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sleepWithAbort } from "@aurotrone/retry";
 import {
   joinCode,
   nodeScopeDigest,
@@ -98,7 +98,7 @@ export async function refreshNodeV2Route(target: NodeV2Target, signal: AbortSign
   registerSecretValueForRedaction(target.requestId);
   const raw = await request(
     target.discoveryUrl,
-    `/v2/claws/${encodeURIComponent(target.clawId)}/node-route/${encodeURIComponent(target.requestId)}`,
+    `/v2/auros/${encodeURIComponent(target.auroId)}/node-route/${encodeURIComponent(target.requestId)}`,
     signal,
   );
   return verifyNodeV2Route(raw, target);
@@ -120,11 +120,11 @@ export async function enrollNodeV2(params: {
   try {
     const origins = await routing(pin.hostname, params.discoveryUrl, params.relayUrl, signal);
     const identity = await loadNodeV2Identity(pin, params.stateDir);
-    const { clawId, generation, bindingDigest, inviteId } = pin;
+    const { auroId, generation, bindingDigest, inviteId } = pin;
     const { peerKey, keys, nodeKeyId } = identity;
     const proof = await proveJoin(
       {
-        clawId,
+        auroId,
         generation,
         bindingDigest,
         inviteId,
@@ -136,7 +136,7 @@ export async function enrollNodeV2(params: {
       identity.sign,
     );
     const scopeDigest = await nodeScopeDigest(params.description);
-    const path = `/v2/claws/${encodeURIComponent(clawId)}/join-requests`;
+    const path = `/v2/auros/${encodeURIComponent(auroId)}/join-requests`;
     const submitted = await request(origins.discoveryUrl, path, signal, proof);
     if (!isRecord(submitted) || !isNodeRequestId(submitted.requestId)) {
       throw new Error("Invalid Aurotrone ID join response");

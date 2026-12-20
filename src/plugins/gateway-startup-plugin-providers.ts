@@ -1,14 +1,14 @@
-import { listModelRefsFromConfigValue } from "@o/model-catalog-core/configured-model-refs";
+import { listModelRefsFromConfigValue } from "@aurotrone/model-catalog-core/configured-model-refs";
 import {
   buildModelCatalogMergeKey,
   parseModelCatalogRef,
-} from "@o/model-catalog-core/model-catalog-refs";
+} from "@aurotrone/model-catalog-core/model-catalog-refs";
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentEntries, listAgentIds } from "../agents/agent-scope-config.js";
 import { resolveConfiguredTalkRealtimeProviderId } from "../config/talk.js";
 import type { OConfig } from "../config/types.o.js";

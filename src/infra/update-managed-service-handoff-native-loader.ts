@@ -9,9 +9,9 @@ import {
   WINDOWS_PROCESS_START_TIMEOUT_MS,
 } from "./windows-process-start.ts";
 
-let identity: typeof import("@o/proc-safe/identity") | undefined;
+let identity: typeof import("@aurotrone/proc-safe/identity") | undefined;
 
-export function loadFreeBsdProcessIdentityNative(): typeof import("@o/proc-safe/identity") {
+export function loadFreeBsdProcessIdentityNative(): typeof import("@aurotrone/proc-safe/identity") {
   // SAFETY: This adds only an optional unknown field; every defined value is rejected.
   if ((process as NodeJS.Process & { resourcesPath?: unknown }).resourcesPath !== undefined) {
     throw new Error("Managed handoff cannot use an external FreeBSD native resource path");
@@ -20,10 +20,10 @@ export function loadFreeBsdProcessIdentityNative(): typeof import("@o/proc-safe/
     return identity;
   }
   const entry = fileURLToPath(
-    new URL("./node_modules/@o/proc-safe/dist/identity.js", import.meta.url),
+    new URL("./node_modules/@aurotrone/proc-safe/dist/identity.js", import.meta.url),
   );
   const require = createRequire(entry);
-  const platformName = `@o/proc-safe-freebsd-${process.arch}`;
+  const platformName = `@aurotrone/proc-safe-freebsd-${process.arch}`;
   const nativeEntry = path.resolve(
     path.dirname(entry),
     "../..",
@@ -37,7 +37,7 @@ export function loadFreeBsdProcessIdentityNative(): typeof import("@o/proc-safe/
     throw new Error("Managed handoff cannot use an external FreeBSD native runtime");
   }
   // SAFETY: Staging validates this public entry and its private platform addon.
-  return (identity = require(entry) as typeof import("@o/proc-safe/identity"));
+  return (identity = require(entry) as typeof import("@aurotrone/proc-safe/identity"));
 }
 
 export function readStagedWindowsProcessBirth(

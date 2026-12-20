@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
 import { formatCliCommand } from "../cli/command-format.js";
 import { resolveLegacyStateDirs, resolveStateDir } from "../config/paths.js";
 import { openRootFile, readFileDescriptorBounded } from "../infra/boundary-file-read.js";

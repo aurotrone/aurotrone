@@ -30,7 +30,7 @@ are paused. The macOS Tauri build is an opt-in test bundle named
 
 Stable releases attach `O-<version>-amd64.deb`,
 `O-<version>-amd64.AppImage`, and `SHA256SUMS.linux-app.txt` to the
-[GitHub release](https://github.com/o/o/releases). Linux files can
+[GitHub release](https://github.com/aurotrone/aurotrone/releases). Linux files can
 appear after the Gateway release; download only from a release that lists them.
 
 ```bash
@@ -66,7 +66,7 @@ and the Apple silicon macOS Tauri build (macOS 26.2+), not Windows. Set
 [standalone artifact](/install/standalone#desktop-app-artifacts), keeping its
 `manifest.json` and runtime files together. `AUROTRONE_DESKTOP_RUNTIME=jit`
 switches back; release builds use JIT. See the
-[Linux app README](https://github.com/o/o/blob/main/apps/linux/README.md#select-jit-or-experimental-aot)
+[Linux app README](https://github.com/aurotrone/aurotrone/blob/main/apps/linux/README.md#select-jit-or-experimental-aot)
 and [Bun compatibility](/install/bun-compatibility).
 
 ### First-run setup
@@ -168,7 +168,7 @@ host sleeps and resumes it after wake.
 
 H.264/MP4, AAC, and MP3 need GStreamer `libav` and/or `plugins-bad`; other common
 formats need `plugins-good`. The `.deb` and AppImage include all three. To
-[build from source](https://github.com/o/o/blob/main/apps/linux/README.md#packaging),
+[build from source](https://github.com/aurotrone/aurotrone/blob/main/apps/linux/README.md#packaging),
 install:
 
 ```bash

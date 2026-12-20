@@ -61,7 +61,7 @@ if (values.prepare) {
     bundle: true,
     platform: "node" as const,
     format: "esm" as const,
-    external: ["*.node", "@o/proc-safe", "@o/proc-safe/*", "@lydell/node-pty"],
+    external: ["*.node", "@aurotrone/proc-safe", "@aurotrone/proc-safe/*", "@lydell/node-pty"],
     define: { WORKER_DEPLOY_BUILD: "false" },
     banner: {
       js: 'import {createRequire as __createRequire} from "node:module"; const require = __createRequire(import.meta.url);',

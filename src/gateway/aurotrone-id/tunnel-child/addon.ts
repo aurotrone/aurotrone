@@ -55,7 +55,7 @@ export type IrohBinding = {
   Endpoint: { prototype: Partial<Pick<IrohEndpoint, "watchHomeRelay">> };
 };
 
-const PACKAGE_NAME = "@o/iroh-node";
+const PACKAGE_NAME = "@aurotrone/iroh-node";
 const SOURCE_CHECKOUT_PATH = path.join("crates", "o-iroh-node", "index.js");
 
 function findSourceCheckoutBinding(): string | undefined {

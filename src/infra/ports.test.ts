@@ -12,7 +12,7 @@ import {
 } from "./windows-install-roots.js";
 
 const readProcessCommand = vi.hoisted(() => vi.fn());
-vi.mock("@o/proc-safe/inspect", () => ({ readProcessCommand }));
+vi.mock("@aurotrone/proc-safe/inspect", () => ({ readProcessCommand }));
 
 const runCommandWithTimeoutMock = vi.hoisted(() => vi.fn());
 

@@ -26,10 +26,10 @@ import { ensureCanonicalUserProfileForEmail } from "../state/user-profile-writes
 import { createOTestState } from "../test-utils/o-test-state.js";
 import { getFreePort } from "../test-utils/ports.js";
 import { GATEWAY_CLIENT_MODES, GATEWAY_CLIENT_NAMES } from "../utils/message-channel.js";
-import { readStoredClaw, writeStoredClaw } from "./o-id/claw-store.js";
+import { readStoredAuro, writeStoredAuro } from "./o-id/auro-store.js";
 import * as presetActivation from "./o-id/member-role-presets.js";
 import { MEMBER_ROLE_PRESETS } from "./o-id/member-role-presets.test-support.js";
-import { linkedClaw } from "./o-id/o-id.test-support.js";
+import { linkedAuro } from "./o-id/o-id.test-support.js";
 import { isOIdTunnelPrincipalAdmitted } from "./o-id/tunnel-principal.js";
 import { startGatewayServerCore } from "./server-start.js";
 import { observeOIdPeers } from "./server.aurotrone-id-peers.test-support.js";
@@ -66,10 +66,10 @@ it("activates presets without breaking device-token reconnect, and reloads a mem
         controlUi: { allowedOrigins: [origin, memberOrigin] },
       },
     });
-    const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
+    const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
     expect(
-      await claw.authority.submit(
-        await claw.sign({
+      await auro.authority.submit(
+        await auro.sign({
           op: "add",
           account_id: "role-member",
           role: "viewer",
@@ -79,7 +79,7 @@ it("activates presets without breaking device-token reconnect, and reloads a mem
         "tunnel",
       ),
     ).toMatchObject({ ok: true });
-    await claw.authority.bindToken("previous-member-browser", "operator", peer);
+    await auro.authority.bindToken("previous-member-browser", "operator", peer);
     server = await startGatewayServerCore(port, {
       bind: "loopback",
       controlUiEnabled: false,
@@ -153,12 +153,12 @@ it("activates presets without breaking device-token reconnect, and reloads a mem
       const statement = await signStatement(
         "MembershipChange",
         {
-          claw_id: claw.clawId,
+          auro_id: auro.auroId,
           seq: link.seq + 1,
           target: { op: "set_role", account_id: "role-member", role },
           issued_at: Math.floor(Date.now() / 1000),
         },
-        claw.device,
+        auro.device,
       );
       await reconnect.request("oId.authority", { action: "submit", statement });
     };
@@ -237,7 +237,7 @@ it("activates presets without breaking device-token reconnect, and reloads a mem
     const forged = await signStatement(
       "MembershipChange",
       {
-        claw_id: claw.clawId,
+        auro_id: auro.auroId,
         seq: link.seq + 1,
         target: { op: "set_role", account_id: "role-member", role: "operator" },
         issued_at: Math.floor(Date.now() / 1000),

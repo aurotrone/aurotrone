@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { vi } from "vitest";
 import * as runtimePlugins from "../../../src/agents/runtime-plugins.js";
 import type { ChannelPlugin } from "../../../src/channels/plugins/types.public.js";

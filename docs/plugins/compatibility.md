@@ -171,7 +171,7 @@ to dated `deprecated` records. Reader references are surface-token matches for
 triage; use the published-artifact sweep before authorizing removal.
 
 The deprecated `sourceVisibleReplies` harness field remains supported because
-July 2026 releases of `@o/codex` still produce it. Use
+July 2026 releases of `@aurotrone/codex` still produce it. Use
 [`deliveryDefaults.visibleReplies`](/plugins/sdk-agent-harness/sessions-and-results#harness-delivery-defaults)
 in new plugins. Terminal-result aliases also remain supported for published
 producers, including `o-deepseek-harness@0.2.0`.
@@ -185,7 +185,7 @@ release that imports the retired whole-store or transcript-path bridge.
 Upgrade those plugins to versions using scoped row operations and
 identity-backed transcript APIs before upgrading the host.
 
-The published `@o/codex@2026.9.7` and `@o/feishu@2026.9.7`
+The published `@aurotrone/codex@2026.9.7` and `@aurotrone/feishu@2026.9.7`
 packages have migrated off the retired imports. Their `2026.7.1-beta.5`
 packages still use the bridge; a newer version number alone does not prove
 migration for other releases or plugins.
@@ -292,9 +292,9 @@ lane when validating the external inspector against Aurotrone plugin
 packages. Run it from a clean Aurotrone checkout after the package is built:
 
 ```sh
-pnpm crabbox:run -- --provider blacksmith-testbox --timing-json --shell -- "pnpm install && pnpm build && npm exec --yes @o/plugin-inspector@0.1.0 -- ./extensions/telegram --json"
-pnpm crabbox:run -- --provider blacksmith-testbox --timing-json --shell -- "npm exec --yes @o/plugin-inspector@0.1.0 -- ./extensions/discord --json"
-pnpm crabbox:run -- --provider blacksmith-testbox --timing-json --shell -- "npm exec --yes @o/plugin-inspector@0.1.0 -- <clawhub-plugin-dir> --json"
+pnpm crabbox:run -- --provider blacksmith-testbox --timing-json --shell -- "pnpm install && pnpm build && npm exec --yes @aurotrone/plugin-inspector@0.1.0 -- ./extensions/telegram --json"
+pnpm crabbox:run -- --provider blacksmith-testbox --timing-json --shell -- "npm exec --yes @aurotrone/plugin-inspector@0.1.0 -- ./extensions/discord --json"
+pnpm crabbox:run -- --provider blacksmith-testbox --timing-json --shell -- "npm exec --yes @aurotrone/plugin-inspector@0.1.0 -- <aurohub-plugin-dir> --json"
 ```
 
 Keep this lane opt-in for maintainers, since it installs an external npm

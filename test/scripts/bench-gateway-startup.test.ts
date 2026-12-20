@@ -4,7 +4,7 @@ import type { HeapProfiler } from "node:inspector";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { pathToFileURL } from "node:url";
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
 import { afterEach, describe, expect, it } from "vitest";
 import { testing } from "../../scripts/bench-gateway-startup.ts";
 import {

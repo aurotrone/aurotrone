@@ -815,7 +815,7 @@ describe("sessionsCommand model resolution", () => {
       "subagent-router-override",
       {
         updatedAt: Date.now() - 2 * 60_000,
-        providerOverride: "clawrouter",
+        providerOverride: "aurorouter",
         modelOverride: "openai/gpt-5.6",
       },
       "agent:main:subagent:demo",
@@ -828,18 +828,18 @@ describe("sessionsCommand model resolution", () => {
     configureModels(
       "openai/gpt-5.6",
       {
-        "clawrouter/openai/gpt-5.6": { agentRuntime: { id: "aurotrone" } },
+        "aurorouter/openai/gpt-5.6": { agentRuntime: { id: "aurotrone" } },
         "openai/gpt-5.6": { agentRuntime: { id: "codex" } },
       },
       {
-        clawrouter: { models: [{ id: "openai/gpt-5.6", contextTokens: 272_000 }] },
+        aurorouter: { models: [{ id: "openai/gpt-5.6", contextTokens: 272_000 }] },
         openai: {
           models: [{ id: "gpt-5.6", contextTokens: 1_000_000, contextWindow: 1_050_000 }],
         },
       },
     );
     const payload = await legacySessionJson("router-owned-session", {
-      modelProvider: "clawrouter",
+      modelProvider: "aurorouter",
       model: "openai/gpt-5.6",
       agentHarnessId: "aurotrone",
       contextTokens: 272_000,
@@ -848,7 +848,7 @@ describe("sessionsCommand model resolution", () => {
     expect(payload.sessions?.[0]).toMatchObject({
       key: "agent:main:main",
       sessionId: "router-owned-session",
-      modelProvider: "clawrouter",
+      modelProvider: "aurorouter",
       model: "openai/gpt-5.6",
       agentRuntime: { id: "aurotrone", source: "model" },
       contextTokens: 272_000,

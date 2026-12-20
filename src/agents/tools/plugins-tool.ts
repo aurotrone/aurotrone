@@ -1,5 +1,5 @@
-import { asNonArrayRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asNonArrayRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { Type } from "typebox";
 import { GatewayClientRequestError } from "../../../packages/gateway-client/src/request-error.js";
 import { selectLiveRuntimeConfig } from "../../config/runtime-snapshot.js";
@@ -108,10 +108,10 @@ const PluginsToolSchema = Type.Object(
     query: Type.Optional(
       Type.String({ description: "Filter the plugin inventory or search published plugins." }),
     ),
-    source: Type.Optional(stringEnum(["official", "clawhub"])),
+    source: Type.Optional(stringEnum(["official", "aurohub"])),
     packageName: Type.Optional(Type.String()),
     version: Type.Optional(
-      Type.String({ description: "ClawHub package version; omit for official catalog installs." }),
+      Type.String({ description: "AuroHub package version; omit for official catalog installs." }),
     ),
     expectedPluginId: Type.Optional(
       Type.String({
@@ -121,7 +121,7 @@ const PluginsToolSchema = Type.Object(
     expectedIntegrity: Type.Optional(
       Type.String({
         description:
-          "Pinned ClawHub SHA-256 artifact integrity; never replaces current capability consent.",
+          "Pinned AuroHub SHA-256 artifact integrity; never replaces current capability consent.",
       }),
     ),
     reviewToken: Type.Optional(
@@ -154,7 +154,7 @@ export function createPluginsTool(options?: {
     label: "Plugins",
     async: false,
     description:
-      "Inspect, search, install from the official catalog or ClawHub, enable, disable, uninstall, or reload plugins. After editing local plugin files, use reloadAndResume to end this turn, finish cleanup, reload, and resume this same conversation with success or failure. Never wait for a CLI reload from a turn holding that plugin. reload is synchronous for callers not holding it. Check restartRequired: compiled bundled code needs a Gateway restart. Cleanup is best effort; read warnings in the result. Supported conversations refresh their tools at the next model step after running programs settle; finish the current program before using changed tools. Other runtimes may require a new conversation for changed tool names or schemas. Do not repeat completed mutations.",
+      "Inspect, search, install from the official catalog or AuroHub, enable, disable, uninstall, or reload plugins. After editing local plugin files, use reloadAndResume to end this turn, finish cleanup, reload, and resume this same conversation with success or failure. Never wait for a CLI reload from a turn holding that plugin. reload is synchronous for callers not holding it. Check restartRequired: compiled bundled code needs a Gateway restart. Cleanup is best effort; read warnings in the result. Supported conversations refresh their tools at the next model step after running programs settle; finish the current program before using changed tools. Other runtimes may require a new conversation for changed tool names or schemas. Do not repeat completed mutations.",
     parameters: PluginsToolSchema,
     execute: async (_toolCallId, args, signal) => {
       runtimeRefresh.assertCurrent();
@@ -235,7 +235,7 @@ export function createPluginsTool(options?: {
         }
         case "install": {
           const source = required("source");
-          if (!["official", "clawhub"].includes(source)) {
+          if (!["official", "aurohub"].includes(source)) {
             throw new ToolInputError(`Unknown plugin installation source: ${source}`);
           }
           if (source === "official" && params.version !== undefined) {

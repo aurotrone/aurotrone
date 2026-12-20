@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import { IncomingMessage } from "node:http";
 import { Socket } from "node:net";
 import path from "node:path";
-import * as mediaMime from "@o/media-core/mime";
+import * as mediaMime from "@aurotrone/media-core/mime";
 import { onTestFinished, expect, it, vi } from "vitest";
 import { parseReplyDirectives } from "../../auto-reply/reply/reply-directives.js";
 import { setRuntimeConfigSnapshot } from "../../config/runtime-snapshot.js";

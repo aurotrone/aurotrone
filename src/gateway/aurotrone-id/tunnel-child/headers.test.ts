@@ -19,7 +19,7 @@ describe("tunnel ingress headers", () => {
   it("replaces client-supplied ingress and identity headers with authenticated facts", () => {
     const headers = upstreamHeaders(
       [
-        ["Host", "claw.example.test"],
+        ["Host", "auro.example.test"],
         ["X-O-Id-Peer-Key", `iroh:${"00".repeat(32)}`],
         ["X-O-Id-Proxy-Token", "forged"],
         ["X-Forwarded-For", "127.0.0.1"],
@@ -43,28 +43,28 @@ describe("tunnel ingress headers", () => {
       "http",
     );
     expect(headers).toEqual({
-      host: "claw.example.test",
+      host: "auro.example.test",
       "accept-encoding": "gzip",
       cookie: ["a=1", "b=2"],
       "x-o-id-peer-key": facts.peerKey,
       "x-o-id-proxy-token": "boot-token",
       "x-forwarded-for": facts.peerAddress,
       "x-forwarded-proto": "https",
-      "x-forwarded-host": "claw.example.test",
+      "x-forwarded-host": "auro.example.test",
     });
   });
 
   it("drops WebSocket handshake headers but keeps Origin", () => {
     const headers = upstreamHeaders(
       [
-        ["Origin", "https://claw.example.test"],
+        ["Origin", "https://auro.example.test"],
         ["Sec-WebSocket-Key", "abc"],
         ["Sec-WebSocket-Protocol", "x"],
       ],
       facts,
       "ws",
     );
-    expect(headers.origin).toBe("https://claw.example.test");
+    expect(headers.origin).toBe("https://auro.example.test");
     expect(headers["sec-websocket-key"]).toBeUndefined();
     expect(headers["sec-websocket-protocol"]).toBeUndefined();
   });

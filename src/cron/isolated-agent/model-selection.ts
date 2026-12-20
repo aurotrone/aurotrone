@@ -1,4 +1,4 @@
-import { raceWithTimeout } from "@o/retry";
+import { raceWithTimeout } from "@aurotrone/retry";
 import { findModelInCatalog } from "../../agents/model-catalog-lookup.js";
 import type { ModelCatalogEntry } from "../../agents/model-catalog.types.js";
 import { splitTrailingAuthProfile } from "../../agents/model-ref-profile.js";

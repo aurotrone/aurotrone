@@ -1,4 +1,4 @@
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { Cron, CronDate } from "croner";
 import { parseOffsetlessIsoDateTimeInTimeZone } from "../infra/format-time/parse-offsetless-zoned-datetime.js";
 import { pruneMapToMaxSize } from "../infra/map-size.js";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { ProcSafeError } from "@o/proc-safe/errors";
-import { SystemdBus } from "@o/proc-safe/systemd";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
+import { SystemdBus } from "@aurotrone/proc-safe/systemd";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
   withServiceInspectionBudget,
@@ -29,7 +29,7 @@ vi.mock("../shared/pid-alive.js", () => ({
   getProcessStartTime: () => kernel.startTime,
   isPidAlive: () => kernel.alive,
 }));
-vi.mock("@o/proc-safe/systemd", async () => {
+vi.mock("@aurotrone/proc-safe/systemd", async () => {
   const connect = () => ({
     close: async () => {
       kernel.closes++;

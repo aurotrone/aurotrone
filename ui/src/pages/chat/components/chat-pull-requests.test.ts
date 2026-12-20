@@ -113,7 +113,7 @@ describe("ChatPullRequests", () => {
         publication: publication({
           result: published(
             "receipt",
-            kind === "older receipt" ? "https://github.com/o/o/pull/1" : undefined,
+            kind === "older receipt" ? "https://github.com/aurotrone/aurotrone/pull/1" : undefined,
           ),
           error: kind === "recovery" ? "Response lost." : null,
           onNewAction,
@@ -240,13 +240,13 @@ describe("ChatPullRequests", () => {
       paint({ branch, publication: publication(patch) });
     draw({
       result: {
-        ...published("publication-1", "https://github.com/o/o/pull/125200"),
+        ...published("publication-1", "https://github.com/aurotrone/aurotrone/pull/125200"),
         branch: "o/ui-fix",
         publisher: { source: "personal", accountId: 2, login: "alice-tools" },
       },
     });
     expect(container.querySelector<HTMLAnchorElement>(".chat-pr__create")?.href).toBe(
-      "https://github.com/o/o/pull/125200",
+      "https://github.com/aurotrone/aurotrone/pull/125200",
     );
     expect(text(".chat-pr__branch")).toBe(branch.branch);
     expect(query(".chat-pr__diff")).not.toBeNull();
@@ -317,7 +317,7 @@ describe("branch row dismissal", () => {
 describe("publication pull request", () => {
   it("folds only a confirmed published receipt into the listed PR it names", () => {
     const listed = pullRequest({ owner: "Aurotrone", number: 42 });
-    const receipt = published("receipt", "https://github.com/o/o/pull/42");
+    const receipt = published("receipt", "https://github.com/aurotrone/aurotrone/pull/42");
 
     expect(publicationPullRequest(publication({ result: receipt }), [listed])).toBe(listed);
     expect(
@@ -403,7 +403,7 @@ describe("CI job details", () => {
         conclusion: "failure",
         startedAt: "2026-09-14T00:00:00Z",
         completedAt: "2026-09-14T00:01:12Z",
-        detailsUrl: "https://github.com/o/o/actions/runs/10/job/30",
+        detailsUrl: "https://github.com/aurotrone/aurotrone/actions/runs/10/job/30",
         steps: [
           { number: 3, name: "Lint sources", status: "completed", conclusion: "failure" },
           { number: 1, name: "Set up job", status: "completed", conclusion: "success" },

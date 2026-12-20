@@ -1,4 +1,4 @@
-import { formatByteSize } from "@o/normalization-core";
+import { formatByteSize } from "@aurotrone/normalization-core";
 import { getAsyncWorkSignal } from "../../shared/async-work-scope.js";
 import { isIncognitoOAgentSqlitePath } from "../../state/o-agent-db.paths.js";
 import type { OConfig } from "../types.js";

@@ -77,8 +77,8 @@ Missing private maintainer skills do not block ordinary contributor work.
 
 Read the matching skill from the tool's own reviewed checkout
 before querying a local archive. Check the source and date range before relying
-on a result. For ClawSweeper sandboxes, follow the
-[maintainer sandbox rules](https://github.com/aurotrone/maintainers/blob/main/.agents/skills/clawsweeper/SKILL.md#discord-archive-in-the-clawsweeper-sandbox)
+on a result. For AuroSweeper sandboxes, follow the
+[maintainer sandbox rules](https://github.com/aurotrone/maintainers/blob/main/.agents/skills/aurosweeper/SKILL.md#discord-archive-in-the-aurosweeper-sandbox)
 and use only the filtered reader.
 
 - [discrawl](https://github.com/aurotrone/discrawl/blob/main/.agents/skills/discrawl/SKILL.md)

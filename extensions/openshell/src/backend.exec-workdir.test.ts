@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { setImmediate } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import type { SandboxBackendHandle } from "o/plugin-sdk/sandbox";
 import * as securityRuntime from "o/plugin-sdk/security-runtime";

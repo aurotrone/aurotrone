@@ -21,7 +21,7 @@ suite.define(() => {
           { id: "gpt-5.4-pro", name: "GPT-5.4 Pro", provider: "openai" },
           { id: "claude-opus-5-5", name: "Claude Opus 5.5", provider: "anthropic" },
           { id: "claude-fable-5-2", name: "Claude Fable 5.2", provider: "anthropic" },
-          { id: "anthropic/claude-opus-5-5", name: "Claude Opus 5.5", provider: "clawrouter" },
+          { id: "anthropic/claude-opus-5-5", name: "Claude Opus 5.5", provider: "aurorouter" },
         ],
         sessionInfo: { model: "gpt-6.2-astra", modelProvider: "openai" },
       });
@@ -64,7 +64,7 @@ suite.define(() => {
         elements: [menu],
       });
       await writeFile(`${suite.artifactDir}/picker-anthropic.png`, anthropic.elements[0]!.png);
-      const routed = await revealChatModelOption(picker, "clawrouter/anthropic/claude-opus-5-5");
+      const routed = await revealChatModelOption(picker, "aurorouter/anthropic/claude-opus-5-5");
       const routedName = await name(routed);
       const router = await takeControlUiScreenshotFrame(page, composer, [routed], {
         animations: "disabled",
@@ -87,7 +87,7 @@ suite.define(() => {
       await routed.waitFor({ state: "visible" });
       await routed.click();
       await gateway.waitForRequest("sessions.patch", {
-        match: { model: "clawrouter/anthropic/claude-opus-5-5" },
+        match: { model: "aurorouter/anthropic/claude-opus-5-5" },
       });
       await expect.poll(() => label.textContent()).toBe("Opus 5.5");
       const routedChip = await takeControlUiScreenshotFrame(page, composer, [trigger], {

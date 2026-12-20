@@ -1,5 +1,5 @@
-import { err, ok, type Result } from "@o/normalization-core/result";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   GATEWAY_CLIENT_CAPS,
   hasGatewayClientCap,

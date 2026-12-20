@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import "../test-support/browser-security.mock.js";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
@@ -850,8 +850,8 @@ describe("profile CRUD endpoints", () => {
       cdpUrl: "http://10.0.0.42:9222",
       isRemote: true,
     });
-    await create({ name: "legacyclawd", driver: "clawd" }, 200, {
-      profile: "legacyclawd",
+    await create({ name: "legacyaurod", driver: "aurod" }, 200, {
+      profile: "legacyaurod",
       transport: "cdp",
       cdpPort: expect.any(Number),
       userDataDir: null,

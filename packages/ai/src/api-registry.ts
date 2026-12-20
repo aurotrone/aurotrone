@@ -4,7 +4,7 @@ import type {
   SimpleStreamOptions,
   StreamFunction,
   StreamOptions,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 
 export type ApiStreamFunction = StreamFunction;
 

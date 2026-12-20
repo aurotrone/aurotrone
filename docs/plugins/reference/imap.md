@@ -14,7 +14,7 @@ Watch IMAP mailboxes and dispatch authenticated incoming email to isolated agent
 
 ## Distribution
 
-- Package: `@o/imap`
+- Package: `@aurotrone/imap`
 - Install route: included in Aurotrone
 
 ## Surface

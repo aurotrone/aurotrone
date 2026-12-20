@@ -2,13 +2,13 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { channel as diagnosticsChannel } from "node:diagnostics_channel";
 import path from "node:path";
 import { MessageChannel, type Worker } from "node:worker_threads";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import {
   createWorkerIdleTimers,
   isWorkerIdleForPressure,
   WorkerTaskError,
-} from "@o/worker-runtime";
+} from "@aurotrone/worker-runtime";
 import { markWorkerRetirement } from "../../infra/worker-cpu.js";
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 import { createDeferredCore } from "../../shared/deferred.js";

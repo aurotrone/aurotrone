@@ -1,6 +1,6 @@
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
-import * as base64 from "@o/media-core/base64";
+import * as base64 from "@aurotrone/media-core/base64";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { cancelTrackedResponse } from "../../test/helpers/provider-http.js";
 import { makeStallingStream } from "../infra/http-body.test-support.js";
@@ -10,7 +10,7 @@ import { withTempDir } from "../test-utils/temp-dir.js";
 type FsOpen = typeof import("node:fs/promises").open;
 type FsWriteFile = typeof import("node:fs/promises").writeFile;
 
-vi.mock("@o/media-core/base64", { spy: true });
+vi.mock("@aurotrone/media-core/base64", { spy: true });
 
 const fsMocks = vi.hoisted(() => ({
   actualOpen: undefined as FsOpen | undefined,

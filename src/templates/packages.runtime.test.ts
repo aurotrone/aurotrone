@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { MAX_PLUGIN_RELOAD_TARGETS } from "../../packages/gateway-protocol/src/schema/plugins.js";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
-import type { installPluginFromClawHub } from "../plugins/clawhub.js";
+import type { installPluginFromAuroHub } from "../plugins/aurohub.js";
 import { PLUGIN_ARTIFACT_ADAPTER_IDENTITY } from "../plugins/install-artifact-inspection.js";
 import { commitPluginInstallRecordsWithConfig } from "../plugins/install-record-commit.js";
 import {
@@ -67,7 +67,7 @@ const quietRuntime = {
 };
 const pluginPackage = (id: string, version = "1.0.0") => ({
   kind: "plugin" as const,
-  source: "clawhub" as const,
+  source: "aurohub" as const,
   ref: `@owner/${id}`,
   version,
   integrity,
@@ -112,7 +112,7 @@ function packageDeps(
         packageName: spec,
         pluginId,
         targetDir: root,
-        clawhub: { ...testPluginProbe().clawhub, clawhubPackage: spec },
+        aurohub: { ...testPluginProbe().aurohub, aurohubPackage: spec },
       });
     },
     inspectPluginCapabilities,
@@ -190,7 +190,7 @@ describe("Template committed plugin requirement handoff", () => {
             status: "found" as const,
             pluginId: "demo",
             installedVersion: "1.0.0",
-            record: { source: "clawhub" as const, integrity, installedAt },
+            record: { source: "aurohub" as const, integrity, installedAt },
           })),
         };
         const plan = demoPlan();
@@ -341,7 +341,7 @@ describe("Template committed plugin requirement handoff", () => {
         const options: InstallOptions = {
           env,
           pluginConsent,
-          clawHubBaseUrl: "http://127.0.0.1:3323",
+          auroHubBaseUrl: "http://127.0.0.1:3323",
           runtime: { ...quietRuntime, log },
           reloadPlugins,
           assertForwardCurrent,
@@ -354,24 +354,24 @@ describe("Template committed plugin requirement handoff", () => {
               });
             },
             installPlugin: async (params) => {
-              if (params.request.source !== "clawhub" || !params.request.expectedPluginId) {
-                throw new Error("Expected a pinned ClawHub plugin request");
+              if (params.request.source !== "aurohub" || !params.request.expectedPluginId) {
+                throw new Error("Expected a pinned AuroHub plugin request");
               }
               const pluginId = params.request.expectedPluginId;
               expect(params.request).toEqual({
-                source: "clawhub",
+                source: "aurohub",
                 packageName: `@owner/${pluginId}`,
                 version: "1.0.0",
                 mode: "install",
                 expectedIntegrity: integrity,
                 expectedPluginId: pluginId,
               });
-              expect(params.env).toEqual({ ...env, AUROTRONE_CLAWHUB_URL: "http://127.0.0.1:3323" });
+              expect(params.env).toEqual({ ...env, AUROTRONE_AUROHUB_URL: "http://127.0.0.1:3323" });
               const next: Record<string, PluginInstallRecord> = {
                 ...records,
                 [pluginId]: {
-                  source: "clawhub",
-                  clawhubPackage: `@owner/${pluginId}`,
+                  source: "aurohub",
+                  aurohubPackage: `@owner/${pluginId}`,
                   version: "1.0.0",
                   integrity,
                   installPath: path.join(root, "plugins", pluginId),
@@ -436,8 +436,8 @@ describe("Template committed plugin requirement handoff", () => {
 describe("Template source-host plugin collision", () => {
   const pinnedBundledPlugin = {
     kind: "plugin",
-    source: "clawhub",
-    ref: "@o/memory-core",
+    source: "aurohub",
+    ref: "@aurotrone/memory-core",
     version: "2026.7.1",
     integrity,
   } as const;
@@ -445,7 +445,7 @@ describe("Template source-host plugin collision", () => {
     ok: true as const,
     action: "install" as const,
   }));
-  const probePlugin = vi.fn(async (request: Parameters<typeof installPluginFromClawHub>[0]) => {
+  const probePlugin = vi.fn(async (request: Parameters<typeof installPluginFromAuroHub>[0]) => {
     await request.onPluginArtifactInspect?.({
       pluginId: "memory-core",
       stagedArtifactDir: path.join(process.cwd(), "extensions", "memory-core"),
@@ -456,7 +456,7 @@ describe("Template source-host plugin collision", () => {
       packageName: pinnedBundledPlugin.ref,
       targetDir: "/tmp/memory-core",
       artifactInspection: { format: "aurotrone" as const, mapped: ["plugin"], unavailable: [] },
-      clawhub: { ...testPluginProbe().clawhub, clawhubPackage: pinnedBundledPlugin.ref },
+      aurohub: { ...testPluginProbe().aurohub, aurohubPackage: pinnedBundledPlugin.ref },
     });
   });
   const sourceHostEnv = (prefix: string) =>
@@ -536,7 +536,7 @@ describe("Template package setup and consent", () => {
   const skillIntegrity = `sha256-${Buffer.from("a".repeat(64), "hex").toString("base64")}`;
   const skillPackage = {
     kind: "skill",
-    source: "clawhub",
+    source: "aurohub",
     ref: "@owner/triage",
     version: "1.2.3",
     integrity: skillIntegrity,
@@ -789,7 +789,7 @@ describe("Template package setup and consent", () => {
                   ok: true,
                   pluginId: "audit",
                   warning: "review warning two",
-                  clawhub: { integrity },
+                  aurohub: { integrity },
                 }),
               ),
             };

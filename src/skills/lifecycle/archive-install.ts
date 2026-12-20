@@ -26,7 +26,7 @@ import {
   resolveCommittedSkillChangeSource,
   snapshotCommittedSkillArtifactBestEffort,
 } from "./skill-change-hook.js";
-import { checkClawHubSkillPlanAtPath } from "./skill-tree-digest.js";
+import { checkAuroHubSkillPlanAtPath } from "./skill-tree-digest.js";
 import type {
   WorkspaceSkillLifecycle,
   SkillArchiveInstallResult,
@@ -37,7 +37,7 @@ import type {
 
 const DEFAULT_SKILL_ARCHIVE_ROOT_MARKERS = ["SKILL.md"] as const;
 const log = createSubsystemLogger("skills");
-export { CLAWHUB_SKILL_ARCHIVE_ROOT_MARKERS } from "./clawhub-store.js";
+export { AUROHUB_SKILL_ARCHIVE_ROOT_MARKERS } from "./aurohub-store.js";
 
 type SkillArchiveInstallPolicy = {
   config?: OConfig;
@@ -111,7 +111,7 @@ export async function installExtractedSkillRoot(
     }
     if (params.deferCommit && access) {
       throw new WorkspaceAccessUnavailableError(
-        "Transactional ClawHub skill replacement is unavailable for a remote workspace",
+        "Transactional AuroHub skill replacement is unavailable for a remote workspace",
       );
     }
     const applyRoot = access?.applySkillRoot ?? applyExtractedSkillRoot;
@@ -239,7 +239,7 @@ export async function applyExtractedSkillRoot(
       );
     }
     const targetExists = await pathExists(targetDir);
-    if (params.deferCommit && params.expectedClawHubState && !targetExists) {
+    if (params.deferCommit && params.expectedAuroHubState && !targetExists) {
       return installFailure("Guarded skill update target disappeared.", "invalid-request");
     }
     const effectiveMode = params.mode === "update" && targetExists ? "update" : "install";
@@ -264,7 +264,7 @@ export async function applyExtractedSkillRoot(
       return installFailure(policyFailure.error, policyFailure.failureKind);
     }
 
-    const expectedClawHubState = params.expectedClawHubState;
+    const expectedAuroHubState = params.expectedAuroHubState;
     let replacementBlocked: string | undefined;
     const installParams: Parameters<typeof installPackageDir>[0] = {
       sourceDir: params.extractedRoot,
@@ -275,14 +275,14 @@ export async function applyExtractedSkillRoot(
       copyErrorPrefix: "failed to install skill",
       beforePersistentApply: params.beforePersistentApply,
       authorizeMutation: params.authorizeMutation,
-      requireExistingTarget: Boolean(params.deferCommit && expectedClawHubState),
+      requireExistingTarget: Boolean(params.deferCommit && expectedAuroHubState),
       hasDeps: false,
       depsLogMessage: "",
-      ...(expectedClawHubState !== undefined
+      ...(expectedAuroHubState !== undefined
         ? {
             afterBackup: async (backupDir: string) => {
-              const current = expectedClawHubState
-                ? await checkClawHubSkillPlanAtPath(expectedClawHubState, backupDir)
+              const current = expectedAuroHubState
+                ? await checkAuroHubSkillPlanAtPath(expectedAuroHubState, backupDir)
                 : {
                     ok: false as const,
                     error: `Skill ${JSON.stringify(params.slug)} appeared during update.`,

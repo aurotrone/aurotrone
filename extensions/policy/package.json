@@ -1,5 +1,5 @@
 {
-  "name": "@o/policy",
+  "name": "@aurotrone/policy",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone policy doctor checks for workspace conformance",
@@ -8,7 +8,7 @@
     "json5": "2.2.3"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {

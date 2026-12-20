@@ -1,4 +1,4 @@
-import type { MatrixVerificationSummary } from "@o/matrix/test-api.js";
+import type { MatrixVerificationSummary } from "@aurotrone/matrix/test-api.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createMatrixQaE2eeScenarioClient } from "../substrate/e2ee-client.js";
 import {

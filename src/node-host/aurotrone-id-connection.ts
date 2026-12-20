@@ -1,4 +1,4 @@
-import { sleepWithAbort } from "@o/retry";
+import { sleepWithAbort } from "@aurotrone/retry";
 import type { Connection, Endpoint } from "../../crates/o-iroh-node/index.js";
 import {
   ADMISSION_WAIT_MS,
@@ -83,7 +83,7 @@ export class NodeTunnelConnection {
     });
     this.checkStopped();
     if (this.connected && this.connected.remoteId() !== target.serverKey.slice(5)) {
-      this.connected.close(CONNECTION_CLOSE.claw_lost, "server identity changed; reconnect");
+      this.connected.close(CONNECTION_CLOSE.auro_lost, "server identity changed; reconnect");
     }
     const pending = this.options.endpoint.connect(
       target.serverKey.slice(5),
@@ -103,7 +103,7 @@ export class NodeTunnelConnection {
     void pending.then(
       (conn) => {
         if (expired || this.abort.signal.aborted) {
-          conn.close(CONNECTION_CLOSE.claw_lost, "dial cancelled");
+          conn.close(CONNECTION_CLOSE.auro_lost, "dial cancelled");
         }
       },
       () => {},
@@ -125,7 +125,7 @@ export class NodeTunnelConnection {
       this.nextDialAt = 0;
       return conn;
     } catch (error) {
-      conn?.close(CONNECTION_CLOSE.claw_lost, "admission failed");
+      conn?.close(CONNECTION_CLOSE.auro_lost, "admission failed");
       if (this.options.endpoint.homeRelayStatus().some((status) => status.authDeniedReason)) {
         this.nextDialAt = Date.now() + this.backoff;
         this.backoff = Math.min(this.backoff * 2, RELAY_DENIAL_BACKOFF_MAX_MS);
@@ -181,7 +181,7 @@ export class NodeTunnelConnection {
       const probe = await this.dial();
       probe.close(CONNECTION_CLOSE.shutdown, "probe complete");
     } catch {
-      current.close(CONNECTION_CLOSE.claw_lost, "claw lost");
+      current.close(CONNECTION_CLOSE.auro_lost, "auro lost");
     } finally {
       this.probing = false;
     }

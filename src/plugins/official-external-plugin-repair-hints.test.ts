@@ -29,14 +29,14 @@ it("returns an install hint when a configured official external channel has no o
   expect(channelHint("feishu", false, ["no-channel-owner"])).toMatchObject({
     pluginId: "feishu",
     channelId: "feishu",
-    installCommand: "aurotrone plugins install npm:@o/feishu",
+    installCommand: "aurotrone plugins install npm:@aurotrone/feishu",
     doctorFixCommand: "aurotrone doctor --fix",
   });
 });
 
 it.each([
   ["public-npm", "@acme/plugin@1.2.3", "npm:@acme/plugin@1.2.3"],
-  ["public-clawhub", "clawhub:@acme/plugin@1.2.3", "clawhub:@acme/plugin@1.2.3"],
+  ["public-aurohub", "aurohub:@acme/plugin@1.2.3", "aurohub:@acme/plugin@1.2.3"],
 ])("preserves %s in pinned repair commands", (sourceRef, installSpec, target) => {
   vi.spyOn(catalog, "getOfficialExternalPluginCatalogEntry").mockReturnValue(
     installableEntry("acme-plugin", { sourceRef, package: "@acme/plugin", version: "1.2.3" }),
@@ -59,20 +59,20 @@ it.each([
   expect(channelHint("whatsapp", effective, [...blockedReasons])).toBeNull();
 });
 it.each<[string, string, string | undefined, string?, boolean?]>([
-  ["bundled", "discord", "aurotrone plugins install npm:@o/discord"],
-  ["config", "cloudflare", "aurotrone plugins install npm:@o/cloudflare"],
+  ["bundled", "discord", "aurotrone plugins install npm:@aurotrone/discord"],
+  ["config", "cloudflare", "aurotrone plugins install npm:@aurotrone/cloudflare"],
   ["bundled", "discord", "reinstall or update the plugin package", "@example/discord-fork"],
   ["bundled", "telegram", undefined],
   ["bundled", "cloudflare", undefined],
   ["config", "cua-computer", "reinstall", "@example/cua-computer", true],
-  ["bundled", "cua-computer", undefined, "@o/cua-computer", true],
+  ["bundled", "cua-computer", undefined, "@aurotrone/cua-computer", true],
 ])(
   "resolves %s %s dependency repair",
   (origin, pluginId, expected, foreignPackage, bundledDist) => {
     const candidate = {
       origin,
       pluginId,
-      packageName: foreignPackage ?? `@o/${pluginId}`,
+      packageName: foreignPackage ?? `@aurotrone/${pluginId}`,
       ...(foreignPackage ? { packageBuild: { bundledDist: bundledDist ?? false } } : {}),
     };
     expect(tracksPluginDependencyStatus(candidate)).toBe(expected !== undefined);

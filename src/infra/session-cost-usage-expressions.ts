@@ -1,8 +1,8 @@
 import {
   collectErrorGraphCandidates,
   extractErrorCode,
-} from "@o/normalization-core/error-coercion";
-import { WorkerTaskError } from "@o/worker-runtime";
+} from "@aurotrone/normalization-core/error-coercion";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import {
   expressionBuilder,
   type Expression,

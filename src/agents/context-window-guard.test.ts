@@ -47,11 +47,11 @@ describe("context-window-guard", () => {
   );
 
   it("keeps a reported active-input cap below a configured native window", () => {
-    const cfg = modelConfig("clawrouter", "openai/gpt-6.1-sol", { contextWindow: 1_050_000 });
+    const cfg = modelConfig("aurorouter", "openai/gpt-6.1-sol", { contextWindow: 1_050_000 });
     expect(
       resolve({
         cfg,
-        provider: "clawrouter",
+        provider: "aurorouter",
         modelId: "openai/gpt-6.1-sol",
         modelContextTokens: 272_000,
         modelContextWindow: 1_050_000,
@@ -60,7 +60,7 @@ describe("context-window-guard", () => {
     expect(
       resolve({
         cfg,
-        provider: "clawrouter",
+        provider: "aurorouter",
         modelId: "openai/gpt-6.1-sol",
         modelContextWindow: 400_000,
       }),

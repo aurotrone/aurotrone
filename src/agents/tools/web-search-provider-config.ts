@@ -1,4 +1,4 @@
-import { asOptionalRecord, ensureRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord, ensureRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../../config/types.o.js";
 import { isLegacyWebSearchProviderConfigKey } from "../../config/web-search-legacy-provider-keys.js";
 

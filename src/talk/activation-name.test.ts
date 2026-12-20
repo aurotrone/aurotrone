@@ -10,44 +10,44 @@ import {
 describe("realtime voice activation names", () => {
   it("normalizes and validates one- or two-word activation names", () => {
     expect(normalizeSupportedRealtimeVoiceActivationName("  Aurotrone  ")).toBe("aurotrone");
-    expect(normalizeSupportedRealtimeVoiceActivationName("Open Claw")).toBe("open claw");
-    expect(normalizeSupportedRealtimeVoiceActivationName("Claw Bot Helper")).toBeUndefined();
-    expect(isSupportedRealtimeVoiceActivationName("Claw Bot")).toBe(true);
-    expect(isSupportedRealtimeVoiceActivationName("Claw Bot Helper")).toBe(false);
-    expect(normalizeRealtimeVoiceActivationNamePrefix("Claw Bot Helper")).toBe("Claw Bot");
+    expect(normalizeSupportedRealtimeVoiceActivationName("Open Auro")).toBe("open auro");
+    expect(normalizeSupportedRealtimeVoiceActivationName("Auro Bot Helper")).toBeUndefined();
+    expect(isSupportedRealtimeVoiceActivationName("Auro Bot")).toBe(true);
+    expect(isSupportedRealtimeVoiceActivationName("Auro Bot Helper")).toBe(false);
+    expect(normalizeRealtimeVoiceActivationNamePrefix("Auro Bot Helper")).toBe("Auro Bot");
   });
 
   it("matches and strips leading exact activation names", () => {
-    expect(matchRealtimeVoiceActivationName("Hey, Molty, ship it", ["molty"])).toEqual({
+    expect(matchRealtimeVoiceActivationName("Hey, Auro, ship it", ["auro"])).toEqual({
       allowed: true,
-      activationName: "molty",
+      activationName: "auro",
       edge: "leading",
-      heardName: "molty",
+      heardName: "auro",
       match: "exact",
       text: "ship it",
     });
   });
 
   it("accepts bounded fuzzy matches at the transcript edge", () => {
-    expect(matchRealtimeVoiceActivationName("Malty, what changed?", ["molty"])).toMatchObject({
+    expect(matchRealtimeVoiceActivationName("Malty, what changed?", ["auro"])).toMatchObject({
       allowed: true,
-      activationName: "molty",
+      activationName: "auro",
       edge: "leading",
       heardName: "malty",
       match: "fuzzy",
       text: "what changed?",
     });
-    expect(matchRealtimeVoiceActivationName("what changed, Malty?", ["molty"])).toMatchObject({
+    expect(matchRealtimeVoiceActivationName("what changed, Malty?", ["auro"])).toMatchObject({
       allowed: true,
-      activationName: "molty",
+      activationName: "auro",
       edge: "trailing",
       heardName: "malty",
       match: "fuzzy",
       text: "what changed",
     });
-    expect(matchRealtimeVoiceActivationName("what changed, Marty?", ["molty"])).toMatchObject({
+    expect(matchRealtimeVoiceActivationName("what changed, Marty?", ["auro"])).toMatchObject({
       allowed: true,
-      activationName: "molty",
+      activationName: "auro",
       edge: "trailing",
       heardName: "marty",
       match: "fuzzy",
@@ -58,26 +58,26 @@ describe("realtime voice activation names", () => {
   it("does not accept fuzzy trailing matches in ambient speech", () => {
     expect(
       matchRealtimeVoiceActivationName("I miss the nonsensical German ranting from Multy.", [
-        "molty",
+        "auro",
       ]),
     ).toBeUndefined();
-    expect(matchRealtimeVoiceActivationName("I agree, mostly.", ["molty"])).toBeUndefined();
-    expect(matchRealtimeVoiceActivationName("the room is damp, moldy.", ["molty"])).toBeUndefined();
-    expect(matchRealtimeVoiceActivationName("the room is damp, moldy?", ["molty"])).toBeUndefined();
-    expect(matchRealtimeVoiceActivationName("what changed, Malty.", ["molty"])).toBeUndefined();
+    expect(matchRealtimeVoiceActivationName("I agree, mostly.", ["auro"])).toBeUndefined();
+    expect(matchRealtimeVoiceActivationName("the room is damp, moldy.", ["auro"])).toBeUndefined();
+    expect(matchRealtimeVoiceActivationName("the room is damp, moldy?", ["auro"])).toBeUndefined();
+    expect(matchRealtimeVoiceActivationName("what changed, Malty.", ["auro"])).toBeUndefined();
   });
 
   it("prefers longer activation names first", () => {
-    expect(sortRealtimeVoiceActivationNames(["claw", "claw bot", "aurotrone"])).toEqual([
-      "claw bot",
+    expect(sortRealtimeVoiceActivationNames(["auro", "auro bot", "aurotrone"])).toEqual([
+      "auro bot",
       "aurotrone",
-      "claw",
+      "auro",
     ]);
-    expect(matchRealtimeVoiceActivationName("Claw Bot, status", ["claw", "claw bot"])).toEqual({
+    expect(matchRealtimeVoiceActivationName("Auro Bot, status", ["auro", "auro bot"])).toEqual({
       allowed: true,
-      activationName: "claw bot",
+      activationName: "auro bot",
       edge: "leading",
-      heardName: "claw bot",
+      heardName: "auro bot",
       match: "exact",
       text: "status",
     });

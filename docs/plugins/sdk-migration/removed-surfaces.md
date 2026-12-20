@@ -26,7 +26,7 @@ Some helpers and named types need caller changes, not only a new import path.
 
 ### Command, Discord, and Telegram account facades
 
-`command-auth`, `discord`, and `telegram-account` were removed on October 2, 2026. This breaks plugins that still import them, including older published `@o/discord` packages; upgrade those plugins before the host. See the [per-surface mappings](/plugins/sdk-migration/import-paths#removed-command-and-channel-facades).
+`command-auth`, `discord`, and `telegram-account` were removed on October 2, 2026. This breaks plugins that still import them, including older published `@aurotrone/discord` packages; upgrade those plugins before the host. See the [per-surface mappings](/plugins/sdk-migration/import-paths#removed-command-and-channel-facades).
 
 ### Codex app-server extension factories
 
@@ -35,7 +35,7 @@ Some helpers and named types need caller changes, not only a new import path.
 | `api.registerCodexAppServerExtensionFactory(...)` | `api.registerAgentToolResultMiddleware(...)`                                                           |
 | `contracts.embeddedExtensionFactories`            | `contracts.agentToolResultMiddleware: ["codex"]` (middleware also supports `aurotrone` and `agentsapi`) |
 
-`createCodexAppServerToolResultExtensionRunner` and its `CodexAppServer*` types stay in `agent-harness` and `agent-harness-runtime`, with no removal date, because published `@o/codex@2026.10.4` still calls it. Omitting factories returns tool output unchanged.
+`createCodexAppServerToolResultExtensionRunner` and its `CodexAppServer*` types stay in `agent-harness` and `agent-harness-runtime`, with no removal date, because published `@aurotrone/codex@2026.10.4` still calls it. Omitting factories returns tool output unchanged.
 
 ### Heartbeat executor and wake helpers
 
@@ -171,7 +171,7 @@ Compact through the Gateway `sessions.compact` method, or own compaction in a co
 `api.registerCompactionProvider(...)` was removed with the `agents.defaults.compaction.provider` setting. A plugin that still calls it fails registration with `api.registerCompactionProvider is not a function`, and none of its tools, hooks, or engines register. To own compaction, register a context engine with `api.registerContextEngine(...)`: Aurotrone calls its `compact()` for `/compact`, `sessions.compact`, and overflow recovery, and skips its own checkpoint when the engine sets `ownsCompaction`.
 
 `aurotrone doctor --fix` deletes `compaction.provider` from existing configs. A
-`compaction.provider: "lossless-claw"` setting moves to the context-engine slot.
+`compaction.provider: "lossless-assistant"` setting moves to the context-engine slot.
 
 ### Anthropic server compaction plan
 
@@ -374,11 +374,11 @@ Mappings for removed surfaces and active deprecations. A mapping does not mean t
 
     JSONL transcript files stay valid for import, archive, export, and support, not as the runtime contract.
 
-    `@o/codex` and `@o/feishu` from `v2026.7.1-beta.5` import the retired bridge and are not supported. Upgrade affected plugins to versions that use the replacements before upgrading O.
+    `@aurotrone/codex` and `@aurotrone/feishu` from `v2026.7.1-beta.5` import the retired bridge and are not supported. Upgrade affected plugins to versions that use the replacements before upgrading O.
 
     `o/plugin-sdk/session-store-runtime` and `resolveStorePath(...)` stay supported. Pass `agentId` explicitly to scoped row operations; resolving a path no longer records an agent selection for a later whole-store call.
 
-    `aurotrone plugins inspect --all --runtime` reports non-bundled plugins that still reference these APIs. Use `@o/plugin-inspector` `0.3.17` or newer for external package scans.
+    `aurotrone plugins inspect --all --runtime` reports non-bundled plugins that still reference these APIs. Use `@aurotrone/plugin-inspector` `0.3.17` or newer for external package scans.
 
   </Accordion>
 

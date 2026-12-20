@@ -56,7 +56,7 @@ export async function runNativeResourceLifecycle(
   edge?: "idle-broker" | "late-attachment",
 ) {
   const [{ isRecord }, { createDeferredCore }, { resolveRuntimeWorkerUrl }] = await Promise.all([
-    import("@o/normalization-core/record-coerce"),
+    import("@aurotrone/normalization-core/record-coerce"),
     import("../shared/deferred.js"),
     import("./runtime-worker-url.js"),
   ]);

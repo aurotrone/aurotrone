@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import pMap from "p-map";
 import { resolveRealpathOrAbsolute as canonicalizePathForComparison } from "../../infra/boundary-path.js";
 import { getODatabaseMaintenanceScope } from "../../state/o-state-db-async-lifecycle.js";

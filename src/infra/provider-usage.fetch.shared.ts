@@ -1,4 +1,4 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { resolveProviderDisplayName } from "../agents/provider-display-name.js";
 import { readProviderJsonResponse } from "../agents/provider-http-errors.js";
 import { cancelUnreadResponseBody } from "./http-body.js";
@@ -19,7 +19,7 @@ export async function fetchJson(
 export {
   parseFiniteNumber,
   parseDateStringTimestampMs as parseUsageResetAt,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 
 export function buildUsageErrorSnapshot(
   provider: UsageProviderId,

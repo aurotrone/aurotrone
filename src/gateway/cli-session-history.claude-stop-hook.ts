@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isClaudeStopHookEligibleReason } from "../agents/cli-output-records.js";
 import { isThinkingLikeBlock } from "../agents/thinking-block.js";
 import type {

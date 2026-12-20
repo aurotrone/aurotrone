@@ -172,10 +172,10 @@ describe("Template Add", () => {
       expect(
         context.agents.state.agentsList?.agents.some((agent) => agent.id === "workflow-operator"),
       ).toBe(true);
-      apply.reject(agentCreationRejection("ClawHub could not deliver this Template."));
+      apply.reject(agentCreationRejection("AuroHub could not deliver this Template."));
       const shown = surface === "card" ? "[data-templates-entry] [role=alert]" : "[role=alert]";
       await waitForSolid(() =>
-        expect(find(shown)?.textContent).toContain("ClawHub could not deliver this Template."),
+        expect(find(shown)?.textContent).toContain("AuroHub could not deliver this Template."),
       );
       expect(replace).toHaveBeenCalledWith("templates", origin);
       expect(context.router.getState().location.pathname).toBe(origin.pathname);
@@ -216,7 +216,7 @@ describe("Template Add", () => {
           });
         }
         if (method === "templates.add.apply") {
-          return Promise.reject(agentCreationRejection("ClawHub could not deliver this Template."));
+          return Promise.reject(agentCreationRejection("AuroHub could not deliver this Template."));
         }
         return original(method, params, options);
       });
@@ -231,7 +231,7 @@ describe("Template Add", () => {
       await waitForSolid(() =>
         expect(
           page.querySelector(`${shelfSelector} .agents-home__template-error`)?.textContent,
-        ).toContain("ClawHub could not deliver this Template."),
+        ).toContain("AuroHub could not deliver this Template."),
       );
       expect(page.querySelectorAll(".agents-home__template-error")).toHaveLength(1);
       expect(Array.from(buttons(), (button) => button.disabled)).toEqual([false, false]);
@@ -246,7 +246,7 @@ describe("Template Add", () => {
     const original = request.getMockImplementation()!;
     request.mockImplementation((method, params, options) =>
       method === "templates.add.apply"
-        ? Promise.reject(agentCreationRejection("ClawHub could not deliver this Template."))
+        ? Promise.reject(agentCreationRejection("AuroHub could not deliver this Template."))
         : original(method, params, options),
     );
     await addTemplateAgent(
@@ -269,7 +269,7 @@ describe("Template Add", () => {
     await waitForSolid(() =>
       expect(
         reopened.container.querySelector("[data-templates-entry] [role=alert]")?.textContent,
-      ).toContain("ClawHub could not deliver this Template."),
+      ).toContain("AuroHub could not deliver this Template."),
     );
     reopened.unmount();
     const revisited = openCatalog().container;
@@ -300,7 +300,7 @@ describe("Template Add", () => {
       await waitForSolid(() => expect(calls(request, "templates.add.apply")).toHaveLength(2));
       expect(calls(request, "templates.add.apply")[1]![1]).toEqual({
         ...chatAdd,
-        acknowledgeClawHubRisk: true,
+        acknowledgeAuroHubRisk: true,
       });
       await waitForSolid(() => expect(context.chatSubmissions.creating).toBe(false));
       expect(navigate.mock.calls.filter(([route]) => route === "chat")).toHaveLength(2);
@@ -475,7 +475,7 @@ describe("Template Add", () => {
 
     await vi.waitFor(() =>
       expect(detail.querySelector(".plugin-capabilities")?.textContent).toContain(
-        "@o/research",
+        "@aurotrone/research",
       ),
     );
     const selected = detail.querySelector(".plugin-capabilities");
@@ -487,11 +487,11 @@ describe("Template Add", () => {
         request.mock.calls.filter(([method]) => method === "templates.catalog.detail"),
       ).toEqual(details);
     });
-    setPackageName("@o/another-template");
+    setPackageName("@aurotrone/another-template");
 
     await vi.waitFor(() =>
       expect(request).toHaveBeenCalledWith("templates.catalog.detail", {
-        packageName: "@o/another-template",
+        packageName: "@aurotrone/another-template",
       }),
     );
     await vi.waitFor(() => expect(detail.querySelector(".plugin-capabilities")).toBeNull());
@@ -512,7 +512,7 @@ describe("Template Add", () => {
       "chat",
       expect.objectContaining({ pathname: "/chat/workflow-operator" }),
     );
-    setPackageName("@o/another-template");
+    setPackageName("@aurotrone/another-template");
     await waitForSolid(() => expect(find(".plugin-capabilities")).toBeNull());
     setPackageName(workflowOperator.packageName);
     await waitForSolid(() => expect(find(".plugin-capabilities")).not.toBeNull());
@@ -529,11 +529,11 @@ describe("Template Add", () => {
     );
   });
 
-  it("asks again after a cancelled ClawHub trust warning", async () => {
+  it("asks again after a cancelled AuroHub trust warning", async () => {
     const { detail, request, navigate } = createDetail({
       templatesEnabled: true,
       riskConsentRequired: true,
-      clawHubTrustWarning: "Review this release before adding it.",
+      auroHubTrustWarning: "Review this release before adding it.",
     });
     const add = () => detail.querySelector<HTMLButtonElement>("[data-templates-confirm] button");
     await vi.waitFor(() => expect(add()?.disabled).toBe(false));
@@ -559,7 +559,7 @@ describe("Template Add", () => {
     await vi.waitFor(() => expect(calls(request, "templates.add.apply")).toHaveLength(3));
     expect(calls(request, "templates.add.apply")[2]![1]).toEqual({
       ...chatAdd,
-      acknowledgeClawHubRisk: true,
+      acknowledgeAuroHubRisk: true,
     });
     expect(navigate.mock.calls.filter(([route]) => route === "chat")).toHaveLength(3);
   });

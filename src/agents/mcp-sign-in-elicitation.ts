@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getPluginToolMeta } from "../plugins/tool-metadata.js";
 import { runWithMcpUrlPresenter } from "./mcp-client-elicitation.js";
 import { setMcpCodeModeGuestResultFromAgentResult } from "./mcp-content.js";

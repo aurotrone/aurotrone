@@ -1,4 +1,4 @@
-import { raceWithTimeout } from "@o/retry";
+import { raceWithTimeout } from "@aurotrone/retry";
 import type { ModelCatalogSnapshot } from "./model-catalog.types.js";
 import type {
   PreparedModelCatalogInventory,

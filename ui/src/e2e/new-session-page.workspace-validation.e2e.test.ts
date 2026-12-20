@@ -1,4 +1,4 @@
-import { gatewayOriginScope } from "@o/gateway-client/browser";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
 import type { BrowserContextOptions, Locator, Page } from "playwright";
 import { expect as expectBrowser } from "playwright/test";
 import { expect, it } from "vitest";

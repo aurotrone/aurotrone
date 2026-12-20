@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { Model, StreamOptions } from "@o/llm-core";
+import type { Model, StreamOptions } from "@aurotrone/llm-core";
 import { getAiTransportHost } from "../host.js";
 import { hasOpencodeSessionHeader, resolveOpencodeSessionHeaders } from "./session-affinity.js";
 

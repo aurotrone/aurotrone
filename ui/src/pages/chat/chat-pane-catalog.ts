@@ -1,5 +1,5 @@
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type {
   SessionCatalogTranscriptItem,
   SessionCatalogRouteMethods,

@@ -14,7 +14,7 @@ Adds Google, Google Gemini CLI, Google Vertex model provider support to O.
 
 ## Distribution
 
-- Package: `@o/google-plugin`
+- Package: `@aurotrone/google-plugin`
 - Install route: included in Aurotrone
 
 ## Surface

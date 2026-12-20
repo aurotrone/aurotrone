@@ -107,7 +107,7 @@ for (const mode of ["disconnect", "shutdown", "revocation"] as const) {
             method: "skills.library.import",
             params: {
               slug: `cold-${mode}`,
-              source: { kind: "clawhub", slug: "cold-source", version: "1.0.0" },
+              source: { kind: "aurohub", slug: "cold-source", version: "1.0.0" },
             },
           }),
         );

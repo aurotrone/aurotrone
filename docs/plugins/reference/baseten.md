@@ -14,8 +14,8 @@ Aurotrone Baseten provider plugin.
 
 ## Distribution
 
-- Package: `@o/baseten-provider`
-- Install route: npm or ClawHub: `@o/baseten-provider`
+- Package: `@aurotrone/baseten-provider`
+- Install route: npm or AuroHub: `@aurotrone/baseten-provider`
 
 ## Surface
 

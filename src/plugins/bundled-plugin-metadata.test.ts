@@ -36,7 +36,7 @@ function expectGeneratedPathResolution(tempRoot: string, expectedRelativePath: s
 
 function writeAlphaPlugin(pluginRoot: string, manifest: Record<string, unknown>) {
   writeJsonFile(path.join(pluginRoot, "package.json"), {
-    name: "@o/alpha",
+    name: "@aurotrone/alpha",
     version: "0.0.1",
     aurotrone: { extensions: ["./index.ts"] },
   });

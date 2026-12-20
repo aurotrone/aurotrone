@@ -15,7 +15,7 @@ import {
   type SolidRenderLifecycle,
 } from "../solid-render-lifecycle.ts";
 import { yieldChatTask } from "../yield-chat-task.ts";
-import { createTranscriptPluginCards, TranscriptPluginCards } from "./chat-clawhub-card-updates.ts";
+import { createTranscriptPluginCards, TranscriptPluginCards } from "./chat-aurohub-card-updates.ts";
 import { ChatLazyBoundary } from "./chat-lazy-boundary.tsx";
 import {
   TranscriptRowKeyContext,

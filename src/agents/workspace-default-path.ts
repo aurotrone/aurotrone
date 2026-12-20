@@ -1,6 +1,6 @@
 import os from "node:os";
 import path from "node:path";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveProfileStateDir } from "../cli/profile-utils.js";
 import { resolveStateDir } from "../config/state-dir.js";
 import { resolveRequiredHomeDir } from "../infra/home-dir.js";

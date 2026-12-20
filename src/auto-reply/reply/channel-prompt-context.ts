@@ -1,4 +1,4 @@
-import { truncateWithMarker } from "@o/normalization-core/utf16-slice";
+import { truncateWithMarker } from "@aurotrone/normalization-core/utf16-slice";
 import { mapNestedStrings } from "../../shared/map-nested-strings.js";
 import type { TemplateContext } from "../templating.js";
 import { resolvePromptHistoryLimit } from "./history-limit.js";

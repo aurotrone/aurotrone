@@ -4,8 +4,8 @@ import { registerSecretValueForRedaction } from "../../../src/logging/secret-red
 import { resetSecretRedactionRegistryForTest } from "../../../src/logging/secret-redaction-registry.test-support.js";
 
 it("public security-runtime package preserves redaction options and credential protection", async () => {
-  const { redactSensitiveText }: typeof import("@o/plugin-sdk/security-runtime") =
-    await import(createRequire(import.meta.url).resolve("@o/plugin-sdk/security-runtime"));
+  const { redactSensitiveText }: typeof import("@aurotrone/plugin-sdk/security-runtime") =
+    await import(createRequire(import.meta.url).resolve("@aurotrone/plugin-sdk/security-runtime"));
   const matcher = {
     source: "fixture-note",
     *exec(input: string) {

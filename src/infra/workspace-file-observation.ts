@@ -1,5 +1,5 @@
 import path from "node:path";
-import { readFileWindowFully, sameFileIdentity } from "@o/fs-safe/advanced";
+import { readFileWindowFully, sameFileIdentity } from "@aurotrone/fs-safe/advanced";
 import type {
   FsSafeWorkspaceObservationCommand,
   FsSafeWorkspaceObservationReply,

@@ -1,4 +1,4 @@
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
 import { ErrorCodes, errorShape } from "../../packages/gateway-protocol/src/index.js";
 import { retireSessionMcpRuntime } from "../agents/agent-bundle-mcp-tools.js";
 import { clearFinishedSessionsForScopes } from "../agents/bash-process-registry.js";

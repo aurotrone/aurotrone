@@ -1,12 +1,12 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeClawHubSha256Integrity } from "../infra/clawhub-integrity.js";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeAuroHubSha256Integrity } from "../infra/aurohub-integrity.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import { isExactSemverVersion, parseRegistryNpmSpec } from "../infra/npm-registry-spec.js";
 import type {
   PluginInstallSourceInfo,
   PluginInstallSourceWarning,
   PluginInstallNpmSourceInfo,
-  PluginInstallClawHubSourceInfo,
+  PluginInstallAuroHubSourceInfo,
 } from "./install-source-info.types.js";
 import type { PluginPackageInstall } from "./package-manifest.types.js";
 import { normalizePluginInstallDefaultChoice } from "./plugin-install-default-choice.js";
@@ -25,35 +25,35 @@ export function describePluginInstallSource(
   install: PluginPackageInstall,
   options?: { expectedPackageName?: string | null },
 ): PluginInstallSourceInfo {
-  const clawhubSpec = normalizeOptionalString(install.clawhubSpec);
+  const aurohubSpec = normalizeOptionalString(install.aurohubSpec);
   const npmSpec = normalizeOptionalString(install.npmSpec);
   const localPath = normalizeOptionalString(install.localPath);
   const defaultChoice = normalizePluginInstallDefaultChoice(install.defaultChoice);
   const expectedIntegrity = normalizeOptionalString(install.expectedIntegrity);
   const expectedPackageName = normalizeExpectedPackageName(options?.expectedPackageName);
   const warnings: PluginInstallSourceWarning[] = [];
-  let clawhub: PluginInstallClawHubSourceInfo | undefined;
+  let aurohub: PluginInstallAuroHubSourceInfo | undefined;
   let npm: PluginInstallNpmSourceInfo | undefined;
 
   if (install.defaultChoice !== undefined && !defaultChoice) {
     warnings.push("invalid-default-choice");
   }
 
-  if (clawhubSpec) {
-    const parsed = parseClawHubPluginSpec(clawhubSpec);
+  if (aurohubSpec) {
+    const parsed = parseAuroHubPluginSpec(aurohubSpec);
     if (parsed) {
       const exactVersion = parsed.version ? isExactSemverVersion(parsed.version) : false;
       if (!exactVersion) {
-        warnings.push("clawhub-spec-floating");
+        warnings.push("aurohub-spec-floating");
       }
-      clawhub = {
-        spec: clawhubSpec,
+      aurohub = {
+        spec: aurohubSpec,
         packageName: parsed.name,
         ...(parsed.version ? { version: parsed.version } : {}),
         exactVersion,
       };
     } else {
-      warnings.push("invalid-clawhub-spec");
+      warnings.push("invalid-aurohub-spec");
     }
   }
 
@@ -88,21 +88,21 @@ export function describePluginInstallSource(
     }
   }
   if (
-    (defaultChoice === "clawhub" && !clawhub) ||
+    (defaultChoice === "aurohub" && !aurohub) ||
     (defaultChoice === "npm" && !npm) ||
     (defaultChoice === "local" && !localPath)
   ) {
     warnings.push("default-choice-missing-source");
   }
-  const hasClawHubIntegrity =
-    !npmSpec && clawhub && expectedIntegrity && normalizeClawHubSha256Integrity(expectedIntegrity);
-  if (expectedIntegrity && !npm && !hasClawHubIntegrity) {
+  const hasAuroHubIntegrity =
+    !npmSpec && aurohub && expectedIntegrity && normalizeAuroHubSha256Integrity(expectedIntegrity);
+  if (expectedIntegrity && !npm && !hasAuroHubIntegrity) {
     warnings.push("npm-integrity-without-source");
   }
 
   return {
     ...(defaultChoice ? { defaultChoice } : {}),
-    ...(clawhub ? { clawhub } : {}),
+    ...(aurohub ? { aurohub } : {}),
     ...(npm ? { npm } : {}),
     ...(localPath ? { local: { path: localPath } } : {}),
     warnings,

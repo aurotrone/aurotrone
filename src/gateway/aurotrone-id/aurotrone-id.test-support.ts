@@ -27,20 +27,20 @@ import type { GatewayOIdConfig } from "../../config/types.gateway.js";
 import { serializePluginStoreJson } from "../../plugin-state/plugin-store-validation.js";
 import { createOIdAuthority } from "./authority.js";
 import type { LinkCommit } from "./authority.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import type { PreparedMemberRole } from "./member-profile-role-contract.js";
 import type { OIdMemberProfiles } from "./member-profiles.js";
 import { createOIdService, type OIdEffects } from "./service.js";
 
 export const TEST_K_SRV = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
 
-const clawStateDirs = new WeakMap<object, string>();
+const auroStateDirs = new WeakMap<object, string>();
 const stateDirs = createTempDirTracker();
 afterAll(stateDirs.cleanup);
 export const nowSeconds = () => Math.floor(Date.now() / 1000);
 
 export function memoryStore() {
-  let record: StoredClaw | undefined;
+  let record: StoredAuro | undefined;
   const profiles = new Map<string, Awaited<ReturnType<OIdMemberProfiles["read"]>>[string]>();
   const placeholders = new Map<string, { displayName: string; role: string }>();
   return {
@@ -104,7 +104,7 @@ export function memoryStore() {
     },
     read: async () => record,
     write: async (
-      next: StoredClaw,
+      next: StoredAuro,
       assertCurrent?: () => void,
       roles: readonly PreparedMemberRole[] = [],
       onCommitted?: () => void,
@@ -133,11 +133,11 @@ export function memoryStore() {
   };
 }
 
-export async function linkedClaw(
+export async function linkedAuro(
   store: {
-    read: () => Promise<StoredClaw | undefined>;
+    read: () => Promise<StoredAuro | undefined>;
     write: (
-      record: StoredClaw,
+      record: StoredAuro,
       assertCurrent?: () => void,
       roles?: readonly PreparedMemberRole[],
       onCommitted?: () => void,
@@ -151,18 +151,18 @@ export async function linkedClaw(
   ) => Promise<{ ok: boolean }>,
 ) {
   const authority = createOIdAuthority(store);
-  const stateDir = stateDirs.make("o-id-claw-");
+  const stateDir = stateDirs.make("o-id-auro-");
   const gatewayKeySeed = Buffer.from(randomBytes(32));
   fs.mkdirSync(path.join(stateDir, "o-id"), { mode: 0o700 });
   fs.writeFileSync(path.join(stateDir, "o-id", "gateway.key"), gatewayKeySeed, {
     mode: 0o600,
   });
-  clawStateDirs.set(authority, stateDir);
+  auroStateDirs.set(authority, stateDir);
   const kGw = formatEd25519PublicKey((await ed25519SignerFromSeed(gatewayKeySeed)).publicKey);
   const prep = await authority.prepareLink({
     kSrv: TEST_K_SRV,
     kGw,
-    hostname: "studio-k7x2q.claws.example.test",
+    hostname: "studio-k7x2q.auros.example.test",
   });
   if ("ok" in prep) {
     throw new Error(prep.detail);
@@ -188,7 +188,7 @@ export async function linkedClaw(
   const change = await signStatement(
     "MembershipChange",
     {
-      claw_id: prep.claw_id,
+      auro_id: prep.auro_id,
       seq: 1,
       target: { op: "add_owner_device", cert },
       issued_at: nowSeconds(),
@@ -205,7 +205,7 @@ export async function linkedClaw(
   const sign = async (target: MembershipTarget, signer: StatementSigner = device) =>
     signStatement(
       "MembershipChange",
-      { claw_id: prep.claw_id, seq: (await seq()) + 1, target, issued_at: nowSeconds() },
+      { auro_id: prep.auro_id, seq: (await seq()) + 1, target, issued_at: nowSeconds() },
       signer,
     );
   return {
@@ -217,18 +217,18 @@ export async function linkedClaw(
     w1,
     prep,
     sign,
-    clawId: prep.claw_id,
+    auroId: prep.auro_id,
     stateDir,
     kit: await encodeKit(kitSecret),
   };
 }
 
-export type LinkedClaw = Awaited<ReturnType<typeof linkedClaw>>;
+export type LinkedAuro = Awaited<ReturnType<typeof linkedAuro>>;
 
 export function serviceFor(
-  authority: LinkedClaw["authority"],
+  authority: LinkedAuro["authority"],
   config: GatewayOIdConfig = { enabled: true },
-  stateDir = clawStateDirs.get(authority) ?? "/nonexistent/o-id-test",
+  stateDir = auroStateDirs.get(authority) ?? "/nonexistent/o-id-test",
   options: Pick<
     Parameters<typeof createOIdService>[0],
     "onOwnerAttention" | "scheduledWorkImpact"
@@ -271,7 +271,7 @@ export function serviceFor(
 }
 
 export async function ownerInvite(
-  claw: LinkedClaw,
+  auro: LinkedAuro,
   params: { email: string; role?: string; expiresIn?: number },
 ) {
   const { invite_id, secret } = generateInviteSecret();
@@ -279,7 +279,7 @@ export async function ownerInvite(
   const cap = await signStatement(
     "InviteCap",
     {
-      claw_id: claw.clawId,
+      auro_id: auro.auroId,
       invite_id,
       role: params.role ?? "operator",
       audience: { kind: "email", value: params.email },
@@ -289,13 +289,13 @@ export async function ownerInvite(
       single_use: true,
       secret_hash: await inviteSecretHash(proofKey),
     },
-    claw.device,
+    auro.device,
   );
   return { inviteId: invite_id, secret, proofKey, cap };
 }
 
 export async function redemptionMail(params: {
-  clawId: string;
+  auroId: string;
   inviteId: string;
   proofKey: Uint8Array;
   accountId: string;
@@ -304,7 +304,7 @@ export async function redemptionMail(params: {
   const signer = await generateEd25519Signer();
   const peerKey = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
   const parts = {
-    claw_id: params.clawId,
+    auro_id: params.auroId,
     invite_id: params.inviteId,
     account_id: params.accountId,
     device_pub: formatEd25519PublicKey(signer.publicKey),
@@ -325,7 +325,7 @@ export async function redemptionMail(params: {
     peerKey,
     message: {
       message_id: `m-${params.inviteId.slice(0, 6)}`,
-      claw_id: params.clawId,
+      auro_id: params.auroId,
       to: "gateway",
       from: {
         account_id: params.accountId,

@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import type {
   SessionProcessSummary,

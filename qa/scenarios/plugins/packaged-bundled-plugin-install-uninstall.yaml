@@ -8,7 +8,7 @@ scenario:
     secondary:
       - plugins.packaged-bundled-plugins
       - plugins.bundled-plugin-listing
-      - clawhub.managed-install-records-that-preserve-source
+      - aurohub.managed-install-records-that-preserve-source
   objective: Verify packaged distributions discover bundled plugins from packaged roots and can install, smoke, and uninstall them.
   successCriteria:
     - The probe selects installable bundled plugins from package dist or dist-runtime roots instead of raw source extension directories.

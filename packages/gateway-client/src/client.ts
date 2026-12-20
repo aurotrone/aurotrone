@@ -5,31 +5,31 @@ import {
   GATEWAY_CLIENT_NAMES,
   type GatewayClientMode,
   type GatewayClientName,
-} from "@o/gateway-protocol/client-info";
+} from "@aurotrone/gateway-protocol/client-info";
 import {
   ConnectErrorDetailCodes,
   readConnectErrorDetailCode,
   readGatewayOperatorAccessClose,
   readPairingConnectErrorDetails,
-} from "@o/gateway-protocol/connect-error-details";
+} from "@aurotrone/gateway-protocol/connect-error-details";
 import {
   GATEWAY_SERVER_CAPS,
   computerUseForGateway,
   type ConnectParams,
   type EventFrame,
   type HelloOk,
-} from "@o/gateway-protocol/frame-guards";
-import { resolveGatewayStartupRetryAfterMs } from "@o/gateway-protocol/startup-unavailable";
+} from "@aurotrone/gateway-protocol/frame-guards";
+import { resolveGatewayStartupRetryAfterMs } from "@aurotrone/gateway-protocol/startup-unavailable";
 import {
   MIN_CLIENT_PROTOCOL_VERSION,
   MIN_NODE_PROTOCOL_VERSION,
   MIN_PROBE_PROTOCOL_VERSION,
   PROTOCOL_VERSION,
-} from "@o/gateway-protocol/version";
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { createAbortError, raceWithTimeout } from "@o/retry";
+} from "@aurotrone/gateway-protocol/version";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { createAbortError, raceWithTimeout } from "@aurotrone/retry";
 import {
   formatGatewayClientErrorForLog,
   isGatewayClientStoppedError,

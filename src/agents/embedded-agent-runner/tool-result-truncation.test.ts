@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { estimateStringChars } from "@o/normalization-core/cjk-chars";
+import { estimateStringChars } from "@aurotrone/normalization-core/cjk-chars";
 import type { AgentMessage } from "o/plugin-sdk/agent-core";
 import { SessionManager } from "o/plugin-sdk/agent-sessions";
 import type { AssistantMessage, ToolResultMessage, UserMessage } from "o/plugin-sdk/llm";

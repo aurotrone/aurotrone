@@ -1,5 +1,5 @@
 import { createPublicKey, verify, type KeyObject } from "node:crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { GatewayTrustedProxyConfig } from "../config/types.gateway.js";
 import { readResponseWithLimit } from "../infra/http-response-body.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";

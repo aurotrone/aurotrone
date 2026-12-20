@@ -1,4 +1,4 @@
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { getPostgresPhysicalFacts } from "../infra/database-engine/physical-facts.js";
 import { isPostgresSqlConnection, type EngineConnection } from "../infra/sql-connection.js";
 import { getAdmittedSqliteSchemaFacts } from "../infra/sqlite-schema-facts.js";

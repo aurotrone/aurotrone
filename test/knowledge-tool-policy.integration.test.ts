@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { normalizeToolParameterSchema } from "@o/ai/internal/tool-schema";
-import { expectDefined } from "@o/normalization-core";
+import { normalizeToolParameterSchema } from "@aurotrone/ai/internal/tool-schema";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Check } from "typebox/value";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { loadCodexDynamicToolBuildTestFixture } from "../extensions/codex/test-api.js";

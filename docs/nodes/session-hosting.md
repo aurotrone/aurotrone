@@ -59,7 +59,7 @@ A device is selectable when it is connected, paired, and hosting sessions. Other
 The selected model's **harness** must also support the device. For OpenAI models on the Codex harness, install the official Codex plugin on the node, not only the Gateway:
 
 ```bash
-aurotrone plugins install @o/codex
+aurotrone plugins install @aurotrone/codex
 aurotrone node restart
 ```
 

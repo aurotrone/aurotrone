@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sha256Hex as sourceName } from "@o/normalization-core/node-crypto";
+import { sha256Hex as sourceName } from "@aurotrone/normalization-core/node-crypto";
 import { resolveStateDir } from "../../config/state-dir.js";
 import { gitNullConfigPath } from "../../infra/git-exec.js";
 import { mergeProcessEnv } from "../../infra/process-env.js";

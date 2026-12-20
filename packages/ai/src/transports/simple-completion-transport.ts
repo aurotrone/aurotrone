@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import type { Api, Model, ModelRequestHeaders, StreamFn, StreamOptions } from "@o/llm-core";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import type { Api, Model, ModelRequestHeaders, StreamFn, StreamOptions } from "@aurotrone/llm-core";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { ApiRegistry } from "../api-registry.js";
 import {
   getAiTransportHost,

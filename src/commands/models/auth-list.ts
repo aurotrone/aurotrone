@@ -1,4 +1,4 @@
-import { timestampMsToIsoString } from "@o/normalization-core/number-coercion";
+import { timestampMsToIsoString } from "@aurotrone/normalization-core/number-coercion";
 import { terminalText } from "../../../packages/terminal-core/src/safe-text.js";
 import {
   ensureAuthProfileStoreAsync,

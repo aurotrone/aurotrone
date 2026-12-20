@@ -3,7 +3,7 @@ import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { Session } from "node:inspector/promises";
 import { loadavg } from "node:os";
 import path from "node:path";
-import { safeParseJsonRecord } from "@o/normalization-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
 import { buildSubagentRunReadIndexFromRuns } from "../../src/agents/subagents/registry/subagent-registry-queries.js";
 import type { SubagentRunRecord } from "../../src/agents/subagents/registry/subagent-registry.types.js";
 import { startCollectedHeapSampling } from "../lib/heap-sampling.ts";

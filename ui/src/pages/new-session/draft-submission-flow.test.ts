@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { GatewayPendingRequests } from "../../../../packages/gateway-client/src/pending-request.js";
 import { SESSION_CREATE_RETRY_WINDOW_MS } from "../../../../packages/gateway-protocol/src/index.js";
@@ -27,7 +27,7 @@ afterEach(resetSubmissionMocks);
 
 const REMOTE_PROJECT = {
   identity: "o/o",
-  cloneUrl: "https://github.com/o/o.git",
+  cloneUrl: "https://github.com/aurotrone/aurotrone.git",
 };
 const placementAccess = {
   methods: ["sessions.create", "sessions.dispatch"],

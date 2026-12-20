@@ -1,4 +1,4 @@
-import type { SkillWorkshopChange } from "@o/gateway-protocol";
+import type { SkillWorkshopChange } from "@aurotrone/gateway-protocol";
 import { createMemo, createSignal, createUniqueId, Errored, For, Loading, Show } from "solid-js";
 import { Icon } from "../../components/solid/icon.tsx";
 import { SettingsEmpty } from "../../components/solid/settings-ui.tsx";

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { faro } from "@grafana/faro-web-sdk";
-import { GatewayPayloadLimitError } from "@o/gateway-client/browser";
+import { GatewayPayloadLimitError } from "@aurotrone/gateway-client/browser";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { traceChatReply, traceGatewayRequest } from "../api/gateway-request-trace.ts";

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { AgentToolSurfacePresentation } from "../../packages/gateway-protocol/src/schema/worker-gateway-tool.js";
 import {
   getAdmittedRunDelegatedAuthority,

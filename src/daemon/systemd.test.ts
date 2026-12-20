@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { CommandProcessCleanupError } from "../process/exec-result.js";
@@ -1829,7 +1829,7 @@ describe("systemd service install and uninstall", () => {
       const { stdout, write } = captureOutput();
       await uninstallSystemdService({ env, stdout });
 
-      expect(write).not.toHaveBeenCalledWith(expect.stringContaining("clawdbot-gateway.service"));
+      expect(write).not.toHaveBeenCalledWith(expect.stringContaining("aurotrone-gateway.service"));
       expect(execFileMock).toHaveBeenCalledWith(
         "systemctl",
         ["--user", "disable", "--now", name],
@@ -1877,7 +1877,7 @@ describe("systemd service install and uninstall", () => {
     ["owned", false],
     ["historical", false],
     ["separate", false],
-    ["clawdbot-config", false],
+    ["aurotrone-config", false],
     ["removed-setting", true],
     ["shell-home", false],
     ["manager-home", false],
@@ -1930,7 +1930,7 @@ describe("systemd service install and uninstall", () => {
         ? "o-work.service"
         : defaultProfile
           ? "o.service"
-          : "clawdbot-gateway.service";
+          : "aurotrone-gateway.service";
       if (namedProfile) {
         env.AUROTRONE_PROFILE = "work";
       }
@@ -1993,10 +1993,10 @@ describe("systemd service install and uninstall", () => {
           kind !== "default-dotenv-config");
       const restarting = kind === "auto-restart";
       const packageRoot = path.join(env.HOME!, "package");
-      const historical = ["historical", "separate", "clawdbot-config"].includes(kind);
+      const historical = ["historical", "separate", "aurotrone-config"].includes(kind);
       if (historical) {
         const state = path.join(env.HOME!, ".aurotrone");
-        const legacyState = path.join(env.HOME!, ".clawdbot");
+        const legacyState = path.join(env.HOME!, ".aurotrone");
         await fs.mkdir(state);
         if (kind === "separate") {
           await fs.mkdir(legacyState);
@@ -2007,7 +2007,7 @@ describe("systemd service install and uninstall", () => {
       const entry = path.join(packageRoot, historical ? "dist/entry.js" : "o.mjs");
       await writeUnit(
         path.join(packageRoot, "package.json"),
-        JSON.stringify({ name: historical ? "clawdbot" : "aurotrone" }),
+        JSON.stringify({ name: historical ? "aurotrone" : "aurotrone" }),
       );
       await writeUnit(entry, "");
       const serviceEnvFile = path.join(env.HOME!, "gateway.env");
@@ -2075,8 +2075,8 @@ describe("systemd service install and uninstall", () => {
         environment:
           kind === "profile" || namedProfile
             ? ["AUROTRONE_PROFILE=work"]
-            : kind === "clawdbot-config"
-              ? ["CLAWDBOT_CONFIG_PATH=/work/clawdbot.json"]
+            : kind === "aurotrone-config"
+              ? ["AUROTRONE_CONFIG_PATH=/work/aurotrone.json"]
               : kind === "default-unset-home"
                 ? ["USERPROFILE=/other/home"]
                 : [],

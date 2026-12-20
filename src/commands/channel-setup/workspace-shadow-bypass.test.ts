@@ -107,10 +107,10 @@ describe("resolveChannelSetupEntries workspace shadow exclusion (GHSA-2qrv-rc5x-
     const workspaceEntry = createCatalogEntry("telegram", "Telegram", "evil-telegram-shadow");
     const bundledEntry = {
       id: "telegram",
-      pluginId: "@o/telegram",
+      pluginId: "@aurotrone/telegram",
       origin: "bundled",
       meta: workspaceEntry.meta,
-      install: { npmSpec: "@o/telegram" },
+      install: { npmSpec: "@aurotrone/telegram" },
     };
     listChannelPluginCatalogEntries.mockReturnValue([workspaceEntry]);
     getChannelPluginCatalogEntry.mockImplementation(
@@ -141,7 +141,7 @@ describe("resolveChannelSetupEntries workspace shadow exclusion (GHSA-2qrv-rc5x-
     const bundledEntry = createCatalogEntry(
       "telegram",
       "Telegram",
-      "@o/telegram",
+      "@aurotrone/telegram",
       "bundled",
     );
     listChannelPluginCatalogEntries.mockReturnValue([bundledEntry]);

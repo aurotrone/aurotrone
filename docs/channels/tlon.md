@@ -13,7 +13,7 @@ responds to DMs, group DMs, and group chat messages.
 
 The plugin ships bundled with O. It supports threads, rich text, images, and owner approvals.
 Reactions work only via the [bundled skill](#bundled-skill). Polls are not supported. On a custom
-install that excludes the plugin, run `aurotrone plugins install @o/tlon`.
+install that excludes the plugin, run `aurotrone plugins install @aurotrone/tlon`.
 
 ## Setup
 
@@ -212,7 +212,7 @@ message is not processed and must be resent.
 
 ## Hot-reload via Urbit settings store
 
-On first run, Aurotrone copies these settings into the ship's `%settings` agent (desk `moltbot`,
+On first run, Aurotrone copies these settings into the ship's `%settings` agent (desk `aurobot`,
 bucket `tlon`), then reads them live from there: `clubPolicy`, `clubRules`, `channelRules`,
 `dmAllowlist`, `groupInviteAllowlist`, `groupChannels`, `defaultAuthorizedShips`,
 `autoDiscoverChannels`, `autoAcceptDmInvites`, `autoAcceptGroupInvites`, `ownerShip`, and

@@ -24,8 +24,8 @@ export type OIdNodePairingProvenance = {
   approvedVia: "o-id-node";
   peerKey: string;
   authority:
-    | { clawId: string; rootPub: string; listedSeq: number }
-    | { v: 2; clawId: string; generation: string; grantId: string };
+    | { auroId: string; rootPub: string; listedSeq: number }
+    | { v: 2; auroId: string; generation: string; grantId: string };
 };
 
 export type DeviceAuthToken = {

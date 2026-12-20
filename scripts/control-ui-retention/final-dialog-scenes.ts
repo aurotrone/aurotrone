@@ -51,7 +51,7 @@ const calendarCatalog = {
     },
   },
   detail: {
-    origin: "clawhub",
+    origin: "aurohub",
     packageName: "@acme/calendar",
     topics: [],
     configuration: [],
@@ -225,13 +225,13 @@ const memoryScenario: ControlUiMockGatewayScenario = {
   },
 };
 const draftId = "ec8f46b0-4ca3-4991-8a73-dfdcc8764087";
-const clawScope = {
+const auroScope = {
   input: "A public repository",
   job: "Summarize its releases",
   output: "A release brief",
   authority: "Read public sources only",
 };
-const clawReview = {
+const auroReview = {
   revision: "a".repeat(64),
   reviewToken: "b".repeat(64),
   publisher: "maker",
@@ -249,13 +249,13 @@ const clawReview = {
     },
   ],
   files: [
-    { path: "CLAW.md", content: "Portable release instructions" },
+    { path: "AURO.md", content: "Portable release instructions" },
     { path: "package.json", content: '{"name":"@maker/release-brief"}' },
     { path: "workspace/checklist.md", content: "Check each date and citation." },
   ],
-  scope: clawScope,
+  scope: auroScope,
 };
-const clawConfig = { gateway: { controlUi: { experimental: { templates: true } } } };
+const auroConfig = { gateway: { controlUi: { experimental: { templates: true } } } };
 
 async function openCardDetails(page: Page) {
   const target = page.locator(".workboard-card").filter({ hasText: card.title });
@@ -327,7 +327,7 @@ export const finalDialogScenes: Scene[] = [
   },
   {
     ...chat,
-    id: "dialog-claw-review",
+    id: "dialog-auro-review",
     label: "Template creator package review",
     scenario: {
       featureMethods: [
@@ -339,18 +339,18 @@ export const finalDialogScenes: Scene[] = [
       ],
       methodResponses: {
         "config.get": {
-          config: clawConfig,
-          sourceConfig: clawConfig,
-          raw: JSON.stringify(clawConfig),
+          config: auroConfig,
+          sourceConfig: auroConfig,
+          raw: JSON.stringify(auroConfig),
           hash: "templates-review-config",
           valid: true,
           issues: [],
         },
         "templates.drafts.read": {
-          content: JSON.stringify({ name: "release-brief", scope: clawScope }),
-          revision: clawReview.revision,
+          content: JSON.stringify({ name: "release-brief", scope: auroScope }),
+          revision: auroReview.revision,
         },
-        "templates.drafts.review": clawReview,
+        "templates.drafts.review": auroReview,
       },
     },
     prepare: async (page) => {

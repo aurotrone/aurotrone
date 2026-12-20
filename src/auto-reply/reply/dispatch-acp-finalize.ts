@@ -1,8 +1,8 @@
-import { resolveAcpThreadSessionDetailLines } from "@o/acp-core/runtime/session-identifiers";
+import { resolveAcpThreadSessionDetailLines } from "@aurotrone/acp-core/runtime/session-identifiers";
 import {
   isSessionIdentityPending,
   resolveSessionIdentityFromMeta,
-} from "@o/acp-core/runtime/session-identity";
+} from "@aurotrone/acp-core/runtime/session-identity";
 import type { OConfig } from "../../config/types.o.js";
 import type { TtsAutoMode } from "../../config/types.tts.js";
 import { logVerbose } from "../../globals.js";

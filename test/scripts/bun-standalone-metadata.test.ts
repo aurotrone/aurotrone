@@ -5,9 +5,9 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import vm from "node:vm";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { transformSync } from "esbuild";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { isEmbeddedStandaloneModule } from "../../cli-invocation.mjs";
@@ -172,7 +172,7 @@ function fixture({
   if (withPublicSurfaces) {
     const sourcePlugin = path.join(runtime, "extensions/example");
     fs.mkdirSync(sourcePlugin, { recursive: true });
-    fs.writeFileSync(path.join(sourcePlugin, "package.json"), '{"name":"@o/example"}');
+    fs.writeFileSync(path.join(sourcePlugin, "package.json"), '{"name":"@aurotrone/example"}');
     for (const filename of [
       "api.ts",
       "runtime-api.ts",
@@ -555,7 +555,7 @@ describe("standalone image metadata", () => {
         }
         Object.assign(context, {
           INTERNAL_CORE_PACKAGE_ALIASES: [
-            { packageName: "@o/ai", packageDir: "ai", subpaths: [["", "index.ts"]] },
+            { packageName: "@aurotrone/ai", packageDir: "ai", subpaths: [["", "index.ts"]] },
           ],
           INTERNAL_CORE_EXPORTED_PACKAGE_DIRS: [],
           normalizePathForBoundary: (filename: string) =>
@@ -570,7 +570,7 @@ describe("standalone image metadata", () => {
         );
         expect(context.listInternalCorePackageNativeAliases(runtime)).toEqual([]);
         expect(context.listInternalCorePackageNativeAliases(externalRoot)).toMatchObject([
-          { request: "@o/ai", target: external },
+          { request: "@aurotrone/ai", target: external },
         ]);
         for (const filename of omitted) {
           expect(
@@ -1460,22 +1460,22 @@ describe("standalone image metadata", () => {
       );
       expect(fs.existsSync(path.join(plugin, "api.js"))).toBe(false);
       expect(aliases(runtime)).toEqual({
-        "@o/example/api.js": path.join(plugin, "api.js"),
-        "@o/example/diagnostics-api.js": path.join(plugin, "diagnostics-api.js"),
-        "@o/example/runtime-api.js": path.join(plugin, "runtime-api.js"),
+        "@aurotrone/example/api.js": path.join(plugin, "api.js"),
+        "@aurotrone/example/diagnostics-api.js": path.join(plugin, "diagnostics-api.js"),
+        "@aurotrone/example/runtime-api.js": path.join(plugin, "runtime-api.js"),
       });
       expect(aliases(runtime, true)).toEqual({
         ...aliases(runtime),
-        "@o/example/test-api.js": path.join(plugin, "test-api.js"),
+        "@aurotrone/example/test-api.js": path.join(plugin, "test-api.js"),
       });
 
       const externalRoot = path.join(runtime, "external-host");
       const externalPlugin = path.join(externalRoot, "extensions/external");
       fs.mkdirSync(externalPlugin, { recursive: true });
-      fs.writeFileSync(path.join(externalPlugin, "package.json"), '{"name":"@o/external"}');
+      fs.writeFileSync(path.join(externalPlugin, "package.json"), '{"name":"@aurotrone/external"}');
       fs.writeFileSync(path.join(externalPlugin, "api.ts"), "export {};\n");
       expect(aliases(externalRoot)).toEqual({
-        "@o/external/api.js": path.join(externalPlugin, "api.ts"),
+        "@aurotrone/external/api.js": path.join(externalPlugin, "api.ts"),
       });
     },
   );

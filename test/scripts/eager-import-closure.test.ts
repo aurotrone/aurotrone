@@ -93,7 +93,7 @@ function writeFixture(root: string, files: Record<string, unknown>) {
 function replaceFsSafe(root: string, canonical: string, manifest: Record<string, unknown>) {
   const dependency = join(root, "fixture-fs-safe");
   writeFixture(dependency, { "package.json": manifest, "config.js": "export {};\n" });
-  const installed = join(canonical, "node_modules/@o/fs-safe");
+  const installed = join(canonical, "node_modules/@aurotrone/fs-safe");
   rmSync(installed);
   symlinkSync(dependency, installed, process.platform === "win32" ? "junction" : "dir");
 }
@@ -367,8 +367,8 @@ itPosix.each(["empty", "legacy", "outdated"])(
         return;
       }
       expectResult(result, { status: 0 });
-      expect(realpathSync(join(anchor, "node_modules/@o/fs-safe"))).toBe(
-        realpathSync(join(canonical, "node_modules/@o/fs-safe")),
+      expect(realpathSync(join(anchor, "node_modules/@aurotrone/fs-safe"))).toBe(
+        realpathSync(join(canonical, "node_modules/@aurotrone/fs-safe")),
       );
       if (dependencies === "legacy") {
         const yamlManifest = readFileSync(join(legacyPins.get("yaml")!, "package.json"), "utf8");
@@ -412,13 +412,13 @@ itPosix.each([
     writeFixture(canonical, {
       "scripts/pr":
         '#!/bin/bash\n# AUROTRONE_PR_ANCHOR_REPO_ROOT\nexec node "$(dirname "$0")/pr-lib/legacy-entry.mjs"\n',
-      "scripts/pr-lib/legacy-entry.mjs": `import "${manifest ? "@o/fs-safe/config" : "yaml"}";\nconsole.log("legacy anchor loaded");\n`,
+      "scripts/pr-lib/legacy-entry.mjs": `import "${manifest ? "@aurotrone/fs-safe/config" : "yaml"}";\nconsole.log("legacy anchor loaded");\n`,
       "scripts/pr-lib/wrapper-components.txt": `${manifest ? "package.json\n" : ""}scripts/pr-lib/legacy-entry.mjs\n`,
     });
     chmodSync(wrapper, 0o755);
     if (manifest) {
       const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
-      packageJson.dependencies["@o/fs-safe"] = "0.0.0-fixture";
+      packageJson.dependencies["@aurotrone/fs-safe"] = "0.0.0-fixture";
       writeFixture(canonical, { "package.json": packageJson });
     }
     git(canonical, "add", ".");
@@ -467,7 +467,7 @@ itPosix.each([
     linkPrWrapperDependencies(canonical);
     if (manifest) {
       replaceFsSafe(root, canonical, {
-        name: "@o/fs-safe",
+        name: "@aurotrone/fs-safe",
         version: "0.0.0-fixture",
         type: "module",
         exports: { "./config": "./config.js" },

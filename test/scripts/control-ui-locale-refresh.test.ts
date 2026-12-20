@@ -90,7 +90,7 @@ async function createFixture() {
   put(root, "package.json", { type: "module" });
   put(root, "extensions/example/o.plugin.json", { id: "example" });
   put(root, "extensions/example/package.json", {
-    name: "@o/example",
+    name: "@aurotrone/example",
     type: "module",
     aurotrone: {
       controlUi: "./browser/index.ts",
@@ -220,7 +220,7 @@ it.each(["canonical", "metadata", "policy", "ownership"])(
       put(f.root, "scripts/control-ui-i18n.ts", "new generator policy");
     } else {
       put(f.root, "extensions/example/package.json", {
-        name: "@o/example",
+        name: "@aurotrone/example",
         aurotrone: { build: { bundledDist: false }, release: { publishToNpm: true } },
       });
     }

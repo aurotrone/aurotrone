@@ -1,4 +1,4 @@
-import type { SkillsWorkshopListResult, SkillWorkshopChange } from "@o/gateway-protocol";
+import type { SkillsWorkshopListResult, SkillWorkshopChange } from "@aurotrone/gateway-protocol";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";
 import { createControlUiE2eSuite } from "./e2e/control-ui-e2e-suite.test-support.ts";

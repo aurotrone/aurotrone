@@ -28,7 +28,7 @@ available for user-installed browser code.
 | Codex harness           | `plugins.entries.codex.config.appServer.experimental.sandboxExecServer` | You want native Codex app-server 0.143.0 or newer to target an Aurotrone sandbox-backed exec-server instead of disabling Code Mode | [Codex approval and sandbox modes](/plugins/codex-harness/approval-and-sandbox#sandboxed-native-execution) |
 | Cloud workers           | `cloudWorkers.desktop`                                                  | You want to watch or control desktop-capable cloud worker environments from the Control UI                                        | [Cloud device desktop](/gateway/cloud-workers#desktop-interactive)                                         |
 | This computer’s desktop | `desktop.host.enabled`                                                  | You want to watch or control the Gateway host through its VNC or Screen Sharing server                                            | [Desktop](/gateway/configuration-reference#desktop)                                                        |
-| Aurotrone ID             | `gateway.oId.enabled`                                            | You want to open this claw from your other devices through Aurotrone ID, without opening a port                                    | [Aurotrone ID remote access](#o-id-remote-access)                                                    |
+| Aurotrone ID             | `gateway.oId.enabled`                                            | You want to open this assistant from your other devices through Aurotrone ID, without opening a port                                    | [Aurotrone ID remote access](#o-id-remote-access)                                                    |
 | Speech bubbles          | `gateway.controlUi.experimental.chatBubbles`                            | You want to try conversation bubbles and compact activity; Home defaults on while the lab is enabled                              | [Chat](/web/control-ui/chat)                                                                               |
 | Usage-ranked tool index | `agents.defaults.experimental.usageRankedToolIndex`                     | You want frequently and recently used tools to take priority in bounded prompt indexes                                            | [Usage-ranked tool index](#usage-ranked-tool-index)                                                        |
 
@@ -374,12 +374,12 @@ remote access**, or in config:
     oId: {
       enabled: true,
       relayUrl: "https://relay.example.com/",
-      // Needed to turn on remote access for a claw from the account menu
+      // Needed to turn on remote access for a assistant from the account menu
       // (you sign in with Aurotrone ID first, which needs clientId):
       issuerUrl: "https://id.example.com/api/auth",
       clientId: "<public PKCE client id>",
       discoveryUrl: "https://discovery.example.com",
-      loaderDomain: "claws.example.com",
+      loaderDomain: "assistants.example.com",
     },
   },
 }
@@ -458,7 +458,7 @@ repair rewrites JSON and removes comments, just like activation; it preserves
 existing definitions, `default`, and `assignments`. Unreadable membership is
 reported rather than treated as an empty member list.
 
-On **Access**, choose an invite's role from the claw's defined roles. **Operator**
+On **Access**, choose an invite's role from the assistant's defined roles. **Operator**
 is selected when it is defined; otherwise the first role alphabetically is selected.
 Each option describes access to other people's sessions, sandbox requirements, and
 administrator access. Roles with `operator.admin` are marked **Administrator access**
@@ -512,11 +512,11 @@ to restart the Gateway to finish turning on member roles. See [Named operator ro
 Labs only switches the feature on or off. Everything else lives outside Labs:
 
 - **Account menu** (your avatar, bottom left of the sidebar): **Sign in with
-  Aurotrone ID**, **Turn on remote access**, **Signed-in devices**, **Copy claw link**,
+  Aurotrone ID**, **Turn on remote access**, **Signed-in devices**, **Copy assistant link**,
   **Unlink from Aurotrone ID** and **Sign out of Aurotrone ID**, depending on your
   connection and setup state.
 - **Remote access**, in the sidebar's Users section below Activity: the Control UI
-  Access page at `/access`. It is listed for the claw's owners and members while
+  Access page at `/access`. It is listed for the assistant's owners and members while
   Aurotrone ID is on, and the route does not exist while it is off. Plugin policy
   does not affect it.
 
@@ -526,7 +526,7 @@ Labs only switches the feature on or off. Everything else lives outside Labs:
   [Retired Access plugin](/gateway/doctor/config-migrations#retired-access-plugin).
 
   The page shows who may reach this
-  claw through Aurotrone ID; its **People** section lets you invite someone,
+  assistant through Aurotrone ID; its **People** section lets you invite someone,
   approve or deny their request, change a member's role, and remove members. Use an approved owner
   browser to change access. Opening a named member or node join request in **Notifications**,
   or choosing **Review** in its prompt, shows that request without approving it.
@@ -552,28 +552,28 @@ Labs only switches the feature on or off. Everything else lives outside Labs:
   revokes the Gateway tokens issued to it, but the browser stays approved.
   Signing back in on the same browser reconnects with the access it was
   approved for, without a new device approval. Asking for more access than
-  that still needs approval. If the claw can't confirm the sign-out (for
+  that still needs approval. If the assistant can't confirm the sign-out (for
   example, it is offline), the browser still disconnects and shows that it is
   signed out. With a current Aurotrone ID loader it also goes on to end its
   account session; an older loader leaves the account session signed in. The
-  tokens issued to the browser may stay valid on the claw until it can process
+  tokens issued to the browser may stay valid on the assistant until it can process
   the sign-out.
 - **Settings → Devices** and `aurotrone devices list` mark browsers that connect
   through Aurotrone ID and link to **Access**. They can't be removed or have
   their tokens revoked as devices. To end someone's access, remove them on
   **Access**; to remove one of your own owner browsers, use **Signed-in devices** in
   the account menu. Nodes and other devices are managed as before.
-- There is no owner reset in this version: a claw keeps the recovery kit it was
+- There is no owner reset in this version: a assistant keeps the recovery kit it was
   linked with, so store the kit safely.
 - **Unlink from Aurotrone ID**, in the account menu on the computer that runs the
-  claw (never over the tunnel), or `aurotrone id unlink`, takes the claw off
+  assistant (never over the tunnel), or `aurotrone id unlink`, takes the assistant off
   Aurotrone ID for good. The confirmation shows how many people and devices lose
-  access, and warns that the address stops working at once and that the claw's
+  access, and warns that the address stops working at once and that the assistant's
   name can never be used again, by any account. Every member and device is
   removed; conversations and everything else on the computer stay. If Discovery
-  can't be reached, the claw is unlinked on the computer anyway and the Gateway
+  can't be reached, the assistant is unlinked on the computer anyway and the Gateway
   sends the unlink when Discovery answers ([CLI](/cli/id#unlink)).
-- To move a claw to new connection keys (a lost or leaked key file, a new computer
+- To move a assistant to new connection keys (a lost or leaked key file, a new computer
   without the key files, or routine rotation), run `aurotrone id rebind` on the
   computer that runs it, with its recovery kit. Devices, people, nodes and invites
   stay ([CLI](/cli/id)).
@@ -617,8 +617,8 @@ login or trusted-proxy identity, compared case-insensitively after trimming). Em
 aliases stored on your profile do not count. A connection whose sign-in is not an
 email address cannot link this way. When the account is already linked to your profile,
 the row shows it with **Unlink**. Otherwise an owner invites it as **Existing person on
-this claw** and approves the request (see below).
-When the claw's Aurotrone ID owner account is linked to your profile, owner devices
+this assistant** and approves the request (see below).
+When the assistant's Aurotrone ID owner account is linked to your profile, owner devices
 arrive as you (your name, sessions, personal instructions and My GitHub) instead of
 the shared owner. Their owner authority still
 comes from each device's certificate, and linking grants or removes nothing.
@@ -635,7 +635,7 @@ shows one device code as before.
   Sessions they already created are not rewritten. While signed in, **Turn on remote access**
   gets its link code from your account instead of asking you to paste one.
 
-### Join a v2 claw
+### Join a v2 assistant
 
 Open the invitation link in the browser you want to use. Sign in with the invited
 Aurotrone ID and compare both groups of four characters with the owner. The owner
@@ -643,11 +643,11 @@ reviews the account and role in **People → Remote access** before approving.
 An invitation or a successful sign-in alone does not give you access.
 
 Under **Your devices**, save an optional recovery kit or remove another browser.
-To add a browser, choose **Use another of my devices** or **Ask the claw owner**.
+To add a browser, choose **Use another of my devices** or **Ask the assistant owner**.
 Only the person you choose can approve the matching code. You can cancel a
 pending request. If cancellation isn't confirmed, check **Your devices** before
 starting again. You can also use your kit to restore your current access. It
-stops working if you replace or clear it, the owner removes you, or the claw's
+stops working if you replace or clear it, the owner removes you, or the assistant's
 remote access is reset.
 
 If the owner invites you again while you're still a member, approval adds the
@@ -663,7 +663,7 @@ Rejoining does not automatically restart work that depended on your old access.
 
 ### Invite someone who already has a profile
 
-On **Access → Invite someone**, optionally choose **Existing person on this claw**.
+On **Access → Invite someone**, optionally choose **Existing person on this assistant**.
 The picker lists personal profiles that have no Aurotrone ID linked yet, such as a
 teammate's Tailscale profile. It never offers the shared owner profile.
 
@@ -688,62 +688,62 @@ This option is hidden while the Aurotrone ID lab is off.
   gracefully above 512 MB RSS, and stops with SIGTERM then SIGKILL after 2
   seconds. If the iroh binding cannot load on this platform, the Gateway reports
   remote access unavailable and keeps running.
-- Once a claw is linked, its server binding names the endpoint key and the
+- Once a assistant is linked, its server binding names the endpoint key and the
   Gateway key (`<state dir>/o-id/gateway.key`), and neither is ever
   created again. If either file is missing or holds another key, for example
   after a restore that skipped the key files, remote access is off and status
   reports `keys_missing` or `key_mismatch`. Nothing is published or dialed with
   another key. The Gateway itself keeps running, so everything on this computer
   works as before. To bring remote access back, restore the original key files,
-  then restart the Gateway, or move the claw to new keys with its recovery kit
+  then restart the Gateway, or move the assistant to new keys with its recovery kit
   on this computer: `aurotrone id rebind` ([CLI](/cli/id)).
 - The child admits a device only if the Gateway's membership lists the
   device's endpoint key, and checks that before accepting any stream. Until a
-  claw is linked, nobody is admitted.
+  assistant is linked, nobody is admitted.
 - The child proxies each stream to a private Gateway ingress: a Unix socket
   only the Gateway's user can open, plus a per-boot proxy token it receives over
   the supervisor's IPC channel. It strips client forwarding and identity headers
   and passes the device key it authenticated in the QUIC handshake.
 - Requests that come through this ingress are always treated as relayed, never
   as direct loopback, even though they arrive on the local host. Root
-  ceremonies never run over the tunnel: linking a claw needs direct loopback or
+  ceremonies never run over the tunnel: linking a assistant needs direct loopback or
   an admin's personal sign-in, and moving to new keys needs direct loopback.
 
-<a id="make-a-claw-reachable" />
+<a id="make-a-assistant-reachable" />
 
 ### Turn on remote access
 
 With the lab on, sign in with Aurotrone ID from the account menu, then choose
 **Turn on remote access**. It works in Aurotrone on the computer that runs this
-claw (direct loopback), or for an **admin** signed in through a personal sign-in
+assistant (direct loopback), or for an **admin** signed in through a personal sign-in
 (Tailscale Serve, Cloudflare Access or another trusted proxy, an enterprise
-principal), so a remote claw needs no SSH tunnel. It is refused for shared token
+principal), so a remote assistant needs no SSH tunnel. It is refused for shared token
 or password connections over the network, members, people whose role is not an
 administrator, and anything over the Aurotrone ID tunnel. If setup asks for a
-**Link code**, get one from the **Add a claw** page at
-`https://claws.<loaderDomain>/link` and paste it into setup:
+**Link code**, get one from the **Add a assistant** page at
+`https://assistants.<loaderDomain>/link` and paste it into setup:
 
-1. The Gateway creates the claw id and its signing key, and reports the tunnel's
+1. The Gateway creates the assistant id and its signing key, and reports the tunnel's
    endpoint key.
 2. The browser creates a recovery kit (`OCK1-…`) and derives the owner root key
    from it. You must confirm that you saved the kit before you can continue.
 3. The browser creates an owner device key for this origin, and the owner root
-   signs that device's certificate and the server binding (claw id, hostname
+   signs that device's certificate and the server binding (assistant id, hostname
    `<name>-<account tag>.<loaderDomain>` as Discovery assigned it, endpoint key,
    Gateway key).
 4. The Gateway pins the owner root's fingerprint and admits the owner device.
    The kit secret and root key never leave the browser and are dropped as soon
    as the statements are signed.
-5. With a link code, the Gateway registers the claw with
+5. With a link code, the Gateway registers the assistant with
    Discovery and publishes its descriptor and membership snapshot. Without one,
-   the claw is linked locally and can be published later.
+   the assistant is linked locally and can be published later.
 
 Through a personal sign-in, setup also links the Aurotrone ID you signed in with to
 your profile under the same rule as **Link**. When it is not linked, remote access stays
 on and the note under the steps says how to link it. People and the invite form need an
 approved owner browser, so: open **Remote access** in an approved owner browser, choose
 **Invite someone**, enter this Aurotrone ID's email, pick your profile under **Existing
-person on this claw**, set **Role** to the role you have now and choose **Create invite
+person on this assistant**, set **Role** to the role you have now and choose **Create invite
 link**. Open that invite link and sign in
 with this Aurotrone ID. Then choose **Approve** on the request in People in the owner
 browser. **Link your profile** there signs in again when the Gateway no longer holds this
@@ -753,15 +753,15 @@ identity (`o-id: remote access …` with the route, auth method, profile and
 verified user), and emits a matching `security.event`.
 
 **Move to new keys** (`aurotrone id rebind`) stays on the computer that runs the
-claw: it is a recovery path, including after remote access was misused, and it
+assistant: it is a recovery path, including after remote access was misused, and it
 works with remote access off.
 
 ### Owner alerts
 
 Browser sign-in requests, join requests, recovery-kit uses and refused keys appear
 in **Notifications** for owners. Each alert is also sent once through Web Push
-to the claw's owner devices and as chat app direct messages to the person linked
-to the claw's owner account. Join and sign-in requests use **Approval requested**;
+to the assistant's owner devices and as chat app direct messages to the person linked
+to the assistant's owner account. Join and sign-in requests use **Approval requested**;
 recovery-kit uses and refused keys use **Account security**, which is on by
 default. Deciding stays on an owner device. See
 [Aurotrone ID owner alerts](/web/notifications#o-id-owner-alerts).

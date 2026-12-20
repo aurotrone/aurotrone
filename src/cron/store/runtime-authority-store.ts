@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { safeParseJson } from "@o/normalization-core";
+import { safeParseJson } from "@aurotrone/normalization-core";
 import type { Selectable } from "kysely";
 import {
   executeSqliteQuerySync,

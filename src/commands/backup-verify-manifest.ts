@@ -1,9 +1,9 @@
 import { isUtf8 } from "node:buffer";
 import path from "node:path";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import * as tar from "tar/raw";
 import { z } from "zod";
 import {

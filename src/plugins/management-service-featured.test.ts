@@ -15,9 +15,9 @@ vi.mock("./plugin-metadata-snapshot.js", () => ({
   resolvePluginMetadataSnapshot: (...args: unknown[]) => mocks.metadata(...args),
 }));
 
-vi.mock("../infra/clawhub-plugin-catalog.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-plugin-catalog.js")>()),
-  fetchClawHubPluginDetail: async () => ({}),
+vi.mock("../infra/aurohub-plugin-catalog.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-plugin-catalog.js")>()),
+  fetchAuroHubPluginDetail: async () => ({}),
 }));
 
 vi.mock("./official-external-plugin-catalog.js", async (importOriginal) => {
@@ -48,14 +48,14 @@ function setCatalog(
 const list = () => listManagedPlugins({ config: {}, env: {} });
 const icons = (pluginId: string) =>
   resolveManagedPluginIconSources({ config: {}, env: {}, pluginId });
-const clawhubIcon = (packageName: string) => [
-  { kind: "clawhub", baseUrl: "https://clawhub.ai", packageName },
+const aurohubIcon = (packageName: string) => [
+  { kind: "aurohub", baseUrl: "https://aurohub.ai", packageName },
 ];
-const clawhubRecord = (clawhubPackage: string) => ({
-  source: "clawhub",
-  clawhubUrl: "https://clawhub.ai",
-  clawhubChannel: "official",
-  clawhubPackage,
+const aurohubRecord = (aurohubPackage: string) => ({
+  source: "aurohub",
+  aurohubUrl: "https://aurohub.ai",
+  aurohubChannel: "official",
+  aurohubPackage,
 });
 function expectOnlyPlugin(
   catalog: Awaited<ReturnType<typeof list>>,
@@ -98,7 +98,7 @@ function hostedFeedEntry({
 
 function compositionEntry(
   id: string,
-  install: { clawhubSpec?: string; npmSpec?: string; localPath?: string } = {},
+  install: { aurohubSpec?: string; npmSpec?: string; localPath?: string } = {},
   { order = 7 }: { order?: number } = {},
 ) {
   return {
@@ -131,7 +131,7 @@ describe("plugin management Featured authority", () => {
   it("orders live featured packages by when they were featured", async () => {
     const entry = (name: string, title: string, order: number, featuredAt?: number) =>
       hostedFeedEntry({
-        packageName: `@o/${name}`,
+        packageName: `@aurotrone/${name}`,
         title,
         featured: true,
         order,
@@ -146,9 +146,9 @@ describe("plugin management Featured authority", () => {
     const catalog = await list();
 
     expect(catalog.plugins.map((plugin) => plugin.id)).toEqual([
-      "@o/newest-featured",
-      "@o/older-popular",
-      "@o/legacy-featured",
+      "@aurotrone/newest-featured",
+      "@aurotrone/older-popular",
+      "@aurotrone/legacy-featured",
     ]);
     expect(catalog.plugins.map((plugin) => plugin.featuredAt)).toEqual([200, 100, undefined]);
   });
@@ -164,14 +164,14 @@ describe("plugin management Featured authority", () => {
     [
       "legacy hosted row without featured",
       undefined,
-      { packageName: "@o/diffs", title: "Diffs" },
+      { packageName: "@aurotrone/diffs", title: "Diffs" },
       { id: "diffs", featured: false, install: { source: "official", pluginId: "diffs" } },
     ],
     [
       "stale embedded curation on an unmatched live package",
       undefined,
       {
-        packageName: "@o/new-tool",
+        packageName: "@aurotrone/new-tool",
         title: "New Tool",
         featured: false,
         pluginId: "new-tool",
@@ -186,9 +186,9 @@ describe("plugin management Featured authority", () => {
         id: "diffs",
         name: "Diffs",
         origin: "global",
-        installRecord: { source: "npm", spec: "@o/diffs" },
+        installRecord: { source: "npm", spec: "@aurotrone/diffs" },
       },
-      { packageName: "@o/diffs", title: "Diffs", featured: false },
+      { packageName: "@aurotrone/diffs", title: "Diffs", featured: false },
       { id: "diffs", installed: true, featured: false, order: 40 },
     ],
   ])("uses hosted curation for %s", async (_name, local, feed, expected) => {
@@ -203,13 +203,13 @@ describe("plugin management Featured authority", () => {
       {
         id: "firecrawl",
         name: "firecrawl",
-        packageName: "@o/firecrawl-plugin",
+        packageName: "@aurotrone/firecrawl-plugin",
         featured: false,
         description: "Optional Aurotrone capability.",
       },
       [
         hostedFeedEntry({
-          packageName: "@o/firecrawl-plugin",
+          packageName: "@aurotrone/firecrawl-plugin",
           title: "FireCrawl",
           featured: true,
           featuredAt,
@@ -226,13 +226,13 @@ describe("plugin management Featured authority", () => {
       id: "firecrawl",
       name: "FireCrawl",
       description,
-      packageName: "@o/firecrawl-plugin",
+      packageName: "@aurotrone/firecrawl-plugin",
       featured: true,
       featuredAt,
       order: 10,
       hasIcon: true,
     });
-    expect(await icons("firecrawl")).toEqual(clawhubIcon("@o/firecrawl-plugin"));
+    expect(await icons("firecrawl")).toEqual(aurohubIcon("@aurotrone/firecrawl-plugin"));
   });
 
   it("does not identify a package-less private bundled plugin by hosted runtime id", async () => {
@@ -266,7 +266,7 @@ describe("plugin management Featured authority", () => {
       id: "diffs",
       name: "Diffs",
       origin: "global" as const,
-      installRecord: { source: "npm", spec: "@o/diffs" },
+      installRecord: { source: "npm", spec: "@aurotrone/diffs" },
     },
     { id: "published-plugin", name: "Published bundled plugin", origin: "bundled" as const },
   ])(
@@ -274,16 +274,16 @@ describe("plugin management Featured authority", () => {
     async (plugin) => {
       mocks.bundledEntries = [
         compositionEntry(plugin.id, {
-          clawhubSpec: `clawhub:@o/${plugin.id}`,
-          npmSpec: `@o/${plugin.id}`,
+          aurohubSpec: `aurohub:@aurotrone/${plugin.id}`,
+          npmSpec: `@aurotrone/${plugin.id}`,
         }),
       ];
       setCatalog(plugin);
 
       expectOnlyPlugin(await list(), {
         id: plugin.id,
-        packageName: `@o/${plugin.id}`,
-        clawhubPackage: `@o/${plugin.id}`,
+        packageName: `@aurotrone/${plugin.id}`,
+        aurohubPackage: `@aurotrone/${plugin.id}`,
         featured: false,
         order: 10,
       });
@@ -291,13 +291,13 @@ describe("plugin management Featured authority", () => {
   );
 
   it("preserves npm-only bundled curation outside the hosted producer identity", async () => {
-    mocks.bundledEntries = [compositionEntry("acpx", { npmSpec: "@o/acpx" })];
+    mocks.bundledEntries = [compositionEntry("acpx", { npmSpec: "@aurotrone/acpx" })];
     setCatalog({
       id: "acpx",
       name: "ACP Runtime",
       origin: "global",
-      packageName: "@o/acpx",
-      installRecord: { source: "npm", spec: "@o/acpx" },
+      packageName: "@aurotrone/acpx",
+      installRecord: { source: "npm", spec: "@aurotrone/acpx" },
     });
 
     expectOnlyPlugin(await list(), { id: "acpx", featured: true, order: 10 });
@@ -309,20 +309,20 @@ describe("plugin management Featured authority", () => {
       name: "New Tool",
       origin: "global",
       packageName: null,
-      installRecord: clawhubRecord("@o/new-tool"),
+      installRecord: aurohubRecord("@aurotrone/new-tool"),
     });
 
     expectOnlyPlugin(await list(), { id: "new-tool", featured: false, order: 10 });
   });
 
-  const clawhub = { clawhubSpec: "clawhub:@acme/shared" };
+  const aurohub = { aurohubSpec: "aurohub:@acme/shared" };
   const npmShared = { npmSpec: "@acme/shared" };
-  const both = { ...clawhub, ...npmShared };
+  const both = { ...aurohub, ...npmShared };
   it.each([
     ["one dual-source occurrence", [both], both, "bundled"],
-    ["split source occurrences", [clawhub, npmShared], both, "remote"],
-    ["different source", [npmShared], clawhub, "remote"],
-    ["different ClawHub case", [clawhub], { clawhubSpec: "clawhub:@acme/Shared" }, "remote"],
+    ["split source occurrences", [aurohub, npmShared], both, "remote"],
+    ["different source", [npmShared], aurohub, "remote"],
+    ["different AuroHub case", [aurohub], { aurohubSpec: "aurohub:@acme/Shared" }, "remote"],
   ] as const)("preserves overlay identity for %s", async (_mode, bundled, hosted, expectedId) => {
     mocks.bundledEntries = bundled.map((install, index) =>
       compositionEntry(index ? "bundled-npm" : "bundled", install, { order: 41 }),
@@ -349,7 +349,7 @@ describe("plugin management Featured authority", () => {
       mocks.bundledEntries = [
         {
           ...compositionEntry("catalog-runtime", {
-            clawhubSpec: "clawhub:@acme/shared",
+            aurohubSpec: "aurohub:@acme/shared",
             npmSpec: "@acme/installed",
           }),
           name: "@acme/installed",
@@ -360,7 +360,7 @@ describe("plugin management Featured authority", () => {
           "remote",
           mode === "npm source only" || mode === "npm namesake"
             ? { npmSpec: mode === "npm namesake" ? "@acme/shared" : "@acme/installed" }
-            : { clawhubSpec: "clawhub:@acme/shared" },
+            : { aurohubSpec: "aurohub:@acme/shared" },
         ),
         title: "Remote",
         icon: "https://cdn.example.test/hosted.png",
@@ -371,7 +371,7 @@ describe("plugin management Featured authority", () => {
               install: {
                 candidates: [
                   { sourceRef: "public-npm", package: "@acme/installed" },
-                  { sourceRef: "public-clawhub", package: "@acme/shared" },
+                  { sourceRef: "public-aurohub", package: "@acme/shared" },
                 ],
               },
             }
@@ -401,7 +401,7 @@ describe("plugin management Featured authority", () => {
           hasIcon: true,
         }),
       ]);
-      expect(await icons("installed")).toEqual(clawhubIcon("@acme/shared"));
+      expect(await icons("installed")).toEqual(aurohubIcon("@acme/shared"));
     },
   );
 
@@ -412,7 +412,7 @@ describe("plugin management Featured authority", () => {
         name,
         packageName,
         origin: "global",
-        installRecord: clawhubRecord(packageName),
+        installRecord: aurohubRecord(packageName),
       });
     const first = alias("Alias", "First", "@acme/first");
     const second = alias("ALIAS", "Second", "@acme/second");
@@ -437,9 +437,9 @@ describe("plugin management Featured authority", () => {
     });
     const officialCatalog = {
       entries: [
-        compositionEntry("first", { clawhubSpec: "clawhub:@acme/first" }),
+        compositionEntry("first", { aurohubSpec: "aurohub:@acme/first" }),
         {
-          ...compositionEntry("second", { clawhubSpec: "clawhub:@acme/second" }),
+          ...compositionEntry("second", { aurohubSpec: "aurohub:@acme/second" }),
           icon: "https://cdn.example.test/second.png",
         },
       ],
@@ -447,25 +447,25 @@ describe("plugin management Featured authority", () => {
     const catalog = await listManagedPlugins({ config: {}, env: {}, officialCatalog });
 
     expect(catalog.plugins).toMatchObject([{ hasIcon: true }, { hasIcon: true }]);
-    expect(await icons("ALIAS")).toEqual(clawhubIcon("@acme/first"));
+    expect(await icons("ALIAS")).toEqual(aurohubIcon("@acme/first"));
   });
 
-  const clawhubSpec = "clawhub:@acme/action";
+  const aurohubSpec = "aurohub:@acme/action";
   const npmSpec = "@acme/action@1.2.3";
   const malformedNpm = { npmSpec: "@acme/action@^1.2.3" };
   const npm = { npmSpec: "@acme/action" };
   const official = { trust: "official" };
   it.each([
-    ["unversioned ClawHub", { clawhubSpec }, "clawhub"],
-    ["pinned ClawHub", { clawhubSpec: `${clawhubSpec}@1.2.3` }, "official"],
+    ["unversioned AuroHub", { aurohubSpec }, "aurohub"],
+    ["pinned AuroHub", { aurohubSpec: `${aurohubSpec}@1.2.3` }, "official"],
     ["npm", { npmSpec }, "official"],
-    ["npm with unversioned ClawHub", { npmSpec, clawhubSpec }, "official"],
+    ["npm with unversioned AuroHub", { npmSpec, aurohubSpec }, "official"],
     ["local", { localPath: "./plugin" }, "official"],
-    ["malformed ClawHub", { clawhubSpec: "clawhub:" }, "official"],
+    ["malformed AuroHub", { aurohubSpec: "aurohub:" }, "official"],
     ["malformed npm selector", malformedNpm, "official"],
     [
-      "malformed npm selector with unversioned ClawHub",
-      { ...malformedNpm, clawhubSpec },
+      "malformed npm selector with unversioned AuroHub",
+      { ...malformedNpm, aurohubSpec },
       "official",
     ],
     ["no install", {}, undefined],
@@ -494,8 +494,8 @@ describe("plugin management Featured authority", () => {
 
       expect(catalog.plugins).toHaveLength(1);
       expect(catalog.plugins[0]?.install).toEqual(
-        source === "clawhub"
-          ? { source: "clawhub", packageName: "@acme/action" }
+        source === "aurohub"
+          ? { source: "aurohub", packageName: "@acme/action" }
           : source === "official"
             ? { source: "official", pluginId: "action" }
             : undefined,

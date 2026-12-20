@@ -13,7 +13,7 @@ the Gateway and adds a **Reports** tab to the [Control UI](/web/control-ui).
 Reports include activity counts, per-person history, source warnings, and
 optional model-written summaries.
 
-Team Reports is an official external package, installed from ClawHub or npm.
+Team Reports is an official external package, installed from AuroHub or npm.
 It stays disabled until you enable it. Report pages use Gateway
 authentication at `/plugins/team-reports/` by default; the Control UI tab opens
 at `/reports`, prefixed by any configured Control UI base path.
@@ -39,7 +39,7 @@ If you run the Gateway from a source checkout, skip installation and enable the
 plugin below. For a packaged Gateway, install Team Reports:
 
 ```bash
-aurotrone plugins install @o/team-reports
+aurotrone plugins install @aurotrone/team-reports
 ```
 
 Then add the following to your Aurotrone configuration, replacing the example

@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import { assert, expect, it } from "vitest";
 import type { MockGatewayWindow } from "../test-helpers/control-ui-e2e-contract.ts";
@@ -1674,7 +1674,7 @@ suite.define(() => {
     });
   });
 
-  it("keeps recovery in the claw row and retires it when the run resumes", async () => {
+  it("keeps recovery in the auro row and retires it when the run resumes", async () => {
     await suite.withPage({ viewport: { width: 1160, height: 850 } }, async ({ page }) => {
       await page.clock.install();
       const { gateway, runId } = await openRun(page);

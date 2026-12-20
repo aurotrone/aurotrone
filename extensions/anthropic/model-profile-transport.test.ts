@@ -1,5 +1,5 @@
-import { createApiRegistry, createNodeLlmRuntime, type Context } from "@o/ai";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
+import { createApiRegistry, createNodeLlmRuntime, type Context } from "@aurotrone/ai";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
 import { expect, it, vi } from "vitest";
 import { makeModel } from "./model-contract-cases.test-support.js";
 

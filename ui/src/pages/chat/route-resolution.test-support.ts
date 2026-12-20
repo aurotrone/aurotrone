@@ -1,4 +1,4 @@
-import { createRouter } from "@o/uirouter";
+import { createRouter } from "@aurotrone/uirouter";
 import { expect, onTestFinished, vi } from "vitest";
 import type { SessionsResolveResult } from "../../../../packages/gateway-protocol/src/index.js";
 import { registerListener } from "../../../../src/shared/listeners.js";
@@ -30,7 +30,7 @@ export function canonicalSession(loaded: Awaited<ReturnType<typeof loadChatRoute
 }
 
 export const sessionRouteUuid = "12345678-90ab-cdef-1234-567890abcdef";
-export const sessionRouteKey = `agent:roboclaw:thread:${sessionRouteUuid}`;
+export const sessionRouteKey = `agent:roboauro:thread:${sessionRouteUuid}`;
 
 export function createSessionRouteRow(
   overrides: Partial<GatewaySessionRow> = {},
@@ -48,7 +48,7 @@ export function createSessionRouteRow(
 export function createSessionRouteContext(
   resolution: SessionsResolveResult | Error = { ok: false },
   cachedSessions: GatewaySessionRow[] = [],
-  { agentId = "roboclaw", mainKey = "main" } = {},
+  { agentId = "roboauro", mainKey = "main" } = {},
 ) {
   const router = createRouter({ routes: [] });
   const lifecycle = new AbortController();

@@ -1,5 +1,5 @@
 import "./subagent-announce.requester-settle-dispatch-mocks.test-support.js";
-import { WorkerTaskError } from "@o/worker-runtime";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import {
   clearRuntimeConfigSnapshot,

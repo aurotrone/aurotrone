@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { MAX_DATE_TIMESTAMP_MS } from "@o/normalization-core/number-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { MAX_DATE_TIMESTAMP_MS } from "@aurotrone/normalization-core/number-coercion";
 import { expect, it } from "vitest";
 import { openOStateDatabase } from "../state/o-state-db.js";
 import { resolveCronJobConfigRevision } from "./config-revision.js";

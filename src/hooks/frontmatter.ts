@@ -1,5 +1,5 @@
-import { readStringValue } from "@o/normalization-core/string-coerce";
-import { normalizeCsvOrLooseStringList } from "@o/normalization-core/string-normalization";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeCsvOrLooseStringList } from "@aurotrone/normalization-core/string-normalization";
 import {
   applyOManifestInstallCommonFields,
   parseOManifestInstallBase,

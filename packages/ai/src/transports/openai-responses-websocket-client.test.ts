@@ -3,8 +3,8 @@ import {
   type AssistantMessage,
   type Context,
   type Model,
-} from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { WebSocketError } from "openai/resources/responses/internal-base.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {

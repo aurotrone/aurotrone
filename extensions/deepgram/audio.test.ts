@@ -1,6 +1,6 @@
 import "o/plugin-sdk/compiled-subprocess-testing";
 import { inspect } from "node:util";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { AudioTranscriptionRequest } from "o/plugin-sdk/media-understanding";
 import { createCapturedPluginRegistration } from "o/plugin-sdk/plugin-test-runtime";
 import {

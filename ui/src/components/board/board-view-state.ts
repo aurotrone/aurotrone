@@ -1,4 +1,4 @@
-import type { BoardGetParams } from "@o/gateway-protocol";
+import type { BoardGetParams } from "@aurotrone/gateway-protocol";
 import { createMemo, createStore, onSettled } from "solid-js";
 import { registerBoardDocumentEnglish } from "../../i18n/locales/en-board-document.ts";
 import { BOARD_GRID_COLUMNS } from "../../lib/board/grid-constants.ts";

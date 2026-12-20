@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, vi } from "vitest";
 import { resetChatThreadState } from "../chat-thread.ts";
 import { resetThreadPresentation, type ChatThreadProps } from "./chat-thread-interactions.ts";
@@ -84,7 +84,7 @@ export function threadProps(
     showThinking: false,
     showToolCalls: false,
     sessions: null,
-    assistantName: "Molty",
+    assistantName: "Auro",
     assistantAvatar: null,
     ...overrides,
   };

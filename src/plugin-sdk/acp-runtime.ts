@@ -30,7 +30,7 @@ export type {
   AcpRuntimeStatus,
   AcpRuntimeTurnInput,
   AcpSessionUpdateTag,
-} from "@o/acp-core/runtime/types";
+} from "@aurotrone/acp-core/runtime/types";
 /** @deprecated Shipped in v2026.9.4; use readAcpSessionEntryAsync for runtime reads. */
 export { readAcpSessionEntry } from "../acp/runtime/session-meta.js";
 export type { AcpSessionStoreEntry } from "../acp/runtime/session-meta.js";

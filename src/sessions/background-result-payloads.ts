@@ -1,6 +1,6 @@
-import { mediaKindFromMime } from "@o/media-core/constants";
-import { isAudioFileName, mimeTypeFromFilePath } from "@o/media-core/mime";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { mediaKindFromMime } from "@aurotrone/media-core/constants";
+import { isAudioFileName, mimeTypeFromFilePath } from "@aurotrone/media-core/mime";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { copyReplyPayloadMetadata, type ReplyPayload } from "../auto-reply/reply-payload.js";
 import { resolveMirroredTranscriptText } from "../config/sessions/transcript-mirror.js";
 import type { OConfig } from "../config/types.o.js";

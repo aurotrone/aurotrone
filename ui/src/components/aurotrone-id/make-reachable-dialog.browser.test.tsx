@@ -15,7 +15,7 @@ import "../../lib/toast-host.tsx";
 import { showMakeReachableDialog } from "./make-reachable-dialog.tsx";
 
 let endFeature = () => {};
-let clawId: string;
+let auroId: string;
 let storedDevice = false;
 
 afterEach(async () => {
@@ -25,7 +25,7 @@ afterEach(async () => {
     const db = await requestResult(indexedDB.open("o-id", 1));
     try {
       const transaction = db.transaction("owner-devices", "readwrite");
-      transaction.objectStore("owner-devices").delete(clawId);
+      transaction.objectStore("owner-devices").delete(auroId);
       await transactionComplete(transaction);
     } finally {
       db.close();
@@ -37,18 +37,18 @@ it("retains the setup anchor and gates controls through publication", async () =
   const toastHost = document.body.appendChild(document.createElement("o-toast-host"));
   onTestFinished(() => toastHost.remove());
   endFeature = startOIdFeatureLifetime();
-  clawId = crypto.randomUUID();
+  auroId = crypto.randomUUID();
   storedDevice = false;
   const key = await generateEd25519Signer();
   const commit = Promise.withResolvers<{ publication: OIdPublication }>();
   const request = vi.fn(async (_method: string, params: { action?: string; name?: string }) => {
     if (params.action === "check_name") {
-      return { name: params.name, hostname: "studio-test.claws.test", available: true };
+      return { name: params.name, hostname: "studio-test.auros.test", available: true };
     }
     if (params.action === "prepare") {
       return {
-        claw_id: clawId,
-        hostname: "studio-test.claws.test",
+        auro_id: auroId,
+        hostname: "studio-test.auros.test",
         k_srv: formatIrohEndpointKey(key.publicKey),
         k_gw: formatEd25519PublicKey(key.publicKey),
         binding_seq: 1,
@@ -63,7 +63,7 @@ it("retains the setup anchor and gates controls through publication", async () =
   });
   const done = showMakeReachableDialog({
     client: { request } as unknown as GatewayBrowserClient,
-    loaderDomain: "claws.test",
+    loaderDomain: "auros.test",
   });
   const dialog = await vi.waitFor(() => {
     const element = document.querySelector<HTMLDialogElement>("dialog[open]");
@@ -83,7 +83,7 @@ it("retains the setup anchor and gates controls through publication", async () =
   const close = dialog.querySelector<HTMLButtonElement>(".oc-dialog__close")!;
   const closeWidth = close.getBoundingClientRect().width;
   await userEvent.fill(page.getByRole("textbox", { name: "Link code", exact: true }), "test-code");
-  await userEvent.fill(page.getByRole("textbox", { name: "Claw name", exact: true }), "studio");
+  await userEvent.fill(page.getByRole("textbox", { name: "Auro name", exact: true }), "studio");
   await userEvent.tab();
   await expect.element(page.getByText(/Available:.*studio-test/)).toBeVisible();
 
@@ -117,7 +117,7 @@ it("retains the setup anchor and gates controls through publication", async () =
   commit.resolve({
     publication: { state: "failed", code: "unavailable", message: detail, retryable: true },
   });
-  const warning = page.getByRole("button", { name: /This claw will keep trying/ });
+  const warning = page.getByRole("button", { name: /This auro will keep trying/ });
   await expect.element(warning).toBeVisible();
   await expect.element(page.getByRole("tooltip", { includeHidden: true })).not.toBeVisible();
   await userEvent.hover(warning);

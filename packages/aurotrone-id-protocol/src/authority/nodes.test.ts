@@ -51,7 +51,7 @@ async function nodeCap(id = inviteId) {
   return signStatement(
     "NodeInviteCap",
     {
-      claw_id: world.state.claw_id,
+      auro_id: world.state.auro_id,
       invite_id: id,
       label: "build node",
       created_at: WORLD_NOW,
@@ -62,7 +62,7 @@ async function nodeCap(id = inviteId) {
   );
 }
 async function nodeRedemption(id = inviteId, key = peer) {
-  const parts = { claw_id: world.state.claw_id, invite_id: id, peer_key: key };
+  const parts = { auro_id: world.state.auro_id, invite_id: id, peer_key: key };
   return signStatement(
     "NodeRedemption",
     {
@@ -209,10 +209,10 @@ describe("node authority boundary", () => {
       [
         await signStatement(
           "NodeRedemption",
-          { ...redemption.body, claw_id: "00".repeat(16) },
+          { ...redemption.body, auro_id: "00".repeat(16) },
           world.invitee.signer,
         ),
-        "wrong_claw",
+        "wrong_auro",
       ],
     ] as const) {
       expect(await submitNodeRedemption(registered, input, WORLD_NOW)).toMatchObject({
@@ -355,7 +355,7 @@ describe("node authority boundary", () => {
       ).toMatchObject({ ok: false, code: "target_mismatch" });
     }
     const ownerW = formatIrohEndpointKey(world.device1.signer.publicKey);
-    const parts = { claw_id: world.state.claw_id, invite_id: inviteId, peer_key: ownerW };
+    const parts = { auro_id: world.state.auro_id, invite_id: inviteId, peer_key: ownerW };
     const request = await signStatement(
       "NodeRedemption",
       {

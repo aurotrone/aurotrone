@@ -11,7 +11,7 @@ type Binding = { bindingDigest: string | null };
 type Registration = Binding &
   Pick<
     ClientRecoveryRequest,
-    "clawId" | "generation" | "rootPin" | "role" | "grantId" | "accountId" | "recoveryKey"
+    "auroId" | "generation" | "rootPin" | "role" | "grantId" | "accountId" | "recoveryKey"
   >;
 type GrantDevice = { keys: BrowserDeviceKeys; scopeDigest: string };
 export type GrantInventory = {
@@ -58,7 +58,7 @@ export async function prepareGrantSnapshot(
   context: OwnerContext & Binding,
   inventory: GrantInventory,
 ) {
-  const { clawId, generation, accountId: owner } = kitIdentity(context);
+  const { auroId, generation, accountId: owner } = kitIdentity(context);
   const rootPin = digest(context.rootPin);
   const bindingDigest = context.bindingDigest === null ? null : digest(context.bindingDigest);
   fields(inventory, ["subjects", "nodes"]);
@@ -95,14 +95,14 @@ export async function prepareGrantSnapshot(
         "accountId",
         "role",
         "grantId",
-        "clawId",
+        "auroId",
         "generation",
         "rootPin",
         "bindingDigest",
         "recoveryKey",
       ]);
       if (
-        registration.clawId !== clawId ||
+        registration.auroId !== auroId ||
         registration.generation !== generation ||
         registration.rootPin !== rootPin ||
         registration.bindingDigest !== bindingDigest ||
@@ -147,7 +147,7 @@ export async function prepareGrantSnapshot(
   const text = canonicalize({
     v: 2,
     kind: "grant-snapshot",
-    clawId,
+    auroId,
     generation,
     rootPin,
     subjects,
@@ -161,7 +161,7 @@ export async function prepareGrantSnapshot(
     }
     const { role, grantId, scopeDigest, recoveryKey } = subject;
     return {
-      clawId,
+      auroId,
       generation,
       rootPin,
       bindingDigest,

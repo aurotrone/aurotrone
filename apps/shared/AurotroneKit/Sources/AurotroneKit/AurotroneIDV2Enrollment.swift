@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 
 @available(macOS 26, iOS 26, watchOS 26, tvOS 26, visionOS 26, *)
-public struct OIDV2Claw: Sendable {
+public struct OIDV2Auro: Sendable {
     typealias JSON = OIDCanonicalJSON
     let binding: JSON
     let context: OIDClientRecoveryContext
@@ -11,8 +11,8 @@ public struct OIDV2Claw: Sendable {
     public let hostname: String
     public let memberRole: String?
     let memberScope: String?
-    public var clawID: String {
-        self.context.clawID
+    public var auroID: String {
+        self.context.auroID
     }
 
     init(_ item: JSON, accountID: String?) throws {
@@ -20,7 +20,7 @@ public struct OIDV2Claw: Sendable {
         let current = try fields["current"]!.fields(["binding", "bindingDigest", "checkpoint", "route"])
         let binding = current["binding"]!
         guard case let .object(owner) = binding,
-              let hostname = try owner["hostname"]?.text(), let clawID = try owner["clawId"]?.text(),
+              let hostname = try owner["hostname"]?.text(), let auroID = try owner["auroId"]?.text(),
               let generation = try owner["generation"]?.text(), let rootPin = try owner["rootPin"]?.text()
         else { throw OIDNodeEnrollmentError.malformed }
         let role: OIDClientRecoveryContext.Role
@@ -35,7 +35,7 @@ public struct OIDV2Claw: Sendable {
         self.memberRole = memberRole
         self.memberScope = try memberRole.map(Self.scopeDigest)
         let context = OIDClientRecoveryContext(
-            role: role, clawID: clawID, generation: generation, rootPin: rootPin, accountID: accountID ?? "")
+            role: role, auroID: auroID, generation: generation, rootPin: rootPin, accountID: accountID ?? "")
         let digest = try current["bindingDigest"]!.text()
         let text = try fields["routeText"]!.text()
         let predecessor = try OIDV2Route.predecessor(text: text, bindingDigest: digest)
@@ -95,13 +95,13 @@ struct OIDV2Keys: Sendable {
 @available(macOS 26, iOS 26, watchOS 26, tvOS 26, visionOS 26, *)
 public struct OIDV2Enrollment: Sendable {
     typealias JSON = OIDCanonicalJSON
-    let target: OIDV2Claw
+    let target: OIDV2Auro
     let keys: OIDV2Keys
     let relayURL: URL
 
-    public init(claw: OIDV2Claw, relayURL: URL) throws {
-        guard claw.context.role != .node else { throw OIDNodeEnrollmentError.notAdmitted }
-        self.target = claw
+    public init(auro: OIDV2Auro, relayURL: URL) throws {
+        guard auro.context.role != .node else { throw OIDNodeEnrollmentError.notAdmitted }
+        self.target = auro
         self.keys = try OIDV2Keys()
         self.relayURL = try OIDNodeEnrollmentLink.routingURL(relayURL.absoluteString, originOnly: true)
     }
@@ -159,7 +159,7 @@ public struct OIDV2Enrollment: Sendable {
         let deadline = now() + 120_000
         let method = kit == nil ? "approval" : "kit"
         let path = try await relay.start(
-            clawID: context.clawID,
+            auroID: context.auroID,
             keys: self.keys.device.keys,
             peerKey: self.keys.peer.peerKey,
             method: method,
@@ -198,7 +198,7 @@ public struct OIDV2Enrollment: Sendable {
         let proof = try self.keys.device.proof(kit: kit, context: context, enrollment: enrollment)
         let grant = fields.filter {
             [
-                "accountId", "role", "clawId", "generation", "rootPin", "bindingDigest",
+                "accountId", "role", "auroId", "generation", "rootPin", "bindingDigest",
                 "grantId", "scopeDigest", "recoveryKey",
             ].contains($0.key)
         }
@@ -234,15 +234,15 @@ public struct OIDV2Enrollment: Sendable {
 
 extension OIDDiscoveryAccount {
     @available(macOS 26, iOS 26, watchOS 26, tvOS 26, visionOS 26, *)
-    public func accessibleClaws(_ session: OIDDiscoverySession) async throws -> [OIDV2Claw] {
-        let data = try await self.call("GET", "/v2/account/claws", bearer: session.token, expectedStatus: 200)
+    public func accessibleAuros(_ session: OIDDiscoverySession) async throws -> [OIDV2Auro] {
+        let data = try await self.call("GET", "/v2/account/auros", bearer: session.token, expectedStatus: 200)
         return try OIDCanonicalJSON.parse(data).list().map {
-            try OIDV2Claw($0, accountID: session.accountID)
+            try OIDV2Auro($0, accountID: session.accountID)
         }
     }
 
-    public func signedRoute(clawID: String) async throws -> String {
-        let path = try "/v2/claws/\(OIDV2Relay.segment(clawID))/route"
+    public func signedRoute(auroID: String) async throws -> String {
+        let path = try "/v2/auros/\(OIDV2Relay.segment(auroID))/route"
         let data = try await self.call("GET", path, bearer: nil, expectedStatus: 200)
         let fields = try OIDCanonicalJSON.parse(data).fields(["route"])
         return try fields["route"]!.text()
@@ -262,14 +262,14 @@ struct OIDV2Relay: Sendable {
     }
 
     func start(
-        clawID: String,
+        auroID: String,
         keys: JSON,
         peerKey: String,
         method: String,
         askOwner: Bool,
         idToken: String) async throws -> String
     {
-        let path = try "/v2/claws/\(Self.segment(clawID))/enroll-requests"
+        let path = try "/v2/auros/\(Self.segment(auroID))/enroll-requests"
         var body: [String: JSON] = ["keys": keys, "peerKey": .string(peerKey), "method": .string(method)]
         if askOwner { body["askOwner"] = .bool(true) }
         let data = try await self.discovery.call(

@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { createAsyncLock, sanitizeUntrustedFileName } from "@o/fs-safe/advanced";
-import { normalizeMimeType } from "@o/media-core/mime";
+import { createAsyncLock, sanitizeUntrustedFileName } from "@aurotrone/fs-safe/advanced";
+import { normalizeMimeType } from "@aurotrone/media-core/mime";
 import { buildOutboundMediaLoadOptions, type OutboundMediaAccess } from "../media/load-options.js";
 import type { PluginStateKeyedStore } from "./plugin-state-runtime.js";
 import { loadWebMedia } from "./web-media.js";

@@ -1,5 +1,5 @@
 import "../../../styles/mcp-app-extensions.css";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, For, Show } from "solid-js";
 import { readChatAppContext } from "../../../../../packages/gateway-protocol/src/chat-app-context.js";
 import { Icon } from "../../../components/solid/icon.tsx";

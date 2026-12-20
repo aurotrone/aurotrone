@@ -134,7 +134,7 @@ export function createPluginGenerationReferenceCapture({
       if (
         resolution.get(source).options.tsconfigPaths &&
         name !== "aurotrone" &&
-        name !== "@o/plugin-sdk" &&
+        name !== "@aurotrone/plugin-sdk" &&
         resolved?.startsWith("file:") &&
         input
       ) {

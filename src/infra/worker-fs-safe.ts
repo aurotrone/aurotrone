@@ -2,7 +2,7 @@ import {
   configureFsSafeNative,
   getFsSafeNativeConfig,
   type FsSafeNativeMode,
-} from "@o/fs-safe/config";
+} from "@aurotrone/fs-safe/config";
 
 export async function withWorkerFsSafeNativeMode<T>(
   mode: FsSafeNativeMode,

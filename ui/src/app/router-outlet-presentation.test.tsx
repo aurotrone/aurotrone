@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferredCore } from "../../../src/shared/deferred.js";
 import { routeFixtures, type OutletModule } from "./router-outlet-fixtures.test-support.tsx";

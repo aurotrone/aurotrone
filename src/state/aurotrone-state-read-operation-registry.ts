@@ -118,9 +118,9 @@ const loaders = {
     ),
   skillLibrary: () =>
     import("../skills/library/read.kernel.js").then((m) => m.skillLibraryReadOperations),
-  templateClawHub: () =>
-    import("../secrets/store/secret-store-clawhub-template.worker.js").then(
-      (m) => m.templateClawHubReadOperations,
+  templateAuroHub: () =>
+    import("../secrets/store/secret-store-aurohub-template.worker.js").then(
+      (m) => m.templateAuroHubReadOperations,
     ),
   secrets: () =>
     import("../secrets/store/secret-store-metadata.kernel.js").then(

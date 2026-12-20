@@ -14,7 +14,7 @@ Adds media understanding provider support.
 
 ## Distribution
 
-- Package: `@o/senseaudio-provider`
+- Package: `@aurotrone/senseaudio-provider`
 - Install route: included in Aurotrone
 
 ## Surface

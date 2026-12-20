@@ -1,5 +1,5 @@
-import { stripInlineLinks } from "@o/normalization-core/markdown-plain-text";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { stripInlineLinks } from "@aurotrone/normalization-core/markdown-plain-text";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   RAW_TEXT_TAGS,
   readRawTextOpenTagName,

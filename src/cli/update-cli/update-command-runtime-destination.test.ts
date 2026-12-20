@@ -1,7 +1,7 @@
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Command } from "commander";
 import { expect, it, vi, type MockInstance } from "vitest";
 import * as runtimePaths from "../../daemon/runtime-paths.js";

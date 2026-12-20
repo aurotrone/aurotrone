@@ -13,7 +13,7 @@ import {
   settings,
   text,
 } from "@clack/prompts";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { stripAnsi } from "../../packages/terminal-core/src/ansi.js";
 import { noteToStream as emitNote } from "../../packages/terminal-core/src/note.js";
 import { styleSelectParams } from "../../packages/terminal-core/src/prompt-select-styled-params.js";
@@ -35,7 +35,7 @@ import {
 import type { WizardProgress, WizardPrompter, WizardPromptNavigation } from "./prompts.js";
 import { WizardCancelledError, WizardNavigationError } from "./prompts.js";
 
-const CLAW_SPINNER_FRAMES = ["(\\/)", "(||)", "(--)", "(||)"];
+const AURO_SPINNER_FRAMES = ["(\\/)", "(||)", "(--)", "(||)"];
 function guardCancel<T>(value: T | symbol, output: NodeJS.WriteStream, signal?: AbortSignal): T {
   if (value === CANCEL_SYMBOL) {
     if (!signal?.aborted) {
@@ -272,10 +272,10 @@ export function createClackPrompter(
         signal,
       ),
     progress: (label: string): WizardProgress => {
-      const useClawSpinner = output.isTTY && isRich() && !process.env.CI && !process.env.VITEST;
+      const useAuroSpinner = output.isTTY && isRich() && !process.env.CI && !process.env.VITEST;
       const spin = createProgressSpinner(
-        useClawSpinner
-          ? { frames: CLAW_SPINNER_FRAMES, delay: 120, styleFrame: theme.accent, output }
+        useAuroSpinner
+          ? { frames: AURO_SPINNER_FRAMES, delay: 120, styleFrame: theme.accent, output }
           : { output },
         10,
       );

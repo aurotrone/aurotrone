@@ -1,4 +1,4 @@
-import { createRouter } from "@o/uirouter";
+import { createRouter } from "@aurotrone/uirouter";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.ts";
 import type { RouteId } from "../../app-routes.ts";
@@ -58,14 +58,14 @@ describe("confirmed session navigation", () => {
       client: context.gateway.snapshot.client!,
       key: sessionKey,
       agentId: "main",
-      entry: { displayName: "Accepted title", category: "Claws" },
+      entry: { displayName: "Accepted title", category: "Auros" },
     });
 
     expect(animate).toHaveBeenCalledTimes(animations);
     expect(context.chatSubmissions.readAcceptedCreate()).toMatchObject({
       creation: { sessionKey, admitted: true },
       displayName: "Accepted title",
-      category: "Claws",
+      category: "Auros",
     });
     expect(context.chatSubmissions.creation).toBeUndefined();
   });

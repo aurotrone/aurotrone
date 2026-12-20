@@ -1,5 +1,5 @@
-import { ErrorCodes, isGatewayProtocolResponseError } from "@o/gateway-client/browser";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { ErrorCodes, isGatewayProtocolResponseError } from "@aurotrone/gateway-client/browser";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { JSX } from "@solidjs/web";
 import {
   action,

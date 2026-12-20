@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentEntries } from "../../agents/agent-scope-config.js";
 import { CORE_SANDBOX_BACKEND_IDS } from "../../agents/sandbox/config-contract.js";
 import { captureRuntimeConfigAsyncReader } from "../../config/io.runtime.js";

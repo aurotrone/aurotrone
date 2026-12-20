@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { ResourceLinkSchema } from "@modelcontextprotocol/core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { z } from "zod";
 import { ErrorCodes, errorShape } from "../../../packages/gateway-protocol/src/index.js";
 import type { McpCatalogTool } from "../../agents/agent-bundle-mcp-catalog.types.js";

@@ -4,7 +4,7 @@ import { decodeKit, encodeKit, generateKitSecret } from "./kit.js";
 
 export type MemberRecoveryKit = {
   kind: "o-member-recovery-kit";
-  claw_id: string;
+  auro_id: string;
   account_id: string;
   hostname: string;
   root_fp: KeyFingerprint;
@@ -52,9 +52,9 @@ export async function readMemberRecoveryKit(
   // SAFETY: JSON.parse returned a non-null, non-array object; fields remain unknown below.
   const record = value as Record<string, unknown>;
   if (
-    Object.keys(record).toSorted().join(",") !== "account_id,claw_id,code,hostname,kind,root_fp" ||
+    Object.keys(record).toSorted().join(",") !== "account_id,auro_id,code,hostname,kind,root_fp" ||
     record.kind !== "o-member-recovery-kit" ||
-    !isRandomId(record.claw_id) ||
+    !isRandomId(record.auro_id) ||
     typeof record.account_id !== "string" ||
     record.account_id.length === 0 ||
     record.account_id.length > 256 ||

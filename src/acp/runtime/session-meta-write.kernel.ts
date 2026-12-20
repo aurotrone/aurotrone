@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import type { SessionAcpMeta } from "../../config/sessions/types.js";
 import type { EngineConnection } from "../../infra/sql-connection.js";
 import type { SessionRowFacts } from "../../sessions/session-row-changes.js";

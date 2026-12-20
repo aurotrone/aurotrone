@@ -85,7 +85,7 @@ export function TemplatePreviewView(props: { view: TemplatesCatalogViewProps }) 
       return t("templatesCatalog.dependencyBundled");
     }
     if ("ref" in item) {
-      return t("templatesCatalog.dependencyClawHub", { version: item.version });
+      return t("templatesCatalog.dependencyAuroHub", { version: item.version });
     }
     if ("kind" in item) {
       return t("tabs.mcp");
@@ -211,7 +211,7 @@ export function TemplatePreviewView(props: { view: TemplatesCatalogViewProps }) 
                                         ? automation.open(item)
                                         : "kind" in item &&
                                             item.kind === "plugin" &&
-                                            item.source === "clawhub"
+                                            item.source === "aurohub"
                                           ? plugin.open(item)
                                           : open(item.name)
                                     }
@@ -229,7 +229,7 @@ export function TemplatePreviewView(props: { view: TemplatesCatalogViewProps }) 
                                       <strong>
                                         {"kind" in item && item.kind === "plugin" ? (
                                           <TemplatePluginName
-                                            name={item.source === "clawhub" ? item.ref : item.name}
+                                            name={item.source === "aurohub" ? item.ref : item.name}
                                             presentation={props.view.readPluginPresentation(item)}
                                           />
                                         ) : (

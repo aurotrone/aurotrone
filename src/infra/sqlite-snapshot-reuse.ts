@@ -5,7 +5,7 @@ import {
   createRetainedOperation,
   mapRetainedOperation,
   type RetainedOperation,
-} from "@o/worker-runtime/lifecycle";
+} from "@aurotrone/worker-runtime/lifecycle";
 import { getChildLogger } from "../logging/logger.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { captureSqlitePrivateSnapshotFamily } from "./sqlite-private-snapshot-fork.js";

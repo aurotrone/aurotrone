@@ -71,7 +71,7 @@ function fixture(substitute = false, recoveryAttempt = 1) {
     displayTitle: "CI full-release-validation-" + origin.runId + "-1-ci",
     sourceParentRunId: origin.runId,
     sourceParentAttempt: 1,
-    url: "https://github.com/o/o/actions/runs/" + normal.runId,
+    url: "https://github.com/aurotrone/aurotrone/actions/runs/" + normal.runId,
     receiptSha256: "a".repeat(64),
     inputs: Object.fromEntries(Object.entries(inputs).filter(([, value]) => value !== "")),
     artifact: {
@@ -84,7 +84,7 @@ function fixture(substitute = false, recoveryAttempt = 1) {
   };
   if (substitute) {
     replacement.runId = "998";
-    replacement.url = "https://github.com/o/o/actions/runs/998";
+    replacement.url = "https://github.com/aurotrone/aurotrone/actions/runs/998";
   }
   f.plan.sha256 = releaseExecutionPlanSha256(f.plan);
   const producer = { ...f.admission.producer, runId: 991, runAttempt: recoveryAttempt };
@@ -97,7 +97,7 @@ function fixture(substitute = false, recoveryAttempt = 1) {
     head_sha: f.p,
     head_branch: producer.workflowHeadBranch,
     path: producer.workflowPath,
-    html_url: "https://github.com/o/o/actions/runs/991",
+    html_url: "https://github.com/aurotrone/aurotrone/actions/runs/991",
   };
   const originalArtifact = f.client.loadManifest().artifact;
   const artifact = {
@@ -649,8 +649,8 @@ it.each(["selection", "dispatch"])(
       const getJobLog = client.getJobLog;
       client.getJobLog = async (id) =>
         (await getJobLog(id)).replaceAll(
-          "https://github.com/o/o/actions/runs/" + normalCiSelection.runId,
-          "https://github.com/o/o/actions/runs/998",
+          "https://github.com/aurotrone/aurotrone/actions/runs/" + normalCiSelection.runId,
+          "https://github.com/aurotrone/aurotrone/actions/runs/998",
         );
     }
     setSealed(manifest);

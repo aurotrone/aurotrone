@@ -8,7 +8,7 @@ import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { createNonExitingRuntimeEnv } from "o/plugin-sdk/plugin-test-runtime";
 import { closeOStateDatabaseAsync } from "o/plugin-sdk/sqlite-runtime-testing";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ClawdbotConfig, PluginRuntime } from "../runtime-api.js";
+import type { AurotroneConfig, PluginRuntime } from "../runtime-api.js";
 import { createFeishuTestEvent, withFeishuRuntimeDefaults } from "./bot.test-support.js";
 import { FeishuConfigSchema } from "./config-schema.js";
 import * as dedup from "./dedup.js";
@@ -129,7 +129,7 @@ function monitorParams(): Parameters<typeof monitorSingleAccount>[0] {
           appSecret: "secret_test", // pragma: allowlist secret
         }),
       },
-    } as ClawdbotConfig,
+    } as AurotroneConfig,
     account: {
       accountId: "default",
       enabled: true,
@@ -243,7 +243,7 @@ describe("resolveReactionSyntheticEvent", () => {
     { name: "unavailable bot identity", params: { botOpenId: undefined } },
     {
       name: "disabled notifications",
-      params: { cfg: { channels: { feishu: { reactionNotifications: "off" } } } as ClawdbotConfig },
+      params: { cfg: { channels: { feishu: { reactionNotifications: "off" } } } as AurotroneConfig },
     },
   ])("filters $name", async ({ params }) => {
     const fetchMessage = vi.fn(async () => fetchedMessage());

@@ -138,14 +138,14 @@ it("uses the canonical typed envelope and redacts the message", () => {
 });
 it("keeps nested causes behind the debug gate", () => {
   const error = new Error("Promotion is not available.", {
-    cause: new Error("ClawHub /api/v1/promotions/nope failed (404)"),
+    cause: new Error("AuroHub /api/v1/promotions/nope failed (404)"),
   });
 
   expect(formatCliJsonFailure(error, { env: {} }).error.message).toBe(
     "Promotion is not available.",
   );
   expect(formatCliJsonFailure(error, { env: { AUROTRONE_DEBUG: "1" } }).error.message).toBe(
-    "Promotion is not available. | ClawHub /api/v1/promotions/nope failed (404)",
+    "Promotion is not available. | AuroHub /api/v1/promotions/nope failed (404)",
   );
 });
 

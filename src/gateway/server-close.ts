@@ -1,5 +1,5 @@
 import type { Server as HttpServer } from "node:http";
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
 import type { WebSocketServer } from "ws";
 import { disposeAcpSessionManager } from "../acp/control-plane/manager.js";
 import { disposeAllSessionMcpRuntimes } from "../agents/agent-bundle-mcp-tools.js";

@@ -1,4 +1,4 @@
-import { hasNonEmptyString as hasSecret } from "@o/normalization-core/string-coerce";
+import { hasNonEmptyString as hasSecret } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../../config/types.o.js";
 import {
   isSecretRef,

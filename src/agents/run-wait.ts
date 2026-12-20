@@ -2,7 +2,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import {
   normalizeAgentRunTimeoutPhase,
   normalizeProviderStarted,
-} from "@o/normalization-core/agent-run-terminal-outcome";
+} from "@aurotrone/normalization-core/agent-run-terminal-outcome";
 import {
   addTimerTimeoutGraceMs,
   asDateTimestampMs,
@@ -10,9 +10,9 @@ import {
   parseFiniteNumber,
   resolveDateTimestampMs,
   resolveExpiresAtMsFromDurationMs,
-} from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { GatewayProtocolRequestError } from "../../packages/gateway-client/src/protocol-request.js";
 import { readMissingScopeErrorDetails } from "../../packages/gateway-protocol/src/gateway-error-details.js";
 import type { callGateway } from "../gateway/call.js";

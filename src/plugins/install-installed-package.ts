@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import type { OConfig } from "../config/types.o.js";
 import { hasPackageRuntimeDependencies } from "../infra/install-package-dir.js";

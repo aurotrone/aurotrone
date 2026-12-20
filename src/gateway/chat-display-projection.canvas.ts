@@ -1,8 +1,8 @@
 import {
   asOptionalObjectRecord as readObjectRecord,
   asOptionalRecord as readRecord,
-} from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { readMcpConnectAction } from "../agents/mcp-connect-action.js";
 import { isExecLikeToolName } from "../agents/tool-error-summary.js";
 import { readAutomationToolCreation } from "../chat/automation-job-result.js";

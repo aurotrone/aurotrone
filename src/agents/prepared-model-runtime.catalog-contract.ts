@@ -1,4 +1,4 @@
-import type { ModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { Model } from "../llm/types.js";
 import type { ProviderCatalogOutcome } from "../plugins/provider-catalog.types.js";
 import type { AuthProfileStore } from "./auth-profiles/types.js";

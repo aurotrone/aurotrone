@@ -1,5 +1,5 @@
-import type { Result } from "@o/normalization-core/result";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import type { Result } from "@aurotrone/normalization-core/result";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import type { HumanMention } from "../../../packages/gateway-protocol/src/index.js";
 import { buildMentionRegexes, matchesMentionPatterns } from "../../auto-reply/reply/mentions.js";
 import type { OConfig } from "../../config/types.o.js";

@@ -14,8 +14,8 @@ Aurotrone Tlon/Urbit channel plugin for chat workflows.
 
 ## Distribution
 
-- Package: `@o/tlon`
-- Install route: npm or ClawHub: `@o/tlon`
+- Package: `@aurotrone/tlon`
+- Install route: npm or AuroHub: `@aurotrone/tlon`
 
 ## Surface
 

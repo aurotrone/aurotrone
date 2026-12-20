@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { toErrorObject as toLintErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject as toLintErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { describe, expect, it, vi } from "vitest";
 import {
   NEEDS_PR_CONTEXT_LABEL,

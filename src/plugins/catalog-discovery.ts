@@ -10,9 +10,9 @@ import type {
 import { comparePluginCatalogEntries } from "../../packages/plugin-package-contract/src/catalog-order.js";
 import type { OConfig } from "../config/types.o.js";
 import type {
-  ClawHubPluginCatalogEntry,
-  ClawHubPluginDetail,
-} from "../infra/clawhub-plugin-catalog.js";
+  AuroHubPluginCatalogEntry,
+  AuroHubPluginDetail,
+} from "../infra/aurohub-plugin-catalog.js";
 import { buildPluginCapabilitySummary } from "./capability-summary.js";
 import { emptyInstalledPluginComponents } from "./installed-plugin-components.js";
 import { projectPluginOverviewCapabilities } from "./installed-plugin-overview.js";
@@ -26,12 +26,12 @@ function normalizedAlias(value: string | null | undefined): string | undefined {
   return normalized || undefined;
 }
 
-function indexClawHubPlugins(
+function indexAuroHubPlugins(
   plugins: readonly PluginCatalogEntry[],
 ): Map<string, PluginCatalogEntry> {
   const index = new Map<string, PluginCatalogEntry>();
   for (const plugin of plugins) {
-    const packageName = localClawHubIdentity(plugin);
+    const packageName = localAuroHubIdentity(plugin);
     const identity = normalizedAlias(packageName);
     if (identity) {
       index.set(identity, plugin);
@@ -80,7 +80,7 @@ function encodeDiscoveryId(prefix: string, identity: string): string {
 export function encodePluginDiscoveryId(packageName: string): string {
   const normalized = packageName.trim();
   if (!normalized) {
-    throw new Error("Cannot encode an empty ClawHub package identity.");
+    throw new Error("Cannot encode an empty AuroHub package identity.");
   }
   return encodeDiscoveryId(DISCOVERY_ID_PREFIX, normalized);
 }
@@ -89,15 +89,15 @@ function encodeLocalPluginDiscoveryId(identity: string): string {
   return encodeDiscoveryId(LOCAL_DISCOVERY_ID_PREFIX, identity);
 }
 
-export function pluginCatalogId(plugin: Pick<PluginCatalogEntry, "id" | "clawhubPackage">): string {
-  return plugin.clawhubPackage
-    ? encodePluginDiscoveryId(plugin.clawhubPackage)
+export function pluginCatalogId(plugin: Pick<PluginCatalogEntry, "id" | "aurohubPackage">): string {
+  return plugin.aurohubPackage
+    ? encodePluginDiscoveryId(plugin.aurohubPackage)
     : encodeLocalPluginDiscoveryId(plugin.id);
 }
 
 export function resolvePluginDiscoveryIdentity(
   id: string,
-): { origin: "clawhub" | "local"; identity: string } | undefined {
+): { origin: "aurohub" | "local"; identity: string } | undefined {
   const prefix = id.startsWith(DISCOVERY_ID_PREFIX)
     ? DISCOVERY_ID_PREFIX
     : id.startsWith(LOCAL_DISCOVERY_ID_PREFIX)
@@ -114,15 +114,15 @@ export function resolvePluginDiscoveryIdentity(
     const identity = Buffer.from(payload, "base64url").toString("utf8");
     const encoded = encodeDiscoveryId(prefix, identity);
     return encoded === id
-      ? { origin: prefix === DISCOVERY_ID_PREFIX ? "clawhub" : "local", identity }
+      ? { origin: prefix === DISCOVERY_ID_PREFIX ? "aurohub" : "local", identity }
       : undefined;
   } catch {
     return undefined;
   }
 }
 
-export function joinClawHubPluginCatalog(params: {
-  remote: readonly ClawHubPluginCatalogEntry[];
+export function joinAuroHubPluginCatalog(params: {
+  remote: readonly AuroHubPluginCatalogEntry[];
   categories?: readonly PluginDiscoveryCategory[];
   local: PluginsListResult;
   includeBundledOnly?: boolean;
@@ -131,7 +131,7 @@ export function joinClawHubPluginCatalog(params: {
   query?: string;
   cursor?: string;
 }): PluginDiscoveryEntry[] {
-  const localIndex = indexClawHubPlugins(params.local.plugins);
+  const localIndex = indexAuroHubPlugins(params.local.plugins);
   const remote = params.remote.map((plugin) => {
     const localPlugin = localIndex.get(normalizedAlias(plugin.packageName) ?? "");
     const categories = [
@@ -157,7 +157,7 @@ export function joinClawHubPluginCatalog(params: {
         ...(plugin.trending !== undefined ? { trending: plugin.trending } : {}),
         ...(plugin.featuredRank !== undefined ? { featuredRank: plugin.featuredRank } : {}),
         ...(plugin.trendingRank !== undefined ? { trendingRank: plugin.trendingRank } : {}),
-        publishedToClawHub: true,
+        publishedToAuroHub: true,
       },
       local: projectLocalFacts(localPlugin, params.local.mutationAllowed),
     };
@@ -172,7 +172,7 @@ export function joinClawHubPluginCatalog(params: {
   const localOnly = params.local.plugins
     .filter(
       (plugin) =>
-        !publishedPackages.has(normalizedAlias(localClawHubIdentity(plugin))) &&
+        !publishedPackages.has(normalizedAlias(localAuroHubIdentity(plugin))) &&
         ((params.intent === "all" &&
           plugin.installed &&
           (!params.categories ||
@@ -182,7 +182,7 @@ export function joinClawHubPluginCatalog(params: {
             ))) ||
           (params.includeBundledOnly &&
             plugin.origin === "bundled" &&
-            (params.intent !== "bundled" || !localClawHubIdentity(plugin)))),
+            (params.intent !== "bundled" || !localAuroHubIdentity(plugin)))),
     )
     .filter((plugin) => {
       const categories = localDiscoveryCategories(plugin);
@@ -220,10 +220,10 @@ function localDiscoveryCategories(plugin: PluginCatalogEntry): string[] {
   ];
 }
 
-function localClawHubIdentity(plugin: PluginCatalogEntry): string | undefined {
+function localAuroHubIdentity(plugin: PluginCatalogEntry): string | undefined {
   return (
-    plugin.clawhubPackage ??
-    (plugin.install?.source === "clawhub" ? plugin.install.packageName : undefined)
+    plugin.aurohubPackage ??
+    (plugin.install?.source === "aurohub" ? plugin.install.packageName : undefined)
   );
 }
 
@@ -233,13 +233,13 @@ function projectLocalDiscoveryEntry(
   publicationVerified = false,
   categories?: readonly PluginDiscoveryCategory[],
 ): PluginDiscoveryEntry {
-  const clawhubIdentity = localClawHubIdentity(plugin);
-  const publishedToClawHub = clawhubIdentity ? true : publicationVerified ? false : undefined;
-  const packageName = plugin.clawhubPackage ?? plugin.packageName;
+  const aurohubIdentity = localAuroHubIdentity(plugin);
+  const publishedToAuroHub = aurohubIdentity ? true : publicationVerified ? false : undefined;
+  const packageName = plugin.aurohubPackage ?? plugin.packageName;
   const official = plugin.origin === "bundled";
   return {
-    id: clawhubIdentity
-      ? encodePluginDiscoveryId(clawhubIdentity)
+    id: aurohubIdentity
+      ? encodePluginDiscoveryId(aurohubIdentity)
       : encodeLocalPluginDiscoveryId(plugin.id),
     catalog: {
       name: plugin.name,
@@ -251,7 +251,7 @@ function projectLocalDiscoveryEntry(
       ...(official
         ? categoryPriorityFacts(packageName, localDiscoveryCategories(plugin), categories)
         : {}),
-      ...(publishedToClawHub !== undefined ? { publishedToClawHub } : {}),
+      ...(publishedToAuroHub !== undefined ? { publishedToAuroHub } : {}),
       ...(plugin.version ? { latestVersion: plugin.version } : {}),
     },
     local: projectLocalFacts(plugin, mutationAllowed, false),
@@ -276,11 +276,11 @@ function categoryPriorityFacts(
 export function findLocalPluginByIdentity(
   local: PluginsListResult,
   identity: string,
-  origin: "clawhub" | "local" = "clawhub",
+  origin: "aurohub" | "local" = "aurohub",
 ): PluginCatalogEntry | undefined {
   return origin === "local"
     ? local.plugins.find((plugin) => plugin.id === identity)
-    : indexClawHubPlugins(local.plugins).get(normalizedAlias(identity) ?? "");
+    : indexAuroHubPlugins(local.plugins).get(normalizedAlias(identity) ?? "");
 }
 
 export function joinLocalPluginDetail(params: {
@@ -329,22 +329,22 @@ export function joinLocalPluginDetail(params: {
       selectedRelease: null,
       downloadability: {
         status: "unknown",
-        reason: "Local metadata does not establish ClawHub release downloadability.",
+        reason: "Local metadata does not establish AuroHub release downloadability.",
       },
     },
   };
 }
 
-export function joinClawHubPluginDetail(params: {
-  remote: ClawHubPluginDetail;
+export function joinAuroHubPluginDetail(params: {
+  remote: AuroHubPluginDetail;
   local: PluginsListResult;
 }): { plugin: PluginDiscoveryEntry; detail: PluginDiscoveryDetail } {
-  const [plugin] = joinClawHubPluginCatalog({ remote: [params.remote], local: params.local });
+  const [plugin] = joinAuroHubPluginCatalog({ remote: [params.remote], local: params.local });
   if (!plugin) {
-    throw new Error("ClawHub returned no plugin detail.");
+    throw new Error("AuroHub returned no plugin detail.");
   }
   const detail: PluginDiscoveryDetail = {
-    origin: "clawhub",
+    origin: "aurohub",
     packageName: params.remote.packageName,
     registry: params.remote.registry,
     tags: params.remote.tags,
@@ -379,8 +379,8 @@ export function joinClawHubPluginDetail(params: {
   return { plugin, detail };
 }
 
-export function projectClawHubPluginInspection(params: {
-  remote: ClawHubPluginDetail;
+export function projectAuroHubPluginInspection(params: {
+  remote: AuroHubPluginDetail;
   local: PluginsListResult;
   config: OConfig;
 }): PluginsInspectResult {
@@ -405,7 +405,7 @@ export function projectClawHubPluginInspection(params: {
     entryConfig: runtimePlugin?.installed ? config.plugins?.entries?.[runtimePlugin.id] : undefined,
     conversationAccessAccepted: "if-declared",
   });
-  const catalog = joinClawHubPluginDetail({ remote, local });
+  const catalog = joinAuroHubPluginDetail({ remote, local });
   return {
     ok: true,
     plugin: {
@@ -413,12 +413,12 @@ export function projectClawHubPluginInspection(params: {
       name: remote.displayName,
       ...(remote.selectedRelease ? { version: remote.selectedRelease.version } : {}),
       ...(remote.summary ? { description: remote.summary } : {}),
-      origin: "clawhub",
+      origin: "aurohub",
       installed: Boolean(installedPlugin),
       enabled: installedPlugin?.enabled ?? false,
     },
     source: {
-      kind: "clawhub",
+      kind: "aurohub",
       packageName: remote.packageName,
     },
     ...summary,

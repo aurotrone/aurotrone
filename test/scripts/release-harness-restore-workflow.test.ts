@@ -90,7 +90,7 @@ function fixture(file: string, jobName: string, fault: Fault) {
     "origin",
     fault === "foreign-remote"
       ? "https://github.com/foreign/o.git"
-      : "https://github.com/o/o.git",
+      : "https://github.com/aurotrone/aurotrone.git",
   );
   if (fault === "symlink") {
     const other = join(root, "other-harness");

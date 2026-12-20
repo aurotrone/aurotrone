@@ -174,7 +174,7 @@ await runWithFailedTrailer("macos-mlx-settings", async () => {
         "--no-write-fetch-head",
         "--no-recurse-submodules",
         "--refmap=",
-        "https://github.com/o/o.git",
+        "https://github.com/aurotrone/aurotrone.git",
         stableSHA,
       ],
       current,

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { makeBootRoster } from "../../app/bootstrap.test-support.ts";
 import { createApplicationConfigCapability } from "../../app/config.ts";

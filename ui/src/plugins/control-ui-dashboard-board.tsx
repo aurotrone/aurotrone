@@ -1,4 +1,4 @@
-import type { BoardGetParams } from "@o/gateway-protocol";
+import type { BoardGetParams } from "@aurotrone/gateway-protocol";
 import { Show } from "solid-js";
 import { BoardView } from "../components/board/board-view.tsx";
 import { registerPluginManagementEnglish } from "../i18n/locales/en-plugin-management.ts";

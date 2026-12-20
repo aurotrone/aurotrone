@@ -5,7 +5,7 @@ Adds the `lobster` agent tool as an **optional** plugin tool.
 ## Install
 
 ```bash
-aurotrone plugins install @o/lobster
+aurotrone plugins install @aurotrone/lobster-plugin
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -86,7 +86,7 @@ Notes:
 
 ## Security
 
-- Runs Lobster in process via the published `@clawdbot/lobster/core` runtime.
+- Runs Lobster in process via the published `@aurotrone/lobster/core` runtime.
 - Does not manage OAuth/tokens.
 - Uses timeouts, stdout caps, and strict JSON envelope parsing.
 
@@ -98,5 +98,5 @@ Notes:
 
 - Plugin id: `lobster`
 - Tool: `lobster`
-- Package: `@o/lobster`
+- Package: `@aurotrone/lobster-plugin`
 - Minimum Aurotrone host: `2026.4.25`

@@ -37,7 +37,7 @@ function packTarball(
 
 function scan(
   files: Record<string, string>,
-  packageName = "@o/example",
+  packageName = "@aurotrone/example",
   manifest: Record<string, unknown> = {},
 ) {
   const tarball = packTarball(files, packageName, manifest);
@@ -79,14 +79,14 @@ it("scans extensionless and directories.bin executables", () => {
     ["payload", {}],
     ["tools/generate.txt", { directories: { bin: "tools" } }],
   ] as const) {
-    expectUnsafe({ [path]: SPAWN_SOURCE }, "@o/example", manifest);
+    expectUnsafe({ [path]: SPAWN_SOURCE }, "@aurotrone/example", manifest);
   }
 });
 
 it("does not carry source allowances into a dist artifact", () => {
   expectUnsafe(
     { "dist/daemon.js": SPAWN_SOURCE, "src/index.ts": "export const value = 1;\n" },
-    "@o/signal",
+    "@aurotrone/signal",
   );
 });
 
@@ -96,7 +96,7 @@ it("classifies reviewed findings by their file layout", () => {
       "dist/.setup/index.mjs": "export const value = 1;\n",
       "dist/mcp-proxy.mjs": SPAWN_SOURCE,
     },
-    "@o/acpx",
+    "@aurotrone/acpx",
   );
   expect(result.criticalFindingCount).toBe(1);
 });
@@ -108,11 +108,11 @@ it("rejects publisher-built packs whose reviewed finding bytes drifted", async (
   mkdirSync(join(tooling, "scripts"));
   const packer = `cp "${tooling}/$(basename "$4").tgz" "$AUROTRONE_PLUGIN_NPM_PACK_OUTPUT_DIR/"`;
   writeFileSync(join(tooling, "scripts/plugin-npm-publish.sh"), packer);
-  const name = "@o/openshell-sandbox";
+  const name = "@aurotrone/openshell-sandbox";
   const files = { "dist/.setup/worker-cli-AbCd1234.mjs": SPAWN_SOURCE };
   writeFileSync(join(tooling, "openshell.tgz"), packTarball(files, name));
   const sha256 = createHash("sha256").update(SPAWN_SOURCE).digest("hex");
-  const plan = [name, "@o/brave"].map((packageName) => ({
+  const plan = [name, "@aurotrone/brave"].map((packageName) => ({
     packageDir: packageName.includes("openshell") ? "openshell" : "brave",
     packageName,
     version: "1.0.0",

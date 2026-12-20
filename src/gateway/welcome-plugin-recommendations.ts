@@ -1,26 +1,26 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   GATEWAY_CLIENT_IDS,
   GATEWAY_CLIENT_MODES,
 } from "../../packages/gateway-protocol/src/client-info.js";
 import { raceWithTimeout } from "../../packages/retry/src/index.js";
 import type { OConfig } from "../config/types.o.js";
-import { isDefaultClawHubBaseUrl } from "../infra/clawhub-client.js";
+import { isDefaultAuroHubBaseUrl } from "../infra/aurohub-client.js";
 import { scanInstalledApps } from "../infra/installed-apps.js";
 import { encodePluginDiscoveryId } from "../plugins/catalog-discovery.js";
 import { resolveInstalledPluginIndexInstallOwner } from "../plugins/installed-plugin-index-install-owner.js";
 import { createInstalledPluginOwnershipResolver } from "../plugins/installed-plugin-package-ownership.js";
 import { resolveManagedPluginMetadata } from "../plugins/management-service.js";
-import { resolveTrustedOfficialClawHubPackageName } from "../plugins/official-external-install-records.js";
+import { resolveTrustedOfficialAuroHubPackageName } from "../plugins/official-external-install-records.js";
 import {
   getFeedEntryInstallCandidateRecords,
   parseOfficialExternalPluginCatalogEntries,
 } from "../plugins/official-external-plugin-catalog-source.js";
 import { loadConfiguredHostedOfficialExternalPluginCatalogEntries } from "../plugins/official-external-plugin-catalog.js";
 import {
-  CLAWHUB_RECOMMENDATION_LIMIT,
-  type ClawHubRecommendation,
-} from "../shared/clawhub-recommendations.js";
+  AUROHUB_RECOMMENDATION_LIMIT,
+  type AuroHubRecommendation,
+} from "../shared/aurohub-recommendations.js";
 import type { GatewayClient } from "./server-methods/client-types.js";
 
 const welcomeCategories = new Set([
@@ -53,7 +53,7 @@ export async function buildWelcomePluginRecommendations(params: {
   config: OConfig;
   client: GatewayClient | null;
   localMacCards?: boolean;
-}): Promise<ClawHubRecommendation[]> {
+}): Promise<AuroHubRecommendation[]> {
   const { client } = params;
   if (
     params.localMacCards !== true ||
@@ -62,7 +62,7 @@ export async function buildWelcomePluginRecommendations(params: {
     client.internal.authenticatedOperator !== true ||
     client.connect.client.id !== GATEWAY_CLIENT_IDS.MACOS_APP ||
     client.connect.client.mode !== GATEWAY_CLIENT_MODES.UI ||
-    !isDefaultClawHubBaseUrl()
+    !isDefaultAuroHubBaseUrl()
   ) {
     return [];
   }
@@ -105,7 +105,7 @@ export async function buildWelcomePluginRecommendations(params: {
         const words = nameWords(title);
         if (
           candidates.length !== 1 ||
-          candidates[0]?.sourceRef !== "public-clawhub" ||
+          candidates[0]?.sourceRef !== "public-aurohub" ||
           candidates[0].package !== packageName ||
           !apps.some((app) => namesMatch(app, words)) ||
           entries.some(
@@ -138,12 +138,12 @@ export async function buildWelcomePluginRecommendations(params: {
     }
     const { index } = resolveManagedPluginMetadata(params.config, process.env);
     const ownership = createInstalledPluginOwnershipResolver(index);
-    const cards = matches.flatMap(({ packageName, name, description }): ClawHubRecommendation[] => {
+    const cards = matches.flatMap(({ packageName, name, description }): AuroHubRecommendation[] => {
       const localRows = index.plugins.filter((row) => {
         const owner = resolveInstalledPluginIndexInstallOwner(row);
         return (
           row.packageName === packageName ||
-          (owner && index.installRecords[owner]?.clawhubPackage === packageName)
+          (owner && index.installRecords[owner]?.aurohubPackage === packageName)
         );
       });
       const local = localRows[0];
@@ -152,7 +152,7 @@ export async function buildWelcomePluginRecommendations(params: {
         if (
           localRows.length !== 1 ||
           !owner.ok ||
-          resolveTrustedOfficialClawHubPackageName(owner.value.installRecord) !== packageName ||
+          resolveTrustedOfficialAuroHubPackageName(owner.value.installRecord) !== packageName ||
           (local.packageName && local.packageName !== packageName)
         ) {
           return [];
@@ -160,7 +160,7 @@ export async function buildWelcomePluginRecommendations(params: {
       }
       return [
         {
-          type: "clawhub",
+          type: "aurohub",
           kind: "plugin",
           id: encodePluginDiscoveryId(packageName),
           name,
@@ -172,7 +172,7 @@ export async function buildWelcomePluginRecommendations(params: {
         },
       ];
     });
-    return cards.slice(0, CLAWHUB_RECOMMENDATION_LIMIT);
+    return cards.slice(0, AUROHUB_RECOMMENDATION_LIMIT);
   } catch {
     return [];
   }

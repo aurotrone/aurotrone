@@ -288,7 +288,7 @@
             "zh-TW/channels/wecom",
             "zh-TW/channels/yuanbao",
             "zh-TW/channels/zalo",
-            "zh-TW/channels/zaloclawbot",
+            "zh-TW/channels/zaloaurobot",
             "zh-TW/channels/zalouser"
           ]
         },
@@ -939,7 +939,7 @@
               "pages": [
                 "zh-TW/providers/bifrost",
                 "zh-TW/providers/claude-max-api-proxy",
-                "zh-TW/providers/clawrouter",
+                "zh-TW/providers/aurorouter",
                 "zh-TW/providers/cloudflare-ai-gateway",
                 "zh-TW/providers/kilocode",
                 "zh-TW/providers/liquid-inference",
@@ -1570,7 +1570,7 @@
               "group": "公用工具",
               "pages": [
                 "zh-TW/cli/acp",
-                "zh-TW/cli/clawbot",
+                "zh-TW/cli/aurobot",
                 "zh-TW/cli/completion",
                 "zh-TW/cli/dns",
                 "zh-TW/cli/docs",

@@ -2,7 +2,7 @@ import type {
   AcpRuntimeApprovalOutcome,
   AcpRuntimeApprovalRequest,
   AcpRuntimeTurnApprovals,
-} from "@o/acp-core/runtime/types";
+} from "@aurotrone/acp-core/runtime/types";
 import type { AdmittedRunContext } from "../agents/admitted-run-context.js";
 import type { GatewayApprovalBroker } from "../agents/harness/gateway-approval-broker.js";
 import { DEFAULT_PLUGIN_APPROVAL_TIMEOUT_MS } from "../infra/plugin-approvals.js";

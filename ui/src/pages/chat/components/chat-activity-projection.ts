@@ -1,5 +1,5 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readNodePermissionRequest } from "../../../../../packages/gateway-protocol/src/node-permissions.js";
 import {
   unwrapToolCallForDisplay,

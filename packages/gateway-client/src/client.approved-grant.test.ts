@@ -1,4 +1,4 @@
-import type { ConnectParams } from "@o/gateway-protocol/frame-guards";
+import type { ConnectParams } from "@aurotrone/gateway-protocol/frame-guards";
 import { expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import type { GatewayClientOptions } from "./client.js";

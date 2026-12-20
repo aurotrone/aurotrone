@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sameFileIdentity, type ExactFileIdentity } from "@o/fs-safe/advanced";
-import { detectMime, extensionForMime, normalizeMimeType } from "@o/media-core/mime";
+import { sameFileIdentity, type ExactFileIdentity } from "@aurotrone/fs-safe/advanced";
+import { detectMime, extensionForMime, normalizeMimeType } from "@aurotrone/media-core/mime";
 import { ignoreMissingPath } from "../infra/errno.js";
 import { resolveFilesystemPath } from "../infra/home-dir.js";
 import { saveMediaBuffer } from "../media/store.js";

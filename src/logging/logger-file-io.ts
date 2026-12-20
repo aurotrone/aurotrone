@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { appendRegularFileSync } from "@o/fs-safe/advanced";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { appendRegularFileSync } from "@aurotrone/fs-safe/advanced";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import {
   resolveExistingPreferredOTmpDir,
   resolvePreferredOTmpDir,

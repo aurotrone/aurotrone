@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readPluginNoticeData } from "./plugin-notice.js";
 
 const SKILL_WORKSHOP_PLUGIN_ID = "skill-workshop";

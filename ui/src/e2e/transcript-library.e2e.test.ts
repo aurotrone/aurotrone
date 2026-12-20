@@ -1,4 +1,4 @@
-import type { TranscriptsGetResult } from "@o/gateway-protocol";
+import type { TranscriptsGetResult } from "@aurotrone/gateway-protocol";
 import type { Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import { defaultControlUiFeatureMethods } from "../test-helpers/control-ui-e2e-defaults.ts";

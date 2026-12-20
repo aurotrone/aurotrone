@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { createRecoveryMatrixFixture } from "../../scripts/lib/code-mode-matrix-recovery-tasks.js";
 import { applyCodeModeCatalog } from "../../src/agents/code-mode.js";

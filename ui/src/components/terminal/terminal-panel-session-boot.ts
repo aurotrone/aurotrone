@@ -1,4 +1,4 @@
-import type { GhosttyTerminalController } from "@o/libterminal/browser";
+import type { GhosttyTerminalController } from "@aurotrone/libterminal/browser";
 import { t } from "../../i18n/index.ts";
 import { registerTerminalEnglish } from "../../i18n/locales/en-terminal.ts";
 import { formatUiError } from "../../lib/format-error.ts";
@@ -136,7 +136,7 @@ export async function bootTerminalPanelSession(params: {
       !tabReference.current?.controller.readOnly,
   );
   const { createTerminalDefaultColorQueryResponder } =
-    await import("@o/libterminal/browser");
+    await import("@aurotrone/libterminal/browser");
   const defaultColorQueries = createTerminalDefaultColorQueryResponder({
     getColors: terminalDynamicColors,
     reply: (data) => startupInput.onData(TERMINAL_OUTPUT_ENCODER.encode(data)),

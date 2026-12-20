@@ -5,7 +5,7 @@ import type {
   Model,
   RuntimeContextMessage,
   UserMessage,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import { assert, describe, expect, it } from "vitest";
 import { projectSystemUpdateMessage } from "../../../src/agents/embedded-agent-runner/run/runtime-context-prompt.js";
 import { transformTransportMessages } from "../../../src/agents/transport-message-transform.js";

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { SystemAgentChatResult } from "@o/gateway-protocol";
+import type { SystemAgentChatResult } from "@aurotrone/gateway-protocol";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { waitForSolid } from "../../test-helpers/solid-settle.ts";

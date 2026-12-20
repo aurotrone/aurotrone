@@ -23,7 +23,7 @@ async function seedAccessOwnerDevice(page: Page) {
       open.addEventListener("success", () => {
         const db = open.result;
         const tx = db.transaction("owner-devices", "readwrite");
-        tx.objectStore("owner-devices").put(pair, "synthetic-claw");
+        tx.objectStore("owner-devices").put(pair, "synthetic-auro");
         tx.addEventListener("complete", () => {
           db.close();
           resolve();
@@ -91,7 +91,7 @@ suite.define(() => {
         const now = Math.floor(Date.now() / 1000);
         const link = {
           linked: true,
-          clawId: "synthetic-claw",
+          auroId: "synthetic-auro",
           ownerDevices: [{ devicePub, label: "Synthetic browser", peerKeys: [], cert: {} }],
           roles: [
             {
@@ -243,7 +243,7 @@ suite.define(() => {
         await invite.getByRole("button", { name: "Cancel", exact: true }).click();
         const blocked = page.locator(".ocid-access__row--member").filter({ hasText: "Bo" });
         expect(await blocked.textContent()).toContain(
-          "The role deleted-role is not defined on this claw",
+          "The role deleted-role is not defined on this auro",
         );
         expect(await blocked.getByRole("button", { name: "Change role" }).count()).toBe(0);
         const node = page.locator('[aria-labelledby="ocid-nodes"] .ocid-access__row').first();
@@ -360,7 +360,7 @@ suite.define(() => {
           state: "on",
           tunnel: { state: "ready", relayUrl: "https://relay.example.test" },
         };
-        const link = { linked: true, clawId: "synthetic-claw", rootPub: "ed25519:root" };
+        const link = { linked: true, auroId: "synthetic-auro", rootPub: "ed25519:root" };
         const gateway = await installMockGateway(page, {
           oIdEnabled: true,
           operatorScopes: ["operator.admin", "operator.read", "operator.write"],

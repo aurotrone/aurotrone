@@ -30,7 +30,7 @@ import {
   type SelectOptions,
   type TextOptions,
 } from "@clack/prompts";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { WizardPromptNavigation } from "./prompts.js";
 
 type NavigationPromptOptions<Options> = Omit<Options, "withGuide" | "maxItems" | "input"> & {

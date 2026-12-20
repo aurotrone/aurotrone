@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { hasErrnoCode } from "../infra/errno.js";
 import { resolveGatewaySystemdServiceName, isNodeLaunchAgentLabel } from "./constants.js";
 import { detectMarkerLineWithGateway, hasGatewayServiceMarker } from "./inspect-markers.js";
@@ -12,7 +12,7 @@ export type ExtraGatewayService = {
   detail: string;
   sourcePath?: string;
   scope: "user" | "system";
-  marker?: "aurotrone" | "clawdbot";
+  marker?: "aurotrone" | "aurotrone";
   legacy?: boolean;
   windowsStartupEntry?: string;
 };
@@ -28,8 +28,8 @@ export function isPotentialGatewayServiceName(
     name === selected ||
     (platform === "darwin"
       ? (name.startsWith("ai.aurotrone.") && !isNodeLaunchAgentLabel(name)) ||
-        /clawdbot.*gateway/.test(name)
-      : /^(?:aurotrone|clawdbot)(?:$|@|-gateway(?:$|[-.@]))/.test(name))
+        /aurotrone.*gateway/.test(name)
+      : /^(?:aurotrone|aurotrone)(?:$|@|-gateway(?:$|[-.@]))/.test(name))
   );
 }
 
@@ -84,7 +84,7 @@ export async function collectServiceFiles(params: {
 
 export function isLegacyLabel(label: string): boolean {
   const lower = normalizeLowercaseStringOrEmpty(label);
-  return lower.includes("clawdbot");
+  return lower.includes("aurotrone");
 }
 
 export async function scanSystemdDir(params: {

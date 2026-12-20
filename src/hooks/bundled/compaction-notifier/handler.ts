@@ -1,4 +1,4 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { HookHandler } from "../../hooks.js";
 
 const handler: HookHandler = async (event) => {

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { z } from "zod";
 import { parsePluginInstallRecordMap } from "../config/plugin-install-record-map.js";
 import type { OConfig } from "../config/types.o.js";

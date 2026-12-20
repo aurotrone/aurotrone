@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { readProcessIdentity } from "@o/proc-safe/identity";
+import { readProcessIdentity } from "@aurotrone/proc-safe/identity";
 import { resolveDiagnosticProcessEnv, resolveEnvironmentValue } from "./process-env.ts";
 
 const DEFAULT_TIMEOUT_MS = 5_000;

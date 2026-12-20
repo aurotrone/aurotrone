@@ -1,4 +1,4 @@
-import { normalizeOptionalString as normalizeText } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as normalizeText } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeInternalTurnContext } from "../../auto-reply/internal-turn-source.js";
 import type { MsgContext } from "../../auto-reply/templating.js";
 import { normalizeChatType } from "../../channels/chat-type.js";

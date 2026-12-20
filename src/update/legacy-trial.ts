@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { wakeUpdateRunWatcher } from "../gateway/update-run-watcher.js";
 import { ignoreMissingPath } from "../infra/errno.js";
 import { servingGitReleaseSlot } from "../infra/git-release-paths.js";

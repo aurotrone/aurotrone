@@ -1,10 +1,10 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { fetchClawHubPackageDetail } from "../infra/clawhub-packages.js";
+import { fetchAuroHubPackageDetail } from "../infra/aurohub-packages.js";
 import { loadNpmPackageVersions, resolveNpmSpecMetadata } from "../infra/install-source-utils.js";
 import { resolveNpmIntegrityDriftWithDefaultMessage } from "../infra/npm-integrity.js";
 import {
   installWithSourceFallback,
-  resolveClawHubInstallSpecsForUpdateChannel,
+  resolveAuroHubInstallSpecsForUpdateChannel,
   resolveNpmInstallSpecsForUpdateChannel,
 } from "./install-channel-specs.js";
 
@@ -13,23 +13,23 @@ vi.mock("../infra/install-source-utils.js", async (importOriginal) => ({
   loadNpmPackageVersions: vi.fn(),
   resolveNpmSpecMetadata: vi.fn(),
 }));
-vi.mock("../infra/clawhub-packages.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: vi.fn(),
+vi.mock("../infra/aurohub-packages.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: vi.fn(),
 }));
 beforeEach(() => {
   vi.mocked(resolveNpmSpecMetadata).mockReset();
   vi.mocked(loadNpmPackageVersions).mockReset();
-  vi.mocked(fetchClawHubPackageDetail).mockReset().mockRejectedValue(new Error("offline"));
+  vi.mocked(fetchAuroHubPackageDetail).mockReset().mockRejectedValue(new Error("offline"));
 });
-function clawHubTags(tags: Record<string, string>) {
-  vi.mocked(fetchClawHubPackageDetail).mockResolvedValue({
+function auroHubTags(tags: Record<string, string>) {
+  vi.mocked(fetchAuroHubPackageDetail).mockResolvedValue({
     package: { tags, latestVersion: tags.latest },
-  } as Awaited<ReturnType<typeof fetchClawHubPackageDetail>>);
+  } as Awaited<ReturnType<typeof fetchAuroHubPackageDetail>>);
 }
 
-const npmName = "@o/codex";
-const clawHubName = "@o/discord";
+const npmName = "@aurotrone/codex";
+const auroHubName = "@aurotrone/discord";
 const missingPackage = { ok: false as const, error: "Package not found on npm" };
 function npmMetadata(version: string) {
   const resolvedSpec = npmName + "@" + version;
@@ -65,7 +65,7 @@ it.each(["notarget", "etarget"])(
     const result = await installWithSourceFallback({
       sources: [
         { source: "npm", spec },
-        { source: "clawhub", spec: "clawhub:" + name + "@1.0.0" },
+        { source: "aurohub", spec: "aurohub:" + name + "@1.0.0" },
       ],
       install: async ({ source }) => {
         attempted.push(source);
@@ -102,7 +102,7 @@ it.each([
   [npmName + "@next", "beta", npmName, "2026.8.1-beta.3"],
   [npmName + "@^2026.6.0", "beta", npmName, "2026.8.1-beta.3"],
   [npmName + "@^2026.6.0", "stable", npmName, "2026.8.1"],
-  ["@acme/discord", "extended-stable", clawHubName, "2026.7.33"],
+  ["@acme/discord", "extended-stable", auroHubName, "2026.7.33"],
 ] as const)(
   "preserves explicit or third-party %s on %s",
   async (spec, updateChannel, officialPackageName, coreVersion) => {
@@ -225,7 +225,7 @@ it.each(["beta", "latest"] as const)(
     ).rejects.toThrow("Registry unavailable");
   },
 );
-const clawSpec = "clawhub:" + clawHubName;
+const auroSpec = "aurohub:" + auroHubName;
 it.each([
   ["stable", false, false, true, undefined, undefined, false],
   ["stable", false, true, true, undefined, "2026.7.33", true],
@@ -238,7 +238,7 @@ it.each([
   ["stable", false, false, false, undefined, undefined, false],
   ["extended-stable", false, false, false, undefined, undefined, false],
 ] as const)(
-  "ClawHub %s (bound=%s, preferCore=%s, official=%s, selector=%s) -> %s",
+  "AuroHub %s (bound=%s, preferCore=%s, official=%s, selector=%s) -> %s",
   async (
     updateChannel,
     versionBoundToCore,
@@ -249,15 +249,15 @@ it.each([
     fallback,
   ) => {
     for (const suffix of selector ? [selector] : [undefined, "latest"]) {
-      const spec = suffix ? clawSpec + "@" + suffix : clawSpec;
-      const installSpec = expected ? clawSpec + "@" + expected : spec;
+      const spec = suffix ? auroSpec + "@" + suffix : auroSpec;
+      const installSpec = expected ? auroSpec + "@" + expected : spec;
       await expect(
-        resolveClawHubInstallSpecsForUpdateChannel({
+        resolveAuroHubInstallSpecsForUpdateChannel({
           spec,
           updateChannel,
           versionBoundToCore,
           preferCoreVersion,
-          officialPackageName: official ? clawHubName : undefined,
+          officialPackageName: official ? auroHubName : undefined,
           coreVersion: "2026.7.33",
         }),
       ).resolves.toEqual({
@@ -273,15 +273,15 @@ it.each([
   ["a newer latest", { beta: "2026.7.33-beta.3", latest: "2026.7.33" }, false],
   ["an older latest", { beta: "2026.8.1-beta.1", latest: "2026.7.33" }, true],
   ["no beta release", { latest: "2026.7.33" }, false],
-])("ClawHub beta channel with %s installs the newer release", async (_case, tags, beta) => {
-  clawHubTags(tags);
-  for (const spec of [clawSpec, clawSpec + "@latest"]) {
+])("AuroHub beta channel with %s installs the newer release", async (_case, tags, beta) => {
+  auroHubTags(tags);
+  for (const spec of [auroSpec, auroSpec + "@latest"]) {
     expect(
-      await resolveClawHubInstallSpecsForUpdateChannel({ spec, updateChannel: "beta" }),
+      await resolveAuroHubInstallSpecsForUpdateChannel({ spec, updateChannel: "beta" }),
     ).toEqual(
       beta
         ? {
-            installSpec: clawSpec + "@beta",
+            installSpec: auroSpec + "@beta",
             recordSpec: spec,
             fallbackSpec: spec,
           }

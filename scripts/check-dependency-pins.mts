@@ -3,7 +3,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import YAML from "yaml";
 import { classifyDependencySpec } from "./lib/dependency-spec-policy.mts";
 import { runAsScript } from "./lib/ts-guard-utils.mts";

@@ -1,5 +1,5 @@
-import { observeAsyncIterator, type Model } from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { observeAsyncIterator, type Model } from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { emitModelTransportDebug } from "./model-transport-debug.js";
 import {
   isResponsesTerminalEventType,

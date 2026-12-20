@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 
 const normalizeRepoPath = (value: string) => value.split(path.sep).join("/");
 const identity = (value: string) => value;

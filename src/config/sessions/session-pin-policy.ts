@@ -1,8 +1,8 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { buildAgentMainSessionKey } from "@o/session-url-contract";
+} from "@aurotrone/normalization-core/string-coerce";
+import { buildAgentMainSessionKey } from "@aurotrone/session-url-contract";
 import { parseAgentSessionKey } from "../../routing/session-key.js";
 import type { SessionEntry } from "./types.js";
 

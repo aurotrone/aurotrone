@@ -33,8 +33,8 @@ suite.define(() => {
   it("keeps remote-access completion compact and actions reachable after the real ceremony", async () => {
     const signer = await generateEd25519Signer();
     const preparation: OIdLinkPreparation = {
-      claw_id: "78".repeat(16),
-      hostname: "studio-test.claws.example.test",
+      auro_id: "78".repeat(16),
+      hostname: "studio-test.auros.example.test",
       k_srv: formatIrohEndpointKey(signer.publicKey),
       k_gw: formatEd25519PublicKey(signer.publicKey),
       binding_seq: 1,
@@ -58,7 +58,7 @@ suite.define(() => {
               issuerUrl: "https://issuer.example.test",
               discoveryUrl: "https://discovery.example.test",
               clientId: "control-ui",
-              loaderDomain: "claws.example.test",
+              loaderDomain: "auros.example.test",
             },
           };
           const publication: OIdPublication = published
@@ -86,7 +86,7 @@ suite.define(() => {
                 }
                 if (params.action === "check_name") {
                   return {
-                    name: "claw",
+                    name: "auro",
                     accountTag: "test",
                     hostname: preparation.hostname,
                     available: true,
@@ -212,11 +212,11 @@ suite.define(() => {
                       accountEmail: "owner@example.test",
                       accountName: "Demo owner",
                     },
-                    link: { linked: true, hostname: "a-long-demo-claw-e61zr.crabd.xyz" },
+                    link: { linked: true, hostname: "a-long-demo-auro-e61zr.crabd.xyz" },
                     services: {
                       issuerUrl: "https://issuer.example.test",
                       clientId: "control-ui",
-                      loaderDomain: "claws.example.test",
+                      loaderDomain: "auros.example.test",
                     },
                   },
                 },
@@ -269,7 +269,7 @@ suite.define(() => {
                 .getByText(signedIn ? "Remote access on" : label, { exact: true })
                 .waitFor();
               const target = signedIn
-                ? menu.getByRole("menuitem", { name: "Copy claw link", exact: true })
+                ? menu.getByRole("menuitem", { name: "Copy auro link", exact: true })
                 : menu.locator('[data-value="o-id:sign-in"]');
               await target.hover();
               if (width === 1280) {
@@ -333,7 +333,7 @@ suite.define(() => {
                 expect
                   .soft(
                     await menu
-                      .getByText("Reach this claw from other devices and invite people", {
+                      .getByText("Reach this auro from other devices and invite people", {
                         exact: true,
                       })
                       .count(),
@@ -368,7 +368,7 @@ suite.define(() => {
                   await menu.waitFor({ state: "hidden" });
                 }
               } else {
-                const card = menu.getByRole("menuitem", { name: "Copy claw link", exact: true });
+                const card = menu.getByRole("menuitem", { name: "Copy auro link", exact: true });
                 const box = await card.boundingBox();
                 expect(box?.height).toBe(56);
                 const opacity = (selector: string) =>
@@ -396,7 +396,7 @@ suite.define(() => {
                 await expect.poll(() => opacity(".sidebar-o-id__copy-b")).toBe("1");
                 expect(await opacity(".sidebar-o-id__copy-a")).toBe("0");
                 expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-                  "https://a-long-demo-claw-e61zr.crabd.xyz",
+                  "https://a-long-demo-auro-e61zr.crabd.xyz",
                 );
                 expect(await card.boundingBox()).toEqual(box);
                 await page.evaluate(() => navigator.clipboard.writeText(""));
@@ -404,9 +404,9 @@ suite.define(() => {
                 await page.keyboard.press("Enter");
                 await expect
                   .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-                  .toBe("https://a-long-demo-claw-e61zr.crabd.xyz");
+                  .toBe("https://a-long-demo-auro-e61zr.crabd.xyz");
                 expect(await menu.isVisible()).toBe(true);
-                expect(await card.getAttribute("aria-label")).toBe("Copy claw link");
+                expect(await card.getAttribute("aria-label")).toBe("Copy auro link");
                 expect
                   .soft(
                     await menu

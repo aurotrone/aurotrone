@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { raceWithTimeout } from "../../../packages/retry/src/index.js";
 import type { OConfig } from "../../config/types.o.js";
 import { logVerbose } from "../../globals.js";

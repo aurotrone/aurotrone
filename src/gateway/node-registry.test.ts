@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WebSocket } from "ws";
 import { GATEWAY_CLIENT_IDS } from "../../packages/gateway-protocol/src/client-info.js";

@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 const LEGACY_CODEX_PROVIDER_IDS = new Set(["codex", "openai-codex"]);
 export function isLegacyCodexProviderId(provider: unknown): boolean {
   const normalized = normalizeOptionalLowercaseString(provider);

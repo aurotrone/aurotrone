@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { diagnosticLogger as diag } from "../logging/diagnostic-runtime.js";
 import {
   REPLY_RUN_IDLE_SETTLE_TIMEOUT_MS,

@@ -12,7 +12,7 @@ access hundreds of models through a single endpoint.
 | Property      | Value                                  |
 | ------------- | -------------------------------------- |
 | Provider      | `vercel-ai-gateway`                    |
-| Package       | `@o/vercel-ai-gateway-provider` |
+| Package       | `@aurotrone/vercel-ai-gateway-provider` |
 | Auth          | `AI_GATEWAY_API_KEY`                   |
 | API           | Anthropic Messages compatible          |
 | Base URL      | `https://ai-gateway.vercel.sh`         |
@@ -31,7 +31,7 @@ refs such as `vercel-ai-gateway/openai/gpt-5.5` and
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/vercel-ai-gateway-provider
+    aurotrone plugins install @aurotrone/vercel-ai-gateway-provider
     ```
 
     Installation applies to a running Gateway automatically; otherwise it takes effect

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { isUserModelAuthProfileId } from "../../state/user-model-account-id.js";
 import {
   copyAuthProfileAuthorizationInheritance,

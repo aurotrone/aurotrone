@@ -1,8 +1,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import { setAvatar } from "../../../src/state/user-profile-writes.worker.ts";

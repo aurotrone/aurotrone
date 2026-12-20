@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolvePathViaExistingAncestorSync } from "../../infra/boundary-path.js";
 import { AuthProfileAuthorizationError } from "./authorization-contract.js";
 import { readAuthProfileAuthorizationLifetime } from "./authorization-lifetime.js";

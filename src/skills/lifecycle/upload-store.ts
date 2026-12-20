@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { withTempWorkspace } from "@o/fs-safe/temp";
-import { isValidBase64 } from "@o/media-core/base64";
+import { withTempWorkspace } from "@aurotrone/fs-safe/temp";
+import { isValidBase64 } from "@aurotrone/media-core/base64";
 import type {
   SkillsUploadBeginParams,
   SkillsUploadChunkParams,

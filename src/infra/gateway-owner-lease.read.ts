@@ -1,5 +1,5 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { tableExists } from "../state/o-state-db-schema-helpers.js";
 import { readOStateLease } from "../state/o-state-lease-store.js";
 import type {

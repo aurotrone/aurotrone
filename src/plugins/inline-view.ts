@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AgentToolResult } from "../agents/runtime/index.js";
 import {
   PLUGIN_INLINE_VIEW_MAX_BYTES,

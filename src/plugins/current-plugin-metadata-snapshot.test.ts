@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { normalizeConfiguredProviderCatalogModelId } from "@o/model-catalog-core/provider-model-id-normalization";
+import { normalizeConfiguredProviderCatalogModelId } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { resolveBundledPluginsDir } from "./bundled-dir.js";

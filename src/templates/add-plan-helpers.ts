@@ -1,4 +1,4 @@
-import { stableStringify } from "@o/normalization-core";
+import { stableStringify } from "@aurotrone/normalization-core";
 import type { AgentConfig } from "../config/types.agents.js";
 import type { TemplateAddPlan } from "./types.js";
 

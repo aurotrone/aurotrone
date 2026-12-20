@@ -119,10 +119,10 @@ it.each([
         },
       },
       async (state) => {
-        const packageDir = "npm/node_modules/@o/codex";
+        const packageDir = "npm/node_modules/@aurotrone/codex";
         const installPath = state.statePath(packageDir);
         await state.writeJson(`${packageDir}/package.json`, {
-          name: "@o/codex",
+          name: "@aurotrone/codex",
           version: "2026.10.2",
           dependencies: { "@fixture/missing-dependency": "1.0.0" },
           aurotrone: { extensions: ["./index.js"] },
@@ -139,8 +139,8 @@ it.each([
         await state.writeConfig(cfg);
         const installedRecord = {
           source: "npm" as const,
-          spec: "@o/codex@2026.10.2",
-          resolvedName: "@o/codex",
+          spec: "@aurotrone/codex@2026.10.2",
+          resolvedName: "@aurotrone/codex",
           resolvedVersion: "2026.10.2",
           integrity: "sha512-before-repair",
           installPath,

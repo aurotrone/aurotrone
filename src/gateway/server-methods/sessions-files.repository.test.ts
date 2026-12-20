@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { setImmediate } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { createNoisyPngBuffer } from "../../../test/helpers/image-fixtures.js";
 import { resolveLocalPathToCwd, selectReadPath } from "../../agents/sessions/tools/path-utils.js";

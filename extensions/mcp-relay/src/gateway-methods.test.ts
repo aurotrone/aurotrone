@@ -382,7 +382,7 @@ describe("MCP relay Gateway consent and grant ownership", () => {
         accountId: "synthetic-member",
         role: "operator",
         peerKey: `iroh:${"ab".repeat(32)}`,
-        authority: { clawId: "synthetic-claw", rootPub: "synthetic-root", listedSeq: 1 },
+        authority: { auroId: "synthetic-auro", rootPub: "synthetic-root", listedSeq: 1 },
       },
     };
     expect(await h.request("grants", {}, member)).toEqual(denied("unavailable"));

@@ -5,15 +5,15 @@ import { syncBuiltinESMExports } from "node:module";
 import path from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { MessagePort } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import type { RetainedWorkerTask } from "@o/worker-runtime";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { RetainedWorkerTask } from "@aurotrone/worker-runtime";
 import {
   createRetainedOperation,
   flatMapRetainedOperation,
   type NativeWorkerEvents,
   type RetainedOperation,
   type RetainedOutcome,
-} from "@o/worker-runtime/lifecycle";
+} from "@aurotrone/worker-runtime/lifecycle";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createDeferredCore } from "../shared/deferred.js";

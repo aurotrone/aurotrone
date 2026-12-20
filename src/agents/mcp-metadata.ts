@@ -4,9 +4,9 @@ import type {
   ServerCapabilities,
   Tool,
 } from "@modelcontextprotocol/client";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { McpCatalogTool } from "./agent-bundle-mcp-catalog.types.js";
 
 const MCP_METADATA_TEXT_LIMIT = 1_200;

@@ -1,5 +1,5 @@
 import type { RequirementConfigCheck, Requirements } from "../../shared/requirements.js";
-import type { ClawHubSkillStatusLink, LocalSkillCardStatus } from "../lifecycle/workspace-types.js";
+import type { AuroHubSkillStatusLink, LocalSkillCardStatus } from "../lifecycle/workspace-types.js";
 import type { SkillInstallSpec } from "../types.js";
 
 export type SkillInstallOption = {
@@ -33,7 +33,7 @@ export type SkillStatusEntry = {
   missing: Requirements;
   configChecks: RequirementConfigCheck[];
   install: SkillInstallOption[];
-  clawhub?: ClawHubSkillStatusLink;
+  aurohub?: AuroHubSkillStatusLink;
   skillCard?: LocalSkillCardStatus;
   missingFiles?: { count: number; first: { target: string; line: number } };
 };
@@ -52,7 +52,7 @@ export type WorkspaceSkillStatusFacts = {
   files: Array<{
     name: string;
     filePath: string;
-    clawhub?: ClawHubSkillStatusLink;
+    aurohub?: AuroHubSkillStatusLink;
     skillCard?: LocalSkillCardStatus & { content?: string };
     missingFiles?: SkillStatusEntry["missingFiles"];
   }>;

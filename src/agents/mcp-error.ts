@@ -5,8 +5,8 @@ import {
   SdkErrorCode,
   SdkHttpError,
 } from "@modelcontextprotocol/client";
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { formatErrorMessage } from "../infra/errors.js";
 import { redactToolPayloadText } from "../logging/redact.js";
 

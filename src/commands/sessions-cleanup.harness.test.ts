@@ -111,7 +111,7 @@ function writeCleanupPlugins(bundledRoot: string) {
     configSchema: { type: "object", additionalProperties: false },
   });
   writeJson(path.join(owner.dir, "package.json"), {
-    name: `@o/${owner.id}`,
+    name: `@aurotrone/${owner.id}`,
     aurotrone: { extensions: ["./index.cjs"] },
   });
   const unrelated = writePlugin({

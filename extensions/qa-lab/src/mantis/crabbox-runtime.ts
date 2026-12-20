@@ -2,7 +2,7 @@ import { spawn, type SpawnOptions } from "node:child_process";
 import {
   ensureManagedCrabboxBinary,
   resolveCrabboxBinary,
-} from "@o/crabbox-provider/cli-runtime-api.js";
+} from "@aurotrone/crabbox-provider/cli-runtime-api.js";
 import {
   isRecord,
   normalizeOptionalString as trimToValue,

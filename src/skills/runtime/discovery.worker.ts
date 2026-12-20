@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { readDirectoryIdentity } from "@o/fs-safe/advanced";
-import { sha256File } from "@o/fs-safe/durability";
-import { FsSafeError } from "@o/fs-safe/errors";
-import type { WorkerTaskHandler } from "@o/worker-runtime/worker";
+import { readDirectoryIdentity } from "@aurotrone/fs-safe/advanced";
+import { sha256File } from "@aurotrone/fs-safe/durability";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import type { WorkerTaskHandler } from "@aurotrone/worker-runtime/worker";
 import {
   resolveSandboxFsPreparation,
   resolveSandboxFsPathWithMounts,

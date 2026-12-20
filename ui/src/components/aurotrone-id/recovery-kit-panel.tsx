@@ -47,7 +47,7 @@ export function RecoveryKitPanel(props: {
             <span>{props.details.kit.rootFingerprint}</span>
           </div>
           <div class="oc-dialog__row">
-            <span class="oc-dialog__row-label">{t("oId.kitClaw")}</span>
+            <span class="oc-dialog__row-label">{t("oId.kitAuro")}</span>
             <span>https://{props.details.hostname}</span>
           </div>
           <div class="oc-dialog__row">

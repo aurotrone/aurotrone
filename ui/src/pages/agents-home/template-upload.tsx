@@ -250,7 +250,7 @@ export function TemplateUpload() {
     }
   }
   async function readPackagePreview(
-    item: import("@o/gateway-protocol").TemplateDraftReviewItem,
+    item: import("@aurotrone/gateway-protocol").TemplateDraftReviewItem,
   ) {
     const scope = gateway.capture();
     const plan = review();

@@ -1,5 +1,5 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { asNullableObjectRecord } from "@o/normalization-core/record-coerce";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { asNullableObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { cancelUnreadResponseBody } from "./http-response-body.js";
 import { inspectTlsCertificateError } from "./tls-certificate-errors.js";
 

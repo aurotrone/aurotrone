@@ -46,7 +46,7 @@ The configuration equivalent is:
 
 Operator-level `mcp.servers["hugging-face"]` overrides remain authoritative.
 
-Existing installations of `@o/hugging-face` remain supported and retain their
+Existing installations of `@aurotrone/hugging-face` remain supported and retain their
 connection and enablement. Both integrations use the same `hugging-face` MCP server
 name and endpoint, so the optional declaration does not create a second connection.
 The legacy package is not automatically removed and its saved credentials are not

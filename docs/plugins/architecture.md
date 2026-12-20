@@ -304,7 +304,7 @@ Compatible bundles are safer by default because Aurotrone treats them as metadat
 
 Use allowlists and explicit install/load paths for non-bundled plugins. Treat workspace plugins as development-time code, not production defaults.
 
-Bundled workspace packages are named `@o/<id>`, or use an approved typed suffix such as `-provider`, `-plugin`, `-speech`, `-sandbox`, or `-media-understanding` when the package exposes a narrower role.
+Bundled workspace packages are named `@aurotrone/<id>`, or use an approved typed suffix such as `-provider`, `-plugin`, `-speech`, `-sandbox`, or `-media-understanding` when the package exposes a narrower role.
 
 <Note>
 **Trust note:** `plugins.allow` permits **plugin ids** to load. It does not verify source provenance or choose which same-id copy loads. An auto-discovered workspace plugin does not shadow a bundled plugin merely because that id is enabled or allowlisted.

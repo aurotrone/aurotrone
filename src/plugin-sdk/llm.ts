@@ -1,5 +1,5 @@
-export type { ApiProvider } from "@o/ai";
-export { resolveProviderContext } from "@o/ai/provider-types";
+export type { ApiProvider } from "@aurotrone/ai";
+export { resolveProviderContext } from "@aurotrone/ai/provider-types";
 export { resolveOpenAIRequestReasoning } from "../../packages/ai/src/providers/openai-request-reasoning.js";
 export {
   resolveOpenAIModelReasoningEfforts,
@@ -13,7 +13,7 @@ export type {
   ProviderStreamFunction,
   ProviderStreamOptions as ProviderCallStreamOptions,
   VideoContent,
-} from "@o/ai/provider-types";
+} from "@aurotrone/ai/provider-types";
 export {
   calculateCost,
   clampThinkingLevel,
@@ -23,13 +23,13 @@ export {
   getEnvApiKey,
   parseStreamingJson,
   sanitizeSurrogates,
-} from "@o/ai/internal/runtime";
+} from "@aurotrone/ai/internal/runtime";
 export {
   adjustMaxTokensForThinking,
   buildBaseOptions,
   clampReasoning,
-} from "@o/ai/internal/shared";
-export { transformMessages } from "@o/ai/internal/shared";
+} from "@aurotrone/ai/internal/shared";
+export { transformMessages } from "@aurotrone/ai/internal/shared";
 export { complete, completeSimple, stream, streamSimple } from "../llm/stream.js";
 export {
   hasRuntimeContextMarker,

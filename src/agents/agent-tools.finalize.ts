@@ -3,8 +3,8 @@ import {
   normalizeToolParameterSchema,
   publishRuntimeToolInputSchema,
   type RuntimeToolInputSchemaProjection,
-} from "@o/ai/internal/tool-schema";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/ai/internal/tool-schema";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import type { ModelCompatConfig } from "../config/zod-schema.model-compat.js";
 import { LruCache } from "../infra/lru-cache.js";

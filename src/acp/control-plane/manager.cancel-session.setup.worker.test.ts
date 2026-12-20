@@ -1,4 +1,4 @@
-import { createIdentityFromStatus } from "@o/acp-core/runtime/session-identity";
+import { createIdentityFromStatus } from "@aurotrone/acp-core/runtime/session-identity";
 import { expect, it, vi } from "vitest";
 import { awaitGateBeforeSettlement, createDeferred } from "../../../test/helpers/promise.js";
 import { prepareSystemAgentRunAdmission } from "../../agents/admitted-run-context.js";

@@ -104,7 +104,7 @@ Fix in the plugin package:
 
 ```json
 {
-  "name": "@o/my-plugin",
+  "name": "@aurotrone/my-plugin",
   "version": "1.2.3",
   "aurotrone": {
     "extensions": ["./dist/index.js"]
@@ -120,14 +120,14 @@ Update finishes but plugins are stale, disabled, or show `blocked by install
 policy`, `install policy failed closed`, or `Disabled "<plugin>" after plugin
 update failure`: check `security.installPolicy`.
 
-Install policy runs on plugin installs and updates. `@o/*` plugin
+Install policy runs on plugin installs and updates. `@aurotrone/*` plugin
 versions normally move with the Aurotrone release, so an Aurotrone update can
 need a matching plugin update during post-update sync.
 
 Avoid these policy shapes unless you also maintain the matching upgrade rule:
 
 - Freezing O-owned plugins to one exact old version (for example, only
-  `@o/*@2026.5.3`).
+  `@aurotrone/*@2026.5.3`).
 - Blocking by source kind alone (every npm, network, or `request.mode:
   "update"` request).
 - Treating the policy command as optional: when `security.installPolicy` is
@@ -136,7 +136,7 @@ Avoid these policy shapes unless you also maintain the matching upgrade rule:
 - Approving versions without checking the request's `oVersion` against
   plugin candidate metadata.
 
-Prefer rules that allow trusted `@o/*` updates compatible with the
+Prefer rules that allow trusted `@aurotrone/*` updates compatible with the
 current host, instead of pinning one release forever. If you block npm by
 default, add a narrow exception for the plugin ids you use, and apply the same
 trust rule to `request.mode: "update"` as to installs.

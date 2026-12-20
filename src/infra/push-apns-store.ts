@@ -1,7 +1,7 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { Selectable } from "kysely";
 import { z } from "zod";
 import type { DB as OStateKyselyDatabase } from "../state/o-state-db.generated.js";

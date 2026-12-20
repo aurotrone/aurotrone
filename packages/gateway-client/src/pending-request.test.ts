@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import type { RequestFrame } from "@o/gateway-protocol";
+import type { RequestFrame } from "@aurotrone/gateway-protocol";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { GatewayPendingRequests } from "./pending-request.js";
 import type { GatewayProtocolRequestOptions } from "./protocol-request.js";

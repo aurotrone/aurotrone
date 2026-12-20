@@ -20,7 +20,7 @@ title: "Gradium"
 Gradium is an official external plugin. Install it:
 
 ```bash
-aurotrone plugins install @o/gradium-speech
+aurotrone plugins install @aurotrone/gradium-speech
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes effect

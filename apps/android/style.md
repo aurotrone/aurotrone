@@ -17,7 +17,7 @@ The Android app shares the Control UI theme families, color modes, and accent co
 but keeps native geometry: compact spacing, phone-sized touch targets, and the
 existing sidebar shell. Do not copy the Control UI web layout.
 
-Baseline traits for the Claw family:
+Baseline traits for the Aurotrone family:
 
 - Dark canvas with a slight blue cast; panels barely lighter than the canvas.
 - Red accent for the current page, the selected state, and the primary action.
@@ -27,8 +27,8 @@ Baseline traits for the Claw family:
 
 ## 3. Core Tokens
 
-These are the Claw family's shared Control UI tokens. Other families and custom
-accents use the same semantic roles; components must not hardcode Claw colors.
+These are the Aurotrone family's shared Control UI tokens. Other families and custom
+accents use the same semantic roles; components must not hardcode Aurotrone colors.
 
 New local settings start in Dark mode. Gateway appearance settings can select Light
 or System mode; System follows the device. Keep geometry consistent across modes
@@ -64,14 +64,14 @@ Rules:
 - Do not introduce per-screen colors when a theme token fits.
 - Soft status and accent fills are alpha-based so one token composites over canvas,
   card, and row surfaces.
-- Do not rely on the Material default color roles. `ClawTheme.kt` maps every token
+- Do not rely on the Material default color roles. `AuroTheme.kt` maps every token
   into `MaterialTheme`, including the container roles Material uses for selection.
 
 ## 4. Typography
 
 Primary type family: Manrope (`400/500/600/700`).
 
-Scale (`ClawTheme.type`):
+Scale (`AuroTheme.type`):
 
 - `display`: `22sp / 28sp`, bold — the page name, once per screen
 - `title`: `17sp / 22sp`, semibold — panel and sheet titles
@@ -91,7 +91,7 @@ Hard rule: avoid ultra-thin weights on light backgrounds.
 
 - Respect safe drawing insets.
 - Keep content hierarchy mostly via spacing + dividers.
-- Spacing scale (`ClawTheme.spacing`), all multiples of 4:
+- Spacing scale (`AuroTheme.spacing`), all multiples of 4:
   `xxxs 4`, `xxs 8`, `xs 12`, `sm 16`, `md 20`, `lg 24`, `xl 32`, `xxl 40`.
 - Page gutter on phones is `sm` (16dp) horizontally and `xxs` (8dp) vertically. Use a
   wider gutter only when a screen has a stronger local constraint.
@@ -100,7 +100,7 @@ Hard rule: avoid ultra-thin weights on light backgrounds.
   capsules and segments, `iconSlot` 32dp for a bordered icon circle, `icon` 18dp for a
   bare glyph. Never grow the painted shape to reach the target.
 - `row` (48dp) is the minimum height for a full-width list or detail row.
-- Radius scale (`ClawTheme.radii`): `row 6`, `control 10`, `button 10`, `panel 12`,
+- Radius scale (`AuroTheme.radii`): `row 6`, `control 10`, `button 10`, `panel 12`,
   `sheet 16`, `pill 18`. `pill` is full-round for a `control`-height capsule only;
   taller surfaces use `panel`.
 - Panels are a flat surface plus a 1dp border. Do not add tonal or shadow elevation,
@@ -112,10 +112,10 @@ Hard rule: avoid ultra-thin weights on light backgrounds.
 
 - Primary action: filled accent button, visually dominant.
 - Secondary action: lower emphasis (outlined/text/surface button).
-- Icon-only buttons must remain legible and keep a 48dp target. `ClawIconButton` paints
-  a 32dp bordered circle inside it; `ClawPlainIconButton` paints only the 18dp glyph.
-- `ClawDesignTheme` holds Material's own minimum interactive size at 48dp so Material
-  controls and Claw controls agree on one floor.
+- Icon-only buttons must remain legible and keep a 48dp target. `AuroIconButton` paints
+  a 32dp bordered circle inside it; `AuroPlainIconButton` paints only the 18dp glyph.
+- `AuroDesignTheme` holds Material's own minimum interactive size at 48dp so Material
+  controls and Aurotrone controls agree on one floor.
 - Back buttons in action rows use the shared icon-button primitives and retain the
   same 48dp target.
 
@@ -151,11 +151,11 @@ Hard rule: avoid ultra-thin weights on light backgrounds.
 
 Tokens and shared components:
 
-- `app/src/main/java/ai/o/app/ui/design/ClawTheme.kt` (palette, spacing, radii,
+- `app/src/main/java/ai/o/app/ui/design/AuroTheme.kt` (palette, spacing, radii,
   type, and the Material color-scheme bridge)
-- `app/src/main/java/ai/o/app/ui/design/ClawSurfaces.kt`
-- `app/src/main/java/ai/o/app/ui/design/ClawComponents.kt`
-- `app/src/main/java/ai/o/app/ui/design/ClawNavigation.kt`
+- `app/src/main/java/ai/o/app/ui/design/AuroSurfaces.kt`
+- `app/src/main/java/ai/o/app/ui/design/AuroComponents.kt`
+- `app/src/main/java/ai/o/app/ui/design/AuroNavigation.kt`
 
 Shell and screens:
 

@@ -4,8 +4,8 @@ import type {
   Model,
   SimpleStreamOptions,
   UserMessage,
-} from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeAll, expect, vi } from "vitest";
 import { configureAiTransportHost, getAiTransportHost } from "./host.js";
 import type { AnthropicOptions } from "./provider-options.js";

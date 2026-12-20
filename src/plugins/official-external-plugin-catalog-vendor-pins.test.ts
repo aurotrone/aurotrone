@@ -50,7 +50,7 @@ describe("official external plugin catalog vendor pins", () => {
       },
     });
     expect(resolveOfficialExternalPluginInstall(entry)).toEqual({
-      clawhubSpec: "clawhub:@telnyx/o-provider@0.2.0",
+      aurohubSpec: "aurohub:@telnyx/o-provider@0.2.0",
       npmSpec: "@telnyx/o-provider@0.2.0",
       defaultChoice: "npm",
       expectedIntegrity:

@@ -9,8 +9,8 @@ import ai.o.app.SecurePrefs
 import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.gateway.ErrorShape
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -148,8 +148,8 @@ class ChatFileAttachmentLayoutTest {
           }
         }
       CompositionLocalProvider(LocalContext provides context) {
-        ClawDesignTheme {
-          Box(Modifier.fillMaxSize().background(ClawTheme.colors.canvas).testTag("file-proof-chat")) {
+        AuroDesignTheme {
+          Box(Modifier.fillMaxSize().background(AuroTheme.colors.canvas).testTag("file-proof-chat")) {
             ChatScreen(model, false, true, {}, {}, {}, {})
           }
         }

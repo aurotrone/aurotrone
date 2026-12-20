@@ -1336,7 +1336,7 @@ it("loads source worker telemetry through built package exports without redirect
     fs.writeFileSync(
       path.join(pkg, "package.json"),
       JSON.stringify({
-        name: `@o/${name}`,
+        name: `@aurotrone/${name}`,
         type: "module",
         exports: { [`./${subpath}`]: `./dist/${subpath}.mjs` },
       }),
@@ -1352,7 +1352,7 @@ it("loads source worker telemetry through built package exports without redirect
   fs.writeFileSync(
     entry,
     `const {sampleTrackedWorkerMemory} = await import(${JSON.stringify(worker.href)});
-     const builtImport = await import("@o/normalization-core/record-coerce")
+     const builtImport = await import("@aurotrone/normalization-core/record-coerce")
        .then(() => "incorrectly redirected", error => error.code);
      console.log(JSON.stringify({workers: sampleTrackedWorkerMemory().workerCount, builtImport}));`,
   );

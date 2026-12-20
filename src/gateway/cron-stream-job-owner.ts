@@ -1,5 +1,5 @@
 import { StringDecoder } from "node:string_decoder";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { resolveCronJobEffectiveAgentId } from "../cron/agent-id.js";
 import { CronHumanOwnerUnavailableError } from "../cron/human-owner.js";
 import { errorBackoffMs } from "../cron/service/jobs-scheduling.js";

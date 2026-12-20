@@ -1270,7 +1270,7 @@ install_o_npm() {
 }
 
 TAGLINES=()
-TAGLINES+=("Your terminal just grew claws—type something and let the bot pinch the busywork.")
+TAGLINES+=("Your terminal just grew auros—type something and let the bot pinch the busywork.")
 TAGLINES+=("Welcome to the command line: where dreams compile and confidence segfaults.")
 TAGLINES+=("I run on caffeine, JSON5, and the audacity of \"it worked on my machine.\"")
 TAGLINES+=("Gateway online—please keep hands, feet, and appendages inside the shell at all times.")
@@ -1285,7 +1285,7 @@ TAGLINES+=("I can grep it, git blame it, and gently roast it—pick your coping 
 TAGLINES+=("Hot reload for config, cold sweat for deploys.")
 TAGLINES+=("I'm the assistant your terminal demanded, not the one your sleep schedule requested.")
 TAGLINES+=("I keep secrets like a vault... unless you print them in debug logs again.")
-TAGLINES+=("Automation with claws: minimal fuss, maximal pinch.")
+TAGLINES+=("Automation with auros: minimal fuss, maximal pinch.")
 TAGLINES+=("If you're lost, run doctor; if you're brave, run prod; if you're wise, run tests.")
 TAGLINES+=("Your task has been queued; your dignity has been deprecated.")
 TAGLINES+=("I'm not magic—I'm just extremely persistent with retries and coping strategies.")
@@ -1299,7 +1299,7 @@ TAGLINES+=("I'm like tmux: confusing at first, then suddenly you can't live with
 TAGLINES+=("I can run local, remote, or purely on vibes—results may vary with DNS.")
 TAGLINES+=("If you can describe it, I can probably automate it—or at least make it funnier.")
 TAGLINES+=("Your config is valid, your assumptions are not.")
-TAGLINES+=("Claws out, commit in—let's ship something mildly responsible.")
+TAGLINES+=("Auros out, commit in—let's ship something mildly responsible.")
 TAGLINES+=("I'll butter your workflow like a lobster roll: messy, delicious, effective.")
 TAGLINES+=("Shell yeah—I'm here to pinch the toil and leave you the glory.")
 TAGLINES+=("If it's repetitive, I'll automate it; if it's hard, I'll bring jokes and a rollback plan.")
@@ -1329,7 +1329,7 @@ TAGLINES+=("Ah, the fruit tree company! 🍎")
 
 HOLIDAY_NEW_YEAR="New Year's Day: New year, new config—same old EADDRINUSE, but this time we resolve it like grown-ups."
 HOLIDAY_LUNAR_NEW_YEAR="Lunar New Year: May your builds be lucky, your branches prosperous, and your merge conflicts chased away with fireworks."
-HOLIDAY_CHRISTMAS="Christmas: Ho ho ho—Santa's little claw-sistant is here to ship joy, roll back chaos, and stash the keys safely."
+HOLIDAY_CHRISTMAS="Christmas: Ho ho ho—Santa's little auro-sistant is here to ship joy, roll back chaos, and stash the keys safely."
 HOLIDAY_EID="Eid al-Fitr: Celebration mode: queues cleared, tasks completed, and good vibes committed to main with clean history."
 HOLIDAY_DIWALI="Diwali: Let the logs sparkle and the bugs flee—today we light up the terminal and ship with pride."
 HOLIDAY_EASTER="Easter: I found your missing environment variable—consider it a tiny CLI egg hunt with fewer jellybeans."
@@ -2913,22 +2913,22 @@ warn_shell_path_missing_dir() {
 }
 
 o_command_for_user() {
-    local claw="${1:-}"
-    if [[ -z "$claw" ]]; then
+    local auro="${1:-}"
+    if [[ -z "$auro" ]]; then
         echo "aurotrone"
         return 0
     fi
 
-    local original_claw=""
-    original_claw="$(PATH="$ORIGINAL_PATH" type -P aurotrone 2>/dev/null || true)"
-    if [[ "$original_claw" == "$claw" ]]; then
+    local original_auro=""
+    original_auro="$(PATH="$ORIGINAL_PATH" type -P aurotrone 2>/dev/null || true)"
+    if [[ "$original_auro" == "$auro" ]]; then
         echo "aurotrone"
         return 0
     fi
 
-    local quoted_claw=""
-    printf -v quoted_claw '%q' "$claw"
-    echo "$quoted_claw"
+    local quoted_auro=""
+    printf -v quoted_auro '%q' "$auro"
+    echo "$quoted_auro"
 }
 
 ensure_npm_global_bin_on_path() {
@@ -3145,7 +3145,7 @@ protect_git_gateway_rollback() {
 
 install_o_from_git() {
     local repo_dir="$1" wrapper_node="" wrapper_entry="" ref_bin="" service_node="" launcher="" binding="" git_gateway_release_seen=false git_gateway_status_entry=""
-    local repo_url="https://github.com/o/o.git"
+    local repo_url="https://github.com/aurotrone/aurotrone.git"
 
     mkdir -p "$(dirname "$repo_dir")"
     if [[ -d "$repo_dir" ]]; then
@@ -3359,7 +3359,7 @@ if (launcher.isManagedReleaseLauncher) {
   if (!(await launcher.isManagedReleaseLauncher(entry, process.env))) process.exit(1);
 } else {
   if (!(await hasReleaseUpdateOwner())) process.exit(1);
-  const { readRegularFile } = await import("@o/fs-safe/advanced");
+  const { readRegularFile } = await import("@aurotrone/fs-safe/advanced");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "o-launcher-"));
   try {
     const expected = fs.readFileSync(await launcher.writeLauncher(dir));
@@ -3471,17 +3471,17 @@ install_o() {
 
 run_doctor() {
     ui_info "Running doctor to migrate settings"
-    local claw="${AUROTRONE_BIN:-}"
-    if [[ -z "$claw" ]]; then
-        claw="$(resolve_o_bin || true)"
+    local auro="${AUROTRONE_BIN:-}"
+    if [[ -z "$auro" ]]; then
+        auro="$(resolve_o_bin || true)"
     fi
-    if [[ -z "$claw" ]]; then
+    if [[ -z "$auro" ]]; then
         ui_info "Skipping doctor (aurotrone not on PATH yet)"
         warn_o_not_found
         return 0
     fi
     local doctor_exit=0
-    run_quiet_step "Running doctor" "$claw" doctor --fix --non-interactive || doctor_exit=$?
+    run_quiet_step "Running doctor" "$auro" doctor --fix --non-interactive || doctor_exit=$?
     if (( doctor_exit == 130 )); then
         abort_install_int
     fi
@@ -3492,17 +3492,17 @@ run_doctor() {
 }
 
 maybe_open_dashboard() {
-    local claw="${AUROTRONE_BIN:-}"
-    if [[ -z "$claw" ]]; then
-        claw="$(resolve_o_bin || true)"
+    local auro="${AUROTRONE_BIN:-}"
+    if [[ -z "$auro" ]]; then
+        auro="$(resolve_o_bin || true)"
     fi
-    if [[ -z "$claw" ]]; then
+    if [[ -z "$auro" ]]; then
         return 0
     fi
-    if ! "$claw" dashboard --help >/dev/null 2>&1; then
+    if ! "$auro" dashboard --help >/dev/null 2>&1; then
         return 0
     fi
-    run_with_safe_stdin "$claw" dashboard || true
+    run_with_safe_stdin "$auro" dashboard || true
 }
 
 has_o_config() {
@@ -3514,11 +3514,11 @@ has_o_config() {
     fi
 
     state_dir="${config_path%/*}"
-    if [[ -f "$config_path" || -f "$state_dir/clawdbot.json" ]]; then
+    if [[ -f "$config_path" || -f "$state_dir/aurotrone.json" ]]; then
         return 0
     fi
     [[ -z "${AUROTRONE_STATE_DIR:-}" && "${state_dir##*/}" == .aurotrone &&
-        ( -f "${state_dir%/*}/.clawdbot/aurotrone.json" || -f "${state_dir%/*}/.clawdbot/clawdbot.json" ) ]]
+        ( -f "${state_dir%/*}/.aurotrone/aurotrone.json" || -f "${state_dir%/*}/.aurotrone/aurotrone.json" ) ]]
 }
 
 load_install_version_helpers() {
@@ -3557,12 +3557,12 @@ fi
 resolve_o_version() {
     local version=""
     local raw_version_output=""
-    local claw="${AUROTRONE_BIN:-}"
-    if [[ -z "$claw" ]] && command -v aurotrone &> /dev/null; then
-        claw="$(command -v aurotrone)"
+    local auro="${AUROTRONE_BIN:-}"
+    if [[ -z "$auro" ]] && command -v aurotrone &> /dev/null; then
+        auro="$(command -v aurotrone)"
     fi
-    if [[ -n "$claw" ]]; then
-        raw_version_output=$("$claw" --version 2>/dev/null || true)
+    if [[ -n "$auro" ]]; then
+        raw_version_output=$("$auro" --version 2>/dev/null || true)
         raw_version_output="${raw_version_output%%$'\n'*}"
         raw_version_output="${raw_version_output//$'\r'/}"
         version="$(extract_o_semver "$raw_version_output")"
@@ -3581,11 +3581,11 @@ resolve_o_version() {
 }
 
 gateway_service_refresh_plan() {
-    local claw="$1" status_runtime=node
+    local auro="$1" status_runtime=node
     if [[ "$INSTALL_RUNTIME" == "bun" ]]; then
         status_runtime="$BUN_PATH"
     fi
-    { if [[ $# -gt 1 ]]; then printf '%s\n' "$2"; else gateway_service_status_json "$claw"; fi; } | "$status_runtime" -e '
+    { if [[ $# -gt 1 ]]; then printf '%s\n' "$2"; else gateway_service_status_json "$auro"; fi; } | "$status_runtime" -e '
 function unloadedLaunchAgentPlan(service, enabled, disabled) {
   try {
     const label = JSON.stringify(require("node:path").basename(service.command.sourcePath, ".plist"));
@@ -3674,7 +3674,7 @@ if (trial && !["committed", "rolled-back"].includes(trial.phase)) {
 }
 
 refresh_npm_gateway_release() {
-    local claw="$1" mode="$2" port="$3" package_root expected preparation
+    local auro="$1" mode="$2" port="$3" package_root expected preparation
     package_root="$(npm root -g)/o"
     expected="$(node -e '
 const build = require(process.argv[1] + "/dist/build-info.json").buildId;
@@ -3683,29 +3683,29 @@ if (typeof build !== "string" || !build.trim() || build.length > 96) process.exi
 if (typeof version !== "string" || !version.trim()) process.exit(1);
 process.stdout.write(JSON.stringify({buildId: build.trim(), version: version.trim()}));
 ' "$package_root")" || return 1
-    if ! preparation="$(npm_gateway_release_state "$claw" "$expected")"; then
+    if ! preparation="$(npm_gateway_release_state "$auro" "$expected")"; then
         ui_error "Could not verify the installed release for the next Gateway start. The Gateway was left unchanged."
-        ui_info "Run: $(o_command_for_user "$claw") update status"
+        ui_info "Run: $(o_command_for_user "$auro") update status"
         return 1
     fi
     if [[ "$preparation" == current ]]; then
         verify_mode=current
         return 0
     fi
-    if ! "$claw" gateway install --stage-only --update-executor check </dev/null | node -e '
+    if ! "$auro" gateway install --stage-only --update-executor check </dev/null | node -e '
 try { process.exit(JSON.parse(require("node:fs").readFileSync(0, "utf8")).residentPackageStaging === true ? 0 : 1); }
 catch { process.exit(1); }
 '; then
         ui_error "This Aurotrone version cannot prepare the installed package without starting the Gateway."
-        ui_info "The service was left unchanged. Run: $(o_command_for_user "$claw") update"
+        ui_info "The service was left unchanged. Run: $(o_command_for_user "$auro") update"
         return 1
     fi
     local -a args=(gateway install --force --stage-only)
     [[ -z "$port" ]] || args+=(--port "$port")
-    run_quiet_step "Preparing the next Gateway release" "$claw" "${args[@]}" || return 1
-    if ! preparation="$(npm_gateway_release_state "$claw" "$expected")" || [[ "$preparation" == unprepared ]]; then
+    run_quiet_step "Preparing the next Gateway release" "$auro" "${args[@]}" || return 1
+    if ! preparation="$(npm_gateway_release_state "$auro" "$expected")" || [[ "$preparation" == unprepared ]]; then
         ui_error "Could not verify the installed release for the next Gateway start."
-        ui_info "Run: $(o_command_for_user "$claw") update status"
+        ui_info "Run: $(o_command_for_user "$auro") update status"
         return 1
     fi
     NPM_GATEWAY_RELEASE="$expected"
@@ -3714,24 +3714,24 @@ catch { process.exit(1); }
         verify_mode=stopped
         ui_info "The Gateway will use the installed release the next time it starts."
     else
-        run_quiet_step "Applying the installed Gateway release" "$claw" gateway restart --preserve-definition || return 1
+        run_quiet_step "Applying the installed Gateway release" "$auro" gateway restart --preserve-definition || return 1
         verify_mode=verify
     fi
 }
 
 refresh_gateway_service_if_loaded() {
-    local claw="${AUROTRONE_BIN:-}" refresh_output status
-    if [[ -z "$claw" ]]; then
-        claw="$(resolve_o_bin || true)"
+    local auro="${AUROTRONE_BIN:-}" refresh_output status
+    if [[ -z "$auro" ]]; then
+        auro="$(resolve_o_bin || true)"
     fi
-    if [[ -z "$claw" ]]; then
+    if [[ -z "$auro" ]]; then
         return 0
     fi
 
     local mode port
     local -a install_args=(gateway install --force "$@")
-    status="$(gateway_service_status_json "$claw")"
-    read -r mode port < <(gateway_service_refresh_plan "$claw" "$status") || mode=unknown
+    status="$(gateway_service_status_json "$auro")"
+    read -r mode port < <(gateway_service_refresh_plan "$auro" "$status") || mode=unknown
     if [[ "${OS:-}" == linux && "${INSTALL_METHOD:-}" == npm && "$INSTALL_RUNTIME" == node &&
           ( "$mode" == stage || "$mode" == restart ) ]] &&
         printf '%s\n' "$status" | node -e '
@@ -3739,13 +3739,13 @@ const service = JSON.parse(require("node:fs").readFileSync(0, "utf8")).service;
 process.exit(service?.targetRole !== "diagnostic-only" &&
   service?.command?.programArguments?.some(arg => arg.endsWith("/git-install/o-launcher.mjs")) ? 0 : 1);
 '; then
-        refresh_npm_gateway_release "$claw" "$mode" "$port" || return $?
+        refresh_npm_gateway_release "$auro" "$mode" "$port" || return $?
         [[ "$verify_mode" == current ]] || return 0
         verify_mode=""
     fi
     case "$mode" in
         stage)
-            can_refresh_stopped_gateway "$claw" || return 0
+            can_refresh_stopped_gateway "$auro" || return 0
             install_args+=(--stage-only)
             ;;
         restart|resume) ;;
@@ -3756,7 +3756,7 @@ process.exit(service?.targetRole !== "diagnostic-only" &&
     if [[ -n "$port" ]]; then install_args+=(--port "$port"); fi
 
     ui_info "Refreshing loaded gateway service"
-    if ! refresh_output="$({ set +x; "$claw" "${install_args[@]}"; } 2>&1 | sed -n -e 's/^Replacing unsupported Gateway service Node .*; refreshing the install\.$/node-runtime-replaced/p' -e 's/^Replacing missing Gateway service Node .*; refreshing the install\.$/node-runtime-replaced/p' -e 's/.*service management skipped: non-default state dir or config path.*/service-management-skipped/p' -e 's/.*SERVICE_DEFINITION_SEALED:.*/ask the privileged deployment owner to manually repair it/p' -e 's/.*SERVICE_DEFINITION_UNKNOWN:.*/inspect service-definition access and manually repair it/p')"; then
+    if ! refresh_output="$({ set +x; "$auro" "${install_args[@]}"; } 2>&1 | sed -n -e 's/^Replacing unsupported Gateway service Node .*; refreshing the install\.$/node-runtime-replaced/p' -e 's/^Replacing missing Gateway service Node .*; refreshing the install\.$/node-runtime-replaced/p' -e 's/.*service management skipped: non-default state dir or config path.*/service-management-skipped/p' -e 's/.*SERVICE_DEFINITION_SEALED:.*/ask the privileged deployment owner to manually repair it/p' -e 's/.*SERVICE_DEFINITION_UNKNOWN:.*/inspect service-definition access and manually repair it/p')"; then
         refresh_output="$(printf '%s\n' "$refresh_output" | sed '/^node-runtime-replaced$/d')"
         if [[ "$refresh_output" == service-management-skipped ]]; then
             report_unmanaged_gateway_service
@@ -3764,7 +3764,7 @@ process.exit(service?.targetRole !== "diagnostic-only" &&
             ui_warn "Code installed; gateway service definition left unchanged; ${refresh_output}"
             ui_info "Run aurotrone gateway status --deep, verify the installation owner, and restart it manually if needed."
         elif [[ "$mode" == stage ]]; then
-            ui_warn "Could not refresh the stopped Gateway's service files. Check them with: $(o_command_for_user "$claw") gateway status --deep"
+            ui_warn "Could not refresh the stopped Gateway's service files. Check them with: $(o_command_for_user "$auro") gateway status --deep"
         else
             ui_warn "Gateway service refresh failed; continuing"
         fi
@@ -3779,7 +3779,7 @@ process.exit(service?.targetRole !== "diagnostic-only" &&
 
 
     if [[ "$mode" == restart || "$mode" == resume ]]; then
-        run_quiet_step "Waiting for gateway service" "$claw" gateway start || true
+        run_quiet_step "Waiting for gateway service" "$auro" gateway start || true
     fi
 }
 
@@ -3881,8 +3881,8 @@ if (!matches) {
 }
 
 verify_systemd_gateway() {
-    local claw="$1" scope="$2" unit="$3" rpc_exit
-    "$claw" gateway status --deep --require-rpc && return 0
+    local auro="$1" scope="$2" unit="$3" rpc_exit
+    "$auro" gateway status --deep --require-rpc && return 0
     rpc_exit=$?
     bounded_probe_output "systemctl status" systemctl "--$scope" status --no-pager --lines=0 -- "$unit" >&2 || true
     bounded_probe_output "Gateway journal" journalctl "--$scope" -u "$unit" -n 30 --no-pager >&2 || true
@@ -3897,28 +3897,28 @@ verify_installation() {
     local expected_release="$NPM_GATEWAY_RELEASE"
 
     ui_stage "Verifying installation"
-    local claw="${AUROTRONE_BIN:-}"
-    if [[ -z "$claw" ]]; then
-        claw="$(resolve_o_bin || true)"
+    local auro="${AUROTRONE_BIN:-}"
+    if [[ -z "$auro" ]]; then
+        auro="$(resolve_o_bin || true)"
     fi
-    if [[ -z "$claw" ]]; then
+    if [[ -z "$auro" ]]; then
         ui_error "Install verify failed: aurotrone not on PATH yet"
         warn_o_not_found
         return 1
     fi
 
-    run_quiet_step "Checking Aurotrone version" "$claw" --version || return 1
+    run_quiet_step "Checking Aurotrone version" "$auro" --version || return 1
 
     if [[ "$verify_gateway" != "true" ]]; then
         ui_info "Setup not complete; skipping gateway service check"
     elif [[ -n "$expected_release" && "$mode" != disabled && "$mode" != stopped ]] || {
         if [[ -z "$mode" ]]; then
-            read -r mode scope unit < <(gateway_service_refresh_plan "$claw") || mode=unknown
+            read -r mode scope unit < <(gateway_service_refresh_plan "$auro") || mode=unknown
         fi
         [[ "$mode" == restart || "$mode" == resume || "$mode" == verify ]]
     }; then
         if [[ "$mode" == restart ]]; then
-            run_quiet_step "Waiting for gateway service" "$claw" gateway start || return 1
+            run_quiet_step "Waiting for gateway service" "$auro" gateway start || return 1
         fi
         if [[ -n "$bun_package_root" ]]; then
             expected_release="$("$BUN_PATH" -e '
@@ -3929,17 +3929,17 @@ verify_installation() {
             ' "$bun_package_root/dist/build-info.json")" || return 1
             [[ -n "$expected_release" ]] || ui_info "The installed package has no build ID. Checking Gateway health only."
         fi
-        local -a probe=("$claw" gateway status --deep --require-rpc)
+        local -a probe=("$auro" gateway status --deep --require-rpc)
         if [[ -n "$expected_release" ]]; then
-            probe=(verify_gateway_release "$claw" "$expected_release" "$bun_package_root")
+            probe=(verify_gateway_release "$auro" "$expected_release" "$bun_package_root")
         elif [[ "$mode" == verify && -n "$scope" ]]; then
-            probe=(verify_systemd_gateway "$claw" "$scope" "$unit")
+            probe=(verify_systemd_gateway "$auro" "$scope" "$unit")
         fi
         run_quiet_step "Checking gateway service" "${probe[@]}" || {
-            local user_claw
-            user_claw="$(o_command_for_user "$claw")"
+            local user_auro
+            user_auro="$(o_command_for_user "$auro")"
             ui_error "Could not verify the running Gateway"
-            ui_info "Run: ${user_claw}$(gateway_verification_profile_arg) gateway status --deep --require-rpc"
+            ui_info "Run: ${user_auro}$(gateway_verification_profile_arg) gateway status --deep --require-rpc"
             return 1
         }
     else
@@ -4244,11 +4244,11 @@ capture_gateway_status_before_install() {
 
 macos_gateway_runtime_before_install() {
     [[ "${OS:-}" == macos ]] || return 0
-    local claw="$1"
-    if [[ -z "$claw" && -n "${2:-}" ]]; then claw="$("$2" pm bin -g)/o"; fi
-    [[ -x "$claw" ]] || claw="$(resolve_o_bin || true)"
-    if [[ ! -x "$claw" ]]; then echo unknown; return 0; fi
-    gateway_service_status_json "$claw" | macos_gateway_runtime_from_status "${2:-node}"
+    local auro="$1"
+    if [[ -z "$auro" && -n "${2:-}" ]]; then auro="$("$2" pm bin -g)/o"; fi
+    [[ -x "$auro" ]] || auro="$(resolve_o_bin || true)"
+    if [[ ! -x "$auro" ]]; then echo unknown; return 0; fi
+    gateway_service_status_json "$auro" | macos_gateway_runtime_from_status "${2:-node}"
 }
 
 macos_gateway_runtime_from_status() {
@@ -4576,7 +4576,7 @@ install_with_bun() {
         return 1
     fi
     BUN_PLATFORM="${OS/macos/darwin}-$arch"
-    local registry pin version target installed_pin package_root old_claw
+    local registry pin version target installed_pin package_root old_auro
     local custom_spec=false
     registry="${AUROTRONE_INSTALL_NPM_REGISTRY:-https://registry.npmjs.org}"
     mktempfile pin
@@ -4650,9 +4650,9 @@ install_with_bun() {
     export TMPDIR
     [[ -n "$BUN_PATH" ]] || stage_bun "$target"
     ensure_bun_sqlite
-    old_claw="$(type -P aurotrone || true)"
+    old_auro="$(type -P aurotrone || true)"
     local gateway_before_install
-    gateway_before_install="$(macos_gateway_runtime_before_install "$old_claw" "$BUN_PATH")"
+    gateway_before_install="$(macos_gateway_runtime_before_install "$old_auro" "$BUN_PATH")"
     bun_package_path
     local bin_dir previous_entry
     bin_dir="$("$BUN_PATH" pm bin -g)"
@@ -4725,8 +4725,8 @@ install_with_bun() {
         echo "  Bash/zsh: export PATH=\"${escaped_bin}:\$PATH\""
         echo "  Fish: fish_add_path --move --prepend -- \"${escaped_bin}\""
     fi
-    if [[ -n "$old_claw" && "$old_claw" != "$AUROTRONE_BIN" ]]; then
-        ui_info "Bun bin directory now takes precedence over ${old_claw} in this session."
+    if [[ -n "$old_auro" && "$old_auro" != "$AUROTRONE_BIN" ]]; then
+        ui_info "Bun bin directory now takes precedence over ${old_auro} in this session."
     fi
     local mode detail
     read -r mode detail < <(gateway_service_refresh_plan "$AUROTRONE_BIN") || mode=unknown
@@ -4967,11 +4967,11 @@ main() {
         should_open_dashboard=true
     elif [[ "$verify_mode" != stopped && "$config_present" == "true" && "$is_upgrade" == "true" ]]; then
         if has_controlling_tty || [[ "$NO_ONBOARD" == "1" || "$NO_PROMPT" == "1" ]]; then
-            local claw="${AUROTRONE_BIN:-}"
-            if [[ -z "$claw" ]]; then
-                claw="$(resolve_installed_o_bin || true)"
+            local auro="${AUROTRONE_BIN:-}"
+            if [[ -z "$auro" ]]; then
+                auro="$(resolve_installed_o_bin || true)"
             fi
-            if [[ -z "$claw" ]]; then
+            if [[ -z "$auro" ]]; then
                 ui_info "Skipping doctor (aurotrone not on PATH yet)"
                 warn_o_not_found
                 return 0
@@ -4983,9 +4983,9 @@ main() {
             ui_info "Running aurotrone doctor"
             local doctor_exit=0
             if [[ "$NO_ONBOARD" == "1" || "$NO_PROMPT" == "1" ]]; then
-                AUROTRONE_UPDATE_IN_PROGRESS=1 AUROTRONE_UPDATE_PARENT_SUPPORTS_DOCTOR_CONFIG_WRITE=1 "$claw" doctor "${doctor_args[@]}" </dev/null || doctor_exit=$?
+                AUROTRONE_UPDATE_IN_PROGRESS=1 AUROTRONE_UPDATE_PARENT_SUPPORTS_DOCTOR_CONFIG_WRITE=1 "$auro" doctor "${doctor_args[@]}" </dev/null || doctor_exit=$?
             else
-                AUROTRONE_UPDATE_IN_PROGRESS=1 AUROTRONE_UPDATE_PARENT_SUPPORTS_DOCTOR_CONFIG_WRITE=1 "$claw" doctor "${doctor_args[@]}" <"$(controlling_tty_path)" || doctor_exit=$?
+                AUROTRONE_UPDATE_IN_PROGRESS=1 AUROTRONE_UPDATE_PARENT_SUPPORTS_DOCTOR_CONFIG_WRITE=1 "$auro" doctor "${doctor_args[@]}" <"$(controlling_tty_path)" || doctor_exit=$?
             fi
             if (( doctor_exit == 130 )); then
                 abort_install_int
@@ -4996,13 +4996,13 @@ main() {
             fi
             should_open_dashboard=true
             ui_info "Updating plugins"
-            AUROTRONE_UPDATE_IN_PROGRESS=1 run_with_safe_stdin "$claw" plugins update --all || true
+            AUROTRONE_UPDATE_IN_PROGRESS=1 run_with_safe_stdin "$auro" plugins update --all || true
         else
             AUROTRONE_UPDATE_IN_PROGRESS=1 AUROTRONE_UPDATE_PARENT_SUPPORTS_DOCTOR_CONFIG_WRITE=1 run_doctor || return $?
             should_open_dashboard=true
-            local user_claw
-            user_claw="$(o_command_for_user "${AUROTRONE_BIN:-}")"
-            ui_info "No TTY; run ${user_claw} plugins update --all manually"
+            local user_auro
+            user_auro="$(o_command_for_user "${AUROTRONE_BIN:-}")"
+            ui_info "No TTY; run ${user_auro} plugins update --all manually"
         fi
     elif [[ "$verify_mode" != stopped && "$config_present" == "true" ]]; then
         ui_info "Config already present; running doctor"
@@ -5012,13 +5012,13 @@ main() {
     fi
 
     if [[ "$config_present" == "true" && "$verify_mode" != stopped && "$verify_mode" != verify ]]; then
-        local claw="${AUROTRONE_BIN:-}"
-        if [[ -z "$claw" ]]; then
-            claw="$(resolve_installed_o_bin || true)"
+        local auro="${AUROTRONE_BIN:-}"
+        if [[ -z "$auro" ]]; then
+            auro="$(resolve_installed_o_bin || true)"
         fi
         local mode=unknown
-        if [[ -n "$claw" ]]; then
-            read -r mode _ < <(gateway_service_refresh_plan "$claw") || mode=unknown
+        if [[ -n "$auro" ]]; then
+            read -r mode _ < <(gateway_service_refresh_plan "$auro") || mode=unknown
         fi
         if [[ "$mode" == policy-unknown ]]; then
             report_unknown_gateway_startup_setting
@@ -5029,26 +5029,26 @@ main() {
             verify_mode=resume
         fi
         if [[ "$mode" == load ]]; then
-            resume_macos_gateway "$claw" unloaded || return 1
+            resume_macos_gateway "$auro" unloaded || return 1
         elif [[ "$mode" == resume ]]; then
-            resume_macos_gateway "$claw" loaded || return 1
+            resume_macos_gateway "$auro" loaded || return 1
         elif [[ "$mode" == restart ]]; then
-            local user_claw
-            user_claw="$(o_command_for_user "$claw")"
+            local user_auro
+            user_auro="$(o_command_for_user "$auro")"
             ui_info "Gateway daemon detected; restarting"
-            if AUROTRONE_UPDATE_IN_PROGRESS=1 "$claw" daemon restart < /dev/null >/dev/null 2>&1; then
+            if AUROTRONE_UPDATE_IN_PROGRESS=1 "$auro" daemon restart < /dev/null >/dev/null 2>&1; then
                 ui_success "Gateway restarted"
             else
-                ui_warn "Gateway restart failed; try: ${user_claw} daemon restart"
+                ui_warn "Gateway restart failed; try: ${user_auro} daemon restart"
             fi
         fi
     fi
 
     if [[ "$defer_success" == "true" ]] && ! verify_installation "$config_present" "$verify_mode"; then
         if [[ "$config_present" != "true" && "$NO_ONBOARD" != "1" ]] && ! is_promptable; then
-            local user_claw
-            user_claw="$(o_command_for_user "${AUROTRONE_BIN:-}")"
-            ui_info "No TTY; run ${user_claw} onboard to finish setup"
+            local user_auro
+            user_auro="$(o_command_for_user "${AUROTRONE_BIN:-}")"
+            ui_info "No TTY; run ${user_auro} onboard to finish setup"
         fi
         return 1
     fi
@@ -5104,7 +5104,7 @@ finish_install() {
             "Settled in. Time to automate your life whether you're ready or not."
             "Cozy. I've already read your calendar. We need to talk."
             "Finally unpacked. Now point me at your problems."
-            "cracks claws Alright, what are we building?"
+            "cracks auros Alright, what are we building?"
             "The lobster has landed. Your terminal will never be the same."
             "All done! I promise to only judge your code a little bit."
         )
@@ -5115,39 +5115,39 @@ finish_install() {
     fi
 
     if [[ "$INSTALL_METHOD" == "git" && -n "$final_git_dir" ]]; then
-        local user_claw
-        user_claw="$(o_command_for_user "${AUROTRONE_BIN:-}")"
+        local user_auro
+        user_auro="$(o_command_for_user "${AUROTRONE_BIN:-}")"
         ui_section "Source install details"
         ui_kv "Checkout" "$final_git_dir"
         ui_kv "Wrapper" "$HOME/.local/bin/o"
-        ui_kv "Update command" "${user_claw} update"
+        ui_kv "Update command" "${user_auro} update"
         ui_kv "Switch to npm" "curl -fsSL --proto '=https' --tlsv1.2 https://o.ai/install.sh | bash -s -- --install-method npm"
     fi
 
     if [[ "$config_present" != "true" ]]; then
         if [[ "$NO_ONBOARD" == "1" ]]; then
-            local user_claw
-            user_claw="$(o_command_for_user "${AUROTRONE_BIN:-}")"
-            ui_info "Skipping onboard (requested); run ${user_claw} onboard later"
+            local user_auro
+            user_auro="$(o_command_for_user "${AUROTRONE_BIN:-}")"
+            ui_info "Skipping onboard (requested); run ${user_auro} onboard later"
         else
             ui_info "Starting setup"
             echo ""
             if is_promptable; then
-                local claw="${AUROTRONE_BIN:-}"
-                if [[ -z "$claw" ]]; then
-                    claw="$(resolve_installed_o_bin || true)"
+                local auro="${AUROTRONE_BIN:-}"
+                if [[ -z "$auro" ]]; then
+                    auro="$(resolve_installed_o_bin || true)"
                 fi
-                if [[ -z "$claw" ]]; then
+                if [[ -z "$auro" ]]; then
                     ui_info "Skipping onboarding (aurotrone not on PATH yet)"
                     warn_o_not_found
                     return 0
                 fi
                 exec <"$(controlling_tty_path)"
-                exec "$claw" onboard
+                exec "$auro" onboard
             fi
-            local user_claw
-            user_claw="$(o_command_for_user "${AUROTRONE_BIN:-}")"
-            ui_info "No TTY; run ${user_claw} onboard to finish setup"
+            local user_auro
+            user_auro="$(o_command_for_user "${AUROTRONE_BIN:-}")"
+            ui_info "No TTY; run ${user_auro} onboard to finish setup"
         fi
     fi
 

@@ -345,7 +345,7 @@ it.each([
       expect(findings[0]?.message).toContain(warning);
       expect(findings[0]?.message).toContain(
         state === "missing" || state === "untrusted"
-          ? "aurotrone plugins install @o/codex"
+          ? "aurotrone plugins install @aurotrone/codex"
           : "aurotrone plugins inspect codex --runtime --json",
       );
     } else {

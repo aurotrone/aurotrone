@@ -1,6 +1,6 @@
 import { get, type IncomingMessage } from "node:http";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import {
   closeHttpServer,

@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getAgentEventLifecycleGeneration } from "../../infra/agent-events.js";
 import { runOAgentWriteAdmission } from "../../state/o-agent-write-admission.js";
 import { cloneEnvWithPlatformSemantics } from "../config-env-vars.js";

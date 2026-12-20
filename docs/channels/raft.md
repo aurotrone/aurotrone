@@ -17,7 +17,7 @@ uses the Raft CLI to check and send messages. Direct chat only (no groups).
 Raft is an official external plugin. Install it on the Gateway host:
 
 ```bash
-aurotrone plugins install @o/raft
+aurotrone plugins install @aurotrone/raft
 ```
 
 Check the [application result](/plugins/manage-plugins#apply-changes-and-inspect) before continuing.

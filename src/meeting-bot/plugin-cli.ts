@@ -1,4 +1,4 @@
-import { parseStrictNonNegativeInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
 import type { Command } from "commander";
 import type { callGatewayFromCli } from "../cli/gateway-rpc.js";
 import type { MeetingPluginConfig } from "./plugin-config.js";

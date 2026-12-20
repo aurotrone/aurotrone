@@ -1,5 +1,5 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { type Mock, vi } from "vitest";
 import type { AgentMessage } from "../../runtime/index.js";
 import { sessionManagerReleaseTranscript } from "../../sessions/session-manager-core.js";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { getEnvironmentData } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { openNodeSqliteDatabase, resolveExistingSqliteFileUri } from "./node-sqlite.js";
 import type { EngineConnection } from "./sql-connection.js";
 import { deferSqlitePostCommitPublication } from "./sqlite-post-commit.js";

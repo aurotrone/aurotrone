@@ -1,5 +1,5 @@
-import { buildModelCatalogMergeKey } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { buildModelCatalogMergeKey } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { resolveConfiguredModelEntries } from "../../agents/configured-model-entries.js";
 import { isAgentHarnessProvider } from "../../agents/model-selection-cli.js";
 import type { OConfig } from "../../config/types.o.js";

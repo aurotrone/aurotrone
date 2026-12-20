@@ -1,5 +1,5 @@
 import { performance } from "node:perf_hooks";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, expect, test, vi, type MockInstance } from "vitest";
 import {
   areDiagnosticsEnabledForProcess,

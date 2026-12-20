@@ -1,4 +1,4 @@
-import type { WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 import { cardBoardId, cardRunId, cardSessionKey } from "./store-card-helpers.js";
 import { DEFAULT_WORKBOARD_DISPATCH_OWNER } from "./store-constants.js";
 

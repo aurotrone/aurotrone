@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import type { Worker } from "node:worker_threads";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 
 export const SQLITE_ARCHIVE_TASK_TIMEOUT_MS = 180_000;

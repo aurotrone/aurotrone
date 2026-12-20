@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { safeStatSync } from "@o/fs-safe/path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { safeStatSync } from "@aurotrone/fs-safe/path";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import {
   copyPluginInstallRecordMap,

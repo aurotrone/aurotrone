@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { assert, expect, it, vi, type Mock } from "vitest";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
 import type { runCommandWithTimeout } from "../process/exec.js";
@@ -114,7 +114,7 @@ export function registerNpmUpdateMetadataTests({
         official === "external"
           ? "@tencent-connect/o-qqbot"
           : official
-            ? "@o/voice-call"
+            ? "@aurotrone/voice-call"
             : "channel-fixture";
       const pluginId =
         official === "external" ? "o-qqbot" : official ? "voice-call" : "channel-fixture";
@@ -176,7 +176,7 @@ export function registerNpmUpdateMetadataTests({
     "retains the installed plugin when stable recovery offers %s",
     async (scenario) => {
       vi.stubEnv("AUROTRONE_DISABLE_BUNDLED_PLUGINS", "1");
-      const packageName = "@o/voice-call";
+      const packageName = "@aurotrone/voice-call";
       const pluginId = "voice-call";
       const currentVersion = "2026.11.1";
       const oldStable = "2026.10.10";
@@ -238,7 +238,7 @@ export function registerNpmUpdateMetadataTests({
   it.each(["spec", "trust"])(
     "rejects prepared fallback facts after %s changes",
     async (changed) => {
-      const spec = "@o/voice-call";
+      const spec = "@aurotrone/voice-call";
       mockNpmViewAndInstallMany([
         npmPackage(spec, "3.0.0-beta.1", {
           versions: ["2.0.0", "3.0.0-beta.1"],
@@ -290,7 +290,7 @@ export function registerNpmUpdateMetadataTests({
     const { syncPluginsForUpdateChannel } = await import("./update-channel.js");
     vi.stubEnv("AUROTRONE_DISABLE_BUNDLED_PLUGINS", "1");
     const npmRoot = getNpmRoot();
-    const packageName = "@o/voice-call";
+    const packageName = "@aurotrone/voice-call";
     const pluginId = "voice-call";
     const available = { npmRoot, packageName, pluginId, version: "2.0.0" };
     mockNpmViewAndInstallMany([
@@ -331,7 +331,7 @@ export function registerNpmUpdateMetadataTests({
         vi.stubEnv("AUROTRONE_DISABLE_BUNDLED_PLUGINS", "1");
       }
       const npmRoot = getNpmRoot();
-      const packageName = official ? "@o/voice-call" : "update-metadata-fixture";
+      const packageName = official ? "@aurotrone/voice-call" : "update-metadata-fixture";
       const pluginId = official ? "voice-call" : "metadata-fixture";
       const available = { npmRoot, packageName, pluginId };
       const installPath = writeInstalledNpmPlugin({
@@ -406,7 +406,7 @@ export function registerNpmUpdateMetadataTests({
 
   it("checks integrity with prepared fallback npm metadata", async () => {
     const onIntegrityDrift = vi.fn(async () => false);
-    const spec = "@o/voice-call";
+    const spec = "@aurotrone/voice-call";
     const result = await installPluginFromNpmSpec({
       spec,
       expectedIntegrity: "sha512-old",
@@ -429,7 +429,7 @@ export function registerNpmUpdateMetadataTests({
             integrity: "sha512-new",
             shasum: "newshasum",
           },
-          warning: "falling back to stable @o/voice-call@0.0.1",
+          warning: "falling back to stable @aurotrone/voice-call@0.0.1",
         },
       },
     });

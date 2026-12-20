@@ -1,9 +1,9 @@
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   normalizeStringEntries,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { MANIFEST_KEY } from "../../compat/legacy-names.js";
 import type { PluginInstallRecord } from "../../config/types.plugins.js";
 import { isPrereleaseSemverVersion, parseRegistryNpmSpec } from "../../infra/npm-registry-spec.js";
@@ -36,7 +36,7 @@ type ChannelUiMetaEntry = {
 };
 
 type ChannelPluginCatalogInstall = PluginPackageInstall &
-  ({ clawhubSpec: string } | { npmSpec: string });
+  ({ aurohubSpec: string } | { npmSpec: string });
 
 export type ChannelPluginCatalogEntry = {
   id: string;
@@ -125,11 +125,11 @@ function resolveInstallInfo(params: {
   packageDir?: string;
   workspaceDir?: string;
 }): ChannelPluginCatalogEntry["install"] | null {
-  const clawhubSpec = normalizeOptionalString(params.install?.clawhubSpec);
+  const aurohubSpec = normalizeOptionalString(params.install?.aurohubSpec);
   const expectedPackageName = normalizeOptionalString(params.packageName);
   let npmSpec =
     normalizeOptionalString(params.install?.npmSpec) ??
-    (clawhubSpec ? undefined : expectedPackageName);
+    (aurohubSpec ? undefined : expectedPackageName);
   const packageVersion = normalizeOptionalString(params.packageVersion);
   const parsedNpmSpec = npmSpec ? parseRegistryNpmSpec(npmSpec) : null;
   const parsedPackageName = expectedPackageName ? parseRegistryNpmSpec(expectedPackageName) : null;
@@ -142,7 +142,7 @@ function resolveInstallInfo(params: {
   ) {
     npmSpec = `${parsedNpmSpec.name}@${packageVersion}`;
   }
-  if (!clawhubSpec && !npmSpec) {
+  if (!aurohubSpec && !npmSpec) {
     return null;
   }
   let localPath = normalizeOptionalString(params.install?.localPath);
@@ -150,7 +150,7 @@ function resolveInstallInfo(params: {
     localPath = path.relative(params.workspaceDir, params.packageDir) || undefined;
   }
   const defaultChoice: NonNullable<PluginPackageInstall["defaultChoice"]> =
-    params.install?.defaultChoice === "local" && localPath ? "local" : npmSpec ? "npm" : "clawhub";
+    params.install?.defaultChoice === "local" && localPath ? "local" : npmSpec ? "npm" : "aurohub";
   const install = {
     ...(localPath ? { localPath } : {}),
     defaultChoice,
@@ -162,9 +162,9 @@ function resolveInstallInfo(params: {
       ? { allowInvalidConfigRecovery: true }
       : {}),
   };
-  if (clawhubSpec) {
+  if (aurohubSpec) {
     return {
-      clawhubSpec,
+      aurohubSpec,
       ...(npmSpec ? { npmSpec } : {}),
       ...install,
     };
@@ -265,7 +265,7 @@ function resolveOfficialCatalogDocsPath(
         [
           candidate.installSource?.npm?.expectedPackageName,
           candidate.installSource?.npm?.packageName,
-          candidate.installSource?.clawhub?.packageName,
+          candidate.installSource?.aurohub?.packageName,
         ].includes(trustedOfficialPackageName),
     );
   }

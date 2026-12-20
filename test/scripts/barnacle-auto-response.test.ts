@@ -11,7 +11,7 @@ import {
   PROOF_SUFFICIENT_LABEL,
 } from "../../scripts/github/real-behavior-proof-policy.mjs";
 
-const clawSweeperProofSuppliedLabel = "proof: supplied";
+const auroSweeperProofSuppliedLabel = "proof: supplied";
 const blankTemplateBody = readFileSync(
   new URL("../../.github/pull_request_template.md", import.meta.url),
   "utf8",
@@ -297,7 +297,7 @@ describe("barnacle-auto-response", () => {
     ]);
   });
 
-  it("classifies only changes confined to newly added ordinary skill roots for the ClawHub close", () => {
+  it("classifies only changes confined to newly added ordinary skill roots for the AuroHub close", () => {
     for (const files of [
       [file("src/skills/loading/plugin-skills.test.ts")],
       [file("src/skills/workspace.ts")],
@@ -388,7 +388,7 @@ describe("barnacle-auto-response", () => {
     expectNoActions(calls, ["addLabels", "createComment", "removeLabel", "update"]);
   });
 
-  const pings = "@o/maintainer testflight";
+  const pings = "@aurotrone/maintainer testflight";
   const teamMembers = ["alice", "bob", "carol"];
   it.each([
     [
@@ -423,7 +423,7 @@ describe("barnacle-auto-response", () => {
 
   it("does not close automation PRs for the active PR limit", async () => {
     for (const [ref, login] of [
-      ["clawsweeper/o-o-73880", "app/o-clawsweeper"],
+      ["aurosweeper/o-o-73880", "app/o-aurosweeper"],
       ["clownfish/ghcrawl-156993-autonomous-smoke", "app/o-clownfish"],
     ]) {
       for (const head of [{ head: { ref } }, { headRefName: ref }]) {
@@ -485,7 +485,7 @@ describe("barnacle-auto-response", () => {
     expectNoActions(calls, ["createComment", "update"]);
   });
 
-  it("removes stale context labels without changing ClawSweeper proof labels", async () => {
+  it("removes stale context labels without changing AuroSweeper proof labels", async () => {
     const calls = await runBarnacle(
       barnacleContext(
         {
@@ -494,7 +494,7 @@ describe("barnacle-auto-response", () => {
         [
           candidateLabels.needsPrContext,
           "triage: mock-only-proof",
-          clawSweeperProofSuppliedLabel,
+          auroSweeperProofSuppliedLabel,
           PROOF_SUFFICIENT_LABEL,
           PROOF_OVERRIDE_LABEL,
         ],
@@ -512,7 +512,7 @@ describe("barnacle-auto-response", () => {
       barnacleContext(
         {},
         [PROOF_SUFFICIENT_LABEL, candidateLabels.needsPrContext],
-        labelEvent("status: ready for maintainer look", "o-clawsweeper[bot]", "Bot"),
+        labelEvent("status: ready for maintainer look", "o-aurosweeper[bot]", "Bot"),
       ),
       [file("src/gateway/server.ts")],
     );
@@ -522,9 +522,9 @@ describe("barnacle-auto-response", () => {
     );
   });
 
-  it("does not let Barnacle veto ClawSweeper's sufficient proof label add", async () => {
+  it("does not let Barnacle veto AuroSweeper's sufficient proof label add", async () => {
     const calls = await runBarnacle(
-      labeledContext(PROOF_SUFFICIENT_LABEL, "o-clawsweeper[bot]", "Bot"),
+      labeledContext(PROOF_SUFFICIENT_LABEL, "o-aurosweeper[bot]", "Bot"),
       [file("src/gateway/server.ts")],
     );
     expectNoActions(calls, ["removeLabel", "addLabels", "update"]);
@@ -534,7 +534,7 @@ describe("barnacle-auto-response", () => {
     const calls = await runBarnacle(labeledContext(candidateLabels.externalPluginCandidate), [
       file("extensions/example/o.plugin.json"),
     ]);
-    expectClosed(calls, 123, "ClawHub");
+    expectClosed(calls, 123, "AuroHub");
   });
 
   it("routes support replies through the registered placement without changing support guidance", async () => {

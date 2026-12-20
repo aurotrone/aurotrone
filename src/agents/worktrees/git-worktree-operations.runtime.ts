@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { decodeMountInfoPath } from "@o/normalization-core/mountinfo-path";
+import { decodeMountInfoPath } from "@aurotrone/normalization-core/mountinfo-path";
 import { lstatIfExists } from "../../infra/path-existence.js";
 import { isPathInside } from "../../infra/path-guards.js";
 import {

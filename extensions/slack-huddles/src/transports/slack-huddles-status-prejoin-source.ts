@@ -120,7 +120,7 @@ export const slackHuddleStatusPrelude: Parameters<
   if (committedOwnerConflict && !canMutateSession) {
     manualAction = manualActionFor("slack-session-conflict", "This Slack tab is owned by another active huddle session.");
   } else if (!inCall && (loginPage || firstRaw(selectors.signIn))) {
-    manualAction = manualActionFor("slack-login-required", "Sign the Aurotrone Chrome profile into Slack as the claw's Slack account, then retry.");
+    manualAction = manualActionFor("slack-login-required", "Sign the Aurotrone Chrome profile into Slack as the auro's Slack account, then retry.");
   } else if (!inCall && inCallControl && !confirmation && !multiDevice && !joinSettling) {
     manualAction = manualActionFor("slack-session-conflict", "Slack does not show this account in the requested huddle while another call is live. Leave that huddle or reopen the requested channel, then retry.");
   } else if (multiDevice) {

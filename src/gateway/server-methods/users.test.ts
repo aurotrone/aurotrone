@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, expect, it, vi } from "vitest";
 import {
   validateUsersSelfResult,
@@ -228,7 +228,7 @@ const malformedRequests = [
   ["users.list", {}],
   ["users.self", {}],
   ["users.prefs.get", { keys: ["ui.theme"] }],
-  ["users.prefs.set", { entries: { "ui.theme": "claw" } }],
+  ["users.prefs.set", { entries: { "ui.theme": "auro" } }],
   ["users.linkEmail", { email: "ada@example.test", targetProfileId: "profile-1" }],
   ["users.setDisplayName", nameParams],
   ["users.setRole", { profileId: "profile-1", role: null }],

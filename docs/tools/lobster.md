@@ -66,8 +66,8 @@ With Lobster, the same job is one call that halts for approval and resumes:
 
 ## How it works
 
-The separately installed official `@o/lobster` plugin runs Lobster
-workflows **in-process** using its embedded `@clawdbot/lobster` runtime. No
+The separately installed official `@aurotrone/lobster-plugin` plugin runs Lobster
+workflows **in-process** using its embedded `@aurotrone/lobster` runtime. No
 external `lobster` subprocess is spawned; the tool call returns a JSON envelope
 directly. If the pipeline halts for approval or input, Lobster saves its
 continuation and returns a resume token. Approval requests can also carry a
@@ -84,7 +84,7 @@ Lobster is an **optional** plugin tool, not installed or enabled by default.
 Install the official plugin:
 
 ```bash
-aurotrone plugins install @o/lobster
+aurotrone plugins install @aurotrone/lobster-plugin
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes effect
@@ -203,8 +203,8 @@ Use the example below only when running the **standalone Lobster CLI** in an
 environment where `o.invoke` is already configured with the correct
 gateway/auth context.
 
-For `o.invoke` and `clawd.invoke`, ambient `AUROTRONE_TOKEN` or
-`CLAWD_TOKEN` credentials are accepted only for `localhost`, `127.0.0.1`, or
+For `o.invoke` and `aurod.invoke`, ambient `AUROTRONE_TOKEN` or
+`AUROD_TOKEN` credentials are accepted only for `localhost`, `127.0.0.1`, or
 `[::1]` destinations. To send credentials to another HTTP(S) endpoint, pass
 `--token` explicitly. This rule also applies to embedded workflows that
 explicitly configure a remote connection. This command argument is the remote

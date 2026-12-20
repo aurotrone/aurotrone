@@ -4,7 +4,7 @@ import { registerOIdDialogsEnglish } from "../../i18n/locales/en-o-id-dialogs.ts
 import type { RecoveryKitDetails } from "../../lib/o-id/kit-export.ts";
 import { registerEnglishCatalog, t } from "../../lib/reactive/i18n.ts";
 import { listen } from "../../lib/reactive/listener.ts";
-import { clawNameFromHostname } from "./claw-name.ts";
+import { auroNameFromHostname } from "./auro-name.ts";
 import { OnePasswordKitSave } from "./onepassword-kit-save.tsx";
 
 registerEnglishCatalog(registerOIdDialogsEnglish);
@@ -69,7 +69,7 @@ export function RecoveryAccountField(props: { accountEmail?: string | null; host
         readonly
         value={
           props.accountEmail ||
-          t("oId.kitAccountFallback", { name: clawNameFromHostname(props.hostname) })
+          t("oId.kitAccountFallback", { name: auroNameFromHostname(props.hostname) })
         }
       />
     </label>

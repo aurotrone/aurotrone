@@ -4,7 +4,7 @@ import path from "node:path";
 import {
   buildControlUiPublicSessionCardPath,
   buildControlUiPublicSessionSharePath,
-} from "@o/session-url-contract/public-share";
+} from "@aurotrone/session-url-contract/public-share";
 import { expect, it, vi, type MockInstance } from "vitest";
 import { withinTest } from "../../test/helpers/promise.js";
 import { createEnteredGate } from "../agents/entered-gate.test-support.js";

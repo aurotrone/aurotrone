@@ -1,5 +1,5 @@
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
-import type { CanvasDocumentViewResult } from "@o/gateway-protocol";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
+import type { CanvasDocumentViewResult } from "@aurotrone/gateway-protocol";
 import { createSignal, Show } from "solid-js";
 import { afterEach, expect, it, vi } from "vitest";
 import type { GatewayBrowserClient } from "../../../api/gateway.ts";

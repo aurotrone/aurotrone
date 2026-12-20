@@ -588,7 +588,7 @@ describe("gateway agent handler", () => {
     },
     {
       state: "project preparation",
-      entry: { pendingProjectGitUrl: "https://github.com/o/o.git" },
+      entry: { pendingProjectGitUrl: "https://github.com/aurotrone/aurotrone.git" },
       reason: "workspace is not ready. Wait for setup to finish or retry in chat.",
       retryable: true,
     },

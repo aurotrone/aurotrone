@@ -1,4 +1,4 @@
-import { detectMime } from "@o/media-core/mime";
+import { detectMime } from "@aurotrone/media-core/mime";
 import { resolveScratchFilePath, ScratchFileExpiredError } from "../../infra/scratch-expiry.js";
 import { isWorkspaceScratchPath } from "../../shared/scratch-expiry.js";
 import { canCreateArtifactDownload, createArtifactDownload } from "../artifact-download-grants.js";

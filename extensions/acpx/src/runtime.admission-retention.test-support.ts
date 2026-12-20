@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { setImmediate } from "node:timers/promises";
-import { createFileSessionStore } from "acpx/runtime";
+import { createFileSessionStore } from "@aurotrone/acpx-cli/runtime";
 import { withProcessRuntime } from "./runtime-process.test-support.js";
 import { acpxOperationScope } from "./runtime-session-store.js";
 import type { AcpxRuntime } from "./runtime.js";

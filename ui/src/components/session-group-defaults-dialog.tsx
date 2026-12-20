@@ -1,4 +1,4 @@
-import { readMissingScopeError } from "@o/gateway-client/browser";
+import { readMissingScopeError } from "@aurotrone/gateway-client/browser";
 import {
   action,
   createMemo,

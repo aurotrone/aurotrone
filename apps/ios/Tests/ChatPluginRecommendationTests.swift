@@ -19,7 +19,7 @@ final class ChatPluginRecommendationTests: XCTestCase {
         var local: [String: Any] = ["installed": installed, "action": installed ? "manage" : "install"]
         local["pluginId"] = pluginID
         local["install"] = install
-        var detail: [String: Any] = ["packageName": "@o/github"]
+        var detail: [String: Any] = ["packageName": "@aurotrone/github"]
         if let version { detail["selectedRelease"] = ["version": version] }
         if let authorImageURL { detail["author"] = ["imageUrl": authorImageURL] }
         let json: [String: Any] = ["plugin": ["id": "ch_github", "catalog": catalog, "local": local], "detail": detail]
@@ -28,37 +28,37 @@ final class ChatPluginRecommendationTests: XCTestCase {
 
     func testArtworkPrefersTheInstalledPluginIconThenTheListingLogo() throws {
         XCTAssertEqual(
-            try self.listing(installed: true, pluginID: "github", imageURL: "https://clawhub.ai/github.png").artwork,
-            .installed(pluginID: "github", catalogURL: "https://clawhub.ai/github.png"))
+            try self.listing(installed: true, pluginID: "github", imageURL: "https://aurohub.ai/github.png").artwork,
+            .installed(pluginID: "github", catalogURL: "https://aurohub.ai/github.png"))
         XCTAssertEqual(
             try self.listing(
                 installed: false,
-                imageURL: "https://clawhub.ai/github.png",
-                authorImageURL: "https://clawhub.ai/o.png").artwork,
-            .catalog("https://clawhub.ai/github.png"))
+                imageURL: "https://aurohub.ai/github.png",
+                authorImageURL: "https://aurohub.ai/o.png").artwork,
+            .catalog("https://aurohub.ai/github.png"))
         XCTAssertEqual(
-            try self.listing(installed: false, authorImageURL: "https://clawhub.ai/o.png").artwork,
-            .catalog("https://clawhub.ai/o.png"))
+            try self.listing(installed: false, authorImageURL: "https://aurohub.ai/o.png").artwork,
+            .catalog("https://aurohub.ai/o.png"))
         XCTAssertNil(try self.listing(installed: false).artwork)
     }
 
     func testOnlyUninstalledOfficialPluginsOfferInstall() throws {
         XCTAssertEqual(
             try self.listing(installed: false).installParams?["packageName"]?.value as? String,
-            "@o/github")
+            "@aurotrone/github")
         XCTAssertNil(try self.listing(installed: false, official: false).installParams)
         XCTAssertNil(try self.listing(installed: true, pluginID: "github").installParams)
     }
 
     func testInstallPinsTheReleaseTheListingShowed() throws {
         let params = try XCTUnwrap(self.listing(installed: false, version: "1.2.0").installParams)
-        XCTAssertEqual(params["packageName"]?.value as? String, "@o/github")
+        XCTAssertEqual(params["packageName"]?.value as? String, "@aurotrone/github")
         XCTAssertEqual(params["version"]?.value as? String, "1.2.0")
         XCTAssertNil(try self.listing(installed: false).installParams?["version"])
         let action = try XCTUnwrap(self.listing(
             installed: false,
             version: "1.2.0",
-            install: ["source": "clawhub", "packageName": "@o/github"]).installParams)
+            install: ["source": "aurohub", "packageName": "@aurotrone/github"]).installParams)
         XCTAssertEqual(action["version"]?.value as? String, "1.2.0")
         let official = try XCTUnwrap(self.listing(
             installed: false,

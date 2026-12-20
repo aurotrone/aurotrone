@@ -498,8 +498,8 @@ describe("quarantine health", () => {
 
   function makeQuarantine(overrides: Partial<Parameters<typeof recordPersisted>[0]> = {}) {
     return {
-      engineId: "lossless-claw",
-      owner: "plugin:lossless-claw",
+      engineId: "lossless-auro",
+      owner: "plugin:lossless-auro",
       operation: "bootstrap",
       reason: "current process failure",
       failedAt: new Date(123),
@@ -525,15 +525,15 @@ describe("quarantine health", () => {
   it("invalidates empty health receipts after worker and native registrations", async () => {
     await withStateDirEnv("o-context-engine-health-receipt-", async () => {
       await recordPersisted(makeQuarantine({ engineId: "other" }));
-      await clearPersisted("lossless-claw", process.pid);
+      await clearPersisted("lossless-auro", process.pid);
       const write = recordPersisted(makeQuarantine());
-      await clearPersisted("lossless-claw", process.pid);
+      await clearPersisted("lossless-auro", process.pid);
       await write;
       expect((await listPersisted()).map((record) => record.engineId)).toEqual(["other"]);
 
-      await clearPersisted("lossless-claw", process.pid);
+      await clearPersisted("lossless-auro", process.pid);
       seedRecord({ reason: "native registration" });
-      await clearPersisted("lossless-claw", process.pid);
+      await clearPersisted("lossless-auro", process.pid);
       expect((await listPersisted()).map((record) => record.engineId)).toEqual(["other"]);
     });
   });
@@ -634,7 +634,7 @@ describe("quarantine health", () => {
           processStartTime: getProcessStartTime(siblingProcessId),
         });
         if (scope === "engine") {
-          await clearPersisted("lossless-claw", process.pid);
+          await clearPersisted("lossless-auro", process.pid);
         } else {
           await resetQuarantine();
         }

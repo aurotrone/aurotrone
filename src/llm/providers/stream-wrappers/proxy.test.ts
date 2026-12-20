@@ -1,5 +1,5 @@
-import { createAiTransportHost, runWithAiTransportHost } from "@o/ai";
-import { buildOpenAICompletionsParams } from "@o/ai/transports";
+import { createAiTransportHost, runWithAiTransportHost } from "@aurotrone/ai";
+import { buildOpenAICompletionsParams } from "@aurotrone/ai/transports";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import type { Model } from "o/plugin-sdk/llm";
 import { createAssistantMessageEventStream } from "o/plugin-sdk/llm";

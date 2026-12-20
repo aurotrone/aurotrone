@@ -1,5 +1,5 @@
-import { estimateStringTokenPressure } from "@o/normalization-core/cjk-chars";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { estimateStringTokenPressure } from "@aurotrone/normalization-core/cjk-chars";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { isDecisionAssistanceEligible } from "../../agents/decision-assistance.js";
 import { buildBootstrapContextForFiles } from "../../agents/embedded-agent-helpers/bootstrap.js";
 import { resolveRunEntryCandidateRoute } from "../../agents/embedded-agent-runner/run-entry-runtime.js";

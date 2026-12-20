@@ -33,7 +33,7 @@ describe("catalog augment owners", () => {
   it("loads no bundled augmenter without input", () => {
     expect(listAugmenters({})).toEqual({
       withInput: [],
-      withoutInput: ["clawrouter", "ollama", "rerank"],
+      withoutInput: ["aurorouter", "ollama", "rerank"],
     });
   });
 
@@ -55,16 +55,16 @@ describe("catalog augment owners", () => {
     },
   );
 
-  it("loads clawrouter for a configured row or a credentialed provider", () => {
+  it("loads aurorouter for a configured row or a credentialed provider", () => {
     expect(
       augmenters(
-        providerConfig("clawrouter", {
-          baseUrl: "https://clawrouter.invalid/v1",
+        providerConfig("aurorouter", {
+          baseUrl: "https://aurorouter.invalid/v1",
           models: [modelDefinition("openai/gpt-6-luna")],
         }),
       ),
-    ).toEqual(["clawrouter"]);
-    expect(augmenters({}, ["clawrouter"])).toEqual(["clawrouter"]);
+    ).toEqual(["aurorouter"]);
+    expect(augmenters({}, ["aurorouter"])).toEqual(["aurorouter"]);
   });
 
   it("loads a bundled owner without input only when its static manifest rows publish", () => {

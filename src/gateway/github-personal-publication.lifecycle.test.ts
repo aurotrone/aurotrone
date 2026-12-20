@@ -6,7 +6,7 @@ import {
   persistPublicationTestSession,
 } from "./github-publication.test-support.js";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import {
   applySessionEntryLifecycleMutation,

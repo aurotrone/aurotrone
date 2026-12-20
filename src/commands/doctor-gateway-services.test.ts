@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { err, ok } from "@o/normalization-core/result";
+import { err, ok } from "@aurotrone/normalization-core/result";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../config/config.js";
 import type { ServiceConfigAudit } from "../daemon/service-audit.js";

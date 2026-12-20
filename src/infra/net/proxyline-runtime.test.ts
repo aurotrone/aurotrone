@@ -17,7 +17,7 @@ it("keeps optional proxy helpers cold until an agent is requested", () => {
       let resolutions = 0;
       const hook = registerHooks({
         resolve(specifier, context, nextResolve) {
-          if (specifier === "@o/proxyline") {
+          if (specifier === "@aurotrone/proxyline") {
             resolutions++;
           }
           return nextResolve(specifier, context);

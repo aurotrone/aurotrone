@@ -177,7 +177,7 @@ it.each([false, true])("selects the channel CLI entry (forced runtime: %s)", asy
     id,
     channels: [id],
     packageJson: {
-      name: `@o/${id}`,
+      name: `@aurotrone/${id}`,
       aurotrone: {
         extensions: ["./index.cjs"],
         setupEntry: full ? "./setup-entry.cjs" : undefined,

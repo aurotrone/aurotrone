@@ -1,6 +1,6 @@
-import { isContextOverflow } from "@o/ai/internal/runtime";
-import { isProviderRefusalAssistantError } from "@o/llm-core/diagnostics";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { isContextOverflow } from "@aurotrone/ai/internal/runtime";
+import { isProviderRefusalAssistantError } from "@aurotrone/llm-core/diagnostics";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type {
   ContextEngineRuntimeContext,
   ContextEngineRuntimeSettings,

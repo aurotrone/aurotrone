@@ -1,4 +1,4 @@
-import type { ConversationListItem } from "@o/gateway-protocol";
+import type { ConversationListItem } from "@aurotrone/gateway-protocol";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

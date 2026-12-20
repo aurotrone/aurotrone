@@ -191,7 +191,7 @@ export async function seedDeferredPluginSessionSource(
         reason: "The configured plugin is not installed.",
         command:
           pluginId === "codex"
-            ? "aurotrone plugins install @o/codex"
+            ? "aurotrone plugins install @aurotrone/codex"
             : "aurotrone plugins install @example/fixture-plugin",
         ...(layout === "external" ? { configPaths: [["session", "store"]] } : {}),
       },

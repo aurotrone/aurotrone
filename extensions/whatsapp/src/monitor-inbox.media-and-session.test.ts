@@ -77,7 +77,7 @@ describe("web monitor inbox", () => {
         ephemeralMessage: {
           message: {
             extendedTextMessage: {
-              text: "oh hey @Clawd UK !",
+              text: "oh hey @Aurod UK !",
               contextInfo: { mentionedJid: ["123@s.whatsapp.net"] },
             },
           },
@@ -95,7 +95,7 @@ describe("web monitor inbox", () => {
             jids: ["123@s.whatsapp.net"],
           }),
         }),
-        payload: expect.objectContaining({ body: "oh hey @Clawd UK !" }),
+        payload: expect.objectContaining({ body: "oh hey @Aurod UK !" }),
         platform: expect.objectContaining({ senderE164: "+888" }),
       }),
     );

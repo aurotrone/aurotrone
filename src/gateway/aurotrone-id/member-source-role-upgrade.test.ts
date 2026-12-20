@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it } from "vitest";
 import { setRuntimeConfigSnapshot } from "../../config/runtime-snapshot.js";
 import { replaceSessionEntry } from "../../config/sessions/session-accessor.js";
@@ -25,8 +25,8 @@ import type { OperatorRunRecoverySnapshot } from "../operator-run-recovery-sourc
 import { restoreGatewayQueuedOperatorRecovery } from "../operator-run-recovery.js";
 import { createContext } from "../server-plugin-in-process-dispatch.test-support.js";
 import { createOIdAuthority } from "./authority.js";
-import { writeStoredClaw } from "./claw-store.js";
-import { fullClaw } from "./claw-store.test-support.js";
+import { writeStoredAuro } from "./auro-store.js";
+import { fullAuro } from "./auro-store.test-support.js";
 import {
   setOIdMemberAccountLookup,
   setOIdTunnelPrincipalLookup,
@@ -55,7 +55,7 @@ it("imports null-assigned saved member work and admits it under current policy",
       accountId: "legacy",
       role: "operator",
       peerKey: `iroh:${"ac".repeat(32)}`,
-      authority: { clawId: "legacy-claw", rootPub: "legacy-root", listedSeq: 1 },
+      authority: { auroId: "legacy-auro", rootPub: "legacy-root", listedSeq: 1 },
     } satisfies OIdTunnelPrincipal;
     setOIdMemberAccountLookup((accountId) => accountId === principal.accountId);
     setOIdTunnelPrincipalLookup(() => principal);
@@ -166,7 +166,7 @@ it("imports null-assigned saved member work and admits it under current policy",
     context.resolveGatewayContext = () => context;
     let cron: CronService | undefined;
     try {
-      const record = fullClaw();
+      const record = fullAuro();
       record.authority!.members = {
         legacy: { ...Object.values(record.authority!.members)[0]!, role: "operator" },
       };
@@ -174,7 +174,7 @@ it("imports null-assigned saved member work and admits it under current policy",
       record.invite_reports = {};
       record.member_approved_at = { legacy: 1 };
       delete record.member_profile_roles;
-      await writeStoredClaw(record);
+      await writeStoredAuro(record);
       const membership = createOIdAuthority();
       await membership.load();
       await closeOStateDatabaseAsync();

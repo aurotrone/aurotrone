@@ -2,7 +2,7 @@ import {
   MermaidTransientError,
   renderMermaidSvg,
   type MermaidTheme,
-} from "@o/mermaid-renderer";
+} from "@aurotrone/mermaid-renderer";
 import type { JSX as SolidJSX } from "@solidjs/web";
 import {
   createEffect,

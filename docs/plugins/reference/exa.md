@@ -14,8 +14,8 @@ Adds web search provider support.
 
 ## Distribution
 
-- Package: `@o/exa-plugin`
-- Install route: npm or ClawHub: `@o/exa-plugin`
+- Package: `@aurotrone/exa-plugin`
+- Install route: npm or AuroHub: `@aurotrone/exa-plugin`
 
 ## Surface
 

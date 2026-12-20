@@ -14,8 +14,8 @@ Aurotrone Featherless AI provider plugin.
 
 ## Distribution
 
-- Package: `@o/featherless-provider`
-- Install route: npm or ClawHub: `@o/featherless-provider`
+- Package: `@aurotrone/featherless-provider`
+- Install route: npm or AuroHub: `@aurotrone/featherless-provider`
 
 ## Surface
 

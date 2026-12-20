@@ -145,5 +145,5 @@ const rule =
   };
 rule.ruleName = ruleName;
 rule.messages = messages;
-rule.meta = { url: "https://github.com/o/o/tree/main/config" };
+rule.meta = { url: "https://github.com/aurotrone/aurotrone/tree/main/config" };
 export default stylelint.createPlugin(ruleName, rule);

@@ -1,4 +1,4 @@
-import { validateChatSendParams } from "@o/gateway-protocol";
+import { validateChatSendParams } from "@aurotrone/gateway-protocol";
 import type { BrowserContextOptions, Locator, Page } from "playwright";
 import { assert, expect, it } from "vitest";
 import { storedChatOutboxScopeKey } from "../lib/chat/outbox-store.ts";

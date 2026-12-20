@@ -1,14 +1,14 @@
 {
-  "name": "@o/mxc-sandbox",
+  "name": "@aurotrone/mxc-sandbox",
   "version": "2026.12.15",
   "description": "Aurotrone MXC sandbox execution plugin for MXC-capable hosts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "dependencies": {
     "@microsoft/mxc-sdk": "0.9.0",
@@ -19,8 +19,8 @@
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/mxc-sandbox",
-      "npmSpec": "@o/mxc-sandbox",
+      "aurohubSpec": "aurohub:@aurotrone/mxc-sandbox",
+      "npmSpec": "@aurotrone/mxc-sandbox",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.6.11"
     },
@@ -38,7 +38,7 @@
       ]
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

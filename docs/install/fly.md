@@ -25,7 +25,7 @@ read_when:
 <Steps>
   <Step title="Create the Fly app">
     ```bash
-    git clone https://github.com/o/o.git
+    git clone https://github.com/aurotrone/aurotrone.git
     cd aurotrone
 
     # pick your own name

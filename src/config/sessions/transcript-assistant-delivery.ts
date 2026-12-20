@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { stripMixedSilentReplyTokens } from "../../auto-reply/reply/mixed-silent-reply-tokens.js";
 import type { AssistantDeliveryTtsFacts, AssistantHistoryMessage } from "../../llm/types.js";
 import { readAssistantTextBlocksForPhase } from "../../shared/chat-message-content.js";

@@ -1,5 +1,5 @@
 import "./doctor-health.test-support.js";
-import { createRetainedOperation } from "@o/worker-runtime/lifecycle";
+import { createRetainedOperation } from "@aurotrone/worker-runtime/lifecycle";
 import { expect, it, vi } from "vitest";
 import { runCommandWithRuntime } from "../cli/cli-utils.js";
 import { doctorCommand } from "../commands/doctor.js";

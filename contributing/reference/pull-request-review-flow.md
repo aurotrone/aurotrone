@@ -1,19 +1,19 @@
 ---
-summary: "How Barnacle and ClawSweeper feedback helps move Aurotrone pull requests through review."
+summary: "How Barnacle and AuroSweeper feedback helps move Aurotrone pull requests through review."
 read_when:
   - Preparing local review before opening or updating a PR
-  - Following up after Barnacle or ClawSweeper feedback
-  - Asking ClawSweeper for review
-  - Debugging Barnacle, ClawSweeper, stale labels, or auto-closures
+  - Following up after Barnacle or AuroSweeper feedback
+  - Asking AuroSweeper for review
+  - Debugging Barnacle, AuroSweeper, stale labels, or auto-closures
 title: "Pull request review flow"
 sidebarTitle: "PR review flow"
 ---
 
 This page explains the review flow after you open or update an Aurotrone pull
-request: what Barnacle and ClawSweeper do, how to improve the PR from their
+request: what Barnacle and AuroSweeper do, how to improve the PR from their
 feedback, and what to check when automation stays quiet.
 
-Barnacle and ClawSweeper help maintainers keep the review queue usable. They do
+Barnacle and AuroSweeper help maintainers keep the review queue usable. They do
 not replace maintainer judgment.
 
 ## Simplification before publication
@@ -54,14 +54,14 @@ its focused validation first, then address actionable review findings together.
 
 | Author      | Review route                                                                                                                                                     |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Maintainer  | Run local ClawSweeper on the final committed range. If it is unavailable, run local autoreview, then request one hosted ClawSweeper review when the PR is ready. |
-| Contributor | Local autoreview is strongly encouraged. Local ClawSweeper is an optional alternative with its own setup and model usage.                                        |
+| Maintainer  | Run local AuroSweeper on the final committed range. If it is unavailable, run local autoreview, then request one hosted AuroSweeper review when the PR is ready. |
+| Contributor | Local autoreview is strongly encouraged. Local AuroSweeper is an optional alternative with its own setup and model usage.                                        |
 
 For this route, maintainers are organization owners or people with effective
 repository `maintain` or `admin` access. Organization membership or repository
 `write` access alone does not qualify.
 
-A completed local ClawSweeper review does not require routine autoreview or a
+A completed local AuroSweeper review does not require routine autoreview or a
 duplicate hosted review. This route does not replace required independent
 review, CI, security approval, release review, or the native maintainer workflow.
 Maintainers may request missing review or validation evidence before reviewing
@@ -79,7 +79,7 @@ exceptions are "Decide authority once" in the root `AGENTS.md`.
   Read the full installed skill. After source updates, reinstall copy-mode skills
   using that setup guide. The helper's `--version` identifies its content, not a
   release or trusted proof of execution.
-- **ClawSweeper:** use the public [source-checkout setup and local skill](https://github.com/aurotrone/clawsweeper/blob/main/.agents/skills/local-clawsweeper-review/SKILL.md).
+- **AuroSweeper:** use the public [source-checkout setup and local skill](https://github.com/aurotrone/aurosweeper/blob/main/.agents/skills/local-aurosweeper-review/SKILL.md).
   Its committed-range mode requires a clean checkout. Follow the documented
   target-directory and base selection instead of changing the branch under review.
   This is a source workflow, not an npm or Homebrew package installation.
@@ -117,7 +117,7 @@ Barnacle may act when:
 - a PR has no useful evidence;
 - a docs-only, test-only, refactor-only, CI-only, or infra change lacks linked
   maintainer context;
-- a change looks like it belongs in ClawHub or a plugin instead of core;
+- a change looks like it belongs in AuroHub or a plugin instead of core;
 - a branch carries unrelated work;
 - an author has more than 20 open PRs.
 
@@ -127,19 +127,19 @@ run contributor code.
 Most routing labels are maintainer or automation signals, so contributors do
 not need to add labels themselves.
 
-## ClawSweeper
+## AuroSweeper
 
-ClawSweeper is the AI-assisted review and maintenance bot for Aurotrone
+AuroSweeper is the AI-assisted review and maintenance bot for Aurotrone
 repositories. It can review PRs, evaluate proof, and leave durable review comments.
 Repair and automerge commands are retired.
 
-A positive ClawSweeper result is supporting evidence, not maintainer approval.
+A positive AuroSweeper result is supporting evidence, not maintainer approval.
 Maintainers still decide whether and when a PR is ready to merge.
 
-ClawSweeper is queue-based. When the repository enables automatic review, it posts a short
+AuroSweeper is queue-based. When the repository enables automatic review, it posts a short
 receipt when you open a non-draft PR or mark a draft ready for review. The review
 itself still waits for a queue slot. Do not expect an immediate review after opening a
-PR or adding a review request. Label updates after a ClawSweeper run can also
+PR or adding a review request. Label updates after a AuroSweeper run can also
 take time.
 
 The initial automatic review runs once. Later pushes, description edits,
@@ -156,32 +156,32 @@ route, a maintainer, or the user requires another hosted review, complete the br
 PR description, and proof first. Request it with one new PR comment:
 
 ```text
-@clawsweeper re-review
+@aurosweeper re-review
 ```
 
-PR authors can also use `@clawsweeper re-run`; users with repository write
+PR authors can also use `@aurosweeper re-run`; users with repository write
 access can use either command on any open item. The plain
-`@clawsweeper review` command is maintainer-only. Be patient: asking again
+`@aurosweeper review` command is maintainer-only. Be patient: asking again
 before the requested changes are present just adds queue noise.
 
 When the user explicitly requires hosted review, check that the resulting review
 covers the current head and PR description. Intake success alone does not satisfy
-that request. Otherwise, follow the native workflow's advisory ClawSweeper policy.
+that request. Otherwise, follow the native workflow's advisory AuroSweeper policy.
 
-When ClawSweeper leaves review conversations, treat them like normal review
+When AuroSweeper leaves review conversations, treat them like normal review
 feedback and use the follow-up checklist below.
 
 If a human contributor or maintainer has taken over the PR and is actively
-working on it, do not summon ClawSweeper or otherwise work on the PR at the same
+working on it, do not summon AuroSweeper or otherwise work on the PR at the same
 time. Let the human review or repair finish first. If activity stops, check
 whether the author was asked to provide proof or make other updates.
 
 ## Improve a PR during review
 
-Once Barnacle, ClawSweeper, or a maintainer responds, use that feedback as the
+Once Barnacle, AuroSweeper, or a maintainer responds, use that feedback as the
 next-step checklist for the PR.
 
-1. Read ClawSweeper's `Rank-up moves:` and `Proof guidance:` as the action list
+1. Read AuroSweeper's `Rank-up moves:` and `Proof guidance:` as the action list
    for that PR. Ratings and labels are review signals, not fixed merge targets.
 2. Push the requested code or docs change, and update the PR description when
    the problem, solution, user impact, or evidence has changed.
@@ -190,7 +190,7 @@ next-step checklist for the PR.
    conversation open only when you need maintainer or reviewer judgment.
 5. Ask for a re-review only when needed and after the branch, PR description,
    evidence, and relevant CI results are current. Check for a pending request first.
-6. Keep discussion on the PR when possible. Move to `#clawtributors` on Discord
+6. Keep discussion on the PR when possible. Move to `#aurotributors` on Discord
    only when the PR needs maintainer coordination, automation appears blocked,
    or the next decision is hard to settle in GitHub comments. Include the PR
    link, current status, and the specific question or remaining evidence.
@@ -293,7 +293,7 @@ local investigation does not authorize a CI exception.
 
 Automation may stay quiet when a maintainer is already handling the item, a
 review request is still queued, the event is routine, or the
-ClawSweeper lane is not configured for the requested action.
+AuroSweeper lane is not configured for the requested action.
 
 It may also avoid action when a trusted workflow would need to run untrusted
 contributor code. In that case, maintainers use normal review or a safer
@@ -319,7 +319,7 @@ is broken. The wrapper checks Git with a 10-second deadline and prints the selec
 path and Xcode recovery hint on failure. API rate-limit failures identify the
 resource used and show both GraphQL and REST core balances and reset times.
 
-If ClawSweeper does not respond immediately, wait before retrying. The service is
+If AuroSweeper does not respond immediately, wait before retrying. The service is
 queue-based, and repeated comments or label changes can make the thread harder
 to review without making the queue faster.
 
@@ -330,21 +330,21 @@ Before asking for help, check:
 - CI has finished, or the PR body explains why any remaining failure is
   unrelated to the PR;
 - the latest review request was made as a PR comment:
-  `@clawsweeper re-review`;
+  `@aurosweeper re-review`;
 - a maintainer or contributor is not already actively working on the PR;
-- the latest request is not still within the normal ClawSweeper queue delay.
+- the latest request is not still within the normal AuroSweeper queue delay.
 
-If there is still no ClawSweeper response several hours after the PR is current,
-or if the PR appears blocked by automation, ask in `#clawtributors` on Discord.
+If there is still no AuroSweeper response several hours after the PR is current,
+or if the PR appears blocked by automation, ask in `#aurotributors` on Discord.
 Include the PR link, what you expected, when you asked, and what changed since
 the last bot comment.
 
 ## Forking the automation
 
-Projects that want similar review automation can study or fork ClawSweeper:
+Projects that want similar review automation can study or fork AuroSweeper:
 
-- [aurotrone/clawsweeper](https://github.com/aurotrone/clawsweeper)
-- [ClawSweeper docs](https://clawsweeper.bot/)
+- [aurotrone/aurosweeper](https://github.com/aurotrone/aurosweeper)
+- [AuroSweeper docs](https://aurosweeper.bot/)
 
 ## Related
 

@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { maxBytesForKind } from "@o/media-core/constants";
+import { maxBytesForKind } from "@aurotrone/media-core/constants";
 import {
   afterAll,
   beforeAll,

@@ -142,29 +142,29 @@ it("lists the router's Claude model with router credentials despite a direct CLI
     cfg: {
       agents: {
         defaults: {
-          model: "clawrouter/google/example",
+          model: "aurorouter/google/example",
           models: {
             [opus]: { agentRuntime: { id: "claude-cli" } },
-            [`clawrouter/${opus}`]: {},
+            [`aurorouter/${opus}`]: {},
           },
         },
       },
     },
     catalog: [
       providerCatalogEntry("anthropic", "claude-opus-5"),
-      providerCatalogEntry("clawrouter", opus),
+      providerCatalogEntry("aurorouter", opus),
     ],
     catalogComplete: true,
     preparedAuthStore: {
       version: 1,
       profiles: {
-        router: { type: "api_key", provider: "clawrouter", key: "synthetic-router-key" },
+        router: { type: "api_key", provider: "aurorouter", key: "synthetic-router-key" },
       },
     },
     view: "default",
   });
   expect(
-    result.models.find((row) => row.provider === "clawrouter" && row.id === opus),
+    result.models.find((row) => row.provider === "aurorouter" && row.id === opus),
   ).toMatchObject({
     available: true,
     agentRuntime: { id: "aurotrone" },

@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AgentMessage } from "../../types.js";
 
 export const BACKGROUND_RESULT_PLACEMENT_CUSTOM_TYPE = "o.background-result-placement";

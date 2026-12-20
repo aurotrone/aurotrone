@@ -5,7 +5,7 @@ organization API key. The plugin discovers account-visible models and supports
 native Pi message streaming, reasoning, images on supported models, and tool calls.
 
 ```bash
-aurotrone plugins install @o/radius-provider
+aurotrone plugins install @aurotrone/radius-provider
 aurotrone models auth login --provider radius --method oauth --set-default
 aurotrone models list --provider radius --refresh
 ```

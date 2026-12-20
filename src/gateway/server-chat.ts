@@ -1,5 +1,5 @@
 import { performance } from "node:perf_hooks";
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import { GATEWAY_CLIENT_CAPS } from "../../packages/gateway-protocol/src/client-info.js";
 import type { ChatEvent } from "../../packages/gateway-protocol/src/schema/logs-chat.js";
 import { isAgentLifecycleYieldedWaiting } from "../agents/agent-lifecycle-parent-state.js";

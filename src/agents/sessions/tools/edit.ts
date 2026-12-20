@@ -4,9 +4,9 @@ import {
   readFile as fsReadFile,
   writeFile as fsWriteFile,
 } from "node:fs/promises";
-import { repairJson } from "@o/ai/internal/runtime";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { repairJson } from "@aurotrone/ai/internal/runtime";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { hasErrnoCode } from "../../../infra/errno.js";
 import { decodeUtf8Input } from "../../../infra/utf8-input.js";
 import type { AgentTool } from "../../runtime/index.js";

@@ -1,7 +1,7 @@
 import path from "node:path";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { EXEC_TIMEOUT_RETRY_GUIDANCE } from "../../../../src/agents/bash-tools.exec-output.js";
 import { stripInternalRuntimeContext } from "../../../../src/agents/internal-runtime-context.js";
 import { isHeartbeatUserMessage } from "../../../../src/auto-reply/heartbeat-filter.js";

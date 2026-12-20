@@ -5,8 +5,8 @@ import {
   copyFileDescriptorSync,
   copyRootFileSync,
   createFileSync,
-} from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
+} from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import { openRootFileSync } from "../infra/boundary-file-read.js";
 import { hasErrnoCode } from "../infra/errno.js";
 import {

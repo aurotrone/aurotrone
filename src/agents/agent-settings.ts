@@ -1,4 +1,4 @@
-import { floorPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { floorPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { OConfig } from "../config/types.o.js";
 import { resolveEffectiveCompactionReserveTokens } from "./agent-compaction-constants.js";
 import type { SettingsManager } from "./sessions/settings-manager.js";

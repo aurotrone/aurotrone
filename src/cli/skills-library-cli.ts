@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import * as fs from "node:fs/promises";
 import path from "node:path";
-import { readRegularFile } from "@o/fs-safe/advanced";
+import { readRegularFile } from "@aurotrone/fs-safe/advanced";
 import { Option, type Command } from "commander";
 import {
   SKILL_LIBRARY_MAX_BUNDLE_BYTES,
@@ -31,7 +31,7 @@ type LibraryOptions = GatewayRpcOpts & {
   slug?: string;
   expectedRevision?: string;
   revision?: string;
-  clawhub?: boolean;
+  aurohub?: boolean;
   version?: string;
   scope?: "mine" | "team" | "all";
   deleteFile?: string[];
@@ -250,26 +250,26 @@ export function registerSkillsLibraryCli(skills: Command): void {
       ),
     );
 
-  leaf("import", "Privately import a local bundle, ZIP, or ClawHub skill")
-    .argument("<source>", "Local path or ClawHub reference with --clawhub")
+  leaf("import", "Privately import a local bundle, ZIP, or AuroHub skill")
+    .argument("<source>", "Local path or AuroHub reference with --aurohub")
     .requiredOption("--slug <slug>", "Destination name in your personal library")
-    .option("--clawhub", "Read source from ClawHub; never publishes your files", false)
-    .option("--version <version>", "ClawHub version")
+    .option("--aurohub", "Read source from AuroHub; never publishes your files", false)
+    .option("--version <version>", "AuroHub version")
     .action((source: string, opts: LibraryOptions & { slug: string }, command: Command) =>
       execute(
         command,
         async (rpc) => {
-          if (opts.version && !opts.clawhub) {
-            throw new Error("--version requires --clawhub.");
+          if (opts.version && !opts.aurohub) {
+            throw new Error("--version requires --aurohub.");
           }
-          if (opts.clawhub) {
+          if (opts.aurohub) {
             return callGatewayFromCliWithTransport<SkillsLibraryReceipt>(
               "skills.library.import",
               rpc,
               {
                 slug: opts.slug,
                 source: {
-                  kind: "clawhub",
+                  kind: "aurohub",
                   slug: source,
                   ...(opts.version ? { version: opts.version } : {}),
                 },

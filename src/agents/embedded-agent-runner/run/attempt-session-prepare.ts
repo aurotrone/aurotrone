@@ -1,4 +1,4 @@
-import { isOpenAIResponsesApi } from "@o/ai/transports";
+import { isOpenAIResponsesApi } from "@aurotrone/ai/transports";
 import { getOwnedSessionTranscriptReader } from "../../../config/sessions/transcript-write-context.js";
 import { AUROTRONE_EMBEDDED_CONTEXT_ENGINE_HOST } from "../../../context-engine/host-compat.js";
 import type { ContextEngine } from "../../../context-engine/types.js";

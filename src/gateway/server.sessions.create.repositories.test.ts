@@ -86,7 +86,7 @@ test("sessions.create retains a cloud repository across replay without creating 
   expect(listed.payload?.sessions.find((row) => row.key === key)).toMatchObject({
     repositoryWorkspaceId: entry.repositoryWorkspaceId,
     repository: {
-      url: "https://github.com/o/o.git",
+      url: "https://github.com/aurotrone/aurotrone.git",
       ref: "release/next",
       branch: expect.stringMatching(/^aurotrone\//u),
     },
@@ -164,9 +164,9 @@ test("sessions.create retains a cloud repository across replay without creating 
 test("repository branches preserve their prefix on replay and use the current prefix on fork", async () => {
   const { storePath } = await createSessionStoreDir();
   const { getRuntimeConfig } = await getGatewayConfigModule();
-  let config = { ...getRuntimeConfig(), repositoryBranchPrefix: "clawson" };
+  let config = { ...getRuntimeConfig(), repositoryBranchPrefix: "auroson" };
   const options = { ...controlUiClient, context: { getRuntimeConfig: () => config } };
-  const repository = { url: "https://github.com/o/o.git", ref: "main" };
+  const repository = { url: "https://github.com/aurotrone/aurotrone.git", ref: "main" };
   const created = await directSessionReq<{
     key: string;
     entry: { sessionId: string; repositoryWorkspaceId: string };
@@ -199,7 +199,7 @@ test("repository branches preserve their prefix on replay and use the current pr
   }>("sessions.list", { agentId: "main", limit: 100 }, options);
   expect(listed.ok, JSON.stringify(listed.error)).toBe(true);
   expect(listed.payload?.sessions.find((row) => row.key === key)?.repository?.branch).toBe(
-    `clawson/${entry.repositoryWorkspaceId}`,
+    `auroson/${entry.repositoryWorkspaceId}`,
   );
   const forkRow = listed.payload?.sessions.find((row) => row.key === forked.payload?.sessionKey);
   expect(forkRow?.repositoryWorkspaceId).toEqual(expect.any(String));
@@ -210,7 +210,7 @@ test("repository branches preserve their prefix on replay and use the current pr
 test.each([
   { repository: { url: "file:///tmp/repository" } },
   {
-    repository: { url: "https://github.com/o/o.git", ref: "--upload-pack=anything" },
+    repository: { url: "https://github.com/aurotrone/aurotrone.git", ref: "--upload-pack=anything" },
   },
   { worktree: true },
   { message: "Start before dispatch" },
@@ -222,7 +222,7 @@ test.each([
       "sessions.create",
       {
         agentId: "main",
-        repository: { url: "https://github.com/o/o.git" },
+        repository: { url: "https://github.com/aurotrone/aurotrone.git" },
         ...options,
       },
       controlUiClient,

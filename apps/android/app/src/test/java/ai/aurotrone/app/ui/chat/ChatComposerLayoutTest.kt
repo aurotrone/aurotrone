@@ -49,8 +49,8 @@ import ai.o.app.ui.FoldAwareContent
 import ai.o.app.ui.TabletopPaneBounds
 import ai.o.app.ui.UnifiedChatShellScreen
 import ai.o.app.ui.WindowDisplayFeatureSnapshot
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.testFold
 import ai.o.app.voice.TalkModeManager
 import android.Manifest
@@ -432,7 +432,7 @@ class ChatComposerLayoutTest {
       editor.performTextReplacement("")
       val surface = composeRule.onNodeWithTag("chat-composer-surface").getUnclippedBoundsInRoot()
       val empty = editor.getUnclippedBoundsInRoot()
-      val hint = composeRule.onNodeWithText(nativeString("Message \$agentName", "Molty"), useUnmergedTree = true)
+      val hint = composeRule.onNodeWithText(nativeString("Message \$agentName", "Auro"), useUnmergedTree = true)
       val hintBounds = hint.getUnclippedBoundsInRoot()
       val hintLayouts = mutableListOf<TextLayoutResult>()
       hint.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(hintLayouts)) }
@@ -1573,7 +1573,7 @@ class ChatComposerLayoutTest {
     listOf(1.3f, 1.5f, 2f).forEach { scale ->
       composeRule.runOnIdle { fontScale.value = scale }
       editor.performTextReplacement("")
-      composeRule.onNodeWithText(nativeString("Message \$agentName", "Molty"), useUnmergedTree = true).assertIsDisplayed()
+      composeRule.onNodeWithText(nativeString("Message \$agentName", "Auro"), useUnmergedTree = true).assertIsDisplayed()
       val blank = editor.getUnclippedBoundsInRoot()
       assertComposerControlsVisible(talkActive = true)
       composeRule.onNodeWithText("GPT-5.2", useUnmergedTree = true).assertIsDisplayed()
@@ -2325,7 +2325,7 @@ class ChatComposerLayoutTest {
         if (mounted.value) {
           val activity = requireNotNull(LocalActivity.current)
           SideEffect { chatActivity = activity }
-          ClawDesignTheme {
+          AuroDesignTheme {
             Box(Modifier.size(720.dp)) {
               ChatScreen(
                 viewModel = model,
@@ -4212,7 +4212,7 @@ class ChatComposerLayoutTest {
     var committedId: String? = null
     val selectedId = mutableStateOf("off")
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatEffortSliderControl(
           options = options,
           selectedId = selectedId.value,
@@ -4247,7 +4247,7 @@ class ChatComposerLayoutTest {
       )
     var attemptedId: String? = null
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatEffortSliderControl(
           options = options,
           selectedId = "off",
@@ -4270,7 +4270,7 @@ class ChatComposerLayoutTest {
     val selectedId = mutableStateOf("off")
     val options = listOf(ChatThinkingLevelOption("off", "Off"), ChatThinkingLevelOption("high", "High"))
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatEffortSliderControl(options, selectedId.value, true) { selectedId.value = it }
       }
     }
@@ -4293,7 +4293,7 @@ class ChatComposerLayoutTest {
         ChatThinkingLevelOption("high", "High"),
       )
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatEffortSliderControl(options, selectedId.value, true) { selectedId.value = it }
       }
     }
@@ -4305,7 +4305,7 @@ class ChatComposerLayoutTest {
   @Test
   fun singleEffortOptionDoesNotClaimAnUnknownSelection() {
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatEffortSliderControl(
           options = listOf(ChatThinkingLevelOption(id = "high", label = "High")),
           selectedId = "future-effort",
@@ -6607,10 +6607,10 @@ class ChatComposerLayoutTest {
           LocalLayoutDirection provides layoutDirection(),
           LocalChatImageDecodeDispatcher provides imageDecodeDispatcher,
         ) {
-          ClawDesignTheme {
-            renderedCanvasColor = ClawTheme.colors.canvas
-            renderedSheetColor = ClawTheme.colors.surface
-            renderedPopoverColor = ClawTheme.colors.surfaceRaised
+          AuroDesignTheme {
+            renderedCanvasColor = AuroTheme.colors.canvas
+            renderedSheetColor = AuroTheme.colors.surface
+            renderedPopoverColor = AuroTheme.colors.surfaceRaised
             renderedDensity = LocalDensity.current
             Box(if (displayFeatures != null) Modifier.fillMaxSize() else Modifier, contentAlignment = AbsoluteAlignment.TopLeft) {
               // The default viewport models a portrait phone after its IME opens.
@@ -6618,7 +6618,7 @@ class ChatComposerLayoutTest {
                 Modifier
                   .absoluteOffset { viewportOffset() }
                   .size(width = currentViewportWidth(), height = viewportHeight())
-                  .background(ClawTheme.colors.canvas)
+                  .background(AuroTheme.colors.canvas)
                   .clipToBounds()
                   .testTag("chat-viewport"),
               ) {

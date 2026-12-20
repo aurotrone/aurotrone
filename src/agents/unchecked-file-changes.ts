@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readApplyPatchSummary } from "./apply-patch-summary.js";
 import type { ToolOutcomeObservation } from "./tool-outcome-observation.js";
 

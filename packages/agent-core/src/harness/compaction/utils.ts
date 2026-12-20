@@ -2,9 +2,9 @@ import {
   hasRuntimeContextMarker,
   type AssistantMessage,
   type Message,
-} from "@o/llm-core/types";
-import { asOptionalRecord as asRecord } from "@o/normalization-core/record-coerce";
-import { sliceUtf16Safe, truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/llm-core/types";
+import { asOptionalRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sliceUtf16Safe, truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { AgentMessage } from "../../types.js";
 
 const ENTRY_SEPARATOR = "\n\n";

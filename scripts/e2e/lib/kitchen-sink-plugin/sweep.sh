@@ -17,15 +17,15 @@ else
 fi
 export KITCHEN_SINK_TMP_DIR
 KITCHEN_SINK_CLI_TIMEOUT="${KITCHEN_SINK_CLI_TIMEOUT:-180s}"
-KITCHEN_SINK_CLAWHUB_FIXTURE_DIR=""
-KITCHEN_SINK_CLAWHUB_PID_FILE=""
+KITCHEN_SINK_AUROHUB_FIXTURE_DIR=""
+KITCHEN_SINK_AUROHUB_PID_FILE=""
 
 cleanup_kitchen_sink_sweep() {
-  if [[ -n "${KITCHEN_SINK_CLAWHUB_PID_FILE:-}" && -f "$KITCHEN_SINK_CLAWHUB_PID_FILE" ]]; then
-    o_e2e_stop_process "$(cat "$KITCHEN_SINK_CLAWHUB_PID_FILE" 2>/dev/null || true)"
+  if [[ -n "${KITCHEN_SINK_AUROHUB_PID_FILE:-}" && -f "$KITCHEN_SINK_AUROHUB_PID_FILE" ]]; then
+    o_e2e_stop_process "$(cat "$KITCHEN_SINK_AUROHUB_PID_FILE" 2>/dev/null || true)"
   fi
-  if [[ -n "${KITCHEN_SINK_CLAWHUB_FIXTURE_DIR:-}" ]]; then
-    rm -rf "$KITCHEN_SINK_CLAWHUB_FIXTURE_DIR"
+  if [[ -n "${KITCHEN_SINK_AUROHUB_FIXTURE_DIR:-}" ]]; then
+    rm -rf "$KITCHEN_SINK_AUROHUB_FIXTURE_DIR"
   fi
   if [[ "${KITCHEN_SINK_CREATED_TMP_DIR:-0}" = "1" ]]; then
     rm -rf "$KITCHEN_SINK_TMP_DIR"
@@ -109,23 +109,23 @@ run_expect_failure() {
   node scripts/e2e/lib/kitchen-sink-plugin/assertions.mjs expect-failure "$output_file"
 }
 
-start_kitchen_sink_clawhub_fixture_server() {
+start_kitchen_sink_aurohub_fixture_server() {
   local fixture_dir="$1"
-  local server_log="$fixture_dir/clawhub-fixture.log"
-  local server_port_file="$fixture_dir/clawhub-fixture-port"
-  local server_pid_file="$fixture_dir/clawhub-fixture-pid"
+  local server_log="$fixture_dir/aurohub-fixture.log"
+  local server_port_file="$fixture_dir/aurohub-fixture-port"
+  local server_pid_file="$fixture_dir/aurohub-fixture-pid"
 
-  node scripts/e2e/lib/clawhub-fixture-server.cjs kitchen-sink-plugin "$server_port_file" >"$server_log" 2>&1 &
+  node scripts/e2e/lib/aurohub-fixture-server.cjs kitchen-sink-plugin "$server_port_file" >"$server_log" 2>&1 &
   local server_pid="$!"
   echo "$server_pid" >"$server_pid_file"
-  KITCHEN_SINK_CLAWHUB_FIXTURE_DIR="$fixture_dir"
-  KITCHEN_SINK_CLAWHUB_PID_FILE="$server_pid_file"
+  KITCHEN_SINK_AUROHUB_FIXTURE_DIR="$fixture_dir"
+  KITCHEN_SINK_AUROHUB_PID_FILE="$server_pid_file"
 
   local wait_attempts
-  wait_attempts="$(o_e2e_read_positive_int_env AUROTRONE_CLAWHUB_FIXTURE_WAIT_ATTEMPTS 600)" || return $?
+  wait_attempts="$(o_e2e_read_positive_int_env AUROTRONE_AUROHUB_FIXTURE_WAIT_ATTEMPTS 600)" || return $?
   for _ in $(seq 1 "$wait_attempts"); do
     if [[ -s "$server_port_file" ]]; then
-      export AUROTRONE_CLAWHUB_URL="http://127.0.0.1:$(cat "$server_port_file")"
+      export AUROTRONE_AUROHUB_URL="http://127.0.0.1:$(cat "$server_port_file")"
       return 0
     fi
     if ! kill -0 "$server_pid" 2>/dev/null; then
@@ -137,7 +137,7 @@ start_kitchen_sink_clawhub_fixture_server() {
 
   print_kitchen_sink_log "$server_log"
   ps -p "$server_pid" -o pid=,stat=,etime=,command= || true
-  echo "Timed out waiting for kitchen-sink ClawHub fixture server." >&2
+  echo "Timed out waiting for kitchen-sink AuroHub fixture server." >&2
   return 1
 }
 
@@ -156,7 +156,7 @@ run_success_scenario() {
   run_kitchen_sink_o_capture "${KITCHEN_SINK_TMP_DIR}/kitchen-sink-${KITCHEN_SINK_LABEL}-inspect.json" plugins inspect "$KITCHEN_SINK_ID" --runtime --json
   run_kitchen_sink_o_capture "${KITCHEN_SINK_TMP_DIR}/kitchen-sink-${KITCHEN_SINK_LABEL}-inspect-all.json" plugins inspect --all --runtime --json
   node scripts/e2e/lib/kitchen-sink-plugin/assertions.mjs assert-installed
-  if [ "$KITCHEN_SINK_SOURCE" = "clawhub" ]; then
+  if [ "$KITCHEN_SINK_SOURCE" = "aurohub" ]; then
     run_kitchen_sink_o_logged "kitchen-sink-uninstall-${KITCHEN_SINK_LABEL}" plugins uninstall "$KITCHEN_SINK_SPEC" --force
   else
     run_kitchen_sink_o_logged "kitchen-sink-uninstall-${KITCHEN_SINK_LABEL}" plugins uninstall "$KITCHEN_SINK_ID" --force
@@ -175,17 +175,17 @@ run_failure_scenario() {
 }
 
 run_kitchen_sink_sweep_main() {
-  if [[ "$KITCHEN_SINK_SCENARIOS" == *"clawhub:"* ]]; then
-    if [[ "${AUROTRONE_KITCHEN_SINK_LIVE_CLAWHUB:-0}" = "1" ]]; then
-      echo "The Aurotrone Kitchen Sink package is delisted from ClawHub; use the local ClawHub fixture or npm scenarios." >&2
+  if [[ "$KITCHEN_SINK_SCENARIOS" == *"aurohub:"* ]]; then
+    if [[ "${AUROTRONE_KITCHEN_SINK_LIVE_AUROHUB:-0}" = "1" ]]; then
+      echo "The Aurotrone Kitchen Sink package is delisted from AuroHub; use the local AuroHub fixture or npm scenarios." >&2
       return 2
     else
-      if [[ -n "${AUROTRONE_CLAWHUB_URL:-}" || -n "${CLAWHUB_URL:-}" ]]; then
-        echo "Ignoring ambient ClawHub URL for fixture-mode kitchen-sink E2E."
+      if [[ -n "${AUROTRONE_AUROHUB_URL:-}" || -n "${AUROHUB_URL:-}" ]]; then
+        echo "Ignoring ambient AuroHub URL for fixture-mode kitchen-sink E2E."
       fi
-      unset AUROTRONE_CLAWHUB_URL CLAWHUB_URL
-      clawhub_fixture_dir="$(mktemp -d "${KITCHEN_SINK_TMP_DIR}/clawhub.XXXXXX")"
-      start_kitchen_sink_clawhub_fixture_server "$clawhub_fixture_dir"
+      unset AUROTRONE_AUROHUB_URL AUROHUB_URL
+      aurohub_fixture_dir="$(mktemp -d "${KITCHEN_SINK_TMP_DIR}/aurohub.XXXXXX")"
+      start_kitchen_sink_aurohub_fixture_server "$aurohub_fixture_dir"
     fi
   fi
 

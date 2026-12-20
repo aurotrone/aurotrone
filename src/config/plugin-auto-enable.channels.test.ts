@@ -74,14 +74,14 @@ function catalogFile(stateDir: string) {
 }
 function catalogEntry(id: string, label: string, preferOver?: string[]) {
   return {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     aurotrone: {
       channel: {
         id,
         label,
         ...(preferOver ? { preferOver } : {}),
       },
-      install: { npmSpec: `@o/${id}` },
+      install: { npmSpec: `@aurotrone/${id}` },
     },
   };
 }

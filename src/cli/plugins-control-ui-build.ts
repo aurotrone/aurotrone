@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { replaceFileAtomic } from "@o/fs-safe/atomic";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { replaceFileAtomic } from "@aurotrone/fs-safe/atomic";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { retryAsync } from "../../packages/retry/src/index.js";
 import { sleepWithAbort } from "../infra/backoff.js";
 import {

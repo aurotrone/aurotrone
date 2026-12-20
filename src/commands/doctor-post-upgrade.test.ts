@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
-import { fetchClawHubPackageDetail } from "../infra/clawhub-packages.js";
+import { fetchAuroHubPackageDetail } from "../infra/aurohub-packages.js";
 import { sha256Hex } from "../infra/crypto-digest.js";
 import {
   captureSqliteDatabaseAdmissions,
@@ -29,9 +29,9 @@ vi.mock("../version.js", async (importOriginal) => ({
   VERSION: "2026.9.4",
 }));
 
-vi.mock("../infra/clawhub-packages.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: vi.fn(),
+vi.mock("../infra/aurohub-packages.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: vi.fn(),
 }));
 
 let root: string;
@@ -241,10 +241,10 @@ it("flags a plugin whose manifest hash differs from the installed index", async 
 
 describe("runPostUpgradeProbes — plugin.version_drift", () => {
   beforeEach(() => {
-    vi.mocked(fetchClawHubPackageDetail).mockReset();
-    vi.mocked(fetchClawHubPackageDetail).mockResolvedValue({
+    vi.mocked(fetchAuroHubPackageDetail).mockReset();
+    vi.mocked(fetchAuroHubPackageDetail).mockResolvedValue({
       package: {
-        name: "@o/whatsapp",
+        name: "@aurotrone/whatsapp",
         displayName: "WhatsApp",
         family: "code-plugin",
         channel: "official",
@@ -267,9 +267,9 @@ describe("runPostUpgradeProbes — plugin.version_drift", () => {
         id: "whatsapp",
         installOwner: "whatsapp",
         installRecord: {
-          source: "clawhub",
-          spec: "clawhub:@o/whatsapp",
-          clawhubPackage: "@o/whatsapp",
+          source: "aurohub",
+          spec: "aurohub:@aurotrone/whatsapp",
+          aurohubPackage: "@aurotrone/whatsapp",
           resolvedVersion: "2026.9.3",
         },
       });
@@ -282,7 +282,7 @@ describe("runPostUpgradeProbes — plugin.version_drift", () => {
         plugin: "whatsapp",
         message: expect.stringContaining(expected),
       });
-      expect(fetchClawHubPackageDetail).toHaveBeenCalledTimes(lookup ? 1 : 0);
+      expect(fetchAuroHubPackageDetail).toHaveBeenCalledTimes(lookup ? 1 : 0);
     },
   );
 
@@ -294,7 +294,7 @@ describe("runPostUpgradeProbes — plugin.version_drift", () => {
         record: { origin },
         installRecord: {
           source: "npm",
-          spec: "@o/brave-plugin",
+          spec: "@aurotrone/brave-plugin",
           resolvedVersion: "2026.9.6",
         },
       });
@@ -310,12 +310,12 @@ describe("runPostUpgradeProbes — plugin.version_drift", () => {
       id,
       installOwner: id,
       record: { origin: "config" },
-      packageJson: { name: `@o/${id}`, version, aurotrone: { extensions: ["./index.js"] } },
+      packageJson: { name: `@aurotrone/${id}`, version, aurotrone: { extensions: ["./index.js"] } },
       files: { "index.js": "export default {};" },
       installRecord: {
         source: "npm",
-        spec: `@o/${id}@latest`,
-        resolvedName: `@o/${id}`,
+        spec: `@aurotrone/${id}@latest`,
+        resolvedName: `@aurotrone/${id}`,
         resolvedVersion: version,
       },
     });

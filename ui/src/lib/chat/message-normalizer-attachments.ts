@@ -1,5 +1,5 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { MessageContentItem } from "./chat-types.ts";
 
 function isAttachmentKind(kind: unknown): kind is "image" | "audio" | "video" | "document" {

@@ -64,7 +64,7 @@ try {
         "--input-type=module",
         "--eval",
         `import fs from "node:fs";
-import { withTempWorkspaceSync } from "@o/fs-safe/temp";
+import { withTempWorkspaceSync } from "@aurotrone/fs-safe/temp";
 import { withTestDir, withTempDirSync, createSuiteTempRootTracker } from ${JSON.stringify(tempDirUrl.href)};
 process.umask(0o002);
 const options = { prefix: "private-case-", parentDir: ${JSON.stringify(parentDir)}, subdir: "nested/leaf" };

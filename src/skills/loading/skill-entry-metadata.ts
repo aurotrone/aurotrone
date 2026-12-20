@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { readRootJsonObjectSync } from "../../infra/json-files.js";
 import { resolveSkillInvocationPolicy, resolveSkillManifestMetadata } from "./frontmatter.js";
 import { tryRealpath } from "./symlink-targets.js";

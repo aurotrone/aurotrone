@@ -50,7 +50,7 @@ export type LobsterPetEntrance = "walk" | "balloon" | "bubble";
 export type LobsterPetPalette = {
   id: LobsterPetPaletteId;
   shell: string;
-  claw: string;
+  auro: string;
 };
 
 export type LobsterPetAccessory =
@@ -66,7 +66,7 @@ export type LobsterPetAccessory =
 
 export type LobsterPetAntennae = "perky" | "droopy";
 
-export type LobsterPetClawSize = "dainty" | "regular" | "mighty";
+export type LobsterPetAuroSize = "dainty" | "regular" | "mighty";
 
 export type LobsterPetLook = {
   palette: LobsterPetPalette;
@@ -77,7 +77,7 @@ export type LobsterPetLook = {
   facing: 1 | -1;
   personality: LobsterPetPersonalityId;
   blinkDelayS: number;
-  clawSize: LobsterPetClawSize;
+  auroSize: LobsterPetAuroSize;
   tailFan: boolean;
   shiny: boolean;
   crusherSide: "left" | "right" | null;
@@ -85,8 +85,8 @@ export type LobsterPetLook = {
   glint: string | null;
   chimeraParts: {
     body: string;
-    clawLeft: string;
-    clawRight: string;
+    auroLeft: string;
+    auroRight: string;
     antennae: string;
   } | null;
 };

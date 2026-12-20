@@ -1,7 +1,7 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { RegisteredPluginCommand } from "./command-registry-state.js";
 import { pluginCommandSupportsChannel } from "./plugin-command-metadata.js";
 

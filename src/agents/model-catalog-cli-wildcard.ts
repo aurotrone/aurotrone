@@ -1,5 +1,5 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { OConfig } from "../config/types.o.js";
 import { resolveAgentConfig } from "./agent-scope-config.js";
 import { resolveConfiguredModelEntries } from "./configured-model-entries.js";

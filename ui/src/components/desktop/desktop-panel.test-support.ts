@@ -1,5 +1,5 @@
-import type { EnvironmentSummary } from "@o/gateway-protocol";
-import { expectDefined } from "@o/normalization-core";
+import type { EnvironmentSummary } from "@aurotrone/gateway-protocol";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { vi } from "vitest";
 import type { GatewayBrowserClient, GatewayEventListener } from "../../api/gateway.ts";
 import { flush } from "../../test-helpers/solid-settle.ts";

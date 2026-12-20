@@ -185,7 +185,7 @@ extension ChatTranscriptRow {
             }
             // Hidden yield context rides along without counting as an operation.
             let operations = run.reduce(0) { $0 + ChatToolActivity.items(message: $1).count }
-            // The working claw owns the unfinished stretch; inspection still uses the complete transcript.
+            // The working auro owns the unfinished stretch; inspection still uses the complete transcript.
             if atTail, let narratedRunID, liveToolRunIDs.contains(narratedRunID),
                run.last.flatMap(runID) == narratedRunID
             {

@@ -1,7 +1,7 @@
 import type {
   WorkboardNotification,
   WorkboardNotificationSubscription,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { resolveIntegerOption } from "o/plugin-sdk/number-runtime";
 import { cardRunId, cardSessionKey, compareNotifications } from "./store-card-helpers.js";
 import type {

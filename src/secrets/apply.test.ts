@@ -1,7 +1,7 @@
 import fsNode from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { parse as parseDotEnv } from "dotenv";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
@@ -1240,9 +1240,9 @@ describe("secrets apply", () => {
   it("scrubs canonical state without touching an existing legacy directory", async () => {
     const homeDir = tempDirs.make("o-secrets-apply-root-");
     const canonical = await createApplyFixture(homeDir);
-    const clawdbotDir = path.join(homeDir, ".clawdbot");
-    const clawdbotEnvPath = path.join(clawdbotDir, ".env");
-    await fs.mkdir(clawdbotDir, { recursive: true });
+    const aurotroneDir = path.join(homeDir, ".aurotrone");
+    const aurotroneEnvPath = path.join(aurotroneDir, ".env");
+    await fs.mkdir(aurotroneDir, { recursive: true });
     const env = {
       HOME: homeDir,
       OPENAI_API_KEY: "sk-openai-plaintext", // pragma: allowlist secret
@@ -1259,7 +1259,7 @@ describe("secrets apply", () => {
       "utf8",
     );
     await fs.writeFile(
-      clawdbotEnvPath,
+      aurotroneEnvPath,
       "OPENAI_API_KEY=sk-should-not-touch\nUNRELATED=legacy\n", // pragma: allowlist secret
       "utf8",
     );
@@ -1271,7 +1271,7 @@ describe("secrets apply", () => {
     });
 
     expect(await readText(canonical.envPath)).toBe("UNRELATED=value\n");
-    expect(await readText(clawdbotEnvPath)).toBe(
+    expect(await readText(aurotroneEnvPath)).toBe(
       "OPENAI_API_KEY=sk-should-not-touch\nUNRELATED=legacy\n",
     );
   });

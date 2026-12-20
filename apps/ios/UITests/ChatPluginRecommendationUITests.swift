@@ -31,7 +31,7 @@ final class ChatPluginRecommendationUITests: XCTestCase {
     }
 
     func testInstalledStaysWhenTheCatalogRefreshFails() {
-        let app = self.launch(readOnly: false, extra: ["--o-clawhub-refresh-fails"])
+        let app = self.launch(readOnly: false, extra: ["--o-aurohub-refresh-fails"])
         let install = app.buttons["chat-plugin-install-ch_github"]
         XCTAssertTrue(install.waitForExistence(timeout: 15))
         install.tap()
@@ -47,7 +47,7 @@ final class ChatPluginRecommendationUITests: XCTestCase {
     }
 
     func testReplyWithOnlyARecommendationShowsItsTile() {
-        let app = self.launch(readOnly: false, extra: ["--o-clawhub-cards-only"])
+        let app = self.launch(readOnly: false, extra: ["--o-aurohub-cards-only"])
         XCTAssertTrue(app.buttons["chat-plugin-detail-ch_github"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.buttons["chat-plugin-install-ch_github"].waitForExistence(timeout: 5))
     }
@@ -69,9 +69,9 @@ final class ChatPluginRecommendationUITests: XCTestCase {
         setupSnapshot(app)
         app.launchArguments += [
             "--o-initial-tab", "chat", "--o-initial-destination", "chat",
-            "--o-sidebar-visibility", "hidden", "--o-screenshot-mode", "--o-clawhub-fixture",
+            "--o-sidebar-visibility", "hidden", "--o-screenshot-mode", "--o-aurohub-fixture",
         ]
-        if readOnly { app.launchArguments.append("--o-clawhub-read-only") }
+        if readOnly { app.launchArguments.append("--o-aurohub-read-only") }
         app.launchArguments += extra
         app.launch()
         return app

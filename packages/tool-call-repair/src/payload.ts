@@ -1,4 +1,4 @@
-import { safeParseJsonRecord } from "@o/normalization-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
 import {
   isOffsetInProtectedRanges,
   type PlainTextToolCallNameMatcher,

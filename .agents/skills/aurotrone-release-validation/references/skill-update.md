@@ -11,8 +11,8 @@ catalog and run:
 node <skill-directory>/scripts/check-update.mjs
 ```
 
-Read its JSON and show one concise status line with the installed ClawHub
-source and version, the current canonical ClawHub version, and the comparison
+Read its JSON and show one concise status line with the installed AuroHub
+source and version, the current canonical AuroHub version, and the comparison
 status. Do not show local paths. This check is read-only.
 
 When `status` is `update-available` and `localModifications` is `false`, ask:

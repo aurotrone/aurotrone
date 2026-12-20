@@ -1,11 +1,11 @@
 {
-  "kit": "{\"accountId\":\"acct-a\",\"checksum\":\"Ph8sSwfgKrAC2NHpwZXMxi6NWuFJ2YcsJCERqPSPblc\",\"clawId\":\"claw-a\",\"generation\":\"g1\",\"kind\":\"client-recovery\",\"role\":\"owner\",\"rootPin\":\"I7FJcFoywAJ1zi0SdBD_cNMTiaSBbf4_rx010fwLi0I\",\"secret\":\"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8\",\"v\":2}",
+  "kit": "{\"accountId\":\"acct-a\",\"checksum\":\"Ph8sSwfgKrAC2NHpwZXMxi6NWuFJ2YcsJCERqPSPblc\",\"auroId\":\"auro-a\",\"generation\":\"g1\",\"kind\":\"client-recovery\",\"role\":\"owner\",\"rootPin\":\"I7FJcFoywAJ1zi0SdBD_cNMTiaSBbf4_rx010fwLi0I\",\"secret\":\"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8\",\"v\":2}",
   "gatewayKeyId": "-IN8JWuYUA6ezp86MSAsw8bQ2q-sHh0AMrBtVqxKpfc",
   "recoveryKeyId": "9zpVa9tLpdQYOjOwCP_o3ZJGlNRox8XkwcqjacfT90w",
   "nextOwnerKeyId": "FOnNeOACmm3b8wUSGZlYnh41B5KklsQDNhnlXMaFVgU",
   "challenge": {
     "accountId": "acct-a",
-    "clawId": "claw-a",
+    "auroId": "auro-a",
     "generation": "g1",
     "rootPin": "I7FJcFoywAJ1zi0SdBD_cNMTiaSBbf4_rx010fwLi0I",
     "role": "owner",

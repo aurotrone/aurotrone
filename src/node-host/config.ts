@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveStateDir } from "../config/paths.js";
 import { logInfo } from "../logger.js";
 import { executeExistingOStateRead } from "../state/o-state-db-readonly.js";

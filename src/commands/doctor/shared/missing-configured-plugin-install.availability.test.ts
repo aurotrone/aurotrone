@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeAll, expect, it, vi } from "vitest";
 import type { OConfigWithLegacyRoster } from "../../../config/legacy.roster.js";
 import type { PluginInstallRecord } from "../../../config/types.plugins.js";
@@ -9,7 +9,7 @@ import { createPluginMetadataSnapshotFixture } from "../../../plugins/plugin-met
 import { setupPluginInstallTestState } from "./missing-configured-plugin-install.test-helpers.js";
 
 const mocks = vi.hoisted(() => ({
-  installPluginFromClawHub: vi.fn(),
+  installPluginFromAuroHub: vi.fn(),
   installPluginFromNpmSpec: vi.fn(),
   loadInstalledPluginIndexInstallRecords: vi.fn(),
   loadManifestMetadataSnapshot: vi.fn(),
@@ -19,9 +19,9 @@ const mocks = vi.hoisted(() => ({
     >(),
 }));
 
-vi.mock("../../../plugins/clawhub.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../../plugins/clawhub.js")>()),
-  installPluginFromClawHub: mocks.installPluginFromClawHub,
+vi.mock("../../../plugins/aurohub.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../../plugins/aurohub.js")>()),
+  installPluginFromAuroHub: mocks.installPluginFromAuroHub,
 }));
 vi.mock("../../../plugins/install.js", () => ({
   installPluginFromNpmSpec: mocks.installPluginFromNpmSpec,
@@ -55,24 +55,24 @@ beforeAll(async () => {
   await import("./missing-configured-plugin-install.js");
 });
 
-it("refreshes a stale ClawHub Codex runtime using its declared official catalog source", async () => {
+it("refreshes a stale AuroHub Codex runtime using its declared official catalog source", async () => {
   expectDefined(getOfficialExternalPluginCatalogEntry("codex"), "official Codex catalog entry");
-  const installDir = tempDirs.make("o-clawhub-runtime-repair-");
+  const installDir = tempDirs.make("o-aurohub-runtime-repair-");
   fs.writeFileSync(
     path.join(installDir, "package.json"),
-    JSON.stringify({ name: "@o/codex", version: "2026.9.3" }),
+    JSON.stringify({ name: "@aurotrone/codex", version: "2026.9.3" }),
   );
-  const clawhub = {
-    source: "clawhub",
-    clawhubUrl: "https://clawhub.ai",
-    clawhubPackage: "@o/codex",
-    clawhubFamily: "code-plugin",
-    clawhubChannel: "official",
+  const aurohub = {
+    source: "aurohub",
+    aurohubUrl: "https://aurohub.ai",
+    aurohubPackage: "@aurotrone/codex",
+    aurohubFamily: "code-plugin",
+    aurohubChannel: "official",
   } as const;
   mocks.loadInstalledPluginIndexInstallRecords.mockResolvedValue({
     codex: {
-      ...clawhub,
-      spec: "clawhub:@o/codex",
+      ...aurohub,
+      spec: "aurohub:@aurotrone/codex",
       installPath: installDir,
       version: "2026.9.3",
       integrity: "sha256-old-codex",
@@ -91,12 +91,12 @@ it("refreshes a stale ClawHub Codex runtime using its declared official catalog 
       ],
     }),
   );
-  mocks.installPluginFromClawHub.mockResolvedValueOnce({
+  mocks.installPluginFromAuroHub.mockResolvedValueOnce({
     ok: true,
     pluginId: "codex",
     targetDir: installDir,
     version: "2026.9.4",
-    clawhub: { ...clawhub, version: "2026.9.4", integrity: "sha256-new-codex" },
+    aurohub: { ...aurohub, version: "2026.9.4", integrity: "sha256-new-codex" },
   });
   const { repairMissingConfiguredPluginInstalls } =
     await import("./missing-configured-plugin-install.js");
@@ -111,24 +111,24 @@ it("refreshes a stale ClawHub Codex runtime using its declared official catalog 
     env: testEnv,
   });
 
-  expect(mocks.installPluginFromClawHub).toHaveBeenCalledExactlyOnceWith(
+  expect(mocks.installPluginFromAuroHub).toHaveBeenCalledExactlyOnceWith(
     expect.objectContaining({
-      spec: "clawhub:@o/codex@2026.9.4",
+      spec: "aurohub:@aurotrone/codex@2026.9.4",
       expectedPluginId: "codex",
-      baseUrl: "https://clawhub.ai",
+      baseUrl: "https://aurohub.ai",
       mode: "update",
       expectedIntegrity: undefined,
     }),
   );
   expect(mocks.installPluginFromNpmSpec).not.toHaveBeenCalled();
   expect(result).toMatchObject({
-    changes: ['Refreshed stale configured plugin "codex" from clawhub:@o/codex@2026.9.4.'],
+    changes: ['Refreshed stale configured plugin "codex" from aurohub:@aurotrone/codex@2026.9.4.'],
     repairedPluginIds: ["codex"],
     warnings: [],
     records: {
       codex: {
-        ...clawhub,
-        spec: "clawhub:@o/codex",
+        ...aurohub,
+        spec: "aurohub:@aurotrone/codex",
         installPath: installDir,
         version: "2026.9.4",
         integrity: "sha256-new-codex",

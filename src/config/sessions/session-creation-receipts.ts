@@ -1,4 +1,4 @@
-import { safeParseJson } from "@o/normalization-core/json-coercion";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
 import { SESSION_CREATE_IDEMPOTENCY_RETENTION_MS } from "../../../packages/gateway-protocol/src/session-limits.js";
 import {
   executeSqliteQuerySync,

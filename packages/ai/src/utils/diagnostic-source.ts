@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 
 const DIAGNOSTIC_FIELD_SEPARATOR_RE = /[^a-z0-9]/g;
 const SYMBOLIC_TOKENIZER_VALUES: Readonly<Record<string, string>> = {

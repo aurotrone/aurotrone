@@ -224,7 +224,7 @@ describe("project GitHub search", () => {
       page(
         {
           ...repository("o/o", "  public project  ", "2020-01-01T00:00:00Z"),
-          html_url: "  https://github.com/o/o  ",
+          html_url: "  https://github.com/aurotrone/aurotrone  ",
         },
         repository("someone/recently-pushed-fork", undefined, "2026-08-25T00:00:00Z"),
       ),
@@ -237,7 +237,7 @@ describe("project GitHub search", () => {
       projects: [
         {
           fullName: "o/o",
-          webUrl: "https://github.com/o/o",
+          webUrl: "https://github.com/aurotrone/aurotrone",
           description: "public project",
         },
         { fullName: "someone/recently-pushed-fork" },

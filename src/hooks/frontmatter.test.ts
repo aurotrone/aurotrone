@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import { parseHookFrontmatter, resolveHookManifestMetadata } from "./frontmatter.js";
 
@@ -23,7 +23,7 @@ describe("resolveHookManifestMetadata", () => {
           events: ["command"],
           install: [
             { id: "bundled", kind: "bundled", label: "Bundled with Aurotrone" },
-            { id: "npm", kind: "npm", package: "@o/hook" },
+            { id: "npm", kind: "npm", package: "@aurotrone/hook" },
           ],
         },
       }),
@@ -38,7 +38,7 @@ describe("resolveHookManifestMetadata", () => {
       "npm",
     );
     expect(expectDefined(result?.install?.[1], "result?.install?.[1] test invariant").package).toBe(
-      "@o/hook",
+      "@aurotrone/hook",
     );
   });
 

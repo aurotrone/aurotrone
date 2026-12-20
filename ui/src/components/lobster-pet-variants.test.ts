@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import { lobsterPetSeed } from "./lobster-pet-contract.ts";
 import { canonicalLobsterLook, createLobsterPetLook } from "./lobster-pet-identity.ts";
@@ -30,8 +30,8 @@ describe("lobster pet variants", () => {
     );
     expect(canonicalLobsterLook(palette).chimeraParts).toEqual({
       body: "#ff4f40",
-      clawLeft: "#4a7dfc",
-      clawRight: "#f4b840",
+      auroLeft: "#4a7dfc",
+      auroRight: "#f4b840",
       antennae: "#3f9d63",
     });
   });

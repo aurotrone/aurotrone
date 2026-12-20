@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { applyMergePatch } from "../../config/merge-patch.js";
 import { readJson, tryReadJson, writeJson } from "../../infra/json-files.js";
 import { compareValidSemver } from "../../infra/semver.js";

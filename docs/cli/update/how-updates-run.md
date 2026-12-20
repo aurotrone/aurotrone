@@ -245,7 +245,7 @@ failed.
     Checks that the service Node can run the release, then points `<state>/git-install/o` at it (a symlink, or a junction on Windows). The service and `aurotrone` on PATH start through `<state>/git-install/o-launcher.mjs`. The next Gateway start loads the release and migrates state. With `--no-restart`, the release stays pending, however long that takes; `aurotrone update repair` leaves it pending and points to `aurotrone gateway start`.
   </Step>
   <Step title="Sync plugins">
-    Syncs plugins to the channel: bundled for dev, npm or ClawHub for stable and beta. A normal update runs it from the new release after the restarted Gateway is ready and reloads changed plugins without a restart when possible. A schema-compatible downgrade runs it before the restart. When `already-current`, it restarts if plugins changed, unless `--no-restart` is set. Changed plugins run a fresh Doctor.
+    Syncs plugins to the channel: bundled for dev, npm or AuroHub for stable and beta. A normal update runs it from the new release after the restarted Gateway is ready and reloads changed plugins without a restart when possible. A schema-compatible downgrade runs it before the restart. When `already-current`, it restarts if plugins changed, unless `--no-restart` is set. Changed plugins run a fresh Doctor.
   </Step>
 </Steps>
 
@@ -273,7 +273,7 @@ note names the releases involved.
   plugin's settings with a warning; run `aurotrone doctor --fix` to retry.
 - Eligible official release pins resume the catalog default after an update.
   Other pins, ranges, and explicit tags keep their selector.
-- Beta channel npm and ClawHub plugins take the newer of `beta` and `latest`.
+- Beta channel npm and AuroHub plugins take the newer of `beta` and `latest`.
 - Extended-stable installs official plugins at the exact core version.
 - A plugin whose `o.compat.pluginApi` or `o.install.minHostVersion`
   excludes the target records a notice; the core update continues.

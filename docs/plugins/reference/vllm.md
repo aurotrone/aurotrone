@@ -14,7 +14,7 @@ Adds vLLM model provider support to O.
 
 ## Distribution
 
-- Package: `@o/vllm-provider`
+- Package: `@aurotrone/vllm-provider`
 - Install route: included in Aurotrone
 
 ## Surface

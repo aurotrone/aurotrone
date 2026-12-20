@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import type { Context, Model } from "o/plugin-sdk/llm";
 import { createAssistantMessageEventStream } from "o/plugin-sdk/llm";

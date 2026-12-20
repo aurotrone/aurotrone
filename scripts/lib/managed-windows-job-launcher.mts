@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { closeSync } from "node:fs";
-import { WindowsJob } from "@o/proc-safe/windows-job";
+import { WindowsJob } from "@aurotrone/proc-safe/windows-job";
 import { isDirectRunUrl } from "./direct-run.mjs";
 import type { WindowsJobControlMessage, WindowsJobLaunch } from "./managed-windows-job.mts";
 

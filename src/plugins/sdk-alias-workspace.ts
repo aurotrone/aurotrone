@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { WorkspacePackageAliasEntry } from "./plugin-cache-sdk.js";
 
 const WORKSPACE_PACKAGE_ALIAS_SUBPATHS = [
@@ -79,7 +79,7 @@ const WORKSPACE_PACKAGE_ALIAS_SUBPATHS = [
 export const WORKSPACE_PACKAGE_ALIAS_ENTRIES: WorkspacePackageAliasEntry[] =
   WORKSPACE_PACKAGE_ALIAS_SUBPATHS.flatMap(([packageDir, subpaths]) =>
     subpaths.map((subpath): WorkspacePackageAliasEntry => ({
-      packageName: `@o/${packageDir}`,
+      packageName: `@aurotrone/${packageDir}`,
       packageDir,
       subpath,
       srcFile: `${subpath || "index"}.ts`,
@@ -93,8 +93,8 @@ export const WORKSPACE_PACKAGE_EXPORT_DIRS = [
   "llm-core",
 ];
 export const WORKSPACE_PACKAGE_ALIAS_NAMES = new Set([
-  ...WORKSPACE_PACKAGE_ALIAS_SUBPATHS.map(([name]) => `@o/${name}`),
-  ...WORKSPACE_PACKAGE_EXPORT_DIRS.map((name) => `@o/${name}`),
+  ...WORKSPACE_PACKAGE_ALIAS_SUBPATHS.map(([name]) => `@aurotrone/${name}`),
+  ...WORKSPACE_PACKAGE_EXPORT_DIRS.map((name) => `@aurotrone/${name}`),
 ]);
 const ROOT_PACKAGED_WORKSPACE_PACKAGE_DIRS = new Set([
   "acp-core",

@@ -1,1 +1,1 @@
-export { validateToolArguments, validateToolCall } from "@o/llm-core/validation";
+export { validateToolArguments, validateToolCall } from "@aurotrone/llm-core/validation";

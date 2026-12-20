@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core/expect";
-import { createRouter } from "@o/uirouter";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { createRouter } from "@aurotrone/uirouter";
 import { createComponent, flush } from "solid-js";
 import { afterEach, beforeEach, expect, onTestFinished, vi } from "vitest";
 import type { EnvironmentSummary } from "../../../../packages/gateway-protocol/src/index.js";

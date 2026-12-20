@@ -14,27 +14,27 @@ if [[ $(id -un) != o-e2e || -e "$HOME/.aurotrone/aurotrone.json" ||
 fi
 [[ "$mode" == running || "$mode" == stopped || "$mode" == pending || "$mode" == failed ]]
 export npm_config_prefix="$HOME/.local" PATH="$HOME/.local/bin:$PATH"
-claw="$HOME/.local/bin/o"
+auro="$HOME/.local/bin/o"
 trial="$HOME/.aurotrone/git-install/releases/.trial"
 expected="$(tar -xOf "$candidate" package/dist/build-info.json | jq -er .buildId)"
 field() { systemctl --user show "$unit" --property="$1" --value; }
 ready() { curl -fsS --retry-all-errors --retry 60 --retry-delay 1 --max-time 5 http://127.0.0.1:18789/readyz >/dev/null; }
-rpc() { "$claw" gateway status --require-rpc --timeout 30000 --json; }
+rpc() { "$auro" gateway status --require-rpc --timeout 30000 --json; }
 
 bash "$installer" --version "$driver" --no-onboard --no-prompt
 if [[ -n "${HTTPS_PROXY:-}" ]]; then
-  "$claw" config set proxy.proxyUrl "$HTTPS_PROXY"
+  "$auro" config set proxy.proxyUrl "$HTTPS_PROXY"
 fi
-"$claw" onboard --non-interactive --accept-risk --mode local --install-daemon --daemon-runtime node
+"$auro" onboard --non-interactive --accept-risk --mode local --install-daemon --daemon-runtime node
 ready
-"$claw" update --tag "$resident" --yes
+"$auro" update --tag "$resident" --yes
 ready
 rpc | jq -e --arg version "$resident" '.rpc.ok and .rpc.server.version == $version'
 jq -e '.phase == "committed"' "$trial"
 systemctl --user show "$unit" --property=ExecStart --value | grep -F o-launcher.mjs
 if [[ "$mode" == stopped ]]; then systemctl --user stop "$unit"; fi
 if [[ "$mode" == pending ]]; then
-  "$claw" update --tag "${6:?expected a different pending package}" --no-restart --yes
+  "$auro" update --tag "${6:?expected a different pending package}" --no-restart --yes
   pending_before="$(sha256sum "$trial")"
 fi
 if [[ "$mode" == failed ]]; then
@@ -76,7 +76,7 @@ fi
 ready
 rpc | jq -e --arg build "$expected" '.rpc.ok and .rpc.server.buildId == $build'
 jq -e --arg build "$expected" '.phase == "committed" and .buildId == $build' "$trial"
-"$claw" update repair --yes
-"$claw" update --tag "$candidate" --yes
+"$auro" update repair --yes
+"$auro" update --tag "$candidate" --yes
 rpc | jq -e --arg build "$expected" '.rpc.ok and .rpc.server.buildId == $build'
 printf '%s: installer and next update succeeded; serving %s.\n' "$mode" "$expected"

@@ -1,10 +1,10 @@
 import {
   observesStreamedReasoning,
   requiresReasoningContentReplay,
-} from "@o/ai/internal/openai-completions-compat";
-import { isOpenAIResponsesApi } from "@o/ai/internal/openai-responses-payload-policy";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/ai/internal/openai-completions-compat";
+import { isOpenAIResponsesApi } from "@aurotrone/ai/internal/openai-responses-payload-policy";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import type { ProviderRuntimePluginHandle } from "../plugins/provider-hook-runtime.js";
 import { resolveProviderRuntimePlugin } from "../plugins/provider-hook-runtime.js";

@@ -1,4 +1,4 @@
-import type { WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 import { appendComment, assertCanMutateClaimedCard } from "./store-card-helpers.js";
 import { WorkboardEnrichmentStore } from "./store-enrichment.js";
 import type { WorkboardMutationScope, WorkboardPromoteInput } from "./store-inputs.js";

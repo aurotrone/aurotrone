@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import {
   getProcessInstanceStartTime,
   isPidDefinitelyDead,

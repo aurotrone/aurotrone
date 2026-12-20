@@ -1,5 +1,5 @@
 import type { ChildProcess } from "node:child_process";
-import { sleepWithAbort } from "@o/retry";
+import { sleepWithAbort } from "@aurotrone/retry";
 import {
   isChildProcessTreeAlive,
   isChildProcessTreeAliveAsync,

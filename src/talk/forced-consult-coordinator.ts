@@ -1,4 +1,4 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import {
   matchRealtimeVoiceConsultQuestions,
   readRealtimeVoiceConsultQuestion,

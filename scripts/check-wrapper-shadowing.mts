@@ -52,8 +52,8 @@ function resolveSourceModulePath(
 ) {
   const pluginSdkPrefix = specifier.startsWith("o/plugin-sdk/")
     ? "o/plugin-sdk/"
-    : specifier.startsWith("@o/plugin-sdk/")
-      ? "@o/plugin-sdk/"
+    : specifier.startsWith("@aurotrone/plugin-sdk/")
+      ? "@aurotrone/plugin-sdk/"
       : null;
   if (!pluginSdkPrefix) {
     return resolveExportModulePath(sourcePath, specifier, modulesByPath);

@@ -35,7 +35,7 @@ function installBackgroundMock(themes: readonly ThemeDescriptor[]): void {
     mime: "image/jpeg",
   };
   const entries: Record<string, unknown> = {
-    "ui.theme": "claw",
+    "ui.theme": "auro",
     "ui.themeMode": query.get("mode") === "light" ? "light" : "dark",
     "ui.background": {
       source: { kind: "custom", assetId: asset.assetId },
@@ -45,9 +45,9 @@ function installBackgroundMock(themes: readonly ThemeDescriptor[]): void {
       visibility: 1,
     } satisfies BackgroundPreference,
   };
-  const selection = (id = entries["ui.theme"] ?? "claw") => ({
+  const selection = (id = entries["ui.theme"] ?? "auro") => ({
     current: {
-      id: entries["ui.theme"] ?? "claw",
+      id: entries["ui.theme"] ?? "auro",
       mode: entries["ui.themeMode"] ?? "system",
       scope: "profile",
       overrides: {

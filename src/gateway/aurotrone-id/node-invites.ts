@@ -8,7 +8,7 @@ import {
   type Channel,
 } from "../../../packages/o-id-protocol/src/index.js";
 import type { AuthorityAccepted, AuthorityRefusal } from "./authority-result.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import { isPendingExpired } from "./invite-expiry.js";
 import { withSweptInvites } from "./invite-sweep.js";
 
@@ -30,7 +30,7 @@ type NodeInviteView = {
 };
 
 export async function listNodeInviteViews(
-  record: StoredClaw | undefined,
+  record: StoredAuro | undefined,
   now: number,
 ): Promise<NodeInviteView[]> {
   const views = await Promise.all(
@@ -59,7 +59,7 @@ export async function listNodeInviteViews(
                 decideBy: pending.requested_at + PENDING_REDEMPTION_TTL_SECONDS,
                 description: pending.description,
                 verificationCode: await nodeVerificationCode({
-                  claw_id: invite.cap.claw_id,
+                  auro_id: invite.cap.auro_id,
                   invite_id: inviteId,
                   peer_key: pending.peer_key,
                   description: pending.description,
@@ -75,8 +75,8 @@ export async function listNodeInviteViews(
 
 export function createNodeInviteOperations(owner: {
   serialize: <T>(work: () => Promise<T>) => Promise<T>;
-  load: () => Promise<StoredClaw | undefined>;
-  commit: (record: StoredClaw) => Promise<void>;
+  load: () => Promise<StoredAuro | undefined>;
+  commit: (record: StoredAuro) => Promise<void>;
 }) {
   const { serialize, load, commit } = owner;
   return {
@@ -88,7 +88,7 @@ export function createNodeInviteOperations(owner: {
       return serialize(async () => {
         const stored = await load();
         if (!stored?.authority) {
-          return { ok: false, code: "not_linked", detail: "this claw is not linked" };
+          return { ok: false, code: "not_linked", detail: "this auro is not linked" };
         }
         const now = Math.floor(Date.now() / 1000);
         const { record: current, events } = withSweptInvites(
@@ -121,7 +121,7 @@ export function createNodeInviteOperations(owner: {
       return serialize(async () => {
         const stored = await load();
         if (!stored?.authority) {
-          return { ok: false, code: "not_linked", detail: "this claw is not linked" };
+          return { ok: false, code: "not_linked", detail: "this auro is not linked" };
         }
         const now = Math.floor(Date.now() / 1000);
         const { record: current, events } = withSweptInvites(

@@ -18,7 +18,7 @@ Downloadable plugin for self-hosted [Mattermost](https://mattermost.com), using 
 1. Install the plugin and check the [application result](/plugins/manage-plugins#apply-changes-and-inspect):
 
    ```bash
-   aurotrone plugins install @o/mattermost
+   aurotrone plugins install @aurotrone/mattermost
    ```
 
 2. Create a Mattermost bot account, copy the **bot token**, and add the bot to the teams and channels it should read.
@@ -294,7 +294,7 @@ The callback URL must be reachable from the Mattermost server. For private targe
 
 ### Direct API integration (external scripts)
 
-Prefer the `message` tool. Scripts that post buttons through the Mattermost REST API should import `buildButtonAttachments` from `@o/mattermost/api.js`. Raw JSON payloads look like this:
+Prefer the `message` tool. Scripts that post buttons through the Mattermost REST API should import `buildButtonAttachments` from `@aurotrone/mattermost/api.js`. Raw JSON payloads look like this:
 
 ```json5
 {

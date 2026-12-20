@@ -1,9 +1,9 @@
 ---
-summary: "Run Aurotrone as a multiplayer claw: one shared Gateway for a trusted team, from first setup to an always-on production deployment"
+summary: "Run Aurotrone as a multiplayer assistant: one shared Gateway for a trusted team, from first setup to an always-on production deployment"
 read_when:
   - Setting up Aurotrone for a team or shared workspace
   - Adding teammates to an existing gateway
-  - Deciding between a personal claw, one multiplayer claw, or separate gateways
+  - Deciding between a personal assistant, one multiplayer assistant, or separate gateways
   - Deploying an always-on Aurotrone server for a trusted team
   - Connecting Cloudflare sign-in to Gateway profiles and GitHub identities
   - Operating separate collaboration and release Gateways
@@ -11,13 +11,13 @@ title: "Multiplayer"
 doc-schema-version: 1
 ---
 
-Aurotrone runs in one of two shapes. A **personal claw** is one person's assistant on their own machine - see [Personal assistant setup](/start/o). A **multiplayer claw** is one Gateway that a whole team shares: a bot in the workspace chat you already have, shared sessions everyone can open and steer in the Control UI, and roles that bound what each person can do. Both are the same product - multiplayer is configuration, not a separate edition.
+Aurotrone runs in one of two shapes. A **personal assistant** is one person's assistant on their own machine - see [Personal assistant setup](/start/o). A **multiplayer assistant** is one Gateway that a whole team shares: a bot in the workspace chat you already have, shared sessions everyone can open and steer in the Control UI, and roles that bound what each person can do. Both are the same product - multiplayer is configuration, not a separate edition.
 
-This page covers both halves of running a multiplayer claw. [Quick setup](#quick-setup) gets a team working together on any always-on host. [Production deployment](#production-deployment) adds the always-on Linux pieces: Cloudflare Tunnel and Access, individual sign-in, verified GitHub identity, role bootstrap, read-only sharing from another Gateway, and recoverable operations.
+This page covers both halves of running a multiplayer assistant. [Quick setup](#quick-setup) gets a team working together on any always-on host. [Production deployment](#production-deployment) adds the always-on Linux pieces: Cloudflare Tunnel and Access, individual sign-in, verified GitHub identity, role bootstrap, read-only sharing from another Gateway, and recoverable operations.
 
 ## How we build Aurotrone with Aurotrone
 
-We use [team.o.ai](https://team.o.ai) as a multiplayer claw and shared development
+We use [team.o.ai](https://team.o.ai) as a multiplayer assistant and shared development
 workspace for Aurotrone itself. Maintainers and agents work through repository
 changes in the same conversations:
 
@@ -33,7 +33,7 @@ changes in the same conversations:
    [GitHub publication account](/concepts/user-model#github-connections).
    The linked pull request and its CI details stay available in the conversation.
 
-![An Aurotrone development task on our multiplayer claw, with analysis, test results, and a published pull request](https://github.com/user-attachments/assets/b64f4d3a-3988-4f59-ac73-27552b6bdd30)
+![An Aurotrone development task on our multiplayer assistant, with analysis, test results, and a published pull request](https://github.com/user-attachments/assets/b64f4d3a-3988-4f59-ac73-27552b6bdd30)
 
 The screenshot shows a live repository task, cropped to its conversation.
 See [Chat and code review](/web/control-ui/chat) for the diff, file, and PR controls.
@@ -240,12 +240,12 @@ Each role supplies a policy: which sessions they can touch, which agents they ca
       definitions: {
         maintainer: {
           sessions: { others: "write" },
-          agents: ["roboclaw"],
+          agents: ["roboauro"],
           scopes: ["operator.read", "operator.write", "operator.approvals"],
         },
         guest: {
           sessions: { others: "view" },
-          agents: ["roboclaw"],
+          agents: ["roboauro"],
           scopes: ["operator.sessions.write"],
           sandbox: "required",
         },
@@ -311,7 +311,7 @@ outbound networking for the coding agent, for example:
 {
   agents: {
     entries: {
-      roboclaw: {
+      roboauro: {
         sandbox: {
           workspaceAccess: "none",
           docker: { network: "bridge" },
@@ -486,7 +486,7 @@ own hostnames; each Gateway needs its own configuration and state.
 
 ### Optimal setup
 
-A busy multiplayer claw runs many agents, managed worktrees, and SQLite databases on
+A busy multiplayer assistant runs many agents, managed worktrees, and SQLite databases on
 one host. Its storage layout decides how responsive it stays under that load.
 
 **Keep Aurotrone state off the worktree filesystem.** Put the state directory

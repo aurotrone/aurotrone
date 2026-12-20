@@ -381,7 +381,7 @@ describe("cross-OS release checks workflow", () => {
   });
 
   it.each([
-    ["openai", ["@o/codex"]],
+    ["openai", ["@aurotrone/codex"]],
     ["anthropic", []],
   ])("resolves provider-owned companions for %s", (provider, expected) => {
     const result = runWrapper([

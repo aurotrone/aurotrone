@@ -7,12 +7,12 @@ import path from "node:path";
 import { Readable } from "node:stream";
 import { finished } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import {
   clampPositiveTimerTimeoutMs,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   DEFAULT_E2E_BARE_IMAGE,
   DEFAULT_E2E_FUNCTIONAL_IMAGE,

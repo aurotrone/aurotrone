@@ -83,7 +83,7 @@ function mount(
         mainKey: "main",
         scope: "per-sender" as const,
         agents: [
-          { id: "main", name: "Clawd" },
+          { id: "main", name: "Aurod" },
           { id: "research", name: "Research" },
         ],
       },
@@ -242,8 +242,8 @@ it("lists every agent's account and opens setup under only the chosen agent", as
   expectText(ui.row("system"), ["Shared agent account", "@system-account", "Change for 1 agent"]);
   expectText(
     agentRow("main"),
-    ["Clawd", "Uses the shared agent account", "Give Clawd its own GitHub account"],
-    ["Use the shared agent account for Clawd"],
+    ["Aurod", "Uses the shared agent account", "Give Aurod its own GitHub account"],
+    ["Use the shared agent account for Aurod"],
   );
   expectText(
     agentRow("research"),
@@ -256,13 +256,13 @@ it("lists every agent's account and opens setup under only the chosen agent", as
     ["Give Research its own GitHub account"],
   );
   await waitForFast(() =>
-    expect(ui.button("Give Clawd its own GitHub account").disabled).toBe(false),
+    expect(ui.button("Give Aurod its own GitHub account").disabled).toBe(false),
   );
-  ui.button("Give Clawd its own GitHub account").click();
+  ui.button("Give Aurod its own GitHub account").click();
   await waitForFast(() =>
     expect(agentRow("main")?.querySelector("[data-github-setup]")).not.toBeNull(),
   );
-  expectText(agentRow("main"), ["Own account for Clawd", "Only Clawd changes."]);
+  expectText(agentRow("main"), ["Own account for Aurod", "Only Aurod changes."]);
   expect(agentRow("research")?.querySelector("[data-github-setup]")).toBeNull();
 });
 

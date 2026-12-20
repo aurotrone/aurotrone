@@ -1,7 +1,7 @@
 import { addAbortListener } from "node:events";
 import { isDeepStrictEqual } from "node:util";
 import { isMainThread } from "node:worker_threads";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { captureRuntimeWorkerGenerationContext } from "../../infra/runtime-worker-generation.js";
 import {
   assertExistingDatabaseIdentity,

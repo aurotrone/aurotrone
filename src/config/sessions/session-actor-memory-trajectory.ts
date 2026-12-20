@@ -1,4 +1,4 @@
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { SqliteJsonlReadBudgetExceededError } from "../../infra/sqlite-jsonl-budget-error.js";
 import { TRAJECTORY_RUNTIME_CAPTURE_MAX_BYTES } from "../../trajectory/paths.js";
 import type { TrajectoryRuntimeRetentionInput } from "../../trajectory/runtime-retention.contract.js";

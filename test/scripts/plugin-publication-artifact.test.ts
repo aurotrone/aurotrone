@@ -25,7 +25,7 @@ const RUN_ATTEMPT = 2;
 const REPOSITORY = "o/o";
 const WORKFLOW_PATH = ".github/workflows/plugin-npm-release.yml";
 const ARTIFACT_NAME = "plugin-npm-package-meta-2026.7.1-beta.3";
-const PACKAGE_NAME = "@o/meta-provider";
+const PACKAGE_NAME = "@aurotrone/meta-provider";
 const PRODUCER_JOB_NAME = `Preflight plugin npm package (${PACKAGE_NAME})`;
 const PACKAGE_VERSION = "2026.7.1-beta.3";
 const PACKAGE_DIR = "extensions/meta";
@@ -311,7 +311,7 @@ function metaPackageJson(markerPath: string, overrides: Record<string, unknown> 
       preinstall: lifecycleScript(markerPath, "bad"),
       postinstall: lifecycleScript(markerPath, "bad"),
     },
-    aurotrone: { release: { publishToClawHub: true, publishToNpm: true } },
+    aurotrone: { release: { publishToAuroHub: true, publishToNpm: true } },
     ...overrides,
   };
   return `${JSON.stringify(manifest, null, 2)}\n`;
@@ -605,12 +605,12 @@ describe("plugin publication artifact", () => {
     expectVerifyError(symlinkFixture, "must not already exist");
   });
 
-  it("binds the exact ClawHub token-release manual override reason", () => {
+  it("binds the exact AuroHub token-release manual override reason", () => {
     const fixture = createFixture({
       publicationOverrides: {
         manualOverrideReason: MANUAL_OVERRIDE_REASON,
         requiresManualOverride: true,
-        route: "clawhub-token-release",
+        route: "aurohub-token-release",
       },
     });
     const verified = verifyFixture(fixture);
@@ -618,7 +618,7 @@ describe("plugin publication artifact", () => {
     expect(verified.manifest.publication).toMatchObject({
       manualOverrideReason: MANUAL_OVERRIDE_REASON,
       requiresManualOverride: true,
-      route: "clawhub-token-release",
+      route: "aurohub-token-release",
     });
     expectVerifyError(fixture, /does not canonically bind/u, {
       manualOverrideReason:
@@ -626,7 +626,7 @@ describe("plugin publication artifact", () => {
     });
   });
 
-  it("rejects invalid npm policy and npm controls on a ClawHub route", () => {
+  it("rejects invalid npm policy and npm controls on a AuroHub route", () => {
     const fixture = createFixture();
     for (const controls of [
       { publicationReason: "" },
@@ -634,7 +634,7 @@ describe("plugin publication artifact", () => {
       { publisherPolicy: undefined },
       { publisherPolicy: { ...PUBLISHER_POLICY, sha256: "A".repeat(64) } },
       { publisherPolicy: { ...PUBLISHER_POLICY, extra: true } },
-      { requiresManualOverride: true, route: "clawhub-token-release" },
+      { requiresManualOverride: true, route: "aurohub-token-release" },
     ]) {
       expectVerifyError(fixture, undefined, controls);
     }
@@ -655,7 +655,7 @@ describe("plugin publication artifact", () => {
       ["workflow event", { workflowEvent: "workflow_call" }],
       ["workflow head branch", { workflowHeadBranch: "release/2026.7.1" }],
       ["target SHA", { targetSha: "4".repeat(40) }],
-      ["package name", { packageName: "@o/not-meta" }],
+      ["package name", { packageName: "@aurotrone/not-meta" }],
       ["package dir", { packageDir: "extensions/not-meta" }],
       ["package version", { version: "2026.7.1-beta.2" }],
       ["publication route", { route: "npm-oidc" }],
@@ -997,7 +997,7 @@ describe("plugin publication artifact", () => {
   );
 
   it("reuses only an exact successful producer job from the current or a prior attempt", async () => {
-    const producerJobName = "Pack immutable ClawHub bootstrap artifacts";
+    const producerJobName = "Pack immutable AuroHub bootstrap artifacts";
 
     async function downloadForAttempts(
       producerAttempt: number,
@@ -1227,7 +1227,7 @@ describe("plugin publication artifact", () => {
         ]),
       );
       const secondMember = createTarball([
-        { content: "hidden from the pinned ClawHub reader\n", path: "package/second-member.txt" },
+        { content: "hidden from the pinned AuroHub reader\n", path: "package/second-member.txt" },
       ]);
       return Buffer.concat([firstMember, secondMember]);
     });
@@ -1266,7 +1266,7 @@ describe("plugin publication artifact", () => {
       "whitespace prefix",
       { path: "package.json", prefix: " package" },
       undefined,
-      /tar entry prefix changes under the pinned ClawHub path normalization/u,
+      /tar entry prefix changes under the pinned AuroHub path normalization/u,
     ],
     [
       "V7 prefix",
@@ -1400,9 +1400,9 @@ describe("plugin publication artifact", () => {
   });
 
   it.each([
-    [{ aurotrone: { release: { publishToClawHub: false, publishToNpm: true } } }, {}],
-    [{ aurotrone: { release: { publishToClawHub: true, publishToNpm: false } } }, {}],
-    [{ name: "@o/not-meta" }, { packageName: "@o/not-meta" }],
+    [{ aurotrone: { release: { publishToAuroHub: false, publishToNpm: true } } }, {}],
+    [{ aurotrone: { release: { publishToAuroHub: true, publishToNpm: false } } }, {}],
+    [{ name: "@aurotrone/not-meta" }, { packageName: "@aurotrone/not-meta" }],
     [{}, { packageDir: "extensions/not-meta" }],
   ])("requires exact Meta identity and publication flags (%#)", (manifest, params) => {
     const { artifactDir } = stagePackage((marker) => [
@@ -1411,7 +1411,7 @@ describe("plugin publication artifact", () => {
     ]);
     expectTarballError(
       artifactDir,
-      /Meta publication requires extensions\/meta with npm and ClawHub enabled/u,
+      /Meta publication requires extensions\/meta with npm and AuroHub enabled/u,
       params,
     );
   });

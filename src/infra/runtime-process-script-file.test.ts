@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, expect, it, vi } from "vitest";
 import { createRuntimeProcessScriptFile } from "../../runtime-process-scripts.generated.mjs";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";

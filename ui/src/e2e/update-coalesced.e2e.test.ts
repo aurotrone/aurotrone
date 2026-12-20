@@ -1,4 +1,4 @@
-import { withTimeout } from "@o/fs-safe/advanced";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
 import type { BrowserContextOptions, Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import { recordControlUiE2eFailureFacts } from "../test-helpers/control-ui-e2e-diagnostics.ts";

@@ -293,7 +293,7 @@ describe("managed plugin capability consent", () => {
     createColdPluginFixture({
       rootDir,
       pluginId: "diffs",
-      packageName: "@o/diffs",
+      packageName: "@aurotrone/diffs",
       manifest: { providers: [], channels: [], channelConfigs: {}, providerAuthChoices: [] },
     });
     return rootDir;
@@ -301,9 +301,9 @@ describe("managed plugin capability consent", () => {
 
   const officialRecord: PluginInstallRecord = {
     source: "npm",
-    spec: "@o/diffs@1.0.0",
-    resolvedName: "@o/diffs",
-    resolvedSpec: "@o/diffs@1.0.0",
+    spec: "@aurotrone/diffs@1.0.0",
+    resolvedName: "@aurotrone/diffs",
+    resolvedSpec: "@aurotrone/diffs@1.0.0",
     integrity: "sha512-official-artifact",
   };
 

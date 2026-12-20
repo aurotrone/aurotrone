@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export const WIDGET_INPUT_PREVIEW_MAX_CHARS = 128 * 1024;
 

@@ -1,4 +1,4 @@
-import { asNullableRecord, readStringField } from "@o/normalization-core/record-coerce";
+import { asNullableRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
 import type { GatewayEventFrame } from "../api/gateway.ts";
 import {
   invalidateChatMetadataForSessionEvent,

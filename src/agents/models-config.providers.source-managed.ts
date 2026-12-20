@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveConfigSecretRef } from "../config/resolution-facts.js";
 import type { OConfig } from "../config/types.o.js";
 import { resolveNonEnvSecretRefApiKeyMarker } from "../secrets/provider-credential-values.js";

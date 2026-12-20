@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { stableStringify } from "@o/normalization-core";
+import { stableStringify } from "@aurotrone/normalization-core";
 import { z } from "zod";
 import type { SessionAcpMeta, SessionEntry } from "../config/sessions/types.js";
 import type { EngineConnection } from "./sql-connection.js";

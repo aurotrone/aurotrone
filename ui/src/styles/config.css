@@ -357,8 +357,8 @@
 }
 
 /* stylelint-disable color-no-hex */
-.settings-theme-card--claw,
-.settings-accent-theme--claw {
+.settings-theme-card--auro,
+.settings-accent-theme--auro {
   --theme-chip-bg: #111318;
   --theme-chip-accent: #ff5c5c;
   --theme-chip-accent-2: #14b8a6;
@@ -435,8 +435,8 @@
 }
 
 :root[data-theme-mode="light"] {
-  .settings-theme-card--claw,
-  .settings-accent-theme--claw {
+  .settings-theme-card--auro,
+  .settings-accent-theme--auro {
     --theme-chip-bg: #f4f4f4;
     --theme-chip-accent: #bd4531;
     --theme-chip-accent-2: #0d9488;

@@ -1922,7 +1922,7 @@ describe("release validation no-push transport", () => {
     const fullText = readFileSync(FULL_RELEASE, "utf8");
     const performance = readWorkflow(PERFORMANCE);
     const publisher = job(performance, "publish");
-    const dangerousSteps = ["Prepare clawgrit report commit", "Publish to clawgrit reports"];
+    const dangerousSteps = ["Prepare aurogrit report commit", "Publish to aurogrit reports"];
 
     expect(performance.on?.workflow_dispatch?.inputs?.publish_reports).toMatchObject({
       default: true,
@@ -1950,7 +1950,7 @@ describe("release validation no-push transport", () => {
         continue;
       }
       const text = JSON.stringify(workflowJob);
-      expect(text).not.toContain("CLAWGRIT_REPORTS_APP_TOKEN");
+      expect(text).not.toContain("AUROGRIT_REPORTS_APP_TOKEN");
       expect(text).not.toContain("create-github-app-token");
       expect(text).not.toContain("git push");
     }
@@ -1964,9 +1964,9 @@ describe("release validation no-push transport", () => {
       "docker-release",
       "android-release",
       "plugin-npm-release",
-      "plugin-clawhub-release",
-      "plugin-clawhub-new",
-      "plugin-clawhub-recovery",
+      "plugin-aurohub-release",
+      "plugin-aurohub-new",
+      "plugin-aurohub-recovery",
     ]) {
       const path = ".github/workflows/" + name + ".yml";
       const checkouts = Object.values(readWorkflow(path).jobs ?? {}).flatMap((workflowJob) =>
@@ -1993,7 +1993,7 @@ describe("release validation no-push transport", () => {
       "Validate release tag is reachable from a trusted release branch",
     );
     const publishJob = job(releasePublish, "publish");
-    const resolveClawHubPlan = step(publishJob, "Resolve ClawHub release plan");
+    const resolveAuroHubPlan = step(publishJob, "Resolve AuroHub release plan");
     const dispatchPublish = step(publishJob, "Dispatch publish workflows");
     const dispatchRun = dispatchPublish.run ?? "";
     const coreStart = step(publishJob, "Start core npm publication");
@@ -2085,7 +2085,7 @@ describe("release validation no-push transport", () => {
       job(releasePublish, "resolve_release_target"),
       "Validate full release validation manifest",
     );
-    expect(resolveClawHubPlan.run).toContain("plan_args+=(--skip-clawhub)");
+    expect(resolveAuroHubPlan.run).toContain("plan_args+=(--skip-aurohub)");
     expect(dispatchRun).toContain("-f npm_dist_tag=extended-stable");
     expect(coreStart.run).toContain('-f plugin_npm_run_id="${plugin_npm_run_id}"');
     for (const nativeJob of [
@@ -2186,7 +2186,7 @@ describe("release validation no-push transport", () => {
     const workflow = readWorkflow(".github/workflows/o-release-publish.yml");
     expect(Object.keys(workflow.on?.workflow_dispatch?.inputs ?? {})).toHaveLength(25);
     expect(workflow.on?.workflow_dispatch?.inputs?.fast_track_request).toBeDefined();
-    expect(workflow.on?.workflow_dispatch?.inputs?.wait_for_clawhub).toBeUndefined();
+    expect(workflow.on?.workflow_dispatch?.inputs?.wait_for_aurohub).toBeUndefined();
     const validate = step(job(workflow, "resolve_release_target"), "Validate inputs");
     const projection = validate.run?.split('RELEASE_EVIDENCE_MODE="')[0];
     if (!projection) {
@@ -2195,9 +2195,9 @@ describe("release validation no-push transport", () => {
     expect(projection).toContain("prepared_plugins=%s");
     const descriptors = {
       npm: { artifact: "original-npm" },
-      clawhub: { artifact: "original-clawhub" },
+      aurohub: { artifact: "original-aurohub" },
     };
-    const intent = { corePluginDeferrals: [{ packageName: "@o/demo" }] };
+    const intent = { corePluginDeferrals: [{ packageName: "@aurotrone/demo" }] };
     const cases: [string, string][] = [
       ["", ""],
       [JSON.stringify(intent), ""],
@@ -2220,7 +2220,7 @@ describe("release validation no-push transport", () => {
     expect(step(publish, "Write release approval receipt").env?.PREPARED_PUBLICATION_INPUT).toBe(
       "${{ inputs.prepared_plugins }}",
     );
-    expect(step(publish, "Dispatch detached ClawHub publication").run).toContain(
+    expect(step(publish, "Dispatch detached AuroHub publication").run).toContain(
       "prepared_plugins: $prepared",
     );
   });
@@ -2263,7 +2263,7 @@ describe("release validation no-push transport", () => {
             approve_github_release: { result: beforeDocker ? "skipped" : "success" },
             approve_github_release_before_docker: { result: beforeDocker ? "success" : "skipped" },
             finalize_github_release_before_docker: { result: earlyResult },
-            verify_clawhub_publication: { result: npm },
+            verify_aurohub_publication: { result: npm },
             verify_core_npm_registry: { result: "skipped" },
           },
         });
@@ -2282,8 +2282,8 @@ describe("release validation no-push transport", () => {
         evaluate("finalize_github_release"),
         JSON.stringify({ tag, npm, docker, beforeDocker, earlyResult }),
       ).toBe(finalize);
-      expect(evaluate("finalize_github_release", '{"npm":{},"clawhub":{}}')).toBe(false);
-      expect(evaluate("publish_docker", '{"npm":{},"clawhub":{}}')).toBe(publishDocker);
+      expect(evaluate("finalize_github_release", '{"npm":{},"aurohub":{}}')).toBe(false);
+      expect(evaluate("publish_docker", '{"npm":{},"aurohub":{}}')).toBe(publishDocker);
     }
   });
 

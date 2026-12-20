@@ -38,8 +38,8 @@ function candidateFixture(root: string, dependencies: Record<string, string>) {
 }
 
 function registryWithAi(root: string) {
-  const registry = registryFixture(root, ["@o/ai"]);
-  writeTarball(root, registry.tarballPath, "@o/ai", VERSION, {
+  const registry = registryFixture(root, ["@aurotrone/ai"]);
+  writeTarball(root, registry.tarballPath, "@aurotrone/ai", VERSION, {
     dependencies: AI_DEPENDENCIES,
   });
   registry.manifest.packages[0]!.sha256 = sha256(registry.tarballPath);
@@ -54,7 +54,7 @@ function readTarballJson(tarball: string, entry: string) {
 describe("self-contained candidate package", () => {
   it("bundles unpublished core dependencies from the verified registry", () => {
     const root = tempDirs.make("o-self-contained-");
-    const { packageDir } = candidateFixture(root, { "@o/ai": VERSION, ...AI_DEPENDENCIES });
+    const { packageDir } = candidateFixture(root, { "@aurotrone/ai": VERSION, ...AI_DEPENDENCIES });
     const registry = registryWithAi(root);
     const outputDir = path.join(root, "output");
 
@@ -65,13 +65,13 @@ describe("self-contained candidate package", () => {
     });
 
     const output = path.join(outputDir, "o-current.tgz");
-    expect(result).toEqual({ bundled: ["@o/ai"], sha256: sha256(output), version: VERSION });
+    expect(result).toEqual({ bundled: ["@aurotrone/ai"], sha256: sha256(output), version: VERSION });
     expect(readTarballJson(output, "package/package.json").bundleDependencies).toEqual([
       "chrome-devtools-mcp",
-      "@o/ai",
+      "@aurotrone/ai",
     ]);
-    const ai = readTarballJson(output, "package/node_modules/@o/ai/package.json");
-    expect(ai).toMatchObject({ name: "@o/ai", version: VERSION });
+    const ai = readTarballJson(output, "package/node_modules/@aurotrone/ai/package.json");
+    expect(ai).toMatchObject({ name: "@aurotrone/ai", version: VERSION });
     expect(ai.dependencies).toBeUndefined();
     expect(
       JSON.parse(readFileSync(path.join(outputDir, "package-candidate.json"), "utf8")),
@@ -83,7 +83,7 @@ describe("self-contained candidate package", () => {
 
   it("passes the candidate through without a registry", () => {
     const root = tempDirs.make("o-self-contained-");
-    const { packageDir, tarball } = candidateFixture(root, { "@o/ai": VERSION });
+    const { packageDir, tarball } = candidateFixture(root, { "@aurotrone/ai": VERSION });
     const outputDir = path.join(root, "output");
 
     const result = createSelfContainedCandidatePackage({ packageDir, outputDir });
@@ -96,7 +96,7 @@ describe("self-contained candidate package", () => {
 
   it("rejects a bundled dependency whose runtime dependencies the root does not pin", () => {
     const root = tempDirs.make("o-self-contained-");
-    const { packageDir } = candidateFixture(root, { "@o/ai": VERSION });
+    const { packageDir } = candidateFixture(root, { "@aurotrone/ai": VERSION });
     const registry = registryWithAi(root);
 
     expect(() =>

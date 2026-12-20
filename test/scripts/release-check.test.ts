@@ -409,8 +409,8 @@ console.log(JSON.stringify({
     expect(JSON.parse(readText(root, "package.json"))).toEqual({
       private: true,
       dependencies: {
-        "@o/gateway-client": "file:///tmp/o-gateway-client.tgz",
-        "@o/gateway-protocol": "file:///tmp/o-gateway-protocol.tgz",
+        "@aurotrone/gateway-client": "file:///tmp/o-gateway-client.tgz",
+        "@aurotrone/gateway-protocol": "file:///tmp/o-gateway-protocol.tgz",
         aurotrone: "file:///tmp/o.tgz",
       },
     });
@@ -451,7 +451,7 @@ console.log(JSON.stringify({
     const root = command.createTempDir("o-release-check-install-test-");
     for (const tarballs of [[], ["/tmp/o-ai-one.tgz", "/tmp/o-ai-two.tgz"]]) {
       expect(() => writeInstallManifest(root, "/tmp/o.tgz", tarballs)).toThrow(
-        "requires exactly one @o/ai tarball",
+        "requires exactly one @aurotrone/ai tarball",
       );
     }
   });
@@ -463,7 +463,7 @@ console.log(JSON.stringify({
     );
     const empty = join(root, "empty");
     mkdirSync(empty);
-    expect(() => resolveTarballs(empty)).toThrow("must contain exactly one @o/ai tarball");
+    expect(() => resolveTarballs(empty)).toThrow("must contain exactly one @aurotrone/ai tarball");
     writeFileSync(join(empty, "one.tgz"), "fixture");
     writeFileSync(join(empty, "two.tgz"), "fixture");
     expect(() => resolveTarballs(empty)).toThrow("contains an unsupported package tarball");

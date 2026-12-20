@@ -1,6 +1,6 @@
-import { err as resultError, ok, type Result } from "@o/normalization-core/result";
+import { err as resultError, ok, type Result } from "@aurotrone/normalization-core/result";
 import type { OConfig } from "../config/types.o.js";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import type { PluginRecord } from "./registry.js";
 
 export function resolvePluginUninstallId<
@@ -46,14 +46,14 @@ export function resolvePluginUninstallId<
     }
   }
 
-  const requestedClawHub = parseClawHubPluginSpec(rawId);
-  if (requestedClawHub) {
+  const requestedAuroHub = parseAuroHubPluginSpec(rawId);
+  if (requestedAuroHub) {
     for (const [pluginId, install] of Object.entries(installs)) {
-      const installedClawHubName =
-        install.clawhubPackage ??
-        parseClawHubPluginSpec(install.spec ?? "")?.name ??
-        parseClawHubPluginSpec(install.resolvedSpec ?? "")?.name;
-      if (installedClawHubName === requestedClawHub.name) {
+      const installedAuroHubName =
+        install.aurohubPackage ??
+        parseAuroHubPluginSpec(install.spec ?? "")?.name ??
+        parseAuroHubPluginSpec(install.resolvedSpec ?? "")?.name;
+      if (installedAuroHubName === requestedAuroHub.name) {
         matchingPluginIds.add(pluginId);
       }
     }

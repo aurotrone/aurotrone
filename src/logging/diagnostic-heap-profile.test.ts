@@ -195,10 +195,10 @@ describe("diagnostic heap profile owner", () => {
         "@scope/pkg",
       ],
       ["/fixture/node_modules/outer/node_modules/inner/lib/private.js", "inner"],
-      ["/node_modules/@o/fs-safe/write.js", "@o/fs-safe", "runPinnedWriteNative"],
-      ["/node_modules/@o/fs-safe/write.js", "@o/fs-safe", "NativeStagedFile.write"],
-      ["/node_modules/@o/fs-safe/write.js", "@o/fs-safe", "#prepare"],
-      ["/node_modules/@o/fs-safe/write.js", "@o/fs-safe"],
+      ["/node_modules/@aurotrone/fs-safe/write.js", "@aurotrone/fs-safe", "runPinnedWriteNative"],
+      ["/node_modules/@aurotrone/fs-safe/write.js", "@aurotrone/fs-safe", "NativeStagedFile.write"],
+      ["/node_modules/@aurotrone/fs-safe/write.js", "@aurotrone/fs-safe", "#prepare"],
+      ["/node_modules/@aurotrone/fs-safe/write.js", "@aurotrone/fs-safe"],
     ];
     const locations: [Partial<ReturnType<typeof frame>>, string][] = [
       [{ scriptId: "0", url: "", lineNumber: -1 }, "[native]"],
@@ -631,7 +631,7 @@ describe("diagnostic heap profile owner", () => {
             url:
               index < 2
                 ? "/fixture/o/dist/schemas.js"
-                : "/fixture/o/node_modules/@o/json-schema/index.js",
+                : "/fixture/o/node_modules/@aurotrone/json-schema/index.js",
           },
           children: [],
         };

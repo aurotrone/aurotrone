@@ -1,6 +1,6 @@
 package ai.o.app.ui
 
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -30,7 +30,7 @@ class SessionsScreenDescendantSignalsTest {
       )
     var iconNames = emptyList<String>()
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         iconNames =
           collapsedState.value
             ?.presentationSignals()

@@ -3,7 +3,7 @@ import {
   AcpxRuntime as BaseAcpxRuntime,
   createAgentRegistry,
   createFileSessionStore,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import { resetPluginStateStoreForTests } from "o/plugin-sdk/plugin-state-test-runtime";
 import { afterEach, expect, it, vi } from "vitest";
 import { resolveAcpxPluginConfig } from "./config.js";

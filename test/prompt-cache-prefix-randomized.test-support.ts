@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
-import { RUNTIME_CONTEXT_FOOTER, RUNTIME_CONTEXT_HEADER } from "@o/llm-core/types";
+import { RUNTIME_CONTEXT_FOOTER, RUNTIME_CONTEXT_HEADER } from "@aurotrone/llm-core/types";
 import { afterAll, afterEach, beforeEach, expect } from "vitest";
 import { CHECKPOINT_INSTRUCTION_MARKER } from "../src/agents/sessions/compaction/checkpoint.js";
 import { checkpointText } from "../src/agents/sessions/compaction/checkpoint.test-support.js";

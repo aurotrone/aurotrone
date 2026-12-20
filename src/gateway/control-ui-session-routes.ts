@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { TLSSocket } from "node:tls";
-import { parseControlUiSessionPath } from "@o/session-url-contract/parse";
+import { parseControlUiSessionPath } from "@aurotrone/session-url-contract/parse";
 import {
   buildControlUiPublicSessionSharePath,
   buildControlUiPublicSessionCardPath,
@@ -9,7 +9,7 @@ import {
   parseControlUiPublicSessionCardUrl,
   parsePublicSessionPlayerAssetUrl,
   publicSessionPlayerAsset,
-} from "@o/session-url-contract/public-share";
+} from "@aurotrone/session-url-contract/public-share";
 import { resolveGatewayPublicOrigin } from "../config/gateway-public-origin.js";
 import type { OConfig } from "../config/types.o.js";
 import { resolveAssistantAgentId } from "./assistant-identity.js";

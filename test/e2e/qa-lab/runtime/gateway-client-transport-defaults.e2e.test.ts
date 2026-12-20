@@ -1,6 +1,6 @@
 import { setImmediate as waitForImmediate } from "node:timers/promises";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { PROTOCOL_VERSION } from "@o/gateway-protocol/version";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { PROTOCOL_VERSION } from "@aurotrone/gateway-protocol/version";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type WebSocket, WebSocketServer } from "ws";
 import {

@@ -16,7 +16,7 @@ it("keeps saved credentials on the configured registry when skill metadata selec
   const workspace = path.join(root, "workspace");
   const skillDir = path.join(workspace, "skills", "weather");
   const configPath = path.join(root, "aurotrone.json");
-  const tokenPath = path.join(root, "clawhub.json");
+  const tokenPath = path.join(root, "aurohub.json");
   const token = "fixture-registry-token";
   const skill = "---\nname: weather\ndescription: Weather reports\n---\nReport the weather.\n";
   const sha256 = createHash("sha256").update(skill).digest("hex");
@@ -31,8 +31,8 @@ it("keeps saved credentials on the configured registry when skill metadata selec
       response.writeHead(404);
       response.end("not found");
     });
-  await fs.mkdir(path.join(skillDir, ".clawhub"), { recursive: true });
-  await fs.mkdir(path.join(workspace, ".clawhub"));
+  await fs.mkdir(path.join(skillDir, ".aurohub"), { recursive: true });
+  await fs.mkdir(path.join(workspace, ".aurohub"));
   await fs.writeFile(path.join(skillDir, "SKILL.md"), skill);
   await fs.writeFile(configPath, JSON.stringify({ agents: { defaults: { workspace } } }));
   await fs.writeFile(tokenPath, JSON.stringify({ token }));
@@ -49,11 +49,11 @@ it("keeps saved credentials on the configured registry when skill metadata selec
           .digest("hex")}`,
       };
       await fs.writeFile(
-        path.join(skillDir, ".clawhub", "origin.json"),
+        path.join(skillDir, ".aurohub", "origin.json"),
         JSON.stringify({ version: 1, slug: "weather", installedVersion: "1.0.0", ...record }),
       );
       await fs.writeFile(
-        path.join(workspace, ".clawhub", "lock.json"),
+        path.join(workspace, ".aurohub", "lock.json"),
         JSON.stringify({ version: 1, skills: { weather: { version: "1.0.0", ...record } } }),
       );
       const run = async (args: string[], baseUrl = configured) => {
@@ -73,8 +73,8 @@ it("keeps saved credentials on the configured registry when skill metadata selec
             AUROTRONE_CONFIG_PATH: configPath,
             AUROTRONE_STATE_DIR: path.join(root, "state"),
             AUROTRONE_DISABLE_BUNDLED_PLUGINS: "1",
-            AUROTRONE_CLAWHUB_URL: baseUrl,
-            CLAWHUB_CONFIG_PATH: tokenPath,
+            AUROTRONE_AUROHUB_URL: baseUrl,
+            AUROHUB_CONFIG_PATH: tokenPath,
             NO_COLOR: "1",
           },
         });
@@ -132,7 +132,7 @@ it("drains complete scanner reports before a failed verification exits", async (
     },
   };
   const verification = {
-    schema: "clawhub.skill.verify.v1",
+    schema: "aurohub.skill.verify.v1",
     ok: false,
     decision: "fail",
     reasons: ["security.status_not_clean"],
@@ -170,7 +170,7 @@ it("drains complete scanner reports before a failed verification exits", async (
         AUROTRONE_CONFIG_PATH: configPath,
         AUROTRONE_STATE_DIR: path.join(root, "state"),
         AUROTRONE_DISABLE_BUNDLED_PLUGINS: "1",
-        AUROTRONE_CLAWHUB_URL: `http://127.0.0.1:${port}`,
+        AUROTRONE_AUROHUB_URL: `http://127.0.0.1:${port}`,
         NO_COLOR: "1",
       },
     });

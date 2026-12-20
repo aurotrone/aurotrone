@@ -1,6 +1,6 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { err, ok } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, ok } from "@aurotrone/normalization-core/result";
 import { SqliteWorkerError } from "../../infra/sqlite-worker-contract.js";
 import { createSqliteWorkerOperationAdmission } from "../../infra/sqlite-worker-operation-admission.js";
 import { normalizeConversationPeerId } from "../../routing/conversation-ref.js";

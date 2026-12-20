@@ -22,7 +22,6 @@ title: "Aurotrone"
     />
 </p>
 
-> _"EXFOLIATE! EXFOLIATE!"_ — A space lobster, probably
 
 <p align="center">
   <strong>Your AI assistant, on your own hardware, in every chat app you already use.</strong><br />
@@ -66,7 +65,7 @@ these hub links to reach the same top-level docs areas from the page body.
   <Card title="Capabilities" href="/tools" icon="wand-sparkles">
     Tools, skills, cron, webhooks, and automation capabilities.
   </Card>
-  <Card title="ClawHub" href="/clawhub" icon="store">
+  <Card title="AuroHub" href="/aurohub" icon="store">
     Plugin marketplace, publishing, curation, and trust guidance.
   </Card>
   <Card title="Models" href="/providers" icon="brain">
@@ -93,7 +92,7 @@ these hub links to reach the same top-level docs areas from the page body.
 
 Aurotrone is a **self-hosted gateway** that connects your favorite chat apps — Discord, Google Chat, iMessage, Matrix, Microsoft Teams, Signal, Slack, Telegram, WhatsApp, Zalo, and more via channel plugins — to AI coding agents. You run a single Gateway process on your own machine (or a server), and it becomes the bridge between your messaging apps and an always-available AI assistant.
 
-**Who is it for?** Developers, power users, and teams who want an AI assistant they can message from anywhere — without giving up control of their data or relying on a hosted service. The same gateway runs as a personal claw on one laptop or as a shared [multiplayer claw](/start/multiplayer); configuration is the only difference.
+**Who is it for?** Developers, power users, and teams who want an AI assistant they can message from anywhere — without giving up control of their data or relying on a hosted service. The same gateway runs as a personal assistant on one laptop or as a shared [multiplayer assistant](/start/multiplayer); configuration is the only difference.
 
 **What makes it different?**
 

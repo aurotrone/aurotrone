@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { withTimeout } from "@o/fs-safe/advanced";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import { upsertSessionEntryCore } from "../../../src/config/sessions/session-accessor.js";
 import {

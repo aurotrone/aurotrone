@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import type { GatewaySessionRow } from "../api/types.ts";
 import {

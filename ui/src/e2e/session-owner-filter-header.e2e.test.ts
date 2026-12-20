@@ -136,15 +136,15 @@ suite.define(() => {
         const self = sessionPerson("profile-riley", "Riley");
         const other = sessionPerson("profile-devon", "Devon");
         const rows = [
-          { agentId: "main", id: "release-notes", label: "Roboclaw · Release notes", actor: self },
+          { agentId: "main", id: "release-notes", label: "Roboauro · Release notes", actor: self },
           {
             agentId: "research",
             id: "customer-interviews",
             label: "X front door · Reply drafts",
             actor: self,
           },
-          { agentId: "main", id: "design-review", label: "Roboclaw · Design review", actor: other },
-          { agentId: "main", id: "sidebar", label: "Roboclaw · Sidebar filters", actor: self },
+          { agentId: "main", id: "design-review", label: "Roboauro · Design review", actor: other },
+          { agentId: "main", id: "sidebar", label: "Roboauro · Sidebar filters", actor: self },
           {
             agentId: "research",
             id: "mentions",
@@ -168,7 +168,7 @@ suite.define(() => {
           ],
           methodResponses: {
             "agents.list": agentRoster(
-              { main: "Roboclaw", research: "Roboclaw (X front door)" },
+              { main: "Roboauro", research: "Roboauro (X front door)" },
               "main",
               "per-sender",
             ),

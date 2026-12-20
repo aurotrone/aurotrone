@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord as readRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
 import { collectConfiguredAgentHarnessRuntimes } from "../agents/harness-runtimes.js";
 import type {
   ExplainToolAvailabilityParams,
@@ -242,12 +242,12 @@ export function resolveCodexHealthApi(
       return { status: "not-configured" };
     }
     return unavailable(
-      "The configured Codex plugin was not found. Install it with aurotrone plugins install @o/codex.",
+      "The configured Codex plugin was not found. Install it with aurotrone plugins install @aurotrone/codex.",
     );
   }
   if (owner.origin !== "bundled" && owner.trustedOfficialInstall !== true) {
     return unavailable(
-      "The selected Codex plugin is not a bundled or verified official installation. Run aurotrone plugins inspect codex --runtime --json to inspect its source; install the official plugin with aurotrone plugins install @o/codex.",
+      "The selected Codex plugin is not a bundled or verified official installation. Run aurotrone plugins inspect codex --runtime --json to inspect its source; install the official plugin with aurotrone plugins install @aurotrone/codex.",
     );
   }
   if (owner.doctorHealthChecks !== true) {

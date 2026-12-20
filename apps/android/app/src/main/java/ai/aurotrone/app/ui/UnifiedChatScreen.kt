@@ -3,7 +3,7 @@ package ai.o.app.ui
 import ai.o.app.MainViewModel
 import ai.o.app.ui.chat.ChatScreen
 import ai.o.app.ui.chat.rememberChatRealtimeTalkLauncher
-import ai.o.app.ui.design.ClawScaffold
+import ai.o.app.ui.design.AuroScaffold
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.safeDrawing
@@ -29,7 +29,7 @@ internal fun UnifiedChatShellScreen(
   val startTalk = rememberChatRealtimeTalkLauncher(viewModel)
   LaunchedEffect(viewModel) { viewModel.refreshTalkSetupReadiness() }
 
-  ClawScaffold(
+  AuroScaffold(
     contentPadding = PaddingValues(start = 0.dp, top = 8.dp, end = 0.dp, bottom = 0.dp),
     contentWindowInsets = WindowInsets.safeDrawing,
   ) {

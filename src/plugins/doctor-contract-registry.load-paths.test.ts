@@ -97,7 +97,7 @@ function commonJs(exports: Record<string, unknown>) {
 
 function distPackage(pluginId: string, version = "0.0.0-test") {
   return {
-    name: `@o/${pluginId}`,
+    name: `@aurotrone/${pluginId}`,
     version,
     type: "module",
     aurotrone: { extensions: ["./dist/index.js"] },
@@ -176,7 +176,7 @@ module.exports = {
 
 function channelPackage(pluginId: string, legacy = false) {
   return {
-    name: `@o/${pluginId}`,
+    name: `@aurotrone/${pluginId}`,
     version: "2026.7.1",
     type: "commonjs",
     aurotrone: {

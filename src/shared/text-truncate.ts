@@ -2,7 +2,7 @@ import {
   sliceUtf16Safe,
   truncateUtf16Safe,
   truncateWithMarker,
-} from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/utf16-slice";
 
 export function truncateOptionalText(
   value: string | undefined,

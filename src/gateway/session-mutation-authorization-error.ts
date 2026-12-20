@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ErrorShape } from "../../packages/gateway-protocol/src/index.js";
 import { ErrorCodes, errorShape } from "../../packages/gateway-protocol/src/schema/error-codes.js";
 import type { OStateDatabaseOptions } from "../state/o-state-db-contract.js";

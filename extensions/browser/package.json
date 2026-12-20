@@ -1,5 +1,5 @@
 {
-  "name": "@o/browser-plugin",
+  "name": "@aurotrone/browser-plugin",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone browser tool plugin",
@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "@types/yargs-parser": "21.0.3",
     "undici": "8.14.1"
   },

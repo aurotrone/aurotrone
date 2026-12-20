@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { setAuthProfileDisplayName } from "../../agents/auth-profiles/display-name.js";
 import type { AuthProfileStore } from "../../agents/auth-profiles/types.js";
 import type { OConfig } from "../../config/types.o.js";

@@ -42,7 +42,7 @@ approval.
 ## Install
 
 ```bash
-aurotrone plugins install @o/buzz
+aurotrone plugins install @aurotrone/buzz
 ```
 
 Check the [application result](/plugins/manage-plugins#apply-changes-and-inspect) after installing or updating the plugin.

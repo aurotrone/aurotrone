@@ -21,7 +21,7 @@ import {
 } from "o/plugin-sdk/reply-payload";
 import type { GetReplyOptions } from "o/plugin-sdk/reply-runtime";
 import { stripReasoningTagsFromText } from "o/plugin-sdk/text-chunking";
-import type { ClawdbotConfig, OutboundIdentity, ReplyPayload, RuntimeEnv } from "../runtime-api.js";
+import type { AurotroneConfig, OutboundIdentity, ReplyPayload, RuntimeEnv } from "../runtime-api.js";
 import { resolveFeishuRuntimeAccount } from "./accounts.js";
 import { resolveConfiguredHttpTimeoutMs } from "./client-timeout.js";
 import { createFeishuClient } from "./client.js";
@@ -120,7 +120,7 @@ function normalizeEpochMs(timestamp: number | undefined): number | undefined {
 }
 
 type CreateFeishuReplyDispatcherParams = {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   agentId: string;
   runtime: RuntimeEnv;
   chatId: string;

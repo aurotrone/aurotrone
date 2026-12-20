@@ -1,5 +1,5 @@
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { Message } from "o/plugin-sdk/llm";
 import { Type } from "typebox";
 import { describe, expect, it } from "vitest";

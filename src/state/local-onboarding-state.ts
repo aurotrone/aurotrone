@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeAgentIdStrict } from "@o/normalization-core/agent-id";
+import { normalizeAgentIdStrict } from "@aurotrone/normalization-core/agent-id";
 import type { OConfig } from "../config/types.o.js";
 import { readConfigMachineStateAsync } from "./config-machine-state-async.js";
 import { updateConfigMachineState } from "./config-machine-state-write.js";

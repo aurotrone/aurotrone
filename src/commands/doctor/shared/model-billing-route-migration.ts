@@ -1,7 +1,7 @@
 import {
   collectConfiguredModelRefs,
   visitModelSelectorRefs,
-} from "@o/model-catalog-core/configured-model-refs";
+} from "@aurotrone/model-catalog-core/configured-model-refs";
 import {
   listAgentEntries,
   listAgentIds,

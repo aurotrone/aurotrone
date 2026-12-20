@@ -1,8 +1,8 @@
-import { isHttpUrl } from "@o/net-policy/url-protocol";
-import { safeParseJsonRecord } from "@o/normalization-core";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { isHttpUrl } from "@aurotrone/net-policy/url-protocol";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { Token } from "markdown-it";
 import {
   isToolCallContentType,

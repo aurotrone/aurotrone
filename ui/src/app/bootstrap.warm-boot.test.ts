@@ -1,4 +1,4 @@
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { GatewayBrowserClient } from "../api/gateway.ts";

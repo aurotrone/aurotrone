@@ -22,7 +22,7 @@ vi.mock("../infra/install-flow.js", async (importOriginal) => ({
   withExtractedArchiveRoot: (params: { archivePath: string }) => extract(params),
 }));
 
-const baseSpec = "@o/test@1.0.0";
+const baseSpec = "@aurotrone/test@1.0.0";
 const baseArchivePath = "/tmp/o-test.tgz";
 const installed = {
   ok: true as const,
@@ -106,7 +106,7 @@ describe("npm hook admission", () => {
       }),
     ).resolves.toEqual({
       ok: false,
-      error: "aborted: npm package integrity drift detected for @o/test@1.0.0",
+      error: "aborted: npm package integrity drift detected for @aurotrone/test@1.0.0",
     });
     expect(extract).not.toHaveBeenCalled();
   });
@@ -115,7 +115,7 @@ describe("npm hook admission", () => {
     { tag: "latest", allowed: false },
     { tag: "beta", allowed: true },
   ])("requires explicit prerelease selection ($tag)", async ({ tag, allowed }) => {
-    const spec = `@o/test@${tag}`;
+    const spec = `@aurotrone/test@${tag}`;
     packed({ resolvedSpec: spec, version: "1.1.0-beta.1" });
     const result = await install({ spec });
     expect(result.ok).toBe(allowed);
@@ -123,7 +123,7 @@ describe("npm hook admission", () => {
       expect(result.npmResolution?.version).toBe("1.1.0-beta.1");
     } else {
       expect(result.error).toContain("prerelease version 1.1.0-beta.1");
-      expect(result.error).toContain('Use "npm:@o/test@beta"');
+      expect(result.error).toContain('Use "npm:@aurotrone/test@beta"');
       expect(extract).not.toHaveBeenCalled();
     }
   });

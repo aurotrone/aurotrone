@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { threadId } from "node:worker_threads";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import {
   matchesAgentDatabaseReadCandidatePath,
   registerAgentDatabaseReaderCloser,

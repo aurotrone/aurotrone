@@ -15,7 +15,7 @@ All hex is lowercase. One value has one spelling; anything else is rejected.
 | Device peer key W     | iroh endpoint key (Ed25519)                                                         | `iroh:<64 hex>`          | the device (IndexedDB, extractable: iroh signs in WASM) |
 | Server key K_srv      | iroh endpoint key                                                                   | `iroh:<64 hex>`          | the tunnel child (key file, 0600)                       |
 | Gateway key K_gw      | Ed25519                                                                             | `ed25519:<64 hex>`       | the Gateway (never the tunnel child)                    |
-| claw_id               | 128 random bits                                                                     | 32 hex                   | everywhere                                              |
+| auro_id               | 128 random bits                                                                     | 32 hex                   | everywhere                                              |
 | invite_id, request_id | 128 random bits                                                                     | 32 hex                   |                                                         |
 
 - **Fingerprint** `fp(K)` = SHA-256 over the raw 32 key bytes, written `fp:<64 hex>`. The
@@ -64,7 +64,7 @@ additive change. v1-draft accepts only `ed25519`.
 - `signer` is the **full public key**, not only its fingerprint (spec says "key
   fingerprint"): a verifier that pinned only fp(R) must still be able to check R's signature.
 - There is no certificate chain. A statement signed by an owner device is checked against
-  the claw's **current owner devices** (its allowlist), which only the Gateway holds.
+  the assistant's **current owner devices** (its allowlist), which only the Gateway holds.
 - `sig` is unpadded base64url. Unknown envelope or body fields are rejected (an envelope
   that still carries a `chain` member is malformed); after release, a new signed field needs a new envelope
   version (the unshipped draft is revised in place).
@@ -76,15 +76,15 @@ additive change. v1-draft accepts only `ed25519`.
 
 | Type               | Body                                                                                                           | Valid signer                             | Owner capability needed                                        |
 | ------------------ | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | -------------------------------------------------------------- |
-| OwnerDeviceCert    | device_pub, peer_keys[W] (<= 10), label, scope `owner`, caps, issued_at, expires_at\|null, root_epoch          | R, or a current owner device of the claw | `approve_device`; caps within the signer's (`caps_escalation`) |
-| ServerBinding      | claw_id, hostname, k_srv, k_gw, binding_seq, root_epoch, issued_at                                             | R only                                   | n/a                                                            |
-| InviteCap          | claw_id, invite_id, role, audience {kind, value}, label, created_at, expires_at, single_use, secret_hash       | current owner device (or R)              | `invite`                                                       |
-| MembershipChange   | claw_id, seq, target (by op), issued_at                                                                        | current owner device (or R)              | `manage_members`; `approve_device` for `add_owner_device`      |
+| OwnerDeviceCert    | device_pub, peer_keys[W] (<= 10), label, scope `owner`, caps, issued_at, expires_at\|null, root_epoch          | R, or a current owner device of the assistant | `approve_device`; caps within the signer's (`caps_escalation`) |
+| ServerBinding      | auro_id, hostname, k_srv, k_gw, binding_seq, root_epoch, issued_at                                             | R only                                   | n/a                                                            |
+| InviteCap          | auro_id, invite_id, role, audience {kind, value}, label, created_at, expires_at, single_use, secret_hash       | current owner device (or R)              | `invite`                                                       |
+| MembershipChange   | auro_id, seq, target (by op), issued_at                                                                        | current owner device (or R)              | `manage_members`; `approve_device` for `add_owner_device`      |
 | Revocation         | target_fp, target_kind (`owner_device` \| `peer_key`), reason, root_epoch, issued_at                           | R or any current owner device            | none                                                           |
-| MembershipSnapshot | claw_id, seq, binding_seq, owner_devices[{device_pub, caps}], owner_peer_keys, members[], protocols, issued_at | K_gw of the verified binding             | n/a (a mirror of current state, never an authority)            |
-| InviteRedemption   | claw_id, invite_id, account_id, device_pub, peer_key, label, proof, requested_at                               | the invitee's own D_I (self-signed)      | n/a                                                            |
-| RootReset          | claw_id, new_root_pub, binding_seq, issued_at                                                                  | K_gw of the binding being replaced       | n/a (owner reset on the machine, enrollment.md)                |
-| ClawUnlink         | claw_id, binding_seq                                                                                           | K_gw of the current binding              | n/a (unlinking on the machine, enrollment.md)                  |
+| MembershipSnapshot | auro_id, seq, binding_seq, owner_devices[{device_pub, caps}], owner_peer_keys, members[], protocols, issued_at | K_gw of the verified binding             | n/a (a mirror of current state, never an authority)            |
+| InviteRedemption   | auro_id, invite_id, account_id, device_pub, peer_key, label, proof, requested_at                               | the invitee's own D_I (self-signed)      | n/a                                                            |
+| RootReset          | auro_id, new_root_pub, binding_seq, issued_at                                                                  | K_gw of the binding being replaced       | n/a (owner reset on the machine, enrollment.md)                |
+| AuroUnlink         | auro_id, binding_seq                                                                                           | K_gw of the current binding              | n/a (unlinking on the machine, enrollment.md)                  |
 
 `root_epoch` is the constant 1 (`ROOT_EPOCH`); any other value is `malformed`. There is no
 RootRotation statement and no root epoch: a root is replaced only by an owner reset on the
@@ -123,7 +123,7 @@ captured change from being replayed later; a concurrent writer gets a conflict a
 ## Verification
 
 `verifyOwnerStatement(statement, anchor, { now, owners, members })`, where anchor = {R public key}
-and `owners(devicePub)` returns the capabilities of a device the claw currently lists as an
+and `owners(devicePub)` returns the capabilities of a device the assistant currently lists as an
 active owner device (undefined otherwise):
 
 1. The envelope signature verifies under `signer`.
@@ -149,26 +149,26 @@ Only the Gateway can run steps 4 and 5. Clients and Discovery verify R's signatu
 **Root supremacy**: authority `root` overrides `owner_device` (for example, two devices
 removing each other: the kit decides).
 
-Other verifiers: `verifyMembershipSnapshot` (signed by the binding's K_gw, same claw),
+Other verifiers: `verifyMembershipSnapshot` (signed by the binding's K_gw, same assistant),
 `verifyInviteRedemptionSignature` (self-signed by device_pub), `verifyRootResetSignature`
-(signed by the binding's K_gw, same claw), `verifyRootReset` (below), `verifyClawUnlink`
-(signed by the current binding's K_gw, same claw, exactly the current binding_seq: lower is
-`rollback`, higher `not_yet_valid`) and `verifyClawUnlinkForPin` (signed by the pinned K_gw,
-pinned claw, binding_seq not below the pin's; enrollment.md, "Unlinking a claw").
+(signed by the binding's K_gw, same assistant), `verifyRootReset` (below), `verifyAuroUnlink`
+(signed by the current binding's K_gw, same assistant, exactly the current binding_seq: lower is
+`rollback`, higher `not_yet_valid`) and `verifyAuroUnlinkForPin` (signed by the pinned K_gw,
+pinned assistant, binding_seq not below the pin's; enrollment.md, "Unlinking a assistant").
 
 Failure codes (stable; callers match codes, never detail text): `malformed`,
 `bad_signature`, `wrong_signer`, `not_an_owner`, `missing_capability`, `caps_escalation`,
-`not_yet_valid`, `root_mismatch`, `owner_reset`, `reset_mismatch`, `wrong_claw`,
+`not_yet_valid`, `root_mismatch`, `owner_reset`, `reset_mismatch`, `wrong_auro`,
 `host_mismatch`, `rollback`, `bad_proof`, `expired`, `audience_mismatch`. The Gateway adds `limit_reached`
 for the caps below.
 
 ## The allowlist model
 
-Each claw's Gateway keeps an **allowlist**: the owner devices, members and nodes it has added, and
+Each assistant's Gateway keeps an **allowlist**: the owner devices, members and nodes it has added, and
 nothing else. There are no certificate chains and no list of revoked keys.
 
 - **Approval.** A new owner device needs a certificate signed by R (the recovery kit) or by a
-  device currently on the claw's owner list with `approve_device`, carried in a
+  device currently on the assistant's owner list with `approve_device`, carried in a
   MembershipChange signed by the same key (else `wrong_signer`). The change's current
   authority is the grant's authority, so an old R-signed certificate carried by an owner
   device's change grants nothing. The Gateway stores `approved_by` with the device (`root`, or
@@ -185,11 +185,11 @@ nothing else. There are no certificate chains and no list of revoked keys.
   member browser, or the owner device holding it (with its approvals). `revoke_device` removes
   one member device and its transitive member-device approvals; `remove` removes a member. The Gateway disconnects the removed keys and
   invalidates their device tokens. Nothing is remembered: a later Revocation of a key the
-  claw no longer lists changes nothing.
-- **A revocation covers what its signer saw.** A Revocation names its `claw_id` and the
-  membership `seq` its signer last saw (the snapshot's seq; it may not be ahead of the claw's,
+  assistant no longer lists changes nothing.
+- **A revocation covers what its signer saw.** A Revocation names its `auro_id` and the
+  membership `seq` its signer last saw (the snapshot's seq; it may not be ahead of the assistant's,
   `seq_conflict`). Every listed key records the seq at which it was listed (`listed_seq`, and
-  per peer key on owner devices); listing a key that is still listed anywhere at the claw keeps
+  per peer key on owner devices); listing a key that is still listed anywhere at the assistant keeps
   its earliest seq, so re-adding or copying it never puts it out of reach. A
   Revocation removes a target only if it was listed at or before the Revocation's seq; the
   devices the target approved go with it whenever they were listed. A key listed again after
@@ -198,7 +198,7 @@ nothing else. There are no certificate chains and no list of revoked keys.
   revocations. To remove the new listing, sign a new Revocation at the current seq.
 - **Invites expire.** An InviteCap may expire at most a week after the Gateway registers it
   (`MAX_INVITE_LIFETIME_SECONDS`, `limit_reached`), one that already expired is refused
-  (`expired`), and a claw keeps at most 100 invites (`MAX_INVITES`, `limit_reached`). An
+  (`expired`), and a assistant keeps at most 100 invites (`MAX_INVITES`, `limit_reached`). An
   invite record is deleted once its cap expired (plus the 300 seconds of clock skew) unless a
   redemption is still pending on it: registration and redemption already refuse an expired
   cap, so nothing is left to replay. Removing an owner device also deletes the open invites
@@ -216,7 +216,7 @@ nothing else. There are no certificate chains and no list of revoked keys.
   member browsers unused for 30 days are dropped (Gateway config
   `ownerDeviceInactivityDays` / `memberDeviceInactivityDays`). Inactivity never cascades: the
   devices a dropped device approved stay.
-- **Caps.** A claw lists at most 20 owner devices (`MAX_OWNER_DEVICES`), 256 members
+- **Caps.** A assistant lists at most 20 owner devices (`MAX_OWNER_DEVICES`), 256 members
   (`MAX_MEMBERS`) and 10 browsers per member (`MAX_MEMBER_PEER_KEYS`); an owner device
   certificate carries at most 10 peer keys (`MAX_OWNER_DEVICE_PEER_KEYS`). Adding past a cap is
   refused with `limit_reached` ("remove one to add another"). The snapshot therefore always fits
@@ -224,11 +224,11 @@ nothing else. There are no certificate chains and no list of revoked keys.
   with 256-character account ids, is about 275 KiB of JSON (about 600 KiB if every id
   character needs a JSON escape); Discovery sizes its snapshot publication limit for it.
 - **Snapshots** carry current state only: each owner device's key and granted caps, owner peer
-  keys and members. Readers outside the claw (Discovery) take an owner device's caps from the
+  keys and members. Readers outside the assistant (Discovery) take an owner device's caps from the
   snapshot; a certificate a browser presents is only the Gateway's approval record.
 
-Device keys are per claw origin, so the same browser holds a different D and W at each claw;
-removing "a device" applies to the claw it is removed from.
+Device keys are per assistant origin, so the same browser holds a different D and W at each assistant;
+removing "a device" applies to the assistant it is removed from.
 
 The Control UI says this before it signs: "Signed-in devices" (account menu) shows who approved each
 device and names the devices that will lose access with the one being revoked. A removed device
@@ -237,9 +237,9 @@ browser cannot revoke itself from the Control UI.
 
 ## Pins and rollback (spec section 5, step 3)
 
-A client stores per origin `ClawPin = { claw_id, root_fp, binding_seq, k_gw? }`; `k_gw` is the
+A client stores per origin `AuroPin = { auro_id, root_fp, binding_seq, k_gw? }`; `k_gw` is the
 K_gw of the last binding verified under the pin (owner reset, below). A pin from an invite link
-(`r=<fp(R)>`) or a kit starts as `{ claw_id: null, binding_seq: 0 }`. A pin never moves to
+(`r=<fp(R)>`) or a kit starts as `{ auro_id: null, binding_seq: 0 }`. A pin never moves to
 another root: after an owner reset the browser is set up again and gets a new pin.
 
 `verifyBindingForPin(evidence, pin, { host, now })` runs before any socket opens.
@@ -249,7 +249,7 @@ Evidence is untrusted Discovery output: `{ root_pub, binding, reset? }` (`descri
    when the evidence carries a valid owner reset from the pinned root (below). A new root is
    never pinned, whatever signs it.
 2. The binding is signed by that root -> else `wrong_signer`.
-3. claw_id matches the pin (if known) -> else `wrong_claw`; `binding.hostname ==
+3. auro_id matches the pin (if known) -> else `wrong_auro`; `binding.hostname ==
    location.host` -> else `host_mismatch`.
 4. `binding_seq >= pin.binding_seq` -> else `rollback`.
 
@@ -262,12 +262,12 @@ steps 2-4 under the pinned root (`reset.previous_root_pub`) and names that same 
 `verifyRootReset(previous, reset.statement, evidence)` passes:
 
 1. The RootReset is signed by the previous binding's K_gw (`wrong_signer`, `bad_signature`) for
-   the same claw (`wrong_claw`).
+   the same assistant (`wrong_auro`).
 2. Its binding_seq is higher than the previous binding's (`rollback`).
 3. It names the served root (`root_mismatch`), which differs from the previous one
    (`reset_mismatch`).
-4. The served binding is signed by that root (`wrong_signer`, `bad_signature`), for the same claw
-   and hostname (`wrong_claw`, `host_mismatch`), with the same K_srv, a new K_gw and the reset's
+4. The served binding is signed by that root (`wrong_signer`, `bad_signature`), for the same assistant
+   and hostname (`wrong_auro`, `host_mismatch`), with the same K_srv, a new K_gw and the reset's
    binding_seq (`reset_mismatch`).
 
 Any failure is reported as `root_mismatch` (the detail names the step), so a forged reset
@@ -320,13 +320,13 @@ be attributed to a key. Markers with `k_gw` are kept as stored. This local marke
 membership or protocol authorization.
 
 A snapshot from the future is never stored. The Gateway re-signs at least every
-`SNAPSHOT_REPUBLISH_SECONDS` (1 h), so an honest claw's snapshot is always well inside the 3 h
+`SNAPSHOT_REPUBLISH_SECONDS` (1 h), so an honest assistant's snapshot is always well inside the 3 h
 window. A K_srv rotation must publish the new binding and a snapshot with its binding_seq together.
 
 **Accepted v1 limitation:** an attacker holding both the old K_srv and the old K_gw can sign
 fresh snapshots for the old binding until the client has pinned the newer binding.
 A K_gw-signed answer to a client nonce would not close this: it shows that a holder of that K_gw
-is live, not that the K_gw is still the claw's current key, and this attacker holds the old
+is live, not that the K_gw is still the assistant's current key, and this attacker holds the old
 K_gw. Closing it needs evidence of the current binding that does not depend on the replaced
 keys, which v1 does not have. If the attacker can also choose what the client reads from
 Discovery, the old K_gw can sign a RootReset to a root of the attacker's choosing, so a browser
@@ -342,13 +342,13 @@ current, but can no longer retire bindings for good: an inflated binding_seq in 
 `o-id-protocol/v1-draft/test-seed/<name>`) and the kit secret `000102...0f`. Ed25519
 is deterministic, so the file is byte-stable; a test fails if the builder and the file
 disagree. It contains: the kit (text, root seed, R, fp, display fp), named keys, JCS cases,
-the vector claw's current owner devices (`owners`, the allowlist device signatures are checked
+the vector assistant's current owner devices (`owners`, the allowlist device signatures are checked
 against), valid statements with their signing input in hex, invalid statements with the expected
 error code (and anchor when not the default), and pin checks (fresh pin, rollback,
 substitution, host mismatch, a new root, an owner reset vouched for by the pinned K_gw, one
 whose RootReset K_gw did not sign, and a genuine reset seen by a pin without `k_gw`), and
 unlink pin checks (`unlink_pins`: the pinned K_gw, a later binding, a forged signer, a pin
-without `k_gw`, another claw, an older binding, a bad signature, a signature under another
+without `k_gw`, another assistant, an older binding, a bad signature, a signature under another
 type's domain).
 
 Regenerate after an intentional change:
@@ -362,12 +362,12 @@ node --import ./scripts/tsx.mjs -e 'const { buildStatementVectors } = await impo
 - `signer` carries the public key, not a fingerprint (see Envelope).
 - Capabilities are named (`approve_device`, `bind`, `invite`, `manage_members`), and a
   certificate cannot exceed its approver's caps.
-- No certificate chains or revocation lists: each claw keeps an allowlist (see The allowlist
+- No certificate chains or revocation lists: each assistant keeps an allowlist (see The allowlist
   model); bindings are signed by R only.
-- Revocation carries `claw_id` and `seq` and covers only keys listed at or before that seq, so
+- Revocation carries `auro_id` and `seq` and covers only keys listed at or before that seq, so
   a replayed revocation cannot remove a key that was approved again.
-- An InviteCap lasts at most a week, and a claw keeps at most 100 invites.
-- Owner devices are added at a claw with `MembershipChange { op: "add_owner_device", cert }`,
+- An InviteCap lasts at most a week, and a assistant keeps at most 100 invites.
+- Owner devices are added at a assistant with `MembershipChange { op: "add_owner_device", cert }`,
   where the change and the certificate have the same signer; a pending redemption is declined with `{ op: "deny_invite", invite_id }`.
 - MembershipChange.seq is a compare-and-set on the Gateway's seq.
 - New statement type `InviteRedemption` (spec section 6.3 step 2), self-signed by D_I.
@@ -380,8 +380,8 @@ node --import ./scripts/tsx.mjs -e 'const { buildStatementVectors } = await impo
   (process-model.md).
 - New statement type `RootReset`, signed by K_gw: owner reset on the machine replaces the
   spec's root rotation (enrollment.md, "Owner reset").
-- New statement type `ClawUnlink`, signed by K_gw: unlinking a claw on its machine
-  (enrollment.md, "Unlinking a claw").
+- New statement type `AuroUnlink`, signed by K_gw: unlinking a assistant on its machine
+  (enrollment.md, "Unlinking a assistant").
 
 ## Node-only statements and membership
 
@@ -392,8 +392,8 @@ for request authentication.
 
 | Type             | Body                                                           | Signer / authority                                                |
 | ---------------- | -------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `NodeInviteCap`  | claw_id, invite_id, label, created_at, expires_at, secret_hash | R or current owner device with `invite`; direct registration only |
-| `NodeRedemption` | claw_id, invite_id, peer_key, description, proof, requested_at | the named W, represented as ed25519: in signer; pending only      |
+| `NodeInviteCap`  | auro_id, invite_id, label, created_at, expires_at, secret_hash | R or current owner device with `invite`; direct registration only |
+| `NodeRedemption` | auro_id, invite_id, peer_key, description, proof, requested_at | the named W, represented as ed25519: in signer; pending only      |
 
 `MembershipTarget` adds `add_node { peer_key, label, invite_id }` and
 `remove_node { peer_key }`; both require R or a current owner with `manage_members`.
@@ -408,7 +408,7 @@ never insert a field into an already signed envelope.
 Node W is an Ed25519 iroh endpoint key, held only by the node. It grants neither member
 nor owner authority. `verifyNodeRedemptionSignature` checks that the signature is by exactly
 that W. Nodes are not in `ownerLookup`; signing a membership change with W never authorizes it.
-A claw admits at most `MAX_NODES` (256), so node snapshots fit the existing 256-entry list
+A assistant admits at most `MAX_NODES` (256), so node snapshots fit the existing 256-entry list
 bound (about 19 KiB additional JSON at capacity). Every node records its listing seq;
 replaying an old revocation cannot remove a node approved anew at a later seq.
 

@@ -1,5 +1,5 @@
 import { parentPort, workerData, type MessagePort } from "node:worker_threads";
-import { coerceErrorMessage, toErrorObject } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage, toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { installDatabaseEngineSelection } from "../infra/database-engine/context.js";
 import { assertStateDatabaseAccessAllowed } from "../infra/gateway-state-owner.js";
 import { bindPostgresPool } from "../infra/postgres-sync/pool-state.js";

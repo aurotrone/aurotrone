@@ -1,4 +1,4 @@
-import { formatByteSize } from "@o/normalization-core";
+import { formatByteSize } from "@aurotrone/normalization-core";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import type { SqliteWalHealth } from "../infra/sqlite-wal.js";
 

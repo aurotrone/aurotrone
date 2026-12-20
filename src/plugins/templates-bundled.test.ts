@@ -27,10 +27,10 @@ it("builds a plugin directory and installs the reviewed artifact through native 
     writeJsonFile(path.join(project, "package.json"), {
       name: "@fixture/bundled-plugin-template",
       version: "1.0.0",
-      aurotrone: { template: "CLAW.md" },
+      aurotrone: { template: "AURO.md" },
     });
     await writeFile(
-      path.join(project, "CLAW.md"),
+      path.join(project, "AURO.md"),
       `---\n${JSON.stringify({
         schemaVersion: 1,
         agent: { id: "bundle-consumer" },
@@ -144,7 +144,7 @@ process.stdin.on("end", () => {
     expect(result.status, result.error?.message).toBe("complete");
     const record = (await loadInstalledPluginIndexInstallRecords())[pluginId];
     expect(record).toMatchObject({ source: "archive", version: "1.0.0" });
-    expect(record).not.toHaveProperty("clawhubPackage");
+    expect(record).not.toHaveProperty("aurohubPackage");
     expect(await readFile(path.join(record!.installPath!, "index.js"), "utf8")).toBe(pluginCode);
     expect(record?.acceptedSurfaceIntegrity).toBe(record?.integrity);
     expect(result.packages[0]).toMatchObject({

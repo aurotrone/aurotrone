@@ -1,9 +1,9 @@
 import { isDeepStrictEqual } from "node:util";
-import { asFiniteNumber as toFiniteCostNumber } from "@o/normalization-core/number-coercion";
+import { asFiniteNumber as toFiniteCostNumber } from "@aurotrone/normalization-core/number-coercion";
 import {
   asOptionalObjectRecord,
   asOptionalRecord,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import {
   isReasoningOnlyLengthAssistantTurn,
   isStreamErrorFallbackContent,

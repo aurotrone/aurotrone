@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { ToolResultMessage } from "o/plugin-sdk/llm";
 import { expect, it } from "vitest";
 import { serializeCacheTtlToolResultProjections } from "./cache-ttl-checkpoint.js";

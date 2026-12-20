@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
-import { withTimeout } from "@o/fs-safe/advanced";
-import { decodeMountInfoPath } from "@o/normalization-core/mountinfo-path";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
+import { decodeMountInfoPath } from "@aurotrone/normalization-core/mountinfo-path";
 import { z } from "zod";
 import { runCommandWithTimeout } from "../process/exec.js";
 import { monotonicNow } from "../shared/monotonic-time.js";

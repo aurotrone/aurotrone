@@ -1,5 +1,5 @@
-import { getFileExtension, normalizeMimeType } from "@o/media-core/mime";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { getFileExtension, normalizeMimeType } from "@aurotrone/media-core/mime";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
 const VOICE_MESSAGE_AUDIO_EXTENSIONS = new Set([".oga", ".ogg", ".opus", ".mp3", ".m4a"]);
 

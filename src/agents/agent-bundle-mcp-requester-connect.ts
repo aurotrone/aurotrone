@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core/expect";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { Type } from "typebox";
 import type { OConfig } from "../config/types.o.js";
 import type { BundleMcpServerConfig } from "../plugins/bundle-mcp.types.js";

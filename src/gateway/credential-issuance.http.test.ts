@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import { IncomingMessage, request } from "node:http";
 import { Socket } from "node:net";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import {
   closeHttpServer,

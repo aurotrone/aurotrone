@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { parse as parseSemver, type SemVer } from "semver";
 import { compareSemverStrings } from "./npm-registry-spec.js";
 import { normalizeLegacyDotBetaVersion } from "./semver.js";

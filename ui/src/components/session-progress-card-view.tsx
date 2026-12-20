@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { createMemo, createSignal, onSettled, Show } from "solid-js";
 import { markdownContentHtml } from "../lib/markdown-content.ts";
 import { observeFontLoading } from "../lib/reactive/font-loading.ts";

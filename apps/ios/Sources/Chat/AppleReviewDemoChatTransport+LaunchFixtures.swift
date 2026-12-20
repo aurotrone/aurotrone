@@ -133,13 +133,13 @@ enum ScreenshotFixtureMode {
         ProcessInfo.processInfo.arguments.contains("--o-composer-model-layout-fixture")
     }
 
-    /// Catalog rows shaped like a real Gateway's: a ClawRouter-routed Gemini, a direct Anthropic model and a
+    /// Catalog rows shaped like a real Gateway's: a AuroRouter-routed Gemini, a direct Anthropic model and a
     /// direct OpenAI model, each with the effort levels the Gateway reports for it.
     static var providerMarksModels: [OChatModelChoice]? {
         guard ProcessInfo.processInfo.arguments.contains("--o-provider-marks-fixture") else { return nil }
         return try? OChatGatewayPayloadCodec.decodeModelChoices(Data(#"""
         {"models":[
-          {"id":"google/gemini-4-neon","name":"Gemini 4 Neon","provider":"clawrouter","available":true,
+          {"id":"google/gemini-4-neon","name":"Gemini 4 Neon","provider":"aurorouter","available":true,
            "reasoning":true,"contextWindow":1048576,"thinkingDefault":"high","thinkingLevels":[
              {"id":"off","label":"off"},{"id":"minimal","label":"minimal"},{"id":"low","label":"low"},
              {"id":"medium","label":"medium"},{"id":"high","label":"high"},{"id":"ultra","label":"ultra"}]},
@@ -569,7 +569,7 @@ extension ScreenshotFixtureMode {
             fixtureSession("rows-rate-limit", "Nightly digest") {
                 $0.status = "failed"
                 $0.unread = true
-                $0.lastRunError = "⚠️ clawrouter/anthropic/claude-opus-5-5 is rate-limited.\n\nPick another model " +
+                $0.lastRunError = "⚠️ aurorouter/anthropic/claude-opus-5-5 is rate-limited.\n\nPick another model " +
                     "in the model picker, or configure Model fallbacks in Settings."
             },
             fixtureSession("rows-failed-plain", "Import the old notes") {

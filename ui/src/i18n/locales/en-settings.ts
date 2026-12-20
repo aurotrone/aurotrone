@@ -1997,8 +1997,8 @@ const enSettings = {
       wizard: "Setup",
     },
     themes: {
-      claw: {
-        label: "Claw",
+      auro: {
+        label: "Auro",
         description: "Chroma family",
       },
       knot: {
@@ -2164,7 +2164,7 @@ const enSettings = {
       chooseTheme: "Choosing a different theme resets its fonts and accent colors.",
       nativeIOSThemeHint:
         "Theme, color, and font choices customize the web Dashboard. This app follows Device → Appearance instead. Choosing a different theme resets its fonts and accent colors.",
-      themeUnavailable: "{id} is unavailable. Using Claw for now.",
+      themeUnavailable: "{id} is unavailable. Using Auro for now.",
       background: {
         title: "Background",
         source: "Artwork",
@@ -2235,7 +2235,7 @@ const enSettings = {
       customAccent: "Custom color",
       accents: {
         default: "Theme default",
-        claw: "Claw red",
+        auro: "Auro red",
         coral: "Coral",
         amber: "Amber",
         mint: "Mint",

@@ -9,7 +9,7 @@ enum ChatWorkingPhrase {
     static let resources: [String] = [
         String(localized: "Shelling"),
         String(localized: "Scuttling"),
-        String(localized: "Clawing"),
+        String(localized: "Auroing"),
         String(localized: "Pinching"),
         String(localized: "Molting"),
         String(localized: "Bubbling"),

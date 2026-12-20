@@ -1,5 +1,5 @@
 name: Aurotrone Release Publish
-run-name: ${{ inputs.release_profile == 'clawhub-only' && 'ClawHub registry update' || 'Aurotrone Release Publish' }} [${{ inputs.tag }}]
+run-name: ${{ inputs.release_profile == 'aurohub-only' && 'AuroHub registry update' || 'Aurotrone Release Publish' }} [${{ inputs.tag }}]
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ on:
         required: false
         type: string
       prepared_plugins:
-        description: Optional npm/ClawHub artifact descriptors and corePluginDeferrals approval intent; intent alone preserves the existing release/repair path
+        description: Optional npm/AuroHub artifact descriptors and corePluginDeferrals approval intent; intent alone preserves the existing release/repair path
         required: false
         type: string
       retired_line_publication_reason:
@@ -70,12 +70,12 @@ on:
         description: Optional original npm publisher run id; otherwise recovered from the published package provenance
         required: false
         type: string
-      original_clawhub_run_id:
-        description: Optional original sealed ClawHub publisher to recover without repacking
+      original_aurohub_run_id:
+        description: Optional original sealed AuroHub publisher to recover without repacking
         required: false
         type: string
-      original_clawhub_run_attempt:
-        description: Exact original ClawHub publisher attempt, required with original_clawhub_run_id
+      original_aurohub_run_attempt:
+        description: Exact original AuroHub publisher attempt, required with original_aurohub_run_id
         required: false
         type: string
       npm_dist_tag:
@@ -100,7 +100,7 @@ on:
         required: false
         type: string
       publish_aurotrone_npm:
-        description: Publish Aurotrone under npm_dist_tag after plugins publish or record exact OIDC-auth deferrals; ClawHub may still run
+        description: Publish Aurotrone under npm_dist_tag after plugins publish or record exact OIDC-auth deferrals; AuroHub may still run
         required: true
         default: true
         type: boolean
@@ -115,18 +115,18 @@ on:
         default: false
         type: boolean
       release_profile:
-        description: Release coverage profile; clawhub-only selects the internal detached registry lane and reads coverage from validation
+        description: Release coverage profile; aurohub-only selects the internal detached registry lane and reads coverage from validation
         required: false
         default: from-validation
         type: choice
         options:
           - from-validation
-          - clawhub-only
+          - aurohub-only
           - beta
           - stable
           - full
-      defer_clawhub:
-        description: Recovery only; defer ClawHub dispatch while resuming an authenticated already-published core (release remains incomplete)
+      defer_aurohub:
+        description: Recovery only; defer AuroHub dispatch while resuming an authenticated already-published core (release remains incomplete)
         required: false
         default: false
         type: boolean
@@ -137,7 +137,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: aurotrone-release-publish-${{ inputs.release_profile == 'clawhub-only' && 'clawhub' || 'core' }}-${{ inputs.npm_dist_tag }}
+  group: aurotrone-release-publish-${{ inputs.release_profile == 'aurohub-only' && 'aurohub' || 'core' }}-${{ inputs.npm_dist_tag }}
   cancel-in-progress: false
 
 env:
@@ -145,7 +145,7 @@ env:
   RETIRED_LINE_PUBLICATION_REASON: ${{ inputs.retired_line_publication_reason }}
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   NODE_VERSION: "24.24.0"
-  CLAWHUB_ONLY: ${{ inputs.release_profile == 'clawhub-only' && 'true' || 'false' }}
+  AUROHUB_ONLY: ${{ inputs.release_profile == 'aurohub-only' && 'true' || 'false' }}
 
 jobs:
   resolve_release_target:
@@ -189,9 +189,9 @@ jobs:
           FOCUSED_RELEASE_EVIDENCE_RUN_ID: ${{ inputs.focused_release_evidence_run_id }}
           FOCUSED_RELEASE_EVIDENCE_RUN_ATTEMPT: ${{ inputs.focused_release_evidence_run_attempt }}
           AUROTRONE_NPM_RESUME_RUN_ID: ${{ inputs.aurotrone_npm_resume_run_id }}
-          ORIGINAL_CLAWHUB_RUN_ID: ${{ inputs.original_clawhub_run_id }}
-          ORIGINAL_CLAWHUB_RUN_ATTEMPT: ${{ inputs.original_clawhub_run_attempt }}
-          DEFER_CLAWHUB: ${{ inputs.defer_clawhub && 'true' || 'false' }}
+          ORIGINAL_AUROHUB_RUN_ID: ${{ inputs.original_aurohub_run_id }}
+          ORIGINAL_AUROHUB_RUN_ATTEMPT: ${{ inputs.original_aurohub_run_attempt }}
+          DEFER_AUROHUB: ${{ inputs.defer_aurohub && 'true' || 'false' }}
           PUBLISH_AUROTRONE_NPM: ${{ inputs.publish_aurotrone_npm && 'true' || 'false' }}
           FINALIZE_RELEASE_BEFORE_DOCKER: ${{ inputs.finalize_release_before_docker }}
           PREPARED_PLUGINS: ${{ inputs.prepared_plugins }}
@@ -199,7 +199,7 @@ jobs:
           PLUGIN_PUBLISH_SCOPE: ${{ inputs.plugin_publish_scope }}
           PLUGINS: ${{ inputs.plugins }}
           RELEASE_NPM_DIST_TAG: ${{ inputs.npm_dist_tag }}
-          RELEASE_PROFILE: ${{ inputs.release_profile == 'clawhub-only' && 'from-validation' || inputs.release_profile }}
+          RELEASE_PROFILE: ${{ inputs.release_profile == 'aurohub-only' && 'from-validation' || inputs.release_profile }}
           WORKFLOW_REF: ${{ github.ref }}
           WORKFLOW_SHA: ${{ github.sha }}
         run: |
@@ -216,7 +216,7 @@ jobs:
           fi
           FOCUSED_RELEASE_EVIDENCE_RUN_ID="${FOCUSED_RELEASE_EVIDENCE_RUN_ID:-}"
           FOCUSED_RELEASE_EVIDENCE_RUN_ATTEMPT="${FOCUSED_RELEASE_EVIDENCE_RUN_ATTEMPT:-}"
-          if [[ "${RELEASE_TAG}" == *"-alpha."* || "${RELEASE_NPM_DIST_TAG}" == "alpha" || "${WORKFLOW_REF}" == *tideclaw/alpha/* ]]; then
+          if [[ "${RELEASE_TAG}" == *"-alpha."* || "${RELEASE_NPM_DIST_TAG}" == "alpha" || "${WORKFLOW_REF}" == *tideauro/alpha/* ]]; then
             echo "Alpha releases are retired; use a beta prerelease." >&2
             exit 1
           fi
@@ -228,14 +228,14 @@ jobs:
             echo "Beta prerelease tags must publish Aurotrone to npm dist-tag beta." >&2
             exit 1
           fi
-          if [[ "${CLAWHUB_ONLY}" == "true" && ( "${PUBLISH_AUROTRONE_NPM}" == "true" || "${PUBLISH_DOCKER_ONLY}" == "true" || "${FINALIZE_RELEASE_BEFORE_DOCKER}" == "true" || -n "${AUROTRONE_NPM_RESUME_RUN_ID}" || "${RELEASE_NPM_DIST_TAG}" == "extended-stable" ) ]]; then
-            echo "clawhub-only excludes npm, Docker, finalization, npm resume, and extended-stable publication." >&2
+          if [[ "${AUROHUB_ONLY}" == "true" && ( "${PUBLISH_AUROTRONE_NPM}" == "true" || "${PUBLISH_DOCKER_ONLY}" == "true" || "${FINALIZE_RELEASE_BEFORE_DOCKER}" == "true" || -n "${AUROTRONE_NPM_RESUME_RUN_ID}" || "${RELEASE_NPM_DIST_TAG}" == "extended-stable" ) ]]; then
+            echo "aurohub-only excludes npm, Docker, finalization, npm resume, and extended-stable publication." >&2
             exit 1
           fi
           release_evidence_required=false
-          if [[ -n "${ORIGINAL_CLAWHUB_RUN_ID:-}${ORIGINAL_CLAWHUB_RUN_ATTEMPT:-}" ]]; then
-            if [[ ! "${ORIGINAL_CLAWHUB_RUN_ID:-}" =~ ^[1-9][0-9]*$ || ! "${ORIGINAL_CLAWHUB_RUN_ATTEMPT:-}" =~ ^[1-9][0-9]*$ || "$RELEASE_EVIDENCE_MODE" != full-release-validation || "$PUBLISH_DOCKER_ONLY" == true || "$DEFER_CLAWHUB" == true || -n "$PREPARED_PLUGINS" ]]; then
-              echo "Sealed ClawHub recovery requires an exact original attempt and direct full-release evidence, without Docker-only, defer, or replacement prepared artifacts." >&2
+          if [[ -n "${ORIGINAL_AUROHUB_RUN_ID:-}${ORIGINAL_AUROHUB_RUN_ATTEMPT:-}" ]]; then
+            if [[ ! "${ORIGINAL_AUROHUB_RUN_ID:-}" =~ ^[1-9][0-9]*$ || ! "${ORIGINAL_AUROHUB_RUN_ATTEMPT:-}" =~ ^[1-9][0-9]*$ || "$RELEASE_EVIDENCE_MODE" != full-release-validation || "$PUBLISH_DOCKER_ONLY" == true || "$DEFER_AUROHUB" == true || -n "$PREPARED_PLUGINS" ]]; then
+              echo "Sealed AuroHub recovery requires an exact original attempt and direct full-release evidence, without Docker-only, defer, or replacement prepared artifacts." >&2
               exit 1
             fi
             release_evidence_required=true
@@ -303,8 +303,8 @@ jobs:
             echo "aurotrone_npm_resume_run_id requires publish_aurotrone_npm=true." >&2
             exit 1
           fi
-          if [[ "${DEFER_CLAWHUB:-false}" == "true" && ( -z "${AUROTRONE_NPM_RESUME_RUN_ID}" || "${PUBLISH_AUROTRONE_NPM}" != "true" || -n "${PREPARED_PLUGINS}" ) ]]; then
-            echo "defer_clawhub requires direct core resume with aurotrone_npm_resume_run_id." >&2
+          if [[ "${DEFER_AUROHUB:-false}" == "true" && ( -z "${AUROTRONE_NPM_RESUME_RUN_ID}" || "${PUBLISH_AUROTRONE_NPM}" != "true" || -n "${PREPARED_PLUGINS}" ) ]]; then
+            echo "defer_aurohub requires direct core resume with aurotrone_npm_resume_run_id." >&2
             exit 1
           fi
           if [[ "${FINALIZE_RELEASE_BEFORE_DOCKER:-false}" == "true" && ( "${PUBLISH_AUROTRONE_NPM}" != "true" || -n "${PREPARED_PLUGINS:-}" ) ]]; then
@@ -765,7 +765,7 @@ jobs:
           FULL_RELEASE_VALIDATION_RUN_ID: ${{ inputs.full_release_validation_run_id }}
           RELEASE_TAG: ${{ inputs.tag }}
           EXPECTED_SHA: ${{ steps.ref.outputs.sha }}
-          EXPECTED_RELEASE_PROFILE: ${{ inputs.release_profile == 'clawhub-only' && 'from-validation' || inputs.release_profile }}
+          EXPECTED_RELEASE_PROFILE: ${{ inputs.release_profile == 'aurohub-only' && 'from-validation' || inputs.release_profile }}
           PUBLICATION_CONSUMER: ${{ inputs.publish_docker_only && !inputs.publish_aurotrone_npm && 'docker-only' || 'publisher' }}
           PUBLISH_DOCKER_ONLY: ${{ inputs.publish_docker_only }}
           PUBLISH_AUROTRONE_NPM: ${{ inputs.publish_aurotrone_npm }}
@@ -1126,7 +1126,7 @@ jobs:
           exit 1
 
       - name: Initial fast-track approval expires ${{ fromJSON(inputs.fast_track_request || '{}').request.expiresAt }}
-        if: inputs.fast_track_request != '' && github.run_attempt == '1' && !inputs.publish_docker_only && inputs.aurotrone_npm_resume_run_id == '' && inputs.release_profile != 'clawhub-only'
+        if: inputs.fast_track_request != '' && github.run_attempt == '1' && !inputs.publish_docker_only && inputs.aurotrone_npm_resume_run_id == '' && inputs.release_profile != 'aurohub-only'
         run: |
           set -euo pipefail
           expiry="$(jq -er '.request.expiresAt | strings | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$"))' <<< "$FAST_TRACK_REQUEST_JSON")"
@@ -1136,7 +1136,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.tag }}
           TARGET_SHA: ${{ steps.manifest.outputs.sha || steps.ref.outputs.sha }}
-          RELEASE_PROFILE: ${{ inputs.release_evidence_mode == 'authorized-beta-focused-v1' && 'beta' || (steps.full_manifest.outputs.release_profile || (inputs.release_profile == 'clawhub-only' && 'from-validation' || inputs.release_profile)) }}
+          RELEASE_PROFILE: ${{ inputs.release_evidence_mode == 'authorized-beta-focused-v1' && 'beta' || (steps.full_manifest.outputs.release_profile || (inputs.release_profile == 'aurohub-only' && 'from-validation' || inputs.release_profile)) }}
           FULL_RELEASE_VALIDATION_RUN_ID: ${{ inputs.full_release_validation_run_id }}
           FOCUSED_RELEASE_EVIDENCE_RUN_ID: ${{ inputs.focused_release_evidence_run_id }}
         run: |
@@ -1161,7 +1161,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Record absence of ClawHub dispatch in Docker-only recovery
+      - name: Record absence of AuroHub dispatch in Docker-only recovery
         env:
           TARGET_SHA: ${{ needs.resolve_release_target.outputs.sha }}
         run: |
@@ -1176,7 +1176,7 @@ jobs:
               "parentWorkflow": ".github/workflows/aurotrone-release-publish.yml",
               "toolingRef": env["GITHUB_REF_NAME"], "toolingFullRef": env["GITHUB_REF"],
               "toolingSha": env["GITHUB_WORKFLOW_SHA"], "candidateSha": env["TARGET_SHA"],
-              "normalClawHubRunId": None, "normalClawHubRunAttempt": None,
+              "normalAuroHubRunId": None, "normalAuroHubRunAttempt": None,
           }
           (Path(env["RUNNER_TEMP"]) / "aurotrone-release-children" / "dispatch.json").write_text(json.dumps(record) + "\n")
           PYTHON
@@ -1401,10 +1401,10 @@ jobs:
       source_sha: ${{ needs.resolve_release_target.outputs.sha }}
       publication_attempt: ${{ steps.children.outputs.publication_attempt }}
       signed_tag_object_sha: ${{ needs.resolve_release_target.outputs.signed_tag_object_sha }}
-      clawhub_run_id: ${{ steps.children.outputs.plugin_clawhub_run_id }}
-      clawhub_bootstrap_run_id: ${{ steps.children.outputs.plugin_clawhub_bootstrap_run_id }}
-      clawhub_recovery_run_id: ${{ steps.children.outputs.clawhub_recovery_run_id }}
-      clawhub_receipt: ${{ inputs.original_clawhub_run_id != '' && steps.original_clawhub_receipt.outcome || steps.clawhub_receipt.outcome }}
+      aurohub_run_id: ${{ steps.children.outputs.plugin_aurohub_run_id }}
+      aurohub_bootstrap_run_id: ${{ steps.children.outputs.plugin_aurohub_bootstrap_run_id }}
+      aurohub_recovery_run_id: ${{ steps.children.outputs.aurohub_recovery_run_id }}
+      aurohub_receipt: ${{ inputs.original_aurohub_run_id != '' && steps.original_aurohub_receipt.outcome || steps.aurohub_receipt.outcome }}
       auth_deferred_plugins: ${{ steps.core_start.outputs.auth_deferred_plugins }}
     if: ${{ !inputs.publish_docker_only }}
     env:
@@ -1421,9 +1421,9 @@ jobs:
       RELEASE_TAG: ${{ inputs.tag }}
       RELEASE_NPM_DIST_TAG: ${{ inputs.npm_dist_tag }}
       PLUGINS: ${{ inputs.plugins }}
-      ORIGINAL_CLAWHUB_RUN_ID: ${{ inputs.original_clawhub_run_id }}
-      ORIGINAL_CLAWHUB_RUN_ATTEMPT: ${{ inputs.original_clawhub_run_attempt }}
-      DEFER_CLAWHUB: ${{ inputs.defer_clawhub && 'true' || 'false' }}
+      ORIGINAL_AUROHUB_RUN_ID: ${{ inputs.original_aurohub_run_id }}
+      ORIGINAL_AUROHUB_RUN_ATTEMPT: ${{ inputs.original_aurohub_run_attempt }}
+      DEFER_AUROHUB: ${{ inputs.defer_aurohub && 'true' || 'false' }}
       NPM_TELEGRAM_RUN_ID: ${{ inputs.npm_telegram_run_id }}
       RELEASE_EVIDENCE_MODE: ${{ inputs.release_evidence_mode }}
       FULL_RELEASE_VALIDATION_RUN_ID: ${{ inputs.full_release_validation_run_id }}
@@ -1539,7 +1539,7 @@ jobs:
           ln -s .release-harness/node_modules node_modules
 
       - name: Initialize postpublish diagnostics
-        if: ${{ inputs.release_profile != 'clawhub-only' }}
+        if: ${{ inputs.release_profile != 'aurohub-only' }}
         env:
           POSTPUBLISH_EVIDENCE_DIR: ${{ runner.temp }}/aurotrone-release-postpublish-evidence
         run: |
@@ -1600,20 +1600,20 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      - name: Seal ClawHub recovery request
-        if: inputs.release_profile == 'clawhub-only' && inputs.original_clawhub_run_id != ''
+      - name: Seal AuroHub recovery request
+        if: inputs.release_profile == 'aurohub-only' && inputs.original_aurohub_run_id != ''
         env:
           PLUGIN_PUBLISH_SCOPE: ${{ inputs.plugin_publish_scope }}
         run: |
           node --input-type=module <<'NODE'
           import { mkdirSync, writeFileSync } from 'node:fs';
           const env = process.env;
-          const directory = env.RUNNER_TEMP + '/clawhub-recovery-request';
+          const directory = env.RUNNER_TEMP + '/aurohub-recovery-request';
           mkdirSync(directory);
           // Seal the exact GitHub dispatch payload, not a replacement admission.
           writeFileSync(directory + '/dispatch.json', JSON.stringify({ ref: env.GITHUB_REF_NAME, inputs: {
-            original_child_run_id: env.ORIGINAL_CLAWHUB_RUN_ID,
-            original_child_run_attempt: env.ORIGINAL_CLAWHUB_RUN_ATTEMPT,
+            original_child_run_id: env.ORIGINAL_AUROHUB_RUN_ID,
+            original_child_run_attempt: env.ORIGINAL_AUROHUB_RUN_ATTEMPT,
             reason: 'Resume original sealed attempts from parent ' + env.GITHUB_RUN_ID + '/' + env.GITHUB_RUN_ATTEMPT,
             plugins: env.PLUGIN_PUBLISH_SCOPE === 'selected' ? env.PLUGINS : '',
             release_publish_run_id: env.GITHUB_RUN_ID,
@@ -1623,12 +1623,12 @@ jobs:
           } }) + '\n', { flag: 'wx' });
           NODE
 
-      - name: Upload ClawHub recovery request
-        if: inputs.release_profile == 'clawhub-only' && inputs.original_clawhub_run_id != ''
+      - name: Upload AuroHub recovery request
+        if: inputs.release_profile == 'aurohub-only' && inputs.original_aurohub_run_id != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: aurotrone-clawhub-recovery-request-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/clawhub-recovery-request/dispatch.json
+          name: aurotrone-aurohub-recovery-request-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/aurohub-recovery-request/dispatch.json
           if-no-files-found: error
           retention-days: 30
 
@@ -1687,15 +1687,15 @@ jobs:
               full_release_validation_run_attempt: env.FULL_RELEASE_VALIDATION_RUN_ATTEMPT,
               fast_track_request: env.FAST_TRACK_REQUEST_JSON,
             },
-            targets: env.CLAWHUB_ONLY === 'true' ? ['clawhub'] : ['npm'],
+            targets: env.AUROHUB_ONLY === 'true' ? ['aurohub'] : ['npm'],
             sourceSha: env.TARGET_SHA, toolingSha: env.GITHUB_WORKFLOW_SHA, toolingFullRef: env.GITHUB_REF, sourceRoot: process.cwd(),
             outputDir: `${env.RUNNER_TEMP}/prepared-release-packages`, token: env.GH_TOKEN, reportCapacity: true,
           });
           NODE
 
-      - name: Dispatch detached ClawHub publication
-        id: detached_clawhub
-        if: ${{ inputs.release_profile != 'clawhub-only' && !inputs.defer_clawhub && inputs.npm_dist_tag != 'extended-stable' }}
+      - name: Dispatch detached AuroHub publication
+        id: detached_aurohub
+        if: ${{ inputs.release_profile != 'aurohub-only' && !inputs.defer_aurohub && inputs.npm_dist_tag != 'extended-stable' }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1708,13 +1708,13 @@ jobs:
           set -euo pipefail
           source "${GITHUB_WORKSPACE}/.release-harness/scripts/lib/release-publish-children.sh"
           CHILD_WORKFLOW_REF="$(resolve_child_workflow_ref "$GITHUB_REF")"
-          receipt="$RUNNER_TEMP/clawhub-detached-dispatch.json"
+          receipt="$RUNNER_TEMP/aurohub-detached-dispatch.json"
           jq --arg ref "$CHILD_WORKFLOW_REF" --arg sha "$PARENT_WORKFLOW_SHA" \
             --arg full_attempt "$FULL_RELEASE_VALIDATION_RUN_ATTEMPT" \
             --arg focused_attempt "$FOCUSED_RELEASE_EVIDENCE_RUN_ATTEMPT" \
             --arg prepared "$PREPARED_PLUGINS" \
             --arg acknowledgement "$PLUGIN_SDK_API_ACKNOWLEDGEMENT" \
-            '.inputs + {prepared_plugins: $prepared, release_profile: "clawhub-only", publish_aurotrone_npm: "false", publish_docker_only: "false", finalize_release_before_docker: "false", aurotrone_npm_resume_run_id: "", full_release_validation_run_attempt: $full_attempt, focused_release_evidence_run_attempt: $focused_attempt, plugin_sdk_api_acknowledgement: $acknowledgement} | {state: "intent", workflow: "aurotrone-release-publish.yml", ref: $ref, workflowSha: $sha, inputs: .}' \
+            '.inputs + {prepared_plugins: $prepared, release_profile: "aurohub-only", publish_aurotrone_npm: "false", publish_docker_only: "false", finalize_release_before_docker: "false", aurotrone_npm_resume_run_id: "", full_release_validation_run_attempt: $full_attempt, focused_release_evidence_run_attempt: $focused_attempt, plugin_sdk_api_acknowledgement: $acknowledgement} | {state: "intent", workflow: "aurotrone-release-publish.yml", ref: $ref, workflowSha: $sha, inputs: .}' \
             "$GITHUB_EVENT_PATH" > "$receipt"
           # Record intent before the single mutation. An uncertain response is
           # retained for reconciliation, never retried by this core publisher.
@@ -1727,21 +1727,21 @@ jobs:
           jq --arg run_id "$run_id" --arg run_url "$run_url" \
             '. + {state: "dispatched", runId: $run_id, runUrl: $run_url}' "$receipt" > "$receipt.next"
           mv "$receipt.next" "$receipt"
-          echo "- Detached ClawHub publication: ${run_url}; its own approval and completion do not gate core publication." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Detached AuroHub publication: ${run_url}; its own approval and completion do not gate core publication." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Retain detached ClawHub dispatch receipt
-        if: ${{ always() && inputs.release_profile != 'clawhub-only' && !inputs.defer_clawhub && inputs.npm_dist_tag != 'extended-stable' }}
+      - name: Retain detached AuroHub dispatch receipt
+        if: ${{ always() && inputs.release_profile != 'aurohub-only' && !inputs.defer_aurohub && inputs.npm_dist_tag != 'extended-stable' }}
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: clawhub-detached-dispatch-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/clawhub-detached-dispatch.json
+          name: aurohub-detached-dispatch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/aurohub-detached-dispatch.json
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Resolve ClawHub release plan
-        if: inputs.release_profile == 'clawhub-only'
-        id: clawhub_plan
+      - name: Resolve AuroHub release plan
+        if: inputs.release_profile == 'aurohub-only'
+        id: aurohub_plan
         env:
           TARGET_SHA: ${{ needs.resolve_release_target.outputs.sha }}
           GH_TOKEN: ${{ github.token }}
@@ -1766,7 +1766,7 @@ jobs:
           bootstrap_workflow_sha="${GITHUB_SHA}"
           echo "child_workflow_ref=${CHILD_WORKFLOW_REF}" >> "${GITHUB_OUTPUT}"
 
-          plan_path="${RUNNER_TEMP}/aurotrone-release-clawhub-plan.json"
+          plan_path="${RUNNER_TEMP}/aurotrone-release-aurohub-plan.json"
           plan_args=(
             --bootstrap-workflow-ref "${BOOTSTRAP_WORKFLOW_REF}"
             --bootstrap-workflow-sha "${bootstrap_workflow_sha}"
@@ -1782,29 +1782,29 @@ jobs:
             plan_args+=(--plugins "${PLUGINS}")
           fi
           original_prepared=""
-          if [[ -n "${ORIGINAL_CLAWHUB_RUN_ID:-}" ]]; then
+          if [[ -n "${ORIGINAL_AUROHUB_RUN_ID:-}" ]]; then
             if [[ -n "${PREPARED_PLUGINS}" ]]; then
-              echo "Original ClawHub source and prepared plugins are mutually exclusive." >&2
+              echo "Original AuroHub source and prepared plugins are mutually exclusive." >&2
               exit 1
             fi
-            node .release-harness/scripts/clawhub-prepared-artifact.mjs original \
-              --request "$RUNNER_TEMP/clawhub-recovery-request/dispatch.json" \
-              --output "$RUNNER_TEMP/clawhub-original-source.json"
-            if jq -e 'type == "object"' "$RUNNER_TEMP/clawhub-original-source.json" >/dev/null; then
-              original_prepared="$(jq -c . "$RUNNER_TEMP/clawhub-original-source.json")"
+            node .release-harness/scripts/aurohub-prepared-artifact.mjs original \
+              --request "$RUNNER_TEMP/aurohub-recovery-request/dispatch.json" \
+              --output "$RUNNER_TEMP/aurohub-original-source.json"
+            if jq -e 'type == "object"' "$RUNNER_TEMP/aurohub-original-source.json" >/dev/null; then
+              original_prepared="$(jq -c . "$RUNNER_TEMP/aurohub-original-source.json")"
               plan_args+=(--prepared-artifact "$original_prepared")
             fi
           fi
-          if [[ "${RELEASE_NPM_DIST_TAG}" == "extended-stable" || "${DEFER_CLAWHUB:-false}" == "true" || ( -n "${ORIGINAL_CLAWHUB_RUN_ID:-}" && -z "${original_prepared}" ) ]]; then
-            plan_args+=(--skip-clawhub)
+          if [[ "${RELEASE_NPM_DIST_TAG}" == "extended-stable" || "${DEFER_AUROHUB:-false}" == "true" || ( -n "${ORIGINAL_AUROHUB_RUN_ID:-}" && -z "${original_prepared}" ) ]]; then
+            plan_args+=(--skip-aurohub)
           fi
           if [[ -n "${PREPARED_PLUGINS}" ]]; then
-            plan_args+=(--prepared-artifact "$(jq -cer '.clawhub' <<< "$PREPARED_PLUGINS")")
+            plan_args+=(--prepared-artifact "$(jq -cer '.aurohub' <<< "$PREPARED_PLUGINS")")
           fi
 
-          CLAWHUB_REGISTRY="${CLAWHUB_REGISTRY:-https://clawhub.ai}" \
+          AUROHUB_REGISTRY="${AUROHUB_REGISTRY:-https://aurohub.ai}" \
             node --import tsx \
-              "${GITHUB_WORKSPACE}/.release-harness/scripts/aurotrone-release-clawhub-plan.ts" \
+              "${GITHUB_WORKSPACE}/.release-harness/scripts/aurotrone-release-aurohub-plan.ts" \
               "${plan_args[@]}" > "${plan_path}"
           cat "${plan_path}"
           jq -r '.warnings[]? | "- Warning: \(.)"' "${plan_path}" >> "$GITHUB_STEP_SUMMARY"
@@ -1835,7 +1835,7 @@ jobs:
              .bootstrap.inputs.release_publish_run_id == $run_id' \
             "${plan_path}" >/dev/null
 
-          approval_dir="${RUNNER_TEMP}/clawhub-bootstrap-approval"
+          approval_dir="${RUNNER_TEMP}/aurohub-bootstrap-approval"
           mkdir -p "${approval_dir}"
           PLAN_PATH="${plan_path}" APPROVAL_PATH="${approval_dir}/approval.json" \
             node --input-type=module <<'NODE'
@@ -1847,7 +1847,7 @@ jobs:
           );
           const approval = {
             version: 2,
-            kind: "clawhub-bootstrap",
+            kind: "aurohub-bootstrap",
             repository: process.env.GITHUB_REPOSITORY,
             workflow: "Aurotrone Release Publish",
             parentRunId: process.env.GITHUB_RUN_ID,
@@ -1862,23 +1862,23 @@ jobs:
           writeFileSync(process.env.APPROVAL_PATH, `${JSON.stringify(approval, null, 2)}\n`);
           NODE
 
-      - name: Attest ClawHub bootstrap approval
-        if: ${{ inputs.release_profile == 'clawhub-only' && steps.clawhub_plan.outputs.bootstrap_should_dispatch == 'true' }}
+      - name: Attest AuroHub bootstrap approval
+        if: ${{ inputs.release_profile == 'aurohub-only' && steps.aurohub_plan.outputs.bootstrap_should_dispatch == 'true' }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
-          subject-path: ${{ runner.temp }}/clawhub-bootstrap-approval/approval.json
+          subject-path: ${{ runner.temp }}/aurohub-bootstrap-approval/approval.json
 
-      - name: Upload ClawHub bootstrap approval
-        if: ${{ inputs.release_profile == 'clawhub-only' && steps.clawhub_plan.outputs.bootstrap_should_dispatch == 'true' }}
+      - name: Upload AuroHub bootstrap approval
+        if: ${{ inputs.release_profile == 'aurohub-only' && steps.aurohub_plan.outputs.bootstrap_should_dispatch == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: clawhub-bootstrap-approval-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/clawhub-bootstrap-approval/approval.json
+          name: aurohub-bootstrap-approval-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/aurohub-bootstrap-approval/approval.json
           if-no-files-found: error
           retention-days: 30
 
       - name: Prepare stable npm bootstrap approval
-        if: ${{ inputs.release_profile != 'clawhub-only' && inputs.npm_dist_tag == 'latest' && inputs.release_evidence_mode == 'full-release-validation' && (needs.resolve_release_target.outputs.release_profile == 'stable' || needs.resolve_release_target.outputs.release_profile == 'full') }}
+        if: ${{ inputs.release_profile != 'aurohub-only' && inputs.npm_dist_tag == 'latest' && inputs.release_evidence_mode == 'full-release-validation' && (needs.resolve_release_target.outputs.release_profile == 'stable' || needs.resolve_release_target.outputs.release_profile == 'full') }}
         env:
           RELEASE_TAG: ${{ inputs.tag }}
           TARGET_SHA: ${{ needs.resolve_release_target.outputs.sha }}
@@ -1923,13 +1923,13 @@ jobs:
           NODE
 
       - name: Attest stable npm bootstrap approval
-        if: ${{ inputs.release_profile != 'clawhub-only' && inputs.npm_dist_tag == 'latest' && inputs.release_evidence_mode == 'full-release-validation' && (needs.resolve_release_target.outputs.release_profile == 'stable' || needs.resolve_release_target.outputs.release_profile == 'full') }}
+        if: ${{ inputs.release_profile != 'aurohub-only' && inputs.npm_dist_tag == 'latest' && inputs.release_evidence_mode == 'full-release-validation' && (needs.resolve_release_target.outputs.release_profile == 'stable' || needs.resolve_release_target.outputs.release_profile == 'full') }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: ${{ runner.temp }}/npm-stable-bootstrap-approval/approval.json
 
       - name: Upload stable npm bootstrap approval
-        if: ${{ inputs.release_profile != 'clawhub-only' && inputs.npm_dist_tag == 'latest' && inputs.release_evidence_mode == 'full-release-validation' && (needs.resolve_release_target.outputs.release_profile == 'stable' || needs.resolve_release_target.outputs.release_profile == 'full') }}
+        if: ${{ inputs.release_profile != 'aurohub-only' && inputs.npm_dist_tag == 'latest' && inputs.release_evidence_mode == 'full-release-validation' && (needs.resolve_release_target.outputs.release_profile == 'stable' || needs.resolve_release_target.outputs.release_profile == 'full') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-stable-bootstrap-approval-${{ github.run_id }}-${{ github.run_attempt }}
@@ -1981,7 +1981,7 @@ jobs:
           POSTPUBLISH_EVIDENCE_DIR: ${{ runner.temp }}/aurotrone-release-postpublish-evidence
           FULL_RELEASE_VALIDATION_MANIFEST_DIR: ${{ runner.temp }}/full-release-validation-manifest
           FOCUSED_RELEASE_EVIDENCE_DIR: ${{ runner.temp }}/authorized-beta-focused-evidence
-          CLAWHUB_PLAN_PATH: ${{ runner.temp }}/aurotrone-release-clawhub-plan.json
+          AUROHUB_PLAN_PATH: ${{ runner.temp }}/aurotrone-release-aurohub-plan.json
           PREPARED_PLUGINS: ${{ needs.resolve_release_target.outputs.prepared_plugins }}
           QUALIFIED_PLUGIN_NPM: ${{ needs.resolve_release_target.outputs.plugin_npm_artifact }}
         run: |
@@ -1994,16 +1994,16 @@ jobs:
             echo "- Release tag: \`${RELEASE_TAG}\`"
             echo "- Release SHA: \`${TARGET_SHA}\`"
             echo "- Release approval: this workflow job"
-            if [[ -n "${ORIGINAL_CLAWHUB_RUN_ID:-}" ]]; then
-              echo "- ClawHub: reuse original sealed bytes in the detached publisher; core completion is independent"
-            elif [[ "${DEFER_CLAWHUB:-false}" == "true" ]]; then
-              echo "- ClawHub: deferred to independent recovery; full release remains incomplete"
+            if [[ -n "${ORIGINAL_AUROHUB_RUN_ID:-}" ]]; then
+              echo "- AuroHub: reuse original sealed bytes in the detached publisher; core completion is independent"
+            elif [[ "${DEFER_AUROHUB:-false}" == "true" ]]; then
+              echo "- AuroHub: deferred to independent recovery; full release remains incomplete"
             elif [[ "${RELEASE_NPM_DIST_TAG}" == "extended-stable" ]]; then
-              echo "- ClawHub: skipped by release track"
-            elif [[ "${CLAWHUB_ONLY}" == "true" ]]; then
-              echo "- ClawHub: this detached workflow owns publication"
+              echo "- AuroHub: skipped by release track"
+            elif [[ "${AUROHUB_ONLY}" == "true" ]]; then
+              echo "- AuroHub: this detached workflow owns publication"
             else
-              echo "- ClawHub: independent workflow dispatch recorded separately"
+              echo "- AuroHub: independent workflow dispatch recorded separately"
             fi
             if [[ "${PUBLISH_AUROTRONE_NPM}" == "true" ]]; then
               echo "- Aurotrone npm publish: starts after plugins publish, already exist, or record exact OIDC-auth deferrals"
@@ -2016,10 +2016,10 @@ jobs:
             if is_stable_release && [[ "${PUBLISH_AUROTRONE_NPM}" == "true" ]]; then
               echo "- Windows Hub promotion: optional detached child after GitHub publication"
             fi
-            if [[ "${CLAWHUB_ONLY}" == "true" ]]; then
-              echo "- Detached workflow owns ClawHub approval and completion"
+            if [[ "${AUROHUB_ONLY}" == "true" ]]; then
+              echo "- Detached workflow owns AuroHub approval and completion"
             else
-              echo "- Core completion is independent of detached ClawHub publication"
+              echo "- Core completion is independent of detached AuroHub publication"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -2039,29 +2039,29 @@ jobs:
             guard_existing_public_release
           fi
           plugin_npm_run_id=""
-          plugin_clawhub_run_id=""
-          plugin_clawhub_bootstrap_run_id=""
+          plugin_aurohub_run_id=""
+          plugin_aurohub_bootstrap_run_id=""
           bootstrap_workflow_sha=""
-          if [[ "${CLAWHUB_ONLY}" != "true" ]]; then
+          if [[ "${AUROHUB_ONLY}" != "true" ]]; then
             resolve_aurotrone_npm_publish_state
-            if [[ "${DEFER_CLAWHUB:-false}" == "true" && "${aurotrone_npm_already_published}" != "true" ]]; then
-              echo "defer_clawhub requires an authenticated already-published core." >&2
+            if [[ "${DEFER_AUROHUB:-false}" == "true" && "${aurotrone_npm_already_published}" != "true" ]]; then
+              echo "defer_aurohub requires an authenticated already-published core." >&2
               exit 1
             fi
           else
-            resolve_clawhub_release_plan
+            resolve_aurohub_release_plan
           fi
 
-          if [[ "${CLAWHUB_ONLY}" == "true" ]]; then
-            if [[ "$(jq -r '.bootstrap.shouldDispatch' "${clawhub_plan_path}")" == "true" ]]; then
+          if [[ "${AUROHUB_ONLY}" == "true" ]]; then
+            if [[ "$(jq -r '.bootstrap.shouldDispatch' "${aurohub_plan_path}")" == "true" ]]; then
               bootstrap_workflow_sha="$(verify_bootstrap_workflow_sha)"
             fi
 
             for target in normal bootstrap; do
-              if [[ "$(jq -r --arg target "$target" '.[$target].shouldDispatch' "${clawhub_plan_path}")" == "true" ]]; then
-                require_clawhub_dispatch_available \
-                  "$(jq -r --arg target "$target" '.[$target].ref' "${clawhub_plan_path}")" \
-                  "$(jq -r --arg target "$target" '.[$target].workflow' "${clawhub_plan_path}")"
+              if [[ "$(jq -r --arg target "$target" '.[$target].shouldDispatch' "${aurohub_plan_path}")" == "true" ]]; then
+                require_aurohub_dispatch_available \
+                  "$(jq -r --arg target "$target" '.[$target].ref' "${aurohub_plan_path}")" \
+                  "$(jq -r --arg target "$target" '.[$target].workflow' "${aurohub_plan_path}")"
               fi
             done
           else
@@ -2071,7 +2071,7 @@ jobs:
             fi
           fi
 
-          if [[ "${CLAWHUB_ONLY}" != "true" ]]; then
+          if [[ "${AUROHUB_ONLY}" != "true" ]]; then
             npm_args=(-f publish_scope="${PLUGIN_PUBLISH_SCOPE}" -f ref="${TARGET_SHA}" -f release_publish_run_id="${GITHUB_RUN_ID}" -f release_publish_run_attempt="${GITHUB_RUN_ATTEMPT}" -f release_publish_branch="${PARENT_WORKFLOW_BRANCH}" -f release_publish_full_ref="${PARENT_WORKFLOW_FULL_REF}")
             npm_args+=(-f defer_registry_verification="${PUBLISH_AUROTRONE_NPM}")
             if [[ -n "${PREPARED_PLUGINS}" ]]; then
@@ -2097,69 +2097,69 @@ jobs:
 
             plugin_npm_run_id="$(dispatch_workflow plugin-npm-release.yml "${npm_args[@]}")"
           fi
-          if [[ "${CLAWHUB_ONLY}" == "true" ]]; then
-            if [[ -n "${ORIGINAL_CLAWHUB_RUN_ID:-}" && "$(jq -r '.normal.inputs.prepared_artifact // ""' "${clawhub_plan_path}")" == "" ]]; then
+          if [[ "${AUROHUB_ONLY}" == "true" ]]; then
+            if [[ -n "${ORIGINAL_AUROHUB_RUN_ID:-}" && "$(jq -r '.normal.inputs.prepared_artifact // ""' "${aurohub_plan_path}")" == "" ]]; then
               recovery_args=()
               while IFS= read -r entry; do
                 recovery_args+=(-f "$(jq -r '[.key, .value] | join("=")' <<< "$entry")")
-              done < <(jq -c '.inputs | to_entries[]' "$RUNNER_TEMP/clawhub-recovery-request/dispatch.json")
-              recovery_run_id="$(dispatch_workflow plugin-clawhub-recovery.yml "${recovery_args[@]}")"
-              echo "clawhub_recovery_run_id=${recovery_run_id}" >> "$GITHUB_OUTPUT"
+              done < <(jq -c '.inputs | to_entries[]' "$RUNNER_TEMP/aurohub-recovery-request/dispatch.json")
+              recovery_run_id="$(dispatch_workflow plugin-aurohub-recovery.yml "${recovery_args[@]}")"
+              echo "aurohub_recovery_run_id=${recovery_run_id}" >> "$GITHUB_OUTPUT"
             fi
-            if [[ "$(jq -r '.normal.shouldDispatch' "${clawhub_plan_path}")" == "true" ]]; then
-              clawhub_dispatch_args=()
-              append_clawhub_dispatch_args normal
-              if (( ${#clawhub_dispatch_args[@]} )); then
-                plugin_clawhub_run_id="$(dispatch_workflow_at_ref \
-                  "$(jq -r '.normal.ref' "${clawhub_plan_path}")" \
+            if [[ "$(jq -r '.normal.shouldDispatch' "${aurohub_plan_path}")" == "true" ]]; then
+              aurohub_dispatch_args=()
+              append_aurohub_dispatch_args normal
+              if (( ${#aurohub_dispatch_args[@]} )); then
+                plugin_aurohub_run_id="$(dispatch_workflow_at_ref \
+                  "$(jq -r '.normal.ref' "${aurohub_plan_path}")" \
                   "${PARENT_WORKFLOW_SHA}" \
-                  "$(jq -r '.normal.workflow' "${clawhub_plan_path}")" \
-                  "${clawhub_dispatch_args[@]}")"
+                  "$(jq -r '.normal.workflow' "${aurohub_plan_path}")" \
+                  "${aurohub_dispatch_args[@]}")"
               else
-                plugin_clawhub_run_id="$(dispatch_workflow_at_ref \
-                  "$(jq -r '.normal.ref' "${clawhub_plan_path}")" \
+                plugin_aurohub_run_id="$(dispatch_workflow_at_ref \
+                  "$(jq -r '.normal.ref' "${aurohub_plan_path}")" \
                   "${PARENT_WORKFLOW_SHA}" \
-                  "$(jq -r '.normal.workflow' "${clawhub_plan_path}")")"
+                  "$(jq -r '.normal.workflow' "${aurohub_plan_path}")")"
               fi
             else
-              echo "- plugin-clawhub-release.yml: no normal OIDC candidates" >> "$GITHUB_STEP_SUMMARY"
+              echo "- plugin-aurohub-release.yml: no normal OIDC candidates" >> "$GITHUB_STEP_SUMMARY"
             fi
-            if [[ "$(jq -r '.bootstrap.shouldDispatch' "${clawhub_plan_path}")" == "true" ]]; then
-              clawhub_dispatch_args=()
-              append_clawhub_dispatch_args bootstrap
-              if (( ${#clawhub_dispatch_args[@]} )); then
-                plugin_clawhub_bootstrap_run_id="$(dispatch_workflow_at_ref \
-                  "$(jq -r '.bootstrap.ref' "${clawhub_plan_path}")" \
+            if [[ "$(jq -r '.bootstrap.shouldDispatch' "${aurohub_plan_path}")" == "true" ]]; then
+              aurohub_dispatch_args=()
+              append_aurohub_dispatch_args bootstrap
+              if (( ${#aurohub_dispatch_args[@]} )); then
+                plugin_aurohub_bootstrap_run_id="$(dispatch_workflow_at_ref \
+                  "$(jq -r '.bootstrap.ref' "${aurohub_plan_path}")" \
                   "${bootstrap_workflow_sha}" \
-                  "$(jq -r '.bootstrap.workflow' "${clawhub_plan_path}")" \
-                  "${clawhub_dispatch_args[@]}")"
+                  "$(jq -r '.bootstrap.workflow' "${aurohub_plan_path}")" \
+                  "${aurohub_dispatch_args[@]}")"
               else
-                plugin_clawhub_bootstrap_run_id="$(dispatch_workflow_at_ref \
-                  "$(jq -r '.bootstrap.ref' "${clawhub_plan_path}")" \
+                plugin_aurohub_bootstrap_run_id="$(dispatch_workflow_at_ref \
+                  "$(jq -r '.bootstrap.ref' "${aurohub_plan_path}")" \
                   "${bootstrap_workflow_sha}" \
-                  "$(jq -r '.bootstrap.workflow' "${clawhub_plan_path}")")"
+                  "$(jq -r '.bootstrap.workflow' "${aurohub_plan_path}")")"
               fi
             else
-              echo "- plugin-clawhub-new.yml: no bootstrap candidates" >> "$GITHUB_STEP_SUMMARY"
+              echo "- plugin-aurohub-new.yml: no bootstrap candidates" >> "$GITHUB_STEP_SUMMARY"
             fi
           fi
           {
             echo "- Plugin npm run ID: \`${plugin_npm_run_id}\`"
-            echo "- Plugin ClawHub run ID: \`${plugin_clawhub_run_id:-none}\`"
-            echo "- Plugin ClawHub bootstrap run ID: \`${plugin_clawhub_bootstrap_run_id:-none}\`"
+            echo "- Plugin AuroHub run ID: \`${plugin_aurohub_run_id:-none}\`"
+            echo "- Plugin AuroHub bootstrap run ID: \`${plugin_aurohub_bootstrap_run_id:-none}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
           {
             echo "publication_attempt=${GITHUB_RUN_ATTEMPT}"
             echo "plugin_npm_run_id=${plugin_npm_run_id}"
-            echo "plugin_clawhub_run_id=${plugin_clawhub_run_id}"
-            echo "plugin_clawhub_bootstrap_run_id=${plugin_clawhub_bootstrap_run_id}"
+            echo "plugin_aurohub_run_id=${plugin_aurohub_run_id}"
+            echo "plugin_aurohub_bootstrap_run_id=${plugin_aurohub_bootstrap_run_id}"
             echo "bootstrap_workflow_sha=${bootstrap_workflow_sha}"
             echo "aurotrone_npm_already_published=${aurotrone_npm_already_published:-false}"
             echo "aurotrone_npm_expected_workflow_ref=${aurotrone_npm_expected_workflow_ref}"
             echo "aurotrone_npm_expected_workflow_sha=${aurotrone_npm_expected_workflow_sha}"
           } >> "$GITHUB_OUTPUT"
-          PLUGIN_NPM_RUN_ID="$plugin_npm_run_id" NORMAL_CLAWHUB_RUN_ID="$plugin_clawhub_run_id" node --input-type=module <<'NODE'
+          PLUGIN_NPM_RUN_ID="$plugin_npm_run_id" NORMAL_AUROHUB_RUN_ID="$plugin_aurohub_run_id" node --input-type=module <<'NODE'
           import { mkdirSync, writeFileSync } from 'node:fs';
           import { join } from 'node:path';
           const env = process.env;
@@ -2172,12 +2172,12 @@ jobs:
             toolingRef: env.GITHUB_REF_NAME, toolingFullRef: env.GITHUB_REF,
             toolingSha: env.GITHUB_WORKFLOW_SHA, candidateSha: env.TARGET_SHA,
             // Core completion cannot attest to the independent registry lane.
-            ...(env.DEFER_CLAWHUB === 'true' ||
-                (env.CLAWHUB_ONLY !== 'true' && env.RELEASE_NPM_DIST_TAG !== 'extended-stable')
-              ? { clawHubDeferred: true } : {}),
+            ...(env.DEFER_AUROHUB === 'true' ||
+                (env.AUROHUB_ONLY !== 'true' && env.RELEASE_NPM_DIST_TAG !== 'extended-stable')
+              ? { auroHubDeferred: true } : {}),
             npmRunId: env.PLUGIN_NPM_RUN_ID ? Number(env.PLUGIN_NPM_RUN_ID) : null,
-            normalClawHubRunId: env.NORMAL_CLAWHUB_RUN_ID || null,
-            normalClawHubRunAttempt: env.NORMAL_CLAWHUB_RUN_ID ? '1' : null,
+            normalAuroHubRunId: env.NORMAL_AUROHUB_RUN_ID || null,
+            normalAuroHubRunAttempt: env.NORMAL_AUROHUB_RUN_ID ? '1' : null,
           }) + '\n', { flag: 'wx' });
           NODE
 
@@ -2189,9 +2189,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Authorize original-byte ClawHub package transactions
-        id: original_clawhub_authorization
-        if: inputs.release_profile == 'clawhub-only' && inputs.original_clawhub_run_id != '' && steps.children.outputs.plugin_clawhub_run_id != ''
+      - name: Authorize original-byte AuroHub package transactions
+        id: original_aurohub_authorization
+        if: inputs.release_profile == 'aurohub-only' && inputs.original_aurohub_run_id != '' && steps.children.outputs.plugin_aurohub_run_id != ''
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET_SHA: ${{ needs.resolve_release_target.outputs.sha }}
@@ -2200,25 +2200,25 @@ jobs:
           set -euo pipefail
           source "${GITHUB_WORKSPACE}/.release-harness/scripts/lib/release-publish-children.sh"
           verify_release_tag_target
-          node .release-harness/scripts/clawhub-prepared-artifact.mjs check-absent \
-            --descriptor "$RUNNER_TEMP/clawhub-original-source.json"
-          node .release-harness/scripts/clawhub-parent-authorization.mjs authorize \
-            --child-run '${{ steps.children.outputs.plugin_clawhub_run_id }}' \
-            --plan "$RUNNER_TEMP/aurotrone-release-clawhub-plan.json" \
-            --output "$RUNNER_TEMP/clawhub-parent-authorization/authorization.json"
+          node .release-harness/scripts/aurohub-prepared-artifact.mjs check-absent \
+            --descriptor "$RUNNER_TEMP/aurohub-original-source.json"
+          node .release-harness/scripts/aurohub-parent-authorization.mjs authorize \
+            --child-run '${{ steps.children.outputs.plugin_aurohub_run_id }}' \
+            --plan "$RUNNER_TEMP/aurotrone-release-aurohub-plan.json" \
+            --output "$RUNNER_TEMP/aurohub-parent-authorization/authorization.json"
 
-      - name: Upload original-byte ClawHub parent authorization
-        id: original_clawhub_receipt
-        if: inputs.release_profile == 'clawhub-only' && inputs.original_clawhub_run_id != '' && steps.children.outputs.plugin_clawhub_run_id != ''
+      - name: Upload original-byte AuroHub parent authorization
+        id: original_aurohub_receipt
+        if: inputs.release_profile == 'aurohub-only' && inputs.original_aurohub_run_id != '' && steps.children.outputs.plugin_aurohub_run_id != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ${{ steps.original_clawhub_authorization.outputs.artifact_name }}
-          path: ${{ runner.temp }}/clawhub-parent-authorization/authorization.json
+          name: ${{ steps.original_aurohub_authorization.outputs.artifact_name }}
+          path: ${{ runner.temp }}/aurohub-parent-authorization/authorization.json
           if-no-files-found: error
           retention-days: 30
 
       - name: Start core npm publication
-        if: ${{ inputs.release_profile != 'clawhub-only' }}
+        if: ${{ inputs.release_profile != 'aurohub-only' }}
         id: core_start
         env:
           GH_TOKEN: ${{ github.token }}
@@ -2250,7 +2250,7 @@ jobs:
           verify_release_tag_target
           # A failed child can still have active publishers; join them before parent cleanup.
           if ! wait_for_run plugin-npm-release.yml "${plugin_npm_run_id}" "${PARENT_WORKFLOW_SHA}" "" false true; then
-            echo "Plugin npm publish failed; detached ClawHub publication is unaffected." >&2
+            echo "Plugin npm publish failed; detached AuroHub publication is unaffected." >&2
             exit 1
           fi
           echo "plugin_npm_completed=true" >> "$GITHUB_OUTPUT"
@@ -2315,7 +2315,7 @@ jobs:
             "${evidence_args[@]}")"
           echo "aurotrone_npm_run_id=${aurotrone_npm_run_id}" >> "$GITHUB_OUTPUT"
           echo "- Aurotrone npm run ID: \`${aurotrone_npm_run_id}\`" >> "$GITHUB_STEP_SUMMARY"
-          # Observe the core publisher independently of detached ClawHub work.
+          # Observe the core publisher independently of detached AuroHub work.
           if ! wait_for_run aurotrone-npm-release.yml "${aurotrone_npm_run_id}" "${PARENT_WORKFLOW_SHA}" publish_aurotrone_npm false; then
             gh run cancel --repo "$GITHUB_REPOSITORY" "${aurotrone_npm_run_id}" >/dev/null 2>&1 || true
             exit 1
@@ -2333,32 +2333,32 @@ jobs:
           repositories: releases
           permission-actions: write
 
-      - name: Authorize exact ClawHub package transactions
-        id: clawhub_authorization
-        if: ${{ inputs.release_profile == 'clawhub-only' && inputs.original_clawhub_run_id == '' && steps.children.outputs.plugin_clawhub_run_id != '' }}
+      - name: Authorize exact AuroHub package transactions
+        id: aurohub_authorization
+        if: ${{ inputs.release_profile == 'aurohub-only' && inputs.original_aurohub_run_id == '' && steps.children.outputs.plugin_aurohub_run_id != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET_SHA: ${{ needs.resolve_release_target.outputs.sha }}
           RELEASE_TAG: ${{ inputs.tag }}
         run: |
-          node .release-harness/scripts/clawhub-parent-authorization.mjs authorize \
-            --child-run '${{ steps.children.outputs.plugin_clawhub_run_id }}' \
-            --plan "$RUNNER_TEMP/aurotrone-release-clawhub-plan.json" \
-            --output "$RUNNER_TEMP/clawhub-parent-authorization/authorization.json"
+          node .release-harness/scripts/aurohub-parent-authorization.mjs authorize \
+            --child-run '${{ steps.children.outputs.plugin_aurohub_run_id }}' \
+            --plan "$RUNNER_TEMP/aurotrone-release-aurohub-plan.json" \
+            --output "$RUNNER_TEMP/aurohub-parent-authorization/authorization.json"
 
-      - name: Upload immutable ClawHub parent authorization
-        id: clawhub_receipt
-        if: ${{ inputs.release_profile == 'clawhub-only' && inputs.original_clawhub_run_id == '' && steps.children.outputs.plugin_clawhub_run_id != '' }}
+      - name: Upload immutable AuroHub parent authorization
+        id: aurohub_receipt
+        if: ${{ inputs.release_profile == 'aurohub-only' && inputs.original_aurohub_run_id == '' && steps.children.outputs.plugin_aurohub_run_id != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ${{ steps.clawhub_authorization.outputs.artifact_name }}
-          path: ${{ runner.temp }}/clawhub-parent-authorization/authorization.json
+          name: ${{ steps.aurohub_authorization.outputs.artifact_name }}
+          path: ${{ runner.temp }}/aurohub-parent-authorization/authorization.json
           if-no-files-found: error
           retention-days: 30
 
       - name: Complete publish workflows
         id: complete
-        if: ${{ always() && !cancelled() && inputs.release_profile != 'clawhub-only' && steps.core_start.outputs.plugin_npm_completed == 'true' }}
+        if: ${{ always() && !cancelled() && inputs.release_profile != 'aurohub-only' && steps.core_start.outputs.plugin_npm_completed == 'true' }}
         env:
           RELEASE_LEDGER_TOKEN: ${{ steps.ledger_token.outputs.token }}
           GH_TOKEN: ${{ github.token }}
@@ -2458,9 +2458,9 @@ jobs:
             exit 1
           fi
 
-      - name: Complete ClawHub publish workflows
-        id: clawhub_complete
-        if: ${{ always() && !cancelled() && inputs.release_profile == 'clawhub-only' && steps.children.outcome == 'success' }}
+      - name: Complete AuroHub publish workflows
+        id: aurohub_complete
+        if: ${{ always() && !cancelled() && inputs.release_profile == 'aurohub-only' && steps.children.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET_SHA: ${{ needs.resolve_release_target.outputs.sha }}
@@ -2470,79 +2470,79 @@ jobs:
           PARENT_WORKFLOW_FULL_REF: ${{ github.ref }}
           RELEASE_TAG: ${{ inputs.tag }}
           RELEASE_NPM_DIST_TAG: ${{ inputs.npm_dist_tag }}
-          CLAWHUB_PLAN_PATH: ${{ runner.temp }}/aurotrone-release-clawhub-plan.json
-          CHILD_PLUGIN_CLAWHUB_RUN_ID: ${{ steps.children.outputs.plugin_clawhub_run_id }}
-          CHILD_PLUGIN_CLAWHUB_BOOTSTRAP_RUN_ID: ${{ steps.children.outputs.plugin_clawhub_bootstrap_run_id }}
+          AUROHUB_PLAN_PATH: ${{ runner.temp }}/aurotrone-release-aurohub-plan.json
+          CHILD_PLUGIN_AUROHUB_RUN_ID: ${{ steps.children.outputs.plugin_aurohub_run_id }}
+          CHILD_PLUGIN_AUROHUB_BOOTSTRAP_RUN_ID: ${{ steps.children.outputs.plugin_aurohub_bootstrap_run_id }}
           CHILD_BOOTSTRAP_WORKFLOW_SHA: ${{ steps.children.outputs.bootstrap_workflow_sha }}
-          CLAWHUB_AUTHORIZATION_OUTCOME: ${{ inputs.original_clawhub_run_id != '' && steps.original_clawhub_authorization.outcome || steps.clawhub_authorization.outcome }}
-          CLAWHUB_RECEIPT_OUTCOME: ${{ inputs.original_clawhub_run_id != '' && steps.original_clawhub_receipt.outcome || steps.clawhub_receipt.outcome }}
-          CLAWHUB_RECOVERY_RUN_ID: ${{ steps.children.outputs.clawhub_recovery_run_id }}
+          AUROHUB_AUTHORIZATION_OUTCOME: ${{ inputs.original_aurohub_run_id != '' && steps.original_aurohub_authorization.outcome || steps.aurohub_authorization.outcome }}
+          AUROHUB_RECEIPT_OUTCOME: ${{ inputs.original_aurohub_run_id != '' && steps.original_aurohub_receipt.outcome || steps.aurohub_receipt.outcome }}
+          AUROHUB_RECOVERY_RUN_ID: ${{ steps.children.outputs.aurohub_recovery_run_id }}
         run: |
           set -euo pipefail
           source "${GITHUB_WORKSPACE}/.release-harness/scripts/lib/release-publish-children.sh"
-          plugin_clawhub_run_id="${CHILD_PLUGIN_CLAWHUB_RUN_ID}"
-          plugin_clawhub_bootstrap_run_id="${CHILD_PLUGIN_CLAWHUB_BOOTSTRAP_RUN_ID}"
+          plugin_aurohub_run_id="${CHILD_PLUGIN_AUROHUB_RUN_ID}"
+          plugin_aurohub_bootstrap_run_id="${CHILD_PLUGIN_AUROHUB_BOOTSTRAP_RUN_ID}"
           bootstrap_workflow_sha="${CHILD_BOOTSTRAP_WORKFLOW_SHA}"
-          resolve_clawhub_release_plan
+          resolve_aurohub_release_plan
           failed=0
           if ! (verify_release_tag_target); then
             failed=1
           fi
-          if [[ -n "${plugin_clawhub_run_id}" && ( "${CLAWHUB_AUTHORIZATION_OUTCOME}" != "success" || "${CLAWHUB_RECEIPT_OUTCOME}" != "success" ) ]]; then
+          if [[ -n "${plugin_aurohub_run_id}" && ( "${AUROHUB_AUTHORIZATION_OUTCOME}" != "success" || "${AUROHUB_RECEIPT_OUTCOME}" != "success" ) ]]; then
             failed=1
-            echo "ClawHub authorization did not complete; collecting children without approving publication." >&2
+            echo "AuroHub authorization did not complete; collecting children without approving publication." >&2
           fi
 
-          clawhub_result=""
-          clawhub_pid=""
-          clawhub_bootstrap_result=""
-          clawhub_bootstrap_pid=""
-          approve_clawhub=true
+          aurohub_result=""
+          aurohub_pid=""
+          aurohub_bootstrap_result=""
+          aurohub_bootstrap_pid=""
+          approve_aurohub=true
           if [[ "${failed}" != "0" ]]; then
-            approve_clawhub=false
+            approve_aurohub=false
           fi
-          if [[ -n "${plugin_clawhub_run_id}" ]]; then
-            clawhub_result="$RUNNER_TEMP/clawhub-result.txt"
+          if [[ -n "${plugin_aurohub_run_id}" ]]; then
+            aurohub_result="$RUNNER_TEMP/aurohub-result.txt"
             wait_run_pid=""
-            wait_for_run_background plugin-clawhub-release.yml "${plugin_clawhub_run_id}" "${PARENT_WORKFLOW_SHA}" "${clawhub_result}" "${approve_clawhub}"
-            clawhub_pid="${wait_run_pid}"
+            wait_for_run_background plugin-aurohub-release.yml "${plugin_aurohub_run_id}" "${PARENT_WORKFLOW_SHA}" "${aurohub_result}" "${approve_aurohub}"
+            aurohub_pid="${wait_run_pid}"
           fi
-          if [[ -n "${plugin_clawhub_bootstrap_run_id}" ]]; then
-            clawhub_bootstrap_result="$RUNNER_TEMP/clawhub-bootstrap-result.txt"
+          if [[ -n "${plugin_aurohub_bootstrap_run_id}" ]]; then
+            aurohub_bootstrap_result="$RUNNER_TEMP/aurohub-bootstrap-result.txt"
             wait_run_pid=""
-            wait_for_run_background plugin-clawhub-new.yml "${plugin_clawhub_bootstrap_run_id}" "${bootstrap_workflow_sha}" "${clawhub_bootstrap_result}" "${approve_clawhub}"
-            clawhub_bootstrap_pid="${wait_run_pid}"
+            wait_for_run_background plugin-aurohub-new.yml "${plugin_aurohub_bootstrap_run_id}" "${bootstrap_workflow_sha}" "${aurohub_bootstrap_result}" "${approve_aurohub}"
+            aurohub_bootstrap_pid="${wait_run_pid}"
           fi
 
-          if [[ -n "${clawhub_pid}" ]] && { ! wait "${clawhub_pid}" || [[ ! -f "${clawhub_result}" || "$(cat "${clawhub_result}")" != "success" ]]; }; then
+          if [[ -n "${aurohub_pid}" ]] && { ! wait "${aurohub_pid}" || [[ ! -f "${aurohub_result}" || "$(cat "${aurohub_result}")" != "success" ]]; }; then
             failed=1
           fi
-          if [[ -n "${clawhub_bootstrap_pid}" ]] && { ! wait "${clawhub_bootstrap_pid}" || [[ ! -f "${clawhub_bootstrap_result}" || "$(cat "${clawhub_bootstrap_result}")" != "success" ]]; }; then
+          if [[ -n "${aurohub_bootstrap_pid}" ]] && { ! wait "${aurohub_bootstrap_pid}" || [[ ! -f "${aurohub_bootstrap_result}" || "$(cat "${aurohub_bootstrap_result}")" != "success" ]]; }; then
             failed=1
           fi
 
-          if [[ -n "${CLAWHUB_RECOVERY_RUN_ID:-}" ]]; then
+          if [[ -n "${AUROHUB_RECOVERY_RUN_ID:-}" ]]; then
             # The recovery owner verifies the original sealed bytes, independently of core.
-            wait_for_run plugin-clawhub-recovery.yml "$CLAWHUB_RECOVERY_RUN_ID" "$PARENT_WORKFLOW_SHA" "" "${approve_clawhub}" true || failed=1
-          elif [[ "${failed}" == "0" && -n "${ORIGINAL_CLAWHUB_RUN_ID:-}" && -n "${plugin_clawhub_run_id}" ]]; then
+            wait_for_run plugin-aurohub-recovery.yml "$AUROHUB_RECOVERY_RUN_ID" "$PARENT_WORKFLOW_SHA" "" "${approve_aurohub}" true || failed=1
+          elif [[ "${failed}" == "0" && -n "${ORIGINAL_AUROHUB_RUN_ID:-}" && -n "${plugin_aurohub_run_id}" ]]; then
             PARENT_RUN_ID="$GITHUB_RUN_ID" PARENT_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" \
               PARENT_REF="$GITHUB_REF_NAME" PARENT_SHA="$GITHUB_WORKFLOW_SHA" \
               PARENT_STATUS=in_progress PARENT_STATE_POLICY=sealed-producer \
               VERIFIER_SHA="$GITHUB_WORKFLOW_SHA" \
-              node .release-harness/scripts/clawhub-postpublish.mjs || failed=1
+              node .release-harness/scripts/aurohub-postpublish.mjs || failed=1
           fi
           if [[ "${failed}" != "0" ]]; then
             exit 1
           fi
 
       - name: Record postpublish outcome
-        if: ${{ always() && inputs.release_profile != 'clawhub-only' }}
+        if: ${{ always() && inputs.release_profile != 'aurohub-only' }}
         env:
           ACCEPTED_AUROTRONE_NPM_RUN_ID: ${{ steps.complete.outputs.accepted_core_npm_run_id || steps.children.outputs.aurotrone_npm_resume_run_id }}
           POSTPUBLISH_EVIDENCE_DIR: ${{ runner.temp }}/aurotrone-release-postpublish-evidence
           CHILD_PLUGIN_NPM_RUN_ID: ${{ steps.core_start.outputs.plugin_npm_run_id || steps.children.outputs.plugin_npm_run_id }}
-          CHILD_PLUGIN_CLAWHUB_RUN_ID: ${{ steps.children.outputs.plugin_clawhub_run_id }}
-          CHILD_PLUGIN_CLAWHUB_BOOTSTRAP_RUN_ID: ${{ steps.children.outputs.plugin_clawhub_bootstrap_run_id }}
+          CHILD_PLUGIN_AUROHUB_RUN_ID: ${{ steps.children.outputs.plugin_aurohub_run_id }}
+          CHILD_PLUGIN_AUROHUB_BOOTSTRAP_RUN_ID: ${{ steps.children.outputs.plugin_aurohub_bootstrap_run_id }}
           CHILD_AUROTRONE_NPM_RUN_ID: ${{ steps.core_start.outputs.aurotrone_npm_run_id || steps.children.outputs.aurotrone_npm_resume_run_id }}
           CORE_START_OUTCOME: ${{ steps.core_start.outcome }}
           COMPLETION_OUTCOME: ${{ steps.complete.outcome }}
@@ -2556,7 +2556,7 @@ jobs:
           fi
 
       - name: Upload postpublish diagnostics
-        if: ${{ always() && inputs.release_profile != 'clawhub-only' }}
+        if: ${{ always() && inputs.release_profile != 'aurohub-only' }}
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -2569,7 +2569,7 @@ jobs:
         continue-on-error: true
         env:
           NOTIFICATION_KIND: npm
-          TOKEN: ${{ secrets.TIDECLAW_DISCORD_BOT_TOKEN }}
+          TOKEN: ${{ secrets.TIDEAURO_DISCORD_BOT_TOKEN }}
           MAINTAINERS_CHANNEL: ${{ vars.DISCORD_MAINTAINERS_CHANNEL_ID }}
           NPM_DIST_TAG: ${{ inputs.npm_dist_tag }}
         run: bash .release-harness/scripts/notify-discord-release.sh
@@ -2583,7 +2583,7 @@ jobs:
           if-no-files-found: error
 
       - name: Clean up npm children after failure
-        if: ${{ inputs.release_profile != 'clawhub-only' && (failure() || cancelled()) }}
+        if: ${{ inputs.release_profile != 'aurohub-only' && (failure() || cancelled()) }}
         env:
           CHILD_PLUGIN_NPM_RUN_ID: ${{ steps.core_start.outputs.plugin_npm_run_id || steps.children.outputs.plugin_npm_run_id }}
           CHILD_AUROTRONE_NPM_RUN_ID: ${{ steps.core_start.outputs.aurotrone_npm_run_id }}
@@ -2646,7 +2646,7 @@ jobs:
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
         with:
           client-id: Iv23liOECG0slfuhz093
-          private-key: ${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}
+          private-key: ${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}
           owner: aurotrone
           repositories: aurotrone-windows-node
           permission-contents: write
@@ -2660,7 +2660,7 @@ jobs:
         if: ${{ failure() }}
         run: |
           echo "::warning::Gateway publication notification failed or is unconfirmed. npm publication remains complete. Inspect this job and Windows receiver runs; nightly reconciliation remains active."
-          echo "- Gateway publication notification: failed or unconfirmed. Do not republish npm or roll back a published version to retry notification. Check the existing ClawSweeper App installation and exact registry metadata." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Gateway publication notification: failed or unconfirmed. Do not republish npm or roll back a published version to retry notification. Check the existing AuroSweeper App installation and exact registry metadata." >> "$GITHUB_STEP_SUMMARY"
 
   verify_core_npm_registry:
     name: Verify already-published core npm package
@@ -2781,7 +2781,7 @@ jobs:
         finalize_github_release_before_docker,
       ]
     # Prepared releases become visible in the outer button workflow only after
-    # this parent reaches an allowed terminal state and ClawHub is verified.
+    # this parent reaches an allowed terminal state and AuroHub is verified.
     if: ${{ always() && needs.resolve_release_target.outputs.prepared_plugins == '' && inputs.publish_aurotrone_npm && needs.publish.result == 'success' && needs.publish_docker.result == 'success' && (needs.approve_github_release.result == 'success' || (inputs.finalize_release_before_docker && needs.finalize_github_release_before_docker.result == 'success')) }}
     runs-on: ubuntu-latest
     concurrency:
@@ -2878,8 +2878,8 @@ jobs:
         continue-on-error: true
         env:
           NOTIFICATION_KIND: beta
-          TOKEN: ${{ secrets.TIDECLAW_DISCORD_BOT_TOKEN }}
-          DISCORD_CLAWTRIBUTORS_CHANNEL_ID: ${{ vars.DISCORD_CLAWTRIBUTORS_CHANNEL_ID }}
+          TOKEN: ${{ secrets.TIDEAURO_DISCORD_BOT_TOKEN }}
+          DISCORD_AUROTRIBUTORS_CHANNEL_ID: ${{ vars.DISCORD_AUROTRIBUTORS_CHANNEL_ID }}
           DISCORD_RELEASE_FEEDBACK_THREAD_ID: ${{ vars.DISCORD_RELEASE_FEEDBACK_THREAD_ID }}
           DISCORD_BETA_ROLE_ID: ${{ vars.DISCORD_BETA_ROLE_ID }}
           RELEASE_TAG: ${{ inputs.tag }}
@@ -2969,13 +2969,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
-          sparse-checkout: /scripts/post-tideclaw-discord-message.sh
+          sparse-checkout: /scripts/post-tideauro-discord-message.sh
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Send Discord notification
         env:
           RELEASE_TAG: ${{ inputs.tag }}
-          TOKEN: ${{ secrets.TIDECLAW_DISCORD_BOT_TOKEN }}
+          TOKEN: ${{ secrets.TIDEAURO_DISCORD_BOT_TOKEN }}
         run: |
           set -euo pipefail
           version="${RELEASE_TAG#v}"
@@ -2983,12 +2983,12 @@ jobs:
           jq -n --arg content "Hello security team, extended stable release $version was just published. It may be a good time to review and publish GHSAs" \
             --arg nonce "ext-${digest:0:20}" \
             '{content: $content, allowed_mentions: {parse: []}, nonce: $nonce, enforce_nonce: true}' |
-            bash scripts/post-tideclaw-discord-message.sh 1481442108337553629 >/dev/null
+            bash scripts/post-tideauro-discord-message.sh 1481442108337553629 >/dev/null
       - name: Record notification failure
         if: ${{ failure() }}
         run: |
           echo "::warning::Extended-stable Discord notification failed or is unconfirmed. GitHub publication remains complete."
-          echo "- Extended-stable Discord notification: failed or unconfirmed. Check Tideclaw's Discord channel permissions before retrying the notification." >> "$GITHUB_STEP_SUMMARY"
+          echo "- Extended-stable Discord notification: failed or unconfirmed. Check Tideauro's Discord channel permissions before retrying the notification." >> "$GITHUB_STEP_SUMMARY"
 
   dispatch_linux_mirror:
     name: Dispatch legacy Linux mirror after publication
@@ -3212,10 +3212,10 @@ jobs:
           path: ${{ runner.temp }}/windows-dispatch.json
           if-no-files-found: warn
 
-  cleanup_clawhub:
-    name: Preserve ClawHub recovery evidence before cleanup
+  cleanup_aurohub:
+    name: Preserve AuroHub recovery evidence before cleanup
     needs: [publish]
-    if: ${{ inputs.release_profile == 'clawhub-only' && (failure() || cancelled()) }}
+    if: ${{ inputs.release_profile == 'aurohub-only' && (failure() || cancelled()) }}
     runs-on: ${{ vars.AUROTRONE_RELEASE_RUNNER_GROUP != '' && fromJSON(format('{{"group":{0},"labels":{1}}}', toJSON(vars.AUROTRONE_RELEASE_RUNNER_GROUP), toJSON('ubuntu-latest'))) || ('ubuntu-latest') }}
     timeout-minutes: 5
     permissions:
@@ -3237,67 +3237,67 @@ jobs:
 
       - name: Download sealed recovery manifest before cancellation
         id: recovery_manifest
-        if: ${{ needs.publish.outputs.clawhub_run_id != '' && needs.publish.outputs.clawhub_receipt != 'success' }}
+        if: ${{ needs.publish.outputs.aurohub_run_id != '' && needs.publish.outputs.aurohub_receipt != 'success' }}
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: aurotrone-clawhub-recovery-manifest-${{ needs.publish.outputs.clawhub_run_id }}-1
-          path: ${{ runner.temp }}/clawhub-recovery-manifest
+          name: aurotrone-aurohub-recovery-manifest-${{ needs.publish.outputs.aurohub_run_id }}-1
+          path: ${{ runner.temp }}/aurohub-recovery-manifest
           github-token: ${{ github.token }}
-          run-id: ${{ needs.publish.outputs.clawhub_run_id }}
+          run-id: ${{ needs.publish.outputs.aurohub_run_id }}
 
       - name: Seal every available exact attempt before cancellation
         env:
           GH_TOKEN: ${{ github.token }}
-          CHILD_RUN_ID: ${{ needs.publish.outputs.clawhub_run_id }}
+          CHILD_RUN_ID: ${{ needs.publish.outputs.aurohub_run_id }}
           CHILD_RUN_ATTEMPT: "1"
           COMPLETE_MANIFEST_AVAILABLE: ${{ steps.recovery_manifest.outcome == 'success' && 'true' || 'false' }}
         run: |
           set -euo pipefail
           publications=()
           if [[ -n "$CHILD_RUN_ID" ]]; then
-            mkdir -p "$RUNNER_TEMP/clawhub-cleanup/publications"
+            mkdir -p "$RUNNER_TEMP/aurohub-cleanup/publications"
             gh run download "$CHILD_RUN_ID" --repo "$GITHUB_REPOSITORY" \
               --pattern '*-publish-json' \
-              --dir "$RUNNER_TEMP/clawhub-cleanup/publications" || true
+              --dir "$RUNNER_TEMP/aurohub-cleanup/publications" || true
             while IFS= read -r -d '' path; do
               publications+=("$path")
-            done < <(find "$RUNNER_TEMP/clawhub-cleanup/publications" \
+            done < <(find "$RUNNER_TEMP/aurohub-cleanup/publications" \
               -type f -name package-publish.json -print0)
           fi
           if (( ${#publications[@]} )); then
-            node scripts/plugin-clawhub-recovery.mjs snapshot \
-              --output "$RUNNER_TEMP/clawhub-cleanup/cleanup-snapshot.json" \
+            node scripts/plugin-aurohub-recovery.mjs snapshot \
+              --output "$RUNNER_TEMP/aurohub-cleanup/cleanup-snapshot.json" \
               "${publications[@]}"
           else
-            node scripts/plugin-clawhub-recovery.mjs snapshot \
-              --output "$RUNNER_TEMP/clawhub-cleanup/cleanup-snapshot.json"
+            node scripts/plugin-aurohub-recovery.mjs snapshot \
+              --output "$RUNNER_TEMP/aurohub-cleanup/cleanup-snapshot.json"
           fi
 
       - name: Upload sealed cleanup evidence
         id: cleanup_evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: clawhub-cleanup-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          name: aurohub-cleanup-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            ${{ runner.temp }}/clawhub-cleanup/cleanup-snapshot.json
-            ${{ runner.temp }}/clawhub-recovery-manifest/recovery-manifest.json
+            ${{ runner.temp }}/aurohub-cleanup/cleanup-snapshot.json
+            ${{ runner.temp }}/aurohub-recovery-manifest/recovery-manifest.json
           if-no-files-found: error
           retention-days: 30
 
-      - name: Cancel unfinished ClawHub children
+      - name: Cancel unfinished AuroHub children
         if: ${{ steps.cleanup_evidence.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           PARENT_WORKFLOW_SHA: ${{ github.workflow_sha }}
-          CHILD_PLUGIN_CLAWHUB_RUN_ID: ${{ needs.publish.outputs.clawhub_run_id }}
-          CHILD_PLUGIN_CLAWHUB_BOOTSTRAP_RUN_ID: ${{ needs.publish.outputs.clawhub_bootstrap_run_id }}
-          CHILD_CLAWHUB_RECOVERY_RUN_ID: ${{ needs.publish.outputs.clawhub_recovery_run_id }}
-          CLAWHUB_RECEIPT_OUTCOME: ${{ needs.publish.outputs.clawhub_receipt }}
+          CHILD_PLUGIN_AUROHUB_RUN_ID: ${{ needs.publish.outputs.aurohub_run_id }}
+          CHILD_PLUGIN_AUROHUB_BOOTSTRAP_RUN_ID: ${{ needs.publish.outputs.aurohub_bootstrap_run_id }}
+          CHILD_AUROHUB_RECOVERY_RUN_ID: ${{ needs.publish.outputs.aurohub_recovery_run_id }}
+          AUROHUB_RECEIPT_OUTCOME: ${{ needs.publish.outputs.aurohub_receipt }}
         run: |
           source scripts/lib/release-publish-children.sh
-          if [[ "$CLAWHUB_RECEIPT_OUTCOME" == success ]]; then
+          if [[ "$AUROHUB_RECEIPT_OUTCOME" == success ]]; then
             # Sealed normal publication authority survives later parent failure.
-            CHILD_PLUGIN_CLAWHUB_RUN_ID=""
+            CHILD_PLUGIN_AUROHUB_RUN_ID=""
           fi
-          cleanup_clawhub_children
+          cleanup_aurohub_children

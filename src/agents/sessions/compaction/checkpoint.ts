@@ -1,13 +1,13 @@
-import { projectOpenAITools } from "@o/ai/internal/openai";
-import { isContextOverflow } from "@o/ai/internal/runtime";
+import { projectOpenAITools } from "@aurotrone/ai/internal/openai";
+import { isContextOverflow } from "@aurotrone/ai/internal/runtime";
 import {
   matchesContextOverflowMessage,
   resolveFailedAssistantReplay,
-} from "@o/ai/internal/shared";
+} from "@aurotrone/ai/internal/shared";
 import {
   PROVIDER_DEFERRED_TOOL_NAMES,
   type ProviderStreamOptions,
-} from "@o/ai/provider-types";
+} from "@aurotrone/ai/provider-types";
 import type {
   AssistantMessage,
   Message,
@@ -15,11 +15,11 @@ import type {
   SimpleStreamOptions,
   StreamFn,
   Tool,
-} from "@o/llm-core";
-import { isProviderRefusalAssistantError } from "@o/llm-core/diagnostics";
-import { estimateStringTokenPressure } from "@o/normalization-core/cjk-chars";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/llm-core";
+import { isProviderRefusalAssistantError } from "@aurotrone/llm-core/diagnostics";
+import { estimateStringTokenPressure } from "@aurotrone/normalization-core/cjk-chars";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type {
   CompactionPreparation,
   CompactionResult,

@@ -55,7 +55,7 @@ export function materializeDeclarationPackages(root: string, unified: boolean) {
       }
     }
   };
-  const normalizationCore = path.join(root, "node_modules/@o/normalization-core");
+  const normalizationCore = path.join(root, "node_modules/@aurotrone/normalization-core");
   const normalizationSource = path.resolve("packages/normalization-core");
   const normalizationManifest = JSON.parse(
     fs.readFileSync(path.join(normalizationSource, "package.json"), "utf8"),

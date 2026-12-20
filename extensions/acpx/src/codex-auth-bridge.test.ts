@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import * as jsonReader from "@o/fs-safe/json";
+import * as jsonReader from "@aurotrone/fs-safe/json";
 import { parse } from "smol-toml";
 import { describe, expect, it, vi } from "vitest";
 import acpxPackage from "../package.json" with { type: "json" };
@@ -12,8 +12,8 @@ import { useAuthBridgeFixture } from "./codex-auth-bridge.test-support.js";
 import { splitCommandParts, type AcpxAgentCommand } from "./command-line.js";
 import { AUROTRONE_ACPX_LEASE_ID_ARG, AUROTRONE_GATEWAY_INSTANCE_ID_ARG } from "./process-lease.js";
 
-vi.mock("@o/fs-safe/json", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/json")>()),
+vi.mock("@aurotrone/fs-safe/json", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/json")>()),
 }));
 
 const execFileAsync = promisify(execFile);

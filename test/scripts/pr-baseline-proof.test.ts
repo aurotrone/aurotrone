@@ -125,9 +125,9 @@ const fixture = reuseBaselineFixture((root) => {
     "config",
     "--add",
     "url." + f.repo + "/.insteadOf",
-    "https://github.com/o/o.git",
+    "https://github.com/aurotrone/aurotrone.git",
   );
-  f.git(f.repo, "remote", "set-url", "origin", "https://github.com/o/o.git");
+  f.git(f.repo, "remote", "set-url", "origin", "https://github.com/aurotrone/aurotrone.git");
   f.git(f.repo, "fetch", "-q", "origin", "main");
 
   const signature = spawnSync("git", ["verify-commit", baseline], {
@@ -248,9 +248,9 @@ const boundFixture = reuseBaselineFixture((root) => {
     f.repo,
     "config",
     "url." + f.repo + "/.insteadOf",
-    "https://github.com/o/o.git",
+    "https://github.com/aurotrone/aurotrone.git",
   );
-  f.git(f.repo, "remote", "set-url", "origin", "https://github.com/o/o.git");
+  f.git(f.repo, "remote", "set-url", "origin", "https://github.com/aurotrone/aurotrone.git");
   f.git(f.repo, "fetch", "-q", "origin", "main");
   const oid = (name: string) => f.prepGit("hash-object", "--no-filters", f.local(name));
   const sourceReview = {
@@ -1166,9 +1166,9 @@ describePosix("proof baseline from the retained publication lifecycle", () => {
       f.repo,
       "config",
       "url." + f.repo + ".insteadOf",
-      "https://github.com/o/o.git",
+      "https://github.com/aurotrone/aurotrone.git",
     );
-    f.git(f.repo, "remote", "set-url", "origin", "https://github.com/o/o.git");
+    f.git(f.repo, "remote", "set-url", "origin", "https://github.com/aurotrone/aurotrone.git");
     f.git(f.repo, "fetch", "-q", "origin", "main");
     const review = JSON.parse(f.readLocal("correction-review.json").toString());
     review.recommendation = "NEEDS WORK";

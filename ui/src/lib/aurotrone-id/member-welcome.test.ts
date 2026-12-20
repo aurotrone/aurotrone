@@ -20,7 +20,7 @@ function arrive(displayName: string | null, answeredInProfile = false) {
       : method === "users.prefs.set"
         ? { status: "ok" }
         : {
-            link: { linked: true, hostname: "harbor-a1b2.claws.example.test" },
+            link: { linked: true, hostname: "harbor-a1b2.auros.example.test" },
             connection: {
               kind: "member",
               role: "operator",

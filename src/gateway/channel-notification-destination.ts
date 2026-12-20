@@ -1,6 +1,6 @@
-import { normalizeOptionalString } from "@o/normalization-core";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getLoadedChannelPlugin } from "../channels/plugins/index.js";
 import type { ChannelDirectTarget } from "../channels/plugins/types.core.js";
 import type { OConfig } from "../config/types.o.js";

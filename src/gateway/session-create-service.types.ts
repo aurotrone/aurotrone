@@ -1,5 +1,5 @@
-import type { Result } from "@o/normalization-core/result";
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import type { Result } from "@aurotrone/normalization-core/result";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type { ErrorShape, SessionVisibility } from "../../packages/gateway-protocol/src/index.js";
 import type { AdmittedRunOperatorAuthority } from "../agents/admitted-run-context.js";
 import type { ModelCatalogSnapshot } from "../agents/model-catalog.types.js";

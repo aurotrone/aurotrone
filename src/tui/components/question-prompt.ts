@@ -9,8 +9,8 @@ import {
   type Component,
   type Focusable,
 } from "@earendil-works/pi-tui";
-import type { QuestionAnswers, QuestionRecord } from "@o/gateway-protocol";
-import { expectDefined } from "@o/normalization-core";
+import type { QuestionAnswers, QuestionRecord } from "@aurotrone/gateway-protocol";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { hasTerminalControl } from "../../../packages/terminal-core/src/safe-text.js";
 import { tuiTheme as theme } from "../theme/theme.js";
 import { sanitizeRenderableLine } from "../tui-formatters.js";

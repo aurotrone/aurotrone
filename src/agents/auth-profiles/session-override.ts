@@ -1,4 +1,4 @@
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import {
   matchesSessionAuthProfileOverrideSnapshot,
   resolveSessionAuthProfileOverrideSource,

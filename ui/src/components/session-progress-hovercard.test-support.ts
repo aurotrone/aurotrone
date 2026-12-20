@@ -1,4 +1,4 @@
-import type { ProgressCard } from "@o/gateway-protocol";
+import type { ProgressCard } from "@aurotrone/gateway-protocol";
 import { vi } from "vitest";
 import { SESSION_PULL_REQUESTS_SUBSCRIBE_METHOD } from "../../../src/gateway/control-ui-contract.js";
 import type { ApplicationContext } from "../app/context.ts";

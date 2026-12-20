@@ -6,9 +6,9 @@ import type {
   ThinkingContent,
   ToolCall,
   Usage,
-} from "@o/llm-core";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/llm-core";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ChatCompletionChunk } from "openai/resources/chat/completions.js";
 import { getAiTransportHost } from "../host.js";
 import { applyProviderReportedUsageCost, calculateCost } from "../model-utils.js";

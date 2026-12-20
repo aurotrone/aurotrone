@@ -34,7 +34,7 @@ function fixture(config: object, built = false, preferOver?: readonly string[]) 
   const root = built ? path.join(tempRoot, "dist") : tempRoot;
   const pluginDir = path.join(root, "extensions", "alpha");
   writeJsonFile(path.join(pluginDir, "package.json"), {
-    name: "@o/alpha",
+    name: "@aurotrone/alpha",
     aurotrone: {
       extensions: ["./index.ts"],
       setupEntry: "./setup-entry.ts",

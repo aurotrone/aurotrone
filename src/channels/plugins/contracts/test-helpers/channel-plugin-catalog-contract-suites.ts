@@ -23,7 +23,7 @@ const richMeta = {
 };
 function catalogEntry(
   id: string,
-  name: string | null = `@o/${id}`,
+  name: string | null = `@aurotrone/${id}`,
   meta: Partial<Meta> = {},
   install: object = { npmSpec: name },
 ) {
@@ -171,7 +171,7 @@ export function describeChannelPluginCatalogEntriesContract() {
           env: {
             ...process.env,
             AUROTRONE_STATE_DIR: stateDir,
-            CLAWDBOT_STATE_DIR: undefined,
+            AUROTRONE_STATE_DIR: undefined,
             AUROTRONE_BUNDLED_PLUGINS_DIR: "/nonexistent/bundled/plugins",
           },
         }),
@@ -181,7 +181,7 @@ export function describeChannelPluginCatalogEntriesContract() {
         pluginId: "@vendor/demo-channel-runtime",
       });
     });
-    it.each(["@o/prerelease-demo-channel", "o-plugin-yuanbao"])(
+    it.each(["@aurotrone/prerelease-demo-channel", "o-plugin-yuanbao"])(
       "preserves rich npm metadata and pins the bare %s prerelease spec",
       (name) => {
         const version = "2026.5.3-beta.1";
@@ -218,13 +218,13 @@ export function describeChannelPluginCatalogEntriesContract() {
         });
       },
     );
-    it("preserves ClawHub-only install metadata", () => {
-      const spec = "clawhub:o/clawhub-chat@2026.5.2";
-      const install = { clawhubSpec: spec, defaultChoice: "clawhub", minHostVersion: ">=2026.5.1" };
-      const file = catalogFile(catalogEntry("clawhub-chat", null, {}, install));
-      expect(lookup("clawhub-chat", { catalogPaths: [file] })).toMatchObject({
+    it("preserves AuroHub-only install metadata", () => {
+      const spec = "aurohub:o/aurohub-chat@2026.5.2";
+      const install = { aurohubSpec: spec, defaultChoice: "aurohub", minHostVersion: ">=2026.5.1" };
+      const file = catalogFile(catalogEntry("aurohub-chat", null, {}, install));
+      expect(lookup("aurohub-chat", { catalogPaths: [file] })).toMatchObject({
         install,
-        installSource: { defaultChoice: "clawhub", clawhub: { spec }, warnings: [] },
+        installSource: { defaultChoice: "aurohub", aurohub: { spec }, warnings: [] },
       });
     });
   });

@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeLowercaseStringOrEmpty as normalizeCommandId } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeLowercaseStringOrEmpty as normalizeCommandId } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../config/types.js";
 import { normalizePluginsConfig, type NormalizedPluginsConfig } from "./config-state.js";
 import {

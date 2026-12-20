@@ -1,10 +1,10 @@
 import { isDeepStrictEqual } from "node:util";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import {
   asDateTimestampMs,
   isFutureDateTimestampMs,
-} from "@o/normalization-core/number-coercion";
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import { omitNullRequestHeaders } from "../../../packages/llm-core/src/utils/request-headers.js";
 import type { OConfig } from "../../config/types.o.js";
 import { formatErrorMessage } from "../../infra/errors.js";

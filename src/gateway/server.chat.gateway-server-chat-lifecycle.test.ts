@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { type RawData, WebSocket } from "ws";
 import { createDeferred } from "../../test/helpers/promise.js";

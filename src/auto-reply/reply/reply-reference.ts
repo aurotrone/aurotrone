@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { ReplyToMode } from "../../config/types.js";
 
 export function isSingleUseReplyToMode(mode: ReplyToMode): boolean {

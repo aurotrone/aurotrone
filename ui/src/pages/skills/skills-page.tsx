@@ -1,4 +1,4 @@
-import type { SkillsSearchParams } from "@o/gateway-protocol";
+import type { SkillsSearchParams } from "@aurotrone/gateway-protocol";
 import {
   createDeferred,
   createEffect,
@@ -29,13 +29,13 @@ import { projectOwner } from "../../lib/reactive/projection.ts";
 import {
   loadSkillCategories,
   type SkillCategoryDirectory,
-} from "../../lib/skills/clawhub-search.ts";
+} from "../../lib/skills/aurohub-search.ts";
 import {
-  closeClawHubDetail,
+  closeAuroHubDetail,
   createSkillsChangeReloader,
-  installFromClawHub,
+  installFromAuroHub,
   installSkill,
-  loadClawHubDetail,
+  loadAuroHubDetail,
   loadSkillCard,
   loadSkills,
   refreshSkills,
@@ -58,7 +58,7 @@ import { createSkillsDiscoveryRequest } from "./skills-discovery-request.ts";
 import { SkillsHeader } from "./skills-header.tsx";
 import { createSkillsData } from "./skills-page-state.ts";
 import type {
-  ClawHubDetailReceipt,
+  AuroHubDetailReceipt,
   SkillsPageProps,
   SkillsPresentation,
   SkillsRouteData,
@@ -84,8 +84,8 @@ export function SkillsPage(props: SkillsPageProps) {
     skillsFilter: "",
     skillsStatusFilter: "all",
     skillsDetailKey: null,
-    clawhubSearchQuery: "",
-    clawhubCategory: null,
+    aurohubSearchQuery: "",
+    aurohubCategory: null,
   });
   let active = true;
   let routeDataInitialized = false;
@@ -105,9 +105,9 @@ export function SkillsPage(props: SkillsPageProps) {
   });
   const data = skills.state;
   const runtimeConfig = projectOwner(context.runtimeConfig, (owner) => owner.state);
-  const verdictCompletion = createMemo(() => skills.read().clawhubVerdictsRead);
-  const acceptedVerdicts = createMemo(() => skills.read().clawhubVerdicts);
-  const readClawHubVerdicts = createDeferred(() => {
+  const verdictCompletion = createMemo(() => skills.read().aurohubVerdictsRead);
+  const acceptedVerdicts = createMemo(() => skills.read().aurohubVerdicts);
+  const readAuroHubVerdicts = createDeferred(() => {
     const receipt = verdictCompletion();
     const value = acceptedVerdicts();
     return (receipt?.completion ?? Promise.resolve({ value, error: null })).then((outcome) => {
@@ -117,7 +117,7 @@ export function SkillsPage(props: SkillsPageProps) {
       return outcome.value;
     });
   });
-  const [detailReceipt, setDetailReceipt] = createSignal<ClawHubDetailReceipt | null>(null);
+  const [detailReceipt, setDetailReceipt] = createSignal<AuroHubDetailReceipt | null>(null);
   const search = createSkillsDiscoveryRequest(data);
   const gateway = useGatewayPage({
     getGateway: () => context.gateway,
@@ -178,9 +178,9 @@ export function SkillsPage(props: SkillsPageProps) {
       { loadingValue: null },
     );
   });
-  const detailRef = createMemo(() => skills.read().clawhubDetailRef);
-  const detailSnapshot = createMemo(() => skills.read().clawhubDetail);
-  const detailError = createMemo(() => skills.read().clawhubDetailError);
+  const detailRef = createMemo(() => skills.read().aurohubDetailRef);
+  const detailSnapshot = createMemo(() => skills.read().aurohubDetail);
+  const detailError = createMemo(() => skills.read().aurohubDetailError);
   const detailAgent = createMemo(() => skills.read().skillsAgentId);
   const detailAgentRevision = createMemo(() => skills.read().skillsAgentRevision);
   const detailScope = () => ({
@@ -196,7 +196,7 @@ export function SkillsPage(props: SkillsPageProps) {
     readEpoch: () => gateway.readEpoch(),
     active: () => active,
   });
-  const readClawHubDetail = createMemo(() => {
+  const readAuroHubDetail = createMemo(() => {
     const client = detailClient();
     const epoch = detailEpoch();
     const agentId = detailAgent();
@@ -217,10 +217,10 @@ export function SkillsPage(props: SkillsPageProps) {
         ? receipt.completion
         : Promise.resolve();
     return completion.then(() => {
-      if (data.clawhubDetailError) {
-        throw new Error(data.clawhubDetailError);
+      if (data.aurohubDetailError) {
+        throw new Error(data.aurohubDetailError);
       }
-      return data.clawhubDetail;
+      return data.aurohubDetail;
     });
   });
   const viewState = createMemo(() => ({ ...skills.read(), ...local }));
@@ -233,12 +233,12 @@ export function SkillsPage(props: SkillsPageProps) {
     library.retire();
     mutations.retire();
   }
-  const clawhubIcons = new PluginIconOwner({
+  const aurohubIcons = new PluginIconOwner({
     kind: "catalog",
     getFetchContext: () => pluginIconFetchContext(context),
     isConnected: () => context.gateway.snapshot.phase === "connected",
     onUrlsChange: (urls) => {
-      data.clawhubIconUrls = urls;
+      data.aurohubIconUrls = urls;
     },
   });
   const agents = projectAgents(context.agents);
@@ -260,9 +260,9 @@ export function SkillsPage(props: SkillsPageProps) {
     openedKey: () => local.skillsDetailKey,
     setOpenedKey: (skillKey) => setLocal((state) => void (state.skillsDetailKey = skillKey)),
     loadCard: (skillKey) => void loadSkillCard(data, skillKey),
-    clawhubRef: () => data.clawhubDetailRef,
+    aurohubRef: () => data.aurohubDetailRef,
     AurotroneHub: AurotroneHubDetail,
-    closeClawHub: closeDetail,
+    closeAuroHub: closeDetail,
   });
   createEffect(
     () => ({
@@ -271,7 +271,7 @@ export function SkillsPage(props: SkillsPageProps) {
       client: gateway.client,
       connected: gateway.connected,
       epoch: gateway.epoch,
-      query: local.clawhubSearchQuery,
+      query: local.aurohubSearchQuery,
       skillPage: pageRoute.readSnapshot(),
     }),
     (current, previous) => {
@@ -319,20 +319,20 @@ export function SkillsPage(props: SkillsPageProps) {
         }
       }),
     );
-    let previousResults: SkillsState["clawhubSearchResults"] | undefined;
-    let previousDetail: SkillsState["clawhubDetail"] | undefined;
+    let previousResults: SkillsState["aurohubSearchResults"] | undefined;
+    let previousDetail: SkillsState["aurohubDetail"] | undefined;
     const syncIcons = () => {
       if (!active) {
         return;
       }
-      const results = data.clawhubSearchResults;
-      const detail = data.clawhubDetail;
+      const results = data.aurohubSearchResults;
+      const detail = data.aurohubDetail;
       if (results === previousResults && detail === previousDetail) {
         return;
       }
       previousResults = results;
       previousDetail = detail;
-      clawhubIcons.syncCatalog(
+      aurohubIcons.syncCatalog(
         [],
         [
           ...(results ?? []).flatMap((result) => (result.icon ? [result.icon] : [])),
@@ -359,7 +359,7 @@ export function SkillsPage(props: SkillsPageProps) {
       );
       search.reset();
       skills.dispose();
-      clawhubIcons.reset();
+      aurohubIcons.reset();
     };
   });
 
@@ -368,7 +368,7 @@ export function SkillsPage(props: SkillsPageProps) {
       return;
     }
     lastSearchScope = scope;
-    setLocal((state) => void (state.clawhubCategory = null));
+    setLocal((state) => void (state.aurohubCategory = null));
     if (!scope[0] || !scope[1]) {
       search.reset();
       return;
@@ -419,7 +419,7 @@ export function SkillsPage(props: SkillsPageProps) {
     data.skillsLoading = false;
     data.skillOperation = null;
     search.reset();
-    clawhubIcons.reconcileKeys(new Set(Object.keys(data.clawhubIconUrls)));
+    aurohubIcons.reconcileKeys(new Set(Object.keys(data.aurohubIconUrls)));
   }
 
   function resetLoadedSkillState() {
@@ -432,7 +432,7 @@ export function SkillsPage(props: SkillsPageProps) {
     Object.assign(data, createSkillsData(), {
       skillsAgentRevision: data.skillsAgentRevision + 1,
     });
-    clawhubIcons.reset();
+    aurohubIcons.reset();
   }
 
   function applyRouteData(route: SkillsRouteData | undefined) {
@@ -527,29 +527,29 @@ export function SkillsPage(props: SkillsPageProps) {
     await Promise.all([refreshSkills(data, loadAgents), library.load()]);
   }
 
-  function changeClawHubQuery(query: string) {
+  function changeAuroHubQuery(query: string) {
     setLocal((state) => {
-      state.clawhubSearchQuery = query;
+      state.aurohubSearchQuery = query;
     });
-    data.clawhubInstallMessage = null;
-    performSearch({ query, category: local.clawhubCategory?.slug }, Boolean(query.trim()));
+    data.aurohubInstallMessage = null;
+    performSearch({ query, category: local.aurohubCategory?.slug }, Boolean(query.trim()));
   }
 
-  function selectCategory(category: SkillsPresentation["clawhubCategory"]) {
-    if (local.clawhubCategory?.slug === category?.slug) {
+  function selectCategory(category: SkillsPresentation["aurohubCategory"]) {
+    if (local.aurohubCategory?.slug === category?.slug) {
       return;
     }
-    setLocal((state) => void (state.clawhubCategory = category));
-    data.clawhubInstallMessage = null;
-    performSearch({ query: local.clawhubSearchQuery, category: category?.slug });
+    setLocal((state) => void (state.aurohubCategory = category));
+    data.aurohubInstallMessage = null;
+    performSearch({ query: local.aurohubSearchQuery, category: category?.slug });
   }
 
   function loadNextPage() {
     const cursor = search.nextPage()?.cursor;
     if (cursor) {
       performSearch({
-        query: local.clawhubSearchQuery,
-        category: local.clawhubCategory?.slug,
+        query: local.aurohubSearchQuery,
+        category: local.aurohubCategory?.slug,
         cursor,
       });
     }
@@ -560,13 +560,13 @@ export function SkillsPage(props: SkillsPageProps) {
     const epoch = gateway.readEpoch();
     const agentId = data.skillsAgentId;
     const agentRevision = data.skillsAgentRevision;
-    const completion = loadClawHubDetail(data, ref);
+    const completion = loadAuroHubDetail(data, ref);
     setDetailReceipt({ client, epoch, agentId, agentRevision, ref, completion });
   }
 
   function closeDetail() {
     setDetailReceipt(null);
-    closeClawHubDetail(data);
+    closeAuroHubDetail(data);
   }
 
   function canUpdateSkills(): boolean {
@@ -577,7 +577,7 @@ export function SkillsPage(props: SkillsPageProps) {
     return canCallGatewayMethod(gateway.snapshot, "skills.install", "operator.admin");
   }
 
-  function canInstallFromClawHub(): boolean {
+  function canInstallFromAuroHub(): boolean {
     const current = library.state;
     return (
       current.list !== null &&
@@ -621,15 +621,15 @@ export function SkillsPage(props: SkillsPageProps) {
               ((skills.read().skillsLoading || skills.read().skillOperation !== null) &&
                 skills.read().skillOperation !== mutations.toggle()?.operation)
             }
-            readClawHubDetail={readClawHubDetail}
-            readClawHubVerdicts={readClawHubVerdicts}
-            readClawHubSearch={search.read}
+            readAuroHubDetail={readAuroHubDetail}
+            readAuroHubVerdicts={readAuroHubVerdicts}
+            readAuroHubSearch={search.read}
             readCategories={() => categoryDirectory()()}
             onRetryCategories={() => void refresh(categoryDirectory())}
             onCategoryChange={selectCategory}
             nextPage={search.nextPage()}
             onLoadMore={loadNextPage}
-            clawhubSearchEpoch={gateway.epoch}
+            aurohubSearchEpoch={gateway.epoch}
             surface={surface()}
             libraryEntries={library.state.list ? library.entries() : undefined}
             onLibraryOpen={(skillId) => void library.open(skillId)}
@@ -654,7 +654,7 @@ export function SkillsPage(props: SkillsPageProps) {
               library.state.list === null && library.state.loading
             }
             canUpdate={canUpdateSkills()}
-            canInstall={canInstallFromClawHub()}
+            canInstall={canInstallFromAuroHub()}
             loading={
               skills.read().skillsLoading || agents.read().agentsLoading || library.state.busy
             }
@@ -701,15 +701,15 @@ export function SkillsPage(props: SkillsPageProps) {
             }}
             listHref={pageRoute.listHref()}
             installedHref={pageRoute.installedHref}
-            clawHubHref={pageRoute.clawHubHref}
+            auroHubHref={pageRoute.auroHubHref}
             onDetailOpen={pageRoute.openInstalled}
             onDetailClose={pageRoute.close}
             onSkillCardRetry={(skillKey) => void loadSkillCard(data, skillKey)}
-            onClawHubQueryChange={changeClawHubQuery}
-            onClawHubQuerySubmit={search.submit}
-            onClawHubDetailOpen={pageRoute.AurotroneHub}
-            onClawHubInstall={(ref, version) => {
-              if (!canInstallFromClawHub()) {
+            onAuroHubQueryChange={changeAuroHubQuery}
+            onAuroHubQuerySubmit={search.submit}
+            onAuroHubDetailOpen={pageRoute.AurotroneHub}
+            onAuroHubInstall={(ref, version) => {
+              if (!canInstallFromAuroHub()) {
                 return;
               }
               if (!library.showWorkspace()) {
@@ -719,7 +719,7 @@ export function SkillsPage(props: SkillsPageProps) {
                 });
                 library.setImportOpen(true);
               } else {
-                void mutations.run(() => installFromClawHub(data, ref, version));
+                void mutations.run(() => installFromAuroHub(data, ref, version));
               }
             }}
           />

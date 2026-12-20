@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveUsableAgentCredentialModes } from "../../agents/agent-auth-credentials.js";
@@ -978,7 +978,7 @@ describe("models.authStatus", () => {
         provider: "anthropic",
         displayName: "Claude",
         plan: "Max (20x)",
-        accountEmail: "clawd@example.com",
+        accountEmail: "aurod@example.com",
         windows: [{ label: "5h", usedPercent: 22 }],
         billing: [{ type: "budget", used: 157.85, limit: 400, unit: "USD", period: "month" }],
       },
@@ -986,7 +986,7 @@ describe("models.authStatus", () => {
         providerId: "anthropic",
         windows: [{ label: "5h", usedPercent: 22 }],
         plan: "Max (20x)",
-        accountEmail: "clawd@example.com",
+        accountEmail: "aurod@example.com",
         billing: [{ type: "budget", used: 157.85, limit: 400, unit: "USD", period: "month" }],
       },
     },

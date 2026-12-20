@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { captureStalledGatewayStartup } from "../infra/gateway-startup-owner.js";
 import {
   assertGatewayServiceMutationAllowed,

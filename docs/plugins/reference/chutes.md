@@ -14,8 +14,8 @@ Adds Chutes model provider support to O.
 
 ## Distribution
 
-- Package: `@o/chutes-provider`
-- Install route: npm or ClawHub: `@o/chutes-provider`
+- Package: `@aurotrone/chutes-provider`
+- Install route: npm or AuroHub: `@aurotrone/chutes-provider`
 
 ## Surface
 

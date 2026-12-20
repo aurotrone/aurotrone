@@ -1,4 +1,4 @@
-import { normalizeNullableString as toTrimmedString } from "@o/normalization-core/string-coerce";
+import { normalizeNullableString as toTrimmedString } from "@aurotrone/normalization-core/string-coerce";
 import type { ExecApprovalRequest } from "../../app/exec-approval.ts";
 import type { ChatQueueItem } from "../../lib/chat/chat-types.ts";
 import { uiSessionEventMatches } from "../../lib/sessions/session-key.ts";

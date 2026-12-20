@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { tempWorkspace, type TempWorkspace } from "@o/fs-safe/temp";
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { sliceUtf16Safe, truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { tempWorkspace, type TempWorkspace } from "@aurotrone/fs-safe/temp";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { sliceUtf16Safe, truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { preparePostgresBackupDiscovery } from "../infra/backup-database-discovery.js";
 import { discoverBackupDatabasePaths } from "../infra/backup-sqlite-snapshot.js";
 import {

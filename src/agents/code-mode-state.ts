@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import {
   isFutureDateTimestampMs,
   resolveExpiresAtMsFromDurationSeconds,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import {
   createDiagnosticToolExecutionLiveness,
   captureDiagnosticToolExecutionAwaiting,

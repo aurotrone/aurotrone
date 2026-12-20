@@ -1,4 +1,4 @@
-import { parseControlUiFocusLocation } from "@o/session-url-contract";
+import { parseControlUiFocusLocation } from "@aurotrone/session-url-contract";
 import { flush } from "solid-js";
 /* @vitest-environment jsdom */
 import { afterEach, describe, expect, it, vi } from "vitest";

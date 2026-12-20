@@ -1,5 +1,5 @@
-import { resolveOpenAIResponsesPromptCacheLifetimeMs } from "@o/ai/transports";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { resolveOpenAIResponsesPromptCacheLifetimeMs } from "@aurotrone/ai/transports";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionEntry } from "../../config/sessions/types.js";
 import { isAnthropicFamilyCacheTtlEligible } from "../../llm/providers/stream-wrappers/anthropic-family-cache-semantics.js";
 import type { Model } from "../../llm/types.js";

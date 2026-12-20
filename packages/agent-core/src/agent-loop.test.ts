@@ -1,6 +1,6 @@
 import { setImmediate } from "node:timers/promises";
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
-import { providerToolResultObserver } from "@o/ai/internal/shared";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
+import { providerToolResultObserver } from "@aurotrone/ai/internal/shared";
 import { Type } from "typebox";
 import { describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";

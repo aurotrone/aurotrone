@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import { CronService } from "../cron/service.js";
@@ -29,7 +29,7 @@ import {
 const device: OIdTunnelPrincipal = {
   kind: "owner",
   peerKey: `iroh:${"de".repeat(32)}`,
-  authority: { clawId: "command-claw", rootPub: "command-root", listedSeq: 1 },
+  authority: { auroId: "command-auro", rootPub: "command-root", listedSeq: 1 },
 };
 const silent = { debug: () => {}, info: () => {}, warn: () => {}, error: () => {} };
 

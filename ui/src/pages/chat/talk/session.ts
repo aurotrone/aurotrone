@@ -1,9 +1,9 @@
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
 import type {
   TalkCatalogResult,
   TalkClientCreateParams,
   TalkConfigResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import type { RealtimeVoiceCloseOptions } from "../../../../../src/talk/provider-types.js";
 import { normalizeTalkTransport } from "../../../../../src/talk/talk-session-controller.js";
 import { VOICE_TRANSCRIPT_QUEUE_POLICY } from "../../../../../src/talk/voice-transcript.js";

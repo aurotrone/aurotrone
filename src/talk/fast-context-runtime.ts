@@ -1,5 +1,5 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { truncateWithMarker } from "@o/normalization-core/utf16-slice";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { truncateWithMarker } from "@aurotrone/normalization-core/utf16-slice";
 import type { OConfig } from "../config/types.o.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { withTimeout } from "../infra/fs-safe.js";

@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import { isNativeError, isProxy } from "node:util/types";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 
 const retainedWorkerErrorCode = Symbol.for("o.sqliteWorkerErrorCode");

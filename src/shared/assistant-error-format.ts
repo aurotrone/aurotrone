@@ -1,7 +1,7 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asOptionalRecord, readStringField } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { inspectTlsCertificateError } from "../infra/tls-certificate-errors.js";
 import { extractHttpResponseBody } from "./http-error-response.js";
 const ERROR_PAYLOAD_PREFIX_RE =

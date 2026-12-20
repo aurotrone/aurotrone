@@ -4,7 +4,7 @@ import { loadavg } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
 import { createAnthropicMessagesTransportStreamFn } from "../../packages/ai/src/transports/anthropic-transport-stream.js";
 import { prepareSystemAgentRunAdmission } from "../../src/agents/admitted-run-context.js";
 import { buildBootstrapBudgetState } from "../../src/agents/bootstrap-budget.js";

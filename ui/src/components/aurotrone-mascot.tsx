@@ -121,7 +121,7 @@ defineSolidBridge<Props>(
         animator = loadedAnimator;
         stillPose = motionReduced || !animator ? staticMascotPose(currentMood) : undefined;
         playbackEnabled =
-          currentBranding.brandIcon === "claw" && !motionReduced && documentIsVisible;
+          currentBranding.brandIcon === "auro" && !motionReduced && documentIsVisible;
         if (current !== previous?.[0] || animator !== previous?.[3]) {
           const time = performance.now() / 1_000;
           animator?.setMood(currentMood, time);
@@ -154,7 +154,7 @@ defineSolidBridge<Props>(
     });
     return (
       <>
-        {branding.read().brandIcon === "claw" ? (
+        {branding.read().brandIcon === "auro" ? (
           <canvas ref={(element) => (canvas = element)} />
         ) : (
           <span class="o-mascot--neutral">

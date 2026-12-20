@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import {
   readGeneratedSqliteCatalog,
   readGeneratedSqliteFingerprint,

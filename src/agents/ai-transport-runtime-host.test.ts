@@ -4,7 +4,7 @@ import {
   configureAiTransportHost,
   getAiTransportHost,
   getDefaultAiTransportHost,
-} from "@o/ai";
+} from "@aurotrone/ai";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createPluginModuleLoader } from "../plugins/loader-module-runtime.js";

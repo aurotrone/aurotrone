@@ -1,4 +1,4 @@
-import { buildControlUiSessionPath } from "@o/session-url-contract";
+import { buildControlUiSessionPath } from "@aurotrone/session-url-contract";
 import type { NotificationSessionScope } from "../../packages/gateway-protocol/src/schema/push.js";
 import { resolveAgentIdentity } from "../agents/identity.js";
 import { sessionCreatorProfileId } from "../config/sessions/session-entry-provenance.js";

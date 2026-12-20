@@ -7,7 +7,7 @@ import type {
   WorkboardVerification,
   WorkboardWorkspace,
   WorkboardWorkspaceAccess,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import type { WorkboardOwnerSlot } from "./persistence-types.js";
 
 type WorkboardCardInput = {

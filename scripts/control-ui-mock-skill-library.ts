@@ -288,7 +288,7 @@ function installSkillLibraryMock(
       read.files = params.files ?? [];
     }
     if (method === "skills.library.import") {
-      read.content = `---\nname: ${slug}\ndescription: Imported from ClawHub\n---\n\nImported ${params.source?.slug ?? slug}.\n`;
+      read.content = `---\nname: ${slug}\ndescription: Imported from AuroHub\n---\n\nImported ${params.source?.slug ?? slug}.\n`;
     }
     if (params.action === "remove") {
       read.entry.removed = true;

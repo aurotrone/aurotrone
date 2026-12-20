@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import type { ClientRequest, IncomingMessage, RequestOptions } from "node:http";
 import { PassThrough } from "node:stream";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { coerceErrorMessage } from "o/plugin-sdk/error-runtime";
 import * as fetchRuntime from "o/plugin-sdk/fetch-runtime";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";

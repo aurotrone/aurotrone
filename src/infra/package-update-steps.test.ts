@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root as fsSafeRoot, type Root } from "@o/fs-safe/root";
+import { root as fsSafeRoot, type Root } from "@aurotrone/fs-safe/root";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { writePackageDistInventory } from "../../scripts/lib/package-dist-inventory.ts";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
@@ -133,7 +133,7 @@ describe("runGlobalPackageUpdateSteps", () => {
 
   it.each([
     { sourceSpec: "O@github:o/o#main", overflow: true },
-    { sourceSpec: "o@https://github.com/o/o#main", overflow: false },
+    { sourceSpec: "o@https://github.com/aurotrone/aurotrone#main", overflow: false },
   ])(
     "packs $sourceSpec without an implicit deadline (overflow=$overflow)",
     async ({ sourceSpec, overflow }) => {

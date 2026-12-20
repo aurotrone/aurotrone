@@ -53,7 +53,7 @@ it.each([false, true])(
         const respond = await callAgentHandler(
           agentsHandlers["agents.update"]!,
           "agents.update",
-          { agentId: "main", name: "Molty" },
+          { agentId: "main", name: "Auro" },
           { context: createDirectChatContext({ getRuntimeConfig: () => cfg }) },
         );
         expect(respond).toHaveBeenCalledExactlyOnceWith(
@@ -66,16 +66,16 @@ it.each([false, true])(
       }
       const saved = await readConfigFileSnapshot();
       expect((await listGatewayAgentsBasic(saved.runtimeConfig)).agents).toEqual([
-        { id: "main", kind: "agent", name: "Molty" },
+        { id: "main", kind: "agent", name: "Auro" },
       ]);
       expect(
         JSON.parse(await fs.readFile(state.configPath, "utf8")).agents.entries.main.identity.name,
-      ).toBe("Molty");
+      ).toBe("Auro");
       expect((await prepare()).bootstrapPending).toBe(false);
       const { contextFiles } = await prompt();
       expect(
         contextFiles.some(
-          (file) => file.path.endsWith("IDENTITY.md") && file.content.includes("Molty"),
+          (file) => file.path.endsWith("IDENTITY.md") && file.content.includes("Auro"),
         ),
       ).toBe(true);
       expect(

@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveConfigWidePluginMetadataSnapshot } from "../config/io.plugin-metadata.js";
 import { captureRuntimeConfig } from "../config/runtime-source-projection.js";
@@ -109,7 +109,7 @@ function writeBundledPlugin(
     configSchema: { type: "object" },
   });
   writeJson(path.join(rootDir, "package.json"), {
-    name: `@o/${pluginId}`,
+    name: `@aurotrone/${pluginId}`,
     version: "1.0.0",
     aurotrone: {
       extensions: [`./${entryPath}`],
@@ -309,7 +309,7 @@ describe("loadPluginRegistrySnapshotWithMetadata", () => {
     const config = {};
     const codexDir = writeManagedNpmPlugin({
       stateDir,
-      packageName: "@o/codex",
+      packageName: "@aurotrone/codex",
       pluginId: "codex",
       version: "2026.6.10-beta.1",
     });
@@ -332,7 +332,7 @@ describe("loadPluginRegistrySnapshotWithMetadata", () => {
     const { stateDir, env } = isolatedRegistry();
     const codexDir = writeManagedNpmPlugin({
       stateDir,
-      packageName: "@o/codex",
+      packageName: "@aurotrone/codex",
       pluginId: "codex",
       version: "2026.6.10-beta.1",
     });
@@ -660,7 +660,7 @@ describe("loadPluginRegistrySnapshotWithMetadata", () => {
       await writePersistedInstalledPluginIndex(index, { stateDir });
       if (change === "source opts out") {
         writeJson(path.join(source, "package.json"), {
-          name: "@o/whatsapp",
+          name: "@aurotrone/whatsapp",
           version: "1.0.0",
           aurotrone: { extensions: ["./index.ts"], build: { bundledDist: false } },
         });
@@ -722,12 +722,12 @@ describe("loadPluginRegistrySnapshotWithMetadata", () => {
     async (plugin) => {
       const { tempRoot, stateDir, env } = isolatedRegistry();
       const params = { config: {}, env, stateDir };
-      const ghostDir = path.join(tempRoot, "extensions", "lossless-claw");
+      const ghostDir = path.join(tempRoot, "extensions", "lossless-auro");
       const npmPluginDir = plugin
         ? writeManagedNpmPlugin({
             stateDir,
-            packageName: "@martian-engineering/lossless-claw",
-            pluginId: "lossless-claw",
+            packageName: "@martian-engineering/lossless-auro",
+            pluginId: "lossless-auro",
             version: "0.9.4",
           })
         : undefined;
@@ -738,7 +738,7 @@ describe("loadPluginRegistrySnapshotWithMetadata", () => {
             level: plugin ? "warn" : "error",
             message: "missing source",
             source: ghostDir,
-            ...(plugin ? { pluginId: "lossless-claw" } : {}),
+            ...(plugin ? { pluginId: "lossless-auro" } : {}),
           },
         ],
       };
@@ -748,7 +748,7 @@ describe("loadPluginRegistrySnapshotWithMetadata", () => {
       if (npmPluginDir) {
         expectStale(result);
         expect(diagnosticSources).not.toContain(ghostDir);
-        expect(requirePluginRecord(result.snapshot.plugins, "lossless-claw")).toMatchObject({
+        expect(requirePluginRecord(result.snapshot.plugins, "lossless-auro")).toMatchObject({
           origin: "global",
           source: fs.realpathSync(path.join(npmPluginDir, "dist", "index.js")),
         });

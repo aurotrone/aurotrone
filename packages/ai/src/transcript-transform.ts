@@ -9,7 +9,7 @@ import {
   RUNTIME_CONTEXT_HEADER,
   RUNTIME_CONTEXT_FOOTER,
   setRuntimeContextDataRanges,
-} from "@o/llm-core/types";
+} from "@aurotrone/llm-core/types";
 import type { AiTransportHost } from "./host.js";
 import { isImageWithMediaPayload } from "./media-payload.js";
 import { prepareModelBoundThinkingReplay } from "./providers/anthropic-model-contract.js";

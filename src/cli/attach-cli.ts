@@ -5,7 +5,7 @@ import { join } from "node:path";
 import {
   parseStrictPositiveInteger,
   timestampMsToIsoString,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import type { Command } from "commander";
 import { captureRuntimeConfigAsyncReader } from "../config/io.js";
 import { defaultRuntime } from "../runtime.js";

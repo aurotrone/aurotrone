@@ -112,9 +112,9 @@ it("allows unsandboxed operator.write dashboard/main webchat sessions when acces
     }),
   );
   const dashboard = {
-    sessionKey: "agent:roboclaw:dashboard:abc-123",
+    sessionKey: "agent:roboauro:dashboard:abc-123",
     sessionId: "abc-123",
-    agentId: "roboclaw",
+    agentId: "roboauro",
     assertInvocationCurrent: vi.fn(),
   };
   for (const factory of tools.values()) {

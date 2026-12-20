@@ -341,12 +341,12 @@ test ! -e /owned-probe/mount/nested-capture/nested/data
 podman rm --force checkpoint-subvolume-probe
 ```
 
-The same omission occurs through the existing `@o/fs-safe` tree-clone
+The same omission occurs through the existing `@aurotrone/fs-safe` tree-clone
 primitive used by the template backend. From the installed source checkout:
 
 ```sh
 node --input-type=module -e '
-import { copyTree, probeTreeClone } from "@o/fs-safe/copy";
+import { copyTree, probeTreeClone } from "@aurotrone/fs-safe/copy";
 import fs from "node:fs";
 console.log(probeTreeClone("/owned-probe/mount"));
 await copyTree("/owned-probe/mount/source", "/owned-probe/mount/native-capture", { clone: "always" });

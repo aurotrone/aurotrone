@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { CodeModeExecutor } from "../agents/code-mode-executor-types.js";
 import type { OConfig } from "../config/types.o.js";
 import { normalizePluginsConfig } from "./config-state.js";

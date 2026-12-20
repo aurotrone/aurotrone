@@ -1,8 +1,8 @@
 import {
   normalizeOptionalString,
   resolvePrimaryStringValue,
-} from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import pMap from "p-map";
 import {
   listAgentEntries,

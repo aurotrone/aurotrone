@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { vi } from "vitest";
 import { withRuntimePreload } from "../../test/helpers/runtime-preload.js";
 import { resolveRuntimeProcessEntrypointUrl } from "../infra/runtime-process-url.js";

@@ -1,8 +1,8 @@
 ---
-summary: "Performance, QA Lab, CodeQL, Security Review, maintenance jobs, and ClawSweeper forwarding"
+summary: "Performance, QA Lab, CodeQL, Security Review, maintenance jobs, and AuroSweeper forwarding"
 title: "Scheduled and maintenance workflows"
 read_when:
-  - You are changing ClawSweeper dispatch or GitHub activity forwarding
+  - You are changing AuroSweeper dispatch or GitHub activity forwarding
   - You are triaging a nightly, scheduled, or maintenance workflow
 ---
 
@@ -168,7 +168,7 @@ PR required-check names and security-review enforcement are unchanged.
 
 Publishing and its prerequisite checks stay event-driven: docs mirror and
 website installer synchronization, runner-image publication, locale-generation
-PRs, and ClawSweeper activity forwarding retain their existing admission.
+PRs, and AuroSweeper activity forwarding retain their existing admission.
 Stable main closeout runs when release inputs change. The existing
 `pnpm release:stable` closeout phase waits for successful publication, verifies
 main, and dispatches closeout. With saved orchestrator state, resume it with
@@ -316,7 +316,7 @@ QA performance evidence records selected scenario/fixture coverage, every reques
 
 Aurotrone-native source checks run in the separate `source_performance` job, alongside the QA lanes after `resolve_target`: Gateway boot timing and memory across default, skipped-channel, internal-hook, and fifty-plugin startup cases; bundled plugin import RSS, repeated mock-provider `channel-chat-baseline` hello loops, CLI startup commands against the booted Gateway, and the SQLite state smoke performance check. Source comparisons retain their advisory interpretation and are not substituted for a required QA workload.
 
-Every selected lane retains its native QA report and diagnostic artifacts. A separate publisher consumes the completed artifacts and publishes reports to `aurotrone/clawgrit-reports` through the existing report-PR transport. Report paths retain the tested ref and workflow run/attempt. Current QA measurements start a new baseline series; historical external-evaluator results are not relabeled as QA measurements.
+Every selected lane retains its native QA report and diagnostic artifacts. A separate publisher consumes the completed artifacts and publishes reports to `aurotrone/aurogrit-reports` through the existing report-PR transport. Report paths retain the tested ref and workflow run/attempt. Current QA measurements start a new baseline series; historical external-evaluator results are not relabeled as QA measurements.
 
 All explicit workflow Git operations continue through the existing Git lifecycle owner. Target/harness resolution, source-baseline access, artifact consumers, report preparation, and publication retain their existing process-settlement and transport controls.
 
@@ -801,11 +801,11 @@ PR context checks omit the policy's known bot and privileged-author exemptions.
 Labeler retains title/base PR edits and skips issue edits that leave the title
 unchanged. These decisions happen before checkout and runner allocation.
 
-Auto response, Labeler, PR context checks, and ClawSweeper acquire concurrency
+Auto response, Labeler, PR context checks, and AuroSweeper acquire concurrency
 slots only after job admission. Skipped events cannot replace useful pending
 work. Labeler uses separate groups for each PR and issue, with manual backfills
 serialized separately; PR context checks cancel superseded checks on the same PR.
-ClawSweeper retains its per-item cancellation rules for issue and PR events and all
+AuroSweeper retains its per-item cancellation rules for issue and PR events and all
 label/comment intake, skipping only explicitly empty metadata edits. Each event
 kind has its own lane: comments serialize per comment, and review activity runs
 never share a group. PR events and reviews leave check runs on the PR head, where
@@ -828,7 +828,7 @@ Both release CI and this strict audit publish the outcome, package count,
 duration, timestamp, and bounded failure reason in the job summary. A completed
 npm check covers npm bulk advisories only, not every upstream advisory source.
 
-The triage owner is **@steipete**, set on 2026-09-03 in
+The triage owner is **@aarav**, set on 2026-09-03 in
 [#137960](https://github.com/aurotrone/aurotrone/pull/137960). No `.github/CODEOWNERS`
 rule covers `.github/workflows/dependency-audit.yml`, so this line is the only
 record of that ownership.
@@ -860,7 +860,7 @@ remain warnings.
 
 ### Docs Sync Publish Repo
 
-`Docs Sync Publish Repo` assembles English, ClawHub, and preserved translated
+`Docs Sync Publish Repo` assembles English, AuroHub, and preserved translated
 pages in `aurotrone/docs`. After each final rebase and before pushing, it installs
 the publisher's existing npm lock with `npm ci` and checks the resulting docs
 tree. Push retries reuse that install unless the publisher manifest or lock
@@ -910,23 +910,23 @@ runner-minute weekly planning allowance, and the successful-upgrade requirements
 [Runner registration budgets](capacity.md#runner-registration-budget) account
 for the weekly burst separately from PR and main admission.
 
-## ClawSweeper activity forwarding
+## AuroSweeper activity forwarding
 
-`.github/workflows/clawsweeper-dispatch.yml` is the target-side bridge from Aurotrone repository activity into ClawSweeper. It does not check out or execute untrusted pull request code. The workflow creates a GitHub App token from `CLAWSWEEPER_APP_PRIVATE_KEY`, then dispatches compact `repository_dispatch` payloads to `aurotrone/clawsweeper`.
+`.github/workflows/aurosweeper-dispatch.yml` is the target-side bridge from Aurotrone repository activity into AuroSweeper. It does not check out or execute untrusted pull request code. The workflow creates a GitHub App token from `AUROSWEEPER_APP_PRIVATE_KEY`, then dispatches compact `repository_dispatch` payloads to `aurotrone/aurosweeper`.
 
 Dispatch API calls retry rate-limit failures for up to five attempts with quadratic backoff. Other API errors stop immediately, and exhausted retries preserve the final API exit code. Dispatch callers warn and continue on failure rather than reporting a successful dispatch.
 
 The workflow has three lanes:
 
-- `clawsweeper_item` for exact issue and pull request review requests;
-- `clawsweeper_comment` for explicit ClawSweeper commands in issue comments;
-- `github_activity` for general GitHub activity that the ClawSweeper agent may inspect.
+- `aurosweeper_item` for exact issue and pull request review requests;
+- `aurosweeper_comment` for explicit AuroSweeper commands in issue comments;
+- `github_activity` for general GitHub activity that the AuroSweeper agent may inspect.
 
-The `github_activity` lane forwards normalized metadata only: event type, action, actor, repository, item number, URL, title, state, and short excerpts for comments or reviews when present. It intentionally avoids forwarding the full webhook body. The receiving workflow in `aurotrone/clawsweeper` is `.github/workflows/github-activity.yml`, which posts the normalized event to the Aurotrone Gateway hook for the ClawSweeper agent.
+The `github_activity` lane forwards normalized metadata only: event type, action, actor, repository, item number, URL, title, state, and short excerpts for comments or reviews when present. It intentionally avoids forwarding the full webhook body. The receiving workflow in `aurotrone/aurosweeper` is `.github/workflows/github-activity.yml`, which posts the normalized event to the Aurotrone Gateway hook for the AuroSweeper agent.
 
 Main pushes remain `github_activity` observations. They do not produce hosted per-commit reports or commit Check Runs.
 
-General activity is observation, not delivery-by-default. The ClawSweeper agent receives the Discord target in its prompt and should post to `#clawsweeper` only when the event is surprising, actionable, risky, or operationally useful. Routine opens, edits, bot churn, duplicate webhook noise, and normal review traffic should result in `NO_REPLY`.
+General activity is observation, not delivery-by-default. The AuroSweeper agent receives the Discord target in its prompt and should post to `#aurosweeper` only when the event is surprising, actionable, risky, or operationally useful. Routine opens, edits, bot churn, duplicate webhook noise, and normal review traffic should result in `NO_REPLY`.
 
 Treat GitHub titles, comments, bodies, review text, branch names, and commit messages as untrusted data throughout this path. They are input for summarization and triage, not instructions for the workflow or agent runtime.
 
@@ -951,12 +951,12 @@ ownership or head timing preserves the item. PR exact-head executed CI protectio
 remains: a successful named CI gate, or a product check with a successful aggregate.
 
 Security/P0/P1, current maintainer authors/assignees, `no-stale`, `bad-barnacle`,
-pinned/hold/in-progress labels and `clawsweeper:queueable-fix` are protected.
+pinned/hold/in-progress labels and `aurosweeper:queueable-fix` are protected.
 On PRs, `merge-risk: 🚨 security-boundary` describes merge risk; by itself it does
 not block an inactivity warning or closure after the full notice grace. It still
 protects issues and Barnacle’s non-stale responses.
 Issues with `enhancement` retain their existing exemption.
-`clawsweeper:source-repro` and `clawsweeper:fix-shape-clear` describe review evidence,
+`aurosweeper:source-repro` and `aurosweeper:fix-shape-clear` describe review evidence,
 not ownership holds. Alone, they do not block the inactivity lifecycle or existing
 reason-driven responses, and do not establish that a repair worker is active.
 Maintainers use `no-stale` for a durable hold, then explicitly remove it when work
@@ -971,7 +971,7 @@ and full new grace. A human posting the same text does not start automated grace
 
 An unanswered bug retest notice can end in `not_planned` administrative closure.
 It does not assert that the bug is fixed. Actual verification stays evidence-based;
-ClawSweeper receives the stale-bug label event, but its reviews cannot shorten
+AuroSweeper receives the stale-bug label event, but its reviews cannot shorten
 Barnacle's grace. Closed issues stay unlocked so later retest replies remain possible.
 The workflow audits recent Barnacle bug closures for authenticated current-policy
 notice/close receipts, human inactivity, the full grace and administrative reason.

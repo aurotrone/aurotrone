@@ -174,7 +174,7 @@ extension OSnapshotUITests {
             let sidebar = app.buttons["RootTabs.Sidebar.Show"]
             XCTAssertTrue(sidebar.waitForExistence(timeout: 5))
             try self.assertCompactHeaderRenders(
-                "Molty", in: app, beside: sidebar, attachment: "main-title-\(orientation.rawValue)")
+                "Auro", in: app, beside: sidebar, attachment: "main-title-\(orientation.rawValue)")
             XCTAssertEqual(identity.frame.midX, app.frame.midX, accuracy: 2)
             XCTAssertEqual(identity.frame.midY, sidebar.frame.midY, accuracy: 2)
         }
@@ -430,14 +430,14 @@ extension OSnapshotUITests {
     }
 
     /// Picks a routed Gemini, a direct Anthropic and a direct OpenAI model and captures the composer for each,
-    /// then the picker's root and ClawRouter page at the default text size.
+    /// then the picker's root and AuroRouter page at the default text size.
     private func captureComposerProviderMarks(
         appearance: String,
         size: String,
         arguments: [String] = []) throws
     {
         let models = [
-            ("clawrouter/google/gemini-4-neon", "clawrouter", "Gemini 4 Neon", "gemini"),
+            ("aurorouter/google/gemini-4-neon", "aurorouter", "Gemini 4 Neon", "gemini"),
             ("anthropic/claude-opus-5-5", "anthropic", "Claude Opus 5.5", "opus"),
             ("openai/gpt-6.2-astra", "openai", "GPT-6.2 Astra", "astra"),
         ]
@@ -460,14 +460,14 @@ extension OSnapshotUITests {
         }
         guard size == "default" else { return }
         model.tap()
-        let routed = app.buttons["chat-model-picker-provider-clawrouter"]
+        let routed = app.buttons["chat-model-picker-provider-aurorouter"]
         if !routed.waitForExistence(timeout: 2) { self.expandModelPickerSheet(in: app) }
         XCTAssertTrue(routed.waitForExistence(timeout: 3))
         self.attachScreenshot(named: "picker-\(appearance)-root")
         routed.tap()
-        XCTAssertTrue(app.buttons["chat-model-picker-model-clawrouter/google/gemini-4-neon"]
+        XCTAssertTrue(app.buttons["chat-model-picker-model-aurorouter/google/gemini-4-neon"]
             .waitForExistence(timeout: 3))
-        self.attachScreenshot(named: "picker-\(appearance)-clawrouter")
+        self.attachScreenshot(named: "picker-\(appearance)-aurorouter")
     }
 
     func testLongModelPreservesComposerControlsAcrossFirstSend() throws {
@@ -1028,7 +1028,7 @@ extension OSnapshotUITests {
         self.attachScreenshot(named: "restart-notices")
         XCTAssertTrue(app.buttons["Background task"].exists)
         XCTAssertTrue(app.staticTexts["Gateway restarted after installing an update."].exists)
-        XCTAssertTrue(app.staticTexts["Gateway restarted mid-reply. Molty was asked to finish the response."].exists)
+        XCTAssertTrue(app.staticTexts["Gateway restarted mid-reply. Auro was asked to finish the response."].exists)
         app.buttons["Background task"].tap()
         XCTAssertTrue(app.staticTexts["The background export finished. The review notes are ready."]
             .waitForExistence(timeout: 5))

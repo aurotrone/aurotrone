@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveOCliInvocation } from "../../../cli-invocation.mjs";
 import { resolveStateDir } from "../../config/paths.js";
 import {

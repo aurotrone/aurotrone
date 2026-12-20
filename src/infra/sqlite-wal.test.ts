@@ -3,8 +3,8 @@ import childProcess, { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { probeTreeClone } from "@o/fs-safe/copy";
-import { expectDefined } from "@o/normalization-core";
+import { probeTreeClone } from "@aurotrone/fs-safe/copy";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import { createDeferredCore } from "../shared/deferred.js";
 import { registerNodeSqliteDisposeCallback } from "./kysely-sync-cache-state.js";
@@ -30,7 +30,7 @@ const resources = sqliteMaintenanceFixture();
 const tempDirs = { make: resources.dir };
 const directoryFs: { readdir(pathname: fs.PathLike): Promise<string[]> } = fs.promises;
 
-vi.mock("@o/fs-safe/copy", { spy: true });
+vi.mock("@aurotrone/fs-safe/copy", { spy: true });
 
 function configure(
   db: DatabaseSync,

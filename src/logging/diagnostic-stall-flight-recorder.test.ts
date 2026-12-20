@@ -172,7 +172,7 @@ it("keeps live kernel evidence when sampled stacks exhaust the shared report bud
 });
 it("retains the recorded async task when the sampled stack ends in a dependency", () => {
   const dependencyUrl = new URL(
-    "../../node_modules/@o/fs-safe/dist/write.js",
+    "../../node_modules/@aurotrone/fs-safe/dist/write.js",
     import.meta.url,
   ).href;
   const { sampleAt } = fixture(profile(0, "runPinnedWriteNative", dependencyUrl));
@@ -182,7 +182,7 @@ it("retains the recorded async task when the sampled stack ends in a dependency"
     task: "schema-store:write",
   });
   expect(result).toContain("[async task:schema-store:write]");
-  expect(result).toContain("runPinnedWriteNative@node_modules/@o/fs-safe");
+  expect(result).toContain("runPinnedWriteNative@node_modules/@aurotrone/fs-safe");
   expect(Buffer.byteLength(result!)).toBeLessThanOrEqual(2_048);
 });
 
@@ -196,7 +196,7 @@ it.each([false, true])(
     });
     const appUrl = new URL("../agents/admitted-run-context.ts", import.meta.url).href;
     const dependencyUrl = new URL(
-      "../../node_modules/@o/fs-safe/dist/write.js",
+      "../../node_modules/@aurotrone/fs-safe/dist/write.js",
       import.meta.url,
     ).href;
     const suffix = long ? "x".repeat(200) : "";

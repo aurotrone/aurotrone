@@ -24,7 +24,7 @@ jobs:
         (
           github.event_name != 'pull_request_target' ||
           (github.event.action != 'labeled' && github.event.action != 'unlabeled') ||
-          (github.actor != 'clawsweeper[bot]' && github.actor != 'aurotrone-clawsweeper[bot]')
+          (github.actor != 'aurosweeper[bot]' && github.actor != 'aurotrone-aurosweeper[bot]')
         )
       ) }}
     concurrency:

@@ -13,10 +13,10 @@ Install the Matrix plugin, point it at a homeserver, and choose how invites, all
 ## Install
 
 ```bash
-aurotrone plugins install @o/matrix
+aurotrone plugins install @aurotrone/matrix
 ```
 
-`@o/matrix` installs from ClawHub by default. Use `npm:@o/matrix` to install directly from npm. From a local checkout: `aurotrone plugins install ./path/to/local/matrix-plugin`.
+`@aurotrone/matrix` installs from AuroHub by default. Use `npm:@aurotrone/matrix` to install directly from npm. From a local checkout: `aurotrone plugins install ./path/to/local/matrix-plugin`.
 
 `plugins install` registers and enables the plugin; no separate `enable` step is needed. The channel still does nothing until configured below. See [Plugins](/tools/plugin) for general install rules.
 

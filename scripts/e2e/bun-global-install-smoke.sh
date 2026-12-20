@@ -234,7 +234,7 @@ import fs from "node:fs";
 const [, , packageJsonPath, aiPackageTarball] = process.argv;
 fs.writeFileSync(
   packageJsonPath,
-  `${JSON.stringify({ private: true, overrides: { "@o/ai": `file:${aiPackageTarball}` } })}\n`,
+  `${JSON.stringify({ private: true, overrides: { "@aurotrone/ai": `file:${aiPackageTarball}` } })}\n`,
 );
 NODE
   fi

@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { asOptionalRecord as record } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as record } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import type { ViteDevServer } from "vite";
 import { expect, it } from "vitest";

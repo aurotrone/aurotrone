@@ -32,9 +32,9 @@ type SkillsCheckOptions = {
   agent?: string;
 };
 
-function appendClawHubHint(output: string): string {
+function appendAuroHubHint(output: string): string {
   const command = formatCliCommand("aurotrone skills");
-  return `${output}\n\nTip: use \`${command} search\`, \`${command} install\`, and \`${command} update\` for ClawHub-backed skills.`;
+  return `${output}\n\nTip: use \`${command} search\`, \`${command} install\`, and \`${command} update\` for AuroHub-backed skills.`;
 }
 
 function formatSkillStatus(skill: SkillStatusEntry, detailed = false): string {
@@ -139,10 +139,10 @@ export function formatSkillsList(
     const message = opts.eligible
       ? `No eligible skills found. Run \`${formatInventoryListCommand("skills", agentId)}\` to see all skills.`
       : "No skills found.";
-    return appendClawHubHint(message);
+    return appendAuroHubHint(message);
   }
 
-  return appendClawHubHint(
+  return appendAuroHubHint(
     formatCliStatusTable({
       title: "Skills",
       ready: skills.filter(isReadyForAgent).length,
@@ -180,7 +180,7 @@ export function formatSkillInfo(
         skill: requestedName,
       });
     }
-    return appendClawHubHint(
+    return appendAuroHubHint(
       terminalText`Skill "${requestedName}" not found. Run \`${formatInventoryListCommand("skills", agentId)}\` to see available skills.`,
     );
   }
@@ -247,7 +247,7 @@ export function formatSkillInfo(
     );
   }
 
-  return appendClawHubHint(lines.join("\n"));
+  return appendAuroHubHint(lines.join("\n"));
 }
 
 export function formatSkillsCheck(report: SkillStatusReport, opts: SkillsCheckOptions): string {
@@ -366,5 +366,5 @@ export function formatSkillsCheck(report: SkillStatusReport, opts: SkillsCheckOp
     ...formatSkillCheckSection("Missing requirements:", missingReqs, formatSkillMissingSummary),
   );
 
-  return appendClawHubHint(lines.join("\n"));
+  return appendAuroHubHint(lines.join("\n"));
 }

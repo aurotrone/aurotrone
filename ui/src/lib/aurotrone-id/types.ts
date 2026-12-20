@@ -28,7 +28,7 @@ export type OIdStatusResult = {
     version?: 2;
     accountUnlinkUrl?: string;
     linked: boolean;
-    clawId?: string;
+    auroId?: string;
     hostname?: string;
     rootPub?: string;
   };

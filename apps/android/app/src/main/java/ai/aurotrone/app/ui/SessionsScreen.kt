@@ -7,12 +7,12 @@ import ai.o.app.chat.ChatSessionPatch
 import ai.o.app.chat.SessionSnooze
 import ai.o.app.chat.isSessionRunActive
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawEmptyState
-import ai.o.app.ui.design.ClawLoadingState
-import ai.o.app.ui.design.ClawPlainIconButton
-import ai.o.app.ui.design.ClawPrimaryButton
-import ai.o.app.ui.design.ClawScaffold
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroEmptyState
+import ai.o.app.ui.design.AuroLoadingState
+import ai.o.app.ui.design.AuroPlainIconButton
+import ai.o.app.ui.design.AuroPrimaryButton
+import ai.o.app.ui.design.AuroScaffold
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.sessionColor
 import ai.o.app.ui.design.sessionColorNames
 import ai.o.app.ui.design.sessionColorStripe
@@ -198,37 +198,37 @@ internal fun SessionsScreen(
     }
   }
 
-  ClawScaffold(
+  AuroScaffold(
     contentPadding =
       PaddingValues(
-        start = ClawTheme.spacing.sm,
-        top = ClawTheme.spacing.xxs,
-        end = ClawTheme.spacing.sm,
-        bottom = ClawTheme.spacing.xxxs,
+        start = AuroTheme.spacing.sm,
+        top = AuroTheme.spacing.xxs,
+        end = AuroTheme.spacing.sm,
+        bottom = AuroTheme.spacing.xxxs,
       ),
     contentWindowInsets = WindowInsets.safeDrawing,
   ) {
     LazyColumn(
       modifier = Modifier.fillMaxSize(),
-      verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
-      contentPadding = PaddingValues(bottom = ClawTheme.spacing.xxxs),
+      verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
+      contentPadding = PaddingValues(bottom = AuroTheme.spacing.xxxs),
     ) {
       item {
         Row(
           modifier = Modifier.fillMaxWidth(),
           verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+          horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
         ) {
           if (showSidebarButton) {
-            ClawPlainIconButton(
+            AuroPlainIconButton(
               icon = Icons.Default.Menu,
               contentDescription = nativeString("Show Sidebar"),
               onClick = onOpenSidebar,
               modifier = Modifier.testTag("sidebar-open-sessions"),
             )
           }
-          Text(text = nativeString("Threads"), style = ClawTheme.type.display, color = ClawTheme.colors.text, modifier = Modifier.weight(1f))
-          ClawPlainIconButton(
+          Text(text = nativeString("Threads"), style = AuroTheme.type.display, color = AuroTheme.colors.text, modifier = Modifier.weight(1f))
+          AuroPlainIconButton(
             icon = Icons.Default.Search,
             contentDescription = nativeString("Focus thread search"),
             onClick = {
@@ -241,8 +241,8 @@ internal fun SessionsScreen(
 
       item {
         FlowRow(
-          horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxxs),
-          verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxxs),
+          horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxxs),
+          verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxxs),
         ) {
           FilterPill(text = nativeString("Recent"), icon = Icons.Outlined.AccessTime, active = filter == SessionFilter.Recent, onClick = { filter = SessionFilter.Recent })
           FilterPill(text = nativeString("Current"), icon = Icons.Outlined.MicNone, active = filter == SessionFilter.Current, showDot = sessions.any { it.key == chatSessionKey }, onClick = { filter = SessionFilter.Current })
@@ -257,7 +257,7 @@ internal fun SessionsScreen(
           value = searchText,
           onValueChange = { searchText = it },
           modifier = Modifier.fillMaxWidth().focusRequester(searchFocusRequester),
-          placeholder = { Text(text = nativeString("Search threads"), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted) },
+          placeholder = { Text(text = nativeString("Search threads"), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted) },
           singleLine = true,
           trailingIcon = {
             if (searchText.isNotEmpty()) {
@@ -273,21 +273,21 @@ internal fun SessionsScreen(
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
           Surface(
             modifier = Modifier.widthIn(min = 140.dp, max = 180.dp).heightIn(min = 36.dp),
-            shape = RoundedCornerShape(ClawTheme.radii.row),
+            shape = RoundedCornerShape(AuroTheme.radii.row),
             color = Color.Transparent,
-            contentColor = ClawTheme.colors.textMuted,
-            border = BorderStroke(1.dp, ClawTheme.colors.border),
+            contentColor = AuroTheme.colors.textMuted,
+            border = BorderStroke(1.dp, AuroTheme.colors.border),
           ) {
             Column {
               Surface(
                 onClick = { sortMenuExpanded = !sortMenuExpanded },
                 color = Color.Transparent,
-                contentColor = ClawTheme.colors.textMuted,
+                contentColor = AuroTheme.colors.textMuted,
               ) {
                 Row(
                   modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
                   verticalAlignment = Alignment.CenterVertically,
-                  horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxxs),
+                  horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxxs),
                 ) {
                   val sortOrder =
                     if (recentFirst) {
@@ -297,19 +297,19 @@ internal fun SessionsScreen(
                     }
                   Text(
                     text = nativeString("Sort: \$sortOrder", sortOrder),
-                    style = ClawTheme.type.body,
-                    color = ClawTheme.colors.textMuted,
+                    style = AuroTheme.type.body,
+                    color = AuroTheme.colors.textMuted,
                   )
                   Icon(
                     imageVector = if (sortMenuExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
                     contentDescription = null,
                     modifier = Modifier.size(13.dp),
-                    tint = ClawTheme.colors.textMuted,
+                    tint = AuroTheme.colors.textMuted,
                   )
                 }
               }
               if (sortMenuExpanded) {
-                HorizontalDivider(color = ClawTheme.colors.border, thickness = 1.dp)
+                HorizontalDivider(color = AuroTheme.colors.border, thickness = 1.dp)
                 listOf(true to nativeString("Newest first"), false to nativeString("Oldest first")).forEach { (value, label) ->
                   Surface(
                     onClick = {
@@ -318,13 +318,13 @@ internal fun SessionsScreen(
                     },
                     modifier = Modifier.fillMaxWidth(),
                     color = Color.Transparent,
-                    contentColor = if (recentFirst == value) ClawTheme.colors.text else ClawTheme.colors.textMuted,
+                    contentColor = if (recentFirst == value) AuroTheme.colors.text else AuroTheme.colors.textMuted,
                   ) {
                     Text(
                       text = label,
                       modifier = Modifier.padding(horizontal = 9.dp, vertical = 8.dp),
-                      style = ClawTheme.type.body,
-                      color = if (recentFirst == value) ClawTheme.colors.text else ClawTheme.colors.textMuted,
+                      style = AuroTheme.type.body,
+                      color = if (recentFirst == value) AuroTheme.colors.text else AuroTheme.colors.textMuted,
                     )
                   }
                 }
@@ -333,11 +333,11 @@ internal fun SessionsScreen(
           }
           Surface(
             onClick = { compactLayout = !compactLayout },
-            modifier = Modifier.size(ClawTheme.spacing.touchTarget).semantics { stateDescription = layoutDescription },
+            modifier = Modifier.size(AuroTheme.spacing.touchTarget).semantics { stateDescription = layoutDescription },
             shape = RoundedCornerShape(7.dp),
             color = Color.Transparent,
-            contentColor = ClawTheme.colors.text,
-            border = BorderStroke(1.dp, ClawTheme.colors.borderStrong),
+            contentColor = AuroTheme.colors.text,
+            border = BorderStroke(1.dp, AuroTheme.colors.borderStrong),
           ) {
             Box(contentAlignment = Alignment.Center) {
               Icon(imageVector = Icons.Default.Storage, contentDescription = nativeString("Toggle thread layout"), modifier = Modifier.size(14.dp))
@@ -347,7 +347,7 @@ internal fun SessionsScreen(
       }
 
       item {
-        Text(text = layoutDescription, style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle)
+        Text(text = layoutDescription, style = AuroTheme.type.caption, color = AuroTheme.colors.textSubtle)
       }
 
       if (visibleSessions.isEmpty()) {
@@ -358,35 +358,35 @@ internal fun SessionsScreen(
           ) {
             when (sessionEmptyMode(searchState.query, searchState.loading, searchState.unavailable)) {
               SessionEmptyMode.Loading -> {
-                ClawLoadingState(title = nativeString("Loading threads…"))
+                AuroLoadingState(title = nativeString("Loading threads…"))
               }
 
               SessionEmptyMode.SearchLoading -> {
-                ClawLoadingState(title = nativeString("Searching threads"))
+                AuroLoadingState(title = nativeString("Searching threads"))
               }
 
               SessionEmptyMode.Unavailable -> {
-                ClawEmptyState(
+                AuroEmptyState(
                   title = nativeString("Threads unavailable"),
                   body = nativeString("Check the Gateway connection and try again."),
                   // A window refresh advances the browser revision, which reruns this query.
-                  action = { ClawPrimaryButton(text = nativeString("Retry"), onClick = viewModel::refreshCurrentChatSessionWindow) },
+                  action = { AuroPrimaryButton(text = nativeString("Retry"), onClick = viewModel::refreshCurrentChatSessionWindow) },
                 )
               }
 
               SessionEmptyMode.SearchNoMatches -> {
-                ClawEmptyState(
+                AuroEmptyState(
                   title = nativeString("No matching threads"),
                   body = nativeString("Try a different search or clear the current query."),
-                  action = { ClawPrimaryButton(text = nativeString("Clear Search"), onClick = { searchText = "" }) },
+                  action = { AuroPrimaryButton(text = nativeString("Clear Search"), onClick = { searchText = "" }) },
                 )
               }
 
               SessionEmptyMode.Filter -> {
-                ClawEmptyState(
+                AuroEmptyState(
                   title = emptySessionTitle(filter),
                   body = emptySessionBody(filter),
-                  action = { ClawPrimaryButton(text = nativeString("Start Chat"), onClick = onOpenChat) },
+                  action = { AuroPrimaryButton(text = nativeString("Start Chat"), onClick = onOpenChat) },
                 )
               }
             }
@@ -406,8 +406,8 @@ internal fun SessionsScreen(
               } else {
                 Text(
                   text = title,
-                  style = ClawTheme.type.label,
-                  color = ClawTheme.colors.textMuted,
+                  style = AuroTheme.type.label,
+                  color = AuroTheme.colors.textMuted,
                   modifier = Modifier.padding(top = 6.dp),
                 )
               }
@@ -567,12 +567,12 @@ private fun SessionDeleteDialog(
 ) {
   AppAlertDialog(
     onDismissRequest = onDismiss,
-    containerColor = ClawTheme.colors.surfaceRaised,
-    title = { Text(title, style = ClawTheme.type.section, color = ClawTheme.colors.text) },
-    text = { Text(text, style = ClawTheme.type.body, color = ClawTheme.colors.textMuted) },
+    containerColor = AuroTheme.colors.surfaceRaised,
+    title = { Text(title, style = AuroTheme.type.section, color = AuroTheme.colors.text) },
+    text = { Text(text, style = AuroTheme.type.body, color = AuroTheme.colors.textMuted) },
     confirmButton = {
       TextButton(onClick = onConfirm) {
-        Text(nativeString("Delete"), color = ClawTheme.colors.danger)
+        Text(nativeString("Delete"), color = AuroTheme.colors.danger)
       }
     },
     dismissButton = {
@@ -593,19 +593,19 @@ private fun FilterPill(
     onClick = onClick,
     modifier = Modifier.semantics { selected = active },
     shape = RoundedCornerShape(7.dp),
-    color = if (active) ClawTheme.colors.surfaceRaised else Color.Transparent,
-    contentColor = ClawTheme.colors.text,
-    border = BorderStroke(1.dp, if (active) ClawTheme.colors.borderStrong else ClawTheme.colors.border),
+    color = if (active) AuroTheme.colors.surfaceRaised else Color.Transparent,
+    contentColor = AuroTheme.colors.text,
+    border = BorderStroke(1.dp, if (active) AuroTheme.colors.borderStrong else AuroTheme.colors.border),
   ) {
     Row(
       modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-      Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(12.dp), tint = ClawTheme.colors.text)
-      Text(text = text, style = ClawTheme.type.label, color = ClawTheme.colors.text, maxLines = 1)
+      Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(12.dp), tint = AuroTheme.colors.text)
+      Text(text = text, style = AuroTheme.type.label, color = AuroTheme.colors.text, maxLines = 1)
       if (showDot) {
-        Box(modifier = Modifier.size(4.dp).clip(CircleShape).background(ClawTheme.colors.success))
+        Box(modifier = Modifier.size(4.dp).clip(CircleShape).background(AuroTheme.colors.success))
       }
     }
   }
@@ -685,7 +685,7 @@ private fun SessionRow(
     }
   }
 
-  Surface(color = Color.Transparent, contentColor = ClawTheme.colors.text) {
+  Surface(color = Color.Transparent, contentColor = AuroTheme.colors.text) {
     Box {
       Column {
         Row(
@@ -705,12 +705,12 @@ private fun SessionRow(
                 },
               ).heightIn(min = 58.dp)
               .padding(start = (entry.depth.coerceAtMost(3) * 18).dp)
-              .sessionColorStripe(ClawTheme.colors.sessionColor(session.color))
+              .sessionColorStripe(AuroTheme.colors.sessionColor(session.color))
               .padding(vertical = 5.dp),
           verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+          horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
         ) {
-          Box(modifier = Modifier.size(ClawTheme.spacing.touchTarget), contentAlignment = Alignment.Center) {
+          Box(modifier = Modifier.size(AuroTheme.spacing.touchTarget), contentAlignment = Alignment.Center) {
             if (hasChildren) {
               IconButton(onClick = onToggleExpanded) {
                 Icon(
@@ -727,7 +727,7 @@ private fun SessionRow(
                       nativeString("Expand child sessions")
                     },
                   modifier = Modifier.size(18.dp),
-                  tint = ClawTheme.colors.textMuted,
+                  tint = AuroTheme.colors.textMuted,
                 )
               }
             }
@@ -735,26 +735,26 @@ private fun SessionRow(
 
           Surface(
             modifier = Modifier.size(32.dp),
-            shape = RoundedCornerShape(ClawTheme.radii.control),
+            shape = RoundedCornerShape(AuroTheme.radii.control),
             color = Color.Transparent,
-            border = BorderStroke(1.dp, ClawTheme.colors.borderStrong),
+            border = BorderStroke(1.dp, AuroTheme.colors.borderStrong),
           ) {
             Box(contentAlignment = Alignment.Center) {
               Icon(
                 imageVector = if (active) Icons.Default.StarBorder else Icons.Outlined.ChatBubbleOutline,
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
-                tint = ClawTheme.colors.text,
+                tint = AuroTheme.colors.text,
               )
             }
           }
 
-          Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxxs)) {
+          Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxxs)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
               Text(
                 text = sessionPresentationTitle(session) { nativeString("Main thread") },
-                style = ClawTheme.type.body,
-                color = ClawTheme.colors.text,
+                style = AuroTheme.type.body,
+                color = AuroTheme.colors.text,
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -766,23 +766,23 @@ private fun SessionRow(
                   horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
                 ) {
                   if (active) {
-                    Box(modifier = Modifier.size(4.dp).clip(CircleShape).background(ClawTheme.colors.success))
+                    Box(modifier = Modifier.size(4.dp).clip(CircleShape).background(AuroTheme.colors.success))
                   }
                   if (session.unread == true) {
-                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(ClawTheme.colors.primary))
+                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(AuroTheme.colors.primary))
                   }
                   if (session.pinned == true) {
-                    Icon(imageVector = Icons.Default.PushPin, contentDescription = nativeString("Pinned"), modifier = Modifier.size(13.dp), tint = ClawTheme.colors.textMuted)
+                    Icon(imageVector = Icons.Default.PushPin, contentDescription = nativeString("Pinned"), modifier = Modifier.size(13.dp), tint = AuroTheme.colors.textMuted)
                   }
                 }
               }
               SessionDescendantSignals(collapsedDescendantState, visible = compact)
             }
             if (showWakeTime) {
-              Text(text = metadata, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 2)
+              Text(text = metadata, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 2)
             }
             if (!compact) {
-              Text(text = subtitle, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1)
+              Text(text = subtitle, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1)
               Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 SessionMiniTag(text = nativeString("Workspace"))
                 SessionMiniTag(text = if (active) nativeString("Current") else nativeString("Aurotrone"))
@@ -790,14 +790,14 @@ private fun SessionRow(
             }
           }
 
-          Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxxs)) {
-            Icon(imageVector = Icons.Outlined.ChatBubbleOutline, contentDescription = null, modifier = Modifier.size(13.dp), tint = ClawTheme.colors.textMuted)
+          Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxxs)) {
+            Icon(imageVector = Icons.Outlined.ChatBubbleOutline, contentDescription = null, modifier = Modifier.size(13.dp), tint = AuroTheme.colors.textMuted)
             if (!showWakeTime) {
-              Text(text = metadata, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1)
+              Text(text = metadata, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1)
             }
           }
         }
-        HorizontalDivider(color = ClawTheme.colors.border, thickness = 1.dp)
+        HorizontalDivider(color = AuroTheme.colors.border, thickness = 1.dp)
       }
       AppDropdownMenu(
         expanded = menuExpanded,
@@ -810,9 +810,9 @@ private fun SessionRow(
           SessionMenuItem(nativeString("← Back")) { submenu = null }
           (listOf(null) + sessionColorNames).forEach { name ->
             DropdownMenuItem(
-              text = { Text(sessionColorLabel(name), style = ClawTheme.type.body) },
+              text = { Text(sessionColorLabel(name), style = AuroTheme.type.body) },
               leadingIcon = {
-                ClawTheme.colors.sessionColor(name)?.let { color ->
+                AuroTheme.colors.sessionColor(name)?.let { color ->
                   Box(modifier = Modifier.size(16.dp).background(color, CircleShape))
                 }
               },
@@ -975,8 +975,8 @@ private fun SessionGroupHeader(
   Box(modifier = Modifier.padding(top = 6.dp)) {
     Text(
       text = title,
-      style = ClawTheme.type.label,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.label,
+      color = AuroTheme.colors.textMuted,
       modifier =
         Modifier.combinedClickable(
           onClick = {},
@@ -1005,7 +1005,7 @@ private fun SessionMenuItem(
   onClick: () -> Unit,
 ) {
   DropdownMenuItem(
-    text = { Text(text, style = ClawTheme.type.body) },
+    text = { Text(text, style = AuroTheme.type.body) },
     enabled = enabled,
     onClick = onClick,
   )
@@ -1025,8 +1025,8 @@ private fun SessionTextDialog(
   val canConfirm = allowEmpty || value.isNotBlank()
   AppAlertDialog(
     onDismissRequest = onDismiss,
-    containerColor = ClawTheme.colors.surfaceRaised,
-    title = { Text(title, style = ClawTheme.type.section, color = ClawTheme.colors.text) },
+    containerColor = AuroTheme.colors.surfaceRaised,
+    title = { Text(title, style = AuroTheme.type.section, color = AuroTheme.colors.text) },
     text = {
       OutlinedTextField(
         value = value,
@@ -1053,10 +1053,10 @@ private fun SessionMiniTag(text: String) {
   Surface(
     shape = RoundedCornerShape(5.dp),
     color = Color.Transparent,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
-    contentColor = ClawTheme.colors.textMuted,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
+    contentColor = AuroTheme.colors.textMuted,
   ) {
-    Text(text = text, modifier = Modifier.padding(horizontal = 4.dp, vertical = 0.5.dp), style = ClawTheme.type.caption, maxLines = 1)
+    Text(text = text, modifier = Modifier.padding(horizontal = 4.dp, vertical = 0.5.dp), style = AuroTheme.type.caption, maxLines = 1)
   }
 }
 
@@ -1259,15 +1259,15 @@ internal data class SessionDescendantState(
   fun presentationSignals(): List<SessionDescendantSignal> =
     buildList {
       if (hasAttention) {
-        add(SessionDescendantSignal(nativeString("Needs attention"), Icons.Default.ErrorOutline, ClawTheme.colors.warning))
+        add(SessionDescendantSignal(nativeString("Needs attention"), Icons.Default.ErrorOutline, AuroTheme.colors.warning))
       }
-      if (hasFailure) add(SessionDescendantSignal(nativeString("Thread failed"), Icons.Default.Close, ClawTheme.colors.danger))
+      if (hasFailure) add(SessionDescendantSignal(nativeString("Thread failed"), Icons.Default.Close, AuroTheme.colors.danger))
       if (containsCurrent) {
-        add(SessionDescendantSignal(nativeString("Current thread"), Icons.Default.StarBorder, ClawTheme.colors.success))
+        add(SessionDescendantSignal(nativeString("Current thread"), Icons.Default.StarBorder, AuroTheme.colors.success))
       }
-      if (hasRunning) add(SessionDescendantSignal(nativeString("Running"), Icons.Default.PlayArrow, ClawTheme.colors.success))
+      if (hasRunning) add(SessionDescendantSignal(nativeString("Running"), Icons.Default.PlayArrow, AuroTheme.colors.success))
       if (hasUnread) {
-        add(SessionDescendantSignal(nativeString("Unread"), Icons.Outlined.ChatBubbleOutline, ClawTheme.colors.primary))
+        add(SessionDescendantSignal(nativeString("Unread"), Icons.Outlined.ChatBubbleOutline, AuroTheme.colors.primary))
       }
     }
 

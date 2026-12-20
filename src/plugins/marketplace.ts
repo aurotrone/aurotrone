@@ -1,11 +1,11 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { readRegularFile } from "@o/fs-safe/advanced";
-import { tempWorkspace, type TempWorkspace } from "@o/fs-safe/temp";
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { hasHttpUrlPrefix } from "@o/net-policy/url-protocol";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { readRegularFile } from "@aurotrone/fs-safe/advanced";
+import { tempWorkspace, type TempWorkspace } from "@aurotrone/fs-safe/temp";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { hasHttpUrlPrefix } from "@aurotrone/net-policy/url-protocol";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { resolveArchiveKind } from "../infra/archive.js";

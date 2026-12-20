@@ -121,7 +121,7 @@ describe("revocation", () => {
     expect(result.state).not.toHaveProperty("revoked");
   });
 
-  it("is a no-op for a device the claw no longer lists, also through the mailbox", async () => {
+  it("is a no-op for a device the auro no longer lists, also through the mailbox", async () => {
     const world = await buildWorld();
     const once = await apply(
       world.state,

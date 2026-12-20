@@ -21,7 +21,7 @@ describe("plugin install plan helpers", () => {
         ["NPM:@fixture/source-demo", "npm"],
         ["npm-pack:demo.tgz", "npm-pack"],
         ["git:github.com/fixture/source-demo", "git"],
-        ["clawhub:fixture/source-demo", "clawhub"],
+        ["aurohub:fixture/source-demo", "aurohub"],
       ] as const;
       for (const [raw] of sources) {
         fs.mkdirSync(path.join(root, raw), { recursive: true });
@@ -52,11 +52,11 @@ describe("plugin install plan helpers", () => {
     },
   );
 
-  it("rejects the malformed explicit ClawHub selector  ClAwHuB:demo@  before npm fallback", () => {
-    const raw = " ClAwHuB:demo@ ";
+  it("rejects the malformed explicit AuroHub selector  AuRoHuB:demo@  before npm fallback", () => {
+    const raw = " AuRoHuB:demo@ ";
     expect(resolvePluginInstallSourcePlan({ raw, mode: "install" })).toEqual({
       ok: false,
-      error: `Unsupported ClawHub plugin spec: ${raw}`,
+      error: `Unsupported AuroHub plugin spec: ${raw}`,
     });
   });
 
@@ -92,14 +92,14 @@ describe("plugin install plan helpers", () => {
     [
       "rejects npm-spec matches that resolve to a different plugin id",
       "npmSpec",
-      { pluginId: "voice-call", npmSpec: "@o/voice-call" },
-      { pluginId: "not-voice-call", npmSpec: "@o/voice-call" },
+      { pluginId: "voice-call", npmSpec: "@aurotrone/voice-call" },
+      { pluginId: "not-voice-call", npmSpec: "@aurotrone/voice-call" },
     ],
     [
       "rejects plugin-id bundled matches when the catalog npm spec was overridden",
       "pluginId",
       { pluginId: "whatsapp", npmSpec: "@vendor/whatsapp-fork" },
-      { pluginId: "whatsapp", npmSpec: "@o/whatsapp" },
+      { pluginId: "whatsapp", npmSpec: "@aurotrone/whatsapp" },
     ],
   ] as const)("%s", (_name, matchKind, catalog, bundled) => {
     const findBundledSource = vi

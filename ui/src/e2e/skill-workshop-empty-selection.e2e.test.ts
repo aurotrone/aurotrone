@@ -1,4 +1,4 @@
-import type { SkillsWorkshopListResult } from "@o/gateway-protocol";
+import type { SkillsWorkshopListResult } from "@aurotrone/gateway-protocol";
 import { expect, it } from "vitest";
 import {
   defaultControlUiFeatureMethods,

@@ -3,7 +3,7 @@ import { once } from "node:events";
 import { createServer } from "node:http";
 import path from "node:path";
 import { text } from "node:stream/consumers";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, beforeAll, beforeEach, expect, vi } from "vitest";
 import type { WebSocket } from "ws";
 import type {

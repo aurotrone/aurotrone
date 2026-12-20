@@ -354,7 +354,7 @@ describe("doctor repair sequencing", () => {
 
   it("auto-enables newly installed configured plugins after doctor repair", async () => {
     mocks.repairMissingConfiguredPluginInstalls.mockResolvedValueOnce(
-      installedPlugin("brave", "@o/brave-plugin"),
+      installedPlugin("brave", "@aurotrone/brave-plugin"),
     );
     mocks.applyPluginAutoEnableAsync.mockImplementationOnce(
       ({ config }: { config: OConfig }) =>
@@ -416,7 +416,7 @@ describe("doctor repair sequencing", () => {
     });
     mocks.repairMissingConfiguredPluginInstalls.mockImplementationOnce(async () => {
       mistralInstalled = true;
-      return installedPlugin("mistral", "@o/mistral-provider", true);
+      return installedPlugin("mistral", "@aurotrone/mistral-provider", true);
     });
     mocks.repairStaleAgentModelRefs.mockImplementationOnce((cfg: OConfig) => {
       expect(authMigrated).toBe(true);
@@ -434,7 +434,7 @@ describe("doctor repair sequencing", () => {
     mocks.repairMissingConfiguredPluginInstalls.mockResolvedValueOnce({
       changes: [],
       warnings: [
-        'Failed to install missing configured plugin "mistral" from @o/mistral-provider: package install failed',
+        'Failed to install missing configured plugin "mistral" from @aurotrone/mistral-provider: package install failed',
       ],
       failedPluginIds: ["mistral"],
     });
@@ -448,7 +448,7 @@ describe("doctor repair sequencing", () => {
 
   it("applies doctor contracts exposed by newly installed plugins", async () => {
     mocks.repairMissingConfiguredPluginInstalls.mockResolvedValueOnce(
-      installedPlugin("discord", "@o/discord", true),
+      installedPlugin("discord", "@aurotrone/discord", true),
     );
     enableRepairedPlugin("discord");
     mocks.collectChannelDoctorCompatibilityMutations.mockImplementationOnce(
@@ -493,7 +493,7 @@ describe("doctor repair sequencing", () => {
 
   it("explicitly enables plugins repaired from env-only configuration", async () => {
     mocks.repairMissingConfiguredPluginInstalls.mockResolvedValueOnce(
-      installedPlugin("exa", "@o/exa-plugin", true),
+      installedPlugin("exa", "@aurotrone/exa-plugin", true),
     );
     enableRepairedPlugin("exa");
 
@@ -735,7 +735,7 @@ describe("doctor repair sequencing", () => {
           mocks.repairMissingConfiguredPluginInstalls.mockResolvedValueOnce({
             changes: [],
             warnings: [],
-            records: { brave: { source: "npm", spec: "@o/brave-plugin" } },
+            records: { brave: { source: "npm", spec: "@aurotrone/brave-plugin" } },
           }),
       ],
     ])("waits for plugin convergence when %s", async (_case, arrange) => {
@@ -753,7 +753,7 @@ describe("doctor repair sequencing", () => {
 
   it("preserves configured plugins when their install repair fails", async () => {
     const warning =
-      'Failed to install missing configured plugin "brave" from @o/brave-plugin: package install failed';
+      'Failed to install missing configured plugin "brave" from @aurotrone/brave-plugin: package install failed';
     mocks.repairMissingConfiguredPluginInstalls.mockResolvedValueOnce({
       changes: [],
       warnings: [warning],
@@ -800,7 +800,7 @@ describe("doctor repair sequencing", () => {
 
   it("preserves configured channels when their install repair fails", async () => {
     const warning =
-      'Failed to install missing configured channel plugin "whatsapp" from @o/whatsapp: package install failed';
+      'Failed to install missing configured channel plugin "whatsapp" from @aurotrone/whatsapp: package install failed';
     mocks.repairMissingConfiguredPluginInstalls.mockResolvedValueOnce({
       changes: [],
       warnings: [warning],

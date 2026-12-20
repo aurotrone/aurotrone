@@ -7,16 +7,16 @@ import type { EnrollmentSelection } from "./client-recovery.js";
 import type { JoinMail, JoinResult } from "./live-membership.js";
 import type { CeremonyRelay } from "./reset-relay.js";
 export type EnrollRelay = {
-  listJoins?(clawId: string, holder: string, signal: AbortSignal): Promise<JoinMail[]>;
+  listJoins?(auroId: string, holder: string, signal: AbortSignal): Promise<JoinMail[]>;
   postJoinResult?(
-    clawId: string,
+    auroId: string,
     holder: string,
     requestId: string,
     result: JoinResult,
     signal: AbortSignal,
   ): Promise<void>;
   listEnrollments(
-    clawId: string,
+    auroId: string,
     holder: string,
     signal: AbortSignal,
   ): Promise<
@@ -30,7 +30,7 @@ export type EnrollRelay = {
     >
   >;
   postChallenge(
-    clawId: string,
+    auroId: string,
     holder: string,
     requestId: string,
     request: ClientRecoveryRequest,
@@ -38,14 +38,14 @@ export type EnrollRelay = {
     signal: AbortSignal,
   ): Promise<void>;
   readProof(
-    clawId: string,
+    auroId: string,
     holder: string,
     requestId: string,
     signal: AbortSignal,
     operationId?: string,
   ): Promise<unknown>;
   postResult(
-    clawId: string,
+    auroId: string,
     holder: string,
     requestId: string,
     result: { ok: boolean; route?: string },
@@ -61,7 +61,7 @@ export function createCeremonyRelay(
   fetchImpl: typeof fetch = fetch,
 ): CeremonyRelay & EnrollRelay {
   const url = (path: string) => new URL(path, baseUrl).href;
-  const claw = (clawId: string) => `/v2/claws/${encodeURIComponent(clawId)}`;
+  const auro = (auroId: string) => `/v2/auros/${encodeURIComponent(auroId)}`;
   async function call(
     method: string,
     path: string,
@@ -95,7 +95,7 @@ export function createCeremonyRelay(
     value && typeof value === "object" && !Array.isArray(value) ? { ...value } : {};
 
   return {
-    async createReset(clawId, holder, body, signal) {
+    async createReset(auroId, holder, body, signal) {
       const {
         members,
         ownerDevices,
@@ -116,7 +116,7 @@ export function createCeremonyRelay(
       };
       const json = record(
         expect(
-          await call("POST", `${claw(clawId)}/reset-requests`, signal, holder, { ...body, impact }),
+          await call("POST", `${auro(auroId)}/reset-requests`, signal, holder, { ...body, impact }),
           [201],
           "reset request",
         ),
@@ -126,12 +126,12 @@ export function createCeremonyRelay(
       }
       return { requestId: json.requestId, code: json.code };
     },
-    async readReset(clawId, holder, requestId, signal) {
+    async readReset(auroId, holder, requestId, signal) {
       const json = record(
         expect(
           await call(
             "GET",
-            `${claw(clawId)}/reset-requests/${encodeURIComponent(requestId)}`,
+            `${auro(auroId)}/reset-requests/${encodeURIComponent(requestId)}`,
             signal,
             holder,
           ),
@@ -177,11 +177,11 @@ export function createCeremonyRelay(
           : {}),
       };
     },
-    async postPlan(clawId, holder, requestId, body, signal) {
+    async postPlan(auroId, holder, requestId, body, signal) {
       expect(
         await call(
           "POST",
-          `${claw(clawId)}/reset-requests/${encodeURIComponent(requestId)}/plan`,
+          `${auro(auroId)}/reset-requests/${encodeURIComponent(requestId)}/plan`,
           signal,
           holder,
           body,
@@ -190,11 +190,11 @@ export function createCeremonyRelay(
         "reset plan",
       );
     },
-    async publish(clawId, holder, requestId, body, signal) {
+    async publish(auroId, holder, requestId, body, signal) {
       expect(
         await call(
           "POST",
-          `${claw(clawId)}/reset-requests/${encodeURIComponent(requestId)}/publish`,
+          `${auro(auroId)}/reset-requests/${encodeURIComponent(requestId)}/publish`,
           signal,
           holder,
           body,
@@ -222,9 +222,9 @@ export function createCeremonyRelay(
         checkpoints: { projection: checkpoints.projection, route: checkpoints.route },
       };
     },
-    async listJoins(clawId, holder, signal) {
+    async listJoins(auroId, holder, signal) {
       const rows = expect(
-        await call("GET", `${claw(clawId)}/join-requests`, signal, holder),
+        await call("GET", `${auro(auroId)}/join-requests`, signal, holder),
         [200],
         "join list",
       );
@@ -242,11 +242,11 @@ export function createCeremonyRelay(
           (typeof row.email === "string" || row.email === null),
       );
     },
-    async postJoinResult(clawId, holder, requestId, result, signal) {
+    async postJoinResult(auroId, holder, requestId, result, signal) {
       expect(
         await call(
           "POST",
-          `${claw(clawId)}/join-requests/${encodeURIComponent(requestId)}/result`,
+          `${auro(auroId)}/join-requests/${encodeURIComponent(requestId)}/result`,
           signal,
           holder,
           result,
@@ -255,9 +255,9 @@ export function createCeremonyRelay(
         "join result",
       );
     },
-    async listEnrollments(clawId, holder, signal) {
+    async listEnrollments(auroId, holder, signal) {
       const json = expect(
-        await call("GET", `${claw(clawId)}/enroll-requests`, signal, holder),
+        await call("GET", `${auro(auroId)}/enroll-requests`, signal, holder),
         [200],
         "enrollment list",
       );
@@ -293,11 +293,11 @@ export function createCeremonyRelay(
         };
       });
     },
-    async postChallenge(clawId, holder, requestId, request, gatewaySignature, signal) {
+    async postChallenge(auroId, holder, requestId, request, gatewaySignature, signal) {
       expect(
         await call(
           "POST",
-          `${claw(clawId)}/enroll-requests/${encodeURIComponent(requestId)}/challenge`,
+          `${auro(auroId)}/enroll-requests/${encodeURIComponent(requestId)}/challenge`,
           signal,
           holder,
           { request, gatewaySignature },
@@ -306,8 +306,8 @@ export function createCeremonyRelay(
         "enrollment challenge",
       );
     },
-    async readProof(clawId, holder, requestId, signal, operationId) {
-      const path = `${claw(clawId)}/enroll-requests/${encodeURIComponent(requestId)}`;
+    async readProof(auroId, holder, requestId, signal, operationId) {
+      const path = `${auro(auroId)}/enroll-requests/${encodeURIComponent(requestId)}`;
       const json = record(
         expect(
           operationId
@@ -319,11 +319,11 @@ export function createCeremonyRelay(
       );
       return json.proof ?? null;
     },
-    async postResult(clawId, holder, requestId, result, signal) {
+    async postResult(auroId, holder, requestId, result, signal) {
       expect(
         await call(
           "POST",
-          `${claw(clawId)}/enroll-requests/${encodeURIComponent(requestId)}/result`,
+          `${auro(auroId)}/enroll-requests/${encodeURIComponent(requestId)}/result`,
           signal,
           holder,
           result,

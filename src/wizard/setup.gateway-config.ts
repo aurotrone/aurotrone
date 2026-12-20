@@ -1,5 +1,5 @@
-import { validateDottedDecimalIPv4Input } from "@o/net-policy/ipv4";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { validateDottedDecimalIPv4Input } from "@aurotrone/net-policy/ipv4";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { formatPortRangeHint } from "../cli/error-format.js";
 import {
   normalizeGatewayTokenInput,

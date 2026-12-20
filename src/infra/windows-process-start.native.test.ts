@@ -1,8 +1,8 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { ProcSafeError } from "@o/proc-safe/errors";
-import { readProcessIdentity } from "@o/proc-safe/identity";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
+import { readProcessIdentity } from "@aurotrone/proc-safe/identity";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { isPidAlive, isPidDefinitelyDead } from "../shared/pid-alive.js";
@@ -70,7 +70,7 @@ it.skipIf(process.platform !== "win32")(
 );
 
 const temp = useAutoCleanupTempDirTracker(afterEach);
-vi.mock("@o/proc-safe/identity", { spy: true });
+vi.mock("@aurotrone/proc-safe/identity", { spy: true });
 
 it.runIf(process.platform === "win32")(
   "requires an expired heartbeat and a missing Windows PID when handle access is denied",

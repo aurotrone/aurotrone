@@ -1,6 +1,6 @@
 import os from "node:os";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { DatabasePortProvider } from "./port-descriptor.js";
 
 export const statePortProvider: DatabasePortProvider = {
@@ -28,7 +28,7 @@ export function resolveStatePortRoots(
   context: Pick<Parameters<DatabasePortProvider["resolveRoots"]>[0], "config" | "stateDir" | "env">,
 ): string[] {
   const roots = [context.stateDir, path.join(context.stateDir, "voice-calls")];
-  for (const id of ["voice-call", "@o/voice-call"]) {
+  for (const id of ["voice-call", "@aurotrone/voice-call"]) {
     const store = asOptionalRecord(context.config.plugins?.entries?.[id]?.config)?.store;
     if (typeof store === "string" && store.trim()) {
       roots.push(

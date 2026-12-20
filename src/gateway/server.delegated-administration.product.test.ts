@@ -2,7 +2,7 @@ import "../agents/prepared-model-runtime.js";
 import "./server-start.js";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { writeOpenAiResponsesText } from "../../test/helpers/openai-responses-sse.js";
 import { createEnteredGate } from "../agents/entered-gate.test-support.js";

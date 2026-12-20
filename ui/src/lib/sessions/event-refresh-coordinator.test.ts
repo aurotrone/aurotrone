@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { GatewayProtocolRequestTimeoutError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestTimeoutError } from "@aurotrone/gateway-client/browser";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { monotonicNow } from "../../../../src/shared/monotonic-time.ts";
 import { createSessionEventRefreshCoordinator } from "./event-refresh-coordinator.ts";

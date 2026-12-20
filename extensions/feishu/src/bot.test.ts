@@ -28,7 +28,7 @@ import { resolveGroupSessionKey } from "o/plugin-sdk/session-store-runtime";
 import { withOTestState } from "o/plugin-sdk/test-state";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import "./bot.cleanup.test-support.js";
-import type { ClawdbotConfig, PluginRuntime } from "../runtime-api.js";
+import type { AurotroneConfig, PluginRuntime } from "../runtime-api.js";
 import { resolveFeishuAccount } from "./accounts.js";
 import { handleFeishuMessage } from "./bot.js";
 import {
@@ -76,7 +76,7 @@ type DeepPartial<T> = {
         : T[K];
 };
 
-let currentRuntimeConfig = {} as ClawdbotConfig;
+let currentRuntimeConfig = {} as AurotroneConfig;
 
 function unboundRoute({
   route,
@@ -307,8 +307,8 @@ vi.mock("o/plugin-sdk/conversation-binding-runtime", async (importOriginal) => {
 });
 
 async function dispatchMessage(params: {
-  cfg: ClawdbotConfig;
-  currentCfg?: ClawdbotConfig;
+  cfg: AurotroneConfig;
+  currentCfg?: AurotroneConfig;
   event: FeishuMessageEvent;
   channelRuntime?: PluginRuntime["channel"];
   botOpenId?: string;
@@ -336,7 +336,7 @@ function receive(event: TestEvent, feishu: TestConfig = { dmPolicy: "open" }, ba
 
 function receiveConfigured(
   event: TestEvent,
-  cfg: ClawdbotConfig,
+  cfg: AurotroneConfig,
   options: Omit<Parameters<typeof dispatchMessage>[0], "cfg" | "event"> = {},
 ) {
   return dispatchMessage({ cfg, event: createFeishuTestEvent(event), ...options });
@@ -964,7 +964,7 @@ describe("handleFeishuMessage command authorization", () => {
     const liveCfg = {
       ...startupCfg,
       bindings: [binding("main", "oc_target"), ...(startupCfg.bindings ?? [])],
-    } as ClawdbotConfig;
+    } as AurotroneConfig;
 
     await receiveConfigured(
       {
@@ -1069,7 +1069,7 @@ describe("handleFeishuMessage command authorization", () => {
     const refreshedCfg = {
       ...cfg,
       commands: { useAccessGroups: true },
-    } as ClawdbotConfig;
+    } as AurotroneConfig;
     computeCommandAccess.mockImplementation((_body, candidateCfg) => {
       return candidateCfg === refreshedCfg;
     });

@@ -1,7 +1,7 @@
 import {
   normalizeOptionalString,
   resolvePrimaryStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveSelectedModelFallbacksOverride } from "../config/model-input.js";
 import {
   resolveCollapsedSessionAuthPinSource,

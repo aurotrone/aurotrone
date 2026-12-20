@@ -1,5 +1,5 @@
-import type { ProgressCard, ProgressCardStep, SessionRunStatus } from "@o/gateway-protocol";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import type { ProgressCard, ProgressCardStep, SessionRunStatus } from "@aurotrone/gateway-protocol";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { t } from "../i18n/index.ts";
 import { registerSessionProgressEnglish } from "../i18n/locales/en-session-progress.ts";
 import type { SessionProgressCardRefreshState } from "../lib/session-progress-cards.ts";

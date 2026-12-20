@@ -110,11 +110,11 @@ describe("resolveRuntimeWorkerUrl", () => {
       const entry = {
         sourceWorkerName: "store.worker",
         distWorkerPath: "extensions/store/store.worker.js",
-        package: { name: "@o/store", distWorkerPath: "src/store.worker.js" },
+        package: { name: "@aurotrone/store", distWorkerPath: "src/store.worker.js" },
       };
       await writeFile(path.join(root, "package-store.json"), "{}");
       await link(path.join(root, "package-store.json"), path.join(root, "package.json"));
-      for (const packageName of ["aurotrone", "@o/store"]) {
+      for (const packageName of ["aurotrone", "@aurotrone/store"]) {
         await writeFile(path.join(root, "package.json"), JSON.stringify({ name: packageName }));
         for (const modulePath of ["dist/index.js", "dist/.setup/shared-abc.mjs"]) {
           const params = { ...entry, currentModuleUrl: fileUrl(root, modulePath) };

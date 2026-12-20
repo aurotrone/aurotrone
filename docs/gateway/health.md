@@ -235,7 +235,7 @@ switches; `rssKb` is VmRSS; `psi` is system-wide I/O, memory, and CPU pressure, 
 as some/full cumulative microseconds. Permission errors appear as `?EACCES` or
 `?EPERM`. Snapshots are best-effort and contain no syscall arguments, memory
 addresses, or user data. For stacks captured after a wait, see
-[slow reply preparation](https://github.com/o/o/blob/main/contributing/gateway/logging.md#slow-reply-preparation).
+[slow reply preparation](https://github.com/aurotrone/aurotrone/blob/main/contributing/gateway/logging.md#slow-reply-preparation).
 
 ## Uptime monitoring
 

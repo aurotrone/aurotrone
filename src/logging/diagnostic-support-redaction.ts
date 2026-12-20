@@ -1,9 +1,9 @@
 import { constants } from "node:os";
 import path from "node:path";
 import { getSystemErrorMap } from "node:util";
-import { isSensitiveUrlQueryParamName } from "@o/net-policy/redact-sensitive-url";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { isSensitiveUrlQueryParamName } from "@aurotrone/net-policy/redact-sensitive-url";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { valid as validVersion } from "semver";
 import { sanitizeForLog, stripAnsi } from "../../packages/terminal-core/src/ansi-strip.js";
 import { isSensitiveArgvFlag } from "../config/redact-argv.js";

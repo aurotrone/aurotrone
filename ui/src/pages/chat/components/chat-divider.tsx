@@ -1,4 +1,4 @@
-import { parseProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import { parseProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { JSX } from "@solidjs/web";
 import { createMemo, Errored, For, lazy, Loading, Match, Show, Switch } from "solid-js";
 import type { ModelCatalogEntry } from "../../../api/types.ts";

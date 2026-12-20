@@ -7,7 +7,7 @@ import {
   type Bytes,
   canonicalize,
   nativeMlDsa87,
-  prepareClawBinding,
+  prepareAuroBinding,
   signRegistrationLease,
   verifyOwnership,
   type RegistrationLeaseRequest,
@@ -15,7 +15,7 @@ import {
 } from "../../../packages/o-id-protocol/src/index.js";
 import { createOIdAuthority, type OIdAuthority } from "./authority.js";
 import type { EnrollRelay } from "./ceremony-relay.js";
-import { clearStoredClaw, readStoredClaw, writeStoredClaw, type StoredClaw } from "./claw-store.js";
+import { clearStoredAuro, readStoredAuro, writeStoredAuro, type StoredAuro } from "./auro-store.js";
 import type { ClientRecoveryTrustSource } from "./client-recovery-operations.js";
 import type { ClientTrust, ResetScheduler } from "./client-trust.js";
 import { createDeviceEnrollment } from "./device-enrollment.js";
@@ -41,7 +41,7 @@ import { createResetRelay, type CeremonyRelay } from "./reset-relay.js";
 import { resetSchedulePreview } from "./reset-schedule-preview.js";
 import type { BrowserChannelAdmission, BrowserChannelStart } from "./tunnel-channel-owner.js";
 export type LocalSetup = {
-  clawId: string;
+  auroId: string;
   generation: string;
   hostname: string;
   accountId: string;
@@ -96,7 +96,7 @@ export async function createLiveAuthority(
   const registration = inputs.exclusiveRegistration({
     pin() {
       const pinned = leasePin();
-      return pinned && { clawId: pinned.binding.clawId, bindingDigest: pinned.bindingDigest };
+      return pinned && { auroId: pinned.binding.auroId, bindingDigest: pinned.bindingDigest };
     },
     async sign(request: RegistrationLeaseRequest) {
       const pinned = leasePin(request.op === "release");
@@ -274,7 +274,7 @@ export async function createLiveAuthority(
     },
   };
   const registrationFor = registrationForRun(source);
-  function requireV2(record: StoredClaw) {
+  function requireV2(record: StoredAuro) {
     if (record.authority || record.binding || !record.client_trust) {
       throw new Error("Expected an Aurotrone ID v2 installation");
     }
@@ -283,11 +283,11 @@ export async function createLiveAuthority(
   const authority: OIdAuthority = createOIdAuthority(
     {
       async read() {
-        const stored = await readStoredClaw();
+        const stored = await readStoredAuro();
         return stored && requireV2(stored);
       },
-      clear: clearStoredClaw,
-      write: (record, ...rest) => writeStoredClaw(requireV2(record), ...rest),
+      clear: clearStoredAuro,
+      write: (record, ...rest) => writeStoredAuro(requireV2(record), ...rest),
       clientRecovery: source,
     },
     active,
@@ -297,7 +297,7 @@ export async function createLiveAuthority(
   const record = await authority.load();
   if (record?.client_trust) {
     const binding = await validateLiveTrust(record.client_trust, scopeDigest);
-    if (record.hostname !== binding.hostname || record.claw_id !== binding.clawId) {
+    if (record.hostname !== binding.hostname || record.auro_id !== binding.auroId) {
       throw new Error("Aurotrone ID installation does not match binding");
     }
     signer = await loadV2GatewaySigner(
@@ -314,7 +314,7 @@ export async function createLiveAuthority(
   const resetRelay =
     ceremony &&
     createResetRelay(ceremony.relay, {
-      clawId: () => trust()?.binding.clawId ?? null,
+      auroId: () => trust()?.binding.auroId ?? null,
       holder() {
         const lease = registration.status();
         return lease.state === "held" ? lease.holder : null;
@@ -482,7 +482,7 @@ export async function createLiveAuthority(
     if (!peers.length || peers.includes(serverKey) || new Set(peers).size !== peers.length) {
       return null;
     }
-    const { clawId, generation } = binding;
+    const { auroId, generation } = binding;
     const { bindingDigest } = stored.binding;
     if (
       createHash("sha256")
@@ -522,7 +522,7 @@ export async function createLiveAuthority(
       accepted,
       key,
       stored,
-      clawId,
+      auroId,
       generation,
       bindingDigest,
       isCurrent,
@@ -569,7 +569,7 @@ export async function createLiveAuthority(
       if (!current || current.accepted.serverKey !== serverKey) {
         return null;
       }
-      const { binding, accepted, key, stored, clawId, generation, bindingDigest } = current;
+      const { binding, accepted, key, stored, auroId, generation, bindingDigest } = current;
       const subject = stored.subjects.find((s) => s.devices.some((d) => d.peerKey === clientKey));
       const node = stored.nodes?.find((n) => n.peerKey === clientKey);
       const device = node ?? subject?.devices.find((d) => d.peerKey === clientKey);
@@ -639,7 +639,7 @@ export async function createLiveAuthority(
       }
       const admitted = Object.freeze({
         v: 2 as const,
-        clawId,
+        auroId,
         generation,
         bindingDigest,
         ...grant,
@@ -660,19 +660,19 @@ export async function createLiveAuthority(
         },
       };
     },
-    async retire(clawId: string) {
+    async retire(auroId: string) {
       const assertRetired = () => {
         const lease = registration.status();
-        if (lease.state !== "unlinked" || lease.clawId !== clawId) {
-          throw new Error("Discovery has not retired this claw");
+        if (lease.state !== "unlinked" || lease.auroId !== auroId) {
+          throw new Error("Discovery has not retired this auro");
         }
       };
       assertRetired();
-      if (trust()?.binding.clawId !== clawId) {
+      if (trust()?.binding.auroId !== auroId) {
         return;
       }
       resetRelay?.retire();
-      if (await authority.retireClientTrust(clawId, assertRetired)) {
+      if (await authority.retireClientTrust(auroId, assertRetired)) {
         attempt = undefined;
         signer = staged = retiring = undefined;
       }
@@ -714,8 +714,8 @@ export async function createLiveAuthority(
       if (!equal(keys, { ownerKey, rootPin, recoveryKey })) {
         return null;
       }
-      const { accountId, grantId, clawId, hostname, generation, audience } = context;
-      const identity = { accountId, clawId, generation, rootPin, role: "owner" as const };
+      const { accountId, grantId, auroId, hostname, generation, audience } = context;
+      const identity = { accountId, auroId, generation, rootPin, role: "owner" as const };
       const candidate: Attempt = {
         connection,
         context,
@@ -758,7 +758,7 @@ export async function createLiveAuthority(
       ) {
         return false;
       }
-      const plan = await prepareClawBinding(approval.request);
+      const plan = await prepareAuroBinding(approval.request);
       if (
         !(await verifyOwnership(plan.owner, plan.binding.ownerKey, ownerProof, nativeMlDsa87)) ||
         !approved(candidate, approval)
@@ -804,7 +804,7 @@ export async function createLiveAuthority(
       ) {
         return;
       }
-      const { clawId } = stored.binding;
+      const { auroId } = stored.binding;
       const held = registrationFor(stored.binding);
       if (!held) {
         return;
@@ -815,13 +815,13 @@ export async function createLiveAuthority(
           throw new Error("Join registration changed");
         }
       };
-      const mail = await relay.listJoins(clawId, lease.holder, signal);
+      const mail = await relay.listJoins(auroId, lease.holder, signal);
       for (const item of mail) {
         guard();
         const result = await authority.liveMembership.receive(item, guard);
         if (result) {
           guard();
-          await relay.postJoinResult(clawId, lease.holder, item.requestId, result, signal);
+          await relay.postJoinResult(auroId, lease.holder, item.requestId, result, signal);
         }
       }
     },

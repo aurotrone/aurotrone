@@ -1,6 +1,6 @@
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { MANIFEST_KEY } from "../compat/legacy-names.js";
 import type { OConfig } from "../config/config.js";
 import { readRegularFile, statRegularFile } from "../infra/fs-safe.js";

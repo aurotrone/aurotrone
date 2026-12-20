@@ -14,8 +14,8 @@ Adds Mistral model provider support to O.
 
 ## Distribution
 
-- Package: `@o/mistral-provider`
-- Install route: npm or ClawHub: `@o/mistral-provider`
+- Package: `@aurotrone/mistral-provider`
+- Install route: npm or AuroHub: `@aurotrone/mistral-provider`
 
 ## Surface
 

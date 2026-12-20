@@ -1,4 +1,4 @@
-import type { TtsSpeakResult } from "@o/gateway-protocol";
+import type { TtsSpeakResult } from "@aurotrone/gateway-protocol";
 import { chunkText } from "../../../packages/markdown-core/src/chunk-text.js";
 import type { GatewayBrowserClient } from "../api/gateway.ts";
 import { speechPlaybackBlob } from "./speech-playback.runtime.ts";

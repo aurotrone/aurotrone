@@ -3,7 +3,7 @@ package ai.o.app.ui.chat
 import ai.o.app.chat.ChatSessionEntry
 import ai.o.app.chat.ChatSwarmGroup
 import ai.o.app.chat.buildChatSwarmGroups
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -45,7 +45,7 @@ class ChatSwarmHeaderLayoutTest {
     assertEquals(label, groups.single().label)
     composeRule.setContent {
       CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, scale.value)) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           Box(Modifier.width(width.value.dp).padding(horizontal = 16.dp)) {
             ChatSwarmProgress(groups)
           }
@@ -71,7 +71,7 @@ class ChatSwarmHeaderLayoutTest {
   fun shortGroupKeepsInlineCountsAndReflectsWorkerCompletion() {
     val rows = mutableStateOf(groups("qa"))
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         Box(Modifier.width(360.dp).padding(horizontal = 16.dp)) {
           ChatSwarmProgress(rows.value)
         }

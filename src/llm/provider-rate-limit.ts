@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { clampPositiveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { clampPositiveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { FailoverError } from "../agents/failover/error.js";
 import { isRateLimitErrorMessage } from "../agents/failover/message-patterns.js";
 import {

@@ -83,7 +83,7 @@ describe("managed npm root peer repair", () => {
     async ({ workTimeoutMs, expectedTimeoutMs }) => {
       const npmRoot = await makeTempRoot();
       await fs.mkdir(path.join(npmRoot, "node_modules", "aurotrone"), { recursive: true });
-      await writeManagedPeerMetadata(npmRoot, "2026.5.4", "@o/discord", "2026.5.4");
+      await writeManagedPeerMetadata(npmRoot, "2026.5.4", "@aurotrone/discord", "2026.5.4");
       await writeFixtureJson(path.join(npmRoot, "node_modules", "aurotrone", "package.json"), {
         name: "aurotrone",
         version: "2026.5.4",
@@ -113,7 +113,7 @@ describe("managed npm root peer repair", () => {
         }),
       );
 
-      await expectPeerMetadataRemoved(npmRoot, "@o/discord", "2026.5.4");
+      await expectPeerMetadataRemoved(npmRoot, "@aurotrone/discord", "2026.5.4");
       await expectPathMissing(path.join(npmRoot, "node_modules", "aurotrone"));
     },
   );

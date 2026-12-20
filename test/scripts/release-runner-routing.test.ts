@@ -47,7 +47,7 @@ it.each([
 it("keeps credentialed publishers on GitHub-hosted runners despite a reservation", () => {
   const publishers = `
     o-release-publish o-release-promote o-npm-release plugin-npm-release
-    plugin-clawhub-release plugin-clawhub-new plugin-clawhub-postpublish docker-release
+    plugin-aurohub-release plugin-aurohub-new plugin-aurohub-postpublish docker-release
     vercel-container-registry-publish
   `
     .trim()

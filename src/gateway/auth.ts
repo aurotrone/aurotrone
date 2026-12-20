@@ -2,7 +2,7 @@ import type { IncomingMessage } from "node:http";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { isRedactedSecretValue } from "../config/redact-sentinel.js";
 import type { GatewayAuthConfig, GatewayTrustedProxyConfig } from "../config/types.gateway.js";
 import type { OConfig } from "../config/types.o.js";
@@ -53,7 +53,7 @@ import {
 } from "./trusted-proxy-delegation.js";
 export { resolveGatewayAuth, type ResolvedGatewayAuth } from "./auth-resolve.js";
 const LEGACY_AUROTRONE_ENV_NOTE =
-  " Legacy CLAWDBOT_* and MOLTBOT_* environment variables are ignored; use AUROTRONE_* names.";
+  " Legacy AUROTRONE_* and AUROBOT_* environment variables are ignored; use AUROTRONE_* names.";
 
 export type GatewayAuthResult = {
   ok: boolean;

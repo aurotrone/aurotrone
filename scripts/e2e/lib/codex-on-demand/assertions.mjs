@@ -34,8 +34,8 @@ if (!codexRecord) {
 if (codexRecord.source !== "npm") {
   throw new Error(`expected npm codex install record, got ${codexRecord.source}`);
 }
-if (!codexRecord.spec?.includes("@o/codex")) {
-  throw new Error(`expected @o/codex install spec, got ${codexRecord.spec}`);
+if (!codexRecord.spec?.includes("@aurotrone/codex")) {
+  throw new Error(`expected @aurotrone/codex install spec, got ${codexRecord.spec}`);
 }
 
 const npmRoot = managedNpmRoot();
@@ -47,14 +47,14 @@ assertPathInside(npmRoot, installPath, "codex install path");
 
 const codexPackageJson = path.join(installPath, "package.json");
 if (!fs.existsSync(codexPackageJson)) {
-  throw new Error(`missing npm-installed @o/codex package: ${codexPackageJson}`);
+  throw new Error(`missing npm-installed @aurotrone/codex package: ${codexPackageJson}`);
 }
 const codexPackage = readJson(codexPackageJson);
-if (codexPackage.name !== "@o/codex") {
+if (codexPackage.name !== "@aurotrone/codex") {
   throw new Error(`unexpected codex package name: ${codexPackage.name}`);
 }
 
-const npmProjectRoot = npmProjectRootForInstalledPackage(installPath, "@o/codex");
+const npmProjectRoot = npmProjectRootForInstalledPackage(installPath, "@aurotrone/codex");
 const openAiCodexPackageJson = findPackageJson("@openai/codex", [
   installPath,
   npmProjectRoot,

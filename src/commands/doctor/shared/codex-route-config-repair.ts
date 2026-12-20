@@ -1,5 +1,5 @@
-import { AGENT_MODEL_CONFIG_KEYS } from "@o/model-catalog-core/configured-model-refs";
-import { asOptionalRecord as asMutableRecord } from "@o/normalization-core/record-coerce";
+import { AGENT_MODEL_CONFIG_KEYS } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { asOptionalRecord as asMutableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfigWithLegacyRoster } from "../../../config/legacy.roster.js";
 import type { OConfig } from "../../../config/types.o.js";
 import { listMutableCodexRouteAgentEntries } from "./codex-route-agent-entries.js";

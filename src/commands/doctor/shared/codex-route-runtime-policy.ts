@@ -1,7 +1,7 @@
-import { AGENT_MODEL_CONFIG_KEYS } from "@o/model-catalog-core/configured-model-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asOptionalRecord as asMutableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString as normalizeString } from "@o/normalization-core/string-coerce";
+import { AGENT_MODEL_CONFIG_KEYS } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asOptionalRecord as asMutableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString as normalizeString } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeOptionalAgentRuntimeId } from "../../../agents/agent-runtime-id.js";
 import { resolveModelRuntimePolicy } from "../../../agents/model-runtime-policy.js";
 import { ensureRecord } from "../../../config/legacy.shared.js";

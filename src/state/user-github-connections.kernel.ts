@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
 import type { EngineConnection } from "../infra/sql-connection.js";
 import { registerSecretValueForRedaction } from "../logging/secret-redaction-registry.js";
 import {

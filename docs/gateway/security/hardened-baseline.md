@@ -45,7 +45,7 @@ Treat these controls as defense in depth that reduces direct capability for a re
 
 ## Business cases with separate IT administration
 
-The [business-agent example](https://github.com/o/o/blob/main/examples/business-agent/aurotrone.json5) separates two lanes on an identity-backed Gateway:
+The [business-agent example](https://github.com/aurotrone/aurotrone/blob/main/examples/business-agent/aurotrone.json5) separates two lanes on an identity-backed Gateway:
 
 - **Case work:** both a caseworker and an IT operator assign work to `cases`. Its file tools can write case output in a private per-session sandbox, not the canonical instructions directory. Children run as the same agent in their own sandboxes; return results to the parent rather than assuming a shared filesystem.
 - **Administration:** assign the `it` role to verified IT profiles using your existing owner connection. Manage config and secrets directly from the Control UI or administrator CLI. There is no privileged IT agent for cases to summon.

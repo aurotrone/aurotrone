@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { ProcSafeError } from "@o/proc-safe/errors";
-import type { ProcessAncestry } from "@o/proc-safe/identity";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
+import type { ProcessAncestry } from "@aurotrone/proc-safe/identity";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { runNodeScript } from "../../test/helpers/run-node-script.js";
@@ -25,11 +25,11 @@ import { createManagedHandoffLeaseStore } from "./update-managed-service-handoff
 import { parseManagedHandoffLeasePayload } from "./update-managed-service-handoff-schema.js";
 
 const { readProcessAncestry, readProcessIdentity } = vi.hoisted(() => ({
-  readProcessAncestry: vi.fn<typeof import("@o/proc-safe/identity").readProcessAncestry>(),
-  readProcessIdentity: vi.fn<typeof import("@o/proc-safe/identity").readProcessIdentity>(),
+  readProcessAncestry: vi.fn<typeof import("@aurotrone/proc-safe/identity").readProcessAncestry>(),
+  readProcessIdentity: vi.fn<typeof import("@aurotrone/proc-safe/identity").readProcessIdentity>(),
 }));
-vi.mock("@o/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/identity")>()),
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/identity")>()),
   readProcessAncestry,
   readProcessIdentity,
 }));

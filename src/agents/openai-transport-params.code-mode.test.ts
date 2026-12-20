@@ -1,7 +1,7 @@
 import {
   assertCodeModeResponsesToolSurface,
   enforceCodeModeResponsesToolSurface,
-} from "@o/ai/transports";
+} from "@aurotrone/ai/transports";
 import { describe, expect, it } from "vitest";
 
 describe("OpenAI Code Mode direct tools", () => {

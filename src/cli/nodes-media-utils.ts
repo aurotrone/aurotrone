@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
-import { extnameFromAnyPath } from "@o/media-core/file-name";
+import { extnameFromAnyPath } from "@aurotrone/media-core/file-name";
 import { resolvePreferredOTmpDir } from "../infra/tmp-o-dir.js";
 
 function normalizeMediaExtension(value: string): string | undefined {

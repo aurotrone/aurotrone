@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { note } from "../../packages/terminal-core/src/note.js";
 import type { OConfig } from "../config/types.o.js";
@@ -75,7 +75,7 @@ function managedFixture(options: Parameters<typeof createManagedNpmPlugin>[0]) {
 function bundledParams(stateDir: string, rootDir: string, id: string, version: string) {
   return {
     stateDir,
-    candidates: [createBundledCandidate({ rootDir, id, packageName: `@o/${id}`, version })],
+    candidates: [createBundledCandidate({ rootDir, id, packageName: `@aurotrone/${id}`, version })],
     env: hermeticEnv(),
     config: { plugins: { allow: [id], entries: { [id]: { enabled: true, config: {} } } } },
   };
@@ -88,7 +88,7 @@ function createBundledNpmFixture(options: { version?: string; packageLock?: bool
   const managed = managedFixture({
     stateDir,
     id: "bundled-demo",
-    packageName: "@o/bundled-demo",
+    packageName: "@aurotrone/bundled-demo",
     version: options.version ?? "2026.5.2",
     packageLock: options.packageLock,
   });
@@ -248,7 +248,7 @@ describe("maybeRepairPluginRegistryState", () => {
     expect(staleIssue).toMatchObject({
       kind: "stale-managed-npm-bundled-plugin",
       pluginId: "bundled-demo",
-      packageName: "@o/bundled-demo",
+      packageName: "@aurotrone/bundled-demo",
       packageDir: managed.packageDir,
       version: "2026.5.2",
     });
@@ -337,7 +337,7 @@ describe("maybeRepairPluginRegistryState", () => {
       ...createBundledCandidate({
         rootDir: pluginDir,
         id: "demo",
-        packageName: "@o/demo",
+        packageName: "@aurotrone/demo",
         version: "2026.4.25",
         bundledDist: true,
       }),
@@ -345,7 +345,7 @@ describe("maybeRepairPluginRegistryState", () => {
     };
     fs.writeFileSync(
       path.join(pluginDir, "package.json"),
-      JSON.stringify({ name: "@o/demo", version: "2026.4.25", aurotrone: { build } }),
+      JSON.stringify({ name: "@aurotrone/demo", version: "2026.4.25", aurotrone: { build } }),
     );
     const prompter = createDoctorPrompter({
       runtime: { log: vi.fn(), error: vi.fn(), exit: vi.fn() },
@@ -402,7 +402,7 @@ describe("maybeRepairPluginRegistryState", () => {
     expect(vi.mocked(note).mock.calls.join("\n")).toContain(
       "Managed npm plugin packages shadow bundled plugins",
     );
-    expect(vi.mocked(note).mock.calls.join("\n")).toContain("@o/bundled-demo@2026.5.2");
+    expect(vi.mocked(note).mock.calls.join("\n")).toContain("@aurotrone/bundled-demo@2026.5.2");
     expect(fs.existsSync(managed.packageDir)).toBe(true);
   });
 
@@ -462,7 +462,7 @@ describe("maybeRepairPluginRegistryState", () => {
     {
       name: "source-external",
       pluginId: "external-demo",
-      packageName: "@o/external-demo",
+      packageName: "@aurotrone/external-demo",
       bundledDist: false,
       missingEntry: false,
       missingSourceEntry: false,
@@ -470,7 +470,7 @@ describe("maybeRepairPluginRegistryState", () => {
     {
       name: "partial catalog-owned external",
       pluginId: "google-meet",
-      packageName: "@o/google-meet",
+      packageName: "@aurotrone/google-meet",
       bundledDist: undefined,
       missingEntry: true,
       missingSourceEntry: false,
@@ -478,7 +478,7 @@ describe("maybeRepairPluginRegistryState", () => {
     {
       name: "healthy catalog-owned external beside a broken source copy",
       pluginId: "google-meet",
-      packageName: "@o/google-meet",
+      packageName: "@aurotrone/google-meet",
       bundledDist: undefined,
       missingEntry: false,
       missingSourceEntry: true,
@@ -612,7 +612,7 @@ describe("maybeRepairPluginRegistryState", () => {
     expect(persisted.installRecords["bundled-demo"]).toMatchObject({
       source: "npm",
       installPath: managed.packageDir,
-      resolvedName: "@o/bundled-demo",
+      resolvedName: "@aurotrone/bundled-demo",
       resolvedVersion: "2026.5.2",
     });
     expect(vi.mocked(note).mock.calls.join("\n")).not.toContain(
@@ -647,7 +647,7 @@ describe("maybeRepairPluginRegistryState", () => {
         pluginId: "bundled-demo",
         rootDir: bundledDir,
         origin: "bundled",
-        packageName: "@o/bundled-demo",
+        packageName: "@aurotrone/bundled-demo",
         packageVersion: "2026.5.3",
       }),
     ]);
@@ -670,7 +670,7 @@ describe("maybeRepairPluginRegistryState", () => {
             pluginId: "discord",
             rootDir: bundledDir,
             origin: "bundled",
-            packageName: "@o/discord",
+            packageName: "@aurotrone/discord",
             packageVersion: "2026.5.20-beta.1",
           }),
         ]);
@@ -697,8 +697,8 @@ describe("maybeRepairPluginRegistryState", () => {
       fs.readFileSync(path.join(managed.npmRoot, "package-lock.json"), "utf8"),
     );
     expect(packageLock.packages[""].dependencies).toEqual({ "other-plugin": "1.0.0" });
-    expect(packageLock.packages).not.toHaveProperty("node_modules/@o/bundled-demo");
-    expect(packageLock.dependencies).not.toHaveProperty("@o/bundled-demo");
+    expect(packageLock.packages).not.toHaveProperty("node_modules/@aurotrone/bundled-demo");
+    expect(packageLock.dependencies).not.toHaveProperty("@aurotrone/bundled-demo");
     expect(packageLock.dependencies).toHaveProperty("other-plugin");
   });
 
@@ -756,7 +756,7 @@ describe("maybeRepairPluginRegistryState", () => {
 
   it("preserves payload and record state for a non-bundled external plugin", async () => {
     const stateDir = makeTempDir();
-    const packageName = "@o/external-demo";
+    const packageName = "@aurotrone/external-demo";
     const version = "2026.5.2";
     const { packageDir, persistIndex } = managedFixture({
       stateDir,
@@ -789,10 +789,10 @@ describe("maybeRepairPluginRegistryState", () => {
 
 describe("doctor official plugin provenance", () => {
   const pluginId = "diagnostics-otel";
-  const packageName = "@o/diagnostics-otel";
+  const packageName = "@aurotrone/diagnostics-otel";
   const legacyRecord: PluginInstallRecord = {
-    source: "clawhub",
-    spec: `clawhub:${packageName}@2026.7.2`,
+    source: "aurohub",
+    spec: `aurohub:${packageName}@2026.7.2`,
   };
 
   async function createProvenanceFixture(record = legacyRecord) {
@@ -809,7 +809,7 @@ describe("doctor official plugin provenance", () => {
     };
   }
 
-  it("persists missing ClawHub authority from a proven official record", async () => {
+  it("persists missing AuroHub authority from a proven official record", async () => {
     const { stateDir, params } = await createProvenanceFixture();
     expect(
       isTrustedOfficialPluginInstallRecord({ pluginId, packageName, record: legacyRecord }),
@@ -821,8 +821,8 @@ describe("doctor official plugin provenance", () => {
     const record = persisted.installRecords[pluginId]!;
     expect(record).toEqual({
       ...legacyRecord,
-      clawhubUrl: "https://clawhub.ai",
-      clawhubChannel: "official",
+      aurohubUrl: "https://aurohub.ai",
+      aurohubChannel: "official",
     });
     expect(isTrustedOfficialPluginInstallRecord({ pluginId, packageName, record })).toBe(true);
 
@@ -835,16 +835,16 @@ describe("doctor official plugin provenance", () => {
   it.each([
     { name: "path source", record: { ...legacyRecord, source: "path" } },
     { name: "local source path", record: { ...legacyRecord, sourcePath: "/tmp/local-plugin" } },
-    { name: "missing URL only", record: { ...legacyRecord, clawhubChannel: "official" } },
-    { name: "missing channel only", record: { ...legacyRecord, clawhubUrl: "https://clawhub.ai" } },
-    { name: "custom host", record: { ...legacyRecord, clawhubUrl: "https://example.invalid" } },
-    { name: "community channel", record: { ...legacyRecord, clawhubChannel: "community" } },
+    { name: "missing URL only", record: { ...legacyRecord, aurohubChannel: "official" } },
+    { name: "missing channel only", record: { ...legacyRecord, aurohubUrl: "https://aurohub.ai" } },
+    { name: "custom host", record: { ...legacyRecord, aurohubUrl: "https://example.invalid" } },
+    { name: "community channel", record: { ...legacyRecord, aurohubChannel: "community" } },
     { name: "conflicting identity", record: { ...legacyRecord, resolvedName: "@vendor/acpx" } },
     {
       name: "npm-only catalog identity",
-      record: { source: "clawhub", spec: "clawhub:@o/acpx" },
+      record: { source: "aurohub", spec: "aurohub:@aurotrone/acpx" },
     },
-    { name: "unlisted spec", record: { source: "clawhub", spec: "clawhub:@vendor/acpx" } },
+    { name: "unlisted spec", record: { source: "aurohub", spec: "aurohub:@vendor/acpx" } },
   ] satisfies Array<{ name: string; record: PluginInstallRecord }>)(
     "preserves unproven $name for reinstall instead of inventing authority",
     async ({ record }) => {

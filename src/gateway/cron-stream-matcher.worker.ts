@@ -1,4 +1,4 @@
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { serveWorkerTasks } from "../infra/worker-task-server.js";
 
 serveWorkerTasks<boolean>((input) => {

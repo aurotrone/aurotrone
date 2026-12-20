@@ -1,4 +1,4 @@
-import { definePage } from "@o/uirouter";
+import { definePage } from "@aurotrone/uirouter";
 import { routePageSpec } from "../../app-route-paths.ts";
 import type { ApplicationContext } from "../../app/context.ts";
 import { ShellLayoutBoundary } from "../../app/shell-layout-traits-solid.tsx";

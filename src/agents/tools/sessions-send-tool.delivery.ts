@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionPermissionMode } from "../../../packages/gateway-protocol/src/schema/sessions-row.js";
 import { appendSessionTranscriptReport } from "../../config/sessions/session-accessor.js";
 import { runWithoutOwnedSessionTranscriptWrites } from "../../config/sessions/transcript-write-context-store.js";

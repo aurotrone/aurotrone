@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { setTimeout } from "node:timers/promises";
-import { retainCurrentWorkerNativeSection } from "@o/worker-runtime/worker";
+import { retainCurrentWorkerNativeSection } from "@aurotrone/worker-runtime/worker";
 import { hasErrnoCode } from "./errno.js";
 import { settleWithCleanup } from "./error-graph-internal.js";
 import { acquireFileLock, type FileLockHandle } from "./file-lock.js";

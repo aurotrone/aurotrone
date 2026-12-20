@@ -105,13 +105,13 @@ function runCloseout(options: {
 import { appendFileSync, readFileSync } from 'node:fs';
 const args = process.argv.slice(2);
 if (args[0] === 'browse') {
-  console.log('https://github.com/o/o');
+  console.log('https://github.com/aurotrone/aurotrone');
   process.exit(0);
 }
 const endpoint = args.find(arg => arg.startsWith('repos/'));
 if (args[0] !== 'api') throw new Error('Unexpected GitHub command: ' + args.join(' '));
 const metadata = JSON.parse(readFileSync('metadata.json', 'utf8'));
-const repository = { id: 1, node_id: 'fixture-repo', full_name: 'o/o', html_url: 'https://github.com/o/o' };
+const repository = { id: 1, node_id: 'fixture-repo', full_name: 'o/o', html_url: 'https://github.com/aurotrone/aurotrone' };
 let value;
 if (endpoint === 'repos/o/o') value = repository;
 else if (endpoint === 'repos/o/o/pulls/42') {
@@ -185,13 +185,13 @@ describe("release closeout prepare gates", () => {
     const { result, repo } = runCloseout({
       split: true,
       afterFiles: {
-        "CHANGELOG/2026.9.1.md": releaseSection("2026.9.1") + record,
-        "CHANGELOG/records/2026.9.1.md": "## 2026.9.1\n\n" + record,
+        "CHANGELOG.md": releaseSection("2026.9.1") + record,
+        "CHANGELOG.md2026.9.1.md": "## 2026.9.1\n\n" + record,
       },
     });
     expect(result.status, result.stdout + result.stderr).toBe(0);
     expect(result.stdout).toContain("changelog_only=true");
-    expect(readFileSync(join(repo, "CHANGELOG/2026.9.1.md"), "utf8")).toBe(
+    expect(readFileSync(join(repo, "CHANGELOG.md"), "utf8")).toBe(
       releaseSection("2026.9.1") + record,
     );
   });
@@ -213,14 +213,14 @@ describe("release closeout prepare gates", () => {
     ],
     [
       "older release",
-      changedFile("CHANGELOG/2026.8.31.md", history.replace("Previous", "Changed")),
+      changedFile("CHANGELOG.md", history.replace("Previous", "Changed")),
     ],
-    ["unrelated file", changedFile("CHANGELOG/notes.md", "unrelated\n")],
+    ["unrelated file", changedFile("CHANGELOG.md", "unrelated\n")],
     ["index rewrite", changedFile("CHANGELOG.md", "# Rewritten index\n")],
     [
       "mismatched record",
       changedFile(
-        "CHANGELOG/records/2026.9.1.md",
+        "CHANGELOG.md2026.9.1.md",
         "## 2026.9.1\n\n### Complete contribution record\n\n- Lost credit.\n",
       ),
     ],
@@ -230,7 +230,7 @@ describe("release closeout prepare gates", () => {
       "frozen record",
       {
         ...changedFile(
-          "CHANGELOG/records/2026.9.1.md",
+          "CHANGELOG.md2026.9.1.md",
           "## 2026.9.1\n\n" + record.replace("alice", "bob"),
         ),
         branch: "fix/record",

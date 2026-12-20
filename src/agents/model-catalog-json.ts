@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ModelDefinitionConfig, ModelProviderConfig } from "../config/types.models.js";
 import { modelTransportRoutesPhysicallyMatch } from "./model-compat-catalog.js";
 

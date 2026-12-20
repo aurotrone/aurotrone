@@ -110,7 +110,7 @@ public struct OIDNodeEnrollmentClient: Sendable {
         }
         let response = try await call(
             origin: enrollment.discoveryOrigin,
-            clawID: previous.clawID,
+            auroID: previous.auroID,
             identity: identity,
             mail: nil)
         guard (200...299).contains(response.status) else {
@@ -154,17 +154,17 @@ public struct OIDNodeEnrollmentClient: Sendable {
             "to": .string("gateway"),
             "payload": .object(["kind": .string("node_redemption"), "redemption": redemption]),
         ]).encoded
-        try await self.deliverRedemption(body, origin: origin, clawID: link.clawID, identity: identity)
+        try await self.deliverRedemption(body, origin: origin, auroID: link.auroID, identity: identity)
         var delay: UInt64 = 1
         let started = self.now()
         while true {
             try Task.checkCancellation()
             guard self.now() - started < 3600 else { throw OIDNodeEnrollmentError.timeout }
-            let response = try await call(origin: origin, clawID: link.clawID, identity: identity, mail: nil)
+            let response = try await call(origin: origin, auroID: link.auroID, identity: identity, mail: nil)
             if (200...299).contains(response.status) {
                 try await self.trustStore.prepareEnrollment(.init(
                     hostname: link.hostname,
-                    clawID: link.clawID,
+                    auroID: link.auroID,
                     rootFingerprint: link.rootFingerprint,
                     discoveryOrigin: origin,
                     response: response.body,
@@ -195,14 +195,14 @@ public struct OIDNodeEnrollmentClient: Sendable {
     private func deliverRedemption(
         _ body: Data,
         origin: URL,
-        clawID: String,
+        auroID: String,
         identity: OIDNodeIdentity) async throws
     {
         var delay: UInt64 = 1
         for attempt in 0..<5 {
             var retry: UInt64 = 0
             do {
-                let response = try await call(origin: origin, clawID: clawID, identity: identity, mail: body)
+                let response = try await call(origin: origin, auroID: auroID, identity: identity, mail: body)
                 if (200...299).contains(response.status) { return }
                 guard [429, 503].contains(response.status), attempt < 4 else {
                     throw OIDNodeEnrollmentError.discoveryRejected(response.status)
@@ -227,9 +227,9 @@ public struct OIDNodeEnrollmentClient: Sendable {
         }
     }
 
-    private func call(origin: URL, clawID: String, identity: OIDNodeIdentity, mail: Data?) async throws
+    private func call(origin: URL, auroID: String, identity: OIDNodeIdentity, mail: Data?) async throws
     -> OIDNodeEnrollmentHTTPResponse {
-        let path = "/v1/claws/\(clawID)/" + (mail == nil ? "node/descriptor" : "mailbox/node")
+        let path = "/v1/auros/\(auroID)/" + (mail == nil ? "node/descriptor" : "mailbox/node")
         guard let url = URL(string: path, relativeTo: origin)?.absoluteURL else {
             throw OIDNodeEnrollmentError.invalidLink
         }
@@ -257,7 +257,7 @@ public struct OIDNodeEnrollmentClient: Sendable {
         now: Int64) throws -> OIDCanonicalJSON
     {
         let parts: [String: OIDCanonicalJSON] = [
-            "claw_id": .string(link.clawID),
+            "auro_id": .string(link.auroID),
             "invite_id": .string(link.inviteID),
             "peer_key": .string(identity.peerKey),
         ]
@@ -294,7 +294,7 @@ public struct OIDNodeEnrollmentClient: Sendable {
         description: OIDNodeEnrollmentDescription) -> String
     {
         let parts = OIDCanonicalJSON.object([
-            "claw_id": .string(link.clawID),
+            "auro_id": .string(link.auroID),
             "invite_id": .string(link.inviteID),
             "peer_key": .string(peerKey),
             "description": description.json,

@@ -5,7 +5,7 @@ import {
   type ListToolsResult,
 } from "@modelcontextprotocol/client";
 import { AppBridge } from "@modelcontextprotocol/ext-apps/app-bridge";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { z } from "zod";
 import type { ApplicationContext } from "../app/context.ts";
 import {

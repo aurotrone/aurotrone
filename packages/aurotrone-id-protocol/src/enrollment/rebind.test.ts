@@ -24,8 +24,8 @@ async function preparation(
   published: RebindPreparation["published"] = { error: "not_found", detail: "not registered" },
 ): Promise<RebindPreparation> {
   return {
-    claw_id: "c".repeat(32),
-    hostname: "studio-k7x2q.claws.example.test",
+    auro_id: "c".repeat(32),
+    hostname: "studio-k7x2q.auros.example.test",
     root_pub: formatEd25519PublicKey(root.publicKey),
     k_srv: key(),
     k_gw: gw(),
@@ -40,7 +40,7 @@ async function publishedAt(prep: RebindPreparation, seq: number, signer: Stateme
   const binding = await signStatement(
     "ServerBinding",
     {
-      claw_id: prep.claw_id,
+      auro_id: prep.auro_id,
       hostname: prep.hostname,
       k_srv: key(),
       k_gw: gw(),
@@ -53,7 +53,7 @@ async function publishedAt(prep: RebindPreparation, seq: number, signer: Stateme
   return {
     descriptor: {
       v: 1,
-      claw_id: prep.claw_id,
+      auro_id: prep.auro_id,
       transport: "iroh",
       relay_url: "https://relay.example.test/",
       root_pub: prep.root_pub,
@@ -77,7 +77,7 @@ describe("re-bind signing", () => {
       throw new Error("refused");
     }
     expect(signed.binding.body).toMatchObject({
-      claw_id: prep.claw_id,
+      auro_id: prep.auro_id,
       hostname: prep.hostname,
       k_srv: prep.k_srv,
       k_gw: prep.k_gw,
@@ -88,7 +88,7 @@ describe("re-bind signing", () => {
     ).toMatchObject({ ok: true });
   });
 
-  it("refuses a kit for another claw and signs nothing", async () => {
+  it("refuses a kit for another auro and signs nothing", async () => {
     const prep = await preparation((await kit()).root);
     expect(await signRebind(prep, (await kit()).text)).toMatchObject({
       ok: false,

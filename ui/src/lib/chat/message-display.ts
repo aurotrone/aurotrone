@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { t } from "../../i18n/index.ts";
 import { stripThinkingTags } from "../strip-thinking-tags.ts";
 import type { NormalizedMessage } from "./chat-types.ts";

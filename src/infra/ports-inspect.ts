@@ -1,11 +1,11 @@
 import net from "node:net";
 import os from "node:os";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import pMap from "p-map";
 import { runCommandWithTimeout } from "../process/exec.js";
 import { buildPortHints } from "./ports-format.js";
@@ -530,7 +530,7 @@ export async function localListenerHasArgument(
   }
   const { entries } = await readPortListeners(port, signal);
   signal?.throwIfAborted();
-  const { readProcessCommand } = await import("@o/proc-safe/inspect");
+  const { readProcessCommand } = await import("@aurotrone/proc-safe/inspect");
   return entries.some((listener) => {
     const pid = listener.pid;
     if (!pid || !listenerMatchesHost(listener, port, host)) {

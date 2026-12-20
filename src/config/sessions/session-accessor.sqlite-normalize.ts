@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { SessionEntry } from "./types.js";
 
-export { normalizeNullableString as normalizeText } from "@o/normalization-core/string-coerce";
+export { normalizeNullableString as normalizeText } from "@aurotrone/normalization-core/string-coerce";
 
 export function createFallbackSessionEntry(patch: Partial<SessionEntry>): SessionEntry {
   const now = Date.now();

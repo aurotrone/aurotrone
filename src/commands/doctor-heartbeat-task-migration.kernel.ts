@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { tryResolveCronJobEffectiveAgentId } from "../cron/agent-id.js";
 import {
   readDefaultProactiveJobReceiptInDatabase,

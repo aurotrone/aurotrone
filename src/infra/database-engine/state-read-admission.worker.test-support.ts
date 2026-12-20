@@ -1,7 +1,7 @@
 import { channel } from "node:diagnostics_channel";
 import { once } from "node:events";
 import { MessagePort, parentPort, workerData } from "node:worker_threads";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { legacySessionMigrationReadOperations } from "../../config/sessions/legacy-main-session-ledger.read.worker.js";
 import {
   ensureStatePostgresFragment,

@@ -7,7 +7,7 @@ import { TemplatePluginIcon } from "./template-plugin-icon.tsx";
 import type { TemplateCatalogIntegration } from "./templates-catalog-client.ts";
 import type { TemplatesCatalogViewProps } from "./templates-catalog-view-props.ts";
 
-type Plugin = Extract<TemplateCatalogIntegration, { kind: "plugin"; source: "clawhub" }>;
+type Plugin = Extract<TemplateCatalogIntegration, { kind: "plugin"; source: "aurohub" }>;
 
 export function createTemplatePluginDialog(view: () => TemplatesCatalogViewProps) {
   const [selected, select] = createSignal<Plugin>();
@@ -29,7 +29,7 @@ export function createTemplatePluginDialog(view: () => TemplatesCatalogViewProps
         const href = () => {
           const owner = handle();
           return owner
-            ? `https://clawhub.ai/${encodeURIComponent(owner)}/plugins/${encodeURIComponent(scoped?.[2] ?? item.ref)}`
+            ? `https://aurohub.ai/${encodeURIComponent(owner)}/plugins/${encodeURIComponent(scoped?.[2] ?? item.ref)}`
             : undefined;
         };
         return (

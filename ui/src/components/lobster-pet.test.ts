@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import { loadSettings, settingsKeyForGateway } from "../app/settings.ts";
 import { waitForSolid } from "../test-helpers/solid-settle.ts";
@@ -598,15 +598,15 @@ describe("lobster plans", () => {
   });
 
   it("ignores stale removed palettes in dex counts and old-friend planning", () => {
-    const stale = { firstSeenAt: 1, name: "Clawdia", shinySeenAt: 2 };
-    rememberDex({ clawdia: stale });
+    const stale = { firstSeenAt: 1, name: "Aurodia", shinySeenAt: 2 };
+    rememberDex({ aurodia: stale });
     const identity = identityOf(191);
     expect(identity.oldFriend).toBe(false);
-    expect(identity.look.palette.id).not.toBe("clawdia");
+    expect(identity.look.palette.id).not.toBe("aurodia");
     expect(LOBSTER_PET_PALETTES.filter((palette) => getLobsterdex().has(palette.id))).toHaveLength(
       0,
     );
-    expect(getLobsterdexEntries().get("clawdia")).toEqual(stale);
+    expect(getLobsterdexEntries().get("aurodia")).toEqual(stale);
   });
 });
 

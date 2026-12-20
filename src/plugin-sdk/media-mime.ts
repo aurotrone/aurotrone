@@ -4,5 +4,5 @@ export {
   getFileExtension,
   mimeTypeFromFilePath,
   normalizeMimeType,
-} from "@o/media-core/mime";
-export { mediaKindFromMime, type MediaKind } from "@o/media-core/constants";
+} from "@aurotrone/media-core/mime";
+export { mediaKindFromMime, type MediaKind } from "@aurotrone/media-core/constants";

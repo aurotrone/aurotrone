@@ -84,8 +84,8 @@ function expectHistory(messages: unknown[], shown: number[], folded: number[]) {
 beforeEach(() => resetChatThreadState());
 
 it("folds only recorded OpenAI work as consecutive turns and the selected model change", () => {
-  const claude = { provider: "clawrouter", model: "anthropic/claude-opus-5-5" };
-  const gpt = { provider: "clawrouter", model: "openai/gpt-5.5" };
+  const claude = { provider: "aurorouter", model: "anthropic/claude-opus-5-5" };
+  const gpt = { provider: "aurorouter", model: "openai/gpt-5.5" };
   const imported = { provider: "openai", model: "native-history" };
   const claudeImported = { provider: "claude-cli", model: "native-history" };
   const turns = [

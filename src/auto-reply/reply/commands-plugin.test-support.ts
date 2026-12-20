@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { loadSessionEntry } from "../../config/sessions/session-accessor.js";
 import type { OConfig } from "../../config/types.o.js";
 import { createUserTurnTranscriptRecorder } from "../../sessions/user-turn-transcript.js";

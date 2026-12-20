@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, assert, expect, it } from "vitest";
 import * as runtimeConfig from "../../../config/runtime-snapshot.js";
 import * as sessions from "../../../config/sessions/session-accessor.js";

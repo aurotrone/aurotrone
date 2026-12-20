@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { DiagnosticEventPrivateData } from "o/plugin-sdk/diagnostic-runtime";
 import { createMockServerResponse } from "o/plugin-sdk/test-env";
 import { expect } from "vitest";

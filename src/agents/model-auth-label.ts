@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { SessionEntry } from "../config/sessions.js";
 import { resolveCollapsedSessionAuthPinSource } from "../config/sessions/auth-profile-override-provenance.js";
 import type { OConfig } from "../config/types.o.js";

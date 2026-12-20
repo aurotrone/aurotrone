@@ -1,7 +1,7 @@
 import {
   normalizeSortedUniqueTrimmedStringList,
   normalizeUniqueTrimmedStringList,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 
 export function resolveTimezoneSuggestions(
   configuredTimezones: string[],

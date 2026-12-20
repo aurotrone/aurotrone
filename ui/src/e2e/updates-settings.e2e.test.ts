@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";
 import { takeControlUiScreenshotFrame } from "../test-helpers/control-ui-e2e-screenshot.ts";
@@ -384,7 +384,7 @@ suite.define(() => {
         const body =
           "# Aurotrone update failure report\n\nFailed phase: build\nNo private logs are included.";
         const title = "Update failure: build-failed";
-        const fallbackUrl = `https://github.com/o/o/issues/new?${new URLSearchParams({ body, title })}`;
+        const fallbackUrl = `https://github.com/aurotrone/aurotrone/issues/new?${new URLSearchParams({ body, title })}`;
         const config = { update: { auto: { enabled: false }, channel: "stable" } };
         const gateway = await installMockGateway(page, {
           authMethod: "trusted-proxy",

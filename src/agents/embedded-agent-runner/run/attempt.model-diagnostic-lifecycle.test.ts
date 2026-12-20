@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { notifyProviderStreamOpened } from "@o/ai/transports";
+import { notifyProviderStreamOpened } from "@aurotrone/ai/transports";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import {
   createAssistantMessageEventStream,

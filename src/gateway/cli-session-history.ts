@@ -1,6 +1,6 @@
 import { setImmediate as yieldToEventLoop } from "node:timers/promises";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type {
   ChatHistoryPage,
   ChatHistoryPageParams,

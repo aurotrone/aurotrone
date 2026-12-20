@@ -1,10 +1,10 @@
-import { canonicalizeBase64 } from "@o/media-core/base64";
-import { MAX_IMAGE_BYTES } from "@o/media-core/constants";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { canonicalizeBase64 } from "@aurotrone/media-core/base64";
+import { MAX_IMAGE_BYTES } from "@aurotrone/media-core/constants";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { GeneratedImageAsset, ImageGenerationSourceImage } from "./asset-types.js";
 
 const DEFAULT_IMAGE_MIME_TYPE = "image/png";

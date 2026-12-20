@@ -1,4 +1,4 @@
-import { ensureRecord } from "@o/normalization-core/record-coerce";
+import { ensureRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/config.js";
 import type {
   PluginWebFetchProviderEntry,

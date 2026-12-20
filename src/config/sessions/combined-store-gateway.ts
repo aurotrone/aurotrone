@@ -1,6 +1,6 @@
 import nodePath from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentEntries } from "../../agents/agent-scope.js";
 import {
   resolveSessionStoreAgentId,

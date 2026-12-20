@@ -1,4 +1,4 @@
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { quoteCliArg } from "../cli/quote-cli-arg.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
 import { resolveGlobalMap } from "../shared/global-singleton.js";
@@ -232,7 +232,7 @@ export function warnAboutUntrackedLoadedPlugins(params: {
       continue;
     }
     const diagnostic = plugin.trust ? ` ${formatPluginTrustDiagnostic(plugin.trust)}.` : "";
-    const message = `Aurotrone can't verify where this plugin came from. Review it with '${formatPluginInspectCommand(plugin.id)}'. Adding it to plugins.allow lets it load, but does not make it trusted. If it's an official plugin, reinstall it from its official npm package or its official ClawHub listing to enable trusted features.${diagnostic}`;
+    const message = `Aurotrone can't verify where this plugin came from. Review it with '${formatPluginInspectCommand(plugin.id)}'. Adding it to plugins.allow lets it load, but does not make it trusted. If it's an official plugin, reinstall it from its official npm package or its official AuroHub listing to enable trusted features.${diagnostic}`;
     if (
       !params.registry.diagnostics.some(
         (entry) =>

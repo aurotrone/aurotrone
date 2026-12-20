@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { parseBoolean } from "@o/normalization-core/boolean-coercion";
+import { parseBoolean } from "@aurotrone/normalization-core/boolean-coercion";
 import {
   asOptionalObjectRecord,
   readStringField,
-} from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { AdmittedRunOperatorAuthority } from "../../agents/admitted-run-context.js";
 import { tryResolveAmbientOwnerAgentId } from "../../agents/agent-scope.js";
 import { captureScheduledOperatorSource } from "../../agents/operator-run-recovery-source.js";

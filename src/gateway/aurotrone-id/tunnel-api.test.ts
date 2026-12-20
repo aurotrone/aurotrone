@@ -19,12 +19,12 @@ import {
 import { applyMailboxMessage } from "./mailbox-reader.js";
 import { MEMBER_ROLE_PRESETS } from "./member-role-presets.test-support.js";
 import {
-  linkedClaw,
+  linkedAuro,
   nowSeconds,
   ownerInvite,
   redemptionMail,
   serviceFor,
-  type LinkedClaw,
+  type LinkedAuro,
 } from "./o-id.test-support.js";
 
 let server: http.Server | undefined;
@@ -40,8 +40,8 @@ afterEach(() => {
   server = undefined;
 });
 
-async function tunnelApi(claw: LinkedClaw) {
-  const { service, log, effects } = serviceFor(claw.authority);
+async function tunnelApi(auro: LinkedAuro) {
+  const { service, log, effects } = serviceFor(auro.authority);
   server = http.createServer((req, res) => {
     void service.serveTunnelApi(req, res, String(req.headers["x-test-peer"]));
   });
@@ -60,7 +60,7 @@ async function tunnelApi(claw: LinkedClaw) {
   return { call, service, log, effects };
 }
 
-async function sasApproval(claw: LinkedClaw) {
+async function sasApproval(auro: LinkedAuro) {
   const newDevice = await generateEd25519Signer();
   const newPeer = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
   const cert = await signStatement(
@@ -75,32 +75,32 @@ async function sasApproval(claw: LinkedClaw) {
       expires_at: null,
       root_epoch: 1,
     },
-    claw.device,
+    auro.device,
   );
-  return { cert, newPeer, change: await claw.sign({ op: "add_owner_device", cert }) };
+  return { cert, newPeer, change: await auro.sign({ op: "add_owner_device", cert }) };
 }
 
 describe("Aurotrone ID tunnel API", () => {
   it("gives an owner device the seq, binding and active owner devices with their approvers", async () => {
-    const claw = await linkedClaw();
-    const { call } = await tunnelApi(claw);
-    const { status, body } = await call(claw.w1, "GET", "membership");
+    const auro = await linkedAuro();
+    const { call } = await tunnelApi(auro);
+    const { status, body } = await call(auro.w1, "GET", "membership");
     expect(status).toBe(200);
-    expect(body).toMatchObject({ claw_id: claw.clawId, seq: 1 });
+    expect(body).toMatchObject({ auro_id: auro.auroId, seq: 1 });
     expect(body).not.toHaveProperty("root_epoch");
     expect(body.binding.type).toBe("ServerBinding");
     expect(body.owner_devices).toEqual([
-      { cert: claw.cert, caps: claw.cert.body.caps, approved_by: "root" },
+      { cert: auro.cert, caps: auro.cert.body.caps, approved_by: "root" },
     ]);
   });
 
   it("shows only the caller account to an admitted member without signing metadata", async () => {
-    const claw = await linkedClaw();
-    const { call } = await tunnelApi(claw);
+    const auro = await linkedAuro();
+    const { call } = await tunnelApi(auro);
     const member = formatIrohEndpointKey(randomBytes(32));
     expect(
-      await claw.authority.submit(
-        await claw.sign({
+      await auro.authority.submit(
+        await auro.sign({
           op: "add",
           account_id: "acct-viewer",
           role: "viewer",
@@ -129,13 +129,13 @@ describe("Aurotrone ID tunnel API", () => {
   });
 
   it("admits member-signed devices, returns scoped views, and removes their approval cascade", async () => {
-    const claw = await linkedClaw();
-    const { call, effects, log, service } = await tunnelApi(claw);
-    const invite = await ownerInvite(claw, { email: "bob@example.com" });
+    const auro = await linkedAuro();
+    const { call, effects, log, service } = await tunnelApi(auro);
+    const invite = await ownerInvite(auro, { email: "bob@example.com" });
     const inviteBody = { cap: invite.cap, proof_key: bytesToBase64url(invite.proofKey) };
-    expect((await call(claw.w1, "POST", "invites", inviteBody)).status).toBe(200);
+    expect((await call(auro.w1, "POST", "invites", inviteBody)).status).toBe(200);
     const mail = await redemptionMail({
-      clawId: claw.clawId,
+      auroId: auro.auroId,
       inviteId: invite.inviteId,
       proofKey: invite.proofKey,
       accountId: "bob",
@@ -147,12 +147,12 @@ describe("Aurotrone ID tunnel API", () => {
       mail.signer,
     );
     expect(
-      await claw.authority.redeem(mail.message.payload.redemption, mail.message.from),
+      await auro.authority.redeem(mail.message.payload.redemption, mail.message.from),
     ).toMatchObject({ ok: true });
     expect(
       (
-        await call(claw.w1, "POST", "statements", {
-          statement: await claw.sign({
+        await call(auro.w1, "POST", "statements", {
+          statement: await auro.sign({
             op: "add",
             account_id: "bob",
             role: "operator",
@@ -174,7 +174,7 @@ describe("Aurotrone ID tunnel API", () => {
     expect(
       (
         await call(mail.peerKey, "POST", "statements", {
-          statement: await claw.sign(target, mail.signer),
+          statement: await auro.sign(target, mail.signer),
         })
       ).status,
     ).toBe(200);
@@ -183,7 +183,7 @@ describe("Aurotrone ID tunnel API", () => {
     expect(
       (
         await call(peer, "POST", "statements", {
-          statement: await claw.sign(
+          statement: await auro.sign(
             {
               ...target,
               peer_key: child,
@@ -199,7 +199,7 @@ describe("Aurotrone ID tunnel API", () => {
     expect(Object.keys(view).toSorted()).toEqual([
       "account_id",
       "binding_seq",
-      "claw_id",
+      "auro_id",
       "devices",
       "hostname",
       "recovery_kit",
@@ -209,7 +209,7 @@ describe("Aurotrone ID tunnel API", () => {
     ]);
     expect(view).toMatchObject({
       account_id: "bob",
-      root_fp: await fingerprint(formatEd25519PublicKey(claw.root.publicKey)),
+      root_fp: await fingerprint(formatEd25519PublicKey(auro.root.publicKey)),
       recovery_kit: null,
       binding_seq: 1,
       role: "operator",
@@ -237,11 +237,11 @@ describe("Aurotrone ID tunnel API", () => {
         },
       ],
     });
-    const ownerView = (await call(claw.w1, "GET", "membership")).body;
+    const ownerView = (await call(auro.w1, "GET", "membership")).body;
     expect(ownerView.members[0].devices.map((device: { label: string }) => device.label)).toEqual(
       view.devices.map((device: { label: string }) => device.label),
     );
-    expect((await claw.authority.load())?.authority?.members.bob?.devices?.[peer]?.label).toBe(
+    expect((await auro.authority.load())?.authority?.members.bob?.devices?.[peer]?.label).toBe(
       "Chrome on Linux",
     );
     const people = await service.linkStatus();
@@ -260,15 +260,15 @@ describe("Aurotrone ID tunnel API", () => {
     }
     expect(
       await call(peer, "POST", "statements", {
-        statement: await claw.sign({ op: "set_role", account_id: "bob", role: "viewer" }, phone),
+        statement: await auro.sign({ op: "set_role", account_id: "bob", role: "viewer" }, phone),
       }),
     ).toMatchObject({ status: 403, body: { error: { code: "not_an_owner" } } });
-    await claw.authority.bindToken("phone-token", "operator", peer);
-    await claw.authority.bindToken("tablet-token", "operator", child);
+    await auro.authority.bindToken("phone-token", "operator", peer);
+    await auro.authority.bindToken("tablet-token", "operator", child);
     expect(
       (
         await call(mail.peerKey, "POST", "statements", {
-          statement: await claw.sign({ op: "revoke_device", peer_key: peer }, mail.signer),
+          statement: await auro.sign({ op: "revoke_device", peer_key: peer }, mail.signer),
         })
       ).status,
     ).toBe(200);
@@ -287,11 +287,11 @@ describe("Aurotrone ID tunnel API", () => {
   });
 
   it("admits members independently of membership role and refuses unlisted peers on every route", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const peer = formatIrohEndpointKey(randomBytes(32));
     expect(
-      await claw.authority.submit(
-        await claw.sign({
+      await auro.authority.submit(
+        await auro.sign({
           op: "add",
           account_id: "acct-guest",
           role: "unconfigured-role",
@@ -301,11 +301,11 @@ describe("Aurotrone ID tunnel API", () => {
         "tunnel",
       ),
     ).toMatchObject({ ok: true });
-    const { call, service, effects } = await tunnelApi(claw);
-    const { change } = await sasApproval(claw);
-    const invite = await ownerInvite(claw, { email: "bob@example.com", role: "viewer" });
+    const { call, service, effects } = await tunnelApi(auro);
+    const { change } = await sasApproval(auro);
+    const invite = await ownerInvite(auro, { email: "bob@example.com", role: "viewer" });
     const inviteBody = { cap: invite.cap, proof_key: bytesToBase64url(invite.proofKey) };
-    const before = await claw.authority.ownerView(claw.w1);
+    const before = await auro.authority.ownerView(auro.w1);
     try {
       expect(await call(peer, "GET", "membership")).toMatchObject({
         status: 200,
@@ -333,90 +333,90 @@ describe("Aurotrone ID tunnel API", () => {
       }
       expect(effects.captureConnections).not.toHaveBeenCalled();
       expect(effects.closeConnections).not.toHaveBeenCalled();
-      expect(await claw.authority.ownerView(claw.w1)).toEqual(before);
+      expect(await auro.authority.ownerView(auro.w1)).toEqual(before);
     } finally {
       await service.stop();
     }
   });
 
   it("admits a SAS-approved owner device sent directly over the tunnel", async () => {
-    const claw = await linkedClaw();
-    const { call } = await tunnelApi(claw);
-    const { change, newPeer, cert } = await sasApproval(claw);
-    expect(await call(claw.w1, "POST", "statements", { statement: change })).toEqual({
+    const auro = await linkedAuro();
+    const { call } = await tunnelApi(auro);
+    const { change, newPeer, cert } = await sasApproval(auro);
+    expect(await call(auro.w1, "POST", "statements", { statement: change })).toEqual({
       status: 200,
       body: { status: "applied", seq: 2 },
     });
-    expect((await claw.authority.admittedPeerKeys()).admitted).toContain(newPeer);
+    expect((await auro.authority.admittedPeerKeys()).admitted).toContain(newPeer);
     const view = await call(newPeer, "GET", "membership");
     expect(view.body.owner_devices).toEqual(
       expect.arrayContaining([
-        { cert: claw.cert, caps: claw.cert.body.caps, approved_by: "root" },
+        { cert: auro.cert, caps: auro.cert.body.caps, approved_by: "root" },
         { cert, caps: cert.body.caps, approved_by: expect.stringMatching(/^fp:/) },
       ]),
     );
   });
 
   it("refuses a replayed approval with seq_conflict", async () => {
-    const claw = await linkedClaw();
-    const { call } = await tunnelApi(claw);
-    const { change } = await sasApproval(claw);
-    await call(claw.w1, "POST", "statements", { statement: change });
-    expect(await call(claw.w1, "POST", "statements", { statement: change })).toMatchObject({
+    const auro = await linkedAuro();
+    const { call } = await tunnelApi(auro);
+    const { change } = await sasApproval(auro);
+    await call(auro.w1, "POST", "statements", { statement: change });
+    expect(await call(auro.w1, "POST", "statements", { statement: change })).toMatchObject({
       status: 409,
       body: { error: { code: "seq_conflict" } },
     });
   });
 
   it("refuses a statement whose signature does not verify", async () => {
-    const claw = await linkedClaw();
-    const { call } = await tunnelApi(claw);
-    const { change } = await sasApproval(claw);
+    const auro = await linkedAuro();
+    const { call } = await tunnelApi(auro);
+    const { change } = await sasApproval(auro);
     const forged = { ...change, sig: bytesToBase64url(randomBytes(64)) };
-    const result = await call(claw.w1, "POST", "statements", { statement: forged });
+    const result = await call(auro.w1, "POST", "statements", { statement: forged });
     expect(result.status).toBe(403);
-    expect((await claw.authority.load())?.authority?.seq).toBe(1);
+    expect((await auro.authority.load())?.authority?.seq).toBe(1);
   });
 
   it.each([
     ["no statement", "statements", {}],
     ["a short proof key", "invites", { cap: {}, proof_key: "AAAA" }],
   ])("answers %s with malformed", async (_label, route, body) => {
-    const claw = await linkedClaw();
-    const { call } = await tunnelApi(claw);
-    expect(await call(claw.w1, "POST", route, body)).toMatchObject({
+    const auro = await linkedAuro();
+    const { call } = await tunnelApi(auro);
+    expect(await call(auro.w1, "POST", route, body)).toMatchObject({
       status: 400,
       body: { error: { code: "malformed" } },
     });
   });
 
   it("only allows the method each endpoint uses", async () => {
-    const claw = await linkedClaw();
-    const { call } = await tunnelApi(claw);
-    expect((await call(claw.w1, "POST", "membership", {})).status).toBe(405);
-    expect((await call(claw.w1, "GET", "statements")).status).toBe(405);
-    expect((await call(claw.w1, "GET", "nothing-here")).status).toBe(404);
+    const auro = await linkedAuro();
+    const { call } = await tunnelApi(auro);
+    expect((await call(auro.w1, "POST", "membership", {})).status).toBe(405);
+    expect((await call(auro.w1, "GET", "statements")).status).toBe(405);
+    expect((await call(auro.w1, "GET", "nothing-here")).status).toBe(404);
   });
 
   it("registers an invite from an owner device and lists it to owners", async () => {
-    const claw = await linkedClaw();
-    const { call } = await tunnelApi(claw);
-    const invite = await ownerInvite(claw, { email: "bob@example.com", role: "viewer" });
+    const auro = await linkedAuro();
+    const { call } = await tunnelApi(auro);
+    const invite = await ownerInvite(auro, { email: "bob@example.com", role: "viewer" });
     expect(
-      await call(claw.w1, "POST", "invites", {
+      await call(auro.w1, "POST", "invites", {
         cap: invite.cap,
         proof_key: bytesToBase64url(invite.proofKey),
       }),
     ).toEqual({ status: 200, body: { status: "applied", seq: 1 } });
-    const view = await call(claw.w1, "GET", "membership");
+    const view = await call(auro.w1, "GET", "membership");
     expect(view.body.invites).toEqual([
       expect.objectContaining({ inviteId: invite.inviteId, status: "open", role: "viewer" }),
     ]);
   });
 
   it("accepts kit enrollment by mailbox and refuses a bare certificate over the tunnel", async () => {
-    const claw = await linkedClaw();
-    const { call } = await tunnelApi(claw);
+    const auro = await linkedAuro();
+    const { call } = await tunnelApi(auro);
     const kitDevice = await generateEd25519Signer();
     const kitPeer = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
     const kitCert = await signStatement(
@@ -431,13 +431,13 @@ describe("Aurotrone ID tunnel API", () => {
         expires_at: null,
         root_epoch: 1,
       },
-      claw.root,
+      auro.root,
     );
-    const enroll = await claw.sign({ op: "add_owner_device", cert: kitCert }, claw.root);
+    const enroll = await auro.sign({ op: "add_owner_device", cert: kitCert }, auro.root);
     const [result] = await applyMailboxMessage(
       {
         message_id: "kit",
-        claw_id: claw.clawId,
+        auro_id: auro.auroId,
         to: "gateway",
         from: {
           account_id: "acct-owner",
@@ -452,9 +452,9 @@ describe("Aurotrone ID tunnel API", () => {
         expires_at: nowSeconds() + 60,
       },
       {
-        submit: (statement) => claw.authority.submit(statement, "mailbox"),
-        redeem: (redemption, sender) => claw.authority.redeem(redemption, sender),
-        redeemNode: (redemption) => claw.authority.redeemNode(redemption),
+        submit: (statement) => auro.authority.submit(statement, "mailbox"),
+        redeem: (redemption, sender) => auro.authority.redeem(redemption, sender),
+        redeemNode: (redemption) => auro.authority.redeemNode(redemption),
       },
     );
     expect(result).toMatchObject({
@@ -467,8 +467,8 @@ describe("Aurotrone ID tunnel API", () => {
     expect(view.status).toBe(200);
     const recert = await signStatement(
       "OwnerDeviceCert",
-      { ...claw.cert.body, issued_at: nowSeconds() },
-      claw.root,
+      { ...auro.cert.body, issued_at: nowSeconds() },
+      auro.root,
     );
     expect(await call(kitPeer, "POST", "statements", { statement: recert })).toMatchObject({
       body: { error: { code: "unsupported" } },

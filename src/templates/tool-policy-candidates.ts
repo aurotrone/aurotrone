@@ -1,5 +1,5 @@
 import { realpathSync } from "node:fs";
-import { asOptionalRecord as record } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as record } from "@aurotrone/normalization-core/record-coerce";
 import { listAgentEntries, resolveAgentWorkspaceDir } from "../agents/agent-scope-config.js";
 import { resolveAgentModelFallbackValues } from "../config/model-input.js";
 import type { AgentConfig } from "../config/types.agents.js";

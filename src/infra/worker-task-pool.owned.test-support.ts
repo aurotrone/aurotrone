@@ -1,6 +1,6 @@
 import { EventEmitter } from "node:events";
 import type { MessagePort, WorkerOptions } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, vi, type MockInstance } from "vitest";
 import { createDeferredCore } from "../shared/deferred.js";
 

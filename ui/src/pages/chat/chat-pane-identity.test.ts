@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import type { ProgressCard, ProgressCardChangedEvent } from "@o/gateway-protocol";
+import type { ProgressCard, ProgressCardChangedEvent } from "@aurotrone/gateway-protocol";
 import { createComponent, createMemo } from "solid-js";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";

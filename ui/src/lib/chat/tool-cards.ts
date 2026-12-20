@@ -1,14 +1,14 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
-import { safeParseJson, safeParseJsonRecord } from "@o/normalization-core";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
+import { safeParseJson, safeParseJsonRecord } from "@aurotrone/normalization-core";
 import {
   asNullableObjectRecord as readRecord,
   asNullableRecord,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalString,
   readNonBlankString,
-} from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { readNodePermissionRequest } from "../../../../packages/gateway-protocol/src/node-permissions.js";
 import { unwrapToolCallForDisplay } from "../../../../src/agents/tool-display-call.js";
 import {

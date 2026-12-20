@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { PluginInstallRecord } from "./types.plugins.js";
 import { StrictPluginInstallRecordSchema } from "./zod-schema.installs.js";
 
@@ -17,17 +17,17 @@ const NORMALIZED_STRING_FIELDS = [
   "shasum",
   "resolvedAt",
   "installedAt",
-  "clawhubUrl",
-  "clawhubPackage",
-  "clawhubTrustScanStatus",
-  "clawhubTrustModerationState",
-  "clawhubTrustCheckedAt",
-  "clawhubTrustAcknowledgedAt",
+  "aurohubUrl",
+  "aurohubPackage",
+  "aurohubTrustScanStatus",
+  "aurohubTrustModerationState",
+  "aurohubTrustCheckedAt",
+  "aurohubTrustAcknowledgedAt",
   "npmIntegrity",
   "npmShasum",
   "npmTarballName",
-  "clawpackSha256",
-  "clawpackManifestSha256",
+  "auropackSha256",
+  "auropackManifestSha256",
   "gitUrl",
   "gitRef",
   "gitCommit",
@@ -96,12 +96,12 @@ function parsePluginInstallRecord(value: unknown): PluginInstallRecord | null {
       delete record[field];
     }
   }
-  if (record.clawhubTrustReasons) {
-    const reasons = record.clawhubTrustReasons.map((entry) => entry.trim()).filter(Boolean);
+  if (record.aurohubTrustReasons) {
+    const reasons = record.aurohubTrustReasons.map((entry) => entry.trim()).filter(Boolean);
     if (reasons.length > 0) {
-      record.clawhubTrustReasons = reasons;
+      record.aurohubTrustReasons = reasons;
     } else {
-      delete record.clawhubTrustReasons;
+      delete record.aurohubTrustReasons;
     }
   }
   return record;

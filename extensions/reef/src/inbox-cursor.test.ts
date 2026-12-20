@@ -13,7 +13,7 @@ import {
   expectReefStateOperationError,
 } from "./state.test-support.js";
 
-const binding = { handle: "molty", relayUrl: "https://reefwire.ai" };
+const binding = { handle: "auro", relayUrl: "https://reefwire.ai" };
 const options = { namespace: "inbox-cursor", maxEntries: 1, overflowPolicy: "reject-new" as const };
 
 describe("Reef inbox cursor persistence", () => {
@@ -39,7 +39,7 @@ describe("Reef inbox cursor persistence", () => {
     await expect(first.advance(-1)).rejects.toThrow("invalid Reef inbox cursor");
     await expect(first.load()).resolves.toBe(20);
     await expectReefStateOperationError(
-      new ReefInboxCursorStore(runtime, { ...binding, handle: "clawd" }).load(),
+      new ReefInboxCursorStore(runtime, { ...binding, handle: "aurod" }).load(),
       "Reef inbox cursor belongs to a different identity",
     );
   });
@@ -106,7 +106,7 @@ describe("Reef inbox cursor persistence", () => {
       beforeNextStateOperation(runtime, () =>
         competing.register("current", {
           ...binding,
-          ...(change === "different identity" ? { handle: "clawd" } : {}),
+          ...(change === "different identity" ? { handle: "aurod" } : {}),
           cursor: 40,
         }),
       );
@@ -121,7 +121,7 @@ describe("Reef inbox cursor persistence", () => {
         await expect(store.load()).resolves.toBe(40);
       }
       await expect(competing.lookup("current")).resolves.toMatchObject({
-        handle: change === "different identity" ? "clawd" : "molty",
+        handle: change === "different identity" ? "aurod" : "auro",
         cursor: 40,
       });
     },
@@ -129,7 +129,7 @@ describe("Reef inbox cursor persistence", () => {
 
   it("uses a repair committed before its worker transaction", async () => {
     const competing = runtime.state.openKeyedStoreV2(options);
-    await competing.register("current", { ...binding, handle: "clawd", cursor: 3 });
+    await competing.register("current", { ...binding, handle: "aurod", cursor: 3 });
     beforeNextStateOperation(runtime, () =>
       competing.register("current", { ...binding, cursor: 5 }),
     );

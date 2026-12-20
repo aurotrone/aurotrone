@@ -199,7 +199,7 @@ describe("marketplace lifecycle assertions", () => {
   function writeMarketplaceState(version: string) {
     const installPath = path.join(stateDir, "extensions", pluginId);
     mkdirSync(installPath, { recursive: true });
-    writeJson(path.join(installPath, "package.json"), { name: `@o/${pluginId}`, version });
+    writeJson(path.join(installPath, "package.json"), { name: `@aurotrone/${pluginId}`, version });
     writeJson(configPath, {
       plugins: { entries: { [pluginId]: { enabled: true } } },
     });

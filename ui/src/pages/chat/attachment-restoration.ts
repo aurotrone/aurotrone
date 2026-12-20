@@ -1,6 +1,6 @@
-import { isNativeAudioMime } from "@o/media-core/constants";
-import { HEADERLESS_CSV_MIME_TYPE } from "@o/media-core/mime";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { isNativeAudioMime } from "@aurotrone/media-core/constants";
+import { HEADERLESS_CSV_MIME_TYPE } from "@aurotrone/media-core/mime";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ChatAttachment } from "../../lib/chat/chat-types.ts";
 import { generateUUID } from "../../lib/uuid.ts";
 

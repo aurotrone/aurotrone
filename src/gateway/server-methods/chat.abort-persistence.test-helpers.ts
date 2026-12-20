@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, vi } from "vitest";
 import { createRequireRecord } from "../../../test/helpers/record.js";
 import { isTextContentBlock } from "../../agents/content-blocks.js";

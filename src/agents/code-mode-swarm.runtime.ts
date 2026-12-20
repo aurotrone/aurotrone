@@ -1,6 +1,6 @@
-import { stableStringify } from "@o/normalization-core";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { isRecord, omitUndefinedFields } from "@o/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord, omitUndefinedFields } from "@aurotrone/normalization-core/record-coerce";
 import { emitSessionLifecycleEvent } from "../sessions/session-lifecycle-events.js";
 import { runAgentToolSourceExecutionGuard } from "./agent-tool-source-execution-guard.js";
 import type { PendingBridgeRequest } from "./code-mode-worker-types.js";

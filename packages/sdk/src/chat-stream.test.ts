@@ -1,4 +1,4 @@
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it, onTestFinished } from "vitest";
 import {
   collectUntil,

@@ -14,8 +14,8 @@ Aurotrone Zalo channel plugin for bot and webhook chats.
 
 ## Distribution
 
-- Package: `@o/zalo`
-- Install route: npm or ClawHub: `@o/zalo`
+- Package: `@aurotrone/zalo`
+- Install route: npm or AuroHub: `@aurotrone/zalo`
 
 ## Surface
 

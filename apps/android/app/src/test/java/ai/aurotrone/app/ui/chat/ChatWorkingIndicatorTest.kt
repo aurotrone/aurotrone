@@ -8,112 +8,112 @@ import org.junit.Test
 class ChatWorkingIndicatorTest {
   @Test
   fun stanceSelectionIsDeterministicForRunAndSalt() {
-    val first = pickWorkingClawStance("run-123", salt = 42)
+    val first = pickWorkingAuroStance("run-123", salt = 42)
 
     repeat(20) {
-      assertEquals(first, pickWorkingClawStance("run-123", salt = 42))
+      assertEquals(first, pickWorkingAuroStance("run-123", salt = 42))
     }
   }
 
   @Test
   fun stanceSelectionUsesConfiguredWeights() {
     val key = "run-weight-check"
-    val hash = workingClawHash(key)
-    val counts = mutableMapOf<WorkingClawStance, Int>()
+    val hash = workingAuroHash(key)
+    val counts = mutableMapOf<WorkingAuroStance, Int>()
 
     repeat(1_000) { bucket ->
-      val stance = pickWorkingClawStance(key, salt = hash xor bucket)
+      val stance = pickWorkingAuroStance(key, salt = hash xor bucket)
       counts[stance] = counts.getOrDefault(stance, 0) + 1
     }
 
     assertEquals(1_000, counts.values.sum())
-    assertEquals(WorkingClawStance.entries.toSet(), counts.keys)
-    assertEquals(550, counts[WorkingClawStance.Default])
-    assertEquals(180, counts[WorkingClawStance.Southpaw])
-    assertEquals(50, counts[WorkingClawStance.Flurry])
-    assertEquals(40, counts[WorkingClawStance.Spin])
-    assertEquals(30, counts[WorkingClawStance.Shadowbox])
-    assertEquals(20, counts[WorkingClawStance.Backflip])
-    assertEquals(20, counts[WorkingClawStance.Zen])
-    assertEquals(20, counts[WorkingClawStance.Drummer])
-    assertEquals(20, counts[WorkingClawStance.Peekaboo])
-    assertEquals(20, counts[WorkingClawStance.NodOff])
-    assertEquals(20, counts[WorkingClawStance.Curious])
-    assertEquals(20, counts[WorkingClawStance.OmNom])
-    assertEquals(10, counts[WorkingClawStance.FakeOut])
+    assertEquals(WorkingAuroStance.entries.toSet(), counts.keys)
+    assertEquals(550, counts[WorkingAuroStance.Default])
+    assertEquals(180, counts[WorkingAuroStance.Southpaw])
+    assertEquals(50, counts[WorkingAuroStance.Flurry])
+    assertEquals(40, counts[WorkingAuroStance.Spin])
+    assertEquals(30, counts[WorkingAuroStance.Shadowbox])
+    assertEquals(20, counts[WorkingAuroStance.Backflip])
+    assertEquals(20, counts[WorkingAuroStance.Zen])
+    assertEquals(20, counts[WorkingAuroStance.Drummer])
+    assertEquals(20, counts[WorkingAuroStance.Peekaboo])
+    assertEquals(20, counts[WorkingAuroStance.NodOff])
+    assertEquals(20, counts[WorkingAuroStance.Curious])
+    assertEquals(20, counts[WorkingAuroStance.OmNom])
+    assertEquals(10, counts[WorkingAuroStance.FakeOut])
   }
 
   @Test
   fun newStancesUseSpecifiedCyclesAndKeyframePoses() {
-    assertEquals(6_000L, WorkingClawStance.Zen.cycleMs)
+    assertEquals(6_000L, WorkingAuroStance.Zen.cycleMs)
     assertPose(
-      workingClawPose(WorkingClawStance.Zen, 0.30f),
+      workingAuroPose(WorkingAuroStance.Zen, 0.30f),
       scale = 1.08f,
       jawRotation = -10f,
     )
     assertPose(
-      workingClawPose(WorkingClawStance.Zen, 0.70f),
+      workingAuroPose(WorkingAuroStance.Zen, 0.70f),
       jawRotation = -24f,
     )
     assertPose(
-      workingClawPose(WorkingClawStance.Zen, 0.76f),
+      workingAuroPose(WorkingAuroStance.Zen, 0.76f),
       scale = 1f,
       jawRotation = 2f,
     )
 
-    assertEquals(1_200L, WorkingClawStance.Drummer.cycleMs)
-    assertEquals(-20f, workingClawPose(WorkingClawStance.Drummer, 0.10f).jawRotation, 0.001f)
+    assertEquals(1_200L, WorkingAuroStance.Drummer.cycleMs)
+    assertEquals(-20f, workingAuroPose(WorkingAuroStance.Drummer, 0.10f).jawRotation, 0.001f)
     assertPose(
-      workingClawPose(WorkingClawStance.Drummer, 0.15f),
+      workingAuroPose(WorkingAuroStance.Drummer, 0.15f),
       rotationZ = -8f,
       jawRotation = 2f,
     )
-    assertEquals(-20f, workingClawPose(WorkingClawStance.Drummer, 0.50f).jawRotation, 0.001f)
+    assertEquals(-20f, workingAuroPose(WorkingAuroStance.Drummer, 0.50f).jawRotation, 0.001f)
     assertPose(
-      workingClawPose(WorkingClawStance.Drummer, 0.55f),
+      workingAuroPose(WorkingAuroStance.Drummer, 0.55f),
       rotationZ = 8f,
       jawRotation = 2f,
     )
 
-    assertEquals(2_400L, WorkingClawStance.Peekaboo.cycleMs)
+    assertEquals(2_400L, WorkingAuroStance.Peekaboo.cycleMs)
     assertPose(
-      workingClawPose(WorkingClawStance.Peekaboo, 0.62f),
+      workingAuroPose(WorkingAuroStance.Peekaboo, 0.62f),
       translationYDp = 5f,
       scale = 0.72f,
       jawRotation = -2f,
     )
     assertPose(
-      workingClawPose(WorkingClawStance.Peekaboo, 0.78f),
+      workingAuroPose(WorkingAuroStance.Peekaboo, 0.78f),
       translationYDp = -1.5f,
       scale = 1.06f,
       jawRotation = -28f,
     )
 
-    assertEquals(3_600L, WorkingClawStance.NodOff.cycleMs)
+    assertEquals(3_600L, WorkingAuroStance.NodOff.cycleMs)
     assertPose(
-      workingClawPose(WorkingClawStance.NodOff, 0.64f),
+      workingAuroPose(WorkingAuroStance.NodOff, 0.64f),
       rotationZ = -3f,
       translationYDp = -0.5f,
       jawRotation = -6f,
     )
 
-    assertEquals(2_400L, WorkingClawStance.Curious.cycleMs)
+    assertEquals(2_400L, WorkingAuroStance.Curious.cycleMs)
     assertPose(
-      workingClawPose(WorkingClawStance.Curious, 0.40f),
+      workingAuroPose(WorkingAuroStance.Curious, 0.40f),
       rotationZ = -14f,
       jawRotation = -16f,
     )
 
-    assertEquals(2_400L, WorkingClawStance.OmNom.cycleMs)
+    assertEquals(2_400L, WorkingAuroStance.OmNom.cycleMs)
     assertPose(
-      workingClawPose(WorkingClawStance.OmNom, 0.36f),
+      workingAuroPose(WorkingAuroStance.OmNom, 0.36f),
       translationXDp = 2.5f,
       jawRotation = 8f,
     )
 
-    assertEquals(2_400L, WorkingClawStance.FakeOut.cycleMs)
+    assertEquals(2_400L, WorkingAuroStance.FakeOut.cycleMs)
     assertPose(
-      workingClawPose(WorkingClawStance.FakeOut, 0.58f),
+      workingAuroPose(WorkingAuroStance.FakeOut, 0.58f),
       rotationZ = 3f,
       jawRotation = 4f,
     )
@@ -188,7 +188,7 @@ class ChatWorkingIndicatorTest {
   }
 
   private fun assertPose(
-    pose: WorkingClawPose,
+    pose: WorkingAuroPose,
     rotationZ: Float = 0f,
     translationXDp: Float = 0f,
     translationYDp: Float = 0f,

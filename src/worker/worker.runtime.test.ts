@@ -4,8 +4,8 @@ import { mkdir, mkdtemp, readFile, realpath, rm, stat, writeFile } from "node:fs
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import { Value } from "typebox/value";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";

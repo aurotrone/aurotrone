@@ -1,8 +1,8 @@
 import {
   safeParseJson as safeParseJsonFromRoot,
   safeParseJsonRecord as safeParseJsonRecordFromRoot,
-} from "@o/normalization-core";
-import { safeParseJson, safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+} from "@aurotrone/normalization-core";
+import { safeParseJson, safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { describe, expect, it } from "vitest";
 
 describe("json-coercion", () => {

@@ -4,11 +4,11 @@ metadata:
   namespace: aurotrone
   name: xai-realtime-conversation
   sources:
-    - uri: https://github.com/o/o/blob/93ed1ed07dcef725a2b5197204098efe704c8aa9/extensions/xai/realtime-voice-config.ts
+    - uri: https://github.com/aurotrone/aurotrone/blob/93ed1ed07dcef725a2b5197204098efe704c8aa9/extensions/xai/realtime-voice-config.ts
       revision: 93ed1ed07dcef725a2b5197204098efe704c8aa9
-    - uri: https://github.com/o/o/blob/93ed1ed07dcef725a2b5197204098efe704c8aa9/extensions/xai/realtime-voice-protocol.ts
+    - uri: https://github.com/aurotrone/aurotrone/blob/93ed1ed07dcef725a2b5197204098efe704c8aa9/extensions/xai/realtime-voice-protocol.ts
       revision: 93ed1ed07dcef725a2b5197204098efe704c8aa9
-    - uri: https://github.com/o/o/blob/f53e7ad353ef3853238ad72c33414a44543fa35b/extensions/xai/realtime-voice-config.ts#L96
+    - uri: https://github.com/aurotrone/aurotrone/blob/f53e7ad353ef3853238ad72c33414a44543fa35b/extensions/xai/realtime-voice-config.ts#L96
       revision: f53e7ad353ef3853238ad72c33414a44543fa35b
 extends: o/base
 appliesTo:

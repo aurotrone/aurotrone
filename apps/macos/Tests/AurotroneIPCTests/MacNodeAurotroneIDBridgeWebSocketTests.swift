@@ -310,7 +310,7 @@ struct MacNodeOIDBridgeWebSocketTests {
             relayURL: URL(string: "https://relay.invalid")!)
         let bridge = try await MacNodeOIDBridge.start(
             tunnel: tunnel,
-            logicalOrigin: URL(string: "wss://claw.invalid")!,
+            logicalOrigin: URL(string: "wss://auro.invalid")!,
             workerWebSocket: { request, reader, io in
                 try await MacNodeOIDBridgeWebSocket.serve(
                     request: request,

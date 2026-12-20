@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import "../../styles.css";
 import "../../styles/chat.ts";

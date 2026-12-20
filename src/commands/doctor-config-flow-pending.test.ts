@@ -177,7 +177,7 @@ describe("doctor config-flow pending", () => {
     const home = tempDirs.make("config-flow-pending-home-");
     const env = { HOME: home };
     expect(await decide("legacy-state-dir", { env, integrityCheck: "quick" })).toBe("none");
-    fs.mkdirSync(path.join(home, ".clawdbot"));
+    fs.mkdirSync(path.join(home, ".aurotrone"));
     expect(await decide("legacy-state-dir", { env, integrityCheck: "quick" })).toBe("work");
   });
 

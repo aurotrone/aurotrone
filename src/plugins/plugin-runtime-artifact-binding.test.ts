@@ -96,7 +96,7 @@ it.each(["file", "directory", "symlink"] as const)(
     const runtimeEntry = artifact();
     writeArtifacts(runtimeEntry.rootDir, {
       "package.json": {
-        name: "@o/workboard",
+        name: "@aurotrone/workboard",
         aurotrone: { extensions: ["./index.js"] },
       },
       "o.plugin.json": { id: "workboard", configSchema: { type: "object" } },

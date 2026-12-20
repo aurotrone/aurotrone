@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { ErrorCodes, errorShape } from "../../../packages/gateway-protocol/src/index.js";
 import type { Ed25519PublicKey } from "../../../packages/o-id-protocol/src/index.js";
 import { isEd25519PublicKey } from "../../../packages/o-id-protocol/src/index.js";
@@ -15,7 +15,7 @@ import {
   resolveOIdClientPeerKey,
   resolveOIdSignInRoute,
 } from "../o-id/channel.js";
-import type { OIdAccount } from "../o-id/claw-store.js";
+import type { OIdAccount } from "../o-id/auro-store.js";
 import { decodeInviteProfile, decodeInviteProofKey } from "../o-id/invites-view.js";
 import { resolveOIdOwnerAccount } from "../o-id/owner-account.js";
 import type { OIdService } from "../o-id/service.js";
@@ -458,7 +458,7 @@ async function handleDeviceEnrollment(opts: GatewayRequestHandlerOptions) {
   if (!local && !enrolled?.()) {
     refuse(opts, {
       code: "not_owner",
-      detail: "Use this claw’s computer or an enrolled owner device",
+      detail: "Use this auro’s computer or an enrolled owner device",
     });
     return;
   }
@@ -649,12 +649,12 @@ export const oIdHandlers: GatewayRequestHandlers = {
       resolveOIdClientPeerKey(opts.client),
     );
     if (!ownerCheck()) {
-      refuse(opts, { code: "not_owner", detail: "only an owner device of this claw sees people" });
+      refuse(opts, { code: "not_owner", detail: "only an owner device of this auro sees people" });
       return;
     }
     const link = await service.linkStatus({ includeRoleReadiness: true });
     if (!ownerCheck()) {
-      refuse(opts, { code: "not_owner", detail: "only an owner device of this claw sees people" });
+      refuse(opts, { code: "not_owner", detail: "only an owner device of this auro sees people" });
       return;
     }
     opts.respond(true, { link });
@@ -726,7 +726,7 @@ export const oIdHandlers: GatewayRequestHandlers = {
       }
       const result =
         action === "check_name"
-          ? await service.checkClawName(setup.channel, nameRequest)
+          ? await service.checkAuroName(setup.channel, nameRequest)
           : await guarded(setup, () =>
               service.prepareLink(setup.channel, { ...nameRequest, guard: setup.assertCurrent }),
             );
@@ -767,12 +767,12 @@ export const oIdHandlers: GatewayRequestHandlers = {
             code: prepared.code,
           });
         }
-        refuse(opts, { code: "not_owner", detail: "only an owner device of this claw publishes" });
+        refuse(opts, { code: "not_owner", detail: "only an owner device of this auro publishes" });
         return;
       }
       const publication = await service.publish(optionalCode(params.enrollmentCode));
       if (!allowed()) {
-        refuse(opts, { code: "not_owner", detail: "only an owner device of this claw publishes" });
+        refuse(opts, { code: "not_owner", detail: "only an owner device of this auro publishes" });
         return;
       }
       if (setup) {

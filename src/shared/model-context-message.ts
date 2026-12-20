@@ -1,5 +1,5 @@
-import type { AgentMessage } from "@o/agent-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import type { AgentMessage } from "@aurotrone/agent-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { SYNTHETIC_MISSING_TOOL_RESULT_DETAIL_KEY } from "../../packages/agent-core/src/harness/session/tool-result-pairing.js";
 import { memoizeFrozenPlainDataProjection } from "./immutable-data.js";
 import {

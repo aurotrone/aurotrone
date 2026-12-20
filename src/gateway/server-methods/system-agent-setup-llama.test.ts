@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import * as http from "../../infra/net/fetch-guard.js";
 import * as ports from "../../infra/ports-inspect.js";

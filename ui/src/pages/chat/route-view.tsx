@@ -1,4 +1,4 @@
-import type { RouteMatch } from "@o/uirouter";
+import type { RouteMatch } from "@aurotrone/uirouter";
 import { Match, Show, Switch } from "solid-js";
 import { bootComposerElement, retireBootComposer } from "../../app/boot-composer.ts";
 import { HomeSessionUnavailable } from "../../components/home-session-unavailable.tsx";

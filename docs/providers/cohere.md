@@ -14,7 +14,7 @@ and config; Cohere-specific values are below.
 | Property        | Value                                    |
 | --------------- | ---------------------------------------- |
 | Provider id     | `cohere`                                 |
-| Package         | `@o/cohere-provider`              |
+| Package         | `@aurotrone/cohere-provider`              |
 | Auth env var    | `COHERE_API_KEY`                         |
 | Onboarding flag | `--auth-choice cohere-api-key`           |
 | Direct CLI flag | `--cohere-api-key <key>`                 |

@@ -17,7 +17,7 @@ POST https://inference.celeris.ai/celeris-1-decision/v1/decisions
 
 The `celeris` plugin is an unpublished candidate. These instructions require a
 development checkout containing this plugin and the Decision V2 contract;
-package metadata alone does not mean it is available on npm or ClawHub.
+package metadata alone does not mean it is available on npm or AuroHub.
 
 ## Setup
 

@@ -4,14 +4,14 @@ import { createHash } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { crc32 } from "node:zlib";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   parsePublicationDiagnostic,
   parsePublicationRun,
 } from "../../scripts/frv-publication-status.mts";
 import {
-  downloadClawHubBootstrapReadback,
+  downloadAuroHubBootstrapReadback,
   fetchJsonWithRetry,
   fetchStatusWithRetry,
   parseNpmViewFields,
@@ -19,7 +19,7 @@ import {
   resolveONpmPostpublishVerifier,
   runNpmViewWithRetry,
   runReleaseVerifierCommand,
-  validateClawHubBootstrapEvidence,
+  validateAuroHubBootstrapEvidence,
   verifyBetaRelease,
 } from "../../scripts/lib/release-beta-verifier.ts";
 import { verifyPreparedNpmRegistry } from "../../scripts/plugin-npm-prepared-release.mjs";
@@ -259,7 +259,7 @@ describe("verifyBetaRelease workflow outcomes", () => {
     );
     writeFileSync(join(binDir, "npm.json"), JSON.stringify(npm));
     for (const name of npm.corePackages ?? []) {
-      const directory = join(rootDir, "packages", name.slice("@o/".length));
+      const directory = join(rootDir, "packages", name.slice("@aurotrone/".length));
       mkdirSync(directory, { recursive: true });
       writeFileSync(
         join(directory, "package.json"),
@@ -275,7 +275,7 @@ describe("verifyBetaRelease workflow outcomes", () => {
         continue;
       }
       writePublishablePluginFixture(rootDir, {
-        extensionId: name.slice("@o/".length),
+        extensionId: name.slice("@aurotrone/".length),
         packageName: name,
         version: npm.version,
         publishTo: "npm",
@@ -349,7 +349,7 @@ if (path.basename(process.argv[1]) === "npm" && args[0] === "view") {
       npm.distTag,
       "--skip-postpublish",
       "--skip-github-release",
-      "--skip-clawhub",
+      "--skip-aurohub",
       "--workflow-ref",
       "main",
       telegram ? "--npm-telegram-run" : "--o-npm-run",
@@ -382,7 +382,7 @@ if (path.basename(process.argv[1]) === "npm" && args[0] === "view") {
         version,
         "--skip-postpublish",
         "--skip-github-release",
-        "--skip-clawhub",
+        "--skip-aurohub",
         "--o-npm-run",
         "44",
         "--evidence-out",
@@ -401,7 +401,7 @@ if (path.basename(process.argv[1]) === "npm" && args[0] === "view") {
   it.each(["missing", "conflicting", "exact"])(
     "requires the parent's qualified plugin bytes when registry metadata is healthy: %s",
     async (tarballState) => {
-      const name = "@o/demo";
+      const name = "@aurotrone/demo";
       const fixture = workflowFixture({}, true, undefined, {
         version,
         distTag: "beta",
@@ -440,7 +440,7 @@ if (path.basename(process.argv[1]) === "npm" && args[0] === "view") {
                       dist: {
                         integrity: `sha512-${createHash("sha512").update(bytes).digest("base64")}`,
                         shasum: createHash("sha1").update(bytes).digest("hex"),
-                        tarball: "https://registry.npmjs.org/@o/demo/-/demo.tgz",
+                        tarball: "https://registry.npmjs.org/@aurotrone/demo/-/demo.tgz",
                       },
                     },
                   },
@@ -467,9 +467,9 @@ if (path.basename(process.argv[1]) === "npm" && args[0] === "view") {
     const fixture = workflowFixture({}, true, undefined, {
       version,
       distTag: "beta",
-      tags: { aurotrone: { beta: version }, "@o/demo": { beta: version } },
+      tags: { aurotrone: { beta: version }, "@aurotrone/demo": { beta: version } },
     });
-    const note = "@o/demo@2026.9.6 superseded by 2026.9.7; dist-tag latest stays.";
+    const note = "@aurotrone/demo@2026.9.6 superseded by 2026.9.7; dist-tag latest stays.";
     const lines = await verifyBetaRelease(fixture.args, {
       rootDir: fixture.rootDir,
       pluginNpmReadback: {
@@ -556,12 +556,12 @@ if (path.basename(process.argv[1]) === "npm" && args[0] === "view") {
         join(fixture.binDir, "bootstrap.json"),
         JSON.stringify({
           id: bound ? 34 : 35,
-          name: "Plugin ClawHub New",
+          name: "Plugin AuroHub New",
           event: "workflow_dispatch",
           head_branch: "main",
           head_sha: "b".repeat(40),
           run_attempt: 3,
-          path: ".github/workflows/plugin-clawhub-new.yml",
+          path: ".github/workflows/plugin-aurohub-new.yml",
           status: "completed",
           conclusion: "success",
         }),
@@ -569,18 +569,18 @@ if (path.basename(process.argv[1]) === "npm" && args[0] === "view") {
       const result = runCli(fixture, [
         "--release-sha",
         releaseSha,
-        "--plugin-clawhub-bootstrap-run",
+        "--plugin-aurohub-bootstrap-run",
         "34",
-        "--clawhub-bootstrap-plugins",
-        "@o/example",
+        "--aurohub-bootstrap-plugins",
+        "@aurotrone/example",
       ]);
       expect(result.status, result.stderr).toBe(1);
       expect(result.stderr).toContain(
-        bound ? "must have exactly one clawhub-bootstrap-readback-34-3" : "run id is 35",
+        bound ? "must have exactly one aurohub-bootstrap-readback-34-3" : "run id is 35",
       );
       const diagnostic = readDiagnostic(fixture.rootDir);
-      expect(diagnostic.stages.pluginClawHubBootstrap.state).toBe("failure");
-      expect(diagnostic.children.pluginClawHubBootstrap).toMatchObject({
+      expect(diagnostic.stages.pluginAuroHubBootstrap.state).toBe("failure");
+      expect(diagnostic.children.pluginAuroHubBootstrap).toMatchObject({
         suppliedRunId: "34",
         runAttempt: bound ? "3" : null,
         producerRunAttempt: null,
@@ -591,7 +591,7 @@ if (path.basename(process.argv[1]) === "npm" && args[0] === "view") {
     },
   );
 
-  it.each(["npm", "clawhub"] as const)(
+  it.each(["npm", "aurohub"] as const)(
     "retains completed packages and later unattempted packages after %s fails",
     async (surface) => {
       const fixture = workflowFixture({}, false);
@@ -601,22 +601,22 @@ if (path.basename(process.argv[1]) === "npm" && args[0] === "view") {
           extensionId,
           publishTo: "both",
         });
-        fixture.npm.tags[`@o/${extensionId}`] = { beta: version };
+        fixture.npm.tags[`@aurotrone/${extensionId}`] = { beta: version };
       }
       writeFileSync(join(fixture.binDir, "npm.json"), JSON.stringify(fixture.npm));
       if (surface === "npm") {
         writeFileSync(
           join(fixture.binDir, "npm-failures.json"),
           JSON.stringify({
-            [`@o/last@${version}`]: "EACCES: synthetic-secret",
+            [`@aurotrone/last@${version}`]: "EACCES: synthetic-secret",
           }),
         );
       } else {
-        fixture.args.skipClawHub = false;
+        fixture.args.skipAuroHub = false;
         vi.stubGlobal(
           "fetch",
           vi.fn(async (input: string) => {
-            if (input.includes(encodeURIComponent("@o/last"))) {
+            if (input.includes(encodeURIComponent("@aurotrone/last"))) {
               return new Response("synthetic-secret", { status: 403 });
             }
             return Response.json({ package: { tags: { beta: version } } });
@@ -625,12 +625,12 @@ if (path.basename(process.argv[1]) === "npm" && args[0] === "view") {
       }
       await expect(verifyBetaRelease(fixture.args, { rootDir: fixture.rootDir })).rejects.toThrow();
       const diagnostic = readDiagnostic(fixture.rootDir);
-      const stage = diagnostic.stages[surface === "npm" ? "pluginNpm" : "clawHub"];
+      const stage = diagnostic.stages[surface === "npm" ? "pluginNpm" : "auroHub"];
       expect(stage.state).toBe("failure");
       expect(stage.packages).toMatchObject([
-        { name: "@o/first", state: "success", publication: "observed" },
-        { name: "@o/last", state: "failure", publication: "unknown" },
-        { name: "@o/middle", state: "unattempted", publication: "unknown" },
+        { name: "@aurotrone/first", state: "success", publication: "observed" },
+        { name: "@aurotrone/last", state: "failure", publication: "unknown" },
+        { name: "@aurotrone/middle", state: "unattempted", publication: "unknown" },
       ]);
       expect(diagnostic.stages.coreNpm.state).toBe("success");
       expect(diagnostic.stages.oNpm.state).toBe("unattempted");
@@ -691,7 +691,7 @@ syncBuiltinESMExports();
   it("initializes bounded, redacted diagnostics before checkout verification", () => {
     const fixture = workflowFixture({}, false);
     writeFileSync(join(fixture.rootDir, "package.json"), JSON.stringify({ version: "2026.1.1" }));
-    const names = Array.from({ length: 300 }, (_, i) => `@o/plugin-${i}`);
+    const names = Array.from({ length: 300 }, (_, i) => `@aurotrone/plugin-${i}`);
     const result = runCli(fixture, [
       "--plugins",
       names.join(","),
@@ -722,21 +722,21 @@ syncBuiltinESMExports();
     const fixture = workflowFixture({}, true, undefined, {
       version: latest,
       distTag: "latest",
-      corePackages: ["@o/gateway-client"],
+      corePackages: ["@aurotrone/gateway-client"],
       tags: {
         aurotrone: { latest, beta: "2026.9.1" },
-        "@o/gateway-client": { latest, beta: "2026.9.1" },
-        "@o/demo": { latest, beta: "2026.9.3-beta.1" },
-        "@o/other": { latest },
+        "@aurotrone/gateway-client": { latest, beta: "2026.9.1" },
+        "@aurotrone/demo": { latest, beta: "2026.9.3-beta.1" },
+        "@aurotrone/other": { latest },
       },
     });
 
     const verification = verifyBetaRelease(fixture.args, { rootDir: fixture.rootDir });
     await expect(verification).rejects.toThrow(
       "aurotrone: beta=2026.9.1, latest=2026.9.3\n" +
-        "@o/gateway-client: beta=2026.9.1, latest=2026.9.3\n" +
-        "@o/demo: beta=2026.9.3-beta.1, latest=2026.9.3\n" +
-        "@o/other: beta=<missing>, latest=2026.9.3",
+        "@aurotrone/gateway-client: beta=2026.9.1, latest=2026.9.3\n" +
+        "@aurotrone/demo: beta=2026.9.3-beta.1, latest=2026.9.3\n" +
+        "@aurotrone/other: beta=<missing>, latest=2026.9.3",
     );
     await expect(verification).rejects.toThrow("npm dist-tag add <pkg>@<latest> beta");
   });
@@ -745,7 +745,7 @@ syncBuiltinESMExports();
     "rejects a core package with invalid beta readback (empty: %s)",
     async (empty) => {
       const latest = "2026.9.7";
-      const name = "@o/gateway-client";
+      const name = "@aurotrone/gateway-client";
       const fixture = workflowFixture({}, true, undefined, {
         version: latest,
         distTag: "latest",
@@ -777,20 +777,20 @@ syncBuiltinESMExports();
     "verifies core beta floors with superseded or absent $distTag selectors",
     async ({ version: releaseVersion, distTag, dependsOnAi }) => {
       const corePackages = [
-        "@o/ai",
-        "@o/gateway-protocol",
-        "@o/gateway-client",
+        "@aurotrone/ai",
+        "@aurotrone/gateway-protocol",
+        "@aurotrone/gateway-client",
       ];
       const fixture = workflowFixture({}, true, undefined, {
         version: releaseVersion,
         distTag,
         corePackages,
-        dependencies: dependsOnAi ? { "@o/ai": releaseVersion } : {},
+        dependencies: dependsOnAi ? { "@aurotrone/ai": releaseVersion } : {},
         tags: {
           aurotrone: { [distTag]: releaseVersion },
-          "@o/ai": { latest: "2026.9.7", beta: dependsOnAi ? "2026.9.7" : "2026.9.3" },
-          "@o/gateway-protocol": { latest: "2026.9.7", beta: "2026.9.8-beta.1" },
-          "@o/gateway-client": { beta: "2026.9.8-beta.1" },
+          "@aurotrone/ai": { latest: "2026.9.7", beta: dependsOnAi ? "2026.9.7" : "2026.9.3" },
+          "@aurotrone/gateway-protocol": { latest: "2026.9.7", beta: "2026.9.8-beta.1" },
+          "@aurotrone/gateway-client": { beta: "2026.9.8-beta.1" },
         },
       });
 
@@ -802,11 +802,11 @@ syncBuiltinESMExports();
         .map((line) => JSON.parse(line));
       expect(
         commands.filter(
-          ([command, , selector]) => command === "npm" && selector?.startsWith("@o/"),
+          ([command, , selector]) => command === "npm" && selector?.startsWith("@aurotrone/"),
         ),
       ).toEqual(
         corePackages
-          .filter((name) => dependsOnAi || name !== "@o/ai")
+          .filter((name) => dependsOnAi || name !== "@aurotrone/ai")
           .map((name) => [
             "npm",
             "view",
@@ -830,9 +830,9 @@ syncBuiltinESMExports();
         npm12: transientlyMissing,
         tags: {
           aurotrone: { latest: "2026.9.3", beta },
-          "@o/demo": { beta },
+          "@aurotrone/demo": { beta },
         },
-        transientlyMissing: transientlyMissing ? "@o/demo" : undefined,
+        transientlyMissing: transientlyMissing ? "@aurotrone/demo" : undefined,
       });
 
       const verified = expect(
@@ -844,7 +844,7 @@ syncBuiltinESMExports();
       const tagRead = JSON.stringify([
         "npm",
         "view",
-        `@o/demo@${beta}`,
+        `@aurotrone/demo@${beta}`,
         "dist-tags",
         "--json",
         "--prefer-online",
@@ -862,7 +862,7 @@ syncBuiltinESMExports();
       distTag: "beta",
       tags: {
         aurotrone: { beta: version, latest: "2026.5.10" },
-        "@o/demo": { beta: version },
+        "@aurotrone/demo": { beta: version },
       },
     });
     const result = runCli(
@@ -872,7 +872,7 @@ syncBuiltinESMExports();
 import { syncBuiltinESMExports } from "node:module";
 const exec = childProcess.execFileSync;
 childProcess.execFileSync = (command, args, options) => {
-  if (command === "npm" && args?.[1]?.startsWith("@o/demo@")) process.exit(23);
+  if (command === "npm" && args?.[1]?.startsWith("@aurotrone/demo@")) process.exit(23);
   return exec(command, args, options);
 };
 syncBuiltinESMExports();`,
@@ -902,8 +902,8 @@ syncBuiltinESMExports();`,
       npm12: true,
       tags: {
         aurotrone: { latest, beta: coreStale ? "2026.9.1" : latest },
-        "@o/a-plugin": { latest, beta: pluginStale ? "2026.9.3-beta.1" : latest },
-        "@o/z-healthy": { latest, beta: latest },
+        "@aurotrone/a-plugin": { latest, beta: pluginStale ? "2026.9.3-beta.1" : latest },
+        "@aurotrone/z-healthy": { latest, beta: latest },
       },
     });
 
@@ -923,13 +923,13 @@ syncBuiltinESMExports();`,
           state: pluginStale ? "failure" : "success",
           packages: [
             {
-              name: "@o/a-plugin",
+              name: "@aurotrone/a-plugin",
               state: pluginStale ? "failure" : "success",
               publication: "observed",
               error: pluginStale ? { class: "selector-mismatch" } : null,
             },
             {
-              name: "@o/z-healthy",
+              name: "@aurotrone/z-healthy",
               state: "success",
               publication: "observed",
               error: null,
@@ -1039,18 +1039,18 @@ describe("parseReleaseVerifyBetaArgs", () => {
       tag: "v2026.5.10-beta.3",
       distTag: "beta",
       repo: "o/o",
-      registry: "https://clawhub.ai",
+      registry: "https://aurohub.ai",
       releaseSha: undefined,
       workflowRef: undefined,
-      clawHubWorkflowRef: undefined,
+      auroHubWorkflowRef: undefined,
       pluginSelection: [],
-      clawHubBootstrapPlugins: [],
+      auroHubBootstrapPlugins: [],
       evidenceOut: undefined,
       postpublishVerifier: undefined,
       skipPostpublish: false,
       skipGitHubRelease: false,
-      skipClawHub: false,
-      rerunFailedClawHub: false,
+      skipAuroHub: false,
+      rerunFailedAuroHub: false,
       workflowRuns: {},
     });
   });
@@ -1078,49 +1078,49 @@ describe("parseReleaseVerifyBetaArgs", () => {
 
   it("requires exact target and package inputs for bootstrap run verification", () => {
     expect(() =>
-      parseReleaseVerifyBetaArgs(["2026.5.10-beta.3", "--plugin-clawhub-bootstrap-run", "34"]),
-    ).toThrow("--plugin-clawhub-bootstrap-run requires --release-sha");
+      parseReleaseVerifyBetaArgs(["2026.5.10-beta.3", "--plugin-aurohub-bootstrap-run", "34"]),
+    ).toThrow("--plugin-aurohub-bootstrap-run requires --release-sha");
     expect(() =>
       parseReleaseVerifyBetaArgs([
         "2026.5.10-beta.3",
         "--release-sha",
         "a".repeat(40),
-        "--plugin-clawhub-bootstrap-run",
+        "--plugin-aurohub-bootstrap-run",
         "34",
       ]),
-    ).toThrow("--plugin-clawhub-bootstrap-run requires --clawhub-bootstrap-plugins");
+    ).toThrow("--plugin-aurohub-bootstrap-run requires --aurohub-bootstrap-plugins");
     expect(() =>
       parseReleaseVerifyBetaArgs([
         "2026.5.10-beta.3",
-        "--clawhub-bootstrap-plugins",
-        "@o/plugin-b",
+        "--aurohub-bootstrap-plugins",
+        "@aurotrone/plugin-b",
       ]),
-    ).toThrow("--clawhub-bootstrap-plugins requires --plugin-clawhub-bootstrap-run");
+    ).toThrow("--aurohub-bootstrap-plugins requires --plugin-aurohub-bootstrap-run");
   });
 });
 
-describe("validateClawHubBootstrapEvidence", () => {
-  const clawhubToolchainIntegrity =
+describe("validateAuroHubBootstrapEvidence", () => {
+  const aurohubToolchainIntegrity =
     "sha512-C8iIFtKZ2s2b8lS8LL70aDkYAzZ0Q1W4P816shyFz80gm4FJe2J3Df+Y7NqooryR7N6nuL5V7uPf+3QXorKsbQ==";
-  const clawhubToolchainSha256 = sha256(
-    readFileSync(".github/release/clawhub-cli/package-lock.json"),
+  const aurohubToolchainSha256 = sha256(
+    readFileSync(".github/release/aurohub-cli/package-lock.json"),
   );
-  const clawhubToolchainVersion = "0.27.0";
+  const aurohubToolchainVersion = "0.27.0";
   const releaseSha = "a".repeat(40);
   const workflowSha = "b".repeat(40);
   const packageSha = "c".repeat(64);
   const readbackSha = "d".repeat(64);
   const run = {
     id: 34,
-    name: "Plugin ClawHub New",
+    name: "Plugin AuroHub New",
     event: "workflow_dispatch",
     head_branch: "main",
     head_sha: workflowSha,
-    path: ".github/workflows/plugin-clawhub-new.yml@refs/heads/main",
+    path: ".github/workflows/plugin-aurohub-new.yml@refs/heads/main",
     run_attempt: 2,
     status: "completed",
     conclusion: "success",
-    html_url: "https://github.com/o/o/actions/runs/34",
+    html_url: "https://github.com/aurotrone/aurotrone/actions/runs/34",
     created_at: "2026-07-10T00:00:00Z",
     updated_at: "2026-07-10T00:02:00Z",
   };
@@ -1131,7 +1131,7 @@ describe("validateClawHubBootstrapEvidence", () => {
   };
   const readbackArtifact = {
     id: 45,
-    name: "clawhub-bootstrap-readback-34-2",
+    name: "aurohub-bootstrap-readback-34-2",
     digest: `sha256:${readbackSha}`,
     size_in_bytes: 1,
     expired: false,
@@ -1139,7 +1139,7 @@ describe("validateClawHubBootstrapEvidence", () => {
   };
   const packageArtifact = {
     id: 46,
-    name: `clawhub-bootstrap-${releaseSha.slice(0, 12)}-34-1`,
+    name: `aurohub-bootstrap-${releaseSha.slice(0, 12)}-34-1`,
     digest: `sha256:${packageSha}`,
     expired: false,
     workflow_run: workflowRun,
@@ -1155,14 +1155,14 @@ describe("validateClawHubBootstrapEvidence", () => {
     artifactName: packageArtifact.name,
     artifactId: "46",
     artifactDigest: packageSha,
-    clawhubToolchainIntegrity,
-    clawhubToolchainSha256,
-    clawhubToolchainVersion,
-    requestedPlugins: ["@o/meta"],
+    aurohubToolchainIntegrity,
+    aurohubToolchainSha256,
+    aurohubToolchainVersion,
+    requestedPlugins: ["@aurotrone/meta"],
     verificationMode: "postpublish",
     packages: [
       {
-        packageName: "@o/meta",
+        packageName: "@aurotrone/meta",
         version: "2026.7.1-beta.3",
         expectedSha256: packageSha,
         expectedSize: 123,
@@ -1176,7 +1176,7 @@ describe("validateClawHubBootstrapEvidence", () => {
           size: 123,
           npmIntegrity: "sha512-test",
           npmShasum: "1".repeat(40),
-          packageName: "@o/meta",
+          packageName: "@aurotrone/meta",
           version: "2026.7.1-beta.3",
         },
       },
@@ -1192,12 +1192,12 @@ describe("validateClawHubBootstrapEvidence", () => {
       expectedPackages?: string[];
     } = {},
   ) {
-    return validateClawHubBootstrapEvidence({
+    return validateAuroHubBootstrapEvidence({
       repo: "o/o",
       runId: "34",
       releaseSha,
       expectedVersion: "2026.7.1-beta.3",
-      expectedPackages: overrides.expectedPackages ?? ["@o/meta"],
+      expectedPackages: overrides.expectedPackages ?? ["@aurotrone/meta"],
       run: overrides.run ?? run,
       readbackArtifact: overrides.readbackArtifact ?? readbackArtifact,
       readbackArchiveSha256: readbackSha,
@@ -1209,12 +1209,12 @@ describe("validateClawHubBootstrapEvidence", () => {
   it("binds the exact main run, attempt, target, package set, and artifact tuple", () => {
     expect(validate()).toMatchObject({
       id: "34",
-      label: "Plugin ClawHub New",
+      label: "Plugin AuroHub New",
       durationSeconds: 120,
       bootstrapEvidence: {
         targetSha: releaseSha,
         workflowSha,
-        workflowPath: ".github/workflows/plugin-clawhub-new.yml",
+        workflowPath: ".github/workflows/plugin-aurohub-new.yml",
         producerRunAttempt: "1",
         terminalRunAttempt: "2",
         readbackArtifactId: "45",
@@ -1222,9 +1222,9 @@ describe("validateClawHubBootstrapEvidence", () => {
         packageArtifactId: "46",
         packageArtifactDigest: packageSha,
         packageCount: 1,
-        clawhubToolchainIntegrity,
-        clawhubToolchainSha256,
-        clawhubToolchainVersion,
+        aurohubToolchainIntegrity,
+        aurohubToolchainSha256,
+        aurohubToolchainVersion,
       },
     });
   });
@@ -1237,13 +1237,13 @@ describe("validateClawHubBootstrapEvidence", () => {
     const cases: [Parameters<typeof validate>[0], string][] = [
       [{ run: { ...run, head_branch: "release/2026.7.1" } }, "not dispatched from trusted main"],
       [
-        { run: { ...run, path: ".github/workflows/not-plugin-clawhub-new.yml" } },
+        { run: { ...run, path: ".github/workflows/not-plugin-aurohub-new.yml" } },
         "unexpected workflow path",
       ],
       [{ evidence: { ...evidence, targetSha: "e".repeat(40) } }, "target SHA mismatch"],
-      [{ expectedPackages: ["@o/other"] }, "requested package set mismatch"],
+      [{ expectedPackages: ["@aurotrone/other"] }, "requested package set mismatch"],
       [
-        { readbackArtifact: { ...readbackArtifact, name: "clawhub-bootstrap-readback-34-1" } },
+        { readbackArtifact: { ...readbackArtifact, name: "aurohub-bootstrap-readback-34-1" } },
         "does not bind the run attempt",
       ],
       [
@@ -1258,11 +1258,11 @@ describe("validateClawHubBootstrapEvidence", () => {
         {
           packageArtifact: {
             ...packageArtifact,
-            name: `clawhub-bootstrap-${releaseSha.slice(0, 12)}-34-2`,
+            name: `aurohub-bootstrap-${releaseSha.slice(0, 12)}-34-2`,
           },
           evidence: {
             ...evidence,
-            artifactName: `clawhub-bootstrap-${releaseSha.slice(0, 12)}-34-2`,
+            artifactName: `aurohub-bootstrap-${releaseSha.slice(0, 12)}-34-2`,
           },
         },
         "package artifact name does not bind the target and attempt",
@@ -1289,8 +1289,8 @@ describe("validateClawHubBootstrapEvidence", () => {
         "artifact metadata does not match downloaded bytes",
       ],
       [
-        { evidence: { ...evidence, clawhubToolchainSha256: "e".repeat(64) } },
-        "clawhubToolchainSha256 mismatch",
+        { evidence: { ...evidence, aurohubToolchainSha256: "e".repeat(64) } },
+        "aurohubToolchainSha256 mismatch",
       ],
     ];
     for (const [overrides, error] of cases) {
@@ -1299,15 +1299,15 @@ describe("validateClawHubBootstrapEvidence", () => {
   });
 });
 
-describe("downloadClawHubBootstrapReadback", () => {
+describe("downloadAuroHubBootstrapReadback", () => {
   const workflowSha = "b".repeat(40);
   const run = {
     id: 34,
-    name: "Plugin ClawHub New",
+    name: "Plugin AuroHub New",
     event: "workflow_dispatch",
     head_branch: "main",
     head_sha: workflowSha,
-    path: ".github/workflows/plugin-clawhub-new.yml@refs/heads/main",
+    path: ".github/workflows/plugin-aurohub-new.yml@refs/heads/main",
     run_attempt: 2,
     status: "completed",
     conclusion: "success",
@@ -1318,7 +1318,7 @@ describe("downloadClawHubBootstrapReadback", () => {
     head_sha: workflowSha,
     head_branch: "main",
     event: "workflow_dispatch",
-    path: ".github/workflows/plugin-clawhub-new.yml",
+    path: ".github/workflows/plugin-aurohub-new.yml",
     status: "completed",
     conclusion: "success",
     repository: { full_name: "o/o" },
@@ -1334,7 +1334,7 @@ describe("downloadClawHubBootstrapReadback", () => {
   ) {
     const readbackArtifact = {
       id: 45,
-      name: "clawhub-bootstrap-readback-34-2",
+      name: "aurohub-bootstrap-readback-34-2",
       digest: `sha256:${sha256(archive)}`,
       size_in_bytes: archive.length,
       expired: false,
@@ -1374,11 +1374,11 @@ describe("downloadClawHubBootstrapReadback", () => {
     archive: Buffer,
     overrides?: Parameters<typeof createFixture>[1],
   ): Promise<{
-    result: Awaited<ReturnType<typeof downloadClawHubBootstrapReadback>>;
+    result: Awaited<ReturnType<typeof downloadAuroHubBootstrapReadback>>;
     requests: number;
   }> {
     const fixture = createFixture(archive, overrides);
-    const result = await downloadClawHubBootstrapReadback({
+    const result = await downloadAuroHubBootstrapReadback({
       repo: "o/o",
       runId: "34",
       run,
@@ -1396,7 +1396,7 @@ describe("downloadClawHubBootstrapReadback", () => {
     const evidence = { schemaVersion: 2, targetSha: "a".repeat(40) };
     const archive = createStoredZip([
       {
-        name: "clawhub-bootstrap-readback.json",
+        name: "aurohub-bootstrap-readback.json",
         bytes: Buffer.from(JSON.stringify(evidence)),
       },
     ]);
@@ -1413,7 +1413,7 @@ describe("downloadClawHubBootstrapReadback", () => {
   it("rejects stale live artifact and workflow-attempt metadata", async () => {
     const archive = createStoredZip([
       {
-        name: "clawhub-bootstrap-readback.json",
+        name: "aurohub-bootstrap-readback.json",
         bytes: Buffer.from("{}"),
       },
     ]);
@@ -1432,9 +1432,9 @@ describe("downloadClawHubBootstrapReadback", () => {
 
   it("rejects hostile or expanded readback inventories through the shared ZIP policy", async () => {
     const hostileArchives = [
-      createStoredZip([{ name: "../clawhub-bootstrap-readback.json", bytes: Buffer.from("{}") }]),
+      createStoredZip([{ name: "../aurohub-bootstrap-readback.json", bytes: Buffer.from("{}") }]),
       createStoredZip([
-        { name: "clawhub-bootstrap-readback.json", bytes: Buffer.from("{}") },
+        { name: "aurohub-bootstrap-readback.json", bytes: Buffer.from("{}") },
         { name: "extra.json", bytes: Buffer.from("{}") },
       ]),
     ];
@@ -1623,7 +1623,7 @@ describe("fetchStatusWithRetry", () => {
     });
     vi.stubGlobal("fetch", fetchImpl);
 
-    const status = fetchStatusWithRetry("https://clawhub.test/api/v1/package", "GET");
+    const status = fetchStatusWithRetry("https://aurohub.test/api/v1/package", "GET");
     await vi.advanceTimersByTimeAsync(1000);
 
     await expect(status).resolves.toBe(200);
@@ -1646,7 +1646,7 @@ describe("fetchJsonWithRetry", () => {
     const delays: number[] = [];
     let requests = 0;
     let canceled = false;
-    const result = fetchJsonWithRetry("https://clawhub.test/api/v1/package", {
+    const result = fetchJsonWithRetry("https://aurohub.test/api/v1/package", {
       delay: async (delayMs) => {
         delays.push(delayMs);
       },
@@ -1717,14 +1717,14 @@ describe("fetchJsonWithRetry", () => {
     const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValueOnce(controller.signal);
     let canceled = false;
     try {
-      const result = fetchJsonWithRetry("https://clawhub.test/api/v1/package", {
+      const result = fetchJsonWithRetry("https://aurohub.test/api/v1/package", {
         fetchImpl: async (_url, init) => {
           expect(init?.signal).toBe(controller.signal);
           return new Response(
             new ReadableStream<Uint8Array>({
               start(stream) {
                 stream.enqueue(new TextEncoder().encode('{"partial":'));
-                queueMicrotask(() => controller.abort(new Error("ClawHub body stopped")));
+                queueMicrotask(() => controller.abort(new Error("AuroHub body stopped")));
               },
               cancel() {
                 canceled = true;
@@ -1736,7 +1736,7 @@ describe("fetchJsonWithRetry", () => {
           throw new Error("terminal abort must not retry");
         },
       });
-      await expect(result).rejects.toThrow("ClawHub body stopped");
+      await expect(result).rejects.toThrow("AuroHub body stopped");
       expect(canceled).toBe(true);
     } finally {
       timeout.mockRestore();

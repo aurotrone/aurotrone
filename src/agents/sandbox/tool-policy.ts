@@ -1,5 +1,5 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../../config/types.o.js";
 import type { ToolAllowDenyPolicyConfig } from "../../config/types.tools.js";
 import { resolveAgentConfig } from "../agent-scope-config.js";

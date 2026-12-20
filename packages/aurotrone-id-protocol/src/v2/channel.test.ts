@@ -6,7 +6,7 @@ import {
   createBrowserDevice,
   nativeMlDsa87,
   nativeRecoveryMlDsa87,
-  prepareClawBinding,
+  prepareAuroBinding,
   signDiscoveryRoute,
   verifyDiscoveryRoute,
   randomBytes,
@@ -18,7 +18,7 @@ import {
 
 async function fixture() {
   const r = vector.request;
-  const plan = await prepareClawBinding({
+  const plan = await prepareAuroBinding({
     ...r,
     kind: "setup",
     initial: { ...r.initial, role: "owner" },

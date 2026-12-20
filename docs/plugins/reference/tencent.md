@@ -14,8 +14,8 @@ Adds Tencent TokenHub, Tencent Tokenplan model provider support to O.
 
 ## Distribution
 
-- Package: `@o/tencent-provider`
-- Install route: npm or ClawHub: `@o/tencent-provider`
+- Package: `@aurotrone/tencent-provider`
+- Install route: npm or AuroHub: `@aurotrone/tencent-provider`
 
 ## Surface
 

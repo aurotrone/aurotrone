@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isGatewayProtocolResponseError } from "../../packages/gateway-client/src/protocol-request.js";
 import { settleOwedServiceDefinition } from "../cli/update-cli/update-command-owed.js";
 import { wakeUpdateRunWatcher } from "../gateway/update-run-watcher.js";

@@ -15,7 +15,7 @@ function createSnapshot(provider = "shared") {
     plugins: ["alpha", "beta"].map((id) => ({ id, origin: "global" as const })),
   });
   snapshot.index.installRecords = {
-    alpha: { source: "npm", spec: " alpha@1 ", clawhubTrustReasons: [" reviewed "] },
+    alpha: { source: "npm", spec: " alpha@1 ", aurohubTrustReasons: [" reviewed "] },
   };
   for (const plugin of snapshot.index.plugins) {
     plugin.startup.agentHarnesses = ["fixture-runtime"];
@@ -68,7 +68,7 @@ it("prepares immutable ownership and install records once while preserving calle
     const records = recordsFrom(snapshot.index);
     assert(records.alpha?.acceptedSurface);
     records.alpha.spec = "caller-owned";
-    records.alpha.clawhubTrustReasons?.push("caller-owned");
+    records.alpha.aurohubTrustReasons?.push("caller-owned");
     records.alpha.acceptedSurface.channels.push("caller-owned");
     delete records.alpha;
     first.addProviderContributionOwners = () => {};
@@ -88,7 +88,7 @@ it("prepares immutable ownership and install records once while preserving calle
         alpha: {
           source: "npm",
           spec: "alpha@1",
-          clawhubTrustReasons: ["reviewed"],
+          aurohubTrustReasons: ["reviewed"],
           acceptedSurface,
         },
       });

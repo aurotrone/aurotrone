@@ -3,8 +3,8 @@ import {
   readAssistantStreamSegmentIdentity,
   readSessionMessageIdentity,
   readSessionMessageSequence,
-} from "@o/gateway-client/browser";
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client/browser";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readPluginNoticeView } from "../../../../src/shared/plugin-notice.js";
 import { extractText } from "../../lib/chat/message-extract.ts";
 import { normalizeRoleForGrouping } from "../../lib/chat/message-normalizer.ts";

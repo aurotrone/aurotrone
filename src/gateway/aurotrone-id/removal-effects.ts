@@ -25,7 +25,7 @@ const CLOSE_POLICIES: Record<
   OIdConnectionCloseCause,
   { reason: string; code: number; message: string }
 > = {
-  removed: { reason: "o-id-removed", code: 1008, message: "removed from this claw" },
+  removed: { reason: "o-id-removed", code: 1008, message: "removed from this auro" },
   "signed-out": {
     reason: "o-id-signed-out",
     code: 1008,

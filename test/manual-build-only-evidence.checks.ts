@@ -96,7 +96,7 @@ async function approvedBuildOnly(f: ReturnType<typeof candidatePublicationFixtur
       runAttempt: "1",
       candidateSha: f.c,
       capturedAt: "2026-08-28T12:05:00.000Z",
-      evidenceUrl: `https://github.com/o/o/actions/runs/${f.runId}`,
+      evidenceUrl: `https://github.com/aurotrone/aurotrone/actions/runs/${f.runId}`,
     },
   };
   return {

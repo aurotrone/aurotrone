@@ -14,7 +14,7 @@ import ai.o.app.SecurePrefs
 import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.i18n.NativeStringResources
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.Looper
@@ -201,7 +201,7 @@ class DevicePairingConfirmationIdentityTest {
       model.enterScreenshotFixtureMode(AndroidScreenshotScene.Home)
       composeRule.setContent {
         if (mounted.value) {
-          ClawDesignTheme { NodesDevicesSettingsScreen(model, {}) }
+          AuroDesignTheme { NodesDevicesSettingsScreen(model, {}) }
         }
       }
       shadowOf(Looper.getMainLooper()).idle()

@@ -1,4 +1,4 @@
-import { normalizeSortedUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeSortedUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { EnvironmentSummary } from "../../../packages/gateway-protocol/src/schema/environments.js";
 import { deviceUnavailableText } from "./device-provider.js";
 import type { WorkerEnvironmentServiceRecord } from "./service-contract.js";

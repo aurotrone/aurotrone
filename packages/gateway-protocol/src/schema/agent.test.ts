@@ -72,7 +72,7 @@ describe("Conversation schemas", () => {
     accepts(S.ConversationListParamsSchema, {
       agentId: "main",
       channel: "reef",
-      query: "@molty",
+      query: "@auro",
       limit: 50,
     });
   });

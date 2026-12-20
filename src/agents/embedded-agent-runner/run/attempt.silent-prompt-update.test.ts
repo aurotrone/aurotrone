@@ -1,5 +1,5 @@
-import { streamOpenAICompletions, streamOpenAIResponses } from "@o/ai/internal/openai";
-import { expectDefined } from "@o/normalization-core";
+import { streamOpenAICompletions, streamOpenAIResponses } from "@aurotrone/ai/internal/openai";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import type { Context, Model } from "../../../llm/types.js";
 import { AUROTRONE_RUNTIME_CONTEXT_CUSTOM_TYPE } from "../../internal-runtime-context.js";

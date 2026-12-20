@@ -4,8 +4,8 @@ import { opendir as fsOpendir, readdir as fsReaddir, stat as fsStat } from "node
 import * as os from "node:os";
 import { basename, dirname, isAbsolute, relative, resolve as resolvePath, sep } from "node:path";
 import type { Component, Keybinding, Text } from "@earendil-works/pi-tui";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { classifyAttachmentBytes } from "@o/media-core/attachment-classify";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { classifyAttachmentBytes } from "@aurotrone/media-core/attachment-classify";
 import { racePromiseWithAbortSignal } from "../../../infra/abort-signal.js";
 import { hasErrnoCode, toErrorObject } from "../../../infra/errors.js";
 import { shortenPathWithHome } from "../../../infra/home-display.js";

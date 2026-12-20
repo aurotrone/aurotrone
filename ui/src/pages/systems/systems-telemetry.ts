@@ -1,4 +1,4 @@
-import type { SystemInfoResult, SystemsHostSample } from "@o/gateway-protocol";
+import type { SystemInfoResult, SystemsHostSample } from "@aurotrone/gateway-protocol";
 import type { SystemsInventoryRow } from "./systems-data.ts";
 
 const SYSTEMS_GATEWAY_STALE_MS = 30_000;

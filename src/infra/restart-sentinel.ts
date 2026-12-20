@@ -1,4 +1,4 @@
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { formatCliCommand } from "../cli/command-format.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { executeExistingOStateRead } from "../state/o-state-db-readonly.js";

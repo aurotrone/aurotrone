@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { isVitestRuntimeEnv } from "../../../infra/env.js";
 import { getAsyncWorkSignal } from "../../../shared/async-work-scope.js";
 import {

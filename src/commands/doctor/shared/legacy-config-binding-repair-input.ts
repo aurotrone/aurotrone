@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { listAgentIds } from "../../../agents/agent-roster.js";
 import type { OConfig } from "../../../config/types.o.js";
 

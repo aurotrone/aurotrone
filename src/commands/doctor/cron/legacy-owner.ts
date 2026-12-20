@@ -1,4 +1,4 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { note } from "../../../../packages/terminal-core/src/note.js";
 import { listAgentEntries } from "../../../agents/agent-scope-config.js";
 import {

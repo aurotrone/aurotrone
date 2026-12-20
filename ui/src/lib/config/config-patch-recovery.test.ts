@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { isGatewayProtocolResponseError } from "@o/gateway-client/browser";
+import { isGatewayProtocolResponseError } from "@aurotrone/gateway-client/browser";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred as deferred } from "../../../../test/helpers/promise.js";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";

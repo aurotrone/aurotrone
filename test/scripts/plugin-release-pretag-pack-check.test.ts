@@ -40,7 +40,7 @@ it("preserves timeout failure semantics without child details", async () => {
   await expect(checkPack(repoDir)).rejects.toMatchObject({
     code: "ETIMEDOUT",
     message:
-      "npm pack for @o/demo-plugin timed out after 600000ms: bash scripts/plugin-npm-publish.sh --pack-dry-run extensions/demo-plugin",
+      "npm pack for @aurotrone/demo-plugin timed out after 600000ms: bash scripts/plugin-npm-publish.sh --pack-dry-run extensions/demo-plugin",
   });
 });
 

@@ -32,11 +32,11 @@ function writePlugin(id: string, commandName: string, description?: string, inst
     configSchema: { type: "object", additionalProperties: false, properties: {} },
   });
   write("package.json", {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     type: "module",
     aurotrone: {
       extensions: ["./index.js"],
-      ...(install ? { install: { npmSpec: `@o/${id}` } } : {}),
+      ...(install ? { install: { npmSpec: `@aurotrone/${id}` } } : {}),
     },
   });
   write("index.js", "export default {};\n");

@@ -32,9 +32,9 @@ const loaders = {
     import("../agents/subagents/registry/subagent-registry.store.worker.js").then(
       (m) => m.subagentRegistryOperations,
     ),
-  templateClawHub: () =>
-    import("../secrets/store/secret-store-clawhub-template.worker.js").then(
-      (m) => m.templateClawHubWriteOperations,
+  templateAuroHub: () =>
+    import("../secrets/store/secret-store-aurohub-template.worker.js").then(
+      (m) => m.templateAuroHubWriteOperations,
     ),
   secrets: () =>
     import("../secrets/store/secret-store.worker.js").then((m) => m.secretStoreOperations),

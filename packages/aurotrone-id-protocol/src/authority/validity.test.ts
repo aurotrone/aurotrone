@@ -6,7 +6,7 @@ import { submitStatement, type WriteContext } from "./apply.js";
 import {
   activeOwnerDevices,
   isAdmitted,
-  linkClaw,
+  linkAuro,
   nextOwnerExpiry,
   snapshotBody,
   type AuthorityState,
@@ -26,10 +26,10 @@ async function apply(state: AuthorityState, statement: unknown, context: WriteCo
   return result.state;
 }
 
-async function clawWith(window: { issued_at?: number; expires_at: number | null }) {
+async function auroWith(window: { issued_at?: number; expires_at: number | null }) {
   const world = await buildWorld();
-  const linked = linkClaw(
-    { claw_id: world.state.claw_id, root_pub: world.rootPub },
+  const linked = linkAuro(
+    { auro_id: world.state.auro_id, root_pub: world.rootPub },
     "local_operator",
   );
   if (!linked.ok) {
@@ -63,7 +63,7 @@ async function admittedAt(state: AuthorityState, key: World["device1"], now: num
 
 describe("owner certificate validity windows", () => {
   it("stops admitting an owner device once its certificate expires", async () => {
-    const { world, state } = await clawWith({ expires_at: WORLD_NOW + 100 });
+    const { world, state } = await auroWith({ expires_at: WORLD_NOW + 100 });
     expect(await admittedAt(state, world.device1, WORLD_NOW)).toBe(true);
     expect(await admittedAt(state, world.device1, WORLD_NOW + 100)).toBe(false);
     expect(snapshotBody(state, 1, WORLD_NOW + 100).owner_peer_keys).not.toContain(
@@ -73,7 +73,7 @@ describe("owner certificate validity windows", () => {
   });
 
   it("keeps admitting a device whose approver's certificate expired", async () => {
-    const { world, state } = await clawWith({ expires_at: WORLD_NOW + 100 });
+    const { world, state } = await auroWith({ expires_at: WORLD_NOW + 100 });
     expect(await admittedAt(state, world.device2, WORLD_NOW)).toBe(true);
     expect(await admittedAt(state, world.device2, WORLD_NOW + 101)).toBe(true);
   });
@@ -116,7 +116,7 @@ describe("owner certificate validity windows", () => {
   });
 
   it("reports the earliest expiry among active owner devices", async () => {
-    const { state } = await clawWith({ expires_at: WORLD_NOW + 100 });
+    const { state } = await auroWith({ expires_at: WORLD_NOW + 100 });
     expect(nextOwnerExpiry(state, WORLD_NOW)).toBe(WORLD_NOW + 100);
     expect(nextOwnerExpiry(state, WORLD_NOW + 100)).toBeNull();
     expect(nextOwnerExpiry((await buildWorld()).state, WORLD_NOW)).toBeNull();

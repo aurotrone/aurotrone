@@ -248,7 +248,7 @@ Codex model refs remain in config, treat that as legacy route state and run
 
 ## GitHub Copilot agent runtime
 
-The external `@o/copilot` plugin registers an opt-in `copilot` runtime
+The external `@aurotrone/copilot` plugin registers an opt-in `copilot` runtime
 backed by the GitHub Copilot CLI through `@microsoft/copilot-sdk`. It claims the
 standard subscription `github-copilot` provider and is **never** selected by
 `auto`. Opt in per-model or per-provider via `agentRuntime.id`:
@@ -276,7 +276,7 @@ decision, see [GitHub Copilot agent runtime](/plugins/copilot).
 
 ## Muse Code agent runtime
 
-The external `@o/muse` plugin registers an opt-in `muse` runtime backed
+The external `@aurotrone/muse` plugin registers an opt-in `muse` runtime backed
 by the Muse Code CLI for the standard `meta` provider. It is never selected by
 `auto`; set `agentRuntime.id: "muse"` on a `meta/*` model or provider. See
 [Muse Code agent runtime](/plugins/muse).
@@ -327,4 +327,4 @@ reject the turn. The completed result records the runtime that actually ran.
 - [Models](/concepts/models)
 - [Status](/cli/status)
 - [Code Mode](/tools/code-mode) — an experimental agent-runtime feature with automatic per-model activation
-- [Agent runtime architecture](https://github.com/o/o/blob/main/contributing/agent-runtime-architecture.md) — code layout, module boundaries, and how the built-in runtime is selected
+- [Agent runtime architecture](https://github.com/aurotrone/aurotrone/blob/main/contributing/agent-runtime-architecture.md) — code layout, module boundaries, and how the built-in runtime is selected

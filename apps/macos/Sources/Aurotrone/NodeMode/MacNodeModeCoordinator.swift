@@ -499,7 +499,7 @@ final class MacNodeModeCoordinator: NSObject {
             }
 
             if self.AurotroneIDToolsOff {
-                // This Mac is an owner or member device of its Aurotrone ID claw without a node: it
+                // This Mac is an owner or member device of its Aurotrone ID auro without a node: it
                 // must not fall back to pairing a node over its own operator connection.
                 self.channelStatus.record(.idle)
                 guard await refreshIterator.next() != nil else { return }
@@ -1412,18 +1412,18 @@ extension MacNodeModeCoordinator {
         guard retired,
               (try? self.AurotroneIDSelection.get())?.enrollmentID != target.enrollmentID,
               MacOIDDeviceStore.shared.load()?.nodeEnrollmentID != target.enrollmentID else { return }
-        if target.clawID != nil {
+        if target.auroID != nil {
             OIDV2Credential.forget(enrollmentID: target.enrollmentID)
         } else {
             try? await OIDNodeIdentityKeychainStore(enrollmentID: target.enrollmentID, purpose: .node).delete()
         }
     }
 
-    /// The primary connection is this Mac's Aurotrone ID claw and no node key is selected for it.
+    /// The primary connection is this Mac's Aurotrone ID auro and no node key is selected for it.
     var AurotroneIDToolsOff: Bool {
         guard case .success(nil) = self.AurotroneIDSelection else { return false }
         let state = AppStateStore.shared
-        return MacOIDJoinCompletion.primaryIsJoinedClaw(mode: state.connectionMode, remoteUrl: state.remoteUrl)
+        return MacOIDJoinCompletion.primaryIsJoinedAuro(mode: state.connectionMode, remoteUrl: state.remoteUrl)
     }
 
     func isOIDTargetConnected(_ target: MacNodeOIDTarget) -> Bool {
@@ -1506,7 +1506,7 @@ extension MacNodeModeCoordinator {
             devices.save(device)
         }
         self.selectOIDTarget(nil)
-        if target.clawID == nil {
+        if target.auroID == nil {
             try? await OIDNodeIdentityKeychainStore(enrollmentID: target.enrollmentID, purpose: .node).delete()
         }
     }
@@ -1529,6 +1529,6 @@ extension MacNodeModeCoordinator {
         return GatewayConnection.EndpointSnapshot(
             config: (transport.logicalOrigin, nil, nil),
             routeAuthority: self.routeAuthorityGeneration,
-            deviceAuthGatewayID: "o-id:\(transport.clawID)")
+            deviceAuthGatewayID: "o-id:\(transport.auroID)")
     }
 }

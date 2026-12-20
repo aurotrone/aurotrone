@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isTranscriptArtifactProvider } from "../../packages/agent-core/src/harness/session/transcript-model.js";
 import { isSteeredTurnInput } from "../sessions/user-turn-transcript.metadata.js";
 import type { SessionEntry } from "./sessions/session-manager-types.js";

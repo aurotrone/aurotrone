@@ -1,10 +1,10 @@
 {
-  "name": "@o/discord",
+  "name": "@aurotrone/discord",
   "version": "2026.12.15",
   "description": "Aurotrone Discord channel plugin for channels, DMs, commands, and app events.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@discord/embedded-app-sdk": "2.5.0",
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -92,8 +92,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/discord",
-      "npmSpec": "@o/discord",
+      "aurohubSpec": "aurohub:@aurotrone/discord",
+      "npmSpec": "@aurotrone/discord",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.5.26",
       "allowInvalidConfigRecovery": true
@@ -118,7 +118,7 @@
       "build": "node --import ../../scripts/tsx.mjs ../../scripts/build-discord-activity-sdk.mts"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

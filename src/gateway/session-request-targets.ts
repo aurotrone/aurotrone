@@ -1,5 +1,5 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { validateAgentWaitParams } from "../../packages/gateway-protocol/src/index.js";
 import { prepareAgentWaitForTurn } from "./agent-turn/agent-wait.js";
 import type { GatewayRequestContext } from "./server-methods/types.js";

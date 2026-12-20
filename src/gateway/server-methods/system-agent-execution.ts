@@ -1,4 +1,4 @@
-import { createAsyncLock } from "@o/fs-safe/advanced";
+import { createAsyncLock } from "@aurotrone/fs-safe/advanced";
 import {
   getRuntimeConfigAppliedHash,
   hashRuntimeConfigValue,

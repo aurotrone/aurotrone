@@ -1,5 +1,5 @@
-import { err, ok, type Result } from "@o/normalization-core/result";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentIds } from "../agents/agent-scope.js";
 import { resolveAgentMainSessionKey, type SessionEntry } from "../config/sessions.js";
 import { collectCanonicalSessionLookupKeys } from "../config/sessions/main-session-key.js";

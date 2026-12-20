@@ -1,4 +1,4 @@
-import { getEventStreamCompletion } from "@o/ai/internal/runtime";
+import { getEventStreamCompletion } from "@aurotrone/ai/internal/runtime";
 import { collectErrorGraphCandidates, formatErrorMessage } from "../../infra/errors.js";
 import type { AssistantMessage } from "../../llm/types.js";
 import { createAssistantMessageEventStream } from "../../llm/utils/event-stream.js";

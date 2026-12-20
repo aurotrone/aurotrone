@@ -260,7 +260,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   const upstream = new URL(
-    req.url === "/" ? "/claw/control-ui-config.json" : (req.url ?? "/"),
+    req.url === "/" ? "/auro/control-ui-config.json" : (req.url ?? "/"),
     mode === "old" ? values["old-gateway"] : values.gateway,
   );
   const headers: http.OutgoingHttpHeaders = {
@@ -418,7 +418,7 @@ try {
             let connection = "connection-a";
             let capability = initialCapability;
             api.bindBrowserHttpAuthorization(
-              new URL("/claw/", location.origin),
+              new URL("/auro/", location.origin),
               capabilityFirst ? () => capability : () => tokens,
               () => connection,
             );

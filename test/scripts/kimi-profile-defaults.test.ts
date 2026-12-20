@@ -1,5 +1,5 @@
 import path from "node:path";
-import { streamSimpleAnthropic } from "@o/ai/internal/anthropic";
+import { streamSimpleAnthropic } from "@aurotrone/ai/internal/anthropic";
 import { assert, expect, it, onTestFinished } from "vitest";
 import { authStore } from "../../src/agents/model-catalog-fixtures.test-support.js";
 import { prepareCandidateModelProfile } from "../../src/agents/model-profile-selection.js";

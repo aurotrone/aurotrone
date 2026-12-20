@@ -95,7 +95,7 @@ function createBundledChannelSmokeFixture(
   writeFiles(packageRoot, { "package.json": '{"files":[]}\n' });
   writeFiles(extensionRoot, {
     "package.json": `${JSON.stringify({
-      name: "@o/fixture-channel",
+      name: "@aurotrone/fixture-channel",
       aurotrone: { channel: true, extensions: ["./index.ts"] },
     })}\n`,
     "index.js": entrySource,
@@ -159,7 +159,7 @@ function runPreparedPrepack() {
   const packageJson = JSON.parse(sourceFiles["package.json"]);
   Object.assign(packageJson, {
     packageManager: rootPackageManager,
-    devDependencies: { "@o/session-url-contract": "workspace:*" },
+    devDependencies: { "@aurotrone/session-url-contract": "workspace:*" },
     scripts: {
       "build:package": "node rebuild.mjs",
       "update:compat:check": "node check-update-compat.mjs",
@@ -327,14 +327,14 @@ it("packs prepared packages without rebuilding or consulting live npm updater co
   expectAbsent(rootDir, "compat-check-invoked", "build-invoked");
 });
 
-it("rejects the plain source pack that pnpm rewrites without bundling @o/ai", () => {
+it("rejects the plain source pack that pnpm rewrites without bundling @aurotrone/ai", () => {
   const rootDir = tempDirs.make("o-source-pack-workspace-");
   const aiDir = path.join(rootDir, "packages", "ai");
   const packDir = path.join(rootDir, "pack");
   const extractDir = path.join(rootDir, "extract");
   const version = "2099.1.2-test.0";
   const rootPackageJson = {
-    dependencies: { "@o/ai": "workspace:*" },
+    dependencies: { "@aurotrone/ai": "workspace:*" },
     name: "o-source-pack-regression",
     packageManager: rootPackageManager,
     version,
@@ -344,7 +344,7 @@ it("rejects the plain source pack that pnpm rewrites without bundling @o/ai", ()
   writeFiles(rootDir, {
     "package.json": `${JSON.stringify(rootPackageJson, null, 2)}\n`,
     "pnpm-workspace.yaml": 'packages:\n  - "packages/*"\n',
-    "packages/ai/package.json": `${JSON.stringify({ name: "@o/ai", version }, null, 2)}\n`,
+    "packages/ai/package.json": `${JSON.stringify({ name: "@aurotrone/ai", version }, null, 2)}\n`,
   });
 
   const install = run("pnpm", ["install", "--ignore-scripts", "--reporter=silent"], rootDir);
@@ -365,19 +365,19 @@ it("rejects the plain source pack that pnpm rewrites without bundling @o/ai", ()
     bundleDependencies?: string[];
     dependencies?: Record<string, string>;
   };
-  expect(packedPackageJson.dependencies?.["@o/ai"]).toBe(version);
+  expect(packedPackageJson.dependencies?.["@aurotrone/ai"]).toBe(version);
   expect(packedPackageJson.bundleDependencies).toBeUndefined();
   expectAbsent(
     path.join(extractDir, "package"),
-    "node_modules/@o/ai",
+    "node_modules/@aurotrone/ai",
     "npm-shrinkwrap.json",
     "package-lock.json",
   );
   const errors = (env: NodeJS.ProcessEnv = {}) =>
     collectSourcePackWorkspaceDependencyErrors(rootPackageJson, env);
   expect(errors()).toEqual([
-    "plain root packing cannot safely resolve @o/ai from workspace:*: pnpm rewrites the workspace dependency to an exact version without bundling the package",
-    "use `node scripts/package-o-for-docker.mjs --allow-unreleased-changelog` for a self-contained source package; official npm release automation prepares and publishes @o/ai separately",
+    "plain root packing cannot safely resolve @aurotrone/ai from workspace:*: pnpm rewrites the workspace dependency to an exact version without bundling the package",
+    "use `node scripts/package-o-for-docker.mjs --allow-unreleased-changelog` for a self-contained source package; official npm release automation prepares and publishes @aurotrone/ai separately",
   ]);
   expect(errors({ AUROTRONE_PREPACK_PREPARED: "1" })).toEqual([]);
   const workspaceErrors = (overrides: NodeJS.ProcessEnv = {}) =>

@@ -1,4 +1,4 @@
-import type { AgentMessage, SessionTreeEntry } from "@o/agent-core";
+import type { AgentMessage, SessionTreeEntry } from "@aurotrone/agent-core";
 import { projectSessionEntryMessage } from "../../../packages/agent-core/src/harness/session/session.js";
 import { classifyToolUseResultPairing } from "../../../packages/agent-core/src/harness/session/tool-result-pairing.js";
 import type { SessionModelContextLimits } from "./session-history-read.types.js";

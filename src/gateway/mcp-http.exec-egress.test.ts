@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import type { PreparedAgentRunAdmission } from "../agents/admitted-run-context.js";
 import { waitForExecScope } from "../agents/bash-process-registry.js";

@@ -18,7 +18,7 @@ const GOLDEN_ARTIFACT_INTEGRITY =
 const goldenProject = join(process.cwd(), "test", "fixtures", "templates", "project-v1");
 
 async function replaceManifest(root: string, from: string, to: string) {
-  const path = join(root, "CLAW.md");
+  const path = join(root, "AURO.md");
   await writeFile(path, (await readFile(path, "utf8")).replace(from, to));
 }
 
@@ -41,7 +41,7 @@ async function writePackage(root: string, fields: Record<string, unknown> = {}) 
     `${JSON.stringify({
       name: "demo-template",
       version: "1.2.3",
-      aurotrone: { template: "CLAW.md" },
+      aurotrone: { template: "AURO.md" },
       ...fields,
     })}\n`,
   );
@@ -51,7 +51,7 @@ async function writeRichProject(root: string): Promise<void> {
   await mkdir(join(root, "workspace"), { recursive: true });
   await writePackage(root);
   await writeFile(
-    join(root, "CLAW.md"),
+    join(root, "AURO.md"),
     "---\nschemaVersion: 1\nagent:\n  id: demo-template\nworkspace:\n  files:\n    - source: workspace/reference.md\n      path: reference.md\n---\nYou are the demo Template.\n",
   );
   await writeFile(join(root, "workspace", "reference.md"), "# Reference\n");
@@ -60,11 +60,11 @@ async function writeRichProject(root: string): Promise<void> {
 }
 
 describe("Template projects", () => {
-  it("builds and plans native agent settings and exact dependencies from CLAW.md alone", async () => {
+  it("builds and plans native agent settings and exact dependencies from AURO.md alone", async () => {
     const project = tempDirs.make("o-template-inline-");
     await writePackage(project);
     await writeFile(
-      join(project, "CLAW.md"),
+      join(project, "AURO.md"),
       `---
 schemaVersion: 1
 agent:
@@ -83,7 +83,7 @@ You triage incidents.
     const validated = await validateTemplateProject(project);
     assert(validated.ok, JSON.stringify(validated.diagnostics));
     const built = await buildTemplateProject(project, `${project}.tgz`);
-    expect(built.files).toEqual(["CLAW.md", "package.json"]);
+    expect(built.files).toEqual(["AURO.md", "package.json"]);
     const plan = await buildTemplateAddPlan({
       ...validated.template,
       context: {
@@ -106,7 +106,7 @@ You triage incidents.
       expect.objectContaining({
         kind: "package",
         id: "skill:@acme/triage",
-        target: "clawhub:@acme/triage@1.2.3",
+        target: "aurohub:@acme/triage@1.2.3",
       }),
     );
   });
@@ -182,7 +182,7 @@ You triage incidents.
     }
   });
 
-  it.each(["package.json", "CLAW.md"])("cleans up a failed %s write before retry", async (file) => {
+  it.each(["package.json", "AURO.md"])("cleans up a failed %s write before retry", async (file) => {
     const root = join(tempDirs.make("o-template-create-failed-"), "research-assistant");
     const original = fs.writeFile;
     const failed = vi.spyOn(fs, "writeFile").mockImplementation(async (target, data, options) => {
@@ -243,7 +243,7 @@ describe("Template project packages", () => {
 
   it("rejects interpreter-marked first-run instructions in public packages", async () => {
     await writeFile(join(project, "BOOTSTRAP.md"), "#!/bin/sh\necho hello");
-    await expect(buildTemplateProject(project, output, "clawhub")).rejects.toThrow(
+    await expect(buildTemplateProject(project, output, "aurohub")).rejects.toThrow(
       "A script cannot also be an instruction",
     );
   });
@@ -257,7 +257,7 @@ describe("Template project packages", () => {
         "workspace:",
         "workspace:\n  bootstrapFiles: {AGENTS.md: {source: helper}}",
       );
-      await expect(buildTemplateProject(project, output, "clawhub")).rejects.toThrow(
+      await expect(buildTemplateProject(project, output, "aurohub")).rejects.toThrow(
         "A script cannot also be an instruction",
       );
     },
@@ -290,7 +290,7 @@ describe("Template project packages", () => {
     expect(validation).toMatchObject({ ok: true, excludedPaths: ["not-packed.txt"] });
     expect(entries).toEqual([
       "package/BOOTSTRAP.md",
-      "package/CLAW.md",
+      "package/AURO.md",
       "package/package.json",
       "package/workspace/reference.md",
     ]);
@@ -385,47 +385,47 @@ describe("Template project packages", () => {
     "does not report a differently cased selected file as excluded",
     async () => {
       const temporaryManifest = join(project, "manifest.tmp");
-      await rename(join(project, "CLAW.md"), temporaryManifest);
-      await rename(temporaryManifest, join(project, "claw.md"));
+      await rename(join(project, "AURO.md"), temporaryManifest);
+      await rename(temporaryManifest, join(project, "auro.md"));
 
       const result = await validateTemplateProject(project);
 
       assert(result.ok);
-      expect(result.excludedPaths).not.toContain("claw.md");
+      expect(result.excludedPaths).not.toContain("auro.md");
     },
   );
 
-  it("dereferences only a confined CLAW.md symlink into the artifact", async () => {
+  it("dereferences only a confined AURO.md symlink into the artifact", async () => {
     const unpacked = tempDirs.make("o-template-manifest-link-unpacked-");
     await mkdir(join(project, "manifest"));
-    await rename(join(project, "CLAW.md"), join(project, "manifest", "source.md"));
-    await symlink("manifest/source.md", join(project, "CLAW.md"), "file");
+    await rename(join(project, "AURO.md"), join(project, "manifest", "source.md"));
+    await symlink("manifest/source.md", join(project, "AURO.md"), "file");
 
     await expect(validateTemplateProject(project)).resolves.toMatchObject({ ok: true });
     await buildTemplateProject(project, output);
     await tar.x({ cwd: unpacked, file: output, strict: true });
 
-    expect((await lstat(join(unpacked, "package", "CLAW.md"))).isFile()).toBe(true);
-    expect(await readFile(join(unpacked, "package", "CLAW.md"), "utf8")).toContain(
+    expect((await lstat(join(unpacked, "package", "AURO.md"))).isFile()).toBe(true);
+    expect(await readFile(join(unpacked, "package", "AURO.md"), "utf8")).toContain(
       "You are the demo Template.",
     );
   });
 
-  it.each([".git/CLAW.md", "node_modules/example/CLAW.md"])(
-    "rejects a CLAW.md symlink into excluded tree %s",
+  it.each([".git/AURO.md", "node_modules/example/AURO.md"])(
+    "rejects a AURO.md symlink into excluded tree %s",
     async (targetPath) => {
       await mkdir(dirname(join(project, targetPath)), { recursive: true });
-      await rename(join(project, "CLAW.md"), join(project, targetPath));
-      await symlink(targetPath, join(project, "CLAW.md"), "file");
+      await rename(join(project, "AURO.md"), join(project, targetPath));
+      await symlink(targetPath, join(project, "AURO.md"), "file");
 
       await expectInvalidProject(project, "project_not_found");
     },
   );
 
-  it("rejects a CLAW.md symlink that escapes the project", async () => {
+  it("rejects a AURO.md symlink that escapes the project", async () => {
     const outside = tempDirs.make("o-template-manifest-outside-");
-    await rename(join(project, "CLAW.md"), join(outside, "CLAW.md"));
-    await symlink(join(outside, "CLAW.md"), join(project, "CLAW.md"), "file");
+    await rename(join(project, "AURO.md"), join(outside, "AURO.md"));
+    await symlink(join(outside, "AURO.md"), join(project, "AURO.md"), "file");
 
     await expectInvalidProject(project, "project_not_found");
   });
@@ -444,16 +444,16 @@ describe("Template project packages", () => {
   );
 
   it.runIf(process.platform !== "win32")(
-    "rejects a workspace source that portably collides with CLAW.md",
+    "rejects a workspace source that portably collides with AURO.md",
     async ({ skip }) => {
-      const canonical = await lstat(join(project, "CLAW.md"));
-      const folded = await lstat(join(project, "claw.md")).catch(() => undefined);
+      const canonical = await lstat(join(project, "AURO.md"));
+      const folded = await lstat(join(project, "auro.md")).catch(() => undefined);
       if (folded && canonical.dev === folded.dev && canonical.ino === folded.ino) {
         skip();
         return;
       }
-      await writeFile(join(project, "claw.md"), "# Conflicting source\n");
-      await replaceManifest(project, "workspace/reference.md", "claw.md");
+      await writeFile(join(project, "auro.md"), "# Conflicting source\n");
+      await replaceManifest(project, "workspace/reference.md", "auro.md");
       await expectInvalidProject(project, "project_path_collision");
     },
   );
@@ -493,7 +493,7 @@ describe("Template project packages", () => {
     const inner = join(project, "examples", "nested");
     await writeRichProject(inner);
 
-    const result = await validateTemplateProject(join(inner, "CLAW.md"));
+    const result = await validateTemplateProject(join(inner, "AURO.md"));
 
     assert(!result.ok);
     expect(result.diagnostics.map((item) => item.code)).toContain("ambiguous_project_root");

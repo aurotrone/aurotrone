@@ -196,7 +196,7 @@ export async function runCiGitStep(options: {
     "macos-release",
     "npm-placeholder-bootstrap",
   );
-  const pluginRelease = isWorkflow("plugin-clawhub-release", "plugin-npm-release");
+  const pluginRelease = isWorkflow("plugin-aurohub-release", "plugin-npm-release");
   const publisher = options.action === "publish-generated-pr";
   const externalOwner =
     options.workflow || options.action === "mantis-validate-trusted-ref" || publisher;
@@ -294,7 +294,7 @@ export async function runCiGitStep(options: {
         env.GITHUB_SHA = candidate;
         env.AUROTRONE_DOCS_SYNC_TOKEN = "fixture-docs-token";
         env.AUROTRONE_DOCS_MDX_CACHE = path.join(root, "docs-mdx-cache.json");
-        mkdirSync(path.join(workspace, "clawhub-source/.git"), { recursive: true });
+        mkdirSync(path.join(workspace, "aurohub-source/.git"), { recursive: true });
         const publish = path.join(workspace, "publish");
         if (options.publishPath === "file") {
           write(publish, "previous publish path\n");
@@ -404,12 +404,12 @@ def main():`,
         env.PUBLISH_ACTION_PATH = path.join(actions, "publish-generated-pr");
       }
       write(
-        env.CHECKOUT_KIND === "clawhub" ? "workspace/protected" : "protected",
+        env.CHECKOUT_KIND === "aurohub" ? "workspace/protected" : "protected",
         "not checkout-owned\n",
       );
-      if (["android", "clawhub"].includes(env.CHECKOUT_KIND ?? "")) {
+      if (["android", "aurohub"].includes(env.CHECKOUT_KIND ?? "")) {
         const checkout =
-          env.CHECKOUT_KIND === "clawhub" ? path.join(workspace, "clawhub-source") : workspace;
+          env.CHECKOUT_KIND === "aurohub" ? path.join(workspace, "aurohub-source") : workspace;
         write(path.join(checkout, ".previous-checkout"), "stale\n");
       }
       if (options.poisonPython) {
@@ -572,7 +572,7 @@ ${run}`;
           );
         }
       }
-      expect(read(path.join(env.CHECKOUT_KIND === "clawhub" ? workspace : root, "protected"))).toBe(
+      expect(read(path.join(env.CHECKOUT_KIND === "aurohub" ? workspace : root, "protected"))).toBe(
         "not checkout-owned\n",
       );
       expect(

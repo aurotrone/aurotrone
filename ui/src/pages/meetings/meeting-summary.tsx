@@ -1,4 +1,4 @@
-import type { TranscriptsGetResult } from "@o/gateway-protocol";
+import type { TranscriptsGetResult } from "@aurotrone/gateway-protocol";
 import MarkdownIt from "markdown-it";
 import { Show } from "solid-js";
 import { toSanitizedMarkdownHtml } from "../../components/markdown.ts";

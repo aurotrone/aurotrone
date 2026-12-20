@@ -23,7 +23,7 @@ public enum OIDOwnerEnrollmentError: Error, Sendable, Equatable {
 
 public struct OIDOwnerEnrolled: Sendable, Equatable {
     public let hostname: String
-    public let clawID: String
+    public let auroID: String
     public let rootFingerprint: String
     public var memberRole: String?
 }
@@ -54,7 +54,7 @@ public struct OIDOwnerEnrollmentClient: Sendable {
 
     public func approveFromDevice(
         session: OIDDiscoverySession,
-        claw: OIDDiscoveryClaw,
+        auro: OIDDiscoveryAuro,
         keys: OIDOwnerDeviceKeys,
         label: String,
         node: OIDNodeEnrollmentDescription?,
@@ -64,11 +64,11 @@ public struct OIDOwnerEnrollmentClient: Sendable {
         try await self.discovery.bindDevice(session, device: keys.device, peer: keys.peer, label: label)
         let requestID = OIDNodeIdentity.hex(Self.random(16))
         let attempt = OIDSASNewDevice(
-            start: Self.sasStart(requestID: requestID, clawID: claw.id, keys: keys, label: label, node: node),
+            start: Self.sasStart(requestID: requestID, auroID: auro.id, keys: keys, label: label, node: node),
             requestID: requestID)
-        let recipient = Self.member(claw) ? "self" : "owners"
+        let recipient = Self.member(auro) ? "self" : "owners"
         try await self.discovery.send(
-            session, device: keys.device, clawID: claw.id, to: recipient, payload: .object([
+            session, device: keys.device, auroID: auro.id, to: recipient, payload: .object([
                 "kind": .string("enrollment"),
                 "request_id": .string(attempt.requestID),
                 "step": .string("start"),
@@ -83,22 +83,22 @@ public struct OIDOwnerEnrollmentClient: Sendable {
                 switch await confirmed() {
                 case nil: break
                 case false?:
-                    try? await self.abort(attempt, to: current.approver, session: session, claw: claw, keys: keys)
+                    try? await self.abort(attempt, to: current.approver, session: session, auro: auro, keys: keys)
                     throw OIDOwnerEnrollmentError.denied
                 case true?:
                     guard let handoff = current.sas.open(nonce: box.nonce, ciphertext: box.ciphertext) else {
                         throw OIDOwnerEnrollmentError.handoffInvalid
                     }
-                    let root = try Self.verifyHandoff(handoff, claw: claw, keys: keys)
+                    let root = try Self.verifyHandoff(handoff, auro: auro, keys: keys)
                     return try await self.awaitAdmission(
-                        session: session, claw: claw, rootFingerprint: root, keys: keys, until: self.now() + 120)
+                        session: session, auro: auro, rootFingerprint: root, keys: keys, until: self.now() + 120)
                 }
             } else if let current = accepted, await confirmed() == false {
-                try? await self.abort(attempt, to: current.approver, session: session, claw: claw, keys: keys)
+                try? await self.abort(attempt, to: current.approver, session: session, auro: auro, keys: keys)
                 throw OIDOwnerEnrollmentError.denied
             }
             let (messages, next) = try await self.discovery.receive(
-                session, device: keys.device, clawID: claw.id, after: cursor, wait: sealed == nil ? 10 : 1)
+                session, device: keys.device, auroID: auro.id, after: cursor, wait: sealed == nil ? 10 : 1)
             cursor = next ?? cursor
             for mail in messages where mail.kind == "enrollment" && mail.requestID == attempt.requestID {
                 switch mail.step ?? "" {
@@ -111,7 +111,7 @@ public struct OIDOwnerEnrollmentClient: Sendable {
                     accepted = (current, approverFingerprint)
                     await onCode(current.code)
                     try await self.discovery.send(
-                        session, device: keys.device, clawID: claw.id, to: approverFingerprint, payload: .object([
+                        session, device: keys.device, auroID: auro.id, to: approverFingerprint, payload: .object([
                             "kind": .string("enrollment"),
                             "request_id": .string(attempt.requestID),
                             "step": .string("key"),
@@ -131,11 +131,11 @@ public struct OIDOwnerEnrollmentClient: Sendable {
         _ attempt: OIDSASNewDevice,
         to approver: String,
         session: OIDDiscoverySession,
-        claw: OIDDiscoveryClaw,
+        auro: OIDDiscoveryAuro,
         keys: OIDOwnerDeviceKeys) async throws
     {
         try await self.discovery.send(
-            session, device: keys.device, clawID: claw.id, to: approver, payload: .object([
+            session, device: keys.device, auroID: auro.id, to: approver, payload: .object([
                 "kind": .string("enrollment"),
                 "request_id": .string(attempt.requestID),
                 "step": .string("abort"),
@@ -146,7 +146,7 @@ public struct OIDOwnerEnrollmentClient: Sendable {
     public func approveWithRecoveryKit(
         _ kitText: String,
         session: OIDDiscoverySession,
-        claw: OIDDiscoveryClaw,
+        auro: OIDDiscoveryAuro,
         keys: OIDOwnerDeviceKeys,
         label: String,
         node: OIDNodeEnrollmentDescription?) async throws -> OIDOwnerEnrolled
@@ -157,7 +157,7 @@ public struct OIDOwnerEnrollmentClient: Sendable {
         let deadline = self.now() + 120
         var seq: Int64
         do {
-            seq = try await self.snapshotSequence(session: session, claw: claw, rootFingerprint: rootFingerprint)
+            seq = try await self.snapshotSequence(session: session, auro: auro, rootFingerprint: rootFingerprint)
         } catch OIDNodeEnrollmentError.rootMismatch {
             throw OIDOwnerEnrollmentError.wrongKit
         }
@@ -181,7 +181,7 @@ public struct OIDOwnerEnrollmentClient: Sendable {
             cert: cert,
             seq: seq + 1,
             root: root,
-            target: (session, claw),
+            target: (session, auro),
             keys: keys,
             label: label,
             node: node)
@@ -193,14 +193,14 @@ public struct OIDOwnerEnrollmentClient: Sendable {
         while self.now() < deadline {
             if let enrolled = try await self.admitted(
                 session: session,
-                claw: claw,
+                auro: auro,
                 rootFingerprint: rootFingerprint,
                 keys: keys)
             {
                 return enrolled
             }
             let (messages, next) = try await self.discovery.receive(
-                session, device: keys.device, clawID: claw.id, after: cursor, wait: pendingRef == nil ? 5 : 1)
+                session, device: keys.device, auroID: auro.id, after: cursor, wait: pendingRef == nil ? 5 : 1)
             cursor = next ?? cursor
             for mail in messages where seen.insert(mail.id).inserted {
                 guard mail.kind == "notice", mail.event == "seq_conflict", mail.to == ownFingerprint,
@@ -210,14 +210,14 @@ public struct OIDOwnerEnrollmentClient: Sendable {
             }
             guard let ref = pendingRef else { continue }
             guard retries < 3 else { throw OIDOwnerEnrollmentError.expired }
-            seq = try await self.snapshotSequence(session: session, claw: claw, rootFingerprint: rootFingerprint)
+            seq = try await self.snapshotSequence(session: session, auro: auro, rootFingerprint: rootFingerprint)
             guard seq >= ref else { continue }
             guard self.now() < deadline else { throw OIDOwnerEnrollmentError.expired }
             try await self.sendRootChange(
                 cert: cert,
                 seq: seq + 1,
                 root: root,
-                target: (session, claw),
+                target: (session, auro),
                 keys: keys,
                 label: label,
                 node: node)
@@ -232,16 +232,16 @@ public struct OIDOwnerEnrollmentClient: Sendable {
         cert: OIDCanonicalJSON,
         seq: Int64,
         root: OIDNodeIdentity,
-        target: (session: OIDDiscoverySession, claw: OIDDiscoveryClaw),
+        target: (session: OIDDiscoverySession, auro: OIDDiscoveryAuro),
         keys: OIDOwnerDeviceKeys,
         label: String,
         node: OIDNodeEnrollmentDescription?) async throws
     {
-        let (session, claw) = target
+        let (session, auro) = target
         let change = try OIDStatement.sign(
             "MembershipChange",
             body: Self.addOwnerDevice(
-                clawID: claw.id,
+                auroID: auro.id,
                 seq: seq,
                 cert: cert,
                 nodeKey: keys.node,
@@ -250,14 +250,14 @@ public struct OIDOwnerEnrollmentClient: Sendable {
                 issuedAt: self.now()),
             signer: root)
         try await self.discovery.send(
-            session, device: keys.device, clawID: claw.id, to: "gateway", payload: .object([
+            session, device: keys.device, auroID: auro.id, to: "gateway", payload: .object([
                 "kind": .string("root_statement"),
                 "statements": .array([change]),
             ]))
     }
 
     static func addOwnerDevice(
-        clawID: String,
+        auroID: String,
         seq: Int64,
         cert: OIDCanonicalJSON,
         nodeKey: OIDNodeIdentity?,
@@ -274,7 +274,7 @@ public struct OIDOwnerEnrollmentClient: Sendable {
             ])
         }
         return .object([
-            "claw_id": .string(clawID),
+            "auro_id": .string(auroID),
             "seq": .integer(seq),
             "target": .object(target),
             "issued_at": .integer(issuedAt),
@@ -283,14 +283,14 @@ public struct OIDOwnerEnrollmentClient: Sendable {
 
     static func sasStart(
         requestID: String,
-        clawID: String,
+        auroID: String,
         keys: OIDOwnerDeviceKeys,
         label: String,
         node: OIDNodeEnrollmentDescription?) -> OIDCanonicalJSON
     {
         var fields: [String: OIDCanonicalJSON] = [
             "request_id": .string(requestID),
-            "claw_id": .string(clawID),
+            "auro_id": .string(auroID),
             "device_pub": .string(keys.device.signingKey),
             "peer_key": .string(keys.peer.peerKey),
             "label": .string(label),
@@ -301,23 +301,23 @@ public struct OIDOwnerEnrollmentClient: Sendable {
         return .object(fields)
     }
 
-    static func member(_ claw: OIDDiscoveryClaw) -> Bool {
-        claw.relationship == "member"
+    static func member(_ auro: OIDDiscoveryAuro) -> Bool {
+        auro.relationship == "member"
     }
 
     static func verifyHandoff(
         _ handoff: OIDCanonicalJSON,
-        claw: OIDDiscoveryClaw,
+        auro: OIDDiscoveryAuro,
         keys: OIDOwnerDeviceKeys) throws -> String
     {
         do {
             let fields = try handoff.fields(["root_pub", "binding", "cert"])
             let root = try fields["root_pub"]!.text()
             let binding = try OIDNodeTrust.envelope(fields["binding"]!, type: "ServerBinding", signer: root)
-                .fields(["claw_id", "hostname", "k_srv", "k_gw", "binding_seq", "root_epoch", "issued_at"])
-            guard try binding["claw_id"]!.text() == claw.id, try binding["hostname"]!.text() == claw.hostname
+                .fields(["auro_id", "hostname", "k_srv", "k_gw", "binding_seq", "root_epoch", "issued_at"])
+            guard try binding["auro_id"]!.text() == auro.id, try binding["hostname"]!.text() == auro.hostname
             else { throw OIDOwnerEnrollmentError.handoffInvalid }
-            if Self.member(claw) {
+            if Self.member(auro) {
                 guard fields["cert"] == .null else { throw OIDOwnerEnrollmentError.handoffInvalid }
                 return try OIDStatement.fingerprint(root)
             }
@@ -334,30 +334,30 @@ public struct OIDOwnerEnrollmentClient: Sendable {
 
     private func snapshotSequence(
         session: OIDDiscoverySession,
-        claw: OIDDiscoveryClaw,
+        auro: OIDDiscoveryAuro,
         rootFingerprint: String) async throws -> Int64
     {
-        let response = try await self.discovery.descriptorAndSnapshot(session, clawID: claw.id)
+        let response = try await self.discovery.descriptorAndSnapshot(session, auroID: auro.id)
         try await self.deviceStore.prepareEnrollment(.init(
-            hostname: claw.hostname,
-            clawID: claw.id,
+            hostname: auro.hostname,
+            auroID: auro.id,
             rootFingerprint: rootFingerprint,
             discoveryOrigin: self.discovery.origin,
             response: response,
             now: self.now()))
         return try await OIDNodeTrust.verifiedSnapshotSequence(
             response: response,
-            hostname: claw.hostname,
-            clawID: claw.id,
+            hostname: auro.hostname,
+            auroID: auro.id,
             rootFingerprint: rootFingerprint,
             discoveryOrigin: self.discovery.origin,
-            previous: self.deviceStore.load(hostname: claw.hostname),
+            previous: self.deviceStore.load(hostname: auro.hostname),
             now: self.now())
     }
 
     private func awaitAdmission(
         session: OIDDiscoverySession,
-        claw: OIDDiscoveryClaw,
+        auro: OIDDiscoveryAuro,
         rootFingerprint: String,
         keys: OIDOwnerDeviceKeys,
         until deadline: Int64) async throws -> OIDOwnerEnrolled
@@ -365,7 +365,7 @@ public struct OIDOwnerEnrollmentClient: Sendable {
         while self.now() < deadline {
             if let enrolled = try await self.admitted(
                 session: session,
-                claw: claw,
+                auro: auro,
                 rootFingerprint: rootFingerprint,
                 keys: keys)
             {
@@ -378,28 +378,28 @@ public struct OIDOwnerEnrollmentClient: Sendable {
 
     private func admitted(
         session: OIDDiscoverySession,
-        claw: OIDDiscoveryClaw,
+        auro: OIDDiscoveryAuro,
         rootFingerprint: String,
         keys: OIDOwnerDeviceKeys) async throws -> OIDOwnerEnrolled?
     {
-        let response = try await self.discovery.descriptorAndSnapshot(session, clawID: claw.id)
+        let response = try await self.discovery.descriptorAndSnapshot(session, auroID: auro.id)
         try await self.deviceStore.prepareEnrollment(.init(
-            hostname: claw.hostname,
-            clawID: claw.id,
+            hostname: auro.hostname,
+            auroID: auro.id,
             rootFingerprint: rootFingerprint,
             discoveryOrigin: self.discovery.origin,
             response: response,
             now: self.now()))
         let device = try await OIDNodeTrust.assessDevice(
             response: response,
-            hostname: claw.hostname,
-            pin: (claw.id, rootFingerprint),
+            hostname: auro.hostname,
+            pin: (auro.id, rootFingerprint),
             discoveryOrigin: self.discovery.origin,
-            listed: (keys.peer.peerKey, Self.member(claw) ? .member : .owner),
-            previous: self.deviceStore.load(hostname: claw.hostname),
+            listed: (keys.peer.peerKey, Self.member(auro) ? .member : .owner),
+            previous: self.deviceStore.load(hostname: auro.hostname),
             now: self.now())
         if let observation = device.observation {
-            try await self.deviceStore.observe(hostname: claw.hostname, state: observation)
+            try await self.deviceStore.observe(hostname: auro.hostname, state: observation)
         }
         switch device.verdict {
         case .failure(.notAdmitted), .failure(.staleSnapshot): return nil
@@ -408,8 +408,8 @@ public struct OIDOwnerEnrollmentClient: Sendable {
             if let nodeStore, let node = keys.node {
                 let nodeTarget = try OIDNodeTrust.assessDevice(
                     response: response,
-                    hostname: claw.hostname,
-                    pin: (claw.id, rootFingerprint),
+                    hostname: auro.hostname,
+                    pin: (auro.id, rootFingerprint),
                     discoveryOrigin: self.discovery.origin,
                     listed: (node.peerKey, .node),
                     previous: target.state,
@@ -417,11 +417,11 @@ public struct OIDOwnerEnrollmentClient: Sendable {
                 guard case let .success(listed) = nodeTarget.verdict else { return nil }
                 try await nodeStore.commit(listed)
             }
-            let role = try Self.member(claw)
+            let role = try Self.member(auro)
                 ? OIDMemberJoinClient.role(of: keys.peer.peerKey, in: response) : nil
             try await self.deviceStore.commit(target)
             return .init(
-                hostname: claw.hostname, clawID: claw.id, rootFingerprint: rootFingerprint, memberRole: role)
+                hostname: auro.hostname, auroID: auro.id, rootFingerprint: rootFingerprint, memberRole: role)
         }
     }
 

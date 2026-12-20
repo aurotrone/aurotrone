@@ -64,11 +64,11 @@ describe("release readiness consumes receipt-backed recovery", () => {
         },
         plugins: {
           npm: f.manifest.publicationArtifacts.pluginNpm,
-          clawhub: {
+          aurohub: {
             ...producer,
-            workflowPath: ".github/workflows/plugin-clawhub-release.yml",
+            workflowPath: ".github/workflows/plugin-aurohub-release.yml",
             artifactId: 9302,
-            artifactName: "retained-clawhub-package",
+            artifactName: "retained-aurohub-package",
             artifactDigest: "sha256:" + "e".repeat(64),
             artifactSizeBytes: 100,
           },

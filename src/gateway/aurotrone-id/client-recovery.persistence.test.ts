@@ -19,8 +19,8 @@ import {
   gatewayKeyId,
   issueOwnerKit,
   ownerPublicKey,
-  prepareClawBinding,
-  prepareClawReset,
+  prepareAuroBinding,
+  prepareAuroReset,
   proveOwnership,
   type Bytes,
   type GrantInventory,
@@ -73,10 +73,10 @@ import { createContext } from "../server-plugin-in-process-dispatch.test-support
 import { gatewayConnect } from "../server/client-fixtures.test-support.js";
 import { createOIdAuthority } from "./authority.js";
 import { createCeremonyRelay, type EnrollRelay } from "./ceremony-relay.js";
-import { clawOriginOfRecord } from "./claw-origin.js";
-import * as clawStore from "./claw-store.js";
-import { readStoredClaw, writeStoredClaw } from "./claw-store.js";
-import { fullClaw } from "./claw-store.test-support.js";
+import { auroOriginOfRecord } from "./auro-origin.js";
+import * as auroStore from "./auro-store.js";
+import { readStoredAuro, writeStoredAuro } from "./auro-store.js";
+import { fullAuro } from "./auro-store.test-support.js";
 import {
   scheduleLineageOfBinding,
   type ClientRecoveryTrustSource,
@@ -107,7 +107,7 @@ async function provision(
     accountId: role,
     generation: `g${generation}`,
     rootPin,
-    clawId: "claw",
+    auroId: "auro",
   };
   const kit = ownerKit ?? (await issueClientRecoveryKit(identity));
   const registration = {
@@ -134,7 +134,7 @@ async function signApproval(
   gateway: Awaited<ReturnType<typeof gatewaySigner>>,
   prior?: Awaited<ReturnType<typeof gatewaySigner>>,
 ) {
-  const plan = await prepareClawBinding(approval.request);
+  const plan = await prepareAuroBinding(approval.request);
   expect(plan.bindingDigest).toBe(approval.bindingDigest);
   return canonicalize({
     binding: plan.binding,
@@ -153,7 +153,7 @@ async function setup(scheduler?: () => CronService | undefined, publication?: Gr
   const host = await gatewaySigner();
   let signing = host;
   const issued = await issueOwnerKit(
-    { clawId: "claw", generation: "g1", accountId: "owner" },
+    { auroId: "auro", generation: "g1", accountId: "owner" },
     await gatewayKeyId(host.publicKey),
     nativeRecoveryMlDsa87,
   );
@@ -201,7 +201,7 @@ async function setup(scheduler?: () => CronService | undefined, publication?: Gr
               run: lease.run,
               instance: lease.holder,
               bindingDigest: binding.bindingDigest,
-              clawId: binding.clawId,
+              auroId: binding.auroId,
             }
           : null;
       },
@@ -225,7 +225,7 @@ async function setup(scheduler?: () => CronService | undefined, publication?: Gr
           : null,
     notifyOwners: async () => false,
   };
-  const store = { read: readStoredClaw, write: writeStoredClaw, clientRecovery: source };
+  const store = { read: readStoredAuro, write: writeStoredAuro, clientRecovery: source };
   const open = async () => {
     const authority = createOIdAuthority(store, undefined, undefined, scheduler);
     await authority.load();
@@ -363,14 +363,14 @@ for (const restart of [false, true]) {
     const postResult = vi.fn<EnrollRelay["postResult"]>(async () => {});
     const relay: EnrollRelay = {
       listEnrollments: async () => items,
-      postChallenge: async (_claw, _holder, id, request) => {
+      postChallenge: async (_auro, _holder, id, request) => {
         items.find((item) => item.requestId === id)!.operationId = request.operationId;
         proofs.set(
           id,
           await proveDeviceEnrollment(request, request.accountId === "owner" ? owner : member),
         );
       },
-      readProof: async (_claw, _holder, id) => proofs.get(id) ?? null,
+      readProof: async (_auro, _holder, id) => proofs.get(id) ?? null,
       postResult,
     };
     const signer = {
@@ -395,7 +395,7 @@ for (const restart of [false, true]) {
     const second = enrollment.pending("member")!;
     expect(second.operationId).toBe(items[1]!.operationId);
     expect(await enrollment.approve(first.operationId, first.code, () => {})).toBe(true);
-    expect((await readStoredClaw())?.client_trust?.subjects[1]).toMatchObject({
+    expect((await readStoredAuro())?.client_trust?.subjects[1]).toMatchObject({
       devices: [],
       pending: null,
     });
@@ -405,7 +405,7 @@ for (const restart of [false, true]) {
     }
     await enrollment.serve(signal);
     expect(postResult).toHaveBeenCalledExactlyOnceWith(
-      "claw",
+      "auro",
       "holder",
       "second",
       { ok: false },
@@ -495,12 +495,12 @@ it("reopens a pending member request and atomically installs one pair and owner 
   const notify = vi.fn(async () => true);
   source.notifyOwners = notify;
   await restored.clientRecovery.deliverOwnerNotices();
-  expect(notify).toHaveBeenCalledWith("claw", {
+  expect(notify).toHaveBeenCalledWith("auro", {
     type: "notify_owners",
     event: "kit_used",
     ref: pending.operationId,
   });
-  expect((await readStoredClaw())?.client_trust?.notices).toEqual([]);
+  expect((await readStoredAuro())?.client_trust?.notices).toEqual([]);
 });
 
 function previewService(authority: ReturnType<typeof createOIdAuthority>, stateDir: string) {
@@ -532,7 +532,7 @@ function discoveryStub() {
     },
     read: async () => discovery.head,
     send: async () => {
-      discovery.head = (await readStoredClaw())!.client_trust!.delivery!.pending!.target;
+      discovery.head = (await readStoredAuro())!.client_trust!.delivery!.pending!.target;
       return discovery.head;
     },
   };
@@ -550,7 +550,7 @@ async function armSignedReset(
   const signal = new AbortController().signal;
   const successor = await gatewaySigner();
   const issued = await issueOwnerKit(
-    { clawId: "claw", generation: "g2", accountId: "owner" },
+    { auroId: "auro", generation: "g2", accountId: "owner" },
     await gatewayKeyId(successor.publicKey),
     nativeRecoveryMlDsa87,
   );
@@ -586,7 +586,7 @@ async function armSignedReset(
     verifiesKeyCustodyAndFreshness: () => true,
     readOutcome: async () => outcome,
     async publishIfApproved(record) {
-      const plan = await prepareClawReset(record.request);
+      const plan = await prepareAuroReset(record.request);
       const proof = await plan.prepareProof(record.evidence, nativeMlDsa87);
       const verified = await proof.verify(record.proof);
       if (!verified) {
@@ -609,7 +609,7 @@ async function armSignedReset(
     if (!approval) {
       return null;
     }
-    const plan = await prepareClawReset(approval.request);
+    const plan = await prepareAuroReset(approval.request);
     const proof = await plan.prepareProof(approval.evidence, nativeMlDsa87);
     const text = canonicalize({
       binding: plan.binding,
@@ -737,7 +737,7 @@ it("requires the active registration through device enrollment admission", async
   state.applyEnv();
   const { recovery, connection, request, registration } = await setup();
   const { pending, proof } = await request();
-  const before = await readStoredClaw();
+  const before = await readStoredAuro();
   registration.holder = null;
   expect(await recovery.complete(connection, pending.operationId, proof)).toBe(false);
   expect(
@@ -755,7 +755,7 @@ it("requires the active registration through device enrollment admission", async
   } finally {
     dispatch.mockRestore();
   }
-  expect(await readStoredClaw()).toEqual(before);
+  expect(await readStoredAuro()).toEqual(before);
 });
 
 it("keeps the pending request and installs no device or notice on grant loss at writer admission", async ({
@@ -764,7 +764,7 @@ it("keeps the pending request and installs no device or notice on grant loss at 
   state.applyEnv();
   const { source, connection, recovery, request } = await setup();
   const { pending, proof } = await request();
-  const before = await readStoredClaw();
+  const before = await readStoredAuro();
   const dispatch = sqliteWorkerOwnerProbe.command(stateWriter, async (command, args, scope) => {
     if (command.type === "pluginState.replace") {
       source.liveGrant = () => null;
@@ -773,7 +773,7 @@ it("keeps the pending request and installs no device or notice on grant loss at 
   });
   try {
     await expect(recovery.complete(connection, pending.operationId, proof)).rejects.toThrow();
-    expect(await readStoredClaw()).toEqual(before);
+    expect(await readStoredAuro()).toEqual(before);
   } finally {
     dispatch.mockRestore();
   }
@@ -876,7 +876,7 @@ it("recovers a reset interrupted at scheduler commit before starting timers, wit
     const trust = authority.current()!.client_trust!;
     const lineage = {
       v: 2,
-      clawId: trust.binding.clawId,
+      auroId: trust.binding.auroId,
       generation: trust.binding.generation,
     } as const;
     const local = await cron.add(timer);
@@ -899,7 +899,7 @@ it("recovers a reset interrupted at scheduler commit before starting timers, wit
     } finally {
       admission.mockRestore();
     }
-    expect((await readStoredClaw())?.client_trust?.pendingReset).toMatchObject({
+    expect((await readStoredAuro())?.client_trust?.pendingReset).toMatchObject({
       lineage,
       operationId: prepared.approval.request.operationId,
       storeKey: cron.getStoreKey(),
@@ -963,7 +963,7 @@ it("recovers a reset interrupted at scheduler commit before starting timers, wit
     });
     try {
       await context.cron.start();
-      expect((await readStoredClaw())?.client_trust?.pendingReset?.suspension).toEqual({
+      expect((await readStoredAuro())?.client_trust?.pendingReset?.suspension).toEqual({
         enabled: 1,
         disabled: 0,
         stopRequested: 0,
@@ -1004,7 +1004,7 @@ it("reports active stop requests until the retiring run has actually settled", a
     const context = await setup(() => cron, publication);
     const { recovery, authority } = context;
     await publish(authority);
-    const remote = await addRemote(cron, { v: 2, clawId: "claw", generation: "g1" }, false);
+    const remote = await addRemote(cron, { v: 2, auroId: "auro", generation: "g1" }, false);
     const run = cron.run(remote.id, "force");
     const signal = await Promise.race([
       entered.promise,
@@ -1028,7 +1028,7 @@ it("reports active stop requests until the retiring run has actually settled", a
     await scheduler.stop();
   }
 });
-it("previews a v2-only claw without treating recovery registrations as the complete inventory", async ({
+it("previews a v2-only auro without treating recovery registrations as the complete inventory", async ({
   state,
 }) => {
   state.applyEnv();
@@ -1072,12 +1072,12 @@ it("previews a v2-only claw without treating recovery registrations as the compl
       });
     }
     expect(inventory).not.toHaveBeenCalled();
-    await addRemote(cron, { v: 2, clawId: binding.clawId, generation: binding.generation });
-    await addRemote(cron, { v: 2, clawId: binding.clawId, generation: "other" }, false);
+    await addRemote(cron, { v: 2, auroId: binding.auroId, generation: binding.generation });
+    await addRemote(cron, { v: 2, auroId: binding.auroId, generation: "other" }, false);
     const result = await preview();
     expect(inventory).toHaveBeenCalledWith(binding, expect.any(Number));
     expect(result).toEqual({
-      claw_id: "claw",
+      auro_id: "auro",
       hostname: "synthetic.example.test",
       members: 4,
       ownerDevices: 3,
@@ -1115,7 +1115,7 @@ it("previews a v2-only claw without treating recovery registrations as the compl
       scheduledWork: { enabled: 1, disabled: 0 },
     });
     expect(authority.current()).toEqual(before);
-    expect(await readStoredClaw()).toMatchObject(before!);
+    expect(await readStoredAuro()).toMatchObject(before!);
   } finally {
     await service.stop();
     cron.stop();
@@ -1134,7 +1134,7 @@ it("distinguishes an unavailable v2 trust owner from an empty inventory after re
   const service = previewService(authority, state.stateDir);
   try {
     expect(await service.resetImpact("local_operator")).toEqual({
-      claw_id: "claw",
+      auro_id: "auro",
       hostname: null,
       members: null,
       ownerDevices: null,
@@ -1209,7 +1209,7 @@ it("retains a scheduled grant across a jointly signed key change", async ({ stat
     await cron.add(timer);
     await addRemote(cron, {
       v: 2,
-      clawId: original.clawId,
+      auroId: original.auroId,
       generation: "different",
     });
     const legacyRoot = await crypto.subtle.generateKey("Ed25519", false, ["sign", "verify"]);
@@ -1226,7 +1226,7 @@ it("retains a scheduled grant across a jointly signed key change", async ({ stat
           oIdPrincipal: {
             kind: "owner",
             peerKey,
-            authority: { clawId: original.clawId, rootPub, listedSeq: 1 },
+            authority: { auroId: original.auroId, rootPub, listedSeq: 1 },
           },
         }),
       },
@@ -1378,7 +1378,7 @@ it("suspends only the retiring generation's scheduled work after a signed reset"
     const local = await cron.add(timer);
     const unrelated = await addRemote(cron, {
       v: 2,
-      clawId: original.clawId,
+      auroId: original.auroId,
       generation: "different",
     });
     const legacyRoot = await crypto.subtle.generateKey("Ed25519", false, ["sign", "verify"]);
@@ -1395,7 +1395,7 @@ it("suspends only the retiring generation's scheduled work after a signed reset"
           oIdPrincipal: {
             kind: "owner",
             peerKey,
-            authority: { clawId: original.clawId, rootPub, listedSeq: 1 },
+            authority: { auroId: original.auroId, rootPub, listedSeq: 1 },
           },
         }),
       },
@@ -1409,7 +1409,7 @@ it("suspends only the retiring generation's scheduled work after a signed reset"
     for (const id of [job.id, stream.id]) {
       expect(await cron.readJob(id)).toMatchObject({
         enabled: false,
-        AurotroneIdSuspension: { v: 2, clawId: original.clawId, generation: original.generation },
+        AurotroneIdSuspension: { v: 2, auroId: original.auroId, generation: original.generation },
       });
     }
     for (const id of [local.id, unrelated.id, legacy.id]) {
@@ -1428,7 +1428,7 @@ it("rejects an upgrade after the current registration is superseded and restores
 }) => {
   state.applyEnv();
   const { registration, local, prepareUpgrade, recovery, open, source } = await setup();
-  const before = await readStoredClaw();
+  const before = await readStoredAuro();
   const attempt = await prepareUpgrade();
   local.approved = attempt.challenge;
   const dispatch = sqliteWorkerOwnerProbe.command(stateWriter, async (command, args, scope) => {
@@ -1453,7 +1453,7 @@ it("rejects an upgrade after the current registration is superseded and restores
   registrationOwner.current = current;
   registration.holder = null;
   expect(await recovery.prepareBinding()).toBeNull();
-  expect(await readStoredClaw()).toEqual(before);
+  expect(await readStoredAuro()).toEqual(before);
   await closeOStateDatabaseAsync();
   registration.run = Symbol("restored run");
   registration.holder = Symbol("acquired");
@@ -1472,7 +1472,7 @@ it("requires fresh local approval, signing key custody and both roles, not posse
 }) => {
   state.applyEnv();
   const { local, source, owner, recovery, prepareUpgrade, open } = await setup();
-  const before = await readStoredClaw();
+  const before = await readStoredAuro();
   expect(await recovery.prepareBinding()).toBeNull();
   const unapproved = await prepareUpgrade();
   await expect(recovery.commitBinding(unapproved.proof)).rejects.toThrow(/approval/);
@@ -1511,7 +1511,7 @@ it("requires fresh local approval, signing key custody and both roles, not posse
   local.approved = outstanding.challenge;
   await closeOStateDatabaseAsync();
   expect(await (await open()).clientRecovery.commitBinding(outstanding.proof)).toBe(false);
-  expect(await readStoredClaw()).toEqual(before);
+  expect(await readStoredAuro()).toEqual(before);
 });
 
 it("rechecks complete inventory at SQLite admission and leaves all registrations intact on failure", async ({
@@ -1522,7 +1522,7 @@ it("rechecks complete inventory at SQLite admission and leaves all registrations
   asMember();
   expect(await recovery.register("member")).toBe(true);
   await request();
-  const original = await readStoredClaw();
+  const original = await readStoredAuro();
   const { proof, challenge, inventory } = await prepareUpgrade();
   local.approved = challenge;
   const dispatch = sqliteWorkerOwnerProbe.command(stateWriter, async (command, args, scope) => {
@@ -1537,7 +1537,7 @@ it("rechecks complete inventory at SQLite admission and leaves all registrations
     dispatch.mockRestore();
   }
   expect(await recovery.commitBinding(proof)).toBe(false);
-  expect(await readStoredClaw()).toEqual(original);
+  expect(await readStoredAuro()).toEqual(original);
   if (!local.inputs) {
     throw new Error("missing input");
   }
@@ -1596,7 +1596,7 @@ it("recovers an exact Discovery acknowledgment on startup and keeps route and gr
         throw new Error("offline");
       }
       receipts.push(receipt);
-      const trust = (await readStoredClaw())!.client_trust!;
+      const trust = (await readStoredAuro())!.client_trust!;
       expect(trust.delivery?.pending?.evidence).toEqual(evidence);
       const pinned = { binding: trust.publicBinding!, bindingDigest: trust.binding.bindingDigest };
       const verified =
@@ -1639,7 +1639,7 @@ it("recovers an exact Discovery acknowledgment on startup and keeps route and gr
   );
   const signal = new AbortController().signal;
   await expect(recovery.publish(signal)).rejects.toThrow("lost acknowledgment");
-  const initial = (await readStoredClaw())!.client_trust!.delivery!.pending!.target;
+  const initial = (await readStoredAuro())!.client_trust!.delivery!.pending!.target;
   expect(initial.checkpoint.membershipRevision).toBe(7);
   expect(JSON.stringify(sent)).not.toContain(owner.registration.recoveryKey);
   expect(JSON.stringify(sent)).not.toContain(owner.kit);
@@ -1736,7 +1736,7 @@ it("recovers an exact Discovery acknowledgment on startup and keeps route and gr
   registration.holder = Symbol("predecessor");
   await expect(resume()).rejects.toThrow();
   expect(sent).toHaveLength(5);
-  expect((await readStoredClaw())?.client_trust?.delivery?.accepted).toEqual(updated);
+  expect((await readStoredAuro())?.client_trust?.delivery?.accepted).toEqual(updated);
   registration.holder = Symbol("successor");
   await resume();
   expect(sent).toHaveLength(5);
@@ -1789,7 +1789,7 @@ it("keeps a signed reset closed through interrupted suspension and lost publicat
     await cron.start();
     const successor = await gatewaySigner();
     const issued = await issueOwnerKit(
-      { clawId: "claw", generation: "g2", accountId: "owner" },
+      { auroId: "auro", generation: "g2", accountId: "owner" },
       await gatewayKeyId(successor.publicKey),
       nativeRecoveryMlDsa87,
     );
@@ -1806,11 +1806,11 @@ it("keeps a signed reset closed through interrupted suspension and lost publicat
     const publishIfApproved = vi.fn<
       NonNullable<ClientRecoveryTrustSource["resetOwner"]>["publishIfApproved"]
     >(async (record) => {
-      const stored = (await readStoredClaw())!.client_trust!;
+      const stored = (await readStoredAuro())!.client_trust!;
       expect(stored.pendingReset?.suspension?.stopRequested).toBe(0);
       expect(JSON.stringify(record)).not.toContain(fresh.registration.recoveryKey);
       expect(JSON.stringify(record)).not.toContain(fresh.kit);
-      const plan = await prepareClawReset(record.request);
+      const plan = await prepareAuroReset(record.request);
       const proof = await plan.prepareProof(record.evidence, nativeMlDsa87);
       const verified = await proof.verify(record.proof);
       if (!verified) {
@@ -1861,7 +1861,7 @@ it("keeps a signed reset closed through interrupted suspension and lost publicat
       if (!approval) {
         throw new Error("missing plan");
       }
-      const plan = await prepareClawReset(approval.request);
+      const plan = await prepareAuroReset(approval.request);
       const proof = await plan.prepareProof(approval.evidence, nativeMlDsa87);
       const text = canonicalize({
         binding: plan.binding,
@@ -1920,7 +1920,7 @@ it("keeps a signed reset closed through interrupted suspension and lost publicat
     } finally {
       loseAtWrite.mockRestore();
     }
-    expect((await readStoredClaw())?.client_trust).toEqual(initial);
+    expect((await readStoredAuro())?.client_trust).toEqual(initial);
     const stale = await consent();
     await cron.remove(retired.id);
     const other = await addRemote(cron, lineage);
@@ -1939,8 +1939,8 @@ it("keeps a signed reset closed through interrupted suspension and lost publicat
     } finally {
       admission.mockRestore();
     }
-    expect(JSON.stringify(await readStoredClaw())).not.toContain(issued.kit);
-    expect(JSON.stringify(await readStoredClaw())).not.toContain(owner.kit);
+    expect(JSON.stringify(await readStoredAuro())).not.toContain(issued.kit);
+    expect(JSON.stringify(await readStoredAuro())).not.toContain(owner.kit);
     cron.stop();
     await cron.waitForIdle();
     await closeOStateDatabaseAsync();
@@ -1971,7 +1971,7 @@ it("keeps a signed reset closed through interrupted suspension and lost publicat
     expect(publishIfApproved).toHaveBeenCalledOnce();
     await closeOStateDatabaseAsync();
     const final = (await open()).clientRecovery;
-    const target = (await readStoredClaw())!.client_trust!.delivery!.pending!.target;
+    const target = (await readStoredAuro())!.client_trust!.delivery!.pending!.target;
     const exact = {
       operationId: confirmed.approval.request.operationId,
       resetDigest: approved,
@@ -2015,7 +2015,7 @@ it("keeps a signed reset closed through interrupted suspension and lost publicat
 function liveFixture(stateDir: string) {
   let loseUpdateReply = true;
   const connection = {};
-  const identity = { accountId: "owner", clawId: "example", generation: "g1" };
+  const identity = { accountId: "owner", auroId: "example", generation: "g1" };
   const context = {
     ...identity,
     hostname: "example.test",
@@ -2043,15 +2043,15 @@ function liveFixture(stateDir: string) {
       leaseSigner = signer;
       return {
         run,
-        current: ({ clawId, bindingDigest }) =>
+        current: ({ auroId, bindingDigest }) =>
           instance && (pendingPin ?? remote?.checkpoint.bindingDigest) === bindingDigest
-            ? { run, instance, clawId, bindingDigest }
+            ? { run, instance, auroId, bindingDigest }
             : null,
         subscribe: () => () => {},
         stop: async () => {},
         status: () =>
           unlinked
-            ? { state: "unlinked", clawId: identity.clawId }
+            ? { state: "unlinked", auroId: identity.auroId }
             : instance
               ? { state: "held", holder, remainingMs: 1 }
               : { state: stale ? "stale" : "held_elsewhere" },
@@ -2067,7 +2067,7 @@ function liveFixture(stateDir: string) {
           throw new Error("fresh authorization required");
         }
         if (remote && approved && evidence.publication && !receipt && !request) {
-          const plan = await prepareClawBinding(approved.request);
+          const plan = await prepareAuroBinding(approved.request);
           const next = await verifyDiscoveryProjection(
             {
               binding: plan.binding,
@@ -2097,7 +2097,7 @@ function liveFixture(stateDir: string) {
         ) {
           throw new Error("missing setup evidence");
         }
-        const plan = await prepareClawBinding(request);
+        const plan = await prepareAuroBinding(request);
         if (!(await plan.verify(receipt, nativeMlDsa87))) {
           throw new Error("invalid receipt");
         }
@@ -2192,7 +2192,7 @@ async function enrollFirstOwner(
     recoveryKey: await clientRecoveryPublicKey(initial.kit, initial.context, nativeRecoveryMlDsa87),
   }))!;
   f.approve(setupApproval);
-  const plan = await prepareClawBinding(setupApproval.request);
+  const plan = await prepareAuroBinding(setupApproval.request);
   expect(
     await api.commitSetup(f.connection, {
       bindingDigest: plan.bindingDigest,
@@ -2240,7 +2240,7 @@ it("publishes a newer device on restart after losing a refresh acknowledgment", 
       nativeRecoveryMlDsa87,
     );
     expect(await api.commitDevice(f.connection, request.operationId, proof)).toBe(true);
-    expect((await readStoredClaw())?.client_trust).toMatchObject({
+    expect((await readStoredAuro())?.client_trust).toMatchObject({
       revision: 3,
       delivery: { pending: { target: { checkpoint: { membershipRevision: 2 } } } },
     });
@@ -2251,7 +2251,7 @@ it("publishes a newer device on restart after losing a refresh acknowledgment", 
     const live = (await service.liveAuthority())!;
     expect(await service.publish()).toMatchObject({ state: "published", snapshotSeq: 3 });
     expect(live.browserMembership()?.admitted).toEqual([peer(19), peer(20)]);
-    expect((await readStoredClaw())?.client_trust?.delivery).toMatchObject({
+    expect((await readStoredAuro())?.client_trust?.delivery).toMatchObject({
       accepted: { checkpoint: { membershipRevision: 3 } },
       pending: null,
     });
@@ -2321,7 +2321,7 @@ it("forgets a retired v2 installation on startup and accepts ordinary setup agai
   let service = f.open();
   try {
     const { api } = await enrollFirstOwner(f, service);
-    const accountUnlinkUrl = "https://claws.example.test/?unlink=example";
+    const accountUnlinkUrl = "https://auros.example.test/?unlink=example";
     expect(await service.linkSummary("local_operator")).toMatchObject({
       version: 2,
       linked: true,
@@ -2333,11 +2333,11 @@ it("forgets a retired v2 installation on startup and accepts ordinary setup agai
       ok: false,
       code: "not_local_operator",
     });
-    expect(await service.unlink.run("local_operator", f.identity.clawId)).toMatchObject({
+    expect(await service.unlink.run("local_operator", f.identity.auroId)).toMatchObject({
       ok: false,
       code: "not_available",
     });
-    await expect(api.retire(f.identity.clawId)).rejects.toThrow("not retired");
+    await expect(api.retire(f.identity.auroId)).rejects.toThrow("not retired");
     expect(api.status()).toBeDefined();
     await service.stop();
     await closeOStateDatabaseAsync();
@@ -2364,10 +2364,10 @@ it("forgets a retired v2 installation on startup and accepts ordinary setup agai
       revokeDeviceTokens: async (tokens) => [...tokens],
     }));
     const restored = (await service.liveAuthority())!;
-    expect(restored.status()?.clawId).toBe(f.identity.clawId);
+    expect(restored.status()?.auroId).toBe(f.identity.auroId);
     lease!.start();
     await vi.waitFor(() => expect(restored.status()).toBeUndefined(), { timeout: 5000 });
-    expect(await readStoredClaw()).toBeUndefined();
+    expect(await readStoredAuro()).toBeUndefined();
     expect(captureConnections).toHaveBeenCalledWith([peer(19)]);
     expect(cancelRuns).toHaveBeenCalledWith(["remote-run"]);
     expect(restored.browserMembership()).toBeNull();
@@ -2432,9 +2432,9 @@ for (const outcome of ["rejected", "acknowledgement lost"] as const) {
         });
         return lease;
       };
-      const clear = clawStore.clearStoredClaw;
+      const clear = auroStore.clearStoredAuro;
       let blocked = outcome === "rejected";
-      using attempts = vi.spyOn(clawStore, "clearStoredClaw").mockImplementation(async (guard) => {
+      using attempts = vi.spyOn(auroStore, "clearStoredAuro").mockImplementation(async (guard) => {
         if (blocked) {
           throw new Error("storage unavailable");
         }
@@ -2453,7 +2453,7 @@ for (const outcome of ["rejected", "acknowledgement lost"] as const) {
             reason: expect.stringMatching(/unlink/i),
           }),
         );
-        expect((await readStoredClaw())?.claw_id).toBe(f.identity.clawId);
+        expect((await readStoredAuro())?.auro_id).toBe(f.identity.auroId);
         expect(await restored.setupKey(f.connection)).toBeNull();
         expect(await prepareUserProfileRoleAuthority(profileId)).toBeDefined();
         blocked = false;
@@ -2464,7 +2464,7 @@ for (const outcome of ["rejected", "acknowledgement lost"] as const) {
         },
         { timeout: 5000 },
       );
-      expect(await readStoredClaw()).toBeUndefined();
+      expect(await readStoredAuro()).toBeUndefined();
       expect(await restored.setupKey(f.connection)).not.toBeNull();
       expect(acquire).toHaveBeenCalledOnce();
       if (outcome === "acknowledgement lost") {
@@ -2502,8 +2502,8 @@ it("delivers a saved kit-use notice when the restarted Gateway acquires registra
         retryMs: 1_000,
         transport: {
           challenge: async () => digest(7),
-          async lease(clawId, _statement, signal) {
-            const head = await f.inputs.publication.read(clawId, signal);
+          async lease(auroId, _statement, signal) {
+            const head = await f.inputs.publication.read(auroId, signal);
             return {
               status: "granted",
               holder: "0f8fad5b-d9cb-469f-a165-70867728950e",
@@ -2517,15 +2517,15 @@ it("delivers a saved kit-use notice when the restarted Gateway acquires registra
     };
     service = f.open();
     await service.liveAuthority();
-    expect((await readStoredClaw())?.client_trust?.notices).toHaveLength(1);
+    expect((await readStoredAuro())?.client_trust?.notices).toHaveLength(1);
     expect(notify).not.toHaveBeenCalled();
     lease!.start();
     await vi.waitFor(() => expect(lease.status().state).toBe("held"));
     await vi.waitFor(
-      async () => expect((await readStoredClaw())?.client_trust?.notices).toEqual([]),
+      async () => expect((await readStoredAuro())?.client_trust?.notices).toEqual([]),
       { timeout: 5000 },
     );
-    expect(notify).toHaveBeenCalledExactlyOnceWith(f.identity.clawId, {
+    expect(notify).toHaveBeenCalledExactlyOnceWith(f.identity.auroId, {
       type: "notify_owners",
       event: "kit_used",
       ref: request.operationId,
@@ -2576,7 +2576,7 @@ it("requires live owner approval for the signed peer and reports success only af
     let deviceProof: unknown = null;
     let result: boolean | undefined;
     relay.listEnrollments = async () => (result === undefined ? [item] : []);
-    relay.postChallenge = async (_claw, _holder, _id, value, signature) => {
+    relay.postChallenge = async (_auro, _holder, _id, value, signature) => {
       expect(
         await verifyEnrollmentChallenge(value, plan.binding.gatewayKey, signature, nativeMlDsa87),
       ).toBe(true);
@@ -2584,7 +2584,7 @@ it("requires live owner approval for the signed peer and reports success only af
       vi.advanceTimersToNextTimer();
     };
     relay.readProof = async () => deviceProof;
-    relay.postResult = async (_claw, _holder, _id, value) => {
+    relay.postResult = async (_auro, _holder, _id, value) => {
       result = value.ok;
     };
     await poll();
@@ -2630,7 +2630,7 @@ it("requires live owner approval for the signed peer and reports success only af
                   peerKey: peer(19),
                   authority: {
                     v: 2,
-                    clawId: f.identity.clawId,
+                    auroId: f.identity.auroId,
                     generation: f.identity.generation,
                     grantId: request.grantId,
                   },
@@ -2655,7 +2655,7 @@ it("requires live owner approval for the signed peer and reports success only af
     expect(result).toBe(true);
     expect(incumbent.isCurrent()).toBe(true);
     expect(api.browserMembership()?.admitted).toEqual([peer(19), peer(20)]);
-    expect((await readStoredClaw())?.client_trust?.notices).toHaveLength(1);
+    expect((await readStoredAuro())?.client_trust?.notices).toHaveLength(1);
   } finally {
     await service.stop();
   }
@@ -2711,7 +2711,7 @@ it("resumes the approved live reset on fresh leases before and after Discovery a
             };
       },
       async postPlan(_, __, ___, { plan, evidence }) {
-        const reset = await prepareClawReset(plan);
+        const reset = await prepareAuroReset(plan);
         const proof = await reset.prepareProof(evidence, nativeMlDsa87);
         approval = {
           operationId: plan.operationId,
@@ -2721,7 +2721,7 @@ it("resumes the approved live reset on fresh leases before and after Discovery a
       },
       async publish(_, current, requestId) {
         sends.push(`${current}:${requestId}`);
-        const target = (await readStoredClaw())!.client_trust!.delivery!.pending!.target;
+        const target = (await readStoredAuro())!.client_trust!.delivery!.pending!.target;
         f.setRemote(target);
         applied.resolve();
         throw new Error("lost acknowledgment");
@@ -2734,7 +2734,7 @@ it("resumes the approved live reset on fresh leases before and after Discovery a
         if (sends.length === 0) {
           return null;
         }
-        const target = (await readStoredClaw())!.client_trust!.delivery!.pending!.target;
+        const target = (await readStoredAuro())!.client_trust!.delivery!.pending!.target;
         return {
           resetDigest: approval!.resetDigest,
           checkpoints: { projection: target.checkpoint, route: target.route },
@@ -2747,7 +2747,7 @@ it("resumes the approved live reset on fresh leases before and after Discovery a
     await service.stop();
     await closeOStateDatabaseAsync();
     holder = next;
-    f.rotate(next, (await readStoredClaw())?.client_trust?.binding.bindingDigest);
+    f.rotate(next, (await readStoredAuro())?.client_trust?.binding.bindingDigest);
     service = f.open(() => cron);
     return (await service.liveAuthority())!;
   };
@@ -2770,7 +2770,7 @@ it("resumes the approved live reset on fresh leases before and after Discovery a
     expect(await service.publish()).toMatchObject({ state: "published" });
     const oldJob = await addRemote(cron, {
       v: 2,
-      clawId: f.identity.clawId,
+      auroId: f.identity.auroId,
       generation: f.identity.generation,
     });
     expect(api.status()?.revision).toBe(3);
@@ -2886,7 +2886,7 @@ it("restores unsent setup, reconciles a lost reply, then restores enrollment wit
       recoveryKey: await clientRecoveryPublicKey(issued.kit, issued.context, nativeRecoveryMlDsa87),
     };
     const approval = (await api.prepareSetup(connection, keys))!;
-    const plan = await prepareClawBinding(approval.request);
+    const plan = await prepareAuroBinding(approval.request);
     const proof = {
       bindingDigest: plan.bindingDigest,
       ownerProof: await proveOwnership(issued.kit, plan.owner, nativeRecoveryMlDsa87),
@@ -2895,8 +2895,8 @@ it("restores unsent setup, reconciles a lost reply, then restores enrollment wit
     f.approve(approval);
     expect(await api.commitSetup({}, proof)).toBe(false);
     expect(await api.commitSetup(connection, proof)).toBe(true);
-    const before = (await readStoredClaw())!;
-    expect(clawOriginOfRecord(before)).toBeUndefined();
+    const before = (await readStoredAuro())!;
+    expect(auroOriginOfRecord(before)).toBeUndefined();
     expect(before.client_trust?.delivery?.pending?.request).toEqual(approval.request);
     expect(JSON.stringify(before)).not.toContain(issued.kit);
     expect(f.counts().sends).toBe(0);
@@ -2908,14 +2908,14 @@ it("restores unsent setup, reconciles a lost reply, then restores enrollment wit
     ).toBeNull();
     expect(await service.publish()).toMatchObject({ state: "failed" });
     expect(f.counts()).toEqual({ accepted: 0, sends: 1 });
-    expect(await readStoredClaw()).toEqual(before);
+    expect(await readStoredAuro()).toEqual(before);
     f.authorize();
     expect(await service.publish()).toMatchObject({ state: "failed" });
     expect(f.counts().accepted).toBe(1);
     const recovered = (await restart())!;
     expect(await service.publish()).toMatchObject({ state: "published" });
     expect(f.counts()).toEqual({ accepted: 1, sends: 2 });
-    expect((await readStoredClaw())?.client_trust?.delivery?.pending).toBeNull();
+    expect((await readStoredAuro())?.client_trust?.delivery?.pending).toBeNull();
     const request = (await recovered.prepareDevice(connection, signer.keys, {
       method: "kit",
       peerKey: peer(19),
@@ -2969,12 +2969,12 @@ it("restores unsent setup, reconciles a lost reply, then restores enrollment wit
     };
     expect(checkGatewayWsBrowserOrigin(browserOrigin, {})).toMatchObject({
       ok: true,
-      matchedBy: "o-id-claw",
+      matchedBy: "o-id-auro",
     });
     expect(
       checkGatewayWsBrowserOrigin({ ...browserOrigin, origin: "https://other.test" }, {}).ok,
     ).toBe(false);
-    const published = (await readStoredClaw())!.client_trust!;
+    const published = (await readStoredAuro())!.client_trust!;
     const route = {
       serverKey: transport.serverKey,
       checkpoint: published.delivery!.accepted!.route,
@@ -3022,10 +3022,10 @@ it("restores unsent setup, reconciles a lost reply, then restores enrollment wit
     });
     await expect(gateway.finish(frame)).rejects.toThrow();
     expect(admitted.isCurrent()).toBe(true);
-    const unchanged = (await readStoredClaw())!.client_trust!;
+    const unchanged = (await readStoredAuro())!.client_trust!;
     await service.publish();
     expect(await service.publish()).toMatchObject({ state: "published" });
-    const refreshed = (await readStoredClaw())!.client_trust!;
+    const refreshed = (await readStoredAuro())!.client_trust!;
     expect(refreshed.revision).toBe(unchanged.revision);
     expect(refreshed.delivery?.accepted?.checkpoint.issuedAtMs).not.toBe(
       unchanged.delivery?.accepted?.checkpoint.issuedAtMs,
@@ -3069,7 +3069,7 @@ it("restores unsent setup, reconciles a lost reply, then restores enrollment wit
       peerKey: transport.clientKey,
       authority: {
         v: 2 as const,
-        clawId: f.identity.clawId,
+        auroId: f.identity.auroId,
         generation: f.identity.generation,
         grantId: request.grantId,
       },
@@ -3124,7 +3124,7 @@ it("restores unsent setup, reconciles a lost reply, then restores enrollment wit
     expect(service.status()).toMatchObject({ state: "on" });
     expect(tunnel.start.mock.calls.length).toBe(starts + 1);
 
-    const stored = (await readStoredClaw())!;
+    const stored = (await readStoredAuro())!;
     expect(stored.client_trust?.subjects[0]?.devices[0]?.keys).toEqual(signer.keys);
     await fs.rename(keyPath, keyPath + ".saved");
     await expect(restart()).rejects.toThrow(/missing/);
@@ -3134,7 +3134,7 @@ it("restores unsent setup, reconciles a lost reply, then restores enrollment wit
     await fs.rename(keyPath + ".saved", keyPath);
     const subject = stored.client_trust!.subjects[0]!;
     subject.registration = { ...subject.registration, grantId: "changed" };
-    await writeStoredClaw(stored);
+    await writeStoredAuro(stored);
     await expect(restart()).rejects.toThrow(/membership changed/);
   } finally {
     await service.stop();
@@ -3143,13 +3143,13 @@ it("restores unsent setup, reconciles a lost reply, then restores enrollment wit
 it("does not bootstrap a v2 signer from a v1 installation", async ({ state }) => {
   state.applyEnv();
   const f = liveFixture(state.stateDir);
-  await writeStoredClaw(fullClaw());
-  const legacy = await readStoredClaw();
+  await writeStoredAuro(fullAuro());
+  const legacy = await readStoredAuro();
   const service = f.open();
   try {
     await expect(service.liveAuthority()).rejects.toThrow(/v2 installation/);
     await expect(service.publish()).rejects.toThrow(/v2 installation/);
-    expect(await readStoredClaw()).toEqual(legacy);
+    expect(await readStoredAuro()).toEqual(legacy);
     await expect(
       fs.stat(path.join(state.stateDir, "o-id", "gateway-v2.key")),
     ).rejects.toMatchObject({ code: "ENOENT" });
@@ -3210,7 +3210,7 @@ async function checkMemberAndNodeGrants(stateDir: string, action: "remove" | "un
       const secret = new URLSearchParams(new URL(created.url).hash.slice(1)).get("secret")!;
       const { signer } = await createBrowserDevice(nativeMlDsa87);
       const request = {
-        clawId: f.identity.clawId,
+        auroId: f.identity.auroId,
         generation: f.identity.generation,
         bindingDigest: plan.bindingDigest,
         inviteId: created.inviteId!,
@@ -3309,7 +3309,7 @@ async function checkMemberAndNodeGrants(stateDir: string, action: "remove" | "un
     await service.stop();
     service = f.open();
     const live = (await service.liveAuthority())!;
-    const published = (await readStoredClaw())!.client_trust!;
+    const published = (await readStoredAuro())!.client_trust!;
     const accepted = published.delivery!.accepted!;
     async function admit({ request, signer, result }: typeof member) {
       const transport = {
@@ -3358,7 +3358,7 @@ async function checkMemberAndNodeGrants(stateDir: string, action: "remove" | "un
       await service.reconcileRuntimePolicy();
       expect(a.isCurrent()).toBe(false);
       expect(b.isCurrent()).toBe(false);
-      expect(await readStoredClaw()).toBeUndefined();
+      expect(await readStoredAuro()).toBeUndefined();
       expect(captureConnections).toHaveBeenCalledWith([peer(19), peer(20), peer(21)]);
       expect(cancelRuns).toHaveBeenCalledWith(["member-run", "node-run"]);
       expect(removeNodePairings).toHaveBeenCalledWith([peer(21)]);
@@ -3373,7 +3373,7 @@ async function checkMemberAndNodeGrants(stateDir: string, action: "remove" | "un
     expect(a.isCurrent()).toBe(false);
     expect(b.isCurrent()).toBe(true);
     expect(await service.publish()).toMatchObject({ state: "failed" });
-    expect((await readStoredClaw())?.client_trust?.delivery?.pending).toBeTruthy();
+    expect((await readStoredAuro())?.client_trust?.delivery?.pending).toBeTruthy();
     await remove({ action: "removeNode", peerKey: peer(21) });
     expect(b.isCurrent()).toBe(false);
     await service.stop();
@@ -3383,7 +3383,7 @@ async function checkMemberAndNodeGrants(stateDir: string, action: "remove" | "un
     const revision = reopened.status()!.revision;
     expect(await service.publish()).toMatchObject({ state: "failed", retryable: true });
     expect(
-      (await readStoredClaw())?.client_trust?.delivery?.pending?.target.checkpoint
+      (await readStoredAuro())?.client_trust?.delivery?.pending?.target.checkpoint
         .membershipRevision,
     ).toBe(revision);
     expect(await service.publish()).toMatchObject({ state: "published", snapshotSeq: revision });
@@ -3405,14 +3405,14 @@ it("refuses a member device past the grant limit without changing durable author
     const { pending, proof } = await request();
     expect(await recovery.complete(connection, pending.operationId, proof)).toBe(true);
   }
-  const before = await readStoredClaw();
+  const before = await readStoredAuro();
   const { signer } = await createBrowserDevice(nativeMlDsa87);
   for (const method of ["kit", "approval"] as const) {
     expect(
       await recovery.prepare(connection, signer.keys, { method, peerKey: peer(73) }),
     ).toBeNull();
   }
-  expect(await readStoredClaw()).toEqual(before);
+  expect(await readStoredAuro()).toEqual(before);
   await closeOStateDatabaseAsync();
   expect((await open()).current()?.client_trust?.subjects[1]?.devices).toHaveLength(
     MAX_MEMBER_PEER_KEYS,

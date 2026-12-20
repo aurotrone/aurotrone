@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadCodexAbortTranscriptTestFixture } from "../../extensions/codex/test-api.js";
 import { createOperationalRunInstanceRef } from "../../src/agents/admitted-run-context.js";

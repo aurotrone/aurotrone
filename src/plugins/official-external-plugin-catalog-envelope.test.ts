@@ -12,7 +12,7 @@ type SigningKey = ReturnType<typeof createSigningKey>;
 
 const feed: OfficialExternalPluginCatalogFeed = {
   schemaVersion: 2,
-  id: "clawhub-official",
+  id: "aurohub-official",
   generatedAt: "2026-06-30T00:00:00.000Z",
   sequence: 42,
   entries: [],

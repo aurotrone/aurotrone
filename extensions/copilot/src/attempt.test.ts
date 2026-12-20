@@ -3,7 +3,7 @@ import fsp from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { Tool as SdkTool } from "@microsoft/copilot-sdk";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import * as agentHarnessRuntime from "o/plugin-sdk/agent-harness-runtime";
 import {
   abortAgentHarnessRun,

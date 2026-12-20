@@ -1,7 +1,7 @@
 import type {
   SkillsWorkshopListResult,
   SkillsWorkshopReadResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { createDeferredCore } from "../../../../src/shared/deferred.js";
 import { mountSolid } from "../../test-helpers/mount-solid.ts";

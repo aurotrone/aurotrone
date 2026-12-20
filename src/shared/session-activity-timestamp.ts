@@ -1,4 +1,4 @@
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 
 export function sessionActivityTimestamp(row: {
   lastActivityAt?: number;

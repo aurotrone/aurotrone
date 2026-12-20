@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { WORKBOARD_STATUSES, type WorkboardLink } from "@o/workboard-contract";
+import { WORKBOARD_STATUSES, type WorkboardLink } from "@aurotrone/workboard-contract";
 import { chromium, expect, type CDPSession } from "playwright/test";
 import { controlUiPluginAssetPrefix } from "../src/gateway/control-ui-plugin-assets-contract.js";
 import { readPluginControlUiAssets } from "../src/plugins/control-ui-assets.js";
@@ -28,7 +28,7 @@ import { frames } from "./lib/control-ui-interaction-navigation.ts";
 import { summarizeInteractionTrace } from "./lib/control-ui-interaction-trace.ts";
 import { summarizeBenchmarkDistribution as distribution } from "./lib/perf-duration-distribution.ts";
 import {
-  createClawRouterFixture,
+  createAuroRouterFixture,
   createKnowledgeFixture,
   createMcpRelayFixture,
   createWhatsAppFixture,
@@ -362,7 +362,7 @@ function scenario(
   if (remaining) {
     const methods = {
       x: ["x.allowlist.list", "x.allowlist.add", "x.allowlist.remove", "x.guests.set"],
-      clawrouter: ["clawrouter.pool.get"],
+      aurorouter: ["aurorouter.pool.get"],
       "mcp-relay": [
         "mcp-relay.grants",
         "mcp-relay.pair",
@@ -521,8 +521,8 @@ try {
           const remainingFixture =
             plugin === "x"
               ? createXFixture(itemCount, fixtureTime)
-              : plugin === "clawrouter"
-                ? createClawRouterFixture(fixtureTime)
+              : plugin === "aurorouter"
+                ? createAuroRouterFixture(fixtureTime)
                 : plugin === "mcp-relay"
                   ? createMcpRelayFixture(itemCount, fixtureTime)
                   : plugin === "whatsapp"
@@ -990,7 +990,7 @@ try {
             await navigate("/new");
             await expect(
               page.locator(
-                ".workboard-board--page, .memory-memories, o-channels-page, .x-replies, .clawrouter-pool, .knowledge-page, .mcp-connected-apps",
+                ".workboard-board--page, .memory-memories, o-channels-page, .x-replies, .aurorouter-pool, .knowledge-page, .mcp-connected-apps",
               ),
             ).toHaveCount(0);
             await expect(page.locator(".new-session-page__message")).toBeVisible();
@@ -1680,7 +1680,7 @@ await writeFile(
             githubEntriesPerAccount: Math.ceil(itemCount / 2),
             accounts: 2,
           },
-          clawrouter: {
+          aurorouter: {
             grants: 20,
             models: 20,
             windowsPerGrant: 4,

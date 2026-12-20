@@ -1,6 +1,6 @@
 import { json } from "node:stream/consumers";
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { installDatabaseProcessRole } from "../infra/database-engine/admission-scope.js";
 import { createSecretsConfigIO } from "../secrets/config-io.js";
 import { resolveGatewayCredentialsWithSecretInputs } from "./credentials-secret-inputs.js";

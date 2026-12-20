@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { filterStringEntries } from "@o/normalization-core";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { filterStringEntries } from "@aurotrone/normalization-core";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { listAgentIds, resolveAgentWorkspaceDir } from "../agents/agent-scope-config.js";
 import { seedDeferredWorkspaceDefaults } from "../agents/workspace-preparation.js";
@@ -29,10 +29,10 @@ import {
   isTemplatesEnabled,
 } from "../templates/availability.js";
 import {
-  ClawHubSourceError,
-  withResolvedClawHubSource,
-  type ClawHubTemplateTrust,
-} from "../templates/clawhub-source.js";
+  AuroHubSourceError,
+  withResolvedAuroHubSource,
+  type AuroHubTemplateTrust,
+} from "../templates/aurohub-source.js";
 import { templateDependencyInventory } from "../templates/dependency-inventory.js";
 import { buildTemplateAddPlan } from "../templates/lifecycle.js";
 import {
@@ -40,7 +40,7 @@ import {
   type TemplateSkillInstallConsent,
 } from "../templates/packages.js";
 import { readTemplateManifestFile } from "../templates/reader.js";
-import { isCanonicalClawHubPackageName } from "../templates/schema-portability.js";
+import { isCanonicalAuroHubPackageName } from "../templates/schema-portability.js";
 import { collectTemplateSkillWarningReviews } from "../templates/skill-warning-review.js";
 import {
   TEMPLATE_INSPECT_RESULT_SCHEMA_VERSION,
@@ -199,7 +199,7 @@ export async function runTemplatesAddCommand(
       return;
     }
 
-    if (existsSync(sourcePath) || !isCanonicalClawHubPackageName(sourcePath)) {
+    if (existsSync(sourcePath) || !isCanonicalAuroHubPackageName(sourcePath)) {
       return await runTemplatesAddFromSource(
         await readTemplateManifestFile(sourcePath),
         opts,
@@ -210,10 +210,10 @@ export async function runTemplatesAddCommand(
     let sourceRunStarted = false;
     let sourceRunFinished = false;
     try {
-      await withResolvedClawHubSource({
+      await withResolvedAuroHubSource({
         coordinate: { packageName: sourcePath },
         mode: request.mode,
-        acknowledgeClawHubRisk: opts.acknowledgeClawhubRisk,
+        acknowledgeAuroHubRisk: opts.acknowledgeAurohubRisk,
         run: async (source, trust, persistSource) => {
           sourceRunStarted = true;
           await runTemplatesAddFromSource(
@@ -241,10 +241,10 @@ export async function runTemplatesAddCommand(
         stability: TEMPLATE_OUTPUT_STABILITY,
         ok: false,
         error: {
-          code: error instanceof ClawHubSourceError ? error.code : "clawhub_source_failed",
+          code: error instanceof AuroHubSourceError ? error.code : "aurohub_source_failed",
           message,
         },
-        ...(error instanceof ClawHubSourceError && error.warning
+        ...(error instanceof AuroHubSourceError && error.warning
           ? { trustWarning: error.warning }
           : {}),
       });
@@ -292,7 +292,7 @@ async function runTemplatesAddFromSource(
   opts: TemplatesAddOptions,
   config: OConfig,
   request: TemplateAddLocalRequest,
-  trust?: ClawHubTemplateTrust,
+  trust?: AuroHubTemplateTrust,
   persistSource?: () => Promise<TemplateReadResult>,
 ): Promise<void> {
   if (!result.ok) {
@@ -350,7 +350,7 @@ async function runTemplatesAddFromSource(
       : {}),
   };
   if (trust?.trustWarning && !opts.json) {
-    runtime.log(redactSensitiveText(`ClawHub trust warning: ${trust.trustWarning}`));
+    runtime.log(redactSensitiveText(`AuroHub trust warning: ${trust.trustWarning}`));
   }
   if (plan.blockers.length > 0) {
     if (opts.json) {
@@ -384,7 +384,7 @@ async function runTemplatesAddFromSource(
       ? [{ target: action.target, warning: details.riskWarning }]
       : [];
   });
-  let riskApproved = Boolean(opts.acknowledgeClawhubRisk);
+  let riskApproved = Boolean(opts.acknowledgeAurohubRisk);
   if (warnedPackages.length > 0 && !riskApproved) {
     if (process.stdin.isTTY && process.stdout.isTTY && !opts.json) {
       runtime.log("Dependency trust warnings:");
@@ -395,12 +395,12 @@ async function runTemplatesAddFromSource(
     }
     if (!riskApproved) {
       const message =
-        "Dependency trust warnings require --acknowledge-clawhub-risk or interactive confirmation.";
+        "Dependency trust warnings require --acknowledge-aurohub-risk or interactive confirmation.";
       emitTemplateFailure(opts.json, message, {
         schemaVersion: TEMPLATE_ADD_RESULT_SCHEMA_VERSION,
         stability: TEMPLATE_OUTPUT_STABILITY,
         status: "failed",
-        error: { code: "clawhub_risk_acknowledgement_required", message },
+        error: { code: "aurohub_risk_acknowledgement_required", message },
         warnings: warnedPackages,
       });
       return;

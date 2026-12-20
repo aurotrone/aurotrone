@@ -1,4 +1,4 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { GatewayProtocolRequestTimeoutError } from "../../../packages/gateway-client/src/protocol-request.js";
 import { parseGatewayPortEnvValue } from "../../config/paths.js";
 import type { CallGatewayOptions } from "../../gateway/call.js";

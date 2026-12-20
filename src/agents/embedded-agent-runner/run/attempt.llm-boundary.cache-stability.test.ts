@@ -1,7 +1,7 @@
 import path from "node:path";
-import { streamOpenAICompletions, streamOpenAIResponses } from "@o/ai/internal/openai";
-import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@o/ai/internal/shared";
-import { expectDefined } from "@o/normalization-core";
+import { streamOpenAICompletions, streamOpenAIResponses } from "@aurotrone/ai/internal/openai";
+import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@aurotrone/ai/internal/shared";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   captureAnthropicRequest,

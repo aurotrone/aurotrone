@@ -1,5 +1,5 @@
 import type { MessagePort } from "node:worker_threads";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { resolveStateDir } from "../config/state-dir.js";
 import {
   getDatabaseEngineSelection,

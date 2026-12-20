@@ -1,8 +1,8 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   normalizeTrimmedStringList,
   normalizeUniqueTrimmedStringList,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import type { GatewaySessionRow } from "../../api/types.ts";
 import { moveArrayEntry } from "../array-order.ts";
 import { pathDisplayName } from "../path-display.ts";

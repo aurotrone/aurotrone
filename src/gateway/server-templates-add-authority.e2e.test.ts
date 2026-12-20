@@ -21,8 +21,8 @@ import { persistAuthProfileBatch } from "../agents/auth-profiles/upsert-with-loc
 import type { OConfig } from "../config/types.o.js";
 import { loadCronJobsStore } from "../cron/store.js";
 import { flushLogger } from "../logging/logger.js";
-import { clawHubSecurityResponse } from "../plugins/clawhub.test-fixtures.js";
-import { createClawHubArchiveFactory } from "../plugins/clawhub.test-support.js";
+import { auroHubSecurityResponse } from "../plugins/aurohub.test-fixtures.js";
+import { createAuroHubArchiveFactory } from "../plugins/aurohub.test-support.js";
 import { readPersistedInstalledPluginIndexInstallRecordsAsync } from "../plugins/installed-plugin-index-records.js";
 import { clearPluginMetadataLifecycleCaches } from "../plugins/plugin-metadata-lifecycle.js";
 import { captureGatewayRootWorkReleaseObserver } from "../process/gateway-work-admission.js";
@@ -51,15 +51,15 @@ const remote = vi.hoisted(() => ({
 }));
 // mock-isolation: Only remote registry and operator-policy executable I/O are fixed.
 
-vi.mock("../infra/clawhub-packages.js", async (original) => ({
-  ...(await original<typeof import("../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: remote.detail,
-  fetchClawHubPackageArtifact: remote.artifact,
-  fetchClawHubPackageSecurity: remote.security,
+vi.mock("../infra/aurohub-packages.js", async (original) => ({
+  ...(await original<typeof import("../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: remote.detail,
+  fetchAuroHubPackageArtifact: remote.artifact,
+  fetchAuroHubPackageSecurity: remote.security,
 }));
-vi.mock("../infra/clawhub-artifacts.js", async (original) => ({
-  ...(await original<typeof import("../infra/clawhub-artifacts.js")>()),
-  downloadClawHubPackageArchive: remote.download,
+vi.mock("../infra/aurohub-artifacts.js", async (original) => ({
+  ...(await original<typeof import("../infra/aurohub-artifacts.js")>()),
+  downloadAuroHubPackageArchive: remote.download,
 }));
 vi.mock("../process/exec.js", async (original) => {
   const actual = await original<typeof import("../process/exec.js")>();
@@ -78,10 +78,10 @@ vi.mock("../plugins/official-external-plugin-catalog.js", async (original) => ({
     entries: [],
   }),
 }));
-const createArchive = createClawHubArchiveFactory(afterEach);
+const createArchive = createAuroHubArchiveFactory(afterEach);
 const version = "1.0.0";
 const token = "template-authority-test-token";
-type Kind = "skill" | "plugin" | "clawhub-plugin";
+type Kind = "skill" | "plugin" | "aurohub-plugin";
 
 async function readModelBody(request: IncomingMessage) {
   const body = await buffer(request);
@@ -95,8 +95,8 @@ async function readModelBody(request: IncomingMessage) {
 async function makeFixture(kind: Kind, label: string, effectFile?: string) {
   const dependencyId = `${label}-${kind}-probe`;
   const agentId = `${label}-${kind}-template`;
-  const packageName = `@o/${agentId}`;
-  const pluginName = `@o/${dependencyId}`;
+  const packageName = `@aurotrone/${agentId}`;
+  const pluginName = `@aurotrone/${dependencyId}`;
   const dependencyPath = `${kind}s/${dependencyId}`;
   const skillSource = `---\nname: ${dependencyId}\ndescription: Synthetic public research skill.\n---\nCompare public sources.\n`;
   const files: Record<string, string> =
@@ -124,7 +124,7 @@ async function makeFixture(kind: Kind, label: string, effectFile?: string) {
         } });
     } };`,
         };
-  const pluginArchive = kind === "clawhub-plugin" ? await createArchive(files) : undefined;
+  const pluginArchive = kind === "aurohub-plugin" ? await createArchive(files) : undefined;
   const archive = await createArchive({
     ...(kind === "skill" && label === "allowed"
       ? { "template-scripts/scripts/brief.py": "print(1)" }
@@ -132,16 +132,16 @@ async function makeFixture(kind: Kind, label: string, effectFile?: string) {
     "package.json": JSON.stringify({
       name: packageName,
       version,
-      aurotrone: { template: "CLAW.md" },
+      aurotrone: { template: "AURO.md" },
     }),
-    "CLAW.md": `---\n${JSON.stringify({
+    "AURO.md": `---\n${JSON.stringify({
       schemaVersion: 1,
       agent: {
         id: agentId,
         ...(effectFile ? { tools: { allow: [`${dependencyId.replaceAll("-", "_")}_tool`] } } : {}),
       },
       [kind === "skill" ? "skills" : "plugins"]: [
-        kind === "clawhub-plugin" ? { ref: pluginName, version } : { path: dependencyPath },
+        kind === "aurohub-plugin" ? { ref: pluginName, version } : { path: dependencyPath },
       ],
       ...(kind === "plugin" && label === "allowed"
         ? {
@@ -185,7 +185,7 @@ function setRemoteFixtures(fixtures: Fixture[]) {
     const fixture = fixtures.find(
       (entry) =>
         entry.packageName === name ||
-        (entry.kind === "clawhub-plugin" && entry.pluginName === name),
+        (entry.kind === "aurohub-plugin" && entry.pluginName === name),
     );
     if (!fixture) {
       throw new Error(`Unexpected registry request: ${name}`);
@@ -222,7 +222,7 @@ function setRemoteFixtures(fixtures: Fixture[]) {
   remote.security.mockImplementation(async ({ name }: { name: string }) => {
     const { fixture, external } = lookup(name);
     return {
-      ...clawHubSecurityResponse(name, version, { moderationState: "approved" }),
+      ...auroHubSecurityResponse(name, version, { moderationState: "approved" }),
       package: { name, family: external ? "code-plugin" : "template" },
       release: external
         ? { version }
@@ -240,7 +240,7 @@ function setRemoteFixtures(fixtures: Fixture[]) {
       ? { ...fixture.pluginArchive!, cleanup: async () => {} }
       : {
           ...fixture.archive,
-          artifact: "clawpack",
+          artifact: "auropack",
           sha256Hex: fixture.sha256,
           npmIntegrity: "sha512-fixture",
           cleanup: async () => {},
@@ -248,7 +248,7 @@ function setRemoteFixtures(fixtures: Fixture[]) {
   });
 }
 
-it.for(["skill", "plugin", "clawhub-plugin"] as const)(
+it.for(["skill", "plugin", "aurohub-plugin"] as const)(
   "fences %s publication for read-only operators and finishes an Add admitted before revocation",
   async (kind, { signal }) => {
     const state = await createOTestState({
@@ -540,11 +540,11 @@ it.for(["skill", "plugin", "clawhub-plugin"] as const)(
         JSON.stringify({
           name: `@fixture/${localAgentId}`,
           version,
-          aurotrone: { template: "CLAW.md" },
+          aurotrone: { template: "AURO.md" },
         }),
       );
       const localManifest = `---\nschemaVersion: 1\nagent: { id: ${localAgentId} }\n---\nLocal live instructions.\n`;
-      await fs.writeFile(`${localProject}/CLAW.md`, localManifest);
+      await fs.writeFile(`${localProject}/AURO.md`, localManifest);
       const localSource = { kind: "local", path: localProject };
       await expect(
         reader.client.request("templates.add.plan", { source: localSource }),
@@ -554,14 +554,14 @@ it.for(["skill", "plugin", "clawhub-plugin"] as const)(
         { source: localSource },
       );
       expect(localReview.trustWarning).toContain("not published to or scanned");
-      await fs.writeFile(`${localProject}/CLAW.md`, localManifest + "Changed.");
+      await fs.writeFile(`${localProject}/AURO.md`, localManifest + "Changed.");
       await expect(
         admin.client.request("templates.add.apply", {
           source: localSource,
           planIntegrity: localReview.planIntegrity,
         }),
       ).rejects.toThrow("changed since review");
-      await fs.writeFile(`${localProject}/CLAW.md`, localManifest);
+      await fs.writeFile(`${localProject}/AURO.md`, localManifest);
       const localResult = await admin.client.request("templates.add.apply", {
         source: localSource,
         planIntegrity: localReview.planIntegrity,
@@ -799,7 +799,7 @@ it.for(["skill", "plugin", "clawhub-plugin"] as const)(
       });
       if (kind !== "skill") {
         expect(await effects(allowed, allowedWorkspace)).toMatchObject({
-          plugin: { source: kind === "clawhub-plugin" ? "clawhub" : "archive" },
+          plugin: { source: kind === "aurohub-plugin" ? "aurohub" : "archive" },
           activation: { enabled: true },
         });
         const catalog = await admin.client.request("tools.catalog", { agentId: allowed.agentId });

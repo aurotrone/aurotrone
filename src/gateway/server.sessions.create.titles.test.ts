@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, test, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { managedWorktrees } from "../agents/worktrees/service.js";
@@ -127,7 +127,7 @@ test("names a remote session without blocking placement drain", async ({ signal 
       "sessions.create",
       {
         agentId: "main",
-        repository: { url: "https://github.com/o/o.git" },
+        repository: { url: "https://github.com/aurotrone/aurotrone.git" },
         titleSource: "Explain how the updater safely rolls back a failed release",
       },
       { ...controlUiClient, context },

@@ -1,4 +1,4 @@
-import { definePage } from "@o/uirouter";
+import { definePage } from "@aurotrone/uirouter";
 import { createMemo, Show } from "solid-js";
 import { routePageSpec } from "../../app-route-paths.ts";
 import type { SolidRouteProps } from "../../app-route-types.tsx";

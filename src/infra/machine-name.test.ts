@@ -23,8 +23,8 @@ describe("getMachineDisplayName", () => {
     {
       name: "uses the hostname fallback in test mode and strips a trimmed .local suffix",
       scope: "test-fallback",
-      hostname: "  clawbox.LOCAL  ",
-      expected: "clawbox",
+      hostname: "  aurobox.LOCAL  ",
+      expected: "aurobox",
       expectedCalls: 1,
       repeatLookup: true,
     },

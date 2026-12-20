@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { expect, it, type TestContext } from "vitest";
 import { WebSocket, WebSocketServer, type RawData } from "ws";
 import { createQaGatewayChild } from "../../../../extensions/qa-lab/api.js";

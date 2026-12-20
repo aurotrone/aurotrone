@@ -1,5 +1,5 @@
-import { asNullableRecord as recordOrNull } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString as stringValue } from "@o/normalization-core/string-coerce";
+import { asNullableRecord as recordOrNull } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString as stringValue } from "@aurotrone/normalization-core/string-coerce";
 import { readTranscriptSenderIdentity } from "../../lib/chat/sender-identity.ts";
 import { readSessionChangedEvent } from "../../lib/sessions/reconcile.ts";
 import { uiSessionEventMatches } from "../../lib/sessions/session-key.ts";

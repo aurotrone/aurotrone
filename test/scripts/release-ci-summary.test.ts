@@ -12,7 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createPublicationAdmission,
@@ -316,11 +316,11 @@ function publicationRestoreFixture(
         },
       },
     ],
-    clawhub: [],
+    aurohub: [],
     pendingAuthority: [],
     plans: {
       npm: { all: [], candidates: [], skippedPublished: [], warnings: [] },
-      clawhub: {
+      aurohub: {
         all: [],
         candidates: [],
         skippedPublished: [],
@@ -630,7 +630,7 @@ process.stdout.write(JSON.stringify(restored));`,
     );
     const calls = existsSync(callsPath) ? readFileSync(callsPath, "utf8") : "";
     expect(calls).not.toContain("registry.npmjs.org");
-    expect(calls).not.toContain("clawhub.ai");
+    expect(calls).not.toContain("aurohub.ai");
     expect(calls).not.toContain("auth");
     expect(calls).not.toContain("/444");
     if (fault === "reuploaded-plan" || fault === "failed-sealer") {
@@ -941,7 +941,7 @@ withGithubRequestBudget(32, (budget) => {
         [`repos/o/o/actions/artifacts/${artifactId}`]: fixture.artifact,
         [`repos/o/o/actions/runs/${runId}/jobs?*`]: { jobs: [fixture.parentJob] },
         [`repos/o/o/actions/runs/${childRunId}`]: fixture.childRun,
-        [`repos/o/o/actions/jobs/${fixture.parentJob.id}/logs`]: `TARGET_SHA: ${targetSha}\nDispatched: https://github.com/o/o/actions/runs/${childRunId} (attempt 1)`,
+        [`repos/o/o/actions/jobs/${fixture.parentJob.id}/logs`]: `TARGET_SHA: ${targetSha}\nDispatched: https://github.com/aurotrone/aurotrone/actions/runs/${childRunId} (attempt 1)`,
         [`repos/o/o/compare/${workflowSha}...${verifierSha}?per_page=1&page=2`]:
           lineage,
       });
@@ -1600,7 +1600,7 @@ describe("release CI summary child correlation", () => {
           ...gate,
           id: 1599,
           name: "CI preflight",
-          html_url: `https://github.com/o/o/actions/runs/${selected.runId}/job/1599`,
+          html_url: `https://github.com/aurotrone/aurotrone/actions/runs/${selected.runId}/job/1599`,
         },
       ].flatMap((job) => {
         if (job.name !== gate.name) {
@@ -2191,7 +2191,7 @@ describe("release CI summary child correlation", () => {
       files.push({ filename: "src/index.ts", status: "modified" });
     }
     if (fault === "foreign notes") {
-      files.push({ filename: "CHANGELOG/2026.11.23.md", status: "modified" });
+      files.push({ filename: "CHANGELOG.md", status: "modified" });
     }
     if (fault === "renamed file") {
       files[0]!.status = "renamed";
@@ -2288,7 +2288,7 @@ describe("release CI summary child correlation", () => {
       { ...rawManifest({}), validationInputs: inputs },
       { runAttempt: 2, runId: "29090000000" },
     );
-    const paths = ["CHANGELOG.md", "CHANGELOG/2026.7.1.md", "CHANGELOG/records/2026.7.1.md"];
+    const paths = ["CHANGELOG.md", "CHANGELOG.md", "CHANGELOG.md2026.7.1.md"];
     const makeCurrent = (changedPaths: string[]) =>
       validateParentManifest(
         {
@@ -2318,7 +2318,7 @@ describe("release CI summary child correlation", () => {
     const betaPaths = [
       "CHANGELOG.md",
       `CHANGELOG/${targetVersion}.md`,
-      `CHANGELOG/records/${targetVersion}.md`,
+      `CHANGELOG.md${targetVersion}.md`,
     ];
     expect(validateEvidenceReuseChain(makeCurrent(betaPaths), root, root, compare(betaPaths))).toBe(
       root.targetSha,
@@ -2328,8 +2328,8 @@ describe("release CI summary child correlation", () => {
       validateEvidenceReuseChain(makeCurrent(mixedPaths), root, root, compare(mixedPaths)),
     ).toThrow("invalid target delta");
     for (const unrelated of [
-      "CHANGELOG/2026.8.1.md",
-      "CHANGELOG/records/2026.8.1.md",
+      "CHANGELOG.md",
+      "CHANGELOG.md2026.8.1.md",
       "src/index.ts",
     ]) {
       const changedPaths = [...paths, unrelated];
@@ -2418,7 +2418,7 @@ describe("release CI summary child correlation", () => {
     const parentJobs = [makeJob(child.parentJobName, { id: 901, run_attempt: 3 })];
     const parentLog = [
       `TARGET_SHA: ${parentManifest.targetSha}`,
-      "Dispatched ci.yml: https://github.com/o/o/actions/runs/101 (attempt 1)",
+      "Dispatched ci.yml: https://github.com/aurotrone/aurotrone/actions/runs/101 (attempt 1)",
     ].join("\n");
     const run = {
       actor: { login: "github-actions[bot]" },
@@ -2522,7 +2522,7 @@ describe("release CI summary child correlation", () => {
       const parentLog = [
         `TARGET_SHA: ${parentManifest.targetSha}`,
         ...(child.manifestKey === "productPerformance" ? ["-f publish_reports=false"] : []),
-        `Dispatched ${child.workflow}: https://github.com/o/o/actions/runs/${runId} (attempt ${run.run_attempt})`,
+        `Dispatched ${child.workflow}: https://github.com/aurotrone/aurotrone/actions/runs/${runId} (attempt ${run.run_attempt})`,
       ].join("\n");
       const validate = (log = parentLog) =>
         validateManifestChildRun(run, child, String(runId), parentManifest, parentJobs, log);
@@ -2559,7 +2559,7 @@ describe("release CI summary child correlation", () => {
     ];
     const ciLog = [
       `TARGET_SHA: ${parentManifest.targetSha}`,
-      "Dispatched ci.yml: https://github.com/o/o/actions/runs/101 (attempt 1)",
+      "Dispatched ci.yml: https://github.com/aurotrone/aurotrone/actions/runs/101 (attempt 1)",
     ].join("\n");
     const validate = (candidate: typeof wrongParent) =>
       validateManifestChildRun(candidate, ci, "101", parentManifest, ciJobs, ciLog);

@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isPathRelativeEscape } from "@o/fs-safe/path";
+import { isPathRelativeEscape } from "@aurotrone/fs-safe/path";
 import { hasAgentRosterProperty, resolveAgentWorkspaceDir } from "../../agent-scope-config.js";
 import type { EmbeddedContextFile } from "../../embedded-agent-helpers/context-file.js";
 import { resolveRunBootstrapWorkspaceDir } from "../../workspace-run.js";

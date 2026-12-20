@@ -10,7 +10,7 @@ import {
 } from "../../config/runtime-snapshot.js";
 import { createOIdAuthority } from "./authority.js";
 import { MEMBER_ROLE_PRESETS } from "./member-role-presets.test-support.js";
-import { linkedClaw, memoryStore, ownerInvite, serviceFor } from "./o-id.test-support.js";
+import { linkedAuro, memoryStore, ownerInvite, serviceFor } from "./o-id.test-support.js";
 import { resolveOIdTunnelPrincipal } from "./tunnel-principal.js";
 
 const { spawnCommand } = vi.hoisted(() => ({ spawnCommand: vi.fn() }));
@@ -40,24 +40,24 @@ it.each(["tunnel", "local_operator"] as const)(
   async (channel) => {
     setRuntimeConfigSnapshot({ gateway: { roles: { definitions: MEMBER_ROLE_PRESETS } } });
     sandboxImage = "missing";
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority);
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority);
     const peer = formatIrohEndpointKey(new Uint8Array(32).fill(22));
     const refusal = {
       ok: false,
       code: "sandbox_unavailable",
       detail:
-        "The guest role requires a sandbox, but its sandbox image o-sandbox:trixie-slim is missing on this claw. Set up sandboxing, then try again.",
+        "The guest role requires a sandbox, but its sandbox image o-sandbox:trixie-slim is missing on this auro. Set up sandboxing, then try again.",
     };
     try {
-      const invite = await ownerInvite(claw, { email: "guest@example.test", role: "guest" });
+      const invite = await ownerInvite(auro, { email: "guest@example.test", role: "guest" });
       expect(
         await service.registerInvite(channel, { cap: invite.cap, proofKey: invite.proofKey }),
       ).toEqual(refusal);
-      expect((await claw.authority.load())?.authority?.invites).toEqual({});
+      expect((await auro.authority.load())?.authority?.invites).toEqual({});
       await service.submitStatement(
         channel,
-        await claw.sign({
+        await auro.sign({
           op: "add",
           account_id: "member",
           role: "viewer",
@@ -69,23 +69,23 @@ it.each(["tunnel", "local_operator"] as const)(
       expect(
         await service.submitStatement(
           channel,
-          await claw.sign(
+          await auro.sign(
             { op: "set_role", account_id: "member", role: "guest" },
             await generateEd25519Signer(),
           ),
         ),
       ).toMatchObject({ ok: false, code: expect.not.stringMatching("sandbox_unavailable") });
       expect(spawnCommand).not.toHaveBeenCalled();
-      const moveToGuest = await claw.sign({ op: "set_role", account_id: "member", role: "guest" });
+      const moveToGuest = await auro.sign({ op: "set_role", account_id: "member", role: "guest" });
       expect(await service.submitStatement(channel, moveToGuest)).toEqual(refusal);
-      expect(await claw.authority.resolvePeer(peer)).toMatchObject({ role: "viewer" });
+      expect(await auro.authority.resolvePeer(peer)).toMatchObject({ role: "viewer" });
 
       sandboxImage = "present";
       expect(
         await service.registerInvite(channel, { cap: invite.cap, proofKey: invite.proofKey }),
       ).toMatchObject({ ok: true });
       expect(await service.submitStatement(channel, moveToGuest)).toMatchObject({ ok: true });
-      expect(await claw.authority.resolvePeer(peer)).toMatchObject({ role: "guest" });
+      expect(await auro.authority.resolvePeer(peer)).toMatchObject({ role: "guest" });
     } finally {
       await service.stop();
     }
@@ -96,13 +96,13 @@ it.each(["tunnel", "local_operator"] as const)(
   "validates set_role at the authority on %s and disconnects the member",
   async (channel) => {
     setRuntimeConfigSnapshot({ gateway: { roles: { definitions: MEMBER_ROLE_PRESETS } } });
-    const claw = await linkedClaw();
-    const { service, effects } = serviceFor(claw.authority);
+    const auro = await linkedAuro();
+    const { service, effects } = serviceFor(auro.authority);
     const peer = formatIrohEndpointKey(new Uint8Array(32).fill(21));
     try {
       await service.submitStatement(
         channel,
-        await claw.sign({
+        await auro.sign({
           op: "add",
           account_id: "member",
           role: "operator",
@@ -113,34 +113,34 @@ it.each(["tunnel", "local_operator"] as const)(
       expect(
         await service.submitStatement(
           channel,
-          await claw.sign({ op: "set_role", account_id: "member", role: "missing" }),
+          await auro.sign({ op: "set_role", account_id: "member", role: "missing" }),
         ),
       ).toMatchObject({
         ok: false,
         code: "role_undefined",
         detail:
-          "The role missing is not defined on this claw. Choose another role on the Access page.",
+          "The role missing is not defined on this auro. Choose another role on the Access page.",
       });
       expect(
         await service.submitStatement(
           channel,
-          await claw.sign(
+          await auro.sign(
             { op: "set_role", account_id: "member", role: "viewer" },
             await generateEd25519Signer(),
           ),
         ),
       ).toMatchObject({ ok: false });
-      expect(await claw.authority.resolvePeer(peer)).toMatchObject({
+      expect(await auro.authority.resolvePeer(peer)).toMatchObject({
         kind: "member",
         role: "operator",
       });
       expect(
         await service.submitStatement(
           channel,
-          await claw.sign({ op: "set_role", account_id: "member", role: "viewer" }),
+          await auro.sign({ op: "set_role", account_id: "member", role: "viewer" }),
         ),
       ).toMatchObject({ ok: true });
-      expect(await claw.authority.resolvePeer(peer)).toMatchObject({
+      expect(await auro.authority.resolvePeer(peer)).toMatchObject({
         kind: "member",
         role: "viewer",
       });
@@ -155,11 +155,11 @@ it.each(["initial load", "queued import"])(
   "does not publish member-role initialization after ID disables during %s",
   async (operation) => {
     const base = memoryStore();
-    const claw = await linkedClaw(base);
+    const auro = await linkedAuro(base);
     const peer = formatIrohEndpointKey(new Uint8Array(32).fill(21));
     expect(
-      await claw.authority.submit(
-        await claw.sign({
+      await auro.authority.submit(
+        await auro.sign({
           op: "add",
           account_id: "member",
           role: "operator",
@@ -227,8 +227,8 @@ it("summarizes session access, required sandbox and administrator access without
       },
     },
   });
-  const claw = await linkedClaw();
-  const { service } = serviceFor(claw.authority);
+  const auro = await linkedAuro();
+  const { service } = serviceFor(auro.authority);
   try {
     expect((await service.linkStatus()).roles).toEqual([
       { name: "auditor", defined: true, sessions: "view", requiresSandbox: true, admin: true },
@@ -242,7 +242,7 @@ it("commits a started profile role change after deletion and reports its undefin
   const base = memoryStore();
   const gate = createEnteredGate();
   let pause = false;
-  const claw = await linkedClaw({
+  const auro = await linkedAuro({
     ...base,
     write: async (next, assertCurrent, roles) => {
       if (pause) {
@@ -251,13 +251,13 @@ it("commits a started profile role change after deletion and reports its undefin
       await base.write(next, assertCurrent, roles);
     },
   });
-  const { service, effects } = serviceFor(claw.authority);
+  const { service, effects } = serviceFor(auro.authority);
   const peer = formatIrohEndpointKey(new Uint8Array(32).fill(21));
   setRuntimeConfigSnapshot({ gateway: { roles: { definitions: MEMBER_ROLE_PRESETS } } });
   try {
     await service.submitStatement(
       "tunnel",
-      await claw.sign({
+      await auro.sign({
         op: "add",
         account_id: "member",
         role: "operator",
@@ -266,7 +266,7 @@ it("commits a started profile role change after deletion and reports its undefin
       }),
     );
     expect(await resolveOIdTunnelPrincipal(peer)).toMatchObject({ role: "operator" });
-    const change = await claw.sign({ op: "set_role", account_id: "member", role: "viewer" });
+    const change = await auro.sign({ op: "set_role", account_id: "member", role: "viewer" });
     pause = true;
     const pending = service.submitStatement("tunnel", change);
     await gate.entered;
@@ -275,7 +275,7 @@ it("commits a started profile role change after deletion and reports its undefin
     });
     gate.release();
     expect(await pending).toMatchObject({ ok: true });
-    expect(claw.authority.current()?.authority?.members.member?.role).toBe("viewer");
+    expect(auro.authority.current()?.authority?.members.member?.role).toBe("viewer");
     expect((await base.read())?.authority?.members.member?.role).toBe("viewer");
     expect(effects.closeConnections).toHaveBeenCalledWith([`conn-${peer.slice(5, 9)}`]);
     expect(await resolveOIdTunnelPrincipal(peer)).toMatchObject({ kind: "member" });

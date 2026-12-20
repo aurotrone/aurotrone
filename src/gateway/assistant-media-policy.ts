@@ -2,7 +2,7 @@ import { createHmac, randomBytes } from "node:crypto";
 import {
   asDateTimestampMs,
   resolveTimestampMsToIsoString,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { isCloudWorkerPlacementState } from "../../packages/gateway-protocol/src/schema/session-placement-state.js";
 import { GATEWAY_OWNER_PROFILE_ID } from "../../packages/gateway-protocol/src/schema/users.js";
 import { resolveSandboxPathMapping } from "../agents/path-policy.js";

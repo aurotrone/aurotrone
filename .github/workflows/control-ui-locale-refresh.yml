@@ -143,7 +143,7 @@ jobs:
         with:
           mode: ${{ github.event_name == 'workflow_dispatch' && inputs.token_preflight_only && 'preflight' || 'reconcile-stale' }}
           contents-client-id: Iv23liOECG0slfuhz093
-          contents-private-key: ${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}
+          contents-private-key: ${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}
           pull-request-client-id: Iv23liPJCozR0uHm6P7G
           pull-request-private-key: ${{ secrets.MANTIS_GITHUB_APP_PRIVATE_KEY }}
           base-branch: ${{ github.event.repository.default_branch }}
@@ -360,7 +360,7 @@ jobs:
         with:
           mode: publish
           contents-client-id: Iv23liOECG0slfuhz093
-          contents-private-key: ${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}
+          contents-private-key: ${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}
           pull-request-client-id: Iv23liPJCozR0uHm6P7G
           pull-request-private-key: ${{ secrets.MANTIS_GITHUB_APP_PRIVATE_KEY }}
           base-branch: ${{ github.event.repository.default_branch }}

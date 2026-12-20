@@ -1,6 +1,6 @@
 import "../test-utils/prepare-compiled-subprocesses.js";
 import fs from "node:fs/promises";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import { parseTelegramTargetForTest } from "../../test/helpers/infra/telegram-targets.js";
 import { createDeferred, withinTest } from "../../test/helpers/promise.js";

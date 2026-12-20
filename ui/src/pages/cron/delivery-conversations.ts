@@ -1,5 +1,5 @@
-import type { ConversationListItem, ConversationListResult } from "@o/gateway-protocol";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import type { ConversationListItem, ConversationListResult } from "@aurotrone/gateway-protocol";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createStore } from "solid-js";
 import { resolveCronDefaultDeliveryDestination } from "../../../../src/cron/delivery-config-defaults.js";
 import { hasExplicitCronDeliveryTarget } from "../../../../src/cron/delivery-target-validation.js";

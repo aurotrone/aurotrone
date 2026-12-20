@@ -9,7 +9,7 @@ import { createControlUiE2eSuite } from "./control-ui-e2e-suite.test-support.ts"
 
 const suite = createControlUiE2eSuite({ name: "Browser tool results without preview cards" });
 const sessionKey = "agent:main:dashboard:browser-tool-previews";
-const url = "https://github.com/o/o/pull/197528";
+const url = "https://github.com/aurotrone/aurotrone/pull/197528";
 const visit = (id: string, profile: string, runId: string) => ({
   role: "toolResult",
   toolCallId: id,

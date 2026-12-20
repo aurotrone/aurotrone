@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
-import { sha256HexPrefixCore } from "@o/normalization-core/node-crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { sha256HexPrefixCore } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { GatewayClient } from "o/plugin-sdk/gateway-runtime";
 import { redactSensitiveText } from "o/plugin-sdk/logging-core";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";

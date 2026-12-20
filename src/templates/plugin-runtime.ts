@@ -1,6 +1,6 @@
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { MAX_PLUGIN_RELOAD_TARGETS } from "../../packages/gateway-protocol/src/schema/plugins.js";
 import type { OConfig } from "../config/types.o.js";
 import { normalizePluginsConfig, resolveEffectiveEnableState } from "../plugins/config-state.js";

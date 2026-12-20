@@ -6,8 +6,8 @@ import {
   type AnyMessage,
   type JsonRpcId,
 } from "@agentclientprotocol/sdk";
-import type { AcpSessionStore } from "@o/acp-core/session";
-import { expectDefined } from "@o/normalization-core";
+import type { AcpSessionStore } from "@aurotrone/acp-core/session";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import type { resolveGatewayClientBootstrap } from "../gateway/client-bootstrap.js";
@@ -48,8 +48,8 @@ const sessionInfo = (sessionId: string, title: string) => ({
   update: { sessionUpdate: "session_info_update" as const, title },
 });
 
-vi.mock("@o/acp-core/session", async (original) => {
-  const actual = await original<typeof import("@o/acp-core/session")>();
+vi.mock("@aurotrone/acp-core/session", async (original) => {
+  const actual = await original<typeof import("@aurotrone/acp-core/session")>();
   return {
     ...actual,
     createInMemorySessionStore: (

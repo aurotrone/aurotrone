@@ -1,4 +1,4 @@
-import { definePage, type PageDefinition } from "@o/uirouter";
+import { definePage, type PageDefinition } from "@aurotrone/uirouter";
 import type { Component } from "solid-js";
 import { routePageSpec, type RouteId } from "./app-route-paths.ts";
 

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import type { OConfig } from "./types.o.js";
 

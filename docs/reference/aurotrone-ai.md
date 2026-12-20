@@ -1,13 +1,13 @@
 ---
-summary: "The @o/ai npm package: reusable model transports, isolated runtimes, and host policy ports"
-title: "@o/ai package"
+summary: "The @aurotrone/ai npm package: reusable model transports, isolated runtimes, and host policy ports"
+title: "@aurotrone/ai package"
 read_when:
   - You want to reuse Aurotrone's model transports in another application
   - You are changing packages/ai or the AI transport host ports
   - You are reviewing what the aurotrone release publishes to npm besides the root package
 ---
 
-`@o/ai` is the publishable library form of Aurotrone's model execution
+`@aurotrone/ai` is the publishable library form of Aurotrone's model execution
 layer: provider-neutral message/tool/stream contracts, validation, diagnostics,
 event streams, an isolated runtime registry, and lazy adapters for the eight
 built-in API families (Anthropic Messages, OpenAI Completions, OpenAI
@@ -17,14 +17,14 @@ AI, Google Vertex, Mistral Conversations).
 It publishes alongside the root `aurotrone` package on every release, pinned to
 the same version. Its exact-pinned direct dependencies resolve at install time;
 the package ships no npm lockfile. Installing `aurotrone` installs the matching
-`@o/ai` automatically, and library consumers can depend on it directly
+`@aurotrone/ai` automatically, and library consumers can depend on it directly
 without any Aurotrone application code.
 
 ## Quick start
 
 ```js
-import { createLlmRuntime } from "@o/ai";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
+import { createLlmRuntime } from "@aurotrone/ai";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
 
 const runtime = createLlmRuntime();
 registerBuiltInApiProviders(runtime.registry);
@@ -51,7 +51,7 @@ A runnable version lives in the repository at `examples/ai-chat`.
   strict-tool defaults, and diagnostics logging are `AiTransportHost` ports
   configured with `configureAiTransportHost`. The library defaults are inert;
   Aurotrone installs its real implementations in its stream facade.
-- **One event-stream identity.** `@o/ai/event-stream` is the shared
+- **One event-stream identity.** `@aurotrone/ai/event-stream` is the shared
   `EventStream` constructor shared by Aurotrone core, agent-core, and external
   consumers.
 - **`internal/*` subpaths are not API.** They exist for the Aurotrone
@@ -72,7 +72,7 @@ A runnable version lives in the repository at `examples/ai-chat`.
 | `./event-stream` | Shared `EventStream` implementation                                            |
 | `./internal/*`   | O-internal, no semver guarantee                                         |
 
-Use `@o/ai/diagnostics` for `emitModelTransportDebug`,
+Use `@aurotrone/ai/diagnostics` for `emitModelTransportDebug`,
 `formatModelTransportDebugUrl`, and `formatModelTransportDebugBaseUrl` when
 you only need logging helpers. This entrypoint keeps provider transport
 implementations out of the import graph.

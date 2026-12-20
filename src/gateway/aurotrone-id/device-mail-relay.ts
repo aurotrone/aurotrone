@@ -10,7 +10,7 @@ import { readResponseWithLimit } from "../../infra/http-response-body.js";
 
 export async function relayDeviceMail(params: {
   baseUrl: string;
-  clawId: string;
+  auroId: string;
   request: DeviceMailRequest;
   activeCertificates: SignedStatement<"OwnerDeviceCert">[];
   stillAuthorized: () => Promise<boolean>;
@@ -29,7 +29,7 @@ export async function relayDeviceMail(params: {
   ) {
     throw new Error("an active owner device and bounded signed request are required");
   }
-  const route = deviceMailRoute(r.operation, params.clawId, r.after);
+  const route = deviceMailRoute(r.operation, params.auroId, r.after);
   if (route.method === "GET" && r.body !== "") {
     throw new Error("a mailbox read has no body");
   }

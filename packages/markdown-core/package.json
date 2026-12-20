@@ -1,5 +1,5 @@
 {
-  "name": "@o/markdown-core",
+  "name": "@aurotrone/markdown-core",
   "version": "0.0.0-private",
   "private": true,
   "files": [
@@ -56,7 +56,7 @@
     }
   },
   "dependencies": {
-    "@o/normalization-core": "workspace:*",
+    "@aurotrone/normalization-core": "workspace:*",
     "json5": "2.2.3",
     "markdown-it": "15.0.3",
     "markdown-it-cjk-friendly": "3.0.0",

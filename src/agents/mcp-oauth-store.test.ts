@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { withTempHome as withBaseTempHome } from "o/plugin-sdk/test-env";
 import { expect, it } from "vitest";
 import * as workerAdmission from "../infra/sqlite-worker-operation-admission.js";

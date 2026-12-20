@@ -9,7 +9,7 @@ export type {
 } from "../../../../src/infra/sqlite-wal.js";
 export { root } from "../../../../src/infra/fs-safe.js";
 export { createSubsystemLogger } from "../../../../src/logging/subsystem.js";
-export { detectMime } from "@o/media-core/mime";
+export { detectMime } from "@aurotrone/media-core/mime";
 export { installProcessWarningFilter } from "../../../../src/infra/warning-filter.js";
 export { resolveGlobalSingleton } from "../../../../src/shared/global-singleton.js";
 export { runTasksWithConcurrency } from "../../../../src/utils/run-with-concurrency.js";

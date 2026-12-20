@@ -14,8 +14,8 @@ Adds agent-callable tools. Adds web fetch provider support. Adds web search prov
 
 ## Distribution
 
-- Package: `@o/firecrawl-plugin`
-- Install route: npm or ClawHub: `@o/firecrawl-plugin`
+- Package: `@aurotrone/firecrawl-plugin`
+- Install route: npm or AuroHub: `@aurotrone/firecrawl-plugin`
 
 ## Surface
 

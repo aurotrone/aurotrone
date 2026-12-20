@@ -1,5 +1,5 @@
 import path from "node:path";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../../config/types.js";
 import {
   installationTargetEnv,

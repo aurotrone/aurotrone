@@ -1,4 +1,4 @@
-import { GatewayProtocolRequestTimeoutError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestTimeoutError } from "@aurotrone/gateway-client/browser";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import type { SessionSuggestionsListResult } from "../../../../packages/gateway-protocol/src/schema/sessions-suggestions.js";
 /* @vitest-environment jsdom */

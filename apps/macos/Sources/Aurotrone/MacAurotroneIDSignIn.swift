@@ -4,8 +4,8 @@ import CryptoKit
 import Foundation
 import OKit
 
-/// Where this build signs in and finds claws. The issuer and client id only authenticate the person
-/// to Discovery; claw access always comes from an owner approval, the recovery kit or an invite.
+/// Where this build signs in and finds auros. The issuer and client id only authenticate the person
+/// to Discovery; auro access always comes from an owner approval, the recovery kit or an invite.
 struct MacOIDConfiguration: Equatable {
     static let callbackScheme = "ai.o.mac"
     static let redirectURI = "ai.o.mac:/oauth/callback"

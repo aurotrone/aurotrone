@@ -5,7 +5,7 @@ Official Aurotrone channel plugin for IRC.
 ## Install
 
 ```sh
-aurotrone plugins install @o/irc
+aurotrone plugins install @aurotrone/irc
 ```
 
 ## Docs

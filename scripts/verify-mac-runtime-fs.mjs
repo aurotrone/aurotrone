@@ -27,10 +27,10 @@ assert.deepEqual(fs.readFileSync(path.join(home, "native-create-proof")), Buffer
 
 const requireFromPackage = createRequire(path.join(packageRoot, "package.json"));
 const requireFromFsSafe = createRequire(
-  requireFromPackage.resolve("@o/fs-safe/package.json"),
+  requireFromPackage.resolve("@aurotrone/fs-safe/package.json"),
 );
 const nativeModule = requireFromFsSafe.resolve(
-  `@o/fs-safe-${process.platform}-${process.arch}`,
+  `@aurotrone/fs-safe-${process.platform}-${process.arch}`,
 );
 assert(
   nativeModule.startsWith(packageRoot + path.sep),

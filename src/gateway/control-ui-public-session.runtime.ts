@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { buildControlUiPublicSessionCardPath } from "@o/session-url-contract/public-share";
+import { buildControlUiPublicSessionCardPath } from "@aurotrone/session-url-contract/public-share";
 import { isCoreCanvasHostEnabled } from "../canvas/config.js";
 import { resolveGatewayPublicOrigin } from "../config/gateway-public-origin.js";
 import { resolveSessionPublicShare } from "../config/sessions/session-public-share.js";

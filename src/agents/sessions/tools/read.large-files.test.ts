@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import type { FileHandle } from "node:fs/promises";
 import path from "node:path";
-import * as attachments from "@o/media-core/attachment-classify";
+import * as attachments from "@aurotrone/media-core/attachment-classify";
 import { afterEach, expect, it, vi, type MockInstance } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../../../test/helpers/temp-dir.js";
 import { runWithSpawnBroker } from "../../../process/spawn-broker/context.js";
@@ -10,8 +10,8 @@ import { createReadTool } from "./read.js";
 import { DEFAULT_MAX_BYTES } from "./truncate.js";
 
 const sizeHints = vi.hoisted(() => new Map<string, number>());
-vi.mock("@o/fs-safe", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe")>();
+vi.mock("@aurotrone/fs-safe", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe")>();
   return {
     ...actual,
     root: async (...args: Parameters<typeof actual.root>) => {

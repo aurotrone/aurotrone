@@ -1,4 +1,4 @@
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { expect, it } from "vitest";
 import { parseGenerationModelRef } from "../../packages/media-generation-core/src/model-ref.js";
 import { createTestOperatorAuthority } from "../agents/admitted-run-context.test-support.js";

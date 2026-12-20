@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeArrayBackedTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeArrayBackedTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { decideSessionExecutionGrant } from "../../agents/admitted-run-context.js";
 import { resolveAgentConfig, resolveAgentRunCwd } from "../../agents/agent-scope-config.js";
 import {

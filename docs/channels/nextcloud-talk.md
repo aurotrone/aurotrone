@@ -5,7 +5,7 @@ read_when:
 title: "Nextcloud Talk"
 ---
 
-Nextcloud Talk is a downloadable channel plugin (`@o/nextcloud-talk`) that connects Aurotrone to a self-hosted Nextcloud instance through a Talk webhook bot.
+Nextcloud Talk is a downloadable channel plugin (`@aurotrone/nextcloud-talk`) that connects Aurotrone to a self-hosted Nextcloud instance through a Talk webhook bot.
 
 <a id="capabilities" />
 
@@ -14,7 +14,7 @@ It supports direct messages, rooms, reactions, markdown, and inbound and outboun
 ## Install
 
 ```bash
-aurotrone plugins install @o/nextcloud-talk
+aurotrone plugins install @aurotrone/nextcloud-talk
 ```
 
 Check the [application result](/plugins/manage-plugins#apply-changes-and-inspect) after installing.

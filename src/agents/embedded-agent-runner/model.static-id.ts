@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { indexFirstByKey } from "../../shared/dedupe-by-key.js";
 import type { ProviderModelIdNormalizationOptions } from "../model-ref-shared.js";
 import {

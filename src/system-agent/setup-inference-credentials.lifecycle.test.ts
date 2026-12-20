@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, assert, describe, expect, it, vi } from "vitest";
 import { observeHostDataSql } from "../../test/helpers/sqlite-statement-execution-counter.js";
 import { createWizardPrompter } from "../../test/helpers/wizard-prompter.js";
@@ -514,7 +514,7 @@ it.each([
     });
     const record: PluginInstallRecord = {
       source: "npm",
-      spec: "@o/muse",
+      spec: "@aurotrone/muse",
       installPath: path.join(path.dirname(setup.configPath), "extensions/muse"),
     };
     installRuntime.mockImplementation(async ({ cfg, beforePersistentEffect }) => {

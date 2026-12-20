@@ -1,5 +1,5 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { isCronRunSessionKey } from "../../../../src/sessions/session-key-utils.ts";
 import { isIncognitoSessionKey } from "../../../../src/shared/incognito-session-key.ts";
 import type { GatewayEventFrame } from "../../api/gateway.ts";

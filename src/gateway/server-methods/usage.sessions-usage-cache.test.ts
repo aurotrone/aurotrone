@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { DEFAULT_WORKER_PENDING_BYTES } from "@o/worker-runtime";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { DEFAULT_WORKER_PENDING_BYTES } from "@aurotrone/worker-runtime";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { replaceSessionEntry } from "../../config/sessions/session-accessor.js";
 import {

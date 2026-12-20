@@ -55,12 +55,12 @@ import {
 import { markGatewayIngressTransport } from "./ingress-attribution.js";
 import { authorizeOperatorScopesForMethod } from "./method-scopes.js";
 import { handleOpenAiModelsHttpRequest } from "./models-http.js";
-import { readStoredClaw, writeStoredClaw } from "./o-id/claw-store.js";
+import { readStoredAuro, writeStoredAuro } from "./o-id/auro-store.js";
 import {
   setDeviceTokenBindingOwner,
   setDeviceTokenBindingsLoading,
 } from "./o-id/device-token-binding.js";
-import { linkedClaw } from "./o-id/o-id.test-support.js";
+import { linkedAuro } from "./o-id/o-id.test-support.js";
 import { createOIdService } from "./o-id/service.js";
 import { setOIdTunnelPrincipalResolver } from "./o-id/tunnel-principal.js";
 import { normalizeOperatorScopeList } from "./operator-scopes.js";
@@ -509,8 +509,8 @@ async function controlUiReadStatus(
 it("refuses saved tunnel-bound HTTP tokens after restart and for removed peers", async () => {
   await withOTestState({ label: "o-id-http-restart-off" }, async () => {
     const token = await pairBrowser(["operator.admin"]);
-    const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
-    await claw.authority.bindToken("browser", "operator", claw.w1);
+    const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
+    await auro.authority.bindToken("browser", "operator", auro.w1);
     const service = createOIdService({
       getConfig: () => ({ enabled: false }),
       getStateDir: () => "/nonexistent/o-id-test",
@@ -523,7 +523,7 @@ it("refuses saved tunnel-bound HTTP tokens after restart and for removed peers",
     expect(await early).toBe(401);
     expect(await controlUiReadStatus(token)).toBe(401);
     setOIdTunnelPrincipalResolver(async () => undefined);
-    expect(await controlUiReadStatus(token, { peerKey: claw.w1 })).toBe(401);
+    expect(await controlUiReadStatus(token, { peerKey: auro.w1 })).toBe(401);
     await service.stop();
   });
 });
@@ -654,8 +654,8 @@ it.each(["personal replacement", "tunnel binding"] as const)(
           expect((await plugin()).getBody()).toBe(marker);
           let currentToken = AUTH_TOKEN.token;
           if (change === "tunnel binding") {
-            const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
-            await claw.authority.bindToken("browser", "operator", claw.w1);
+            const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
+            await auro.authority.bindToken("browser", "operator", auro.w1);
             const service = createOIdService({
               getConfig: () => ({ enabled: false }),
               getStateDir: () => state.stateDir,

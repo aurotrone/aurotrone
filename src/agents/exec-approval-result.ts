@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 
 const EXEC_COMPLETED_RE = /^exec completed:\s*([\s\S]*)$/i;
 const EXEC_METADATA_PREFIXES = [

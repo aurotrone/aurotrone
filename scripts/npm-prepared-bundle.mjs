@@ -537,7 +537,7 @@ export function verifyPreparedNpmBundleFiles({ descriptor, files }) {
   same(manifest.corePackageTarballs, descriptor.corePackages, "Core package inventory");
   same(
     manifest.dependencyTarballs,
-    descriptor.corePackages.filter((entry) => entry.packageName === "@o/ai"),
+    descriptor.corePackages.filter((entry) => entry.packageName === "@aurotrone/ai"),
     "Root dependency inventory",
   );
   for (const entry of packageInventory(descriptor)) {
@@ -894,7 +894,7 @@ function compressCoreTarball(path, tarballName, gzip) {
   if (!isDeepStrictEqual(expected, coreTarInventory(gunzipSync(optimized, limits)))) {
     throw new Error(`Recompression changed core tarball entries in ${tarballName}`);
   }
-  const { replaceFileAtomicSync } = createRequire(import.meta.url)("@o/fs-safe/atomic");
+  const { replaceFileAtomicSync } = createRequire(import.meta.url)("@aurotrone/fs-safe/atomic");
   replaceFileAtomicSync({
     filePath: path,
     content: optimized,
@@ -1056,7 +1056,7 @@ export function prepareNpmPackageBundle({
   const corePackageTarballs = collectPublishableCorePackages(sourceDir, root).map((policy) =>
     pack(join(sourceDir, policy.path), policy.name),
   );
-  const aiPackage = corePackageTarballs.find(({ packageName }) => packageName === "@o/ai");
+  const aiPackage = corePackageTarballs.find(({ packageName }) => packageName === "@aurotrone/ai");
   const hasRootShrinkwrap = existsSync(join(sourceDir, "npm-shrinkwrap.json"));
   if (aiPackage && hasRootShrinkwrap) {
     prepareRootShrinkwrap({
@@ -1072,7 +1072,7 @@ export function prepareNpmPackageBundle({
     npmDistTag,
     ...packed,
     corePackageTarballs,
-    dependencyTarballs: corePackageTarballs.filter((entry) => entry.packageName === "@o/ai"),
+    dependencyTarballs: corePackageTarballs.filter((entry) => entry.packageName === "@aurotrone/ai"),
   };
   writeJson(join(outputDir, "package-bundle.json"), manifest);
   return manifest;

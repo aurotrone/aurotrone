@@ -1,6 +1,6 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { readNonEmptyStringPreservingWhitespace as readNonEmptyString } from "@o/normalization-core/string-coerce";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonEmptyStringPreservingWhitespace as readNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveSdkLifecycleEventType } from "./run-terminal.js";
 import type { GatewayEvent, JsonObject, OEvent, OEventType } from "./types.js";
 

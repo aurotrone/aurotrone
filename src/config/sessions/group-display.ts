@@ -1,8 +1,8 @@
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { normalizeHyphenSlug } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { normalizeHyphenSlug } from "@aurotrone/normalization-core/string-normalization";
 
 export function buildGroupDisplayTitle(params: {
   subject?: string;

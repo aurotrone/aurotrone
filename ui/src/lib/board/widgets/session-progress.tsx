@@ -1,4 +1,4 @@
-import type { BoardGetParams, ProgressCardGetParams } from "@o/gateway-protocol";
+import type { BoardGetParams, ProgressCardGetParams } from "@aurotrone/gateway-protocol";
 import { createMemo, createSignal, Errored, latest, Loading, onSettled, Show } from "solid-js";
 import { SessionProgressCard } from "../../../components/session-progress-card-solid.tsx";
 import { projectGateway } from "../../reactive/application.ts";

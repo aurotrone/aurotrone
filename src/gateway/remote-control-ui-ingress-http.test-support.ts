@@ -9,7 +9,7 @@ import type {
 import { createEmptyPluginRegistry } from "../plugins/registry.js";
 import { getActivePluginRegistry, setActivePluginRegistry } from "../plugins/runtime.js";
 import type { ResolvedGatewayAuth } from "./auth.js";
-import { linkedClaw } from "./o-id/o-id.test-support.js";
+import { linkedAuro } from "./o-id/o-id.test-support.js";
 import { setOIdTunnelPrincipalLookup } from "./o-id/tunnel-principal.js";
 import { TEAM_ROLES, TRUSTED_PROXY } from "./remote-control-ui-ingress.integration.test-support.js";
 import { createIngressPerson } from "./remote-control-ui-mcp-relay.test-support.js";
@@ -41,7 +41,7 @@ export function defineIdMemberPluginHttpTests(
         TEAM_ROLES,
       );
       const profile = await createIngressPerson(`http-member-${handoff}`, "reader", workspaceDir);
-      const claw = await linkedClaw();
+      const auro = await linkedAuro();
       const peerKey = formatIrohEndpointKey(
         new Uint8Array(32).fill(handoff === "initial" ? 173 : 174),
       );
@@ -81,8 +81,8 @@ export function defineIdMemberPluginHttpTests(
       let local: Awaited<ReturnType<typeof factory.bindPrincipal>> | undefined;
       try {
         expect(
-          await claw.authority.submit(
-            await claw.sign({
+          await auro.authority.submit(
+            await auro.sign({
               op: "add",
               account_id: `ingress-http-${handoff}`,
               role: "reader",
@@ -92,8 +92,8 @@ export function defineIdMemberPluginHttpTests(
             "tunnel",
           ),
         ).toMatchObject({ ok: true });
-        setOIdTunnelPrincipalLookup((key) => claw.authority.currentPeer(key));
-        const source = await claw.authority.resolvePeer(peerKey);
+        setOIdTunnelPrincipalLookup((key) => auro.authority.currentPeer(key));
+        const source = await auro.authority.resolvePeer(peerKey);
         assert(source, "Missing signed ID member");
         binding = await factory.bindPrincipal({
           ...principalOptions,
@@ -121,7 +121,7 @@ export function defineIdMemberPluginHttpTests(
           const bootstrap = await ui.request({
             surface: "control-ui",
             method: "GET",
-            pathAndQuery: "/claw/control-ui-config.json",
+            pathAndQuery: "/auro/control-ui-config.json",
             headers: [],
             signal: principalOptions.signal,
           });

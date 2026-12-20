@@ -52,7 +52,7 @@ const enPluginConsent = {
     sha256: "SHA-256",
     commit: "Commit",
     pinnedArtifact: "Pinned to the exact installed artifact.",
-    sourceClawHub: "ClawHub",
+    sourceAuroHub: "AuroHub",
     sourceNpm: "npm",
     sourceGit: "Git",
     sourcePath: "Local path",

@@ -1,5 +1,5 @@
 import net from "node:net";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { afterEach, expect, it, vi } from "vitest";
 import { WebSocket } from "ws";
 import type {

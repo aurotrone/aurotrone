@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import * as configEnv from "../../config/config-env-vars.js";
 import { prepareConfigRuntimeEnv } from "../../config/config-env-vars.js";

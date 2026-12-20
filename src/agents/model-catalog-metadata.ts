@@ -2,7 +2,7 @@ import {
   listDeclaredModelThinkingLevels,
   ownsThinkingProfile,
   resolveOpenAIThinkingApi,
-} from "@o/model-catalog-core/model-catalog-types";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
 import { resolveOpenAIModelReasoningEfforts } from "../../packages/ai/src/providers/openai-reasoning-effort.js";
 import {
   detectOpenAICompletionsCompat,

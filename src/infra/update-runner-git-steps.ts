@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { ignoreMissingPath } from "./errno.js";
 import { normalizeGitPathForFilesystem } from "./git-exec.js";
 import { isFailedUpdateStep } from "./update-run-step.js";

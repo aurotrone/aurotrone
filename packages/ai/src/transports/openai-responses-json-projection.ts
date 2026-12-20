@@ -1,5 +1,5 @@
 import { isProxy } from "node:util/types";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getAiTransportHost, type AiTransportHost } from "../host.js";
 import { readResponsesInputOrigin } from "./responses-image-input-sanitizer.js";
 import { isSanitizedFrozenResponsesInput } from "./responses-image-payload-sanitizer.js";

@@ -1,14 +1,14 @@
 {
-  "name": "@o/zoom-meetings",
+  "name": "@aurotrone/zoom-meetings",
   "version": "2026.12.15",
   "description": "Aurotrone Zoom browser meeting participant plugin.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -24,8 +24,8 @@
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/zoom-meetings",
-      "npmSpec": "@o/zoom-meetings",
+      "aurohubSpec": "aurohub:@aurotrone/zoom-meetings",
+      "npmSpec": "@aurotrone/zoom-meetings",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.8"
     },
@@ -37,7 +37,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

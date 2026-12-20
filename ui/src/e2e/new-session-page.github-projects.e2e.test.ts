@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { gatewayOriginScope } from "@o/gateway-client/browser";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
@@ -43,8 +43,8 @@ const remoteSearchResult = {
       name: "aurotrone",
       fullName: "o/o",
       description: "Personal AI assistant",
-      cloneUrl: "https://github.com/o/o.git",
-      webUrl: "https://github.com/o/o",
+      cloneUrl: "https://github.com/aurotrone/aurotrone.git",
+      webUrl: "https://github.com/aurotrone/aurotrone",
       defaultBranch: "main",
       private: false,
     },
@@ -402,7 +402,7 @@ suite.define(() => {
         message,
         attachments: [{ type: "image", mimeType: "image/png", content: ONE_PIXEL_PNG_B64 }],
         permissionMode: "read-only",
-        projectGitUrl: "https://github.com/o/o.git",
+        projectGitUrl: "https://github.com/aurotrone/aurotrone.git",
         ...(worktree ? { worktree: true } : {}),
       });
       if (missingCheckout) {

@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, Errored, For, Loading, Show } from "solid-js";
 import {
   SettingsLoadingSkeleton,

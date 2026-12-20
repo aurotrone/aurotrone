@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { AcpRuntimeEvent } from "@o/acp-core/runtime/types";
+import type { AcpRuntimeEvent } from "@aurotrone/acp-core/runtime/types";
 import type { OPluginApi } from "o/plugin-sdk/core";
 import {
   createPluginStateKeyedStoreV2ForTests,

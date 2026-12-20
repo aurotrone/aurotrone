@@ -1007,7 +1007,7 @@ throw new Error("untrusted caller helper executed");
         compilerOptions: {
           paths: {
             minimatch: ["./caller-dependency.mts"],
-            "@o/normalization-core/record-coerce": [
+            "@aurotrone/normalization-core/record-coerce": [
               "./packages/normalization-core/src/record-coerce.ts",
             ],
           },

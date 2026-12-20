@@ -2,7 +2,7 @@ import {
   PROVIDER_CONTEXT_HANDOFF,
   type ProviderContext,
   type ProviderStreamOptions,
-} from "@o/ai/provider-types";
+} from "@aurotrone/ai/provider-types";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import type { AgentMessage } from "../../runtime/index.js";
 

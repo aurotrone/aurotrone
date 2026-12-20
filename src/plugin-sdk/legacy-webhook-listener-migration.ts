@@ -1,4 +1,4 @@
-import { asNullableRecord as asObjectRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { normalizeChannelConfigEntries } from "../config/channel-config-normalization.js";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginDoctorHistoricalWebhookListener } from "../plugins/doctor-contract-module.js";

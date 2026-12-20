@@ -1,9 +1,9 @@
 import { buildCapabilityConsentErrorDetails } from "../../../packages/gateway-protocol/src/capability-consent-error-details.js";
 import {
-  buildClawHubTrustErrorDetails,
+  buildAuroHubTrustErrorDetails,
   ErrorCodes,
   errorShape,
-  isClawHubTrustErrorCode,
+  isAuroHubTrustErrorCode,
 } from "../../../packages/gateway-protocol/src/index.js";
 import {
   INSTALL_POLICY_WARNING_ACKNOWLEDGEMENT_REQUIRED,
@@ -61,8 +61,8 @@ export function pluginLifecycleError(
           ...lifecycleError.installPolicyWarning,
         })
       : lifecycleError
-        ? buildClawHubTrustErrorDetails({
-            code: isClawHubTrustErrorCode(lifecycleError.code) ? lifecycleError.code : undefined,
+        ? buildAuroHubTrustErrorDetails({
+            code: isAuroHubTrustErrorCode(lifecycleError.code) ? lifecycleError.code : undefined,
             version: lifecycleError.version,
             warning: lifecycleError.warning,
           })

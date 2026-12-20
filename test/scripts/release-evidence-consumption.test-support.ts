@@ -546,11 +546,11 @@ export function recoveryConsumptionFixture(
       {
         extensionId: "codex",
         packageDir: "extensions/codex",
-        packageName: "@o/codex",
+        packageName: "@aurotrone/codex",
         version,
         channel: version.includes("-beta.") ? "beta" : "stable",
         publishTag: extended ? "extended-stable" : version.includes("-beta.") ? "beta" : "latest",
-        installNpmSpec: "@o/codex@" + version,
+        installNpmSpec: "@aurotrone/codex@" + version,
         route: "npm-oidc",
         artifact: {
           ...pluginProducer,

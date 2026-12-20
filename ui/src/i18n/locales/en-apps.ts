@@ -22,7 +22,7 @@ const enApps = {
     ctaSetupGuide: "Setup guide",
     ctaChromeWebStore: "Chrome Web Store",
     ctaOpenPlugins: "Open plugins",
-    ctaBrowseClawHub: "Browse ClawHub",
+    ctaBrowseAuroHub: "Browse AuroHub",
     linkDiscord: "Discord community",
     linkDocs: "Docs",
     linkSupport: "Support",
@@ -60,7 +60,7 @@ const enApps = {
         desc: "Let Aurotrone drive your existing Chrome — tabs, pages, and forms.",
       },
       plugins: {
-        title: "Plugins and ClawHub",
+        title: "Plugins and AuroHub",
         desc: "Extend Aurotrone with channels, tools, and skills from the community.",
       },
     },

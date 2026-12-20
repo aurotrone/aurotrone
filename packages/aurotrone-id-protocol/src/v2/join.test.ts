@@ -28,7 +28,7 @@ it("binds both signing keys, role, target, invitation, gateway and peer before a
   for (const target of targets) {
     const secret = digest();
     const request = {
-      clawId: "c",
+      auroId: "c",
       generation: "g",
       bindingDigest: digest(),
       inviteId: crypto.randomUUID(),

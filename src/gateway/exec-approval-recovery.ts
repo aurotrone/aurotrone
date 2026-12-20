@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { captureOStateWorkerContext } from "../state/o-state-worker-context.js";
 import type { OStateWorkerContext } from "../state/o-state-worker-context.types.js";
 import { runWithCapturedWorkerContext } from "../state/o-state-worker-operation.js";

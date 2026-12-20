@@ -2,7 +2,7 @@ import type { IncomingMessage } from "node:http";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { GATEWAY_HTTP_AUTHORIZATION_HEADER } from "./http-authorization-contract.js";
 
 export function firstHeaderValue(value: string | string[] | undefined): string | undefined {

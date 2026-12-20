@@ -1,4 +1,4 @@
-import { normalizeSortedUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeSortedUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import {
   type EnvironmentSummary,
   type EnvironmentsListResult,

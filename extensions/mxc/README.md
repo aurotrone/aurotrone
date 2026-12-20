@@ -1,4 +1,4 @@
-# @o/mxc-sandbox
+# @aurotrone/mxc-sandbox
 
 Official MXC sandbox execution plugin for O.
 
@@ -8,7 +8,7 @@ ProcessContainer support.
 ## Install
 
 ```bash
-aurotrone plugins install @o/mxc-sandbox
+aurotrone plugins install @aurotrone/mxc-sandbox
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -37,7 +37,7 @@ readiness behavior to change as MXC host support matures.
 ## Package
 
 - Plugin id: `mxc`
-- Package: `@o/mxc-sandbox`
+- Package: `@aurotrone/mxc-sandbox`
 - Minimum Aurotrone install host: `2026.6.11`
 - Plugin API host requirement: `2026.9.6` or newer. An older host cannot run
   the current plugin even if the MXC executor is updated.

@@ -1,4 +1,4 @@
-import type { TranscriptsStatusResult } from "@o/gateway-protocol";
+import type { TranscriptsStatusResult } from "@aurotrone/gateway-protocol";
 import { describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

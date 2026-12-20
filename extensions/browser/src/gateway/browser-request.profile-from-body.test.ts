@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createBrowserNodeSessionTabRoute } from "../browser-node-proxy.js";
 import { resolveBrowserConfig, resolveProfile } from "../browser/config.js";

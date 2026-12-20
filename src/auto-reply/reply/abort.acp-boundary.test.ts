@@ -3,7 +3,7 @@ import { subagentRuns } from "../../agents/subagents/registry/subagent-registry-
 import { useChatAbortRegistryFixture } from "../../gateway/server-methods/chat.abort-registry.test-support.js";
 import assert from "node:assert/strict";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import type { AcpRuntime } from "@o/acp-core/runtime/types";
+import type { AcpRuntime } from "@aurotrone/acp-core/runtime/types";
 import { expect, it, vi } from "vitest";
 import { awaitGateBeforeSettlement, createDeferred } from "../../../test/helpers/promise.js";
 import { testing as acpTesting, getAcpSessionManager } from "../../acp/control-plane/manager.js";

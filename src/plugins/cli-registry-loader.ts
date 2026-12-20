@@ -1,6 +1,6 @@
-import { stableStringify } from "@o/normalization-core/stable-stringify";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { CliPluginInvocationResources } from "../cli/plugin-invocation-resources.js";
 import { collectUniqueCommandDescriptors } from "../cli/program/command-descriptor-utils.js";
 import { getCliPluginInvocationResources } from "../cli/runtime-cleanup-scope.js";

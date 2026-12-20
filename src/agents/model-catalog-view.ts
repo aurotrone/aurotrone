@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { stripSelfProviderModelPrefix } from "@o/model-catalog-core/provider-model-id-normalization";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { stripSelfProviderModelPrefix } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   createModelProviderRouteOverrideResolver,
   resolveMergedModelProviderConfig,

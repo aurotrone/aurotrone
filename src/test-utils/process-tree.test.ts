@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { killPidIfAlive } from "./process-tree.js";
 
 const readProcessIdentity = vi.hoisted(() =>
-  vi.fn<typeof import("@o/proc-safe/identity").readProcessIdentity>(),
+  vi.fn<typeof import("@aurotrone/proc-safe/identity").readProcessIdentity>(),
 );
-vi.mock("@o/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/identity")>()),
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/identity")>()),
   readProcessIdentity,
 }));
 

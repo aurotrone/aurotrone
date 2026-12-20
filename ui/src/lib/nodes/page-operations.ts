@@ -1,5 +1,5 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import type {
   ExecApprovalsNodeSnapshot as GatewayExecApprovalsNodeSnapshot,
   ExecApprovalsSnapshot as GatewayExecApprovalsSnapshot,

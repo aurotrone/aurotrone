@@ -1,4 +1,4 @@
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 
 export async function withAuthProfileCleanup<T>(
   operation: () => Promise<T>,

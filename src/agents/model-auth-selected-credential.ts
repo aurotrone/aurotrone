@@ -1,4 +1,4 @@
-import { normalizeProviderIdForAuth } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderIdForAuth } from "@aurotrone/model-catalog-core/provider-id";
 import type { ProviderModelRouteAuthRequirement } from "../plugin-sdk/provider-model-types.js";
 import { resolveProviderModelRouteAuthRequirement } from "./provider-model-route-auth.js";
 

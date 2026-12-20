@@ -101,7 +101,7 @@ entries in lexical order. They report symlinks without following them.
 | `maxDepth` (default 64, immediate children are 1) or `maxEntries` (default 100,000) exceeded | `DirectoryWalkLimitError` (`ERR_DIRECTORY_WALK_LIMIT`), never a truncated result |
 
 `skipDirectory(entry)` keeps the directory entry but prunes its descendants.
-Unlike `walkDirectory` in `@o/fs-safe/walk`, these never return partial
+Unlike `walkDirectory` in `@aurotrone/fs-safe/walk`, these never return partial
 results. They do not protect later reads or writes from concurrent path
 replacement; use the root-bound file APIs for that.
 

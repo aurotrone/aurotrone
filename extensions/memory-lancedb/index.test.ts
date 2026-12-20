@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Command } from "commander";
 import { isToolResultError } from "o/plugin-sdk/agent-harness-runtime";
 import { createDeferred } from "o/plugin-sdk/extension-shared";

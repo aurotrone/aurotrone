@@ -18,8 +18,8 @@ import type { OConfig } from "../../config/types.o.js";
 import type { CronJobCreate } from "../../cron/types.js";
 import { readPersistedInstalledPluginIndexInstallRecordsAsync } from "../../plugins/installed-plugin-index-records.js";
 import { closeOStateDatabaseAsync } from "../../state/o-state-db.js";
-import { ClawHubSourceError } from "../../templates/clawhub-source-artifact.js";
-import type { withResolvedClawHubSource } from "../../templates/clawhub-source.js";
+import { AuroHubSourceError } from "../../templates/aurohub-source-artifact.js";
+import type { withResolvedAuroHubSource } from "../../templates/aurohub-source.js";
 import { digestTemplateBytes } from "../../templates/digest.js";
 import { planTemplateAddForGateway } from "../../templates/gateway-add-plan.js";
 import { templateSourceDirectory } from "../../templates/manifest-contract.js";
@@ -52,34 +52,34 @@ const { resolveSource, greeting, dependencyReport, skills, registry, probe, work
   }));
 // mock-isolation: Registry delivery of the Template is external I/O. Admission, the
 
-vi.mock("../../templates/clawhub-source.js", async (original) => ({
-  ...(await original<typeof import("../../templates/clawhub-source.js")>()),
-  prefetchClawHubSource: () => ({
+vi.mock("../../templates/aurohub-source.js", async (original) => ({
+  ...(await original<typeof import("../../templates/aurohub-source.js")>()),
+  prefetchAuroHubSource: () => ({
     claim: async () => {
       throw new Error("The delivery fake resolves the Template source");
     },
     discard: async () => {},
   }),
-  withResolvedClawHubSource: resolveSource,
+  withResolvedAuroHubSource: resolveSource,
 }));
 // mock-isolation: The registry's skill endpoints are external I/O; the fake writes the
 
-vi.mock("../../skills/lifecycle/clawhub.js", async (original) => ({
-  ...(await original<typeof import("../../skills/lifecycle/clawhub.js")>()),
-  preflightSkillFromClawHub: skills.preflight,
-  installSkillFromClawHub: skills.install,
+vi.mock("../../skills/lifecycle/aurohub.js", async (original) => ({
+  ...(await original<typeof import("../../skills/lifecycle/aurohub.js")>()),
+  preflightSkillFromAuroHub: skills.preflight,
+  installSkillFromAuroHub: skills.install,
 }));
 // mock-isolation: Sentinels. Chat-based Add must never reach the plugin registry or
 
-vi.mock("../../infra/clawhub-packages.js", async (original) => ({
-  ...(await original<typeof import("../../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: registry.detail,
-  fetchClawHubPackageArtifact: registry.artifact,
-  fetchClawHubPackageSecurity: registry.security,
+vi.mock("../../infra/aurohub-packages.js", async (original) => ({
+  ...(await original<typeof import("../../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: registry.detail,
+  fetchAuroHubPackageArtifact: registry.artifact,
+  fetchAuroHubPackageSecurity: registry.security,
 }));
-vi.mock("../../infra/clawhub-artifacts.js", async (original) => ({
-  ...(await original<typeof import("../../infra/clawhub-artifacts.js")>()),
-  downloadClawHubPackageArchive: registry.download,
+vi.mock("../../infra/aurohub-artifacts.js", async (original) => ({
+  ...(await original<typeof import("../../infra/aurohub-artifacts.js")>()),
+  downloadAuroHubPackageArchive: registry.download,
 }));
 vi.mock("../../templates/plugin-capability-probe.js", async (original) => {
   const owner = await original<typeof import("../../templates/plugin-capability-probe.js")>();
@@ -157,7 +157,7 @@ beforeEach(() => {
 
 function deliver(source: Awaited<ReturnType<typeof writeTemplate>>) {
   resolveSource.mockImplementation(
-    async (input: Parameters<typeof withResolvedClawHubSource>[0]) => ({
+    async (input: Parameters<typeof withResolvedAuroHubSource>[0]) => ({
       value: await input.run(source, trust, async () => source),
       ...trust,
     }),
@@ -418,7 +418,7 @@ it("keeps chat setup retryable when the opening lists zero jobs and replies succ
       return { templateSetup: { ...legacy, openingComplete: true } };
     });
     await fs.writeFile(
-      path.join(gateway.workspace(scope.agentId), "CLAW.md"),
+      path.join(gateway.workspace(scope.agentId), "AURO.md"),
       "---\nautomations: []\n---\n",
     );
     const sources = resolveSource.mock.calls.length;
@@ -684,8 +684,8 @@ it("creates the Template's agent without a plan and reports dependencies after i
     expect(await fs.readFile(path.join(workspace, "BOOTSTRAP.md"), "utf8")).toBe(
       "Ask where the traveller wants to go first.\n",
     );
-    expect(await fs.readFile(path.join(workspace, "CLAW.md"))).toEqual(
-      await fs.readFile(path.join(gateway.root, "CLAW.md")),
+    expect(await fs.readFile(path.join(workspace, "AURO.md"))).toEqual(
+      await fs.readFile(path.join(gateway.root, "AURO.md")),
     );
 
     expect(
@@ -694,7 +694,7 @@ it("creates the Template's agent without a plan and reports dependencies after i
     expect(skills.install).toHaveBeenCalledWith(
       expect.objectContaining({
         workspaceDir: workspace,
-        slug: "@steipete/goplaces",
+        slug: "@aarav/goplaces",
         version: "1.0.0",
       }),
     );
@@ -761,7 +761,7 @@ it.each([false, true])(
       skills.preflight.mockResolvedValue({
         ok: false,
         code: "skill_not_found",
-        error: "Skill @steipete/goplaces@1.0.0 was not found on ClawHub.",
+        error: "Skill @aarav/goplaces@1.0.0 was not found on AuroHub.",
       });
       await gateway.state.writeConfig({
         ...gateway.config(),
@@ -798,8 +798,8 @@ it.each([false, true])(
       const workspace = gateway.workspace("travel-copilot");
       expect(skills.install).not.toHaveBeenCalled();
       expect(await exists(path.join(workspace, "skills", "itinerary", "SKILL.md"))).toBe(true);
-      expect(await fs.readFile(path.join(workspace, "CLAW.md"), "utf8")).toBe(
-        await fs.readFile(path.join(gateway.root, "CLAW.md"), "utf8"),
+      expect(await fs.readFile(path.join(workspace, "AURO.md"), "utf8")).toBe(
+        await fs.readFile(path.join(gateway.root, "AURO.md"), "utf8"),
       );
       const listed = await listConfiguredMcpServers();
       expect(listed.ok && listed.mcpServers.docs).toMatchObject({
@@ -833,8 +833,8 @@ it.each([false, true])(
       });
       expect(replay).not.toHaveProperty("initializationPending");
       expect(Object.keys(gateway.config().agents!.entries!)).toEqual(["main", "travel-copilot"]);
-      expect(prompt).toContain('"kind":"skill","name":"@steipete/goplaces"');
-      expect(prompt).toContain("Skill @steipete/goplaces@1.0.0 was not found on ClawHub.");
+      expect(prompt).toContain('"kind":"skill","name":"@aarav/goplaces"');
+      expect(prompt).toContain("Skill @aarav/goplaces@1.0.0 was not found on AuroHub.");
       expect(prompt).toContain('"kind":"mcpServer","name":"docs"');
     });
   },
@@ -887,9 +887,9 @@ it.each(["fetch", "workspace", "manifest collision"] as const)(
       const source = await writeTemplate(gateway.root);
       if (failure === "fetch") {
         resolveSource.mockRejectedValue(
-          new ClawHubSourceError(
-            "clawhub_download_failed",
-            "ClawHub could not deliver this Template.",
+          new AuroHubSourceError(
+            "aurohub_download_failed",
+            "AuroHub could not deliver this Template.",
           ),
         );
       } else if (failure === "workspace") {
@@ -901,7 +901,7 @@ it.each(["fetch", "workspace", "manifest collision"] as const)(
             ...travelCopilot,
             workspace: {
               ...travelCopilot.workspace,
-              files: [{ path: "CLAW.md", source: "workspace/CLAW.md" }],
+              files: [{ path: "AURO.md", source: "workspace/AURO.md" }],
             },
           }),
         );
@@ -914,9 +914,9 @@ it.each(["fetch", "workspace", "manifest collision"] as const)(
       expect(ok).toBe(false);
       expect(error?.message).toBe(
         failure === "fetch"
-          ? "ClawHub could not deliver this Template."
+          ? "AuroHub could not deliver this Template."
           : failure === "manifest collision"
-            ? "CLAW.md is reserved for the unchanged Template manifest in chat-based Add. Nothing was kept. Ask the publisher to move the conflicting workspace file and publish a corrected release before adding it again."
+            ? "AURO.md is reserved for the unchanged Template manifest in chat-based Add. Nothing was kept. Ask the publisher to move the conflicting workspace file and publish a corrected release before adding it again."
             : "Could not add this Template. Review Gateway logs before retrying.",
       );
       expect(gateway.events).toEqual([{ stage: "agent-admitted", agentId: "travel-copilot" }]);
@@ -1068,8 +1068,8 @@ it("retries only the hidden setup after a failed first turn, preserving files an
       expect(prompt).not.toContain("Asia/Tokyo");
       expect(prompt).toContain('"packageName":"@expediagroup/expedia-o"');
     }
-    expect(await fs.readFile(path.join(workspace, "CLAW.md"))).toEqual(
-      await fs.readFile(path.join(gateway.root, "CLAW.md")),
+    expect(await fs.readFile(path.join(workspace, "AURO.md"))).toEqual(
+      await fs.readFile(path.join(gateway.root, "AURO.md")),
     );
     expect(gateway.cronAddCount()).toBe(0);
     expect(greeting.mock.calls[1]![4]).toContain('The Gateway added these servers: ["docs"]');

@@ -11,7 +11,7 @@ describe("canonicalizeTelegramPresentationPayload", () => {
         presentationTextMode: "fallback",
         presentation: {
           title: "Fix [login](https://other.example) <b>",
-          titleUrl: "https://claw.example/chat/main/test",
+          titleUrl: "https://auro.example/chat/main/test",
           blocks: [{ type: "text", text: "Command:\n```\necho `date` *.log\n```" }],
         },
       },
@@ -30,7 +30,7 @@ describe("canonicalizeTelegramPresentationPayload", () => {
           text: {
             type: "url",
             text: "Fix [login](https://other.example) <b>",
-            url: "https://claw.example/chat/main/test",
+            url: "https://auro.example/chat/main/test",
           },
         },
       },

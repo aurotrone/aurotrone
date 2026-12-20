@@ -2,7 +2,7 @@
 
 Native Boolean, Choice, and Score decisions through the separate Decision model
 role. This plugin is a development-checkout candidate; its metadata does not
-claim that an npm or ClawHub package has been published.
+claim that an npm or AuroHub package has been published.
 
 Use a matching Aurotrone checkout with the Decision V2 contract:
 

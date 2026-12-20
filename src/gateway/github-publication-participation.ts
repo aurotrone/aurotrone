@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assertAdmittedRunOperatorAuthority } from "../agents/admitted-run-context.js";
 import { participationAllowsTool } from "../agents/participation-ceiling.js";
 import { getGatewayToolCallerIdentity } from "../agents/tools/gateway-caller-context.js";

@@ -1,7 +1,7 @@
-import { resolveOpenAIThinkingApi } from "@o/model-catalog-core/model-catalog-types";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { resolveOpenAIThinkingApi } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { resolveOpenAIReasoningEffortMap } from "../transports/openai-reasoning-compat.js";
 
 const ENABLED_REASONING_EFFORTS = ["minimal", "low", "medium", "high", "xhigh", "max"] as const;

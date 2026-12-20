@@ -21,7 +21,7 @@ The `google-meet` plugin joins explicit Meet URLs on behalf of an Aurotrone agen
 Install the plugin and the native audio dependencies for the Chrome host, then configure provider authentication. OpenAI is the default transcription provider for `agent` mode; `bidi` mode supports Google Gemini Live and OpenAI realtime voice, including GPT-Live. For GPT-Live with Cove, use the [explicit Live configuration](/plugins/google-meet/config#gpt-live-with-cove). The default agent path on macOS:
 
 ```bash
-aurotrone plugins install @o/google-meet
+aurotrone plugins install @aurotrone/google-meet
 brew install blackhole-2ch sox
 export OPENAI_API_KEY=sk-...
 # only needed when realtime.voiceProvider is "google" for bidi mode

@@ -1,15 +1,15 @@
-import type { ModelFetchOptions } from "@o/ai";
+import type { ModelFetchOptions } from "@aurotrone/ai";
 import {
   emitModelTransportDebug,
   emitModelTransportError,
   formatModelTransportDebugUrl,
-} from "@o/ai/diagnostics";
-import { parseRetryAfterHeadersSeconds as parseRetryAfterSeconds } from "@o/ai/internal/retry-after";
+} from "@aurotrone/ai/diagnostics";
+import { parseRetryAfterHeadersSeconds as parseRetryAfterSeconds } from "@aurotrone/ai/internal/retry-after";
 import {
   asFiniteNumberInRange,
   clampPositiveTimerTimeoutMs,
   parseStrictFiniteNumber,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import {
   isManagedProxyActive,
   withTrustedEnvProxyGuardedFetchMode,

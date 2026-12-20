@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord as record } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord as record } from "@aurotrone/normalization-core/record-coerce";
 import { isImageMediaFact, readPersistedMediaFacts } from "../media/media-facts.js";
 
 export type TuiImageSource = { source: string; artifactId?: string };

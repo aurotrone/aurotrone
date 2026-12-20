@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { raceWithTimeout } from "@o/retry";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { raceWithTimeout } from "@aurotrone/retry";
 import type { ApplicationGateway } from "../app/gateway.ts";
 
 export async function requestCheckoutSnapshot<T extends { refreshing?: boolean }>(

@@ -1,7 +1,7 @@
 import "../test-utils/prepare-compiled-subprocesses.ts";
 import childProcess from "node:child_process";
 import fsSync from "node:fs";
-import { ProcSafeError } from "@o/proc-safe/errors";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { withMockedPlatform } from "../test-utils/vitest-spies.js";
 import {
@@ -15,14 +15,14 @@ import {
 
 const nativeIdentity = vi.hoisted(() => vi.fn());
 const census = vi.hoisted(() =>
-  vi.fn<typeof import("@o/proc-safe/inspect").listProcesses>(),
+  vi.fn<typeof import("@aurotrone/proc-safe/inspect").listProcesses>(),
 );
-vi.mock("@o/proc-safe/inspect", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/inspect")>()),
+vi.mock("@aurotrone/proc-safe/inspect", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/inspect")>()),
   listProcesses: census,
 }));
-vi.mock("@o/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/identity")>()),
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/identity")>()),
   readProcessIdentity: nativeIdentity,
 }));
 

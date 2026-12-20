@@ -2,7 +2,7 @@ import { channel } from "node:diagnostics_channel";
 import { addAbortListener } from "node:events";
 import { performance } from "node:perf_hooks";
 import { isDeepStrictEqual } from "node:util";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import {
   getDatabaseEngineSelection,
   withDatabaseEngineSelection,

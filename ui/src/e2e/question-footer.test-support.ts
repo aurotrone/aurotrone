@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { withTimeout } from "@o/fs-safe/advanced";
-import type { Question, QuestionRecord, QuestionResolveResult } from "@o/gateway-protocol";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
+import type { Question, QuestionRecord, QuestionResolveResult } from "@aurotrone/gateway-protocol";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";
 import { CONTROL_UI_SESSION_PULL_REQUESTS_CHANGED_EVENT } from "../../../src/gateway/control-ui-contract.js";

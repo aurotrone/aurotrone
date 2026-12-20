@@ -1,4 +1,4 @@
-import { readAssistantThinkingAppend } from "@o/ai/internal/shared";
+import { readAssistantThinkingAppend } from "@aurotrone/ai/internal/shared";
 import { createInlineCodeState } from "../../packages/markdown-core/src/code-spans.js";
 import type { AssistantHistoryMessage, ThinkingContent } from "../llm/types.js";
 import { extractTextFromChatContent } from "../shared/chat-content.js";

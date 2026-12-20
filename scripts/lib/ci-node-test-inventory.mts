@@ -517,7 +517,7 @@ export const SCHEDULED_COVERAGE_EXCEPTIONS: Array<{
 }> = [
   {
     pattern: ".github/codeql/**/client-*.test.*",
-    owner: "@o/o-secops",
+    owner: "@aurotrone/o-secops",
     reason: "CodeQL query fixture inputs, not executable test suites.",
   },
   {

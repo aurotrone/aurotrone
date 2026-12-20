@@ -3,8 +3,8 @@ import {
   createDirectorySync,
   createFileSync,
   type OwnedFileDescriptorSync,
-} from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
+} from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import { markPrivateDirectoryCreationRefused } from "./private-directory-creation.js";
 
 export function createPrivateWindowsDirectory(directoryPath: string): void {

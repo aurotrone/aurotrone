@@ -379,7 +379,7 @@ function normalizePluginSpec(spec) {
 }
 
 function assertPlugin() {
-  const spec = process.argv[3] || "npm:@o/codex";
+  const spec = process.argv[3] || "npm:@aurotrone/codex";
   const list = readJson("/tmp/o-codex-plugins-list.json");
   const inspect = readJson("/tmp/o-codex-plugin-inspect.json");
   const plugin = (list.plugins || []).find((entry) => entry.id === "codex");
@@ -455,7 +455,7 @@ function codexInstallPath() {
 }
 
 function codexNpmProjectRoot() {
-  return npmProjectRootForInstalledPackage(codexInstallPath(), "@o/codex");
+  return npmProjectRootForInstalledPackage(codexInstallPath(), "@aurotrone/codex");
 }
 
 function findCodexPackageJson(packageName) {
@@ -468,13 +468,13 @@ function assertNpmDeps(options = {}) {
   const installPath = codexInstallPath();
   const pluginPackageJson = path.join(installPath, "package.json");
   if (!fs.existsSync(pluginPackageJson)) {
-    throw new Error(`missing npm-installed @o/codex package.json: ${pluginPackageJson}`);
+    throw new Error(`missing npm-installed @aurotrone/codex package.json: ${pluginPackageJson}`);
   }
   assertPathInside(npmRoot, installPath, "codex plugin install path");
   assertPathInside(npmRoot, pluginPackageJson, "codex plugin package");
 
   const pluginPackage = readJson(pluginPackageJson);
-  if (pluginPackage.name !== "@o/codex") {
+  if (pluginPackage.name !== "@aurotrone/codex") {
     throw new Error(`unexpected codex package name: ${pluginPackage.name}`);
   }
 

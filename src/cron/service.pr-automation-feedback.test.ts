@@ -157,7 +157,7 @@ it("reports new and edited review comments, never resolved, approval or drive-by
       id: "drive-by",
       updatedAt: "2026-11-10T12:00:00Z",
       authorAssociation: "NONE",
-      author: { login: "clawsweeper[bot]", __typename: "User", databaseId: undefined },
+      author: { login: "aurosweeper[bot]", __typename: "User", databaseId: undefined },
     },
     {
       ...fixture.finding,

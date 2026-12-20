@@ -1,4 +1,4 @@
-import type { CompleteSimpleFn, StreamFn, Usage } from "@o/llm-core";
+import type { CompleteSimpleFn, StreamFn, Usage } from "@aurotrone/llm-core";
 
 export interface AgentCoreRuntimeDeps {
   streamSimple: StreamFn;
@@ -20,7 +20,7 @@ export type AgentCoreCompletionRuntimeDeps = Pick<
 
 function missingRuntimeDep(name: keyof AgentCoreRuntimeDeps): Error {
   return new Error(
-    `@o/agent-core runtime dependency "${name}" is not configured. Pass an AgentCoreRuntimeDeps instance or a streamFn explicitly.`,
+    `@aurotrone/agent-core runtime dependency "${name}" is not configured. Pass an AgentCoreRuntimeDeps instance or a streamFn explicitly.`,
   );
 }
 

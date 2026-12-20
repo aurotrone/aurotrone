@@ -1,6 +1,6 @@
 import path from "node:path";
-import { stableStringify } from "@o/normalization-core";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type {
   TemplateActionEffect,
   TemplateConfiguredAccess,
@@ -10,7 +10,7 @@ import type {
 } from "../../packages/gateway-protocol/src/schema/templates.js";
 import type { AgentConfig } from "../config/types.agents.js";
 import type { OConfig } from "../config/types.o.js";
-import { normalizeClawHubSha256Integrity } from "../infra/clawhub-integrity.js";
+import { normalizeAuroHubSha256Integrity } from "../infra/aurohub-integrity.js";
 import { mapNestedStrings } from "../shared/map-nested-strings.js";
 import { digestTemplateValue } from "./digest.js";
 import {
@@ -54,9 +54,9 @@ function skillArtifact(details: Record<string, unknown> | undefined): SkillArtif
   const version = details?.version;
   const rawIntegrity = details?.integrity;
   const integrity =
-    typeof rawIntegrity === "string" ? normalizeClawHubSha256Integrity(rawIntegrity) : null;
+    typeof rawIntegrity === "string" ? normalizeAuroHubSha256Integrity(rawIntegrity) : null;
   if (
-    source !== "clawhub" ||
+    source !== "aurohub" ||
     typeof ref !== "string" ||
     !ref ||
     typeof version !== "string" ||
@@ -99,7 +99,7 @@ function workspaceDestination(id: string): string {
 
 function sourceLabel(action: TemplateAddPlanAction, sourceRoot: string): string {
   if (action.sourceKind === "templateMarkdownBody") {
-    return "CLAW.md body";
+    return "AURO.md body";
   }
   if (!action.source) {
     throw new Error("Template workspace source cannot be disclosed.");
@@ -319,8 +319,8 @@ export function projectTemplateAddPlan(
         assertSkillActionTarget(action, desired);
         if (
           !action.digest ||
-          (desired.source === "clawhub"
-            ? normalizeClawHubSha256Integrity(action.digest) !== desired.integrity
+          (desired.source === "aurohub"
+            ? normalizeAuroHubSha256Integrity(action.digest) !== desired.integrity
             : action.digest !== desired.digest)
         ) {
           throw new Error("Template skill package integrity does not match its preflight.");
@@ -386,7 +386,7 @@ export function projectTemplateAddPlan(
       pluginReviews,
       skillReviews: collectTemplateSkillWarningReviews(plan).map((review) => {
         const sourcedReview =
-          "path" in review ? review : Object.assign(review, { source: "clawhub" as const });
+          "path" in review ? review : Object.assign(review, { source: "aurohub" as const });
         return Object.assign(sourcedReview, { reviewToken: digestTemplateValue(sourcedReview) });
       }),
       blockers: [

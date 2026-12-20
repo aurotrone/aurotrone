@@ -1,7 +1,7 @@
 import {
   formatModelTransportDebugBaseUrl,
   formatModelTransportDebugUrl,
-} from "@o/ai/diagnostics";
+} from "@aurotrone/ai/diagnostics";
 import { describe, expect, it } from "vitest";
 
 describe("model transport diagnostic URLs", () => {

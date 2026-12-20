@@ -1,5 +1,5 @@
 import { getEventListeners } from "node:events";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import type { AgentHarnessAttemptParamsV2 } from "o/plugin-sdk/agent-harness-runtime";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { expect, it, vi } from "vitest";

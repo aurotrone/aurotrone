@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalString,
   normalizeOptionalThreadValue,
-} from "@o/normalization-core/string-coerce";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { recordRuntimeActionDecision } from "../audit/runtime-action-decision.js";
 import type { PluginRegistry } from "../plugins/registry-types.js";
 import { getActivePluginGatewayNodePolicyRegistry } from "../plugins/runtime-state.js";

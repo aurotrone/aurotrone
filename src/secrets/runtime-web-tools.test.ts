@@ -372,7 +372,7 @@ describe("runtime web tools resolution", () => {
     };
     fallbackSearch.mockReturnValue([dottedProvider]);
     installedPlugins.mockReturnValue({
-      [pluginId]: { source: "npm", spec: "@o/external-search" },
+      [pluginId]: { source: "npm", spec: "@aurotrone/external-search" },
     });
     manifestOwner.mockReturnValue(undefined);
     const sourceConfig = asConfig({
@@ -424,7 +424,7 @@ describe("runtime web tools resolution", () => {
     };
     fallbackFetch.mockReturnValueOnce([provider]);
     installedPlugins.mockReturnValue({
-      [pluginId]: { source: "npm", spec: "@o/external-fetch" },
+      [pluginId]: { source: "npm", spec: "@aurotrone/external-fetch" },
     });
     manifestOwner.mockImplementation(({ value, origin }: { value: string; origin?: string }) =>
       value === "external-fetch" && origin !== "bundled" ? pluginId : undefined,
@@ -467,7 +467,7 @@ describe("runtime web tools resolution", () => {
     };
     fallbackSearch.mockReturnValue([provider]);
     installedPlugins.mockReturnValue({
-      [pluginId]: { source: "npm", spec: "@o/external-search" },
+      [pluginId]: { source: "npm", spec: "@aurotrone/external-search" },
     });
     manifestOwner.mockReturnValue(undefined);
     const config = (baseUrl: string) =>

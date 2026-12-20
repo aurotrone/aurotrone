@@ -1,6 +1,6 @@
 package ai.o.app.ui
 
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -158,23 +158,23 @@ internal fun Modifier.dismissOnOutsideTap(
 internal fun FoldAwarePrompt(
   onDismissRequest: () -> Unit,
   title: String,
-  containerColor: Color = ClawTheme.colors.surfaceRaised,
+  containerColor: Color = AuroTheme.colors.surfaceRaised,
   text: @Composable () -> Unit,
   actions: @Composable () -> Unit,
 ) {
   FoldAwareDialog(onDismissRequest = onDismissRequest, title = title) {
     Surface(
       modifier = Modifier.fillMaxWidth(),
-      shape = RoundedCornerShape(ClawTheme.radii.sheet),
+      shape = RoundedCornerShape(AuroTheme.radii.sheet),
       color = containerColor,
-      contentColor = ClawTheme.colors.text,
+      contentColor = AuroTheme.colors.text,
     ) {
       // Scroll the entire unweighted prompt, including every action, within the safe viewport.
       Column(
         modifier = Modifier.verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
       ) {
-        Text(title, style = ClawTheme.type.section, color = ClawTheme.colors.text)
+        Text(title, style = AuroTheme.type.section, color = AuroTheme.colors.text)
         text()
         FlowRow(
           modifier = Modifier.fillMaxWidth(),

@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { formatMediaUnderstandingBody } from "../../../packages/media-understanding-common/src/format.js";
 import { resolveAgentConfig } from "../../agents/agent-scope.js";
 import type { CurrentInboundPromptContext } from "../../agents/embedded-agent-runner/run/params.js";

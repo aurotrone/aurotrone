@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it } from "vitest";
 import { writePersistedInstalledPluginIndex } from "./installed-plugin-index-store-write.js";
 import { readPersistedInstalledPluginIndex } from "./installed-plugin-index-store.js";
@@ -98,7 +98,7 @@ function writePackageManifest(rootDir: string, channelLabel: string, selectionDo
   fs.writeFileSync(
     packageJsonPath,
     JSON.stringify({
-      name: "@o/installed",
+      name: "@aurotrone/installed",
       version: "1.0.0",
       dependencies: {
         "runtime-dep": "1.0.0",
@@ -146,7 +146,7 @@ describe("loadPluginManifestRegistryForInstalledIndex", () => {
       fs.writeFileSync(
         path.join(root, "package.json"),
         JSON.stringify({
-          name: "@o/installed",
+          name: "@aurotrone/installed",
           version: "1.0.0",
           aurotrone: {
             channel: {

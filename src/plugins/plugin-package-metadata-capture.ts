@@ -4,7 +4,7 @@ import fsPromises from "node:fs/promises";
 import { createRequire, isBuiltin } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isPathInside } from "../infra/path-guards.js";
 import { createSqliteLifecycleAggregateError } from "../infra/sqlite-lifecycle-errors.js";
 import { escapeRegExp } from "../shared/regexp.js";
@@ -91,7 +91,7 @@ export function createPluginDependencyLookup(
       return undefined;
     }
     const name = packageName(specifier);
-    if (name === "aurotrone" || name === "@o/plugin-sdk") {
+    if (name === "aurotrone" || name === "@aurotrone/plugin-sdk") {
       return undefined;
     }
     if (specifier.startsWith("#") || (manifest?.exports != null && manifest.name === name)) {
@@ -141,7 +141,7 @@ export function createPluginNativeDependencyScopes(
     let scope = scopes.get(key);
     if (!scope) {
       const dependencies = [...pluginDependencyNames(manifest)].filter(
-        (name) => name !== "aurotrone" && name !== "@o/plugin-sdk",
+        (name) => name !== "aurotrone" && name !== "@aurotrone/plugin-sdk",
       );
       scope = {
         prepareDependencies: dependencies.length
@@ -195,7 +195,7 @@ export function capturePluginDependencies(params: {
     ),
   ];
   for (const { name, importer } of dependencies) {
-    if (name === "aurotrone" || name === "@o/plugin-sdk") {
+    if (name === "aurotrone" || name === "@aurotrone/plugin-sdk") {
       continue;
     }
     const dependency = params.resolve(name, importer);

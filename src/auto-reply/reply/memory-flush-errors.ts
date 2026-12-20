@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { formatErrorMessage } from "../../infra/errors.js";
 import { truncateUtf16WithEllipsis } from "../../shared/text-truncate.js";
 import { isRenderablePayload } from "../reply-payload.js";

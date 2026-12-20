@@ -1,6 +1,6 @@
-import { isRfc1918Ipv4Address } from "@o/net-policy/ip";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { normalizeLowercaseStringOrEmpty as normalizeInterfaceName } from "@o/normalization-core/string-coerce";
+import { isRfc1918Ipv4Address } from "@aurotrone/net-policy/ip";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { normalizeLowercaseStringOrEmpty as normalizeInterfaceName } from "@aurotrone/normalization-core/string-coerce";
 import { runCommandWithTimeout as defaultRunCommandWithTimeout } from "../process/exec.js";
 import {
   listExternalInterfaceAddresses,

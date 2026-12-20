@@ -1,4 +1,4 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
 import type { Accessor } from "solid-js";
 import { CHAT_PENDING_INPUT_MESSAGE_PREFIX } from "../../../../../packages/gateway-protocol/src/schema/chat-history-constants.js";
 import { unwrapToolCallForDisplay } from "../../../../../src/agents/tool-display-call.js";
@@ -360,7 +360,7 @@ export function prepareGroupedMessage(
     assistantViewBlocks.length !== 0 ||
     inlineViewBlocks.length !== 0;
   const isStandaloneToolMessage = standaloneToolSource && (hasToolCards || !hasMediaContent);
-  const clawHubCards = normalizedMessage.content.filter((item) => item.type === "clawhub");
+  const auroHubCards = normalizedMessage.content.filter((item) => item.type === "aurohub");
   const templatePluginCards = normalizedMessage.content.filter(
     (item) => item.type === "template_plugin_install",
   );
@@ -421,7 +421,7 @@ export function prepareGroupedMessage(
     !reasoningMarkdown &&
     !hasToolCards &&
     !hasMediaContent &&
-    clawHubCards.length === 0 &&
+    auroHubCards.length === 0 &&
     templatePluginCards.length === 0 &&
     !normalizedMessage.replyTarget;
 
@@ -490,9 +490,9 @@ export function prepareGroupedMessage(
     omittedMedia,
     assistantViewBlocks,
     inlineViewBlocks,
-    clawHubCards: renderInOrder
-      ? clawHubCards.filter((card) => !orderedContent.includes(card))
-      : clawHubCards,
+    auroHubCards: renderInOrder
+      ? auroHubCards.filter((card) => !orderedContent.includes(card))
+      : auroHubCards,
     templatePluginCards,
     automationPlan,
     reasoningMarkdown,

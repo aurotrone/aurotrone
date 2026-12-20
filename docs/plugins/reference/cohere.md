@@ -14,8 +14,8 @@ Aurotrone Cohere provider plugin.
 
 ## Distribution
 
-- Package: `@o/cohere-provider`
-- Install route: npm or ClawHub: `@o/cohere-provider`
+- Package: `@aurotrone/cohere-provider`
+- Install route: npm or AuroHub: `@aurotrone/cohere-provider`
 
 ## Surface
 

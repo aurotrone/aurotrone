@@ -8,8 +8,8 @@ import {
   type SessionProjectionEntry,
   type SessionProjectionScope,
   type SessionProjectionState,
-} from "@o/gateway-client/browser";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client/browser";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type {
   ChatInputReceipts,
   ChatPendingInputsPage,

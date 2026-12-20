@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ChannelRuntimeSnapshot } from "../server-channel-runtime.types.js";
 import type { GatewayRequestHandlerOptions } from "./types.js";
@@ -101,7 +101,7 @@ function startArgs(accountId: string) {
 }
 
 function missingPluginHint(channelId: string, label: string) {
-  const installSpec = `clawhub:@o/${channelId}`;
+  const installSpec = `aurohub:@aurotrone/${channelId}`;
   const installCommand = `aurotrone plugins install ${installSpec}`;
   const doctorFixCommand = "aurotrone doctor --fix";
   return {
@@ -133,7 +133,7 @@ describe("webHandlers web.login.start", () => {
 
     expectInvalidRequest(
       respond,
-      "web login provider is not available. Install the official external plugin with: aurotrone plugins install clawhub:@o/whatsapp, or run: aurotrone doctor --fix.",
+      "web login provider is not available. Install the official external plugin with: aurotrone plugins install aurohub:@aurotrone/whatsapp, or run: aurotrone doctor --fix.",
     );
     expect(mocks.resolveMissingOfficialExternalChannelPluginRepairHints).toHaveBeenCalledWith({
       config: { channels: { whatsapp: { enabled: true } } },
@@ -164,7 +164,7 @@ describe("webHandlers web.login.start", () => {
 
     expectInvalidRequest(
       respond,
-      "web login provider is not available. Configured official external channel plugins are missing for WhatsApp, Signal. Install them with: aurotrone plugins install clawhub:@o/whatsapp; aurotrone plugins install clawhub:@o/signal, or run: aurotrone doctor --fix.",
+      "web login provider is not available. Configured official external channel plugins are missing for WhatsApp, Signal. Install them with: aurotrone plugins install aurohub:@aurotrone/whatsapp; aurotrone plugins install aurohub:@aurotrone/signal, or run: aurotrone doctor --fix.",
     );
   });
 

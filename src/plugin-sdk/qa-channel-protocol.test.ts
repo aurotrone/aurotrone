@@ -45,7 +45,7 @@ it("loads natively when the private QA SDK alias selects its source", async () =
         paths: Object.fromEntries(
           Object.entries(config.compilerOptions.paths)
             .filter(
-              ([name]) => !name.startsWith("o/") && !name.startsWith("@o/plugin-sdk"),
+              ([name]) => !name.startsWith("o/") && !name.startsWith("@aurotrone/plugin-sdk"),
             )
             .map(([name, paths]) => [name, paths.map((target) => path.resolve(target))]),
         ),

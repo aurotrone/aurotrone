@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { MessageReactionSummary } from "@o/gateway-protocol";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import type { MessageReactionSummary } from "@aurotrone/gateway-protocol";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { SESSION_ABORT_KEEPS_QUEUE } from "../../../packages/gateway-protocol/src/server-capabilities.js";
 import type { ControlUiBootstrapConfig } from "../../../src/gateway/control-ui-bootstrap-contract.js";
 import type {

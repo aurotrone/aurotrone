@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { formatCliCommand } from "../cli/command-format.js";
 import { normalizeProfileName } from "../cli/profile-utils.js";
 import type { OConfig } from "../config/types.o.js";

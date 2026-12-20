@@ -1,4 +1,4 @@
-import { toErrorObject } from "@o/normalization-core";
+import { toErrorObject } from "@aurotrone/normalization-core";
 import { createEffect, onSettled } from "solid-js";
 import { nativeGatewaysCapability } from "../../../app/native-gateways.runtime.ts";
 import {

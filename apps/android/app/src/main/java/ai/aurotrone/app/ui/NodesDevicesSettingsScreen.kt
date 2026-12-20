@@ -12,14 +12,14 @@ import ai.o.app.MainViewModel
 import ai.o.app.canApproveGatewayDevicePairing
 import ai.o.app.currentAppLanguage
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawListItem
-import ai.o.app.ui.design.ClawListPanel
-import ai.o.app.ui.design.ClawPanel
-import ai.o.app.ui.design.ClawSecondaryButton
-import ai.o.app.ui.design.ClawStatus
-import ai.o.app.ui.design.ClawStatusPill
-import ai.o.app.ui.design.ClawTextBadge
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroListItem
+import ai.o.app.ui.design.AuroListPanel
+import ai.o.app.ui.design.AuroPanel
+import ai.o.app.ui.design.AuroSecondaryButton
+import ai.o.app.ui.design.AuroStatus
+import ai.o.app.ui.design.AuroStatusPill
+import ai.o.app.ui.design.AuroTextBadge
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.badgeInitials
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -78,7 +78,7 @@ internal fun NodesDevicesSettingsScreen(
         ),
     )
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      ClawSecondaryButton(
+      AuroSecondaryButton(
         text = if (refreshing) nativeString("Refreshing") else nativeString("Refresh"),
         onClick = viewModel::refreshNodesDevices,
         enabled = isConnected && !refreshing,
@@ -86,10 +86,10 @@ internal fun NodesDevicesSettingsScreen(
       )
     }
     errorText?.let {
-      SettingsMessagePanel(text = it, color = ClawTheme.colors.warning)
+      SettingsMessagePanel(text = it, color = AuroTheme.colors.warning)
     }
     noticeText?.let {
-      SettingsMessagePanel(text = it, color = ClawTheme.colors.success)
+      SettingsMessagePanel(text = it, color = AuroTheme.colors.success)
     }
     when {
       !isConnected -> {
@@ -161,16 +161,16 @@ private fun NodesDevicesPanel(
     }
     val approvalCommands = summary.nodes.mapNotNull(::nodeApprovalCommandRow)
     if (approvalCommands.isNotEmpty()) {
-      ClawPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = nativeString("Node approval required"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
-        Text(text = nativeString("Run on the Gateway host:"), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+      AuroPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(text = nativeString("Node approval required"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
+        Text(text = nativeString("Run on the Gateway host:"), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
         approvalCommands.forEach { (label, command) ->
-          Text(text = label, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+          Text(text = label, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
           SelectionContainer {
             Text(
               text = command,
-              style = ClawTheme.type.body.copy(fontFamily = FontFamily.Monospace),
-              color = ClawTheme.colors.text,
+              style = AuroTheme.type.body.copy(fontFamily = FontFamily.Monospace),
+              color = AuroTheme.colors.text,
             )
           }
         }
@@ -184,7 +184,7 @@ private fun NodesDevicesPanel(
           title = device.displayName ?: nativeString("New device"),
           subtitle = pendingDeviceSubtitle(device),
           statusText = if (device.repair) nativeString("Repair") else nativeString("Review"),
-          status = ClawStatus.Warning,
+          status = AuroStatus.Warning,
           actionsEnabled = pairingMutation == null,
           actions =
             buildList {
@@ -213,9 +213,9 @@ private fun NodesDevicesPanel(
       NodesSection(title = nativeString("Paired Devices"), items = summary.pairedDevices) { device ->
         val (statusText, status) =
           when {
-            device.tokenCount == 0 -> nativeString("Paired") to ClawStatus.Neutral
-            device.activeTokenCount > 0 -> nativeString("Active") to ClawStatus.Success
-            else -> nativeString("Needs Token") to ClawStatus.Warning
+            device.tokenCount == 0 -> nativeString("Paired") to AuroStatus.Neutral
+            device.activeTokenCount > 0 -> nativeString("Active") to AuroStatus.Success
+            else -> nativeString("Needs Token") to AuroStatus.Warning
           }
         DeviceWithActionsRow(
           badge = badgeInitials(device.displayName ?: device.deviceId, fallback = "N"),
@@ -286,7 +286,7 @@ private fun DevicePairingConfirmationDialog(
                 pendingDeviceIdentityLines(confirmation.device).forEach { (label, value) ->
                   Text(
                     text = nativeString("\$label: \$value", label, value),
-                    style = ClawTheme.type.body,
+                    style = AuroTheme.type.body,
                     fontFamily = FontFamily.Monospace,
                   )
                 }
@@ -336,7 +336,7 @@ private fun DevicePairingTarget(
         identity.forEach { (label, value) ->
           Text(
             text = nativeString("\$label: \$value", label, value),
-            style = ClawTheme.type.body,
+            style = AuroTheme.type.body,
             fontFamily = FontFamily.Monospace,
           )
         }
@@ -418,10 +418,10 @@ private fun <T> NodesSection(
   Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
     Text(
       text = localizedUppercase(title, currentAppLanguage().languageTag),
-      style = ClawTheme.type.caption,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.caption,
+      color = AuroTheme.colors.textMuted,
     )
-    ClawListPanel(items = items, row = row)
+    AuroListPanel(items = items, row = row)
   }
 }
 
@@ -437,7 +437,7 @@ private fun DeviceWithActionsRow(
   title: String,
   subtitle: String,
   statusText: String,
-  status: ClawStatus,
+  status: AuroStatus,
   actionsEnabled: Boolean,
   actions: List<DevicePairingAction>,
 ) {
@@ -466,13 +466,13 @@ private fun DeviceListRow(
   title: String,
   subtitle: String,
   statusText: String,
-  status: ClawStatus,
+  status: AuroStatus,
 ) {
-  ClawListItem(
+  AuroListItem(
     title = title,
     subtitle = subtitle,
-    leading = { ClawTextBadge(text = badge) },
-    trailing = { ClawStatusPill(text = statusText, status = status) },
+    leading = { AuroTextBadge(text = badge) },
+    trailing = { AuroStatusPill(text = statusText, status = status) },
   )
 }
 
@@ -500,11 +500,11 @@ private fun nodeStatusText(node: GatewayNodeSummary): String =
     else -> if (node.connected) nativeString("Online") else nativeString("Offline")
   }
 
-private fun nodeStatus(node: GatewayNodeSummary): ClawStatus =
+private fun nodeStatus(node: GatewayNodeSummary): AuroStatus =
   when {
-    !node.connected || nodeCapabilityApprovalNeedsUserAction(node.approvalState) -> ClawStatus.Warning
-    node.approvalState == GatewayNodeCapabilityApproval.Approved -> ClawStatus.Success
-    else -> ClawStatus.Neutral
+    !node.connected || nodeCapabilityApprovalNeedsUserAction(node.approvalState) -> AuroStatus.Warning
+    node.approvalState == GatewayNodeCapabilityApproval.Approved -> AuroStatus.Success
+    else -> AuroStatus.Neutral
   }
 
 private fun nodeApprovalSubtitle(approvalState: GatewayNodeCapabilityApproval): String? =

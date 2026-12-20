@@ -16,7 +16,7 @@ struct ChatPluginRecommendationContentTests {
         let stored = try self.decode(#"""
         {"role":"assistant","timestamp":1,"content":[
           {"type":"text","text":"These plugins can help:"},
-          {"type":"clawhub","id":"ch_github","name":"GitHub"}
+          {"type":"aurohub","id":"ch_github","name":"GitHub"}
         ]}
         """#)
         #expect(stored.content.count == 2)
@@ -28,7 +28,7 @@ struct ChatPluginRecommendationContentTests {
     @Test func `the recommendation kind survives the transcript cache`() throws {
         let message = try self.decode(#"""
         {"role":"assistant","timestamp":1,"content":[
-          {"type":"clawhub","kind":"plugin","id":"ch_github","name":"GitHub"}
+          {"type":"aurohub","kind":"plugin","id":"ch_github","name":"GitHub"}
         ]}
         """#)
         let cached = try self.roundTrip(message)

@@ -1,4 +1,4 @@
-import type { SessionTreeEntry } from "@o/agent-core";
+import type { SessionTreeEntry } from "@aurotrone/agent-core";
 import {
   isPendingBackgroundResultMessage,
   projectPlacedBackgroundResultMessage,

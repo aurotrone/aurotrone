@@ -73,6 +73,6 @@ still resolves. Each entry points at the page that now holds the content.
 
 - [Maturity scorecard](/maturity/scorecard)
 - [Personal agent benchmark pack](/concepts/personal-agent-benchmark-pack)
-- [QA Channel](https://github.com/o/o/blob/main/contributing/channels/qa-channel.md)
-- [Testing](https://github.com/o/o/blob/main/contributing/help/testing.md)
+- [QA Channel](https://github.com/aurotrone/aurotrone/blob/main/contributing/channels/qa-channel.md)
+- [Testing](https://github.com/aurotrone/aurotrone/blob/main/contributing/help/testing.md)
 - [Dashboard](/web/dashboard)

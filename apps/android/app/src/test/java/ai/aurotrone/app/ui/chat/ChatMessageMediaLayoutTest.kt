@@ -2,8 +2,8 @@ package ai.o.app.ui.chat
 
 import ai.o.app.chat.ChatMessageContent
 import ai.o.app.gateway.GatewayLoadedImage
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -135,11 +135,11 @@ class ChatMessageMediaLayoutTest {
     val content = listOf(image(1), ChatMessageContent(text = "A sunny place for herbs."))
     val bytes = fixtureImage(480, 320)
     composeRule.setContent {
-      ClawDesignTheme(dark = dark.value) {
+      AuroDesignTheme(dark = dark.value) {
         Column(
           Modifier
             .fillMaxSize()
-            .background(ClawTheme.colors.canvas)
+            .background(AuroTheme.colors.canvas)
             .testTag("transcript")
             .padding(16.dp),
           verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -173,7 +173,7 @@ class ChatMessageMediaLayoutTest {
     var peak = 0
     val parts = (1..5).flatMap { listOf(ChatMessageContent(text = "Step $it"), image(it)) }
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatBubble(
           messageId = "loading",
           entryId = null,
@@ -241,11 +241,11 @@ class ChatMessageMediaLayoutTest {
     val text = mutableStateOf("Looks good.")
     val bytes = fixtureImage(480, 320)
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         Column(
           Modifier
             .fillMaxSize()
-            .background(ClawTheme.colors.canvas)
+            .background(AuroTheme.colors.canvas)
             .testTag("transcript")
             .padding(16.dp),
           verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -284,11 +284,11 @@ class ChatMessageMediaLayoutTest {
       val scope = rememberCoroutineScope()
       val navigation = remember { ChatReaderNavigation(scope, pauseFollowing = { pauses++ }) }
       CompositionLocalProvider(LocalChatReaderNavigation provides navigation) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           Column(
             Modifier
               .fillMaxSize()
-              .background(ClawTheme.colors.canvas)
+              .background(AuroTheme.colors.canvas)
               .testTag("transcript")
               .padding(16.dp),
           ) {
@@ -319,11 +319,11 @@ class ChatMessageMediaLayoutTest {
     val defaultBytes = fixtureImage(480, 320)
     val imageBytes = dimensions.mapValues { (_, size) -> fixtureImage(size.first, size.second) }
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         Column(
           Modifier
             .fillMaxSize()
-            .background(ClawTheme.colors.canvas)
+            .background(AuroTheme.colors.canvas)
             .testTag("transcript")
             .padding(16.dp),
         ) {

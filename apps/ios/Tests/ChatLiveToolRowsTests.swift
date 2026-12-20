@@ -53,7 +53,7 @@ struct ChatLiveToolRowsTests {
         }
         #expect(input.workRunID == "live" && firstCommand.workRunID == nil)
 
-        // Only the first command is recorded yet: the working claw narrates it, no "Ran …" row of its own.
+        // Only the first command is recorded yet: the working auro narrates it, no "Ran …" row of its own.
         let started = live(opening)
         #expect(Self.work(in: started).isEmpty)
         #expect(Self.visibleIDs(started).filter { $0 != input.id }.allSatisfy { id in
@@ -61,7 +61,7 @@ struct ChatLiveToolRowsTests {
         })
 
         // After the launch: both commands share one log, the launch keeps its "Launched …" row, and the
-        // message still being sent belongs to the claw. Calls the phone also saw live carry the run ID
+        // message still being sent belongs to the auro. Calls the phone also saw live carry the run ID
         // (ChatAssistantRunGroup.orderedParts); calls from before it connected do not.
         let seenLive = later.map { message in
             var copy = message

@@ -13,7 +13,7 @@ Install the plugin, create the Slack app, and give Aurotrone the tokens it needs
 ## Install
 
 ```bash
-aurotrone plugins install @o/slack
+aurotrone plugins install @aurotrone/slack
 ```
 
 `plugins install` registers and enables the plugin. It does nothing until you configure the Slack app and channel settings below. See [Plugins](/tools/plugin) for general plugin install rules.

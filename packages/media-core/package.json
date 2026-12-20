@@ -1,5 +1,5 @@
 {
-  "name": "@o/media-core",
+  "name": "@aurotrone/media-core",
   "version": "0.0.0-private",
   "private": true,
   "files": [
@@ -66,7 +66,7 @@
     }
   },
   "dependencies": {
-    "@o/normalization-core": "workspace:*",
+    "@aurotrone/normalization-core": "workspace:*",
     "file-type": "22.3.0"
   },
   "scripts": {

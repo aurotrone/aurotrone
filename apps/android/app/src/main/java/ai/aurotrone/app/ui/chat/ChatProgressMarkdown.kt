@@ -1,7 +1,7 @@
 package ai.o.app.ui.chat
 
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -117,7 +117,7 @@ internal fun ChatProgressBar(progress: ChatProgressElement) {
     modifier = Modifier.fillMaxWidth(),
     verticalArrangement = Arrangement.spacedBy(5.dp),
   ) {
-    Text(text = label, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+    Text(text = label, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
     LinearProgressIndicator(
       progress = { progress.fraction },
       modifier =
@@ -126,8 +126,8 @@ internal fun ChatProgressBar(progress: ChatProgressElement) {
           .height(8.dp)
           .clip(RoundedCornerShape(999.dp))
           .semantics { contentDescription = label },
-      color = ClawTheme.colors.accent,
-      trackColor = ClawTheme.colors.borderStrong,
+      color = AuroTheme.colors.accent,
+      trackColor = AuroTheme.colors.borderStrong,
       strokeCap = StrokeCap.Butt,
       gapSize = 0.dp,
       drawStopIndicator = {},

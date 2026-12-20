@@ -630,7 +630,7 @@ enum ActivityPillsFixture {
                     checks: self.failingChecks
                         ? .init(state: "failing", passed: 11, failed: 1, skipped: 0, running: 0)
                         : .init(state: "pending", passed: 8, failed: 0, skipped: 0, running: 4),
-                    author: .init(login: "molty")),
+                    author: .init(login: "auro")),
                 .init(
                     number: 4170,
                     owner: "lisbon-trip",
@@ -642,7 +642,7 @@ enum ActivityPillsFixture {
                     additions: 96,
                     deletions: 4,
                     changedFiles: 2,
-                    author: .init(login: "molty")),
+                    author: .init(login: "auro")),
             ],
             // Published by a child; GitHub didn't answer for it, so it carries no details.
             taskPullRequests: [

@@ -1,5 +1,5 @@
-import { RUNTIME_CONTEXT_CUSTOM_TYPE } from "@o/llm-core/types";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { RUNTIME_CONTEXT_CUSTOM_TYPE } from "@aurotrone/llm-core/types";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export const SYSTEM_UPDATE_MESSAGE_CUSTOM_TYPE = "o.system-update";
 

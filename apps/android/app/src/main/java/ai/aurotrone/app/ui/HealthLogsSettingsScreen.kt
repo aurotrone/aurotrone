@@ -7,11 +7,11 @@ import ai.o.app.VoiceCaptureMode
 import ai.o.app.gatewayConnectionStatusForDisplay
 import ai.o.app.i18n.nativeString
 import ai.o.app.takeUtf16Safe
-import ai.o.app.ui.design.ClawListPanel
-import ai.o.app.ui.design.ClawStatus
-import ai.o.app.ui.design.ClawStatusPill
-import ai.o.app.ui.design.ClawStatusRow
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroListPanel
+import ai.o.app.ui.design.AuroStatus
+import ai.o.app.ui.design.AuroStatusPill
+import ai.o.app.ui.design.AuroStatusRow
+import ai.o.app.ui.design.AuroTheme
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -102,8 +102,8 @@ internal fun HealthLogsSettingsScreen(
         ),
         HealthStatus(nativeString("Runs"), if (pendingRunCount > 0) nativeString("\$pendingRunCount active", pendingRunCount) else nativeString("Idle"), true),
       )
-    ClawListPanel(items = healthRows, dividerColor = ClawTheme.colors.border) { row ->
-      ClawStatusRow(title = row.title, value = row.value, healthy = row.healthy)
+    AuroListPanel(items = healthRows, dividerColor = AuroTheme.colors.border) { row ->
+      AuroStatusRow(title = row.title, value = row.value, healthy = row.healthy)
     }
     SettingsRefreshControls(isConnected, logsState.refreshing, logsState.errorText, viewModel::refreshHealthLogs, label = nativeString("Refresh Logs"))
     SettingsSummaryContent(logsState, isConnected, nativeString("Connect the gateway to load recent logs.")) { summary ->
@@ -145,8 +145,8 @@ private fun GatewayLogDetailSettingsScreen(
           SettingsMetric(nativeString("Subsystem"), entry.subsystem ?: nativeString("Unknown")),
         ),
     )
-    SettingsMessagePanel(title = nativeString("Message"), text = entry.message, color = ClawTheme.colors.text, spacing = 6.dp)
-    SettingsMessagePanel(title = nativeString("Raw"), text = entry.raw.takeUtf16Safe(4_000), textStyle = ClawTheme.type.caption, spacing = 6.dp)
+    SettingsMessagePanel(title = nativeString("Message"), text = entry.message, color = AuroTheme.colors.text, spacing = 6.dp)
+    SettingsMessagePanel(title = nativeString("Raw"), text = entry.raw.takeUtf16Safe(4_000), textStyle = AuroTheme.type.caption, spacing = 6.dp)
   }
 }
 
@@ -163,20 +163,20 @@ private fun GatewayLogsPanel(
 ) {
   Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-      Text(text = nativeString("RECENT LOGS"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+      Text(text = nativeString("RECENT LOGS"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
       summary.fileName?.let { fileName ->
-        Text(text = fileName, style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = fileName, style = AuroTheme.type.caption, color = AuroTheme.colors.textSubtle, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
     if (summary.entries.isEmpty()) {
       SettingsMessagePanel(text = nativeString("No recent log entries."))
     } else {
-      ClawListPanel(items = summary.entries.takeLast(12), contentPadding = PaddingValues(0.dp), dividerColor = ClawTheme.colors.border) { entry ->
+      AuroListPanel(items = summary.entries.takeLast(12), contentPadding = PaddingValues(0.dp), dividerColor = AuroTheme.colors.border) { entry ->
         GatewayLogRow(entry = entry, onClick = { onLogClick(entry) })
       }
     }
     if (summary.truncated) {
-      Text(text = nativeString("Showing the latest log chunk."), style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle)
+      Text(text = nativeString("Showing the latest log chunk."), style = AuroTheme.type.caption, color = AuroTheme.colors.textSubtle)
     }
   }
 }
@@ -195,18 +195,18 @@ private fun GatewayLogRow(
     verticalAlignment = Alignment.Top,
     horizontalArrangement = Arrangement.spacedBy(9.dp),
   ) {
-    Text(text = compactLogTime(entry.time), style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle, modifier = Modifier.weight(0.72f), maxLines = 1)
+    Text(text = compactLogTime(entry.time), style = AuroTheme.type.caption, color = AuroTheme.colors.textSubtle, modifier = Modifier.weight(0.72f), maxLines = 1)
     Column(modifier = Modifier.weight(2.7f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-      Text(text = entry.message, style = ClawTheme.type.caption, color = ClawTheme.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+      Text(text = entry.message, style = AuroTheme.type.caption, color = AuroTheme.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
       entry.subsystem?.let { subsystem ->
-        Text(text = subsystem, style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = subsystem, style = AuroTheme.type.caption, color = AuroTheme.colors.textSubtle, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
-    ClawStatusPill(text = entry.level?.uppercase() ?: "LOG", status = logLevelStatus(entry.level))
+    AuroStatusPill(text = entry.level?.uppercase() ?: "LOG", status = logLevelStatus(entry.level))
     Icon(
       imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
       contentDescription = null,
-      tint = ClawTheme.colors.textSubtle,
+      tint = AuroTheme.colors.textSubtle,
     )
   }
 }
@@ -225,10 +225,10 @@ private fun compactLogTime(value: String?): String {
   return time.takeIf { it.length >= 5 }?.take(5) ?: raw.take(5)
 }
 
-private fun logLevelStatus(level: String?): ClawStatus =
+private fun logLevelStatus(level: String?): AuroStatus =
   when (level?.lowercase()) {
-    "error", "fatal" -> ClawStatus.Danger
-    "warn" -> ClawStatus.Warning
-    "info" -> ClawStatus.Success
-    else -> ClawStatus.Neutral
+    "error", "fatal" -> AuroStatus.Danger
+    "warn" -> AuroStatus.Warning
+    "info" -> AuroStatus.Success
+    else -> AuroStatus.Neutral
   }

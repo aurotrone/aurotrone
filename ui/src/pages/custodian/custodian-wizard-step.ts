@@ -1,4 +1,4 @@
-import type { WizardAnswer } from "@o/gateway-protocol";
+import type { WizardAnswer } from "@aurotrone/gateway-protocol";
 import { SYSTEM_AGENT_WIZARD_CANCEL } from "../../../../packages/gateway-protocol/src/server-capabilities.ts";
 import type { WizardStep } from "../../api/types.ts";
 import type { ApplicationContext } from "../../app/context.ts";

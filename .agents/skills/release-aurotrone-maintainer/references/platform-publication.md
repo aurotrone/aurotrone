@@ -2,7 +2,7 @@
 
 ## Decoupling
 
-Successful plugin npm publication precedes core npm. ClawHub runs
+Successful plugin npm publication precedes core npm. AuroHub runs
 independently from its existing dispatch point and does not gate core, GitHub
 finalization, main closeout, or the retrospective PR. Native app publication
 (macOS, Windows, Linux, Android) runs in parallel and never gates npm: a native
@@ -240,7 +240,7 @@ an ambiguous dispatch. Evidence is retained for 90 days.
 
 ## Approve automated Windows Store requests
 
-Tideclaw approves every automated (`automatic: true`) `windows-store-publish.yml`
+Tideauro approves every automated (`automatic: true`) `windows-store-publish.yml`
 run in `aurotrone/releases`, for Gateway and Companion, without asking. Approve
 promptly: GitHub keeps only the newest pending run per product, so a run left
 waiting drops later releases. Check after each Windows release:

@@ -23,7 +23,7 @@ final class ChatModelFallbackTests: XCTestCase {
         XCTAssertEqual(rows.count, 1)
         guard case let .historyDivider(line) = rows.first else { return XCTFail("Expected a route notice") }
         XCTAssertTrue(line.label.contains("OpenAI"))
-        XCTAssertTrue(line.label.contains("ClawRouter"))
+        XCTAssertTrue(line.label.contains("AuroRouter"))
         XCTAssertEqual(line.metric, "Rate limit reached")
     }
 
@@ -49,8 +49,8 @@ final class ChatModelFallbackTests: XCTestCase {
             return line.label
         }
         XCTAssertEqual(labels, [
-            "Route: OpenAI → ClawRouter", "Compacted history", "Model: GPT-4o → Claude Sonnet 4",
-            "Back to GPT-4o", "Route: OpenAI → ClawRouter",
+            "Route: OpenAI → AuroRouter", "Compacted history", "Model: GPT-4o → Claude Sonnet 4",
+            "Back to GPT-4o", "Route: OpenAI → AuroRouter",
         ])
         guard rows.count == 6, case let .message(answer) = rows[1] else { return XCTFail("Missing reply") }
         XCTAssertEqual(answer.content.first?.text, "Done")
@@ -78,7 +78,7 @@ final class ChatModelFallbackTests: XCTestCase {
         guard case let .historyDivider(line) = ChatTranscriptRow(unknown) else { return XCTFail("Missing notice") }
         XCTAssertNil(line.metric)
         let back = try self.notice(
-            from: "clawrouter/openai/gpt-4o", to: "openai/gpt-4o", reason: nil, phase: "restored")
+            from: "aurorouter/openai/gpt-4o", to: "openai/gpt-4o", reason: nil, phase: "restored")
         guard case let .historyDivider(returned) = ChatTranscriptRow(back) else { return XCTFail("Missing return") }
         XCTAssertEqual(returned.label, "Back to GPT-4o via OpenAI")
         XCTAssertNil(returned.metric)
@@ -86,13 +86,13 @@ final class ChatModelFallbackTests: XCTestCase {
 
     private func notice(
         role: String = "assistant", kind: String = "model-fallback", from: String = "openai/gpt-4o",
-        to: String = "clawrouter/openai/gpt-4o", reason: Any? = "rate_limit", phase: String? = nil,
+        to: String = "aurorouter/openai/gpt-4o", reason: Any? = "rate_limit", phase: String? = nil,
         id: String = "route", run: String = "run", mixed: Bool = false) throws -> OChatMessage
     {
         var marker: [String: Any] = ["kind": kind, "runId": run, "fromModel": from, "toModel": to]
         marker["reason"] = reason
         marker["phase"] = phase
-        let text = "Model switched from openai/gpt-4o to clawrouter/openai/gpt-4o (rate_limit)."
+        let text = "Model switched from openai/gpt-4o to aurorouter/openai/gpt-4o (rate_limit)."
         var content = [["type": "text", "text": text]]
         if mixed { content.append(["type": "text", "text": "Keep me"]) }
         let data = try JSONSerialization.data(withJSONObject: [

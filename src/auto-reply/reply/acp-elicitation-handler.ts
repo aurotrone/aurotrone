@@ -4,7 +4,7 @@ import type {
   AcpElicitationRequest,
   AcpElicitationResponse,
   AcpJsonRpcId,
-} from "@o/acp-core/runtime/types";
+} from "@aurotrone/acp-core/runtime/types";
 import { runStructuredInput } from "../../agents/harness/structured-input-execution.js";
 import {
   compileStructuredInputForm,

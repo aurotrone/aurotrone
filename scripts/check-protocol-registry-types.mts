@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isTypeAliasDeclaration } from "typescript/ast";
 import { serverFS } from "typescript/fs";
 import {
@@ -15,7 +15,7 @@ const packageRoot = path.join(resolveRepoRoot(import.meta.url), "packages/gatewa
 const fixturePath = path.join(packageRoot, "protocol-registry-mutability.contract.mts");
 const requireFromPackage = createRequire(path.join(packageRoot, "package.json"));
 const publicModule: unknown = await import(
-  pathToFileURL(requireFromPackage.resolve("@o/gateway-protocol/schema")).href
+  pathToFileURL(requireFromPackage.resolve("@aurotrone/gateway-protocol/schema")).href
 );
 if (!isRecord(publicModule) || !isRecord(publicModule.ProtocolSchemas)) {
   throw new Error("Public emitted ProtocolSchemas runtime registry was not resolved");
@@ -31,7 +31,7 @@ const writable = new Set([
   "ProgressCardPutResult",
   "ProgressCardChangedEvent",
 ]);
-const prelude = 'import { ProtocolSchemas } from "@o/gateway-protocol/schema";';
+const prelude = 'import { ProtocolSchemas } from "@aurotrone/gateway-protocol/schema";';
 
 for (const exactOptionalPropertyTypes of [true, false]) {
   const configFileName = path.join(packageRoot, "tsconfig.protocol-registry-mutability.json");

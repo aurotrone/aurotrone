@@ -45,7 +45,7 @@ const member = {
   peerKey: `iroh:${"ab".repeat(32)}`,
   accountId: "member-account",
   role: "member",
-  authority: { clawId: "test-claw", rootPub: "test-root", listedSeq: 1 },
+  authority: { auroId: "test-auro", rootPub: "test-root", listedSeq: 1 },
 } satisfies OIdTunnelPrincipal;
 const source = { oIdPrincipal: member };
 const profile = {

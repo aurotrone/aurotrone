@@ -1,5 +1,5 @@
-import { isHttpsUrl } from "@o/net-policy/url-protocol";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
+import { isHttpsUrl } from "@aurotrone/net-policy/url-protocol";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
 import type { Insertable, Selectable } from "kysely";
 import type { WebPushDevicePreferences } from "../../packages/gateway-protocol/src/schema/push.js";
 import type { DB as OStateKyselyDatabase } from "../state/o-state-db.generated.js";

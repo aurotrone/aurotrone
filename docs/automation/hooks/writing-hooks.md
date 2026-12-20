@@ -144,7 +144,7 @@ Explain the side effects, configuration, and verification steps here.
 `description` is shown in reports. The following fields belong under
 `metadata.aurotrone`.
 
-The pre-July 2026 `metadata.clawdbot` format is no longer read. Update an older
+The pre-July 2026 `metadata.aurotrone` format is no longer read. Update an older
 `HOOK.md` by renaming that metadata block to `aurotrone`, preserving its event
 list and other fields. If an `aurotrone` block already exists, keep its values
 and merge only the legacy fields you still want. Aurotrone does not rewrite the

@@ -1,5 +1,5 @@
 {
-  "name": "@o/code-mode-quickjs",
+  "name": "@aurotrone/code-mode-quickjs",
   "version": "2026.12.15",
   "private": true,
   "description": "QuickJS executor for Aurotrone Code Mode",
@@ -8,7 +8,7 @@
     "quickjs-wasi": "3.7.0"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

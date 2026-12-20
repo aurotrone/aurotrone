@@ -58,7 +58,7 @@ export async function createInvite(
   const { invite_id, secret } = generateInviteSecret();
   const proofKey = await deriveInviteProofKey(secret);
   const cap = await signAsOwner(link, "InviteCap", {
-    claw_id: link.clawId ?? "",
+    auro_id: link.auroId ?? "",
     invite_id,
     role,
     audience: { kind: "email", value: email },
@@ -140,7 +140,7 @@ function requireDefinedRole(link: Link, role: MemberRole, confirmedAdmin: boolea
   const selected = link.roles?.find((entry) => entry.defined && entry.name === role);
   if (!selected?.defined) {
     throw Object.assign(
-      new Error(`The role ${role} is not defined on this claw. Choose another role.`),
+      new Error(`The role ${role} is not defined on this auro. Choose another role.`),
       { code: "role_undefined" },
     );
   }

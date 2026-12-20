@@ -7,10 +7,10 @@ read_when:
 title: "Ansible"
 ---
 
-Deploy Aurotrone to production servers with **[o-ansible](https://github.com/o/o-ansible)**, an automated installer with a security-first architecture.
+Deploy Aurotrone to production servers with **[o-ansible](https://github.com/aurotrone/aurotrone-ansible)**, an automated installer with a security-first architecture.
 
 <Info>
-The [o-ansible](https://github.com/o/o-ansible) repo is the source of truth for Ansible deployment. This page is a quick overview.
+The [o-ansible](https://github.com/aurotrone/aurotrone-ansible) repo is the source of truth for Ansible deployment. This page is a quick overview.
 </Info>
 
 ## Prerequisites
@@ -136,7 +136,7 @@ Docker is installed for agent sandboxes (isolated tool execution), not for runni
   </Step>
   <Step title="Clone the repository">
     ```bash
-    git clone https://github.com/o/o-ansible.git
+    git clone https://github.com/aurotrone/aurotrone-ansible.git
     cd o-ansible
     ```
   </Step>
@@ -221,13 +221,13 @@ You can run this multiple times without duplicating its effects.
 
 For detailed security architecture and troubleshooting, see the o-ansible repo:
 
-- [Security Architecture](https://github.com/o/o-ansible/blob/main/docs/security.md)
-- [Technical Details](https://github.com/o/o-ansible/blob/main/docs/architecture.md)
-- [Troubleshooting Guide](https://github.com/o/o-ansible/blob/main/docs/troubleshooting.md)
+- [Security Architecture](https://github.com/aurotrone/aurotrone-ansible/blob/main/docs/security.md)
+- [Technical Details](https://github.com/aurotrone/aurotrone-ansible/blob/main/docs/architecture.md)
+- [Troubleshooting Guide](https://github.com/aurotrone/aurotrone-ansible/blob/main/docs/troubleshooting.md)
 
 ## Related
 
-- [o-ansible](https://github.com/o/o-ansible): full deployment guide
+- [o-ansible](https://github.com/aurotrone/aurotrone-ansible): full deployment guide
 - [Docker](/install/docker): containerized gateway setup
 - [Sandboxing](/gateway/sandboxing): agent sandbox configuration
 - [Multi-agent sandbox and tools](/tools/multi-agent-sandbox-tools): per-agent isolation

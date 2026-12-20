@@ -362,7 +362,7 @@ finalize_remote_crabbox_aws_gate() {
           and .headSha == $headSha
           and ((.runId // "") | startswith("run_"))
           and ((.leaseId // "") | startswith("cbx_"))
-          and ((.actionsRunUrl // "") | startswith("https://github.com/o/o/actions/runs/"))
+          and ((.actionsRunUrl // "") | startswith("https://github.com/aurotrone/aurotrone/actions/runs/"))
         )
     ' "$log_file" | tail -n 1)
   if [ -z "$stamp" ]; then
@@ -489,7 +489,7 @@ require_correction_publication_gates() (
       [ "$FULL_GATES_HEAD_SHA" = "$qualified_head" ] &&
         [ "$REMOTE_GATES_PROVIDER" = aws ] &&
         [[ "$REMOTE_GATES_RUN_ID" == run_* ]] && [[ "$REMOTE_GATES_LEASE_ID" == cbx_* ]] &&
-        [[ "$REMOTE_GATES_RUN_URL" == https://github.com/o/o/actions/runs/* ]] || return 1
+        [[ "$REMOTE_GATES_RUN_URL" == https://github.com/aurotrone/aurotrone/actions/runs/* ]] || return 1
       ;;
     remote_crabbox_aws_pending)
       [ "$allow_crabbox_pending" = true ] && [ "$REMOTE_GATES_PROVIDER" = aws ] || return 1

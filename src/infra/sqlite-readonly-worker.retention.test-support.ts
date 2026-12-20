@@ -4,7 +4,7 @@ import { ChildProcess } from "node:child_process";
 import { tracingChannel } from "node:diagnostics_channel";
 import path from "node:path";
 import { setImmediate } from "node:timers/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { runWithSpawnBroker } from "../process/spawn-broker/context.js";
 import { createSpawnBrokerHost } from "../process/spawn-broker/host.js";
 import { createDeferredCore } from "../shared/deferred.js";

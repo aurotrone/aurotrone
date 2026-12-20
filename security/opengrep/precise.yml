@@ -1486,7 +1486,7 @@ rules:
       - typescript
       - javascript
     severity: WARNING
-    message: Workspace .env runtime-control blocklist looks incomplete. Guard helpers should block AUROTRONE_GATEWAY_URL/PORT, AUROTRONE_UPDATE_*, AUROTRONE_SKIP_*, and ClawHub/browser-control variables, not just auth keys and _BASE_URL redirects.
+    message: Workspace .env runtime-control blocklist looks incomplete. Guard helpers should block AUROTRONE_GATEWAY_URL/PORT, AUROTRONE_UPDATE_*, AUROTRONE_SKIP_*, and AuroHub/browser-control variables, not just auth keys and _BASE_URL redirects.
     patterns:
       - pattern-either:
           - pattern: |
@@ -1498,8 +1498,8 @@ rules:
       - pattern-not-regex: AUROTRONE_BROWSER_EXECUTABLE_PATH
       - pattern-not-regex: AUROTRONE_SKIP_
       - pattern-not-regex: AUROTRONE_UPDATE_
-      - pattern-not-regex: AUROTRONE_CLAWHUB_
-      - pattern-not-regex: CLAWHUB_
+      - pattern-not-regex: AUROTRONE_AUROHUB_
+      - pattern-not-regex: AUROHUB_
     metadata:
       ghsa: GHSA-7WV4-CC7P-JHXC
       advisory-url: https://github.com/aurotrone/aurotrone/security/advisories/GHSA-7WV4-CC7P-JHXC

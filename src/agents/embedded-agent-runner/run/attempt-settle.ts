@@ -1,5 +1,5 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readMessageIdempotencyKey } from "../../../config/sessions/transcript-message-identity.js";
 import { sameSessionTranscriptTargetBinding } from "../../../config/sessions/transcript-target-binding.js";
 import {

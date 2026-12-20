@@ -31,7 +31,7 @@ jobs:
         uses: ./.github/actions/create-generated-pr-tokens
         with:
           contents-client-id: Iv23liOECG0slfuhz093
-          contents-private-key: ${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}
+          contents-private-key: ${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}
           pull-request-client-id: Iv23liPJCozR0uHm6P7G
           pull-request-private-key: ${{ secrets.MANTIS_GITHUB_APP_PRIVATE_KEY }}
 
@@ -71,7 +71,7 @@ jobs:
         uses: ./.github/actions/ci-test-timings-refit
         with:
           attempt: initial
-          contents-private-key: ${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}
+          contents-private-key: ${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}
           pull-request-private-key: ${{ secrets.MANTIS_GITHUB_APP_PRIVATE_KEY }}
 
       - name: Checkout fresh replay source
@@ -96,7 +96,7 @@ jobs:
         uses: ./.github/actions/ci-test-timings-refit
         with:
           attempt: retry
-          contents-private-key: ${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}
+          contents-private-key: ${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}
           pull-request-private-key: ${{ secrets.MANTIS_GITHUB_APP_PRIVATE_KEY }}
 
       - name: Report exhausted stale-input retry

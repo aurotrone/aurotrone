@@ -1,4 +1,4 @@
-import { retryAsync, sleepWithAbort } from "@o/retry";
+import { retryAsync, sleepWithAbort } from "@aurotrone/retry";
 import { t } from "../../i18n/index.ts";
 import { formatUiError } from "../format-error.ts";
 import { isSetupAdmissionBusyError } from "../gateway-errors.ts";

@@ -1,5 +1,5 @@
-import { formatInternationalPhoneNumberForDisplay } from "@o/normalization-core/phone-presentation";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { formatInternationalPhoneNumberForDisplay } from "@aurotrone/normalization-core/phone-presentation";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { JSX } from "@solidjs/web";
 import { createMemo } from "solid-js";
 import { i18n } from "../i18n/index.ts";

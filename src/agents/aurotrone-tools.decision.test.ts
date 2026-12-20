@@ -1,5 +1,5 @@
-import type { ModelDecisionCapabilities } from "@o/model-catalog-core/model-catalog-types";
-import { expectDefined } from "@o/normalization-core";
+import type { ModelDecisionCapabilities } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import {
   clearRuntimeConfigSnapshot,

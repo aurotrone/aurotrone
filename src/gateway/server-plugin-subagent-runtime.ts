@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { expectDefined } from "@o/normalization-core";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { assertOperatorModelAllowed } from "../agents/admitted-run-context.js";
 import {
   resolveAgentDir,

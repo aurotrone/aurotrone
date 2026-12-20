@@ -130,7 +130,7 @@ describe.runIf("__vitest_browser__" in globalThis)("sidebar agent menu layout", 
     const { sidebar, context } = await mountAgents(
       { instanceId: "self-instance" } as GatewayBrowserClient,
       [
-        { id: "main", name: "Molty" },
+        { id: "main", name: "Auro" },
         { id: "release", name: "Release reviewer" },
         { id: "research", name: "Research planning and documentation assistant" },
         { id: "scout", name: "Scout" },

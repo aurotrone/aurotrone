@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, test } from "vitest";
 import type { QueuedCompactionHostOptions } from "../agents/embedded-agent-runner/compact.types.js";
 import { createSessionCompactionEntry } from "../agents/sessions/session-compaction-persistence.js";

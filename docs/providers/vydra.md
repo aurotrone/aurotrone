@@ -17,7 +17,7 @@ Aurotrone uses the same `VYDRA_API_KEY` for all three capabilities.
 | Property        | Value                                                                     |
 | --------------- | ------------------------------------------------------------------------- |
 | Provider id     | `vydra`                                                                   |
-| Plugin          | `@o/vydra-provider`                                                |
+| Plugin          | `@aurotrone/vydra-provider`                                                |
 | Auth env var    | `VYDRA_API_KEY`                                                           |
 | Onboarding flag | `--auth-choice vydra-api-key`                                             |
 | Direct CLI flag | `--vydra-api-key <key>`                                                   |
@@ -33,7 +33,7 @@ Use `https://www.vydra.ai/api/v1` as the base URL. Vydra's apex host (`https://v
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/vydra-provider
+    aurotrone plugins install @aurotrone/vydra-provider
     ```
 
     Installation applies to a running Gateway automatically; otherwise it takes effect

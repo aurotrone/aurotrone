@@ -272,7 +272,7 @@ window.oProjectionFixture = {
             family === "link-providers" ||
             family === "link-metadata" ||
             family === "ci-pairs" ||
-            family === "clawhub-cards"
+            family === "aurohub-cards"
           ? createInstanceResourceFixture(family, instrumented)
           : createFixture(family, instrumented);
     return active.setup();

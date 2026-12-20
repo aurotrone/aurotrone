@@ -6,7 +6,7 @@ import { isRecord } from "./lib/record-shared.mjs";
 
 const outputNames = new Map([
   ["aurotrone", "o_publication"],
-  ["@o/gateway-protocol", "gateway_protocol_publication"],
+  ["@aurotrone/gateway-protocol", "gateway_protocol_publication"],
 ]);
 const payloadKeys = [
   "schema_version",

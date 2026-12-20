@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   isUserMessage,
   projectRecordedModelPrompt,

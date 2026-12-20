@@ -1,4 +1,4 @@
-# @o/google-meet
+# @aurotrone/google-meet
 
 Official Google Meet participant plugin for O.
 
@@ -7,7 +7,7 @@ This plugin registers the `google_meet` tool so agents can join Google Meet call
 ## Install
 
 ```bash
-aurotrone plugins install @o/google-meet
+aurotrone plugins install @aurotrone/google-meet
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -22,5 +22,5 @@ Enable the plugin and follow the Google Meet docs for browser profile, transport
 
 - Plugin id: `google-meet`
 - Tool: `google_meet`
-- Package: `@o/google-meet`
+- Package: `@aurotrone/google-meet`
 - Minimum Aurotrone host: `2026.4.20`

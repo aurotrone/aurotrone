@@ -66,7 +66,7 @@ function optionValues(prompt: WizardSelectParams<unknown> | undefined) {
 }
 
 const providerSearchMessage =
-  "Model/auth provider\nProvider not listed? Find community provider plugins at https://clawhub.ai/plugins";
+  "Model/auth provider\nProvider not listed? Find community provider plugins at https://aurohub.ai/plugins";
 
 describe("promptAuthChoiceGrouped", () => {
   beforeEach(() => {
@@ -274,7 +274,7 @@ describe("promptAuthChoiceGrouped", () => {
   });
 
   it.each([true, false])(
-    "keeps the ClawHub hint on searchable provider pages through recovery and Back (featured=%s)",
+    "keeps the AuroHub hint on searchable provider pages through recovery and Back (featured=%s)",
     async (featured) => {
       const steps = featured
         ? ([

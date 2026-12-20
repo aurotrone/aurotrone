@@ -1,4 +1,4 @@
-import type { DesktopObserveResult } from "@o/gateway-protocol";
+import type { DesktopObserveResult } from "@aurotrone/gateway-protocol";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { DesktopConnectionHandle } from "./desktop-client.ts";
 import type { DesktopSizingMode } from "./desktop-panel-state.ts";

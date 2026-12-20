@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isAutomationsToolName } from "../agents/tools/automations-tool-name.js";
 import { readAutomationCreationEvent } from "../shared/automation-creation.js";
 import { readAutomationSavedDefinition } from "../shared/automation-saved-definition.js";

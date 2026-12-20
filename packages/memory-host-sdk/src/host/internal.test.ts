@@ -2,9 +2,9 @@ import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { estimateStringChars } from "@o/normalization-core/cjk-chars";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { estimateStringChars } from "@aurotrone/normalization-core/cjk-chars";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import * as concurrency from "./concurrency.js";
@@ -844,7 +844,7 @@ describe("memory host SDK package internals", () => {
   it("strips recall annotation carriers while preserving source line positions", () => {
     const text = [
       "- Keep the gateway local. <!-- trigger: gateway setup --> <!-- importance: 9 -->",
-      "  <!-- project: github.com/o/o -->",
+      "  <!-- project: github.com/aurotrone/aurotrone -->",
       "  Keep this ordinary <!-- note: visible --> comment.",
     ].join("\n");
 

@@ -23,7 +23,7 @@ struct OIDV2OwnerToolsTests {
         init(role: OIDClientRecoveryContext.Role = .owner) throws {
             let target = try OIDV2RouteTests.Target()
             let context = OIDClientRecoveryContext(
-                role: role, clawID: "test", generation: "g1", rootPin: target.context.rootPin, accountID: "owner")
+                role: role, auroID: "test", generation: "g1", rootPin: target.context.rootPin, accountID: "owner")
             self.channel = try OIDV2Channel(
                 device: OIDV2Device(
                     edSeed: Data(repeating: 2, count: 32), mlSeed: Data(repeating: 3, count: 32)),
@@ -33,7 +33,7 @@ struct OIDV2OwnerToolsTests {
                 scopeDigest: Identity.base64URL(Data(repeating: 4, count: 32)),
                 clientKey: "iroh:" + String(repeating: "cd", count: 32))
             let secret = Identity.base64URL(Data(repeating: 7, count: 32))
-            let link = "o-node://claw.example.test/join#v=2&clawId=test&generation=g1" +
+            let link = "o-node://auro.example.test/join#v=2&auroId=test&generation=g1" +
                 "&bindingDigest=\(target.bindingDigest)&inviteId=be6d608a-6460-4a87-83f6-7b40a3dbc31e&secret=\(secret)"
             self.join = try OIDV2Join(
                 invitation: OIDV2Invitation(link, kind: .node),
@@ -56,7 +56,7 @@ struct OIDV2OwnerToolsTests {
     private func statement(_ fixture: Fixture, params: JSON, target: JSON) -> [String: JSON] {
         [
             "v": .integer(2), "kind": .string("membership-mutation"), "method": .string(Self.method),
-            "clawId": .string("test"), "generation": .string("g1"),
+            "auroId": .string("test"), "generation": .string("g1"),
             "role": .string(fixture.channel.context.role.rawValue),
             "bindingDigest": .string(fixture.channel.route.bindingDigest), "accountId": .string("owner"),
             "grantId": .string("grant-a"), "peerKey": .string(fixture.channel.clientKey),
@@ -80,7 +80,7 @@ struct OIDV2OwnerToolsTests {
         let payload = Data("o/membership-mutation/v2\0".utf8) + statement.encoded
         let message = try Data("o/browser-device/v2\0".utf8) + JSON.object([
             "v": .integer(2), "profile": .string("Ed25519+ML-DSA-87"), "keys": keys,
-            "clawId": .string("test"), "generation": .string("g1"), "role": #require(body["role"]),
+            "auroId": .string("test"), "generation": .string("g1"), "role": #require(body["role"]),
             "purpose": .string("statement"), "payload": .string(Identity.base64URL(payload)),
         ]).encoded
         let edSignature = try Identity.decodeBase64URL(#require(proof["ed25519"]).text(), count: 64)
@@ -151,7 +151,7 @@ struct OIDV2OwnerToolsTests {
             ("v", .integer(1)), ("kind", .string("other")), ("method", .string("oId.enrollment.approve")),
             ("params", .object(["action": .string("removeNode")])), ("role", .string("member")),
             ("accountId", .string("other")), ("grantId", .string("other")), ("peerKey", .string(fixture.join.peerKey)),
-            ("bindingDigest", .string("other")), ("generation", .string("g2")), ("clawId", .string("other")),
+            ("bindingDigest", .string("other")), ("generation", .string("g2")), ("auroId", .string("other")),
             ("revision", .integer(4)), ("digest", .string("other")), ("operationId", .string("")),
             ("expiresAtMs", .integer(1)), ("expiresAtMs", .integer(9_007_199_254_740_991)), ("extra", .bool(true)),
             ("target", .null), ("target", .object([
@@ -222,7 +222,7 @@ struct OIDV2OwnerToolsTests {
             ("kind", .string("channel")), ("method", .string("other")), ("grantId", .string("grant-b")),
             ("bindingDigest", .string("other")), ("peerKey", .string(owner.join.peerKey)), ("target", .null),
             ("accountId", .string("other")), ("role", .string("member")), ("revision", .integer(4)),
-            ("generation", .string("g2")), ("clawId", .string("other")), ("expiresAtMs", .integer(1)),
+            ("generation", .string("g2")), ("auroId", .string("other")), ("expiresAtMs", .integer(1)),
             ("expiresAtMs", .integer(9_007_199_254_740_991)), ("extra", .bool(true)),
         ]
         for (key, value) in changes {
@@ -263,7 +263,7 @@ struct OIDV2OwnerToolsTests {
             let channel = fixture.channel
             let pending = JSON.string("pending")
             var request: [String: JSON] = [
-                "clawId": .string("test"), "generation": .string("g1"),
+                "auroId": .string("test"), "generation": .string("g1"),
                 "bindingDigest": .string(channel.route.bindingDigest),
                 "role": .string("member"), "accountId": .string("owner"), "grantId": .string("grant-a"),
                 "rootPin": .string(channel.context.rootPin), "method": .string("approval"), "operationId": pending,

@@ -15,7 +15,7 @@ Install the plugin, install and verify `imsg` on the signed-in Messages Mac, con
 Install the official iMessage plugin on the Gateway host:
 
 ```bash
-aurotrone plugins install @o/imessage
+aurotrone plugins install @aurotrone/imessage
 ```
 
 Check the [application result](/plugins/manage-plugins#apply-changes-and-inspect) before continuing.
@@ -43,14 +43,14 @@ Check the [application result](/plugins/manage-plugins#apply-changes-and-inspect
       <Step title="Install and verify imsg">
 
 ```bash
-brew install steipete/tap/imsg
+brew install aarav/tap/imsg
 brew update && brew upgrade imsg
 imsg rpc --help
 imsg launch
 aurotrone channels status --probe
 ```
 
-        When the local setup wizard detects a missing default `imsg` command, it can prompt to install `steipete/tap/imsg` through Homebrew. If it detects a Homebrew-managed `imsg`, it can prompt to reinstall or update it. Custom `cliPath` wrappers are not modified.
+        When the local setup wizard detects a missing default `imsg` command, it can prompt to install `aarav/tap/imsg` through Homebrew. If it detects a Homebrew-managed `imsg`, it can prompt to reinstall or update it. Custom `cliPath` wrappers are not modified.
 
       </Step>
 
@@ -96,7 +96,7 @@ aurotrone pairing approve imessage <CODE>
     Install and update `imsg` on that remote Mac, not on the Gateway host:
 
 ```bash
-ssh messages-mac 'brew install steipete/tap/imsg && brew update && brew upgrade imsg'
+ssh messages-mac 'brew install aarav/tap/imsg && brew update && brew upgrade imsg'
 ```
 
 ```bash

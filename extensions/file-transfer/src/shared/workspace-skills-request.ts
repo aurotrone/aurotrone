@@ -44,8 +44,8 @@ export function readWorkspaceSkillsRequest(input: unknown) {
     add(target, kind);
     for (const file of [
       "SKILL.md",
-      ".clawhub/origin.json",
-      ".clawdhub/origin.json",
+      ".aurohub/origin.json",
+      ".aurodhub/origin.json",
       ".aurotrone/source-origin.json",
     ]) {
       add(path.posix.join(target, file), kind);
@@ -116,27 +116,27 @@ export function readWorkspaceSkillsRequest(input: unknown) {
       add(plan.targetDir, "write");
       addSkill(plan.slug, "write");
       add(path.posix.join(workspaceDir, "skills"), "write");
-      for (const directory of [".clawhub", ".clawdhub"]) {
+      for (const directory of [".aurohub", ".aurodhub"]) {
         add(path.posix.join(workspaceDir, directory, "lock.json"), "write");
       }
       break;
     }
     case "recordSource":
-    case "clawhubRecordInstall":
-    case "clawhubVerifyTarget":
-    case "clawhubPreflight":
-    case "clawhubReadLock":
-    case "clawhubUpdateSlug":
-    case "clawhubUpdateTarget":
-    case "clawhubUpdateGuard":
-    case "clawhubCheckInstall":
-    case "clawhubReadFiles":
-    case "clawhubPlanRemoval": {
+    case "aurohubRecordInstall":
+    case "aurohubVerifyTarget":
+    case "aurohubPreflight":
+    case "aurohubReadLock":
+    case "aurohubUpdateSlug":
+    case "aurohubUpdateTarget":
+    case "aurohubUpdateGuard":
+    case "aurohubCheckInstall":
+    case "aurohubReadFiles":
+    case "aurohubPlanRemoval": {
       const writes =
-        params.operation === "recordSource" || params.operation === "clawhubRecordInstall";
+        params.operation === "recordSource" || params.operation === "aurohubRecordInstall";
       const kind = writes ? "write" : "read";
       add(path.posix.join(workspaceDir, "skills"), kind);
-      for (const directory of [".clawhub", ".clawdhub"]) {
+      for (const directory of [".aurohub", ".aurodhub"]) {
         add(path.posix.join(workspaceDir, directory, "lock.json"), kind);
       }
       if (writes) {

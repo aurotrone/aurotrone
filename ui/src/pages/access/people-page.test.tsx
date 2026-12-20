@@ -39,12 +39,12 @@ describe("Access page", () => {
     vi.unstubAllGlobals();
   });
 
-  it("directs unlinked owners to turn on remote access on the claw's computer", async () => {
+  it("directs unlinked owners to turn on remote access on the auro's computer", async () => {
     const { container, request } = await mountPage([linked({ linked: false })]);
     await vi.waitFor(() =>
       expect(container.textContent).toContain("Turn on remote access before inviting people."),
     );
-    expect(container.textContent).toContain("On the computer that runs this claw");
+    expect(container.textContent).toContain("On the computer that runs this auro");
     expect(container.textContent).not.toMatch(/Make reachable|Control UI/);
     expect(request).not.toHaveBeenCalledWith("oId.people", {});
   });
@@ -109,10 +109,10 @@ describe("Access page", () => {
       }),
     ]);
     await vi.waitFor(() =>
-      expect(container.querySelector('[aria-label="Existing person on this claw"]')).not.toBeNull(),
+      expect(container.querySelector('[aria-label="Existing person on this auro"]')).not.toBeNull(),
     );
     const picker = container.querySelector<HTMLSelectElement>(
-      '[aria-label="Existing person on this claw"]',
+      '[aria-label="Existing person on this auro"]',
     )!;
     expect(picker.options[0]?.textContent).toBe("Create a new person");
     picker.value = "person-mia";
@@ -138,7 +138,7 @@ describe("Access page", () => {
     button(container, "Invite someone")!.click();
     flush();
     expect(
-      container.querySelector<HTMLSelectElement>('[aria-label="Existing person on this claw"]')
+      container.querySelector<HTMLSelectElement>('[aria-label="Existing person on this auro"]')
         ?.value,
     ).toBe("");
   });
@@ -252,7 +252,7 @@ describe("Access page", () => {
       await vi.waitFor(() => expect(button(container, "Create invite link")).toBeDefined());
       expect(rolePicker(container)?.value ?? "").toBe(roles[0]?.name ?? "");
       if (roles.length === 0) {
-        expect(container.textContent).toContain("No roles are defined on this claw");
+        expect(container.textContent).toContain("No roles are defined on this auro");
         expect(button(container, "Create invite link")?.disabled).toBe(true);
       }
     },
@@ -634,7 +634,7 @@ describe("Access page", () => {
     expect(container.textContent).toContain("Mira");
   });
 
-  it("signs a removal at the claw's current seq, not the one the page last read", async () => {
+  it("signs a removal at the auro's current seq, not the one the page last read", async () => {
     const member = {
       accountId: "acct-bob",
       role: "operator",

@@ -1,5 +1,5 @@
 import "../../test/dom.setup.ts";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred } from "o/plugin-sdk/concurrency-runtime";
 import type {
   ControlUiAgentPickerProps,
@@ -326,13 +326,13 @@ it("keeps scope writer recoverable after the roster shrinks to one agent", async
 it("clears filters without changing the global agent context", async () => {
   const page = mountPage();
   page.agents([
-    { id: "main", name: "Molty" },
+    { id: "main", name: "Auro" },
     { id: "writer", name: "Writer" },
   ]);
   page.cards([
     createWorkboardCard({
       id: "main-high",
-      title: "Molty high task",
+      title: "Auro high task",
       agentId: "main",
       priority: "high",
     }),
@@ -377,7 +377,7 @@ it("clears filters without changing the global agent context", async () => {
     expect(page.container.querySelector('button[aria-label="Filters, 1 active"]')).not.toBeNull();
     expect(
       page.container.querySelector(
-        '.workboard-filter-chip--mobile button[aria-label="Remove filter: Agent: Molty"]',
+        '.workboard-filter-chip--mobile button[aria-label="Remove filter: Agent: Auro"]',
       ),
     ).not.toBeNull();
   });
@@ -389,7 +389,7 @@ it("clears filters without changing the global agent context", async () => {
   await afterWorkboardUpdate(() => {
     expect(page.container.querySelectorAll(".workboard-card")).toHaveLength(1);
     expect(page.container.querySelector(".workboard-board")?.textContent).toContain(
-      "Molty high task",
+      "Auro high task",
     );
     expect(page.container.querySelector(".workboard-board")?.textContent).not.toContain(
       "Writer urgent task",
@@ -400,14 +400,14 @@ it("clears filters without changing the global agent context", async () => {
     expect(page.container.querySelector('button[aria-label="Filters, 1 active"]')).toBeNull();
     expect(
       page.container.querySelector(
-        '.workboard-filter-chip--mobile button[aria-label="Remove filter: Agent: Molty"]',
+        '.workboard-filter-chip--mobile button[aria-label="Remove filter: Agent: Auro"]',
       ),
     ).not.toBeNull();
   });
   expect(page.workboard.state.priorityFilter.size).toBe(0);
   expectDefined(
     page.container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Remove filter: Agent: Molty"]',
+      'button[aria-label="Remove filter: Agent: Auro"]',
     ),
     "remove mobile agent scope",
   ).click();

@@ -5,7 +5,7 @@ import ai.o.app.gateway.GatewayLoadedMedia
 import ai.o.app.gateway.GatewayMediaKind
 import ai.o.app.i18n.nativeString
 import ai.o.app.takeUtf8Bytes
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
@@ -121,13 +121,13 @@ internal fun ChatFileAttachment(
 
   Surface(
     shape = RoundedCornerShape(10.dp),
-    color = ClawTheme.colors.surfaceRaised,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    color = AuroTheme.colors.surfaceRaised,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
       Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Icon(Icons.AutoMirrored.Filled.InsertDriveFile, contentDescription = null, tint = ClawTheme.colors.textMuted, modifier = Modifier.size(20.dp))
-        Text(name, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis, style = ClawTheme.type.body, color = ClawTheme.colors.text)
+        Icon(Icons.AutoMirrored.Filled.InsertDriveFile, contentDescription = null, tint = AuroTheme.colors.textMuted, modifier = Modifier.size(20.dp))
+        Text(name, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis, style = AuroTheme.type.body, color = AuroTheme.colors.text)
         if (loading) CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
       }
       Text(
@@ -138,10 +138,10 @@ internal fun ChatFileAttachment(
           downloaded != null -> nativeString("Downloaded · Ready to open or share")
           else -> nativeString("Download to open or share")
         },
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
       )
-      error?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.danger) }
+      error?.let { Text(it, style = AuroTheme.type.caption, color = AuroTheme.colors.danger) }
       Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (error != null && downloaded == null) {
           TextButton(onClick = { request(retryAction) }, enabled = resolverReady && available && !loading) {

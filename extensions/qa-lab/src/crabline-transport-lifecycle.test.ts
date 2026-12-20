@@ -1,7 +1,7 @@
 import {
   startOCrablineAdapter,
   type StartOCrablineAdapterParams,
-} from "@o/crabline";
+} from "@aurotrone/crabline";
 import { withTempDir } from "o/plugin-sdk/test-env";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createQaBusState } from "./bus-state.js";
@@ -9,8 +9,8 @@ import { telegramApi } from "./crabline-transport.test-support.js";
 import { createQaTransportAdapter } from "./qa-transport-registry.js";
 import type { QaTransportAdapter, QaTransportOutboundSequenceMatch } from "./qa-transport.js";
 
-vi.mock("@o/crabline", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/crabline")>();
+vi.mock("@aurotrone/crabline", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/crabline")>();
   return {
     ...actual,
     startOCrablineAdapter: vi.fn(actual.startOCrablineAdapter),

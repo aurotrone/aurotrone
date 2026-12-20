@@ -1,14 +1,14 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   assessFreshness,
   descriptorEvidence,
   DISCOVERY_ENDPOINTS,
   DISCOVERY_SIGNATURE_HEADER,
-  parseClawDescriptor,
+  parseAuroDescriptor,
   parseStatement,
   signDiscoveryRequest,
   verifyBindingForPin,
-  type ClawPin,
+  type AuroPin,
   type FreshnessState,
   type IrohEndpointKey,
   type SendNodeMailRequest,
@@ -40,13 +40,13 @@ export class NodeDiscoveryError extends Error {
 export async function nodeDiscoveryCall(params: {
   origin: string;
   signer: StatementSigner;
-  clawId: string;
+  auroId: string;
   endpoint: "sendNodeMail" | "getNodeDescriptor";
   body?: SendNodeMailRequest;
   signal: AbortSignal;
 }): Promise<unknown> {
   const spec = DISCOVERY_ENDPOINTS[params.endpoint];
-  const requestPath = spec.path.replace("{claw_id}", encodeURIComponent(params.clawId));
+  const requestPath = spec.path.replace("{auro_id}", encodeURIComponent(params.auroId));
   const bytes = new TextEncoder().encode(params.body ? JSON.stringify(params.body) : "");
   const signature = await signDiscoveryRequest(
     {
@@ -99,7 +99,7 @@ export async function assessNodeDescriptor(
   raw: unknown,
   context: {
     hostname: string;
-    pin: ClawPin;
+    pin: AuroPin;
     discoveryUrl: string;
     relayUrl?: string;
     stored?: FreshnessState;
@@ -108,23 +108,23 @@ export async function assessNodeDescriptor(
   },
 ): Promise<{ target: NodeV1Target; error?: Error }> {
   const invalid = new Error(
-    "Discovery returned an invalid node descriptor. Check --discovery-url with the claw owner, then join with a new link.",
+    "Discovery returned an invalid node descriptor. Check --discovery-url with the auro owner, then join with a new link.",
   );
   const descriptor = isRecord(raw) && isRecord(raw.descriptor) ? raw.descriptor : undefined;
   if (!descriptor || !isRecord(raw)) {
     throw invalid;
   }
-  let parsed = parseClawDescriptor(descriptor);
+  let parsed = parseAuroDescriptor(descriptor);
   let routingError: Error | undefined;
   if (!parsed.ok || !parseNodeRelayUrl(parsed.descriptor.relay_url)) {
     parsed = context.relayUrl
-      ? parseClawDescriptor({ ...descriptor, relay_url: context.relayUrl })
+      ? parseAuroDescriptor({ ...descriptor, relay_url: context.relayUrl })
       : parsed;
     if (!parsed.ok || !context.relayUrl) {
       throw invalid;
     }
     routingError = new Error(
-      "Discovery returned an invalid relay URL for this claw; not connecting. Ask the claw owner to check their Gateway's Aurotrone ID relay.",
+      "Discovery returned an invalid relay URL for this auro; not connecting. Ask the auro owner to check their Gateway's Aurotrone ID relay.",
     );
   }
   const evidence = descriptorEvidence(parsed.descriptor);
@@ -133,8 +133,8 @@ export async function assessNodeDescriptor(
   if (!checked.ok) {
     throw new Error(
       context.joining
-        ? `Possible claw substitution: ${checked.code}. Do not approve; obtain a new link from the owner.`
-        : `Possible claw substitution: ${checked.code}. Re-join with a new link from the owner.`,
+        ? `Possible auro substitution: ${checked.code}. Do not approve; obtain a new link from the owner.`
+        : `Possible auro substitution: ${checked.code}. Re-join with a new link from the owner.`,
     );
   }
   const freshness = await assessFreshness(
@@ -161,7 +161,7 @@ export async function assessNodeDescriptor(
     return {
       target,
       error: new Error(
-        `Cannot verify current claw membership: ${freshness.verdict.code} (${freshness.verdict.detail}). Ask the claw owner to check that their Gateway is online and connected to Aurotrone ID${context.joining ? ", then join with a new link" : ""}.`,
+        `Cannot verify current auro membership: ${freshness.verdict.code} (${freshness.verdict.detail}). Ask the auro owner to check that their Gateway is online and connected to Aurotrone ID${context.joining ? ", then join with a new link" : ""}.`,
       ),
     };
   }

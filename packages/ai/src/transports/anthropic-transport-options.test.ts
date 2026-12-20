@@ -1,4 +1,4 @@
-import type { Model } from "@o/llm-core";
+import type { Model } from "@aurotrone/llm-core";
 import { expect, it } from "vitest";
 import { resolveAnthropicTransportOptions } from "./anthropic-transport-options.js";
 

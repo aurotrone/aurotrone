@@ -1,4 +1,4 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { proxyPluginApiMethods, type OPluginApiWithoutFacades } from "./api-facades.js";
 import { pluginInstanceInvocation } from "./plugin-instance-invocation.js";
 import { getPluginValueInstance } from "./plugin-instance-scope.js";

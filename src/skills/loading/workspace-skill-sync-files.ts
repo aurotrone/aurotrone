@@ -4,9 +4,9 @@ import {
   assertDirectoryIdentitySync,
   readDirectoryIdentity,
   type DirectoryIdentity,
-} from "@o/fs-safe/advanced";
-import { sha256File } from "@o/fs-safe/durability";
-import { root, type Root } from "@o/fs-safe/root";
+} from "@aurotrone/fs-safe/advanced";
+import { sha256File } from "@aurotrone/fs-safe/durability";
+import { root, type Root } from "@aurotrone/fs-safe/root";
 import type { SkillLibraryFile } from "../../../packages/gateway-protocol/src/schema/skill-library.js";
 import { hasErrnoCode } from "../../infra/errno.js";
 import { removePathWithinRoot } from "../../infra/fs-safe-remove.js";

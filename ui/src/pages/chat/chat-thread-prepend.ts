@@ -1,4 +1,4 @@
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { MessageGroup } from "../../lib/chat/chat-types.ts";
 import { buildChatItems, type BuildChatItemsProps } from "./chat-thread-build.ts";
 import { displayChatHistory, type ChatItemsFacts } from "./chat-thread-facts.ts";

@@ -1,4 +1,4 @@
-import { coerceErrorMessage } from "@o/normalization-core";
+import { coerceErrorMessage } from "@aurotrone/normalization-core";
 import type { OStateAsyncLeaseContext } from "../state/o-state-lease.js";
 import type { OStateWorkerContext } from "../state/o-state-worker-context.types.js";
 import type { TemplateSetupFailure, TemplateSetupReport } from "./conversation.js";

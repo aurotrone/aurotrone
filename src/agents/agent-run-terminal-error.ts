@@ -1,4 +1,4 @@
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import type { AgentRunTerminalOutcome } from "./agent-run-terminal-outcome.types.js";
 
 export class AgentRunTerminalOutcomeError extends Error {

@@ -1,4 +1,4 @@
-import { createInMemorySessionStore } from "@o/acp-core/session";
+import { createInMemorySessionStore } from "@aurotrone/acp-core/session";
 import { assert, expect, vi, type Mock } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import type { GatewayClient } from "../gateway/client.js";

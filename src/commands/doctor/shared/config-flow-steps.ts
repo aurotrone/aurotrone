@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { note } from "../../../../packages/terminal-core/src/note.js";
 import {
   getDeferredPluginMigrationConfigFacts,

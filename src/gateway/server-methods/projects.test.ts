@@ -265,7 +265,7 @@ test.each(["registered", "cloned"] as const)(
           ? await registerClonedProjectRegistry({
               path: outside,
               name: "Shared clone",
-              originUrl: "https://github.com/o/o.git",
+              originUrl: "https://github.com/aurotrone/aurotrone.git",
             })
           : await registerProjectRegistry({ path: outside });
       mockRepositoryVisibility({ "o/o": "public" });
@@ -453,7 +453,7 @@ test("projects.list exposes safe repository identity at read scope and checkout 
     const privateRepo = await initializeRepository(
       state.root,
       "org-private",
-      "https://github.com/o/oorg.git",
+      "https://github.com/aurotrone/aurotroneorg.git",
     );
     await registerProjectRegistry({ path: privateRepo, name: "Org private" });
     mockRepositoryVisibility({ "o/o": "public", "o/oorg": "private" });
@@ -494,13 +494,13 @@ test("projects.list exposes safe repository identity at read scope and checkout 
             {
               id: "org-private",
               repoRoot: privateRepo,
-              originUrl: "https://github.com/o/oorg.git",
+              originUrl: "https://github.com/aurotrone/aurotroneorg.git",
               repositoryIdentity: "o/oorg",
             },
             {
               id: "registered",
               repoRoot: repo,
-              originUrl: "https://github.com/o/o.git",
+              originUrl: "https://github.com/aurotrone/aurotrone.git",
               repositoryIdentity: "o/o",
             },
           ],
@@ -761,7 +761,7 @@ test("projects.rename renames a registry project in place and rejects other targ
         id: project.id,
         displayName: "Handbook",
         repoRoot: repo,
-        originUrl: "https://github.com/o/o.git",
+        originUrl: "https://github.com/aurotrone/aurotrone.git",
         source: "registered",
       },
       error: undefined,
@@ -803,7 +803,7 @@ test("projects.add returns an existing project for the same canonical remote", a
 
     expect(
       await invoke("projects.add", {
-        gitUrl: "https://github.com/o/o.git",
+        gitUrl: "https://github.com/aurotrone/aurotrone.git",
       }),
     ).toEqual({ ok: true, payload: existing, error: undefined });
   });

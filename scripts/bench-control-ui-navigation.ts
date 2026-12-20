@@ -4,7 +4,7 @@ import { mkdir, readdir, readFile, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { chromium, type CDPSession, type Locator, type Page } from "playwright";
 import { selectControlUiRoutePreloads } from "../src/gateway/control-ui-route-preloads.ts";
 import { createEmptyCostUsageTotals } from "../src/infra/session-cost-usage-totals.ts";
@@ -316,14 +316,14 @@ function createFixture(buildId: string, version: string) {
   const fixture = createInteractionFixture(buildId, version);
   const config = {
     ...fixture.methodResponses["config.get"].config,
-    gateway: { controlUi: { experimental: { templates: true, claws: true } } },
+    gateway: { controlUi: { experimental: { templates: true, auros: true } } },
   };
   return {
     ...fixture,
     featureMethods: [
       ...defaultControlUiFeatureMethods,
       "templates.catalog.search",
-      "claws.catalog.search",
+      "auros.catalog.search",
     ],
     methodResponses: {
       ...fixture.methodResponses,
@@ -334,7 +334,7 @@ function createFixture(buildId: string, version: string) {
         raw: JSON.stringify(config),
       },
       "templates.catalog.search": { entries: [] },
-      "claws.catalog.search": { entries: [] },
+      "auros.catalog.search": { entries: [] },
       "sessions.usage": {
         updatedAt: 1_800_000_000_000,
         startDate: "2026-10-01",

@@ -10,7 +10,7 @@ describe("readPluginInstallPolicyWarning", () => {
         targetName: " o-kitchen-sink-fixture ",
         targetType: "plugin",
         requestMode: "install",
-        reason: " ClawScan found issues to review. ",
+        reason: " AuroScan found issues to review. ",
         findings: [
           {
             ruleId: "semgrep-finding",
@@ -29,7 +29,7 @@ describe("readPluginInstallPolicyWarning", () => {
       targetName: "o-kitchen-sink-fixture",
       targetType: "plugin",
       requestMode: "install",
-      reason: "ClawScan found issues to review.",
+      reason: "AuroScan found issues to review.",
       findings: [
         {
           ruleId: "semgrep-finding",

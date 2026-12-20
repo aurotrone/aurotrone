@@ -1,5 +1,5 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { SecretsResolveResult } from "../../packages/gateway-protocol/src/schema/secrets.js";
 import {
   cloneConfigWithResolutionFacts,

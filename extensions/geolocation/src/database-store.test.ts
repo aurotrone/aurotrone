@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
-import { configureFsSafeNative, getFsSafeNativeConfig } from "@o/fs-safe/config";
+import { configureFsSafeNative, getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { resolveGeolocationSettings } from "./config.js";

@@ -3,7 +3,7 @@ import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { MAX_TIMER_TIMEOUT_MS } from "o/plugin-sdk/number-runtime";
 import { createNonExitingRuntimeEnv } from "o/plugin-sdk/plugin-test-runtime";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { FeishuConfigSchema } from "./config-schema.js";
 import { resolveStartupProbeTimeoutMs } from "./monitor-startup-timeout.js";
 import { cleanupFeishuMonitorStateForTests } from "./monitor.cleanup.test-helpers.js";
@@ -68,7 +68,7 @@ beforeEach(() => {
   createFeishuDurableIngressMock.mockReset().mockReturnValue(undefined);
 });
 
-function buildMultiAccountWebsocketConfig(accountIds: string[]): ClawdbotConfig {
+function buildMultiAccountWebsocketConfig(accountIds: string[]): AurotroneConfig {
   return {
     channels: {
       feishu: {
@@ -86,7 +86,7 @@ function buildMultiAccountWebsocketConfig(accountIds: string[]): ClawdbotConfig 
         ),
       },
     },
-  } as ClawdbotConfig;
+  } as AurotroneConfig;
 }
 
 afterEach(async () => {

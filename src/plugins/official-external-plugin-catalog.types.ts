@@ -149,7 +149,7 @@ export type OfficialExternalPluginCatalogSourceProfile =
       registry?: string;
     }
   | {
-      type: "clawhub";
+      type: "aurohub";
       baseUrl?: string;
     }
   | {

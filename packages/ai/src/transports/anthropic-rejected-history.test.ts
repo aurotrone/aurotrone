@@ -1,4 +1,4 @@
-import type { Context } from "@o/llm-core";
+import type { Context } from "@aurotrone/llm-core";
 import { expect, it } from "vitest";
 import { makeUserMessage } from "../../../../test/helpers/user-message.js";
 import { createZeroUsage } from "../usage.test-support.js";

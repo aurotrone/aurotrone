@@ -1,5 +1,5 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { FastMode, SkillStatusReport } from "../../api/types.ts";
 import { resolveAgentSkillsFilter } from "../../lib/agents/display.ts";
 import {

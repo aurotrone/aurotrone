@@ -1,18 +1,18 @@
 {
-  "name": "@o/searxng-plugin",
+  "name": "@aurotrone/searxng-plugin",
   "version": "2026.12.15",
   "description": "Aurotrone SearXNG plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/searxng-plugin",
-      "npmSpec": "@o/searxng-plugin",
+      "aurohubSpec": "aurohub:@aurotrone/searxng-plugin",
+      "npmSpec": "@aurotrone/searxng-plugin",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.6.9",
       "allowInvalidConfigRecovery": true
@@ -25,12 +25,12 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   }
 }

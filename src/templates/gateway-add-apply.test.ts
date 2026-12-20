@@ -7,7 +7,7 @@ import type { OConfig } from "../config/types.o.js";
 import type { StatelessTemplateAddOptions } from "./add-stateless.js";
 import { TemplateAddMutationError } from "./add.js";
 import { TemplatesDisabledError } from "./availability.js";
-import type { ClawHubTemplateTrust, withResolvedClawHubSource } from "./clawhub-source.js";
+import type { AuroHubTemplateTrust, withResolvedAuroHubSource } from "./aurohub-source.js";
 import {
   applyTemplateAddForGateway,
   TemplateGatewayPlanBlockedError,
@@ -31,8 +31,8 @@ const mocks = vi.hoisted(() => ({
   configuredAccess: vi.fn(),
 }));
 
-// mock-isolation: Add receives a fixed Template source without contacting ClawHub.
-vi.mock("./clawhub-source.js", () => ({ withResolvedClawHubSource: mocks.resolve }));
+// mock-isolation: Add receives a fixed Template source without contacting AuroHub.
+vi.mock("./aurohub-source.js", () => ({ withResolvedAuroHubSource: mocks.resolve }));
 // mock-isolation: Lease acquisition is controlled to test Add admission boundaries.
 vi.mock("../state/o-state-lease.js", () => ({ withOStateLeaseAsync: mocks.lease }));
 // mock-isolation: Plugin lease acquisition must be observable without a live owner.
@@ -60,7 +60,7 @@ vi.mock("./gateway-plugin-consent.js", () => ({ bindTemplatePluginInstallConsent
 // mock-isolation: The real Add mutates shared state; these tests observe handoff decisions.
 vi.mock("./add-stateless.js", () => ({ applyTemplateAddPlanStateless: mocks.apply }));
 
-const coordinate = { packageName: "@o/workflow-operator", version: "1.0.0" };
+const coordinate = { packageName: "@aurotrone/workflow-operator", version: "1.0.0" };
 const source = {
   manifest: { agent: { id: "workflow-operator" } },
   source: { packageRoot: "/tmp/extracted" },
@@ -68,11 +68,11 @@ const source = {
 const persistedSource = {
   source: { packageRoot: "/tmp/verified-cache" },
 } as Extract<TemplateReadResult, { ok: true }>;
-const trust: ClawHubTemplateTrust = {
+const trust: AuroHubTemplateTrust = {
   riskAcknowledgementRequired: false,
   trustRecord: {
-    clawhubTrustDisposition: "clean",
-    clawhubTrustCheckedAt: "2026-09-30T00:00:00.000Z",
+    aurohubTrustDisposition: "clean",
+    aurohubTrustCheckedAt: "2026-09-30T00:00:00.000Z",
   },
 };
 const plan = {
@@ -119,7 +119,7 @@ const projected: TemplateLifecyclePlanResult = {
 };
 const skillReview = {
   actionId: "skill:@community/triage",
-  source: "clawhub" as const,
+  source: "aurohub" as const,
   ref: "@community/triage",
   version: "1.0.0",
   integrity: "sha256:artifact",
@@ -184,7 +184,7 @@ function expectNoAgentLease() {
 beforeEach(() => {
   vi.resetAllMocks();
   mocks.resolve.mockImplementation(
-    async (input: Parameters<typeof withResolvedClawHubSource>[0]) => ({
+    async (input: Parameters<typeof withResolvedAuroHubSource>[0]) => ({
       value: await input.run(source, trust, mocks.persist),
       ...trust,
     }),
@@ -308,7 +308,7 @@ describe("Gateway Template Add application", () => {
       packages: [
         {
           kind: "skill",
-          source: "clawhub",
+          source: "aurohub",
           ref: "@fixture/helper",
           status: "complete",
           relationship: "referenced",
@@ -408,7 +408,7 @@ describe("Gateway Template Add application", () => {
       (
         _plan: TemplateAddPlan,
         _source: typeof source,
-        _trust: ClawHubTemplateTrust,
+        _trust: AuroHubTemplateTrust,
         current: OConfig,
       ) => (current === config ? projected : { ...projected, planIntegrity: "sha256:changed" }),
     );
@@ -568,7 +568,7 @@ describe("Gateway Template Add application", () => {
     });
 
     await expect(applyReviewed()).rejects.toThrow(TemplateGatewayPlanBlockedError);
-    await expect(applyReviewed()).rejects.toThrow("A required skill is unavailable from ClawHub");
+    await expect(applyReviewed()).rejects.toThrow("A required skill is unavailable from AuroHub");
     expectNoAgentLease();
     expect(mocks.persist).not.toHaveBeenCalled();
   });
@@ -625,7 +625,7 @@ describe("Gateway Template Add application", () => {
     const input = applyInput();
     const acknowledgement = {
       actionId: skillReview.actionId,
-      source: "clawhub" as const,
+      source: "aurohub" as const,
       ref: skillReview.ref,
       reviewToken: skillReview.reviewToken,
       acknowledgeRiskWarning: true as const,

@@ -2,7 +2,7 @@ import {
   identityHasStableSessionId,
   isSessionIdentityPending,
   resolveSessionIdentityFromMeta,
-} from "@o/acp-core/runtime/session-identity";
+} from "@aurotrone/acp-core/runtime/session-identity";
 import type { OConfig } from "../../config/types.o.js";
 import { logVerbose } from "../../globals.js";
 import type {

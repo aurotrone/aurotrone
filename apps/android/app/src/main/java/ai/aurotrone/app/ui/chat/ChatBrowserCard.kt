@@ -4,8 +4,8 @@ import ai.o.app.NodeRuntime
 import ai.o.app.chat.ChatBrowserTab
 import ai.o.app.i18n.nativeString
 import ai.o.app.ui.ControlUiWebView
-import ai.o.app.ui.design.ClawPlainIconButton
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroPlainIconButton
+import ai.o.app.ui.design.AuroTheme
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -75,9 +75,9 @@ internal fun ChatBrowserCard(
   val url = remember(page, identity) { page?.let { chatBrowserUrl(it.baseUrl, sessionKey, tab) } }
   BackHandler(enabled = expanded) { expanded = false }
   Surface(
-    shape = RoundedCornerShape(ClawTheme.radii.sheet),
-    color = ClawTheme.colors.surfaceRaised,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    shape = RoundedCornerShape(AuroTheme.radii.sheet),
+    color = AuroTheme.colors.surfaceRaised,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
     modifier = Modifier.fillMaxWidth(),
   ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -86,24 +86,24 @@ internal fun ChatBrowserCard(
         verticalAlignment = Alignment.CenterVertically,
       ) {
         Column(Modifier.weight(1f)) {
-          Text(nativeString("Agent browser"), style = ClawTheme.type.body, color = ClawTheme.colors.text)
+          Text(nativeString("Agent browser"), style = AuroTheme.type.body, color = AuroTheme.colors.text)
           tab.title?.takeIf { it.isNotBlank() }?.let { title ->
             Text(
               title,
-              style = ClawTheme.type.caption,
-              color = ClawTheme.colors.textMuted,
+              style = AuroTheme.type.caption,
+              color = AuroTheme.colors.textMuted,
               maxLines = 1,
               overflow = TextOverflow.Ellipsis,
             )
           }
         }
-        ClawPlainIconButton(
+        AuroPlainIconButton(
           icon = if (expanded) Icons.Default.ExpandMore else Icons.Default.ExpandLess,
           contentDescription = if (expanded) nativeString("Collapse browser") else nativeString("Control browser"),
           onClick = { expanded = !expanded },
           enabled = connected && canControl && page?.browserFocusAvailable == true,
         )
-        ClawPlainIconButton(
+        AuroPlainIconButton(
           icon = Icons.Default.Close,
           contentDescription = nativeString("Close"),
           onClick = onClose,
@@ -120,8 +120,8 @@ internal fun ChatBrowserCard(
         Text(
           notice,
           modifier = Modifier.padding(12.dp),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
         )
       } else if (page != null && url != null) {
         key(page, url) {

@@ -1,4 +1,4 @@
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { readInheritedThrough } from "../config/sessions/transcript-header.js";
 import { projectTranscriptNavigationFields } from "../config/sessions/transcript-navigation-fields.js";
 import {

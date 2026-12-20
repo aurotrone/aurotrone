@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isRecord as isObjectRecord } from "@o/normalization-core/record-coerce";
+import { isRecord as isObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { tryReadJson, writeJson } from "./json-files.js";
 
 export async function sanitizeManifestForNpmInstall(

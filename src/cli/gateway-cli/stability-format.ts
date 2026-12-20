@@ -1,4 +1,4 @@
-import { formatByteSize } from "@o/normalization-core";
+import { formatByteSize } from "@aurotrone/normalization-core";
 import type { DiagnosticStabilityEventRecord } from "../../logging/diagnostic-stability.js";
 
 export function formatStabilityBytes(value: number | undefined): string {

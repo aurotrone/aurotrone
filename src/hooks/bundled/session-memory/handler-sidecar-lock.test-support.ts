@@ -72,7 +72,7 @@ async function holdLock(memory: string) {
       "--eval",
       `import fs from "node:fs/promises";
        import path from "node:path";
-       import { acquireFileLock } from "@o/fs-safe/file-lock";
+       import { acquireFileLock } from "@aurotrone/fs-safe/file-lock";
        const memory = process.argv[1];
        const lock = await acquireFileLock(path.join(memory, ".session-memory"), {
          retry: { retries: 0 },

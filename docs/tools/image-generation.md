@@ -126,7 +126,7 @@ Run `aurotrone infer image providers` to see providers on this host.
 
 | Provider id         | Plugin                                                    | Availability                                                    |
 | ------------------- | --------------------------------------------------------- | --------------------------------------------------------------- |
-| `clawrouter`        | [clawrouter](/plugins/reference/clawrouter)               | Included in Aurotrone                                            |
+| `aurorouter`        | [aurorouter](/plugins/reference/aurorouter)               | Included in Aurotrone                                            |
 | `comfy`             | [comfy](/plugins/reference/comfy)                         | [Install separately](/plugins/reference/comfy#distribution)     |
 | `deepinfra`         | [deepinfra](/plugins/reference/deepinfra)                 | [Install separately](/plugins/reference/deepinfra#distribution) |
 | `fal`               | [fal](/plugins/reference/fal)                             | Included in Aurotrone                                            |

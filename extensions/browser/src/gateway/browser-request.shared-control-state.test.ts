@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { afterEach, expect, it, vi } from "vitest";
 import { makeRequest, deferredOperation } from "./browser-request.test-support.js";

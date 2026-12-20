@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { Command } from "commander";
 import { afterAll, afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { awaitGateBeforeSettlement } from "../../test/helpers/promise.js";
@@ -367,7 +367,7 @@ it.each(["process.env", "config", "runtime"] as const)(
       autoEnableWhenConfiguredProviders: [plugin.id],
     });
     writeJson(path.join(plugin.dir, "package.json"), {
-      name: "@o/cli-inputs",
+      name: "@aurotrone/cli-inputs",
       aurotrone: {
         extensions: ["./index.cjs"],
         channel: { id: plugin.id, configuredState: { env: { allOf: ["CLI_INPUTS_TOKEN"] } } },

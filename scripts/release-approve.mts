@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isDirectRunUrl } from "./lib/direct-run.mjs";
 
 const ENVIRONMENTS = ["npm-release", "mac-release"] as const;

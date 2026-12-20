@@ -1,5 +1,5 @@
 import { serialize } from "node:v8";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export const JSON_FIELD_TRANSFER_BYTES = 64 * 1024;
 const STRING_CHARS = 8 * 1024;

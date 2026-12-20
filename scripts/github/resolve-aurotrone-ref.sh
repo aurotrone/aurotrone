@@ -5,7 +5,7 @@ if [[ ${OSTYPE:-} == darwin* && $BASH != /bin/bash ]] && ((BASH_VERSINFO[0] > 5 
 fi
 set -euo pipefail
 
-REMOTE_URL="${AUROTRONE_REF_REMOTE:-https://github.com/o/o.git}"
+REMOTE_URL="${AUROTRONE_REF_REMOTE:-https://github.com/aurotrone/aurotrone.git}"
 REF=""
 EXPECTED_SHA=""
 FALLBACK_OK=0

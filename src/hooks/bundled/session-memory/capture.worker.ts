@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readSessionTranscriptBoundedMessageTailPageFromProjection } from "../../../config/sessions/session-accessor.sqlite-active-events-read.js";
 import { withCurrentProjectionSnapshot } from "../../../config/sessions/session-accessor.sqlite-active-projection.js";
 import type {

@@ -40,11 +40,11 @@ class MascotAnimatorTest {
   }
 
   @Test
-  fun workingCycleSeatsHatSwingsClawAndShowsWorkEffects() {
+  fun workingCycleSeatsHatSwingsAuroAndShowsWorkEffects() {
     val animator = MascotAnimator(seed = 7uL)
     animator.setMood(MascotMood.Working, 0.0)
-    var minRightClaw = Double.POSITIVE_INFINITY
-    var maxRightClaw = Double.NEGATIVE_INFINITY
+    var minRightAuro = Double.POSITIVE_INFINITY
+    var maxRightAuro = Double.NEGATIVE_INFINITY
     var seatedHat = false
     var sawSparks = false
     var sawSweat = false
@@ -52,15 +52,15 @@ class MascotAnimatorTest {
     repeat(2_001) { frame ->
       val time = frame / 100.0
       val pose = animator.poseAt(time)
-      minRightClaw = minOf(minRightClaw, pose.rightClawDegrees)
-      maxRightClaw = maxOf(maxRightClaw, pose.rightClawDegrees)
+      minRightAuro = minOf(minRightAuro, pose.rightAuroDegrees)
+      maxRightAuro = maxOf(maxRightAuro, pose.rightAuroDegrees)
       seatedHat = seatedHat || (time >= 1.0 && pose.hardHat >= 0.99)
       sawSparks = sawSparks || pose.effect == MascotEffect.Sparks
       sawSweat = sawSweat || pose.effect == MascotEffect.Sweat
     }
 
     assertTrue("hard hat never seated", seatedHat)
-    assertTrue("hammer swing was ${maxRightClaw - minRightClaw}°", maxRightClaw - minRightClaw > 25.0)
+    assertTrue("hammer swing was ${maxRightAuro - minRightAuro}°", maxRightAuro - minRightAuro > 25.0)
     assertTrue("impact sparks never appeared", sawSparks)
     assertTrue("wipe-brow sweat never appeared", sawSweat)
   }
@@ -73,7 +73,7 @@ class MascotAnimatorTest {
     animator.setMood(MascotMood.Thinking, 0.95)
 
     val afterWaveCancellation = animator.poseAt(1.0)
-    assertEquals(0.0, afterWaveCancellation.rightClawDegrees, 0.000_001)
+    assertEquals(0.0, afterWaveCancellation.rightAuroDegrees, 0.000_001)
 
     animator.setMood(MascotMood.Working, 1.1)
     assertTrue(animator.poseAt(1.3).hardHat < 1.0)
@@ -90,12 +90,12 @@ class MascotAnimatorTest {
 
     val working = staticPose(MascotMood.Working)
     assertEquals(1.0, working.hardHat, 0.0)
-    assertEquals(-28.0, working.rightClawDegrees, 0.0)
+    assertEquals(-28.0, working.rightAuroDegrees, 0.0)
 
     val celebrating = staticPose(MascotMood.Celebrating)
     assertEquals(0.8, celebrating.happyEyes, 0.0)
-    assertEquals(30.0, celebrating.leftClawDegrees, 0.0)
-    assertEquals(-30.0, celebrating.rightClawDegrees, 0.0)
+    assertEquals(30.0, celebrating.leftAuroDegrees, 0.0)
+    assertEquals(-30.0, celebrating.rightAuroDegrees, 0.0)
 
     val sad = staticPose(MascotMood.Sad)
     assertEquals(0.75, sad.antennaDroop, 0.0)
@@ -111,14 +111,14 @@ class MascotAnimatorTest {
     val pose =
       MascotPose(
         floatOffset = 100.0,
-        leftClawDegrees = -100.0,
-        rightClawDegrees = 100.0,
+        leftAuroDegrees = -100.0,
+        rightAuroDegrees = 100.0,
         bodyStretch = 9.0,
       ).clamp()
 
     assertEquals(2.0, pose.floatOffset, 0.0)
-    assertEquals(-45.0, pose.leftClawDegrees, 0.0)
-    assertEquals(45.0, pose.rightClawDegrees, 0.0)
+    assertEquals(-45.0, pose.leftAuroDegrees, 0.0)
+    assertEquals(45.0, pose.rightAuroDegrees, 0.0)
     assertEquals(1.05, pose.bodyStretch, 0.0)
   }
 
@@ -131,8 +131,8 @@ class MascotAnimatorTest {
     assertTrue(location, pose.floatOffset in -12.0..2.0)
     assertTrue(location, pose.antennaDegrees in -14.0..14.0)
     assertTrue(location, pose.antennaDroop in 0.0..1.0)
-    assertTrue(location, pose.leftClawDegrees in -45.0..45.0)
-    assertTrue(location, pose.rightClawDegrees in -45.0..45.0)
+    assertTrue(location, pose.leftAuroDegrees in -45.0..45.0)
+    assertTrue(location, pose.rightAuroDegrees in -45.0..45.0)
     assertTrue(location, pose.eyeGlowAlpha in 0.0..1.0)
     assertTrue(location, pose.glowScale in 0.5..1.6)
     assertTrue(location, pose.leftEyeOpenness in 0.0..1.0)

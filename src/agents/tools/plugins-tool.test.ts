@@ -81,7 +81,7 @@ it.each([
   {
     args: {
       action: "install",
-      source: "clawhub",
+      source: "aurohub",
       packageName: "local-tool",
       version: "1.0.0",
       expectedPluginId: "local-tool",
@@ -89,7 +89,7 @@ it.each([
     },
     method: "plugins.install",
     params: {
-      source: "clawhub",
+      source: "aurohub",
       packageName: "local-tool",
       version: "1.0.0",
       expectedPluginId: "local-tool",

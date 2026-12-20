@@ -1,7 +1,7 @@
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from "node:crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
-import { CONTROL_UI_PUBLIC_SESSION_SHARE_TOKEN_MAX_LENGTH } from "@o/session-url-contract/public-share";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
+import { CONTROL_UI_PUBLIC_SESSION_SHARE_TOKEN_MAX_LENGTH } from "@aurotrone/session-url-contract/public-share";
 import {
   loadDeviceIdentityIfPresentAsync,
   loadOrCreateProcessDeviceIdentityAsync,

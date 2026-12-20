@@ -236,7 +236,7 @@ async function bundleFixture(callerWorkflowPath = workflowPath, npmDistTag = "be
     tarballName,
     tarballSha256: hash(bytes),
   });
-  const corePackage = packageEntry("@o/ai", "o-ai-2026.8.1.tgz", aiTarball);
+  const corePackage = packageEntry("@aurotrone/ai", "o-ai-2026.8.1.tgz", aiTarball);
   const manifest = {
     schema: "o.npm-package-bundle/v1",
     producer,
@@ -815,17 +815,17 @@ it.each([true, false])(
   "prepares a legacy root shrinkwrap before sealing (has shrinkwrap=%s)",
   (hasShrinkwrap) => {
     const version = "2026.7.34";
-    const fixture = packageSourceFixture(version, undefined, { "@o/ai": version });
-    fixture.write("packages/ai/package.json", { name: "@o/ai", version });
+    const fixture = packageSourceFixture(version, undefined, { "@aurotrone/ai": version });
+    fixture.write("packages/ai/package.json", { name: "@aurotrone/ai", version });
     if (hasShrinkwrap) {
-      fixture.write("npm-shrinkwrap.json", runtimeLock("@o/ai", "2026.7.33"));
+      fixture.write("npm-shrinkwrap.json", runtimeLock("@aurotrone/ai", "2026.7.33"));
     }
     const prepareRootShrinkwrap = vi.fn(({ aiTarballPath }: { aiTarballPath: string }) => {
       expect(existsSync(aiTarballPath)).toBe(true);
       const shrinkwrapPath = join(fixture.sourceDir, "npm-shrinkwrap.json");
       const shrinkwrap = JSON.parse(readFileSync(shrinkwrapPath, "utf8"));
-      shrinkwrap.packages[""].dependencies["@o/ai"] = version;
-      shrinkwrap.packages["node_modules/@o/ai"].version = version;
+      shrinkwrap.packages[""].dependencies["@aurotrone/ai"] = version;
+      shrinkwrap.packages["node_modules/@aurotrone/ai"].version = version;
       writeJson(shrinkwrapPath, shrinkwrap);
     });
 
@@ -949,7 +949,7 @@ it.each([
     generatedAt: "2026-08-01T00:00:00Z",
     sourceSha: scenario === "wrong source" ? "f".repeat(40) : sourceSha,
     packageVersion: fixture.manifest.packageVersion,
-    packages: [{ name: "@o/acpx", version: fixture.manifest.packageVersion }],
+    packages: [{ name: "@aurotrone/acpx", version: fixture.manifest.packageVersion }],
   };
   const proof = await qualificationFixture(
     fixture.descriptor,

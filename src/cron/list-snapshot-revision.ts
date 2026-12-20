@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { sha256StableValue } from "@o/normalization-core/node-crypto";
+import { sha256StableValue } from "@aurotrone/normalization-core/node-crypto";
 import { freezeTrustedJsonSnapshot } from "../shared/immutable-data.js";
 import type { CronJob } from "./types.js";
 

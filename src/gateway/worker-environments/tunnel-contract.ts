@@ -10,7 +10,7 @@ import type {
   WorkerWorkspaceApplyResult,
   WorkerWorkspaceReconciliationJournalAdapter,
 } from "./workspace-reconcile.js";
-export type { WorkerTunnelStatus } from "@o/gateway-protocol";
+export type { WorkerTunnelStatus } from "@aurotrone/gateway-protocol";
 
 export const RETRYABLE_NODE_WORKER_TRANSPORT_CODES: ReadonlySet<string> = new Set([
   "DISCONNECTED",

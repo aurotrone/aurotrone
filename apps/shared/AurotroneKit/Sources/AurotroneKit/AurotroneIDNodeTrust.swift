@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 
 public struct OIDNodeTrustState: Codable, Sendable, Equatable {
-    public let clawID: String
+    public let auroID: String
     public let rootFingerprint: String
     public let bindingSequence: Int64
     public let snapshotSequence: Int64
@@ -12,7 +12,7 @@ public struct OIDNodeTrustState: Codable, Sendable, Equatable {
     public let bindingGatewayKey: String?
 
     public init(
-        clawID: String,
+        auroID: String,
         rootFingerprint: String,
         bindingSequence: Int64,
         snapshotSequence: Int64,
@@ -21,7 +21,7 @@ public struct OIDNodeTrustState: Codable, Sendable, Equatable {
         snapshotGatewayKey: String? = nil,
         bindingGatewayKey: String? = nil)
     {
-        self.clawID = clawID
+        self.auroID = auroID
         self.rootFingerprint = rootFingerprint
         self.bindingSequence = bindingSequence
         self.snapshotSequence = snapshotSequence
@@ -36,7 +36,7 @@ public struct OIDNodeTrustState: Codable, Sendable, Equatable {
     public func clampedLegacy() -> Self {
         guard self.snapshotGatewayKey == nil else { return self }
         return .init(
-            clawID: self.clawID,
+            auroID: self.auroID,
             rootFingerprint: self.rootFingerprint,
             bindingSequence: self.bindingSequence,
             snapshotSequence: 0,
@@ -89,7 +89,7 @@ enum OIDNodeTrust {
         try self.assess(
             response: response,
             hostname: link.hostname,
-            pin: (link.clawID, link.rootFingerprint),
+            pin: (link.auroID, link.rootFingerprint),
             discoveryOrigin: discoveryOrigin,
             listed: (peerKey, .node),
             previous: previous,
@@ -108,7 +108,7 @@ enum OIDNodeTrust {
         try self.assess(
             response: response,
             hostname: hostname,
-            pin: (previous.clawID, previous.rootFingerprint),
+            pin: (previous.auroID, previous.rootFingerprint),
             discoveryOrigin: discoveryOrigin,
             listed: (peerKey, .node),
             previous: previous,
@@ -118,7 +118,7 @@ enum OIDNodeTrust {
     static func assessDevice(
         response: Data,
         hostname: String,
-        pin: (clawID: String, rootFingerprint: String),
+        pin: (auroID: String, rootFingerprint: String),
         discoveryOrigin: URL,
         listed: (peerKey: String, admission: OIDAdmission),
         previous: OIDNodeTrustState?,
@@ -137,7 +137,7 @@ enum OIDNodeTrust {
     static func verifiedSnapshotSequence(
         response: Data,
         hostname: String,
-        clawID: String,
+        auroID: String,
         rootFingerprint: String,
         discoveryOrigin: URL,
         previous: OIDNodeTrustState?,
@@ -146,7 +146,7 @@ enum OIDNodeTrust {
         try self.assess(
             response: response,
             hostname: hostname,
-            pin: (clawID, rootFingerprint),
+            pin: (auroID, rootFingerprint),
             discoveryOrigin: discoveryOrigin,
             listed: ("", nil),
             previous: previous,
@@ -157,7 +157,7 @@ enum OIDNodeTrust {
     static func assess(
         response: Data,
         hostname expectedHostname: String,
-        pin: (clawID: String, rootFingerprint: String),
+        pin: (auroID: String, rootFingerprint: String),
         discoveryOrigin: URL,
         listed: (peerKey: String, admission: OIDAdmission?),
         previous: OIDNodeTrustState?,
@@ -166,13 +166,13 @@ enum OIDNodeTrust {
         guard now >= 0, now <= 9_007_199_254_740_991 else { throw OIDNodeEnrollmentError.malformed }
         let response = try OIDCanonicalJSON.parse(response).fields(["descriptor", "snapshot"])
         let descriptor = try response["descriptor"]!.fields([
-            "v", "claw_id", "transport", "relay_url", "root_pub", "binding", "published_at",
+            "v", "auro_id", "transport", "relay_url", "root_pub", "binding", "published_at",
         ], optional: ["reset"])
         try self.version(descriptor["v"]!)
         guard try descriptor["transport"]!.text() == "iroh" else { throw OIDNodeEnrollmentError.malformed }
         if let reset = descriptor["reset"] { try self.validateReset(reset) }
-        let claw = try identifier(descriptor["claw_id"]!)
-        guard claw == pin.clawID else { throw OIDNodeEnrollmentError.wrongClaw }
+        let auro = try identifier(descriptor["auro_id"]!)
+        guard auro == pin.auroID else { throw OIDNodeEnrollmentError.wrongAuro }
         let root = try key(descriptor["root_pub"]!, prefix: "ed25519:")
         let rootBytes = try OIDNodeIdentity.unhex(root, prefix: "ed25519:")
         guard "fp:" + OIDNodeIdentity.hex(SHA256.hash(data: rootBytes)) == pin.rootFingerprint else {
@@ -182,7 +182,7 @@ enum OIDNodeTrust {
         _ = try descriptor["published_at"]!.number()
         let binding = try envelope(descriptor["binding"]!, type: "ServerBinding", signer: root)
         let body = try binding.fields([
-            "claw_id",
+            "auro_id",
             "hostname",
             "k_srv",
             "k_gw",
@@ -190,7 +190,7 @@ enum OIDNodeTrust {
             "root_epoch",
             "issued_at",
         ])
-        guard try self.identifier(body["claw_id"]!) == claw else { throw OIDNodeEnrollmentError.wrongClaw }
+        guard try self.identifier(body["auro_id"]!) == auro else { throw OIDNodeEnrollmentError.wrongAuro }
         let hostname = try body["hostname"]!.text()
         guard OIDNodeEnrollmentLink.validHostname(hostname), hostname == expectedHostname else {
             throw OIDNodeEnrollmentError.wrongHost
@@ -201,13 +201,13 @@ enum OIDNodeTrust {
         guard try body["root_epoch"]!.number() == 1 else { throw OIDNodeEnrollmentError.malformed }
         _ = try body["issued_at"]!.number()
         if let previous {
-            guard previous.clawID == claw, previous.rootFingerprint == pin.rootFingerprint else {
+            guard previous.auroID == auro, previous.rootFingerprint == pin.rootFingerprint else {
                 throw OIDNodeEnrollmentError.rootMismatch
             }
             guard bindingSequence >= previous.bindingSequence else { throw OIDNodeEnrollmentError.rollback }
         }
         let pinned = OIDNodeTrustState(
-            clawID: claw,
+            auroID: auro,
             rootFingerprint: pin.rootFingerprint,
             bindingSequence: bindingSequence,
             snapshotSequence: previous?.snapshotSequence ?? 0,
@@ -219,7 +219,7 @@ enum OIDNodeTrust {
         do {
             let snapshot = try envelope(response["snapshot"]!, type: "MembershipSnapshot", signer: gateway)
             let fields = try validateSnapshot(snapshot)
-            guard try self.identifier(fields["claw_id"]!) == claw else { throw OIDNodeEnrollmentError.wrongClaw }
+            guard try self.identifier(fields["auro_id"]!) == auro else { throw OIDNodeEnrollmentError.wrongAuro }
             let sequence = try fields["seq"]!.number()
             let issued = try fields["issued_at"]!.number()
             let snapshotBinding = try fields["binding_seq"]!.number(minimum: 1)
@@ -227,7 +227,7 @@ enum OIDNodeTrust {
                 return .init(observation: pinned, verdict: .failure(.rollback))
             }
             let candidate = OIDNodeTrustState(
-                clawID: claw,
+                auroID: auro,
                 rootFingerprint: pin.rootFingerprint,
                 bindingSequence: bindingSequence,
                 snapshotSequence: sequence,
@@ -289,7 +289,7 @@ enum OIDNodeTrust {
         with current: OIDNodeTrustState?) throws -> OIDNodeTrustState
     {
         guard let current else { return candidate }
-        guard candidate.clawID == current.clawID, candidate.rootFingerprint == current.rootFingerprint else {
+        guard candidate.auroID == current.auroID, candidate.rootFingerprint == current.rootFingerprint else {
             throw OIDNodeEnrollmentError.rootMismatch
         }
         let sameKey = current.orders(candidate.snapshotGatewayKey)
@@ -297,7 +297,7 @@ enum OIDNodeTrust {
             ? (olderSnapshot(current, than: candidate) ? candidate : current)
             : (candidate.snapshotBindingSequence > current.snapshotBindingSequence ? candidate : current)
         return .init(
-            clawID: candidate.clawID,
+            auroID: candidate.auroID,
             rootFingerprint: candidate.rootFingerprint,
             bindingSequence: max(candidate.bindingSequence, current.bindingSequence),
             snapshotSequence: newest.snapshotSequence,
@@ -324,7 +324,7 @@ enum OIDNodeTrust {
         replacing current: OIDNodeTrustState?) throws
     {
         guard let current else { return }
-        guard candidate.clawID == current.clawID, candidate.rootFingerprint == current.rootFingerprint else {
+        guard candidate.auroID == current.auroID, candidate.rootFingerprint == current.rootFingerprint else {
             throw OIDNodeEnrollmentError.rootMismatch
         }
         let ordered = current.orders(candidate.snapshotGatewayKey)
@@ -357,7 +357,7 @@ enum OIDNodeTrust {
 
     private static func validateSnapshot(_ value: OIDCanonicalJSON) throws -> [String: OIDCanonicalJSON] {
         let fields = try value.fields([
-            "claw_id",
+            "auro_id",
             "seq",
             "binding_seq",
             "owner_devices",
@@ -398,9 +398,9 @@ enum OIDNodeTrust {
         let reset = try value.fields(["previous_root_pub", "previous_binding", "statement"])
         _ = try self.key(reset["previous_root_pub"]!, prefix: "ed25519:")
         let previous = try resetStatementBody(reset["previous_binding"]!, type: "ServerBinding").fields([
-            "claw_id", "hostname", "k_srv", "k_gw", "binding_seq", "root_epoch", "issued_at",
+            "auro_id", "hostname", "k_srv", "k_gw", "binding_seq", "root_epoch", "issued_at",
         ])
-        _ = try self.identifier(previous["claw_id"]!)
+        _ = try self.identifier(previous["auro_id"]!)
         guard try OIDNodeEnrollmentLink.validHostname(previous["hostname"]!.text()),
               try previous["root_epoch"]!.number() == 1 else { throw OIDNodeEnrollmentError.malformed }
         _ = try self.key(previous["k_srv"]!, prefix: "iroh:")
@@ -408,9 +408,9 @@ enum OIDNodeTrust {
         _ = try previous["binding_seq"]!.number(minimum: 1)
         _ = try previous["issued_at"]!.number()
         let statement = try resetStatementBody(reset["statement"]!, type: "RootReset").fields([
-            "claw_id", "new_root_pub", "binding_seq", "issued_at",
+            "auro_id", "new_root_pub", "binding_seq", "issued_at",
         ])
-        _ = try self.identifier(statement["claw_id"]!)
+        _ = try self.identifier(statement["auro_id"]!)
         _ = try self.key(statement["new_root_pub"]!, prefix: "ed25519:")
         _ = try statement["binding_seq"]!.number(minimum: 1)
         _ = try statement["issued_at"]!.number()
@@ -460,7 +460,7 @@ enum OIDNodeTrust {
 
 public struct OIDEnrollmentTrustRequest: Sendable {
     public let hostname: String
-    let clawID: String
+    let auroID: String
     let rootFingerprint: String
     let discoveryOrigin: URL
     let response: Data
@@ -468,14 +468,14 @@ public struct OIDEnrollmentTrustRequest: Sendable {
 
     public init(
         hostname: String,
-        clawID: String,
+        auroID: String,
         rootFingerprint: String,
         discoveryOrigin: URL,
         response: Data,
         now: Int64)
     {
         self.hostname = hostname
-        self.clawID = clawID
+        self.auroID = auroID
         self.rootFingerprint = rootFingerprint
         self.discoveryOrigin = discoveryOrigin
         self.response = response
@@ -484,11 +484,11 @@ public struct OIDEnrollmentTrustRequest: Sendable {
 
     public func replacement(for current: OIDNodeTrustState?) throws -> OIDNodeTrustState? {
         guard let current else { return nil }
-        guard current.clawID == self.clawID else { throw OIDNodeEnrollmentError.wrongClaw }
+        guard current.auroID == self.auroID else { throw OIDNodeEnrollmentError.wrongAuro }
         guard current.rootFingerprint != self.rootFingerprint else { return nil }
         let fields = try OIDCanonicalJSON.parse(self.response).fields(["descriptor", "snapshot"])
         let descriptor = try fields["descriptor"]!.fields([
-            "v", "claw_id", "transport", "relay_url", "root_pub", "binding", "published_at",
+            "v", "auro_id", "transport", "relay_url", "root_pub", "binding", "published_at",
         ], optional: ["reset"])
         do {
             try OIDNodeTrust.verifyOwnerReset(descriptor: descriptor, hostname: self.hostname, previous: current)
@@ -496,7 +496,7 @@ public struct OIDEnrollmentTrustRequest: Sendable {
         return try OIDNodeTrust.assess(
             response: self.response,
             hostname: self.hostname,
-            pin: (self.clawID, self.rootFingerprint),
+            pin: (self.auroID, self.rootFingerprint),
             discoveryOrigin: self.discoveryOrigin,
             listed: ("", nil),
             previous: nil,
@@ -530,7 +530,7 @@ extension OIDNodeTrust {
         let newRoot = try key(descriptor["root_pub"]!, prefix: "ed25519:")
         guard try OIDStatement.fingerprint(oldRoot) == previous.rootFingerprint,
               oldRoot != newRoot,
-              try self.identifier(descriptor["claw_id"]!) == previous.clawID
+              try self.identifier(descriptor["auro_id"]!) == previous.auroID
         else {
             throw OIDNodeEnrollmentError.rootMismatch
         }
@@ -538,34 +538,34 @@ extension OIDNodeTrust {
             reset["previous_binding"]!,
             root: oldRoot,
             hostname: hostname,
-            clawID: previous.clawID)
+            auroID: previous.auroID)
         guard before.gateway == pinnedGateway, before.sequence >= previous.bindingSequence else {
             throw OIDNodeEnrollmentError.rootMismatch
         }
         let statement = try envelope(reset["statement"]!, type: "RootReset", signer: pinnedGateway)
-            .fields(["claw_id", "new_root_pub", "binding_seq", "issued_at"])
+            .fields(["auro_id", "new_root_pub", "binding_seq", "issued_at"])
         let sequence = try statement["binding_seq"]!.number(minimum: 1)
         _ = try statement["issued_at"]!.number()
-        guard try self.identifier(statement["claw_id"]!) == previous.clawID,
+        guard try self.identifier(statement["auro_id"]!) == previous.auroID,
               try self.key(statement["new_root_pub"]!, prefix: "ed25519:") == newRoot,
               sequence > before.sequence else { throw OIDNodeEnrollmentError.rootMismatch }
         let after = try resetBinding(
             descriptor["binding"]!,
             root: newRoot,
             hostname: hostname,
-            clawID: previous.clawID)
+            auroID: previous.auroID)
         guard after.sequence == sequence, after.server == before.server,
               after.gateway != before.gateway else { throw OIDNodeEnrollmentError.rootMismatch }
     }
 
     private static func resetBinding(
-        _ value: OIDCanonicalJSON, root: String, hostname: String, clawID: String) throws
+        _ value: OIDCanonicalJSON, root: String, hostname: String, auroID: String) throws
         -> (server: String, gateway: String, sequence: Int64)
     {
         let body = try envelope(value, type: "ServerBinding", signer: root).fields([
-            "claw_id", "hostname", "k_srv", "k_gw", "binding_seq", "root_epoch", "issued_at",
+            "auro_id", "hostname", "k_srv", "k_gw", "binding_seq", "root_epoch", "issued_at",
         ])
-        guard try self.identifier(body["claw_id"]!) == clawID,
+        guard try self.identifier(body["auro_id"]!) == auroID,
               try body["hostname"]!.text() == hostname,
               OIDNodeEnrollmentLink.validHostname(hostname),
               try body["root_epoch"]!.number() == 1 else { throw OIDNodeEnrollmentError.rootMismatch }

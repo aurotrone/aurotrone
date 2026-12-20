@@ -314,7 +314,7 @@ export async function expectMcpRelayPrincipalAuthority(params: {
           });
           await clock.advanceBy(0);
           expect(await call("status")).toMatchObject({
-            ui: { available: true, basePath: "/claw" },
+            ui: { available: true, basePath: "/auro" },
           });
           const ceiling =
             profileId && !member ? ["operator.admin"] : ["operator.read", "operator.write"];
@@ -419,7 +419,7 @@ export async function expectMcpRelayPrincipalAuthority(params: {
             ...origins,
             surface: "control-ui",
             method: "GET",
-            path: "/claw/",
+            path: "/auro/",
             headers: [["accept", "text/html"]],
             b64: "",
             more: false,
@@ -444,7 +444,7 @@ export async function expectMcpRelayPrincipalAuthority(params: {
             receive("ui.ws.open", {
               sid,
               ...origins,
-              path: "/claw",
+              path: "/auro",
               origin: origins.publicOrigin,
               protocols: [],
             });

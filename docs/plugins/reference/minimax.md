@@ -14,7 +14,7 @@ Adds MiniMax, MiniMax Portal model provider support to O.
 
 ## Distribution
 
-- Package: `@o/minimax-provider`
+- Package: `@aurotrone/minimax-provider`
 - Install route: included in Aurotrone
 
 ## Surface

@@ -1,4 +1,4 @@
-import { MAX_DATE_TIMESTAMP_MS } from "@o/normalization-core/number-coercion";
+import { MAX_DATE_TIMESTAMP_MS } from "@aurotrone/normalization-core/number-coercion";
 import { expect, it } from "vitest";
 import { cronRunLogEntryFromEvent } from "./run-event-codec.js";
 import {

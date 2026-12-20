@@ -1,5 +1,5 @@
-import { asOptionalRecord, readStringField } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asOptionalRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { SessionCatalogTranscriptItem } from "../../packages/gateway-protocol/src/schema/sessions-catalog.js";
 
 const CATALOG_TOOL_RESULT_PREVIEW_MAX_CHARS = 500;

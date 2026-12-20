@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testing as cliBackendsTesting } from "../agents/cli-backends.test-support.js";
 import { createEnteredGate } from "../agents/entered-gate.test-support.js";

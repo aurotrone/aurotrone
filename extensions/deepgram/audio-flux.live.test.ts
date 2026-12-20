@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { runFfmpeg } from "o/plugin-sdk/media-runtime";
 import { createCapturedPluginRegistration } from "o/plugin-sdk/plugin-test-runtime";

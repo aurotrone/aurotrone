@@ -8,7 +8,7 @@ import { isMainThread, threadId, Worker } from "node:worker_threads";
 import {
   cancelWorkerNativeSections,
   createWorkerNativeSectionState,
-} from "@o/worker-runtime/worker";
+} from "@aurotrone/worker-runtime/worker";
 import { createDeferredCore } from "../shared/deferred.js";
 import { createOwnedWorkerTaskPool, WorkerTaskPool } from "./worker-task-pool.js";
 import { serveWorkerTasks } from "./worker-task-server.js";

@@ -1,7 +1,7 @@
 import { isIP } from "node:net";
 import { checkServerIdentity, TLSSocket } from "node:tls";
-import { isLoopbackIpAddress, type ParsedIpAddress } from "@o/net-policy/ip";
-import { isWssUrl } from "@o/net-policy/url-protocol";
+import { isLoopbackIpAddress, type ParsedIpAddress } from "@aurotrone/net-policy/ip";
+import { isWssUrl } from "@aurotrone/net-policy/url-protocol";
 import {
   normalizeTlsFingerprint,
   parseGatewayIpAddress,

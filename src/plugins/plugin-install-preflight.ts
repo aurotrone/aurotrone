@@ -1,4 +1,4 @@
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import { loadInstalledPluginIndexInstallRecords } from "./installed-plugin-index-records.js";
 
 type PluginInstallPreflightResult =
@@ -18,13 +18,13 @@ type PluginInstallPreflightResult =
       installedVersion: string;
     };
 
-export async function resolveInstalledClawHubPlugin(params: { clawhubPackage: string }) {
+export async function resolveInstalledAuroHubPlugin(params: { aurohubPackage: string }) {
   const records = await loadInstalledPluginIndexInstallRecords();
   const matches = Object.entries(records).filter(
     ([, record]) =>
-      (record.clawhubPackage ??
-        parseClawHubPluginSpec(record.spec ?? "")?.name ??
-        parseClawHubPluginSpec(record.resolvedSpec ?? "")?.name) === params.clawhubPackage,
+      (record.aurohubPackage ??
+        parseAuroHubPluginSpec(record.spec ?? "")?.name ??
+        parseAuroHubPluginSpec(record.resolvedSpec ?? "")?.name) === params.aurohubPackage,
   );
   if (matches.length === 0) {
     return { status: "missing" as const };
@@ -45,14 +45,14 @@ export async function resolveInstalledClawHubPlugin(params: { clawhubPackage: st
 }
 
 export async function preflightPluginInstall(params: {
-  clawhubPackage: string;
+  aurohubPackage: string;
   expectedVersion: string;
 }): Promise<PluginInstallPreflightResult> {
   const records = await loadInstalledPluginIndexInstallRecords();
   const installedEntry = Object.entries(records).find(
     ([, record]) =>
-      (record.clawhubPackage ?? parseClawHubPluginSpec(record.spec ?? "")?.name) ===
-      params.clawhubPackage,
+      (record.aurohubPackage ?? parseAuroHubPluginSpec(record.spec ?? "")?.name) ===
+      params.aurohubPackage,
   );
   const installedId = installedEntry?.[0];
   const installed = installedEntry?.[1];

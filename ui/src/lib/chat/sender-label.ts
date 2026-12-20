@@ -1,5 +1,5 @@
-import { asOptionalRecord, readStringField } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString as normalizeLabelPart } from "@o/normalization-core/string-coerce";
+import { asOptionalRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString as normalizeLabelPart } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionParticipantIdentity } from "../../../../packages/gateway-protocol/src/schema/session-participant.js";
 import { readTranscriptSenderIdentity } from "./sender-identity.ts";
 

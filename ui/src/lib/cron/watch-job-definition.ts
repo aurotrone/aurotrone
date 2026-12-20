@@ -1,4 +1,4 @@
-import { readCronJobNotFoundError } from "@o/gateway-protocol/gateway-error-details";
+import { readCronJobNotFoundError } from "@aurotrone/gateway-protocol/gateway-error-details";
 import type { CronJob, CronRunResult } from "../../api/types.ts";
 import type { ApplicationGateway } from "../../app/gateway.ts";
 import { formatUiError } from "../format-error.ts";

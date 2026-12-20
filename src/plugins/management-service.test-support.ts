@@ -14,7 +14,7 @@ export function managementMetadata(params: {
 }) {
   const id = params.id ?? "workboard";
   const packageName =
-    params.packageName === null ? undefined : (params.packageName ?? `@o/${id}`);
+    params.packageName === null ? undefined : (params.packageName ?? `@aurotrone/${id}`);
   const rootDir = `/tmp/${id}`;
   const origin = params.origin ?? "bundled";
   const owner = params.installRecord ? id : undefined;

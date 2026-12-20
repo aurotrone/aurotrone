@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { withTempHome } from "../../config/home-env.test-harness.js";
 import type { OConfig } from "../../config/types.o.js";
@@ -8,7 +8,7 @@ import { invokePluginArtifactInstallMock } from "../../plugins/test-helpers/inst
 import { expectObjectFields, mockFirstObjectArg } from "../../test-utils/mock-call-assertions.js";
 import { createCommandWorkspaceHarness } from "./commands-filesystem.test-support.js";
 import {
-  clawHubInstallResult,
+  auroHubInstallResult,
   committedPluginMetadata,
 } from "./commands-plugins.install.test-support.js";
 import { handlePluginsCommand } from "./commands-plugins.js";
@@ -44,9 +44,9 @@ vi.mock("../../plugins/install.js", async (importOriginal) => ({
   installPluginFromPath: invokePluginArtifactInstallMock.bind(null, mocks.path),
 }));
 
-vi.mock("../../plugins/clawhub.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../plugins/clawhub.js")>()),
-  installPluginFromClawHub: invokePluginArtifactInstallMock.bind(null, mocks.hub),
+vi.mock("../../plugins/aurohub.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../plugins/aurohub.js")>()),
+  installPluginFromAuroHub: invokePluginArtifactInstallMock.bind(null, mocks.hub),
 }));
 
 vi.mock("../../plugins/git-install.js", async (importOriginal) => ({
@@ -167,13 +167,13 @@ function expectPersistedInstall(pluginId: string, expectedInstall: Record<string
   expect(persisted).not.toHaveProperty("snapshot.writeOptions.basePluginMetadataSnapshot");
 }
 
-function expectNonClawHubChatInstallRejected(
+function expectNonAuroHubChatInstallRejected(
   result: Awaited<ReturnType<typeof runInstall>>,
   expectedSource: string,
 ): void {
   expect(result.shouldContinue).toBe(false);
   expect(result.reply?.text).toContain(expectedSource);
-  expect(result.reply?.text).toContain("outside ClawHub review");
+  expect(result.reply?.text).toContain("outside AuroHub review");
   expect(result.reply?.text).toContain("rerun this chat command with --force");
   expectNoInstallEffects();
 }
@@ -204,7 +204,7 @@ describe("handleCommands /plugins install", () => {
       );
 
       expect(result?.reply?.text).toContain('Installed plugin "policy-plugin"');
-      expect(result?.reply?.text).toContain("outside ClawHub review");
+      expect(result?.reply?.text).toContain("outside AuroHub review");
       const installParams = mockFirstObjectArg(mocks.npm);
       expectObjectFields(installParams, {
         spec: "@acme/policy-plugin@1.0.0",
@@ -231,10 +231,10 @@ describe("handleCommands /plugins install", () => {
   });
 
   it.each([
-    { pluginId: "brave", packageName: "@o/brave-plugin", beta: false },
-    { pluginId: "brave", packageName: "@o/brave-plugin", beta: true },
-    { pluginId: "discord", packageName: "@o/discord", beta: false },
-    { pluginId: "discord", packageName: "@o/discord", beta: true },
+    { pluginId: "brave", packageName: "@aurotrone/brave-plugin", beta: false },
+    { pluginId: "brave", packageName: "@aurotrone/brave-plugin", beta: true },
+    { pluginId: "discord", packageName: "@aurotrone/discord", beta: false },
+    { pluginId: "discord", packageName: "@aurotrone/discord", beta: true },
   ])(
     "allows trusted npm installs: $pluginId (beta=$beta)",
     async ({ pluginId, packageName, beta }) => {
@@ -334,7 +334,7 @@ describe("handleCommands /plugins install", () => {
       const result = await runInstall(`/plugins install ${bundledPath}`, workspaceDir);
 
       expect(result?.reply?.text).toContain('Installed plugin "discord"');
-      expect(result?.reply?.text).not.toContain("outside ClawHub review");
+      expect(result?.reply?.text).not.toContain("outside AuroHub review");
       expectObjectFields(mockFirstObjectArg(mocks.path), {
         path: bundledPath,
         mode: "install",
@@ -382,64 +382,64 @@ describe("handleCommands /plugins install", () => {
             ? { gatewayClientScopes: ["operator.admin", "operator.write"], senderIsOwner: false }
             : undefined,
         );
-        expectNonClawHubChatInstallRejected(result, expected);
+        expectNonAuroHubChatInstallRejected(result, expected);
       });
     },
   );
 
-  it("includes non-blocking ClawHub warnings in successful chat install replies", async () => {
+  it("includes non-blocking AuroHub warnings in successful chat install replies", async () => {
     const warning =
-      'ClawHub trust warning for "@o/clawhub-demo@1.2.3": scan=pending; reasons=pending.';
+      'AuroHub trust warning for "@aurotrone/aurohub-demo@1.2.3": scan=pending; reasons=pending.';
     const setupWarning =
-      'Installed plugin "clawhub-demo" without enabling it because it requires configuration first. Configure it, then run `aurotrone plugins enable clawhub-demo`.';
+      'Installed plugin "aurohub-demo" without enabling it because it requires configuration first. Configure it, then run `aurotrone plugins enable aurohub-demo`.';
     mocks.hub.mockImplementation(
       async (
-        params: Parameters<typeof import("../../plugins/clawhub.js").installPluginFromClawHub>[0],
+        params: Parameters<typeof import("../../plugins/aurohub.js").installPluginFromAuroHub>[0],
       ) => {
         params.logger?.warn?.(`\u001b[33m${warning}\u001b[39m`);
-        return clawHubInstallResult("clawhub-demo", "@o/clawhub-demo", true);
+        return auroHubInstallResult("aurohub-demo", "@aurotrone/aurohub-demo", true);
       },
     );
     mocks.persist.mockImplementation(
       async (params: { persistenceLogger?: { warn?: (message: string) => void } }) => {
         params.persistenceLogger?.warn?.(`\u001b[33m${setupWarning}\u001b[39m`);
-        return { plugins: { entries: { "clawhub-demo": { enabled: false } } } };
+        return { plugins: { entries: { "aurohub-demo": { enabled: false } } } };
       },
     );
 
     await withInstallWorkspace(async (workspaceDir) => {
       const result = await runInstall(
-        "/plugin add clawhub:@o/clawhub-demo@1.2.3 --accept-capabilities",
+        "/plugin add aurohub:@aurotrone/aurohub-demo@1.2.3 --accept-capabilities",
         workspaceDir,
       );
-      expect(result.reply?.text).toContain('Installed plugin "clawhub-demo"');
+      expect(result.reply?.text).toContain('Installed plugin "aurohub-demo"');
       const warningLines = result.reply?.text?.split("\n").filter((line) => line.startsWith("⚠️ "));
       expect(warningLines).toEqual([`⚠️ ${warning}`, `⚠️ ${setupWarning}`]);
       expect(result.reply?.text).not.toContain("\u001b");
       expect(mockFirstObjectArg(mocks.hub).logger).toEqual(
         expect.objectContaining({ terminalLinks: false }),
       );
-      expectPersistedInstall("clawhub-demo", {
-        source: "clawhub",
-        spec: "clawhub:@o/clawhub-demo@1.2.3",
-        installPath: "/tmp/clawhub-demo",
+      expectPersistedInstall("aurohub-demo", {
+        source: "aurohub",
+        spec: "aurohub:@aurotrone/aurohub-demo@1.2.3",
+        installPath: "/tmp/aurohub-demo",
       });
     });
   });
 
-  it("includes ClawHub trust details for blocked chat install failures", async () => {
+  it("includes AuroHub trust details for blocked chat install failures", async () => {
     const warning =
-      'ClawHub trust warning for "@o/blocked-demo@1.2.3": scan=suspicious; moderation=blocked; blockedFromDownload=true; pending=false; stale=false; reasons=payload_string. Risk signals: blocked from download, scan status suspicious, moderation state blocked, payload_string.';
+      'AuroHub trust warning for "@aurotrone/blocked-demo@1.2.3": scan=suspicious; moderation=blocked; blockedFromDownload=true; pending=false; stale=false; reasons=payload_string. Risk signals: blocked from download, scan status suspicious, moderation state blocked, payload_string.';
     mocks.hub.mockResolvedValue({
       ok: false,
-      code: "clawhub_download_blocked",
-      error: 'ClawHub release "@o/blocked-demo@1.2.3" is blocked from download by ClawHub.',
+      code: "aurohub_download_blocked",
+      error: 'AuroHub release "@aurotrone/blocked-demo@1.2.3" is blocked from download by AuroHub.',
       warning,
     });
 
     await withInstallWorkspace(async (workspaceDir) => {
       const result = await runInstall(
-        "/plugins install clawhub:@o/blocked-demo@1.2.3",
+        "/plugins install aurohub:@aurotrone/blocked-demo@1.2.3",
         workspaceDir,
       );
 
@@ -478,7 +478,7 @@ describe("handleCommands /plugins install", () => {
 
         expect(result?.shouldContinue).toBe(false);
         expect(result?.reply?.text).toContain(
-          "Usage: /plugins install <package|npm:package|path|archive|npm-pack:path|git:repo|clawhub:pkg> [--force] [--accept-capabilities]",
+          "Usage: /plugins install <package|npm:package|path|archive|npm-pack:path|git:repo|aurohub:pkg> [--force] [--accept-capabilities]",
         );
         expect(mocks.npm).not.toHaveBeenCalled();
         expect(mocks.persist).not.toHaveBeenCalled();

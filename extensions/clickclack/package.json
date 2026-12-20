@@ -1,5 +1,5 @@
 {
-  "name": "@o/clickclack",
+  "name": "@aurotrone/clickclack",
   "version": "2026.12.15",
   "description": "Aurotrone ClickClack channel plugin",
   "type": "module",
@@ -12,7 +12,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*",
     "ws": "8.23.0"
   },
@@ -136,8 +136,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/clickclack",
-      "npmSpec": "@o/clickclack",
+      "aurohubSpec": "aurohub:@aurotrone/clickclack",
+      "npmSpec": "@aurotrone/clickclack",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.8",
       "allowInvalidConfigRecovery": true
@@ -150,12 +150,12 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   }
 }

@@ -25,7 +25,7 @@ private val sessionColorPalette =
 
 internal val sessionColorNames: Set<String> = sessionColorPalette.keys
 
-internal fun ClawColors.sessionColor(name: String?): Color? {
+internal fun AuroColors.sessionColor(name: String?): Color? {
   val (light, dark) = sessionColorPalette[name] ?: return null
   return if (canvas.luminance() < 0.5f) dark else light
 }

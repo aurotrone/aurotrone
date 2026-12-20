@@ -1,6 +1,6 @@
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { readNonEmptyStringPreservingWhitespace } from "@o/normalization-core/string-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonEmptyStringPreservingWhitespace } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import {
   getTerminalTableWidth,

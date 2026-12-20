@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import { createServer, type IncomingMessage } from "node:http";
 import { Readable } from "node:stream";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, vi } from "vitest";
 import * as httpFixture from "../../test/helpers/gateway-integration-fixtures.js";
 import type { SessionEntry } from "../config/sessions/types.js";

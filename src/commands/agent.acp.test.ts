@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { AcpRuntime } from "@o/acp-core/runtime/types";
+import type { AcpRuntime } from "@aurotrone/acp-core/runtime/types";
 import { beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import "./agent-command.test-mocks.js";
 import { resolveRunnableConfiguredAcpTarget } from "../acp/configured-agent-target.js";

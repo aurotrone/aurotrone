@@ -10,7 +10,7 @@ import { loadOwnerDeviceSigner } from "../../lib/o-id/device-key.ts";
 import type { Link, OwnerDevice } from "./types.ts";
 
 export async function thisOwnerDevice(link: Link): Promise<OwnerDevice | undefined> {
-  const signer = link.clawId ? await loadOwnerDeviceSigner(link.clawId) : undefined;
+  const signer = link.auroId ? await loadOwnerDeviceSigner(link.auroId) : undefined;
   const devicePub = signer ? formatEd25519PublicKey(signer.publicKey) : undefined;
   return link.ownerDevices?.find((device) => device.devicePub === devicePub);
 }
@@ -20,12 +20,12 @@ export async function signAsOwner<T extends StatementType>(
   type: T,
   body: StatementBodies[T],
 ): Promise<SignedStatement<T>> {
-  const signer = link.clawId ? await loadOwnerDeviceSigner(link.clawId) : undefined;
+  const signer = link.auroId ? await loadOwnerDeviceSigner(link.auroId) : undefined;
   const devicePub = signer ? formatEd25519PublicKey(signer.publicKey) : undefined;
   const own = link.ownerDevices?.find((device) => device.devicePub === devicePub);
   if (!signer || !own) {
     throw Object.assign(
-      new Error("This browser cannot manage access to this claw. Use an approved owner browser."),
+      new Error("This browser cannot manage access to this auro. Use an approved owner browser."),
       { code: "no_owner_key" },
     );
   }
@@ -34,7 +34,7 @@ export async function signAsOwner<T extends StatementType>(
 
 export function signMembershipChange(link: Link, target: MembershipTarget) {
   return signAsOwner(link, "MembershipChange", {
-    claw_id: link.clawId ?? "",
+    auro_id: link.auroId ?? "",
     seq: (link.seq ?? 0) + 1,
     target,
     issued_at: Math.floor(Date.now() / 1000),

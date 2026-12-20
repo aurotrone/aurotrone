@@ -1,12 +1,12 @@
 import {
-  buildClawHubTrustErrorDetails,
+  buildAuroHubTrustErrorDetails,
   ErrorCodes,
   errorShape,
   validateSkillsInstallParams,
 } from "../../../packages/gateway-protocol/src/index.js";
 import { retainMutationAuthority } from "../../infra/mutation-authority.js";
 import { getOrCreatePromise } from "../../shared/lazy-promise.js";
-import { installSkillFromClawHub } from "../../skills/lifecycle/clawhub.js";
+import { installSkillFromAuroHub } from "../../skills/lifecycle/aurohub.js";
 import { installSkill } from "../../skills/lifecycle/install.js";
 import { installUploadedSkillArchive } from "../../skills/lifecycle/upload-install.js";
 import { SessionMutationAuthorizationChangedError } from "../session-mutation-authorization-error.js";
@@ -14,9 +14,9 @@ import { captureGatewayClientUploadCommitGuard } from "../upload-policy.js";
 import { resolveSkillsAgentWorkspace } from "./skills-workspace-handler.js";
 import { defineValidatedGatewayHandler } from "./validation.js";
 
-type ClawHubInstallResult = Awaited<ReturnType<typeof installSkillFromClawHub>>;
+type AuroHubInstallResult = Awaited<ReturnType<typeof installSkillFromAuroHub>>;
 
-const clawHubInstallsInFlight = new Map<string, Promise<ClawHubInstallResult>>();
+const auroHubInstallsInFlight = new Map<string, Promise<AuroHubInstallResult>>();
 
 export const handleSkillsInstall = defineValidatedGatewayHandler(
   "skills.install",
@@ -28,7 +28,7 @@ export const handleSkillsInstall = defineValidatedGatewayHandler(
       return;
     }
     const { cfg, workspaceDir: workspaceDirRaw } = resolved;
-    if ("source" in p && p.source === "clawhub") {
+    if ("source" in p && p.source === "aurohub") {
       const input = {
         workspaceDir: workspaceDirRaw,
         slug: p.slug,
@@ -44,12 +44,12 @@ export const handleSkillsInstall = defineValidatedGatewayHandler(
         input.force,
       ]);
       const result = await getOrCreatePromise(
-        clawHubInstallsInFlight,
+        auroHubInstallsInFlight,
         key,
-        () => installSkillFromClawHub(input),
+        () => installSkillFromAuroHub(input),
         { evictOnSettled: true },
       );
-      const errorDetails = result.ok ? undefined : buildClawHubTrustErrorDetails(result);
+      const errorDetails = result.ok ? undefined : buildAuroHubTrustErrorDetails(result);
       respond(
         result.ok,
         result.ok

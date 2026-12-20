@@ -1,7 +1,7 @@
 import {
   createRetainedOperation,
   type RetainedOperation,
-} from "@o/worker-runtime/lifecycle";
+} from "@aurotrone/worker-runtime/lifecycle";
 import type {
   OStateReadAuthority,
   OStateReadLocation,

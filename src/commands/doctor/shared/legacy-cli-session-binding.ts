@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { getCliSessionBinding } from "../../../config/sessions/cli-session-binding.js";
 import type { SessionEntry } from "../../../config/sessions/types.js";
 

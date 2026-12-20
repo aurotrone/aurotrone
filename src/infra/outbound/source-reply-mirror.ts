@@ -1,9 +1,9 @@
-import { asOptionalRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { normalizeOptionalTrimmedStringList } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { normalizeOptionalTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { projectPluginMessageDeliveryFact } from "../../agents/embedded-agent-message-delivery.js";
 import { isMessageToolSendActionName } from "../../agents/embedded-agent-messaging.js";
 import type { ReplyPayload } from "../../auto-reply/types.js";

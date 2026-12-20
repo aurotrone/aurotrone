@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { expect, it } from "vitest";
 import { normalizeCompatibilityConfig } from "../doctor-contract-api.js";

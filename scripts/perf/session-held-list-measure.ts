@@ -422,7 +422,7 @@ const report = {
 };
 if (values.output) {
   const output = path.resolve(values.output);
-  assert(output.startsWith("/Volumes/Clawstudio-Storage/"), "--output must be on the external SSD");
+  assert(output.startsWith("/Volumes/Aurostudio-Storage/"), "--output must be on the external SSD");
   mkdirSync(path.dirname(output), { recursive: true });
   writeFileSync(output, `${JSON.stringify(report, null, 2)}\n`);
 }

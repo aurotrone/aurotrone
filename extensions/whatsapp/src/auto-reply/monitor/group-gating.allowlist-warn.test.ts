@@ -100,7 +100,7 @@ describe("WhatsApp group admission", () => {
   it("warns once per account and group without disclosing message or sender", async () => {
     const warn = vi.fn();
     const cfg: OConfig = {
-      agents: { entries: { main: { identity: { name: "Claw" } } } },
+      agents: { entries: { main: { identity: { name: "Auro" } } } },
       channels: { whatsapp: { groups: { "*": {} }, accounts: { work: { groups: { "*": {} } } } } },
     };
     const first = setup(message("mention-a@g.us", "default", "What up"), cfg, warn);

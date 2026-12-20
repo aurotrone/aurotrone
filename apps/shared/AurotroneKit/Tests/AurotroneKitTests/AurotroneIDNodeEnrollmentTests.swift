@@ -69,7 +69,7 @@ struct OIDNodeEnrollmentTests {
                 OIDNodeIdentity.decodeBase64URL(signature, count: 64),
                 for: input))
         }
-        let path = "/v1/claws/\(link.clawID)/node/descriptor"
+        let path = "/v1/auros/\(link.auroID)/node/descriptor"
         let header = try OIDNodeEnrollmentClient.discoverySignature(
             identity: identity,
             method: "GET",
@@ -187,7 +187,7 @@ struct OIDNodeEnrollmentTests {
             nil,
             fixture.now - 4000) }
         let advanced = OIDNodeTrustState(
-            clawID: link.clawID,
+            auroID: link.auroID,
             rootFingerprint: link.rootFingerprint,
             bindingSequence: 2,
             snapshotSequence: 2,
@@ -574,7 +574,7 @@ struct OIDNodeEnrollmentTests {
             let (bindingSequence, sequence, snapshotBinding) = values
             var response = try #require(json["response"]).fields(["descriptor", "snapshot"])
             var descriptor = try #require(response["descriptor"]).fields([
-                "v", "claw_id", "transport", "relay_url", "root_pub", "binding", "published_at",
+                "v", "auro_id", "transport", "relay_url", "root_pub", "binding", "published_at",
             ])
             descriptor["root_pub"] = .string(rootPublic)
             descriptor["binding"] = try signed(
@@ -649,7 +649,7 @@ struct OIDNodeEnrollmentTests {
         {
             var response = base
             var descriptor = try #require(response["descriptor"]).fields([
-                "v", "claw_id", "transport", "relay_url", "root_pub", "binding", "published_at",
+                "v", "auro_id", "transport", "relay_url", "root_pub", "binding", "published_at",
             ])
             descriptor["root_pub"] = .string("ed25519:" + OIDNodeIdentity.hex(root.publicKey.rawRepresentation))
             descriptor["binding"] = try signed(
@@ -749,13 +749,13 @@ struct OIDNodeEnrollmentTests {
         let database = try OIDNodeStateSchema.open(databaseURL: url)
         // A row without a key, whose snapshot binding 9 and seq 50 came from an inflated snapshot.
         try database.execute("""
-        INSERT INTO o_id_node_targets (hostname, claw_id, root_fingerprint, binding_sequence,
+        INSERT INTO o_id_node_targets (hostname, auro_id, root_fingerprint, binding_sequence,
           snapshot_sequence, snapshot_issued_at, snapshot_binding_sequence)
         VALUES ('studio.example.test', '0123456789abcdef0123456789abcdef', 'fp:00', 1, 50, 100, 9)
         """)
         let store = OIDNodeNativeTrustStore(databaseURL: url, enrollmentID: UUID(), assertCurrent: {})
         #expect(try await store.load(hostname: "studio.example.test") == .init(
-            clawID: "0123456789abcdef0123456789abcdef",
+            auroID: "0123456789abcdef0123456789abcdef",
             rootFingerprint: "fp:00",
             bindingSequence: 1,
             snapshotSequence: 0,
@@ -769,7 +769,7 @@ struct OIDNodeEnrollmentTests {
         let link = try OIDNodeEnrollmentLink(fixture.node_invite.link)
         let state: (Int64, Int64, Int64, Int64) -> OIDNodeTrustState = { pin, seq, issued, binding in
             .init(
-                clawID: link.clawID,
+                auroID: link.auroID,
                 rootFingerprint: link.rootFingerprint,
                 bindingSequence: pin,
                 snapshotSequence: seq,
@@ -894,7 +894,7 @@ struct OIDNodeEnrollmentTests {
         let other = OIDNodeNativeTrustStore(databaseURL: url, enrollmentID: UUID(), assertCurrent: {})
         for (owner, sequence, retirement) in [(reopened, Int64(9), Int64(5)), (other, Int64(10), Int64(4))] {
             try await owner.observe(hostname: link.hostname, state: .init(
-                clawID: link.clawID,
+                auroID: link.auroID,
                 rootFingerprint: link.rootFingerprint,
                 bindingSequence: 4,
                 snapshotSequence: sequence,
@@ -930,7 +930,7 @@ struct OIDNodeEnrollmentTests {
         }
         #expect(names == [
             "hostname",
-            "claw_id",
+            "auro_id",
             "root_fingerprint",
             "binding_sequence",
             "snapshot_sequence",

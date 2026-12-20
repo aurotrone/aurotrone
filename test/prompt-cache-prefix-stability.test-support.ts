@@ -283,7 +283,7 @@ export function usePrefixStabilityJourney() {
       const provider = buildFakeProvider(api, origin, { continuation: true });
       const runtime =
         api === "openai-responses"
-          ? { pluginId: "clawrouter", env: {} }
+          ? { pluginId: "aurorouter", env: {} }
           : fakeTransportRuntime(api);
       transportEnv = captureEnv(Object.keys(runtime.env));
       for (const [key, value] of Object.entries(runtime.env)) {

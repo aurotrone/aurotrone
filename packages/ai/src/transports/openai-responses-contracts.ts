@@ -1,5 +1,5 @@
-import { PROVIDER_POST_DISPATCH_AMBIGUITY_ERROR_CODE, type Api } from "@o/llm-core/types";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { PROVIDER_POST_DISPATCH_AMBIGUITY_ERROR_CODE, type Api } from "@aurotrone/llm-core/types";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type {
   FunctionTool,
   Response as OpenAIResponse,

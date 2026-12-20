@@ -1,4 +1,4 @@
-import { clampPositiveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { clampPositiveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import {
   hasOutboundReplyContent,
   resolveSendableOutboundReplyParts,

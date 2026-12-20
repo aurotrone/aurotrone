@@ -4,7 +4,7 @@ import { existsSync, writeFileSync } from "node:fs";
 import { Session } from "node:inspector/promises";
 import { loadavg } from "node:os";
 import { isAbsolute } from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import { disposeAllCodeModeRuns } from "../../src/agents/code-mode-state.js";
 import { applyCodeModeCatalog, createCodeModeTools } from "../../src/agents/code-mode.js";

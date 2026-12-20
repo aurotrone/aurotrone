@@ -1,5 +1,5 @@
-import { stableStringify } from "@o/normalization-core";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { formatContextJsonBlock } from "../../../auto-reply/reply/channel-prompt-context.js";
 import { markInboundContextLabel } from "../../../auto-reply/reply/inbound-context-marker.js";
 import { groupPluginRecords as groupRecords } from "../../../plugins/record-groups.js";

@@ -8,8 +8,8 @@ import {
 } from "../../agents/workspace-access.js";
 import type { OConfig } from "../../config/types.o.js";
 import { resolveBrewExecutable } from "../../infra/brew.js";
-import { isDefaultClawHubBaseUrl } from "../../infra/clawhub-client.js";
-import { CLAWHUB_SKILLS_SH_TRUST_STATE } from "../../infra/clawhub-skills.js";
+import { isDefaultAuroHubBaseUrl } from "../../infra/aurohub-client.js";
+import { AUROHUB_SKILLS_SH_TRUST_STATE } from "../../infra/aurohub-skills.js";
 import { isContainerEnvironment } from "../../infra/container-environment.js";
 import { formatErrorMessage } from "../../infra/errors.js";
 import { resolveDefaultNpmInstallPrefix } from "../../infra/path-env.js";
@@ -30,7 +30,7 @@ import { materializeSkillResources } from "../runtime/resources.js";
 import { resolveSkillFileHost } from "../skill-file-host.js";
 import { resolveSkillKey } from "../skill-key.js";
 import type { SkillInstallSpec, SkillsInstallPreferences } from "../types.js";
-import { resolveClawHubSkillStatusLinkSync } from "./clawhub-status.js";
+import { resolveAuroHubSkillStatusLinkSync } from "./aurohub-status.js";
 import { installDownloadSpec } from "./install-download.js";
 import { formatInstallFailureMessage } from "./install-output.js";
 import type { SkillInstallResult, SkillInstallSkipReason } from "./install-types.js";
@@ -453,9 +453,9 @@ export async function installSkill(params: SkillInstallRequest): Promise<SkillIn
   const managed = skillSource === "o-managed";
   const extra = skillSource === "o-extra";
   const bundled = skillSource === "o-bundled";
-  const clawHubLink =
+  const auroHubLink =
     managed && (!access || resolveSkillFileHost(entry.skill) === "gateway")
-      ? resolveClawHubSkillStatusLinkSync({
+      ? resolveAuroHubSkillStatusLinkSync({
           workspaceDir: CONFIG_DIR,
           skillDir: entry.skill.baseDir,
           skillKey,
@@ -464,9 +464,9 @@ export async function installSkill(params: SkillInstallRequest): Promise<SkillIn
       : undefined;
   const trusted =
     bundled ||
-    (clawHubLink?.valid === true &&
-      clawHubLink.trustState !== CLAWHUB_SKILLS_SH_TRUST_STATE &&
-      isDefaultClawHubBaseUrl(clawHubLink.registry));
+    (auroHubLink?.valid === true &&
+      auroHubLink.trustState !== AUROHUB_SKILLS_SH_TRUST_STATE &&
+      isDefaultAuroHubBaseUrl(auroHubLink.registry));
   const source: InstallPolicySource = {
     kind: bundled ? "bundled" : managed ? "managed" : extra ? "local-path" : "workspace",
     authority: trusted ? "aurotrone" : "user",

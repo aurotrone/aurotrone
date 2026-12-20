@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { moveSingleAccountChannelSectionToDefaultAccount } from "o/plugin-sdk/setup";
 import { describe, expect, it, vi } from "vitest";

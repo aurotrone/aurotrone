@@ -124,7 +124,7 @@ export {
 } from "./src/monitor/timeouts.js";
 
 /**
- * @deprecated Shipped `@o/discord/api` compatibility only. Use native
+ * @deprecated Shipped `@aurotrone/discord/api` compatibility only. Use native
  * `AbortSignal.any` after filtering optional signals. Removal with the next
  * plugin-SDK major.
  */

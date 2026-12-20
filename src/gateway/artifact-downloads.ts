@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { pipeline } from "node:stream/promises";
-import { normalizeMimeType } from "@o/media-core/mime";
+import { normalizeMimeType } from "@aurotrone/media-core/mime";
 import { ARTIFACT_DOWNLOAD_PATH } from "../../packages/gateway-protocol/src/artifact-download.js";
 import { createHttpRequestAbortSignal } from "../infra/http-request-lifecycle.js";
 import { ScratchFileExpiredError } from "../infra/scratch-expiry.js";

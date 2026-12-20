@@ -1,5 +1,5 @@
-import { CLAUDE_FABLE_5_THINKING_PROFILE } from "@o/llm-core/model-contracts/anthropic";
-import { expectDefined } from "@o/normalization-core";
+import { CLAUDE_FABLE_5_THINKING_PROFILE } from "@aurotrone/llm-core/model-contracts/anthropic";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import {

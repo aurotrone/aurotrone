@@ -37,7 +37,7 @@ try {
 
     const result = spawnSync(process.execPath, [resolver], {
       cwd: managed,
-      env: { HOME: fixture, CLAW_1PASSWORD_OP: "/usr/bin/printf" },
+      env: { HOME: fixture, AURO_1PASSWORD_OP: "/usr/bin/printf" },
       input: JSON.stringify({ protocolVersion: 1, ids: [id] }),
       encoding: "utf8",
       timeout: 20_000,

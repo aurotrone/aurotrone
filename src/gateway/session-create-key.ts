@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionCatalogLocator } from "../../packages/gateway-protocol/src/index.js";
 import type { OConfig } from "../config/types.o.js";
 import { toAgentStoreSessionKey } from "../routing/session-key.js";

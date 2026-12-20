@@ -584,7 +584,7 @@ suite.define(() => {
             step: "plugins",
             status: "failed",
             detail: [
-              `Plugin "team-birdclaw" is operator-managed by plugins.load.paths. Source: ${source}.`,
+              `Plugin "team-birdauro" is operator-managed by plugins.load.paths. Source: ${source}.`,
               'Plugin "linear" requires capability consent. Re-run the same "aurotrone plugins update" command with --accept-capabilities, keeping its source and other options.',
             ].join("\n"),
             failureFacts: [

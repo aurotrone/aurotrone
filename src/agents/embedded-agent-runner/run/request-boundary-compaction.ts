@@ -1,8 +1,8 @@
-import { hasMutableModelPayloadHook } from "@o/ai/internal/model-request-body";
-import { isToolChoiceCacheNeutral, resolveCompactionThreshold } from "@o/ai/internal/shared";
-import { resolveCompletionTokenReservation } from "@o/ai/transports";
-import { hasRuntimeContextMarker, type Context, type Model } from "@o/llm-core";
-import { estimateStringTokenPressure } from "@o/normalization-core/cjk-chars";
+import { hasMutableModelPayloadHook } from "@aurotrone/ai/internal/model-request-body";
+import { isToolChoiceCacheNeutral, resolveCompactionThreshold } from "@aurotrone/ai/internal/shared";
+import { resolveCompletionTokenReservation } from "@aurotrone/ai/transports";
+import { hasRuntimeContextMarker, type Context, type Model } from "@aurotrone/llm-core";
+import { estimateStringTokenPressure } from "@aurotrone/normalization-core/cjk-chars";
 import { consumeAgentCoreStream } from "../../../../packages/agent-core/src/runtime-deps.js";
 import { captureSessionModelContextView } from "../../../config/sessions/session-model-context-view.js";
 import { runWithoutOwnedSessionTranscriptWrites } from "../../../config/sessions/transcript-write-context-store.js";

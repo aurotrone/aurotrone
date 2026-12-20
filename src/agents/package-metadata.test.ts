@@ -99,7 +99,7 @@ it.each(["relative", "~", "~/", "nested"] as const)(
       const packageDir = form === "~" ? home : join(home, "package");
       const nextPackageDir = join(root, "replacement");
       const nested = form === "nested";
-      writePackage(packageDir, nested ? undefined : "fixture-claw");
+      writePackage(packageDir, nested ? undefined : "fixture-auro");
       writePackage(nextPackageDir, "replacement");
       if (nested) {
         writePackage(root, "outer-package");
@@ -121,7 +121,7 @@ it.each(["relative", "~", "~/", "nested"] as const)(
             console.log(JSON.stringify({ before, after: snapshot() }));
           `,
       });
-      const name = nested ? "aurotrone" : "fixture-claw";
+      const name = nested ? "aurotrone" : "fixture-auro";
       expect(result).toEqual({
         before: expectedMetadata(packageDir, name),
         after: expectedMetadata(nextPackageDir, name),
@@ -166,7 +166,7 @@ it.each(["2026.9.14-worker", ""])(
     fixtures.run(async () => {
       const root = fixtures.createTempDir("o-worker-package-metadata-");
       const entry = join(root, "worker", "metadata.mjs");
-      writePackage(root, "package-claw");
+      writePackage(root, "package-auro");
       if (workerVersion) {
         rmSync(join(root, "package.json"));
       }
@@ -174,6 +174,6 @@ it.each(["2026.9.14-worker", ""])(
         workerVersion,
         env: { AUROTRONE_PACKAGE_DIR: root },
       });
-      expect(result).toEqual(expectedMetadata(root, workerVersion ? "aurotrone" : "package-claw"));
+      expect(result).toEqual(expectedMetadata(root, workerVersion ? "aurotrone" : "package-auro"));
     }),
 );

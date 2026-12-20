@@ -172,17 +172,17 @@ If you used a profile, replace the label and plist name with `ai.aurotrone.<prof
 
 ### Linux (systemd user unit)
 
-Default unit name is `o-gateway.service` (or `o-gateway-<profile>.service`). A pre-rename `clawdbot-gateway.service` unit may still exist on machines upgraded from very old installs. For the default Gateway, `aurotrone uninstall` and `aurotrone gateway uninstall` also remove the old service and its adjacent backup when systemd identifies a matching Gateway under your home directory. A backup with no service file stays in place.
+Default unit name is `o-gateway.service` (or `o-gateway-<profile>.service`). A pre-rename `aurotrone-gateway.service` unit may still exist on machines upgraded from very old installs. For the default Gateway, `aurotrone uninstall` and `aurotrone gateway uninstall` also remove the old service and its adjacent backup when systemd identifies a matching Gateway under your home directory. A backup with no service file stays in place.
 
 Older default installations may instead use `o.service`. If the uninstall shell cannot find the service because its `XDG_CONFIG_HOME` differs from the user manager’s, uninstall checks the manager for that older name when the current unit is absent. It removes a verified matching Gateway. If it cannot verify the old service, it reports a failure and leaves that service unchanged.
 
-For an original Clawdbot installation, uninstall checks that `~/.clawdbot` and `~/.aurotrone` point to the same directory after migration. It leaves separate folders and custom Clawdbot settings for manual inspection.
+For an original Aurotrone installation, uninstall checks that `~/.aurotrone` and `~/.aurotrone` point to the same directory after migration. It leaves separate folders and custom Aurotrone settings for manual inspection.
 
 If you edited the old service or a drop-in after it started, uninstall leaves it running. Reloading systemd alone does not apply a new data folder to a running process. Check which installation the service belongs to before stopping it.
 
 Inspect the old service manually if it uses a linked or shared directory, selects another profile, or could start, stop, or disable another service. This includes units with `Also=` in `[Install]`. Uninstall also skips a running service that reads an `EnvironmentFile=` and a service with a custom stop command or an `OnFailure=` handler. Aurotrone also leaves the service in place if the systemd user manager sets an Aurotrone home, state directory, profile, or config path. If the service check fails, uninstall reports the failure so you can check the service and retry.
 
-If uninstall leaves the old service in place, run `systemctl --user status clawdbot-gateway.service` to check whether it is still running. With `aurotrone gateway uninstall --json`, look for the notice in `warnings`.
+If uninstall leaves the old service in place, run `systemctl --user status aurotrone-gateway.service` to check whether it is still running. With `aurotrone gateway uninstall --json`, look for the notice in `warnings`.
 
 The data-removal refusal described below first appeared in prerelease `2026.12.18-beta.1`. Published stable `2026.12.15` and extended-stable `2026.11.33` do not include this safeguard. On either release, stop the old service and run `aurotrone backup create` before removing state or workspace data.
 

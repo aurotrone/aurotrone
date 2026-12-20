@@ -1,8 +1,8 @@
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
 import {
   normalizeLowercaseStringOrEmpty as normalizeProviderId,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { AuthProfileStore } from "../agents/auth-profiles/types.js";
 import { splitTrailingAuthProfile } from "../agents/model-ref-profile.js";
 import type { AuthProfileConfig } from "../config/types.auth.js";

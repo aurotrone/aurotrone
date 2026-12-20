@@ -2,7 +2,7 @@
 
 import { undo } from "@codemirror/commands";
 import { EditorView } from "@codemirror/view";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createComponent, createSignal } from "solid-js";
 import "./components/chat-detail-panel.tsx";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";

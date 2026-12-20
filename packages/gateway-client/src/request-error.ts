@@ -1,5 +1,5 @@
-import { formatConnectErrorMessage } from "@o/gateway-protocol/connect-error-details";
-import type { ErrorShape } from "@o/gateway-protocol/frame-guards";
+import { formatConnectErrorMessage } from "@aurotrone/gateway-protocol/connect-error-details";
+import type { ErrorShape } from "@aurotrone/gateway-protocol/frame-guards";
 import {
   GatewayProtocolRequestError,
   GatewayProtocolRequestTimeoutError,

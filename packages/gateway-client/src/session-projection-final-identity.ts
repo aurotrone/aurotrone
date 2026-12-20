@@ -1,7 +1,7 @@
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import { asNullableRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { writeStableStringify } from "@o/normalization-core/stable-stringify";
+import { asNullableRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { writeStableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import {
   hasDisplayableSessionMessage,
   readSessionMessageDisplayContent,

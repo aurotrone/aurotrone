@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import type { MsgContext } from "../auto-reply/templating.js";
 import type { OConfig } from "../config/types.js";
 import { MissingPublicSurfaceError } from "../plugin-sdk/facade-loader.js";

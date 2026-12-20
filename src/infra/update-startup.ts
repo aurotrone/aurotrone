@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import {
   asDateTimestampMs,
   timestampMsToIsoString,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import type {
   UpdateAvailable,
   UpdateScheduleState,

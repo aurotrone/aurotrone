@@ -36,7 +36,7 @@ extension OSnapshotUITests {
             app.scrollViews.firstMatch.swipeDown()
         }
         XCTAssertTrue(agent.isHittable)
-        XCTAssertEqual(agent.label, "Agent, Molty")
+        XCTAssertEqual(agent.label, "Agent, Auro")
         XCTAssertFalse(app.buttons["chat-info-agent-row"].exists)
         agent.tap()
         XCTAssertFalse(app.staticTexts["chat-info-agent-title"].waitForExistence(timeout: 1))

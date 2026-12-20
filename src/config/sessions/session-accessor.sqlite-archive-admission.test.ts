@@ -1,5 +1,5 @@
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { DEFAULT_WORKER_PENDING_TASKS } from "@o/worker-runtime";
+import { DEFAULT_WORKER_PENDING_TASKS } from "@aurotrone/worker-runtime";
 import { expect, it, vi } from "vitest";
 import { createDeferredCore } from "../../shared/deferred.js";
 import { runExclusiveSqliteTranscriptArchiveWorker as enqueue } from "./session-accessor.sqlite-archive.js";

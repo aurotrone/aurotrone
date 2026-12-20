@@ -11,14 +11,14 @@ import type { OIdOwnerDevice, OIdPeopleLink } from "./types.ts";
 
 class NotAnOwnerDeviceError extends Error {
   constructor() {
-    super("This browser is not an owner device for this claw.");
+    super("This browser is not an owner device for this auro.");
   }
 }
 
 export async function thisOwnerDevice(
   link: OIdPeopleLink,
 ): Promise<OIdOwnerDevice | undefined> {
-  const signer = link.clawId ? await loadOwnerDeviceSigner(link.clawId) : undefined;
+  const signer = link.auroId ? await loadOwnerDeviceSigner(link.auroId) : undefined;
   const devicePub = signer ? formatEd25519PublicKey(signer.publicKey) : undefined;
   return link.ownerDevices?.find((device) => device.devicePub === devicePub);
 }
@@ -58,16 +58,16 @@ export async function signOwnerDeviceRevocation(
   link: OIdPeopleLink,
   target: OIdOwnerDevice,
 ): Promise<SignedStatement<"Revocation">> {
-  const signer = link.clawId ? await loadOwnerDeviceSigner(link.clawId) : undefined;
+  const signer = link.auroId ? await loadOwnerDeviceSigner(link.auroId) : undefined;
   const ownPub = signer ? formatEd25519PublicKey(signer.publicKey) : undefined;
   const own = link.ownerDevices?.find((device) => device.devicePub === ownPub);
-  if (!signer || !own || !link.clawId || link.seq === undefined) {
+  if (!signer || !own || !link.auroId || link.seq === undefined) {
     throw new NotAnOwnerDeviceError();
   }
   return signStatement(
     "Revocation",
     {
-      claw_id: link.clawId,
+      auro_id: link.auroId,
       seq: link.seq,
       // SAFETY: target comes from the Gateway's owner device list, which reports formatted keys.
       target_fp: await fingerprint(target.devicePub as Ed25519PublicKey),

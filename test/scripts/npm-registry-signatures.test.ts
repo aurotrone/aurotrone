@@ -4,7 +4,7 @@ import { verifyNpmRegistrySignatures } from "../../scripts/lib/npm-registry-sign
 
 function signedPackage() {
   const keys = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
-  const packageName = "@o/fixture";
+  const packageName = "@aurotrone/fixture";
   const version = "2026.9.3";
   const integrity = `sha512-${createHash("sha512").update("qualified fixture").digest("base64")}`;
   const payload = `${packageName}@${version}:${integrity}`;

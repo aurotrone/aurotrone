@@ -4,7 +4,7 @@ import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveStateDir } from "../config/paths.js";
 import type { OConfig } from "../config/types.o.js";
 import { getCommandPositionalsWithRootOptions } from "../infra/cli-root-options.js";

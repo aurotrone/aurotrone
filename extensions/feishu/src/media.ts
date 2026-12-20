@@ -14,7 +14,7 @@ import type { ReplyPayloadTtsSupplement } from "o/plugin-sdk/reply-payload";
 import { writeExternalFileWithinRoot } from "o/plugin-sdk/security-runtime";
 import { normalizeLowercaseStringOrEmpty } from "o/plugin-sdk/string-coerce-runtime";
 import { resolvePreferredOTmpDir, withTempWorkspace } from "o/plugin-sdk/temp-path";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { resolveFeishuRuntimeAccount } from "./accounts.js";
 import { raceWithTimeoutAndAbort } from "./async.js";
 import { createFeishuClient } from "./client.js";
@@ -64,7 +64,7 @@ const FEISHU_TRANSCODABLE_AUDIO_EXTS = new Set([
 ]);
 
 function createConfiguredFeishuMediaClient(
-  params: { cfg: ClawdbotConfig; accountId?: string },
+  params: { cfg: AurotroneConfig; accountId?: string },
   httpTimeoutMs = FEISHU_MEDIA_HTTP_TIMEOUT_MS,
 ) {
   const account = resolveFeishuRuntimeAccount({ cfg: params.cfg, accountId: params.accountId });
@@ -224,7 +224,7 @@ async function saveMessageResourceWithType(params: {
 }
 
 export async function saveMessageResourceFeishu(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   messageId: string;
   fileKey: string;
   type: "image" | "file";
@@ -270,7 +270,7 @@ function sanitizeFileNameForUpload(fileName: string): string {
 }
 
 type SendUploadedMediaParams = {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   to: string;
   replyToMessageId?: string;
   replyInThread?: boolean;

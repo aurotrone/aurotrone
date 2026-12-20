@@ -1,7 +1,7 @@
-import { truncateCodePoints } from "@o/normalization-core/code-points";
-import { asPositiveInteger } from "@o/normalization-core/number-coercion";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateCodePoints } from "@aurotrone/normalization-core/code-points";
+import { asPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   renderMessagePresentationControlFallbackLabel,
   resolveMessagePresentationActionValue,

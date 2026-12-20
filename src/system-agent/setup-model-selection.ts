@@ -1,9 +1,9 @@
-import { parseProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import { parseProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import {
   findNormalizedProviderKey,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { toAgentEntriesRecord } from "../agents/agent-scope-config.js";
 import type { AuthProfileCredential } from "../agents/auth-profiles/types.js";
 import { isNonSecretApiKeyMarker } from "../agents/model-auth-markers.js";

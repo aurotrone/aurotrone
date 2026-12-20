@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import type { OConfig } from "../../config/types.o.js";
 import { buildProjectedAgentRunIndex } from "../../infra/agent-run-registry.js";
 import type { SessionRowReadView } from "../session-row-prepared-read.js";

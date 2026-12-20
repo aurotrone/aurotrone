@@ -13,7 +13,7 @@ plugin is installed and enabled. If `aurotrone voicecall` is not recognized,
 install and enable the plugin on the Gateway host:
 
 ```bash
-aurotrone plugins install @o/voice-call
+aurotrone plugins install @aurotrone/voice-call
 aurotrone plugins enable voice-call
 ```
 

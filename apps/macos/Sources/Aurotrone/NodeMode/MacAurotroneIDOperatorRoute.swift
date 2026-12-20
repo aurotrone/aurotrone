@@ -2,8 +2,8 @@ import Foundation
 import OKit
 import Synchronization
 
-/// This Mac's Aurotrone ID access to one claw, as recorded by its enrollment owner. Selecting
-/// the claw is synchronous so a saved primary connection is recognized before any dial.
+/// This Mac's Aurotrone ID access to one auro, as recorded by its enrollment owner. Selecting
+/// the auro is synchronous so a saved primary connection is recognized before any dial.
 struct MacOIDOperatorEnrollment: Sendable {
     let id: UUID
     let hostname: String
@@ -11,7 +11,7 @@ struct MacOIDOperatorEnrollment: Sendable {
     let credential: @Sendable () async throws -> MacOIDOperatorCredential
 }
 
-/// The in-process owner or member peer key for a claw, and how to re-verify the claw before a
+/// The in-process owner or member peer key for a auro, and how to re-verify the auro before a
 /// dial. The key never leaves the app process, and the node transport never receives it.
 struct MacOIDOperatorCredential: Sendable {
     let identity: OIDNodeIdentity
@@ -40,7 +40,7 @@ struct MacOIDOperatorLive: Sendable {
     let tunnel: OIDNodeTunnel
 }
 
-/// Owns the Mac's chat and dashboard access to its Aurotrone ID claw over the human key.
+/// Owns the Mac's chat and dashboard access to its Aurotrone ID auro over the human key.
 @MainActor
 final class MacOIDOperatorRoute {
     static let shared = MacOIDOperatorRoute { MacOIDDeviceStore.shared.operatorEnrollment() }
@@ -65,7 +65,7 @@ final class MacOIDOperatorRoute {
         let credential: MacOIDOperatorCredential
     }
 
-    /// The enrollment owner's current device; nil while this Mac has no Aurotrone ID claw.
+    /// The enrollment owner's current device; nil while this Mac has no Aurotrone ID auro.
     var enrollment: @MainActor () -> MacOIDOperatorEnrollment?
     private var generation: UInt64 = 0
     private var route: (
@@ -80,12 +80,12 @@ final class MacOIDOperatorRoute {
         self.enrollment = enrollment
     }
 
-    /// The claw hostname whose primary Gateway connection this route serves, if enrolled.
+    /// The auro hostname whose primary Gateway connection this route serves, if enrolled.
     var hostname: String? {
         self.enrollment()?.hostname
     }
 
-    /// Whether a configured Gateway URL is this Mac's Aurotrone ID claw.
+    /// Whether a configured Gateway URL is this Mac's Aurotrone ID auro.
     func serves(_ url: URL) -> Bool {
         guard let hostname = self.hostname, let host = url.host else { return false }
         return host.lowercased() == hostname.lowercased()

@@ -1,4 +1,4 @@
-import type { SessionTreeEntry } from "@o/agent-core";
+import type { SessionTreeEntry } from "@aurotrone/agent-core";
 import { sql } from "kysely";
 import { selectResetKeptEntries } from "../../../packages/agent-core/src/harness/session/tool-result-pairing.js";
 import { jsonArrayElements, jsonValid } from "../../infra/database-engine/json-values.js";

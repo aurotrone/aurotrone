@@ -14,8 +14,8 @@ Adds syntax highlighting for languages outside the default diffs viewer set.
 
 ## Distribution
 
-- Package: `@o/diffs-language-pack`
-- Install route: npm or ClawHub: `@o/diffs-language-pack`
+- Package: `@aurotrone/diffs-language-pack`
+- Install route: npm or AuroHub: `@aurotrone/diffs-language-pack`
 
 ## Surface
 

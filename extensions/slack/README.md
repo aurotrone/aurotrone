@@ -5,7 +5,7 @@ Official Aurotrone channel plugin for Slack channels, DMs, commands, and app eve
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/slack
+aurotrone plugins install @aurotrone/slack
 ```
 
 Configure the Slack app credentials and allowed workspaces/channels in O. The plugin lets agents receive Slack events and reply through the configured Slack app.

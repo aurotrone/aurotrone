@@ -161,15 +161,15 @@ exports[`printDaemonStatus > keeps rendered bytes for multiple-plugin-updates 1`
   ],
   [
     "stdout",
-    "- whatsapp: 2026.9.1 (clawhub) → expected 2026.9.4; clawhub target @o/whatsapp@2026.9.4",
+    "- whatsapp: 2026.9.1 (aurohub) → expected 2026.9.4; aurohub target @o/whatsapp@2026.9.4",
   ],
   [
     "stdout",
-    "- matrix: 2026.9.1 (clawhub) → expected 2026.9.4; clawhub target @o/matrix@2026.9.4",
+    "- matrix: 2026.9.1 (aurohub) → expected 2026.9.4; aurohub target @o/matrix@2026.9.4",
   ],
   [
     "stdout",
-    "- signal: 2026.9.3 (clawhub) → expected 2026.9.4",
+    "- signal: 2026.9.3 (aurohub) → expected 2026.9.4",
   ],
   [
     "stdout",
@@ -234,7 +234,7 @@ exports[`printDaemonStatus > keeps rendered bytes for one-plugin-update 1`] = `
   ],
   [
     "stdout",
-    "- whatsapp: 2026.9.1 (clawhub) → expected 2026.9.4; clawhub target @o/whatsapp@2026.9.4",
+    "- whatsapp: 2026.9.1 (aurohub) → expected 2026.9.4; aurohub target @o/whatsapp@2026.9.4",
   ],
   [
     "stdout",
@@ -474,15 +474,15 @@ exports[`printDaemonStatus > keeps rendered bytes for unresolved-plugin-update 1
   ],
   [
     "stdout",
-    "- whatsapp: 2026.9.1 (clawhub) → expected 2026.9.4; clawhub target @o/whatsapp@2026.9.4",
+    "- whatsapp: 2026.9.1 (aurohub) → expected 2026.9.4; aurohub target @o/whatsapp@2026.9.4",
   ],
   [
     "stdout",
-    "- matrix: 2026.9.1 (clawhub) → expected 2026.9.4; clawhub target @o/matrix@2026.9.4",
+    "- matrix: 2026.9.1 (aurohub) → expected 2026.9.4; aurohub target @o/matrix@2026.9.4",
   ],
   [
     "stdout",
-    "- signal: 2026.9.3 (clawhub) → expected 2026.9.4",
+    "- signal: 2026.9.3 (aurohub) → expected 2026.9.4",
   ],
   [
     "stdout",

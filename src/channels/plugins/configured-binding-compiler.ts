@@ -1,7 +1,7 @@
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveConfiguredAcpAgentTarget } from "../../acp/configured-agent-target.js";
 import {
   normalizeBindingConfig,

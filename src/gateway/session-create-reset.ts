@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveAgentMainSessionKey } from "../config/sessions/main-session.js";
 import { projectPublicSessionEntry } from "../config/sessions/session-entry-projection.js";
 import { normalizeAgentId, resolveAgentIdFromSessionKey } from "../routing/session-key.js";

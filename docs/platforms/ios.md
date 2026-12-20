@@ -219,15 +219,15 @@ After you [pair and connect](/platforms/ios#quick-start-pair-+-connect), choose 
 
 ## Apple Watch voice and chat
 
-- **Talk to Claw** relays dictated text through the paired iPhone and reads replies aloud, one turn at a time.
+- **Talk to Aurotrone** relays dictated text through the paired iPhone and reads replies aloud, one turn at a time.
 - **Talk on Watch** starts a realtime audio call from the Watch without the iPhone.
 
 Pair the Watch with the iPhone in Apple's Watch app, install Aurotrone from **Watch app -> My Watch -> Available Apps**, then open Aurotrone once on both devices.
 
-### Talk to Claw with the iPhone
+### Talk to Aurotrone with the iPhone
 
 1. Connect the iPhone to your Gateway and select the chat you want to use.
-2. On the Watch, open **Talk to Claw**, then tap the voice button beside **Message Aurotrone**.
+2. On the Watch, open **Talk to Aurotrone**, then tap the voice button beside **Message Aurotrone**.
 3. Dictate and submit. Keep Chat open on the Watch to hear the reply.
 
 The iPhone must stay available to relay messages, and both apps must be up to date. A **queued** label does not mean the Gateway processed the message. The spoken-reply wait expires after 90 seconds with **Spoken reply timed out. Check Chat on iPhone.**; the Gateway run continues. Messages expire 48 hours after submission.

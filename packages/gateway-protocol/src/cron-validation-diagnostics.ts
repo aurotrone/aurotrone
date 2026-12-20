@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type, type TSchema } from "typebox";
 import { Errors } from "typebox/schema";
 import { CronAddParamsSchema, CronUpdateParamsSchema } from "./schema/cron.js";

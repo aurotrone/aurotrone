@@ -5,10 +5,10 @@ import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createWizardPrompter } from "../../test/helpers/wizard-prompter.js";
 import * as onboardingPlugins from "../commands/onboarding-plugin-install.js";
 import type { OConfig } from "../config/types.o.js";
-import * as clawHubSkills from "../infra/clawhub-skills.js";
+import * as auroHubSkills from "../infra/aurohub-skills.js";
 import * as catalog from "../plugins/official-external-plugin-catalog.js";
 import type { RuntimeEnv } from "../runtime.js";
-import * as skillLifecycle from "../skills/lifecycle/clawhub.js";
+import * as skillLifecycle from "../skills/lifecycle/aurohub.js";
 import * as recommendationsStore from "../state/onboarding-recommendations.js";
 import {
   createOnboardingRecommendationsStore,
@@ -29,13 +29,13 @@ const createStore = createOnboardingRecommendationsStore;
 afterEach(() => vi.restoreAllMocks());
 
 beforeEach(() => {
-  vi.spyOn(skillLifecycle, "resolveClawHubSkillVerificationTarget").mockResolvedValue({
+  vi.spyOn(skillLifecycle, "resolveAuroHubSkillVerificationTarget").mockResolvedValue({
     ok: false,
     error: "Synthetic skill is not installed",
   });
   vi.spyOn(catalog, "listOfficialExternalPluginCatalogEntries").mockReturnValue([
     {
-      name: "@o/chat-plugin",
+      name: "@aurotrone/chat-plugin",
       aurotrone: { plugin: { id: "chat-plugin", label: "Chat plugin" } },
     },
   ]);
@@ -48,7 +48,7 @@ type SetupFixture = Partial<Parameters<typeof runAppRecommendations>[0]> & {
       onPhase?: (phase: SetupAppScanPhase) => void,
     ) => Promise<SetupAppRecommendationsResult>;
     ensurePlugin?: typeof onboardingPlugins.ensureOnboardingPluginInstalled;
-    installSkill?: typeof skillLifecycle.installSkillFromClawHub;
+    installSkill?: typeof skillLifecycle.installSkillFromAuroHub;
     readStored?: Store["read"];
     writeOffer?: Store["writeOffer"];
     acknowledgeStored?: Store["acknowledge"];
@@ -76,7 +76,7 @@ async function setupAppRecommendationsWithOutcome(params: SetupFixture) {
     );
   }
   if (deps.installSkill) {
-    vi.spyOn(skillLifecycle, "installSkillFromClawHub").mockImplementation(deps.installSkill);
+    vi.spyOn(skillLifecycle, "installSkillFromAuroHub").mockImplementation(deps.installSkill);
   }
   vi.spyOn(recommendationsStore, "createOnboardingRecommendationsStore").mockImplementation(
     (options) => {
@@ -228,7 +228,7 @@ function recommendationResult(): Extract<SetupAppRecommendationsResult, { status
         id: "@demo-owner/chat-skill",
         displayName: "Chat skill",
         summary: "Chat skill",
-        source: "clawhub-skill" as const,
+        source: "aurohub-skill" as const,
       },
     },
   ];
@@ -284,7 +284,7 @@ describe("setupAppRecommendations", () => {
         expect.objectContaining({ initialValues: ["recommendation:0"] }),
       );
       expect(prompter.plain).toHaveBeenCalledWith(
-        "App names are matched with your configured model and ClawHub search (disable via wizard.appRecommendations).",
+        "App names are matched with your configured model and AuroHub search (disable via wizard.appRecommendations).",
       );
       expect(vi.mocked(prompter.plain!).mock.invocationCallOrder[0]).toBeLessThan(
         recommend.mock.invocationCallOrder[0]!,
@@ -333,7 +333,7 @@ describe("setupAppRecommendations", () => {
     expect(clearPendingStored).not.toHaveBeenCalled();
   });
 
-  it("rescans a pending offer with a bare ClawHub id", async () => {
+  it("rescans a pending offer with a bare AuroHub id", async () => {
     const pendingMatches = recommendationResult().matches;
     pendingMatches[1] = legacySkill();
     const recommend = vi.fn(async () => recommendationResult());
@@ -395,23 +395,23 @@ describe("setupAppRecommendations", () => {
     const skill = recommendationResult().matches[1]!;
     const store = storeDeps(storedRecord([skill]));
     const installSkill = vi.fn();
-    vi.mocked(skillLifecycle.resolveClawHubSkillVerificationTarget).mockResolvedValue({
+    vi.mocked(skillLifecycle.resolveAuroHubSkillVerificationTarget).mockResolvedValue({
       ok: true,
       slug: "chat-skill",
       ownerHandle: "demo-owner",
-      baseUrl: "https://clawhub.ai",
+      baseUrl: "https://aurohub.ai",
       version: "1.0.0",
       tag: undefined,
       resolution: {
         source: "installed",
         selector: "installed-version",
-        registry: "https://clawhub.ai",
+        registry: "https://aurohub.ai",
         skillDir: undefined,
         installedVersion: "1.0.0",
       },
     });
-    vi.spyOn(clawHubSkills, "fetchClawHubSkillVerification").mockResolvedValue({
-      schema: "clawhub.skill.verify.v1",
+    vi.spyOn(auroHubSkills, "fetchAuroHubSkillVerification").mockResolvedValue({
+      schema: "aurohub.skill.verify.v1",
       ok: true,
       decision: "pass",
       reasons: [],
@@ -470,7 +470,7 @@ describe("setupAppRecommendations", () => {
     expect(prompter.note).not.toHaveBeenCalled();
     expect(prompter.multiselect).not.toHaveBeenCalled();
     expect(log).toHaveBeenCalledWith(
-      "App names are matched with your configured model and ClawHub search (disable via wizard.appRecommendations).",
+      "App names are matched with your configured model and AuroHub search (disable via wizard.appRecommendations).",
     );
     expect(log.mock.invocationCallOrder[0]).toBeLessThan(recommend.mock.invocationCallOrder[0]!);
   });

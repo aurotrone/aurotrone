@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { operatorRoleSubject } from "../gateway/operator-role-enforcement.js";
 import { resolveOperatorRoleSelection } from "../gateway/operator-role-policy.js";
@@ -12,7 +12,7 @@ export async function readDoctorMemberRoles(
 ): Promise<Map<string, string>> {
   const rows = await prepareCorePluginStateReplacement<unknown>({
     ownerId: "core:o-id",
-    namespace: "claw",
+    namespace: "auro",
     retention: "retained",
     env,
   }).entries();
@@ -23,7 +23,7 @@ export async function readDoctorMemberRoles(
   const entries = new Map(rows.map(({ key, value }) => [key, value]));
   const record = entries.get("current");
   if (!isRecord(record) || (record.v !== 1 && record.v !== 2)) {
-    throw new Error("Invalid Aurotrone ID claw record");
+    throw new Error("Invalid Aurotrone ID auro record");
   }
   if (record.v === 2) {
     const required = ["invite-reports", "member-approvals", "token-bindings"];
@@ -31,7 +31,7 @@ export async function readDoctorMemberRoles(
       required.push("owner-devices", "members", "invites");
     }
     if (required.some((key) => !entries.has(key))) {
-      throw new Error("Incomplete Aurotrone ID claw record");
+      throw new Error("Incomplete Aurotrone ID auro record");
     }
   }
   if (record.authority === null) {
@@ -48,7 +48,7 @@ export async function readDoctorMemberRoles(
           .map(({ value }) => value);
   for (const chunk of chunks) {
     if (!isRecord(chunk)) {
-      throw new Error("Aurotrone ID claw storage has an invalid member collection");
+      throw new Error("Aurotrone ID auro storage has an invalid member collection");
     }
     for (const [accountId, member] of Object.entries(chunk)) {
       if (!isRecord(member) || typeof member.role !== "string") {

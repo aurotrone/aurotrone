@@ -7,8 +7,8 @@ import ai.o.app.chat.ChatOutboxItem
 import ai.o.app.chat.ChatOutboxStatus
 import ai.o.app.chat.parseChatMessageContent
 import ai.o.app.gateway.GatewayLoadedImage
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.content.Intent
 import android.graphics.Rect
 import android.provider.Settings
@@ -79,7 +79,7 @@ class ChatMessageViewsTest {
     val voice = ChatMessageContent(type = "audio", fileName = "voice-note-b9526ed8-69ef-44d1-ad36-0123456789ab.m4a", durationMs = 5_000)
     val content = mutableStateOf(listOf(photo, ChatMessageContent(type = "text", text = "See attached."), voice))
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         GeometryTranscriptBubble(messageId = "media-message", role = "user", text = "", content = content.value)
       }
     }
@@ -104,7 +104,7 @@ class ChatMessageViewsTest {
     var inboundAttempts = 0
     var managedAttempts = 0
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         Column {
           ChatManagedImage(
             artifactId = "media://inbound/photo.jpg",
@@ -154,7 +154,7 @@ class ChatMessageViewsTest {
     var attempts = 0
     composeRule.setContent {
       CompositionLocalProvider(LocalChatImageDecodeDispatcher provides Dispatchers.Unconfined) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           ChatManagedImage(
             artifactId = "media://inbound/photo.jpg",
             label = "Resolved inbound photo",
@@ -189,8 +189,8 @@ class ChatMessageViewsTest {
   @Test
   fun markdownListsPreserveNumberingAndNestedBulletIndentation() {
     composeRule.setContent {
-      ClawDesignTheme {
-        ChatMarkdown("3. outer\n   - nested\n4. next\n\n- bullet", textColor = ClawTheme.colors.text)
+      AuroDesignTheme {
+        ChatMarkdown("3. outer\n   - nested\n4. next\n\n- bullet", textColor = AuroTheme.colors.text)
       }
     }
 
@@ -208,7 +208,7 @@ class ChatMessageViewsTest {
   fun representedFirstLinkSuppressesOnlyItsOriginalGenericPreview() {
     val represented = setOf("https://example.com/guide", "https://example.org/guide")
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         Column {
           ChatMessageLinkPreview(
             messageId = "across-blocks",
@@ -230,7 +230,7 @@ class ChatMessageViewsTest {
             messageId = "unrepresented-first",
             role = "assistant",
             excludedUrls = represented,
-            content = listOf(ChatMessageContent(text = "[issue](https://github.com/o/o/issues/123) [source](https://example.com/guide)")),
+            content = listOf(ChatMessageContent(text = "[issue](https://github.com/aurotrone/aurotrone/issues/123) [source](https://example.com/guide)")),
           )
           ChatMessageLinkPreview(
             messageId = "user-link",
@@ -254,11 +254,11 @@ class ChatMessageViewsTest {
     shadowApp.clearNextStartedActivities()
 
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatMessageLinkPreview(
           messageId = "expandable-link",
           role = "assistant",
-          content = listOf(ChatMessageContent(text = "[issue](https://github.com/o/o/issues/123)")),
+          content = listOf(ChatMessageContent(text = "[issue](https://github.com/aurotrone/aurotrone/issues/123)")),
         )
       }
     }
@@ -287,7 +287,7 @@ class ChatMessageViewsTest {
     val launchedIntent = shadowApp.nextStartedActivity
     org.junit.Assert.assertNotNull("Card body click must launch browser activity", launchedIntent)
     assertEquals(android.content.Intent.ACTION_VIEW, launchedIntent.action)
-    assertEquals("https://github.com/o/o/issues/123", launchedIntent.dataString)
+    assertEquals("https://github.com/aurotrone/aurotrone/issues/123", launchedIntent.dataString)
   }
 
   @Test
@@ -450,7 +450,7 @@ class ChatMessageViewsTest {
     val text = introduction + "\n\n" + (1..80).joinToString("\n\n") { "User paragraph $it remains in this message." }
     val message = ChatMessage("user-disclosure", "user", listOf(ChatMessageContent(text = text)), null)
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         val timeline = prepareChatHistory(listOf(message), "agent:main:main", mainSessionKey = "agent:main:main").buildTimeline(0, emptyList(), null)
         val reader = rememberChatReaderScrollController("user-disclosure-owner", timeline, historyLoading = false)
         CompositionLocalProvider(LocalChatReaderNavigation provides reader.navigation) {
@@ -539,10 +539,10 @@ class ChatMessageViewsTest {
     var userSurface = Color.Unspecified
     var canvas = Color.Unspecified
     composeRule.setContent {
-      ClawDesignTheme {
-        userSurface = ClawTheme.colors.userMessageSurface
-        canvas = ClawTheme.colors.canvas
-        Column(Modifier.size(360.dp, 800.dp).background(ClawTheme.colors.canvas)) {
+      AuroDesignTheme {
+        userSurface = AuroTheme.colors.userMessageSurface
+        canvas = AuroTheme.colors.canvas
+        Column(Modifier.size(360.dp, 800.dp).background(AuroTheme.colors.canvas)) {
           Box(Modifier.testTag("confirmed-reference")) {
             GeometryTranscriptBubble("reference", "user", text)
           }
@@ -630,8 +630,8 @@ class ChatMessageViewsTest {
     var canvas = Color.Unspecified
     try {
       composeRule.setContent {
-        ClawDesignTheme {
-          canvas = ClawTheme.colors.canvas
+        AuroDesignTheme {
+          canvas = AuroTheme.colors.canvas
           Column(Modifier.size(360.dp, 800.dp).background(canvas)) {
             Box(Modifier.testTag("assistant-row")) {
               if (phase.value == 0) {
@@ -975,7 +975,7 @@ class ChatMessageViewsTest {
   @Test
   fun queuedPhotoAndVoiceNoteRenderAsTypedRowsWithoutPlaceholderOrRawNames() {
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatOutboxBubble(queuedPhotoAndVoiceNote(), onRetry = {}, onDelete = {})
       }
     }
@@ -1012,7 +1012,7 @@ class ChatMessageViewsTest {
         .toByteArray()
     val requested = mutableListOf<String>()
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatOutboxBubble(
           queuedPhotoAndVoiceNote(),
           loadImagePreview = { attachment ->
@@ -1049,7 +1049,7 @@ class ChatMessageViewsTest {
     try {
       composeRule.setContent {
         CompositionLocalProvider(LocalChatImageDecodeDispatcher provides decodeDispatcher) {
-          ClawDesignTheme {
+          AuroDesignTheme {
             ChatOutboxBubble(
               queuedPhotoAndVoiceNote(),
               loadImagePreview = {
@@ -1077,7 +1077,7 @@ class ChatMessageViewsTest {
         attachments = listOf(ChatOutboxAttachment("voice-2", "audio", "audio/x-m4a", "site-visit.m4a", 7_000L, 100_000L)),
       )
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatOutboxBubble(item, onRetry = {}, onDelete = {})
       }
     }

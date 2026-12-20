@@ -1,5 +1,5 @@
 import path from "node:path";
-import { ProcSafeError } from "@o/proc-safe/errors";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
 import { pathEntryExists } from "../infra/path-existence.js";
 import { getProcessStartTime } from "../shared/pid-alive.js";
 import { withServiceInspectionBudget } from "./service-inspection-budget.js";

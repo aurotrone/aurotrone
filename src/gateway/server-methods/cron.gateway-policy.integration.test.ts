@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Value } from "typebox/value";
 import { afterEach, describe, expect, it, type MockInstance, vi } from "vitest";
 import {
@@ -995,7 +995,7 @@ it.each([true, false])("transfers an automation without changing enabled=%s", as
 const principal = {
   kind: "owner",
   peerKey: `iroh:${"ae".repeat(32)}`,
-  authority: { clawId: "schedule", rootPub: "owner-root", listedSeq: 1 },
+  authority: { auroId: "schedule", rootPub: "owner-root", listedSeq: 1 },
 } satisfies OIdTunnelPrincipal;
 
 const profileActor = (id: string) => ({ type: "human", source: "profile", id }) as const;
@@ -1340,7 +1340,7 @@ it.each(["personal", "Shared"] as const)(
       };
       await read(sender, false);
       await read(recipient, false);
-      await cron.suspendOIdJobs({ clawId: "schedule", rootPub: "owner-root" }, () => {});
+      await cron.suspendOIdJobs({ auroId: "schedule", rootPub: "owner-root" }, () => {});
       const before = await readJobs();
       const job = expectDefined(cron.getJob(id), "suspended offer");
       const expectedConfigRevision = resolveCronJobConfigRevision(job);
@@ -1384,7 +1384,7 @@ it.each(["personal", "Shared"] as const)(
 );
 
 function resetOwnerFixture() {
-  const previous = { v: 2 as const, clawId: "schedule", generation: "previous" };
+  const previous = { v: 2 as const, auroId: "schedule", generation: "previous" };
   const current = {
     ...principal,
     authority: { ...previous, generation: "current", grantId: "active" },
@@ -1890,7 +1890,7 @@ it("verifies the personal turn's owner device before delegated edits and runs", 
     }
     const other = {
       ...principal,
-      authority: { clawId: "other", rootPub: "unrelated", listedSeq: 1 },
+      authority: { auroId: "other", rootPub: "unrelated", listedSeq: 1 },
     };
     setOIdTunnelPrincipalLookup(() => other);
     expect((await call("cron.run", other))[0]).toBe(false);
@@ -2175,7 +2175,7 @@ it("offers an ownerless automation to the verified Shared recipient", async () =
 it("projects a pending Shared offer for the current browser after each cached read", async () => {
   const browser: OIdTunnelPrincipal = {
     ...principal,
-    authority: { v: 2, clawId: "schedule", generation: "current", grantId: "active" },
+    authority: { v: 2, auroId: "schedule", generation: "current", grantId: "active" },
   };
   let connected = true;
   guardBrowserChannel(browser, () => connected);
@@ -2288,8 +2288,8 @@ it("projects management for each viewer after sharing the full automation list",
     const before = await readJobs();
     for (const authority of [
       undefined,
-      { clawId: "schedule", rootPub: "other", listedSeq: 1 },
-      { v: 2, clawId: "schedule", generation: "current", grantId: "active" },
+      { auroId: "schedule", rootPub: "other", listedSeq: 1 },
+      { v: 2, auroId: "schedule", generation: "current", grantId: "active" },
     ] as const) {
       const device = { ...principal, authority };
       setOIdTunnelPrincipalLookup((key) => (key === device.peerKey ? device : undefined));

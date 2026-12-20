@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createDeferred, withinTest, withTestTimeout } from "../../../test/helpers/promise.js";
 import { getAdmittedRunDelegatedAuthority } from "../../agents/admitted-run-context.js";
@@ -669,7 +669,7 @@ it.each([
       peerKey: `iroh:${"ec".repeat(32)}`,
       accountId: "script-creator",
       role: "display-only",
-      authority: { clawId: "creator-claw", rootPub: "creator-root", listedSeq: 1 },
+      authority: { auroId: "creator-auro", rootPub: "creator-root", listedSeq: 1 },
     };
     if (ocid) {
       setUserProfileRole(profile.id, "operator");

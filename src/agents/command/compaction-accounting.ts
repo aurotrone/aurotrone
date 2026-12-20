@@ -1,4 +1,4 @@
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { hasSameCompactionWriter } from "../../auto-reply/reply/agent-runner-compaction-accounting.js";
 import { incrementCompactionCount } from "../../auto-reply/reply/session-updates.js";
 import type { SessionEntry } from "../../config/sessions/types.js";

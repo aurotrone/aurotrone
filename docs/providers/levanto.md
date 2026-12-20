@@ -19,7 +19,7 @@ V2 compatibility. Do not override host-version checks to force installation.
 
 ## Connect and select
 
-Install and enable `@o/levanto` through the normal [plugin installation](/tools/plugin)
+Install and enable `@aurotrone/levanto` through the normal [plugin installation](/tools/plugin)
 flow on a compatible host. Use the normal provider connection flow or:
 
 ```bash

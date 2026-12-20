@@ -209,7 +209,7 @@ If you want ACPX-backed sessions to see Aurotrone plugin tools or selected built
 If you want a coding agent such as Codex or Claude Code to talk to your Aurotrone bot over ACP, use `acpx` with its built-in `aurotrone` target.
 
 `acpx` here is the separate `acpx` CLI from npm, installed on the machine that
-runs the coding agent. It is not the same thing as the `@o/acpx` Aurotrone
+runs the coding agent. It is not the same thing as the `@aurotrone/acpx` Aurotrone
 plugin described in [ACP Agents](/tools/acp-agents-setup#plugin-setup-for-acpx-backend),
 which embeds the ACP runtime in the Gateway and installs no `acpx` binary.
 
@@ -258,7 +258,7 @@ This is the easiest way to let Codex, Claude Code, or another ACP-aware client p
 threads cannot currently use the Aurotrone bridge. T3
 [injects a `t3-code` MCP server](https://github.com/pingdotgg/t3code/blob/6d46336476941257d774be7c7733e9caf201fec2/packages/provider-acp/src/server/adapter.ts#L649-L684)
 into session setup; Aurotrone
-[rejects nonempty per-session MCP lists](https://github.com/o/o/blob/96e05f7ca44513a65c7ae5f5a9e49c187cd77b75/src/acp/translator.ts#L572-L580)
+[rejects nonempty per-session MCP lists](https://github.com/aurotrone/aurotrone/blob/96e05f7ca44513a65c7ae5f5a9e49c187cd77b75/src/acp/translator.ts#L572-L580)
 with this diagnostic:
 
 ```text

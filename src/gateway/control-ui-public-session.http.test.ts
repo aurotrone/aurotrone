@@ -5,7 +5,7 @@ import nodePath from "node:path";
 import {
   buildPublicSessionPlayerAssetPath,
   buildControlUiPublicSessionSharePath,
-} from "@o/session-url-contract/public-share";
+} from "@aurotrone/session-url-contract/public-share";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import type { OConfig } from "../config/types.o.js";

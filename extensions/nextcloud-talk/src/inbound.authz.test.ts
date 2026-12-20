@@ -190,7 +190,7 @@ describe("nextcloud-talk inbound authz", () => {
     ],
   ])("%s", async (_name, message, config) => {
     const readAllowFromStore = vi.fn(async () => ["attacker"]);
-    const buildMentionRegexes = vi.fn(() => [/@o/i]);
+    const buildMentionRegexes = vi.fn(() => [/@aurotrone/i]);
     const saveRemoteMedia = vi.fn();
     setNextcloudTalkRuntime(
       createPluginRuntimeMock({

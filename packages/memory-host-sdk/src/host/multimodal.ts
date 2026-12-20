@@ -1,5 +1,5 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 
 const MEMORY_MULTIMODAL_SPECS = {
   image: {

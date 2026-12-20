@@ -23,7 +23,7 @@ afterEach(() => vi.useRealTimers());
 
 async function ceremony(role: "owner" | "member" = "member") {
   const binding = {
-    clawId: "claw",
+    auroId: "auro",
     generation: "g1",
     rootPin: digest(1),
     bindingDigest: digest(2),

@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { releaseUpdateCommandPreflightForHandoff } from "../cli/update-cli/update-command-executor.js";
 import { isPluginNpmProjectDir, resolvePluginNpmProjectDir } from "./install-paths.js";
@@ -57,16 +57,16 @@ afterEach(async () => {
 
 describe("plugin update publication authority", () => {
   it.each([false, true])(
-    "handles ClawHub lag with matching npm release available: %s",
+    "handles AuroHub lag with matching npm release available: %s",
     async (published) => {
       await withPluginState("registry-lag", async (state) => {
-        const packageName = "@o/codex";
+        const packageName = "@aurotrone/codex";
         const versions = await packPlugins(state.path("packages"), [
           { packageName, pluginId: "codex", version: "2026.9.7" },
           { packageName, pluginId: "codex", version: "2026.9.8" },
         ]);
         const requests: string[] = [];
-        const clawhub = http.createServer((request, response) => {
+        const aurohub = http.createServer((request, response) => {
           const pathname = decodeURIComponent(new URL(request.url!, "http://localhost").pathname);
           requests.push(pathname);
           const found = pathname === `/api/v1/packages/${packageName}`;
@@ -86,14 +86,14 @@ describe("plugin update publication authority", () => {
           );
         });
         await new Promise<void>((resolve) => {
-          clawhub.listen(0, "127.0.0.1", resolve);
+          aurohub.listen(0, "127.0.0.1", resolve);
         });
-        servers.push(clawhub);
-        const address = clawhub.address();
+        servers.push(aurohub);
+        const address = aurohub.address();
         if (!address || typeof address === "string") {
-          throw new Error("ClawHub fixture has no loopback port");
+          throw new Error("AuroHub fixture has no loopback port");
         }
-        vi.stubEnv("AUROTRONE_CLAWHUB_URL", `http://127.0.0.1:${address.port}`);
+        vi.stubEnv("AUROTRONE_AUROHUB_URL", `http://127.0.0.1:${address.port}`);
         const installPath = state.statePath("extensions", "codex");
         await fs.cp(
           path.join(state.path("packages"), `package-${packageName}-2026.9.7`),
@@ -104,8 +104,8 @@ describe("plugin update publication authority", () => {
         const config = singleInstallConfig(
           "codex",
           {
-            source: "clawhub",
-            spec: `clawhub:${packageName}`,
+            source: "aurohub",
+            spec: `aurohub:${packageName}`,
             installPath,
             version: "2026.9.7",
           },

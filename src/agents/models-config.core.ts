@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { stableStringify } from "@o/normalization-core";
+import { stableStringify } from "@aurotrone/normalization-core";
 import { createConfigRuntimeEnv } from "../config/env-vars.js";
 import type { CapturedRuntimeConfigRead } from "../config/runtime-config-capture-state.js";
 import {

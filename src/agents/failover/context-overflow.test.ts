@@ -1,4 +1,4 @@
-import { matchesContextOverflowMessage } from "@o/ai/internal/shared";
+import { matchesContextOverflowMessage } from "@aurotrone/ai/internal/shared";
 import { describe, expect, it } from "vitest";
 import { buildAssistantFailoverSignal } from "../embedded-agent-helpers/assistant-message-failures.js";
 import { buildEmbeddedRunnerAssistant } from "../test-helpers/embedded-agent-runner-e2e-fixtures.js";

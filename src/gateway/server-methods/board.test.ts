@@ -22,7 +22,7 @@ import {
   closeOStateDatabaseForTest,
 } from "../../state/o-state-db.js";
 import { verifyBoardViewTicket } from "../board-view-ticket.js";
-import { setOIdClawOriginResolver } from "../o-id/claw-origin.js";
+import { setOIdAuroOriginResolver } from "../o-id/auro-origin.js";
 import { createRemoteControlUiIngressTestContext } from "../remote-control-ui.test-support.js";
 import { makeClient } from "../server-broadcast.test-helpers.js";
 import * as sessionObserverModel from "../session-observer-model.js";
@@ -236,15 +236,15 @@ describe("board gateway methods", () => {
       expect(widget.sandboxUrl).toBe(findWidget(first, name).sandboxUrl);
       expect(widget).not.toHaveProperty("sandboxShellHtml");
     }
-    setOIdClawOriginResolver(() => "https://studio-k7x2q.crabd.xyz");
-    onTestFinished(() => setOIdClawOriginResolver(undefined));
+    setOIdAuroOriginResolver(() => "https://studio-k7x2q.crabd.xyz");
+    onTestFinished(() => setOIdAuroOriginResolver(undefined));
     const linked = await get();
     for (const name of ["plain", "status"]) {
       const widget = findWidget(linked, name);
       const url = new URL(widget.sandboxUrl!);
       expect(url.origin).toBe("https://sbx--5hc3teeyegqctvmnit76geymerpsvbtq.crabd.xyz");
       expect(url.searchParams.get("cspv")).toBe("1");
-      expect(url.searchParams.get("claw")).toBe("studio-k7x2q");
+      expect(url.searchParams.get("auro")).toBe("studio-k7x2q");
       const csp = decodeSandboxHostCsp(url.searchParams.get("csp"));
       expect(csp?.connectDomains).toEqual(
         name === "status" ? ["https://status.example"] : undefined,

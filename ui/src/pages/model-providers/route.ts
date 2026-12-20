@@ -1,4 +1,4 @@
-import type { RouteLoaderOptions } from "@o/uirouter";
+import type { RouteLoaderOptions } from "@aurotrone/uirouter";
 import { defineSolidPage } from "../../app-route-types.tsx";
 import type { ApplicationContext } from "../../app/context.ts";
 import type { ModelProvidersData, ModelProvidersCatalogData } from "./load.ts";

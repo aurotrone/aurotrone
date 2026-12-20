@@ -14,7 +14,7 @@ Adds media understanding provider support. Adds realtime transcription provider 
 
 ## Distribution
 
-- Package: `@o/elevenlabs-speech`
+- Package: `@aurotrone/elevenlabs-speech`
 - Install route: included in Aurotrone
 
 ## Surface

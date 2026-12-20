@@ -1,7 +1,7 @@
 import crypto, { hash } from "node:crypto";
 import { syncBuiltinESMExports } from "node:module";
 import { serialize } from "node:v8";
-import { serializeModelRequestBody } from "@o/ai/internal/shared";
+import { serializeModelRequestBody } from "@aurotrone/ai/internal/shared";
 import { Type } from "typebox";
 import { afterEach, expect, it, vi } from "vitest";
 import { configureAiTransportHost, getAiTransportHost } from "../../../packages/ai/src/host.js";

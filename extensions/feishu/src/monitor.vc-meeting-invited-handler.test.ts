@@ -5,7 +5,7 @@ import { createPluginRuntimeMock } from "o/plugin-sdk/plugin-test-runtime";
 import { closeOStateDatabaseAsync } from "o/plugin-sdk/sqlite-runtime-testing";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createRuntimeSpies } from "../../test-support/runtime-spies.js";
-import type { ClawdbotConfig, PluginRuntime } from "../runtime-api.js";
+import type { AurotroneConfig, PluginRuntime } from "../runtime-api.js";
 import type * as FeishuBotModule from "./bot.js";
 import { feishuDedupeState } from "./dedup-state.js";
 import type * as FeishuDedupModule from "./dedup.js";
@@ -58,7 +58,7 @@ vi.mock("./send.js", async (importOriginal) => ({
   sendCardFeishu: sendCardFeishuMock,
 }));
 
-function buildConfig(): ClawdbotConfig {
+function buildConfig(): AurotroneConfig {
   return {
     channels: {
       feishu: {
@@ -67,7 +67,7 @@ function buildConfig(): ClawdbotConfig {
         allowFrom: ["*"],
       },
     },
-  } as ClawdbotConfig;
+  } as AurotroneConfig;
 }
 
 function buildAccount(config?: Partial<ResolvedFeishuAccount["config"]>): ResolvedFeishuAccount {

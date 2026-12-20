@@ -1,5 +1,5 @@
 import path from "node:path";
-import { mergeInboundPathRoots } from "@o/media-core/inbound-path-policy";
+import { mergeInboundPathRoots } from "@aurotrone/media-core/inbound-path-policy";
 import type { MsgContext } from "../auto-reply/templating.js";
 import type { OConfig } from "../config/types.js";
 import { resolveChannelInboundAttachmentRoots } from "../media/channel-inbound-roots.js";

@@ -5,7 +5,7 @@ import { DatabaseSync, constants } from "node:sqlite";
 import type * as NativeSqlite from "node:sqlite";
 import { pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it } from "vitest";
 import {
   installSqliteMigrationObserver,

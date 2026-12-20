@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { gatewayOriginScope } from "../../packages/gateway-client/src/gateway-origin-scope.js";
 import type { OConfig } from "../config/types.o.js";
 import { normalizeRequiredSecretInput, type SecretInput } from "../config/types.secrets.js";

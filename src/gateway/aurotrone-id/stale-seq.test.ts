@@ -10,7 +10,7 @@ import { handleStaleSeqRefusal, isStaleSeqRefusal } from "./stale-seq.js";
 const message = (deviceFp: string | null, kind = "root_statement"): MailboxMessage =>
   ({
     message_id: "m1",
-    claw_id: "c1",
+    auro_id: "c1",
     to: "gateway",
     from: {
       account_id: "acct",
@@ -59,7 +59,7 @@ describe("stale-seq refusals", () => {
       republish: async () => {
         order.push("republish");
       },
-      target: async () => ({ clawId: "c1", client: { sendDeviceNotice } }),
+      target: async () => ({ auroId: "c1", client: { sendDeviceNotice } }),
       log: { info: vi.fn(), warn: vi.fn() },
     });
     expect(order).toEqual(["republish", "notice"]);
@@ -77,7 +77,7 @@ describe("stale-seq refusals", () => {
       message: message(null),
       currentSeq: 3,
       republish,
-      target: async () => ({ clawId: "c1", client: { sendDeviceNotice } }),
+      target: async () => ({ auroId: "c1", client: { sendDeviceNotice } }),
       log: { info: vi.fn(), warn: vi.fn() },
     });
     expect(republish).toHaveBeenCalledTimes(1);
@@ -91,7 +91,7 @@ describe("stale-seq refusals", () => {
       currentSeq: 3,
       republish: async () => {},
       target: async () => ({
-        clawId: "c1",
+        auroId: "c1",
         client: {
           sendDeviceNotice: vi.fn(async () => {
             throw new Error("invalid notice");

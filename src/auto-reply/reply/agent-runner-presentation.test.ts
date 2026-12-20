@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import { createStructuredOutboundPayloadPlan } from "../../infra/outbound/payloads.js";
 import { createReplyOperation } from "../../sessions/session-controller.operation.js";

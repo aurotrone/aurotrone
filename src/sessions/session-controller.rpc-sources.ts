@@ -2,7 +2,7 @@ import {
   asDateTimestampMs,
   isFutureDateTimestampMs,
   resolveDateTimestampMs,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { readAgentRunAbortCause } from "../agents/run-termination.js";
 import {
   resolveAgentRunExpiresAtMs,

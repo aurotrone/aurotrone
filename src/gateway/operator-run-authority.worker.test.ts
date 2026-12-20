@@ -1,6 +1,6 @@
 import { IncomingMessage } from "node:http";
 import { Socket } from "node:net";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import {
   GATEWAY_CLIENT_IDS,
@@ -684,7 +684,7 @@ it("retains a verified owner channel through HTTP, WS and live operator admissio
             grant: {
               v: 2,
               role: "owner",
-              clawId: "studio",
+              auroId: "studio",
               generation: "g1",
               grantId: "owner-1",
               scopeDigest: "scope",

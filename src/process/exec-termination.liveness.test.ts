@@ -26,7 +26,7 @@ beforeAll(async () => {
     /from "([^"\n]+)"/g,
     (_match, specifier: string) =>
       `from ${JSON.stringify(
-        specifier === "../infra/abort-signal.js" || specifier === "@o/retry"
+        specifier === "../infra/abort-signal.js" || specifier === "@aurotrone/retry"
           ? "./retry.mjs"
           : import.meta.resolve(specifier),
       )}`,

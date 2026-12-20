@@ -20,12 +20,12 @@ export function resolveThemeBranding(
       >
     | undefined,
 ): ThemeBranding {
-  const mascot = source?.mascot ?? "claw";
+  const mascot = source?.mascot ?? "auro";
   return {
     mascot,
     brandName: source?.brandName ?? "Aurotrone",
-    brandIcon: source?.brandIcon ?? (mascot === "claw" ? "claw" : "mark"),
-    workingIndicator: source?.workingIndicator ?? (mascot === "claw" ? "claw" : "dots"),
+    brandIcon: source?.brandIcon ?? (mascot === "auro" ? "auro" : "mark"),
+    workingIndicator: source?.workingIndicator ?? (mascot === "auro" ? "auro" : "dots"),
     lobsterdex: source?.lobsterdex ?? true,
     communityLinks: source?.communityLinks ?? true,
     workingPhrases: source?.workingPhrases,

@@ -14,7 +14,7 @@ Extract text and fallback page images from local document attachments.
 
 ## Distribution
 
-- Package: `@o/document-extract-plugin`
+- Package: `@aurotrone/document-extract-plugin`
 - Install route: included in Aurotrone
 
 ## Surface

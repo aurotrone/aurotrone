@@ -1,4 +1,4 @@
-import { asNullableRecord, expectDefined } from "@o/normalization-core";
+import { asNullableRecord, expectDefined } from "@aurotrone/normalization-core";
 import { expect, it as baseIt, vi } from "vitest";
 import { awaitGateBeforeSettlement, createDeferred } from "../../../test/helpers/promise.js";
 import type { AgentHarnessSessionRuntimeOwnership } from "../../agents/harness/types.js";

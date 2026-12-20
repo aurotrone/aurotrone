@@ -1,4 +1,4 @@
-import { createRetainedOperation } from "@o/worker-runtime/lifecycle";
+import { createRetainedOperation } from "@aurotrone/worker-runtime/lifecycle";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import type { RetainedPreparedSqliteReadOnlyLocation } from "../infra/sqlite-readonly-location.types.js";

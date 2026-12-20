@@ -1,7 +1,7 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import type { CliBackendPlugin } from "../../plugins/cli-backend.types.js";

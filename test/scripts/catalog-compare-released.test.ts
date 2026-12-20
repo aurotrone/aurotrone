@@ -98,7 +98,7 @@ case "$1" in
     for spec in "$@"; do
       case "$spec" in o@*)
         mkdir -p node_modules/o/dist
-        echo '"official-external-provider-catalog.json" "npmSpec": "@o/foo-provider"' > node_modules/o/dist/listing.mjs
+        echo '"official-external-provider-catalog.json" "npmSpec": "@aurotrone/foo-provider"' > node_modules/o/dist/listing.mjs
       ;; esac
     done ;;
   view)
@@ -126,7 +126,7 @@ describe("catalog compare released install cache", () => {
         fs.mkdirSync(path.join(release, "node_modules/o/dist"), { recursive: true });
         fs.writeFileSync(
           path.join(release, "node_modules/o/dist/listing.mjs"),
-          '"official-external-provider-catalog.json" "npmSpec": "@o/foo-provider"',
+          '"official-external-provider-catalog.json" "npmSpec": "@aurotrone/foo-provider"',
         );
         fs.writeFileSync(
           path.join(release, ".installed"),
@@ -158,7 +158,7 @@ describe("catalog compare released install cache", () => {
       );
 
       expect(result.status).not.toBe(0);
-      expect(result.stderr).toContain("npm view @o/foo-provider@2099.1.1 failed");
+      expect(result.stderr).toContain("npm view @aurotrone/foo-provider@2099.1.1 failed");
       expect(fs.existsSync(path.join(release, ".installed"))).toBe(false);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
@@ -395,9 +395,9 @@ case "$*" in
 *o@2099.1.1*)
   manifest aurotrone 2099.1.1
   mkdir -p node_modules/o/dist
-  echo '"official-external-provider-catalog.json" "npmSpec": "@o/foo-provider"' > node_modules/o/dist/listing.mjs ;;
-*@o/foo-provider@2099.1.1*)
-  manifest @o/foo-provider 2099.1.1
+  echo '"official-external-provider-catalog.json" "npmSpec": "@aurotrone/foo-provider"' > node_modules/o/dist/listing.mjs ;;
+*@aurotrone/foo-provider@2099.1.1*)
+  manifest @aurotrone/foo-provider 2099.1.1
   case "$*" in *--legacy-peer-deps*) [ "${swap}" = always ] && manifest aurotrone 2099.2.0 ;; *) manifest aurotrone 2099.2.0 ;; esac ;;
 esac
 exit 0

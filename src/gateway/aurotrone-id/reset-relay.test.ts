@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const prepareProof = vi.fn();
 vi.mock("../../../packages/o-id-protocol/src/index.js", async (load) => ({
   ...(await load<object>()),
-  prepareClawReset: async () => ({ binding: { clawId: "claw" }, prepareProof }),
+  prepareAuroReset: async () => ({ binding: { auroId: "auro" }, prepareProof }),
 }));
 
 const { createResetRelay } = await import("./reset-relay.js");
@@ -54,10 +54,10 @@ function setup(overrides: Partial<Host> = {}) {
     sign: vi.fn(async () => bytes("g")),
   };
   const host = {
-    clawId: () => "claw",
+    auroId: () => "auro",
     holder: () => "holder",
     impact: async () => ({
-      hostname: "my-claw.claw.localhost",
+      hostname: "my-auro.auro.localhost",
       members: 0,
       ownerDevices: 2,
       memberDevices: 0,
@@ -76,7 +76,7 @@ function setup(overrides: Partial<Host> = {}) {
     cancelPrepared: vi.fn(),
     adopt: vi.fn(),
     promote: vi.fn(async () => {}),
-    loaderOrigin: () => "https://claws.example.test",
+    loaderOrigin: () => "https://auros.example.test",
     onChange: vi.fn(),
     ...overrides,
   } satisfies Host;
@@ -110,10 +110,10 @@ describe("full reset coordinator", () => {
     expect(started).toMatchObject({
       state: "waiting_keys",
       code: "ABCD2345",
-      approveUrl: "https://claws.example.test/reset#code=ABCD2345",
+      approveUrl: "https://auros.example.test/reset#code=ABCD2345",
     });
     expect(relay.createReset).toHaveBeenCalledWith(
-      "claw",
+      "auro",
       "holder",
       expect.objectContaining({ gatewayKeyId: "kid" }),
       expect.anything(),
@@ -239,7 +239,7 @@ describe("full reset coordinator", () => {
   it("preserves the staged key when the commit outcome cannot be read", async () => {
     let uncertain = false;
     const { reads, reset, host } = setup({
-      clawId: () => (uncertain ? null : "claw"),
+      auroId: () => (uncertain ? null : "auro"),
       commitReset: vi.fn(async () => {
         uncertain = true;
         throw new Error("restart to reload authority");

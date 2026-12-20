@@ -40,21 +40,21 @@ export async function remainingPluginReady(page: Page, fixture: RemainingFixture
     await expect(
       view.locator(".x-replies__list[aria-busy] tbody tr").first().locator("strong"),
     ).toBeVisible();
-  } else if (fixture.plugin === "clawrouter") {
-    await expect(page.locator('.clawrouter-pool[aria-busy="false"]')).toBeVisible();
-    await expect(page.locator(".clawrouter-pool__summary")).toBeVisible();
-    await expect(page.locator(".clawrouter-pool__grant")).toHaveCount(20);
-    await expect(page.locator(".clawrouter-pool__window")).toHaveCount(80);
-    await expect(page.locator(".clawrouter-pool__grant .clawrouter-pool__models li")).toHaveCount(
+  } else if (fixture.plugin === "aurorouter") {
+    await expect(page.locator('.aurorouter-pool[aria-busy="false"]')).toBeVisible();
+    await expect(page.locator(".aurorouter-pool__summary")).toBeVisible();
+    await expect(page.locator(".aurorouter-pool__grant")).toHaveCount(20);
+    await expect(page.locator(".aurorouter-pool__window")).toHaveCount(80);
+    await expect(page.locator(".aurorouter-pool__grant .aurorouter-pool__models li")).toHaveCount(
       400,
     );
-    await expect(page.locator(".clawrouter-pool__lane")).toHaveCount(20);
+    await expect(page.locator(".aurorouter-pool__lane")).toHaveCount(20);
     await expect(
       page
-        .locator(".clawrouter-pool__grant")
+        .locator(".aurorouter-pool__grant")
         .first()
         .getByRole("region", { name: "Subscription traffic", exact: true })
-        .locator(".clawrouter-pool__traffic > div")
+        .locator(".aurorouter-pool__traffic > div")
         .filter({ has: page.getByText("Requests", { exact: true }) })
         .locator("dd"),
     ).toHaveText("3,610");
@@ -164,11 +164,11 @@ export async function exerciseRemainingPlugin(
     });
     return { rowRetainedAfterAdd: rowRetained };
   }
-  if (fixture.plugin === "clawrouter") {
+  if (fixture.plugin === "aurorouter") {
     await step("refresh", async () => {
-      const before = (await gateway.getRequests("clawrouter.pool.get")).length;
+      const before = (await gateway.getRequests("aurorouter.pool.get")).length;
       await page.getByRole("button", { name: "Refresh", exact: true }).click();
-      await gateway.waitForRequest("clawrouter.pool.get", { after: before });
+      await gateway.waitForRequest("aurorouter.pool.get", { after: before });
       await remainingPluginReady(page, fixture);
     });
     const next = structuredClone(fixture);
@@ -180,26 +180,26 @@ export async function exerciseRemainingPlugin(
     }
     await page.evaluate(installRemainingPluginMock, next);
     await step("changed-refresh", async () => {
-      const before = (await gateway.getRequests("clawrouter.pool.get")).length;
+      const before = (await gateway.getRequests("aurorouter.pool.get")).length;
       await page.getByRole("button", { name: "Refresh", exact: true }).click();
-      await gateway.waitForRequest("clawrouter.pool.get", { after: before });
-      await expect(page.locator('.clawrouter-pool[aria-busy="false"]')).toBeVisible();
+      await gateway.waitForRequest("aurorouter.pool.get", { after: before });
+      await expect(page.locator('.aurorouter-pool[aria-busy="false"]')).toBeVisible();
       await expect(
         page.getByRole("heading", { name: "Updated fixture subscription", exact: true }),
       ).toBeVisible();
-      await expect(page.locator(".clawrouter-pool__grant").first()).toContainText("17%");
+      await expect(page.locator(".aurorouter-pool__grant").first()).toContainText("17%");
       await expect(
         page
-          .locator(".clawrouter-pool__grant")
+          .locator(".aurorouter-pool__grant")
           .first()
           .getByRole("region", { name: "Subscription traffic", exact: true })
-          .locator(".clawrouter-pool__traffic > div")
+          .locator(".aurorouter-pool__traffic > div")
           .filter({ has: page.getByText("Requests", { exact: true }) })
           .locator("dd"),
       ).toHaveText("3,629");
     });
     await step("scroll", async () => {
-      const last = page.locator(".clawrouter-pool__grant").last();
+      const last = page.locator(".aurorouter-pool__grant").last();
       await last.scrollIntoViewIfNeeded();
       await expect(last).toBeInViewport();
     });

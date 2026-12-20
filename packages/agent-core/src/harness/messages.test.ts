@@ -1,4 +1,4 @@
-import type { Message } from "@o/llm-core";
+import type { Message } from "@aurotrone/llm-core";
 import { expect, it } from "vitest";
 import { createZeroUsage } from "../../../ai/src/usage.test-support.js";
 import type { AgentMessage } from "../types.js";

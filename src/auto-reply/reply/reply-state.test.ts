@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, describe, expect, it } from "vitest";
 import type { SessionEntry } from "../../config/sessions.js";
 import {

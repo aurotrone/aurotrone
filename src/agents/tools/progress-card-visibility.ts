@@ -1,5 +1,5 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { getChannelStreamingConfigObject } from "../../channels/streaming-config-readers.js";
 import type { OConfig } from "../../config/types.o.js";
 import { normalizeAccountId } from "../../routing/account-id.js";

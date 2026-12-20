@@ -216,7 +216,7 @@ const schemaOwnerUrl = new URL(
   import.meta.url,
 );
 const schemaOwner = await import(schemaOwnerUrl.href);
-const schemaAlias = await import("@o/ai/internal/tool-schema");
+const schemaAlias = await import("@aurotrone/ai/internal/tool-schema");
 assert.equal(
   schemaAlias.normalizeToolParameterSchema,
   schemaOwner.normalizeToolParameterSchema,

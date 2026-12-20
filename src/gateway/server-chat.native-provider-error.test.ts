@@ -1,4 +1,4 @@
-import { projectProviderError } from "@o/ai/internal/shared";
+import { projectProviderError } from "@aurotrone/ai/internal/shared";
 import { Value } from "typebox/value";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { ChatEventSchema } from "../../packages/gateway-protocol/src/schema/logs-chat.js";

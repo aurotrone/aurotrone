@@ -1,4 +1,4 @@
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { ClientToolDefinition } from "../command/shared-types.js";
 import type { AgentTool } from "../runtime/index.js";
 import { normalizeToolPolicyName } from "../tool-policy-shared.js";

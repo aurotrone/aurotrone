@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { SkillsWorkshopListResult } from "@o/gateway-protocol";
+import type { SkillsWorkshopListResult } from "@aurotrone/gateway-protocol";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { canonicalizePath } from "o/plugin-sdk/skill-workshop-host-runtime";
 import { resolveSkillWorkshopConfig } from "./config.js";

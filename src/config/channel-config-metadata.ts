@@ -1,8 +1,8 @@
 import {
   hasSensitiveUrlHintTag,
   SENSITIVE_URL_HINT_TAG,
-} from "@o/net-policy/redact-sensitive-url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/net-policy/redact-sensitive-url";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ChannelDmAllowFromMode } from "../channels/plugins/dm-access.js";
 import type { PluginManifestRegistry } from "../plugins/manifest-registry.js";
 import {

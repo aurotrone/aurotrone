@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { Command } from "commander";
 import { danger } from "../globals.js";
 import { type GmailRunOptions, runGmailService, runGmailSetup } from "../hooks/gmail-ops.js";

@@ -19,9 +19,9 @@ const mocks = vi.hoisted(() => ({
   enable: vi.fn(),
   repair: vi.fn(),
 }));
-vi.mock("../../infra/clawhub-promotions.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../infra/clawhub-promotions.js")>()),
-  fetchClawHubPromotion: mocks.fetch,
+vi.mock("../../infra/aurohub-promotions.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../infra/aurohub-promotions.js")>()),
+  fetchAuroHubPromotion: mocks.fetch,
 }));
 // mock-isolation: Model credential availability is fixture-owned, never read from host auth storage.
 vi.mock("../../agents/model-auth.js", () => ({ hasAvailableAuthForProvider: mocks.auth }));
@@ -68,7 +68,7 @@ vi.mock("../runtime-plugin-install.js", () => ({
 // mock-isolation: Auth flow mocks do not need an interactive terminal prompter.
 vi.mock("../../wizard/clack-prompter.js", () => ({ createClackPrompter: vi.fn(() => ({})) }));
 
-const { ClawHubRequestError } = await import("../../infra/clawhub-client.js");
+const { AuroHubRequestError } = await import("../../infra/aurohub-client.js");
 const { promosClaimCommand } = await import("./claim.js");
 const runtime = { log: vi.fn(), error: vi.fn(), exit: vi.fn() } satisfies RuntimeEnv;
 const runClaim = (opts: Parameters<typeof promosClaimCommand>[1] = {}) =>
@@ -81,7 +81,7 @@ async function rejectClaim(error: RegExp, opts: Parameters<typeof runClaim>[0] =
 
 const now = Date.now();
 const modelRef = "openrouter/example/model-alpha";
-const providerPackage = "@o/openrouter-provider";
+const providerPackage = "@aurotrone/openrouter-provider";
 const promotion = {
   slug: "spring-models",
   title: "Free Example models",
@@ -281,7 +281,7 @@ it("refuses to claim when the provider plugin is blocked by policy", async () =>
 });
 
 it("maps 404 responses to a friendly not-found error", async () => {
-  const requestError = new ClawHubRequestError({
+  const requestError = new AuroHubRequestError({
     path: "/api/v1/promotions/nope",
     status: 404,
     body: "not found",

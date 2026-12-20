@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core/expect";
-import type { Result } from "@o/normalization-core/result";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import type { Result } from "@aurotrone/normalization-core/result";
 import {
   ErrorCodes,
   errorShape,

@@ -1,4 +1,4 @@
-import { isRecord as isSchemaRecord } from "@o/normalization-core/record-coerce";
+import { isRecord as isSchemaRecord } from "@aurotrone/normalization-core/record-coerce";
 import { SCHEMA_MAP_KEYS, SCHEMA_NESTED_KEYS } from "./schema-walk.js";
 import { inheritToolSchemaTruncation, truncateToolSchemaDepth } from "./tool-schema-depth.js";
 

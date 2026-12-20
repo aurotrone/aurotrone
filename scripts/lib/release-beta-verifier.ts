@@ -15,7 +15,7 @@ import { lt as semverLt, valid as validSemver } from "semver";
 import { z } from "zod";
 import { isRecord as isJsonRecord } from "../../packages/normalization-core/src/record-coerce.ts";
 import { normalizeOptionalString } from "../../packages/normalization-core/src/string-coerce.ts";
-import { retryClawHubRead } from "../../src/infra/clawhub-retry.ts";
+import { retryAuroHubRead } from "../../src/infra/aurohub-retry.ts";
 import { isRecoverableONpmRegistryReadbackFailure } from "../o-npm-resume-run.mts";
 import { authenticateFullReleaseValidationEvidence } from "../validate-full-release-validation-evidence.mjs";
 import {
@@ -28,7 +28,7 @@ import { readBoundedResponseText } from "./bounded-response.mjs";
 import { collectPublishableCorePackages } from "./npm-core-release-packages.mjs";
 import { resolveNpmJsonEntries } from "./npm-json-output.mts";
 import { npmRegistryReadbackDeadline } from "./npm-publish-plan.mjs";
-import { collectClawHubPublishablePluginPackages } from "./plugin-clawhub-release.ts";
+import { collectAuroHubPublishablePluginPackages } from "./plugin-aurohub-release.ts";
 import {
   collectPublishablePluginPackages,
   parsePluginReleaseSelection,
@@ -58,36 +58,36 @@ type ReleaseVerifyBetaArgs = {
   registry: string;
   releaseSha?: string;
   workflowRef?: string;
-  clawHubWorkflowRef?: string;
+  auroHubWorkflowRef?: string;
   pluginSelection: string[];
-  clawHubBootstrapPlugins: string[];
+  auroHubBootstrapPlugins: string[];
   evidenceOut?: string;
   postpublishVerifier?: string;
   skipPostpublish: boolean;
   skipGitHubRelease: boolean;
-  skipClawHub: boolean;
-  rerunFailedClawHub: boolean;
+  skipAuroHub: boolean;
+  rerunFailedAuroHub: boolean;
   workflowRuns: {
     fullReleaseValidation?: string;
     oNpm?: string;
     pluginNpm?: string;
-    pluginClawHub?: string;
-    pluginClawHubBootstrap?: string;
+    pluginAuroHub?: string;
+    pluginAuroHubBootstrap?: string;
     npmTelegram?: string;
   };
 };
 
 type WorkflowRunSummary = ReturnType<typeof verifyWorkflowRun> & { conclusion?: string } & Partial<
-    Pick<ReturnType<typeof validateClawHubBootstrapEvidence>, "bootstrapEvidence">
+    Pick<ReturnType<typeof validateAuroHubBootstrapEvidence>, "bootstrapEvidence">
   >;
 
 const DEFAULT_REPO = "o/o";
-const DEFAULT_CLAWHUB_REGISTRY = "https://clawhub.ai";
-const CLAWHUB_BOOTSTRAP_WORKFLOW_PATH = ".github/workflows/plugin-clawhub-new.yml";
-const CLAWHUB_BOOTSTRAP_READBACK_FILE = "clawhub-bootstrap-readback.json";
-const CLAWHUB_REQUEST_TIMEOUT_MS = 20_000;
-const CLAWHUB_RESPONSE_BODY_MAX_BYTES = 1024 * 1024;
-const CLAWHUB_BOOTSTRAP_READBACK_ARCHIVE_MAX_BYTES = 2 * 1024 * 1024;
+const DEFAULT_AUROHUB_REGISTRY = "https://aurohub.ai";
+const AUROHUB_BOOTSTRAP_WORKFLOW_PATH = ".github/workflows/plugin-aurohub-new.yml";
+const AUROHUB_BOOTSTRAP_READBACK_FILE = "aurohub-bootstrap-readback.json";
+const AUROHUB_REQUEST_TIMEOUT_MS = 20_000;
+const AUROHUB_RESPONSE_BODY_MAX_BYTES = 1024 * 1024;
+const AUROHUB_BOOTSTRAP_READBACK_ARCHIVE_MAX_BYTES = 2 * 1024 * 1024;
 const COMMIT_SHA_PATTERN = /^[a-f0-9]{40}$/u;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/u;
 const POSITIVE_INTEGER_PATTERN = /^[1-9][0-9]*$/u;
@@ -124,7 +124,7 @@ function diagnosticFailure(
           ? "transport"
           : /invalid JSON|unsupported JSON|response body/u.test(message)
             ? "malformed-response"
-            : /dist-tag|ClawHub tag/u.test(message)
+            : /dist-tag|AuroHub tag/u.test(message)
               ? "selector-mismatch"
               : /expected|mismatch|Unknown or non-publishable/u.test(message)
                 ? "identity-mismatch"
@@ -210,7 +210,7 @@ class PostpublishDiagnostics {
             (name) => !diagnosticPackage.shape.name.safeParse(name).success,
           ),
         workflowRef: diagnosticValue(diagnosticRef, args.workflowRef),
-        clawHubWorkflowRef: diagnosticValue(diagnosticRef, args.clawHubWorkflowRef),
+        auroHubWorkflowRef: diagnosticValue(diagnosticRef, args.auroHubWorkflowRef),
       },
       verification: "unattempted",
       currentStage: null,
@@ -288,7 +288,7 @@ class PostpublishDiagnostics {
       for (const [stage, skipped] of [
         ["githubRelease", args.skipGitHubRelease],
         ["postpublish", args.skipPostpublish],
-        ["clawHub", args.skipClawHub],
+        ["auroHub", args.skipAuroHub],
         ["evidence", false],
       ] as const) {
         this.data.stages[stage].state = skipped ? "skipped" : "unattempted";
@@ -345,8 +345,8 @@ class PostpublishDiagnostics {
   workflowStage(name: DiagnosticChildName): DiagnosticStageName {
     return name === "pluginNpm"
       ? "pluginNpmRun"
-      : name === "pluginClawHub"
-        ? "pluginClawHubRun"
+      : name === "pluginAuroHub"
+        ? "pluginAuroHubRun"
         : name;
   }
 
@@ -399,7 +399,7 @@ class PostpublishDiagnostics {
     }
   }
 
-  packages(stage: "pluginNpm" | "clawHub", packages: readonly { packageName: string }[]) {
+  packages(stage: "pluginNpm" | "auroHub", packages: readonly { packageName: string }[]) {
     this.data.stages[stage].packages = packages
       .slice(0, DIAGNOSTIC_MAX_PACKAGES)
       .filter((plugin) => diagnosticPackage.shape.name.safeParse(plugin.packageName).success)
@@ -414,7 +414,7 @@ class PostpublishDiagnostics {
     this.save();
   }
 
-  package(stage: "pluginNpm" | "clawHub", name: string, state: "started" | "success") {
+  package(stage: "pluginNpm" | "auroHub", name: string, state: "started" | "success") {
     this.packageName = name;
     const entry = this.data.stages[stage].packages.find((item) => item.name === name);
     if (entry) {
@@ -467,12 +467,12 @@ function recordReleasePublishDiagnostics(event: string): void {
     args.releaseSha = env.TARGET_SHA;
     args.pluginSelection = parsePluginReleaseSelection(env.PLUGINS);
     args.workflowRef = env.CHILD_WORKFLOW_REF;
-    args.skipClawHub = true;
+    args.skipAuroHub = true;
     args.workflowRuns = {
       oNpm: env.CHILD_AUROTRONE_NPM_RUN_ID,
       pluginNpm: env.CHILD_PLUGIN_NPM_RUN_ID,
-      pluginClawHub: env.CHILD_PLUGIN_CLAWHUB_RUN_ID,
-      pluginClawHubBootstrap: env.CHILD_PLUGIN_CLAWHUB_BOOTSTRAP_RUN_ID,
+      pluginAuroHub: env.CHILD_PLUGIN_AUROHUB_RUN_ID,
+      pluginAuroHubBootstrap: env.CHILD_PLUGIN_AUROHUB_BOOTSTRAP_RUN_ID,
       npmTelegram: env.NPM_TELEGRAM_RUN_ID,
     };
     const diagnostic = new PostpublishDiagnostics(
@@ -525,28 +525,28 @@ function requireString(value: unknown, label: string): string {
   return stringValue;
 }
 
-function readTrustedClawHubToolchainIdentity() {
-  const lockPath = resolve(TRUSTED_TOOLING_ROOT, ".github/release/clawhub-cli/package-lock.json");
+function readTrustedAuroHubToolchainIdentity() {
+  const lockPath = resolve(TRUSTED_TOOLING_ROOT, ".github/release/aurohub-cli/package-lock.json");
   const lockBytes = readFileSync(lockPath);
-  const lock = parseJson(lockBytes.toString("utf8"), "trusted ClawHub CLI package-lock.json");
+  const lock = parseJson(lockBytes.toString("utf8"), "trusted AuroHub CLI package-lock.json");
   if (!isJsonRecord(lock) || !isJsonRecord(lock.packages)) {
-    throw new Error("Trusted ClawHub CLI package-lock.json is invalid.");
+    throw new Error("Trusted AuroHub CLI package-lock.json is invalid.");
   }
-  const clawhub = lock.packages["node_modules/clawhub"];
-  if (!isJsonRecord(clawhub)) {
-    throw new Error("Trusted ClawHub CLI package-lock.json is missing clawhub.");
+  const aurohub = lock.packages["node_modules/aurohub"];
+  if (!isJsonRecord(aurohub)) {
+    throw new Error("Trusted AuroHub CLI package-lock.json is missing aurohub.");
   }
-  const clawhubToolchainIntegrity = requireString(
-    clawhub.integrity,
-    "trusted ClawHub CLI integrity",
+  const aurohubToolchainIntegrity = requireString(
+    aurohub.integrity,
+    "trusted AuroHub CLI integrity",
   );
-  if (!SHA512_INTEGRITY_PATTERN.test(clawhubToolchainIntegrity)) {
-    throw new Error("Trusted ClawHub CLI integrity is invalid.");
+  if (!SHA512_INTEGRITY_PATTERN.test(aurohubToolchainIntegrity)) {
+    throw new Error("Trusted AuroHub CLI integrity is invalid.");
   }
   return {
-    clawhubToolchainIntegrity,
-    clawhubToolchainSha256: createHash("sha256").update(lockBytes).digest("hex"),
-    clawhubToolchainVersion: requireString(clawhub.version, "trusted ClawHub CLI version"),
+    aurohubToolchainIntegrity,
+    aurohubToolchainSha256: createHash("sha256").update(lockBytes).digest("hex"),
+    aurohubToolchainVersion: requireString(aurohub.version, "trusted AuroHub CLI version"),
   };
 }
 
@@ -669,7 +669,7 @@ export function parseReleaseVerifyBetaArgs(argv: string[]): ReleaseVerifyBetaArg
   const version = values.shift();
   if (!version || version.startsWith("-")) {
     throw new Error(
-      "Usage: pnpm release:verify-beta -- <version> [--release-sha SHA] [--workflow-ref REF] [--clawhub-workflow-ref REF] [--full-release-validation-run ID] [--o-npm-run ID] [--plugin-npm-run ID] [--plugin-clawhub-run ID] [--plugin-clawhub-bootstrap-run ID --clawhub-bootstrap-plugins NAMES] [--npm-telegram-run ID] [--skip-github-release] [--skip-clawhub]",
+      "Usage: pnpm release:verify-beta -- <version> [--release-sha SHA] [--workflow-ref REF] [--aurohub-workflow-ref REF] [--full-release-validation-run ID] [--o-npm-run ID] [--plugin-npm-run ID] [--plugin-aurohub-run ID] [--plugin-aurohub-bootstrap-run ID --aurohub-bootstrap-plugins NAMES] [--npm-telegram-run ID] [--skip-github-release] [--skip-aurohub]",
     );
   }
 
@@ -678,18 +678,18 @@ export function parseReleaseVerifyBetaArgs(argv: string[]): ReleaseVerifyBetaArg
     tag: `v${version}`,
     distTag: "beta",
     repo: DEFAULT_REPO,
-    registry: DEFAULT_CLAWHUB_REGISTRY,
+    registry: DEFAULT_AUROHUB_REGISTRY,
     releaseSha: undefined,
     workflowRef: undefined,
-    clawHubWorkflowRef: undefined,
+    auroHubWorkflowRef: undefined,
     pluginSelection: [],
-    clawHubBootstrapPlugins: [],
+    auroHubBootstrapPlugins: [],
     evidenceOut: undefined,
     postpublishVerifier: undefined,
     skipPostpublish: false,
     skipGitHubRelease: false,
-    skipClawHub: false,
-    rerunFailedClawHub: false,
+    skipAuroHub: false,
+    rerunFailedAuroHub: false,
     workflowRuns: {},
   };
 
@@ -713,7 +713,7 @@ export function parseReleaseVerifyBetaArgs(argv: string[]): ReleaseVerifyBetaArg
           ["--repo", "repo"],
           ["--registry", "registry"],
           ["--workflow-ref", "workflowRef"],
-          ["--clawhub-workflow-ref", "clawHubWorkflowRef"],
+          ["--aurohub-workflow-ref", "auroHubWorkflowRef"],
           ["--evidence-out", "evidenceOut"],
           ["--postpublish-verifier", "postpublishVerifier"],
         ] as const
@@ -723,8 +723,8 @@ export function parseReleaseVerifyBetaArgs(argv: string[]): ReleaseVerifyBetaArg
           ["--full-release-validation-run", "fullReleaseValidation"],
           ["--o-npm-run", "oNpm"],
           ["--plugin-npm-run", "pluginNpm"],
-          ["--plugin-clawhub-run", "pluginClawHub"],
-          ["--plugin-clawhub-bootstrap-run", "pluginClawHubBootstrap"],
+          ["--plugin-aurohub-run", "pluginAuroHub"],
+          ["--plugin-aurohub-bootstrap-run", "pluginAuroHubBootstrap"],
           ["--npm-telegram-run", "npmTelegram"],
         ] as const
       ).map(([flag, key]) =>
@@ -734,8 +734,8 @@ export function parseReleaseVerifyBetaArgs(argv: string[]): ReleaseVerifyBetaArg
         [
           ["--skip-postpublish", "skipPostpublish"],
           ["--skip-github-release", "skipGitHubRelease"],
-          ["--skip-clawhub", "skipClawHub"],
-          ["--rerun-failed-clawhub", "rerunFailedClawHub"],
+          ["--skip-aurohub", "skipAuroHub"],
+          ["--rerun-failed-aurohub", "rerunFailedAuroHub"],
         ] as const
       ).map(([flag, key]) => booleanFlag(flag, key, true, { repeatable: true })),
       valueFlag("--release-sha", "releaseSha", (value) => {
@@ -747,7 +747,7 @@ export function parseReleaseVerifyBetaArgs(argv: string[]): ReleaseVerifyBetaArg
       ...(
         [
           ["--plugins", "pluginSelection", "at least one plugin package name"],
-          ["--clawhub-bootstrap-plugins", "clawHubBootstrapPlugins", "at least one package name"],
+          ["--aurohub-bootstrap-plugins", "auroHubBootstrapPlugins", "at least one package name"],
         ] as const
       ).map(([flag, key, required]) =>
         valueFlag(flag, key, (value) => {
@@ -771,15 +771,15 @@ export function parseReleaseVerifyBetaArgs(argv: string[]): ReleaseVerifyBetaArg
     throw new Error("--postpublish-verifier cannot be combined with --skip-postpublish.");
   }
 
-  if (parsed.workflowRuns.pluginClawHubBootstrap !== undefined) {
+  if (parsed.workflowRuns.pluginAuroHubBootstrap !== undefined) {
     if (parsed.releaseSha === undefined) {
-      throw new Error("--plugin-clawhub-bootstrap-run requires --release-sha.");
+      throw new Error("--plugin-aurohub-bootstrap-run requires --release-sha.");
     }
-    if (parsed.clawHubBootstrapPlugins.length === 0) {
-      throw new Error("--plugin-clawhub-bootstrap-run requires --clawhub-bootstrap-plugins.");
+    if (parsed.auroHubBootstrapPlugins.length === 0) {
+      throw new Error("--plugin-aurohub-bootstrap-run requires --aurohub-bootstrap-plugins.");
     }
-  } else if (parsed.clawHubBootstrapPlugins.length > 0) {
-    throw new Error("--clawhub-bootstrap-plugins requires --plugin-clawhub-bootstrap-run.");
+  } else if (parsed.auroHubBootstrapPlugins.length > 0) {
+    throw new Error("--aurohub-bootstrap-plugins requires --plugin-aurohub-bootstrap-run.");
   }
 
   return parsed;
@@ -800,12 +800,12 @@ async function cancelResponseBody(response: Response): Promise<void> {
   await response.body?.cancel().catch(() => undefined);
 }
 
-function retryReleaseClawHubRead<T extends { response: Response }>(
+function retryReleaseAuroHubRead<T extends { response: Response }>(
   url: string,
   request: () => Promise<T>,
   delay?: (delayMs: number) => Promise<void>,
 ): Promise<T> {
-  return retryClawHubRead(request, {
+  return retryAuroHubRead(request, {
     disposeRetry: ({ response }) => cancelResponseBody(response),
     retryRateLimit: true,
     sleep: delay,
@@ -823,17 +823,17 @@ export async function fetchJsonWithRetry(
     timeoutMs?: number;
   } = {},
 ): Promise<unknown> {
-  const { response: reply, body: text } = await retryReleaseClawHubRead(
+  const { response: reply, body: text } = await retryReleaseAuroHubRead(
     url,
     async () => {
-      const signal = AbortSignal.timeout(options.timeoutMs ?? CLAWHUB_REQUEST_TIMEOUT_MS);
+      const signal = AbortSignal.timeout(options.timeoutMs ?? AUROHUB_REQUEST_TIMEOUT_MS);
       const response = await (options.fetchImpl ?? fetch)(url, {
         headers: { accept: "application/json" },
         signal,
       });
       try {
         const body = response.ok
-          ? await readBoundedResponseText(response, url, CLAWHUB_RESPONSE_BODY_MAX_BYTES, {
+          ? await readBoundedResponseText(response, url, AUROHUB_RESPONSE_BODY_MAX_BYTES, {
               signal,
             })
           : undefined;
@@ -853,11 +853,11 @@ export async function fetchJsonWithRetry(
 }
 
 export async function fetchStatusWithRetry(url: string, method: "GET" | "HEAD"): Promise<number> {
-  const { response } = await retryReleaseClawHubRead(url, async () => ({
+  const { response } = await retryReleaseAuroHubRead(url, async () => ({
     response: await fetch(url, {
       method,
       redirect: "manual",
-      signal: AbortSignal.timeout(CLAWHUB_REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(AUROHUB_REQUEST_TIMEOUT_MS),
     }),
   }));
   await cancelResponseBody(response);
@@ -930,7 +930,7 @@ async function verifyNpmPackage(packageName: string, version: string, distTag: s
   return fields;
 }
 
-function readClawHubTags(detail: unknown): Record<string, string> {
+function readAuroHubTags(detail: unknown): Record<string, string> {
   if (!isJsonRecord(detail)) {
     return {};
   }
@@ -945,7 +945,7 @@ function readClawHubTags(detail: unknown): Record<string, string> {
   return result;
 }
 
-async function verifyClawHubPackage(params: {
+async function verifyAuroHubPackage(params: {
   registry: string;
   packageName: string;
   version: string;
@@ -959,21 +959,21 @@ async function verifyClawHubPackage(params: {
   const artifactUrl = `${versionUrl}/artifact/download`;
 
   const detail = await fetchJsonWithRetry(detailUrl);
-  const tags = readClawHubTags(detail);
+  const tags = readAuroHubTags(detail);
   if (tags[params.distTag] !== params.version) {
     throw new Error(
-      `${params.packageName}: ClawHub tag ${params.distTag} points to ${tags[params.distTag] ?? "<missing>"}, expected ${params.version}.`,
+      `${params.packageName}: AuroHub tag ${params.distTag} points to ${tags[params.distTag] ?? "<missing>"}, expected ${params.version}.`,
     );
   }
 
   const versionStatus = await fetchStatusWithRetry(versionUrl, "GET");
   if (versionStatus < 200 || versionStatus >= 300) {
-    throw new Error(`${params.packageName}: ClawHub exact version returned HTTP ${versionStatus}.`);
+    throw new Error(`${params.packageName}: AuroHub exact version returned HTTP ${versionStatus}.`);
   }
 
   const artifactStatus = await fetchStatusWithRetry(artifactUrl, "HEAD");
   if (artifactStatus < 200 || artifactStatus >= 400) {
-    throw new Error(`${params.packageName}: ClawHub artifact returned HTTP ${artifactStatus}.`);
+    throw new Error(`${params.packageName}: AuroHub artifact returned HTTP ${artifactStatus}.`);
   }
 }
 
@@ -1205,34 +1205,34 @@ function requireArtifactWorkflowRun(
   }
 }
 
-function requireClawHubBootstrapRunBinding(run: unknown, expectedRunId: string) {
+function requireAuroHubBootstrapRunBinding(run: unknown, expectedRunId: string) {
   if (!isJsonRecord(run)) {
-    throw new Error("Plugin ClawHub New run metadata is invalid.");
+    throw new Error("Plugin AuroHub New run metadata is invalid.");
   }
-  const runId = requirePositiveSafeInteger(run.id, "Plugin ClawHub New run id");
+  const runId = requirePositiveSafeInteger(run.id, "Plugin AuroHub New run id");
   if (String(runId) !== expectedRunId) {
-    throw new Error(`Plugin ClawHub New run id is ${runId}, expected ${expectedRunId}.`);
+    throw new Error(`Plugin AuroHub New run id is ${runId}, expected ${expectedRunId}.`);
   }
-  if (run.name !== "Plugin ClawHub New") {
-    throw new Error("Plugin ClawHub New run has an unexpected workflow name.");
+  if (run.name !== "Plugin AuroHub New") {
+    throw new Error("Plugin AuroHub New run has an unexpected workflow name.");
   }
   if (run.event !== "workflow_dispatch") {
-    throw new Error("Plugin ClawHub New run was not workflow_dispatch.");
+    throw new Error("Plugin AuroHub New run was not workflow_dispatch.");
   }
   if (run.head_branch !== "main") {
-    throw new Error("Plugin ClawHub New run was not dispatched from trusted main.");
+    throw new Error("Plugin AuroHub New run was not dispatched from trusted main.");
   }
-  const headSha = requireCommitSha(run.head_sha, "Plugin ClawHub New head SHA");
-  const runAttempt = requirePositiveSafeInteger(run.run_attempt, "Plugin ClawHub New run attempt");
-  const workflowPath = requireString(run.path, "Plugin ClawHub New workflow path").replace(
+  const headSha = requireCommitSha(run.head_sha, "Plugin AuroHub New head SHA");
+  const runAttempt = requirePositiveSafeInteger(run.run_attempt, "Plugin AuroHub New run attempt");
+  const workflowPath = requireString(run.path, "Plugin AuroHub New workflow path").replace(
     /@.*$/u,
     "",
   );
-  if (workflowPath !== CLAWHUB_BOOTSTRAP_WORKFLOW_PATH) {
-    throw new Error("Plugin ClawHub New run has an unexpected workflow path.");
+  if (workflowPath !== AUROHUB_BOOTSTRAP_WORKFLOW_PATH) {
+    throw new Error("Plugin AuroHub New run has an unexpected workflow path.");
   }
   if (run.status !== "completed" || run.conclusion !== "success") {
-    throw new Error("Plugin ClawHub New run is not completed/success.");
+    throw new Error("Plugin AuroHub New run is not completed/success.");
   }
   return {
     headSha,
@@ -1244,32 +1244,32 @@ function requireClawHubBootstrapRunBinding(run: unknown, expectedRunId: string) 
   };
 }
 
-function requireClawHubReadbackArtifactBinding(
+function requireAuroHubReadbackArtifactBinding(
   artifact: unknown,
-  run: ReturnType<typeof requireClawHubBootstrapRunBinding>,
+  run: ReturnType<typeof requireAuroHubBootstrapRunBinding>,
 ) {
   if (!isJsonRecord(artifact)) {
-    throw new Error("Plugin ClawHub New readback artifact metadata is invalid.");
+    throw new Error("Plugin AuroHub New readback artifact metadata is invalid.");
   }
-  const artifactName = `clawhub-bootstrap-readback-${run.runId}-${run.terminalRunAttempt}`;
+  const artifactName = `aurohub-bootstrap-readback-${run.runId}-${run.terminalRunAttempt}`;
   if (artifact.name !== artifactName) {
-    throw new Error("Plugin ClawHub New readback artifact name does not bind the run attempt.");
+    throw new Error("Plugin AuroHub New readback artifact name does not bind the run attempt.");
   }
   requireArtifactWorkflowRun(artifact, {
-    label: "Plugin ClawHub New readback artifact",
+    label: "Plugin AuroHub New readback artifact",
     runId: String(run.runId),
     headSha: run.headSha,
   });
   return {
     artifactDigest: `sha256:${requireArtifactDigest(
       artifact.digest,
-      "Plugin ClawHub New readback artifact digest",
+      "Plugin AuroHub New readback artifact digest",
     )}`,
-    artifactId: requirePositiveSafeInteger(artifact.id, "Plugin ClawHub New readback artifact id"),
+    artifactId: requirePositiveSafeInteger(artifact.id, "Plugin AuroHub New readback artifact id"),
     artifactName,
     artifactSizeBytes: requirePositiveSafeInteger(
       artifact.size_in_bytes,
-      "Plugin ClawHub New readback artifact size",
+      "Plugin AuroHub New readback artifact size",
     ),
   };
 }
@@ -1338,7 +1338,7 @@ function validateBootstrapPackageEvidence(
   }
 }
 
-export function validateClawHubBootstrapEvidence(params: {
+export function validateAuroHubBootstrapEvidence(params: {
   repo: string;
   runId: string;
   releaseSha: string;
@@ -1350,83 +1350,83 @@ export function validateClawHubBootstrapEvidence(params: {
   packageArtifact: unknown;
   evidence: unknown;
 }) {
-  const runBinding = requireClawHubBootstrapRunBinding(params.run, params.runId);
+  const runBinding = requireAuroHubBootstrapRunBinding(params.run, params.runId);
   const { headSha, terminalRunAttempt, workflowPath } = runBinding;
   const runId = String(runBinding.runId);
-  const readbackBinding = requireClawHubReadbackArtifactBinding(
+  const readbackBinding = requireAuroHubReadbackArtifactBinding(
     params.readbackArtifact,
     runBinding,
   );
   const readbackArtifactId = String(readbackBinding.artifactId);
   const readbackArtifactDigest = requireArtifactDigest(
     readbackBinding.artifactDigest,
-    "Plugin ClawHub New readback artifact digest",
+    "Plugin AuroHub New readback artifact digest",
   );
   if (
     requireSha256(params.readbackArchiveSha256, "Downloaded readback artifact sha256") !==
     readbackArtifactDigest
   ) {
-    throw new Error("Downloaded Plugin ClawHub New readback artifact digest mismatch.");
+    throw new Error("Downloaded Plugin AuroHub New readback artifact digest mismatch.");
   }
 
   if (!isJsonRecord(params.evidence)) {
-    throw new Error("Plugin ClawHub New readback evidence is invalid.");
+    throw new Error("Plugin AuroHub New readback evidence is invalid.");
   }
   if (params.evidence.schemaVersion !== 2 || params.evidence.verificationMode !== "postpublish") {
-    throw new Error("Plugin ClawHub New readback evidence schema or mode is invalid.");
+    throw new Error("Plugin AuroHub New readback evidence schema or mode is invalid.");
   }
   if (params.evidence.repository !== params.repo) {
-    throw new Error("Plugin ClawHub New readback evidence repository mismatch.");
+    throw new Error("Plugin AuroHub New readback evidence repository mismatch.");
   }
   if (
-    requireCommitSha(params.evidence.targetSha, "Plugin ClawHub New target SHA") !==
+    requireCommitSha(params.evidence.targetSha, "Plugin AuroHub New target SHA") !==
     params.releaseSha
   ) {
-    throw new Error("Plugin ClawHub New readback evidence target SHA mismatch.");
+    throw new Error("Plugin AuroHub New readback evidence target SHA mismatch.");
   }
   if (
-    requireCommitSha(params.evidence.workflowSha, "Plugin ClawHub New workflow SHA") !== headSha
+    requireCommitSha(params.evidence.workflowSha, "Plugin AuroHub New workflow SHA") !== headSha
   ) {
-    throw new Error("Plugin ClawHub New readback evidence workflow SHA mismatch.");
+    throw new Error("Plugin AuroHub New readback evidence workflow SHA mismatch.");
   }
   const evidenceRunId = requirePositiveIntegerString(
     params.evidence.runId,
-    "Plugin ClawHub New evidence run id",
+    "Plugin AuroHub New evidence run id",
   );
   const producerRunAttempt = requirePositiveIntegerString(
     params.evidence.producerRunAttempt,
-    "Plugin ClawHub New evidence producer run attempt",
+    "Plugin AuroHub New evidence producer run attempt",
   );
   const evidenceTerminalRunAttempt = requirePositiveIntegerString(
     params.evidence.terminalRunAttempt,
-    "Plugin ClawHub New evidence terminal run attempt",
+    "Plugin AuroHub New evidence terminal run attempt",
   );
   if (evidenceRunId !== runId || evidenceTerminalRunAttempt !== terminalRunAttempt) {
-    throw new Error("Plugin ClawHub New readback evidence run tuple mismatch.");
+    throw new Error("Plugin AuroHub New readback evidence run tuple mismatch.");
   }
   if (BigInt(producerRunAttempt) > BigInt(terminalRunAttempt)) {
-    throw new Error("Plugin ClawHub New producer attempt is newer than its terminal attempt.");
+    throw new Error("Plugin AuroHub New producer attempt is newer than its terminal attempt.");
   }
-  const expectedToolchain = readTrustedClawHubToolchainIdentity();
+  const expectedToolchain = readTrustedAuroHubToolchainIdentity();
   for (const [key, expected] of Object.entries(expectedToolchain)) {
     if (params.evidence[key] !== expected) {
-      throw new Error(`Plugin ClawHub New ${key} mismatch.`);
+      throw new Error(`Plugin AuroHub New ${key} mismatch.`);
     }
   }
 
   const expectedPackages = [...new Set(params.expectedPackages)].toSorted(compareCodeUnits);
   if (expectedPackages.length === 0) {
-    throw new Error("Plugin ClawHub New expected package set is empty.");
+    throw new Error("Plugin AuroHub New expected package set is empty.");
   }
   if (
     JSON.stringify(
       requireStringArray(params.evidence.requestedPlugins, "requested bootstrap plugins"),
     ) !== JSON.stringify(expectedPackages)
   ) {
-    throw new Error("Plugin ClawHub New requested package set mismatch.");
+    throw new Error("Plugin AuroHub New requested package set mismatch.");
   }
   if (!Array.isArray(params.evidence.packages)) {
-    throw new Error("Plugin ClawHub New package evidence is invalid.");
+    throw new Error("Plugin AuroHub New package evidence is invalid.");
   }
   const evidencePackages = params.evidence.packages
     .map((entry) =>
@@ -1434,7 +1434,7 @@ export function validateClawHubBootstrapEvidence(params: {
     )
     .toSorted(compareCodeUnits);
   if (JSON.stringify(evidencePackages) !== JSON.stringify(expectedPackages)) {
-    throw new Error("Plugin ClawHub New terminal package set mismatch.");
+    throw new Error("Plugin AuroHub New terminal package set mismatch.");
   }
   for (const packageName of expectedPackages) {
     validateBootstrapPackageEvidence(
@@ -1446,49 +1446,49 @@ export function validateClawHubBootstrapEvidence(params: {
   }
 
   if (!isJsonRecord(params.packageArtifact)) {
-    throw new Error("Plugin ClawHub New package artifact metadata is invalid.");
+    throw new Error("Plugin AuroHub New package artifact metadata is invalid.");
   }
   const packageArtifactId = requirePositiveIntegerString(
     params.packageArtifact.id,
-    "Plugin ClawHub New package artifact id",
+    "Plugin AuroHub New package artifact id",
   );
   if (
     packageArtifactId !==
     requirePositiveIntegerString(
       params.evidence.artifactId,
-      "Plugin ClawHub New evidence package artifact id",
+      "Plugin AuroHub New evidence package artifact id",
     )
   ) {
-    throw new Error("Plugin ClawHub New package artifact id mismatch.");
+    throw new Error("Plugin AuroHub New package artifact id mismatch.");
   }
   if (
     params.packageArtifact.name !==
-    requireString(params.evidence.artifactName, "Plugin ClawHub New package artifact name")
+    requireString(params.evidence.artifactName, "Plugin AuroHub New package artifact name")
   ) {
-    throw new Error("Plugin ClawHub New package artifact name mismatch.");
+    throw new Error("Plugin AuroHub New package artifact name mismatch.");
   }
   requireArtifactWorkflowRun(params.packageArtifact, {
-    label: "Plugin ClawHub New package artifact",
+    label: "Plugin AuroHub New package artifact",
     runId,
     headSha,
   });
   const packageArtifactDigest = requireArtifactDigest(
     params.packageArtifact.digest,
-    "Plugin ClawHub New package artifact digest",
+    "Plugin AuroHub New package artifact digest",
   );
   if (
     packageArtifactDigest !==
     requireSha256(
       params.evidence.artifactDigest,
-      "Plugin ClawHub New evidence package artifact digest",
+      "Plugin AuroHub New evidence package artifact digest",
     )
   ) {
-    throw new Error("Plugin ClawHub New package artifact digest mismatch.");
+    throw new Error("Plugin AuroHub New package artifact digest mismatch.");
   }
-  const expectedPackageArtifactName = `clawhub-bootstrap-${params.releaseSha.slice(0, 12)}-${runId}-${producerRunAttempt}`;
+  const expectedPackageArtifactName = `aurohub-bootstrap-${params.releaseSha.slice(0, 12)}-${runId}-${producerRunAttempt}`;
   if (params.packageArtifact.name !== expectedPackageArtifactName) {
     throw new Error(
-      "Plugin ClawHub New package artifact name does not bind the target and attempt.",
+      "Plugin AuroHub New package artifact name does not bind the target and attempt.",
     );
   }
 
@@ -1498,7 +1498,7 @@ export function validateClawHubBootstrapEvidence(params: {
   const updatedMs = updatedAt === undefined ? Number.NaN : Date.parse(updatedAt);
   return {
     id: runId,
-    label: "Plugin ClawHub New",
+    label: "Plugin AuroHub New",
     url: normalizeOptionalString(runBinding.run.html_url),
     durationSeconds:
       Number.isFinite(createdMs) && Number.isFinite(updatedMs)
@@ -1546,7 +1546,7 @@ function decodeUtf8Exact(bytes: Uint8Array, label: string): string {
   return value;
 }
 
-export async function downloadClawHubBootstrapReadback(params: {
+export async function downloadAuroHubBootstrapReadback(params: {
   repo: string;
   runId: string;
   run: unknown;
@@ -1557,18 +1557,18 @@ export async function downloadClawHubBootstrapReadback(params: {
   retryDelayMs?: number;
   timeoutMs?: number;
 }): Promise<{ value: unknown; archiveSha256: string }> {
-  const runBinding = requireClawHubBootstrapRunBinding(params.run, params.runId);
-  const artifactBinding = requireClawHubReadbackArtifactBinding(
+  const runBinding = requireAuroHubBootstrapRunBinding(params.run, params.runId);
+  const artifactBinding = requireAuroHubReadbackArtifactBinding(
     params.readbackArtifact,
     runBinding,
   );
   const downloaded = await readPublicationArtifactArchive({
     archivePolicy: {
-      expectedEntries: [CLAWHUB_BOOTSTRAP_READBACK_FILE],
-      maxArchiveBytes: CLAWHUB_BOOTSTRAP_READBACK_ARCHIVE_MAX_BYTES,
-      maxExpandedBytes: CLAWHUB_RESPONSE_BODY_MAX_BYTES,
-      maxCompressedEntryBytes: () => CLAWHUB_BOOTSTRAP_READBACK_ARCHIVE_MAX_BYTES,
-      maxEntryBytes: () => CLAWHUB_RESPONSE_BODY_MAX_BYTES,
+      expectedEntries: [AUROHUB_BOOTSTRAP_READBACK_FILE],
+      maxArchiveBytes: AUROHUB_BOOTSTRAP_READBACK_ARCHIVE_MAX_BYTES,
+      maxExpandedBytes: AUROHUB_RESPONSE_BODY_MAX_BYTES,
+      maxCompressedEntryBytes: () => AUROHUB_BOOTSTRAP_READBACK_ARCHIVE_MAX_BYTES,
+      maxEntryBytes: () => AUROHUB_RESPONSE_BODY_MAX_BYTES,
     },
     expected: {
       artifactDigest: artifactBinding.artifactDigest,
@@ -1585,63 +1585,63 @@ export async function downloadClawHubBootstrapReadback(params: {
       workflowSha: runBinding.headSha,
     },
     fetchImpl: params.fetchImpl,
-    maxArchiveBytes: CLAWHUB_BOOTSTRAP_READBACK_ARCHIVE_MAX_BYTES,
+    maxArchiveBytes: AUROHUB_BOOTSTRAP_READBACK_ARCHIVE_MAX_BYTES,
     retryAttempts: params.retryAttempts,
     retryDelayMs: params.retryDelayMs,
     timeoutMs: params.timeoutMs,
     token: params.token,
   });
-  const bytes = downloaded.files.get(CLAWHUB_BOOTSTRAP_READBACK_FILE);
+  const bytes = downloaded.files.get(AUROHUB_BOOTSTRAP_READBACK_FILE);
   if (!bytes) {
-    throw new Error("Plugin ClawHub New readback artifact is missing its evidence file.");
+    throw new Error("Plugin AuroHub New readback artifact is missing its evidence file.");
   }
   return {
     value: parseJson(
-      decodeUtf8Exact(bytes, "Plugin ClawHub New readback artifact"),
-      "Plugin ClawHub New readback artifact",
+      decodeUtf8Exact(bytes, "Plugin AuroHub New readback artifact"),
+      "Plugin AuroHub New readback artifact",
     ),
     archiveSha256: requireArtifactDigest(
       sha256Digest(downloaded.archiveBytes),
-      "Downloaded Plugin ClawHub New readback artifact digest",
+      "Downloaded Plugin AuroHub New readback artifact digest",
     ),
   };
 }
 
-async function verifyClawHubBootstrapRun(params: {
+async function verifyAuroHubBootstrapRun(params: {
   repo: string;
   runId: string;
   releaseSha: string;
   version: string;
   expectedPackages: string[];
-  observeAttempt?: (run: ReturnType<typeof requireClawHubBootstrapRunBinding>) => void;
+  observeAttempt?: (run: ReturnType<typeof requireAuroHubBootstrapRunBinding>) => void;
 }) {
   const run = readGitHubApiJson(
     params.repo,
     `actions/runs/${params.runId}`,
-    "Plugin ClawHub New run",
+    "Plugin AuroHub New run",
   );
-  const runBinding = requireClawHubBootstrapRunBinding(run, params.runId);
+  const runBinding = requireAuroHubBootstrapRunBinding(run, params.runId);
   params.observeAttempt?.(runBinding);
   const terminalRunAttempt = runBinding.terminalRunAttempt;
-  const readbackName = `clawhub-bootstrap-readback-${params.runId}-${terminalRunAttempt}`;
+  const readbackName = `aurohub-bootstrap-readback-${params.runId}-${terminalRunAttempt}`;
   const artifactList = readGitHubApiJson(
     params.repo,
     `actions/runs/${params.runId}/artifacts?per_page=100&name=${encodeURIComponent(readbackName)}`,
-    "Plugin ClawHub New readback artifact list",
+    "Plugin AuroHub New readback artifact list",
   );
   if (!isJsonRecord(artifactList) || !Array.isArray(artifactList.artifacts)) {
-    throw new Error("Plugin ClawHub New readback artifact list is invalid.");
+    throw new Error("Plugin AuroHub New readback artifact list is invalid.");
   }
   const readbackArtifacts = artifactList.artifacts.filter(
     (artifact) => isJsonRecord(artifact) && artifact.name === readbackName,
   );
   if (readbackArtifacts.length !== 1 || !isJsonRecord(readbackArtifacts[0])) {
     throw new Error(
-      `Plugin ClawHub New run must have exactly one ${readbackName} artifact; found ${readbackArtifacts.length}.`,
+      `Plugin AuroHub New run must have exactly one ${readbackName} artifact; found ${readbackArtifacts.length}.`,
     );
   }
   const readbackArtifact = readbackArtifacts[0];
-  const downloaded = await downloadClawHubBootstrapReadback({
+  const downloaded = await downloadAuroHubBootstrapReadback({
     repo: params.repo,
     runId: params.runId,
     run,
@@ -1649,18 +1649,18 @@ async function verifyClawHubBootstrapRun(params: {
     token: readGitHubToken(),
   });
   if (!isJsonRecord(downloaded.value)) {
-    throw new Error("Plugin ClawHub New readback evidence is invalid.");
+    throw new Error("Plugin AuroHub New readback evidence is invalid.");
   }
   const packageArtifactId = requirePositiveIntegerString(
     downloaded.value.artifactId,
-    "Plugin ClawHub New package artifact id",
+    "Plugin AuroHub New package artifact id",
   );
   const packageArtifact = readGitHubApiJson(
     params.repo,
     `actions/artifacts/${packageArtifactId}`,
-    "Plugin ClawHub New package artifact",
+    "Plugin AuroHub New package artifact",
   );
-  return validateClawHubBootstrapEvidence({
+  return validateAuroHubBootstrapEvidence({
     repo: params.repo,
     runId: params.runId,
     releaseSha: params.releaseSha,
@@ -1839,40 +1839,40 @@ export async function verifyBetaRelease(
     }
     lines.push(`plugin npm OK: ${npmPlugins.length}`);
 
-    if (!args.skipClawHub) {
-      diagnostic.start("clawHub");
+    if (!args.skipAuroHub) {
+      diagnostic.start("auroHub");
     }
-    const clawHubPlugins = args.skipClawHub
+    const auroHubPlugins = args.skipAuroHub
       ? []
-      : collectClawHubPublishablePluginPackages(rootDir, {
+      : collectAuroHubPublishablePluginPackages(rootDir, {
           packageNames: args.pluginSelection.length > 0 ? args.pluginSelection : undefined,
         });
-    if (args.skipClawHub) {
-      lines.push("ClawHub skipped");
+    if (args.skipAuroHub) {
+      lines.push("AuroHub skipped");
     } else {
-      diagnostic.packages("clawHub", clawHubPlugins);
+      diagnostic.packages("auroHub", auroHubPlugins);
       assertSelectedPackagesResolved({
-        label: "ClawHub plugin",
+        label: "AuroHub plugin",
         selection: args.pluginSelection,
-        packages: clawHubPlugins,
+        packages: auroHubPlugins,
       });
-      for (const plugin of clawHubPlugins) {
-        diagnostic.package("clawHub", plugin.packageName, "started");
-        await verifyClawHubPackage({
+      for (const plugin of auroHubPlugins) {
+        diagnostic.package("auroHub", plugin.packageName, "started");
+        await verifyAuroHubPackage({
           registry: args.registry,
           packageName: plugin.packageName,
           version: args.version,
           distTag: args.distTag,
         });
-        diagnostic.package("clawHub", plugin.packageName, "success");
+        diagnostic.package("auroHub", plugin.packageName, "success");
       }
-      diagnostic.success("clawHub");
-      lines.push(`ClawHub OK: ${clawHubPlugins.length}`);
+      diagnostic.success("auroHub");
+      lines.push(`AuroHub OK: ${auroHubPlugins.length}`);
     }
 
     const workflowRuns: WorkflowRunSummary[] = [];
     const verifyChild = (
-      name: Exclude<DiagnosticChildName, "pluginClawHubBootstrap">,
+      name: Exclude<DiagnosticChildName, "pluginAuroHubBootstrap">,
       label: string,
       workflowOptions: () => Omit<
         Parameters<typeof verifyWorkflowRun>[0],
@@ -1961,20 +1961,20 @@ export async function verifyBetaRelease(
     verifyChild("pluginNpm", "Plugin NPM Release", () => ({
       expectedHeadBranch: args.workflowRef,
     }));
-    verifyChild("pluginClawHub", "Plugin ClawHub Release", () => ({
-      expectedHeadBranch: args.clawHubWorkflowRef ?? args.workflowRef,
-      rerunFailed: args.rerunFailedClawHub,
+    verifyChild("pluginAuroHub", "Plugin AuroHub Release", () => ({
+      expectedHeadBranch: args.auroHubWorkflowRef ?? args.workflowRef,
+      rerunFailed: args.rerunFailedAuroHub,
     }));
-    if (args.workflowRuns.pluginClawHubBootstrap !== undefined) {
-      diagnostic.start("pluginClawHubBootstrap");
-      const run = await verifyClawHubBootstrapRun({
+    if (args.workflowRuns.pluginAuroHubBootstrap !== undefined) {
+      diagnostic.start("pluginAuroHubBootstrap");
+      const run = await verifyAuroHubBootstrapRun({
         repo: args.repo,
-        runId: args.workflowRuns.pluginClawHubBootstrap,
+        runId: args.workflowRuns.pluginAuroHubBootstrap,
         releaseSha: requireCommitSha(args.releaseSha, "release SHA"),
         version: args.version,
-        expectedPackages: args.clawHubBootstrapPlugins,
+        expectedPackages: args.auroHubBootstrapPlugins,
         observeAttempt: (attempt) => {
-          Object.assign(diagnostic.data.children.pluginClawHubBootstrap, {
+          Object.assign(diagnostic.data.children.pluginAuroHubBootstrap, {
             runAttempt: attempt.terminalRunAttempt,
             status: "completed",
             conclusion: "success",
@@ -1984,7 +1984,7 @@ export async function verifyBetaRelease(
       });
       workflowRuns.push(run);
       const bootstrap = run.bootstrapEvidence;
-      Object.assign(diagnostic.data.children.pluginClawHubBootstrap, {
+      Object.assign(diagnostic.data.children.pluginAuroHubBootstrap, {
         runAttempt: bootstrap.terminalRunAttempt,
         producerRunAttempt: bootstrap.producerRunAttempt,
         readbackArtifactId: bootstrap.readbackArtifactId,
@@ -1992,7 +1992,7 @@ export async function verifyBetaRelease(
         status: "completed",
         conclusion: "success",
       });
-      diagnostic.success("pluginClawHubBootstrap");
+      diagnostic.success("pluginAuroHubBootstrap");
     }
     verifyChild("oNpm", "Aurotrone NPM Release", () => {
       const originalAttempt = normalizeOptionalString(
@@ -2050,9 +2050,9 @@ export async function verifyBetaRelease(
             ...(options.pluginNpmReadback
               ? { pluginNpmPublicationReadbacks: options.pluginNpmReadback.evidence }
               : {}),
-            clawHubPackageCount: clawHubPlugins.length,
+            auroHubPackageCount: auroHubPlugins.length,
             workflowRuns,
-            clawHubBootstrapEvidence:
+            auroHubBootstrapEvidence:
               workflowRuns.find((run) => run.bootstrapEvidence)?.bootstrapEvidence ?? null,
           },
           null,

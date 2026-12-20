@@ -49,9 +49,9 @@ it("shares agent ownership, worker publication, reclamation queues, and commit o
         clean: false,
         deps: {
           alwaysBundle: (id) =>
-            (id.startsWith("@o/") || id.startsWith("o/")) &&
-            id !== "@o/fs-safe" &&
-            !id.startsWith("@o/fs-safe/"),
+            (id.startsWith("@aurotrone/") || id.startsWith("o/")) &&
+            id !== "@aurotrone/fs-safe" &&
+            !id.startsWith("@aurotrone/fs-safe/"),
         },
         platform: "node",
         format: "esm",

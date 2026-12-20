@@ -35,7 +35,7 @@ const requiredMarkers = [
   "Testing install and update from npm registry...",
   "Testing install from git repo and plugin CLI execution...",
   "Testing marketplace install and update flows...",
-  "Testing ClawHub plugin install and uninstall...",
+  "Testing AuroHub plugin install and uninstall...",
 ];
 const seenMarkers = new Set();
 let receivedSignal = null;
@@ -82,8 +82,8 @@ const runScript = (script, env, bundledShard) =>
 
 const startedAt = Date.now();
 let status = await runScript("scripts/e2e/plugins-docker.sh", {
-  AUROTRONE_PLUGINS_E2E_CLAWHUB: "1",
-  AUROTRONE_PLUGINS_E2E_LIVE_CLAWHUB: "0",
+  AUROTRONE_PLUGINS_E2E_AUROHUB: "1",
+  AUROTRONE_PLUGINS_E2E_LIVE_AUROHUB: "0",
 });
 missingMarkers.push(...requiredMarkers.filter((marker) => !seenMarkers.has(marker)));
 if (status === 0) {

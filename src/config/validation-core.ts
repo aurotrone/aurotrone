@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isCanonicalDottedDecimalIPv4, isLoopbackIpAddress } from "@o/net-policy/ip";
+import { isCanonicalDottedDecimalIPv4, isLoopbackIpAddress } from "@aurotrone/net-policy/ip";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi-strip.js";
 import { withAgentRosterFactsBatch } from "../agents/agent-roster.js";
 import {

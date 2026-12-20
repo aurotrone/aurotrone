@@ -15,7 +15,7 @@ const PROVIDER_ICON_NAMES = new Set([
   "cerebras",
   "chutes",
   "claude",
-  "clawrouter",
+  "aurorouter",
   "cloudflare",
   "codebuff",
   "codex",

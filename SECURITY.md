@@ -20,7 +20,7 @@ Report vulnerabilities directly to the repository where the issue lives:
 - **macOS desktop app** — [aurotrone/aurotrone](https://github.com/aurotrone/aurotrone) (apps/macos)
 - **iOS app** — [aurotrone/aurotrone](https://github.com/aurotrone/aurotrone) (apps/ios)
 - **Android app** — [aurotrone/aurotrone](https://github.com/aurotrone/aurotrone) (apps/android)
-- **ClawHub** — [aurotrone/clawhub](https://github.com/aurotrone/clawhub)
+- **AuroHub** — [aurotrone/aurohub](https://github.com/aurotrone/aurohub)
 
 For issues that don't fit a specific repo, or if you're unsure, email **[security@aurotrone.eu.cc](mailto:security@aurotrone.eu.cc)** and we'll route it.
 

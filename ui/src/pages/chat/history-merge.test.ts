@@ -3,8 +3,8 @@ import {
   createSessionProjection,
   reduceSessionProjection,
   type SessionProjectionScope,
-} from "@o/gateway-client/browser";
-import { expectDefined } from "@o/normalization-core";
+} from "@aurotrone/gateway-client/browser";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import { createChatSubmissions } from "../../app/chat-submissions.ts";
 import { chatOutboxDeliveryKey } from "../../lib/chat/outbox-store.ts";

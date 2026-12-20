@@ -1,6 +1,6 @@
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { expectDefined } from "@o/normalization-core/expect";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, expect, test, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createEnteredGate } from "../agents/entered-gate.test-support.js";

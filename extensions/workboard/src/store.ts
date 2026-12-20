@@ -9,7 +9,7 @@ import type {
   WorkboardMetadata,
   WorkboardStaleState,
   WorkboardStatus,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { createSubsystemLogger } from "o/plugin-sdk/runtime-env";
 import { asNonArrayRecord } from "o/plugin-sdk/string-coerce-runtime";
 import { createWorkboardSqliteStores } from "./sqlite-store.js";

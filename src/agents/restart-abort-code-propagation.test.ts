@@ -1,4 +1,4 @@
-import { failTransportStream, finalizeTransportStream } from "@o/ai/transports";
+import { failTransportStream, finalizeTransportStream } from "@aurotrone/ai/transports";
 import { describe, expect, it, vi } from "vitest";
 import {
   createAssistantOutput,

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createPluginRuntimeMock } from "o/plugin-sdk/channel-test-helpers";
 import { postRawWebhook, withServer } from "o/plugin-sdk/test-env";
 import { describe, it, expect, vi, beforeEach, onTestFinished } from "vitest";

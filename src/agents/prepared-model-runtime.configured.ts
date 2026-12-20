@@ -1,16 +1,16 @@
 import {
   collectConfiguredModelRefs,
   type ConfiguredModelRef,
-} from "@o/model-catalog-core/configured-model-refs";
+} from "@aurotrone/model-catalog-core/configured-model-refs";
 import {
   buildModelCatalogMergeKey,
   parseModelCatalogRef,
   type ModelCatalogRef,
-} from "@o/model-catalog-core/model-catalog-refs";
+} from "@aurotrone/model-catalog-core/model-catalog-refs";
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/provider-id";
 import { tryResolveLegacyCompatibilityAgentId } from "../config/legacy.default-agent-owner.js";
 import type { OConfig } from "../config/types.o.js";
 import { hasConfiguredSecretInput } from "../config/types.secrets.js";

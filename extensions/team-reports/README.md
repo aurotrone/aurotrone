@@ -2,7 +2,7 @@
 
 Official external Aurotrone plugin for daily, weekly, and monthly GitHub activity reports
 with optional Discord discussion, model-written summaries, and a **Reports**
-tab in the Control UI. Installed on demand (`aurotrone plugins install @o/team-reports`);
+tab in the Control UI. Installed on demand (`aurotrone plugins install @aurotrone/team-reports`);
 source checkouts load it from `extensions/team-reports`. Disabled by default.
 
 Configure `plugins.entries.team-reports.config` with a GitHub token or

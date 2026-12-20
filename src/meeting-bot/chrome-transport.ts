@@ -1,4 +1,4 @@
-import { addTimerTimeoutGraceMs } from "@o/normalization-core/number-coercion";
+import { addTimerTimeoutGraceMs } from "@aurotrone/normalization-core/number-coercion";
 import type { OConfig } from "../config/types.o.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import type { PluginRuntime, RuntimeLogger } from "../plugins/runtime/types.js";

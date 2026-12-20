@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { Stream } from "openai/streaming";
 import type { Model } from "o/plugin-sdk/llm";
 import { describe, expect, it, vi } from "vitest";

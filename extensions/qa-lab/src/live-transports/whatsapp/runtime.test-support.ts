@@ -5,7 +5,7 @@ import { promisify } from "node:util";
 import type {
   WhatsAppQaDriverObservedMessage,
   WhatsAppQaDriverSession,
-} from "@o/whatsapp/api.js";
+} from "@aurotrone/whatsapp/api.js";
 
 export const phones = { driverPhoneE164: "+15550000001", sutPhoneE164: "+15550000002" };
 export const groupJid = "120363000000000000@g.us";

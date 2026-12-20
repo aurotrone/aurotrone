@@ -1,5 +1,5 @@
-import { normalizeModelCatalog } from "@o/model-catalog-core/model-catalog-normalize";
-import { expectDefined } from "@o/normalization-core";
+import { normalizeModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-normalize";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createPluginMetadataSnapshot } from "../../config/plugin-auto-enable.test-helpers.js";
 import {
@@ -296,9 +296,9 @@ export function describeGithubCopilotProviderRuntimeContract(
         ["minimal", "low"],
         ["xhigh", "xhigh"],
       ] as const)("sends static GPT-5.4 mini %s thinking as %s", async (level, effort) => {
-        const { createApiRegistry, createLlmRuntime } = await import("@o/ai");
+        const { createApiRegistry, createLlmRuntime } = await import("@aurotrone/ai");
         const { streamOpenAIResponses, streamSimpleOpenAIResponses } =
-          await import("@o/ai/internal/openai");
+          await import("@aurotrone/ai/internal/openai");
         const { config, model } = await resolveStaticModel("gpt-5.4-mini");
         const provider = getProvider("github-copilot");
         const profile = provider.resolveThinkingProfile?.({

@@ -7,7 +7,7 @@ read_when:
   - You are deciding between the built-in Aurotrone runtime and Muse Code for `meta/*` models
 ---
 
-The external `@o/muse` plugin runs embedded agent turns for `meta/*`
+The external `@aurotrone/muse` plugin runs embedded agent turns for `meta/*`
 models through [Muse Code](https://dev.meta.ai/docs/muse-code), Meta's coding
 agent CLI. The plugin starts `muse serve` and talks to it over the Muse Session
 Protocol (MSP) with the official `@muse-code/sdk` client.
@@ -22,7 +22,7 @@ For the broader model/provider/runtime split, start with
 
 ## Requirements
 
-- O. Models can install and enable the `@o/muse` plugin.
+- O. Models can install and enable the `@aurotrone/muse` plugin.
 - If your config uses `plugins.allow`, allow `muse` (the manifest id), not the
   npm package name.
 - The Muse Code CLI installed separately, with a `muse` binary on `PATH` or a
@@ -42,7 +42,7 @@ Models installs the plugin when you choose **Muse Code**. To install it
 manually instead:
 
 ```bash
-aurotrone plugins install @o/muse
+aurotrone plugins install @aurotrone/muse
 ```
 
 The plugin does not install or update the `muse` binary. It sets

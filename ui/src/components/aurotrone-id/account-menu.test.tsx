@@ -47,7 +47,7 @@ function status(overrides: Partial<OIdStatusResult> = {}): OIdStatusResult {
     services: {
       issuerUrl: "https://issuer.example.test",
       discoveryUrl: "https://discovery.example.test",
-      loaderDomain: "claws.example.test",
+      loaderDomain: "auros.example.test",
       clientId: "control-ui",
     },
     ...overrides,
@@ -138,7 +138,7 @@ describe("approved Aurotrone ID account menu", () => {
     ["tunnel", true, true, false],
     [null, true, true, false],
   ] as const)(
-    "shows reset only for a local v2 claw (channel %s, linked %s, v2 %s)",
+    "shows reset only for a local v2 auro (channel %s, linked %s, v2 %s)",
     (channel, isLinked, v2, visible) => {
       const current = status({ channel, link: { ...linked, linked: isLinked } });
       expect(menu(current, undefined, v2).labels.includes("Reset remote access")).toBe(visible);
@@ -146,7 +146,7 @@ describe("approved Aurotrone ID account menu", () => {
   );
 
   it("opens only the account confirmation for v2 unlink, and only locally", () => {
-    const accountUnlinkUrl = "https://claws.example.test/?unlink=example";
+    const accountUnlinkUrl = "https://auros.example.test/?unlink=example";
     const local = status({ link: { ...linked, version: 2, accountUnlinkUrl } });
     const remote = { ...local, channel: "tunnel" as const };
     const open = vi.spyOn(window, "open").mockReturnValue(null);
@@ -210,7 +210,7 @@ describe("approved Aurotrone ID account menu", () => {
       link: {
         ...linked,
         version: 2,
-        accountUnlinkUrl: "https://claws.example.test/?unlink=example",
+        accountUnlinkUrl: "https://auros.example.test/?unlink=example",
       },
     });
     await signIn(current);
@@ -502,7 +502,7 @@ describe("approved Aurotrone ID account menu", () => {
       status: { state: "standby", reason: "held_elsewhere", hostname: "studio-e61zr.crabd.xyz" },
     });
     const text = menu(current).text;
-    expect(text).toContain("Another copy of this claw is running");
+    expect(text).toContain("Another copy of this auro is running");
     expect(text).toContain("studio-e61zr.crabd.xyz");
     expect(text).toContain("stop the Gateway on the old computer");
     expect(text).toContain("up to 5 minutes");
@@ -529,7 +529,7 @@ describe("approved Aurotrone ID account menu", () => {
     [status(), null],
     [
       status({ channel: null, accountSignIn: null, owner: false, connection: { kind: "none" } }),
-      "Sign in through Tailscale or another personal sign-in, or on the computer that runs this claw.",
+      "Sign in through Tailscale or another personal sign-in, or on the computer that runs this auro.",
     ],
     [
       status({
@@ -542,7 +542,7 @@ describe("approved Aurotrone ID account menu", () => {
     ],
     [
       status({ services: { issuerUrl: null, discoveryUrl: null, loaderDomain: null } }),
-      "Aurotrone ID is not set up for this claw. Ask the person who manages it to finish setup.",
+      "Aurotrone ID is not set up for this auro. Ask the person who manages it to finish setup.",
     ],
   ])("renders the sign-in card with its availability reason", async (current, reason) => {
     const onSelect = vi.fn();
@@ -672,7 +672,7 @@ describe("approved Aurotrone ID account menu", () => {
       await signIn(current);
       expect(AurotroneIdMenuIdentity(current)?.detail).toBe("owner@example.test · Local access");
       expect(menu(current).labels).toEqual([
-        "Copy claw link",
+        "Copy auro link",
         "Move to new keys",
         "Unlink from Aurotrone ID",
         "Signed-in devices",
@@ -683,7 +683,7 @@ describe("approved Aurotrone ID account menu", () => {
     },
   );
 
-  it("points to the account menu when copying the Claw link fails", async () => {
+  it("points to the account menu when copying the Auro link fails", async () => {
     vi.spyOn(clipboard, "copyToClipboard").mockResolvedValue(false);
     const toast = document.body.appendChild(document.createElement("o-toast-host"));
     try {
@@ -694,7 +694,7 @@ describe("approved Aurotrone ID account menu", () => {
       });
       await waitForSolid(() =>
         expect(toast.querySelector('[role="alert"] .app-toast__body')?.textContent).toBe(
-          "Aurotrone couldn’t copy the Claw link. Try copying it again from the account menu.",
+          "Aurotrone couldn’t copy the Auro link. Try copying it again from the account menu.",
         ),
       );
     } finally {
@@ -750,7 +750,7 @@ describe("approved Aurotrone ID account menu", () => {
     });
     expect(showConfirmDialog).toHaveBeenCalledWith({
       title: "Sign out of Aurotrone ID",
-      message: "This claw stays reachable for you and the people you've invited.",
+      message: "This auro stays reachable for you and the people you've invited.",
       confirmLabel: "Sign out of Aurotrone ID",
     });
     await vi.waitFor(() => expect(menu(current).labels).toEqual(["Sign in with Aurotrone ID"]));
@@ -795,7 +795,7 @@ describe("approved Aurotrone ID account menu", () => {
       code: "binding_superseded",
       message: "x",
     });
-    expect(superseded.text).toContain("Newer keys are in use for this claw");
+    expect(superseded.text).toContain("Newer keys are in use for this auro");
     expect(superseded.labels).toContain("Move to new keys");
     const pending = menu(status({ link: linked }), {
       state: "failed",
@@ -856,7 +856,7 @@ describe("approved Aurotrone ID account menu", () => {
     expect(graham?.label).toBe("Turn on remote access");
     expect(graham?.disabled).toBe(true);
     expect(graham?.attributes?.title).toBe(
-      "Only an admin can turn on remote access for this claw.",
+      "Only an admin can turn on remote access for this auro.",
     );
     const linkedAdmin = menu(
       status({
@@ -872,7 +872,7 @@ describe("approved Aurotrone ID account menu", () => {
     expect(linkedAdmin.text).toContain("New keys aren't published yet");
     expect(linkedAdmin.labels).toContain("Publish new keys");
     expect(linkedAdmin.labels).not.toContain("Move to new keys");
-    expect(linkedAdmin.labels).not.toContain("Copy claw link");
+    expect(linkedAdmin.labels).not.toContain("Copy auro link");
     const request = vi.fn(async (_method: string, params: Record<string, unknown>) =>
       params.action === "account_link_code" ? { code: "ACCOUNT-CODE" } : { publication: null },
     );

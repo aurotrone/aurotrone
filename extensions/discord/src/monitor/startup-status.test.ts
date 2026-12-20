@@ -1,12 +1,12 @@
 import { expect, it } from "vitest";
 import { formatDiscordStartupStatusMessage } from "./startup-status.js";
 
-const botIdentity = "bot-1 (Molty)";
+const botIdentity = "bot-1 (Auro)";
 it.each([
-  [{ gatewayReady: true, botIdentity }, "logged in to discord as bot-1 (Molty)"],
+  [{ gatewayReady: true, botIdentity }, "logged in to discord as bot-1 (Auro)"],
   [
     { gatewayReady: false, botIdentity },
-    "discord client initialized as bot-1 (Molty); awaiting gateway readiness",
+    "discord client initialized as bot-1 (Auro); awaiting gateway readiness",
   ],
   [{ gatewayReady: false }, "discord client initialized; awaiting gateway readiness"],
 ] as const)("formats Discord startup for %j", (params, expected) => {

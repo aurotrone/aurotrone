@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assert, expect, test, vi } from "vitest";
 import { readSessionArchiveText } from "../../test/helpers/session-archive.js";
 import { createEnteredGate } from "../agents/entered-gate.test-support.js";

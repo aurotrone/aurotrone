@@ -12,7 +12,7 @@ import { TracingInstrumentation } from "@grafana/faro-web-tracing";
 import {
   GatewayPayloadLimitError,
   GatewayProtocolRequestError,
-} from "@o/gateway-client/browser";
+} from "@aurotrone/gateway-client/browser";
 import { type ChatReplyStage, setGatewayRequestTracer } from "../api/gateway-request-trace.ts";
 import { routeIdFromPath } from "../app-route-paths.ts";
 import { canCallGatewayMethod } from "../lib/gateway-methods.ts";

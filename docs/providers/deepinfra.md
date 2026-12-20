@@ -14,7 +14,7 @@ and config; DeepInfra-specific values are below.
 | Property        | Value                                                   |
 | --------------- | ------------------------------------------------------- |
 | Provider id     | `deepinfra`                                             |
-| Package         | `@o/deepinfra-provider`                          |
+| Package         | `@aurotrone/deepinfra-provider`                          |
 | Auth env var    | `DEEPINFRA_API_KEY` (Dashboard / Keys on deepinfra.com) |
 | Onboarding flag | `--auth-choice deepinfra-api-key`                       |
 | Direct CLI flag | `--deepinfra-api-key <key>`                             |

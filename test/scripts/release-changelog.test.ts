@@ -12,8 +12,8 @@ const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const current =
   "## 2026.9.4\n\n### Highlights\n\nText.\n\n```md\n## 2099.1.1\n```\n\n### Complete contribution record\n\nAudited range abc..def.\n- **PR #12** Thanks @human.\n\n";
 const old = "## 2026.8.1\n\nOld notes without a contribution record.\n";
-const entry = "CHANGELOG/2026.9.4.md";
-const recordFile = "CHANGELOG/records/2026.9.4.md";
+const entry = "CHANGELOG.md";
+const recordFile = "CHANGELOG.md2026.9.4.md";
 function fixture(content: string | null = `# Changelog\n\n${current}${old}`, split = false) {
   const rootDir = tempDirs.make("release-changelog-test-");
   const file = (name: string) => path.join(rootDir, name);
@@ -58,7 +58,7 @@ test("duplicate historical sections are retained together but never silently sel
   const f = fixture(`# Changelog\n\n${old}${old}`);
   assert.throws(() => f.load("2026.8.1"), /Ambiguous/u);
   assert.equal(changelog.splitChangelog(f).duplicates, 1);
-  assert.equal(f.read("CHANGELOG/2026.8.1.md"), old + old);
+  assert.equal(f.read("CHANGELOG.md"), old + old);
   assert.equal((changelog.loadChangelogCollection(f).match(/^## /gmu) ?? []).length, 2);
   assert.throws(() => changelog.findReleaseChangelog({ ...f, version: "2026.8.1" }), /Ambiguous/u);
   assert.throws(() => f.save(old, "2026.8.1"), /Ambiguous/u);
@@ -71,7 +71,7 @@ test("initial generation updates its record, protects mirrors and refuses legacy
   changelog.splitChangelog(f);
   f.save(current.replace("PR #12", "PR #13"));
   assert.match(f.load().record ?? "", /PR #13/u);
-  assert.equal(f.read("CHANGELOG/2026.8.1.md"), old);
+  assert.equal(f.read("CHANGELOG.md"), old);
   const frozenRecord = f.read(recordFile);
   f.write(
     entry,
@@ -88,7 +88,7 @@ test("missing entries, conflicts, path traversal and symlinks fail at the owner"
     (f) => fs.unlinkSync(f.file(recordFile)),
     (f, record) => f.write(recordFile, record.replace("PR #12", "PR #99")),
     (f, record) => f.write(recordFile, record.replace("2026.9.4", "2026.1.1")),
-    (f, record) => f.write("CHANGELOG/records/2026.1.1.md", record.replace("2026.9.4", "2026.1.1")),
+    (f, record) => f.write("CHANGELOG.md2026.1.1.md", record.replace("2026.9.4", "2026.1.1")),
     (f) => {
       fs.unlinkSync(f.file(recordFile));
       f.write(entry, "<!-- o-docs-mirror-v1 {} -->\n## 2026.9.4\n\nDocs prose.\n");
@@ -109,7 +109,7 @@ test("missing entries, conflicts, path traversal and symlinks fail at the owner"
   f.write("CHANGELOG.md", current);
   assert.throws(() => f.load(), /Conflicting/u);
   f.write("CHANGELOG.md", "# Changelog\n");
-  fs.symlinkSync(f.file("CHANGELOG.md"), f.file("CHANGELOG/2026.1.1.md"));
+  fs.symlinkSync(f.file("CHANGELOG.md"), f.file("CHANGELOG.md"));
   assert.throws(() => changelog.findReleaseChangelog({ ...f, version: "2026.9.4" }), /symlink/u);
 });
 
@@ -121,10 +121,10 @@ test("Unreleased fallback and path classification preserve candidate boundaries"
   assert.equal(f.load("Unreleased").version, "2026.9.5");
   assert.equal(changelog.isReleaseChangelogPath(recordFile, { version: "v2026.9.4" }), true);
   assert.equal(
-    changelog.isReleaseChangelogPath("CHANGELOG/2026.9.3.md", { version: "2026.9.4" }),
+    changelog.isReleaseChangelogPath("CHANGELOG.md", { version: "2026.9.4" }),
     false,
   );
-  assert.equal(changelog.isReleaseChangelogPath("CHANGELOG/arbitrary.md"), false);
+  assert.equal(changelog.isReleaseChangelogPath("CHANGELOG.md"), false);
 });
 
 describe("release docs mirrors", () => {
@@ -134,7 +134,7 @@ describe("release docs mirrors", () => {
 
   function mirrorFixture() {
     const f = fixture(null);
-    for (const dir of ["docs/releases", "CHANGELOG/records"]) {
+    for (const dir of ["docs/releases", "CHANGELOG.md"]) {
       fs.mkdirSync(f.file(dir), { recursive: true });
     }
     f.write(
@@ -154,7 +154,7 @@ describe("release docs mirrors", () => {
 
   it("retains prose, credits, tables, images and code while flattening wrappers and links", () => {
     const preserved = [
-      "- Exact credit [#42](https://github.com/o/o/pull/42). Thanks @alice, @steipete.",
+      "- Exact credit [#42](https://github.com/aurotrone/aurotrone/pull/42). Thanks @alice, @aarav.",
       "| A | B |\n| --- | --- |\n| exact | cells |",
       '```md\n<Accordion title="example">\n[local](/do-not-change)\n```',
       "`<Widget> [inline](/unchanged)` and `<Note>\n[split](/unchanged) </Note>`.",
@@ -196,7 +196,7 @@ describe("release docs mirrors", () => {
       "## Messaging",
       "- First reader-facing fix.",
       '  <details class="release-source-inline release-source-toggle" id="first">\n  <summary>More details</summary>',
-      "  [#42](https://github.com/o/o/pull/42). Thanks to [@alice](https://github.com/alice).",
+      "  [#42](https://github.com/aurotrone/aurotrone/pull/42). Thanks to [@alice](https://github.com/alice).",
       "  </details>",
       "- Second reader-facing fix.",
       '  <details class="release-source-toggle  release-source-inline">\n  <summary>More details</summary>',
@@ -215,7 +215,7 @@ describe("release docs mirrors", () => {
         `For formatted release notes, [read this release on the docs site](https://docs.o.ai/releases/${version}).\n`,
         "#### Messaging\n",
         "- First reader-facing fix.",
-        "  [#42](https://github.com/o/o/pull/42). Thanks to [@alice](https://github.com/alice).",
+        "  [#42](https://github.com/aurotrone/aurotrone/pull/42). Thanks to [@alice](https://github.com/alice).",
         "- Second reader-facing fix.",
         "  [Guide](https://docs.o.ai/channels/example) and `literal` remain in order.",
         "",
@@ -292,7 +292,7 @@ describe("release docs mirrors", () => {
     const f = mirrorFixture();
     const output = f.file(`CHANGELOG/${version}.md`);
     fs.writeFileSync(output, f.render());
-    f.write("CHANGELOG/2026.8.1.md", "## 2026.8.1\n\nHistorical prose.\n");
+    f.write("CHANGELOG.md", "## 2026.8.1\n\nHistorical prose.\n");
     expect(f.check()).toEqual([version]);
     fs.appendFileSync(output, "Edited independently.\n");
     expect(() => f.check()).toThrow(/stale or differs/);

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { chunkMarkdownText } from "o/plugin-sdk/reply-runtime";
 import { expect, it, vi } from "vitest";
 import type { ReplyPayload } from "../api.js";

@@ -246,7 +246,7 @@ it.each([
 ])(
   "gates pasted Git URL selection for $name",
   async ({ writable, advertised, enter, composing }) => {
-    const cloneUrl = "https://github.com/o/o.git";
+    const cloneUrl = "https://github.com/aurotrone/aurotrone.git";
     const f = createDraftFixture({
       scopes: [
         "operator.sessions.read",

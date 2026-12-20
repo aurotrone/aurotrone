@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import type { AdmittedRunOperatorAuthority } from "../../agents/admitted-run-context.js";
 import { readAdmittedRunOperatorAuthority } from "../../agents/admitted-run-context.js";
@@ -59,7 +59,7 @@ import {
 } from "../server-plugin-in-process-dispatch.test-support.js";
 import { setDeviceTokenBindingOwner } from "./device-token-binding.js";
 import { MEMBER_ROLE_PRESETS } from "./member-role-presets.test-support.js";
-import { linkedClaw, serviceFor } from "./o-id.test-support.js";
+import { linkedAuro, serviceFor } from "./o-id.test-support.js";
 import {
   setOIdMemberAccountLookup,
   setOIdTunnelPrincipalLookup,
@@ -82,7 +82,7 @@ async function ownerDevices(stateDir: string, resolveDefaultAgentId = () => "mai
   const original: OIdTunnelPrincipal = {
     kind: "owner",
     peerKey: `iroh:${"ad".repeat(32)}`,
-    authority: { clawId: "watch-claw", rootPub: "watch-root", listedSeq: 1 },
+    authority: { auroId: "watch-auro", rootPub: "watch-root", listedSeq: 1 },
   };
   const editor: OIdTunnelPrincipal = {
     ...original,
@@ -429,7 +429,7 @@ it.each([
           ? { kind, accountId: "condition-member", role: "operator" as const }
           : { kind }),
         peerKey: `iroh:${"da".repeat(32)}`,
-        authority: { clawId: "condition-claw", rootPub: "condition-root", listedSeq: 1 },
+        authority: { auroId: "condition-auro", rootPub: "condition-root", listedSeq: 1 },
       };
       const administrativeProfile = directAdmin
         ? await ensureCanonicalGatewayOwnerProfile("Synthetic owner")
@@ -441,7 +441,7 @@ it.each([
             kind: "owner",
             peerKey: `iroh:${"ab".repeat(32)}`,
             authority: {
-              clawId: "condition-claw",
+              auroId: "condition-auro",
               rootPub: "condition-root",
               listedSeq: 2,
               ownerDevice: "administrative-device",
@@ -666,7 +666,7 @@ it.each(["member", "owner"] as const)(
         await setCanonicalUserProfileRole(profile.id, "operator");
       }
       current.authority = {
-        clawId: "recovery-claw",
+        auroId: "recovery-auro",
         rootPub: "recovery-root",
         listedSeq: 7,
         ...(kind === "owner" ? { ownerDevice: "recovery-owner-device" } : {}),
@@ -730,7 +730,7 @@ it.each(["member", "owner"] as const)(
           setOIdTunnelPrincipalLookup(() => current);
           for (const authority of [
             { ...original.authority!, listedSeq: 8 },
-            { ...original.authority!, clawId: "different-claw" },
+            { ...original.authority!, auroId: "different-auro" },
             { ...original.authority!, rootPub: "different-root" },
           ]) {
             current = { ...original, authority };
@@ -776,7 +776,7 @@ it("keeps owner-only standing within the retained scope and fences control edits
     const device: OIdTunnelPrincipal = {
       kind: "owner",
       peerKey: `iroh:${"ce".repeat(32)}`,
-      authority: { clawId: "clamp-claw", rootPub: "clamp-root", listedSeq: 1 },
+      authority: { auroId: "clamp-auro", rootPub: "clamp-root", listedSeq: 1 },
     };
     setOIdTunnelPrincipalLookup(() => device);
     const context = createContext();
@@ -881,7 +881,7 @@ it.each([
       const browser: OIdTunnelPrincipal = {
         kind: "owner",
         peerKey: `iroh:${"bf".repeat(32)}`,
-        authority: { clawId: "signout-claw", rootPub: "signout-root", listedSeq: 2 },
+        authority: { auroId: "signout-auro", rootPub: "signout-root", listedSeq: 2 },
       };
       const peers = new Map([[browser.peerKey, browser]]);
       setOIdTunnelPrincipalLookup((key) => peers.get(key));
@@ -923,9 +923,9 @@ it.each([
   },
 );
 
-it("previews only jobs bound to the linked claw and root without starting the scheduler", async () => {
+it("previews only jobs bound to the linked auro and root without starting the scheduler", async () => {
   await withOTestState({ scenario: "minimal" }, async ({ stateDir }) => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const scheduler = createTestGatewayScheduler();
     const cron = new CronService({
       storePath: path.join(stateDir, "cron", "jobs.json"),
@@ -936,21 +936,21 @@ it("previews only jobs bound to the linked claw and root without starting the sc
       enqueueSystemEvent() {},
       runIsolatedAgentJob: async () => ({ status: "ok" }),
     });
-    const { service } = serviceFor(claw.authority, undefined, undefined, {
+    const { service } = serviceFor(auro.authority, undefined, undefined, {
       scheduledWorkImpact: (lineage) => cron.AurotroneIdResetImpact(lineage),
     });
     const impact = () => service.resetImpact("local_operator");
-    const rootPub = claw.authority.current()!.authority!.anchor.root_pub;
+    const rootPub = auro.authority.current()!.authority!.anchor.root_pub;
     const snapshot = (id: string, root: string) =>
       makeCronStreamOperatorSnapshot({
         grant: { pluginId: "policy", grantId: "same-grant" },
         oIdPrincipal: {
           kind: "owner",
           peerKey: `iroh:${"ab".repeat(32)}`,
-          authority: { clawId: id, rootPub: root, listedSeq: 1 },
+          authority: { auroId: id, rootPub: root, listedSeq: 1 },
         },
       });
-    const current = snapshot(claw.clawId, rootPub);
+    const current = snapshot(auro.auroId, rootPub);
     const source = (value: typeof current) =>
       ({
         version: 1,
@@ -960,7 +960,7 @@ it("previews only jobs bound to the linked claw and root without starting the sc
         snapshot: value,
       }) as const;
     const timer: CronJobCreate = {
-      name: claw.clawId,
+      name: auro.auroId,
       agentId: "main",
       enabled: true,
       schedule: { kind: "every", everyMs: 60000 },
@@ -975,7 +975,7 @@ it("previews only jobs bound to the linked claw and root without starting the sc
       expect(cron.getLoadedJobs()).toBeUndefined();
       await cron.add(timer);
       await cron.add(timer, { operatorSource: source(snapshot("other", rootPub)) });
-      await cron.add(timer, { operatorSource: source(snapshot(claw.clawId, "old-root")) });
+      await cron.add(timer, { operatorSource: source(snapshot(auro.auroId, "old-root")) });
       expect(await impact()).toMatchObject({ scheduledWork: { enabled: 0, disabled: 0 } });
       const affected = await cron.add(
         { ...timer, name: "unrelated" },
@@ -1016,7 +1016,7 @@ it("suspends only the reset lineage, revokes grants and requires fresh authority
     };
     setRuntimeConfigSnapshot(config);
     const profile = await ensureCanonicalGatewayOwnerProfile("Synthetic owner");
-    const lineage = { v: 2 as const, clawId: "current", generation: "old-generation" };
+    const lineage = { v: 2 as const, auroId: "current", generation: "old-generation" };
     const owner: OIdTunnelPrincipal = {
       kind: "owner",
       peerKey: `iroh:${"de".repeat(32)}`,
@@ -1117,7 +1117,7 @@ it("suspends only the reset lineage, revokes grants and requires fresh authority
             ...source.snapshot,
             oIdPrincipal: {
               ...owner,
-              authority: { ...lineage, clawId: "other", grantId: "other" },
+              authority: { ...lineage, auroId: "other", grantId: "other" },
             },
           },
         },
@@ -1396,7 +1396,7 @@ it.each(["reset", "unlink"])("stops a forced run on %s and keeps history", async
     const scheduler = createTestGatewayScheduler();
     const entered = Promise.withResolvers<AbortSignal>();
     const finish = Promise.withResolvers<void>();
-    const lineage = { clawId: "claw", rootPub: "retired" };
+    const lineage = { auroId: "auro", rootPub: "retired" };
     const cron = new CronService({
       scheduler,
       storePath: path.join(stateDir, "cron", "jobs.json"),
@@ -1450,7 +1450,7 @@ it.each(["reset", "unlink"])("stops a forced run on %s and keeps history", async
         }),
       ]);
       if (action === "unlink") {
-        await cron.stopOIdRuns({ ...lineage, clawId: "other" });
+        await cron.stopOIdRuns({ ...lineage, auroId: "other" });
         expect(signal.aborted).toBe(false);
         await cron.stopOIdRuns(lineage);
       } else {

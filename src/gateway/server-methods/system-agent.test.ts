@@ -1,7 +1,7 @@
 import "./system-agent.mocks.test-support.js";
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { createWizardPrompter } from "../../../test/helpers/wizard-prompter.js";
@@ -98,7 +98,7 @@ function stubEngineOverview() {
     gateway: { url: "ws://127.0.0.1:18789", source: "test", reachable: true },
     references: {
       docsUrl: "https://docs.o.ai",
-      sourceUrl: "https://github.com/o/o",
+      sourceUrl: "https://github.com/aurotrone/aurotrone",
     },
   } as never);
 }

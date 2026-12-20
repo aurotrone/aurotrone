@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { validateDevicePairRenameParams } from "@o/gateway-protocol";
+import { validateDevicePairRenameParams } from "@aurotrone/gateway-protocol";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";
 import { listDevicePairing } from "../../../src/infra/device-pairing.js";

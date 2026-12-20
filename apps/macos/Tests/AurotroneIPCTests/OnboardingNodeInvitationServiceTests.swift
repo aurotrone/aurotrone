@@ -44,7 +44,7 @@ struct OnboardingNodeInvitationServiceTests {
         func send(_ request: URLRequest) throws -> OIDNodeEnrollmentHTTPResponse {
             #expect(request.value(forHTTPHeaderField: "authorization") == nil)
             if request.httpMethod == "POST" {
-                #expect(request.url?.path == "/v2/claws/test/join-requests")
+                #expect(request.url?.path == "/v2/auros/test/join-requests")
                 let data = try #require(request.httpBody)
                 let json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
                 let body = try #require(json["request"] as? [String: Any])
@@ -53,7 +53,7 @@ struct OnboardingNodeInvitationServiceTests {
                 #expect(target["accountId"] == nil)
                 return .init(status: 201, body: Data(#"{"requestId":"receipt"}"#.utf8))
             }
-            #expect(request.url?.path == "/v2/claws/test/join-requests/receipt")
+            #expect(request.url?.path == "/v2/auros/test/join-requests/receipt")
             return .init(status: 200, body: Data("{}".utf8))
         }
     }
@@ -62,7 +62,7 @@ struct OnboardingNodeInvitationServiceTests {
         async throws
     {
         let key = String(repeating: "A", count: 43)
-        let link = "o-node://claw.example.test/join#v=2&clawId=test&generation=g1&bindingDigest=\(key)" +
+        let link = "o-node://auro.example.test/join#v=2&auroId=test&generation=g1&bindingDigest=\(key)" +
             "&inviteId=be6d608a-6460-4a87-83f6-7b40a3dbc31e&secret=\(key)"
         let service = OnboardingNodeInvitationService(
             databaseURL: URL(fileURLWithPath: "/unused.sqlite"),
@@ -75,7 +75,7 @@ struct OnboardingNodeInvitationServiceTests {
             install: { _ in Issue.record("A pending node is not approved") },
             isConnected: { _ in false })
         let review = try await service.perform(.pasteNodeInvitation(discoveryOrigin: "https://discovery.example.test"))
-        #expect(review == .addMac(claw: "claw.example.test", device: "Fixture Mac", capabilities: "system.run"))
+        #expect(review == .addMac(auro: "auro.example.test", device: "Fixture Mac", capabilities: "system.run"))
         let compare = try await service.perform(.requestNode)
         guard case let .compareCode(_, _, code, _) = compare else {
             Issue.record("Missing comparison code")
@@ -114,7 +114,7 @@ struct OnboardingNodeInvitationServiceTests {
             install: { _ in Issue.record("Reviewing an invitation must not install a node") },
             isConnected: { _ in false })
         let hostname = try OIDNodeEnrollmentLink(carried).hostname
-        let expected = OnboardingOIDStep.addMac(claw: hostname, device: "Build node", capabilities: "")
+        let expected = OnboardingOIDStep.addMac(auro: hostname, device: "Build node", capabilities: "")
         #expect(try await service.perform(.pasteNodeInvitation(discoveryOrigin: "")) == expected)
         #expect(try await service
             .perform(.pasteNodeInvitation(discoveryOrigin: "https://override.example")) == expected)
@@ -172,7 +172,7 @@ struct OnboardingNodeInvitationServiceTests {
         await model.perform(.pasteNodeInvitation(discoveryOrigin: "https://discovery.example"))?.value
         await model.perform(.requestNode)?.value
         let hostname = try OIDNodeEnrollmentLink(fixture.node_invite.link).hostname
-        try #require(model.step == .compareCode(claw: hostname, device: "Build node", code: "168017", approvalURL: nil))
+        try #require(model.step == .compareCode(auro: hostname, device: "Build node", code: "168017", approvalURL: nil))
         await http.waitForDescriptor()
         #expect(installed.isEmpty)
         let approval = model.perform(.checkApproval)
@@ -184,14 +184,14 @@ struct OnboardingNodeInvitationServiceTests {
             #expect(model.step == .signIn)
             #expect(model.error == nil)
         } else {
-            #expect(model.step == .nodeConnection(claw: hostname, connected: false))
+            #expect(model.step == .nodeConnection(auro: hostname, connected: false))
             connected = true
             await model.perform(.checkApproval)?.value
-            #expect(model.step == .nodeConnection(claw: hostname, connected: true))
+            #expect(model.step == .nodeConnection(auro: hostname, connected: true))
             #expect(installed.count == 1)
             await model.perform(.requestChat)?.value
             #expect(model.error != nil)
-            #expect(model.step == .nodeConnection(claw: hostname, connected: true))
+            #expect(model.step == .nodeConnection(auro: hostname, connected: true))
             model.cancel()
         }
         let store = OIDNodeNativeTrustStore(

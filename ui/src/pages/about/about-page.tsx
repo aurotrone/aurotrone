@@ -16,19 +16,19 @@ declare module "@solidjs/web" {
   }
 }
 
-const CLAWD_WAVE_MS = 1400;
+const AUROD_WAVE_MS = 1400;
 
 export function AboutPage() {
   const context = useApplication();
   const gateway = createMemo(() => projectGateway(context.gateway));
-  const [clawdWaving, setClawdWaving] = createSignal(false);
-  const waveReset = createTimeout(() => setClawdWaving(false), CLAWD_WAVE_MS);
+  const [aurodWaving, setAurodWaving] = createSignal(false);
+  const waveReset = createTimeout(() => setAurodWaving(false), AUROD_WAVE_MS);
 
-  function pokeClawd() {
-    if (clawdWaving()) {
+  function pokeAurod() {
+    if (aurodWaving()) {
       return;
     }
-    setClawdWaving(true);
+    setAurodWaving(true);
     waveReset.schedule();
   }
 
@@ -48,8 +48,8 @@ export function AboutPage() {
         <AboutView
           buildInfo={CONTROL_UI_BUILD_INFO}
           gateway={gatewayBuild()}
-          clawdWaving={clawdWaving()}
-          onPokeClawd={pokeClawd}
+          aurodWaving={aurodWaving()}
+          onPokeAurod={pokeAurod}
         />
       </SettingsWorkspace>
     </o-about-page>

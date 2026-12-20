@@ -1,4 +1,4 @@
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { AgentTerminalSnapshot } from "./agent-terminal-snapshot.js";
 import type { RateLimitAccountResets } from "./auth-profiles/usage-state.js";
 import type { FailoverError } from "./failover/error.js";

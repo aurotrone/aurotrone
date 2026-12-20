@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assertSessionEntryCurrentAdmission } from "../../../config/sessions/session-entry-current-admission.js";
 import { formatErrorMessage } from "../../../infra/errors.js";
 import {

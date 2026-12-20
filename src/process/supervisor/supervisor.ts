@@ -1,13 +1,13 @@
 import crypto from "node:crypto";
 import { performance } from "node:perf_hooks";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import {
   asPositiveFiniteNumber,
   resolveIntegerOption,
   resolveOptionalIntegerOption,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { formatChildRuntimeSpawnWarning } from "../../infra/child-runtime-viability.js";
 import { materializeErrorStack } from "../../infra/error-graph-internal.js";
 import { createDeferredCore } from "../../shared/deferred.js";

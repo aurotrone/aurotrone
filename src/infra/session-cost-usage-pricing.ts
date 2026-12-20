@@ -1,7 +1,7 @@
-import type { ModelCostConfig } from "@o/llm-core";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import type { ModelCostConfig } from "@aurotrone/llm-core";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { calculateUsageCost } from "../../packages/llm-core/src/usage-cost.js";
 import type { NormalizedUsage, UsageLike } from "../agents/usage.js";
 import {

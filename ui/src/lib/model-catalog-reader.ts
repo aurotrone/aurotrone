@@ -1,4 +1,4 @@
-import type { GatewayProtocolRequestOptions } from "@o/gateway-client/browser";
+import type { GatewayProtocolRequestOptions } from "@aurotrone/gateway-client/browser";
 import type { ModelCatalogResult } from "../api/types.ts";
 import type { ApplicationGateway } from "../app/context.ts";
 import {

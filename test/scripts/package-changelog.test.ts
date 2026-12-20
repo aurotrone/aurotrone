@@ -35,7 +35,7 @@ describe("package-changelog", () => {
     const version = "2026.5.28";
     const docsPath = `docs/releases/${version}.md`;
     const entryPath = `CHANGELOG/${version}.md`;
-    const recordPath = `CHANGELOG/records/${version}.md`;
+    const recordPath = `CHANGELOG.md${version}.md`;
     const index = `# Changelog\n\n- [${version}](${entryPath})\n`;
     const docs = `# Release notes\n\n${"Complete release documentation.\n\n".repeat(paragraphs)}Final release detail.\n`;
     const record = `## ${version}\n\n### Complete contribution record\n\n- **PR #123** Thanks @contributor.\n`;
@@ -58,11 +58,11 @@ describe("package-changelog", () => {
       expect(packaged).toBe(`# Changelog\n\n${mirror.trimEnd()}\n`);
     } else {
       expect(Buffer.byteLength(mirror)).toBeGreaterThan(500 * 1024);
-      expect(packaged).toContain(`https://github.com/o/o/blob/main/${entryPath}`);
+      expect(packaged).toContain(`https://github.com/aurotrone/aurotrone/blob/main/${entryPath}`);
       expect(packaged).toContain(
-        `https://github.com/o/o/raw/refs/heads/main/${entryPath}`,
+        `https://github.com/aurotrone/aurotrone/raw/refs/heads/main/${entryPath}`,
       );
-      expect(packaged).toContain(`https://github.com/o/o/blob/main/${recordPath}`);
+      expect(packaged).toContain(`https://github.com/aurotrone/aurotrone/blob/main/${recordPath}`);
       expect(packaged).toContain(`https://docs.o.ai/releases/${version}`);
       expect(packaged).not.toContain(`/v${version}/`);
     }
@@ -75,30 +75,30 @@ describe("package-changelog", () => {
   });
 
   it("packages only a split release, pins its record, and restores the index after source edits", async () => {
-    const index = "# Changelog\n\n- [2026.5.28](CHANGELOG/2026.5.28.md)\n";
+    const index = "# Changelog\n\n- [2026.5.28](CHANGELOG.md)\n";
     const section = `## 2026.5.28\n\n- Complete editorial notes and credit. Thanks @contributor.\n\n${largeRecord}\n`;
     const { root, write, read } = makeChangelog(index);
-    write("CHANGELOG/2026.5.28.md", section);
-    write("CHANGELOG/records/2026.5.28.md", `## 2026.5.28\n\n${largeRecord}\n`);
-    write("CHANGELOG/2026.5.27.md", "## 2026.5.27\n\n- Old history.\n");
+    write("CHANGELOG.md", section);
+    write("CHANGELOG.md2026.5.28.md", `## 2026.5.28\n\n${largeRecord}\n`);
+    write("CHANGELOG.md", "## 2026.5.27\n\n- Old history.\n");
 
     await expect(preparePackageChangelog(root)).resolves.toBe(true);
     const packaged = read();
     expect(packaged).toContain("Complete editorial notes and credit.");
-    expect(packaged).toContain("/blob/v2026.5.28-beta.1/CHANGELOG/records/2026.5.28.md");
+    expect(packaged).toContain("/blob/v2026.5.28-beta.1/CHANGELOG.md2026.5.28.md");
     expect(packaged).not.toContain("Old history");
     expect(Buffer.byteLength(packaged)).toBeLessThanOrEqual(500 * 1024);
 
-    write("CHANGELOG/2026.5.28.md", `${section}\n- Later source edit.\n`);
+    write("CHANGELOG.md", `${section}\n- Later source edit.\n`);
     await expect(restorePackageChangelog(root)).resolves.toBe(true);
     expect(read()).toBe(index);
-    expect(read("CHANGELOG/2026.5.28.md")).toContain("Later source edit");
+    expect(read("CHANGELOG.md")).toContain("Later source edit");
   });
 
   it("keeps split prerelease fallback and rejects unsafe exact notes", () => {
     const { root, write } = makeChangelog("# Changelog\n");
     write(
-      "CHANGELOG/2026.5.30.md",
+      "CHANGELOG.md",
       "## 2026.5.30 (Unreleased)\n\n- Pending release notes with sufficient detail.\n",
     );
     expect(readCurrentPackageChangelog(root, "2026.5.28-beta.1")).toContain(
@@ -107,7 +107,7 @@ describe("package-changelog", () => {
     expect(() => readCurrentPackageChangelog(root, "2026.5.28")).toThrow(
       "does not contain a release section",
     );
-    write("CHANGELOG/2026.5.28.md", "## 2026.5.28\n- Tiny.\n");
+    write("CHANGELOG.md", "## 2026.5.28\n- Tiny.\n");
     expect(() => readCurrentPackageChangelog(root, "2026.5.28-beta.1")).toThrow(
       "only 7 body bytes",
     );
@@ -171,7 +171,7 @@ describe("package-changelog", () => {
     expect(packaged).not.toContain("## 2026.5.27");
     expect(packaged).toContain("## 2026.5.28");
     expect(packaged).toContain(
-      "https://github.com/o/o/blob/v2026.5.28-beta.1/CHANGELOG.md#complete-contribution-record",
+      "https://github.com/aurotrone/aurotrone/blob/v2026.5.28-beta.1/CHANGELOG.md#complete-contribution-record",
     );
 
     if (edited) {

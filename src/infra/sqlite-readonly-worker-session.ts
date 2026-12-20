@@ -2,8 +2,8 @@ import childProcess, { type ChildProcess, type SpawnOptions } from "node:child_p
 import { Socket } from "node:net";
 import path from "node:path";
 import { serialize } from "node:v8";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   raiseChildOomScoreInBackground,
   shouldAdjustChildOomScore,

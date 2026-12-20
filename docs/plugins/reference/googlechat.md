@@ -14,8 +14,8 @@ Aurotrone Google Chat channel plugin for spaces and direct messages.
 
 ## Distribution
 
-- Package: `@o/googlechat`
-- Install route: npm or ClawHub: `@o/googlechat`
+- Package: `@aurotrone/googlechat`
+- Install route: npm or AuroHub: `@aurotrone/googlechat`
 
 ## Surface
 

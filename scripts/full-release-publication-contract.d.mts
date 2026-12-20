@@ -1,5 +1,5 @@
-import type { ClawHubPublicationState } from "./lib/clawhub-publication-state.mjs";
-import type { ClawHubPackageObservation } from "./lib/plugin-clawhub-release.ts";
+import type { AuroHubPublicationState } from "./lib/aurohub-publication-state.mjs";
+import type { AuroHubPackageObservation } from "./lib/plugin-aurohub-release.ts";
 import type { observeNpmPackage } from "./lib/plugin-npm-release.ts";
 export const FULL_RELEASE_SOURCE_ADMISSION_CONTRACT: "1";
 export const FULL_RELEASE_PUBLICATION_ADMISSION_CONTRACT: "1";
@@ -111,19 +111,19 @@ export type PublicationNpmObservation = {
     }
   | { outcome: "unavailable"; error: string }
 );
-export interface PublicationClawHubObservation {
+export interface PublicationAuroHubObservation {
   name: string;
   version: string;
   observedAt: string;
-  state: Omit<ClawHubPackageObservation, "publication"> &
-    Partial<Pick<ClawHubPackageObservation, "publication">>;
+  state: Omit<AuroHubPackageObservation, "publication"> &
+    Partial<Pick<AuroHubPackageObservation, "publication">>;
 }
 export interface PublicationPlanningSummary {
   all: Array<{
     name: string;
     version: string;
     alreadyPublished: boolean;
-    publication?: ClawHubPublicationState;
+    publication?: AuroHubPublicationState;
   }>;
   candidates: string[];
   skippedPublished: string[];
@@ -135,16 +135,16 @@ export interface PublicationObservationCollection {
   collectionStartedAt: string;
   collectionCompletedAt: string;
   npm: PublicationNpmObservation[];
-  clawhub: PublicationClawHubObservation[];
+  aurohub: PublicationAuroHubObservation[];
   pendingAuthority: Array<{
-    registry: "npm" | "clawhub";
+    registry: "npm" | "aurohub";
     name: string;
     action: string;
     status: "unresolved";
   }>;
   plans: {
     npm: PublicationPlanningSummary;
-    clawhub: PublicationPlanningSummary & {
+    aurohub: PublicationPlanningSummary & {
       bootstrapCandidates: string[];
       missingTrustedPublisher: string[];
       pendingPublication?: string[];
@@ -182,13 +182,13 @@ export function publicationAdmissionContract(source: string): "1" | undefined;
 export function publicationObservationJson(value: unknown): string;
 export function publicationPendingAuthority(
   source: PublicationSourceFact,
-  registry: "npm" | "clawhub",
+  registry: "npm" | "aurohub",
   row: {
     name: string;
     version: string | null;
     state:
       | Extract<PublicationNpmObservation, { outcome: "observed" }>["state"]
-      | PublicationClawHubObservation["state"];
+      | PublicationAuroHubObservation["state"];
   },
 ): PublicationObservationCollection["pendingAuthority"][number] | null;
 export function createPublicationObservations(

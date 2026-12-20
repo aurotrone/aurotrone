@@ -3,7 +3,7 @@ import http from "node:http";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { materializeRequesterScopedMcpToolsForHarnessRun as requesterTools } from "o/plugin-sdk/agent-harness-runtime";
 import {
   afterAll,

@@ -113,7 +113,7 @@ export const createInboundAuthor = (overrides: Partial<ClickClackUser> = {}): Cl
   id: "usr_owner",
   kind: "human",
   display_name: "Peter",
-  handle: "steipete",
+  handle: "aarav",
   avatar_url: "",
   created_at: "2026-05-09T12:00:00.000Z",
   ...overrides,

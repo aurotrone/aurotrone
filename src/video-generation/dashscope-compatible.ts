@@ -1,6 +1,6 @@
-import { normalizeMimeType } from "@o/media-core/mime";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeMimeType } from "@aurotrone/media-core/mime";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { toImageDataUrl } from "../image-generation/image-assets.js";
 import { resolveGeneratedMediaMaxBytes } from "../media/configured-max-bytes.js";
 import {

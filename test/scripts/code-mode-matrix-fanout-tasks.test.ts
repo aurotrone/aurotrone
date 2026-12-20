@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it } from "vitest";
 import { createFanoutMatrixFixture } from "../../scripts/lib/code-mode-matrix-fanout-tasks.js";
 import type { MatrixPerformanceEvaluation } from "../../scripts/lib/code-mode-matrix-performance-types.js";

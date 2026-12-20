@@ -1,6 +1,6 @@
 import "../test-helpers/fast-coding-tools.js";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import {
   awaitGateBeforeSettlement,

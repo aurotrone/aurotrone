@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { PathAliasPolicy } from "@o/fs-safe/advanced";
+import type { PathAliasPolicy } from "@aurotrone/fs-safe/advanced";
 import { openRootFile, type RootFileOpenResult } from "../../infra/boundary-file-read.js";
 import { FsSafeError } from "../../infra/fs-safe.js";
 import { resolveIdentityPathViaExistingAncestor } from "../../infra/path-existence.js";

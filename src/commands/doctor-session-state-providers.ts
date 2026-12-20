@@ -1,7 +1,7 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString as normalizeString } from "@o/normalization-core/string-coerce";
-import { normalizeStringEntriesLower } from "@o/normalization-core/string-normalization";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString as normalizeString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeStringEntriesLower } from "@aurotrone/normalization-core/string-normalization";
 import {
   normalizeOptionalAgentRuntimeId,
   AUROTRONE_AGENT_RUNTIME_ID,

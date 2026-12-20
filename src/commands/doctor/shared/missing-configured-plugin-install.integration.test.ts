@@ -3,7 +3,7 @@ import fs from "node:fs";
 import fsp from "node:fs/promises";
 import type http from "node:http";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../../../test/helpers/temp-dir.js";
 import type { OConfig } from "../../../config/types.o.js";
@@ -325,7 +325,7 @@ describe("configured plugin install health for explicit load paths", () => {
       const entry = bundled ? "index.js" : "dist/index.js";
       fs.writeFileSync(path.join(pluginDir, entry), "export default {};\n", "utf8");
       writeJson(pluginDir, "package.json", {
-        name: `@o/${id}-provider`,
+        name: `@aurotrone/${id}-provider`,
         version: bundled ? "2026.8.1" : "2026.7.1",
         aurotrone: bundled
           ? {
@@ -380,7 +380,7 @@ describe("configured plugin install health for explicit load paths", () => {
       const records: Record<string, PluginInstallRecord> = {
         kilocode: {
           source: "npm",
-          spec: "@o/kilocode-provider",
+          spec: "@aurotrone/kilocode-provider",
           installPath: path.join(rootDir, "missing-npm-package"),
         },
       };

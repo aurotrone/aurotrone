@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { resolveAgentDir } from "../../agents/agent-scope.js";
 import { prepareAuthProfileProvider } from "../../agents/auth-profiles/store-runtime.js";
 import { resolveExecDefaultsAsync } from "../../agents/exec-defaults.js";

@@ -1,5 +1,5 @@
 import { channel } from "node:diagnostics_channel";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import {
   readSessionRuntimeOwnershipAsync,
   SessionRuntimeOwnershipChanged,

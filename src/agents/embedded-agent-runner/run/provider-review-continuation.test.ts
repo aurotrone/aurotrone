@@ -1,5 +1,5 @@
 import { zstdDecompressSync } from "node:zlib";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { convertToLlm } from "../../../../packages/agent-core/src/harness/messages.js";

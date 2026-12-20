@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { getHeapStatistics } from "node:v8";
 import { MessagePort, resourceLimits, threadId } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { serveWorkerTasks } from "./worker-task-server.js";
 
 const collectedPayloads = new FinalizationRegistry<MessagePort>((receipt) => {

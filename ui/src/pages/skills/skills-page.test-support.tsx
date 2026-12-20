@@ -1,5 +1,5 @@
-import type { SkillsLibraryListResult } from "@o/gateway-protocol";
-import { createRouter, definePage } from "@o/uirouter";
+import type { SkillsLibraryListResult } from "@aurotrone/gateway-protocol";
+import { createRouter, definePage } from "@aurotrone/uirouter";
 import { Show, createSignal, flush } from "solid-js";
 import { onTestFinished, vi } from "vitest";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
@@ -28,7 +28,7 @@ export const personalLibrary = {
 export const remoteSkill = {
   score: 1,
   slug: "calendar",
-  registry: "https://clawhub.ai",
+  registry: "https://aurohub.ai",
   installRef: "@alice/calendar",
   displayName: "Calendar",
 };

@@ -1,4 +1,4 @@
-import { isStringArray } from "@o/normalization-core/record-coerce";
+import { isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { resolveRuntimeFacadeOwner } from "../plugin-sdk/facade-resolution-shared.js";
 import { resolveBundledPluginsDir } from "./bundled-dir.js";
 import { getPluginCache } from "./plugin-cache.js";

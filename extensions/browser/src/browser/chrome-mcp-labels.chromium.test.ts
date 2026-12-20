@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import * as fixture from "./chrome-mcp.chromium.test-support.js";
 import { evaluateChromeMcpScript } from "./chrome-mcp.js";

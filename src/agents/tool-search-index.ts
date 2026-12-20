@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { getPublishedRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+import { getPublishedRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 import { LruCache } from "../infra/lru-cache.js";
 import { buildLexicalIndex, readParameterText, tokenizeDocument } from "./tool-search-ranking.js";
 import type { ToolSearchCatalogEntry } from "./tool-search-types.js";

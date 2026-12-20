@@ -143,8 +143,8 @@ describe.skipIf(!binding)("tunnel child", () => {
         "POST",
         "/echo?x=1",
         [
-          ["host", "claw.example.test"],
-          ["origin", "https://claw.example.test"],
+          ["host", "auro.example.test"],
+          ["origin", "https://auro.example.test"],
           ["x-forwarded-user", "mallory"],
           ["x-o-id-peer-key", "iroh:" + "00".repeat(32)],
           ["x-o-id-proxy-token", "forged"],
@@ -162,9 +162,9 @@ describe.skipIf(!binding)("tunnel child", () => {
         await syntheticPeerAddress(client.peerKey as IrohEndpointKey),
       );
       expect(req.headers["x-forwarded-proto"]).toBe("https");
-      expect(req.headers["x-forwarded-host"]).toBe("claw.example.test");
-      expect(req.headers.host).toBe("claw.example.test");
-      expect(req.headers.origin).toBe("https://claw.example.test");
+      expect(req.headers["x-forwarded-host"]).toBe("auro.example.test");
+      expect(req.headers.host).toBe("auro.example.test");
+      expect(req.headers.origin).toBe("https://auro.example.test");
       expect(req.headers["x-forwarded-user"]).toBeUndefined();
       expect(req.headers.forwarded).toBeUndefined();
     } finally {
@@ -186,7 +186,7 @@ describe.skipIf(!binding)("tunnel child", () => {
   it("proxies WebSocket messages both ways", async () => {
     const { client, session } = await admittedClient();
     try {
-      const ws = await session.ws("/ws", [["origin", "https://claw.example.test"]]);
+      const ws = await session.ws("/ws", [["origin", "https://auro.example.test"]]);
       expect(ws.head?.status).toBe(101);
       await ws.send({ op: "text", data: new TextEncoder().encode("ping") });
       const reply = await ws.next();
@@ -271,7 +271,7 @@ describe.skipIf(!binding)("tunnel child", () => {
   );
 });
 
-describe.skipIf(!binding)("tunnel child for a linked claw", () => {
+describe.skipIf(!binding)("tunnel child for a linked auro", () => {
   const supervisors: TunnelSupervisor[] = [];
   afterAll(async () => {
     await Promise.all(supervisors.map((started) => started.stop()));

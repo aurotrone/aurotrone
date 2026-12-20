@@ -4,7 +4,7 @@ import {
   firstGraphemeClusterLength,
   skipWhitespaceGraphemes,
   trimEndWhitespaceGraphemes,
-} from "@o/normalization-core/grapheme";
+} from "@aurotrone/normalization-core/grapheme";
 import { normalizeChunkLimit } from "../../packages/markdown-core/src/chunk-text.js";
 import {
   findFenceSpanAt,

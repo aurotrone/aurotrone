@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { onCleanup } from "solid-js";
 import type { PluginsSetEnabledParams } from "../../../../packages/gateway-protocol/src/schema/plugins.js";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";
@@ -367,7 +367,7 @@ export function createPluginsConsent(host: {
           plugin.installed &&
           (request.source === "official" || request.source === "bundled"
             ? plugin.id === request.pluginId
-            : request.source === "clawhub"
+            : request.source === "aurohub"
               ? plugin.packageName === request.packageName
               : "expectedPluginId" in request && plugin.id === request.expectedPluginId),
       );

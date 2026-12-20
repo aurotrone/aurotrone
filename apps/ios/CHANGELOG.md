@@ -32,7 +32,7 @@
 
 - Added native Automations search, filtering, details, history, revision-safe editing, run tracking, enable/disable, and confirmed deletion.
 - Allowed iPhone nodes and Apple Watch features relayed through a paired iPhone to connect to Gateway protocol v3 or v4, while direct Watch and operator-only Apple clients remain on v4.
-- Added Installed and Browse skill management with readiness filters, enable/disable controls, exact-version ClawHub review, and Gateway-enforced risk acknowledgement. (#105741)
+- Added Installed and Browse skill management with readiness filters, enable/disable controls, exact-version AuroHub review, and Gateway-enforced risk acknowledgement. (#105741)
 - Routed iPhone and Apple Watch exec approvals through durable Gateway records, preserved safety warnings, showed the first recorded decision across surfaces, reconciled uncertain replies, and remained compatible with shipped Gateway v4 approval RPCs.
 - Improved Gateway onboarding diagnostics, permission registration refreshes, Talk session switching, agent overview refresh ordering, and Apple Watch acknowledgment, activation, and cold-start event handling.
 

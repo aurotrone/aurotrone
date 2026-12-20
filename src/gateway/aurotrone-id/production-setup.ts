@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
-import type { OIdAccount } from "./claw-store.js";
+import type { OIdAccount } from "./auro-store.js";
 import type { BindingApproval } from "./joint-binding.js";
 import { ownerScopeDigest } from "./live-authority-inventory.js";
 import type {
@@ -47,7 +47,7 @@ export function createProductionSetup(
   const accounts = new WeakMap<object, Pick<OIdAccount, "sub" | "exp">>();
   let attempt: Attempt | undefined;
   let confirming = false;
-  let confirmed: { clawId: string; code: string; assertCurrent: () => void } | undefined;
+  let confirmed: { auroId: string; code: string; assertCurrent: () => void } | undefined;
   const account = (connection: object) => {
     const identity = accounts.get(connection);
     return identity &&
@@ -71,15 +71,15 @@ export function createProductionSetup(
         return Boolean(
           confirmed &&
           attempt?.connection === connection &&
-          attempt.context.clawId === confirmed.clawId &&
+          attempt.context.auroId === confirmed.auroId &&
           isDeepStrictEqual(attempt.prepared, { approval, keys }),
         );
       },
     };
   return {
     inputs,
-    codeFor(clawId: string) {
-      if (confirmed?.clawId === clawId) {
+    codeFor(auroId: string) {
+      if (confirmed?.auroId === auroId) {
         confirmed.assertCurrent();
         return confirmed.code;
       }
@@ -117,7 +117,7 @@ export function createProductionSetup(
             accountId,
             hostname,
             audience,
-            clawId: randomBytes(16).toString("hex"),
+            auroId: randomBytes(16).toString("hex"),
             generation: randomBytes(16).toString("base64url"),
             grantId: randomBytes(16).toString("base64url"),
           };
@@ -167,7 +167,7 @@ export function createProductionSetup(
         }
         const signal = AbortSignal.any([connection, AbortSignal.timeout(30_000)]);
         const code = params.enrollmentCode;
-        const clawId = approval.request.initial.clawId;
+        const auroId = approval.request.initial.auroId;
         confirming = true;
         try {
           const session = await fetch(new URL("/v1/sessions", audience), {
@@ -183,7 +183,7 @@ export function createProductionSetup(
             .object({ account_id: z.literal(accountId), session: z.string().min(1) })
             .parse(await session.json());
           assertCurrent();
-          const response = await fetch(new URL("/v2/claws/confirm", audience), {
+          const response = await fetch(new URL("/v2/auros/confirm", audience), {
             method: "POST",
             redirect: "error",
             signal,
@@ -197,14 +197,14 @@ export function createProductionSetup(
             return null;
           }
           assertCurrent();
-          confirmed = { clawId, code, assertCurrent };
+          confirmed = { auroId, code, assertCurrent };
           if (params.action === "setup_commit" && !(await api.commitSetup(connection, params))) {
             return null;
           }
           attempt = undefined;
           assertCurrent();
           const publication = await authority.clientRecovery.publish(signal);
-          return publication?.state === "published" ? { published: true, clawId } : null;
+          return publication?.state === "published" ? { published: true, auroId } : null;
         } finally {
           confirmed = undefined;
           confirming = false;

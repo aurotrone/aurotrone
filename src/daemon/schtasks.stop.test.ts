@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { describe, expect, it, vi } from "vitest";
 import { resolveDoctorUpdateAdmission } from "../commands/doctor-maintenance-admission.js";
 import { GATEWAY_SERVICE_STOP_TIMEOUT_MS } from "../infra/gateway-shutdown-budget.js";

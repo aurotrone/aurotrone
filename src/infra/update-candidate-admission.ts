@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { withTempWorkspace } from "@o/fs-safe/temp";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { withTempWorkspace } from "@aurotrone/fs-safe/temp";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveStateDir } from "../config/paths.js";
 import { resolveGatewayInstallEntrypoint } from "../daemon/gateway-entrypoint.js";
 import {

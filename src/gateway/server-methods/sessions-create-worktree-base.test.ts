@@ -61,7 +61,7 @@ const sendRun = (
   idempotencyKey: string,
   options: Parameters<typeof directSessionReq>[2],
 ) => requestOk("chat.send", { agentId: "main", sessionKey, message, idempotencyKey }, options);
-const gitUrl = "https://github.com/o/o.git";
+const gitUrl = "https://github.com/aurotrone/aurotrone.git";
 const alternatePort = "https://github.com:8443/o/o.git";
 const otherOrigin = "https://github.com/example/other.git";
 const skippedWarning =
@@ -616,8 +616,8 @@ test.each([
 );
 
 test.each([
-  { origin: "https:github.com/o/o.git", transport: "ssh", allowed: false },
-  { origin: "https:/github.com/o/o.git", transport: "ssh", allowed: false },
+  { origin: "https:github.com/aurotrone/aurotrone.git", transport: "ssh", allowed: false },
+  { origin: "https:/github.com/aurotrone/aurotrone.git", transport: "ssh", allowed: false },
   { origin: "https://github.com:443/O/O", transport: "https", allowed: true },
   { origin: "git@github.com:O/O.git", transport: "ssh", allowed: true },
   { origin: "ssh://git@github.com:22/o/o.git", transport: "ssh", allowed: true },

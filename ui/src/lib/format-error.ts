@@ -3,8 +3,8 @@ import {
   formatErrorMessage,
   readErrorCauses,
   stringifyNonErrorCause,
-} from "@o/normalization-core/error-coercion";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/error-coercion";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { t } from "../i18n/index.ts";
 import { redactToolDetail } from "./browser-redact.ts";
 import {

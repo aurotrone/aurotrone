@@ -1,4 +1,4 @@
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { sleep } from "../utils/sleep.js";
 import { evaluateMeetingBrowser, runMeetingBrowserAct } from "./browser-act-lock.js";
 import { asMeetingBrowserTabs } from "./browser-request.js";

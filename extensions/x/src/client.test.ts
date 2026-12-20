@@ -39,7 +39,7 @@ function config(overrides: Partial<XAccountConfig> = {}): OConfig {
     channels: {
       x: {
         userId: "9",
-        username: "roboclawbot",
+        username: "roboaurobot",
         clientId: "client",
         clientSecret: "secret-initial",
         refreshToken: "seed-initial",

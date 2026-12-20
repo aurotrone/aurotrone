@@ -246,7 +246,7 @@ export function createODelegateToolsForRun(
       "Run system setup or repair. Natural-language requests use a separate model turn; exact config commands do not need helper inference. " +
       "Use message 'config set <path> <value>', 'config unset <path>', 'config get <path>', 'config schema <path>', or 'config validate' for deterministic config recovery with the same approval and write checks. " +
       "Prefer your available tools for routine status and session/workspace checks. " +
-      "Gateway restart, config, channels, plugins, published ClawHub Template review/install, agents, models/providers, API keys. " +
+      "Gateway restart, config, channels, plugins, published AuroHub Template review/install, agents, models/providers, API keys. " +
       "Supports multiple named custom/local model endpoints; provider IDs can be user-defined, while api selects the protocol. " +
       "Setup flows use masked entry, which keeps keys out of model context; if the user already gave a key or token in chat, pass it along and Aurotrone stores it without echoing it. " +
       "For shared MCP OAuth, set connectMcpServer to the server name to show the user its sign-in button after setup in this same call; only the owner in a direct chat can start it. Sign-in still needs the human's consent. " +

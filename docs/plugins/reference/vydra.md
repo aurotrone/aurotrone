@@ -14,8 +14,8 @@ Adds Vydra model provider support to O.
 
 ## Distribution
 
-- Package: `@o/vydra-provider`
-- Install route: npm or ClawHub: `@o/vydra-provider`
+- Package: `@aurotrone/vydra-provider`
+- Install route: npm or AuroHub: `@aurotrone/vydra-provider`
 
 ## Surface
 

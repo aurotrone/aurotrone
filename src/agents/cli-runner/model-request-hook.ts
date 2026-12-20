@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ImageContent } from "../../llm/types.js";
 import type { CliBackendPromptContext } from "../../plugins/cli-backend.types.js";
 import type { PluginHookModelRequestKind } from "../../plugins/hook-model.types.js";

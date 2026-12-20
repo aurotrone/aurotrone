@@ -1,8 +1,8 @@
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import {
   isJsonSchemaValueValid,
   type JsonSchemaValue,
-} from "@o/normalization-core/json-schema";
+} from "@aurotrone/normalization-core/json-schema";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import { t } from "../../i18n/index.ts";
 import type { CronFieldErrors, CronFormState } from "../../lib/cron/types.ts";

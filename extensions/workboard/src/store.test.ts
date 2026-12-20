@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import type { WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { MAX_DATE_TIMESTAMP_MS } from "o/plugin-sdk/number-runtime";
 import { resolveRuntimeWorkerUrl } from "o/plugin-sdk/process-runtime";

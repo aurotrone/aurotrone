@@ -2,14 +2,14 @@ import { constants } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readFileHandleBounded } from "@o/fs-safe/advanced";
+import { readFileHandleBounded } from "@aurotrone/fs-safe/advanced";
 import {
   coerceErrorMessage,
   collectErrorGraphCandidates,
   readErrorCauses,
-} from "@o/normalization-core/error-coercion";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/error-coercion";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import {
   ErrorCodes,
   errorShape,

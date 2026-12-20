@@ -7,7 +7,7 @@ import {
 } from "../ingress-attribution.js";
 import { oIdHandlers } from "../server-methods/o-id.js";
 import type { GatewayRequestHandlerOptions } from "../server-methods/types.js";
-import { linkedClaw, serviceFor } from "./o-id.test-support.js";
+import { linkedAuro, serviceFor } from "./o-id.test-support.js";
 
 const proxy = { userHeader: "custom-user", requiredHeaders: ["custom-proof"], allowLoopback: true };
 
@@ -40,10 +40,10 @@ function classify(kind: "direct" | "access" | "serve" | "tailnet") {
 
 describe("Aurotrone ID coexistence", () => {
   it("admits Access and Serve users without granting local ceremonies or People", async () => {
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority);
-    const rootPub = claw.authority.current()?.authority?.anchor.root_pub;
-    const signedChange = await claw.sign({ op: "remove", account_id: "nobody" });
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority);
+    const rootPub = auro.authority.current()?.authority?.anchor.root_pub;
+    const signedChange = await auro.sign({ op: "remove", account_id: "nobody" });
     for (const kind of ["access", "serve", "tailnet"] as const) {
       const { req, ingress, client } = classify(kind);
       const auth =
@@ -69,7 +69,7 @@ describe("Aurotrone ID coexistence", () => {
           {
             action: "commit",
             rootPub,
-            ownerDevice: await claw.sign({ op: "add_owner_device", cert: claw.cert }),
+            ownerDevice: await auro.sign({ op: "add_owner_device", cert: auro.cert }),
             binding: signedChange,
           },
         ],
@@ -91,7 +91,7 @@ describe("Aurotrone ID coexistence", () => {
         } as unknown as GatewayRequestHandlerOptions);
         expect(accepted, `${kind}: ${method} ${JSON.stringify(params.action)}`).toBe(false);
       }
-      expect(claw.authority.current()?.authority?.anchor.root_pub).toBe(rootPub);
+      expect(auro.authority.current()?.authority?.anchor.root_pub).toBe(rootPub);
     }
     expect(classify("direct").client.internal.isLocalClient).toBe(true);
   });

@@ -1,4 +1,4 @@
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { tryResolveAmbientOwnerAgentId } from "../agents/agent-scope-config.js";
 import type { OConfig } from "../config/types.o.js";
 import { formatErrorMessage } from "../infra/errors.js";

@@ -25,7 +25,7 @@ import { showConfirmDialog } from "../confirm-dialog.ts";
 import { Icon, type IconName } from "../solid/icon.tsx";
 import type { MenuEntry } from "../solid/menu.tsx";
 import { StrokeIcon } from "../solid/stroke-icon.tsx";
-import { clawNameFromHostname } from "./claw-name.ts";
+import { auroNameFromHostname } from "./auro-name.ts";
 
 registerEnglishCatalog(registerOIdEnglish);
 const VALUE_PREFIX = "o-id:";
@@ -53,11 +53,11 @@ export function AurotroneIdMenuIdentity(status: OIdStatusResult) {
             : identity.role;
       return {
         name: identity.email || t("oId.accountFallback"),
-        detail: t("oId.memberRoleOnClaw", {
+        detail: t("oId.memberRoleOnAuro", {
           role,
-          claw: status.link.hostname
-            ? clawNameFromHostname(status.link.hostname)
-            : t("oId.thisClaw"),
+          auro: status.link.hostname
+            ? auroNameFromHostname(status.link.hostname)
+            : t("oId.thisAuro"),
         }),
       };
     }
@@ -201,7 +201,7 @@ function standbyRow(status: OIdStatusResult): MenuEntry | null {
     t(`oId.${label ?? "standbyChecking"}`),
     quiet ? "radio" : "alertTriangle",
     t(`oId.${label ?? "standbyChecking"}Detail`, {
-      hostname: status.status.hostname ?? status.link.hostname ?? t("oId.thisClaw"),
+      hostname: status.status.hostname ?? status.link.hostname ?? t("oId.thisAuro"),
     }),
     undefined,
     !quiet,

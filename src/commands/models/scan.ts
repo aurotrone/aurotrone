@@ -1,6 +1,6 @@
 import { cancel, type CANCEL_SYMBOL, multiselect as clackMultiselect } from "@clack/prompts";
-import { getEnvApiKey } from "@o/ai/internal/env-api-keys";
-import { parseStrictFiniteNumber } from "@o/normalization-core/number-coercion";
+import { getEnvApiKey } from "@aurotrone/ai/internal/env-api-keys";
+import { parseStrictFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { styleSelectParams } from "../../../packages/terminal-core/src/prompt-select-styled-params.js";
 import { stylePromptTitle } from "../../../packages/terminal-core/src/prompt-style.js";
 import { sanitizeTerminalText } from "../../../packages/terminal-core/src/safe-text.js";

@@ -10,7 +10,7 @@ import {
   isFutureDateTimestampMs,
   resolveExpiresAtMsFromDurationMs,
 } from "o/plugin-sdk/number-runtime";
-import type { ClawdbotConfig, PluginRuntime, RuntimeEnv } from "../runtime-api.js";
+import type { AurotroneConfig, PluginRuntime, RuntimeEnv } from "../runtime-api.js";
 import { resolveFeishuRuntimeAccount } from "./accounts.js";
 import { handleFeishuMessage, type FeishuMessageEvent } from "./bot.js";
 import { cardActionReplayGuard, resolvedCardActionChatTypes } from "./card-action-state.js";
@@ -64,7 +64,7 @@ const CHAT_TYPE_CACHE_MAX_SIZE = 5_000;
 
 export async function handleFeishuCardAction(params: {
   trackTask?: (task: Promise<void>) => void;
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   event: FeishuCardActionEvent;
   botOpenId?: string;
   runtime?: RuntimeEnv;

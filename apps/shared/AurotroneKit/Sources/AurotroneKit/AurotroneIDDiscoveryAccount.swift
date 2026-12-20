@@ -26,7 +26,7 @@ public struct OIDDiscoverySession: Sendable, Equatable {
     }
 }
 
-public struct OIDDiscoveryClaw: Sendable, Equatable, Identifiable {
+public struct OIDDiscoveryAuro: Sendable, Equatable, Identifiable {
     public let id: String
     public let hostname: String
     public let relationship: String
@@ -88,46 +88,46 @@ public struct OIDDiscoveryAccount: Sendable {
             refreshToken: refreshToken)
     }
 
-    public func listClaws(_ session: OIDDiscoverySession) async throws -> [OIDDiscoveryClaw] {
+    public func listAuros(_ session: OIDDiscoverySession) async throws -> [OIDDiscoveryAuro] {
         struct Response: Decodable {
-            struct Claw: Decodable { let claw_id: String
+            struct Auro: Decodable { let auro_id: String
                 let hostname: String
                 let relationship: String
                 let role: String?
                 let online: Bool
             }
 
-            let claws: [Claw]
+            let auros: [Auro]
         }
-        let data = try await self.call("GET", "/v1/claws", bearer: session.token)
-        return try Self.decode(Response.self, data).claws.compactMap { claw in
-            guard OIDNodeEnrollmentLink.matches(claw.claw_id, "^[0-9a-f]{32}$"),
-                  OIDNodeEnrollmentLink.validHostname(claw.hostname) else { return nil }
+        let data = try await self.call("GET", "/v1/auros", bearer: session.token)
+        return try Self.decode(Response.self, data).auros.compactMap { auro in
+            guard OIDNodeEnrollmentLink.matches(auro.auro_id, "^[0-9a-f]{32}$"),
+                  OIDNodeEnrollmentLink.validHostname(auro.hostname) else { return nil }
             return .init(
-                id: claw.claw_id,
-                hostname: claw.hostname,
-                relationship: claw.relationship,
-                role: claw.role,
-                online: claw.online)
+                id: auro.auro_id,
+                hostname: auro.hostname,
+                relationship: auro.relationship,
+                role: auro.role,
+                online: auro.online)
         }
     }
 
-    func joinTicketClawID(_ session: OIDDiscoverySession, hostname: String) async throws -> String {
-        struct Response: Decodable { let claw_id: String }
+    func joinTicketAuroID(_ session: OIDDiscoverySession, hostname: String) async throws -> String {
+        struct Response: Decodable { let auro_id: String }
         let body = OIDCanonicalJSON.object(["hostname": .string(hostname)]).encoded
         let data = try await self.call("POST", "/v1/join-tickets", body: body, bearer: session.token)
-        let clawID = try Self.decode(Response.self, data).claw_id
-        guard OIDNodeEnrollmentLink.matches(clawID, "^[0-9a-f]{32}$") else {
+        let auroID = try Self.decode(Response.self, data).auro_id
+        guard OIDNodeEnrollmentLink.matches(auroID, "^[0-9a-f]{32}$") else {
             throw OIDNodeEnrollmentError.malformed
         }
-        return clawID
+        return auroID
     }
 
-    func descriptorAndSnapshot(_ session: OIDDiscoverySession, clawID: String) async throws -> Data {
+    func descriptorAndSnapshot(_ session: OIDDiscoverySession, auroID: String) async throws -> Data {
         let descriptor = try await OIDCanonicalJSON.parse(
-            self.call("GET", "/v1/claws/\(clawID)/descriptor", bearer: session.token)).fields(["descriptor"])
+            self.call("GET", "/v1/auros/\(auroID)/descriptor", bearer: session.token)).fields(["descriptor"])
         let snapshot = try await OIDCanonicalJSON.parse(
-            self.call("GET", "/v1/claws/\(clawID)/snapshot", bearer: session.token)).fields(["snapshot"])
+            self.call("GET", "/v1/auros/\(auroID)/snapshot", bearer: session.token)).fields(["snapshot"])
         return OIDCanonicalJSON.object([
             "descriptor": descriptor["descriptor"]!,
             "snapshot": snapshot["snapshot"]!,
@@ -155,26 +155,26 @@ public struct OIDDiscoveryAccount: Sendable {
     func send(
         _ session: OIDDiscoverySession,
         device: OIDNodeIdentity,
-        clawID: String,
+        auroID: String,
         to: String,
         payload: OIDCanonicalJSON) async throws
     {
         let body = OIDCanonicalJSON.object(["to": .string(to), "payload": payload]).encoded
         _ = try await self.call(
-            "POST", "/v1/claws/\(clawID)/mailbox", body: body, bearer: session.token, device: device)
+            "POST", "/v1/auros/\(auroID)/mailbox", body: body, bearer: session.token, device: device)
     }
 
     func receive(
         _ session: OIDDiscoverySession,
         device: OIDNodeIdentity,
-        clawID: String,
+        auroID: String,
         after: String?,
         wait: Int) async throws -> (messages: [OIDDeviceMail], cursor: String?)
     {
         var query = "wait=\(wait)"
         if let after, OIDNodeEnrollmentLink.matches(after, "^[0-9]{1,15}$") { query = "after=\(after)&" + query }
         let data = try await self.call(
-            "GET", "/v1/claws/\(clawID)/mailbox/device?\(query)", bearer: session.token, device: device)
+            "GET", "/v1/auros/\(auroID)/mailbox/device?\(query)", bearer: session.token, device: device)
         guard let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let messages = root["messages"] as? [[String: Any]]
         else { throw OIDNodeEnrollmentError.malformed }

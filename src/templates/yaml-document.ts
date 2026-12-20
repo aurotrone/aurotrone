@@ -1,4 +1,4 @@
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { isScalar, parseDocument, visit } from "yaml";
 import type { TemplateDiagnostic } from "./types.js";
 
@@ -12,7 +12,7 @@ export function parseTemplateYaml(
 ): { ok: true; value: unknown } | { ok: false; diagnostics: TemplateDiagnostic[] } {
   const invalidCode = "invalid_template_frontmatter";
   const unsupportedCode = "unsupported_template_yaml_feature";
-  const label = "CLAW.md frontmatter";
+  const label = "AURO.md frontmatter";
   const document = parseDocument(raw, {
     prettyErrors: false,
     uniqueKeys: true,

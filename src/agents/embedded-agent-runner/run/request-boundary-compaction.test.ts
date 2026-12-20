@@ -3,9 +3,9 @@ import { zstdDecompressSync } from "node:zlib";
 import {
   createBoundaryAwareStreamFnForModel,
   resolveWrappedOutputReservation,
-} from "@o/ai/transports";
-import type { Model, ProviderReplayState, StreamFn } from "@o/llm-core";
-import { expectDefined } from "@o/normalization-core/expect";
+} from "@aurotrone/ai/transports";
+import type { Model, ProviderReplayState, StreamFn } from "@aurotrone/llm-core";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { Type } from "typebox";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { configureAiTransportHost, getAiTransportHost } from "../../../../packages/ai/src/host.js";

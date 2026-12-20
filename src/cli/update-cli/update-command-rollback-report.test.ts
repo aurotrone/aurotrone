@@ -68,7 +68,7 @@ function setup() {
   mocks.prepare.mockResolvedValue(prepared);
   mocks.submit.mockResolvedValue({
     status: "created",
-    url: "https://github.com/o/o/issues/123",
+    url: "https://github.com/aurotrone/aurotrone/issues/123",
   });
   const recorded = createUpdateRunRecordFixture(runId, {
     reason: "restart-unhealthy",
@@ -194,7 +194,7 @@ describe("interactive report actions", () => {
     Object.assign(f.prepared, {
       browserFallback: {
         status: "available",
-        url: "https://github.com/o/o/issues/new",
+        url: "https://github.com/aurotrone/aurotrone/issues/new",
       },
     });
     mocks.select.mockImplementation(async () => actions.shift() ?? "dismiss");
@@ -212,7 +212,7 @@ describe("interactive report actions", () => {
   });
   it.each([
     { status: "pending" },
-    { status: "fallback", fallbackUrl: "https://github.com/o/o/issues/new" },
+    { status: "fallback", fallbackUrl: "https://github.com/aurotrone/aurotrone/issues/new" },
   ] as const)("renders $status guidance without unsolicited browser navigation", async (result) => {
     const run = action();
     const message = "Report outcome details";

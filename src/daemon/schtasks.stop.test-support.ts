@@ -33,12 +33,12 @@ const readWindowsProcessStartTimeSync = vi.hoisted(() =>
 );
 
 const readNativeProcessIdentity = vi.hoisted(() =>
-  vi.fn<typeof import("@o/proc-safe/identity").readProcessIdentity>(),
+  vi.fn<typeof import("@aurotrone/proc-safe/identity").readProcessIdentity>(),
 );
 export { readNativeProcessIdentity };
 
-vi.mock("@o/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/identity")>()),
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/identity")>()),
   readProcessIdentity: readNativeProcessIdentity,
 }));
 
@@ -103,7 +103,7 @@ export const { formatWindowsTaskSupervisorChildArgument } =
 export const GATEWAY_PORT = 18789;
 export const SUCCESS_RESPONSE = { code: 0, stdout: "", stderr: "" } as const;
 export const INSTALLED_GATEWAY_COMMAND_LINE =
-  '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\steipete\\AppData\\Roaming\\npm\\node_modules\\aurotrone\\dist\\index.js" gateway --port 18789';
+  '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\aarav\\AppData\\Roaming\\npm\\node_modules\\aurotrone\\dist\\index.js" gateway --port 18789';
 export const GATEWAY_OWNER: GatewayOwnerLeaseIdentity = {
   owner: "gateway-owner-1",
   pid: 4242,

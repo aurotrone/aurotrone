@@ -1,4 +1,4 @@
-import { retryAsync } from "@o/retry";
+import { retryAsync } from "@aurotrone/retry";
 
 const TRANSIENT_MEMORY_READ_ERRNO = -11;
 const TRANSIENT_MEMORY_READ_CODES = new Set(["EAGAIN", "EWOULDBLOCK", "EDEADLK"]);

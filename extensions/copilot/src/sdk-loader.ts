@@ -174,11 +174,11 @@ function createMissingSdkError(
   const lines = [
     "[copilot] @microsoft/copilot-sdk is not installed.",
     "",
-    "The external @o/copilot plugin depends on @microsoft/copilot-sdk",
+    "The external @aurotrone/copilot plugin depends on @microsoft/copilot-sdk",
     "including its platform-specific Copilot runtime package.",
     "Reinstall the plugin once with:",
     "",
-    "  aurotrone plugins install @o/copilot",
+    "  aurotrone plugins install @aurotrone/copilot",
     "",
     "For source checkouts or offline repair, install the SDK directly:",
     "",

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AuthProfileCredential } from "../agents/auth-profiles/types.js";
 import { createManagedPluginArtifactConsentHandler } from "../plugins/capability-consent.js";
@@ -406,17 +406,17 @@ describe("applyAuthChoiceLoadedPluginProvider", () => {
           },
         },
       });
-      const installRecord = { source: "npm" as const, spec: "@o/diffs" };
+      const installRecord = { source: "npm" as const, spec: "@aurotrone/diffs" };
       const installed = { ...buildInstalledLocalProviderPluginResult(), pluginId: "diffs" };
       createColdPluginFixture({
         rootDir: artifactDir,
         pluginId: "diffs",
-        packageName: "@o/diffs",
+        packageName: "@aurotrone/diffs",
       });
       resolveProviderInstallCatalogEntry.mockReturnValue({
         ...buildLocalProviderInstallCatalogEntry(),
         pluginId: "diffs",
-        install: { npmSpec: "@o/diffs" },
+        install: { npmSpec: "@aurotrone/diffs" },
       });
       const onCapabilityConsent = vi.fn(async () => undefined);
       ensureOnboardingPluginInstalled.mockImplementation(async (params) => {

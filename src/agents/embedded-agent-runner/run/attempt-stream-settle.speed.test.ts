@@ -1,4 +1,4 @@
-import { defaultLlmRuntime } from "@o/ai/internal/runtime";
+import { defaultLlmRuntime } from "@aurotrone/ai/internal/runtime";
 import { describe, expect, it, vi } from "vitest";
 import { bindStreamLlmRuntime } from "../../../llm/model-runtime-binding.js";
 import {

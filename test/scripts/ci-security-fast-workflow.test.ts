@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { delimiter, join, resolve } from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it } from "vitest";
 import { parse } from "yaml";
 import { useAutoCleanupTempDirTracker } from "../helpers/temp-dir.js";
@@ -402,7 +402,7 @@ it.each([0, 1, 2, 130])(
     const summary = join(repo, "summary.md");
     const strict = runStep(strictStep, repo, { GITHUB_STEP_SUMMARY: summary });
     expect(strict.status).toBe(auditExit);
-    expect(readFileSync(summary, "utf8")).toContain("Triage owner: @steipete");
+    expect(readFileSync(summary, "utf8")).toContain("Triage owner: @aarav");
   },
 );
 

@@ -3,7 +3,7 @@ import {
   generateEd25519Signer,
   signStatement,
 } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import { createPendingUnlinkSender } from "./pending-unlink.js";
 
 afterEach(() => {
@@ -13,15 +13,15 @@ afterEach(() => {
 async function setup(answers: Array<() => Response>) {
   const signer = await generateEd25519Signer();
   const statement = await signStatement(
-    "ClawUnlink",
-    { claw_id: "a".repeat(32), binding_seq: 1 },
+    "AuroUnlink",
+    { auro_id: "a".repeat(32), binding_seq: 1 },
     signer,
   );
   let record = {
     pending_unlinks: [
       { statement, hostname: "studio-k7x2q.example.test", discovery_url: "https://d.test" },
     ],
-  } as Partial<StoredClaw>;
+  } as Partial<StoredAuro>;
   const fetchImpl = vi.fn<typeof fetch>(async () => {
     const answer = answers.shift();
     if (!answer) {
@@ -32,10 +32,10 @@ async function setup(answers: Array<() => Response>) {
   const log = { info: vi.fn(), warn: vi.fn() };
   const sender = createPendingUnlinkSender({
     // SAFETY: the sender reads only pending_unlinks.
-    current: () => record as StoredClaw,
+    current: () => record as StoredAuro,
     settle: async (settled, outcome) => {
       const kept = record.pending_unlinks!.flatMap((pending) =>
-        pending.statement.body.claw_id !== settled.body.claw_id
+        pending.statement.body.auro_id !== settled.body.auro_id
           ? [pending]
           : outcome.kind === "confirmed"
             ? []
@@ -52,8 +52,8 @@ async function setup(answers: Array<() => Response>) {
   const enqueue = async () => {
     const pending = record.pending_unlinks![0]!;
     const queued = await signStatement(
-      "ClawUnlink",
-      { claw_id: "b".repeat(32), binding_seq: 1 },
+      "AuroUnlink",
+      { auro_id: "b".repeat(32), binding_seq: 1 },
       signer,
     );
     record = { pending_unlinks: [...record.pending_unlinks!, { ...pending, statement: queued }] };
@@ -65,7 +65,7 @@ it("keeps an unlink Discovery could not take and sends it again after the backof
   vi.useFakeTimers();
   const { sender, fetchImpl, pending } = await setup([
     () => Response.json({ error: { code: "unavailable", message: "down" } }, { status: 503 }),
-    () => Response.json({ claw_id: "a".repeat(32), hostname: "h", unlinked_at: 1 }),
+    () => Response.json({ auro_id: "a".repeat(32), hostname: "h", unlinked_at: 1 }),
   ]);
   await sender.start();
   expect(fetchImpl).toHaveBeenCalledTimes(1);
@@ -101,7 +101,7 @@ it("sends again when started after a stop that cut a send short", async () => {
     throw new TypeError("fetch failed");
   });
   fetchImpl.mockImplementationOnce(async () =>
-    Response.json({ claw_id: "a".repeat(32), hostname: "h", unlinked_at: 1 }),
+    Response.json({ auro_id: "a".repeat(32), hostname: "h", unlinked_at: 1 }),
   );
   const first = sender.start();
   await vi.waitFor(() => expect(fetchImpl).toHaveBeenCalledTimes(1));
@@ -117,7 +117,7 @@ it("sends again when started after a stop that cut a send short", async () => {
 it("sends a newly committed unlink at once, without waiting on an older stalled one", async () => {
   const held = Promise.withResolvers<Response>();
   const { sender, fetchImpl, enqueue, pending } = await setup([
-    () => Response.json({ claw_id: "b".repeat(32), hostname: "h", unlinked_at: 1 }),
+    () => Response.json({ auro_id: "b".repeat(32), hostname: "h", unlinked_at: 1 }),
   ]);
   fetchImpl.mockImplementationOnce(() => held.promise);
   const first = sender.start();
@@ -126,8 +126,8 @@ it("sends a newly committed unlink at once, without waiting on an older stalled 
     await enqueue();
     await sender.flush(pending()![1]!.statement);
     expect(fetchImpl).toHaveBeenCalledTimes(2);
-    expect(pending()?.map((entry) => entry.statement.body.claw_id)).toEqual(["a".repeat(32)]);
-    held.resolve(Response.json({ claw_id: "a".repeat(32), hostname: "h", unlinked_at: 1 }));
+    expect(pending()?.map((entry) => entry.statement.body.auro_id)).toEqual(["a".repeat(32)]);
+    held.resolve(Response.json({ auro_id: "a".repeat(32), hostname: "h", unlinked_at: 1 }));
     await first;
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(pending()).toBeUndefined();
@@ -140,7 +140,7 @@ it("retries a flush that failed during a run once that run ends", async () => {
   const held = Promise.withResolvers<Response>();
   const { sender, fetchImpl, enqueue, pending } = await setup([
     () => Response.json({ error: { code: "unavailable", message: "down" } }, { status: 503 }),
-    () => Response.json({ claw_id: "b".repeat(32), hostname: "h", unlinked_at: 1 }),
+    () => Response.json({ auro_id: "b".repeat(32), hostname: "h", unlinked_at: 1 }),
   ]);
   fetchImpl.mockImplementationOnce(() => held.promise);
   const first = sender.start();
@@ -148,7 +148,7 @@ it("retries a flush that failed during a run once that run ends", async () => {
     await vi.waitFor(() => expect(fetchImpl).toHaveBeenCalledTimes(1));
     await enqueue();
     await sender.flush(pending()![1]!.statement);
-    held.resolve(Response.json({ claw_id: "a".repeat(32), hostname: "h", unlinked_at: 1 }));
+    held.resolve(Response.json({ auro_id: "a".repeat(32), hostname: "h", unlinked_at: 1 }));
     await first;
     await vi.waitFor(() => expect(pending()).toBeUndefined(), { timeout: 3_000 });
     expect(fetchImpl).toHaveBeenCalledTimes(3);
@@ -159,7 +159,7 @@ it("retries a flush that failed during a run once that run ends", async () => {
 
 it("retries a flush cut short by a stop and restart", async () => {
   const { sender, fetchImpl, pending } = await setup([
-    () => Response.json({ claw_id: "a".repeat(32), hostname: "h", unlinked_at: 1 }),
+    () => Response.json({ auro_id: "a".repeat(32), hostname: "h", unlinked_at: 1 }),
   ]);
   fetchImpl.mockImplementationOnce(
     (_input, init) =>

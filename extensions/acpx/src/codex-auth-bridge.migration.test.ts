@@ -2,15 +2,15 @@ import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import * as jsonReader from "@o/fs-safe/json";
+import * as jsonReader from "@aurotrone/fs-safe/json";
 import { describe, expect, it, vi } from "vitest";
 import { CODEX_ACP_PACKAGE, AUROTRONE_CODEX_CONFIG_ARG } from "./codex-adapter.js";
 import { prepareAcpxCodexAuthConfig } from "./codex-auth-bridge.js";
 import { useAuthBridgeFixture } from "./codex-auth-bridge.test-support.js";
 import { splitCommandParts } from "./command-line.js";
 
-vi.mock("@o/fs-safe/json", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/json")>()),
+vi.mock("@aurotrone/fs-safe/json", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/json")>()),
 }));
 const execFileAsync = promisify(execFile);
 const fixture = useAuthBridgeFixture((bin) =>
@@ -105,7 +105,7 @@ describe("prepareAcpxCodexAuthConfig command migration", () => {
     const legacy = path.join(root, "legacy-state");
     const maintained = path.join(root, "maintained-state");
     const read = (dir: string) =>
-      fs.readFile(path.join(dir, "acpx/codex-home/config.toml"), "utf8");
+      fs.readFile(path.join(dir, "@aurotrone/acpx-cli/codex-home/config.toml"), "utf8");
     await sourceConfig("");
     await prepare({
       pluginConfig: config(

@@ -1,4 +1,4 @@
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { ErrorCodes, errorShape } from "../../../packages/gateway-protocol/src/index.js";
 import { formatConfigIssueLines } from "../../config/issue-format.js";
 import { normalizeSubmittedConfigModelRefs } from "../../config/model-input-normalization.js";

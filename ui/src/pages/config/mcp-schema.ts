@@ -1,4 +1,4 @@
-import { asNullableRecord as asConfigRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asConfigRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ConfigUiHints } from "../../api/types.ts";
 import { registerMcpManagementEnglish } from "../../i18n/locales/en-mcp-management.ts";
 import { t } from "../../lib/reactive/i18n.ts";

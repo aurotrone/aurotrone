@@ -7,14 +7,14 @@ import {
   nativeMlDsa87,
   nodeKeyId,
   nodeScopeDigest,
-  prepareClawBinding,
+  prepareAuroBinding,
   prepareGrantSnapshot,
   proveDeviceEnrollment,
   randomBytes,
 } from "../../../packages/o-id-protocol/src/index.js";
 import { stateTest } from "../../plugin-state/plugin-state-fixtures.test-support.js";
 import { createOIdAuthority } from "./authority.js";
-import { emptyRecord, readStoredClaw, writeStoredClaw } from "./claw-store.js";
+import { emptyRecord, readStoredAuro, writeStoredAuro } from "./auro-store.js";
 import { advance } from "./client-recovery-operations.js";
 import type { V2Node } from "./client-trust.js";
 import { createDeviceEnrollment } from "./device-enrollment.js";
@@ -29,14 +29,14 @@ const it = stateTest("o-id-owner-devices");
 
 async function fixture() {
   const initial = { ...vector.request.initial, role: "owner" as const };
-  const { accountId, role, clawId, generation, rootPin } = initial;
+  const { accountId, role, auroId, generation, rootPin } = initial;
   const scopeDigest = await ownerScopeDigest();
   const grant = { role, accountId, grantId: "owner-grant", scopeDigest };
   const registration = {
     role,
     accountId,
     grantId: grant.grantId,
-    clawId,
+    auroId,
     generation,
     rootPin,
     recoveryKey: bytesToBase64url(randomBytes(2592)),
@@ -49,13 +49,13 @@ async function fixture() {
       nodes: [],
     },
   );
-  const { binding: publicBinding, bindingDigest } = await prepareClawBinding({
+  const { binding: publicBinding, bindingDigest } = await prepareAuroBinding({
     ...vector.request,
     kind: "setup",
     initial,
     grantDigest,
   });
-  const binding = { clawId, generation, rootPin, bindingDigest };
+  const binding = { auroId, generation, rootPin, bindingDigest };
   const peer = () => formatIrohEndpointKey(randomBytes(32));
   const device = (label: string, approvedBy?: string) => ({
     label,
@@ -131,8 +131,8 @@ async function fixture() {
     expiresAtMs: Date.now() + 60_000,
     secret: "secret",
   }));
-  await writeStoredClaw({
-    ...emptyRecord(clawId),
+  await writeStoredAuro({
+    ...emptyRecord(auroId),
     hostname: initial.hostname,
     client_trust: trust,
   });
@@ -141,10 +141,10 @@ async function fixture() {
   const open = () =>
     createOIdAuthority(
       {
-        read: readStoredClaw,
-        write: writeStoredClaw,
+        read: readStoredAuro,
+        write: writeStoredAuro,
         clientRecovery: {
-          exclusiveRegistration: { run, current: () => ({ run, instance, clawId, bindingDigest }) },
+          exclusiveRegistration: { run, current: () => ({ run, instance, auroId, bindingDigest }) },
           authenticatedAccount: () => accountId,
           approvedRegistration: () => null,
           liveGrant: () => grant,

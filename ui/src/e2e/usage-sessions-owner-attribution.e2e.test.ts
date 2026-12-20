@@ -142,8 +142,8 @@ const ownerSuite = createControlUiE2eSuite({
           ownership: "explicit",
           defaults: { workspace: state.workspaceDir },
           entries: {
-            main: { name: "Molty", workspace: state.workspaceDir },
-            opus: { name: "Molty", workspace: state.workspaceDir },
+            main: { name: "Auro", workspace: state.workspaceDir },
+            opus: { name: "Auro", workspace: state.workspaceDir },
           },
         },
         gateway: {
@@ -318,7 +318,7 @@ ownerSuite.define(() => {
             [otherRow, "opus"],
           ] as const) {
             const chip = ownerRow.getByRole("img", {
-              name: `Molty (agent:${agentId})`,
+              name: `Auro (agent:${agentId})`,
               exact: true,
             });
             await chip.waitFor({ state: "attached", timeout: controlUiE2eWaitTimeoutMs });

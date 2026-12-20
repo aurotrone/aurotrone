@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { findProviderRuntimeRegistrationInRegistry } from "../plugins/provider-registry-selection.js";
 import type { ProviderNormalizeModelIdContext } from "../plugins/provider-runtime.types.js";
 import { getPluginRegistryForContext } from "../plugins/runtime/gateway-request-scope.js";

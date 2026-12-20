@@ -1,8 +1,8 @@
 /* @vitest-environment jsdom */
 /* @vitest-environment-options {"url":"http://chat-page-close.test/"} */
 
-import { expectDefined } from "@o/normalization-core";
-import { createRouter } from "@o/uirouter";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { createRouter } from "@aurotrone/uirouter";
 import { createComponent, createSignal, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createChangeListeners } from "../../../../src/shared/listeners.ts";

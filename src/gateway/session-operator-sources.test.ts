@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { emitResetCommandHooks } from "../auto-reply/reply/commands-reset-hooks.js";
 import { setRuntimeConfigSnapshot } from "../config/runtime-snapshot.js";
@@ -241,7 +241,7 @@ it.each([
         peerKey: `iroh:${"ab".repeat(32)}`,
         accountId: "member",
         role: "limited",
-        authority: { clawId: "claw", rootPub: "root", listedSeq: 1 },
+        authority: { auroId: "auro", rootPub: "root", listedSeq: 1 },
       };
       const config: OConfig = {
         gateway: {

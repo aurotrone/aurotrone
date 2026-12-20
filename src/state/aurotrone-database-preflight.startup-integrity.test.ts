@@ -283,7 +283,7 @@ it("inspects a closed WAL agent at live startup without a private copy", async (
 it("admits every same-version agent with pending additive columns before transcript readers run", async () => {
   const fixture = databaseFixture(tempDirs.make("startup-additive-columns-"));
   const { env } = fixture;
-  const ids = ["claude", "codex", "aurotrone", "node-livetest", "roboclaw-x"];
+  const ids = ["claude", "codex", "aurotrone", "node-livetest", "roboauro-x"];
   const agents = ids.map((agentId) => ({ agentId, path: fixture.agent(agentId).path }));
   closeDatabases();
   for (const agent of agents) {

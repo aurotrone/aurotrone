@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import asyncFs from "node:fs/promises";
 import path from "node:path";
-import * as replaceFile from "@o/fs-safe/atomic";
-import { expectDefined } from "@o/normalization-core";
+import * as replaceFile from "@aurotrone/fs-safe/atomic";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import * as durability from "../infra/directory-durability.js";
 import { resolveSqliteDatabaseFilePaths } from "../infra/sqlite-files.js";
@@ -23,8 +23,8 @@ import {
   useDoctorSessionSqliteTestFixture,
 } from "./doctor-session-sqlite.test-support.js";
 
-vi.mock("@o/fs-safe/atomic", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/atomic")>()),
+vi.mock("@aurotrone/fs-safe/atomic", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/atomic")>()),
 }));
 
 const { createHistoricalRestoreStore, createVerifiedRecoveryStore } =

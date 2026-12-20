@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import { expectDefined } from "@o/normalization-core/expect";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { resolveSessionStoreIdentity } from "../../gateway/session-store-key.js";
 import {
   isIncognitoSessionKey,

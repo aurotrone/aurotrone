@@ -5,7 +5,7 @@ import {
   parseRemoteModelCatalogBundle,
   parseRemoteModelCatalogBundleV2,
   type RemoteModelCatalogBundle,
-} from "@o/model-catalog-core";
+} from "@aurotrone/model-catalog-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   assembleVersionedModelCatalogBundle,

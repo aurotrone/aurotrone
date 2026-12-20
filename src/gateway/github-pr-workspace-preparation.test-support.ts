@@ -220,7 +220,7 @@ export async function fixture(
   }
   const pr = {
     number: 7,
-    html_url: "https://github.com/o/o/pull/7",
+    html_url: "https://github.com/aurotrone/aurotrone/pull/7",
     user: { id: 101, login: "contributor" },
     state: "open",
     draft: false,

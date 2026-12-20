@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { For, Show } from "solid-js";
 import { afterEach, beforeEach, expect, vi } from "vitest";
 import { loadStreamingMarkdown } from "../../../components/markdown-live-loader.ts";

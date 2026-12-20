@@ -72,9 +72,9 @@ async function materializeDependencies() {
     "yaml",
     ...(manifest
       ? [
-          "@o/fs-safe",
-          "@o/proc-safe",
-          "@o/proxyline",
+          "@aurotrone/fs-safe",
+          "@aurotrone/proc-safe",
+          "@aurotrone/proxyline",
           "acorn",
           "chalk",
           "commander",

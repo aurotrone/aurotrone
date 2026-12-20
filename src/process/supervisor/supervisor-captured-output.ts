@@ -1,4 +1,4 @@
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 
 export const DEFAULT_MAX_CAPTURED_OUTPUT_CHARS = 1024 * 1024;
 

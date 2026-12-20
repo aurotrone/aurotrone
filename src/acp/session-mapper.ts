@@ -1,4 +1,4 @@
-import { readBool, readMetadataString } from "@o/acp-core/meta";
+import { readBool, readMetadataString } from "@aurotrone/acp-core/meta";
 
 type AcpSessionMeta = {
   sessionKey?: string;

@@ -1,5 +1,5 @@
-import { asOptionalObjectRecord as asRecord } from "@o/normalization-core/record-coerce";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asOptionalObjectRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { formatInlineCodeSpan } from "../shared/markdown-code.js";
 import {

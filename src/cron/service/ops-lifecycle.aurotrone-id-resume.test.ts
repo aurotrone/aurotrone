@@ -14,7 +14,7 @@ it("replays a pending reset suspension when the same stopped scheduler restarts"
   const { storePath } = fixtures.makeStorePath();
   await saveCronStore(storePath, { version: 1, jobs: [] });
   const scheduler = createTestGatewayScheduler();
-  const lineage = { v: 2 as const, clawId: "claw", generation: "g1" };
+  const lineage = { v: 2 as const, auroId: "auro", generation: "g1" };
   const holder: { cron?: CronService } = {};
   const resume = vi.fn(async () => {
     await holder.cron?.suspendOIdJobs(lineage, () => {});

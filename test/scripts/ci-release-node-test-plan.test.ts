@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { listWholeConfigSplitFiles } from "../../scripts/lib/ci-node-test-inventory.mts";
 import type { NodeTestShard } from "../../scripts/lib/ci-node-test-plan.mts";

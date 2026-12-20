@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { findMarkdownImageSpans } from "../../packages/markdown-core/src/image-spans.js";
 import { readPersistedMediaImageLayout } from "../agents/embedded-agent-runner/run/prompt-image-metadata.js";
 import { readPersistedMediaFacts } from "../media/media-facts.js";

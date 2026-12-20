@@ -18,7 +18,7 @@ vi.mock("node:child_process", async () => {
 
 const authSuccess = cliResult({ started: true, status: 0 });
 const unknownOutcome = { reason: "creation-outcome-unknown", status: "outcome-unknown" };
-const issueUrl = (id: number) => `https://github.com/o/o/issues/${id}`;
+const issueUrl = (id: number) => `https://github.com/aurotrone/aurotrone/issues/${id}`;
 const created = (id: number) => ({ status: "created", url: issueUrl(id) });
 const issue = prepareGithubIssue({ body: "sanitized report", title: "Support report" });
 
@@ -113,7 +113,7 @@ const rejected = "HTTP/1.1 200 Connection established\r\n\r\nHTTP/2.0 403 Forbid
 const malformedUrls = [
   "javascript:alert(1)",
   "https://github.com.evil.example/o/o/issues/123",
-  "https://github.com/o/o/issues/123?token=secret",
+  "https://github.com/aurotrone/aurotrone/issues/123?token=secret",
 ];
 it.each([
   ["HTTP rejection", cliOutput(rejected, 1), undefined, fallback("transport-unavailable")],

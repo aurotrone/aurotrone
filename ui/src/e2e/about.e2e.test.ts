@@ -86,8 +86,8 @@ suite.define(() => {
       expect(await gateway.getRequests("system.info")).toHaveLength(0);
       expect(await gateway.getRequests("update.status")).toHaveLength(0);
 
-      const clawd = page.getByRole("button", { name: "Wave hello to Clawd" });
-      const clawdWaving = await clawd.evaluate(async (element) => {
+      const aurod = page.getByRole("button", { name: "Wave hello to Aurod" });
+      const aurodWaving = await aurod.evaluate(async (element) => {
         const button = element as HTMLButtonElement;
         const owner = element.closest("o-about-page") as
           | (HTMLElement & {
@@ -99,9 +99,9 @@ suite.define(() => {
         }
         button.click();
         await owner.updateComplete;
-        return button.classList.contains("about-identity__clawd--wave");
+        return button.classList.contains("about-identity__aurod--wave");
       });
-      expect(clawdWaving).toBe(true);
+      expect(aurodWaving).toBe(true);
 
       await page.setViewportSize({ height: 812, width: 375 });
       await expect

@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { gatewayDiscoveryReadOptions } from "../config/sessions/combined-store-paths.js";
 import { listSessionEntriesReadOnly } from "../config/sessions/session-accessor.sqlite-entry-list.read.js";
 import { resolveSqliteReadScope } from "../config/sessions/session-accessor.sqlite-read-scope.js";

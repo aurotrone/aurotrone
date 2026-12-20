@@ -14,7 +14,7 @@ Allowlisted X mentions and public replies.
 
 ## Distribution
 
-- Package: `@o/x`
+- Package: `@aurotrone/x`
 - Install route: included in Aurotrone
 
 ## Surface

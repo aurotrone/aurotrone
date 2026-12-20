@@ -903,7 +903,7 @@ describe("app-tool-stream result blocks", () => {
   });
 });
 
-it("shows a fallback attempt in the claw until same-run output resumes", () => {
+it("shows a fallback attempt in the auro until same-run output resumes", () => {
   const host = createHost({ chatRunId: "run-1", toolStreamSyncTimer: 1 });
   emitEvent(host, "run-1", 10, "run_status", {
     phase: "retrying",

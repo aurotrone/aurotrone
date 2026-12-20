@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { ProgressCard } from "@o/gateway-protocol";
+import type { ProgressCard } from "@aurotrone/gateway-protocol";
 import { createComponent, createSignal } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type {
@@ -305,7 +305,7 @@ describe("session hovercard", () => {
         repo: "aurotrone",
         branch: "feature",
         title: `Request ${number}`,
-        url: `https://github.com/o/o/pull/${number}`,
+        url: `https://github.com/aurotrone/aurotrone/pull/${number}`,
         state: "open",
         checks,
       }) satisfies ControlUiSessionPullRequest;
@@ -339,7 +339,7 @@ describe("session hovercard", () => {
         ...branch,
         number: 101,
         title: "Retained pull request",
-        url: "https://github.com/o/o/pull/101",
+        url: "https://github.com/aurotrone/aurotrone/pull/101",
         state: "open" as const,
       };
       for (const work of [{}, { branch }, { pullRequests: [pullRequest] }]) {
@@ -374,7 +374,7 @@ describe("session hovercard", () => {
       changedFiles: 3,
       additions: 12,
       deletions: 4,
-      createUrl: "https://github.com/o/o/pull/new/feature",
+      createUrl: "https://github.com/aurotrone/aurotrone/pull/new/feature",
     },
     { branch: "local-only", changedFiles: 2, additions: 18, deletions: 1, createUrl: undefined },
   ])("keeps branch changes on the location row without a create action: $branch", (branch) => {

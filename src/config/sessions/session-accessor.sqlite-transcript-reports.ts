@@ -1,5 +1,5 @@
 import path from "node:path";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { formatErrorMessage } from "../../infra/errors.js";
 import { runtimeProcessEntrypoints } from "../../infra/runtime-process-entrypoints.js";
 import { resolveRuntimeWorkerUrl } from "../../infra/runtime-worker-url.js";

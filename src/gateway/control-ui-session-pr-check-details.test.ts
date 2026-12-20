@@ -21,7 +21,7 @@ const chip: ControlUiSessionPullRequest = {
   ...target,
   branch: "feature",
   title: "CI details",
-  url: "https://github.com/o/o/pull/103469",
+  url: "https://github.com/aurotrone/aurotrone/pull/103469",
   state: "open",
 };
 let scope = 0;

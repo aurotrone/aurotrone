@@ -1,4 +1,4 @@
-import { isHttpUrl } from "@o/net-policy/url-protocol";
+import { isHttpUrl } from "@aurotrone/net-policy/url-protocol";
 import type { ControlUiEmbedSandboxMode } from "../../../../src/gateway/control-ui-bootstrap-contract.js";
 
 export type EmbedSandboxMode = ControlUiEmbedSandboxMode;

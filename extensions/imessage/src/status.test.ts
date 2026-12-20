@@ -269,7 +269,7 @@ describe("probeIMessage", () => {
   it.each([
     [
       undefined,
-      "imsg not found (imsg). Install imsg on the Messages Mac: brew install steipete/tap/imsg",
+      "imsg not found (imsg). Install imsg on the Messages Mac: brew install aarav/tap/imsg",
     ],
     ["imsg", "imsg command not found (imsg). Check the configured iMessage cliPath or wrapper."],
   ] as const)("explains how to fix missing imsg with cliPath %s", async (cliPath, error) => {

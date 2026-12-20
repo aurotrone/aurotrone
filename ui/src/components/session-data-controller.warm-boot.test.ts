@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.ts";
 import type { GatewaySessionRow, SessionsListResult } from "../api/types.ts";

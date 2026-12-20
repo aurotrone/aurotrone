@@ -1,5 +1,5 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../../config/types.o.js";
 import { normalizeResolvedSecretInputString } from "../../config/types.secrets.js";
 import { readProviderEnvValue } from "../../secrets/provider-credential-values.js";

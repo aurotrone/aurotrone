@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { isProxy } from "node:util/types";
-import type { ModelDecisionCapabilities } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelDecisionCapabilities } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { supportsDecisionStateType } from "../../decisions/capabilities.js";
 import { decisionBatchV1ToV2 } from "../../decisions/compatibility.js";
 import type { DecisionOutcomeV2 } from "../../decisions/host-outcomes.js";

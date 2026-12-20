@@ -127,7 +127,7 @@ export async function loadAgentTranscriptReadOperations() {
     import("../infra/sqlite-worker-identity.js"),
     import("./o-agent-db-readonly-open.js"),
     import("../config/sessions/session-accessor.sqlite-scope-helpers.js"),
-    import("@o/normalization-core/agent-id"),
+    import("@aurotrone/normalization-core/agent-id"),
     import("../config/sessions/session-history-worker-errors.js"),
     import("../config/sessions/session-accessor.sqlite-transcript-watermark.js"),
   ]);

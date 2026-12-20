@@ -14,8 +14,8 @@ Aurotrone read-only diff viewer plugin and file renderer for agents.
 
 ## Distribution
 
-- Package: `@o/diffs`
-- Install route: npm or ClawHub: `@o/diffs`
+- Package: `@aurotrone/diffs`
+- Install route: npm or AuroHub: `@aurotrone/diffs`
 
 ## Surface
 

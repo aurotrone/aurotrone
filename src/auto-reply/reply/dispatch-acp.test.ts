@@ -1,7 +1,7 @@
 import path from "node:path";
 import { setImmediate as nextEventLoopTurn } from "node:timers/promises";
-import type { AcpElicitationHandler } from "@o/acp-core/runtime/types";
-import { detectMime } from "@o/media-core/mime";
+import type { AcpElicitationHandler } from "@aurotrone/acp-core/runtime/types";
+import { detectMime } from "@aurotrone/media-core/mime";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import type { DecisionReceiptV1 } from "../../../packages/gateway-protocol/src/index.js";

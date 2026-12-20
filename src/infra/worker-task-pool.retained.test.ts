@@ -7,7 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { MessageChannel, type WorkerOptions } from "node:worker_threads";
-import type { RetainedOperation } from "@o/worker-runtime/lifecycle";
+import type { RetainedOperation } from "@aurotrone/worker-runtime/lifecycle";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { observeMainThreadFs } from "../test-utils/main-thread-fs-spies.test-support.js";

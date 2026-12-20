@@ -7,11 +7,11 @@ const FLATPACK_PARTS = staticSprite(`
   <path d="M27 48 Q50 58 75 61"></path>
   <path d="M68 47 Q79 58 92 70"></path>
 </g>
-<g class="lob-claw lob-claw--l">
-  <path d="M76 53 C66 50 62 58 67 65 C72 72 82 68 85 60 C87 55 82 53 76 53 Z" fill="var(--lob-claw)" stroke="#8a7c5f" stroke-width="1.5" stroke-dasharray="4 3"></path>
+<g class="lob-auro lob-auro--l">
+  <path d="M76 53 C66 50 62 58 67 65 C72 72 82 68 85 60 C87 55 82 53 76 53 Z" fill="var(--lob-auro)" stroke="#8a7c5f" stroke-width="1.5" stroke-dasharray="4 3"></path>
 </g>
-<g class="lob-claw lob-claw--r">
-  <path d="M98 65 C109 62 115 70 111 79 C107 88 96 84 91 76 C88 70 92 66 98 65 Z" fill="var(--lob-claw)" stroke="#8a7c5f" stroke-width="1.5" stroke-dasharray="4 3"></path>
+<g class="lob-auro lob-auro--r">
+  <path d="M98 65 C109 62 115 70 111 79 C107 88 96 84 91 76 C88 70 92 66 98 65 Z" fill="var(--lob-auro)" stroke="#8a7c5f" stroke-width="1.5" stroke-dasharray="4 3"></path>
 </g>
 <g fill="var(--lob-shell)" stroke="#8a7c5f" stroke-width="1.5" stroke-dasharray="4 3">
   <rect x="15" y="88" width="15" height="6" rx="2"></rect>
@@ -109,11 +109,11 @@ const ACTUAL_PARTS = staticSprite(`
   <path d="M72 88 Q82 91 89 103 Q76 103 65 96 Z"></path>
   <path d="M54 89 Q60 96 66 89 L69 104 Q60 101 51 104 Z"></path>
 </g>
-<g class="lob-claw lob-claw--l">
-  <path d="M34 43 Q25 31 12 33 Q0 35 2 48 Q4 61 17 63 Q28 64 35 54 L30 49 Q22 54 15 50 Q10 47 13 42 Q17 37 24 42 Z" fill="var(--lob-claw)" stroke="#6f281d" stroke-width="1.5"></path>
+<g class="lob-auro lob-auro--l">
+  <path d="M34 43 Q25 31 12 33 Q0 35 2 48 Q4 61 17 63 Q28 64 35 54 L30 49 Q22 54 15 50 Q10 47 13 42 Q17 37 24 42 Z" fill="var(--lob-auro)" stroke="#6f281d" stroke-width="1.5"></path>
 </g>
-<g class="lob-claw lob-claw--r">
-  <path d="M86 44 Q94 32 104 34 Q113 35 116 42 L107 45 L118 49 Q115 58 105 60 Q96 61 87 53 Z" fill="var(--lob-claw)" stroke="#6f281d" stroke-width="1.5"></path>
+<g class="lob-auro lob-auro--r">
+  <path d="M86 44 Q94 32 104 34 Q113 35 116 42 L107 45 L118 49 Q115 58 105 60 Q96 61 87 53 Z" fill="var(--lob-auro)" stroke="#6f281d" stroke-width="1.5"></path>
 </g>
 <path class="lob-actual__carapace" d="M60 20 Q38 20 34 38 Q32 50 41 58 Q49 64 60 64 Q71 64 79 58 Q88 50 86 38 Q82 20 60 20 Z" fill="var(--lob-shell)" stroke="#6f281d" stroke-width="1.8"></path>
 <g class="lob-actual__abdomen" stroke="#6f281d" stroke-width="1.4">
@@ -157,11 +157,11 @@ const BALLOON_PARTS = staticSprite(`
   <path d="M48 13 Q45 5 42 3"></path>
   <path d="M72 13 Q75 5 78 3"></path>
 </g>
-<g class="lob-claw lob-claw--l" fill="var(--lob-claw)">
+<g class="lob-auro lob-auro--l" fill="var(--lob-auro)">
   <ellipse cx="29" cy="29" rx="9" ry="7" transform="rotate(-20 29 29)"></ellipse>
   <ellipse cx="20" cy="35" rx="8" ry="6" transform="rotate(18 20 35)"></ellipse>
 </g>
-<g class="lob-claw lob-claw--r" fill="var(--lob-claw)">
+<g class="lob-auro lob-auro--r" fill="var(--lob-auro)">
   <ellipse cx="91" cy="29" rx="9" ry="7" transform="rotate(20 91 29)"></ellipse>
   <ellipse cx="100" cy="35" rx="8" ry="6" transform="rotate(-18 100 35)"></ellipse>
 </g>
@@ -255,7 +255,7 @@ const PORTAL_REAR = staticSprite(`
 const PORTAL_FRONT = staticSprite(`
 <ellipse class="lob-portal-ring lob-portal-ring--blue" cx="30" cy="50" rx="14" ry="30" fill="#0d1b33" fill-opacity="0.85" stroke="currentColor" stroke-width="3" transform="rotate(-12 30 50)"></ellipse>
 <path d="M31 30 Q45 20 56 30 Q62 39 60 53 Q58 64 47 70 L31 67 Z" fill="#b0432f"></path>
-<g class="lob-claw lob-claw--l">
+<g class="lob-auro lob-auro--l">
   <path d="M52 54 Q58 48 63 51 Q67 56 63 62 Q58 67 52 63 Z" fill="#b0432f"></path>
 </g>
 <g fill="none" stroke="#b0432f" stroke-width="2" stroke-linecap="round">

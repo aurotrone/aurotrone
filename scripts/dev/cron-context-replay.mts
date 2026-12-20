@@ -108,7 +108,7 @@ type RecoveryPrincipal = NonNullable<
 function anonymizePrincipal(principal: RecoveryPrincipal): RecoveryPrincipal {
   const peerKey = `iroh:${"00".repeat(32)}`;
   const listing = (ownerDevice: string | undefined) => ({
-    clawId: "claw-1",
+    auroId: "auro-1",
     rootPub: "root-1",
     listedSeq: 1,
     ...(ownerDevice ? { ownerDevice: "owner-device-1" } : {}),
@@ -118,7 +118,7 @@ function anonymizePrincipal(principal: RecoveryPrincipal): RecoveryPrincipal {
   }
   const authority =
     "v" in principal.authority
-      ? { v: 2 as const, clawId: "claw-1", generation: "generation-1", grantId: "grant-1" }
+      ? { v: 2 as const, auroId: "auro-1", generation: "generation-1", grantId: "grant-1" }
       : listing(principal.authority.ownerDevice);
   return principal.kind === "member"
     ? { kind: "member", accountId: "account-1", role: principal.role, peerKey, authority }

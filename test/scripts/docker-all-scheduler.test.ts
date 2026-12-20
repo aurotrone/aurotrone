@@ -368,7 +368,7 @@ function runCandidatePrep(fixture: ReturnType<typeof candidateFixture>) {
 
 function addRegistry(
   fixture: ReturnType<typeof candidateFixture>,
-  packageNames = ["@o/discord", "@o/feishu"],
+  packageNames = ["@aurotrone/discord", "@aurotrone/feishu"],
 ) {
   const registryDir = path.join(fixture.root, "registry");
   mkdirSync(registryDir);
@@ -559,10 +559,10 @@ describe("scripts/test-docker-all scheduler", () => {
       outputDir: path.join(root, "prepublish-plugin-registry"),
       repoRoot: process.cwd(),
       requiredPackages: [
-        "@o/codex",
-        "@o/discord",
-        "@o/matrix",
-        "@o/whatsapp",
+        "@aurotrone/codex",
+        "@aurotrone/discord",
+        "@aurotrone/matrix",
+        "@aurotrone/whatsapp",
       ],
       sourceSha: "a".repeat(40),
     });
@@ -663,7 +663,7 @@ describe("scripts/test-docker-all scheduler", () => {
     expect(() =>
       validateDockerCandidateEnvironment(
         env,
-        candidatePlan({ requiredPackages: ["@o/discord"] }),
+        candidatePlan({ requiredPackages: ["@aurotrone/discord"] }),
         fixture.root,
       ),
     ).not.toThrow();
@@ -677,7 +677,7 @@ describe("scripts/test-docker-all scheduler", () => {
     expect(() =>
       validateDockerCandidateEnvironment(
         env,
-        candidatePlan({ requiredPackages: ["@o/discord"] }),
+        candidatePlan({ requiredPackages: ["@aurotrone/discord"] }),
         fixture.root,
       ),
     ).not.toThrow();
@@ -687,7 +687,7 @@ describe("scripts/test-docker-all scheduler", () => {
     expect(() =>
       validateDockerCandidateEnvironment(
         fixture.env,
-        candidatePlan({ requiredPackages: ["@o/discord"] }),
+        candidatePlan({ requiredPackages: ["@aurotrone/discord"] }),
         fixture.root,
       ),
     ).toThrow("requires a prepublish plugin registry tuple");

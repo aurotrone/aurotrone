@@ -327,12 +327,12 @@ describe("irc inbound behavior", () => {
   });
 
   it.each([
-    { label: "trailing hyphen", nick: "Claw-", text: "Claw-: hello", mentioned: true },
-    { label: "RFC1459 vertical bar", nick: "|Claw", text: "\\claw: hello", mentioned: true },
+    { label: "trailing hyphen", nick: "Auro-", text: "Auro-: hello", mentioned: true },
+    { label: "RFC1459 vertical bar", nick: "|Auro", text: "\\auro: hello", mentioned: true },
     {
       label: "punctuated nick inside a longer nick",
-      nick: "[Claw]",
-      text: "prefix[Claw]: hello",
+      nick: "[Auro]",
+      text: "prefix[Auro]: hello",
       mentioned: false,
     },
   ])(

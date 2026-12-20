@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { onSettled, Show } from "solid-js";
 import { Picker } from "../../components/select-picker.ts";
 import { SettingsRow, SettingsStatus } from "../../components/solid/settings-ui.tsx";

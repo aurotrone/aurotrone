@@ -1,5 +1,5 @@
-import { isValidAgentId, normalizeAgentId } from "@o/normalization-core/agent-id";
-import { uniqueValues } from "@o/normalization-core/string-normalization";
+import { isValidAgentId, normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { uniqueValues } from "@aurotrone/normalization-core/string-normalization";
 import { z } from "zod";
 import {
   ADMIN_SCOPE,

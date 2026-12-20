@@ -6,7 +6,7 @@ import {
   DiscordApiError,
   handleDiscordMessageAction,
   requestDiscord as requestDiscordLive,
-} from "@o/discord/api.js";
+} from "@aurotrone/discord/api.js";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { formatErrorMessage } from "o/plugin-sdk/error-runtime";
 import { sleep } from "o/plugin-sdk/runtime-env";

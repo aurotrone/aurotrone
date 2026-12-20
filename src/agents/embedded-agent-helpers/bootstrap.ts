@@ -1,6 +1,6 @@
 import path from "node:path";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../../config/types.o.js";
 import { pruneMapToMaxSize } from "../../infra/map-size.js";
 import { sliceUtf16Safe, truncateUtf16Safe } from "../../utils.js";

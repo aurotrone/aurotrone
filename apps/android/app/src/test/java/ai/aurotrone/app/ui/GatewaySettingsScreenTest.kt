@@ -9,7 +9,7 @@ import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.gateway.GatewayRegistryEntry
 import ai.o.app.gateway.GatewayRegistryEntryKind
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -334,6 +334,6 @@ class GatewaySettingsScreenTest {
     }
     bindNodeRuntimeTestFixture(app, runtime)
     model = MainViewModel(app, prefs, SavedStateHandle()).also { models.put("gateway", it) }
-    composeRule.setContent { ClawDesignTheme { SettingsDetailScreen(model, SettingsRoute.Gateway, onBack = {}) } }
+    composeRule.setContent { AuroDesignTheme { SettingsDetailScreen(model, SettingsRoute.Gateway, onBack = {}) } }
   }
 }

@@ -30,7 +30,7 @@ offline, start it after configuration.
     <Tabs>
       <Tab title="From npm">
         ```bash
-        aurotrone plugins install @o/voice-call
+        aurotrone plugins install @aurotrone/voice-call
         ```
       </Tab>
       <Tab title="From a local folder (dev)">

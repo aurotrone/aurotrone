@@ -3,8 +3,8 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { join } from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { validateTemplateDraftDocument } from "../../../packages/gateway-protocol/src/index.js";
 import { GATEWAY_OWNER_PROFILE_ID } from "../../../packages/gateway-protocol/src/schema/user-profile-constants.js";
@@ -286,7 +286,7 @@ async function publicationFixture(name = "@maker/research-brief") {
     expect(request.method).toBe("POST");
     const form = await request.formData();
     const payload = form.get("payload");
-    const archive = form.get("clawpack");
+    const archive = form.get("auropack");
     assert(typeof payload === "string" && archive instanceof File);
     const bytes = Buffer.from(await archive.arrayBuffer());
     const digest = createHash("sha256").update(bytes).digest("hex");
@@ -385,8 +385,8 @@ describe("Template draft reviewed publication", () => {
     await registryServer.claim.release();
   });
   beforeEach(() => {
-    vi.stubEnv("CLAWHUB_TOKEN", "fixture-personal-token");
-    vi.stubEnv("AUROTRONE_CLAWHUB_URL", registryUrl);
+    vi.stubEnv("AUROHUB_TOKEN", "fixture-personal-token");
+    vi.stubEnv("AUROTRONE_AUROHUB_URL", registryUrl);
   });
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -490,15 +490,15 @@ Research public sources.
       description: "Researches public sources for a new user. ",
       excluded: [
         "file:workspace/checklist.md",
-        "package:skill:clawhub:@maker/sources",
-        "package:plugin:clawhub:@maker/github",
+        "package:skill:aurohub:@maker/sources",
+        "package:plugin:aurohub:@maker/github",
         "mcp:research",
         "cron:weekly-recap",
       ],
     };
     const review = await fixture.review({ choices });
     expect(review.files.map((file) => file.path)).toEqual([
-      "CLAW.md",
+      "AURO.md",
       "package.json",
       "workspace/AGENTS.md",
     ]);
@@ -512,8 +512,8 @@ Research public sources.
       ...choices.excluded.map((id) => expect.objectContaining({ id, included: false })),
     ]);
     for (const [kind, details] of [
-      ["skill", { requirement: { source: "clawhub", ref: "@maker/sources", version: "1.2.3" } }],
-      ["plugin", { requirement: { source: "clawhub", ref: "@maker/github", version: "2.0.0" } }],
+      ["skill", { requirement: { source: "aurohub", ref: "@maker/sources", version: "1.2.3" } }],
+      ["plugin", { requirement: { source: "aurohub", ref: "@maker/github", version: "2.0.0" } }],
       [
         "automation",
         {
@@ -530,7 +530,7 @@ Research public sources.
         expect.arrayContaining([expect.objectContaining({ kind, ...details })]),
       );
     }
-    const template = review.files.find((file) => file.path === "CLAW.md")!.content;
+    const template = review.files.find((file) => file.path === "AURO.md")!.content;
     expect(template).toContain("description: Researches public sources for a new user.");
     expect(template).not.toMatch(
       /checklist|@maker\/sources|@maker\/github|research-mcp|weekly-recap/,
@@ -596,7 +596,7 @@ Research public sources.
     await using extracted = await extractBuiltTemplateArtifact(artifact);
     const icon = await readFile(join(extracted.packageRoot, "assets/icon.png"));
     expect(`data:image/png;base64,${icon.toString("base64")}`).toBe(current.iconUrl);
-    expect(await readFile(join(extracted.packageRoot, "CLAW.md"), "utf8")).toContain(
+    expect(await readFile(join(extracted.packageRoot, "AURO.md"), "utf8")).toContain(
       "avatar: avatars/avatar.png",
     );
   });
@@ -678,7 +678,7 @@ Research public sources.
         fixture.identity.publisher = "another-person";
       }
       if (condition === "registry") {
-        vi.stubEnv("AUROTRONE_CLAWHUB_URL", `${registryUrl}/another-registry`);
+        vi.stubEnv("AUROTRONE_AUROHUB_URL", `${registryUrl}/another-registry`);
       }
       if (condition === "authority") {
         fixture.disconnect();

@@ -1,8 +1,8 @@
 import { unlinkSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root as fsSafeRoot, type Root } from "@o/fs-safe/root";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { root as fsSafeRoot, type Root } from "@aurotrone/fs-safe/root";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import {

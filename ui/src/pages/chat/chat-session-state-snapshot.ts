@@ -1,4 +1,4 @@
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { GatewaySessionRow } from "../../api/types.ts";
 import type { ApplicationGatewaySnapshot } from "../../app/gateway.ts";
 import { readSessionMethodAccess } from "../../lib/session-method-access.ts";

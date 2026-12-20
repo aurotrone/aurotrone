@@ -1,4 +1,4 @@
-import type { WorkboardExecution } from "@o/workboard-contract";
+import type { WorkboardExecution } from "@aurotrone/workboard-contract";
 
 export function codexExecution(
   id: string,

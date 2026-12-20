@@ -103,7 +103,7 @@ and request state are still being prepared, `connect` returns a retryable `UNAVA
 `details.reason: "startup-sidecars"`, a bounded `retryAfterMs`, and then closes
 with code `1013` and reason `gateway starting`. Use
 `resolveGatewayStartupRetryAfterMs` from
-`@o/gateway-protocol/startup-unavailable` or the reference client's built-in
+`@aurotrone/gateway-protocol/startup-unavailable` or the reference client's built-in
 policy, then reconnect. Background session recovery does not hold authenticated
 connections or reads of available sessions. A successful handshake does not mean
 every agent is ready for writes; honor each RPC's recovery response.

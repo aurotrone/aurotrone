@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { AgentTool } from "o/plugin-sdk/agent-core";
 import { Type } from "typebox";
 import { afterEach, expect, it, vi } from "vitest";

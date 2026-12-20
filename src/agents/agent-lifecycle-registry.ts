@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { captureActiveCronJobAgentDeletion } from "../cron/active-jobs.js";
 import type { EngineConnection } from "../infra/sql-connection.js";
 import {

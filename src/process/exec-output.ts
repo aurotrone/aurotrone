@@ -1,11 +1,11 @@
 import { isUtf8 } from "node:buffer";
 import process from "node:process";
 import { StringDecoder } from "node:string_decoder";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import {
   asPositiveFiniteNumber,
   resolveIntegerOption,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { copyOwnedBuffer, encodeOwnedBuffer } from "../shared/owned-buffer.js";
 import { truncateUtf8Suffix } from "../utils/utf8-truncate.js";
 

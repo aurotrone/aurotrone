@@ -1,6 +1,6 @@
 import { canonicalize } from "../jcs.js";
 import type { Ed25519PublicKey } from "../keys.js";
-import { isClawId, isEd25519PublicKey } from "../keys.js";
+import { isAuroId, isEd25519PublicKey } from "../keys.js";
 import type { BindingEvidence } from "../statements/pin.js";
 import {
   verifyRootReset,
@@ -17,9 +17,9 @@ import {
 } from "../statements/verify.js";
 import { checkVersion, SUPPORTED_DESCRIPTOR_VERSIONS, type DescriptorVersion } from "../version.js";
 
-export type ClawDescriptor = {
+export type AuroDescriptor = {
   v: DescriptorVersion;
-  claw_id: string;
+  auro_id: string;
   transport: "iroh";
   relay_url: string;
   root_pub: Ed25519PublicKey;
@@ -29,7 +29,7 @@ export type ClawDescriptor = {
 };
 
 export type DescriptorParse =
-  | { ok: true; descriptor: ClawDescriptor }
+  | { ok: true; descriptor: AuroDescriptor }
   | { ok: false; code: "malformed" | "unsupported_version"; detail: string };
 
 function malformed(detail: string): DescriptorParse {
@@ -38,7 +38,7 @@ function malformed(detail: string): DescriptorParse {
 
 const DESCRIPTOR_FIELDS = new Set([
   "v",
-  "claw_id",
+  "auro_id",
   "transport",
   "relay_url",
   "root_pub",
@@ -64,7 +64,7 @@ function isRelayUrl(value: unknown): boolean {
   }
 }
 
-export function parseClawDescriptor(value: unknown): DescriptorParse {
+export function parseAuroDescriptor(value: unknown): DescriptorParse {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
     return malformed("descriptor must be an object");
   }
@@ -89,11 +89,11 @@ export function parseClawDescriptor(value: unknown): DescriptorParse {
     return malformed("expected transport iroh");
   }
   if (
-    !isClawId(record.claw_id) ||
+    !isAuroId(record.auro_id) ||
     !isEd25519PublicKey(record.root_pub) ||
     !isRelayUrl(record.relay_url)
   ) {
-    return malformed("invalid claw_id, root_pub or relay_url");
+    return malformed("invalid auro_id, root_pub or relay_url");
   }
   if (
     typeof record.published_at !== "number" ||
@@ -106,8 +106,8 @@ export function parseClawDescriptor(value: unknown): DescriptorParse {
   if (!binding.ok) {
     return { ok: false, code: binding.code, detail: `binding: ${binding.detail}` };
   }
-  if (binding.statement.body.claw_id !== record.claw_id) {
-    return malformed("binding is for another claw");
+  if (binding.statement.body.auro_id !== record.auro_id) {
+    return malformed("binding is for another auro");
   }
   if (record.reset !== undefined) {
     const reset = parseResetEvidence(record.reset);
@@ -115,8 +115,8 @@ export function parseClawDescriptor(value: unknown): DescriptorParse {
       return reset;
     }
   }
-  // SAFETY: every ClawDescriptor field was validated above and unknown fields were rejected.
-  return { ok: true, descriptor: value as ClawDescriptor };
+  // SAFETY: every AuroDescriptor field was validated above and unknown fields were rejected.
+  return { ok: true, descriptor: value as AuroDescriptor };
 }
 
 function parseResetEvidence(value: unknown): DescriptorParse | null {
@@ -143,7 +143,7 @@ function parseResetEvidence(value: unknown): DescriptorParse | null {
   return null;
 }
 
-export function descriptorEvidence(descriptor: ClawDescriptor): BindingEvidence {
+export function descriptorEvidence(descriptor: AuroDescriptor): BindingEvidence {
   return {
     root_pub: descriptor.root_pub,
     binding: descriptor.binding,
@@ -152,7 +152,7 @@ export function descriptorEvidence(descriptor: ClawDescriptor): BindingEvidence 
 }
 
 export async function checkDescriptorConsistency(
-  descriptor: ClawDescriptor,
+  descriptor: AuroDescriptor,
   options: VerifyOptions,
 ): Promise<VerifyResult<"ServerBinding">> {
   const verified = await verifyOwnerStatement(
@@ -178,8 +178,8 @@ export async function checkDescriptorConsistency(
 }
 
 export async function checkDescriptorRootReset(
-  stored: ClawDescriptor,
-  next: ClawDescriptor,
+  stored: AuroDescriptor,
+  next: AuroDescriptor,
   options: Pick<VerifyOptions, "now">,
 ): Promise<RootResetCheck> {
   const reset = next.reset;

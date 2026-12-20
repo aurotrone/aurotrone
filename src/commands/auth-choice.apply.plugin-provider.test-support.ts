@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { ProviderPlugin } from "../plugins/types.js";
 
 export const LOCAL_PROVIDER_ID = "local-provider";
@@ -65,7 +65,7 @@ export function buildLocalProviderInstallCatalogEntry() {
     label: LOCAL_PROVIDER_LABEL,
     origin: "bundled" as const,
     install: {
-      npmSpec: "@o/local-provider",
+      npmSpec: "@aurotrone/local-provider",
     },
   };
 }

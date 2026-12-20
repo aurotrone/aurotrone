@@ -1,5 +1,5 @@
-import type { TalkCatalogResult } from "@o/gateway-protocol";
-import { createRouter } from "@o/uirouter";
+import type { TalkCatalogResult } from "@aurotrone/gateway-protocol";
+import { createRouter } from "@aurotrone/uirouter";
 import { createSignal } from "solid-js";
 import { expect, onTestFinished, vi } from "vitest";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

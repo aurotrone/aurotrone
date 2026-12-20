@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import { release, version } from "node:os";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 
 let wslCached: boolean | null = null;
 

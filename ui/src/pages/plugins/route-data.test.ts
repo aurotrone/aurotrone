@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { describe, expect, it } from "vitest";
 import { canonicalPluginsRouteLocation, pluginsRouteLocation } from "./route-data.ts";
 

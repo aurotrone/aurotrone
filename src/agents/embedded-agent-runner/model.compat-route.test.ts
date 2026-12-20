@@ -1,8 +1,8 @@
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { clampThinkingLevel } from "@o/ai/internal/runtime";
-import { serializeModelRequestBody } from "@o/ai/internal/shared";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { clampThinkingLevel } from "@aurotrone/ai/internal/runtime";
+import { serializeModelRequestBody } from "@aurotrone/ai/internal/shared";
 import { assert, describe, expect, it } from "vitest";
 import { applyCommonResponsesParams } from "../../../packages/ai/src/providers/openai-responses-shared.js";
 import { createOpenAICompletionsTransportStreamFn } from "../../../packages/ai/src/transports/openai-completions-transport.js";

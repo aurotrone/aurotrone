@@ -1,5 +1,5 @@
-import { sha256HexPrefixCore } from "@o/normalization-core/node-crypto";
-import { normalizeLowercaseStringOrEmpty as normalizeMarker } from "@o/normalization-core/string-coerce";
+import { sha256HexPrefixCore } from "@aurotrone/normalization-core/node-crypto";
+import { normalizeLowercaseStringOrEmpty as normalizeMarker } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeAgentId } from "../routing/session-key.js";
 import { AsyncWorkScope } from "../shared/async-work-scope.js";
 import { executeExistingOStateRead } from "../state/o-state-db-readonly.js";

@@ -1,4 +1,4 @@
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { ToolResultContentSource } from "../../../packages/agent-core/src/types.js";
 import type { SessionEventSourcePolicy } from "../../auto-reply/reply/session-event-contract.js";
 import type { CliSessionBinding, SessionEntry } from "../../config/sessions.js";

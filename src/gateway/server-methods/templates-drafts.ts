@@ -17,16 +17,16 @@ import { GATEWAY_OWNER_PROFILE_ID } from "../../../packages/gateway-protocol/src
 import { resolveAgentWorkspaceDir } from "../../agents/agent-scope.js";
 import { getAgentWorkspaceAccess } from "../../agents/workspace-access.js";
 import {
-  fetchClawHubJson,
-  resolveClawHubAuthToken,
-  resolveClawHubBaseUrl,
-  type ClawHubFetchOptions,
-} from "../../infra/clawhub-client.js";
+  fetchAuroHubJson,
+  resolveAuroHubAuthToken,
+  resolveAuroHubBaseUrl,
+  type AuroHubFetchOptions,
+} from "../../infra/aurohub-client.js";
 import {
-  fetchClawHubPackageVersion,
-  fetchClawHubPackageSecurity,
-} from "../../infra/clawhub-packages.js";
-import { readPersonalTemplateClawHubToken } from "../../secrets/store/secret-store-clawhub-template.js";
+  fetchAuroHubPackageVersion,
+  fetchAuroHubPackageSecurity,
+} from "../../infra/aurohub-packages.js";
+import { readPersonalTemplateAuroHubToken } from "../../secrets/store/secret-store-aurohub-template.js";
 import { assertTemplatesEnabled, TemplatesDisabledError } from "../../templates/availability.js";
 import { templateDraftPrompt } from "../../templates/draft-prompt.js";
 import {
@@ -45,9 +45,9 @@ import {
 import { resolveRequestedSessionAgentId } from "../session-request-agent.js";
 import { resolveSessionMutationAuthorizationAsync } from "../session-sharing-authorization-async.js";
 import {
-  createTemplateClawHubSignIn,
-  readTemplateClawHubPublisher,
-} from "../template-clawhub-sign-in.js";
+  createTemplateAuroHubSignIn,
+  readTemplateAuroHubPublisher,
+} from "../template-aurohub-sign-in.js";
 import { hasCurrentPersonalGatewaySource } from "./gateway-personal-caller.js";
 import type { GatewayRequestHandlerOptions, GatewayRequestHandlers } from "./types.js";
 import { defineValidatedGatewayMethod } from "./validation.js";
@@ -57,42 +57,42 @@ type DraftTarget = { workspaceDir: string; draftId: string; choices?: TemplateDr
 
 const signInOwners = new WeakMap<
   NonNullable<GatewayRequestHandlerOptions["context"]["getClientConnIds"]>,
-  ReturnType<typeof createTemplateClawHubSignIn>
+  ReturnType<typeof createTemplateAuroHubSignIn>
 >();
 
-function personalClawHubTarget(options: GatewayRequestHandlerOptions) {
+function personalAuroHubTarget(options: GatewayRequestHandlerOptions) {
   const profileId = options.client?.authenticatedUserProfile?.profileId;
   if (!profileId) {
     throw new TemplateProjectError(
       "human_required",
-      "Connect with a personal Gateway profile to sign in to ClawHub.",
+      "Connect with a personal Gateway profile to sign in to AuroHub.",
     );
   }
-  return { profileId, baseUrl: resolveClawHubBaseUrl() };
+  return { profileId, baseUrl: resolveAuroHubBaseUrl() };
 }
 
-async function templateClawHubConnection(
+async function templateAuroHubConnection(
   options: GatewayRequestHandlerOptions,
   assertCurrent: () => void,
 ) {
-  const target = personalClawHubTarget(options);
+  const target = personalAuroHubTarget(options);
   const token =
-    (await readPersonalTemplateClawHubToken(target)) ??
+    (await readPersonalTemplateAuroHubToken(target)) ??
     (target.profileId === GATEWAY_OWNER_PROFILE_ID
-      ? await resolveClawHubAuthToken(target.baseUrl)
+      ? await resolveAuroHubAuthToken(target.baseUrl)
       : undefined);
   assertCurrent();
   return { token, baseUrl: target.baseUrl };
 }
 
-async function personalPublisher(options: ClawHubFetchOptions) {
-  const baseUrl = resolveClawHubBaseUrl(options.baseUrl);
+async function personalPublisher(options: AuroHubFetchOptions) {
+  const baseUrl = resolveAuroHubBaseUrl(options.baseUrl);
   const token = options.token;
-  const publisher = token ? await readTemplateClawHubPublisher(baseUrl, token) : null;
+  const publisher = token ? await readTemplateAuroHubPublisher(baseUrl, token) : null;
   if (!token || !publisher) {
     throw new TemplateProjectError(
-      "clawhub_login_required",
-      "Sign in to ClawHub before reviewing or publishing this Template.",
+      "aurohub_login_required",
+      "Sign in to AuroHub before reviewing or publishing this Template.",
     );
   }
   return { publisher, connection: { ...options, token, baseUrl } };
@@ -136,7 +136,7 @@ function publicationReceipt(
 async function observeTemplatePublication(
   snapshot: { name: string; version: string; integrity: string },
   publisher: string,
-  connection: ClawHubFetchOptions & { baseUrl: string },
+  connection: AuroHubFetchOptions & { baseUrl: string },
   attemptId?: string,
 ): Promise<NonNullable<TemplatesDraftsReviewResult["publicationState"]>> {
   const digest = snapshot.integrity.replace(/^sha256:/, "");
@@ -145,7 +145,7 @@ async function observeTemplatePublication(
     return unconfirmed;
   }
   try {
-    const attempt = await fetchClawHubJson<{
+    const attempt = await fetchAuroHubJson<{
       attemptId?: string;
       name?: string;
       version?: string;
@@ -188,8 +188,8 @@ async function observeTemplatePublication(
       return unconfirmed;
     }
     const [release, security] = await Promise.all([
-      fetchClawHubPackageVersion({ ...connection, name: snapshot.name, version: snapshot.version }),
-      fetchClawHubPackageSecurity({
+      fetchAuroHubPackageVersion({ ...connection, name: snapshot.name, version: snapshot.version }),
+      fetchAuroHubPackageSecurity({
         ...connection,
         name: snapshot.name,
         version: snapshot.version,
@@ -228,7 +228,7 @@ async function observeTemplatePublication(
 async function reviewTemplateDraft(
   target: DraftTarget &
     Pick<TemplatesDraftsReviewParams, "checkPublication" | "reviewToken" | "attemptId">,
-  options: ClawHubFetchOptions = {},
+  options: AuroHubFetchOptions = {},
 ): Promise<TemplatesDraftsReviewResult> {
   const { publisher, connection } = await personalPublisher(options);
   await using snapshot = await prepareTemplateDraft({ ...target, publisher });
@@ -266,7 +266,7 @@ async function publishTemplateDraft(
   target: DraftTarget & { reviewToken: string },
   assertCurrent: () => void,
   markPublicationStarted: () => void,
-  options: ClawHubFetchOptions = {},
+  options: AuroHubFetchOptions = {},
 ): Promise<TemplatesDraftsPublishResult> {
   assertCurrent();
   const { publisher, connection } = await personalPublisher(options);
@@ -293,7 +293,7 @@ async function publishTemplateDraft(
     }),
   );
   form.set(
-    "clawpack",
+    "auropack",
     new Blob([new Uint8Array(bytes)], { type: "application/gzip" }),
     "template.tgz",
   );
@@ -306,7 +306,7 @@ async function publishTemplateDraft(
   };
   try {
     markPublicationStarted();
-    result = await fetchClawHubJson({
+    result = await fetchAuroHubJson({
       ...connection,
       path: "/api/v1/packages",
       method: "POST",
@@ -315,7 +315,7 @@ async function publishTemplateDraft(
   } catch {
     throw new TemplateProjectError(
       "publication_unconfirmed",
-      `Publication of ${snapshot.name}@${snapshot.version} was not confirmed. Check that version on ClawHub before trying again.`,
+      `Publication of ${snapshot.name}@${snapshot.version} was not confirmed. Check that version on AuroHub before trying again.`,
     );
   }
   if (
@@ -326,7 +326,7 @@ async function publishTemplateDraft(
   ) {
     throw new TemplateProjectError(
       "publication_unconfirmed",
-      `ClawHub did not confirm the reviewed artifact for ${snapshot.name}@${snapshot.version}. Check that version before trying again.`,
+      `AuroHub did not confirm the reviewed artifact for ${snapshot.name}@${snapshot.version}. Check that version before trying again.`,
     );
   }
   return publicationReceipt(
@@ -404,7 +404,7 @@ function draftError(error: unknown, publishing = false, publicationStarted = fal
             },
           },
         }
-      : known && code === "clawhub_login_required"
+      : known && code === "aurohub_login_required"
         ? { details: { templateSignIn: { required: true } } }
         : {};
   if (
@@ -527,7 +527,7 @@ export const templatesDraftsHandlers: GatewayRequestHandlers = {
             source.error?.message ?? "The conversation is unavailable.",
           );
         }
-        const identity = personalClawHubTarget(options);
+        const identity = personalAuroHubTarget(options);
         const target = {
           ...identity,
           sourceSessionKey: params.sourceSessionKey,
@@ -540,10 +540,10 @@ export const templatesDraftsHandlers: GatewayRequestHandlers = {
               );
             }
             options.sessionMutationCommitGuard?.();
-            if (resolveClawHubBaseUrl() !== identity.baseUrl) {
+            if (resolveAuroHubBaseUrl() !== identity.baseUrl) {
               throw new TemplateProjectError(
-                "clawhub_registry_changed",
-                "ClawHub settings changed. Start sign-in again.",
+                "aurohub_registry_changed",
+                "AuroHub settings changed. Start sign-in again.",
               );
             }
           },
@@ -551,14 +551,14 @@ export const templatesDraftsHandlers: GatewayRequestHandlers = {
         target.assertCurrent();
         let owner = signInOwners.get(context.getClientConnIds);
         if (!owner) {
-          owner = createTemplateClawHubSignIn();
+          owner = createTemplateAuroHubSignIn();
           signInOwners.set(context.getClientConnIds, owner);
         }
         if (params.action === "status") {
           await readTemplateDraft(authority.workspaceDir, params.draftId);
-          const connection = await templateClawHubConnection(options, target.assertCurrent);
+          const connection = await templateAuroHubConnection(options, target.assertCurrent);
           const publisher = connection.token
-            ? await readTemplateClawHubPublisher(connection.baseUrl, connection.token)
+            ? await readTemplateAuroHubPublisher(connection.baseUrl, connection.token)
             : null;
           target.assertCurrent();
           options.respond(true, { status: publisher ? "connected" : "required" });
@@ -596,7 +596,7 @@ export const templatesDraftsHandlers: GatewayRequestHandlers = {
           reviewToken: params.reviewToken,
           attemptId: params.attemptId,
         },
-        await templateClawHubConnection(options, authority.assertCurrent),
+        await templateAuroHubConnection(options, authority.assertCurrent),
       );
       authority.assertCurrent();
       options.respond(true, review);
@@ -622,7 +622,7 @@ export const templatesDraftsHandlers: GatewayRequestHandlers = {
           () => {
             publicationStarted = true;
           },
-          await templateClawHubConnection(options, authority.assertCurrent),
+          await templateAuroHubConnection(options, authority.assertCurrent),
         );
         authority.assertCurrent();
         options.respond(true, result);

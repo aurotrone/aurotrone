@@ -1,4 +1,4 @@
-import type { AcpRuntimeEvent } from "@o/acp-core/runtime/types";
+import type { AcpRuntimeEvent } from "@aurotrone/acp-core/runtime/types";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { listSessionStateEventsSince } from "../../sessions/session-state-events.js";
 import {

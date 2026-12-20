@@ -108,7 +108,7 @@ For the full key index and the other top-level config domains, see [Configuratio
 - Local managed `aurotrone` profiles get a `cdpPort` allocated from the managed
   range when Aurotrone creates the profile. A profile you declare by hand must
   set `cdpPort` itself, or `cdpUrl` for a remote CDP endpoint; the schema
-  rejects an `aurotrone` (or legacy `clawd`) driver profile that sets neither.
+  rejects an `aurotrone` (or legacy `aurod`) driver profile that sets neither.
 - Local managed profiles can set `executablePath` to override the global
   `browser.executablePath` for that profile. Use this to run one profile in
   Chrome and another in Brave.
@@ -142,7 +142,7 @@ For the full key index and the other top-level config domains, see [Configuratio
   ui: {
     seamColor: "#FF4500",
     prefs: {
-      theme: "claw", // claw | knot | dash | absolutely | tide | beacon | phosphor | crt | manuscript | rose | miami | custom
+      theme: "assistant", // assistant | knot | dash | absolutely | tide | beacon | phosphor | crt | manuscript | rose | miami | custom
       themeMode: "system", // light | dark | system
       locale: "en", // Control UI language; omit to follow the browser language
       chatShowThinking: true,

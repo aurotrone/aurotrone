@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import type { OConfigWithLegacyRoster } from "./legacy.roster.js";
 import type { OConfig } from "./types.o.js";

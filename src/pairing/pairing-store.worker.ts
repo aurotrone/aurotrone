@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { MessageChannel, receiveMessageOnPort } from "node:worker_threads";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { executeSqliteQuerySync, getNodeSqliteKysely } from "../infra/kysely-sync.js";
 import { requestSqliteWorkerOperationAdmission } from "../infra/sqlite-worker-operation-admission.js";
 import { withExistingOStateDatabaseReadOnly } from "../state/o-state-db-readonly.js";

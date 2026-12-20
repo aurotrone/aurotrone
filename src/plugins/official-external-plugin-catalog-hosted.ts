@@ -1,6 +1,6 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { MANIFEST_KEY } from "../compat/legacy-names.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { cancelUnreadResponseBody, readResponseWithLimit } from "../infra/http-body.js";

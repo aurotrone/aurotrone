@@ -58,7 +58,7 @@ it.each([
     mentionedUsers: botAside ? [{ id: botId, username: "Aurotrone" }] : [],
     author,
   });
-  const followupText = named ? "Hey Claw, include <@123>" : "<@123> this is for Riley";
+  const followupText = named ? "Hey Auro, include <@123>" : "<@123> this is for Riley";
   const aside = createDiscordMessage({
     ...reply,
     id: "aside",
@@ -78,7 +78,7 @@ it.each([
         messages: {
           inbound: { debounceMs: 20 },
           groupChat: {
-            mentionPatterns: [address === "anchored bot name" ? "^hey claw" : "hey claw"],
+            mentionPatterns: [address === "anchored bot name" ? "^hey auro" : "hey auro"],
           },
         },
       },

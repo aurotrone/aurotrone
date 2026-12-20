@@ -52,8 +52,8 @@ private val BodyPath by avatarPath(
   "M60 10 C30 10 15 35 15 55 C15 75 30 95 45 100 L45 110 L55 110 L55 100 " +
     "C55 100 60 102 65 100 L65 110 L75 110 L75 100 C90 95 105 75 105 55 C105 35 90 10 60 10Z",
 )
-private val LeftClawPath by avatarPath("M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z")
-private val RightClawPath by avatarPath("M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z")
+private val LeftAuroPath by avatarPath("M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z")
+private val RightAuroPath by avatarPath("M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z")
 private val LeftAntennaPath by avatarPath("M45 15 Q35 5 30 8")
 private val RightAntennaPath by avatarPath("M75 15 Q85 5 90 8")
 
@@ -62,8 +62,8 @@ private val CoralDark = Color(0xFF991B1B)
 private val EyeDark = Color(0xFF050810)
 private val EyeGlow = Color(0xFF00E5CC)
 private val Tongue = Color(0xFFFF9EAE)
-private val LeftClawPivot = Offset(26f, 53f)
-private val RightClawPivot = Offset(94f, 53f)
+private val LeftAuroPivot = Offset(26f, 53f)
+private val RightAuroPivot = Offset(94f, 53f)
 private val LeftAntennaPivot = Offset(37.5f, 11f)
 private val RightAntennaPivot = Offset(82.5f, 11f)
 private val LeftEyeCenter = Offset(45f, 35f)
@@ -75,8 +75,8 @@ internal data class WearAvatarPose(
   val bodyStretch: Float,
   val antennaDegrees: Float,
   val antennaDroop: Float,
-  val leftClawDegrees: Float,
-  val rightClawDegrees: Float,
+  val leftAuroDegrees: Float,
+  val rightAuroDegrees: Float,
   val eyeOpenness: Float,
   val gaze: Offset,
   val mouthLevel: Float,
@@ -312,11 +312,11 @@ private fun DrawScope.drawCanonicalAvatar(
       rotate(pose.bodyTilt, pivot = Offset(60f, 60f))
     }) {
       drawCoralPath(BodyPath, Offset(15f, 10f), Offset(105f, 110f))
-      withTransform({ rotate(pose.leftClawDegrees, pivot = LeftClawPivot) }) {
-        drawCoralPath(LeftClawPath, Offset(3.125f, 43.67f), Offset(26.197f, 65.451f))
+      withTransform({ rotate(pose.leftAuroDegrees, pivot = LeftAuroPivot) }) {
+        drawCoralPath(LeftAuroPath, Offset(3.125f, 43.67f), Offset(26.197f, 65.451f))
       }
-      withTransform({ rotate(pose.rightClawDegrees, pivot = RightClawPivot) }) {
-        drawCoralPath(RightClawPath, Offset(93.803f, 43.67f), Offset(116.875f, 65.451f))
+      withTransform({ rotate(pose.rightAuroDegrees, pivot = RightAuroPivot) }) {
+        drawCoralPath(RightAuroPath, Offset(93.803f, 43.67f), Offset(116.875f, 65.451f))
       }
 
       val antennaStroke = Stroke(width = 2f, cap = StrokeCap.Round)
@@ -420,8 +420,8 @@ internal fun avatarPoseAt(
   var bodyStretch = 1f + (0.012f * breathing)
   var antennaDegrees = -3f * sin(animationSeconds * tau / 2.1f)
   var antennaDroop = 0f
-  var leftClawDegrees = 0f
-  var rightClawDegrees = 0f
+  var leftAuroDegrees = 0f
+  var rightAuroDegrees = 0f
   var gaze = Offset(0.45f * sin(animationSeconds * tau / 7.5f), 0.2f * sin(animationSeconds * tau / 5.8f))
   var eyeOpenness = 1f - (0.96f * avatarBlinkClosure(animationSeconds))
   var haloPulse = 0.5f + (0.5f * sin(animationSeconds * tau / 2.4f))
@@ -434,8 +434,8 @@ internal fun avatarPoseAt(
       gaze = Offset(cos(orbit) * 1.05f, sin(orbit) * 0.82f)
       bodyTilt = 2f * sin(animationSeconds * tau / 2.8f)
       antennaDegrees = -7f * sin(animationSeconds * tau / 1.1f)
-      leftClawDegrees = 3f * sin(animationSeconds * tau / 1.4f)
-      rightClawDegrees = -leftClawDegrees
+      leftAuroDegrees = 3f * sin(animationSeconds * tau / 1.4f)
+      rightAuroDegrees = -leftAuroDegrees
       haloPulse = 0.5f + (0.5f * sin(animationSeconds * tau / 0.9f))
     }
 
@@ -443,8 +443,8 @@ internal fun avatarPoseAt(
       val attentivePulse = 0.5f + (0.5f * sin(animationSeconds * tau / 1.25f))
       gaze = Offset(0.2f * sin(animationSeconds * tau / 3.2f), 0.34f)
       bodyStretch += 0.018f * attentivePulse
-      leftClawDegrees = 4f + (2f * attentivePulse)
-      rightClawDegrees = -leftClawDegrees
+      leftAuroDegrees = 4f + (2f * attentivePulse)
+      rightAuroDegrees = -leftAuroDegrees
       antennaDegrees = -4f * sin(animationSeconds * tau / 1.45f)
       haloPulse = attentivePulse
     }
@@ -454,8 +454,8 @@ internal fun avatarPoseAt(
       gaze = Offset(cos(orbit) * 1.15f, sin(orbit) * 0.92f)
       bodyTilt = 2.8f * sin(animationSeconds * tau / 4.5f)
       antennaDegrees = -7f * sin(animationSeconds * tau / 1.25f)
-      leftClawDegrees = 5f + (2f * sin(animationSeconds * tau / 2.7f))
-      rightClawDegrees = -10f - (3f * sin(animationSeconds * tau / 2.2f))
+      leftAuroDegrees = 5f + (2f * sin(animationSeconds * tau / 2.7f))
+      rightAuroDegrees = -10f - (3f * sin(animationSeconds * tau / 2.2f))
       haloPulse = 0.5f + (0.5f * sin(animationSeconds * tau / 1.4f))
     }
 
@@ -465,8 +465,8 @@ internal fun avatarPoseAt(
       bodyStretch += (mouthLevel * 0.055f) + (speechBeat * 0.008f)
       bodyTilt = 1.5f * sin(animationSeconds * tau / 2.1f)
       antennaDegrees = -5f * sin(animationSeconds * tau / 0.95f)
-      leftClawDegrees = 4f + (mouthLevel * 10f) + (speechBeat * 2f)
-      rightClawDegrees = -leftClawDegrees
+      leftAuroDegrees = 4f + (mouthLevel * 10f) + (speechBeat * 2f)
+      rightAuroDegrees = -leftAuroDegrees
       gaze = Offset(0.18f * sin(animationSeconds * tau / 2.6f), 0.12f)
       haloPulse = (0.25f + (mouthLevel * 0.75f)).coerceIn(0f, 1f)
     }
@@ -474,8 +474,8 @@ internal fun avatarPoseAt(
     RealtimeVoiceButtonState.ERROR -> {
       bodyTilt = 2.2f * sin(animationSeconds * tau / 0.42f)
       antennaDroop = 0.72f
-      leftClawDegrees = -5f
-      rightClawDegrees = 5f
+      leftAuroDegrees = -5f
+      rightAuroDegrees = 5f
       gaze = Offset(0f, 0.7f)
       eyeOpenness *= 0.72f
       haloPulse = 0.72f + (0.28f * sin(animationSeconds * tau / 0.8f))
@@ -488,8 +488,8 @@ internal fun avatarPoseAt(
     bodyStretch = bodyStretch.coerceIn(0.94f, 1.08f),
     antennaDegrees = antennaDegrees,
     antennaDroop = antennaDroop,
-    leftClawDegrees = leftClawDegrees,
-    rightClawDegrees = rightClawDegrees,
+    leftAuroDegrees = leftAuroDegrees,
+    rightAuroDegrees = rightAuroDegrees,
     eyeOpenness = eyeOpenness.coerceIn(0.04f, 1f),
     gaze = gaze,
     mouthLevel = mouthLevel.coerceIn(0f, 1f),

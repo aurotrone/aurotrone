@@ -16,8 +16,8 @@ import {
   truncateToolSchemaDepth,
   reportToolSchemaTruncation,
   wasToolSchemaTruncated,
-} from "@o/ai/internal/tool-schema";
-import { isRecord as isSchemaRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/ai/internal/tool-schema";
+import { isRecord as isSchemaRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { TSchema } from "typebox";
 import { memoizeFrozenPlainDataProjection } from "../shared/immutable-data.js";
 import {

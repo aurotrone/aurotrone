@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { normalizeOptionalString as normalizeLifecycleRunId } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as normalizeLifecycleRunId } from "@aurotrone/normalization-core/string-coerce";
 import { isAgentLifecycleYieldedWaiting } from "../../agents/agent-lifecycle-parent-state.js";
 import {
   buildAgentRunTerminalOutcomeFromLifecycleEvent,

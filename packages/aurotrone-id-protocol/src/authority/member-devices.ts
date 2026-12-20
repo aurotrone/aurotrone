@@ -115,7 +115,7 @@ export async function addMemberDevice(
     return refuse(
       state,
       "limit_reached",
-      `a member has at most ${MAX_MEMBER_PEER_KEYS} devices at a claw`,
+      `a member has at most ${MAX_MEMBER_PEER_KEYS} devices at a auro`,
     );
   }
   if (peerKeyListedSeq(state, target.peer_key) !== undefined) {

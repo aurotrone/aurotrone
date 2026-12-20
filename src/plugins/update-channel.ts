@@ -1,7 +1,7 @@
 import { PLUGIN_CAPABILITY_CONSENT_REQUIRED } from "../../packages/gateway-protocol/src/capability-consent-error-details.js";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import { readInstalledPackageVersion } from "../infra/package-update-utils.js";
 import type { UpdateChannel } from "../infra/update-channels.js";
 import { buildBundledPluginLoadPathAliases } from "./bundled-load-path-aliases.js";
@@ -11,11 +11,11 @@ import {
   prepareManagedPluginArtifactConsentHandler,
   type PluginCapabilityConsentHandler,
 } from "./capability-consent.js";
-import { isUnavailableClawHubTarget } from "./clawhub-error-codes.js";
-import { buildClawHubPluginInstallRecordFields } from "./clawhub-install-records.js";
-import type { installPluginFromClawHub } from "./clawhub.js";
+import { isUnavailableAuroHubTarget } from "./aurohub-error-codes.js";
+import { buildAuroHubPluginInstallRecordFields } from "./aurohub-install-records.js";
+import type { installPluginFromAuroHub } from "./aurohub.js";
 import {
-  getExternalizedBundledPluginClawHubSpec,
+  getExternalizedBundledPluginAuroHubSpec,
   getExternalizedBundledPluginNpmSpec,
   getExternalizedBundledPluginTargetId,
   type ExternalizedBundledPluginBridge,
@@ -25,7 +25,7 @@ import {
   installWithSourceFallback,
   NpmChannelResolutionError,
   resolvePluginInstallSources,
-  resolveClawHubInstallSpecsForUpdateChannel,
+  resolveAuroHubInstallSpecsForUpdateChannel,
   resolveNpmInstallSpecsForUpdateChannel,
 } from "./install-channel-specs.js";
 import {
@@ -38,7 +38,7 @@ import { buildNpmResolutionInstallFields, recordPluginInstall } from "./installs
 import { ManagedPluginLifecycleError } from "./management-lifecycle-error.js";
 import { withPluginLifecycleLease } from "./plugin-lifecycle-lease.js";
 import { listStaleLocalBundledPluginInstallRecords } from "./stale-local-bundled-plugin-install-records.js";
-import { formatClawHubInstallFailure, formatNpmInstallFailure } from "./update-attempt.js";
+import { formatAuroHubInstallFailure, formatNpmInstallFailure } from "./update-attempt.js";
 import {
   buildLoadPathHelpers,
   isBridgeBundledPathRecord,
@@ -58,7 +58,7 @@ import {
 
 type PluginChannelSyncSummary = {
   switchedToBundled: string[];
-  switchedToClawHub: string[];
+  switchedToAuroHub: string[];
   switchedToNpm: string[];
   warnings: string[];
   errors: Pick<PluginUpdateOutcome, "pluginId" | "message" | "code">[];
@@ -98,7 +98,7 @@ async function syncPluginsForUpdateChannelWithLease(
   const consent = capturePluginCapabilityConsentHandlerErrors(params.onCapabilityConsent);
   const summary: PluginChannelSyncSummary = {
     switchedToBundled: [],
-    switchedToClawHub: [],
+    switchedToAuroHub: [],
     switchedToNpm: [],
     warnings: [],
     errors: [],
@@ -227,7 +227,7 @@ async function syncPluginsForUpdateChannelWithLease(
       }
 
       const npmSpec = getExternalizedBundledPluginNpmSpec(bridge);
-      const clawhubSpec = getExternalizedBundledPluginClawHubSpec(bridge);
+      const aurohubSpec = getExternalizedBundledPluginAuroHubSpec(bridge);
       const trustedSourceLinkedOfficialInstall = isTrustedSourceLinkedOfficialBridgeNpmInstall({
         targetPluginId,
         npmSpec,
@@ -257,7 +257,7 @@ async function syncPluginsForUpdateChannelWithLease(
       const effectiveNpmSpec = channelNpmSpecs?.installSpec ?? npmSpec;
       const sources = resolvePluginInstallSources({
         npmSpec: effectiveNpmSpec,
-        clawhubSpec,
+        aurohubSpec,
       });
       if (sources.length === 0) {
         const message = `Failed to update ${targetPluginId}: no declared remote source.`;
@@ -266,7 +266,7 @@ async function syncPluginsForUpdateChannelWithLease(
         continue;
       }
 
-      const install = async (source: "npm" | "clawhub", spec: string) => {
+      const install = async (source: "npm" | "aurohub", spec: string) => {
         const expectedIntegrity =
           source === "npm" && spec === npmSpec ? bridge.expectedIntegrity?.trim() : undefined;
         const capabilityConsent = await prepareManagedPluginArtifactConsentHandler({
@@ -292,13 +292,13 @@ async function syncPluginsForUpdateChannelWithLease(
         });
         let result:
           | Awaited<ReturnType<typeof installPluginFromNpmSpec>>
-          | Awaited<ReturnType<typeof installPluginFromClawHub>>;
+          | Awaited<ReturnType<typeof installPluginFromAuroHub>>;
         try {
-          if (source === "clawhub") {
-            const { installPluginFromClawHub } = await import("./clawhub.js");
-            result = await installPluginFromClawHub({
+          if (source === "aurohub") {
+            const { installPluginFromAuroHub } = await import("./aurohub.js");
+            result = await installPluginFromAuroHub({
               ...options,
-              baseUrl: bridge.clawhubUrl,
+              baseUrl: bridge.aurohubUrl,
               env,
             });
           } else {
@@ -333,8 +333,8 @@ async function syncPluginsForUpdateChannelWithLease(
         params.beforePersistentEffect?.();
         return { result, capabilityConsent, installSpec: spec };
       };
-      let channelClawHubSpecs:
-        | Awaited<ReturnType<typeof resolveClawHubInstallSpecsForUpdateChannel>>
+      let channelAuroHubSpecs:
+        | Awaited<ReturnType<typeof resolveAuroHubInstallSpecsForUpdateChannel>>
         | undefined;
       const {
         attempt: { result, capabilityConsent, installSpec },
@@ -345,22 +345,22 @@ async function syncPluginsForUpdateChannelWithLease(
           if (source.source === "npm") {
             return await install("npm", source.spec);
           }
-          channelClawHubSpecs = await resolveClawHubInstallSpecsForUpdateChannel({
+          channelAuroHubSpecs = await resolveAuroHubInstallSpecsForUpdateChannel({
             spec: source.spec,
             updateChannel: params.channel,
-            baseUrl: bridge.clawhubUrl,
+            baseUrl: bridge.aurohubUrl,
             timeoutMs: params.timeoutMs,
             officialPackageName: trustedSourceLinkedOfficialInstall
-              ? parseClawHubPluginSpec(source.spec)?.name
+              ? parseAuroHubPluginSpec(source.spec)?.name
               : undefined,
             coreVersion: params.coreVersion,
           });
           return await installWithChannelFallback({
-            installSpec: channelClawHubSpecs.installSpec,
-            fallbackSpec: channelClawHubSpecs.fallbackSpec,
-            install: (spec) => install("clawhub", spec),
+            installSpec: channelAuroHubSpecs.installSpec,
+            fallbackSpec: channelAuroHubSpecs.fallbackSpec,
+            install: (spec) => install("aurohub", spec),
             isRetryable: (attempt) =>
-              !attempt.result.ok && isUnavailableClawHubTarget(attempt.result),
+              !attempt.result.ok && isUnavailableAuroHubTarget(attempt.result),
           });
         },
         result: (attempt) => attempt.result,
@@ -372,19 +372,19 @@ async function syncPluginsForUpdateChannelWithLease(
       const installSource = installedSource.source;
 
       if (!result.ok) {
-        const clawHubTrustWarning =
-          installSource === "clawhub" &&
+        const auroHubTrustWarning =
+          installSource === "aurohub" &&
           "warning" in result &&
           typeof result.warning === "string" &&
           result.warning.trim().length > 0
             ? result.warning
             : null;
-        if (clawHubTrustWarning) {
-          summary.warnings.push(clawHubTrustWarning);
+        if (auroHubTrustWarning) {
+          summary.warnings.push(auroHubTrustWarning);
         }
         const failure =
-          installSource === "clawhub"
-            ? formatClawHubInstallFailure({
+          installSource === "aurohub"
+            ? formatAuroHubInstallFailure({
                 pluginId: targetPluginId,
                 spec: installSpec,
                 phase: "update",
@@ -408,14 +408,14 @@ async function syncPluginsForUpdateChannelWithLease(
       }
       const nextVersion = result.version ?? (await readInstalledPackageVersion(result.targetDir));
       let record: PluginInstallRecord;
-      if (installSource === "clawhub") {
-        const clawhubResult = result as Extract<
-          Awaited<ReturnType<typeof installPluginFromClawHub>>,
+      if (installSource === "aurohub") {
+        const aurohubResult = result as Extract<
+          Awaited<ReturnType<typeof installPluginFromAuroHub>>,
           { ok: true }
         >;
         record = {
-          ...buildClawHubPluginInstallRecordFields(clawhubResult.clawhub),
-          spec: channelClawHubSpecs?.recordSpec ?? installSpec,
+          ...buildAuroHubPluginInstallRecordFields(aurohubResult.aurohub),
+          spec: channelAuroHubSpecs?.recordSpec ?? installSpec,
           installPath: result.targetDir,
           version: nextVersion,
         };
@@ -444,8 +444,8 @@ async function syncPluginsForUpdateChannelWithLease(
         loadHelpers.removePath(existing.record.installPath);
       }
       removeBridgeBundledLoadPaths({ bridge, loadPaths: loadHelpers, env });
-      if (installSource === "clawhub") {
-        summary.switchedToClawHub.push(resolvedPluginId);
+      if (installSource === "aurohub") {
+        summary.switchedToAuroHub.push(resolvedPluginId);
       } else {
         summary.switchedToNpm.push(resolvedPluginId);
       }

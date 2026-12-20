@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { sha256Hex } from "../infra/crypto-digest.js";
 import { settleWithCleanup } from "../infra/error-graph-internal.js";
 import { readServiceFileState } from "./service-stage.js";

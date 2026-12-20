@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root } from "@o/fs-safe/root";
+import { root } from "@aurotrone/fs-safe/root";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import type { ObservationRoot } from "o/plugin-sdk/file-access-runtime";
 import { createOTestState } from "o/plugin-sdk/test-state";

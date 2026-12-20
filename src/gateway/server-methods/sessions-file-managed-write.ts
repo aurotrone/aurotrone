@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { LocalWorkspaceCustody } from "../worker-environments/local-workspace-types.js";
 import { gitFileMode } from "../worker-environments/workspace-manifest.js";
 import {

@@ -249,7 +249,7 @@ export function buildWorkspaceSkillStatus(
     const fileFacts = files.find(
       (facts) => facts.name === entry.skill.name && facts.filePath === entry.skill.filePath,
     );
-    const clawhub = fileFacts?.clawhub;
+    const aurohub = fileFacts?.aurohub;
     const card = fileFacts?.skillCard;
     const skillCard = card
       ? { present: true as const, path: card.path, sizeBytes: card.sizeBytes }
@@ -326,7 +326,7 @@ export function buildWorkspaceSkillStatus(
       commandVisible: availableToAgent && userInvocable,
       requirements: required,
       install: installOptions,
-      ...(clawhub ? { clawhub } : {}),
+      ...(aurohub ? { aurohub } : {}),
       ...(skillCard ? { skillCard } : {}),
       ...(fileFacts?.missingFiles ? { missingFiles: fileFacts.missingFiles } : {}),
     });

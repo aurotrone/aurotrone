@@ -1,4 +1,4 @@
-import { calculateUsageCost } from "@o/llm-core";
+import { calculateUsageCost } from "@aurotrone/llm-core";
 import { assert, expect, it } from "vitest";
 import {
   normalizeModelPricingCatalog,

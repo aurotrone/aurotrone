@@ -21,7 +21,7 @@ struct GatewayBasicProxySettingsTests {
         dedicated: Bool) async throws
     {
         let owner = "resource-proxy-\(UUID().uuidString)"
-        let url = try #require(URL(string: "wss://127.0.0.1:1/claw"))
+        let url = try #require(URL(string: "wss://127.0.0.1:1/auro"))
         let login = try GatewayBasicProxyLogin(url: url, username: "alice", password: "fixture")
         let requests = OSAllocatedUnfairLock(initialState: [URLRequest]())
         let png = UIGraphicsImageRenderer(size: CGSize(width: 64, height: 32)).pngData { context in
@@ -56,7 +56,7 @@ struct GatewayBasicProxySettingsTests {
                 let frame = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
                 let id = try #require(frame["id"] as? String)
                 task.emitReceiveSuccess(.data(Data(
-                    #"{"type":"res","id":"\#(id)","ok":true,"payload":{"runtimeConfig":{"gateway":{"controlUi":{"basePath":"/claw","automaticallyFetchFavicons":true}}}}}"#
+                    #"{"type":"res","id":"\#(id)","ok":true,"payload":{"runtimeConfig":{"gateway":{"controlUi":{"basePath":"/auro","automaticallyFetchFavicons":true}}}}}"#
                         .utf8)))
             }, receiveHook: { task, index in
                 if index == 0 {
@@ -91,7 +91,7 @@ struct GatewayBasicProxySettingsTests {
         #expect(favicon.width == 32 && favicon.height == 16)
         #expect(requests.withLock { requests in
             requests.count == 1 &&
-                requests.last?.url?.path == "/claw/__o__/link-favicon/docs.example.com" &&
+                requests.last?.url?.path == "/auro/__o__/link-favicon/docs.example.com" &&
                 requests.allSatisfy { $0.value(forHTTPHeaderField: "Authorization") == "Basic YWxpY2U6Zml4dHVyZQ==" } &&
                 requests.allSatisfy {
                     $0.value(forHTTPHeaderField: "X-O-Gateway-Authorization") ==
@@ -109,8 +109,8 @@ struct GatewayBasicProxySettingsTests {
     @Test(arguments: [false, true])
     func `proxy preflight preserves disabled login and directly probes an enabled mount`(enabled: Bool) async throws {
         let owner = "disabled-proxy-\(UUID().uuidString)"
-        let url = try #require(URL(string: "https://gateway.example/claw"))
-        let expectedURL = enabled ? try #require(URL(string: "https://gateway.example/claw/")) : url
+        let url = try #require(URL(string: "https://gateway.example/auro"))
+        let expectedURL = enabled ? try #require(URL(string: "https://gateway.example/auro/")) : url
         let saved = try GatewayBasicProxyLogin(url: url, username: "alice", password: enabled ? "fixture" : nil)
         defer { GatewaySettingsStore.clearGatewayCustomHeaders(gatewayStableID: owner) }
         try GatewaySettingsStore.saveGatewayBasicProxyLogin(saved, gatewayStableID: owner)
@@ -165,7 +165,7 @@ struct GatewayBasicProxySettingsTests {
     @Test func `conversion and password rotation preserve unrelated headers and the account binding`() throws {
         let service = "ai.o.proxy-login-test.\(UUID().uuidString)"
         let owner = "proxy-fixture"
-        let url = try #require(URL(string: "https://gateway.example/claw"))
+        let url = try #require(URL(string: "https://gateway.example/auro"))
         let original = ["Authorization": "Basic YWxpY2U6b2xk", "X-Route": "fixture"]
         defer { GatewaySettingsStore.clearGatewayCustomHeaders(service: service) }
         // v2026.12.3 writes the raw header map to this canonical Keychain account.

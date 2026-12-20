@@ -1,5 +1,5 @@
-import { parseCanonicalIpAddress } from "@o/net-policy/ip";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { parseCanonicalIpAddress } from "@aurotrone/net-policy/ip";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { requireTlsFingerprint } from "../../../packages/gateway-client/src/client-address-utils.js";
 import { parseTcpPort } from "../../infra/tcp-port.js";
 import type { NodeHostConfig, NodeHostGatewayConfig } from "../../node-host/config.js";

@@ -1,5 +1,5 @@
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { t } from "../i18n/index.ts";
 import { formatConnectionError } from "../lib/connection-error.ts";
 import { listen } from "../lib/reactive/listener.ts";

@@ -333,7 +333,7 @@ describe("sessions_spawn visible work receipts", () => {
         config: {
           agents: {
             defaults: { model: "mock-provider/primary" },
-            entries: { main: { identity: { name: "Roboclaw" } } },
+            entries: { main: { identity: { name: "Roboauro" } } },
           },
           gateway: {
             publicOrigin: "https://o.example",
@@ -370,7 +370,7 @@ describe("sessions_spawn visible work receipts", () => {
         runId: "run-visible-restricted",
         sessionUrl: "https://o.example/control/chat/main/dashboard/restricted-child",
         label: "Track upstream fix",
-        owner: { type: "agent", id: "main", label: "Roboclaw" },
+        owner: { type: "agent", id: "main", label: "Roboauro" },
       });
       expect(hoisted.inProcessCreationMock.mock.calls[0]?.[2]).toMatchObject({
         requesterSessionKey: "agent:main:main",

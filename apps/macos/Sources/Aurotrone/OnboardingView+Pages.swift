@@ -62,7 +62,7 @@ extension OnboardingView {
                 if MacOIDFeature.isEnabled {
                     self.connectionChoiceButton(
                         title: "Sign in with Aurotrone ID",
-                        subtitle: "Use a claw you own, from anywhere. No VPN or token.",
+                        subtitle: "Use a auro you own, from anywhere. No VPN or token.",
                         systemImage: "person.crop.circle",
                         selected: false)
                     {
@@ -109,7 +109,7 @@ extension OnboardingView {
                 if MacOIDFeature.isEnabled {
                     self.connectionChoiceButton(
                         title: "Sign in with Aurotrone ID",
-                        subtitle: "Use a claw you own, from anywhere.",
+                        subtitle: "Use a auro you own, from anywhere.",
                         systemImage: "person.crop.circle",
                         selected: false)
                     {
@@ -778,7 +778,7 @@ extension OnboardingView {
                         subtitle: "Pick Local or Remote in the Connection window whenever you’re ready.",
                         systemImage: "gearshape")
                 } else {
-                    // A joined Aurotrone ID claw owns its AI setup.
+                    // A joined Aurotrone ID auro owns its AI setup.
                     self.featureRow(
                         title: "Connected to your Gateway",
                         subtitle: "Your remote connection is ready.",

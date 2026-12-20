@@ -2806,7 +2806,7 @@ const reviewedOperations = new Map([
     [
       {
         tier: "T3",
-        operations: ["persistPendingRef", "updateRef", "deleteClawCronRef", "upsertClawCronRef"],
+        operations: ["persistPendingRef", "updateRef", "deleteAuroCronRef", "upsertAuroCronRef"],
         evidence:
           "CLI add/update/remove only: src/cli/templates-cli.ts:115,152,181 → add.ts:585, update-apply.ts:541 and lifecycle-state.ts:555,557 → cron.ts/cron-update.ts.",
       },
@@ -2817,7 +2817,7 @@ const reviewedOperations = new Map([
     [
       {
         tier: "T3",
-        operations: ["withClawAgentConfigRemoval"],
+        operations: ["withAuroAgentConfigRemoval"],
         evidence:
           "src/cli/templates-cli.runtime.ts:562 invokes removal → src/templates/lifecycle-state.ts:489 (sole caller).",
       },
@@ -2828,7 +2828,7 @@ const reviewedOperations = new Map([
     [
       {
         tier: "T3",
-        operations: ["releaseClawRemoveRows"],
+        operations: ["releaseAuroRemoveRows"],
         evidence:
           "src/cli/templates-cli.runtime.ts:562 invokes removal → src/templates/lifecycle-state.ts:650 (sole caller).",
       },
@@ -2842,8 +2842,8 @@ const reviewedOperations = new Map([
         operations: [
           "persistPendingRef",
           "updateRef",
-          "deleteClawMcpServerRef",
-          "upsertClawMcpServerRef",
+          "deleteAuroMcpServerRef",
+          "upsertAuroMcpServerRef",
         ],
         evidence:
           "CLI add/update/remove only: src/cli/templates-cli.ts:115,152,181 → add.ts:568,570, update-apply.ts:410 and lifecycle-state.ts:506 → mcp.ts/mcp-update.ts/lifecycle-mcp-removal.ts.",
@@ -2855,7 +2855,7 @@ const reviewedOperations = new Map([
     [
       {
         tier: "T3",
-        operations: ["replaceClawPackageRefExpected"],
+        operations: ["replaceAuroPackageRefExpected"],
         evidence:
           "CLI update: src/cli/templates-update-cli.runtime.ts:175 → src/templates/update-apply.ts:300,322 → package-update.ts:59,98,99,182,183,228,234,254.",
       },
@@ -2870,8 +2870,8 @@ const reviewedOperations = new Map([
           "persistWorkspaceFile",
           "readWorkspaceFile",
           "updateWorkspaceFileStatus",
-          "upsertClawWorkspaceFile",
-          "deleteClawWorkspaceFileRecord",
+          "upsertAuroWorkspaceFile",
+          "deleteAuroWorkspaceFileRecord",
         ],
         evidence:
           "CLI add: src/templates/add.ts:509,511 → workspace.ts:376,408,417,419,427,432; CLI update: update-apply.ts:398 → workspace-update.ts:115,121,171,173,177.",
@@ -3453,7 +3453,7 @@ const reviewedOperations = new Map([
         tier: "T3",
         operations: ["unregisterOAgentDatabases"],
         evidence:
-          "Plural unregister: CLI claw removal src/templates/lifecycle-delete-support.ts:519 → cli/templates-cli.runtime.ts:562; CLI agent deletion src/commands/agents.commands.delete.ts:450 → cli/program/register.agent.ts:183.",
+          "Plural unregister: CLI auro removal src/templates/lifecycle-delete-support.ts:519 → cli/templates-cli.runtime.ts:562; CLI agent deletion src/commands/agents.commands.delete.ts:450 → cli/program/register.agent.ts:183.",
       },
     ],
   ],

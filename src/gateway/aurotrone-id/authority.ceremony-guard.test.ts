@@ -6,12 +6,12 @@ import {
   formatEd25519PublicKey,
 } from "../../../packages/o-id-protocol/src/index.js";
 import { createOIdAuthority } from "./authority.js";
-import { linkedClaw, memoryStore, TEST_K_SRV } from "./o-id.test-support.js";
+import { linkedAuro, memoryStore, TEST_K_SRV } from "./o-id.test-support.js";
 
 describe("link ceremony guard", () => {
   it("refuses the root write once the caller's authority is gone, then links for a current caller", async () => {
     let refusedWrite: unknown;
-    const claw = await linkedClaw(undefined, async (authority, stateDir, input) => {
+    const auro = await linkedAuro(undefined, async (authority, stateDir, input) => {
       const seed = fs.readFileSync(path.join(stateDir, "o-id", "gateway.key"));
       const kGw = formatEd25519PublicKey((await ed25519SignerFromSeed(seed)).publicKey);
       const gone = () => {
@@ -28,17 +28,17 @@ describe("link ceremony guard", () => {
       });
     });
     expect(refusedWrite).toBeInstanceOf(Error);
-    expect(claw.authority.current()?.authority?.anchor.root_pub).toBeDefined();
+    expect(auro.authority.current()?.authority?.anchor.root_pub).toBeDefined();
   });
 
   it("refuses a stale caller's prepared hostname", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const fresh = createOIdAuthority(memoryStore());
     await expect(
       fresh.prepareLink({
         kSrv: TEST_K_SRV,
-        kGw: claw.prep.k_gw,
-        hostname: "lab-e61zr.claws.example.test",
+        kGw: auro.prep.k_gw,
+        hostname: "lab-e61zr.auros.example.test",
         guard: () => {
           throw new Error("this connection changed");
         },

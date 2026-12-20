@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
-import { filterStringRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { raceWithTimeout } from "@o/retry";
+import { filterStringRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { raceWithTimeout } from "@aurotrone/retry";
 import { resolveConfiguredMcpTransport } from "../config/mcp-config-normalize.js";
 import { logWarn } from "../logger.js";
 import { registerSecretValueForRedaction } from "../logging/secret-redaction-registry.js";

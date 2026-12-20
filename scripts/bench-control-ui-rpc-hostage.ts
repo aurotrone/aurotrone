@@ -5,8 +5,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { loadavg } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { withTimeout } from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { chromium, firefox, webkit, type Browser, type Page } from "playwright";
 import { APP_ROUTE_IDS, type RouteId } from "../ui/src/app-route-paths.ts";
 import type { MockGatewayWindow } from "../ui/src/test-helpers/control-ui-e2e-contract.ts";
@@ -516,7 +516,7 @@ async function sample(
       ? createScenarioFixture(slot.build.buildId, slot.build.version, definition)
       : { ...slot.fixture };
   if (flow === "access") {
-    const identity = { linked: true, clawId: "12".repeat(16), hostname: "synthetic.claw.example" };
+    const identity = { linked: true, auroId: "12".repeat(16), hostname: "synthetic.auro.example" };
     const member = {
       accountId: "bench-member",
       displayName: "Benchmark Member",

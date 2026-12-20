@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createSignal } from "solid-js";
 /* @vitest-environment jsdom */
 import { describe, expect, it, onTestFinished, vi } from "vitest";

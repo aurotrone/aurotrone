@@ -13,7 +13,7 @@ struct ChatInfoEnvironmentTests {
     }
 
     @Test func `the agent profile never offers Archive`() {
-        let row = OChatSessionEntry(key: "agent:molty:brief", sessionId: "test-chat")
+        let row = OChatSessionEntry(key: "agent:auro:brief", sessionId: "test-chat")
         #expect(ChatInfoVisit.offersArchive(isProfile: false, session: row, mainSessionKey: "main"))
         #expect(!ChatInfoVisit.offersArchive(isProfile: true, session: row, mainSessionKey: "main"))
     }
@@ -44,8 +44,8 @@ struct ChatInfoEnvironmentTests {
 
     @Test func `plain workspace is not A project`() {
         var row = OChatSessionEntry(key: "chat")
-        row.workspaceDir = "/workspaces/molty"
-        row.spawnedCwd = "/workspaces/molty"
+        row.workspaceDir = "/workspaces/auro"
+        row.spawnedCwd = "/workspaces/auro"
         #expect(ChatInfoEnvironment(session: row, feedBranch: nil) == nil)
         #expect(ChatInfoEnvironment(session: row, feedBranch: "review")?.branch == "review")
     }

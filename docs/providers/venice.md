@@ -14,7 +14,7 @@ install, auth, and config; Venice-specific values are below.
 | Property        | Value                                    |
 | --------------- | ---------------------------------------- |
 | Provider id     | `venice`                                 |
-| Package         | `@o/venice-provider`              |
+| Package         | `@aurotrone/venice-provider`              |
 | Auth env var    | `VENICE_API_KEY` (format `vapi_...`)     |
 | Onboarding flag | `--auth-choice venice-api-key`           |
 | Direct CLI flag | `--venice-api-key <key>`                 |

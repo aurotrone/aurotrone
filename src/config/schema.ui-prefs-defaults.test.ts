@@ -4,7 +4,7 @@ import { computeBaseConfigSchemaResponse } from "./schema-base.js";
 import { OSchema } from "./zod-schema.js";
 
 const scalarDefaults = {
-  theme: "claw",
+  theme: "auro",
   themeMode: "system",
   chatShowThinking: true,
   chatShowToolCalls: true,

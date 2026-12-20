@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   DEEPSEEK_DSML_MARKERS,
   DEEPSEEK_DSML_MARKER_PATTERN,

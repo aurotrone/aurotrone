@@ -1,4 +1,4 @@
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { formatNodeSecurityWarning } from "../../node-version.mjs";
 import type { OConfig } from "../config/config.js";
 import type { SecurityAuditFinding } from "./audit.types.js";

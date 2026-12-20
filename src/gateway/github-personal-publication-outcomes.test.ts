@@ -58,11 +58,11 @@ describe("personal publication definitive outcomes", () => {
 
     expect(published).toMatchObject({
       status: "published",
-      url: "https://github.com/o/o/pull/125200",
+      url: "https://github.com/aurotrone/aurotrone/pull/125200",
     });
     expect(read(published.requestId)).toMatchObject({
       status: "published",
-      pull_request_url: "https://github.com/o/o/pull/125200",
+      pull_request_url: "https://github.com/aurotrone/aurotrone/pull/125200",
     });
     await fixture.coordinator.resumeSessionRequests();
     expect(workspace.effects).toEqual(["push", "pull_request"]);

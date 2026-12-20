@@ -1,8 +1,8 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord as asObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord as asObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   isAcpTagVisible,
   resolveAcpProjectionSettings,

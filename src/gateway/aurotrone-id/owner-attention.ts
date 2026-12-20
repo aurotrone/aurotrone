@@ -1,4 +1,4 @@
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import { isEnrollmentApprover } from "./client-recovery.js";
 import { isPendingExpired } from "./invite-expiry.js";
 import type { PublishOutcome } from "./publisher.js";
@@ -29,7 +29,7 @@ export type OwnerAttention =
     }
   | { kind: "keys"; id: string; reason: BoundKeyRefusal | "binding_superseded" };
 
-export function listOwnerAttention(record: StoredClaw | undefined, now: number): OwnerAttention[] {
+export function listOwnerAttention(record: StoredAuro | undefined, now: number): OwnerAttention[] {
   const state = record?.authority;
   if (!record) {
     return [];
@@ -99,7 +99,7 @@ export function listOwnerAttention(record: StoredClaw | undefined, now: number):
   for (const use of record.member_recovery_uses ?? []) {
     items.push({
       kind: "recovery-use",
-      id: `recovery:${record.claw_id}:${use.seq}:${use.peerKey}`,
+      id: `recovery:${record.auro_id}:${use.seq}:${use.peerKey}`,
       accountId: use.accountId,
       peerKey: use.peerKey,
       memberName: use.memberName,
@@ -114,7 +114,7 @@ type OwnerAttentionAlert = (item: OwnerAttention, isCurrent: () => boolean) => v
 export function createOwnerAttentionAlerts(params: {
   onAttention: OwnerAttentionAlert | undefined;
   enabled: () => boolean;
-  record: () => StoredClaw | undefined;
+  record: () => StoredAuro | undefined;
   memberProfiles: (accountIds: readonly string[]) => Promise<Record<string, MemberDisplay>>;
   warn: (message: string) => void;
 }) {
@@ -149,7 +149,7 @@ export function createOwnerAttentionAlerts(params: {
   const raiseKeys = (reason: BoundKeyRefusal | "binding_superseded") => {
     const record = params.record();
     if (record?.authority) {
-      raise({ kind: "keys", id: `keys:${record.claw_id}:${reason}`, reason });
+      raise({ kind: "keys", id: `keys:${record.auro_id}:${reason}`, reason });
     }
   };
   return {

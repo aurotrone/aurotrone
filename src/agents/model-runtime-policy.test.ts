@@ -1,4 +1,4 @@
-import * as modelCatalogRefs from "@o/model-catalog-core/model-catalog-refs";
+import * as modelCatalogRefs from "@aurotrone/model-catalog-core/model-catalog-refs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   clearRuntimeConfigSnapshot,

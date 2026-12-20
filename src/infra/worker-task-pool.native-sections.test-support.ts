@@ -5,7 +5,7 @@ import { mock } from "node:test";
 import { setImmediate } from "node:timers/promises";
 import { isMainThread, threadId, Worker } from "node:worker_threads";
 import { deflateSync } from "node:zlib";
-import type { WorkerTaskControl } from "@o/worker-runtime/worker";
+import type { WorkerTaskControl } from "@aurotrone/worker-runtime/worker";
 import { WorkerTaskPool } from "./worker-task-pool.js";
 import { serveWorkerTasks } from "./worker-task-server.js";
 

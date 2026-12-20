@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { describe, expect, it } from "vitest";
 import { migrateSlackChannelConfig } from "./channel-migration.js";

@@ -1,6 +1,6 @@
 import { once } from "node:events";
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { afterEach, expect, test, vi } from "vitest";
 import { WebSocket } from "../../packages/gateway-client/src/websocket.test-support.js";
 import type { PresenceUpdate } from "../../packages/gateway-protocol/src/presence-deltas.js";

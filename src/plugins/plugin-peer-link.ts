@@ -1,6 +1,6 @@
 import { lstatSync, statSync } from "node:fs";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   getEmbeddedStandaloneRuntimeRoot,
   isStandaloneRuntimeExecutable,
@@ -325,7 +325,7 @@ export async function reconcileRegisteredOHostLinks(
     }
     if (
       !extensionsRootRealPath ||
-      (record.source !== "npm" && record.source !== "clawhub" && record.source !== "archive") ||
+      (record.source !== "npm" && record.source !== "aurohub" && record.source !== "archive") ||
       !record.installPath?.trim()
     ) {
       continue;

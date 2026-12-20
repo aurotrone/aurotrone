@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core";
-import { createRouter, definePage, type RouteLocation } from "@o/uirouter";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { createRouter, definePage, type RouteLocation } from "@aurotrone/uirouter";
 import { createComponent, createEffect, createSignal, Show } from "solid-js";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createDeferred as deferred } from "../../../../test/helpers/promise.js";

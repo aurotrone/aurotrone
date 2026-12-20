@@ -765,11 +765,11 @@ describe("system agent operations", () => {
       pluginIds: ["o-demo"],
     }));
 
-    const operation = { kind: "plugin-install", spec: "clawhub:o-demo" } as const;
+    const operation = { kind: "plugin-install", spec: "aurohub:o-demo" } as const;
     const plan = await run(operation);
     expect(plan).toMatchObject({
       applied: false,
-      message: "Plan: install plugin clawhub:o-demo. Say yes to apply.",
+      message: "Plan: install plugin aurohub:o-demo. Say yes to apply.",
     });
     expect(installManagedPluginMock).not.toHaveBeenCalled();
 
@@ -782,16 +782,16 @@ describe("system agent operations", () => {
     expect(result.applied).toBe(true);
 
     expectPartialCall(installManagedPluginMock, {
-      request: expect.objectContaining({ source: "clawhub", packageName: "o-demo" }),
+      request: expect.objectContaining({ source: "aurohub", packageName: "o-demo" }),
       beforePersistentApply: expect.any(Function),
       applyRuntime: applyPluginRuntime,
     });
     expect(beforePersistentApply).toHaveBeenCalledOnce();
     expect(loggedOutput()).toContain("[aurotrone] done: plugin.install");
     expect(loggedOutput()).not.toContain("Restart the Gateway to apply installed plugin changes.");
-    expectAudit("plugin.install", "Installed plugin clawhub:o-demo", {
+    expectAudit("plugin.install", "Installed plugin aurohub:o-demo", {
       rescue: true,
-      spec: "clawhub:o-demo",
+      spec: "aurohub:o-demo",
       pluginId: "o-demo",
     });
   });

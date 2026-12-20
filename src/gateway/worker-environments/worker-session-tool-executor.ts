@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { normalizeOptionalString as relationKey } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as relationKey } from "@aurotrone/normalization-core/string-coerce";
 import {
   bindAgentToolExecutionLocation,
   copyAgentToolMetadata,

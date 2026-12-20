@@ -1,5 +1,5 @@
-import type { CreateGhosttyTerminalOptions } from "@o/libterminal/browser";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import type { CreateGhosttyTerminalOptions } from "@aurotrone/libterminal/browser";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { t } from "../../i18n/index.ts";
 import { registerTerminalEnglish } from "../../i18n/locales/en-terminal.ts";
 import { showToast } from "../../lib/toast.ts";
@@ -16,7 +16,7 @@ export async function createIsolatedGhosttyTerminal(
   shouldFocusOnOpen?: () => boolean,
 ) {
   const [{ createGhosttyTerminal, loadGhosttyRuntime }, ghosttyModule] = await Promise.all([
-    import("@o/libterminal/browser"),
+    import("@aurotrone/libterminal/browser"),
     import("ghostty-web"),
   ]);
   const runtime = await loadGhosttyRuntime({ module: ghosttyModule });

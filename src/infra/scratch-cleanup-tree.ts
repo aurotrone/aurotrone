@@ -1,5 +1,5 @@
 import path from "node:path";
-import { root as openRoot, type Root } from "@o/fs-safe/root";
+import { root as openRoot, type Root } from "@aurotrone/fs-safe/root";
 
 type ScratchStat = Awaited<ReturnType<Root["stat"]>>;
 export type ScratchTreeRequest = {

@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import type {
   BoardSnapshot,

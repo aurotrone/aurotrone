@@ -53,7 +53,7 @@ enum DashboardFailurePage {
             primaryButton: button)
     }
 
-    /// Starts a new Aurotrone ID sign-in for this Mac's claw; the native handler reconnects after it.
+    /// Starts a new Aurotrone ID sign-in for this Mac's auro; the native handler reconnects after it.
     static var AurotroneIDSignInAgainButton: String {
         """
         <button type="button" class="primary" id="o-id-sign-in-again"

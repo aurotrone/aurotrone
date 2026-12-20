@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { WorkerTaskPoolCore } from "@o/worker-runtime";
+import { WorkerTaskPoolCore } from "@aurotrone/worker-runtime";
 import { afterEach, expect, it, vi } from "vitest";
 import { captureRuntimeConfigAsyncReader } from "../../config/io.runtime.js";
 import { resetConfigRuntimeState } from "../../config/runtime-snapshot.js";

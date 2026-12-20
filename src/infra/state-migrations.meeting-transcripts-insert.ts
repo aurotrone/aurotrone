@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { runOStateWriteTransaction } from "../state/o-state-db.js";
 import {
   deriveMeetingTranscriptSessionColumns,

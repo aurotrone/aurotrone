@@ -66,7 +66,7 @@ one-time performance notice; plugin loading already reports this. At an executio
 boundary, rethrow through
 `annotateRuntimeExecutionError(error, "Your feature name")` to add guidance to
 code-generation restrictions and unavailable AOT modules. See
-[Runtime execution profiles](https://github.com/o/o/blob/main/contributing/concepts/runtime-profiles.md).
+[Runtime execution profiles](https://github.com/aurotrone/aurotrone/blob/main/contributing/concepts/runtime-profiles.md).
 
 ### Process and network utilities
 

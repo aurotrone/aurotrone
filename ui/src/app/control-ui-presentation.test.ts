@@ -41,7 +41,7 @@ describe("Control UI accent presentation", () => {
 
   it("reuses palette colors across breakpoint changes", () => {
     const root = document.documentElement;
-    root.dataset.theme = "claw";
+    root.dataset.theme = "auro";
     root.dataset.themeMode = "dark";
     const shell = document.body.appendChild(document.createElement("div"));
     const metas = ["light", "dark"].map((mode) => {
@@ -256,7 +256,7 @@ describe("Control UI accent presentation", () => {
 describe("Live display preference presentation", () => {
   it("adopts navigation bindings without publishing or reapplying presentation", () => {
     const previous = loadSettings();
-    saveSettings({ ...previous, theme: "claw", themeMode: "dark", chatShowThinking: true });
+    saveSettings({ ...previous, theme: "auro", themeMode: "dark", chatShowThinking: true });
     const { gateway } = createGatewayStoreTestStore({ settings: loadSettings() });
     const theme = createApplicationTheme(loadSettings(), gateway);
     const notify = vi.fn();

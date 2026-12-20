@@ -1,4 +1,4 @@
-import type { ModelThinkingLevel } from "@o/llm-core/types";
+import type { ModelThinkingLevel } from "@aurotrone/llm-core/types";
 import type { NormalizedUsage } from "../agents/usage.js";
 import type { OConfig } from "../config/types.o.js";
 import type { ContextEngineHostCapability } from "../context-engine/types.js";

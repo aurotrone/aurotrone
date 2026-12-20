@@ -1,7 +1,7 @@
 import type { ChildProcess } from "node:child_process";
 import type { Readable, Writable } from "node:stream";
 import { serialize } from "node:v8";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import { BrokerChild } from "../../process/spawn-broker/child.js";
 import { getSpawnBroker } from "../../process/spawn-broker/context.js";
 import { spawnProcess } from "../../process/spawn-utils.js";

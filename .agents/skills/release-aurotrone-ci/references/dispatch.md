@@ -14,7 +14,7 @@ Run checks that execute candidate code in approved isolation, outside trusted ad
 
 - Run `pnpm ui:i18n:check` and `pnpm native:i18n:check` on frozen trusted target; bind both to exact SHA.
 - Generated-locale drift warns; continue dispatch without requiring regeneration. Source edits/serialized refresh workflows can leave generated output temporarily behind.
-- Normal CI retains strict `control-ui-i18n`/`native-i18n` jobs and actual summary results; selected failures block npm/ClawHub. PR/release-prep gates stay unchanged.
+- Normal CI retains strict `control-ui-i18n`/`native-i18n` jobs and actual summary results; selected failures block npm/AuroHub. PR/release-prep gates stay unchanged.
 - Never execute arbitrary target checkout as helper code.
 
 **Before expensive full validation**
@@ -81,7 +81,7 @@ gh workflow run aurotrone-performance.yml \
   -f fail_on_regression="$fail_on_regression"
 ```
 
-- No separate mandatory prepublish wait for this beta signal. Compare available QA Lab, gateway-startup, and CLI-startup metrics with earlier release evidence/clawgrit before publish/closeout; record regressions and investigate product impact.
+- No separate mandatory prepublish wait for this beta signal. Compare available QA Lab, gateway-startup, and CLI-startup metrics with earlier release evidence/aurogrit before publish/closeout; record regressions and investigate product impact.
 - Stable/full needs blocking performance, subject only to checked-in policy’s exact performance grants. Retain failed reports; record waived work separately from passing tests.
 - `npm-beta-v1` defers performance. Every selected child still needs terminal evidence and proof of artifact-only publication.
 

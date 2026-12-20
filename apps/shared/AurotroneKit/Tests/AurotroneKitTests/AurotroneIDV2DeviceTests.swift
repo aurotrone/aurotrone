@@ -22,12 +22,12 @@ struct OIDV2DeviceTests {
 
         init(synthetic: Bool = false) {
             let pin = synthetic ? "pin-a" : OIDV2DeviceTests.digest(5)
-            self.context = Context(role: .member, clawID: "claw-a", generation: "g1", rootPin: pin, accountID: "acct-a")
+            self.context = Context(role: .member, auroID: "auro-a", generation: "g1", rootPin: pin, accountID: "acct-a")
             let checksum = synthetic
                 ? "0yFBLOFfLWr_5hN5li8zuFMRL09wfR2Qa7N-4ZZ_Vm4"
                 : "LCnMPvicCanmyZjFhM1xKRT1CFJG-50IU_ruR-_Pm0k"
             self.kit = JSON.object([
-                "accountId": .string("acct-a"), "checksum": .string(checksum), "clawId": .string("claw-a"),
+                "accountId": .string("acct-a"), "checksum": .string(checksum), "auroId": .string("auro-a"),
                 "generation": .string("g1"), "kind": .string("client-recovery"), "role": .string("member"),
                 "rootPin": .string(pin), "secret": .string(Identity.base64URL(Data(0..<32))), "v": .integer(2),
             ]).canonical
@@ -35,7 +35,7 @@ struct OIDV2DeviceTests {
 
         func request(keys: JSON, recoveryKey: String) -> [String: JSON] {
             [
-                "accountId": .string("acct-a"), "clawId": .string("claw-a"), "generation": .string("g1"),
+                "accountId": .string("acct-a"), "auroId": .string("auro-a"), "generation": .string("g1"),
                 "role": .string("member"), "rootPin": .string(self.context.rootPin),
                 "recoveryKey": .string(recoveryKey), "bindingDigest": .string(OIDV2DeviceTests.digest(6)),
                 "grantId": .string("grant-a"), "scopeDigest": .string(OIDV2DeviceTests.digest(7)),
@@ -51,10 +51,10 @@ struct OIDV2DeviceTests {
     @Test func `membership proof matches the TypeScript browser device statement transcript`() throws {
         let device = try OIDV2Device(edSeed: self.edSeed, mlSeed: self.mlSeed)
         let context = Context(
-            role: .owner, clawID: "claw-a", generation: "g1", rootPin: Self.digest(5), accountID: "acct-a")
+            role: .owner, auroID: "auro-a", generation: "g1", rootPin: Self.digest(5), accountID: "acct-a")
         let statement = JSON.object([
             "v": .integer(2), "kind": .string("membership-mutation"), "method": .string("oId.membership"),
-            "clawId": .string("claw-a"), "generation": .string("g1"), "bindingDigest": .string(Self.digest(6)),
+            "auroId": .string("auro-a"), "generation": .string("g1"), "bindingDigest": .string(Self.digest(6)),
             "role": .string("owner"), "accountId": .string("acct-a"), "grantId": .string("grant-a"),
             "peerKey": .string(Self.peer), "revision": .integer(3), "digest": .string(Self.digest(8)),
             "operationId": .string("op-a"), "expiresAtMs": .integer(120_001), "target": .null,
@@ -105,7 +105,7 @@ struct OIDV2DeviceTests {
             request["role"] = .string(role.rawValue)
             let context = Context(
                 role: role,
-                clawID: "claw-a",
+                auroID: "auro-a",
                 generation: "g1",
                 rootPin: fixture.context.rootPin,
                 accountID: "acct-a")
@@ -123,7 +123,7 @@ struct OIDV2DeviceTests {
 
     private func message(keys: JSON, purpose: String, payload: Data, role: Context.Role = .member) -> Data {
         let body = JSON.object([
-            "clawId": .string("claw-a"), "generation": .string("g1"), "keys": keys,
+            "auroId": .string("auro-a"), "generation": .string("g1"), "keys": keys,
             "payload": .string(Identity.base64URL(payload)), "profile": .string("Ed25519+ML-DSA-87"),
             "purpose": .string(purpose), "role": .string(role.rawValue), "v": .integer(2),
         ])
@@ -182,14 +182,14 @@ struct OIDV2DeviceTests {
             "expected", "keys", "proof", "deviceSha256", "recoverySha256",
         ])
         var expected = try #require(vector["expected"]).fields([
-            "accountId", "clawId", "generation", "role", "rootPin", "challenge", "recoveryKey", "requestDigest",
+            "accountId", "auroId", "generation", "role", "rootPin", "challenge", "recoveryKey", "requestDigest",
         ])
         let enrollment = Enrollment(synthetic: true)
         let device = try OIDV2Device(edSeed: self.edSeed, mlSeed: self.mlSeed)
         let key = try OIDV2Device.recoveryKey(kit: enrollment.kit, context: enrollment.context)
         #expect(device.keys == vector["keys"])
         #expect(expected["recoveryKey"] == .string(key))
-        for name in ["clawId", "generation", "role"] {
+        for name in ["auroId", "generation", "role"] {
             expected[name] = nil
         }
         expected["kind"] = .string("client-recovery-enrollment")
@@ -290,7 +290,7 @@ struct OIDV2DeviceTests {
         let request = enrollment.request(keys: device.keys, recoveryKey: key)
         let pair = try device.keys.fields(["ed25519", "mlDsa87"])
         let changes: [(String, JSON?)] = try [
-            ("accountId", .string("acct-b")), ("clawId", .string("claw-b")), ("generation", .string("g2")),
+            ("accountId", .string("acct-b")), ("auroId", .string("auro-b")), ("generation", .string("g2")),
             ("role", .string("owner")), ("rootPin", .string(Self.digest(9))), ("recoveryKey", pair["mlDsa87"]),
             ("keys", .object(["ed25519": .string(Self.digest(9)), "mlDsa87": #require(pair["mlDsa87"])])),
             ("keys", .object(["ed25519": #require(pair["ed25519"]), "mlDsa87": .string(key)])),

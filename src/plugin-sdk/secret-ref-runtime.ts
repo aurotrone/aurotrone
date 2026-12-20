@@ -1,10 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createInterface } from "node:readline/promises";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { createSecretFileAtomic } from "@o/fs-safe/secret";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { createSecretFileAtomic } from "@aurotrone/fs-safe/secret";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginIntegrationSecretProviderConfig } from "../config/types.secrets.js";
 import {

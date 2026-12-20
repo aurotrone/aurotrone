@@ -182,7 +182,7 @@ describe("consumer dispatch contract", () => {
     (workflow, title) => {
       const source = readFileSync(path.resolve(".github/workflows", workflow), "utf8");
       expect(source).toContain(`format('${title}', inputs.request_id)`);
-      expect(source).toMatch(/context.actor [!=]== "clawsweeper\[bot\]"/);
+      expect(source).toMatch(/context.actor [!=]== "aurosweeper\[bot\]"/);
     },
   );
 });

@@ -21,7 +21,7 @@ export function changelogEntryPath(version) {
 }
 
 function changelogRecordPath(version) {
-  return `CHANGELOG/records/${normalizeVersion(version)}.md`;
+  return `CHANGELOG.md${normalizeVersion(version)}.md`;
 }
 
 export function isReleaseChangelogPath(file, { version } = {}) {
@@ -376,7 +376,7 @@ function renderIndex(releases, hasDuplicates = false) {
     "",
     ...releases.map(
       (version) =>
-        `- [${version}](${changelogEntryPath(version)}) · [Raw](https://github.com/o/o/raw/refs/heads/main/${changelogEntryPath(version)})`,
+        `- [${version}](${changelogEntryPath(version)}) · [Raw](https://github.com/aurotrone/aurotrone/raw/refs/heads/main/${changelogEntryPath(version)})`,
     ),
     ...(hasDuplicates
       ? [
@@ -504,7 +504,7 @@ export function splitChangelog({ rootDir, check = false }) {
   const result = {
     sections: parsed.length,
     releases: releases.length,
-    records: [...artifacts.keys()].filter((name) => name.startsWith("CHANGELOG/records/")).length,
+    records: [...artifacts.keys()].filter((name) => name.startsWith("CHANGELOG.md")).length,
     duplicates,
   };
   if (!check) {

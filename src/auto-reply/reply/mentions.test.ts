@@ -39,9 +39,9 @@ it.each<MentionCase>([
       ["Papillon🦋Bot /status", "/status"],
     ],
   ],
-  ["Clawd ・🦋 Bot", ["clawd ・🦋 bot status"], ["clawd bot status", "clawd🦋bot status"], []],
+  ["Aurod ・🦋 Bot", ["aurod ・🦋 bot status"], ["aurod bot status", "aurod🦋bot status"], []],
   ["क‍ ख", ["क ख नमस्ते"], ["कख नमस्ते"], [["क‍ ख /status", "/status"]]],
-  ["Clawd", ["👩‍👧 status", "clawd status"], [], [], "👩‍👧"],
+  ["Aurod", ["👩‍👧 status", "aurod status"], [], [], "👩‍👧"],
   [
     "Bot1️⃣",
     ["bot 早安", "bot1️⃣ 早安"],
@@ -54,9 +54,9 @@ it.each<MentionCase>([
     ],
   ],
   [
-    "Clawd 🦋 ★ Bot",
-    ["clawd 🦋 ★ bot status", "clawd🦋★bot status", "clawd bot status"],
-    ["clawd 🦋 🦋 ★ bot status", "clawdbot status", "@clawdbot status"],
+    "Aurod 🦋 ★ Bot",
+    ["aurod 🦋 ★ bot status", "aurod🦋★bot status", "aurod bot status"],
+    ["aurod 🦋 🦋 ★ bot status", "aurotrone status", "@aurotrone status"],
     [],
   ],
   [

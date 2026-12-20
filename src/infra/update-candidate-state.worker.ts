@@ -206,7 +206,7 @@ async function inspectCandidateState(input: UpdateStateInspectionInput): Promise
 }
 
 if (parentPort) {
-  const { assertDirectoryIdentitySync } = await import("@o/fs-safe/advanced");
+  const { assertDirectoryIdentitySync } = await import("@aurotrone/fs-safe/advanced");
   const { root } = await import("./fs-safe.js");
   const { copyUpdateCandidatePluginFile } = await import("./update-candidate-plugin-file.js");
   const { hashFileMutationSnapshotSync } = await import("./file-descriptor.js");

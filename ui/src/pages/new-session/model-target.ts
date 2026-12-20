@@ -1,4 +1,4 @@
-import type { ChatAccountSelection } from "@o/gateway-protocol";
+import type { ChatAccountSelection } from "@aurotrone/gateway-protocol";
 import type {
   CyberAccessProgram,
   FastMode,

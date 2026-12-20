@@ -1,8 +1,8 @@
-import { defaultLlmRuntime } from "@o/ai/internal/runtime";
+import { defaultLlmRuntime } from "@aurotrone/ai/internal/runtime";
 import {
   createOpenAICompletionsTransportStreamFn,
   type buildOpenAICompletionsParams,
-} from "@o/ai/transports";
+} from "@aurotrone/ai/transports";
 import { afterEach, expect, it, vi } from "vitest";
 import { makeTextToolResult } from "../../../../test/helpers/text-tool-result.js";
 import { bindStreamLlmRuntime } from "../../../llm/model-runtime-binding.js";

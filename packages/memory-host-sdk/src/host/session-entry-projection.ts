@@ -2,9 +2,9 @@ import { createHash, type Hash } from "node:crypto";
 import {
   asOptionalObjectRecord,
   asOptionalRecord,
-} from "@o/normalization-core/record-coerce";
-import { readStringValue } from "@o/normalization-core/string-coerce";
-import { avoidTrailingHighSurrogateBreak } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/record-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
+import { avoidTrailingHighSurrogateBreak } from "@aurotrone/normalization-core/utf16-slice";
 import type { SessionResetRecallCutoff } from "./session-reset-recall.js";
 import type { MemoryEntryProvenance } from "./types.js";
 

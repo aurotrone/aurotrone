@@ -6,18 +6,18 @@ import {
 } from "../../../packages/o-id-protocol/src/index.js";
 import { restoreMocksAndTimers } from "../../test-utils/mock-cleanup.js";
 import { applyMailboxMessage, createMailboxSink } from "./mailbox-reader.js";
-import { linkedClaw, memoryStore, nowSeconds, serviceFor } from "./o-id.test-support.js";
+import { linkedAuro, memoryStore, nowSeconds, serviceFor } from "./o-id.test-support.js";
 
 afterEach(restoreMocksAndTimers);
 
 async function setup() {
   const store = memoryStore();
-  const claw = await linkedClaw(store);
-  await claw.authority.recordDiscovery({ owner_account_id: "owner" });
+  const auro = await linkedAuro(store);
+  await auro.authority.recordDiscovery({ owner_account_id: "owner" });
   const peer = formatIrohEndpointKey(new Uint8Array(32).fill(42));
   expect(
-    await claw.authority.submit(
-      await claw.sign({
+    await auro.authority.submit(
+      await auro.sign({
         op: "add",
         account_id: "member",
         role: "viewer",
@@ -33,12 +33,12 @@ async function setup() {
     email: "member@example.test",
   });
   const sink = {
-    ...createMailboxSink(claw.authority, claw.clawId),
-    submit: vi.fn((statement: unknown) => claw.authority.submit(statement, "mailbox")),
+    ...createMailboxSink(auro.authority, auro.auroId),
+    submit: vi.fn((statement: unknown) => auro.authority.submit(statement, "mailbox")),
   };
   const mail = (id = "a".repeat(32)): MailboxMessage => ({
     message_id: "mail",
-    claw_id: claw.clawId,
+    auro_id: auro.auroId,
     to: "gateway",
     from: {
       account_id: "member",
@@ -60,7 +60,7 @@ async function setup() {
     },
   });
   return {
-    claw,
+    auro,
     store,
     sink,
     mail,
@@ -72,10 +72,10 @@ describe("member browser Inbox metadata", () => {
   it("projects only current member display, admits nothing, and retires only the matching request", async () => {
     const h = await setup();
     const save = vi.spyOn(h.store.profiles, "save");
-    const before = structuredClone(h.claw.authority.current()!.authority);
+    const before = structuredClone(h.auro.authority.current()!.authority);
     const changed = vi.fn();
-    h.claw.authority.onPeopleChanged(changed);
-    const { service } = serviceFor(h.claw.authority);
+    h.auro.authority.onPeopleChanged(changed);
+    const { service } = serviceFor(h.auro.authority);
     try {
       const message = h.mail();
       expect(await h.deliver(message)).toMatchObject([{ ok: true, events: [] }]);
@@ -92,7 +92,7 @@ describe("member browser Inbox metadata", () => {
           expiresAt: message.received_at + 1800,
         },
       ]);
-      expect(h.claw.authority.current()!.authority).toEqual(before);
+      expect(h.auro.authority.current()!.authority).toEqual(before);
       expect(await service.resetImpact("local_operator")).toMatchObject({ pendingApprovals: 1 });
       expect(save).not.toHaveBeenCalled();
       expect(h.sink.submit).not.toHaveBeenCalled();
@@ -114,7 +114,7 @@ describe("member browser Inbox metadata", () => {
       expect((await service.linkStatus()).browserRequests).toEqual([]);
       expect(await service.resetImpact("local_operator")).toMatchObject({ pendingApprovals: 0 });
       expect(await h.deliver(message)).toMatchObject([{ ok: false, code: "replayed" }]);
-      expect(h.claw.authority.current()!.authority).toEqual(before);
+      expect(h.auro.authority.current()!.authority).toEqual(before);
     } finally {
       await service.stop();
     }
@@ -125,7 +125,7 @@ describe("member browser Inbox metadata", () => {
     const write = vi.spyOn(h.store, "write");
     const base = h.mail();
     const invalid = [
-      { ...base, claw_id: "f".repeat(32) },
+      { ...base, auro_id: "f".repeat(32) },
       { ...base, to: "owners" },
       { ...base, received_at: nowSeconds() + 1 },
       { ...base, payload: { ...base.payload, expires_at: nowSeconds() + 1801 } },
@@ -140,12 +140,12 @@ describe("member browser Inbox metadata", () => {
     expect(write).not.toHaveBeenCalled();
     expect(await h.deliver(base)).toMatchObject([{ ok: true }]);
     expect(
-      await h.claw.authority.submit(
-        await h.claw.sign({ op: "remove", account_id: "member" }),
+      await h.auro.authority.submit(
+        await h.auro.sign({ op: "remove", account_id: "member" }),
         "tunnel",
       ),
     ).toMatchObject({ ok: true });
-    expect(h.claw.authority.current()?.member_browser_requests).toEqual({});
+    expect(h.auro.authority.current()?.member_browser_requests).toEqual({});
     write.mockClear();
     expect(await h.deliver(base)).toMatchObject([{ ok: false, code: "not_member" }]);
     expect(write).not.toHaveBeenCalled();
@@ -153,7 +153,7 @@ describe("member browser Inbox metadata", () => {
 
   it("bounds replacement and cancellation history and keeps expiry on the local People clock", async () => {
     const h = await setup();
-    const { service } = serviceFor(h.claw.authority);
+    const { service } = serviceFor(h.auro.authority);
     const start = nowSeconds();
     try {
       for (const char of ["a", "b", "c"]) {
@@ -177,7 +177,7 @@ describe("member browser Inbox metadata", () => {
       vi.spyOn(Date, "now").mockReturnValue((start + 1801) * 1000);
       const message = h.mail("d".repeat(32));
       expect(await h.deliver(message)).toMatchObject([{ ok: true }]);
-      expect(h.claw.authority.nextPeopleExpiry()).toBe(start + 3601);
+      expect(h.auro.authority.nextPeopleExpiry()).toBe(start + 3601);
       vi.spyOn(Date, "now").mockReturnValue((start + 3601) * 1000);
       expect((await service.linkStatus()).browserRequests).toEqual([]);
       expect(await h.deliver(message)).toMatchObject([{ ok: false, code: "expired" }]);
@@ -190,18 +190,18 @@ describe("member browser Inbox metadata", () => {
     const h = await setup();
     const message = h.mail();
     expect(await h.deliver(message)).toMatchObject([{ ok: true }]);
-    const seq = h.claw.authority.current()!.authority!.seq;
-    const approved = await h.claw.sign({
+    const seq = h.auro.authority.current()!.authority!.seq;
+    const approved = await h.auro.sign({
       op: "add_member_device",
       account_id: "member",
       label: "Approved browser",
       peer_key: formatIrohEndpointKey(new Uint8Array(32).fill(9)),
       device_pub: formatEd25519PublicKey(new Uint8Array(32).fill(7)),
     });
-    expect(await h.claw.authority.submit(approved, "tunnel")).toMatchObject({ ok: true });
-    expect(h.claw.authority.current()?.member_browser_requests?.member?.notice).toBeNull();
+    expect(await h.auro.authority.submit(approved, "tunnel")).toMatchObject({ ok: true });
+    expect(h.auro.authority.current()?.member_browser_requests?.member?.notice).toBeNull();
     expect(await h.deliver(message)).toMatchObject([{ ok: false, code: "replayed" }]);
-    expect(h.claw.authority.current()!.authority!.seq).toBe(seq + 1);
+    expect(h.auro.authority.current()!.authority!.seq).toBe(seq + 1);
     const delayed = h.mail("b".repeat(32));
     expect(
       await h.deliver({
@@ -210,7 +210,7 @@ describe("member browser Inbox metadata", () => {
       } as MailboxMessage),
     ).toMatchObject([{ ok: true }]);
     expect(await h.deliver(delayed)).toMatchObject([{ ok: false, code: "replayed" }]);
-    expect(h.claw.authority.current()!.authority!.seq).toBe(seq + 1);
+    expect(h.auro.authority.current()!.authority!.seq).toBe(seq + 1);
   });
 
   it("remembers an early terminal result through delayed delivery without renewing or charging the request budget", async () => {
@@ -224,7 +224,7 @@ describe("member browser Inbox metadata", () => {
     } as MailboxMessage;
     vi.setSystemTime((start + 600) * 1000);
     expect(await h.deliver(terminal)).toMatchObject([{ ok: true }]);
-    const retained = structuredClone(h.claw.authority.current()?.member_browser_requests);
+    const retained = structuredClone(h.auro.authority.current()?.member_browser_requests);
     const write = vi.spyOn(h.store, "write");
     vi.setSystemTime((start + 900) * 1000);
     expect(await h.deliver(terminal)).toMatchObject([{ ok: true }]);
@@ -237,7 +237,7 @@ describe("member browser Inbox metadata", () => {
     ).toMatchObject([{ ok: true }]);
     expect(await h.deliver(message)).toMatchObject([{ ok: false, code: "replayed" }]);
     expect(write).not.toHaveBeenCalled();
-    expect(h.claw.authority.current()?.member_browser_requests).toEqual(retained);
+    expect(h.auro.authority.current()?.member_browser_requests).toEqual(retained);
     expect(retained?.member).toMatchObject({
       notice: null,
       recent: [],
@@ -261,7 +261,7 @@ describe("member browser Inbox metadata", () => {
       expect(await h.deliver(h.mail(char.repeat(32)))).toMatchObject([{ ok: true }]);
     }
     const recent = structuredClone(
-      h.claw.authority.current()?.member_browser_requests?.member?.recent,
+      h.auro.authority.current()?.member_browser_requests?.member?.recent,
     );
     vi.setSystemTime((start + 100) * 1000);
     for (const char of ["d", "e", "f", "0", "1"]) {
@@ -273,7 +273,7 @@ describe("member browser Inbox metadata", () => {
         } as MailboxMessage),
       ).toMatchObject([{ ok: true }]);
     }
-    const entry = h.claw.authority.current()?.member_browser_requests?.member;
+    const entry = h.auro.authority.current()?.member_browser_requests?.member;
     expect(entry).toMatchObject({
       recent,
       notice: { requestId: "c".repeat(32) },
@@ -301,14 +301,14 @@ describe("member browser Inbox metadata", () => {
         payload: { ...matching.payload, action: "cancel" },
       } as MailboxMessage),
     ).toMatchObject([{ ok: true }]);
-    expect(h.claw.authority.current()?.member_browser_requests?.member?.notice).toBeNull();
+    expect(h.auro.authority.current()?.member_browser_requests?.member?.notice).toBeNull();
     vi.setSystemTime((start + 1801) * 1000);
     expect(await h.deliver(h.mail("0".repeat(32)))).toMatchObject([
       { ok: false, code: "rate_limited" },
     ]);
     vi.setSystemTime((start + 1901) * 1000);
     expect(await h.deliver(h.mail("2".repeat(32)))).toMatchObject([{ ok: true }]);
-    expect(h.claw.authority.current()?.member_browser_requests?.member).toMatchObject({
+    expect(h.auro.authority.current()?.member_browser_requests?.member).toMatchObject({
       terminal: [],
       blockedUntil: null,
     });
@@ -317,18 +317,18 @@ describe("member browser Inbox metadata", () => {
   it("invalidates People at notice expiry without any signed authority change", async () => {
     vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
     const h = await setup();
-    const { service } = serviceFor(h.claw.authority);
+    const { service } = serviceFor(h.auro.authority);
     try {
       await service.linkStatus();
       const changed = vi.fn();
       service.onPeopleChanged(changed);
-      const before = structuredClone(h.claw.authority.current()!.authority);
+      const before = structuredClone(h.auro.authority.current()!.authority);
       expect(await h.deliver(h.mail())).toMatchObject([{ ok: true }]);
       expect(changed).toHaveBeenCalledOnce();
       await vi.advanceTimersByTimeAsync(1800_000);
       expect(changed).toHaveBeenCalledTimes(2);
       expect((await service.linkStatus()).browserRequests).toEqual([]);
-      expect(h.claw.authority.current()!.authority).toEqual(before);
+      expect(h.auro.authority.current()!.authority).toEqual(before);
     } finally {
       await service.stop();
     }

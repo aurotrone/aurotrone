@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import type { messagingApi } from "@line/bot-sdk";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { listenOnLoopback } from "../../test-support/hanging-loopback-server.js";
 import { createActionCard, createImageCard } from "./flex-templates/basic-cards.js";

@@ -2,7 +2,7 @@ import {
   extractErrorCode,
   formatErrorMessage,
   readErrorName,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import {
   attachInternalToolExecutionPreparer,
   copyInternalToolResultState,

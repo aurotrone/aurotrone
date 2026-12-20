@@ -1,6 +1,6 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   ErrorCodes,
   errorShape,

@@ -4,7 +4,7 @@ import type {
   WorkboardClaim,
   WorkboardExecution,
   WorkboardMetadata,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import {
   isFutureDateTimestampMs,
   MAX_DATE_TIMESTAMP_MS,

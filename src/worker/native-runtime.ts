@@ -6,10 +6,10 @@ import {
   type Model,
   type SimpleStreamOptions,
   type StreamFn,
-} from "@o/ai";
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
-import { isCredentialFieldName } from "@o/ai/internal/shared";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
+} from "@aurotrone/ai";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
+import { isCredentialFieldName } from "@aurotrone/ai/internal/shared";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
 import { z } from "zod";
 import {
   NativeRuntimeConfigSchema,

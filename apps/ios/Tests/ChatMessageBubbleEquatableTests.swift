@@ -158,7 +158,7 @@ struct ChatMessageBubbleEquatableTests {
         let gateway = GatewayStateFixture()
         let message = Self.message(text: """
         [First](https://example.com/one) and [second](https://example.com/two), \
-        [GitHub](https://github.com/o/o), [session](https://gateway.example.com/chat/main).
+        [GitHub](https://github.com/aurotrone/aurotrone), [session](https://gateway.example.com/chat/main).
         """)
         let window = Self.host(Self.bubble(message: message).equatable()
             .environment(\.AurotroneChatGateway, gateway.resources))

@@ -1,5 +1,5 @@
 /** @vitest-environment node */
-import { PROTOCOL_VERSION } from "@o/gateway-client/browser";
+import { PROTOCOL_VERSION } from "@aurotrone/gateway-client/browser";
 import { expect, it, vi } from "vitest";
 import { startConnect, useHandshakeHarness } from "./gateway-handshake.test-support.ts";
 import { GatewayRequestError } from "./gateway.ts";

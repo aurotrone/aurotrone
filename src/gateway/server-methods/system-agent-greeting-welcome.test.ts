@@ -1,5 +1,5 @@
 import "./system-agent-transcript.mocks.test-support.js";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { withGatewayToolCallerIdentity } from "../../agents/tools/gateway-caller-context.js";
 import { resetCommandQueueStateForTest } from "../../process/command-queue.test-support.js";

@@ -1,4 +1,4 @@
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
 import {
   prepareSessionSourceEffect,
   type SessionSourceAssertion,

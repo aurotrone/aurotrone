@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import type { SessionReactionsListResult } from "../../packages/gateway-protocol/src/schema/sessions-reactions.js";
 import type {

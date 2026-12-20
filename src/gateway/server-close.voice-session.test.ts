@@ -1,8 +1,8 @@
 import { DatabaseSync } from "node:sqlite";
 import "../test-utils/prepare-compiled-subprocesses.js";
 import { setImmediate as nextEventLoopTurn } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { expect, it, vi } from "vitest";
 import {
   awaitGateBeforeSettlement,

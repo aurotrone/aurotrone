@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { getActivePluginRegistry } from "../plugins/runtime.js";
 import { createPluginToolMetadataLookup, getPluginToolMeta } from "../plugins/tool-metadata.js";
 import { isAgentToolExecutionAvailable } from "./agent-tool-availability.js";

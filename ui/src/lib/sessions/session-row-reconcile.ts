@@ -1,8 +1,8 @@
 import {
   asNullableRecord as recordOrNull,
   isStringArray,
-} from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString as stringValue } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString as stringValue } from "@aurotrone/normalization-core/string-coerce";
 import type { GatewaySessionRow, SessionRunStatus } from "../../api/types.ts";
 import { isSessionRunStateActive } from "../session-run-state.ts";
 import { sessionMatchesArchivedFilter, type SessionArchivedFilter } from "./navigation.ts";

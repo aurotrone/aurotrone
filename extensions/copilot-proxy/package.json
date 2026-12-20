@@ -1,11 +1,11 @@
 {
-  "name": "@o/copilot-proxy",
+  "name": "@aurotrone/copilot-proxy",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone Copilot Proxy provider plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

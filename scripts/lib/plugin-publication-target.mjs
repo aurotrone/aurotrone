@@ -3,6 +3,6 @@ export function isPluginPublicationEnabled(packageJson, target) {
     packageJson.aurotrone?.build?.bundledDist !== true &&
     (target === "npm"
       ? packageJson.aurotrone?.release?.publishToNpm === true
-      : packageJson.aurotrone?.release?.publishToClawHub === true)
+      : packageJson.aurotrone?.release?.publishToAuroHub === true)
   );
 }

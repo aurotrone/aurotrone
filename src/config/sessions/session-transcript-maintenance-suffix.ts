@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionTranscriptMaintenanceCheckpoint } from "./session-transcript-hydration.types.js";
 import { projectSessionTranscriptReportFacts } from "./session-transcript-report-facts.js";
 

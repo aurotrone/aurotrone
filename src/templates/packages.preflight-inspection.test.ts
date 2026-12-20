@@ -1,8 +1,8 @@
 import { lstat } from "node:fs/promises";
 import { join } from "node:path";
-import { tempWorkspace } from "@o/fs-safe/temp";
+import { tempWorkspace } from "@aurotrone/fs-safe/temp";
 import { describe, expect, it, vi } from "vitest";
-import type { installPluginFromClawHub } from "../plugins/clawhub.js";
+import type { installPluginFromAuroHub } from "../plugins/aurohub.js";
 import {
   testPluginPackage as pluginPackage,
   testPluginProbe,
@@ -11,13 +11,13 @@ import {
 import { preflightTemplatePackage } from "./packages.js";
 import { emptyPluginCapabilityEvidence } from "./packages.test-support.js";
 
-vi.mock("@o/fs-safe/temp", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/temp")>();
+vi.mock("@aurotrone/fs-safe/temp", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/temp")>();
   return { ...actual, tempWorkspace: vi.fn(actual.tempWorkspace) };
 });
 
 const { integrity } = pluginPackage;
-type Probe = typeof installPluginFromClawHub;
+type Probe = typeof installPluginFromAuroHub;
 type PluginProbe = Extract<Awaited<ReturnType<Probe>>, { ok: true }>;
 const pluginProbe = (overrides: Partial<PluginProbe> = {}) =>
   testPluginProbe({
@@ -133,7 +133,7 @@ describe("preflightTemplatePackage isolated plugin inspection", () => {
     let cleanupFailureInjected = false;
     vi.mocked(tempWorkspace).mockImplementationOnce(async (options) => {
       const actual =
-        await vi.importActual<typeof import("@o/fs-safe/temp")>("@o/fs-safe/temp");
+        await vi.importActual<typeof import("@aurotrone/fs-safe/temp")>("@aurotrone/fs-safe/temp");
       const workspace = await actual.tempWorkspace(options);
       const cleanup = workspace.cleanup.bind(workspace);
       workspace.cleanup = async () => {

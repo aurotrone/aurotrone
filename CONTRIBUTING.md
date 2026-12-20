@@ -47,13 +47,13 @@ A bug-fix PR needs one of:
 
 How you found the bug doesn't matter; whether it fails for real does. PRs with neither are closed without review, however correct the code is.
 
-Do not guess who to tag. Let issue forms, labels/automation, and `.github/CODEOWNERS` route the work. Mention a maintainer only when an owned path or documented responsibility is directly relevant and you need a decision; otherwise rely on normal review. For coordinated change sets, ask in **#clawtributors** before opening more than the PR limit.
+Do not guess who to tag. Let issue forms, labels/automation, and `.github/CODEOWNERS` route the work. Mention a maintainer only when an owned path or documented responsibility is directly relevant and you need a decision; otherwise rely on normal review. For coordinated change sets, ask in **#aurotributors** before opening more than the PR limit.
 
 ## PR Limits
 
 We cap at **20 open PRs per author**. If you exceed this, the `r: too-many-prs` label is added and your PR is auto-closed. This is a hard limit.
 
-For coordinated change sets that genuinely need more than 20 PRs, join the **#clawtributors** channel in Discord and talk to maintainers first.
+For coordinated change sets that genuinely need more than 20 PRs, join the **#aurotributors** channel in Discord and talk to maintainers first.
 
 ## Source dependencies
 
@@ -107,7 +107,7 @@ must declare their own development dependencies rather than rely on hoisting.
   - **Why:** The check already knows the package name, so it can report it alongside the failure.
   - **Evidence:** A local failure fixture produced a summary naming the expected package. The hosted release job was not run; its displayed summary is unverified.
 
-- When ClawSweeper, Barnacle, or a maintainer asks for more context or evidence, edit the PR description instead of only replying in a new comment. Keep **What Problem This Solves**, **User Impact**, **Why This Change Was Made**, and **Evidence** current; a short comment can point reviewers to the update, but the PR body should remain the durable explanation for maintainers and bots.
+- When AuroSweeper, Barnacle, or a maintainer asks for more context or evidence, edit the PR description instead of only replying in a new comment. Keep **What Problem This Solves**, **User Impact**, **Why This Change Was Made**, and **Evidence** current; a short comment can point reviewers to the update, but the PR body should remain the durable explanation for maintainers and bots.
 - Keep PRs takeover-ready: open them from a branch maintainers can push to. For fork PRs, leave GitHub's **Allow edits by maintainers** option enabled so maintainers can finish urgent fixes or merge prep when needed. If GitHub shows **Allow edits and access to secrets by maintainers**, enable it only when that workflow/secrets access is acceptable and say so in the PR.
 - Do not edit the generated `CHANGELOG.md` index or release-owned `CHANGELOG/**` entries and contribution records in normal PRs or at merge. Initial changelogs are generated at release time from merged PRs and commits; keep release-note context in PR bodies or commit messages until then. Explicit release-docs publication changes follow the [release artifact procedure](.agents/skills/aurotrone-changelog-update/SKILL.md#post-release-docs-mirrors).
 - Run focused tests for touched code (`pnpm test <file> --maxWorkers=1`) and targeted typecheck, lint, and format checks. Build when the change affects build output or package boundaries. Open a ready PR once required builds and focused proof pass; PR CI runs the full suite. When build capacity is unavailable, follow the [draft/CI proof policy](.agents/skills/aurotrone-testing/SKILL.md#proof-policy) before publication. A draft does not waive the build.
@@ -126,7 +126,7 @@ must declare their own development dependencies rather than rely on hoisting.
   - `node --import tsx scripts/check-sdk-package-extension-import-boundary.mts --json` for `src/plugin-sdk/**` and `packages/**`
   - `node --import tsx scripts/check-test-helper-extension-import-boundary.mts --json` for `test/helpers/**`
 - Shared test helpers must use `src/test-utils/bundled-plugin-public-surface.ts` instead of repo-relative `extensions/**` imports. Keep plugin-local deep mocks inside the owning bundled plugin package.
-- Local review is strongly encouraged for contributors: use autoreview or optional local ClawSweeper. Follow the [local review route](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/pull-request-review-flow.md#local-review-before-a-pr) for public setup, maintainer requirements, and review evidence. Address actionable findings before asking for review.
+- Local review is strongly encouraged for contributors: use autoreview or optional local AuroSweeper. Follow the [local review route](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/pull-request-review-flow.md#local-review-before-a-pr) for public setup, maintainer requirements, and review evidence. Address actionable findings before asking for review.
 - Do not submit refactor-only PRs unless a maintainer explicitly requested that refactor for an active fix or deliverable.
 - Do not submit test or CI-config fixes for failures already red on `main` CI. If a failure is already visible in the [main branch CI runs](https://github.com/aurotrone/aurotrone/actions), it's a known issue the Maintainer team is tracking, and a PR that only addresses those failures will be closed automatically. If you spot a _new_ regression not yet shown in main CI, report it as an issue first.
 - Do not submit test-only PRs that just try to make known `main` CI failures pass. Test changes are acceptable when they are required to validate a new fix or cover new behavior in the same PR.
@@ -238,7 +238,7 @@ enforcement: bypassing or disabling hooks also bypasses this check.
 
 ## Review Conversations Are Author-Owned
 
-After your PR receives Barnacle, ClawSweeper, or maintainer feedback, read the [pull request review flow](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/pull-request-review-flow.md) for how to interpret rank-up moves, proof guidance, re-review requests, and review conversation follow-up.
+After your PR receives Barnacle, AuroSweeper, or maintainer feedback, read the [pull request review flow](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/pull-request-review-flow.md) for how to interpret rank-up moves, proof guidance, re-review requests, and review conversation follow-up.
 
 ## Control UI
 
@@ -256,7 +256,7 @@ Please include in your PR:
 - [ ] Include a concise **Evidence** section with the most useful validation. Reviewers will inspect the code, tests, and CI rather than relying on the PR body alone.
 - [ ] Confirm you understand what the code does
 - [ ] Follow the [local review route](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/pull-request-review-flow.md#local-review-before-a-pr), address actionable findings, and record the outcome or unavailable-tool gap
-- [ ] Follow the [pull request review flow](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/pull-request-review-flow.md) after Barnacle, ClawSweeper, or maintainer feedback
+- [ ] Follow the [pull request review flow](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/pull-request-review-flow.md) after Barnacle, AuroSweeper, or maintainer feedback
 
 AI PRs are first-class citizens here and follow the same quality and review standards as any other PR.
 
@@ -266,7 +266,7 @@ We are currently prioritizing:
 
 - **Stability**: Fixing edge cases in channel connections (WhatsApp/Telegram).
 - **UX**: Improving the onboarding wizard and error messages.
-- **Skills**: For skill contributions, head to [ClawHub](https://clawhub.ai/) — the community hub for Aurotrone skills.
+- **Skills**: For skill contributions, head to [AuroHub](https://aurohub.ai/) — the community hub for Aurotrone skills.
 - **Performance**: Optimizing token usage and compaction logic.
 
 Check the [GitHub Issues](https://github.com/aurotrone/aurotrone/issues) for
@@ -302,7 +302,7 @@ We take security reports seriously. Report vulnerabilities directly to the repos
 - **macOS desktop app** — [aurotrone/aurotrone](https://github.com/aurotrone/aurotrone) (apps/macos)
 - **iOS app** — [aurotrone/aurotrone](https://github.com/aurotrone/aurotrone) (apps/ios)
 - **Android app** — [aurotrone/aurotrone](https://github.com/aurotrone/aurotrone) (apps/android)
-- **ClawHub** — [aurotrone/clawhub](https://github.com/aurotrone/clawhub)
+- **AuroHub** — [aurotrone/aurohub](https://github.com/aurotrone/aurohub)
 
 For issues that don't fit a specific repo, or if you're unsure, email **security@aurotrone.eu.cc** and we'll route it.
 

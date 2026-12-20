@@ -10,8 +10,8 @@ import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.i18n.NativeStringResources
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.content.Context
 import android.graphics.Bitmap
 import android.provider.Settings
@@ -81,7 +81,7 @@ class SidebarCollapsibleHeaderTest {
       composeRule.setContent {
         if (mounted.value) {
           DeviceConfigurationOverride(DeviceConfigurationOverride.FontScale(2f)) {
-            ClawDesignTheme {
+            AuroDesignTheme {
               OSidebar(
                 viewModel = model,
                 agents = emptyList(),
@@ -155,12 +155,12 @@ class SidebarCollapsibleHeaderTest {
       )
     try {
       composeRule.setContent {
-        ClawDesignTheme {
+        AuroDesignTheme {
           Column(Modifier.width(280.dp).verticalScroll(rememberScrollState())) {
             SidebarCollapsibleHeader(
               label = nativeString("Recent"),
               expanded = expanded.value,
-              palette = sidebarPalette(ClawTheme.colors),
+              palette = sidebarPalette(AuroTheme.colors),
               attention = if (expanded.value) null else attention,
               onClick = {
                 toggleCount++

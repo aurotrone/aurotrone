@@ -16,7 +16,7 @@ pub(crate) const PROGRESS_EVENT: &str = "updater://progress";
 pub(crate) const READY_EVENT: &str = "updater://ready";
 pub(crate) const ERROR_EVENT: &str = "updater://error";
 
-const RELEASE_URL: &str = "https://github.com/o/o/releases/latest";
+const RELEASE_URL: &str = "https://github.com/aurotrone/aurotrone/releases/latest";
 const AUTO_CHECK_DELAY: Duration = Duration::from_secs(3);
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -624,7 +624,7 @@ mod tests {
 
     #[test]
     fn release_page_open_reports_only_rejection_with_safe_copy() {
-        const URL: &str = "https://github.com/o/o/releases/latest";
+        const URL: &str = "https://github.com/aurotrone/aurotrone/releases/latest";
         let notices = std::cell::RefCell::new(Vec::new());
         let notify = |title: &str, body: &str| {
             notices
@@ -681,7 +681,7 @@ mod tests {
             serde_json::json!({
                 "version": "2099.1.1",
                 "notes": null,
-                "releaseUrl": "https://github.com/o/o/releases/latest",
+                "releaseUrl": "https://github.com/aurotrone/aurotrone/releases/latest",
             }),
         );
         println!("X5_RELEASE_PAYLOAD={payload}");

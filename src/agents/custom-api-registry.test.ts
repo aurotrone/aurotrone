@@ -1,7 +1,7 @@
-import { createApiRegistry, createLlmRuntime } from "@o/ai";
-import { getEventStreamCompletion } from "@o/ai/internal/runtime";
-import { resetApiProviders } from "@o/ai/providers";
-import type { AssistantMessageEvent, StreamFn } from "@o/llm-core";
+import { createApiRegistry, createLlmRuntime } from "@aurotrone/ai";
+import { getEventStreamCompletion } from "@aurotrone/ai/internal/runtime";
+import { resetApiProviders } from "@aurotrone/ai/providers";
+import type { AssistantMessageEvent, StreamFn } from "@aurotrone/llm-core";
 import { expect, it, vi } from "vitest";
 import { collect } from "../../test/helpers/async-iterable.js";
 import { createAssistantMessageEventStream } from "../llm/utils/event-stream.js";

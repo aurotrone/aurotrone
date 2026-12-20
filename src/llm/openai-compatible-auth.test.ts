@@ -1,5 +1,5 @@
-import { getAiTransportHost, runWithAiTransportHost, type Context } from "@o/ai";
-import { streamOpenAICompletions, streamOpenAIResponses } from "@o/ai/internal/openai";
+import { getAiTransportHost, runWithAiTransportHost, type Context } from "@aurotrone/ai";
+import { streamOpenAICompletions, streamOpenAIResponses } from "@aurotrone/ai/internal/openai";
 import { afterEach, expect, it, vi } from "vitest";
 import { buildGuardedModelFetch } from "../agents/provider-transport-fetch.js";
 import { makeAgentAssistantMessage } from "../agents/test-helpers/agent-message-fixtures.js";

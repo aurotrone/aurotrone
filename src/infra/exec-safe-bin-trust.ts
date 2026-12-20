@@ -4,7 +4,7 @@ import path from "node:path";
 import {
   sortUniqueStrings,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { sameFsObject, swapAsciiCase } from "./path-case.js";
 
 const DEFAULT_SAFE_BIN_TRUSTED_DIRS = ["/bin", "/usr/bin"];

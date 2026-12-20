@@ -1,4 +1,4 @@
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import type { TemplateAddReviewPlan } from "./templates-catalog-client.ts";
 
 function declaration(json: string | undefined): Record<string, unknown> {

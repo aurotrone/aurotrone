@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import { createServer, IncomingMessage, request, ServerResponse } from "node:http";
 import { connect, Socket } from "node:net";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import { nextEventLoopTurn } from "../../test/helpers/promise.js";
 import { runWithGatewayHttpWorkAdmission } from "../gateway/server/http-work-admission.js";

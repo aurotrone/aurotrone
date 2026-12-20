@@ -1,8 +1,8 @@
 import { createHash, hash } from "node:crypto";
 import { closeSync, createReadStream, openSync } from "node:fs";
-import { sha256FileSync as sha256FileSyncBase } from "@o/fs-safe/durability";
+import { sha256FileSync as sha256FileSyncBase } from "@aurotrone/fs-safe/durability";
 
-export { sha256Hex, sha256HexPrefixCore } from "@o/normalization-core/node-crypto";
+export { sha256Hex, sha256HexPrefixCore } from "@aurotrone/normalization-core/node-crypto";
 
 type DigestInput = string | Uint8Array;
 

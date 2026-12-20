@@ -63,7 +63,7 @@ it.each<[string, string, Record<string, string[]> | undefined]>([
   catalog.plugin.local.pluginId = local ? id : undefined;
   catalog.detail = {
     ...catalog.detail,
-    origin: local ? "local" : "clawhub",
+    origin: local ? "local" : "aurohub",
     packageName: local ? undefined : id,
     contracts,
     configuration: [{ name: "credential", required: true, sensitive: true }],

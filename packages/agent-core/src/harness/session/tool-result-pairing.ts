@@ -1,6 +1,6 @@
-import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@o/llm-core/types";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@aurotrone/llm-core/types";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { AgentMessage } from "../../types.js";
 import type { SessionTreeEntry } from "../types.js";
 import {

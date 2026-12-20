@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { resolveUserPath } from "../utils.js";
 import { resolveBundledPluginsDir } from "./bundled-dir.js";
 import { resolveODevSourceRoot } from "./dev-source-root.js";

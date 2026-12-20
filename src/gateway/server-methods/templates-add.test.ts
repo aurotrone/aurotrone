@@ -1,10 +1,10 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { TemplatesAddApplyResult } from "../../../packages/gateway-protocol/src/schema/templates.js";
 import { getRuntimeConfigWriteApplication } from "../../config/runtime-write-application.js";
 import { resolveCronJobConfigRevision } from "../../cron/config-revision.js";
 import type { CronJob } from "../../cron/types.js";
-import { ClawHubSourceError } from "../../templates/clawhub-source.js";
+import { AuroHubSourceError } from "../../templates/aurohub-source.js";
 import {
   TemplateGatewayPlanBlockedError,
   TemplateGatewayPlanChangedError,
@@ -82,7 +82,7 @@ vi.mock("../../plugins/management-service.js", async (importOriginal) => ({
 
 const agentId = "workflow-operator";
 const enabled = { gateway: { controlUi: { experimental: { templates: true } } } };
-const source = { packageName: "@o/workflow-operator", version: "1.0.0" };
+const source = { packageName: "@aurotrone/workflow-operator", version: "1.0.0" };
 const ready = {
   agentId,
   sessionKey: "agent:workflow-operator:main",
@@ -268,7 +268,7 @@ it("drops a preview if Templates availability is switched off mid-request", asyn
 });
 
 it.each([
-  new ClawHubSourceError("clawhub_manifest_invalid", "Manifest is invalid"),
+  new AuroHubSourceError("aurohub_manifest_invalid", "Manifest is invalid"),
   new Error("MCP listing failed"),
 ])("reports a failed preview as having no effect: %s", async (error) => {
   planAdd.mockRejectedValueOnce(error);
@@ -453,20 +453,20 @@ it.each([
   ],
   [new TemplateGatewayPlanBlockedError("Unavailable skill"), { message: "Unavailable skill" }],
   [
-    new ClawHubSourceError(
-      "clawhub_risk_acknowledgement_required",
+    new AuroHubSourceError(
+      "aurohub_risk_acknowledgement_required",
       "Acknowledge risk",
       "Analysis pending",
     ),
     {
       message: "Acknowledge risk",
       details: {
-        code: "CLAWHUB_RISK_ACKNOWLEDGEMENT_REQUIRED",
+        code: "AUROHUB_RISK_ACKNOWLEDGEMENT_REQUIRED",
         warning: "Analysis pending",
       },
     },
   ],
-  [new ClawHubSourceError("clawhub_artifact_unavailable", "No artifact"), { code: "UNAVAILABLE" }],
+  [new AuroHubSourceError("aurohub_artifact_unavailable", "No artifact"), { code: "UNAVAILABLE" }],
 ] as const)("maps Add service rejection %s", async (error, expected) => {
   applyAdd.mockRejectedValueOnce(error);
   const replies = await callAdd("apply");

@@ -41,7 +41,7 @@ describe("cli json stdout contract", () => {
 
   it.each([
     ...["skills search fixture --json", "skills --json search fixture"].map((command) =>
-      cliCase(command, { message: "ClawHub /api/v1/search failed (400): offline fixture" }),
+      cliCase(command, { message: "AuroHub /api/v1/search failed (400): offline fixture" }),
     ),
     ...[
       ["skills", "list", "--agent", "", "--json"],
@@ -139,7 +139,7 @@ describe("cli json stdout contract", () => {
 
       expect(result.status, result.stderr).toBe(1);
       expect(result.stdout).toBe("");
-      expect(result.stderr).toContain("ClawHub /api/v1/search returned malformed JSON");
+      expect(result.stderr).toContain("AuroHub /api/v1/search returned malformed JSON");
       expect(result.stderr.includes(syntaxError.message)).toBe(testCase.includesCause);
     });
   });

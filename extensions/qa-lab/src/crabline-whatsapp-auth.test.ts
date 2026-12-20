@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { startOCrablineAdapter } from "@o/crabline";
-import { createWhatsAppQaAuthState } from "@o/whatsapp/api.js";
-import { WhatsAppConfigSchema } from "@o/whatsapp/config-api.js";
+import { startOCrablineAdapter } from "@aurotrone/crabline";
+import { createWhatsAppQaAuthState } from "@aurotrone/whatsapp/api.js";
+import { WhatsAppConfigSchema } from "@aurotrone/whatsapp/config-api.js";
 import { withTempDir } from "o/plugin-sdk/test-env";
 import { afterEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import { startCrablineDiscordReplies } from "./crabline-discord-replies.js";
@@ -11,12 +11,12 @@ import { createQaCrablineTransportAdapter } from "./crabline-transport.js";
 import { createSelection, withTransport } from "./crabline-transport.test-support.js";
 import { readQaScenarioExecutionConfig } from "./scenario-catalog.js";
 
-vi.mock("@o/crabline", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/crabline")>();
+vi.mock("@aurotrone/crabline", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/crabline")>();
   return { ...actual, startOCrablineAdapter: vi.fn(actual.startOCrablineAdapter) };
 });
-vi.mock("@o/whatsapp/api.js", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/whatsapp/api.js")>();
+vi.mock("@aurotrone/whatsapp/api.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/whatsapp/api.js")>();
   return { ...actual, createWhatsAppQaAuthState: vi.fn(actual.createWhatsAppQaAuthState) };
 });
 vi.mock("./crabline-discord-replies.js", async (importOriginal) => {

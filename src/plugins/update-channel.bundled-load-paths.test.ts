@@ -59,7 +59,7 @@ describe("plugin sync bundled load paths", () => {
                       installPath: source === "path" ? bundledPath : previousPath,
                       version: "2026.11.10",
                     }
-                  : { source, spec: "@o/brave", installPath: state.path("npm", "brave") },
+                  : { source, spec: "@aurotrone/brave", installPath: state.path("npm", "brave") },
             },
           },
         };

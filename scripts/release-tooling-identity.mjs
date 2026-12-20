@@ -86,7 +86,7 @@ export function resolveReleaseToolingIdentity({
   }
   const ref = requiredString(workflowRef, "workflow ref");
   const fullRef = requiredString(workflowFullRef, "workflow full ref");
-  if (ref.includes("tideclaw/alpha/") || fullRef.includes("tideclaw/alpha/")) {
+  if (ref.includes("tideauro/alpha/") || fullRef.includes("tideauro/alpha/")) {
     fail("Alpha releases are retired; use a beta prerelease instead.");
   }
   const sha = requiredSha(workflowSha, "workflow SHA");
@@ -150,7 +150,7 @@ export function resolveReleaseToolingIdentity({
 function classifyIdentity({ allowPrevalidatedRef, workflowFullRef, workflowRef, workflowSha }) {
   const ref = requiredString(workflowRef, "release tooling ref");
   const fullRef = requiredString(workflowFullRef, "release tooling full ref");
-  if (ref.includes("tideclaw/alpha/") || fullRef.includes("tideclaw/alpha/")) {
+  if (ref.includes("tideauro/alpha/") || fullRef.includes("tideauro/alpha/")) {
     fail("Alpha releases are retired; use a beta prerelease instead.");
   }
   const sha = requiredSha(workflowSha, "release tooling SHA");

@@ -48,7 +48,7 @@ describe("Make reachable linking steps", () => {
     expect(outcome).toHaveProperty("error");
   });
 
-  it("warns, without failing, when the claw isn't listed", async () => {
+  it("warns, without failing, when the auro isn't listed", async () => {
     const { states } = await run({
       sign: async () => {},
       commit: async () => ({ state: "failed", code: "discovery", message: "HTTP 503" }),

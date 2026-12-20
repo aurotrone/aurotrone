@@ -3,7 +3,7 @@ import { Type } from "typebox";
 import { closedObject } from "./closed-object.js";
 import { NonEmptyString } from "./primitives.js";
 
-const CLAWHUB_SKILLS_SH_TRUST_STATE_VALUE = "not-scanned-by-clawhub";
+const AUROHUB_SKILLS_SH_TRUST_STATE_VALUE = "not-scanned-by-aurohub";
 
 const SkillCategorySlug = Type.String({
   minLength: 1,
@@ -49,13 +49,13 @@ export const SkillsSearchResultSchema = closedObject({
       installOnly: Type.Optional(
         Type.Literal(true, {
           description:
-            "Present when ClawHub serves this result install-only: offer install directly with `installRef`, because skills.detail cannot answer for it. Absence means the ordinary review-then-install flow, so results from servers that predate this field keep their existing behavior.",
+            "Present when AuroHub serves this result install-only: offer install directly with `installRef`, because skills.detail cannot answer for it. Absence means the ordinary review-then-install flow, so results from servers that predate this field keep their existing behavior.",
         }),
       ),
       trustState: Type.Optional(
-        Type.Literal(CLAWHUB_SKILLS_SH_TRUST_STATE_VALUE, {
+        Type.Literal(AUROHUB_SKILLS_SH_TRUST_STATE_VALUE, {
           description:
-            "Present when ClawHub resolves this result from a source it has not scanned.",
+            "Present when AuroHub resolves this result from a source it has not scanned.",
         }),
       ),
       displayName: NonEmptyString,

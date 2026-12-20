@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { asRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { WebSocket } from "ws";
 import { buildDeviceAuthPayloadV3 } from "../packages/gateway-client/src/device-auth.js";
 import { rawDataToString } from "../packages/gateway-client/src/websocket-data.js";

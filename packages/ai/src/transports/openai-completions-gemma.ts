@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { measureUtf8AppendBytes } from "./openai-transport-shared.js";
 import type { TextToolCallRecoveryPart } from "./text-tool-call-recovery.js";
 

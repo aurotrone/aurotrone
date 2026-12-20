@@ -1,5 +1,5 @@
-import { GATEWAY_SERVER_CAPS } from "@o/gateway-protocol/frame-guards";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { GATEWAY_SERVER_CAPS } from "@aurotrone/gateway-protocol/frame-guards";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import type { ModelCatalogResult } from "../api/types.ts";

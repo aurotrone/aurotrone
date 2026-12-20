@@ -1,4 +1,4 @@
-import type { AgentMessage, SessionTreeEntry } from "@o/agent-core";
+import type { AgentMessage, SessionTreeEntry } from "@aurotrone/agent-core";
 import { estimateTokens } from "../../../packages/agent-core/src/harness/compaction/compaction-cut-point.js";
 import {
   iterateSessionContextEntries,

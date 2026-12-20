@@ -63,7 +63,7 @@ it.each([undefined, "all"] as const)("resolves metadata-only setup choices (scop
   ]);
   catalogChoices.mockReturnValue([
     {
-      ...catalog("vydra", "Vydra", "bundled", "@o/vydra-provider"),
+      ...catalog("vydra", "Vydra", "bundled", "@aurotrone/vydra-provider"),
       onboardingScopes: ["image-generation"],
     },
   ]);

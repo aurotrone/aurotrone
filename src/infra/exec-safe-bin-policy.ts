@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { parseExecArgvToken } from "./exec-command-resolution.js";
 import { validateSafeBinSemantics } from "./exec-safe-bin-semantics.js";
 

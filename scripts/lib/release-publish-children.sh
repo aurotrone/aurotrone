@@ -6,7 +6,7 @@ o_npm_expected_workflow_ref="${GITHUB_REF}"
 o_npm_expected_workflow_sha="${PARENT_WORKFLOW_SHA}"
 o_npm_run_attempt=""
 
-if [[ "${RELEASE_TAG:-}" == *-alpha.* || "${RELEASE_NPM_DIST_TAG:-}" == alpha || "${GITHUB_REF}" == *tideclaw/alpha/* ]]; then
+if [[ "${RELEASE_TAG:-}" == *-alpha.* || "${RELEASE_NPM_DIST_TAG:-}" == alpha || "${GITHUB_REF}" == *tideauro/alpha/* ]]; then
   echo "Alpha releases are retired; use a beta prerelease." >&2
   return 1 2>/dev/null || exit 1
 fi
@@ -42,8 +42,8 @@ gh_read() {
 
 record_postpublish_diagnostics() {
   CHILD_PLUGIN_NPM_RUN_ID="${plugin_npm_run_id:-${CHILD_PLUGIN_NPM_RUN_ID:-}}" \
-    CHILD_PLUGIN_CLAWHUB_RUN_ID="${plugin_clawhub_run_id:-${CHILD_PLUGIN_CLAWHUB_RUN_ID:-}}" \
-    CHILD_PLUGIN_CLAWHUB_BOOTSTRAP_RUN_ID="${plugin_clawhub_bootstrap_run_id:-${CHILD_PLUGIN_CLAWHUB_BOOTSTRAP_RUN_ID:-}}" \
+    CHILD_PLUGIN_AUROHUB_RUN_ID="${plugin_aurohub_run_id:-${CHILD_PLUGIN_AUROHUB_RUN_ID:-}}" \
+    CHILD_PLUGIN_AUROHUB_BOOTSTRAP_RUN_ID="${plugin_aurohub_bootstrap_run_id:-${CHILD_PLUGIN_AUROHUB_BOOTSTRAP_RUN_ID:-}}" \
     CHILD_AUROTRONE_NPM_RUN_ID="${o_npm_run_id:-${CHILD_AUROTRONE_NPM_RUN_ID:-}}" \
     node --import "${GITHUB_WORKSPACE}/.release-harness/scripts/tsx.mjs" \
       "${GITHUB_WORKSPACE}/.release-harness/scripts/lib/release-beta-verifier.ts" "$1" \
@@ -94,7 +94,7 @@ resolve_child_workflow_ref() {
     return 0
   fi
 
-  if [[ "${workflow_full_ref}" == *tideclaw/alpha/* ]]; then
+  if [[ "${workflow_full_ref}" == *tideauro/alpha/* ]]; then
     echo "Alpha releases are retired; use protected release-publish tooling for a beta prerelease." >&2
     return 1
   fi
@@ -131,9 +131,9 @@ verify_child_run_sha() {
   fi
 }
 
-cleanup_clawhub_children() {
+cleanup_aurohub_children() {
   local run_id run_json failed=0
-  for run_id in "${RELEASE_CLAWHUB_RUN_ID:-${CHILD_PLUGIN_CLAWHUB_RUN_ID:-}}" "${RELEASE_CLAWHUB_BOOTSTRAP_RUN_ID:-${CHILD_PLUGIN_CLAWHUB_BOOTSTRAP_RUN_ID:-}}" "${CHILD_CLAWHUB_RECOVERY_RUN_ID:-}"; do
+  for run_id in "${RELEASE_AUROHUB_RUN_ID:-${CHILD_PLUGIN_AUROHUB_RUN_ID:-}}" "${RELEASE_AUROHUB_BOOTSTRAP_RUN_ID:-${CHILD_PLUGIN_AUROHUB_BOOTSTRAP_RUN_ID:-}}" "${CHILD_AUROHUB_RECOVERY_RUN_ID:-}"; do
     [[ -n "$run_id" ]] || continue
     run_json="$(gh_read api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}")" || { failed=1; continue; }
     [[ "$(jq -r '.status' <<< "$run_json")" != completed ]] || continue
@@ -141,7 +141,7 @@ cleanup_clawhub_children() {
 
     reject_pending_deployments "$run_id"
     if ! gh run cancel --repo "$GITHUB_REPOSITORY" "$run_id"; then
-      echo "::warning::Could not cancel ClawHub child ${run_id}; inspect https://github.com/${GITHUB_REPOSITORY}/actions/runs/${run_id}." >&2
+      echo "::warning::Could not cancel AuroHub child ${run_id}; inspect https://github.com/${GITHUB_REPOSITORY}/actions/runs/${run_id}." >&2
       failed=1
     fi
   done
@@ -202,7 +202,7 @@ sweep_superseded_children() {
         --status "$run_state" --limit 1000 --json databaseId,displayTitle,headBranch)" || return 1
       if jq -e --arg id "$GITHUB_RUN_ID" '
         length >= 1000 or any(.[]; (.databaseId | tostring) != $id and
-          (((.displayTitle // "") | startswith("ClawHub registry update [")) and
+          (((.displayTitle // "") | startswith("AuroHub registry update [")) and
            ((.headBranch // "") | test("^release-publish/[a-f0-9]{12}-[1-9][0-9]*$")) | not))
       ' <<< "$runs" >/dev/null; then
         echo "Another publish parent is live; leaving waiting plugin npm children to it." >&2
@@ -284,8 +284,8 @@ sweep_superseded_children() {
   done
 }
 
-require_clawhub_dispatch_available() {
-  local workflow_ref="$1" workflow="${2:-plugin-clawhub-release.yml}"
+require_aurohub_dispatch_available() {
+  local workflow_ref="$1" workflow="${2:-plugin-aurohub-release.yml}"
   local run run_id title branch
   sweep_superseded_children "$workflow" || return 1
   while IFS= read -r run; do
@@ -294,11 +294,11 @@ require_clawhub_dispatch_available() {
     title="$(jq -r '.displayTitle // ""' <<< "$run")"
     branch="$(jq -r '.headBranch // ""' <<< "$run")"
     if [[ "$title" != "${workflow} [${RELEASE_TAG:-}] publish parent="* ]] &&
-      [[ "$title" == "${workflow} ["*"] publish parent="* || "$title" == "${workflow} ["*"] validation parent="* || "$branch" != "$workflow_ref" || "$workflow" == plugin-clawhub-new.yml ]]; then
+      [[ "$title" == "${workflow} ["*"] publish parent="* || "$title" == "${workflow} ["*"] validation parent="* || "$branch" != "$workflow_ref" || "$workflow" == plugin-aurohub-new.yml ]]; then
 
       continue
     fi
-    echo "ClawHub dispatch blocked by $(jq -r '.status' <<< "$run") run: $(jq -r '.url' <<< "$run")" >&2
+    echo "AuroHub dispatch blocked by $(jq -r '.status' <<< "$run") run: $(jq -r '.url' <<< "$run")" >&2
     echo "Either wait for that run, or reject its pending deployment and cancel it." >&2
     print_child_cancel_hint "$run_id"
     return 1
@@ -353,7 +353,7 @@ dispatch_workflow_at_ref() {
 
 
   case "$workflow" in
-    o-release-publish.yml|o-npm-release.yml|plugin-npm-release.yml|plugin-clawhub-release.yml|plugin-clawhub-new.yml|plugin-clawhub-recovery.yml)
+    o-release-publish.yml|o-npm-release.yml|plugin-npm-release.yml|plugin-aurohub-release.yml|plugin-aurohub-new.yml|plugin-aurohub-recovery.yml)
       if [[ -n "${FAST_TRACK_REQUEST_JSON:-}" ]]; then
         inputs_json="$(jq -ce --arg approval "$FAST_TRACK_REQUEST_JSON" '
           if has("fast_track_request") and .fast_track_request != $approval then
@@ -403,11 +403,11 @@ dispatch_workflow_at_ref() {
 
   local output_key="" env_key=""
   case "$workflow" in
-    o-release-publish.yml) output_key=detached_clawhub_run_id; env_key=RELEASE_DETACHED_CLAWHUB_RUN_ID ;;
+    o-release-publish.yml) output_key=detached_aurohub_run_id; env_key=RELEASE_DETACHED_AUROHUB_RUN_ID ;;
     plugin-npm-release.yml) output_key=plugin_npm_run_id; env_key=CHILD_PLUGIN_NPM_RUN_ID ;;
-    plugin-clawhub-release.yml) output_key=plugin_clawhub_run_id; env_key=RELEASE_CLAWHUB_RUN_ID ;;
-    plugin-clawhub-recovery.yml) output_key=clawhub_recovery_run_id; env_key=CHILD_CLAWHUB_RECOVERY_RUN_ID ;;
-    plugin-clawhub-new.yml) output_key=plugin_clawhub_bootstrap_run_id; env_key=RELEASE_CLAWHUB_BOOTSTRAP_RUN_ID ;;
+    plugin-aurohub-release.yml) output_key=plugin_aurohub_run_id; env_key=RELEASE_AUROHUB_RUN_ID ;;
+    plugin-aurohub-recovery.yml) output_key=aurohub_recovery_run_id; env_key=CHILD_AUROHUB_RECOVERY_RUN_ID ;;
+    plugin-aurohub-new.yml) output_key=plugin_aurohub_bootstrap_run_id; env_key=RELEASE_AUROHUB_BOOTSTRAP_RUN_ID ;;
     o-npm-release.yml) output_key=o_npm_run_id; env_key=CHILD_AUROTRONE_NPM_RUN_ID ;;
   esac
   if [[ -n "$output_key" && -n "${GITHUB_OUTPUT:-}" ]]; then
@@ -435,14 +435,14 @@ dispatch_workflow() {
 
 verify_bootstrap_workflow_sha() {
   local approved_ref approved_sha
-  approved_ref="$(jq -er '.bootstrap.ref | select(type == "string" and length > 0)' "${CLAWHUB_PLAN_PATH}")"
-  approved_sha="$(jq -er '.bootstrapWorkflowSha | select(test("^[a-f0-9]{40}$"))' "${CLAWHUB_PLAN_PATH}")"
+  approved_ref="$(jq -er '.bootstrap.ref | select(type == "string" and length > 0)' "${AUROHUB_PLAN_PATH}")"
+  approved_sha="$(jq -er '.bootstrapWorkflowSha | select(test("^[a-f0-9]{40}$"))' "${AUROHUB_PLAN_PATH}")"
   [[ "${approved_ref}" == "${CHILD_WORKFLOW_REF}" ]] || {
-    echo "Approved ClawHub bootstrap workflow ref ${approved_ref} does not match protected child workflow ref ${CHILD_WORKFLOW_REF}." >&2
+    echo "Approved AuroHub bootstrap workflow ref ${approved_ref} does not match protected child workflow ref ${CHILD_WORKFLOW_REF}." >&2
     exit 1
   }
   [[ "${approved_sha}" == "${PARENT_WORKFLOW_SHA}" ]] || {
-    echo "Approved ClawHub bootstrap workflow SHA ${approved_sha} does not match parent workflow SHA ${PARENT_WORKFLOW_SHA}." >&2
+    echo "Approved AuroHub bootstrap workflow SHA ${approved_sha} does not match parent workflow SHA ${PARENT_WORKFLOW_SHA}." >&2
     exit 1
   }
   printf '%s\n' "${approved_sha}"
@@ -769,23 +769,23 @@ resolve_o_npm_publish_state() {
   echo "o@${release_version} is already published on npm with this tag's preflight tarball; resuming from ${resume_url}."
 }
 
-resolve_clawhub_release_plan() {
-  clawhub_plan_path="${CLAWHUB_PLAN_PATH}"
-  test -s "${clawhub_plan_path}"
+resolve_aurohub_release_plan() {
+  aurohub_plan_path="${AUROHUB_PLAN_PATH}"
+  test -s "${aurohub_plan_path}"
 
-  echo "Resolved Aurotrone release ClawHub dispatch plan:"
-  cat "${clawhub_plan_path}"
+  echo "Resolved Aurotrone release AuroHub dispatch plan:"
+  cat "${aurohub_plan_path}"
 
-  clawhub_workflow_ref="$(jq -r '.clawHubWorkflowRef' "${clawhub_plan_path}")"
-  normal_plugins="$(jq -r '.summary.normalPlugins' "${clawhub_plan_path}")"
-  bootstrap_plugins="$(jq -r '.summary.bootstrapPlugins' "${clawhub_plan_path}")"
-  missing_trusted_plugins="$(jq -r '.summary.missingTrustedPlugins' "${clawhub_plan_path}")"
-  normal_plugin_count="$(jq -r '.summary.normalCount' "${clawhub_plan_path}")"
-  bootstrap_plugin_count="$(jq -r '.summary.bootstrapCount' "${clawhub_plan_path}")"
-  missing_trusted_plugin_count="$(jq -r '.summary.missingTrustedPublisherCount' "${clawhub_plan_path}")"
+  aurohub_workflow_ref="$(jq -r '.auroHubWorkflowRef' "${aurohub_plan_path}")"
+  normal_plugins="$(jq -r '.summary.normalPlugins' "${aurohub_plan_path}")"
+  bootstrap_plugins="$(jq -r '.summary.bootstrapPlugins' "${aurohub_plan_path}")"
+  missing_trusted_plugins="$(jq -r '.summary.missingTrustedPlugins' "${aurohub_plan_path}")"
+  normal_plugin_count="$(jq -r '.summary.normalCount' "${aurohub_plan_path}")"
+  bootstrap_plugin_count="$(jq -r '.summary.bootstrapCount' "${aurohub_plan_path}")"
+  missing_trusted_plugin_count="$(jq -r '.summary.missingTrustedPublisherCount' "${aurohub_plan_path}")"
 
   {
-    echo "### ClawHub release plan"
+    echo "### AuroHub release plan"
     echo
     echo "- Normal OIDC candidates: \`${normal_plugin_count}\`"
     echo "- Bootstrap/repair candidates: \`${bootstrap_plugin_count}\`"
@@ -802,11 +802,11 @@ resolve_clawhub_release_plan() {
   } >> "$GITHUB_STEP_SUMMARY"
 }
 
-append_clawhub_dispatch_args() {
+append_aurohub_dispatch_args() {
   local target="$1"
   while IFS=$'\t' read -r key value; do
-    clawhub_dispatch_args+=(-f "${key}=${value}")
-  done < <(jq -r --arg target "${target}" '.[$target].inputs | to_entries[] | [.key, .value] | @tsv' "${clawhub_plan_path}")
+    aurohub_dispatch_args+=(-f "${key}=${value}")
+  done < <(jq -r --arg target "${target}" '.[$target].inputs | to_entries[] | [.key, .value] | @tsv' "${aurohub_plan_path}")
 }
 
 
@@ -1421,7 +1421,7 @@ verify_published_release() {
     --repo "${GITHUB_REPOSITORY}"
     --release-sha "${TARGET_SHA}"
     --workflow-ref "${CHILD_WORKFLOW_REF}"
-    --skip-clawhub
+    --skip-aurohub
     --plugin-npm-run "${plugin_npm_run_id}"
     --evidence-out "${evidence_path}"
     --skip-github-release
@@ -1532,7 +1532,7 @@ NODE
 }
 
 append_release_proof_to_github_release() {
-  local release_version proof_file notes_file metadata_file evidence_path tarball integrity telegram_line clawhub_line android_line
+  local release_version proof_file notes_file metadata_file evidence_path tarball integrity telegram_line aurohub_line android_line
   local existing_state existing_body_file
   existing_state="$(gh_read release view "${RELEASE_TAG}" --repo "$GITHUB_REPOSITORY" --json isDraft,body)" || return 1
   existing_body_file="${RUNNER_TEMP}/release-notes-before-proof.md"
@@ -1553,9 +1553,9 @@ append_release_proof_to_github_release() {
   else
     telegram_line="- npm Telegram beta E2E: not supplied"
   fi
-  clawhub_line="- ClawHub registry update: independent publication; see the release publish run summary for its status."
+  aurohub_line="- AuroHub registry update: independent publication; see the release publish run summary for its status."
   if [[ "$RELEASE_NPM_DIST_TAG" == extended-stable ]]; then
-    clawhub_line="- ClawHub: not published for extended-stable releases."
+    aurohub_line="- AuroHub: not published for extended-stable releases."
   fi
   android_line="${android_release_note}"
   proof_label="full release validation"
@@ -1579,7 +1579,7 @@ append_release_proof_to_github_release() {
     PLUGIN_NPM_RUN_ID="${plugin_npm_run_id}" \
     AUROTRONE_NPM_RUN_ID="${o_npm_run_id}" \
     AUROTRONE_NPM_RUN_ATTEMPT="${o_npm_run_attempt}" \
-    CLAWHUB_LINE="${clawhub_line}" \
+    AUROHUB_LINE="${aurohub_line}" \
     TELEGRAM_LINE="${telegram_line}" \
     ANDROID_LINE="${android_line}" \
     node --input-type=module <<'NODE'
@@ -1602,7 +1602,7 @@ const section = [
   `- npm preflight: https://github.com/${process.env.RELEASE_REPO}/actions/runs/${process.env.PREFLIGHT_ARTIFACT_RUN_ID}`,
   `- ${process.env.RELEASE_VALIDATION_LABEL}: https://github.com/${process.env.RELEASE_REPO}/actions/runs/${process.env.RELEASE_VALIDATION_RUN_ID}`,
   `- plugin npm publish: https://github.com/${process.env.RELEASE_REPO}/actions/runs/${process.env.PLUGIN_NPM_RUN_ID}`,
-  process.env.CLAWHUB_LINE,
+  process.env.AUROHUB_LINE,
   // Resumed publishes cite the original npm publisher.
   ...(process.env.AUROTRONE_NPM_RUN_ID
     ? [

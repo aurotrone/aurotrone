@@ -5,8 +5,8 @@ import ai.o.app.chat.ChatMessageContent
 import ai.o.app.i18n.nativeString
 import ai.o.app.ui.AppAlertDialog
 import ai.o.app.ui.AppDropdownMenu
-import ai.o.app.ui.design.ClawIconButton
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroIconButton
+import ai.o.app.ui.design.AuroTheme
 import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -162,8 +162,8 @@ internal fun ChatTextReaderDialog(
   dismissLabel: String,
   onDismiss: () -> Unit,
 ) {
-  val colors = ClawTheme.colors
-  val body = ClawTheme.type.body
+  val colors = AuroTheme.colors
+  val body = AuroTheme.type.body
   val fontSizePx = with(LocalDensity.current) { body.fontSize.toPx() }
   val lineHeightPx = with(LocalDensity.current) { body.lineHeight.roundToPx() }
   val pages = remember(text) { chatTextLayoutRanges(text) }
@@ -199,12 +199,12 @@ internal fun ChatTextReaderDialog(
         if (pages.size > 1) {
           val pageNumber = page + 1
           val pageCount = pages.size
-          Text(nativeString("Page \$pageNumber of \$pageCount · Select text on this page", pageNumber, pageCount), style = ClawTheme.type.caption)
+          Text(nativeString("Page \$pageNumber of \$pageCount · Select text on this page", pageNumber, pageCount), style = AuroTheme.type.caption)
           Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            ClawIconButton(Icons.AutoMirrored.Filled.LastPage, nativeString("First page"), { page = 0 }, modifier = Modifier.rotate(180f), enabled = page > 0)
-            ClawIconButton(Icons.AutoMirrored.Filled.NavigateBefore, nativeString("Previous page"), { page = (page - 1).coerceAtLeast(0) }, enabled = page > 0)
-            ClawIconButton(Icons.AutoMirrored.Filled.NavigateNext, nativeString("Next page"), { page = (page + 1).coerceAtMost(pages.lastIndex) }, enabled = page < pages.lastIndex)
-            ClawIconButton(Icons.AutoMirrored.Filled.LastPage, nativeString("Last page"), { page = pages.lastIndex }, enabled = page < pages.lastIndex)
+            AuroIconButton(Icons.AutoMirrored.Filled.LastPage, nativeString("First page"), { page = 0 }, modifier = Modifier.rotate(180f), enabled = page > 0)
+            AuroIconButton(Icons.AutoMirrored.Filled.NavigateBefore, nativeString("Previous page"), { page = (page - 1).coerceAtLeast(0) }, enabled = page > 0)
+            AuroIconButton(Icons.AutoMirrored.Filled.NavigateNext, nativeString("Next page"), { page = (page + 1).coerceAtMost(pages.lastIndex) }, enabled = page < pages.lastIndex)
+            AuroIconButton(Icons.AutoMirrored.Filled.LastPage, nativeString("Last page"), { page = pages.lastIndex }, enabled = page < pages.lastIndex)
           }
         }
       }

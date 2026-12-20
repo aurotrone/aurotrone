@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { redactSensitiveText } from "../logging/redact.js";
 
 const MAX_DIAGNOSTIC_CONTENT_CHARS = 128 * 1024;

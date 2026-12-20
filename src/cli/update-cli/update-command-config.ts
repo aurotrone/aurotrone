@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { asNullableRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { asNullableRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { theme } from "../../../packages/terminal-core/src/theme.js";
 import type {
   LegacyConfigUpdatePlan,

@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { assertNoSymlinkParentsSync } from "@o/fs-safe/advanced";
-import * as replaceFile from "@o/fs-safe/atomic";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { assertNoSymlinkParentsSync } from "@aurotrone/fs-safe/advanced";
+import * as replaceFile from "@aurotrone/fs-safe/atomic";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { z } from "zod";
 import { classifyDoctorMigrationBackupPath } from "../commands/doctor-migration-backup-names.js";
 import { resolveStateDir } from "../config/paths.js";

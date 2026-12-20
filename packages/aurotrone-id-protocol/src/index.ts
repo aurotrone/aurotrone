@@ -47,9 +47,9 @@ export {
 } from "./v2/ownership.js";
 export {
   gatewayKeyId,
-  prepareClawBinding,
+  prepareAuroBinding,
   type BindingRequest,
-  type ClawBinding,
+  type AuroBinding,
 } from "./v2/binding.js";
 export { sameGeneration } from "./v2/generation.js";
 export * from "./v2/grant-snapshot.js";

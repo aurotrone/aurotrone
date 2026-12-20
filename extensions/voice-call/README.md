@@ -1,4 +1,4 @@
-# @o/voice-call
+# @aurotrone/voice-call
 
 Official Voice Call plugin for **Aurotrone**.
 
@@ -15,7 +15,7 @@ Plugin system: `https://docs.o.ai/tools/plugin`
 ## Install
 
 ```bash
-aurotrone plugins install @o/voice-call
+aurotrone plugins install @aurotrone/voice-call
 ```
 
 Restart the Gateway afterwards.

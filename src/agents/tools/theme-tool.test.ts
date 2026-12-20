@@ -78,9 +78,9 @@ describe("theme tool", () => {
   );
 
   it.each([
-    [{ action: "delete", id: "claw" }, "Unknown theme action"],
+    [{ action: "delete", id: "auro" }, "Unknown theme action"],
     [{ action: "set" }, "set requires id or mode"],
-    [{ action: "set", id: "claw", mode: "sepia" }, "mode must be"],
+    [{ action: "set", id: "auro", mode: "sepia" }, "mode must be"],
     [{ ...importArgs, mode: null }, "import mode must be"],
     [{ ...importArgs, apply: "yes" }, "apply must be a boolean"],
     [{ ...importArgs, definition: { name: "Incomplete" } }, /description|palette|mode/i],

@@ -140,7 +140,7 @@ it("requires package-bound proof before publishing a successful retirement cell"
       sessionKey: "agent:native-proof:upgrade-native-proof",
       recoveredRunIds: [running, completed],
       baselineCodex: {
-        name: "@o/codex",
+        name: "@aurotrone/codex",
         version: "2026.9.4",
         integrity: "sha512-c3ludGhldGlj",
       },

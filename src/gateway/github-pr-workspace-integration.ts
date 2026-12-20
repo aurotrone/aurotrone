@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { writeTextAtomic } from "@o/fs-safe/atomic";
+import { writeTextAtomic } from "@aurotrone/fs-safe/atomic";
 import type {
   SessionGitHubActionParams,
   SessionGitHubPullRequestInspectResult,

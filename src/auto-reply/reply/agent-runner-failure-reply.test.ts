@@ -365,10 +365,10 @@ it("preserves local capacity guidance through provider-looking wrappers without 
 });
 
 const missingFallback: FallbackAttempt = {
-  provider: "clawrouter",
+  provider: "aurorouter",
   model: "anthropic/claude-opus-5-5",
   reason: "model_not_found",
-  error: "ClawRouter catalog does not offer anthropic/claude-opus-5-5 to this key",
+  error: "AuroRouter catalog does not offer anthropic/claude-opus-5-5 to this key",
 };
 const fallbackSummary = (requested: FallbackAttempt, order: "requested-first" | "reordered") => {
   const route = (attempt: FallbackAttempt, routeOrigin: ModelFallbackRouteOrigin) => ({
@@ -449,7 +449,7 @@ it("describes a requested route that was only skipped by its rate-limit reason",
     model: "gpt-5.4-mini",
     reason: "rate_limit",
     code: MODEL_FALLBACK_SKIPPED_CODE,
-    error: "Shared model token rate limit; trying clawrouter/anthropic/claude-opus-5-5 first",
+    error: "Shared model token rate limit; trying aurorouter/anthropic/claude-opus-5-5 first",
   };
   const text = knownReply(fallbackSummary(skipped, "requested-first"))?.text;
   expect(text).not.toEqual(modelNotFound);

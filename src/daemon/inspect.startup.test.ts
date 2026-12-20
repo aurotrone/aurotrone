@@ -141,7 +141,7 @@ describe("Startup entries", () => {
       const taskName = legacy ? "Aurotrone Gateway" : "Aurotrone Gateway (rescue)";
       const { startupPath, scriptPath } = await startup(form, taskName);
       if (legacy) {
-        await fs.writeFile(scriptPath, '@echo off\r\n"C:/Tools/clawdbot.exe" run\r\n');
+        await fs.writeFile(scriptPath, '@echo off\r\n"C:/Tools/aurotrone.exe" run\r\n');
       }
       if (!legacy) {
         vi.mocked(taskProbe.listScheduledTasks).mockImplementation(() => {
@@ -154,7 +154,7 @@ describe("Startup entries", () => {
             platform: "win32",
             label: taskName,
             scope: "user",
-            marker: legacy ? "clawdbot" : "aurotrone",
+            marker: legacy ? "aurotrone" : "aurotrone",
             legacy,
             windowsStartupEntry: startupPath,
           }),
@@ -676,7 +676,7 @@ describe("inventory projections", () => {
     args = "gateway run",
   ) => ({ ...taskSnapshot(name, executable, args), state: null });
   const expectedService = (label: string, legacy = false) =>
-    expect.objectContaining({ label, marker: legacy ? "clawdbot" : "aurotrone", legacy });
+    expect.objectContaining({ label, marker: legacy ? "aurotrone" : "aurotrone", legacy });
 
   it("skips Scheduled Task queries unless deep mode is enabled", async () => {
     await expect(findExtraGatewayServices({})).resolves.toEqual({ services: [], errors: [] });
@@ -693,7 +693,7 @@ describe("inventory projections", () => {
         "C:\\Program Files\\nodejs\\node.exe",
         '"C:\\Aurotrone\\dist\\entry.js" node run',
       ),
-      task("\\Clawdbot Legacy", "C:\\clawdbot\\clawdbot.exe", "run"),
+      task("\\Aurotrone Legacy", "C:\\aurotrone\\aurotrone.exe", "run"),
       task(
         "\\Aurotrone Gateway Monitor",
         "C:\\tools\\monitor.exe",
@@ -714,7 +714,7 @@ describe("inventory projections", () => {
     expect(result.services).toEqual([
       expectedService("\\Aurotrone Gateway Backup"),
       expectedService("\\Aurotrone Node"),
-      expectedService("\\Clawdbot Legacy", true),
+      expectedService("\\Aurotrone Legacy", true),
       expectedService("\\Aurotrone CrossAction"),
       expectedService("\\Custom Service"),
     ]);
@@ -748,7 +748,7 @@ describe("inventory projections", () => {
     ],
     [
       "missing launchers",
-      ["\\Aurotrone Gateway (dev)", "\\Clawdbot Gateway", "\\Custom Service"].map((label) =>
+      ["\\Aurotrone Gateway (dev)", "\\Aurotrone Gateway", "\\Custom Service"].map((label) =>
         task(label, "C:\\Aurotrone\\gateway.cmd", ""),
       ),
     ],
@@ -756,7 +756,7 @@ describe("inventory projections", () => {
       "multiple actions",
       [
         task("\\Mixed Assistant", [
-          action("C:\\clawdbot\\clawdbot.exe", "run"),
+          action("C:\\aurotrone\\aurotrone.exe", "run"),
           action("C:\\Aurotrone\\o.exe", "gateway run"),
         ]),
       ],

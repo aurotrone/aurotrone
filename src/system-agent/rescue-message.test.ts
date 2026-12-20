@@ -223,7 +223,7 @@ describe("Aurotrone rescue message", () => {
     ["chat", "cannot open the local TUI", runTui],
     ["connect telegram", "cannot host the interactive channel setup", undefined],
     [
-      "plugin install clawhub:o-demo",
+      "plugin install aurohub:o-demo",
       "cannot install plugins from a message channel",
       runPluginInstallCommandMock,
     ],

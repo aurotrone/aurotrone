@@ -1,5 +1,5 @@
-import { isGatewayProtocolResponseError } from "@o/gateway-client/browser";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isGatewayProtocolResponseError } from "@aurotrone/gateway-client/browser";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { AgentsListResult, ConfigSnapshot, GatewayAgentRow } from "../../api/types.ts";
 import { i18n, t } from "../../i18n/index.ts";

@@ -1,10 +1,10 @@
 {
-  "name": "@o/amazon-bedrock-provider",
+  "name": "@aurotrone/amazon-bedrock-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Amazon Bedrock provider plugin with model discovery, embeddings, and guardrail support.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -15,15 +15,15 @@
     "@smithy/types": "4.19.0"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/amazon-bedrock-provider",
-      "npmSpec": "@o/amazon-bedrock-provider",
+      "aurohubSpec": "aurohub:@aurotrone/amazon-bedrock-provider",
+      "npmSpec": "@aurotrone/amazon-bedrock-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.5.12-beta.1"
     },
@@ -35,7 +35,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

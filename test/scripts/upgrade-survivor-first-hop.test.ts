@@ -584,7 +584,7 @@ if (process.argv[2] === 'update') {
         availability === "absent"
           ? null
           : {
-              package: "@o/discord",
+              package: "@aurotrone/discord",
               version: "2026.8.1-beta.1",
               availability,
               reason:

@@ -1,4 +1,4 @@
-import { readByteStreamWithLimit } from "@o/media-core/read-byte-stream-with-limit";
+import { readByteStreamWithLimit } from "@aurotrone/media-core/read-byte-stream-with-limit";
 import { withConsoleLogsRoutedToStderrForJson } from "../cli/json-output-mode.js";
 import { runCliWithExitFinalization } from "../cli/one-shot-exit.js";
 import { withCliCommandCleanup, withCliProcessScope } from "../cli/runtime-cleanup-scope.js";

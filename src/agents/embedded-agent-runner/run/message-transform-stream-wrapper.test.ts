@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { createAssistantMessageEventStream } from "@o/llm-core";
-import { MAX_AUDIO_BYTES, MAX_VIDEO_BYTES } from "@o/media-core/constants";
+import { createAssistantMessageEventStream } from "@aurotrone/llm-core";
+import { MAX_AUDIO_BYTES, MAX_VIDEO_BYTES } from "@aurotrone/media-core/constants";
 import { describe, expect, it, vi } from "vitest";
 import {
   PROVIDER_CONTEXT_HANDOFF,

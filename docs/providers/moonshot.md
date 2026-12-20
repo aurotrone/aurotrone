@@ -62,7 +62,7 @@ onboarding.
     <Steps>
       <Step title="Install the plugin">
         ```bash
-        aurotrone plugins install @o/moonshot-provider
+        aurotrone plugins install @aurotrone/moonshot-provider
         ```
 
         Installation applies to a running Gateway automatically; otherwise it takes effect
@@ -218,7 +218,7 @@ onboarding.
     <Steps>
       <Step title="Install the plugin">
         ```bash
-        aurotrone plugins install @o/kimi-provider
+        aurotrone plugins install @aurotrone/kimi-provider
         ```
 
         Installation applies to a running Gateway automatically; otherwise it takes effect

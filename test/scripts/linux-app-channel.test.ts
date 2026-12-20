@@ -122,7 +122,7 @@ function sourceSha(value: string) {
 }
 
 function downloadUrl(releaseTag: string, name: string) {
-  return `https://github.com/o/o/releases/download/${releaseTag}/${name}`;
+  return `https://github.com/aurotrone/aurotrone/releases/download/${releaseTag}/${name}`;
 }
 
 const bundleSuffix = {
@@ -857,7 +857,7 @@ it("refuses finalizer PATCH after publisher authority changes during source read
 it.each(["v2026.9.4-alpha.1", nextTag])(
   "rejects a retired alpha workflow when finalizing %s before writes",
   (releaseTag) => {
-    const f = fixture({}, "tideclaw/alpha/2026-09-13-0400Z");
+    const f = fixture({}, "tideauro/alpha/2026-09-13-0400Z");
     f.addDraft(releaseTag, releaseTag.includes("-alpha."));
     failed(() => f.run("finalize-core", releaseTag, "false"), "Alpha releases are retired;");
     expect(f.mutations()).toEqual([]);
@@ -872,7 +872,7 @@ it("publishes Windows with regular Linux bundles and reuses its immutable bytes"
   const metadata = JSON.parse(f.bytes("windows-stable", "latest-windows.json").toString());
   expect(Object.keys(metadata.platforms)).toEqual(["windows-x86_64"]);
   expect(metadata.platforms["windows-x86_64"].url).toBe(
-    `https://github.com/o/o/releases/download/${tag}/O-${tag.slice(1)}-windows-x86_64.exe`,
+    `https://github.com/aurotrone/aurotrone/releases/download/${tag}/O-${tag.slice(1)}-windows-x86_64.exe`,
   );
   expect(f.state().releases.some((release) => release.tag_name === "desktop-test")).toBe(false);
   const writes = f.mutations().length;
@@ -980,7 +980,7 @@ it("publishes opt-in desktop metadata only after successful Linux and legacy rea
   const create = calls.findIndex((call) => call.action === "create" && call.tag === "desktop-test");
   const legacy = calls.findIndex(
     (call) =>
-      call.url === "https://github.com/o/o/releases/latest/download/latest.json",
+      call.url === "https://github.com/aurotrone/aurotrone/releases/latest/download/latest.json",
   );
   expect(legacy).toBeGreaterThanOrEqual(0);
   expect(create).toBeGreaterThan(legacy);

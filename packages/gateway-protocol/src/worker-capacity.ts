@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { WorkerSlotSummary } from "./schema/environments.js";
 
 export const NODE_WORKER_CAPACITY_MAX = 1_024;

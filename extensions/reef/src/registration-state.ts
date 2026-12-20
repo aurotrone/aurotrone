@@ -114,7 +114,7 @@ export async function assertReefIdentityBinding(
   const existing = await loadReefIdentityBinding(runtime);
   if (!existing) {
     throw new Error(
-      "Reef identity binding is missing; run aurotrone doctor --fix or register this claw",
+      "Reef identity binding is missing; run aurotrone doctor --fix or register this auro",
     );
   }
   if (existing.handle !== binding.handle || existing.relayUrl !== binding.relayUrl) {

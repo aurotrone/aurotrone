@@ -15,10 +15,10 @@ import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs, isDeepStrictEqual } from "node:util";
 import {
-  preparedClawHubArtifactName,
-  resolvePreparedClawHubMatrix,
-  restorePreparedClawHubPackage,
-} from "./clawhub-prepared-artifact.mjs";
+  preparedAuroHubArtifactName,
+  resolvePreparedAuroHubMatrix,
+  restorePreparedAuroHubPackage,
+} from "./aurohub-prepared-artifact.mjs";
 import {
   downloadActionsArtifactArchive,
   inspectActionsArtifactZipWithPolicy,
@@ -361,12 +361,12 @@ export function validateReadyRelease(value, expected) {
   requireValue(
     isDeepStrictEqual(inputs, value.inputs) &&
       isRecord(value.plugins) &&
-      Object.keys(value.plugins).toSorted().join(",") === "clawhub,npm",
+      Object.keys(value.plugins).toSorted().join(",") === "aurohub,npm",
     "Prepared release input or package handoff is invalid.",
   );
   for (const [target, path] of [
     ["npm", ".github/workflows/plugin-npm-release.yml"],
-    ["clawhub", ".github/workflows/plugin-clawhub-release.yml"],
+    ["aurohub", ".github/workflows/plugin-aurohub-release.yml"],
   ]) {
     const descriptor = value.plugins[target];
     requireValue(
@@ -427,15 +427,15 @@ async function loadPreparedPlugins({
   token,
   fetchImpl,
   evidenceClient,
-  targets = ["npm", "clawhub"],
+  targets = ["npm", "aurohub"],
 }) {
   requireValue(
-    targets.length > 0 && targets.every((target) => ["npm", "clawhub"].includes(target)),
+    targets.length > 0 && targets.every((target) => ["npm", "aurohub"].includes(target)),
     "Unknown prepared plugin target.",
   );
   requireValue(
     isRecord(plugins) &&
-      Object.keys(plugins).every((target) => ["npm", "clawhub"].includes(target)) &&
+      Object.keys(plugins).every((target) => ["npm", "aurohub"].includes(target)) &&
       targets.every((target) => isRecord(plugins[target])),
     "Preparation artifacts are required for each selected target.",
   );
@@ -465,13 +465,13 @@ async function loadPreparedPlugins({
           archivePath: join(outputDir, `npm-${plugins.npm.artifactId}.zip`),
         })
       : { packages: [] },
-    targets.includes("clawhub")
-      ? resolvePreparedClawHubMatrix({
+    targets.includes("aurohub")
+      ? resolvePreparedAuroHubMatrix({
           ...common,
-          descriptor: plugins.clawhub,
+          descriptor: plugins.aurohub,
           candidateSha: sourceSha,
           toolingSha,
-          archivePath: join(outputDir, `clawhub-${plugins.clawhub.artifactId}.zip`),
+          archivePath: join(outputDir, `aurohub-${plugins.aurohub.artifactId}.zip`),
         })
       : [],
   ]);
@@ -479,11 +479,11 @@ async function loadPreparedPlugins({
   if (failure) {
     throw failure.reason;
   }
-  const [npm, clawhub] = results.map((result) => result.value);
+  const [npm, aurohub] = results.map((result) => result.value);
   await adoption?.revalidateAuthority?.();
   return {
     npm,
-    clawhub: { packages: clawhub.map((entry) => entry.prepared) },
+    aurohub: { packages: aurohub.map((entry) => entry.prepared) },
     publisherPolicySha256,
     adoption,
   };
@@ -517,14 +517,14 @@ export async function prefetchPreparedPlugins(options) {
           fetchImpl,
         }),
     ),
-    ...manifests.clawhub.packages.map(
+    ...manifests.aurohub.packages.map(
       (entry) => () =>
-        restorePreparedClawHubPackage({
-          descriptor: plugins.clawhub,
+        restorePreparedAuroHubPackage({
+          descriptor: plugins.aurohub,
           toolingSha,
           entry,
-          outputDir: join(admissionDir, `clawhub-${entry.packageDir.split("/").at(-1)}`),
-          archivePath: join(outputDir, `clawhub-${entry.artifactId}.zip`),
+          outputDir: join(admissionDir, `aurohub-${entry.packageDir.split("/").at(-1)}`),
+          archivePath: join(outputDir, `aurohub-${entry.artifactId}.zip`),
           token,
           fetchImpl,
         }),
@@ -543,7 +543,7 @@ export async function prefetchPreparedPlugins(options) {
     sourceSha,
     toolingSha,
     npm: manifests.npm.packages.length,
-    clawhub: manifests.clawhub.packages.length,
+    aurohub: manifests.aurohub.packages.length,
   });
   return { ...manifests, inputs };
 }
@@ -756,39 +756,39 @@ async function main() {
       tooling,
       inputs,
       npmArtifact,
-      clawhubRunId: null,
+      aurohubRunId: null,
     };
     const requestPath = join(directory, "request.json");
     if (values.request !== undefined) {
       const recovered = readJson(values.request);
       requireValue(
         isRecord(recovered) &&
-          isDeepStrictEqual({ ...recovered, clawhubRunId: null }, request) &&
-          Number.isSafeInteger(recovered.clawhubRunId) &&
-          recovered.clawhubRunId > 0,
+          isDeepStrictEqual({ ...recovered, aurohubRunId: null }, request) &&
+          Number.isSafeInteger(recovered.aurohubRunId) &&
+          recovered.aurohubRunId > 0,
         "Preparation recovery differs from the frozen source, tooling, or publication inputs.",
       );
       producer(
-        api(`actions/runs/${recovered.clawhubRunId}`),
-        ".github/workflows/plugin-clawhub-release.yml",
+        api(`actions/runs/${recovered.aurohubRunId}`),
+        ".github/workflows/plugin-aurohub-release.yml",
         tooling,
       );
-      request.clawhubRunId = recovered.clawhubRunId;
+      request.aurohubRunId = recovered.aurohubRunId;
     }
     writeJson(requestPath, request);
     if (values.request === undefined) {
-      request.clawhubRunId = (
+      request.aurohubRunId = (
         await dispatch(
-          "plugin-clawhub-release.yml",
+          "plugin-aurohub-release.yml",
           { ref: sourceSha, publish_scope: "all-publishable", dry_run: "true" },
           tooling,
           adoption.revalidateAuthority,
         )
       ).workflow_run_id;
       replaceJson(requestPath, request);
-      reportDispatch("plugin-clawhub-release.yml", request.clawhubRunId);
+      reportDispatch("plugin-aurohub-release.yml", request.aurohubRunId);
     }
-    output("clawhub_run_id", String(request.clawhubRunId));
+    output("aurohub_run_id", String(request.aurohubRunId));
     output("request", request);
     output("source_sha", sourceSha);
     return;
@@ -799,16 +799,16 @@ async function main() {
       isDeepStrictEqual(request.tooling, tooling),
       "Preparation tooling moved before sealing.",
     );
-    const clawhubAttempt = api(`actions/runs/${request.clawhubRunId}`).run_attempt;
-    const clawhubRun = await waitForRun(
-      request.clawhubRunId,
-      clawhubAttempt,
-      ".github/workflows/plugin-clawhub-release.yml",
+    const aurohubAttempt = api(`actions/runs/${request.aurohubRunId}`).run_attempt;
+    const aurohubRun = await waitForRun(
+      request.aurohubRunId,
+      aurohubAttempt,
+      ".github/workflows/plugin-aurohub-release.yml",
       tooling,
     );
-    const clawhubProducer = producer(
-      clawhubRun,
-      ".github/workflows/plugin-clawhub-release.yml",
+    const aurohubProducer = producer(
+      aurohubRun,
+      ".github/workflows/plugin-aurohub-release.yml",
       tooling,
     );
     const adoption = await authenticateReadyNpm({
@@ -824,11 +824,11 @@ async function main() {
         sourceSha: request.sourceSha,
         workflowSha: adoption.workflowSha,
       }),
-      clawhub: artifactFor(
-        clawhubRun,
-        clawhubProducer.workflowPath,
+      aurohub: artifactFor(
+        aurohubRun,
+        aurohubProducer.workflowPath,
         tooling,
-        preparedClawHubArtifactName(request.sourceSha, clawhubProducer),
+        preparedAuroHubArtifactName(request.sourceSha, aurohubProducer),
       ),
     };
     const ready = validateReadyRelease(

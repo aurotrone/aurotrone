@@ -110,7 +110,7 @@ describe("sdk-loader", () => {
 
     await expect(failed).rejects.toMatchObject({ code: "COPILOT_SDK_MISSING" });
     for (const detail of [
-      "aurotrone plugins install @o/copilot",
+      "aurotrone plugins install @aurotrone/copilot",
       "primary boom",
       fallbackPath,
       `@microsoft/copilot-sdk@${copilotPluginPackage.dependencies["@microsoft/copilot-sdk"]}`,

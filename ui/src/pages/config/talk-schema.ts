@@ -1,6 +1,6 @@
-import type { TalkCatalogResult } from "@o/gateway-protocol";
-import { asOptionalRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString as readTrimmedString } from "@o/normalization-core/string-coerce";
+import type { TalkCatalogResult } from "@aurotrone/gateway-protocol";
+import { asOptionalRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString as readTrimmedString } from "@aurotrone/normalization-core/string-coerce";
 
 type TalkProviderEntryValues = {
   model: string | null;

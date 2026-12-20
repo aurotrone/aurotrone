@@ -17,14 +17,14 @@ Use **Windows Hub** for a desktop app, the
 
 Windows Hub is the native companion app for Windows 10 20H2+ and Windows 11. It
 installs without administrator privileges and is released separately from Aurotrone
-in [o/o-windows-node](https://github.com/o/o-windows-node).
+in [o/o-windows-node](https://github.com/aurotrone/aurotrone-windows-node).
 Download the latest stable installer:
 
-- [OCompanion-Setup-x64.exe](https://github.com/o/o-windows-node/releases/latest/download/OCompanion-Setup-x64.exe)
-- [OCompanion-Setup-arm64.exe](https://github.com/o/o-windows-node/releases/latest/download/OCompanion-Setup-arm64.exe)
+- [OCompanion-Setup-x64.exe](https://github.com/aurotrone/aurotrone-windows-node/releases/latest/download/OCompanion-Setup-x64.exe)
+- [OCompanion-Setup-arm64.exe](https://github.com/aurotrone/aurotrone-windows-node/releases/latest/download/OCompanion-Setup-arm64.exe)
 
 If a link 404s, open the newest stable release on the
-[Windows Hub releases page](https://github.com/o/o-windows-node/releases).
+[Windows Hub releases page](https://github.com/aurotrone/aurotrone-windows-node/releases).
 Aurotrone releases also include a Windows Hub build, which can be older.
 
 Then launch **Aurotrone Companion** from the Start menu or system tray.

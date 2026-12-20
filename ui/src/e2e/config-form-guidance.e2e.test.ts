@@ -121,7 +121,7 @@ suite.define(() => {
   it("keeps the one advanced disclosure browser-local", async () => {
     await withPage(async ({ page }) => {
       await page.clock.install();
-      const config = { ui: { prefs: { theme: "claw" } } };
+      const config = { ui: { prefs: { theme: "auro" } } };
       const gateway = await installMockGateway(page, {
         methodResponses: {
           "config.get": configSnapshot(config, "advanced-disclosure-e2e", true),
@@ -181,7 +181,7 @@ suite.define(() => {
   it("keeps a settled autosave quiet on Notifications", async () => {
     await withPage(async ({ page }) => {
       await page.clock.install();
-      const config = { ui: { prefs: { theme: "claw" } } };
+      const config = { ui: { prefs: { theme: "auro" } } };
       const gateway = await installMockGateway(page, {
         methodResponses: {
           "config.get": configSnapshot(config, "notification-status-e2e", true),

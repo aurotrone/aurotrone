@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { getRuntimeConfig } from "../config/config.js";
 import type { OConfig } from "../config/types.o.js";
 import { isPlainObject } from "../utils.js";

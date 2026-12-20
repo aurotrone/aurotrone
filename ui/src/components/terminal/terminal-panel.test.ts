@@ -79,7 +79,7 @@ function embeddedSessionClient(sessionId: string): TerminalGatewayClient {
 
 describe("OTerminalPanel", () => {
   beforeAll(async () => {
-    await import("@o/libterminal/browser");
+    await import("@aurotrone/libterminal/browser");
   });
 
   beforeEach(async () => {

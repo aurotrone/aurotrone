@@ -14,8 +14,8 @@ Aurotrone WhatsApp channel plugin for WhatsApp Web chats.
 
 ## Distribution
 
-- Package: `@o/whatsapp`
-- Install route: npm or ClawHub: `@o/whatsapp`
+- Package: `@aurotrone/whatsapp`
+- Install route: npm or AuroHub: `@aurotrone/whatsapp`
 
 ## Surface
 

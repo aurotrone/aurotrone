@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { buildSandboxHostProxyHtml, decodeSandboxHostCsp } from "../agents/sandbox-host.js";
-import { resolveOIdClawOrigin } from "./o-id/claw-origin.js";
+import { resolveOIdAuroOrigin } from "./o-id/auro-origin.js";
 import type { GatewayClient } from "./server-methods/client-types.js";
 import { getTailscaleSandboxOrigin } from "./tailscale-published-origin.js";
 
@@ -21,9 +21,9 @@ export function resolveSandboxOrigin(
   return undefined;
 }
 
-function sandboxHostLabel(clawHost: string): string {
+function sandboxHostLabel(auroHost: string): string {
   const digest = createHash("sha256")
-    .update(clawHost.toLowerCase(), "utf8")
+    .update(auroHost.toLowerCase(), "utf8")
     .digest()
     .subarray(0, 20);
   const alphabet = "abcdefghijklmnopqrstuvwxyz234567";
@@ -41,12 +41,12 @@ function sandboxHostLabel(clawHost: string): string {
   return label;
 }
 
-function clawSandboxOrigin(client: GatewayClient | null | undefined): string | undefined {
-  return client?.browserOrigin?.oIdTunnel ? resolveOIdClawOrigin() : undefined;
+function auroSandboxOrigin(client: GatewayClient | null | undefined): string | undefined {
+  return client?.browserOrigin?.oIdTunnel ? resolveOIdAuroOrigin() : undefined;
 }
 
-export function usesClawSandbox(client: GatewayClient | null | undefined): boolean {
-  return clawSandboxOrigin(client) !== undefined;
+export function usesAuroSandbox(client: GatewayClient | null | undefined): boolean {
+  return auroSandboxOrigin(client) !== undefined;
 }
 
 export function resolveSandboxView(
@@ -54,11 +54,11 @@ export function resolveSandboxView(
   client: GatewayClient | null | undefined,
   configuredOrigin?: string,
 ): { sandboxUrl: string; sandboxOrigin?: string; sandboxShellHtml?: string } | null {
-  const clawOrigin = clawSandboxOrigin(client);
-  if (clawOrigin) {
-    const sandbox = new URL(sandboxPath, clawOrigin);
+  const auroOrigin = auroSandboxOrigin(client);
+  if (auroOrigin) {
+    const sandbox = new URL(sandboxPath, auroOrigin);
     const separator = sandbox.hostname.indexOf(".");
-    sandbox.searchParams.set("claw", sandbox.hostname.slice(0, separator));
+    sandbox.searchParams.set("auro", sandbox.hostname.slice(0, separator));
     sandbox.hostname = `${sandboxHostLabel(sandbox.host)}${sandbox.hostname.slice(separator)}`;
     sandbox.searchParams.set("cspv", "1");
     return {

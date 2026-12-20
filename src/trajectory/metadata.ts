@@ -1,4 +1,4 @@
-import { omitUndefinedFields } from "@o/normalization-core/record-coerce";
+import { omitUndefinedFields } from "@aurotrone/normalization-core/record-coerce";
 import { resolveStateDir } from "../config/paths.js";
 import { redactConfigObject } from "../config/redact-snapshot.js";
 import type { SessionSystemPromptReport } from "../config/sessions/types.js";

@@ -73,12 +73,12 @@ import ai.o.app.ui.FoldAwareMenuItem
 import ai.o.app.ui.ProviderSignInDialog
 import ai.o.app.ui.TabletopPaneBounds
 import ai.o.app.ui.copyGatewayDiagnosticsReport
-import ai.o.app.ui.design.ClawAgentAvatar
-import ai.o.app.ui.design.ClawLoadingState
-import ai.o.app.ui.design.ClawPanel
-import ai.o.app.ui.design.ClawPrimaryButton
-import ai.o.app.ui.design.ClawSecondaryButton
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroAgentAvatar
+import ai.o.app.ui.design.AuroLoadingState
+import ai.o.app.ui.design.AuroPanel
+import ai.o.app.ui.design.AuroPrimaryButton
+import ai.o.app.ui.design.AuroSecondaryButton
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.ProviderBrandIcon
 import ai.o.app.ui.design.agentAvatarSource
 import ai.o.app.ui.design.sessionColor
@@ -975,7 +975,7 @@ internal fun ChatScreen(
         trailingContent =
           if (errorOffersRefresh && gatewayConnectionDisplay.isConnected) {
             {
-              ClawSecondaryButton(
+              AuroSecondaryButton(
                 text = if (modelDiscoveryRetrying) nativeString("Refreshing") else nativeString("Refresh"),
                 onClick = refreshChat,
                 enabled = !modelDiscoveryRetrying,
@@ -1398,7 +1398,7 @@ internal fun ChatScreen(
                 activeSession?.sessionId.isNullOrBlank() -> nativeString("Refresh this chat before changing permissions.")
                 else -> null
               }
-            notice?.let { Text(it, style = ClawTheme.type.caption, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) }
+            notice?.let { Text(it, style = AuroTheme.type.caption, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) }
             ChatPermissionPicker(
               selectedMode = activeSession?.permissionMode,
               canSelectFull = canAdminSessionSettings,
@@ -1578,14 +1578,14 @@ private fun ChatHeader(
     }
   val statusColor =
     when {
-      pendingRunCount > 0 -> ClawTheme.colors.warning
-      healthOk -> ClawTheme.colors.success
-      else -> ClawTheme.colors.danger
+      pendingRunCount > 0 -> AuroTheme.colors.warning
+      healthOk -> AuroTheme.colors.success
+      else -> AuroTheme.colors.danger
     }
 
-  Box(modifier = Modifier.fillMaxWidth().heightIn(min = ClawTheme.spacing.touchTarget)) {
+  Box(modifier = Modifier.fillMaxWidth().heightIn(min = AuroTheme.spacing.touchTarget)) {
     Box(
-      modifier = Modifier.align(Alignment.CenterStart).size(ClawTheme.spacing.touchTarget),
+      modifier = Modifier.align(Alignment.CenterStart).size(AuroTheme.spacing.touchTarget),
       contentAlignment = Alignment.Center,
     ) {
       if (showSidebarButton) {
@@ -1608,7 +1608,7 @@ private fun ChatHeader(
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(9.dp),
     ) {
-      val resolvedSessionColor = ClawTheme.colors.sessionColor(sessionColor)
+      val resolvedSessionColor = AuroTheme.colors.sessionColor(sessionColor)
       val avatarFallback =
         activeAgent
           ?.emoji
@@ -1628,18 +1628,18 @@ private fun ChatHeader(
             .background(resolvedSessionColor ?: Color.Transparent, CircleShape),
         contentAlignment = Alignment.Center,
       ) {
-        ClawAgentAvatar(
+        AuroAgentAvatar(
           source = activeAgent?.let(::agentAvatarSource),
           size = 26.dp,
         ) {
           Box(
-            modifier = Modifier.size(26.dp).background(ClawTheme.colors.surfaceRaised, CircleShape),
+            modifier = Modifier.size(26.dp).background(AuroTheme.colors.surfaceRaised, CircleShape),
             contentAlignment = Alignment.Center,
           ) {
             Text(
               text = avatarFallback,
-              style = ClawTheme.type.caption.copy(fontWeight = FontWeight.Medium),
-              color = ClawTheme.colors.text,
+              style = AuroTheme.type.caption.copy(fontWeight = FontWeight.Medium),
+              color = AuroTheme.colors.text,
               maxLines = 1,
             )
           }
@@ -1650,7 +1650,7 @@ private fun ChatHeader(
           Text(
             text = project,
             style = chatProjectStyle(),
-            color = ClawTheme.colors.textMuted,
+            color = AuroTheme.colors.textMuted,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
           )
@@ -1662,13 +1662,13 @@ private fun ChatHeader(
           Text(
             text = sessionTitle,
             style = chatTitleStyle(),
-            color = ClawTheme.colors.text,
+            color = AuroTheme.colors.text,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false),
           )
           if (sessionCreating) {
-            CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 1.5.dp, color = ClawTheme.colors.textMuted)
+            CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 1.5.dp, color = AuroTheme.colors.textMuted)
           } else {
             Box(modifier = Modifier.size(6.dp).background(statusColor, CircleShape))
           }
@@ -1715,7 +1715,7 @@ private fun ChatHeader(
                       progress = { summary?.fraction ?: 0f },
                       modifier = Modifier.size(18.dp).clearAndSetSemantics { summary?.let { stateDescription = it.detail } },
                       color = chatContextColor(summary),
-                      trackColor = ClawTheme.colors.borderStrong,
+                      trackColor = AuroTheme.colors.borderStrong,
                       strokeWidth = 2.dp,
                     )
                   },
@@ -1755,10 +1755,10 @@ private fun HeaderIcon(
 ) {
   Surface(
     onClick = onClick,
-    modifier = Modifier.size(ClawTheme.spacing.touchTarget),
+    modifier = Modifier.size(AuroTheme.spacing.touchTarget),
     shape = CircleShape,
     color = Color.Transparent,
-    contentColor = ClawTheme.colors.text,
+    contentColor = AuroTheme.colors.text,
   ) {
     Box(contentAlignment = Alignment.Center) {
       Icon(imageVector = icon, contentDescription = contentDescription, modifier = Modifier.size(20.dp))
@@ -1877,14 +1877,14 @@ private fun ChatMessageList(
   val onJumpToLatest = readerScroll.jumpToLatest.takeIf { readerScroll.showJumpToLatest }
   val density = LocalDensity.current
   val headerTextHeight = minimumChatLineHeight(chatProjectStyle()) + minimumChatLineHeight(chatTitleStyle())
-  val readerLineHeight = minimumChatLineHeight(ClawTheme.type.body)
+  val readerLineHeight = minimumChatLineHeight(AuroTheme.type.body)
   val minimumHeaderHeight =
     with(density) {
-      maxOf(ClawTheme.spacing.touchTarget.roundToPx(), headerTextHeight).toDp()
+      maxOf(AuroTheme.spacing.touchTarget.roundToPx(), headerTextHeight).toDp()
     }
   val minimumReaderHeight =
     with(density) {
-      maxOf(ClawTheme.spacing.touchTarget.roundToPx(), readerLineHeight).toDp()
+      maxOf(AuroTheme.spacing.touchTarget.roundToPx(), readerLineHeight).toDp()
     }
   ChatPaneLayout(
     tabletopPanes = tabletopPanes,
@@ -1892,7 +1892,7 @@ private fun ChatMessageList(
     minimumInputHeight = minimumChatInputHeight(),
     minimumHeaderHeight = minimumHeaderHeight,
     minimumReaderHeight = minimumReaderHeight,
-    touchTarget = ClawTheme.spacing.touchTarget,
+    touchTarget = AuroTheme.spacing.touchTarget,
     modifier = modifier,
     header = { compact, tabletop -> header(onJumpToLatest, compact, tabletop) },
     status = conversationStatus,
@@ -1985,8 +1985,8 @@ private fun ChatMessageList(
                               speaker = label,
                               messageActions = { modifier, body -> ChatMessageActionHost(answer, onReplyMessage, modifier, content = body) },
                             ) {
-                              Text(label, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
-                              ChatMarkdown(text = answer, textColor = ClawTheme.colors.text)
+                              Text(label, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
+                              ChatMarkdown(text = answer, textColor = AuroTheme.colors.text)
                             }
                           }
                         }
@@ -2096,7 +2096,7 @@ private fun ChatMessageList(
 
             if (timeline.items.isEmpty() && !historyPaging.hasOlder && !historyPaging.hasNewer) {
               if (showChatLoadingPlaceholder(historyLoading = historyLoading, healthOk = healthOk, gatewayOffline = gatewayOffline)) {
-                ClawLoadingState(title = nativeString("Loading thread"), modifier = Modifier.align(Alignment.Center))
+                AuroLoadingState(title = nativeString("Loading thread"), modifier = Modifier.align(Alignment.Center))
               } else {
                 EmptyChatHint(
                   healthOk = healthOk,
@@ -2123,7 +2123,7 @@ internal fun ChatHistoryOlderBoundary(
   if (paging.hasOlder) {
     HistoryPageControl(paging, older = true, enabled = enabled, onClick = onLoad)
   } else if (showBoundary && paging.olderComplete) {
-    Text(nativeString("Beginning of conversation"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+    Text(nativeString("Beginning of conversation"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
   }
 }
 
@@ -2135,7 +2135,7 @@ private fun HistoryPageControl(
   onClick: () -> Unit,
 ) {
   Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-    if (paging.failed) Text(nativeString("Could not load messages. Try again."), style = ClawTheme.type.caption, color = ClawTheme.colors.warning)
+    if (paging.failed) Text(nativeString("Could not load messages. Try again."), style = AuroTheme.type.caption, color = AuroTheme.colors.warning)
     TextButton(onClick = onClick, enabled = enabled && !paging.loading) {
       Text(
         when {
@@ -2212,13 +2212,13 @@ private fun EmptyChatHint(
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
       Text(
         text = title,
-        style = ClawTheme.type.title.copy(lineHeight = 23.sp),
-        color = ClawTheme.colors.text,
+        style = AuroTheme.type.title.copy(lineHeight = 23.sp),
+        color = AuroTheme.colors.text,
       )
       Text(
         text = body,
-        style = ClawTheme.type.body,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.body,
+        color = AuroTheme.colors.textMuted,
         textAlign = TextAlign.Center,
       )
     }
@@ -2230,13 +2230,13 @@ private fun EmptyChatHint(
 
 @Composable
 private fun StarterPromptList(onStarterPrompt: (String) -> Unit) {
-  ClawPanel(contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)) {
+  AuroPanel(contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)) {
     Column {
       starterPrompts.forEachIndexed { index, prompt ->
         val message = prompt.message.resolveNativeTextResource()
         StarterPromptRow(prompt = prompt, onClick = { onStarterPrompt(message) })
         if (index != starterPrompts.lastIndex) {
-          HorizontalDivider(color = ClawTheme.colors.border, thickness = 1.dp)
+          HorizontalDivider(color = AuroTheme.colors.border, thickness = 1.dp)
         }
       }
     }
@@ -2248,7 +2248,7 @@ private fun StarterPromptRow(
   prompt: StarterPrompt,
   onClick: () -> Unit,
 ) {
-  Surface(onClick = onClick, color = Color.Transparent, contentColor = ClawTheme.colors.text) {
+  Surface(onClick = onClick, color = Color.Transparent, contentColor = AuroTheme.colors.text) {
     Row(
       modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).padding(horizontal = 10.dp, vertical = 6.dp),
       verticalAlignment = Alignment.CenterVertically,
@@ -2258,14 +2258,14 @@ private fun StarterPromptRow(
         modifier =
           Modifier
             .size(30.dp)
-            .background(ClawTheme.colors.surfacePressed, RoundedCornerShape(ClawTheme.radii.row)),
+            .background(AuroTheme.colors.surfacePressed, RoundedCornerShape(AuroTheme.radii.row)),
         contentAlignment = Alignment.Center,
       ) {
-        Text(text = prompt.mark, style = ClawTheme.type.label, color = ClawTheme.colors.text)
+        Text(text = prompt.mark, style = AuroTheme.type.label, color = AuroTheme.colors.text)
       }
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-        Text(text = prompt.title.resolveNativeTextResource(), style = ClawTheme.type.body, color = ClawTheme.colors.text, maxLines = 1)
-        Text(text = prompt.subtitle.resolveNativeTextResource(), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = prompt.title.resolveNativeTextResource(), style = AuroTheme.type.body, color = AuroTheme.colors.text, maxLines = 1)
+        Text(text = prompt.subtitle.resolveNativeTextResource(), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
     }
   }
@@ -2435,7 +2435,7 @@ internal fun ChatBubble(
     var transcriptShown = false
     val firstTextGroup = if (codeReaders == null) -1 else groups.indexOfFirst { parts -> parts.any { it.type == "text" } }
     caption?.let {
-      Text(it, modifier = Modifier.padding(horizontal = CHAT_MESSAGE_TEXT_INSET_DP.dp), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+      Text(it, modifier = Modifier.padding(horizontal = CHAT_MESSAGE_TEXT_INSET_DP.dp), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
     }
     groups.forEachIndexed { groupIndex, parts ->
       if (parts.first().isDetachedChatAttachment()) {
@@ -2468,9 +2468,9 @@ internal fun ChatBubble(
                 CompositionLocalProvider(LocalChatCodeReaderHandoff provides codeReaders.takeIf { partIndex == firstTextIndex }) {
                   ChatMarkdown(
                     text = part.text.orEmpty(),
-                    textColor = ClawTheme.colors.text,
+                    textColor = AuroTheme.colors.text,
                     isStreaming = live,
-                    bodyStyle = ClawTheme.type.body.copy(fontWeight = FontWeight.Normal),
+                    bodyStyle = AuroTheme.type.body.copy(fontWeight = FontWeight.Normal),
                   )
                 }
               }
@@ -2499,7 +2499,7 @@ internal fun ChatBubble(
               }
 
               else -> {
-                Text(text = part.fileName ?: nativeString("Attachment"), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+                Text(text = part.fileName ?: nativeString("Attachment"), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
               }
             }
           }
@@ -2577,7 +2577,7 @@ private fun FullChatSpeechIndicator(
   Surface(
     onClick = onToggle,
     shape = RoundedCornerShape(999.dp),
-    color = ClawTheme.colors.surfacePressed,
+    color = AuroTheme.colors.surfacePressed,
   ) {
     Row(
       modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
@@ -2588,12 +2588,12 @@ private fun FullChatSpeechIndicator(
         imageVector = icon,
         contentDescription = null,
         modifier = Modifier.size(14.dp),
-        tint = ClawTheme.colors.textMuted,
+        tint = AuroTheme.colors.textMuted,
       )
       Text(
         text = label,
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
       )
     }
   }
@@ -2606,7 +2606,7 @@ internal fun ChatVoiceTranscriptBlock(
   stateKey: String?,
 ) {
   var expanded by rememberSaveable(stateKey, transcript) { mutableStateOf(false) }
-  val barColor = ClawTheme.colors.textMuted.copy(alpha = 0.35f)
+  val barColor = AuroTheme.colors.textMuted.copy(alpha = 0.35f)
   Column(
     modifier =
       Modifier
@@ -2642,8 +2642,8 @@ private fun ChatUserMessageText(
       text = preview,
       modifier = anchor?.modifier ?: Modifier,
       onTextLayout = anchor?.onTextLayout,
-      style = ClawTheme.type.body.copy(fontWeight = FontWeight.Normal),
-      color = ClawTheme.colors.text,
+      style = AuroTheme.type.body.copy(fontWeight = FontWeight.Normal),
+      color = AuroTheme.colors.text,
     )
   } else {
     Column(
@@ -2659,9 +2659,9 @@ private fun ChatUserMessageText(
       textParts.forEach { text ->
         ChatMarkdown(
           text = text,
-          textColor = ClawTheme.colors.text,
+          textColor = AuroTheme.colors.text,
           isStreaming = false,
-          bodyStyle = ClawTheme.type.body.copy(fontWeight = FontWeight.Normal),
+          bodyStyle = AuroTheme.type.body.copy(fontWeight = FontWeight.Normal),
         )
       }
     }
@@ -2723,7 +2723,7 @@ private fun ToolActivityDisclosure(
           },
       shape = RoundedCornerShape(4.dp),
       color = Color.Transparent,
-      contentColor = ClawTheme.colors.textMuted,
+      contentColor = AuroTheme.colors.textMuted,
     ) {
       Row(
         modifier = Modifier.fillMaxWidth().heightIn(min = 36.dp).padding(vertical = 6.dp),
@@ -2734,9 +2734,9 @@ private fun ToolActivityDisclosure(
           imageVector = if (hasError) Icons.Default.Close else Icons.AutoMirrored.Filled.List,
           contentDescription = null,
           modifier = Modifier.size(16.dp),
-          tint = if (hasError) ClawTheme.colors.danger else ClawTheme.colors.textMuted,
+          tint = if (hasError) AuroTheme.colors.danger else AuroTheme.colors.textMuted,
         )
-        Text(text = nativeString("Tool activity"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+        Text(text = nativeString("Tool activity"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
         if (hasError || hasBlocked || running) {
           Text(
             text =
@@ -2747,15 +2747,15 @@ private fun ToolActivityDisclosure(
               } else {
                 nativeString("Aurotrone is working")
               },
-            style = ClawTheme.type.caption,
-            color = if (hasError || hasBlocked) ClawTheme.colors.danger else ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = if (hasError || hasBlocked) AuroTheme.colors.danger else AuroTheme.colors.textMuted,
           )
         }
         Text(
           text = summary,
           modifier = Modifier.weight(1f, fill = false),
-          style = ClawTheme.type.caption.copy(fontWeight = FontWeight.Normal),
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption.copy(fontWeight = FontWeight.Normal),
+          color = AuroTheme.colors.textMuted,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
@@ -2763,12 +2763,12 @@ private fun ToolActivityDisclosure(
           imageVector = if (expanded) Icons.Default.KeyboardArrowUp else Icons.AutoMirrored.Filled.KeyboardArrowRight,
           contentDescription = null,
           modifier = Modifier.size(16.dp),
-          tint = ClawTheme.colors.textMuted,
+          tint = AuroTheme.colors.textMuted,
         )
       }
     }
     if (expanded) {
-      val guideColor = ClawTheme.colors.border
+      val guideColor = AuroTheme.colors.border
       Column(
         modifier =
           Modifier
@@ -2802,17 +2802,17 @@ private fun ToolActivityDisclosure(
             modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
             shape = RoundedCornerShape(4.dp),
             color = Color.Transparent,
-            contentColor = ClawTheme.colors.textMuted,
+            contentColor = AuroTheme.colors.textMuted,
           ) {
             Row(
-              modifier = Modifier.heightIn(min = ClawTheme.spacing.touchTarget).padding(vertical = 12.dp),
+              modifier = Modifier.heightIn(min = AuroTheme.spacing.touchTarget).padding(vertical = 12.dp),
               horizontalArrangement = Arrangement.spacedBy(8.dp),
               verticalAlignment = Alignment.CenterVertically,
             ) {
               Text(
                 text = nativeString("Show all \${count} tools", tools.size),
                 modifier = Modifier.weight(1f, fill = false),
-                style = ClawTheme.type.caption,
+                style = AuroTheme.type.caption,
               )
               Icon(
                 imageVector = Icons.Default.KeyboardArrowDown,
@@ -2874,7 +2874,7 @@ private fun ToolActivityItem(
             }
           },
       color = Color.Transparent,
-      contentColor = ClawTheme.colors.textMuted,
+      contentColor = AuroTheme.colors.textMuted,
     ) {
       Row(
         modifier = Modifier.fillMaxWidth().heightIn(min = 36.dp).padding(vertical = 6.dp),
@@ -2890,10 +2890,10 @@ private fun ToolActivityItem(
             },
           contentDescription = null,
           modifier = Modifier.size(16.dp),
-          tint = if (isError) ClawTheme.colors.danger else ClawTheme.colors.textMuted,
+          tint = if (isError) AuroTheme.colors.danger else AuroTheme.colors.textMuted,
         )
         outcome?.let {
-          Text(text = it, style = ClawTheme.type.caption, color = if (isError || tool.activity?.status == "blocked") ClawTheme.colors.danger else ClawTheme.colors.textMuted)
+          Text(text = it, style = AuroTheme.type.caption, color = if (isError || tool.activity?.status == "blocked") AuroTheme.colors.danger else AuroTheme.colors.textMuted)
         }
         Row(
           modifier = Modifier.weight(1f),
@@ -2903,15 +2903,15 @@ private fun ToolActivityItem(
             Text(
               text = nativeString("\$"),
               modifier = Modifier.alignByBaseline().padding(end = 2.dp),
-              style = ClawTheme.type.caption.copy(fontFamily = FontFamily.Monospace),
-              color = ClawTheme.colors.textMuted,
+              style = AuroTheme.type.caption.copy(fontFamily = FontFamily.Monospace),
+              color = AuroTheme.colors.textMuted,
             )
           }
           Text(
             text = summary,
             modifier = Modifier.weight(1f).alignByBaseline(),
-            style = ClawTheme.type.caption.copy(fontWeight = FontWeight.Normal),
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption.copy(fontWeight = FontWeight.Normal),
+            color = AuroTheme.colors.textMuted,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
           )
@@ -2922,7 +2922,7 @@ private fun ToolActivityItem(
             imageVector = if (expanded) Icons.Default.KeyboardArrowUp else Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
             modifier = Modifier.size(15.dp),
-            tint = ClawTheme.colors.textSubtle,
+            tint = AuroTheme.colors.textSubtle,
           )
         }
       }
@@ -2934,8 +2934,8 @@ private fun ToolActivityItem(
         Text(
           text = detail,
           modifier = Modifier.padding(start = 2.dp, end = 8.dp),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
           maxLines = 4,
           overflow = TextOverflow.Ellipsis,
         )
@@ -2945,15 +2945,15 @@ private fun ToolActivityItem(
           Text(
             text = label,
             modifier = Modifier.padding(start = 2.dp, end = 8.dp),
-            style = ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
+            color = AuroTheme.colors.textMuted,
           )
         }
         Text(
           text = result,
           modifier = Modifier.padding(start = 2.dp, end = 8.dp, bottom = 5.dp),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textSubtle,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textSubtle,
           maxLines = 12,
           overflow = TextOverflow.Ellipsis,
         )
@@ -2962,8 +2962,8 @@ private fun ToolActivityItem(
         Text(
           text = outcome,
           modifier = Modifier.padding(start = 2.dp, end = 8.dp, bottom = 5.dp),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
         )
       }
     }
@@ -2979,7 +2979,7 @@ private fun CompletedCommandOutput(tool: ChatToolActivity) {
       Modifier
         .fillMaxWidth()
         .padding(top = 5.dp, bottom = 8.dp)
-        .border(1.dp, ClawTheme.colors.border, shellShape)
+        .border(1.dp, AuroTheme.colors.border, shellShape)
         .clip(shellShape)
         .heightIn(max = 360.dp)
         .verticalScroll(rememberScrollState())
@@ -2990,28 +2990,28 @@ private fun CompletedCommandOutput(tool: ChatToolActivity) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
           Text(
             text = nativeString("\$"),
-            style = ClawTheme.type.caption.copy(fontFamily = FontFamily.Monospace),
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption.copy(fontFamily = FontFamily.Monospace),
+            color = AuroTheme.colors.textMuted,
           )
           Text(
             text = completedCommandText(tool, singleLine = false).orEmpty(),
             modifier = Modifier.weight(1f),
-            style = ClawTheme.type.caption.copy(fontFamily = FontFamily.Monospace),
-            color = ClawTheme.colors.text,
+            style = AuroTheme.type.caption.copy(fontFamily = FontFamily.Monospace),
+            color = AuroTheme.colors.text,
           )
         }
         resultPresentation.output?.let { result ->
           Text(
             text = result,
-            style = ClawTheme.type.caption.copy(fontFamily = FontFamily.Monospace),
-            color = ClawTheme.colors.text,
+            style = AuroTheme.type.caption.copy(fontFamily = FontFamily.Monospace),
+            color = AuroTheme.colors.text,
           )
         }
         resultPresentation.outcome?.let { outcome ->
           Text(
             text = outcome,
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
         }
       }
@@ -3030,13 +3030,13 @@ private fun ProgressToolReceipt(tool: ChatToolActivity) {
       imageVector = Icons.Default.Checklist,
       contentDescription = null,
       modifier = Modifier.size(16.dp),
-      tint = ClawTheme.colors.textMuted,
+      tint = AuroTheme.colors.textMuted,
     )
     Text(
       text = progressReceiptLabel(tool),
       modifier = Modifier.weight(1f),
-      style = ClawTheme.type.caption.copy(fontWeight = FontWeight.Normal),
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.caption.copy(fontWeight = FontWeight.Normal),
+      color = AuroTheme.colors.textMuted,
       maxLines = 1,
       overflow = TextOverflow.Ellipsis,
     )
@@ -3059,10 +3059,10 @@ internal fun readableToolName(name: String): String =
 private fun DiffStatChips(diff: ChatDiffStat) {
   Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
     if (diff.added > 0) {
-      DiffStatChip(text = nativeString("+\${diff.added}", diff.added), color = ClawTheme.colors.success, background = ClawTheme.colors.successSoft)
+      DiffStatChip(text = nativeString("+\${diff.added}", diff.added), color = AuroTheme.colors.success, background = AuroTheme.colors.successSoft)
     }
     if (diff.removed > 0) {
-      DiffStatChip(text = nativeString("−\${diff.removed}", diff.removed), color = ClawTheme.colors.danger, background = ClawTheme.colors.dangerSoft)
+      DiffStatChip(text = nativeString("−\${diff.removed}", diff.removed), color = AuroTheme.colors.danger, background = AuroTheme.colors.dangerSoft)
     }
   }
 }
@@ -3073,11 +3073,11 @@ private fun DiffStatChip(
   color: Color,
   background: Color,
 ) {
-  Surface(shape = RoundedCornerShape(ClawTheme.radii.control), color = background) {
+  Surface(shape = RoundedCornerShape(AuroTheme.radii.control), color = background) {
     Text(
       text = text,
       modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
-      style = ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
+      style = AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
       color = color,
       maxLines = 1,
     )
@@ -3092,20 +3092,20 @@ private fun ChatNotice(
 ) {
   Surface(
     modifier = Modifier.fillMaxWidth(),
-    shape = RoundedCornerShape(ClawTheme.radii.panel),
-    color = ClawTheme.colors.surface,
-    contentColor = ClawTheme.colors.text,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    shape = RoundedCornerShape(AuroTheme.radii.panel),
+    color = AuroTheme.colors.surface,
+    contentColor = AuroTheme.colors.text,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     Row(
       modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(9.dp),
     ) {
-      Box(modifier = Modifier.size(6.dp).background(ClawTheme.colors.warning, CircleShape))
+      Box(modifier = Modifier.size(6.dp).background(AuroTheme.colors.warning, CircleShape))
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(text = title, style = ClawTheme.type.section, color = ClawTheme.colors.text)
-        Text(text = body, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+        Text(text = title, style = AuroTheme.type.section, color = AuroTheme.colors.text)
+        Text(text = body, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
       }
       trailingContent?.invoke()
     }
@@ -3160,8 +3160,8 @@ private fun ProgressCardPill(
     if (attachedToComposer) {
       baseModifier
         .clip(attachedShape)
-        .background(ClawTheme.colors.surface)
-        .border(1.dp, ClawTheme.colors.borderStrong, attachedShape)
+        .background(AuroTheme.colors.surface)
+        .border(1.dp, AuroTheme.colors.borderStrong, attachedShape)
         .padding(bottom = 18.dp)
     } else {
       baseModifier
@@ -3172,7 +3172,7 @@ private fun ProgressCardPill(
       modifier = Modifier.fillMaxWidth().heightIn(min = 42.dp),
       shape = RoundedCornerShape(0.dp),
       color = Color.Transparent,
-      contentColor = ClawTheme.colors.text,
+      contentColor = AuroTheme.colors.text,
     ) {
       Row(
         modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 15.dp, top = 8.dp, bottom = 8.dp),
@@ -3186,7 +3186,7 @@ private fun ProgressCardPill(
                 imageVector = Icons.Default.Check,
                 contentDescription = nativeString("Completed"),
                 modifier = Modifier.size(14.dp),
-                tint = ClawTheme.colors.success,
+                tint = AuroTheme.colors.success,
               )
             }
 
@@ -3201,8 +3201,8 @@ private fun ProgressCardPill(
         }
         Text(
           text = if (expanded) nativeString("Task progress") else currentStep?.step ?: nativeString("Progress note"),
-          style = ClawTheme.type.caption.copy(fontWeight = if (expanded) FontWeight.SemiBold else FontWeight.Medium),
-          color = ClawTheme.colors.text,
+          style = AuroTheme.type.caption.copy(fontWeight = if (expanded) FontWeight.SemiBold else FontWeight.Medium),
+          color = AuroTheme.colors.text,
           modifier = Modifier.weight(1f),
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
@@ -3210,8 +3210,8 @@ private fun ProgressCardPill(
         if (expanded || steps.isNotEmpty()) {
           Text(
             text = if (expanded) expandedActivityLabel else nativeString("\$currentPosition/\${steps.size}", currentPosition, steps.size),
-            style = if (expanded) ClawTheme.type.caption.copy(fontWeight = FontWeight.Medium) else ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = if (expanded) AuroTheme.type.caption.copy(fontWeight = FontWeight.Medium) else AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
             maxLines = 1,
           )
         }
@@ -3219,7 +3219,7 @@ private fun ProgressCardPill(
           imageVector = if (expanded) Icons.Default.KeyboardArrowUp else Icons.AutoMirrored.Filled.KeyboardArrowRight,
           contentDescription = if (expanded) nativeString("Collapse progress card") else nativeString("Expand progress card"),
           modifier = Modifier.size(18.dp),
-          tint = ClawTheme.colors.textMuted,
+          tint = AuroTheme.colors.textMuted,
         )
       }
     }
@@ -3237,7 +3237,7 @@ private fun ProgressCardPill(
         card.markdown?.let { markdown ->
           ChatMarkdown(
             text = markdown,
-            textColor = ClawTheme.colors.text,
+            textColor = AuroTheme.colors.text,
             isStreaming = false,
             progressBars = true,
           )
@@ -3245,14 +3245,14 @@ private fun ProgressCardPill(
         steps.forEach { step ->
           val textColor =
             when (step.status) {
-              ChatPlanStepStatus.Completed -> ClawTheme.colors.textMuted
-              ChatPlanStepStatus.InProgress -> ClawTheme.colors.text
-              ChatPlanStepStatus.Pending -> ClawTheme.colors.textSubtle
+              ChatPlanStepStatus.Completed -> AuroTheme.colors.textMuted
+              ChatPlanStepStatus.InProgress -> AuroTheme.colors.text
+              ChatPlanStepStatus.Pending -> AuroTheme.colors.textSubtle
             }
           val textStyle =
             when (step.status) {
-              ChatPlanStepStatus.InProgress -> ClawTheme.type.label
-              else -> ClawTheme.type.caption
+              ChatPlanStepStatus.InProgress -> AuroTheme.type.label
+              else -> AuroTheme.type.caption
             }
           Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -3273,23 +3273,23 @@ private fun PlanStepMarker(status: ChatPlanStepStatus) {
     if (status == ChatPlanStepStatus.Completed) {
       Text(
         text = "✓",
-        style = ClawTheme.type.caption.copy(fontWeight = FontWeight.Bold),
-        color = ClawTheme.colors.success,
+        style = AuroTheme.type.caption.copy(fontWeight = FontWeight.Bold),
+        color = AuroTheme.colors.success,
       )
     } else {
-      Box(modifier = Modifier.size(8.dp).background(if (status == ChatPlanStepStatus.InProgress) ClawTheme.colors.primary else ClawTheme.colors.textSubtle, CircleShape))
+      Box(modifier = Modifier.size(8.dp).background(if (status == ChatPlanStepStatus.InProgress) AuroTheme.colors.primary else AuroTheme.colors.textSubtle, CircleShape))
     }
   }
 }
 
 @Composable
-private fun chatDraftStyle(): TextStyle = ClawTheme.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp)
+private fun chatDraftStyle(): TextStyle = AuroTheme.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp)
 
 @Composable
-private fun chatProjectStyle(): TextStyle = ClawTheme.type.caption.copy(fontSize = ClawTheme.type.captionSmall.fontSize, lineHeight = 13.sp, fontWeight = FontWeight.Normal)
+private fun chatProjectStyle(): TextStyle = AuroTheme.type.caption.copy(fontSize = AuroTheme.type.captionSmall.fontSize, lineHeight = 13.sp, fontWeight = FontWeight.Normal)
 
 @Composable
-private fun chatTitleStyle(): TextStyle = ClawTheme.type.title.copy(fontSize = ClawTheme.type.section.fontSize, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
+private fun chatTitleStyle(): TextStyle = AuroTheme.type.title.copy(fontSize = AuroTheme.type.section.fontSize, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
 
 @Composable
 private fun minimumChatLineHeight(style: TextStyle): Int {
@@ -3307,8 +3307,8 @@ private fun minimumChatInputHeight(): Dp {
   return with(LocalDensity.current) {
     // Match each separately rounded editor/action padding and the text's full pixel line.
     (
-      maxOf(ClawTheme.spacing.touchTarget.roundToPx(), lineHeight + 8.dp.roundToPx() + 4.dp.roundToPx()) +
-        ClawTheme.spacing.touchTarget.roundToPx() + 4.dp.roundToPx() * 2
+      maxOf(AuroTheme.spacing.touchTarget.roundToPx(), lineHeight + 8.dp.roundToPx() + 4.dp.roundToPx()) +
+        AuroTheme.spacing.touchTarget.roundToPx() + 4.dp.roundToPx() * 2
     ).toDp()
   }
 }
@@ -3446,9 +3446,9 @@ private fun ChatComposer(
     Surface(
       modifier = Modifier.weight(1f).onGloballyPositioned(onInputPositioned).testTag("chat-composer-surface"),
       shape = RoundedCornerShape(20.dp),
-      color = ClawTheme.colors.surfaceRaised,
-      contentColor = ClawTheme.colors.text,
-      border = BorderStroke(1.dp, ClawTheme.colors.borderStrong),
+      color = AuroTheme.colors.surfaceRaised,
+      contentColor = AuroTheme.colors.text,
+      border = BorderStroke(1.dp, AuroTheme.colors.borderStrong),
       shadowElevation = 1.dp,
     ) {
       Column {
@@ -3492,7 +3492,7 @@ private fun ChatComposer(
             Box(
               Modifier
                 .fillMaxWidth()
-                .heightIn(min = ClawTheme.spacing.touchTarget, max = with(LocalDensity.current) { sixLines.toDp() } + 12.dp)
+                .heightIn(min = AuroTheme.spacing.touchTarget, max = with(LocalDensity.current) { sixLines.toDp() } + 12.dp)
                 .padding(vertical = 6.dp),
               contentAlignment = Alignment.TopStart,
             ) {
@@ -3502,8 +3502,8 @@ private fun ChatComposer(
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 // A pending IME callback must not edit the draft behind Details.
                 onValueChange = { if (inputEnabled) updateTextFieldValue(it) },
-                textStyle = draftStyle.copy(color = ClawTheme.colors.text),
-                cursorBrush = SolidColor(ClawTheme.colors.primary),
+                textStyle = draftStyle.copy(color = AuroTheme.colors.text),
+                cursorBrush = SolidColor(AuroTheme.colors.primary),
                 minLines = 1,
                 maxLines = Int.MAX_VALUE,
                 onTextLayout = { textLayout = it },
@@ -3528,7 +3528,7 @@ private fun ChatComposer(
                       Text(
                         text = agentName?.let { nativeString("Message \$agentName", it) } ?: nativeString("Message"),
                         style = draftStyle,
-                        color = ClawTheme.colors.textMuted,
+                        color = AuroTheme.colors.textMuted,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                       )
@@ -3553,12 +3553,12 @@ private fun ChatComposer(
           val primaryAction = resolveChatComposerPrimaryAction(talkActive, activeRunCount > 0, hasContent)
           Row(Modifier.fillMaxWidth().padding(horizontal = toolbarInset), verticalAlignment = Alignment.CenterVertically) {
             if (onOpenDetails != null) {
-              IconButton(onClick = onOpenDetails, modifier = Modifier.size(ClawTheme.spacing.touchTarget)) {
+              IconButton(onClick = onOpenDetails, modifier = Modifier.size(AuroTheme.spacing.touchTarget)) {
                 Icon(Icons.Default.MoreVert, contentDescription = nativeString("Details"))
               }
             }
-            IconButton(onClick = onOpenAttachments, enabled = inputEnabled, modifier = Modifier.size(ClawTheme.spacing.touchTarget)) {
-              Icon(Icons.Default.Add, contentDescription = nativeString("Add attachment"), tint = ClawTheme.colors.textMuted, modifier = Modifier.size(24.dp))
+            IconButton(onClick = onOpenAttachments, enabled = inputEnabled, modifier = Modifier.size(AuroTheme.spacing.touchTarget)) {
+              Icon(Icons.Default.Add, contentDescription = nativeString("Add attachment"), tint = AuroTheme.colors.textMuted, modifier = Modifier.size(24.dp))
             }
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
               ChatComposerModelPicker(
@@ -3617,7 +3617,7 @@ private fun ChatComposer(
   }
 
   BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-    val inputHeightLimit = if (compactHeight) maxHeight else maxOf(minimumChatInputHeight(), maxHeight - ClawTheme.spacing.touchTarget)
+    val inputHeightLimit = if (compactHeight) maxHeight else maxOf(minimumChatInputHeight(), maxHeight - AuroTheme.spacing.touchTarget)
     Column(
       modifier = if (detailsExpanded) Modifier.clearAndSetSemantics {} else Modifier,
       verticalArrangement = Arrangement.spacedBy(if (attachedProgress && !compactHeight && !detailsExpanded) (-18).dp else 4.dp),
@@ -3658,13 +3658,13 @@ private fun ChatComposer(
       // Stay inside the current pane and IME constraints; a dialog would escape them.
       Surface(
         modifier = Modifier.fillMaxSize().semantics { paneTitle = detailsTitle },
-        color = ClawTheme.colors.surface,
-        contentColor = ClawTheme.colors.text,
+        color = AuroTheme.colors.surface,
+        contentColor = AuroTheme.colors.text,
       ) {
         Column {
           Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(detailsTitle, style = ClawTheme.type.label, modifier = Modifier.weight(1f))
-            IconButton(onClick = { onDetailsExpandedChange(false) }, modifier = Modifier.size(ClawTheme.spacing.touchTarget)) {
+            Text(detailsTitle, style = AuroTheme.type.label, modifier = Modifier.weight(1f))
+            IconButton(onClick = { onDetailsExpandedChange(false) }, modifier = Modifier.size(AuroTheme.spacing.touchTarget)) {
               Icon(Icons.Default.Close, contentDescription = nativeString("Close"))
             }
           }
@@ -3696,8 +3696,8 @@ private fun ComposerWarning(
   ) {
     Text(
       text = message.resolveNativeTextResource(),
-      style = ClawTheme.type.caption,
-      color = ClawTheme.colors.warning,
+      style = AuroTheme.type.caption,
+      color = AuroTheme.colors.warning,
       modifier = Modifier.weight(1f),
     )
     action()
@@ -3756,15 +3756,15 @@ private fun ChatThinkingLevelPicker(
   val languageTag = currentAppLanguage().languageTag
   val position = resolveChatEffortPosition(selectedId, options)
   val description = nativeString("Thinking")
-  val dialColor = if (enabled) ClawTheme.colors.textMuted else ClawTheme.colors.textSubtle
-  val needleColor = if (enabled) ClawTheme.colors.text else ClawTheme.colors.textSubtle
-  val fastZoneColor = ClawTheme.colors.danger.copy(alpha = if (enabled) 1f else 0.5f)
-  val boltColor = ClawTheme.colors.danger
+  val dialColor = if (enabled) AuroTheme.colors.textMuted else AuroTheme.colors.textSubtle
+  val needleColor = if (enabled) AuroTheme.colors.text else AuroTheme.colors.textSubtle
+  val fastZoneColor = AuroTheme.colors.danger.copy(alpha = if (enabled) 1f else 0.5f)
+  val boltColor = AuroTheme.colors.danger
   Surface(
     onClick = onOpen,
     enabled = enabled,
     modifier =
-      Modifier.size(ClawTheme.spacing.touchTarget).semantics {
+      Modifier.size(AuroTheme.spacing.touchTarget).semantics {
         contentDescription = description
         stateDescription = chatThinkingChipStateDescription(fastMode, selectedId, options, languageTag)
       },
@@ -3904,8 +3904,8 @@ internal fun ChatEffortSliderControl(
       horizontalArrangement = Arrangement.SpaceBetween,
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      Text(nativeString("Effort"), style = ClawTheme.type.label.copy(fontWeight = FontWeight.SemiBold))
-      Text(selectedLabel, style = ClawTheme.type.label, color = ClawTheme.colors.primary)
+      Text(nativeString("Effort"), style = AuroTheme.type.label.copy(fontWeight = FontWeight.SemiBold))
+      Text(selectedLabel, style = AuroTheme.type.label, color = AuroTheme.colors.primary)
     }
     // Material treats two endpoints as continuous; use explicit choices for binary
     // profiles and unknown selections so accessibility can reach every option.
@@ -3924,7 +3924,7 @@ internal fun ChatEffortSliderControl(
             Modifier
               .size(width = 28.dp, height = 20.dp)
               .background(
-                color = if (enabled) ClawTheme.colors.text else ClawTheme.colors.textSubtle,
+                color = if (enabled) AuroTheme.colors.text else AuroTheme.colors.textSubtle,
                 shape = RoundedCornerShape(10.dp),
               ),
           )
@@ -3935,8 +3935,8 @@ internal fun ChatEffortSliderControl(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
       ) {
-        Text(nativeString("Faster"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
-        Text(nativeString("Smarter"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+        Text(nativeString("Faster"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
+        Text(nativeString("Smarter"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
       }
     } else {
       options.forEachIndexed { index, option ->
@@ -3944,7 +3944,7 @@ internal fun ChatEffortSliderControl(
         Surface(
           onClick = { if (!optionSelected) onSelect(option.id) },
           enabled = enabled,
-          modifier = Modifier.fillMaxWidth().heightIn(min = ClawTheme.spacing.touchTarget).semantics { selected = optionSelected },
+          modifier = Modifier.fillMaxWidth().heightIn(min = AuroTheme.spacing.touchTarget).semantics { selected = optionSelected },
           color = Color.Transparent,
         ) {
           Row(
@@ -3952,7 +3952,7 @@ internal fun ChatEffortSliderControl(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Text(chatThinkingOptionLabel(option, languageTag), style = ClawTheme.type.body)
+            Text(chatThinkingOptionLabel(option, languageTag), style = AuroTheme.type.body)
             if (optionSelected) Icon(Icons.Default.Check, contentDescription = nativeString("Selected"))
           }
         }
@@ -3969,9 +3969,9 @@ private fun ChatEffortSliderTrack(
   enabled: Boolean,
 ) {
   val activeFraction = (state.value / (optionCount - 1)).coerceIn(0f, 1f)
-  val inactiveColor = ClawTheme.colors.text.copy(alpha = if (enabled) 0.07f else 0.04f)
-  val activeColor = ClawTheme.colors.text.copy(alpha = if (enabled) 0.18f else 0.08f)
-  val dotColor = ClawTheme.colors.text.copy(alpha = if (enabled) 0.28f else 0.12f)
+  val inactiveColor = AuroTheme.colors.text.copy(alpha = if (enabled) 0.07f else 0.04f)
+  val activeColor = AuroTheme.colors.text.copy(alpha = if (enabled) 0.18f else 0.08f)
+  val dotColor = AuroTheme.colors.text.copy(alpha = if (enabled) 0.28f else 0.12f)
   Canvas(modifier = Modifier.fillMaxWidth().height(26.dp)) {
     val cornerRadius = CornerRadius(size.height / 2f, size.height / 2f)
     drawRoundRect(color = inactiveColor, cornerRadius = cornerRadius)
@@ -4033,20 +4033,20 @@ private fun ChatEffortPopover(
         }
       }
       if (thinkingOptions.isNotEmpty()) {
-        HorizontalDivider(color = ClawTheme.colors.border, modifier = Modifier.padding(top = 14.dp))
+        HorizontalDivider(color = AuroTheme.colors.border, modifier = Modifier.padding(top = 14.dp))
       }
       Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
       ) {
-        Icon(Icons.Default.Bolt, contentDescription = null, tint = ClawTheme.colors.primary, modifier = Modifier.size(20.dp))
+        Icon(Icons.Default.Bolt, contentDescription = null, tint = AuroTheme.colors.primary, modifier = Modifier.size(20.dp))
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-          Text(nativeString("Fast mode"), style = ClawTheme.type.body.copy(fontWeight = FontWeight.Medium))
+          Text(nativeString("Fast mode"), style = AuroTheme.type.body.copy(fontWeight = FontWeight.Medium))
           Text(
             nativeString("Faster responses, higher usage of limits."),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
         }
         Switch(
@@ -4073,8 +4073,8 @@ private fun BranchSwitcherSheet(
     modifier = Modifier.foldAwareSheet(opening.geometry),
     onDismissRequest = onDismiss,
     sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    containerColor = ClawTheme.colors.surface,
-    contentColor = ClawTheme.colors.text,
+    containerColor = AuroTheme.colors.surface,
+    contentColor = AuroTheme.colors.text,
   ) {
     LazyColumn(
       modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp),
@@ -4084,43 +4084,43 @@ private fun BranchSwitcherSheet(
         Text(
           text = nativeString("Switch branch"),
           modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
-          style = ClawTheme.type.title,
-          color = ClawTheme.colors.text,
+          style = AuroTheme.type.title,
+          color = AuroTheme.colors.text,
         )
-        HorizontalDivider(color = ClawTheme.colors.border, thickness = 1.dp)
+        HorizontalDivider(color = AuroTheme.colors.border, thickness = 1.dp)
       }
       itemsIndexed(branches, key = { _, branch -> branch.leafEntryId }) { _, branch ->
         Surface(
           onClick = { if (!branch.active) onSelect(branch.leafEntryId) },
           enabled = selectionEnabled && !branch.active,
           modifier = Modifier.semantics { selected = branch.active },
-          color = if (branch.active) ClawTheme.colors.surfacePressed else Color.Transparent,
-          contentColor = ClawTheme.colors.text,
+          color = if (branch.active) AuroTheme.colors.surfacePressed else Color.Transparent,
+          contentColor = AuroTheme.colors.text,
         ) {
           Row(
-            modifier = Modifier.fillMaxWidth().heightIn(min = ClawTheme.spacing.touchTarget).padding(horizontal = 20.dp, vertical = 12.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = AuroTheme.spacing.touchTarget).padding(horizontal = 20.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
           ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
               Text(
                 text = branch.headline.trim().takeIf(String::isNotEmpty) ?: nativeString("Untitled branch"),
-                style = ClawTheme.type.body,
-                color = ClawTheme.colors.text,
+                style = AuroTheme.type.body,
+                color = AuroTheme.colors.text,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
               )
               Text(
                 text = branchMetadataText(branch),
-                style = ClawTheme.type.caption,
-                color = ClawTheme.colors.textMuted,
+                style = AuroTheme.type.caption,
+                color = AuroTheme.colors.textMuted,
               )
             }
             if (branch.active) {
               Icon(
                 imageVector = Icons.Default.Check,
                 contentDescription = nativeString("Current branch"),
-                tint = ClawTheme.colors.primary,
+                tint = AuroTheme.colors.primary,
               )
             }
           }
@@ -4164,8 +4164,8 @@ private fun ChatModelPickerContent(
     item {
       if (modelSelectionLocked) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-          Text(selectedModelLabel, style = ClawTheme.type.label)
-          Text(nativeString("Model selection is locked for this session."), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+          Text(selectedModelLabel, style = AuroTheme.type.label)
+          Text(nativeString("Model selection is locked for this session."), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
         }
       } else {
         BasicTextField(
@@ -4176,17 +4176,17 @@ private fun ChatModelPickerContent(
               .padding(8.dp)
               .fillMaxWidth()
               .heightIn(min = 44.dp)
-              .background(ClawTheme.colors.surface, RoundedCornerShape(6.dp))
-              .border(1.dp, ClawTheme.colors.border, RoundedCornerShape(6.dp))
+              .background(AuroTheme.colors.surface, RoundedCornerShape(6.dp))
+              .border(1.dp, AuroTheme.colors.border, RoundedCornerShape(6.dp))
               .semantics { contentDescription = nativeString("Search models") },
-          textStyle = ClawTheme.type.body.copy(color = ClawTheme.colors.text),
-          cursorBrush = SolidColor(ClawTheme.colors.accent),
+          textStyle = AuroTheme.type.body.copy(color = AuroTheme.colors.text),
+          cursorBrush = SolidColor(AuroTheme.colors.accent),
           singleLine = true,
           decorationBox = { editor ->
             Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-              Icon(Icons.Default.Search, contentDescription = null, tint = ClawTheme.colors.textSubtle, modifier = Modifier.size(18.dp))
+              Icon(Icons.Default.Search, contentDescription = null, tint = AuroTheme.colors.textSubtle, modifier = Modifier.size(18.dp))
               Box(Modifier.weight(1f)) {
-                if (query.isEmpty()) Text(nativeString("Search models"), color = ClawTheme.colors.textSubtle, style = ClawTheme.type.body)
+                if (query.isEmpty()) Text(nativeString("Search models"), color = AuroTheme.colors.textSubtle, style = AuroTheme.type.body)
                 editor()
               }
             }
@@ -4205,15 +4205,15 @@ private fun ChatModelPickerContent(
             Modifier
               .fillMaxWidth()
               .padding(horizontal = 8.dp)
-              .heightIn(min = ClawTheme.spacing.touchTarget)
+              .heightIn(min = AuroTheme.spacing.touchTarget)
               .semantics { stateDescription = if (expanded) nativeString("Expanded") else nativeString("Collapsed") },
           color = Color.Transparent,
-          contentColor = ClawTheme.colors.textMuted,
+          contentColor = AuroTheme.colors.textMuted,
         ) {
           Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ProviderBrandIcon(provider, size = 18.dp)
-            Text(providerDisplayName(provider), style = ClawTheme.type.label)
-            Text(entries.size.toString(), style = ClawTheme.type.caption)
+            Text(providerDisplayName(provider), style = AuroTheme.type.label)
+            Text(entries.size.toString(), style = AuroTheme.type.caption)
             Icon(if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(14.dp))
           }
         }
@@ -4235,7 +4235,7 @@ private fun ChatModelPickerContent(
       }
     }
     if (query.isNotBlank() && matchingModels.isEmpty()) {
-      item { Text(nativeString("No matching models"), modifier = Modifier.padding(12.dp), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted) }
+      item { Text(nativeString("No matching models"), modifier = Modifier.padding(12.dp), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted) }
     }
     item {
       Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.End) {
@@ -4282,11 +4282,11 @@ private fun ChatModelPickerRow(
       Modifier
         .padding(horizontal = 8.dp)
         .fillMaxWidth()
-        .heightIn(min = ClawTheme.spacing.touchTarget)
+        .heightIn(min = AuroTheme.spacing.touchTarget)
         .semantics { this.selected = selected },
     shape = RoundedCornerShape(8.dp),
-    color = if (selected) ClawTheme.colors.surfacePressed else Color.Transparent,
-    contentColor = if (unavailable) ClawTheme.colors.textMuted else ClawTheme.colors.text,
+    color = if (selected) AuroTheme.colors.surfacePressed else Color.Transparent,
+    contentColor = if (unavailable) AuroTheme.colors.textMuted else AuroTheme.colors.text,
   ) {
     Row(
       modifier = Modifier.padding(start = 12.dp, end = 0.dp, top = 4.dp, bottom = 4.dp),
@@ -4297,23 +4297,23 @@ private fun ChatModelPickerRow(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
           Text(
             text = model.name,
-            style = ClawTheme.type.body.copy(fontWeight = FontWeight.Medium),
-            color = if (unavailable) ClawTheme.colors.textMuted else ClawTheme.colors.text,
+            style = AuroTheme.type.body.copy(fontWeight = FontWeight.Medium),
+            color = if (unavailable) AuroTheme.colors.textMuted else AuroTheme.colors.text,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false),
           )
-          if (isDefault) Text(nativeString("Default"), style = ClawTheme.type.captionSmall, color = ClawTheme.colors.textSubtle)
+          if (isDefault) Text(nativeString("Default"), style = AuroTheme.type.captionSmall, color = AuroTheme.colors.textSubtle)
         }
         Text(
           text = listOfNotNull(providerDisplayName(model.provider), model.runtimeName, availabilityLabel).joinToString(" · "),
-          style = ClawTheme.type.caption.copy(fontWeight = FontWeight.Normal),
-          color = if (unavailable) ClawTheme.colors.warning else ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption.copy(fontWeight = FontWeight.Normal),
+          color = if (unavailable) AuroTheme.colors.warning else AuroTheme.colors.textMuted,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
         if (model.supportsTools == false) {
-          Text(nativeString("Chat only. This model cannot use tools."), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+          Text(nativeString("Chat only. This model cannot use tools."), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
         }
         val capabilities =
           listOfNotNull(
@@ -4323,15 +4323,15 @@ private fun ChatModelPickerRow(
             nativeString("Documents").takeIf { model.supportsDocuments },
           )
         if (capabilities.isNotEmpty()) {
-          Text(capabilities.joinToString(" · "), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+          Text(capabilities.joinToString(" · "), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
         }
       }
-      if (selected) Icon(Icons.Default.Check, contentDescription = nativeString("Selected"), tint = ClawTheme.colors.textMuted, modifier = Modifier.size(18.dp))
+      if (selected) Icon(Icons.Default.Check, contentDescription = nativeString("Selected"), tint = AuroTheme.colors.textMuted, modifier = Modifier.size(18.dp))
       IconButton(onClick = onToggleFavorite, enabled = !unavailable) {
         Icon(
           imageVector = if (pinned) Icons.Default.Star else Icons.Default.StarBorder,
           contentDescription = if (pinned) nativeString("Unpin model") else nativeString("Pin model"),
-          tint = if (pinned) ClawTheme.colors.primary else ClawTheme.colors.textMuted,
+          tint = if (pinned) AuroTheme.colors.primary else AuroTheme.colors.textMuted,
         )
       }
     }
@@ -4344,20 +4344,20 @@ private fun SlashCommandPanel(
   onSelect: (ChatCommandEntry) -> Unit,
   modifier: Modifier,
 ) {
-  ClawPanel(modifier = modifier, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)) {
+  AuroPanel(modifier = modifier, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
       if (commands.isEmpty()) {
         Text(
           text = nativeString("No commands found"),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
           modifier = Modifier.padding(horizontal = 11.dp, vertical = 9.dp),
         )
       } else {
         commands.forEachIndexed { index, command ->
           SlashCommandRow(command = command, onClick = { onSelect(command) })
           if (index != commands.lastIndex) {
-            HorizontalDivider(color = ClawTheme.colors.border, thickness = 1.dp)
+            HorizontalDivider(color = AuroTheme.colors.border, thickness = 1.dp)
           }
         }
       }
@@ -4370,7 +4370,7 @@ private fun SlashCommandRow(
   command: ChatCommandEntry,
   onClick: () -> Unit,
 ) {
-  Surface(onClick = onClick, color = Color.Transparent, contentColor = ClawTheme.colors.text) {
+  Surface(onClick = onClick, color = Color.Transparent, contentColor = AuroTheme.colors.text) {
     Row(
       modifier =
         Modifier
@@ -4382,8 +4382,8 @@ private fun SlashCommandRow(
     ) {
       Text(
         text = slashCommandText(command),
-        style = ClawTheme.type.label,
-        color = ClawTheme.colors.text,
+        style = AuroTheme.type.label,
+        color = AuroTheme.colors.text,
         modifier = Modifier.width(82.dp),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -4391,8 +4391,8 @@ private fun SlashCommandRow(
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
         Text(
           text = command.description.ifBlank { command.category ?: nativeString("Command") },
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
@@ -4407,23 +4407,23 @@ private fun ChatOfflineNotice(
   onFixConnection: () -> Unit,
   onCopyDiagnostics: () -> Unit,
 ) {
-  ClawPanel(contentPadding = PaddingValues(horizontal = 10.dp, vertical = 9.dp)) {
+  AuroPanel(contentPadding = PaddingValues(horizontal = 10.dp, vertical = 9.dp)) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
       Text(
         text = nativeString("Gateway offline"),
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.warning,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.warning,
       )
       Text(
         text = status,
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
       )
       Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        ClawPrimaryButton(text = nativeString("Fix connection"), icon = Icons.Default.Cloud, onClick = onFixConnection, modifier = Modifier.fillMaxWidth())
-        ClawSecondaryButton(text = nativeString("Copy diagnostics"), icon = Icons.Default.ContentCopy, onClick = onCopyDiagnostics, modifier = Modifier.fillMaxWidth())
+        AuroPrimaryButton(text = nativeString("Fix connection"), icon = Icons.Default.Cloud, onClick = onFixConnection, modifier = Modifier.fillMaxWidth())
+        AuroSecondaryButton(text = nativeString("Copy diagnostics"), icon = Icons.Default.ContentCopy, onClick = onCopyDiagnostics, modifier = Modifier.fillMaxWidth())
       }
     }
   }
@@ -4505,11 +4505,11 @@ private fun ChatPermissionPicker(
         TextButton(onClick = onBack) { Text(nativeString("Back")) }
         Text(
           text = nativeString("Permissions"),
-          style = ClawTheme.type.label.copy(fontWeight = FontWeight.SemiBold),
+          style = AuroTheme.type.label.copy(fontWeight = FontWeight.SemiBold),
           modifier = Modifier.padding(start = 4.dp),
         )
       }
-      HorizontalDivider(color = ClawTheme.colors.border)
+      HorizontalDivider(color = AuroTheme.colors.border)
     }
     itemsIndexed(options, key = { _, option -> option.mode?.wireValue ?: "policy-default" }) { _, option ->
       val selected = option.mode == selectedMode
@@ -4529,18 +4529,18 @@ private fun ChatPermissionPicker(
           Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
               text = option.label,
-              style = ClawTheme.type.body.copy(fontWeight = FontWeight.Medium),
+              style = AuroTheme.type.body.copy(fontWeight = FontWeight.Medium),
             )
             Text(
               text = option.description,
-              style = ClawTheme.type.caption.copy(fontWeight = FontWeight.Normal),
-              color = ClawTheme.colors.textMuted,
+              style = AuroTheme.type.caption.copy(fontWeight = FontWeight.Normal),
+              color = AuroTheme.colors.textMuted,
             )
             if (!selectable) {
               Text(
                 text = nativeString("You don’t have permission to turn on Full access."),
-                style = ClawTheme.type.caption,
-                color = ClawTheme.colors.warning,
+                style = AuroTheme.type.caption,
+                color = AuroTheme.colors.warning,
               )
             }
           }
@@ -4642,26 +4642,26 @@ private fun ChatComposerModelPicker(
     onClick = onClick,
     enabled = enabled,
     modifier =
-      modifier.heightIn(min = ClawTheme.spacing.touchTarget).semantics {
+      modifier.heightIn(min = AuroTheme.spacing.touchTarget).semantics {
         contentDescription = description
         role = Role.Button
       },
-    shape = RoundedCornerShape(ClawTheme.radii.pill),
+    shape = RoundedCornerShape(AuroTheme.radii.pill),
     color = Color.Transparent,
-    contentColor = if (enabled) ClawTheme.colors.textMuted else ClawTheme.colors.textSubtle,
+    contentColor = if (enabled) AuroTheme.colors.textMuted else AuroTheme.colors.textSubtle,
   ) {
     BoxWithConstraints(contentAlignment = Alignment.Center) {
       val showChevron = maxWidth >= 72.dp
       Row(modifier = Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
           text = label,
-          style = ClawTheme.type.caption.copy(fontSize = ClawTheme.type.body.fontSize),
+          style = AuroTheme.type.caption.copy(fontSize = AuroTheme.type.body.fontSize),
           // Android supports middle ellipsis only on one line; keep both ends of the model name visible.
           maxLines = 1,
           overflow = TextOverflow.MiddleEllipsis,
           modifier = Modifier.weight(1f, fill = false),
         )
-        if (showChevron) Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(12.dp), tint = ClawTheme.colors.textSubtle)
+        if (showChevron) Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(12.dp), tint = AuroTheme.colors.textSubtle)
       }
     }
   }
@@ -4678,8 +4678,8 @@ private fun LiveTalkButton(
     onClick = onClick,
     enabled = enabled,
     modifier = Modifier.semantics { contentDescription = buttonDescription },
-    contentColor = if (active) ClawTheme.colors.accent else ClawTheme.colors.primaryText,
-    background = if (active) Color.Transparent else ClawTheme.colors.primary,
+    contentColor = if (active) AuroTheme.colors.accent else AuroTheme.colors.primaryText,
+    background = if (active) Color.Transparent else AuroTheme.colors.primary,
   ) {
     LiveTalkWaveform(active = active, modifier = Modifier.size(20.dp))
   }
@@ -4687,7 +4687,7 @@ private fun LiveTalkButton(
 
 @Composable
 private fun StopButton(onClick: () -> Unit) {
-  ChatRoundButton(onClick, contentColor = ClawTheme.colors.danger, background = ClawTheme.colors.dangerSoft) {
+  ChatRoundButton(onClick, contentColor = AuroTheme.colors.danger, background = AuroTheme.colors.dangerSoft) {
     Icon(imageVector = Icons.Default.Stop, contentDescription = nativeString("Stop"), modifier = Modifier.size(20.dp))
   }
 }
@@ -4763,10 +4763,10 @@ private fun AttachmentChip(
     }
   Surface(
     modifier = Modifier.widthIn(max = maxWidth),
-    shape = RoundedCornerShape(ClawTheme.radii.pill),
-    color = ClawTheme.colors.surfaceRaised,
-    contentColor = ClawTheme.colors.text,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    shape = RoundedCornerShape(AuroTheme.radii.pill),
+    color = AuroTheme.colors.surfaceRaised,
+    contentColor = AuroTheme.colors.text,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     Row(
       modifier = Modifier.padding(start = 9.dp, top = 5.dp, end = 5.dp, bottom = 5.dp),
@@ -4774,7 +4774,7 @@ private fun AttachmentChip(
       horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
       if (attachment.mimeType.startsWith("audio/")) {
-        Icon(imageVector = Icons.Default.Mic, contentDescription = null, modifier = Modifier.size(14.dp), tint = ClawTheme.colors.textMuted)
+        Icon(imageVector = Icons.Default.Mic, contentDescription = null, modifier = Modifier.size(14.dp), tint = AuroTheme.colors.textMuted)
       } else if (attachment.mimeType.startsWith("video/")) {
         if (videoThumbnail != null) {
           Image(
@@ -4784,7 +4784,7 @@ private fun AttachmentChip(
             modifier = Modifier.size(28.dp).clip(RoundedCornerShape(5.dp)),
           )
         } else {
-          Icon(imageVector = Icons.Default.Videocam, contentDescription = null, modifier = Modifier.size(14.dp), tint = ClawTheme.colors.textMuted)
+          Icon(imageVector = Icons.Default.Videocam, contentDescription = null, modifier = Modifier.size(14.dp), tint = AuroTheme.colors.textMuted)
         }
       }
       Text(
@@ -4792,12 +4792,12 @@ private fun AttachmentChip(
           attachment.durationMs?.let { duration -> nativeString("Voice note · \${formatVoiceNoteDuration(duration)}", formatVoiceNoteDuration(duration)) }
             ?: attachment.fileName,
         modifier = Modifier.weight(1f, fill = false),
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
-      ChatRoundButton(onRemove, contentColor = ClawTheme.colors.text, background = ClawTheme.colors.canvas) {
+      ChatRoundButton(onRemove, contentColor = AuroTheme.colors.text, background = AuroTheme.colors.canvas) {
         Icon(imageVector = Icons.Default.Close, contentDescription = nativeString("Remove attachment"), modifier = Modifier.size(13.dp))
       }
     }
@@ -4856,8 +4856,8 @@ private fun SendButton(
   ChatRoundButton(
     onClick,
     enabled = enabled,
-    contentColor = if (enabled) ClawTheme.colors.primaryText else ClawTheme.colors.textSubtle,
-    background = if (enabled) ClawTheme.colors.primary else ClawTheme.colors.surfacePressed,
+    contentColor = if (enabled) AuroTheme.colors.primaryText else AuroTheme.colors.textSubtle,
+    background = if (enabled) AuroTheme.colors.primary else AuroTheme.colors.surfacePressed,
   ) {
     Icon(imageVector = Icons.Default.ArrowUpward, contentDescription = nativeString("Send"), modifier = Modifier.size(20.dp))
   }
@@ -4953,8 +4953,8 @@ internal fun ChatImagePageControls(
     }, enabled = currentPage < lastPage) { Text(nativeString("Next images")) }
     Text(
       nativeString("Images \$first–\$last of \$count", currentPage * CHAT_MESSAGE_IMAGE_WINDOW + 1, minOf((currentPage + 1) * CHAT_MESSAGE_IMAGE_WINDOW, imageCount), imageCount),
-      style = ClawTheme.type.caption,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.caption,
+      color = AuroTheme.colors.textMuted,
     )
   }
 }

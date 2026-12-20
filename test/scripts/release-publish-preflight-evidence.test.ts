@@ -244,7 +244,7 @@ function buildCoreEvidenceSource() {
   writeJsonFile(join(source, "package.json"), {
     name: "aurotrone",
     version,
-    dependencies: { "@o/ai": "workspace:*" },
+    dependencies: { "@aurotrone/ai": "workspace:*" },
   });
   for (const policy of corePackagePolicy) {
     writeJsonFile(join(source, policy.path, "package.json"), {

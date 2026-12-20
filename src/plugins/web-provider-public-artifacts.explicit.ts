@@ -1,5 +1,5 @@
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { PluginManifestRecord } from "./manifest-registry.js";
 import { loadBundledPublicArtifactEntries } from "./public-artifact-factories.js";
 import type {

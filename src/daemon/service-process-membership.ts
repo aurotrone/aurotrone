@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
-import { readProcessCoalition } from "@o/proc-safe/darwin";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
+import { readProcessCoalition } from "@aurotrone/proc-safe/darwin";
 import { resolveDiagnosticProcessEnv } from "../infra/process-env.js";
 import { spawnPsSync } from "../infra/spawn-ps.js";
 import { parseKeyValueOutput } from "./runtime-parse.js";

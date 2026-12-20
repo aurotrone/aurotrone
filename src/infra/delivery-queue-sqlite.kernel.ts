@@ -1,4 +1,4 @@
-import { safeParseJsonRecord } from "@o/normalization-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
 import {
   createCronExecutionId,
   DIRECT_CRON_DELIVERY_COMPLETION_RETENTION,

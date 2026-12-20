@@ -48,7 +48,7 @@ import { createWorkerSessionPlacementStore } from "./worker-environments/placeme
 import { seedAttachedPlacementEnvironment } from "./worker-environments/placement-test-fixtures.js";
 
 const mocks = githubPublicationTestMocks();
-const publisher = { source: "system-configured" as const, accountId: 42, login: "roboclaw-bot" };
+const publisher = { source: "system-configured" as const, accountId: 42, login: "roboauro-bot" };
 const obsolete = { ...publisher, accountId: 41, login: "previous-publisher" };
 const rejection = (idempotencyKey: string) => ({
   code: "GITHUB_PUBLICATION_SELECTION_REJECTED",

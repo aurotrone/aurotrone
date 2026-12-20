@@ -491,7 +491,7 @@ struct GatewayConnectionControlUIAuthTests {
             let session = WebSocketSessionBox(session: makeControlUIAuthSession(
                 scopes: ["operator.read"], method: "trusted-proxy"))
             let endpoint = try GatewayConnection.EndpointSnapshot(
-                config: controlUIRoute("wss://claw.invalid"),
+                config: controlUIRoute("wss://auro.invalid"),
                 routeAuthority: 1,
                 deviceAuthGatewayID: gatewayID,
                 AurotroneIDTransport: .native(session))

@@ -1,6 +1,6 @@
 import "./boot-capabilities.ts";
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
-import type { RouteLocation } from "@o/uirouter";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { ConnectErrorDetailCodes } from "../../../packages/gateway-protocol/src/connect-error-details.js";
 import type { GatewayBrowserClient } from "../api/gateway.ts";
 import { isSettingsTakeover } from "../app-navigation.ts";

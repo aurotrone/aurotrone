@@ -1,4 +1,4 @@
-import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@o/ai/internal/shared";
+import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@aurotrone/ai/internal/shared";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import type { Context, Model } from "o/plugin-sdk/llm";

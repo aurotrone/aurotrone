@@ -6,7 +6,7 @@ import {
   type IrohEndpointKey,
   type SignedStatement,
 } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 
 export type BindingRefusal = { ok: false; code: string; detail: string };
 
@@ -19,7 +19,7 @@ export type ExpectedBinding = {
 export async function verifyBinding(
   state: AuthorityState,
   input: unknown,
-  record: StoredClaw,
+  record: StoredAuro,
   expected: ExpectedBinding,
   now: number,
 ): Promise<{ ok: true; statement: SignedStatement<"ServerBinding"> } | BindingRefusal> {
@@ -33,13 +33,13 @@ export async function verifyBinding(
   }
   const body = parsed.statement.body;
   if (
-    body.claw_id !== record.claw_id ||
+    body.auro_id !== record.auro_id ||
     body.hostname !== record.hostname ||
     body.k_srv !== expected.kSrv ||
     body.k_gw !== expected.kGw ||
     body.binding_seq !== expected.bindingSeq
   ) {
-    return { ok: false, code: "target_mismatch", detail: "binding does not name this claw's keys" };
+    return { ok: false, code: "target_mismatch", detail: "binding does not name this auro's keys" };
   }
   return { ok: true, statement: parsed.statement };
 }

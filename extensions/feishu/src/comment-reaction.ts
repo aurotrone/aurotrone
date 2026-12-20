@@ -1,4 +1,4 @@
-import type { ClawdbotConfig, RuntimeEnv } from "../runtime-api.js";
+import type { AurotroneConfig, RuntimeEnv } from "../runtime-api.js";
 import { resolveFeishuRuntimeAccount } from "./accounts.js";
 import { createFeishuClient } from "./client.js";
 import { encodeQuery, formatFeishuApiError } from "./comment-shared.js";
@@ -65,7 +65,7 @@ async function requestCommentTypingReactionWithClient(params: {
 }
 
 async function requestCommentTypingReaction(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   fileToken: string;
   fileType: CommentFileType;
   replyId: string;
@@ -140,7 +140,7 @@ export async function cleanupAmbientCommentTypingReaction(params: {
 }
 
 export function createCommentTypingReactionLifecycle(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   fileToken: string;
   fileType: CommentFileType;
   replyId?: string;

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { ProviderAuthPersistenceError } from "@o/normalization-core/error-coercion";
+import { ProviderAuthPersistenceError } from "@aurotrone/normalization-core/error-coercion";
 import { afterEach, assert, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import * as authProfiles from "../agents/auth-profiles.js";

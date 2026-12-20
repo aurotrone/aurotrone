@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { isHelpOrVersionInvocation } from "../cli/argv-invocation.js";
 import {
   getCommandPositionalsWithRootOptions,
@@ -29,7 +29,7 @@ import { resolveGeneratedEnvWrapperLayout } from "./launchd-plist.js";
 import { resolveRuntimeScriptPosition } from "./runtime-binary.js";
 import { parseSystemdExecStart, splitSystemdLogicalLines } from "./systemd-unit.js";
 
-export const EXTRA_MARKERS = ["aurotrone", "clawdbot"] as const;
+export const EXTRA_MARKERS = ["aurotrone", "aurotrone"] as const;
 
 export type Marker = (typeof EXTRA_MARKERS)[number];
 
@@ -193,20 +193,20 @@ export async function detectGatewayLauncherMarker(
   const entry = normalizeLowercaseStringOrEmpty(script);
   const dist = /\/dist\/(?:entry|index)\.m?js$/u.test(entry);
   const launcher = path.posix.basename(entry);
-  if (script && (dist || launcher === "clawdbot" || launcher === "clawdbot.mjs")) {
+  if (script && (dist || launcher === "aurotrone" || launcher === "aurotrone.mjs")) {
     const root = dist ? path.dirname(path.dirname(script)) : path.dirname(script);
     const name = await readPackageName(root);
     if (name) {
-      return name === "aurotrone" || name === "clawdbot" ? name : null;
+      return name === "aurotrone" || name === "aurotrone" ? name : null;
     }
-    if (platform === "darwin" && dist && root.endsWith("/node_modules/clawdbot")) {
-      return "clawdbot";
+    if (platform === "darwin" && dist && root.endsWith("/node_modules/aurotrone")) {
+      return "aurotrone";
     }
   }
   if (rawEntry.includes("aurotrone") || entry.includes("aurotrone")) {
     return "aurotrone";
   }
-  return rawEntry.includes("clawdbot") || entry.includes("clawdbot") ? "unverified" : null;
+  return rawEntry.includes("aurotrone") || entry.includes("aurotrone") ? "unverified" : null;
 }
 
 export function isOGatewayTaskName(name: string): boolean {
@@ -290,8 +290,8 @@ export function detectWindowsServiceExecutionMarker(args: string[], cwd?: string
     return "aurotrone";
   }
   const command = normalizeLowercaseStringOrEmpty(args.join("\n"));
-  if (command.includes("clawdbot")) {
-    return "clawdbot";
+  if (command.includes("aurotrone")) {
+    return "aurotrone";
   }
   return command.includes("aurotrone") &&
     args.some((arg) => /^(?:gateway|node)$/.test(normalizeLowercaseStringOrEmpty(arg)))

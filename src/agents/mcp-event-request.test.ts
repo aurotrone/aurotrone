@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { inspect } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { restoreMocksAndEnvs } from "../test-utils/mock-cleanup.js";
 import { requestMcpEvent } from "./mcp-event-request.js";

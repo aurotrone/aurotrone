@@ -1,7 +1,7 @@
 import path from "node:path";
 import { afterEach, assert, beforeEach, describe, expect, it } from "vitest";
 import { buildOfficialChannelCatalog } from "../scripts/write-official-channel-catalog.mts";
-import { normalizeClawHubSha256Integrity } from "../src/infra/clawhub-integrity.js";
+import { normalizeAuroHubSha256Integrity } from "../src/infra/aurohub-integrity.js";
 import { describePluginInstallSource } from "../src/plugins/install-source-info.js";
 import { cleanupTempDirs, makeTempDir as makeTempRepoRoot } from "./helpers/temp-dir.js";
 import { writeJsonFile } from "./helpers/temp-repo.js";
@@ -19,7 +19,7 @@ type OfficialChannelInstall = OfficialChannelCatalogEntry["aurotrone"]["install"
 
 function writeChannelPackage(directory: string, install: OfficialChannelInstall) {
   writeJsonFile(path.join(repoRoot, "extensions", directory, "package.json"), {
-    name: `@o/${directory}`,
+    name: `@aurotrone/${directory}`,
     aurotrone: {
       channel: { id: directory },
       install,
@@ -38,7 +38,7 @@ afterEach(() => cleanupTempDirs(tempDirs));
 describe("buildOfficialChannelCatalog", () => {
   it("keeps third-party official external catalog install sources pinned", () => {
     const entries = buildOfficialChannelCatalog({ repoRoot }).entries.filter(
-      (entry) => entry.source === "external" && !entry.name?.startsWith("@o/"),
+      (entry) => entry.source === "external" && !entry.name?.startsWith("@aurotrone/"),
     );
 
     expect(entries.length).toBeGreaterThan(0);
@@ -50,22 +50,22 @@ describe("buildOfficialChannelCatalog", () => {
         expect(installSource.npm?.pinState).toBe("exact-with-integrity");
       } else {
         expect(installSource.npm).toBeUndefined();
-        expect(installSource.clawhub?.exactVersion).toBe(true);
-        expect(normalizeClawHubSha256Integrity(install.expectedIntegrity ?? "")).not.toBeNull();
+        expect(installSource.aurohub?.exactVersion).toBe(true);
+        expect(normalizeAuroHubSha256Integrity(install.expectedIntegrity ?? "")).not.toBeNull();
       }
     }
   });
 
   it("allows official Aurotrone channel npm specs without integrity during launch", () => {
     const twitch = writeChannelPackage("twitch", {
-      npmSpec: "@o/twitch",
+      npmSpec: "@aurotrone/twitch",
       defaultChoice: "npm",
       minHostVersion: ">=2026.4.10",
     });
 
-    expect(twitch?.name).toBe("@o/twitch");
+    expect(twitch?.name).toBe("@aurotrone/twitch");
     expect(twitch?.o.install).toEqual({
-      npmSpec: "@o/twitch",
+      npmSpec: "@aurotrone/twitch",
       defaultChoice: "npm",
       minHostVersion: ">=2026.4.10",
     });
@@ -75,17 +75,17 @@ describe("buildOfficialChannelCatalog", () => {
     });
   });
 
-  it("preserves ClawHub specs when generating publishable channel catalog entries", () => {
+  it("preserves AuroHub specs when generating publishable channel catalog entries", () => {
     const entry = writeChannelPackage("storepack-chat", {
-      clawhubSpec: "clawhub:@o/storepack-chat",
-      npmSpec: "@o/storepack-chat",
-      defaultChoice: "clawhub",
+      aurohubSpec: "aurohub:@aurotrone/storepack-chat",
+      npmSpec: "@aurotrone/storepack-chat",
+      defaultChoice: "aurohub",
     });
 
     expect(entry.o.install).toEqual({
-      clawhubSpec: "clawhub:@o/storepack-chat",
-      npmSpec: "@o/storepack-chat",
-      defaultChoice: "clawhub",
+      aurohubSpec: "aurohub:@aurotrone/storepack-chat",
+      npmSpec: "@aurotrone/storepack-chat",
+      defaultChoice: "aurohub",
     });
   });
 });

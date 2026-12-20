@@ -1,6 +1,6 @@
 import "../../test/dom.setup.ts";
-import { expectDefined } from "@o/normalization-core";
-import { createDefaultWorkboardSessionsBoardSpec } from "@o/workboard-contract";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { createDefaultWorkboardSessionsBoardSpec } from "@aurotrone/workboard-contract";
 import { expect, it, vi } from "vitest";
 import { mountSessionsBoardPage, openBoardEditor } from "./workboard-page.test-support.ts";
 

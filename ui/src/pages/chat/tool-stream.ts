@@ -1,5 +1,5 @@
-import { asNullableObjectRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString as toTrimmedString } from "@o/normalization-core/string-coerce";
+import { asNullableObjectRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString as toTrimmedString } from "@aurotrone/normalization-core/string-coerce";
 import { readNodePermissionRequest } from "../../../../packages/gateway-protocol/src/node-permissions.js";
 import {
   MAX_TOOL_APPROVAL_REVIEWS,

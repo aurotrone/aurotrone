@@ -1,4 +1,4 @@
-import type { BoardGetParams } from "@o/gateway-protocol";
+import type { BoardGetParams } from "@aurotrone/gateway-protocol";
 import { createMemo, lazy, type Element } from "solid-js";
 import { PanelLoadingSkeleton } from "../../components/solid/panel-loading-skeleton.tsx";
 import type { BoardViewCallbacks } from "../../lib/board/provider.ts";

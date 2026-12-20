@@ -135,7 +135,7 @@ it("publishes the plan warning while Aurotrone ID is pending and merges its resu
     remoteAccessSetup: "local",
     accountSignIn: "popup",
     owner: true,
-    link: { linked: true, clawId: "test-claw", hostname: "test.claw.example" },
+    link: { linked: true, auroId: "test-auro", hostname: "test.auro.example" },
     services: { issuerUrl: null, discoveryUrl: null, loaderDomain: null },
   });
   await vi.advanceTimersByTimeAsync(0);

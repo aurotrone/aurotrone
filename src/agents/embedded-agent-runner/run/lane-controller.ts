@@ -1,4 +1,4 @@
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { resolveSessionStorePathCore } from "../../../config/sessions/paths.js";
 import type { InternalSessionEntry } from "../../../config/sessions/types.js";
 import { createAbortError } from "../../../infra/abort-signal.js";

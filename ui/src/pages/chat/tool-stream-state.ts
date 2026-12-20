@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readPluginInlineViewBlock } from "../../../../src/shared/plugin-inline-view.js";
 import { readToolStreamCanvasPreview } from "../../lib/chat/tool-cards.ts";
 import { liveToolDisplays } from "../../lib/chat/tool-live-output.ts";

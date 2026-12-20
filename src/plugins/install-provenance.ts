@@ -7,9 +7,9 @@ import {
 } from "./bundled-sources.js";
 import { resolveCatalogOfficialExternalNpmPackageTrust } from "./official-external-install-trust.js";
 
-export const NON_CLAWHUB_INSTALL_FORCE_FLAG = "--force";
+export const NON_AUROHUB_INSTALL_FORCE_FLAG = "--force";
 
-export type NonClawHubInstallSourceClass =
+export type NonAuroHubInstallSourceClass =
   | "git"
   | "local-archive"
   | "local-path"
@@ -38,7 +38,7 @@ export function resolveOTrustedNpmPackageInstall(
   return resolveCatalogOfficialExternalNpmPackageTrust(npmSpec);
 }
 
-const sourceClassLabels: Record<NonClawHubInstallSourceClass, string> = {
+const sourceClassLabels: Record<NonAuroHubInstallSourceClass, string> = {
   git: "Git repository",
   "local-archive": "local archive",
   "local-path": "local path",
@@ -47,14 +47,14 @@ const sourceClassLabels: Record<NonClawHubInstallSourceClass, string> = {
   "npm-pack": "local npm-pack archive",
 };
 
-export function formatNonClawHubInstallWarning(params: {
-  sourceClass: NonClawHubInstallSourceClass;
+export function formatNonAuroHubInstallWarning(params: {
+  sourceClass: NonAuroHubInstallSourceClass;
   spec: string;
 }): string {
   const sourceLabel = sourceClassLabels[params.sourceClass];
   const spec = sanitizeTerminalText(params.spec);
   return [
     `WARNING - Installing plugin from ${sourceLabel}: ${spec}`,
-    "This source is outside ClawHub review and trust metadata. Only continue if you trust the publisher, package contents, and install source.",
+    "This source is outside AuroHub review and trust metadata. Only continue if you trust the publisher, package contents, and install source.",
   ].join("\n");
 }

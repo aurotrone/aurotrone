@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import path from "node:path";
-import { createAiTransportHost, runWithAiTransportHost } from "@o/ai";
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
-import { expectDefined } from "@o/normalization-core";
+import { createAiTransportHost, runWithAiTransportHost } from "@aurotrone/ai";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { loadBundledProviderPlugin } from "../../../test/helpers/media-generation/bundled-provider-builders.js";
 import {

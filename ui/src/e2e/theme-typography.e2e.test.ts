@@ -105,7 +105,7 @@ suite.define(() => {
     await expect.poll(families).toEqual(initial);
   });
 
-  it.each(["claw", "absolutely"])("keeps auto smoothing on %s chat prose only", async (theme) => {
+  it.each(["auro", "absolutely"])("keeps auto smoothing on %s chat prose only", async (theme) => {
     const { page } = await openThemedChat(theme, "dark", {
       historyMessages: [historyMessage("assistant", "Readable chat prose", Date.now())],
     });
@@ -263,7 +263,7 @@ suite.define(() => {
   );
 
   it("keeps system chrome with the mounted route across shell and viewport lifecycles", async () => {
-    const { page } = await openThemedChat("claw", "light");
+    const { page } = await openThemedChat("auro", "light");
     await page.setViewportSize({ width: 720, height: 900 });
     await page.goto(`${suite.server.baseUrl}chat`);
     await page.locator(".agent-chat__composer-combobox textarea").waitFor();
@@ -448,7 +448,7 @@ suite.define(() => {
           (await page.locator('meta[name="theme-color"]').first().getAttribute("content")) ?? "",
       });
       expect(chromeColors.chrome).toEqual(palette.tide);
-      await changeTheme("claw");
+      await changeTheme("auro");
       await expectTheme(page, "light");
     } finally {
       releasePalette();

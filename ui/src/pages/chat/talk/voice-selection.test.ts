@@ -1,4 +1,4 @@
-import type { TalkVoiceChangeEvent } from "@o/gateway-protocol";
+import type { TalkVoiceChangeEvent } from "@aurotrone/gateway-protocol";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../../test/helpers/promise.js";
 import type { GatewayBrowserClient, GatewayEventFrame } from "../../../api/gateway.ts";

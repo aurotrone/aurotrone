@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { sql } from "kysely";
 import { getPostgresPhysicalFacts } from "../infra/database-engine/physical-facts.js";
 import {

@@ -14,16 +14,16 @@ import { sumSampledHeapBytes } from "../lib/heap-sampling.ts";
 
 const entry = await loadBundledPluginFacade<{
   default: Parameters<typeof registerSingleProviderPlugin>[0];
-}>({ pluginId: "clawrouter", artifactBasename: "index.ts" });
+}>({ pluginId: "aurorouter", artifactBasename: "index.ts" });
 const plugin = await registerSingleProviderPlugin(entry.default);
 assert(plugin.classifyFailoverReason, "Run the workload on the candidate with its provider hook");
-const generic = { id: "clawrouter" };
+const generic = { id: "aurorouter" };
 const peers = Array.from({ length: 2_000 }, (_, i) => `agent:synthetic:session-${i}`);
-const usageId = resolveInlineProviderApiKeyUsageId("clawrouter");
+const usageId = resolveInlineProviderApiKeyUsageId("aurorouter");
 const failed: AssistantMessage = {
   role: "assistant",
   api: "anthropic-messages",
-  provider: "clawrouter",
+  provider: "aurorouter",
   model: "anthropic/claude-fixture",
   content: [],
   stopReason: "error",
@@ -64,7 +64,7 @@ function cohort(providerOwner: typeof generic, repetitions: number) {
     for (const sessionKey of peers) {
       assert(sessionKey.length > 0);
       try {
-        assertInlineProviderApiKeyUsable({ store, provider: "clawrouter" });
+        assertInlineProviderApiKeyUsable({ store, provider: "aurorouter" });
       } catch {
         refused++;
       }

@@ -7,14 +7,14 @@ import ai.o.app.systemagent.SystemAgentChatMessage
 import ai.o.app.systemagent.SystemAgentChatQuestion
 import ai.o.app.systemagent.SystemAgentChatQuestionOption
 import ai.o.app.systemagent.SystemAgentChatState
-import ai.o.app.ui.design.ClawIcons
-import ai.o.app.ui.design.ClawPanel
-import ai.o.app.ui.design.ClawPlainIconButton
-import ai.o.app.ui.design.ClawPrimaryButton
-import ai.o.app.ui.design.ClawScaffold
-import ai.o.app.ui.design.ClawSecondaryButton
-import ai.o.app.ui.design.ClawTextField
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroIcons
+import ai.o.app.ui.design.AuroPanel
+import ai.o.app.ui.design.AuroPlainIconButton
+import ai.o.app.ui.design.AuroPrimaryButton
+import ai.o.app.ui.design.AuroScaffold
+import ai.o.app.ui.design.AuroSecondaryButton
+import ai.o.app.ui.design.AuroTextField
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -74,27 +74,27 @@ internal fun SystemAgentSettingsScreen(
     }
   }
 
-  ClawScaffold {
+  AuroScaffold {
     Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
       Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        ClawPlainIconButton(
+        AuroPlainIconButton(
           icon = Icons.AutoMirrored.Filled.ArrowBack,
           contentDescription = nativeString("Back"),
           onClick = onBack,
         )
         Text(
           text = nativeString("Aurotrone"),
-          style = ClawTheme.type.display,
-          color = ClawTheme.colors.text,
+          style = AuroTheme.type.display,
+          color = AuroTheme.colors.text,
           modifier = Modifier.weight(1f),
         )
         Icon(
-          imageVector = ClawIcons.O,
+          imageVector = AuroIcons.O,
           contentDescription = null,
-          tint = ClawTheme.colors.primary,
+          tint = AuroTheme.colors.primary,
           modifier = Modifier.size(24.dp),
         )
       }
@@ -140,23 +140,23 @@ private fun SystemAgentAccessGate(access: SystemAgentChatAccess) {
       SystemAgentChatAccess.GatewayUpdateRequired -> nativeString("Update this Gateway to use the Aurotrone settings assistant.")
       SystemAgentChatAccess.Ready -> ""
     }
-  ClawPanel(modifier = Modifier.fillMaxWidth()) {
+  AuroPanel(modifier = Modifier.fillMaxWidth()) {
     Column(
       modifier = Modifier.fillMaxWidth().padding(24.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       Icon(
-        imageVector = if (access == SystemAgentChatAccess.Disconnected) Icons.Default.Lock else ClawIcons.O,
+        imageVector = if (access == SystemAgentChatAccess.Disconnected) Icons.Default.Lock else AuroIcons.O,
         contentDescription = null,
-        tint = ClawTheme.colors.warning,
+        tint = AuroTheme.colors.warning,
         modifier = Modifier.size(42.dp),
       )
-      Text(text = title, style = ClawTheme.type.title, color = ClawTheme.colors.text)
+      Text(text = title, style = AuroTheme.type.title, color = AuroTheme.colors.text)
       Text(
         text = detail,
-        style = ClawTheme.type.body,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.body,
+        color = AuroTheme.colors.textMuted,
         textAlign = TextAlign.Center,
       )
     }
@@ -244,7 +244,7 @@ private fun SystemAgentConversation(
           }
 
           SystemAgentConversationRow.Working -> {
-            Text(nativeString("Aurotrone is working…"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+            Text(nativeString("Aurotrone is working…"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
           }
 
           is SystemAgentConversationRow.Message -> {
@@ -263,30 +263,30 @@ private fun SystemAgentConversation(
       }
     }
     if (showJumpToLatest) {
-      ClawSecondaryButton(
+      AuroSecondaryButton(
         text = nativeString("Jump to latest"),
         onClick = { scope.launch { listState.animateScrollToItem(0) } },
       )
     }
 
     state.errorText?.let { error ->
-      ClawPanel(modifier = Modifier.fillMaxWidth()) {
+      AuroPanel(modifier = Modifier.fillMaxWidth()) {
         Row(
           modifier = Modifier.fillMaxWidth().padding(12.dp),
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-          Text(error, style = ClawTheme.type.caption, color = ClawTheme.colors.warning, modifier = Modifier.weight(1f))
-          ClawSecondaryButton(text = nativeString("Restart"), onClick = onRestart, icon = Icons.Default.Refresh)
+          Text(error, style = AuroTheme.type.caption, color = AuroTheme.colors.warning, modifier = Modifier.weight(1f))
+          AuroSecondaryButton(text = nativeString("Restart"), onClick = onRestart, icon = Icons.Default.Refresh)
         }
       }
     }
 
     state.handoff?.let {
-      ClawPanel(modifier = Modifier.fillMaxWidth()) {
+      AuroPanel(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-          Text(nativeString("Aurotrone is ready to continue in your ordinary chat."), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
-          ClawPrimaryButton(text = nativeString("Open Chat"), onClick = onOpenChat)
+          Text(nativeString("Aurotrone is ready to continue in your ordinary chat."), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
+          AuroPrimaryButton(text = nativeString("Open Chat"), onClick = onOpenChat)
         }
       }
     }
@@ -310,12 +310,12 @@ private fun SystemAgentMessage(message: SystemAgentChatMessage) {
   ) {
     Text(
       text = message.text,
-      style = ClawTheme.type.body,
-      color = ClawTheme.colors.text,
+      style = AuroTheme.type.body,
+      color = AuroTheme.colors.text,
       modifier =
         Modifier
           .fillMaxWidth(if (user) 0.8f else 0.9f)
-          .background(if (user) ClawTheme.colors.primary.copy(alpha = 0.14f) else ClawTheme.colors.surfaceRaised, RoundedCornerShape(14.dp))
+          .background(if (user) AuroTheme.colors.primary.copy(alpha = 0.14f) else AuroTheme.colors.surfaceRaised, RoundedCornerShape(14.dp))
           .padding(horizontal = 12.dp, vertical = 9.dp),
     )
   }
@@ -328,12 +328,12 @@ private fun SystemAgentQuestionCard(
   onAnswer: (SystemAgentChatQuestionOption) -> Unit,
   onSkip: () -> Unit,
 ) {
-  ClawPanel(modifier = Modifier.fillMaxWidth()) {
+  AuroPanel(modifier = Modifier.fillMaxWidth()) {
     Column(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-      Text(question.header.uppercase(), style = ClawTheme.type.caption, color = ClawTheme.colors.text)
-      Text(question.question, style = ClawTheme.type.body, color = ClawTheme.colors.text)
+      Text(question.header.uppercase(), style = AuroTheme.type.caption, color = AuroTheme.colors.text)
+      Text(question.question, style = AuroTheme.type.body, color = AuroTheme.colors.text)
       question.options.forEach { option ->
-        ClawSecondaryButton(
+        AuroSecondaryButton(
           text =
             if (option.recommended) {
               nativeString(
@@ -347,9 +347,9 @@ private fun SystemAgentQuestionCard(
           onClick = { onAnswer(option) },
           enabled = enabled,
         )
-        option.description?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted) }
+        option.description?.let { Text(it, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted) }
       }
-      ClawSecondaryButton(text = nativeString("Skip for now"), onClick = onSkip, enabled = enabled)
+      AuroSecondaryButton(text = nativeString("Skip for now"), onClick = onSkip, enabled = enabled)
     }
   }
 }
@@ -361,7 +361,7 @@ private fun SystemAgentComposer(
   onSend: () -> Unit,
 ) {
   Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-    ClawTextField(
+    AuroTextField(
       value = state.input,
       onValueChange = onInputChange,
       placeholder =
@@ -374,7 +374,7 @@ private fun SystemAgentComposer(
       maxLines = 5,
       enabled = !state.sending && state.errorText == null,
     )
-    ClawPrimaryButton(
+    AuroPrimaryButton(
       text = nativeString("Send"),
       onClick = onSend,
       enabled = state.input.isNotBlank() && !state.sending && state.errorText == null,

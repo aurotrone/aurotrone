@@ -8,7 +8,7 @@ proxy override. Generated video downloads keep their separate asset boundary.
 ## Install
 
 ```sh
-aurotrone plugins install @o/zai-provider
+aurotrone plugins install @aurotrone/zai-provider
 ```
 
 ## Docs

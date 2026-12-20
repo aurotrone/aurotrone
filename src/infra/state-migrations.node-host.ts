@@ -1,6 +1,6 @@
 import path from "node:path";
-import { root } from "@o/fs-safe";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { root } from "@aurotrone/fs-safe";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   LEGACY_NODE_HOST_CONFIG_CLAIM_SUFFIX,
   LEGACY_NODE_HOST_CONFIG_FILE,

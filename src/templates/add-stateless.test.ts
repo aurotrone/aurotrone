@@ -61,7 +61,7 @@ describe("stateless Template Add", () => {
     const sourceRoot = path.join(stateDir, "source");
     mkdirSync(sourceRoot);
     writeFileSync(path.join(sourceRoot, "SOUL.md"), "Workspace agent instructions.\n");
-    const manifestPath = path.join(sourceRoot, "CLAW.md");
+    const manifestPath = path.join(sourceRoot, "AURO.md");
     writeFileSync(
       manifestPath,
       `---\n${JSON.stringify({
@@ -105,7 +105,7 @@ describe("stateless Template Add", () => {
   };
 
   it("installs welcome metadata as ordinary agent configuration", async () => {
-    const manifestPath = path.join(stateDir, "source", "CLAW.md");
+    const manifestPath = path.join(stateDir, "source", "AURO.md");
     await writeFile(
       manifestPath,
       [
@@ -160,11 +160,11 @@ describe("stateless Template Add", () => {
       JSON.stringify({
         name: "incident-template",
         version: "1.0.0",
-        aurotrone: { template: "CLAW.md" },
+        aurotrone: { template: "AURO.md" },
       }),
     );
     await writeFile(
-      path.join(root, "CLAW.md"),
+      path.join(root, "AURO.md"),
       "---\nschemaVersion: 1\nagent: { id: incident-agent }\nskills:\n  - path: bundles/incident-guide\n---\nHelp triage incidents.\n",
     );
     if (process.platform !== "win32") {
@@ -172,7 +172,7 @@ describe("stateless Template Add", () => {
       const published = await buildTemplateProject(
         root,
         path.join(stateDir, "public.tgz"),
-        "clawhub",
+        "aurohub",
       );
       await using extracted = await extractBuiltTemplateArtifact(published.artifact);
       const optional = "template-scripts/skills/incident-guide/run";
@@ -217,7 +217,7 @@ describe("stateless Template Add", () => {
       "---\nname: checked\ndescription: Follow checked instructions.\n---\nRead the checklist.\n",
     );
     await writeFile(
-      path.join(root, "CLAW.md"),
+      path.join(root, "AURO.md"),
       "---\nschemaVersion: 1\nagent: { id: checked-agent }\nskills: [{ path: bundles/checked }]\n---\nUse checked instructions.\n",
     );
     const policy = path.join(stateDir, "policy.cjs");
@@ -307,7 +307,7 @@ describe("stateless Template Add", () => {
         "---\nname: checked\ndescription: Follow the checked instructions.\n---\nRead the checklist.\n",
       );
       await writeFile(
-        path.join(root, "CLAW.md"),
+        path.join(root, "AURO.md"),
         "---\nschemaVersion: 1\nagent: { id: checked-agent }\nskills: [{ path: bundles/checked }]\n---\nUse checked instructions.\n",
       );
       const read = await readTemplateManifestFile(root);
@@ -532,7 +532,7 @@ describe("stateless Template Add", () => {
           JSON.stringify({
             name: "@test/workspace-agent-template",
             version: "1.0.0",
-            aurotrone: { template: "CLAW.md" },
+            aurotrone: { template: "AURO.md" },
           }),
         );
         const loaded = await readTemplateManifestFile(root);
@@ -605,7 +605,7 @@ describe("stateless Template Add", () => {
         const newRoot = path.join(stateDir, "retry-source");
         await cp(oldRoot, newRoot, { recursive: true });
         plan.template.packageRoot = newRoot;
-        plan.template.manifestPath = path.join(newRoot, "CLAW.md");
+        plan.template.manifestPath = path.join(newRoot, "AURO.md");
         for (const action of plan.actions) {
           if (action.source) {
             action.source = path.join(newRoot, path.relative(oldRoot, action.source));
@@ -746,7 +746,7 @@ describe("stateless Template Add", () => {
     async (failure) => {
       const bootstrap = "Run these first-time agent instructions.\n";
       writeFileSync(path.join(stateDir, "source", "BOOTSTRAP.md"), bootstrap);
-      const reread = await readTemplateManifestFile(path.join(stateDir, "source", "CLAW.md"));
+      const reread = await readTemplateManifestFile(path.join(stateDir, "source", "AURO.md"));
       assert(reread.ok);
       source = reread;
       const plan = await buildPlan();

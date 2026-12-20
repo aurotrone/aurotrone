@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { ProviderPlugin } from "o/plugin-sdk/plugin-entry";
 import { createTestPluginApi } from "o/plugin-sdk/plugin-test-api";
 import { createPluginRuntimeMock } from "o/plugin-sdk/plugin-test-runtime";

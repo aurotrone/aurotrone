@@ -1,5 +1,5 @@
-import { stableStringify } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { sha256Base64Url } from "../infra/crypto-digest.js";
 
 export function hashCronJobDefinition(definition: Record<string, unknown>): string {

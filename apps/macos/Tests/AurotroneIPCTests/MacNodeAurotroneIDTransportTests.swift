@@ -127,7 +127,7 @@ struct MacNodeOIDTransportTests {
               case let .string(digest) = checkpoint["bindingDigest"]
         else { throw OIDNodeEnrollmentError.malformed }
         let context = OIDClientRecoveryContext(
-            role: role, clawID: "test-claw", generation: "g1", rootPin: pin, accountID: accountID)
+            role: role, auroID: "test-auro", generation: "g1", rootPin: pin, accountID: accountID)
         let gateway = try MLDSA87.PrivateKey(seedRepresentation: Data(repeating: 1, count: 32), publicKey: nil)
         var route: [String: JSON] = [
             "v": .integer(2), "kind": .string("discovery-route"), "profile": .string("ML-DSA-87"),
@@ -141,7 +141,7 @@ struct MacNodeOIDTransportTests {
             binding: .object(binding),
             bindingDigest: digest,
             context: context,
-            hostname: "claw.example.test",
+            hostname: "auro.example.test",
             text: JSON.object(route).canonical,
             previous: previous)
         return OIDV2Channel(

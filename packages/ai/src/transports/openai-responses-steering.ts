@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import { stableStringify } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ResponseInput } from "openai/resources/responses/responses.js";
 import type { StreamOptions, UserMessage } from "../types.js";
 import type { ResponsesContinuationRequest } from "./openai-responses-continuation.js";

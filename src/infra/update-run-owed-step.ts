@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { UpdateRunRecord, UpdateRunStep } from "./update-run-record.js";
 
 const OWED_STEP_PREFIX = "finalize:owed:";

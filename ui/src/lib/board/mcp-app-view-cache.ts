@@ -1,4 +1,4 @@
-import type { BoardWidget, BoardWidgetAppViewResult } from "@o/gateway-protocol";
+import type { BoardWidget, BoardWidgetAppViewResult } from "@aurotrone/gateway-protocol";
 import { getOrCreatePromise } from "../../../../src/shared/lazy-promise.ts";
 import type { BoardWidgetAppViewState } from "./view-types.ts";
 

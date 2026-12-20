@@ -39,11 +39,11 @@ function isGenericOfficialPluginEntry(entry: { source?: string; kind?: string })
 }
 
 function formatInstallHint(install: PluginPackageInstall): string {
-  if (install.clawhubSpec && install.npmSpec) {
-    return "npm, with ClawHub fallback";
+  if (install.aurohubSpec && install.npmSpec) {
+    return "npm, with AuroHub fallback";
   }
-  if (install.clawhubSpec) {
-    return "ClawHub";
+  if (install.aurohubSpec) {
+    return "AuroHub";
   }
   if (install.npmSpec) {
     return "npm";

@@ -137,7 +137,7 @@ it.each(["absent", "default", "configured"] as const)(
     const sources = [database, sidecar, sharedSidecar];
     if (layout === "configured") {
       input.config = {
-        plugins: { entries: { "@o/voice-call": { config: { store } } } },
+        plugins: { entries: { "@aurotrone/voice-call": { config: { store } } } },
       };
     }
     if (layout !== "absent") {

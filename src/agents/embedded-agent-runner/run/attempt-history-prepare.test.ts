@@ -1,5 +1,5 @@
 import * as crypto from "node:crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assert, beforeEach, expect, it, vi } from "vitest";
 import { model } from "../../../../packages/agent-core/src/agent-loop.test-support.js";
 import { configureAiTransportHost, getAiTransportHost } from "../../../../packages/ai/src/host.js";

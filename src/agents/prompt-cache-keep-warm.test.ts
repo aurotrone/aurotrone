@@ -1,6 +1,6 @@
 import { symlink } from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import * as runtimeConfig from "../config/config.js";
 import * as conversationRegistry from "../config/sessions/conversation-registry.js";

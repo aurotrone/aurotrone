@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getAgentToolAssistantTurnId } from "../../packages/agent-core/src/tool-execution-context.js";
 import { getRuntimeConfigSnapshot, selectLiveRuntimeConfig } from "../config/config.js";
 import type { OConfig } from "../config/types.o.js";

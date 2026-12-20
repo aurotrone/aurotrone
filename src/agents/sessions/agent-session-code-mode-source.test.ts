@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { streamAnthropic } from "@o/ai/internal/anthropic";
-import { streamOpenAIResponses } from "@o/ai/internal/openai";
+import { streamAnthropic } from "@aurotrone/ai/internal/anthropic";
+import { streamOpenAIResponses } from "@aurotrone/ai/internal/openai";
 import type { AssistantMessage, Context, Model, ToolResultMessage } from "o/plugin-sdk/llm";
 import { Type } from "typebox";
 import { afterAll, afterEach, describe, expect, it } from "vitest";

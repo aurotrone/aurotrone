@@ -510,7 +510,7 @@ class DriverTests(unittest.TestCase):
         self.assertIn("--depth=1", fetch)
         for flag in ["--no-auto-maintenance", "--no-write-commit-graph", "--no-write-fetch-head", "--no-tags", "--no-prune", "--no-recurse-submodules", "--refmap="]:
             self.assertIn(flag, fetch)
-        self.assertEqual(fetch[-2:], ["https://github.com/o/o.git", m.STABLE])
+        self.assertEqual(fetch[-2:], ["https://github.com/aurotrone/aurotrone.git", m.STABLE])
         self.assertTrue(all((snapshot / p).read_bytes() == data for p in m.INPUTS))
         self.assertTrue(all(not (snapshot / p).exists() for p in m.SELECTED_INPUTS))
 

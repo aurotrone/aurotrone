@@ -14,8 +14,8 @@ Fish Audio hosted text-to-speech with streaming, voice notes, and telephony outp
 
 ## Distribution
 
-- Package: `@o/fish-audio-speech`
-- Install route: npm or ClawHub: `@o/fish-audio-speech`
+- Package: `@aurotrone/fish-audio-speech`
+- Install route: npm or AuroHub: `@aurotrone/fish-audio-speech`
 
 ## Surface
 

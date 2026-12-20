@@ -285,7 +285,7 @@ export function* createPluginGenerationArtifactSteps(
       onPackageMetadata(source, target) {
         metadataCapture.record(target, (manifest) => {
           for (const alias of importTargetNames(manifest.imports)) {
-            if (alias === "aurotrone" || alias === "@o/plugin-sdk") {
+            if (alias === "aurotrone" || alias === "@aurotrone/plugin-sdk") {
               continue;
             }
             const dependency = resolveDependency(alias, source);

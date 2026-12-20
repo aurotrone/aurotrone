@@ -5,12 +5,12 @@ read_when:
 title: "Google Chat"
 ---
 
-Google Chat runs as the official `@o/googlechat` plugin: DMs and spaces through Google Chat API webhooks (HTTP endpoint only, no Pub/Sub).
+Google Chat runs as the official `@aurotrone/googlechat` plugin: DMs and spaces through Google Chat API webhooks (HTTP endpoint only, no Pub/Sub).
 
 ## Install
 
 ```bash
-aurotrone plugins install @o/googlechat
+aurotrone plugins install @aurotrone/googlechat
 ```
 
 Local checkout (when running from a git repo):

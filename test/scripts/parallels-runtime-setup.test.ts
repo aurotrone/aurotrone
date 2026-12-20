@@ -126,7 +126,7 @@ it.each([
       await expect(result).resolves.toBeUndefined();
     }
     expect(readCli.mock.calls).toEqual([[helpArgs], [["--version"]]].slice(0, reads));
-    const packageSpec = `npm:@o/codex@${candidateVersion}`;
+    const packageSpec = `npm:@aurotrone/codex@${candidateVersion}`;
     const install = ["plugins", "install", packageSpec, "--pin", "--accept-capabilities"];
     expect(installCli.mock.calls).toEqual(version === candidateVersion ? [[install]] : []);
   },

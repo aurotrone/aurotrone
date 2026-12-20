@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import { buildPluginCapabilityConsentReview } from "../../plugins/capability-summary.js";

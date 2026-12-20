@@ -1,5 +1,5 @@
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
-import { racePromiseWithAbortSignal } from "@o/retry";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
+import { racePromiseWithAbortSignal } from "@aurotrone/retry";
 import { generateUUID } from "./uuid.ts";
 
 export const WIDGET_LOAD_NOTICE_MS = 10_000;

@@ -2,7 +2,7 @@ import type { ChildProcess } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync } from "node:fs";
 import { join } from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { measureGatewayCpuUsage, readGatewayCpuUsage } from "../lib/gateway-bench-profile.ts";
 import type { mcpReceipts } from "./live-run-heap-mcp-fixture.mjs";
 

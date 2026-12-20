@@ -84,7 +84,7 @@ function isManifestlessBundledRuntimeSupportPackage(params) {
     return false;
   }
   const packageName = typeof params.packageJson?.name === "string" ? params.packageJson.name : "";
-  if (packageName !== `@o/${params.dirName}`) {
+  if (packageName !== `@aurotrone/${params.dirName}`) {
     return false;
   }
   return params.topLevelPublicSurfaceEntries.length > 0;
@@ -317,7 +317,7 @@ export function collectBundledPluginBuildEntries(params = {}) {
     const externalSourceEntry =
       params.includeExternalSourceEntries === true &&
       (packageJson?.aurotrone?.release?.publishToNpm === true ||
-        packageJson?.aurotrone?.release?.publishToClawHub === true);
+        packageJson?.aurotrone?.release?.publishToAuroHub === true);
     if (
       !shouldBuildBundledDistEntry(packageJson) &&
       !dockerSelectedBuildIds?.has(dirName) &&

@@ -1,5 +1,5 @@
 import { TextDecoder } from "node:util";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import type {
   PluginSkillFile,
   PluginsSkillsReadResult,

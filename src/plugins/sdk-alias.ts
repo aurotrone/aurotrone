@@ -1,13 +1,13 @@
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import {
   filterStringEntries,
   sortUniqueStrings,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { formatErrorMessage } from "../infra/errors.js";
 import { resolveRequiredHomeDir } from "../infra/home-dir.js";
 import { resolveOPackageRootSync } from "../infra/o-root.js";
@@ -374,7 +374,7 @@ function resolvePluginSdkAliasCandidateOrder(params: {
     : ["src", "dist"];
 }
 
-const PLUGIN_SDK_PACKAGE_NAMES = ["o/plugin-sdk", "@o/plugin-sdk"] as const;
+const PLUGIN_SDK_PACKAGE_NAMES = ["o/plugin-sdk", "@aurotrone/plugin-sdk"] as const;
 const CODEX_MCP_PROJECTION_PLUGIN_SDK_SUBPATH = "codex-mcp-projection";
 const CODEX_SESSION_TRANSCRIPT_PLUGIN_SDK_SUBPATH = "codex-session-transcript-runtime";
 const NATIVE_HOOK_RELAY_RUNTIME_PLUGIN_SDK_SUBPATH = "native-hook-relay-runtime";
@@ -414,7 +414,7 @@ type PrivatePluginSdkSubpathOwner = {
 const PRIVATE_PLUGIN_SDK_SUBPATH_OWNERS: readonly PrivatePluginSdkSubpathOwner[] = [
   {
     bundledPluginId: "codex",
-    officialInstalledPackageName: "@o/codex",
+    officialInstalledPackageName: "@aurotrone/codex",
     allowPrivateQaCli: true,
     subpaths: [
       CODEX_MCP_PROJECTION_PLUGIN_SDK_SUBPATH,
@@ -434,7 +434,7 @@ const PRIVATE_PLUGIN_SDK_SUBPATH_OWNERS: readonly PrivatePluginSdkSubpathOwner[]
   },
   {
     bundledPluginId: "llama-cpp",
-    officialInstalledPackageName: "@o/llama-cpp-provider",
+    officialInstalledPackageName: "@aurotrone/llama-cpp-provider",
     allowPrivateQaCli: false,
     subpaths: [CONFIGURED_LOCAL_ORIGIN_RUNTIME_PLUGIN_SDK_SUBPATH],
   },
@@ -521,7 +521,7 @@ function readPrivateLocalOnlyPluginSdkSubpaths(packageRoot: string): string[] {
 function readBundledPluginPackageName(packageJsonPath: string): string | null {
   const parsed = readPluginSdkPackageJson(path.dirname(packageJsonPath));
   const name = typeof parsed?.name === "string" ? parsed.name.trim() : "";
-  return name.startsWith("@o/") ? name : null;
+  return name.startsWith("@aurotrone/") ? name : null;
 }
 
 function listBundledPluginPublicSurfaceSourceBasenames(params: {
@@ -654,7 +654,7 @@ function resolveWorkspacePackageAliasMap(
     ...WORKSPACE_PACKAGE_EXPORT_DIRS.flatMap((packageDir) =>
       listWorkspacePackageExportAliasEntries({
         packageRoot,
-        packageName: `@o/${packageDir}`,
+        packageName: `@aurotrone/${packageDir}`,
         packageDir,
       }),
     ),
@@ -941,7 +941,7 @@ function isPluginLoaderAliasSpecifier(specifier: string): boolean {
   return (
     isPluginSdkAliasSpecifier(specifier) ||
     WORKSPACE_PACKAGE_ALIAS_NAMES.has(packageName) ||
-    (packageName.startsWith("@o/") &&
+    (packageName.startsWith("@aurotrone/") &&
       !basename.includes("/") &&
       basename.endsWith(".js") &&
       BUNDLED_PLUGIN_PUBLIC_SURFACE_SOURCE_PATTERN.test(basename.slice(0, -3)))

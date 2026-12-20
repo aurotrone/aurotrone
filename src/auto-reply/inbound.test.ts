@@ -168,7 +168,7 @@ it.each([
 it("rejects invalid and unsafe patterns while matching normalized text", () => {
   const regexes = patterns(mentionConfig([botMention, "(invalid", "(a+)+$"]));
   expect(regexes).toHaveLength(1);
-  expect(matches("OPEN\u200bCLAW: hi", regexes)).toBe(true);
+  expect(matches("OPEN\u200bAURO: hi", regexes)).toBe(true);
   expect(
     stripMentions("aurotrone " + "a".repeat(28) + "!", {}, mentionConfig([botMention, "(a+)+$"])),
   ).toBe("a".repeat(28) + "!");

@@ -158,10 +158,10 @@ describe("resolveSessionWorkSubtitle", () => {
   it("combines repo, branch, and node host", () => {
     expect(
       resolveSessionWorkSubtitle({
-        worktree: { branch: "feature/x", repoRoot: "/repo/clawdbot" },
+        worktree: { branch: "feature/x", repoRoot: "/repo/aurotrone" },
         execNode: "macbook",
       }),
-    ).toBe("clawdbot · feature/x · macbook");
+    ).toBe("aurotrone · feature/x · macbook");
     expect(resolveSessionWorkSubtitle({ execNode: "macbook" })).toBe("macbook");
     expect(resolveSessionWorkSubtitle({})).toBeUndefined();
   });

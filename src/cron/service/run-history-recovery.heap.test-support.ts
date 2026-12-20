@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { serveWorkerTasks } from "../../infra/worker-task-server.js";
 import { withExistingOStateDatabaseReadOnly } from "../../state/o-state-db-readonly.js";
 import { findCronRunRecoveryInDatabase } from "./run-history-recovery.js";

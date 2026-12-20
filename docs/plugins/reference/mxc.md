@@ -14,8 +14,8 @@ OS-level sandboxed tool execution via MXC: runs commands in a Windows ProcessCon
 
 ## Distribution
 
-- Package: `@o/mxc-sandbox`
-- Install route: npm or ClawHub: `@o/mxc-sandbox`
+- Package: `@aurotrone/mxc-sandbox`
+- Install route: npm or AuroHub: `@aurotrone/mxc-sandbox`
 
 ## Surface
 

@@ -14,8 +14,8 @@ Aurotrone PixVerse video generation provider plugin.
 
 ## Distribution
 
-- Package: `@o/pixverse-provider`
-- Install route: npm or ClawHub: `@o/pixverse-provider`
+- Package: `@aurotrone/pixverse-provider`
+- Install route: npm or AuroHub: `@aurotrone/pixverse-provider`
 
 ## Surface
 

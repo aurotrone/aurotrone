@@ -2,14 +2,14 @@ export const BARNACLE = new Map([
   [257215752, 2729701],
   [264559031, 2971289],
 ]);
-const CLAWSWEEPER = 274271284;
+const AUROSWEEPER = 274271284;
 const SECURITY_BOUNDARY = "merge-risk: 🚨 security-boundary";
 const PROTECTED = new Set([
   "maintainer",
   "pinned",
   "hold",
   "in-progress",
-  "clawsweeper:queueable-fix",
+  "aurosweeper:queueable-fix",
   "no-stale",
   "bad-barnacle",
   "p0",
@@ -17,7 +17,7 @@ const PROTECTED = new Set([
   "status: 👀 ready for maintainer look",
   "security",
   "impact:security",
-  "clawsweeper:needs-security-review",
+  "aurosweeper:needs-security-review",
   "security-review-required",
   "security-sensitive-changed",
   SECURITY_BOUNDARY,
@@ -69,7 +69,7 @@ const automated = (user) =>
   user?.type === "Bot" ||
   user?.__typename === "Bot" ||
   BARNACLE.has(user?.id) ||
-  user?.id === CLAWSWEEPER;
+  user?.id === AUROSWEEPER;
 export const trustedBarnacle = (comment) =>
   BARNACLE.has(comment.user?.id) &&
   BARNACLE.get(comment.user.id) === comment.performed_via_github_app?.id;
@@ -145,11 +145,11 @@ export async function ownershipProtection(io, item) {
 
 export function securityProtection(comments, pr) {
   for (const comment of comments) {
-    if (comment.user?.id !== CLAWSWEEPER || comment.performed_via_github_app?.id !== 3306130) {
+    if (comment.user?.id !== AUROSWEEPER || comment.performed_via_github_app?.id !== 3306130) {
       continue;
     }
     for (const marker of comment.body.matchAll(
-      /<!--\s*clawsweeper-(security|verdict|review-state):([a-z-]+)([\s\S]*?)-->/g,
+      /<!--\s*aurosweeper-(security|verdict|review-state):([a-z-]+)([\s\S]*?)-->/g,
     )) {
       if (marker[1] !== "security" || marker[2] !== "security-sensitive") {
         continue;

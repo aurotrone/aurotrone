@@ -7,7 +7,7 @@ import ai.o.app.NodeRuntime
 import ai.o.app.SecurePrefs
 import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -82,7 +82,7 @@ class WorkspaceEntryAccessibilityTest {
     models.put("workspace", model)
     model.setForeground(true)
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         WorkspaceFilesScreen(viewModel = model, onBack = {})
       }
     }

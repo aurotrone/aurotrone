@@ -36,7 +36,7 @@ import { resolvePinnedMainDmOwnerFromAllowlist } from "o/plugin-sdk/security-run
 import { resolveStorePath } from "o/plugin-sdk/session-store-runtime";
 import { normalizeOptionalString, uniqueStrings } from "o/plugin-sdk/string-coerce-runtime";
 import { normalizeAgentId, resolveChannelContextVisibilityMode } from "../runtime-api.js";
-import type { ClawdbotConfig, RuntimeEnv } from "../runtime-api.js";
+import type { AurotroneConfig, RuntimeEnv } from "../runtime-api.js";
 import { resolveFeishuRuntimeAccount } from "./accounts.js";
 import { buildFeishuAgentBody } from "./bot-agent-body.js";
 import {
@@ -99,7 +99,7 @@ function isFeishuTopicSessionScope(
 }
 
 export async function handleFeishuMessage(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   event: FeishuMessageEvent;
   preparedContent?: string;
   preparedCommandSource?: ChannelCommandSource;
@@ -127,8 +127,8 @@ export async function handleFeishuMessage(params: {
     turnAdoptionLifecycle,
   } = params;
 
-  // SAFETY: config.current() returns the canonical host-validated ClawdbotConfig.
-  let cfg = getFeishuRuntime().config.current() as ClawdbotConfig;
+  // SAFETY: config.current() returns the canonical host-validated AurotroneConfig.
+  let cfg = getFeishuRuntime().config.current() as AurotroneConfig;
   let account = resolveFeishuRuntimeAccount({ cfg, accountId });
   let feishuCfg = account.config;
 
@@ -482,7 +482,7 @@ export async function handleFeishuMessage(params: {
       directPreDispatchTarget ??
       (ctx.suppressReplyTarget || ctx.replyTargetMessageId ? feishuReplyTarget : chatTarget);
     const resolveDirectAuthorization = async (
-      candidateCfg: ClawdbotConfig,
+      candidateCfg: AurotroneConfig,
       mayPair: boolean,
       shouldComputeCommand = core.channel.commands.shouldComputeCommandAuthorized(
         commandProbeBody,
@@ -560,7 +560,7 @@ export async function handleFeishuMessage(params: {
     let effectiveAuthorization = directAuthorization;
     let effectiveCfg = cfg;
     if (isDirect) {
-      const currentCfg = getFeishuRuntime().config.current() as ClawdbotConfig;
+      const currentCfg = getFeishuRuntime().config.current() as AurotroneConfig;
       if (currentCfg !== effectiveCfg) {
         const currentAuthorization = await resolveDirectAuthorization(currentCfg, true);
         if (currentAuthorization.ingress.ingress.admission !== "dispatch") {

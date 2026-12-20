@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import { createEmptyCostUsageTotals } from "../../src/infra/session-cost-usage-totals.js";
 import type { SessionLogEntry } from "../../src/infra/session-cost-usage.types.js";

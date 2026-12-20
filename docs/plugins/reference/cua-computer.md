@@ -14,7 +14,7 @@ Experimental CUA Driver computer control for macOS, Windows, and Linux node host
 
 ## Distribution
 
-- Package: `@o/cua-computer`
+- Package: `@aurotrone/cua-computer`
 - Install route: included in Aurotrone
 
 ## Surface

@@ -607,10 +607,10 @@ async function runRuntimeInspect(params: {
 }
 
 async function runPluginLifecycleMatrix() {
-  const pluginId = "lifecycle-claw";
-  const packageName = "@o/lifecycle-claw";
+  const pluginId = "lifecycle-auro";
+  const packageName = "@aurotrone/lifecycle-auro";
   const packOwner = "lifecycle-pack";
-  const packPackageName = "@o/lifecycle-pack";
+  const packPackageName = "@aurotrone/lifecycle-pack";
   const packOne = `${packOwner}/one`;
   const packTwo = `${packOwner}/two`;
   const packOld = `${packOwner}/old`;
@@ -618,8 +618,8 @@ async function runPluginLifecycleMatrix() {
   const resourceDir = tempDirs.make("o-plugin-lifecycle-matrix-");
   const npmPrefix = "/tmp/npm-prefix";
   const env = createMatrixStateEnv(resourceDir);
-  const tarballV1 = path.join(resourceDir, "lifecycle-claw-1.0.0.tgz");
-  const tarballV2 = path.join(resourceDir, "lifecycle-claw-2.0.0.tgz");
+  const tarballV1 = path.join(resourceDir, "lifecycle-auro-1.0.0.tgz");
+  const tarballV2 = path.join(resourceDir, "lifecycle-auro-2.0.0.tgz");
   const packTarballV1 = path.join(resourceDir, "lifecycle-pack-1.0.0.tgz");
   const packTarballV2 = path.join(resourceDir, "lifecycle-pack-2.0.0.tgz");
   const inspectV1 = path.join(resourceDir, "plugin-lifecycle-inspect-v1.json");
@@ -659,7 +659,7 @@ async function runPluginLifecycleMatrix() {
       pluginId,
       "1.0.0",
       "lifecycle.v1",
-      "Lifecycle Claw",
+      "Lifecycle Auro",
     );
     await packFixturePluginPack(path.join(packRoot, "pack-v1"), packTarballV1, packOwner, "1.0.0", [
       "one",
@@ -676,7 +676,7 @@ async function runPluginLifecycleMatrix() {
       pluginId,
       "2.0.0",
       "lifecycle.v2",
-      "Lifecycle Claw",
+      "Lifecycle Auro",
     );
     registry = await startNpmFixtureRegistry(
       registryRoot,

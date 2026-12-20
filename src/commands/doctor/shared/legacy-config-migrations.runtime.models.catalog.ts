@@ -2,8 +2,8 @@ import { isDeepStrictEqual } from "node:util";
 import type {
   ModelCatalog,
   NormalizedModelCatalogRow,
-} from "@o/model-catalog-core/model-catalog-types";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import {
   modelTransportRoutesMatch,
   resolveUniqueCatalogModelRoute,

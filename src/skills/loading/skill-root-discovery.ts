@@ -8,9 +8,9 @@ import { pruneMapToMaxSize } from "../../infra/map-size.js";
 import { isPathInside } from "../../infra/path-guards.js";
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 import {
-  CLAWHUB_SKILL_ARCHIVE_ROOT_MARKERS,
-  readClawHubSkillsLockfileStatusSync,
-} from "../lifecycle/clawhub-store.js";
+  AUROHUB_SKILL_ARCHIVE_ROOT_MARKERS,
+  readAuroHubSkillsLockfileStatusSync,
+} from "../lifecycle/aurohub-store.js";
 import type { LocalSkillLoadDiagnostic } from "./local-loader.js";
 import type { PluginSkillRoot } from "./plugin-skill-root.js";
 import { compactSkillPath } from "./skill-paths.js";
@@ -417,7 +417,7 @@ export function discoverSkillCandidates(params: {
       rootIsSkill: true,
     };
   }
-  let tracking: ReturnType<typeof readClawHubSkillsLockfileStatusSync> | undefined;
+  let tracking: ReturnType<typeof readAuroHubSkillsLockfileStatusSync> | undefined;
   const legacyMarker = (dir: string) => {
     if (
       (params.source !== "o-managed" && params.source !== "o-workspace") ||
@@ -425,10 +425,10 @@ export function discoverSkillCandidates(params: {
     ) {
       return undefined;
     }
-    tracking ??= readClawHubSkillsLockfileStatusSync(path.dirname(rootDir));
+    tracking ??= readAuroHubSkillsLockfileStatusSync(path.dirname(rootDir));
     const recorded =
       tracking.kind === "found" && tracking.lock.skills[path.basename(dir)]?.skillFile?.path;
-    const marker = CLAWHUB_SKILL_ARCHIVE_ROOT_MARKERS.find((name) => name === recorded);
+    const marker = AUROHUB_SKILL_ARCHIVE_ROOT_MARKERS.find((name) => name === recorded);
     return marker && marker !== "SKILL.md" && inspectSkillFileCandidate(dir, marker).stat?.isFile()
       ? marker
       : undefined;

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { registerAgentHarness } from "../agents/harness/registry.js";
 import type { SessionEntry } from "../config/sessions.js";
@@ -60,7 +60,7 @@ test("sessions.dispatch admits the runtime offered after a repository child's pa
     {
       key: childKey,
       parentSessionKey: parentKey,
-      repository: { url: "https://github.com/o/o" },
+      repository: { url: "https://github.com/aurotrone/aurotrone" },
     },
     { client },
   );

@@ -1,5 +1,5 @@
 import { pathToFileURL } from "node:url";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { afterEach, expect, it } from "vitest";
 import { resolveTsxImport } from "../../scripts/lib/local-check-runtime.mts";
 import { createFixtureLifetime } from "../helpers/fixture-lifetime.js";

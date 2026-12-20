@@ -1,5 +1,5 @@
-import { isOpenAIResponsesApi } from "@o/ai/transports";
-import { floorPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { isOpenAIResponsesApi } from "@aurotrone/ai/transports";
+import { floorPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { isRealConversationMessage } from "../compaction-real-conversation.js";
 import { sanitizeToolUseResultPairingForModel } from "../session-transcript-repair.js";
 import type { AgentSession } from "../sessions/agent-session.js";

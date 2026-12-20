@@ -1,7 +1,7 @@
 import type {
   UnifiedModelCatalogEntry,
   UnifiedModelCatalogKind,
-} from "@o/model-catalog-core/model-catalog-types";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { ModelCatalogEntry } from "../agents/model-catalog.types.js";
 import type { ProviderAuthResolver } from "../agents/provider-auth-resolver.types.js";
 import type { ModelProviderConfig } from "../config/types.js";

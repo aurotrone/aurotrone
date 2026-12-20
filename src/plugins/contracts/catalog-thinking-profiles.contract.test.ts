@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import { prepareCandidateModelProfile } from "../../agents/model-profile-selection.js";
 import { parseModelRef } from "../../agents/model-selection-normalize.js";
@@ -411,7 +411,7 @@ const PLUGINS_WITH_THINKING_HOOKS = new Set([
   "anthropic",
   "anthropic-vertex",
   "baseten",
-  "clawrouter",
+  "aurorouter",
   "fireworks",
   "github-copilot",
   "google",

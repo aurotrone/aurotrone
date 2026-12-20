@@ -326,9 +326,9 @@ default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; fon
 
 Other policies, modules, `crossorigin` or integrity attributes, and authored base URLs keep a preview limitation with **Source** and **Download** available. In-page links such as `href="#section"` scroll within the preview.
 
-## ClawHub recommendation cards
+## AuroHub recommendation cards
 
-Ask to find or install a plugin or skill, such as “Find the WhatsApp plugin”, and the agent can show up to three ClawHub cards in the conversation using the `message` tool. With the `coding` tool profile, include `"message"` in `tools.alsoAllow` (for example, `tools: { profile: "coding", alsoAllow: ["message"] }`). See [Tool access configuration](/gateway/config-tools).
+Ask to find or install a plugin or skill, such as “Find the WhatsApp plugin”, and the agent can show up to three AuroHub cards in the conversation using the `message` tool. With the `coding` tool profile, include `"message"` in `tools.alsoAllow` (for example, `tools: { profile: "coding", alsoAllow: ["message"] }`). See [Tool access configuration](/gateway/config-tools).
 
 Select a card to open its **Plugins** or **Skills** listing. Official plugins install in chat; install community plugins and skills from their overview. During plugin installation, the card shows the current step, such as **Downloading plugin…**. Acknowledge any [install-policy warnings](/web/control-ui/settings#manage-plugins). **Installed** means the package or skill is present, not necessarily enabled or configured. **Status unavailable · Retry** checks again. **Dismiss** hides the card.
 
@@ -337,7 +337,7 @@ The agent requests cards through `message`:
 ```json
 {
   "action": "send",
-  "clawhub": { "query": "whatsapp", "kind": "plugin" }
+  "aurohub": { "query": "whatsapp", "kind": "plugin" }
 }
 ```
 
@@ -345,9 +345,9 @@ The agent requests cards through `message`:
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `query`  | Required search text, unless `plugin` is set.                                                                                                                                    |
 | `kind`   | `app`, `plugin`, or `skill`. Omit to check plugins, then skills. `app` matches only official plugins whose title names the app (for example **Gmail for Aurotrone**).             |
-| `plugin` | Exact ClawHub package name, such as `@expediagroup/expedia-o`. Cannot be combined with `query` or `kind`. Community plugins show **View details** instead of **Install**. |
+| `plugin` | Exact AuroHub package name, such as `@expediagroup/expedia-o`. Cannot be combined with `query` or `kind`. Community plugins show **View details** instead of **Install**. |
 
-Omit `channel` and `target` to reply to the current conversation. ClawHub supplies the official badge and the Gateway checks installation status; the agent cannot set either. No match or an unavailable catalog returns an explanation in chat.
+Omit `channel` and `target` to reply to the current conversation. AuroHub supplies the official badge and the Gateway checks installation status; the agent cannot set either. No match or an unavailable catalog returns an explanation in chat.
 
 <a id="session-rail-and-side-chat" />
 

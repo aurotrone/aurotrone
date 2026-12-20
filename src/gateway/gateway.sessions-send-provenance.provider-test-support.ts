@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { ServerResponse } from "node:http";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { writeOpenAiResponsesSse } from "../../test/helpers/openai-responses-sse.js";
 import { stripInternalRuntimeContext } from "../agents/internal-runtime-context.js";
 

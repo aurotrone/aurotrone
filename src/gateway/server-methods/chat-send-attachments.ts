@@ -1,5 +1,5 @@
 import { performance } from "node:perf_hooks";
-import { isNativeAudioMime } from "@o/media-core/constants";
+import { isNativeAudioMime } from "@aurotrone/media-core/constants";
 import { ErrorCodes, errorShape } from "../../../packages/gateway-protocol/src/index.js";
 import { findModelCatalogEntry } from "../../agents/model-catalog-lookup.js";
 import { clearAgentRunContext } from "../../infra/agent-run-registry.js";

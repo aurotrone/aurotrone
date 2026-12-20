@@ -4,7 +4,7 @@ import { readFile, stat, writeFile } from "node:fs/promises";
 import net from "node:net";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { asOptionalRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, describe, expect, it, type TestContext, vi } from "vitest";
 import { validateToolArguments } from "../../packages/llm-core/src/validation.js";
 import { execSchema } from "../../src/agents/bash-tools.schemas.js";

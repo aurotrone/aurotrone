@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { LocalWorkspaceManifestCheckpoint } from "./local-workspace-store.types.js";
 import { sameEntry, type WorkspacePreflightInput } from "./workspace-manifest-comparison.js";
 import { applyWorkspaceSourceOverlay } from "./workspace-manifest-overlay.js";

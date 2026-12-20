@@ -1,5 +1,5 @@
-import { GatewayProtocolRequestTimeoutError } from "@o/gateway-client/browser";
-import { sleepWithAbort } from "@o/retry";
+import { GatewayProtocolRequestTimeoutError } from "@aurotrone/gateway-client/browser";
+import { sleepWithAbort } from "@aurotrone/retry";
 import {
   bytesToHex,
   MEMBER_BROWSER_REQUEST_TTL_SECONDS,
@@ -202,7 +202,7 @@ export function createOwnerApproval(
       message.received_at <
         now() - (d.member_account_id ? MEMBER_BROWSER_REQUEST_TTL_SECONDS : 300) ||
       message.received_at > now() + 30 ||
-      d.claw_id !== mail!.clawId ||
+      d.auro_id !== mail!.auroId ||
       !isEd25519PublicKey(d.device_pub) ||
       !isIrohEndpointKey(d.peer_key) ||
       typeof d.label !== "string" ||
@@ -252,7 +252,7 @@ export function createOwnerApproval(
       member,
       start: {
         request_id: payload.request_id,
-        claw_id: mail!.clawId,
+        auro_id: mail!.auroId,
         device_pub: d.device_pub,
         peer_key: d.peer_key,
         label: d.label,
@@ -303,7 +303,7 @@ export function createOwnerApproval(
 
   const receive = async (message: MailboxMessage) => {
     const p = message.payload;
-    if (p.kind === "notice" && message.claw_id === mail!.clawId) {
+    if (p.kind === "notice" && message.auro_id === mail!.auroId) {
       if (p.event === "kit_used") {
         const ctx = await readOwnerApprovalContext(client);
         onKitUsed(ctx.link.ownerDevices?.find((device) => device.deviceFp === p.ref)?.label);
@@ -318,7 +318,7 @@ export function createOwnerApproval(
       }
       return;
     }
-    if (p.kind !== "enrollment" || message.claw_id !== mail!.clawId) {
+    if (p.kind !== "enrollment" || message.auro_id !== mail!.auroId) {
       return;
     }
     if (p.step === "start") {
@@ -454,11 +454,11 @@ export function createOwnerApproval(
     const { link } = await readOwnerApprovalContext(client);
     abort.signal.throwIfAborted();
     hostname = link.hostname;
-    if (!navigator.locks || !link.clawId) {
+    if (!navigator.locks || !link.auroId) {
       throw new Error("This browser needs Web Locks to coordinate owner approval across tabs.");
     }
     await navigator.locks.request(
-      `o-id-approval:${link.clawId}`,
+      `o-id-approval:${link.auroId}`,
       { ifAvailable: true },
       async (lock) => {
         if (!lock) {
@@ -600,7 +600,7 @@ export function createOwnerApproval(
         if (
           !own ||
           !own.cert.body.caps.includes(a.member ? "manage_members" : "approve_device") ||
-          ctx.link.clawId !== mail!.clawId ||
+          ctx.link.auroId !== mail!.auroId ||
           !ctx.binding
         ) {
           throw new Error("This browser is no longer an active owner device.");
@@ -624,7 +624,7 @@ export function createOwnerApproval(
         const statement = await signStatement(
           "MembershipChange",
           {
-            claw_id: mail!.clawId,
+            auro_id: mail!.auroId,
             seq: ctx.link.seq! + 1,
             target: a.start.member_account_id
               ? {

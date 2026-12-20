@@ -31,7 +31,7 @@ automatically; if it is offline, start it after configuration.
 ### From npm
 
 ```bash
-aurotrone plugins install @o/zalouser
+aurotrone plugins install @aurotrone/zalouser
 ```
 
 Use the bare package to follow the current official release tag; pin an exact
@@ -94,4 +94,4 @@ reactions.
 - [Zalo personal channel config](/channels/zalouser)
 - [Zalo (official Bot/webhook channel)](/channels/zalo)
 - [Building plugins](/plugins/building-plugins)
-- [ClawHub](/clawhub)
+- [AuroHub](/aurohub)

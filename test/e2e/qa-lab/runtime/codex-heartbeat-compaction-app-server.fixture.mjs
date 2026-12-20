@@ -315,7 +315,7 @@ async function installProviderRedirect() {
     throw new Error(`expected one built AI transport host chunk, found ${hostChunks.length}`);
   }
   await import(pathToFileURL(path.join(distDir, hostChunks[0])).href);
-  const { configureAiTransportHost, getAiTransportHost } = await import("@o/ai");
+  const { configureAiTransportHost, getAiTransportHost } = await import("@aurotrone/ai");
   const host = getAiTransportHost();
   const buildModelFetch = host.buildModelFetch;
   configureAiTransportHost({

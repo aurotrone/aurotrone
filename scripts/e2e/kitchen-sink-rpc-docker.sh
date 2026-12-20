@@ -21,7 +21,7 @@ if [[ -z "${AUROTRONE_KITCHEN_SINK_NPM_SPEC:-}" ]]; then
     echo "Invalid branch-recorded Kitchen Sink npm version: $KITCHEN_SINK_NPM_VERSION" >&2
     exit 2
   fi
-  export AUROTRONE_KITCHEN_SINK_NPM_SPEC="npm:@o/kitchen-sink@$KITCHEN_SINK_NPM_VERSION"
+  export AUROTRONE_KITCHEN_SINK_NPM_SPEC="npm:@aurotrone/kitchen-sink@$KITCHEN_SINK_NPM_VERSION"
 fi
 
 IMAGE_NAME="$(docker_e2e_resolve_image "o-kitchen-sink-rpc-e2e" AUROTRONE_KITCHEN_SINK_RPC_E2E_IMAGE)"

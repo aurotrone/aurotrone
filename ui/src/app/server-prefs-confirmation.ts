@@ -1,5 +1,5 @@
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ServerUiPrefs } from "./server-prefs-state.ts";
 import {
   LAST_SEEN_KEY,

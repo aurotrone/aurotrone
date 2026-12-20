@@ -1,5 +1,5 @@
-import { formatByteSize } from "@o/normalization-core";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { formatByteSize } from "@aurotrone/normalization-core";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { JSX as SolidJSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import type { SystemInfoResult } from "../../../../packages/gateway-protocol/src/index.js";

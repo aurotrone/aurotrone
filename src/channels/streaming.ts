@@ -1,9 +1,9 @@
-import { expectDefined } from "@o/normalization-core";
-import { asPositiveInteger } from "@o/normalization-core/number-coercion";
-import { asNullableRecord as asObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { asNullableRecord as asObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   isCommandBearingToolCall,
   isShellToolDisplayName,

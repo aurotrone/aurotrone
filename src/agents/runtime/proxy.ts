@@ -3,9 +3,9 @@ import {
   parseStreamingJson,
   parseTerminalToolCallArguments,
   type ToolArgumentPreviewSchedule,
-} from "@o/ai/internal/runtime";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
-import { resolvePositiveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+} from "@aurotrone/ai/internal/runtime";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
+import { resolvePositiveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { readResponseWithLimit } from "../../infra/http-body.js";
 import { withResponseBodyTimeout } from "../../infra/http-response-body-timeout.js";
 import type {

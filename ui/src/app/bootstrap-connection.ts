@@ -1,6 +1,6 @@
-import { gatewayOriginScope } from "@o/gateway-client/browser";
-import { parseControlUiFocusLocation } from "@o/session-url-contract";
-import type { RouteLocation } from "@o/uirouter";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
+import { parseControlUiFocusLocation } from "@aurotrone/session-url-contract";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { sameRouteLocation } from "../app-route-paths.ts";
 import { sessionRefFromPath } from "../app-session-route-paths.ts";
 import {

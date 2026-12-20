@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { patchSessionEntryCore } from "../../../config/sessions/session-accessor.sqlite-entry.js";
 import { memorySessionActorOwners } from "../../../config/sessions/session-actor-memory-owner.js";

@@ -15,7 +15,7 @@ and config; Xiaomi-specific values are below.
 | Property         | Value                                                                                                                                              |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Provider ids     | `xiaomi` (pay-as-you-go, `sk-...` keys), `xiaomi-token-plan` (Token Plan, `tp-...` keys)                                                           |
-| Package          | `@o/xiaomi-provider`                                                                                                                        |
+| Package          | `@aurotrone/xiaomi-provider`                                                                                                                        |
 | Auth env vars    | `XIAOMI_API_KEY`, `XIAOMI_TOKEN_PLAN_API_KEY`                                                                                                      |
 | Onboarding flags | `--auth-choice xiaomi-api-key`, `--auth-choice xiaomi-token-plan-cn`, `--auth-choice xiaomi-token-plan-sgp`, `--auth-choice xiaomi-token-plan-ams` |
 | Direct CLI flags | `--xiaomi-api-key <key>`, `--xiaomi-token-plan-api-key <key>`                                                                                      |

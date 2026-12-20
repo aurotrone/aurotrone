@@ -273,7 +273,7 @@ describe("slack prepareSlackMessage inbound contract", () => {
     });
     ctx.resolveChannelName = async () => ({ name: "blocked-room", type: "channel" });
     ctx.resolveUserName = async (userId) => ({
-      name: userId === ctx.botUserId ? "Personal Claw" : "Alice",
+      name: userId === ctx.botUserId ? "Personal Auro" : "Alice",
     });
     return ctx;
   }

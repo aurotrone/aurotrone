@@ -1,5 +1,5 @@
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { GatewayUpdateAvailableEventPayload } from "../../../src/gateway/events.js";
 import {
   isAcknowledgedAbandonedUpdateRun,

@@ -6,7 +6,7 @@ read_when:
 title: Feishu
 ---
 
-Aurotrone connects to Feishu/Lark (the all-in-one collaboration platform) through the official `@o/feishu` plugin: bot DMs, group chats, streaming card replies, and Feishu doc/wiki/drive/Bitable tools.
+Aurotrone connects to Feishu/Lark (the all-in-one collaboration platform) through the official `@aurotrone/feishu` plugin: bot DMs, group chats, streaming card replies, and Feishu doc/wiki/drive/Bitable tools.
 
 **Status:** production-ready for bot DMs + group chats. WebSocket is the default event transport (no public URL needed); webhook mode is optional.
 

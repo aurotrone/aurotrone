@@ -179,14 +179,14 @@ describe("Reef SQLite state", () => {
     const sql = observeHostDataSql().calls;
     const keys = await generateAndStoreKeys(runtime);
     expect(await loadKeys(reopen())).toEqual(keys);
-    await bindIdentity("molty");
+    await bindIdentity("auro");
     await saveReefSetupSession(runtime, {
       session: "setup-secret",
       relayUrl: "https://reefwire.ai",
-      email: "molty@example.com",
+      email: "auro@example.com",
     });
 
-    expect(await loadReefIdentityBinding(reopen())).toEqual(identityBinding("molty"));
+    expect(await loadReefIdentityBinding(reopen())).toEqual(identityBinding("auro"));
     expect((await loadReefSetupSession(reopen()))?.session).toBe("setup-secret");
     await clearReefSetupSession(runtime);
     expect(await loadReefSetupSession(runtime)).toBeUndefined();
@@ -196,12 +196,12 @@ describe("Reef SQLite state", () => {
   });
 
   it("atomically rejects redirecting stored identity keys to another handle", async () => {
-    await bindIdentity("molty");
+    await bindIdentity("auro");
 
-    await expect(reserve("other")).rejects.toThrow("already holds the Reef identity @molty");
-    expect(await loadReefIdentityBinding(runtime)).toEqual(identityBinding("molty"));
+    await expect(reserve("other")).rejects.toThrow("already holds the Reef identity @auro");
+    expect(await loadReefIdentityBinding(runtime)).toEqual(identityBinding("auro"));
     await expect(assertReefIdentityBinding(runtime, identityBinding("other"))).rejects.toThrow(
-      "already holds the Reef identity @molty",
+      "already holds the Reef identity @auro",
     );
   });
 
@@ -217,27 +217,27 @@ describe("Reef SQLite state", () => {
   });
 
   it("does not transfer a live reservation to a concurrent retry", async () => {
-    const reservation = await reserve("molty");
+    const reservation = await reserve("auro");
 
-    await expect(reserve("molty")).rejects.toThrow("already holds the Reef identity @molty");
+    await expect(reserve("auro")).rejects.toThrow("already holds the Reef identity @auro");
     await finalizeReefIdentityBinding(runtime, reservation);
-    expect((await loadReefIdentityBinding(runtime))?.handle).toBe("molty");
+    expect((await loadReefIdentityBinding(runtime))?.handle).toBe("auro");
   });
 
   it("allows only the same binding to take over an expired reservation", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-07-16T00:00:00.000Z"));
-    const original = await reserve("molty");
+    const original = await reserve("auro");
     vi.advanceTimersByTime(10 * 60_000 + 1);
 
-    await expect(reserve("other")).rejects.toThrow("already holds the Reef identity @molty");
-    const retry = await reserve("molty");
+    await expect(reserve("other")).rejects.toThrow("already holds the Reef identity @auro");
+    const retry = await reserve("auro");
     await releaseReefIdentityReservation(runtime, original);
     await expect(finalizeReefIdentityBinding(runtime, original)).rejects.toThrow(
       "reservation was replaced",
     );
     await finalizeReefIdentityBinding(runtime, retry);
-    expect((await loadReefIdentityBinding(runtime))?.handle).toBe("molty");
+    expect((await loadReefIdentityBinding(runtime))?.handle).toBe("auro");
   });
 
   it("reserves only one identity when registrations overlap", async () => {

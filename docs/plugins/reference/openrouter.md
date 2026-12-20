@@ -14,7 +14,7 @@ Adds OpenRouter model provider support to O.
 
 ## Distribution
 
-- Package: `@o/openrouter-provider`
+- Package: `@aurotrone/openrouter-provider`
 - Install route: included in Aurotrone
 
 ## Surface

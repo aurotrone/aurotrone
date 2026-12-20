@@ -1,4 +1,4 @@
-import { readCloneFileMetadata } from "@o/fs-safe/copy";
+import { readCloneFileMetadata } from "@aurotrone/fs-safe/copy";
 
 export async function getApfsCloneId(filePath: string): Promise<bigint> {
   const [metadata] = await readCloneFileMetadata([filePath]);

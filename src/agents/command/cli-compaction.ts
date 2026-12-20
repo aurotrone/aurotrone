@@ -1,5 +1,5 @@
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
-import { floorPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { floorPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { readSessionEntryReadOnlyInWorker } from "../../config/sessions/session-entry-read-runtime.js";
 import { composeSessionSourceAssertion } from "../../config/sessions/session-source-authority.js";
 import { resolveFreshSessionTotalTokens, type SessionEntry } from "../../config/sessions/types.js";

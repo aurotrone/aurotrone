@@ -1,9 +1,9 @@
-import { appendAssistantThinking } from "@o/llm-core/event-stream";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { appendAssistantThinking } from "@aurotrone/llm-core/event-stream";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeStringifiedOptionalString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { ResponseOutputItem } from "openai/resources/responses/responses.js";
 import {
   extendResponsesMessageText,

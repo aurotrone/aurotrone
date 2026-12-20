@@ -49,7 +49,7 @@ the Gateway keeps running and other access methods remain available.
 
 ## Aurotrone ID nodes (Labs)
 
-With **Aurotrone ID** enabled in Labs, headless nodes can reach a claw through its
+With **Aurotrone ID** enabled in Labs, headless nodes can reach a assistant through its
 relay and encrypted tunnel, without Tailscale, an Aurotrone ID account, or a shared
 Gateway token. Each node generates and keeps its own tunnel key. The owner
 registers a signed, single-use node invitation; the link defaults to 10 minutes

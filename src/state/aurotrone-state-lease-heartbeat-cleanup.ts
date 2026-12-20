@@ -1,4 +1,4 @@
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import type { LeaseHeartbeatCarrier } from "./o-state-lease-heartbeat-carrier.js";
 
 export type LeaseHeartbeatCleanup = {

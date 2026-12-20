@@ -248,13 +248,13 @@ it("creates one stable logical-session owner without widening replayed setup int
   expect(await store.create({ ...source, runSetupScript: true })).toEqual(initial);
   expect(initial.runSetupScript).toBe(false);
   expect(initial.branch).toBe(`o/${initial.workspaceId}`);
-  expect((await store.create({ ...source, branchPrefix: "clawson" })).branch).toBe(initial.branch);
+  expect((await store.create({ ...source, branchPrefix: "auroson" })).branch).toBe(initial.branch);
   const prefixed = await store.create({
     ...source,
     sessionKey: "agent:main:prefixed",
-    branchPrefix: "clawson",
+    branchPrefix: "auroson",
   });
-  expect(prefixed.branch).toBe(`clawson/${prefixed.workspaceId}`);
+  expect(prefixed.branch).toBe(`auroson/${prefixed.workspaceId}`);
   const explicit = await store.create({
     ...source,
     sessionKey: "agent:main:explicit",

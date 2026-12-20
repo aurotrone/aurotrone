@@ -1,6 +1,6 @@
 // @vitest-environment node
-import * as sessionKeyNormalization from "@o/normalization-core/session-key-comparison";
-import { parseAgentSessionKeyParts } from "@o/session-url-contract";
+import * as sessionKeyNormalization from "@aurotrone/normalization-core/session-key-comparison";
+import { parseAgentSessionKeyParts } from "@aurotrone/session-url-contract";
 import { afterEach, expect, it, vi } from "vitest";
 import * as K from "./session-key.ts";
 

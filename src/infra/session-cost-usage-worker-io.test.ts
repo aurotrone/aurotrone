@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined as requireValue } from "@o/normalization-core/expect";
+import { expectDefined as requireValue } from "@aurotrone/normalization-core/expect";
 import { afterEach, expect, it, vi } from "vitest";
 import { resolveSessionArchiveReadPath } from "../../test/helpers/session-archive.js";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";

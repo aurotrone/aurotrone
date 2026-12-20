@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Tencent Cloud.
 ## Install
 
 ```sh
-aurotrone plugins install @o/tencent-provider
+aurotrone plugins install @aurotrone/tencent-provider
 ```
 
 ## Docs

@@ -1,4 +1,4 @@
-import { normalizeAgentIdStrict } from "@o/normalization-core/agent-id";
+import { normalizeAgentIdStrict } from "@aurotrone/normalization-core/agent-id";
 import { isBlockedObjectKey } from "../infra/prototype-keys.js";
 
 export const DEFAULT_ACCOUNT_ID = "default";

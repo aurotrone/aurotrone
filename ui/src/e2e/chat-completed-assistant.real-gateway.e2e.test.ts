@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { withTimeout } from "@o/fs-safe/advanced";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { type Page, webkit } from "playwright";
 import { expect, it, onTestFinished } from "vitest";
 import { persistColdLoadWarmState } from "../../../scripts/lib/control-ui-bench-warm-state.ts";

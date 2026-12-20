@@ -184,7 +184,7 @@ describe("Codex runtime plugin install repair", () => {
   });
 
   it("surfaces non-fatal Copilot repair notices to command callers", async () => {
-    const reviewNotice = "REVIEW RECOMMENDED - ClawHub has not completed a fresh clean check";
+    const reviewNotice = "REVIEW RECOMMENDED - AuroHub has not completed a fresh clean check";
     mocks.repairMissingPluginInstallsForIds.mockResolvedValue({
       changes: ['Repaired missing configured plugin "copilot".'],
       warnings: [],

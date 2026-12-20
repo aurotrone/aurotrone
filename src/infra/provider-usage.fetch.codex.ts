@@ -1,4 +1,4 @@
-import { parseStrictFiniteNumber } from "@o/normalization-core/number-coercion";
+import { parseStrictFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { omitNullRequestHeaders } from "../../packages/llm-core/src/utils/request-headers.js";
 import { resolveProviderRequestHeaders } from "../agents/provider-request-config.js";
 import { fetchUsageJson } from "./provider-usage.fetch.shared.js";

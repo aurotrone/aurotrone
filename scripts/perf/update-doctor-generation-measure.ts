@@ -286,11 +286,11 @@ async function measureBackupCapture() {
   const {
     configureFsSafeNative,
     getFsSafeNativeConfig,
-  }: typeof import("@o/fs-safe/config") = await import(
-    pathToFileURL(sourceRequire.resolve("@o/fs-safe/config")).href
+  }: typeof import("@aurotrone/fs-safe/config") = await import(
+    pathToFileURL(sourceRequire.resolve("@aurotrone/fs-safe/config")).href
   );
-  const { copyRootFileSync }: typeof import("@o/fs-safe/advanced") = await import(
-    pathToFileURL(sourceRequire.resolve("@o/fs-safe/advanced")).href
+  const { copyRootFileSync }: typeof import("@aurotrone/fs-safe/advanced") = await import(
+    pathToFileURL(sourceRequire.resolve("@aurotrone/fs-safe/advanced")).href
   );
   const previous = getFsSafeNativeConfig();
   const fixtureRoot = fs.mkdtempSync(path.join(tmpdir(), "update-capture-measure-"));

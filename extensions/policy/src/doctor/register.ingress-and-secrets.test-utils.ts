@@ -248,7 +248,7 @@ describe("registerPolicyDoctorChecks", () => {
     ["clickclack", { baseUrl: "https://app.clickclack.chat", workspace: "wsp_1", token: "ccb" }],
     ["discord", { token: "root-token" }],
     ["feishu", { appId: "cli_a", appSecret: "secret" }],
-    ["irc", { host: "irc.example.com", nick: "claw" }],
+    ["irc", { host: "irc.example.com", nick: "auro" }],
     ["line", { channelAccessToken: "line-token" }],
     ["mattermost", { baseUrl: "https://mattermost.example.com", botToken: "mm-token" }],
     ["nextcloud-talk", { baseUrl: "https://nextcloud.example.com", botSecret: "nc-secret" }],

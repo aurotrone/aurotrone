@@ -1,6 +1,6 @@
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
-import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@o/ai/internal/shared";
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
+import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@aurotrone/ai/internal/shared";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 import { afterEach, assert, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Usage } from "../../llm/types.js";
 import { makeAgentAssistantMessage } from "../test-helpers/agent-message-fixtures.js";

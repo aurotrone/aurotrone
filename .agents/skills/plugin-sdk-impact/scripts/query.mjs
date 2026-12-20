@@ -5,8 +5,8 @@ import { verifySource } from "./scan-bundled.mjs";
 
 const statuses = new Set(["complete", "partial", "failed", "missing", "incompatible"]);
 const classifications = new Set(["runtime", "type", "mixed", "declarative"]);
-const help = `Query current public ClawHub plugin SDK usage (read-only; no credentials).
-Usage: node query.mjs <canonical-key> [--bundled <inventory.json>] [--months <count> | --since <UTC-ISO-instant>] [--base-url https://clawhub.ai] [--max-pages 1000] [--full]
+const help = `Query current public AuroHub plugin SDK usage (read-only; no credentials).
+Usage: node query.mjs <canonical-key> [--bundled <inventory.json>] [--months <count> | --since <UTC-ISO-instant>] [--base-url https://aurohub.ai] [--max-pages 1000] [--full]
 Examples:
   node query.mjs 'api-member:api.registerTool'
   node query.mjs 'api-member:api.registerTool' --months 3
@@ -17,13 +17,13 @@ output.omitted counts examples excluded from the display, not from the analysis.
 Use --full > sdk-usage.json for every detail; read that file in sections.
 Use --bundled with a current scan-bundled.mjs report to include bundled plugins.
 Public release windows never filter current bundled source. Without a bundled report,
-combined impact is unavailable, even when ClawHub reports zero consumers.
+combined impact is unavailable, even when AuroHub reports zero consumers.
 Exit 1 means unavailable/incomplete traversal, never zero usage.
 Exit 0 can still report incomplete coverage; inspect assessment and coverage.`;
 
 function requireShape(condition, message) {
   if (!condition) {
-    throw new Error(`Invalid ClawHub response: ${message}`);
+    throw new Error(`Invalid AuroHub response: ${message}`);
   }
 }
 
@@ -49,7 +49,7 @@ async function pages(baseUrl, path, params, maxPages, validate) {
       signal: AbortSignal.timeout(15_000),
     });
     if (!response.ok) {
-      throw new Error(`ClawHub ${path} returned HTTP ${response.status}`);
+      throw new Error(`AuroHub ${path} returned HTTP ${response.status}`);
     }
     const page = await response.json();
     requireShape(page && Array.isArray(page.items), "missing items");
@@ -190,7 +190,7 @@ async function bundledUsage(file, key, exampleLimit) {
         gaps: Math.max(0, gaps.length - exampleLimit),
       },
       scope:
-        "Current bundled source, including plugins absent from ClawHub. No release-date filter. Source references can include types erased from published artifacts.",
+        "Current bundled source, including plugins absent from AuroHub. No release-date filter. Source references can include types erased from published artifacts.",
     },
   };
 }
@@ -348,7 +348,7 @@ async function query(key, baseUrl, maxPages, releasedSince, full, bundledFile) {
       eligiblePluginIdentities: bundled ? combinedEligible.size : null,
       overlappingConsumers: bundled ? overlappingConsumers : null,
       scope:
-        "Union of eligible public ClawHub releases and current bundled source; deduplicated by exact package name. Bundled plugins without a package name cannot be reconciled against ClawHub: bounds allow possible overlap, and distinct counts remain unknown when overlap is possible. Private non-bundled plugins and separately installed dependencies remain outside this corpus. A release window applies only to ClawHub.",
+        "Union of eligible public AuroHub releases and current bundled source; deduplicated by exact package name. Bundled plugins without a package name cannot be reconciled against AuroHub: bounds allow possible overlap, and distinct counts remain unknown when overlap is possible. Private non-bundled plugins and separately installed dependencies remain outside this corpus. A release window applies only to AuroHub.",
     },
     referenceCounts,
     coverage,
@@ -373,7 +373,7 @@ try {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
-      "base-url": { type: "string", default: "https://clawhub.ai" },
+      "base-url": { type: "string", default: "https://aurohub.ai" },
       "max-pages": { type: "string", default: "1000" },
       bundled: { type: "string" },
       since: { type: "string" },

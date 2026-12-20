@@ -11,7 +11,7 @@ export const SESSIONS_HUB_AVATAR_IMAGES: Readonly<Record<string, string>> = {
 };
 
 const AGENTS = [
-  { id: "main", name: "Molty", emoji: "🦞", theme: "Your everyday coordinator" },
+  { id: "main", name: "Auro", emoji: "🦞", theme: "Your everyday coordinator" },
   {
     id: "lumen",
     name: "Lumen",
@@ -54,12 +54,12 @@ export const SESSIONS_HUB_ROLES = {
   maintainers: {
     agents: ["beaker", "pine"],
     scopes: ["operator.sessions.write"],
-    projects: ["clawhub", "aurotrone"],
+    projects: ["aurohub", "aurotrone"],
   },
   research: {
     agents: ["scout"],
     scopes: ["operator.sessions.write"],
-    projects: ["clawhub", "aurotrone"],
+    projects: ["aurohub", "aurotrone"],
   },
 };
 
@@ -73,10 +73,10 @@ const PROJECTS = [
     source: "cloned",
   },
   {
-    id: "clawhub",
-    displayName: "clawhub",
-    repositoryIdentity: "o/clawhub",
-    repoRoot: HOME + "/Code/clawhub",
+    id: "aurohub",
+    displayName: "aurohub",
+    repositoryIdentity: "o/aurohub",
+    repoRoot: HOME + "/Code/aurohub",
     source: "registered",
   },
   {
@@ -188,7 +188,7 @@ export function buildSessionsHubFixture(now: number) {
       now - 40 * MINUTE,
       {
         category: "Research",
-        repository: { url: "https://github.com/o/o", branch: "research/nav-labels" },
+        repository: { url: "https://github.com/aurotrone/aurotrone", branch: "research/nav-labels" },
         execNode: "linux-build-02",
         ...by("jonas"),
       },
@@ -282,7 +282,7 @@ export function buildSessionsHubFixture(now: number) {
         ...by("jonas"),
       },
     ),
-    sessionRow("agent:main:main", "Molty", now - 9 * DAY, { isMain: true }),
+    sessionRow("agent:main:main", "Auro", now - 9 * DAY, { isMain: true }),
   ];
   const checkout = (
     name: string,
@@ -339,7 +339,7 @@ export function buildSessionsHubFixture(now: number) {
       now - HOUR,
       session("agent:beaker:activity-reconnect"),
     ),
-    checkout("wb-card-1187", "workboard/card-1187-search-ranking", "clawhub", now - 3 * HOUR, {
+    checkout("wb-card-1187", "workboard/card-1187-search-ranking", "aurohub", now - 3 * HOUR, {
       ownerKind: "workboard",
       ownerId: "card-1187",
     }),

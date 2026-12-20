@@ -102,7 +102,7 @@ export async function runSessionNavigationAction<TRouteId extends string>(
     const gateway = params.context.gateway;
     const copyLink = kind === "copy-session-link" || kind === "copy-session-preview-link";
     const linkBase = copyLink
-      ? ((kind === "copy-session-link" ? gateway.snapshot.hello?.controlUiClawUrl : undefined) ??
+      ? ((kind === "copy-session-link" ? gateway.snapshot.hello?.controlUiAuroUrl : undefined) ??
         gateway.snapshot.hello?.controlUiUrl ??
         gateway.snapshot.client?.gatewayUrl ??
         gateway.connection.gatewayUrl)

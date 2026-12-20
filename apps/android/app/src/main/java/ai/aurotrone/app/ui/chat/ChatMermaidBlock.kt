@@ -2,7 +2,7 @@ package ai.o.app.ui.chat
 
 import ai.o.app.i18n.nativeString
 import ai.o.app.ui.AppDropdownMenu
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -94,7 +94,7 @@ internal data class ChatMermaidRequest(
 internal fun ChatMermaidBlock(source: String) {
   val context = LocalContext.current
   val density = LocalDensity.current
-  val colors = ClawTheme.colors
+  val colors = AuroTheme.colors
   val theme =
     remember(colors) {
       ChatMermaidTheme(
@@ -152,7 +152,7 @@ internal fun ChatMermaidBlock(source: String) {
                     state == ChatRichBlockResult.TransientFailure -> nativeString("Diagram temporarily unavailable. Open Diagram options and choose Retry diagram. You can still read or copy its source.")
                     else -> nativeString("Diagram unavailable. Check the syntax or simplify the diagram. You can still read or copy its source.")
                   },
-                style = ClawTheme.type.caption,
+                style = AuroTheme.type.caption,
                 color = colors.textMuted,
               )
               ChatCodeBlock(source, language = null)

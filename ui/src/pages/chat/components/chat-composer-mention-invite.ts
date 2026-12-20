@@ -1,4 +1,4 @@
-import type { UsersMentionableResult } from "@o/gateway-protocol";
+import type { UsersMentionableResult } from "@aurotrone/gateway-protocol";
 import { showMentionInviteDialog } from "../../../components/o-id/mention-invite-dialog.tsx";
 import type { MentionEngineOwner } from "./chat-composer-mention-menu-engine.ts";
 import type {

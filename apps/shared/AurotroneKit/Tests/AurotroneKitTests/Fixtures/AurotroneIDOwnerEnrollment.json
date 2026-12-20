@@ -1,7 +1,7 @@
 {
   "source": "packages/o-id-protocol (aurotrone#197573 at dfef9f9d8951): sas.ts, kit.ts, envelope.ts, discovery peer-key proof; kit from fixtures/v1-draft/statements.json",
   "now": 1793318400,
-  "claw_id": "0123456789abcdef0123456789abcdef",
+  "auro_id": "0123456789abcdef0123456789abcdef",
   "keys": {
     "device_seed_hex": "1111111111111111111111111111111111111111111111111111111111111111",
     "device_pub": "ed25519:d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
@@ -34,7 +34,7 @@
   "sas": {
     "start": {
       "request_id": "00112233445566778899aabbccddeeff",
-      "claw_id": "0123456789abcdef0123456789abcdef",
+      "auro_id": "0123456789abcdef0123456789abcdef",
       "device_pub": "ed25519:d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
       "peer_key": "iroh:a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
       "label": "Example Mac",
@@ -106,7 +106,7 @@
       "v": 1,
       "type": "MembershipChange",
       "body": {
-        "claw_id": "0123456789abcdef0123456789abcdef",
+        "auro_id": "0123456789abcdef0123456789abcdef",
         "seq": 8,
         "target": {
           "op": "add_owner_device",
@@ -161,7 +161,7 @@
     "v": 1,
     "type": "MembershipChange",
     "body": {
-      "claw_id": "0123456789abcdef0123456789abcdef",
+      "auro_id": "0123456789abcdef0123456789abcdef",
       "seq": 9,
       "target": {
         "op": "remove_node",
@@ -177,7 +177,7 @@
     "v": 1,
     "type": "Revocation",
     "body": {
-      "claw_id": "0123456789abcdef0123456789abcdef",
+      "auro_id": "0123456789abcdef0123456789abcdef",
       "seq": 9,
       "target_fp": "fp:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d",
       "target_kind": "owner_device",
@@ -189,5 +189,5 @@
     "alg": "ed25519",
     "sig": "fB3uE5V1tr-YkeQa2WQYYt_nc9uBTb3KuBMYXxlRzbHH_XEtRArZ8X4MST-kUfw6YYpVW-CsjTW0Yj6hiotzBw"
   },
-  "canonical_change_body": "{\"claw_id\":\"0123456789abcdef0123456789abcdef\",\"issued_at\":1793318400,\"seq\":8,\"target\":{\"cert\":{\"alg\":\"ed25519\",\"body\":{\"caps\":[\"approve_device\",\"bind\",\"invite\",\"manage_members\"],\"device_pub\":\"ed25519:d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737\",\"expires_at\":null,\"issued_at\":1793318400,\"label\":\"Example Mac\",\"peer_keys\":[\"iroh:a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0\"],\"root_epoch\":1,\"scope\":\"owner\"},\"sig\":\"6mUg5NiHU3AdhQG94HOrNWR1Pe3BN2iPWYI1-xeyd3iTksR4JRIO3LKovI8Db5ZIjlxbFQwguF2FMozbELwNDA\",\"signer\":\"ed25519:449f954c3e538eb4c96e4c18a6d7eca2b58e3c521b31aa00d6244b26ccc07012\",\"type\":\"OwnerDeviceCert\",\"v\":1},\"node\":{\"description\":{\"caps\":[\"screen\"],\"commands\":[\"system.run\",\"screen.snapshot\"],\"display_name\":\"Example Mac\",\"platform\":\"macos\"},\"label\":\"Example Mac\",\"peer_key\":\"iroh:17cb79fb2b4120f2b1ec65e4198d6e08b28e813feb01e4a400839b85e18080ce\"},\"op\":\"add_owner_device\"}}"
+  "canonical_change_body": "{\"auro_id\":\"0123456789abcdef0123456789abcdef\",\"issued_at\":1793318400,\"seq\":8,\"target\":{\"cert\":{\"alg\":\"ed25519\",\"body\":{\"caps\":[\"approve_device\",\"bind\",\"invite\",\"manage_members\"],\"device_pub\":\"ed25519:d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737\",\"expires_at\":null,\"issued_at\":1793318400,\"label\":\"Example Mac\",\"peer_keys\":[\"iroh:a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0\"],\"root_epoch\":1,\"scope\":\"owner\"},\"sig\":\"6mUg5NiHU3AdhQG94HOrNWR1Pe3BN2iPWYI1-xeyd3iTksR4JRIO3LKovI8Db5ZIjlxbFQwguF2FMozbELwNDA\",\"signer\":\"ed25519:449f954c3e538eb4c96e4c18a6d7eca2b58e3c521b31aa00d6244b26ccc07012\",\"type\":\"OwnerDeviceCert\",\"v\":1},\"node\":{\"description\":{\"caps\":[\"screen\"],\"commands\":[\"system.run\",\"screen.snapshot\"],\"display_name\":\"Example Mac\",\"platform\":\"macos\"},\"label\":\"Example Mac\",\"peer_key\":\"iroh:17cb79fb2b4120f2b1ec65e4198d6e08b28e813feb01e4a400839b85e18080ce\"},\"op\":\"add_owner_device\"}}"
 }

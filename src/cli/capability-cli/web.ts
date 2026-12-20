@@ -1,9 +1,9 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { Command } from "commander";
 import { defaultRuntime } from "../../runtime.js";
 import { getAsyncWorkSignal } from "../../shared/async-work-scope.js";

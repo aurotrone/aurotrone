@@ -212,7 +212,7 @@ jobs:
           WORKFLOW_REF: ${{ github.ref }}
         run: |
           set -euo pipefail
-          if [[ "${WORKFLOW_REF}" == *tideclaw/alpha/* || "${RELEASE_REF}" == *tideclaw/alpha/* ]]; then
+          if [[ "${WORKFLOW_REF}" == *tideauro/alpha/* || "${RELEASE_REF}" == *tideauro/alpha/* ]]; then
             echo "Alpha releases are retired; use a beta prerelease." >&2
             exit 1
           fi

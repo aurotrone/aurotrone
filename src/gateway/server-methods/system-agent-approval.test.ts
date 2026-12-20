@@ -1,7 +1,7 @@
 import "./system-agent-transcript.mocks.test-support.js";
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { createTempDirTracker } from "../../../test/helpers/temp-dir.js";
@@ -396,7 +396,7 @@ describe("Full Access delegated chat", () => {
           "source approval",
         );
         expect(source.request.description).toContain("Git repository");
-        expect(source.request.description).toContain("outside ClawHub");
+        expect(source.request.description).toContain("outside AuroHub");
         expect(source.request.description).toContain(
           "git:github.com/example/consent-fixture@v1.0.0",
         );

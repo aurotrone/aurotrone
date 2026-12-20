@@ -11,17 +11,17 @@ import ai.o.app.GatewayCronRunSummary
 import ai.o.app.GatewayCronScheduleEdit
 import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.resolveNativeText
-import ai.o.app.ui.design.ClawIconBadge
-import ai.o.app.ui.design.ClawListItem
-import ai.o.app.ui.design.ClawListPanel
-import ai.o.app.ui.design.ClawPanel
-import ai.o.app.ui.design.ClawPrimaryButton
-import ai.o.app.ui.design.ClawSecondaryButton
-import ai.o.app.ui.design.ClawSegmentedControl
-import ai.o.app.ui.design.ClawStatus
-import ai.o.app.ui.design.ClawStatusPill
-import ai.o.app.ui.design.ClawTextField
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroIconBadge
+import ai.o.app.ui.design.AuroListItem
+import ai.o.app.ui.design.AuroListPanel
+import ai.o.app.ui.design.AuroPanel
+import ai.o.app.ui.design.AuroPrimaryButton
+import ai.o.app.ui.design.AuroSecondaryButton
+import ai.o.app.ui.design.AuroSegmentedControl
+import ai.o.app.ui.design.AuroStatus
+import ai.o.app.ui.design.AuroStatusPill
+import ai.o.app.ui.design.AuroTextField
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -102,9 +102,9 @@ internal fun CronJobManagementPanel(
       text = value.message.resolveNativeText(),
       color =
         when (value.kind) {
-          GatewayCronNoticeKind.Success -> ClawTheme.colors.success
-          GatewayCronNoticeKind.Warning -> ClawTheme.colors.warning
-          GatewayCronNoticeKind.Error -> ClawTheme.colors.danger
+          GatewayCronNoticeKind.Success -> AuroTheme.colors.success
+          GatewayCronNoticeKind.Warning -> AuroTheme.colors.warning
+          GatewayCronNoticeKind.Error -> AuroTheme.colors.danger
         },
     )
   }
@@ -118,7 +118,7 @@ internal fun CronJobManagementPanel(
         } else {
           nativeString("Save or revert your edits before running, enabling, disabling, deleting, or refreshing this automation.")
         },
-      color = ClawTheme.colors.warning,
+      color = AuroTheme.colors.warning,
     )
   }
 
@@ -153,15 +153,15 @@ internal fun CronJobManagementPanel(
 
 @Composable
 private fun CronAdminAccessPanel() {
-  ClawPanel(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+  AuroPanel(verticalArrangement = Arrangement.spacedBy(7.dp)) {
     CronPanelHeading(title = nativeString("Admin access required"), icon = Icons.Default.Lock)
     Text(
       text =
         nativeString(
           "Cron changes require operator.admin. Setup codes intentionally do not grant it. Reconnect with the gateway's shared token or password to request admin access. If this device still lacks it, approve the pending scope upgrade from an existing admin client.",
         ),
-      style = ClawTheme.type.body,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.body,
+      color = AuroTheme.colors.textMuted,
     )
   }
 }
@@ -176,12 +176,12 @@ private fun CronActionPanel(
   onToggleEnabled: () -> Unit,
   onDelete: () -> Unit,
 ) {
-  ClawPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+  AuroPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(
       modifier = Modifier.fillMaxWidth(),
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-      ClawPrimaryButton(
+      AuroPrimaryButton(
         // Localization: the pending branch is a disabled execution status, not a command.
         text =
           when {
@@ -194,7 +194,7 @@ private fun CronActionPanel(
         enabled = enabled && !runPending,
         icon = Icons.Default.PlayArrow,
       )
-      ClawSecondaryButton(
+      AuroSecondaryButton(
         text = if (job.enabled) nativeString("Disable") else nativeString("Enable"),
         onClick = onToggleEnabled,
         modifier = Modifier.weight(1f),
@@ -202,7 +202,7 @@ private fun CronActionPanel(
         icon = if (job.enabled) Icons.Default.Pause else Icons.Default.PlayArrow,
       )
     }
-    ClawSecondaryButton(
+    AuroSecondaryButton(
       text = nativeString("Delete Automation"),
       onClick = onDelete,
       modifier = Modifier.fillMaxWidth(),
@@ -223,7 +223,7 @@ private fun CronEditorPanel(
   onSave: (GatewayCronJobEdit) -> Unit,
 ) {
   val edit = draft.edit
-  ClawPanel(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+  AuroPanel(verticalArrangement = Arrangement.spacedBy(9.dp)) {
     CronPanelHeading(title = nativeString("Edit Automation"), icon = Icons.Default.Edit)
     CronSwitchRow(
       title = nativeString("Enabled"),
@@ -241,14 +241,14 @@ private fun CronEditorPanel(
         enabled = enabled,
       )
     }
-    ClawTextField(
+    AuroTextField(
       value = edit.name,
       onValueChange = { onDraftChange(draft.withEdit(edit.copy(name = it))) },
       placeholder = nativeString("Automation name"),
       label = nativeString("Name"),
       enabled = enabled,
     )
-    ClawTextField(
+    AuroTextField(
       value = edit.description,
       onValueChange = { onDraftChange(draft.withEdit(edit.copy(description = it))) },
       placeholder = nativeString("Optional description"),
@@ -261,7 +261,7 @@ private fun CronEditorPanel(
       enabled = enabled,
       onChange = { onDraftChange(draft.withEdit(edit.withSchedule(it))) },
     )
-    ClawTextField(
+    AuroTextField(
       value = edit.sessionTarget,
       onValueChange = { onDraftChange(draft.withEdit(edit.copy(sessionTarget = it))) },
       placeholder = nativeString("main, isolated, current, or session:<id>"),
@@ -269,7 +269,7 @@ private fun CronEditorPanel(
       enabled = enabled,
     )
     val wakeModeOptions = cronWakeModeOptions()
-    ClawSegmentedControl(
+    AuroSegmentedControl(
       options = wakeModeOptions.map(CronWakeModeOption::label),
       selected = cronWakeModeLabel(edit.wakeMode),
       onSelect = { selectedLabel ->
@@ -291,7 +291,7 @@ private fun CronEditorPanel(
       enabled = enabled,
       onChange = { onDraftChange(draft.withEdit(edit.copy(payload = it))) },
     )
-    ClawPrimaryButton(
+    AuroPrimaryButton(
       text = if (busy) nativeString("Working") else nativeString("Save Changes"),
       onClick = {
         onDraftChange(draft.saveStarted())
@@ -302,7 +302,7 @@ private fun CronEditorPanel(
       icon = Icons.Default.Save,
     )
     if (draft.requiresResolution) {
-      ClawSecondaryButton(
+      AuroSecondaryButton(
         text = nativeString("Revert Changes"),
         onClick = { onDraftChange(CronEditorDraftState.from(job)) },
         modifier = Modifier.fillMaxWidth(),
@@ -326,11 +326,11 @@ private fun CronSwitchRow(
     horizontalArrangement = Arrangement.spacedBy(9.dp),
   ) {
     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-      Text(text = title, style = ClawTheme.type.body, color = ClawTheme.colors.text)
+      Text(text = title, style = AuroTheme.type.body, color = AuroTheme.colors.text)
       Text(
         text = subtitle,
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
       )
@@ -352,12 +352,12 @@ private fun CronScheduleEditor(
 ) {
   Text(
     text = nativeString("Schedule · \${cronScheduleKindLabel(schedule)}", cronScheduleKindLabel(schedule)),
-    style = ClawTheme.type.caption,
-    color = ClawTheme.colors.textMuted,
+    style = AuroTheme.type.caption,
+    color = AuroTheme.colors.textMuted,
   )
   when (schedule) {
     is GatewayCronScheduleEdit.At -> {
-      ClawTextField(
+      AuroTextField(
         value = schedule.at,
         onValueChange = { onChange(schedule.copy(at = it)) },
         placeholder = nativeString("ISO time, e.g. 2026-07-09T09:30:00Z"),
@@ -367,14 +367,14 @@ private fun CronScheduleEditor(
     }
 
     is GatewayCronScheduleEdit.Every -> {
-      ClawTextField(
+      AuroTextField(
         value = schedule.everyMs,
         onValueChange = { onChange(schedule.copy(everyMs = it.filter(Char::isDigit))) },
         placeholder = nativeString("Milliseconds"),
         label = nativeString("Interval"),
         enabled = enabled,
       )
-      ClawTextField(
+      AuroTextField(
         value = schedule.anchorMs,
         onValueChange = { onChange(schedule.copy(anchorMs = it.filter(Char::isDigit))) },
         placeholder = nativeString("Epoch milliseconds (optional)"),
@@ -384,7 +384,7 @@ private fun CronScheduleEditor(
     }
 
     is GatewayCronScheduleEdit.Cron -> {
-      ClawTextField(
+      AuroTextField(
         value = schedule.expression,
         onValueChange = { onChange(schedule.copy(expression = it)) },
         placeholder = nativeString("Cron expression, e.g. 0 9 * * *"),
@@ -392,7 +392,7 @@ private fun CronScheduleEditor(
         enabled = enabled,
       )
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        ClawTextField(
+        AuroTextField(
           value = schedule.timezone,
           onValueChange = { onChange(schedule.copy(timezone = it)) },
           placeholder = nativeString("e.g. America/New_York"),
@@ -400,7 +400,7 @@ private fun CronScheduleEditor(
           enabled = enabled,
           modifier = Modifier.weight(1f),
         )
-        ClawTextField(
+        AuroTextField(
           value = schedule.staggerMs,
           onValueChange = { onChange(schedule.copy(staggerMs = it.filter(Char::isDigit))) },
           placeholder = nativeString("0 = exact"),
@@ -412,14 +412,14 @@ private fun CronScheduleEditor(
     }
 
     is GatewayCronScheduleEdit.OnExit -> {
-      ClawTextField(
+      AuroTextField(
         value = schedule.command,
         onValueChange = { onChange(schedule.copy(command = it)) },
         placeholder = nativeString("Command to watch"),
         label = nativeString("Command"),
         enabled = enabled,
       )
-      ClawTextField(
+      AuroTextField(
         value = schedule.cwd,
         onValueChange = { onChange(schedule.copy(cwd = it)) },
         placeholder = nativeString("Optional path"),
@@ -439,12 +439,12 @@ private fun CronPayloadEditor(
 ) {
   Text(
     text = nativeString("Payload · \${cronPayloadKindLabel(payload)}", cronPayloadKindLabel(payload)),
-    style = ClawTheme.type.caption,
-    color = ClawTheme.colors.textMuted,
+    style = AuroTheme.type.caption,
+    color = AuroTheme.colors.textMuted,
   )
   when (payload) {
     is GatewayCronPayloadEdit.SystemEvent -> {
-      ClawTextField(
+      AuroTextField(
         value = payload.text,
         onValueChange = { onChange(payload.copy(text = it)) },
         placeholder = nativeString("System event text"),
@@ -455,7 +455,7 @@ private fun CronPayloadEditor(
     }
 
     is GatewayCronPayloadEdit.AgentTurn -> {
-      ClawTextField(
+      AuroTextField(
         value = payload.message,
         onValueChange = { onChange(payload.copy(message = it)) },
         placeholder = nativeString("Agent message"),
@@ -464,7 +464,7 @@ private fun CronPayloadEditor(
         minLines = 3,
       )
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        ClawTextField(
+        AuroTextField(
           value = payload.model,
           onValueChange = { onChange(payload.copy(model = it)) },
           placeholder = nativeString("Optional override"),
@@ -472,7 +472,7 @@ private fun CronPayloadEditor(
           enabled = enabled,
           modifier = Modifier.weight(1f),
         )
-        ClawTextField(
+        AuroTextField(
           value = payload.thinking,
           onValueChange = { onChange(payload.copy(thinking = it)) },
           placeholder = nativeString("Optional override"),
@@ -485,7 +485,7 @@ private fun CronPayloadEditor(
 
     is GatewayCronPayloadEdit.Command -> {
       val commandCwdCanBeCleared = originalCommandCwd == null
-      ClawTextField(
+      AuroTextField(
         value = payload.argvJson,
         onValueChange = { onChange(payload.copy(argvJson = it)) },
         placeholder = nativeString("Command argv JSON array"),
@@ -493,7 +493,7 @@ private fun CronPayloadEditor(
         enabled = enabled,
         minLines = 2,
       )
-      ClawTextField(
+      AuroTextField(
         value = payload.cwd,
         onValueChange = { value ->
           if (commandCwdCanBeCleared || value.isNotBlank()) {
@@ -512,14 +512,14 @@ private fun CronPayloadEditor(
       if (!commandCwdCanBeCleared) {
         Text(
           text = nativeString("The gateway can change this path but cannot clear an existing path."),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
         )
       }
     }
 
     is GatewayCronPayloadEdit.ReadOnlyScript -> {
-      ClawTextField(
+      AuroTextField(
         value = payload.script,
         onValueChange = {},
         placeholder = nativeString("Script"),
@@ -529,8 +529,8 @@ private fun CronPayloadEditor(
       )
       Text(
         text = nativeString("Script payloads are preserved unchanged. Use the CLI to edit this script."),
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
       )
     }
   }
@@ -550,7 +550,7 @@ private fun CronRunHistoryPanel(
     icon = Icons.Default.History,
     modifier = Modifier.fillMaxWidth(),
   ) {
-    ClawSecondaryButton(
+    AuroSecondaryButton(
       text = if (loading) nativeString("Loading") else nativeString("Reload"),
       onClick = onRefresh,
       enabled = !loading,
@@ -559,7 +559,7 @@ private fun CronRunHistoryPanel(
   }
   when {
     error != null -> {
-      SettingsMessagePanel(text = error, color = ClawTheme.colors.warning)
+      SettingsMessagePanel(text = error, color = AuroTheme.colors.warning)
     }
 
     runs.isEmpty() -> {
@@ -567,14 +567,14 @@ private fun CronRunHistoryPanel(
     }
 
     else -> {
-      ClawListPanel(items = runs) { run ->
-        ClawListItem(
+      AuroListPanel(items = runs) { run ->
+        AuroListItem(
           title = formatCronTimestamp(run.ts),
           subtitle = cronRunSubtitle(run),
-          leading = { ClawIconBadge(icon = Icons.Default.Schedule) },
+          leading = { AuroIconBadge(icon = Icons.Default.Schedule) },
           trailing = {
             val (text, status) = cronRunStatus(run.status)
-            ClawStatusPill(text = text, status = status)
+            AuroStatusPill(text = text, status = status)
           },
         )
       }
@@ -594,11 +594,11 @@ private fun CronPanelHeading(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
-    Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(17.dp), tint = ClawTheme.colors.text)
+    Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(17.dp), tint = AuroTheme.colors.text)
     Text(
       text = title,
-      style = ClawTheme.type.section,
-      color = ClawTheme.colors.text,
+      style = AuroTheme.type.section,
+      color = AuroTheme.colors.text,
       modifier = if (action == null) Modifier else Modifier.weight(1f),
     )
     action?.invoke()
@@ -651,10 +651,10 @@ internal fun cronDeliveryStatusLabel(status: String): String =
     else -> status
   }
 
-private fun cronRunStatus(status: String?): Pair<String, ClawStatus> =
+private fun cronRunStatus(status: String?): Pair<String, AuroStatus> =
   when (status?.lowercase()) {
-    "ok" -> "OK" to ClawStatus.Success
-    "error" -> nativeString("Issue") to ClawStatus.Danger
-    "skipped" -> nativeString("Skipped") to ClawStatus.Warning
-    else -> nativeString("Unknown") to ClawStatus.Neutral
+    "ok" -> "OK" to AuroStatus.Success
+    "error" -> nativeString("Issue") to AuroStatus.Danger
+    "skipped" -> nativeString("Skipped") to AuroStatus.Warning
+    else -> nativeString("Unknown") to AuroStatus.Neutral
   }

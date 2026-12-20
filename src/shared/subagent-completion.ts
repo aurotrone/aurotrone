@@ -1,6 +1,6 @@
-import { safeParseJsonRecord } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { unwrapToolCallForDisplay } from "../agents/tool-display-call.js";
 import { readTranscriptDisplayPosition } from "../chat/transcript-display-position.js";
 import { isDashboardSessionKey } from "../sessions/session-key-utils.js";

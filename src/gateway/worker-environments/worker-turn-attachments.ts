@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import path from "node:path";
-import { sanitizeUntrustedFileName } from "@o/fs-safe/advanced";
-import { isPassThroughRemoteMediaSource } from "@o/media-core/media-source-url";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sanitizeUntrustedFileName } from "@aurotrone/fs-safe/advanced";
+import { isPassThroughRemoteMediaSource } from "@aurotrone/media-core/media-source-url";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { SessionPlacementTurnParams } from "../../agents/session-placement-admission.js";
 import { readPersistedMediaFacts } from "../../media/media-facts.js";
 import { resolveInboundMediaReference } from "../../media/media-reference.js";

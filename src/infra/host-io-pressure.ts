@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { decodeMountInfoPath } from "@o/normalization-core/mountinfo-path";
+import { decodeMountInfoPath } from "@aurotrone/normalization-core/mountinfo-path";
 
 const SLOW_COMMIT_MS = 1_000;
 const RESERVATION_HIGH = 40 * 1024 ** 3;

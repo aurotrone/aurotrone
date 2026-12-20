@@ -2,8 +2,8 @@
 import {
   CONTROL_UI_RESERVED_ROUTE_SEGMENTS,
   isControlUiReservedRouteSegment,
-} from "@o/session-url-contract";
-import { notFound, type RouteLocation, type RouterHistory } from "@o/uirouter";
+} from "@aurotrone/session-url-contract";
+import { notFound, type RouteLocation, type RouterHistory } from "@aurotrone/uirouter";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import {
   agentRouteFromPath,
@@ -46,7 +46,7 @@ const DYNAMIC_STARTUP_CASES = [
   ["memory", pathForMemoryTab("settings"), "?probe=1", "#memory-backend", ""],
   [
     "plugin-settings",
-    pathForPluginSettings("@o/calendar"),
+    pathForPluginSettings("@aurotrone/calendar"),
     "?probe=1",
     "#configuration",
     "",
@@ -339,7 +339,7 @@ describe("Route path contracts", () => {
     [pluginCatalogIdFromPath, "/plugins/o/..", ""],
     [pluginSettingsIdFromPath, "/settings/plugins/discover", ""],
     [pluginSettingsIdFromPath, "/settings/plugins/calendar/extra", ""],
-    [templateCatalogPackageNameFromPath, "/templates/@o/workflow-operator/extra", ""],
+    [templateCatalogPackageNameFromPath, "/templates/@aurotrone/workflow-operator/extra", ""],
     [templateCatalogPackageNameFromPath, "/templates/packages/@maker/travel-planner", ""],
     [templateCatalogPackageNameFromPath, "/templates/packages/%ZZ", ""],
     [routeIdFromPath, "/agents", ""],
@@ -408,9 +408,9 @@ describe("Route path contracts", () => {
   });
 
   it("round-trips encoded plugin ids under a configured base path", () => {
-    const pathname = pathForPluginSettings("@o/calendar", "/ui");
+    const pathname = pathForPluginSettings("@aurotrone/calendar", "/ui");
     expect(pathname).toBe("/ui/settings/plugins/%40o%2Fcalendar");
-    expect(pluginSettingsIdFromPath(pathname, "/ui")).toBe("@o/calendar");
+    expect(pluginSettingsIdFromPath(pathname, "/ui")).toBe("@aurotrone/calendar");
     expect(routeIdFromPath(pathname, "/ui")).toBe("plugin-settings");
     expect(inferBasePathFromPathname(pathname)).toBe("/ui");
   });
@@ -423,7 +423,7 @@ describe("Route path contracts", () => {
     expect(routeIdFromPath(reservedIdPath)).toBe("plugin-settings");
   });
 
-  it.each(["@o/workflow-operator", "@community/travel-planner", "personal-claw"])(
+  it.each(["@aurotrone/workflow-operator", "@community/travel-planner", "personal-auro"])(
     "round trips the public package identity %s",
     (packageName) => {
       const pathname = pathForTemplateCatalogEntry(packageName, "/ui");
@@ -440,11 +440,11 @@ describe("Route path contracts", () => {
 
   it("preserves existing official detail links", () => {
     expect(templateCatalogPackageNameFromPath("/templates/workflow-operator")).toBe(
-      "@o/workflow-operator",
+      "@aurotrone/workflow-operator",
     );
   });
 
-  it.each(["@maker/../private", "@Maker/claw", "../private", "@maker/claw/extra"])(
+  it.each(["@maker/../private", "@Maker/auro", "../private", "@maker/auro/extra"])(
     "rejects invalid package identity %s",
     (packageName) => {
       expect(() => pathForTemplateCatalogEntry(packageName)).toThrow(

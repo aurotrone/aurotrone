@@ -1,6 +1,6 @@
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
-import type { SessionsStorageStatusResult } from "@o/gateway-protocol";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
+import type { SessionsStorageStatusResult } from "@aurotrone/gateway-protocol";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";
 import { sessionStorageStatus } from "../pages/config/session-storage.test-support.ts";

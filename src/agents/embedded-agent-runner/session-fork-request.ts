@@ -1,6 +1,6 @@
 import { isStringObject } from "node:util/types";
-import { promptCachePrewarmRefusal } from "@o/ai/internal/shared";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { promptCachePrewarmRefusal } from "@aurotrone/ai/internal/shared";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionTranscriptTargetBinding } from "../../config/sessions/transcript-target-binding.js";
 import type { InternalSessionEntry } from "../../config/sessions/types.js";
 import type { Model } from "../../llm/types.js";

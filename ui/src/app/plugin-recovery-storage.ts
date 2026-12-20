@@ -1,4 +1,4 @@
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
 
 const gatewayPrefix = (gatewayUrl: string) =>
   `o.control.pluginRecovery.v1:${JSON.stringify(gatewayCredentialScope(gatewayUrl))}:`;

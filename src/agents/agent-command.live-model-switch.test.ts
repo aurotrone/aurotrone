@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined, toStringifiedError } from "@o/normalization-core";
+import { expectDefined, toStringifiedError } from "@aurotrone/normalization-core";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -295,7 +295,7 @@ vi.mock("./tools/gateway.js", () => ({
   callGatewayTool: (...args: unknown[]) => state.gatewayCallMock(...args),
 }));
 
-vi.mock("@o/acp-core/runtime/session-identifiers", () => ({
+vi.mock("@aurotrone/acp-core/runtime/session-identifiers", () => ({
   resolveAcpSessionCwd: () => "/tmp",
 }));
 

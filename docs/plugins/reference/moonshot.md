@@ -14,8 +14,8 @@ Adds Moonshot model provider support to O.
 
 ## Distribution
 
-- Package: `@o/moonshot-provider`
-- Install route: npm or ClawHub: `@o/moonshot-provider`
+- Package: `@aurotrone/moonshot-provider`
+- Install route: npm or AuroHub: `@aurotrone/moonshot-provider`
 
 ## Surface
 

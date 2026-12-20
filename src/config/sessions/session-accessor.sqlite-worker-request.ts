@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { toErrorObject, toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toErrorObject, toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import { settleWithCleanup } from "../../infra/error-graph-internal.js";
 import {
   acquireStateDatabaseSchemaLease,

@@ -1,5 +1,5 @@
 {
-  "name": "@o/net-policy",
+  "name": "@aurotrone/net-policy",
   "version": "0.0.0-private",
   "private": true,
   "files": [
@@ -44,7 +44,7 @@
     "build": "node --import ../../scripts/tsx.mjs ../../scripts/build-workspace-package.mts net-policy"
   },
   "dependencies": {
-    "@o/normalization-core": "workspace:*",
+    "@aurotrone/normalization-core": "workspace:*",
     "ipaddr.js": "2.5.0"
   }
 }

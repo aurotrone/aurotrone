@@ -5,7 +5,7 @@ import type { Plugin } from "vite";
 import { build } from "vite";
 
 const PELE_SCRIPT_URL_SUFFIX = "/mermaid-renderer/src/pele-script-url.ts";
-const DEV_PELE_SCRIPT_PATH = "/@o/pele.min.js";
+const DEV_PELE_SCRIPT_PATH = "/@aurotrone/pele.min.js";
 const RENDERER_MODULE_SUFFIX = "/mermaid-renderer/src/renderer.ts";
 const SCRIPT_ELEMENT_MARKUP = /<!--|<\/?script/iu;
 

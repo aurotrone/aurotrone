@@ -62,7 +62,7 @@ describe("filterRecordsToActive", () => {
     const records = {
       codex: {
         source: "npm" as const,
-        spec: "@o/codex",
+        spec: "@aurotrone/codex",
         installPath: "/p/codex",
       },
     };

@@ -7,16 +7,16 @@ import { createResizeObserver } from "../../../lib/reactive/observers.ts";
 
 registerEnglishCatalog(registerChatPublicQrEnglish);
 
-const CLAW_QR_SIZE = 240;
+const AURO_QR_SIZE = 240;
 
 export function ChatSessionPublicQr(props: { url: string }) {
   let slot: HTMLDivElement | undefined;
-  const [fitsClaw, setFitsClaw] = createSignal(false);
+  const [fitsAuro, setFitsAuro] = createSignal(false);
   createResizeObserver(
     () => (slot ? [slot] : []),
-    ([entry]) => setFitsClaw((entry?.contentRect.width ?? 0) >= CLAW_QR_SIZE),
+    ([entry]) => setFitsAuro((entry?.contentRect.width ?? 0) >= AURO_QR_SIZE),
   );
-  const code = createMemo(() => (fitsClaw() ? createPublicShareQr(props.url) : undefined));
+  const code = createMemo(() => (fitsAuro() ? createPublicShareQr(props.url) : undefined));
   const plain = () => <QrCode value={props.url} label={t("chat.publicQr.label")} size="100%" />;
   return (
     <div
@@ -36,16 +36,16 @@ export function ChatSessionPublicQr(props: { url: string }) {
         ref={(element) => {
           slot = element;
         }}
-        style={{ width: `min(${CLAW_QR_SIZE}px, 100%)`, "aspect-ratio": "1" }}
+        style={{ width: `min(${AURO_QR_SIZE}px, 100%)`, "aspect-ratio": "1" }}
       >
         <Loading on={props.url} fallback={plain()}>
           <Show when={code()} fallback={plain()}>
             {(qr) => (
               <img
                 src={qr().halftone}
-                alt={t("chat.publicQr.clawLabel")}
-                width={CLAW_QR_SIZE}
-                height={CLAW_QR_SIZE}
+                alt={t("chat.publicQr.auroLabel")}
+                width={AURO_QR_SIZE}
+                height={AURO_QR_SIZE}
                 style={{
                   display: "block",
                   width: "100%",

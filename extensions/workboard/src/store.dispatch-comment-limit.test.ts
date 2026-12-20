@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import { createWorkboardSqliteTestHarness } from "./test/sqlite-store.js";
 import { createWorkboardTools } from "./tools.js";

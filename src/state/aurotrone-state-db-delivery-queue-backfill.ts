@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { safeParseJsonRecord } from "@o/normalization-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
 import { deriveDeliveryQueueRetentionColumns } from "../infra/delivery-queue-retention-columns.js";
 import {
   pruneDeliveryQueueTombstones,

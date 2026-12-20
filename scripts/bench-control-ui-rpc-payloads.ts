@@ -234,7 +234,7 @@ if (values["empty-plugin-installation"]) {
     entries: {
       workboard: { enabled: true },
       x: { enabled: true },
-      clawrouter: { enabled: true },
+      aurorouter: { enabled: true },
       knowledge: {
         enabled: true,
         config: { stores: { fresh: { label: "Fresh knowledge", agents: ["main"] } } },

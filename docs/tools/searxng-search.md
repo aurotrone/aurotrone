@@ -22,7 +22,7 @@ Advantages:
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/searxng-plugin
+    aurotrone plugins install @aurotrone/searxng-plugin
     ```
 
     Installation applies to a running Gateway automatically; otherwise it takes effect

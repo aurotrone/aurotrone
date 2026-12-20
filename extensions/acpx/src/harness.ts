@@ -194,14 +194,14 @@ export function createAcpNativeSessionControls(params: {
   return {
     installed: () => inspect()?.launch.kind === "installed",
     async list(chat: AcpNativeSessionChat, signal: AbortSignal, cursor?: string) {
-      const { listAgentSessions } = await import("acpx/runtime");
+      const { listAgentSessions } = await import("@aurotrone/acpx-cli/runtime");
       return await listAgentSessions({
         ...agentInspectionOptions(params.api.pluginConfig, launch(), signal, chat.cwd),
         cursor,
       });
     },
     async fork(chat: AcpNativeSessionChat, sessionId: string, signal: AbortSignal) {
-      const { forkAgentSession } = await import("acpx/runtime");
+      const { forkAgentSession } = await import("@aurotrone/acpx-cli/runtime");
       return await forkAgentSession({
         ...agentInspectionOptions(params.api.pluginConfig, launch(), signal, chat.cwd),
         sessionId,
@@ -459,7 +459,7 @@ export function createAcpAgentHarness(params: {
       const signal = AbortSignal.any([generation.signal, ctx.signal]);
       const signedIn = async () => {
         try {
-          const { inspectAgentModels } = await import("acpx/runtime");
+          const { inspectAgentModels } = await import("@aurotrone/acpx-cli/runtime");
           await inspectModels(
             modelInspectionOptions(cli.argv, signal),
             async (options) => await inspectAgentModels(options),

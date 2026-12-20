@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   retireRuntimeContextPromptUpdate,
   SYSTEM_PROMPT_UPDATE_HEADER,

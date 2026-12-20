@@ -13,7 +13,7 @@ export const BINDING_PERSISTENCE_COMPAT_RECORDS = [
     docsPath: "/plugins/sdk-migration/how-to-migrate#await-plugin-state-and-conversation-bindings",
     surfaces: [
       "o/plugin-sdk/thread-bindings-runtime.createAccountScopedConversationBindingManager",
-      "@o/imessage api.createIMessageConversationBindingManager",
+      "@aurotrone/imessage api.createIMessageConversationBindingManager",
       "AccountScopedConversationBindingManager.getByConversationId",
       "AccountScopedConversationBindingManager.listBySessionKey",
       "AccountScopedConversationBindingManager.bindConversation",

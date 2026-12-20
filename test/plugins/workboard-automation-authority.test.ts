@@ -1,6 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 import { capturePluginRegistration } from "o/plugin-sdk/plugin-test-runtime";
 import { expect, it, vi } from "vitest";
 import type { OPluginApi } from "../../extensions/workboard/api.js";

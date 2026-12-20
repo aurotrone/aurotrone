@@ -2,7 +2,7 @@ import type {
   TranscriptSessionSummary,
   TranscriptsGetResult,
   TranscriptsStatusResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import type { Locator } from "playwright";
 import { expect, it } from "vitest";
 import { rethrowWithControlUiE2eFailureFacts } from "../test-helpers/control-ui-e2e-diagnostics.ts";

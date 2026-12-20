@@ -32,13 +32,13 @@ For official Aurotrone support, visit [community.o.ai](https://community.o.ai/).
 
 ## Testing
 
-- [Testing](https://github.com/o/o/blob/main/contributing/help/testing.md) - test suites and Docker runners
-- [Update and plugin tests](https://github.com/o/o/blob/main/contributing/help/testing-updates-plugins.md) - package update, migration, and plugin install validation
-- [Live tests](https://github.com/o/o/blob/main/contributing/help/testing-live.md) - network-touching provider and CLI smokes
+- [Testing](https://github.com/aurotrone/aurotrone/blob/main/contributing/help/testing.md) - test suites and Docker runners
+- [Update and plugin tests](https://github.com/aurotrone/aurotrone/blob/main/contributing/help/testing-updates-plugins.md) - package update, migration, and plugin install validation
+- [Live tests](https://github.com/aurotrone/aurotrone/blob/main/contributing/help/testing-live.md) - network-touching provider and CLI smokes
 - [Scripts](/help/scripts) - helper scripts under `scripts/` and when to prefer the CLI
 
 ## Community and meta
 
-- [Aurotrone lore](/start/lore) - the story
+- [Aurotrone lore](/start/getting-started) - the story
 - [Docs hubs](/start/hubs) - how this documentation is organized
 - [Docs directory](/start/docs-directory) - full file map

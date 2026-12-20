@@ -1,5 +1,5 @@
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
-import { DEFAULT_WORKER_PENDING_TASKS, WorkerTaskError } from "@o/worker-runtime";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
+import { DEFAULT_WORKER_PENDING_TASKS, WorkerTaskError } from "@aurotrone/worker-runtime";
 import { KeyedAsyncQueue } from "../../plugin-sdk/keyed-async-queue.js";
 import { resolveGlobalSingleton } from "../../shared/global-singleton.js";
 

@@ -69,7 +69,7 @@ function pullRequest(
     repo: "aurotrone",
     branch: `fix/example-${number}`,
     title: `Example change ${number}`,
-    url: `https://github.com/o/o/pull/${number}`,
+    url: `https://github.com/aurotrone/aurotrone/pull/${number}`,
     state: "open",
     ...fields,
   };
@@ -229,7 +229,7 @@ suite.define(() => {
           );
         const popup = page.waitForEvent("popup");
         await prs.first().click();
-        expect((await popup).url()).toBe("https://github.com/o/o/pull/4821");
+        expect((await popup).url()).toBe("https://github.com/aurotrone/aurotrone/pull/4821");
 
         // Finished work stays in Details but leaves the dock strip.
         await gateway.setSessionRow({

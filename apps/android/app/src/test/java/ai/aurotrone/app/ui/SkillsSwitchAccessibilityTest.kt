@@ -7,7 +7,7 @@ import ai.o.app.NodeRuntimeGatewayTestFixture
 import ai.o.app.NodeRuntimeMode
 import ai.o.app.SecurePrefs
 import ai.o.app.bindNodeRuntimeTestFixture
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.os.Looper
 import androidx.compose.runtime.mutableStateOf
@@ -113,7 +113,7 @@ class SkillsSwitchAccessibilityTest {
     viewModel.refreshSkills()
     composeRule.setContent {
       if (mounted.value) {
-        ClawDesignTheme { SkillsSettingsScreen(viewModel = viewModel, onBack = {}) }
+        AuroDesignTheme { SkillsSettingsScreen(viewModel = viewModel, onBack = {}) }
       }
     }
     awaitSkills(alpha = true, beta = false)

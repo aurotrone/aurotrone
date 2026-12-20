@@ -4,7 +4,7 @@ import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { createRuntimeEnv } from "o/plugin-sdk/plugin-test-runtime";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import "./bot.cleanup.test-support.js";
-import type { ClawdbotConfig, PluginRuntime } from "../runtime-api.js";
+import type { AurotroneConfig, PluginRuntime } from "../runtime-api.js";
 import { handleFeishuMessage, type FeishuMessageEvent } from "./bot.js";
 import {
   createFeishuTestConfig,
@@ -64,10 +64,10 @@ vi.mock("o/plugin-sdk/conversation-runtime", async () => {
 
 afterAll(() => vi.doUnmock("./bot-group-name.js"));
 
-let runtimeConfig = {} as ClawdbotConfig;
+let runtimeConfig = {} as AurotroneConfig;
 
 async function dispatchMessage(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   event: FeishuMessageEvent;
   botOpenId?: string;
 }) {

@@ -8,7 +8,7 @@ import { setImmediate } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { deserialize, serialize } from "node:v8";
 import { MessageChannel, receiveMessageOnPort } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ExecApprovalsFile } from "../../src/infra/exec-approvals-core.js";
 import { captureSqliteWorkerCommitReceipt } from "../../src/infra/sqlite-worker-operation-settlement.js";
 import type { WorkerWriteOperationContext } from "../../src/state/worker-operation-registry.js";

@@ -10,10 +10,10 @@ import {
   type AgentConnection,
   type AnyMessage,
 } from "@agentclientprotocol/sdk";
-import { createInMemorySessionStore } from "@o/acp-core/session";
-import type { AcpServerOptions } from "@o/acp-core/types";
-import { isRecord as isJsonObject } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { createInMemorySessionStore } from "@aurotrone/acp-core/session";
+import type { AcpServerOptions } from "@aurotrone/acp-core/types";
+import { isRecord as isJsonObject } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { startGatewayClientWhenEventLoopReady } from "../../packages/gateway-client/src/readiness.js";
 import {
   GATEWAY_CLIENT_CAPS,

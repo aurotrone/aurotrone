@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { captureGatewayStateOwner } from "../infra/gateway-state-owner.js";
 import { readDatabasePathIdentitySync } from "../infra/sqlite-worker-identity.js";

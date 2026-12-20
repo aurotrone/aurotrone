@@ -1,4 +1,4 @@
-import { normalizeOptionalString as resolveOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as resolveOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import {

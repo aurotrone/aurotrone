@@ -716,10 +716,10 @@ describe("Docker scheduler trusted harness execution", () => {
     { timeout: 30_000 },
     async ({ family, signal }, { signal: abortSignal }) => {
       const fixture = ownedFixture([
-        "@o/codex",
-        "@o/discord",
-        "@o/matrix",
-        "@o/whatsapp",
+        "@aurotrone/codex",
+        "@aurotrone/discord",
+        "@aurotrone/matrix",
+        "@aurotrone/whatsapp",
       ]);
       const lane = family;
       configureSignalFixtureLanes(fixture, [lane]);

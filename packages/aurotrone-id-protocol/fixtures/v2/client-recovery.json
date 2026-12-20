@@ -1,7 +1,7 @@
 {
   "expected": {
     "accountId": "acct-a",
-    "clawId": "claw-a",
+    "auroId": "auro-a",
     "generation": "g1",
     "role": "member",
     "rootPin": "pin-a",

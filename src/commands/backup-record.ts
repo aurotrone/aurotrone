@@ -1,4 +1,4 @@
-import { parseStrictNonNegativeInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { throwExpectedCliError } from "../cli/expected-cli-error.js";
 import { type RuntimeEnv, writeRuntimeJson } from "../runtime.js";

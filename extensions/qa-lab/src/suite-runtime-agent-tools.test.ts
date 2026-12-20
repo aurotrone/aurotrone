@@ -147,9 +147,9 @@ it.each([
   ],
   [
     "startup",
-    "Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@o/example'\n",
+    "Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@aurotrone/example'\n",
     "MCP error -32000: Connection closed",
-    ["Cannot find package '@o/example'"],
+    ["Cannot find package '@aurotrone/example'"],
   ],
 ] as const)(
   "preserves bounded MCP stderr on %s failures",

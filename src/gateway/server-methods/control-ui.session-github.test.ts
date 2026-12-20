@@ -1,8 +1,8 @@
 import { generateKeyPairSync, randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { afterEach, expect, it, vi } from "vitest";
 import { setRuntimeConfigSnapshot } from "../../config/runtime-snapshot.js";
 import { getSessionRepositoryWorkspaceStore } from "../../state/session-repository-workspaces.js";

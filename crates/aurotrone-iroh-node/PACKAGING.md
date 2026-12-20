@@ -36,7 +36,7 @@ not of the core `aurotrone` package.
 
 ## Before the first publish
 
-- Agree on the owning package (core, a bundled plugin, or a ClawHub plugin) and its install path.
+- Agree on the owning package (core, a bundled plugin, or a AuroHub plugin) and its install path.
 - Add a `cargo deny` license gate for the locked dependency graph, including iroh's default
   `portmapper` feature.
 - Add release jobs: musl load tests in an Alpine container, then `napi artifacts`,

@@ -27,7 +27,7 @@ import { recordSkillFileHost } from "../skill-file-host.js";
 import { runCommandWithTimeoutMock as runCommand } from "../test-support/install-test-mocks.js";
 import { resolveWorkshopSkillsDir } from "../test-support/workshop-config.test-support.js";
 import type { SkillEntry, SkillInstallSpec } from "../types.js";
-import { recordClawHubSkillInstall } from "./clawhub-store.js";
+import { recordAuroHubSkillInstall } from "./aurohub-store.js";
 import { installSkill, installSkillDependencies } from "./install.js";
 import { installSkillFromSource } from "./source-install.js";
 
@@ -217,7 +217,7 @@ describe("installSkill before_install hooks", () => {
     { source: "extra", label: "o-extra", trusted: false },
     { source: "local", label: "o-managed", trusted: false },
     { source: "untracked", label: "o-managed", trusted: false },
-    { source: "clawhub", label: "o-managed", trusted: true },
+    { source: "aurohub", label: "o-managed", trusted: true },
     { source: "skills.sh", label: "o-managed", trusted: false },
     { source: "custom registry", label: "o-managed", trusted: false },
     { source: "bundled", label: "o-bundled", trusted: true },
@@ -239,8 +239,8 @@ describe("installSkill before_install hooks", () => {
         const root =
           source === "bundled" ? bundledRoot : source === "extra" ? extraRoot : managedRoot;
         const skillDir = await writeInstallableSkill(root, skillName);
-        if (source === "clawhub" || source === "skills.sh" || source === "custom registry") {
-          await recordClawHubSkillInstall({
+        if (source === "aurohub" || source === "skills.sh" || source === "custom registry") {
+          await recordAuroHubSkillInstall({
             workspaceDir: managedRoot,
             skillDir,
             origin: {
@@ -248,14 +248,14 @@ describe("installSkill before_install hooks", () => {
               registry:
                 source === "custom registry"
                   ? "https://registry.example.com"
-                  : "https://clawhub.ai",
+                  : "https://aurohub.ai",
               slug: skillName,
               installedVersion: source === "skills.sh" ? "a".repeat(40) : "1.0.0",
               installedAt: 1,
               ...(source === "skills.sh"
                 ? {
                     requestedReference: `skills-sh:example/recipes/${skillName}`,
-                    trustState: "not-scanned-by-clawhub",
+                    trustState: "not-scanned-by-aurohub",
                   }
                 : {}),
             },

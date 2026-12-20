@@ -8,8 +8,8 @@ import { mockProcessPlatform } from "../test-utils/vitest-spies.js";
 import { scanInstalledApps } from "./installed-apps.js";
 
 const redirectedRoots = vi.hoisted(() => new Map<string, string>());
-vi.mock("@o/fs-safe/walk", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/walk")>();
+vi.mock("@aurotrone/fs-safe/walk", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/walk")>();
   return {
     ...actual,
     walkDirectory: ((root, options) => {

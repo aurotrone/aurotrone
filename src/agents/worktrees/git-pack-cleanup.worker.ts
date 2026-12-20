@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { tryAcquireWriteLease } from "@o/fs-safe/file-lock";
+import { tryAcquireWriteLease } from "@aurotrone/fs-safe/file-lock";
 import { isPidDefinitelyDead } from "../../shared/pid-alive.js";
 
 process.on("SIGIO", () => {});

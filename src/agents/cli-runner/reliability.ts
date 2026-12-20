@@ -2,8 +2,8 @@ import path from "node:path";
 import {
   asFiniteNumber,
   resolveOptionalIntegerOption,
-} from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../../config/types.o.js";
 import type { CliBackendConfig } from "../../plugins/cli-backend.types.js";
 import {

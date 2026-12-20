@@ -195,12 +195,12 @@ on the Gateway host always turns enforcement off.
       definitions: {
         maintainer: {
           sessions: { others: "write" },
-          agents: ["roboclaw"],
+          agents: ["roboauro"],
           scopes: ["operator.read", "operator.write", "operator.approvals"],
         },
         guest: {
           sessions: { others: "invited" },
-          agents: ["roboclaw"],
+          agents: ["roboauro"],
           scopes: ["operator.sessions.read", "operator.sessions.write"],
           sandbox: "required",
         },
@@ -495,7 +495,7 @@ checkouts. Agent-workspace projects are governed by `agents`.
       definitions: {
         guest: {
           sessions: { others: "invited" },
-          agents: ["roboclaw"],
+          agents: ["roboauro"],
           scopes: ["operator.sessions.read", "operator.sessions.write"],
           projects: ["handbook"], // or "*" for every registered project
         },
@@ -630,7 +630,7 @@ agent's text models. With `allow`, every model must match `allow`, for example
 
 `sandbox: "required"` requires a sandbox for exec and file tools in every new
 session created by a person with that role, even when the agent's sandbox mode
-is `"off"`. In the example above, maintainers use host execution on `roboclaw`
+is `"off"`. In the example above, maintainers use host execution on `roboauro`
 while guests use a per-person sandbox.
 
 Required sandboxes are per authenticated creator: different guests get separate

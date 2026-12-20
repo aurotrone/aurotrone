@@ -34,9 +34,9 @@ const runs = [
     created_at: at(45),
   }),
   run(951, "plugin-npm-release.yml", `Plugin NPM Artifact Preflight [default] ${"c".repeat(40)}`),
-  run(902, "plugin-clawhub-release.yml", parentTitle("plugin-clawhub-release.yml")),
-  run(952, "plugin-clawhub-release.yml", parentTitle("plugin-clawhub-release.yml", "900/1")),
-  run(903, "plugin-clawhub-new.yml", parentTitle("plugin-clawhub-new.yml"), {
+  run(902, "plugin-aurohub-release.yml", parentTitle("plugin-aurohub-release.yml")),
+  run(952, "plugin-aurohub-release.yml", parentTitle("plugin-aurohub-release.yml", "900/1")),
+  run(903, "plugin-aurohub-new.yml", parentTitle("plugin-aurohub-new.yml"), {
     head_branch: "main",
     head_sha: "d".repeat(40),
     status: "waiting",
@@ -71,7 +71,7 @@ function respond(endpoint: string): unknown {
     return id === "903"
       ? [
           {
-            environment: { id: 7, name: "clawhub-plugin-bootstrap" },
+            environment: { id: 7, name: "aurohub-plugin-bootstrap" },
             current_user_can_approve: true,
           },
         ]
@@ -110,7 +110,7 @@ describe("release:watch", () => {
     ]);
     expect(snapshot).toMatchObject({
       state: "attention",
-      pendingApprovals: [{ runId: "903", environment: "clawhub-plugin-bootstrap" }],
+      pendingApprovals: [{ runId: "903", environment: "aurohub-plugin-bootstrap" }],
       failedRuns: [{ id: "900", conclusion: "failure" }],
       failedJobs: [{ runId: "904", name: "Notify Windows of published Gateway packages" }],
     });

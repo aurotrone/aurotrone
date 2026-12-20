@@ -1,4 +1,4 @@
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 
 export type DeviceAuthEntry = {
   token: string;

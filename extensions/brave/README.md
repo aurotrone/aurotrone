@@ -1,4 +1,4 @@
-# @o/brave-plugin
+# @aurotrone/brave-plugin
 
 Official Brave Search provider plugin for O.
 
@@ -7,7 +7,7 @@ This plugin registers Brave as a `web_search` provider. It supports normal Brave
 ## Install
 
 ```bash
-aurotrone plugins install @o/brave-plugin
+aurotrone plugins install @aurotrone/brave-plugin
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -32,5 +32,5 @@ Full setup, config examples, search modes, and tool parameters:
 ## Package
 
 - Plugin id: `brave`
-- Package: `@o/brave-plugin`
+- Package: `@aurotrone/brave-plugin`
 - Minimum Aurotrone host: `2026.4.10`

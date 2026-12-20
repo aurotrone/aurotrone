@@ -6,7 +6,7 @@ plan, and Volcengine Speech text-to-speech.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/volcengine-provider
+aurotrone plugins install @aurotrone/volcengine-provider
 aurotrone gateway restart
 ```
 

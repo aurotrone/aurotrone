@@ -1,4 +1,4 @@
-import type { AgentMessage } from "@o/agent-core";
+import type { AgentMessage } from "@aurotrone/agent-core";
 import {
   BACKGROUND_RESULT_PLACEMENT_CUSTOM_TYPE,
   isPendingBackgroundResultMessage,

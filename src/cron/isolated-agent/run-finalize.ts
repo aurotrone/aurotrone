@@ -1,5 +1,5 @@
-import { asPositiveFiniteNumber as resolvePositiveContextTokens } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asPositiveFiniteNumber as resolvePositiveContextTokens } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { hasOwedSessionSpawn } from "../../agents/accepted-session-spawn.js";
 import { listChatRunningSessions } from "../../agents/bash-tools.exec-notify.js";
 import {

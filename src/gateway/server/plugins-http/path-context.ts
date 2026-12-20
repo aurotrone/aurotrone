@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { prefixMatchPath } from "../../../plugins/http-path-prefix.js";
 import {
   PROTECTED_PLUGIN_ROUTE_PREFIXES,

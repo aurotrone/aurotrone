@@ -109,7 +109,7 @@ it("launches managed bridges from the host package when acpx is an external pack
   fs.mkdirSync(path.join(pluginRoot, "dist"), { recursive: true });
   fs.writeFileSync(
     path.join(pluginRoot, "package.json"),
-    JSON.stringify({ name: "@o/acpx" }),
+    JSON.stringify({ name: "@aurotrone/acpx" }),
   );
   fs.writeFileSync(path.join(pluginRoot, "o.plugin.json"), "{}");
   const originalArgv = process.argv;

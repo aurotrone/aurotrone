@@ -14,7 +14,7 @@ import {
 import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { readProcessIdentity } from "@o/proc-safe/identity";
+import { readProcessIdentity } from "@aurotrone/proc-safe/identity";
 import type { InlineConfig } from "tsdown";
 import { afterEach, expect, it, vi } from "vitest";
 import { collectPackageDistImportErrors } from "../../scripts/lib/package-dist-imports.mjs";
@@ -162,7 +162,7 @@ it.each(
     );
     const helperName = "windows-security-helper.exe";
     const publishedHelper = readFileSync(
-      path.join(packageDir("@o/fs-safe"), "dist", helperName),
+      path.join(packageDir("@aurotrone/fs-safe"), "dist", helperName),
     );
     expect(readFileSync(path.join(outDir, helperName))).toEqual(publishedHelper);
     const packageFiles = globSync("**/*", { cwd: outDir })
@@ -195,7 +195,7 @@ it.each(
       expect(manifest.outputs[helperName]).toBe(helperHash);
       if (manifest.cacheSignature) {
         for (const file of [`dist/${helperName}`, "package.json"]) {
-          const source = realpathSync(path.join(packageDir("@o/fs-safe"), file));
+          const source = realpathSync(path.join(packageDir("@aurotrone/fs-safe"), file));
           expect(manifest.inputs[source]).toBe(sha256(readFileSync(source)));
         }
       }
@@ -220,8 +220,8 @@ it.each(
         const fixture = await createPackageSwapFixture(base);
         const nativeModules = path.join(fixture.packageRoot, "node_modules");
         if (freebsd && !existsSync(nativeModules)) {
-          const procSafe = realpathSync(packageDir("@o/proc-safe"));
-          const platformName = `@o/proc-safe-freebsd-${process.arch}`;
+          const procSafe = realpathSync(packageDir("@aurotrone/proc-safe"));
+          const platformName = `@aurotrone/proc-safe-freebsd-${process.arch}`;
           const addon = path.dirname(
             createRequire(path.join(procSafe, "package.json")).resolve(
               `${platformName}/package.json`,

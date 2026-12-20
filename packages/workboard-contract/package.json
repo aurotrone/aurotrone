@@ -1,5 +1,5 @@
 {
-  "name": "@o/workboard-contract",
+  "name": "@aurotrone/workboard-contract",
   "version": "0.0.0-private",
   "private": true,
   "type": "module",

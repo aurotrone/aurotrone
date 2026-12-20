@@ -1,4 +1,4 @@
-import { MODEL_CATALOG_THINKING_LEVELS } from "@o/model-catalog-core/model-catalog-types";
+import { MODEL_CATALOG_THINKING_LEVELS } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { z } from "zod";
 import { isNativeRuntimeEndpoint } from "./native-runtime-transport.js";
 const ThinkingSchema = z.enum(MODEL_CATALOG_THINKING_LEVELS);

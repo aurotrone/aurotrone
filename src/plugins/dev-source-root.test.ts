@@ -34,7 +34,7 @@ function fixture(stagedCommit?: string) {
     },
     "dist/extensions/codex/package.json": {
       ...identity,
-      name: "@o/codex",
+      name: "@aurotrone/codex",
       aurotrone: { extensions: ["./index.js"] },
     },
     "dist/extensions/codex/o.plugin.json": { id: "codex", configSchema: {} },
@@ -60,21 +60,21 @@ it.each([
       const request = resolveManagedPluginInstallRequest(
         { source: "official", pluginId: "codex", version, pin },
         [],
-        "https://clawhub.ai",
+        "https://aurohub.ai",
       );
       expect(request.source).toBe(expected);
       if (request.source === "bundled") {
         expect(request.bundledSource.localPath).toBe(pluginRoot);
-        expect(request.rawSpec).toBe("@o/codex");
+        expect(request.rawSpec).toBe("@aurotrone/codex");
       }
     });
   },
 );
 
 it.each([
-  ["@o/codex@2026.9.3", "clawhub"],
-  ["@o/codex", "clawhub"],
-  ["npm:@o/codex", "npm"],
+  ["@aurotrone/codex@2026.9.3", "aurohub"],
+  ["@aurotrone/codex", "aurohub"],
+  ["npm:@aurotrone/codex", "npm"],
   ["codex", "bundled"],
 ] as const)("selects the source for %s", (raw, expected) => {
   fixture(commit);

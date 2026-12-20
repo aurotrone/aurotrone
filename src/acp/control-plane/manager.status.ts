@@ -1,5 +1,5 @@
-import { resolveSessionIdentityFromMeta } from "@o/acp-core/runtime/session-identity";
-import type { AcpRuntimeStatus } from "@o/acp-core/runtime/types";
+import { resolveSessionIdentityFromMeta } from "@aurotrone/acp-core/runtime/session-identity";
+import type { AcpRuntimeStatus } from "@aurotrone/acp-core/runtime/types";
 import type { OConfig } from "../../config/types.o.js";
 import { withAcpRuntimeErrorBoundary } from "../runtime/errors.js";
 import { resolveManagerRuntimeCapabilities } from "./manager.runtime-controls.js";

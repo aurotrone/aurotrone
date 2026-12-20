@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { SystemAgentChatParams, SystemAgentChatQuestion } from "@o/gateway-protocol";
+import type { SystemAgentChatParams, SystemAgentChatQuestion } from "@aurotrone/gateway-protocol";
 import { createSignal } from "solid-js";
 import { afterEach, expect, it, vi } from "vitest";
 import { i18n, t } from "../../i18n/index.ts";

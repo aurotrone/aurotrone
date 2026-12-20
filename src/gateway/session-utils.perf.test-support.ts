@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { SessionEntry } from "../config/sessions.js";
 import { replaceSessionEntrySync } from "../config/sessions/session-accessor.js";
 import { parseAgentSessionKey } from "../routing/session-key.js";

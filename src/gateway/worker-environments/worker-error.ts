@@ -1,8 +1,8 @@
-import { projectDiagnosticValue } from "@o/ai/diagnostics";
-import { projectProviderError } from "@o/ai/internal/shared";
-import { stableStringify } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { sliceUtf16Safe, truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { projectDiagnosticValue } from "@aurotrone/ai/diagnostics";
+import { projectProviderError } from "@aurotrone/ai/internal/shared";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sliceUtf16Safe, truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { resolveRetryAfterMs } from "../../agents/failover/retry-evidence.js";
 import { formatErrorMessage, formatErrorMessageWithCode } from "../../infra/errors.js";
 import { redactSensitiveText } from "../../logging/redact.js";

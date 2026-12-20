@@ -1,5 +1,5 @@
 import { channel as diagnosticsChannel } from "node:diagnostics_channel";
-import type { WorkerTaskControl } from "@o/worker-runtime/worker";
+import type { WorkerTaskControl } from "@aurotrone/worker-runtime/worker";
 import { projectSessionEntryRecord } from "../../../packages/memory-host-sdk/src/host/session-entry-projection.js";
 import {
   renderSessionEntrySnapshot,

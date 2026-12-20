@@ -1,5 +1,5 @@
-import { createEmptyTransportUsage } from "@o/ai/transports";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { createEmptyTransportUsage } from "@aurotrone/ai/transports";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AssistantMessageEvent, Model, StopReason } from "../llm/types.js";
 
 const STREAM_EVENT_TYPE_RE =

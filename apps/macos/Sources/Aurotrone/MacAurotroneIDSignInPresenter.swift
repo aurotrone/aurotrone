@@ -14,8 +14,8 @@ final class MacOIDSignInPresenter: NSObject, NSWindowDelegate {
         }
         let model = OnboardingOIDModel(
             service: OnboardingOIDSignInService(),
-            onJoined: { [weak self] claw in
-                try MacOIDJoinCompletion.finish(claw: claw)
+            onJoined: { [weak self] auro in
+                try MacOIDJoinCompletion.finish(auro: auro)
                 self?.close()
             })
         let window = NSWindow(

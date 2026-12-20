@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { MediaGenerationNormalizationMetadataInput } from "../../../packages/media-generation-core/src/normalization.js";
 import { readLocalFileSafely } from "../../infra/fs-safe.js";
 import {

@@ -1,4 +1,4 @@
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { listAgentIds } from "../../agents/agent-roster.js";
 import { classifySessionKeyShape } from "../../routing/session-key.js";
 import type { OConfig } from "../types.o.js";

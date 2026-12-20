@@ -1,5 +1,5 @@
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 import { iterateSqliteQuerySync } from "../../infra/kysely-sync.js";
 import type { TranscriptEvent } from "./session-accessor.sqlite-contract.js";
 import {

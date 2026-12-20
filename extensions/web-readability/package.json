@@ -1,5 +1,5 @@
 {
-  "name": "@o/web-readability-plugin",
+  "name": "@aurotrone/web-readability-plugin",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone local Readability web extraction plugin",
@@ -9,7 +9,7 @@
     "linkedom": "0.18.15"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "build": {

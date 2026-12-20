@@ -1,6 +1,6 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { readPluginInlineViewBlock } from "../../../../src/shared/plugin-inline-view.js";
 import type { ChatItem } from "./chat-types.ts";
 

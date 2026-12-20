@@ -1,5 +1,5 @@
-import type { ModelCatalogContextWindowOption } from "@o/model-catalog-core/model-catalog-types";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import type { ModelCatalogContextWindowOption } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   MODEL_APIS,
   type ModelDefinitionConfig,

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { GUEST_FILESYSTEM_PYTHON } from "@o/fs-safe/guest";
+import { GUEST_FILESYSTEM_PYTHON } from "@aurotrone/fs-safe/guest";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { enqueueKeyedTask } from "o/plugin-sdk/keyed-async-queue";
 import { lstatIfExists } from "o/plugin-sdk/path-existence-runtime";

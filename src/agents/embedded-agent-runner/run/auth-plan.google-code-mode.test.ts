@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import { buildGoogleInteractionsParams } from "../../../../packages/ai/src/providers/google-interactions-request.js";
 import type { OConfig } from "../../../config/types.o.js";

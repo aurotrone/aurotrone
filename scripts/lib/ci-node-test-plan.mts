@@ -1795,7 +1795,7 @@ const INFRA_SHARD_PREFIXES = [
     [
       "build-stamp",
       "changelog",
-      "clawhub",
+      "aurohub",
       "detect-package-manager",
       "git-",
       "o-root",

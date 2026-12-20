@@ -1,6 +1,6 @@
-import type { AcpRuntimeEvent } from "@o/acp-core/runtime/types";
-import { expectDefined } from "@o/normalization-core";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import type { AcpRuntimeEvent } from "@aurotrone/acp-core/runtime/types";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { describe, expect, it, vi } from "vitest";
 import {
   awaitGateBeforeSettlement as awaitGate,

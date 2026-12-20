@@ -1,4 +1,4 @@
-import { observeAsyncIterator } from "@o/llm-core";
+import { observeAsyncIterator } from "@aurotrone/llm-core";
 import { assertProviderAuthAuthority } from "../plugins/provider-auth-authority.js";
 import { getModelTransportContext } from "./model-transport-context.js";
 import { createProviderRateLimitRequest } from "./provider-rate-limit.js";

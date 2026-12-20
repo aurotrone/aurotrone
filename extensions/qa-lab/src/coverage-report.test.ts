@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import YAML from "yaml";
 import {
@@ -464,7 +464,7 @@ describe("qa coverage report", () => {
   it.each([
     ["Gateway loopback and LAN access", "docker-gateway-network"],
     ["qa-lab", "docker-gateway-network"],
-    ["runtime", "clawhub-marketplace-list"],
+    ["runtime", "aurohub-marketplace-list"],
   ] as const)("does not broaden ordinary metadata query %s", (query, unrelatedScenarioId) => {
     const matches = findQaScenarioMatches(readQaScenarioPack().scenarios, query);
 

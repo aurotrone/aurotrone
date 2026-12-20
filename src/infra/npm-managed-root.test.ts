@@ -1,7 +1,7 @@
 import syncFs from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { CommandOptions } from "../process/exec.js";
 import { npmCommandArgs } from "../test-utils/npm-command.js";
@@ -204,7 +204,7 @@ describe("managed npm root", () => {
 
     await upsertManagedNpmRootDependency({
       npmRoot,
-      packageName: "@o/feishu",
+      packageName: "@aurotrone/feishu",
       dependencySpec: "2026.5.4",
       omitNpmAliasOverrides: true,
       managedOverrides: {
@@ -318,18 +318,18 @@ describe("managed npm root", () => {
   it("reads installed dependency metadata from package-lock", async () => {
     const npmRoot = await makeTempRoot();
     await writeLock(npmRoot, {
-      "node_modules/@o/discord": {
+      "node_modules/@aurotrone/discord": {
         version: "2026.5.2",
-        resolved: "https://registry.npmjs.org/@o/discord/-/discord-2026.5.2.tgz",
+        resolved: "https://registry.npmjs.org/@aurotrone/discord/-/discord-2026.5.2.tgz",
         integrity: "sha512-discord",
       },
     });
 
     await expect(
-      readManagedNpmRootInstalledDependency({ npmRoot, packageName: "@o/discord" }),
+      readManagedNpmRootInstalledDependency({ npmRoot, packageName: "@aurotrone/discord" }),
     ).resolves.toEqual({
       version: "2026.5.2",
-      resolved: "https://registry.npmjs.org/@o/discord/-/discord-2026.5.2.tgz",
+      resolved: "https://registry.npmjs.org/@aurotrone/discord/-/discord-2026.5.2.tgz",
       integrity: "sha512-discord",
     });
   });

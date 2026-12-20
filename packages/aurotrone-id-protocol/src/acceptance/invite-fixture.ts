@@ -18,7 +18,7 @@ export async function inviteFixture(role: MemberRole = "operator") {
   const cap = await signStatement(
     "InviteCap",
     {
-      claw_id: world.state.claw_id,
+      auro_id: world.state.auro_id,
       invite_id: FIXTURE_INVITE_ID,
       role,
       audience: { kind: "email", value: "bob@example.com" },
@@ -38,7 +38,7 @@ export async function inviteFixture(role: MemberRole = "operator") {
     throw new Error(`invite registration refused: ${registered.code}`);
   }
   const parts = {
-    claw_id: world.state.claw_id,
+    auro_id: world.state.auro_id,
     invite_id: FIXTURE_INVITE_ID,
     account_id: "acct_bob",
     device_pub: world.invitee.pub,

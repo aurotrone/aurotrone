@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { createRouter, type RouteLoaderOptions } from "@o/uirouter";
+import { createRouter, type RouteLoaderOptions } from "@aurotrone/uirouter";
 import { expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import type { ApplicationContext } from "../../app/context.ts";

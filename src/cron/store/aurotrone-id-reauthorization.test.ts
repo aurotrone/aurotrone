@@ -19,7 +19,7 @@ it("checks each reviewed definition again inside the recovery transaction", () =
     sourceRunId: "new",
     snapshot: makeCronStreamOperatorSnapshot(),
   } as const;
-  const lineage = { v: 2, clawId: "test", generation: "previous" } as const;
+  const lineage = { v: 2, auroId: "test", generation: "previous" } as const;
   const previousSource = {
     ...source,
     sourceRunId: "old",

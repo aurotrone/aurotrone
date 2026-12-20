@@ -1,22 +1,22 @@
 {
-  "name": "@o/voyage-provider",
+  "name": "@aurotrone/voyage-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Voyage embedding provider plugin.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/voyage-provider",
-      "npmSpec": "@o/voyage-provider",
+      "aurohubSpec": "aurohub:@aurotrone/voyage-provider",
+      "npmSpec": "@aurotrone/voyage-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.7.2"
     },
@@ -28,7 +28,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

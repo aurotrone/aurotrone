@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { assertAdmittedRunOperatorAuthority } from "../../agents/admitted-run-context.js";
 import type { SubagentRequestSessionOrigin } from "../../agents/subagents/registry/subagent-exec-request-ownership.js";
 import { readGoalStarter } from "../../auto-reply/reply/goal-continuation.js";

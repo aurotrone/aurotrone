@@ -1,6 +1,6 @@
 import type { createAccountStatusSink } from "o/plugin-sdk/channel-outbound";
 import { createLazyRuntimeModule } from "o/plugin-sdk/lazy-runtime";
-import type { ClawdbotConfig, PluginRuntime, RuntimeEnv } from "../runtime-api.js";
+import type { AurotroneConfig, PluginRuntime, RuntimeEnv } from "../runtime-api.js";
 import { listEnabledFeishuAccounts, resolveFeishuRuntimeAccount } from "./accounts.js";
 import { fetchBotIdentityForMonitor } from "./monitor.startup.js";
 
@@ -9,7 +9,7 @@ export type FeishuStatusSink = ReturnType<typeof createAccountStatusSink>;
 const loadMonitorAccountRuntime = createLazyRuntimeModule(() => import("./monitor.account.js"));
 
 export async function monitorFeishuProvider(opts: {
-  config: ClawdbotConfig;
+  config: AurotroneConfig;
   runtime?: RuntimeEnv;
   channelRuntime?: PluginRuntime["channel"];
   abortSignal?: AbortSignal;

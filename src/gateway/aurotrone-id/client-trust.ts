@@ -1,7 +1,7 @@
 import type {
   BindingRequest,
   BrowserDeviceKeys,
-  ClawBinding,
+  AuroBinding,
   ClientRecoveryRequest,
   DiscoveryCheckpoint,
   DiscoveryRouteCheckpoint,
@@ -117,7 +117,7 @@ export type Subject = {
 
 export type ClientTrust = {
   binding: Binding;
-  publicBinding: ClawBinding | null;
+  publicBinding: AuroBinding | null;
   delivery?: GrantDelivery;
   revision: number;
   digest: string;

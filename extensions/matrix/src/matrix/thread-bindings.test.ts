@@ -499,11 +499,11 @@ describe("matrix thread bindings", () => {
   });
 
   it("posts intro messages inside existing Matrix threads for current placement", async () => {
-    const cfg = { agents: { entries: { main: {}, molty: {} } } };
+    const cfg = { agents: { entries: { main: {}, auro: {} } } };
     await createBindingManager({ cfg });
 
     const binding = await bindCurrentThread({
-      targetSessionKey: "agent:molty:subagent:child",
+      targetSessionKey: "agent:auro:subagent:child",
       metadata: {
         introText: "intro thread",
       },
@@ -517,8 +517,8 @@ describe("matrix thread bindings", () => {
     });
     const resolved = getSessionBindingService().resolveByConversation(currentThreadConversation());
     expect(resolved?.bindingId).toBe(binding.bindingId);
-    expect(resolved?.targetSessionKey).toBe("agent:molty:subagent:child");
-    expect(binding.metadata?.agentId).toBe("molty");
+    expect(resolved?.targetSessionKey).toBe("agent:auro:subagent:child");
+    expect(binding.metadata?.agentId).toBe("auro");
   });
 
   it("persists expired bindings after a sweep", async () => {

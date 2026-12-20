@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { clampThinkingLevel } from "o/plugin-sdk/llm";
 import type {
   ProviderRuntimeModel,

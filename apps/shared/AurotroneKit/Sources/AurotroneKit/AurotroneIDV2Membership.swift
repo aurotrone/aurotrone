@@ -24,7 +24,7 @@ extension OIDV2Channel {
         }
         let expected = JSON.object([
             "v": .integer(2), "kind": .string("membership-mutation"), "method": .string(method), "params": params,
-            "clawId": .string(self.context.clawID), "generation": .string(self.context.generation),
+            "auroId": .string(self.context.auroID), "generation": .string(self.context.generation),
             "bindingDigest": .string(self.route.bindingDigest), "role": .string(self.context.role.rawValue),
             "accountId": .string(self.context.accountID), "grantId": .string(self.grantID),
             "peerKey": .string(self.clientKey), "revision": .integer(revision), "digest": .string(digest),
@@ -80,7 +80,7 @@ extension OIDV2Channel {
             let review = try target.fields(["request", "code", "role"])
             let request = review["request"]!
             let join = try request.fields([
-                "clawId", "generation", "bindingDigest", "inviteId", "keys", "peerKey", "target",
+                "auroId", "generation", "bindingDigest", "inviteId", "keys", "peerKey", "target",
             ])
             try self.checkTarget(join)
             let payload = Data("o/join/v2\0".utf8) + request.encoded
@@ -95,7 +95,7 @@ extension OIDV2Channel {
     }
 
     private func checkTarget(_ fields: [String: JSON]) throws {
-        guard fields["clawId"]?.encoded == JSON.string(self.context.clawID).encoded,
+        guard fields["auroId"]?.encoded == JSON.string(self.context.auroID).encoded,
               fields["generation"]?.encoded == JSON.string(self.context.generation).encoded,
               fields["bindingDigest"] == .string(self.route.bindingDigest) else { throw Failure.notAdmitted }
     }

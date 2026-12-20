@@ -34,7 +34,7 @@ vi.mock("../../lib/o-id/device-key.ts", () => ({
 }));
 // mock-isolation: key generation and the root ceremony are replaced so the dialog's step flow runs deterministically.
 vi.mock("../../lib/o-id/link.ts", () => ({
-  linkCodePageUrl: () => "https://claws.test/link",
+  linkCodePageUrl: () => "https://auros.test/link",
   createOIdCeremony: () => ({
     createKit: async () => ({ text: "synthetic kit", rootFingerprint: "synthetic fingerprint" }),
     sign: async () => ({}),
@@ -78,7 +78,7 @@ async function completeSetup() {
   await vi.waitFor(() => expect(document.querySelector('input[type="checkbox"]')).not.toBeNull());
   (document.querySelector('input[type="checkbox"]') as HTMLInputElement).click();
   await click("Continue");
-  await vi.waitFor(() => expect(document.body.textContent).toContain("Your claw address"));
+  await vi.waitFor(() => expect(document.body.textContent).toContain("Your auro address"));
 }
 
 describe("Make reachable publication outcome", () => {
@@ -90,7 +90,7 @@ describe("Make reachable publication outcome", () => {
   });
 
   const publicationStopped =
-    "Aurotrone couldn’t publish this Claw’s address. Check the remote access settings on the computer running O.";
+    "Aurotrone couldn’t publish this Auro’s address. Check the remote access settings on the computer running O.";
 
   it.each([
     { code: "unavailable", retryable: true, expected: "will keep trying", online: true },
@@ -99,7 +99,7 @@ describe("Make reachable publication outcome", () => {
       code: "registration_mismatch",
       retryable: false,
       expected:
-        "Aurotrone couldn’t match this Claw to its registration in Aurotrone ID. Ask the person who manages this Claw to check its setup.",
+        "Aurotrone couldn’t match this Auro to its registration in Aurotrone ID. Ask the person who manages this Auro to check its setup.",
       online: false,
     },
     {
@@ -135,7 +135,7 @@ describe("Make reachable publication outcome", () => {
             },
           };
         }
-        return { claw_id: "synthetic-claw", hostname: "studio-test.claws.test", available: true };
+        return { auro_id: "synthetic-auro", hostname: "studio-test.auros.test", available: true };
       });
       const storage = installSafeLocalStorageForTesting();
       storage.setItem("o.oId.account", JSON.stringify(signedIn));
@@ -147,7 +147,7 @@ describe("Make reachable publication outcome", () => {
       );
       const done = showMakeReachableDialog({
         client: { request } as unknown as GatewayBrowserClient,
-        loaderDomain: "claws.test",
+        loaderDomain: "auros.test",
         signedIn,
       });
       await click("Continue");
@@ -210,7 +210,7 @@ describe("Make reachable over a personal sign-in", () => {
       if (params.action === "commit") {
         return { publication: { state: "published" }, profileLink };
       }
-      return { claw_id: "synthetic-claw", hostname: "studio-test.claws.test", available: true };
+      return { auro_id: "synthetic-auro", hostname: "studio-test.auros.test", available: true };
     });
   }
 
@@ -218,7 +218,7 @@ describe("Make reachable over a personal sign-in", () => {
   const profileSignInCopy =
     "Aurotrone can’t use your previous sign-in to link this profile. Choose Link your profile to sign in again.";
   const profileInviteHandoff =
-    "Ask the owner to send you the invite link privately. Open the link and sign in with this Aurotrone ID. Ask the Claw owner to choose Approve under People.";
+    "Ask the owner to send you the invite link privately. Open the link and sign in with this Aurotrone ID. Ask the Auro owner to choose Approve under People.";
   const pin = () =>
     document.querySelectorAll<HTMLElement>(".aurotrone-id-steps__item")[1]?.dataset.state;
   const close = () =>
@@ -240,7 +240,7 @@ describe("Make reachable over a personal sign-in", () => {
     signIn();
     const done = showMakeReachableDialog({
       client: { request } as unknown as GatewayBrowserClient,
-      loaderDomain: "claws.test",
+      loaderDomain: "auros.test",
       signedIn,
     });
     const messages = () => [...toast.querySelectorAll('[role="alert"]')];
@@ -313,7 +313,7 @@ describe("Make reachable over a personal sign-in", () => {
       signIn();
       const done = showMakeReachableDialog({
         client: { request } as unknown as GatewayBrowserClient,
-        loaderDomain: "claws.test",
+        loaderDomain: "auros.test",
         signedIn,
         linkProfile,
       });
@@ -360,7 +360,7 @@ describe("Make reachable over a personal sign-in", () => {
       signIn();
       const done = showMakeReachableDialog({
         client: { request } as unknown as GatewayBrowserClient,
-        loaderDomain: "claws.test",
+        loaderDomain: "auros.test",
         signedIn,
         linkProfile: true,
       });
@@ -393,7 +393,7 @@ describe("Make reachable over a personal sign-in", () => {
     signIn();
     const done = showMakeReachableDialog({
       client: { request } as unknown as GatewayBrowserClient,
-      loaderDomain: "claws.test",
+      loaderDomain: "auros.test",
       signedIn,
       linkProfile: true,
     });
@@ -413,7 +413,7 @@ describe("Make reachable over a personal sign-in", () => {
     signIn();
     const done = showMakeReachableDialog({
       client: { request } as unknown as GatewayBrowserClient,
-      loaderDomain: "claws.test",
+      loaderDomain: "auros.test",
       signedIn,
       linkProfile: true,
     });
@@ -433,7 +433,7 @@ describe("Make reachable over a personal sign-in", () => {
       signIn();
       const done = showMakeReachableDialog({
         client: { request } as unknown as GatewayBrowserClient,
-        loaderDomain: "claws.test",
+        loaderDomain: "auros.test",
         signedIn,
         linkProfile: true,
       });
@@ -494,12 +494,12 @@ describe("Make reachable preparation", () => {
       if (params.action === "account_link_code") {
         return { code: "synthetic-code" };
       }
-      return { available: true, hostname: "fixture.claws.test" };
+      return { available: true, hostname: "fixture.auros.test" };
     });
     signIn();
     void showMakeReachableDialog({
       client: { request } as unknown as GatewayBrowserClient,
-      loaderDomain: "claws.test",
+      loaderDomain: "auros.test",
       signedIn,
     });
 
@@ -535,7 +535,7 @@ describe("Make reachable preparation", () => {
         if (params.action === "account_link_code") {
           return enrollment.promise;
         }
-        return Promise.resolve({ hostname: "studio-test.claws.test", available: true });
+        return Promise.resolve({ hostname: "studio-test.auros.test", available: true });
       });
       installSafeLocalStorageForTesting().setItem(
         "o.oId.account",
@@ -549,11 +549,11 @@ describe("Make reachable preparation", () => {
       );
       const done = showMakeReachableDialog({
         client: { request } as unknown as GatewayBrowserClient,
-        loaderDomain: "claws.test",
+        loaderDomain: "auros.test",
         signedIn,
       });
       await vi.waitFor(() =>
-        expect(document.querySelector("#o-id-claw-name")).not.toBeNull(),
+        expect(document.querySelector("#o-id-auro-name")).not.toBeNull(),
       );
       expect(document.querySelector("#o-id-link-code")).toBeNull();
       expect(document.body.textContent).toContain("Signed in as owner@example.test.");
@@ -590,7 +590,7 @@ describe("Make reachable preparation", () => {
       next.click();
       next.click();
       expect(preparations).toHaveLength(1);
-      preparations[0]!({ claw_id: "synthetic-claw", hostname: "studio-test.claws.test" });
+      preparations[0]!({ auro_id: "synthetic-auro", hostname: "studio-test.auros.test" });
       await vi.waitFor(() =>
         expect(document.querySelector('input[type="checkbox"]')).not.toBeNull(),
       );
@@ -630,7 +630,7 @@ describe("Make reachable and the Labs switch", () => {
     const request = vi.fn();
     const linked = await showMakeReachableDialog({
       client: { request } as unknown as GatewayBrowserClient,
-      loaderDomain: "claws.test",
+      loaderDomain: "auros.test",
     });
     expect(linked).toBe(false);
     expect(document.querySelector("o-modal-dialog")).toBeNull();
@@ -640,7 +640,7 @@ describe("Make reachable and the Labs switch", () => {
   it("closes an open dialog when the feature turns off", async () => {
     const done = showMakeReachableDialog({
       client: { request: vi.fn() } as unknown as GatewayBrowserClient,
-      loaderDomain: "claws.test",
+      loaderDomain: "auros.test",
     });
     await vi.waitFor(() => expect(document.querySelector("o-modal-dialog")).not.toBeNull());
     endFeature();

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
-import { ok } from "@o/normalization-core/result";
+import { ok } from "@aurotrone/normalization-core/result";
 import { Value } from "typebox/value";
 import {
   ErrorCodes,

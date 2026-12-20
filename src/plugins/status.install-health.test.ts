@@ -198,19 +198,19 @@ describe("plugin inventory install health", () => {
     "ancestor-dependency",
     "outside-dependency",
     "canonical-host",
-    "clawhub-missing-package-json",
-    "clawhub-bundle",
-    "clawhub-package-selector-fallback",
-    "clawhub-hoisted-host",
+    "aurohub-missing-package-json",
+    "aurohub-bundle",
+    "aurohub-package-selector-fallback",
+    "aurohub-hoisted-host",
   ])("classifies %s consistently in status and management", async (scenario) => {
     const root = tempDirs.make("plugin-install-health-");
     const stateDir = path.join(root, "state");
     const pluginId = "install-health-fixture";
     const packageName = "@fixture/install-health";
-    const clawhub = scenario.startsWith("clawhub-");
-    const bundle = scenario === "clawhub-bundle";
-    const clawhubPackage = "fixture/install-health";
-    const packageDir = clawhub
+    const aurohub = scenario.startsWith("aurohub-");
+    const bundle = scenario === "aurohub-bundle";
+    const aurohubPackage = "fixture/install-health";
+    const packageDir = aurohub
       ? path.join(stateDir, "extensions", pluginId)
       : writeManagedNpmPlugin({ stateDir, packageName, pluginId, version: "1.0.0" });
     if (bundle) {
@@ -220,7 +220,7 @@ describe("plugin inventory install health", () => {
         JSON.stringify({ name: pluginId, version: "1.0.0" }),
       );
     } else {
-      if (clawhub) {
+      if (aurohub) {
         fs.mkdirSync(packageDir, { recursive: true });
         createColdPluginFixture({ rootDir: packageDir, pluginId, packageName });
       }
@@ -239,7 +239,7 @@ describe("plugin inventory install health", () => {
     });
     const packageJsonPath = path.join(packageDir, "package.json");
     const multiEntry = scenario === "multi-entry-missing-dependency";
-    const hoistedHost = scenario === "clawhub-hoisted-host";
+    const hoistedHost = scenario === "aurohub-hoisted-host";
     const host = scenario === "canonical-host" || hoistedHost;
     const healthy = host || bundle;
     const pluginIds = multiEntry ? [`${pluginId}/first`, `${pluginId}/second`] : [pluginId];
@@ -268,13 +268,13 @@ describe("plugin inventory install health", () => {
       AUROTRONE_DISABLE_BUNDLED_PLUGINS: "1",
       AUROTRONE_DISABLE_BUNDLED_SOURCE_OVERLAYS: "1",
     };
-    const record: PluginInstallRecord = clawhub
+    const record: PluginInstallRecord = aurohub
       ? {
-          source: "clawhub",
-          clawhubPackage,
-          clawhubFamily: bundle ? "bundle-plugin" : "code-plugin",
-          ...(scenario !== "clawhub-package-selector-fallback"
-            ? { spec: `clawhub:${clawhubPackage}@1.0.0` }
+          source: "aurohub",
+          aurohubPackage,
+          aurohubFamily: bundle ? "bundle-plugin" : "code-plugin",
+          ...(scenario !== "aurohub-package-selector-fallback"
+            ? { spec: `aurohub:${aurohubPackage}@1.0.0` }
             : {}),
           installPath: packageDir,
         }
@@ -286,10 +286,10 @@ describe("plugin inventory install health", () => {
           installPath: packageDir,
           version: "1.0.0",
         };
-    const expectedInstallTarget = clawhub
-      ? scenario === "clawhub-package-selector-fallback"
-        ? `clawhub:${clawhubPackage}`
-        : `clawhub:${clawhubPackage}@1.0.0`
+    const expectedInstallTarget = aurohub
+      ? scenario === "aurohub-package-selector-fallback"
+        ? `aurohub:${aurohubPackage}`
+        : `aurohub:${aurohubPackage}@1.0.0`
       : `npm:${packageName}`;
     const index = loadInstalledPluginIndex({
       config,
@@ -300,7 +300,7 @@ describe("plugin inventory install health", () => {
     if (scenario === "empty-project") {
       fs.rmSync(projectRoot, { recursive: true });
       fs.mkdirSync(projectRoot);
-    } else if (scenario === "clawhub-missing-package-json") {
+    } else if (scenario === "aurohub-missing-package-json") {
       fs.rmSync(packageJsonPath);
     } else if (scenario === "missing-project-package-json") {
       fs.rmSync(path.join(projectRoot, "package.json"));
@@ -539,7 +539,7 @@ describe("bundled dependency health", () => {
     {
       pluginId: "discord",
       bundledDist: undefined,
-      packageName: "@o/discord",
+      packageName: "@aurotrone/discord",
       missing: true,
     },
   ] as const)("projects package-local dependencies for $pluginId", (identity) => {

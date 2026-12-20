@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionGitHubActionResult } from "../../../packages/gateway-protocol/src/schema/session-github-publication.js";
 import { jsonResult, textResult } from "./common.js";
 
@@ -59,7 +59,7 @@ export const githubActionGuidance = {
   edit: "After an uncertain response, read again with edit (same pullRequestUrl when explicit) before retrying.",
   ready: "This does not merge. After an uncertain response, read with edit before retrying.",
   request_review:
-    'Only "@clawsweeper re-review" was posted; that is not review acceptance or completion. If the response was uncertain, read existing PR comments before any new request; never retry blindly.',
+    'Only "@aurosweeper re-review" was posted; that is not review acceptance or completion. If the response was uncertain, read existing PR comments before any new request; never retry blindly.',
   upload_evidence:
     "Associate the uploaded URL in the PR body with edit, then verify reviewer access; uploaded does not prove public access. Never repeat an unconfirmed upload blindly.",
   inspect:

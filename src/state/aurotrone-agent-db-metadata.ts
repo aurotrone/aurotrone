@@ -1,4 +1,4 @@
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import { getPostgresPhysicalFacts } from "../infra/database-engine/physical-facts.js";
 import { isValidSchemaMinReader } from "../infra/database-engine/schema-floor.js";
 import { isPostgresSqlConnection, type EngineConnection } from "../infra/sql-connection.js";

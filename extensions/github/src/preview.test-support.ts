@@ -77,7 +77,7 @@ export function previewPayload(overrides: Record<string, unknown> = {}): Record<
     repository_url: "https://api.github.com/repos/o/o",
     user: {
       avatar_url: "https://avatars.githubusercontent.com/u/58493?v=4",
-      login: "steipete",
+      login: "aarav",
     },
     ...overrides,
   };
@@ -101,7 +101,7 @@ export function conditionalPreviewFixture(
     repository?: (readCount: number) => Response;
   } = {},
 ) {
-  const state = { item: 1, commits: 1, avatar: 1, login: "steipete", unavailable: false };
+  const state = { item: 1, commits: 1, avatar: 1, login: "aarav", unavailable: false };
   let repositoryReads = 0;
   const avatars: string[] = [];
   const itemHeaders: (string | null)[] = [];

@@ -182,13 +182,13 @@ it.each([
 it("does not make an unlisted model override invalid on a fresh config", async () => {
   const cfg: OConfig = {};
   configure(cfg);
-  await modelsAliasesAddCommand("zippy", "clawrouter/deepseek/deepseek-v4-flash", runtime);
+  await modelsAliasesAddCommand("zippy", "aurorouter/deepseek/deepseek-v4-flash", runtime);
   const written = writtenConfig();
   const persisted = stampConfigWriteMetadata(written, "test", cfg);
   const policy = createModelVisibilityPolicy({
     cfg: persisted,
     catalog: [],
-    defaultProvider: "clawrouter",
+    defaultProvider: "aurorouter",
     defaultModel: "deepseek/deepseek-v4-flash",
   });
   expect(written.agents?.defaults?.modelPolicy).toBeUndefined();

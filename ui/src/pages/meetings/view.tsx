@@ -1,5 +1,5 @@
-import type { TranscriptSessionSummary } from "@o/gateway-protocol";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import type { TranscriptSessionSummary } from "@aurotrone/gateway-protocol";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import type { JSX } from "@solidjs/web";
 import {
   Errored,

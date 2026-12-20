@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { asBoolean } from "../utils/boolean.js";
 import type { OConfig } from "./config.js";
 

@@ -1,4 +1,4 @@
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { resolveCronTriggerMinIntervalMs } from "../../config/cron-limits.js";
 import type { CronJob } from "../types.js";
 

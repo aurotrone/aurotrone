@@ -1,4 +1,4 @@
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Command } from "commander";
 import type { McpAuthLoginLinkResult } from "../../packages/gateway-protocol/src/schema/wizard.js";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";

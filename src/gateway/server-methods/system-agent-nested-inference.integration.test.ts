@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { useAutoCleanupTempDirTracker } from "../../../test/helpers/temp-dir.js";
@@ -175,7 +175,7 @@ async function createConversation() {
     gateway: { url: "ws://127.0.0.1:18789", source: "test", reachable: false },
     references: {
       docsUrl: "https://docs.o.ai",
-      sourceUrl: "https://github.com/o/o",
+      sourceUrl: "https://github.com/aurotrone/aurotrone",
     },
   };
   const deps = {

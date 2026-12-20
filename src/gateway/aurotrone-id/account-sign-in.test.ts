@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import { createOIdSignIn } from "./account-sign-in.js";
 import { createOIdAuthority } from "./authority.js";
-import { linkedClaw, memoryStore, serviceFor } from "./o-id.test-support.js";
+import { linkedAuro, memoryStore, serviceFor } from "./o-id.test-support.js";
 
 const ISSUER = "https://issuer.example.test/api/auth";
 const REDIRECT = "http://127.0.0.1:18789/o-id/callback";
@@ -117,11 +117,11 @@ describe("createOIdSignIn", () => {
       accountName: "Owner",
     });
     await unlinked.stop();
-    const claw = await linkedClaw(store);
-    await claw.authority.recordDiscovery({ owner_account_id: "acct-1" });
+    const auro = await linkedAuro(store);
+    await auro.authority.recordDiscovery({ owner_account_id: "acct-1" });
     const restarted = createOIdAuthority(store);
     const { service } = serviceFor(restarted);
-    expect(await service.connectionIdentity("tunnel", claw.w1)).toMatchObject({
+    expect(await service.connectionIdentity("tunnel", auro.w1)).toMatchObject({
       kind: "owner",
       accountEmail: "owner@example.test",
       accountName: "Owner",
@@ -137,21 +137,21 @@ describe("createOIdSignIn", () => {
   });
 
   it("never adopts a verified profile for a different linked account", async () => {
-    const claw = await linkedClaw();
-    await claw.authority.recordVerifiedAccount({
+    const auro = await linkedAuro();
+    await auro.authority.recordVerifiedAccount({
       sub: "acct-1",
       email: "owner@example.test",
       name: "Owner",
       exp: 2_000_000_000,
     });
-    await claw.authority.recordDiscovery({ owner_account_id: "another-owner" });
-    const { service } = serviceFor(claw.authority);
-    expect(await service.connectionIdentity("tunnel", claw.w1)).toMatchObject({
+    await auro.authority.recordDiscovery({ owner_account_id: "another-owner" });
+    const { service } = serviceFor(auro.authority);
+    expect(await service.connectionIdentity("tunnel", auro.w1)).toMatchObject({
       ownerAccountId: "another-owner",
       accountEmail: null,
       accountName: null,
     });
-    expect((await claw.store.read())?.owner_profile).toBeUndefined();
+    expect((await auro.store.read())?.owner_profile).toBeUndefined();
     await service.stop();
   });
 

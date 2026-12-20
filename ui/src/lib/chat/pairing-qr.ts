@@ -1,5 +1,5 @@
-import type { SessionProjectionEntry } from "@o/gateway-client/browser";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import type { SessionProjectionEntry } from "@aurotrone/gateway-client/browser";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export function readPairingQrContent(message: unknown): Record<string, unknown>[] {
   const content = asNullableRecord(message)?.content;

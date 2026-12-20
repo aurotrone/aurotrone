@@ -5,7 +5,7 @@ Official Aurotrone plugin for Parallel.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/parallel-plugin
+aurotrone plugins install @aurotrone/parallel-plugin
 aurotrone gateway restart
 ```
 

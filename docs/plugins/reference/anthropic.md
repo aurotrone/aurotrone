@@ -14,7 +14,7 @@ Anthropic models, Claude CLI, and native Claude session catalog.
 
 ## Distribution
 
-- Package: `@o/anthropic-provider`
+- Package: `@aurotrone/anthropic-provider`
 - Install route: included in Aurotrone
 
 ## Surface

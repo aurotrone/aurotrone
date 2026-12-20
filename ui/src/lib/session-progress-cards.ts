@@ -1,4 +1,4 @@
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import type {
   ProgressCard,
   ProgressCardGetParams,
@@ -6,9 +6,9 @@ import type {
   ProgressCardPutResult,
   ProgressCardRefreshParams,
   ProgressCardRefreshResult,
-} from "@o/gateway-protocol";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-protocol";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { GatewayRequestError } from "../api/gateway-connect-errors.ts";
 import { gatewayPresentationScope } from "../app/gateway-presentation-scope.ts";
 import type { ApplicationGateway } from "../app/gateway.ts";

@@ -205,7 +205,7 @@ describe("plugins.inspect runtime retention disclosure", () => {
       const response = await inspect(fixture.registry, {
         params:
           visibility === "remote package"
-            ? { source: "clawhub", packageName: "community/plugin" }
+            ? { source: "aurohub", packageName: "community/plugin" }
             : { pluginId: inspection.plugin.id },
         client: visibility === "no client" ? null : client,
       });

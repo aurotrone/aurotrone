@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { resolveProviderManagesOwnAvailability } from "../../plugins/provider-availability-policy.js";
 import { isStringOption } from "../../utils/string-readers.js";
 import type {

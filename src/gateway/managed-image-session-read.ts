@@ -1,5 +1,5 @@
 import path from "node:path";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import { resolveStateDir } from "../config/paths.js";
 import { withSessionActorStorage } from "../config/sessions/session-actor-storage-acquisition.js";
 import type { SessionExactEntriesWorkerResult } from "../config/sessions/session-entry-read.types.js";

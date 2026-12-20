@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { WorkboardDatabasePortApi } from "@o/workboard-contract";
+import type { WorkboardDatabasePortApi } from "@aurotrone/workboard-contract";
 import { loadBundledPluginPublicArtifactModuleSync } from "../../plugins/public-surface-loader.js";
 import { historicalIndexOrderingPort } from "./historical-index-ordering-port.js";
 import { DatabasePortDataError, type PortDescriptor } from "./port-descriptor.js";

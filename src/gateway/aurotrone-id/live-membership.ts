@@ -18,7 +18,7 @@ import {
   sameGeneration,
 } from "../../../packages/o-id-protocol/src/index.js";
 import { getRuntimeConfigSnapshot } from "../../config/runtime-snapshot.js";
-import type { InviteReport, StoredClaw } from "./claw-store.js";
+import type { InviteReport, StoredAuro } from "./auro-store.js";
 import {
   advance,
   deviceLimitReached,
@@ -113,7 +113,7 @@ function scopedDevices(subject: Subject, scopeDigest: string) {
 async function requireRole(name: string) {
   const cfg = getRuntimeConfigSnapshot() ?? undefined;
   const roles = cfg?.gateway?.roles?.definitions;
-  check(roles && Object.hasOwn(roles, name), "Choose a role defined on this claw.");
+  check(roles && Object.hasOwn(roles, name), "Choose a role defined on this auro.");
   const definition = roles[name];
   check(definition);
   if (definition.sandbox === "required") {
@@ -125,10 +125,10 @@ async function requireRole(name: string) {
 }
 export function createLiveMembership(owner: {
   serialize: <T>(work: () => Promise<T>) => Promise<T>;
-  load: () => Promise<StoredClaw | undefined>;
-  current: () => StoredClaw | undefined;
+  load: () => Promise<StoredAuro | undefined>;
+  current: () => StoredAuro | undefined;
   commit: (
-    record: StoredClaw,
+    record: StoredAuro,
     guard: () => void,
     requestedRoles?: ReadonlyMap<string, string>,
   ) => Promise<void>;
@@ -275,7 +275,7 @@ export function createLiveMembership(owner: {
         if (
           !invite ||
           request.bindingDigest !== trust.binding.bindingDigest ||
-          request.clawId !== trust.binding.clawId ||
+          request.auroId !== trust.binding.auroId ||
           !sameGeneration(request, trust.binding) ||
           request.target.role !== invite.kind
         ) {
@@ -422,7 +422,7 @@ export function createLiveMembership(owner: {
           );
           url.hash = new URLSearchParams({
             v: "2",
-            clawId: binding.clawId,
+            auroId: binding.auroId,
             generation: binding.generation,
             bindingDigest: trust.binding.bindingDigest,
             inviteId,

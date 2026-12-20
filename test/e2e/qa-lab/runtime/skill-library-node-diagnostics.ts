@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { readFileWindowFully } from "@o/fs-safe/advanced";
+import { readFileWindowFully } from "@aurotrone/fs-safe/advanced";
 import { redactSensitiveLines, resolveRedactOptions } from "../../../../src/logging/redact.js";
 
 const MAX_LOG_BYTES = 16_384;

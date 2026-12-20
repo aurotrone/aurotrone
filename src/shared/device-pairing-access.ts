@@ -1,4 +1,4 @@
-import { normalizeUniqueSingleOrTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueSingleOrTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { normalizeDeviceAuthScopes } from "./device-auth.js";
 
 export type DevicePairingAccessSummary = {

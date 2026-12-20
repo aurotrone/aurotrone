@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it, vi } from "vitest";
 import { createApplicationConfigCapability } from "../../app/config.ts";
 import { createConnectionBootstrapCoordinator } from "../../app/connection-bootstrap.ts";

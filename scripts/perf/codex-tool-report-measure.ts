@@ -3,7 +3,7 @@ import { Session } from "node:inspector/promises";
 import { loadavg } from "node:os";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 import * as current from "../../extensions/codex/src/app-server/attempt-context.js";
 import type { CodexDynamicToolSpec } from "../../extensions/codex/src/app-server/protocol.js";
 import { sumSampledHeapBytes } from "../lib/heap-sampling.ts";

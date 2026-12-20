@@ -1,5 +1,5 @@
-import { readSessionMessageSequence } from "@o/gateway-client/browser";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { readSessionMessageSequence } from "@aurotrone/gateway-client/browser";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { removePrivateChatDisplay } from "../../lib/chat/private-command-display.ts";
 import {
   MAX_CHAT_THUMBNAILS,

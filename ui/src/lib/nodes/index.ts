@@ -1,6 +1,6 @@
 /// <reference lib="es2026.typedarrays" />
 
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
 import {
   DEVICE_AUTH_STORAGE_KEY_PREFIX,
   LEGACY_DEVICE_AUTH_STORAGE_KEY,

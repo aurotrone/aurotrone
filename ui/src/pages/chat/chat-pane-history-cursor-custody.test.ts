@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import * as retry from "@o/retry";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import * as retry from "@aurotrone/retry";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { ChatEvent } from "../../../../packages/gateway-protocol/src/schema/logs-chat.ts";
 import { createDeferred } from "../../../../test/helpers/promise.js";

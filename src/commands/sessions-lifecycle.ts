@@ -1,5 +1,5 @@
-import { isStringArray, readStringField } from "@o/normalization-core/record-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { isStringArray, readStringField } from "@aurotrone/normalization-core/record-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type {
   PreservedSessionWorktree,
   SessionRow,

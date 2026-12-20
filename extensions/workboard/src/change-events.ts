@@ -1,4 +1,4 @@
-import type { WorkboardChange } from "@o/workboard-contract";
+import type { WorkboardChange } from "@aurotrone/workboard-contract";
 import type { OPluginService } from "../api.js";
 import type { WorkboardStore } from "./store.js";
 

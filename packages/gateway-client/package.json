@@ -1,5 +1,5 @@
 {
-  "name": "@o/gateway-client",
+  "name": "@aurotrone/gateway-client",
   "version": "2026.12.15",
   "description": "Reference WebSocket client for the Aurotrone Gateway protocol",
   "keywords": [
@@ -8,15 +8,15 @@
     "aurotrone",
     "websocket"
   ],
-  "homepage": "https://github.com/o/o#readme",
+  "homepage": "https://github.com/aurotrone/aurotrone#readme",
   "bugs": {
-    "url": "https://github.com/o/o/issues"
+    "url": "https://github.com/aurotrone/aurotrone/issues"
   },
   "license": "MIT",
   "author": "Aurotrone Foundation (https://o.org)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/o/o.git",
+    "url": "git+https://github.com/aurotrone/aurotrone.git",
     "directory": "packages/gateway-client"
   },
   "files": [
@@ -66,12 +66,12 @@
   },
   "dependencies": {
     "@noble/hashes": "2.4.0",
-    "@o/gateway-protocol": "workspace:*",
+    "@aurotrone/gateway-protocol": "workspace:*",
     "ipaddr.js": "2.5.0",
     "ws": "8.23.0"
   },
   "devDependencies": {
-    "@o/normalization-core": "workspace:*"
+    "@aurotrone/normalization-core": "workspace:*"
   },
   "engines": {
     "node": ">=22.19.0"

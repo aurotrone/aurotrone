@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { runOutsideAgentDatabasePreparation } from "../state/agent-database-admission.js";
 import { MODELS_JSON_STATE } from "./models-config-state.js";
 import { capturePluginModelCatalogAuth } from "./plugin-model-catalog-auth.js";

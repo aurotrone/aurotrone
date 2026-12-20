@@ -89,7 +89,7 @@ const methodResponses = {
         installRef: "@fixture/calendar",
         displayName: "Calendar",
         score: 1,
-        registry: "https://clawhub.ai",
+        registry: "https://aurohub.ai",
       },
     ],
   },
@@ -376,8 +376,8 @@ suite.define(() => {
       ].map(({ id, name, installed }) => ({
         id,
         name,
-        packageName: "@o/" + id,
-        clawhubPackage: "@o/" + id,
+        packageName: "@aurotrone/" + id,
+        aurohubPackage: "@aurotrone/" + id,
         installed,
         enabled: installed,
         state: installed ? "enabled" : "not-installed",
@@ -402,12 +402,12 @@ suite.define(() => {
       id: "ch_QG9wZW5jbGF3L25vdml0YQ",
       catalog: {
         name: "Novita",
-        packageName: "@o/novita",
+        packageName: "@aurotrone/novita",
         summary: "Model inference and video generation.",
         official: true,
         author: "aurotrone",
         categories: ["models", "media"],
-        publishedToClawHub: true,
+        publishedToAuroHub: true,
       },
       local: {
         present: true,
@@ -420,12 +420,12 @@ suite.define(() => {
     } satisfies PluginDiscoveryEntry;
     const zai = {
       id: "ch_QG9wZW5jbGF3L3phaQ",
-      catalog: { ...novita.catalog, name: "Z.AI", packageName: "@o/zai" },
+      catalog: { ...novita.catalog, name: "Z.AI", packageName: "@aurotrone/zai" },
       local: { ...novita.local, pluginId: "zai" },
     } satisfies PluginDiscoveryEntry;
     const installedVideo = {
       id: "ch_QG9wZW5jbGF3L3N0dWRpby12aWRlbw",
-      catalog: { ...novita.catalog, name: "Studio Video", packageName: "@o/studio-video" },
+      catalog: { ...novita.catalog, name: "Studio Video", packageName: "@aurotrone/studio-video" },
       local: {
         present: true,
         installed: true,
@@ -439,13 +439,13 @@ suite.define(() => {
       id: "ch_QG9wZW5jbGF3L2ZhbA",
       catalog: {
         name: "fal",
-        packageName: "@o/fal",
+        packageName: "@aurotrone/fal",
         summary: "Image, video, and music generation.",
         family: "code-plugin",
         official: true,
         categories: ["media"],
         downloads: 1000,
-        publishedToClawHub: true,
+        publishedToAuroHub: true,
       },
       local: {
         present: false,
@@ -460,7 +460,7 @@ suite.define(() => {
       catalog: {
         ...fal.catalog,
         name: "Novita",
-        packageName: "@o/novita",
+        packageName: "@aurotrone/novita",
         categories: ["models", "media"],
       },
       local: novita.local,

@@ -1,7 +1,7 @@
-import { expectDefined, safeParseJsonRecord } from "@o/normalization-core";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { expectDefined, safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { findCodeRegions, isInsideCode } from "../shared/text/code-ranges.js";
 
 type CanvasSurface = "assistant_message" | "node_panel";

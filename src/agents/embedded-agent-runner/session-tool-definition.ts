@@ -1,6 +1,6 @@
-import { getPublishedRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
-import { stableStringify } from "@o/normalization-core";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { getPublishedRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { normalizeTranscriptJsonValue } from "../../config/sessions/transcript-json-normalize.js";
 import { retainOwnedTranscriptPayload } from "../../config/sessions/transcript-json.js";
 import { getPluginToolMeta } from "../../plugins/tool-metadata.js";

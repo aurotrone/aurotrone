@@ -14,9 +14,9 @@ import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.i18n.NativeStringResources
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
-import ai.o.app.ui.design.ClawTypography
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
+import ai.o.app.ui.design.AuroTypography
 import android.content.Context
 import android.graphics.Bitmap
 import android.provider.Settings
@@ -91,7 +91,7 @@ class ScreenTypographyLayoutTest {
   private lateinit var prefs: SecurePrefs
   private lateinit var runtime: NodeRuntime
   private lateinit var model: MainViewModel
-  private lateinit var type: ClawTypography
+  private lateinit var type: AuroTypography
   private var originalRuntime: NodeRuntime? = null
   private var animatorScale: String? = null
 
@@ -338,8 +338,8 @@ class ScreenTypographyLayoutTest {
       AppModalBottomSheet(
         onDismissRequest = {},
         sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = ClawTheme.colors.surface,
-        contentColor = ClawTheme.colors.text,
+        containerColor = AuroTheme.colors.surface,
+        contentColor = AuroTheme.colors.text,
       ) {
         androidx.compose.material3.Text("Native sheet scale")
       }
@@ -566,8 +566,8 @@ class ScreenTypographyLayoutTest {
         val density = LocalDensity.current
         CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
           OTheme(textScale = scale) {
-            ClawDesignTheme {
-              type = ClawTheme.type
+            AuroDesignTheme {
+              type = AuroTheme.type
               content()
             }
           }
@@ -586,8 +586,8 @@ class ScreenTypographyLayoutTest {
       if (mounted.value) {
         val density = LocalDensity.current
         CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
-          ClawDesignTheme(dark = dark) {
-            type = ClawTheme.type
+          AuroDesignTheme(dark = dark) {
+            type = AuroTheme.type
             content()
           }
         }

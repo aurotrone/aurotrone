@@ -1,6 +1,6 @@
-import { hasHttpUrlPrefix } from "@o/net-policy/url-protocol";
-import { asSafeIntegerInRange } from "@o/normalization-core/number-coercion";
-import { normalizeNullableString as readNonEmptyString } from "@o/normalization-core/string-coerce";
+import { hasHttpUrlPrefix } from "@aurotrone/net-policy/url-protocol";
+import { asSafeIntegerInRange } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeNullableString as readNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import type { Question } from "../../../packages/gateway-protocol/src/index.js";
 import { takeGraphemes } from "../lib/graphemes.ts";
 

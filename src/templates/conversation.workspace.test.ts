@@ -41,7 +41,7 @@ it.each([
       const bootstrap = "Connect the declared calendar, then ask about priorities.";
       await fs.writeFile(path.join(root, "SOUL.md"), soul);
       await fs.writeFile(path.join(root, "BOOTSTRAP.md"), bootstrap);
-      const manifest = path.join(root, "CLAW.md");
+      const manifest = path.join(root, "AURO.md");
       await fs.writeFile(
         manifest,
         "---\n" +
@@ -261,7 +261,7 @@ it("retains package bootstrap custody through a fresh process after setup fails"
     await fs.writeFile(path.join(root, "SOUL.md"), soul);
     await fs.writeFile(path.join(root, "BOOTSTRAP.md"), bootstrap);
     await fs.writeFile(
-      path.join(root, "CLAW.md"),
+      path.join(root, "AURO.md"),
       "---\n" +
         JSON.stringify({
           schemaVersion: 1,

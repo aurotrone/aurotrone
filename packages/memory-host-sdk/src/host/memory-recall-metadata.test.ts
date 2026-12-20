@@ -162,7 +162,7 @@ it("stores recall metadata in a rollback-safe additive table", () => {
 
   ensureMemoryIndexSchema({ db, cacheEnabled: false, ftsEnabled: false });
   const { add, insertChunk, insertMetadata, insertProvenance } = recallWriter(db);
-  const project = "github.com/o/o";
+  const project = "github.com/aurotrone/aurotrone";
   const projectCandidates = (limit: number) =>
     readCuratedProjectMemoryCandidates(db, limit, [project]);
 

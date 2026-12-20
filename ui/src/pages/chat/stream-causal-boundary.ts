@@ -1,9 +1,9 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { streamSegmentHasItemId, type ChatStreamSegment } from "../../lib/chat/chat-types.ts";
 import { isPendingSendMessage } from "./chat-thread-item-identity.ts";
 

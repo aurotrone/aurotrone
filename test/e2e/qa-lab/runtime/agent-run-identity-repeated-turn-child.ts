@@ -1,6 +1,6 @@
 import { channel } from "node:diagnostics_channel";
 import { pathToFileURL } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   disposeAllSessionMcpRuntimes,
   setSessionMcpRuntimeScheduler,

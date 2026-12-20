@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { AgentRunTerminalNoticeError } from "../../agents/agent-run-terminal-notice-error.js";
 import {
   buildOAuthRefreshFailureLoginCommand,

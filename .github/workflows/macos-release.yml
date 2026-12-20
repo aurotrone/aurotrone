@@ -37,7 +37,7 @@ jobs:
           PUBLIC_RELEASE_BRANCH: ${{ inputs.public_release_branch }}
         run: |
           set -euo pipefail
-          if [[ "${RELEASE_TAG}" == *-alpha.* || "${GITHUB_REF:-}" == *tideclaw/alpha/* || "${PUBLIC_RELEASE_BRANCH:-}" == *tideclaw/alpha/* ]]; then
+          if [[ "${RELEASE_TAG}" == *-alpha.* || "${GITHUB_REF:-}" == *tideauro/alpha/* || "${PUBLIC_RELEASE_BRANCH:-}" == *tideauro/alpha/* ]]; then
             echo "Alpha releases are retired; use a beta prerelease." >&2
             exit 1
           fi

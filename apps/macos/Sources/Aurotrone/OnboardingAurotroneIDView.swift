@@ -121,8 +121,8 @@ struct OnboardingOIDContent: View {
             It is not shown here or saved in preferences.
             """)
             .font(.caption).foregroundStyle(.secondary)
-        case let .nodeConnection(claw, connected):
-            self.heading(connected ? "Node connected" : "Node approved; connecting…", subtitle: claw)
+        case let .nodeConnection(auro, connected):
+            self.heading(connected ? "Node connected" : "Node approved; connecting…", subtitle: auro)
             self.row(
                 connected ? "Node connection verified" : "Waiting for the node connection",
                 detail: connected ? "The Gateway completed this Mac’s node handshake." :
@@ -132,25 +132,25 @@ struct OnboardingOIDContent: View {
                 .foregroundStyle(.secondary)
             Button("Check connection") { self.action(.checkApproval) }
         case .signIn:
-            self.heading("Sign in with Aurotrone ID", subtitle: "Find the claws you own or were invited to.")
+            self.heading("Sign in with Aurotrone ID", subtitle: "Find the auros you own or were invited to.")
             Image(systemName: "person.crop.circle").font(.system(size: 56)).foregroundStyle(.tint)
             Button("Sign in") { self.action(.signIn) }
                 .buttonStyle(.borderedProminent).disabled(self.unavailableReason != nil)
             if let unavailableReason {
                 Text(unavailableReason).font(.callout).foregroundStyle(.secondary)
             }
-        case let .requestV2(claw, member):
+        case let .requestV2(auro, member):
             self.heading(
-                "Connect to \(claw)",
+                "Connect to \(auro)",
                 subtitle: "Use chat and the dashboard without running tools on this Mac.")
             if member {
                 self.choice(
                     "Use another of my devices",
-                    detail: "Approve this Mac on a device you already use with \(claw).",
+                    detail: "Approve this Mac on a device you already use with \(auro).",
                     icon: "laptopcomputer.and.iphone",
                     action: .approveFromDevice)
                 self.choice(
-                    "Ask the claw owner",
+                    "Ask the auro owner",
                     detail: "Only the owner can approve this request. Compare the code with them first.",
                     icon: "person.badge.shield.checkmark",
                     action: .askOwner)
@@ -163,19 +163,19 @@ struct OnboardingOIDContent: View {
             }
             self.choice(
                 "Use your recovery kit",
-                detail: "Choose the kit you saved for \(claw). It stays on this Mac.",
+                detail: "Choose the kit you saved for \(auro). It stays on this Mac.",
                 icon: "key",
                 action: .useRecoveryKit)
-            Button("Choose another claw") { self.action(.back) }.buttonStyle(.link)
-        case let .compareV2(claw, code, approver):
+            Button("Choose another auro") { self.action(.back) }.buttonStyle(.link)
+        case let .compareV2(auro, code, approver):
             let subtitle = switch approver {
-            case .ownerDevice: "Open the request in the Control UI for \(claw)."
-            case .memberDevice: "Open the Control UI for \(claw) on another of your devices."
-            case .clawOwner: "Ask the owner of \(claw) to compare this code with you."
+            case .ownerDevice: "Open the request in the Control UI for \(auro)."
+            case .memberDevice: "Open the Control UI for \(auro) on another of your devices."
+            case .auroOwner: "Ask the owner of \(auro) to compare this code with you."
             }
             self.heading("Compare the code", subtitle: subtitle)
             Text(verbatim: code).font(.system(size: 42, weight: .semibold, design: .monospaced))
-            self.note(approver == .clawOwner
+            self.note(approver == .auroOwner
                 ? "If all eight characters match, confirm here first. The owner can then approve in the Control UI."
                 : "If all eight characters match, confirm here first, then approve in the Control UI.")
             HStack {
@@ -183,39 +183,39 @@ struct OnboardingOIDContent: View {
                 Button("The codes match") { self.action(.confirmCode(matches: true)) }
                     .buttonStyle(.borderedProminent)
             }
-        case let .outstandingV2(claw):
-            self.heading("Access request still open", subtitle: "An earlier request for \(claw) may still be active.")
+        case let .outstandingV2(auro):
+            self.heading("Access request still open", subtitle: "An earlier request for \(auro) may still be active.")
             self.note("Wait up to two minutes for it to expire before you request access again or use your kit.")
-            Button("Back to claws") { self.action(.back) }.buttonStyle(.borderedProminent)
-        case let .kitV2(claw):
+            Button("Back to auros") { self.action(.back) }.buttonStyle(.borderedProminent)
+        case let .kitV2(auro):
             self.heading(
                 "Use your recovery kit",
-                subtitle: "Choose the kit you saved for \(claw). It stays on this Mac.")
+                subtitle: "Choose the kit you saved for \(auro). It stays on this Mac.")
             Button("Choose kit file…") { self.action(.chooseKitFile) }.buttonStyle(.borderedProminent)
             Button("Back") { self.action(.back) }.buttonStyle(.link)
-        case let .pendingV2(claw):
-            self.heading("Check access to \(claw)", subtitle: "This Mac saved its keys but hasn’t confirmed access.")
+        case let .pendingV2(auro):
+            self.heading("Check access to \(auro)", subtitle: "This Mac saved its keys but hasn’t confirmed access.")
             self.note("Sign in to check this Mac’s access without sending another request.")
             Button("Check access") { self.action(.resumeV2) }.buttonStyle(.borderedProminent)
             Button("Forget pending keys and start over", role: .destructive) { self.action(.discardV2) }
-        case let .connectedV2(claw):
-            self.heading("Opening \(claw)", subtitle: "This Mac can use chat and the dashboard without running tools.")
-        case let .claws(account, claws):
-            self.heading("Which claw?", subtitle: "Signed in as \(account).")
-            if claws.isEmpty {
-                Text("No claws found for this account. Use an invitation or choose another connection method.")
+        case let .connectedV2(auro):
+            self.heading("Opening \(auro)", subtitle: "This Mac can use chat and the dashboard without running tools.")
+        case let .auros(account, auros):
+            self.heading("Which auro?", subtitle: "Signed in as \(account).")
+            if auros.isEmpty {
+                Text("No auros found for this account. Use an invitation or choose another connection method.")
                     .foregroundStyle(.secondary)
             }
-            ForEach(claws) { claw in
-                Button { self.action(.selectClaw(claw.id)) } label: {
+            ForEach(auros) { auro in
+                Button { self.action(.selectAuro(auro.id)) } label: {
                     self.row(
-                        claw.name,
-                        detail: claw.online.map {
-                            "\(claw.relationship) · \($0 ? "Online" : "Offline — turn it on to continue")"
-                        } ?? claw.relationship,
+                        auro.name,
+                        detail: auro.online.map {
+                            "\(auro.relationship) · \($0 ? "Online" : "Offline — turn it on to continue")"
+                        } ?? auro.relationship,
                         icon: "desktopcomputer")
                 }
-                .buttonStyle(.plain).disabled(claw.online == false)
+                .buttonStyle(.plain).disabled(auro.online == false)
             }
             Button("Join with an invite link") { self.action(.joinWithInvite) }
             Button("Use a different account") { self.action(.switchAccount) }
@@ -231,8 +231,8 @@ struct OnboardingOIDContent: View {
             Button(saved ? "Save again…" : "Save recovery kit…") { self.action(.saveRecoveryKit) }
             Button("I’ve saved it") { self.action(.confirmRecoveryKit) }
                 .buttonStyle(.borderedProminent).disabled(!saved)
-        case let .addMac(claw, device, capabilities):
-            self.heading("Add this Mac to \(claw)", subtitle: "Review this Mac’s requested node capabilities.")
+        case let .addMac(auro, device, capabilities):
+            self.heading("Add this Mac to \(auro)", subtitle: "Review this Mac’s requested node capabilities.")
             self.row(device, detail: "macOS · this device", icon: "laptopcomputer")
             ScrollView {
                 self.row("Node capabilities", detail: capabilities, icon: "wrench.and.screwdriver")
@@ -246,8 +246,8 @@ struct OnboardingOIDContent: View {
                 """,
                 icon: "bubble.left.and.bubble.right")
             Button("Request node access") { self.action(.requestNode) }.buttonStyle(.borderedProminent)
-        case let .compareCode(claw, device, code, approvalURL):
-            self.heading("Compare the code", subtitle: "On \(claw), open Access and find \(device).")
+        case let .compareCode(auro, device, code, approvalURL):
+            self.heading("Compare the code", subtitle: "On \(auro), open Access and find \(device).")
             Text(code).font(.system(size: 42, weight: .semibold, design: .monospaced)).textSelection(.enabled)
             Text("Approve node access only if the codes match. This code does not approve chat access.")
                 .foregroundStyle(.secondary)
@@ -255,10 +255,10 @@ struct OnboardingOIDContent: View {
             self.browserApproval(approvalURL)
             Button("Check approval") { self.action(.checkApproval) }
             Button("Cancel request") { self.action(.cancelNode) }
-        case let .chatAccess(claw, approvalURL):
+        case let .chatAccess(auro, approvalURL):
             self.heading(
                 "Approve your chat access",
-                subtitle: "Node access to \(claw) is approved. Chat is not connected yet.")
+                subtitle: "Node access to \(auro) is approved. Chat is not connected yet.")
             self.row(
                 "1. Node approved",
                 detail: "The assistant can use the Mac capabilities you approved.",
@@ -272,8 +272,8 @@ struct OnboardingOIDContent: View {
                 icon: "bubble.left.and.bubble.right")
             self.browserApproval(approvalURL)
             Button("Continue chat setup") { self.action(.requestChat) }.buttonStyle(.borderedProminent)
-        case let .connected(claw):
-            self.heading("You’re all set!", subtitle: "Connected to \(claw) through Aurotrone ID.")
+        case let .connected(auro):
+            self.heading("You’re all set!", subtitle: "Connected to \(auro) through Aurotrone ID.")
             self.row(
                 "Node connected",
                 detail: "This Mac’s approved capabilities are available.",
@@ -288,15 +288,15 @@ struct OnboardingOIDContent: View {
         case .signingIn:
             self.heading("Finish signing in", subtitle: "Continue in the Aurotrone ID window.")
             ProgressView().controlSize(.large)
-            Text("This only confirms who you are. Access to a claw still needs your approval.")
+            Text("This only confirms who you are. Access to a auro still needs your approval.")
                 .font(.callout).foregroundStyle(.secondary)
-        case let .chooseApproval(claw, device):
+        case let .chooseApproval(auro, device):
             self.heading(
                 "Make this Mac your device",
-                subtitle: "You own \(claw). Approve \(device) once to use it with full access.")
+                subtitle: "You own \(auro). Approve \(device) once to use it with full access.")
             self.choice(
                 "Approve from another device",
-                detail: "Use a browser or device that already has access to \(claw). You’ll compare a six-digit code.",
+                detail: "Use a browser or device that already has access to \(auro). You’ll compare a six-digit code.",
                 icon: "laptopcomputer.and.iphone",
                 action: .approveFromDevice)
             self.choice(
@@ -305,19 +305,19 @@ struct OnboardingOIDContent: View {
                 icon: "key",
                 action: .useRecoveryKit)
             self.row(
-                "\(device) will also run tools for \(claw)",
+                "\(device) will also run tools for \(auro)",
                 detail: """
                 Commands, screen, camera and notifications, subject to the permissions you grant. \
                 You can stop this in Settings.
                 """,
                 icon: "wrench.and.screwdriver")
-        case let .addMemberDevice(claw, device):
+        case let .addMemberDevice(auro, device):
             self.heading(
-                "Add this Mac to \(claw)",
-                subtitle: "You’re a member of \(claw). Approve \(device) once from a device you already use with it.")
+                "Add this Mac to \(auro)",
+                subtitle: "You’re a member of \(auro). Approve \(device) once from a device you already use with it.")
             self.choice(
                 "Approve from another of your devices",
-                detail: "Use a browser or device that already has access to \(claw). You’ll compare a six-digit code.",
+                detail: "Use a browser or device that already has access to \(auro). You’ll compare a six-digit code.",
                 icon: "laptopcomputer.and.iphone",
                 action: .approveFromDevice)
             self.row(
@@ -326,12 +326,12 @@ struct OnboardingOIDContent: View {
                 icon: "bubble.left.and.bubble.right")
             Button("Lost your other devices? Join with a new invite") { self.action(.joinWithInvite) }
                 .buttonStyle(.link)
-        case let .deviceCompareCode(claw, device, code, approvalURL, confirmed, member):
+        case let .deviceCompareCode(auro, device, code, approvalURL, confirmed, member):
             self.heading(
                 "Compare the code",
                 subtitle: member
-                    ? "On another of your devices, open \(claw) and find the request from \(device)."
-                    : "On a device that already has access to \(claw), open the request from \(device).")
+                    ? "On another of your devices, open \(auro) and find the request from \(device)."
+                    : "On a device that already has access to \(auro), open the request from \(device).")
             Text(code).font(.system(size: 42, weight: .semibold, design: .monospaced)).textSelection(.enabled)
             if confirmed {
                 HStack(spacing: 10) {
@@ -347,21 +347,21 @@ struct OnboardingOIDContent: View {
                 }
             }
             self.note("""
-            Look for the notification in \(claw)’s web app, or open Account → Signed-in devices → \
+            Look for the notification in \(auro)’s web app, or open Account → Signed-in devices → \
             Approve a new device.
             """)
             if let approvalURL, approvalURL.scheme == "https" {
-                Link(destination: approvalURL) { self.plain("Open \(claw) in your browser") }
+                Link(destination: approvalURL) { self.plain("Open \(auro) in your browser") }
             }
             if member {
                 Button("Use an invite instead") { self.action(.joinWithInvite) }.buttonStyle(.link)
             } else {
                 Button("Use your recovery kit instead") { self.action(.useRecoveryKit) }.buttonStyle(.link)
             }
-        case let .recoveryKitEntry(claw):
+        case let .recoveryKitEntry(auro):
             self.heading(
                 "Use your recovery kit",
-                subtitle: "Enter the recovery code from the kit you saved for \(claw).")
+                subtitle: "Enter the recovery code from the kit you saved for \(auro).")
             SecureField("Recovery code", text: self.$recoveryCode)
                 .textFieldStyle(.roundedBorder)
                 .multilineTextAlignment(.leading)
@@ -373,10 +373,10 @@ struct OnboardingOIDContent: View {
                 "Stays on this Mac",
                 detail: """
                 The code approves this Mac and then is erased from memory. It is never saved, \
-                sent to \(claw) or logged.
+                sent to \(auro) or logged.
                 """,
                 icon: "lock.shield")
-            self.note("Your password manager saved it as “Aurotrone recovery kit · \(claw)”.", font: .caption)
+            self.note("Your password manager saved it as “Aurotrone recovery kit · \(auro)”.", font: .caption)
             Button("Approve this Mac") {
                 let code = self.recoveryCode
                 self.recoveryCode = ""
@@ -384,14 +384,14 @@ struct OnboardingOIDContent: View {
             }
             .buttonStyle(.borderedProminent)
             .disabled(self.recoveryCode.isEmpty)
-        case let .ownerConnected(claw, device, approvedWith):
-            self.heading("You’re all set!", subtitle: "\(device) is your device on \(claw).")
+        case let .ownerConnected(auro, device, approvedWith):
+            self.heading("You’re all set!", subtitle: "\(device) is your device on \(auro).")
             self.row(
                 "Full access",
                 detail: "Chat, dashboard and settings, like your browser. \(approvedWith).",
                 icon: "checkmark.seal")
             self.row(
-                "Runs tools for \(claw)",
+                "Runs tools for \(auro)",
                 detail: "Your assistant can use this Mac within the permissions you grant. Stop anytime in Settings.",
                 icon: "wrench.and.screwdriver")
             self.row(
@@ -399,19 +399,19 @@ struct OnboardingOIDContent: View {
                 detail: "Signed in through Aurotrone ID. No VPN or Gateway token.",
                 icon: "rectangle.and.hand.point.up.left")
         case .inviteEntry:
-            self.heading("Join with an invite", subtitle: "Ask an owner of the claw for an invite for this Mac.")
+            self.heading("Join with an invite", subtitle: "Ask an owner of the auro for an invite for this Mac.")
             Image(systemName: "envelope.open").font(.system(size: 48)).foregroundStyle(.tint)
             Text("Copy the invite link the owner sent you, then paste it here.")
                 .foregroundStyle(.secondary)
             Button("Paste invite link") { self.action(.pasteInvite) }.buttonStyle(.borderedProminent)
             self.note("The link is read only when you choose Paste. It isn’t shown here or saved.", font: .caption)
             Button("Back") { self.action(.back) }.buttonStyle(.link)
-        case let .memberRequest(claw, device, account):
-            self.heading("Join \(claw)?", subtitle: "You’re signed in as \(account).")
+        case let .memberRequest(auro, device, account):
+            self.heading("Join \(auro)?", subtitle: "You’re signed in as \(account).")
             self.row(device, detail: "macOS · this device", icon: "laptopcomputer")
             self.row(
                 "An owner approves it",
-                detail: "Your request goes to \(claw). You join once an owner approves it, with the access they chose.",
+                detail: "Your request goes to \(auro). You join once an owner approves it, with the access they chose.",
                 icon: "person.badge.shield.checkmark")
             self.row(
                 "Chat and the dashboard only",
@@ -419,8 +419,8 @@ struct OnboardingOIDContent: View {
                 icon: "bubble.left.and.bubble.right")
             Button("Ask to join") { self.action(.requestJoin) }.buttonStyle(.borderedProminent)
             Button("Back") { self.action(.back) }.buttonStyle(.link)
-        case let .memberPending(claw, device, code):
-            self.heading("Waiting for approval", subtitle: "An owner of \(claw) needs to approve \(device).")
+        case let .memberPending(auro, device, code):
+            self.heading("Waiting for approval", subtitle: "An owner of \(auro) needs to approve \(device).")
             if let code {
                 Text(verbatim: code).font(.system(size: 42, weight: .semibold, design: .monospaced))
                 self.note("Compare the code with the owner before they approve this Mac.")
@@ -430,15 +430,15 @@ struct OnboardingOIDContent: View {
                 Text("Waiting for an owner…").foregroundStyle(.secondary)
             }
             self.note("""
-            Let the owner know you asked to join. They approve it in \(claw)’s Control UI, under People. \
+            Let the owner know you asked to join. They approve it in \(auro)’s Control UI, under People. \
             You can close this window; open Aurotrone ID sign-in again to finish joining.
             """)
             HStack(spacing: 12) {
                 Button("Check again") { self.action(.retry) }
                 Button("Cancel request") { self.action(.cancelJoin) }
             }
-        case let .memberConnected(claw, device, role):
-            self.heading("You’re all set!", subtitle: "\(device) is connected to \(claw).")
+        case let .memberConnected(auro, device, role):
+            self.heading("You’re all set!", subtitle: "\(device) is connected to \(auro).")
             if let role {
                 self.row(
                     "Your role: \(role)",
@@ -446,7 +446,7 @@ struct OnboardingOIDContent: View {
                     icon: "checkmark.seal")
             } else {
                 self.row(
-                    "Added to \(claw)",
+                    "Added to \(auro)",
                     detail: "Chat and the dashboard. Approved from your other device.",
                     icon: "checkmark.seal")
             }
@@ -466,41 +466,41 @@ struct OnboardingOIDContent: View {
     @ViewBuilder
     private func problemContent(_ problem: OnboardingOIDProblem) -> some View {
         switch problem {
-        case let .clawOffline(claw):
+        case let .auroOffline(auro):
             self.problemHeading(
-                "\(claw) is offline",
+                "\(auro) is offline",
                 detail: """
-                The computer running \(claw) isn’t reachable. Make sure it’s on and connected, \
+                The computer running \(auro) isn’t reachable. Make sure it’s on and connected, \
                 then try again.
                 """,
                 icon: "wifi.slash")
             Button("Try again") { self.action(.retry) }.buttonStyle(.borderedProminent)
-            Button("Choose another claw") { self.action(.back) }.buttonStyle(.link)
-        case let .denied(claw):
+            Button("Choose another auro") { self.action(.back) }.buttonStyle(.link)
+        case let .denied(auro):
             self.problemHeading(
                 "Not approved",
-                detail: "The request to add this Mac to \(claw) was declined. Nothing was added.",
+                detail: "The request to add this Mac to \(auro) was declined. Nothing was added.",
                 icon: "xmark.octagon")
             Button("Start over") { self.action(.back) }.buttonStyle(.borderedProminent)
-        case let .expired(claw):
+        case let .expired(auro):
             self.problemHeading(
                 "The request expired",
-                detail: "No one approved this Mac on \(claw) in time. Start again to get a new code.",
+                detail: "No one approved this Mac on \(auro) in time. Start again to get a new code.",
                 icon: "clock.badge.exclamationmark")
             Button("Get a new code") { self.action(.retry) }.buttonStyle(.borderedProminent)
-        case let .kitInvalid(claw):
+        case let .kitInvalid(auro):
             self.problemHeading(
                 "That recovery code didn’t work",
-                detail: "It isn’t a recovery code, or it’s the kit for another claw. Use the kit made for \(claw).",
+                detail: "It isn’t a recovery code, or it’s the kit for another auro. Use the kit made for \(auro).",
                 icon: "key.slash")
             Button("Try again") { self.action(.useRecoveryKit) }.buttonStyle(.borderedProminent)
             Button("Approve from another device instead") { self.action(.approveFromDevice) }
                 .buttonStyle(.link)
         case let .notInvited(account):
             self.problemHeading(
-                "No claws for \(account)",
+                "No auros for \(account)",
                 detail: """
-                You don’t own a claw and haven’t joined one yet. Ask an owner for an invite, \
+                You don’t own a auro and haven’t joined one yet. Ask an owner for an invite, \
                 or set up Aurotrone on this Mac.
                 """,
                 icon: "person.crop.circle.badge.questionmark")
@@ -513,10 +513,10 @@ struct OnboardingOIDContent: View {
                 detail: "Copy the whole link from the owner’s invite and try again, or ask them for a new one.",
                 icon: "envelope.badge")
             Button("Try again") { self.action(.joinWithInvite) }.buttonStyle(.borderedProminent)
-        case let .inviteExpired(claw):
+        case let .inviteExpired(auro):
             self.problemHeading(
                 "The request expired",
-                detail: "No owner of \(claw) approved this Mac within seven days. Ask an owner for a new invite.",
+                detail: "No owner of \(auro) approved this Mac within seven days. Ask an owner for a new invite.",
                 icon: "clock.badge.exclamationmark")
             Button("Join with a new invite") { self.action(.joinWithInvite) }.buttonStyle(.borderedProminent)
         case .signInFailed:
@@ -528,7 +528,7 @@ struct OnboardingOIDContent: View {
         }
     }
 
-    /// Runtime text built from claw and device names (rendered as given, like `heading` and `row`).
+    /// Runtime text built from auro and device names (rendered as given, like `heading` and `row`).
     private func plain(_ text: String) -> Text {
         Text(text)
     }

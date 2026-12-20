@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { RouterState } from "@o/uirouter";
+import type { RouterState } from "@aurotrone/uirouter";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { resolveThemeBranding } from "../../../packages/gateway-protocol/src/theme.ts";
 import type { GatewaySessionRow } from "../api/types.ts";

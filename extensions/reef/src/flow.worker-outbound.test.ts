@@ -138,7 +138,7 @@ describe("Reef worker outbound composition", () => {
     await expect(
       flow.send(
         "alice",
-        "mailto:review@example.org?next=https://github.com/o/o/blob/430f975aacee445525c4663aa88ed1590f2f08b1/README.md",
+        "mailto:review@example.org?next=https://github.com/aurotrone/aurotrone/blob/430f975aacee445525c4663aa88ed1590f2f08b1/README.md",
         {
           messageId: id,
         },

@@ -1,10 +1,10 @@
-import { createLlmRuntime } from "@o/ai";
+import { createLlmRuntime } from "@aurotrone/ai";
 import {
   claimConversationProviderState,
   cleanupSessionResources,
-} from "@o/ai/internal/runtime";
-import { PROVIDER_STATE_SCOPE } from "@o/ai/provider-types";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
+} from "@aurotrone/ai/internal/runtime";
+import { PROVIDER_STATE_SCOPE } from "@aurotrone/ai/provider-types";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   closeOpenAICodexWebSocketSessions,

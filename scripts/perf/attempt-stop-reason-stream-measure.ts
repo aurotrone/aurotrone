@@ -4,7 +4,7 @@ import { loadavg } from "node:os";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import type { AssistantMessage, AssistantMessageEvent, Model } from "@o/llm-core/types";
+import type { AssistantMessage, AssistantMessageEvent, Model } from "@aurotrone/llm-core/types";
 import type { StreamFn } from "../../src/agents/runtime/index.js";
 import { startCollectedHeapSampling, sumSampledHeapBytes } from "../lib/heap-sampling.ts";
 import { parseStrictIntegerOption } from "../lib/strict-integer-option.js";

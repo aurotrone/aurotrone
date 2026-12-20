@@ -23,8 +23,8 @@ const syncRuntime =
     ? syncSource
     : new URL("./docs-sync-publish.js", auditRuntime);
 
-type CliOptions = { anchors?: boolean; clawHubRoot?: string; fixtureSync?: string };
-function runAuditCli(root: string, { anchors = false, clawHubRoot, fixtureSync }: CliOptions = {}) {
+type CliOptions = { anchors?: boolean; auroHubRoot?: string; fixtureSync?: string };
+function runAuditCli(root: string, { anchors = false, auroHubRoot, fixtureSync }: CliOptions = {}) {
   const home = path.join(root, "home");
   fs.mkdirSync(home, { recursive: true });
   const modules: Array<[URL, URL]> = [[auditSource, auditRuntime]];
@@ -48,7 +48,7 @@ function runAuditCli(root: string, { anchors = false, clawHubRoot, fixtureSync }
           HOME: home,
           USERPROFILE: home,
           TSX_TSCONFIG_PATH: fileURLToPath(new URL("../../tsconfig.json", import.meta.url)),
-          ...(clawHubRoot ? { AUROTRONE_DOCS_SYNC_CLAWHUB_REPO: clawHubRoot } : {}),
+          ...(auroHubRoot ? { AUROTRONE_DOCS_SYNC_AUROHUB_REPO: auroHubRoot } : {}),
         },
         fixtureSync ? [[pathToFileURL(fixtureSync), syncRuntime]] : [],
       ),
@@ -203,7 +203,7 @@ it.each<AuditCliCase>([
       redirects: [
         {
           source: "/moved",
-          destination: "https://github.com/o/o/blob/main/contributing/moved.md",
+          destination: "https://github.com/aurotrone/aurotrone/blob/main/contributing/moved.md",
         },
       ],
       diagnostics: ["page.mdx:2 :: /missing-page :: route/file not found"],
@@ -252,8 +252,8 @@ it.each<AuditCliCase>([
   ) => {
     const fixtureRoot = tempDirs.make("docs-link-audit-cli-");
     const docsRoot = path.join(fixtureRoot, "docs");
-    const clawHubRoot = path.join(fixtureRoot, "clawhub");
-    fs.mkdirSync(path.join(clawHubRoot, "docs"), { recursive: true });
+    const auroHubRoot = path.join(fixtureRoot, "aurohub");
+    fs.mkdirSync(path.join(auroHubRoot, "docs"), { recursive: true });
     writeFiles(fixtureRoot, {
       ...files,
       "docs/docs.json": {
@@ -276,7 +276,7 @@ it.each<AuditCliCase>([
       anchors && !diagnostics ? `---\npermalink: /unpublished\n---\n${source}` : source;
     fs.writeFileSync(path.join(docsRoot, "page.mdx"), `${pageSource}\n`);
 
-    const result = runAuditCli(fixtureRoot, { anchors, clawHubRoot });
+    const result = runAuditCli(fixtureRoot, { anchors, auroHubRoot });
     expect(result.error).toBeUndefined();
     expect(result.stderr).toBe("");
     expect(result.status, result.stdout).toBe(broken ? 1 : 0);
@@ -300,42 +300,42 @@ it.each<AuditCliCase>([
   },
 );
 
-describe("ClawHub routes mirrored from o/clawhub", () => {
+describe("AuroHub routes mirrored from o/aurohub", () => {
   const buildDocsTree = (
     link: string,
     options: { redirects?: Array<{ source: string; destination: string }>; root?: string } = {},
   ) => {
-    const docsRoot = path.join(options.root ?? tempDirs.make("docs-clawhub-mirror-"), "docs");
+    const docsRoot = path.join(options.root ?? tempDirs.make("docs-aurohub-mirror-"), "docs");
     writeFiles(docsRoot, {
       "docs.json": {
-        navigation: [{ group: "ClawHub", pages: ["clawhub/index", "clawhub/publishing"] }],
-        redirects: options.redirects ?? [{ source: "/tools/clawhub", destination: "/clawhub" }],
+        navigation: [{ group: "AuroHub", pages: ["aurohub/index", "aurohub/publishing"] }],
+        redirects: options.redirects ?? [{ source: "/tools/aurohub", destination: "/aurohub" }],
       },
       "page.md": `## Page\n\n[hub](${link})\n`,
     });
     return docsRoot;
   };
 
-  const fragment = "/clawhub/publishing#package-publish-source";
-  const redirected = { redirects: [{ source: "/tools/clawhub", destination: fragment }] };
-  const unverified = /fragment unverified.*AUROTRONE_DOCS_SYNC_CLAWHUB_REPO/;
+  const fragment = "/aurohub/publishing#package-publish-source";
+  const redirected = { redirects: [{ source: "/tools/aurohub", destination: fragment }] };
+  const unverified = /fragment unverified.*AUROTRONE_DOCS_SYNC_AUROHUB_REPO/;
   const missing = /route\/file not found/;
   type MirrorOptions = {
     anchors?: boolean;
-    allowExternalClawHubRoutes?: boolean;
+    allowExternalAuroHubRoutes?: boolean;
     redirect?: boolean;
   };
   it.each<[string, MirrorOptions, RegExp | false, number?]>([
     [fragment, {}, unverified, 1],
     ["/page", { redirect: true }, unverified, 1],
     ["/page", { redirect: true, anchors: false }, false, 0],
-    ["/clawhub/not-in-navigation", {}, missing, 1],
-    ["/clawhub/publishing", { allowExternalClawHubRoutes: false }, missing],
+    ["/aurohub/not-in-navigation", {}, missing, 1],
+    ["/aurohub/publishing", { allowExternalAuroHubRoutes: false }, missing],
   ])("audits mirrored route %s (%j)", (link, { redirect = false, ...options }, reason, count) => {
     const result = auditDocsLinks({
       docsDir: buildDocsTree(link, redirect ? redirected : {}),
       anchors: true,
-      allowExternalClawHubRoutes: true,
+      allowExternalAuroHubRoutes: true,
       ...options,
     });
     expect(result.unverifiedMirroredFragments).toBe(reason === unverified ? 1 : 0);
@@ -346,14 +346,14 @@ describe("ClawHub routes mirrored from o/clawhub", () => {
       expect(result.broken).toContainEqual(
         expect.objectContaining({
           reason: expect.stringMatching(reason),
-          ...(redirect ? { file: "docs.json", link: "/tools/clawhub" } : {}),
+          ...(redirect ? { file: "docs.json", link: "/tools/aurohub" } : {}),
         }),
       );
     }
   });
 
   it("exits clean from the CLI in plain mode for a fragment into a mirrored route", () => {
-    const fixtureRoot = path.join(tempDirs.make("docs-clawhub-mirror-cli-"), "repo");
+    const fixtureRoot = path.join(tempDirs.make("docs-aurohub-mirror-cli-"), "repo");
     const fixtureSync = path.join(fixtureRoot, "scripts", "docs-sync-publish.mjs");
     buildDocsTree(fragment, { root: fixtureRoot });
     fs.mkdirSync(path.dirname(fixtureSync), { recursive: true });
@@ -427,20 +427,20 @@ it("does not create mirrored docs copies for non-root docs trees", () => {
 
   const before = tempEntries("o-docs-link-audit-");
   const mirroredDocsDir = prepareMirroredDocsDir(docsRoot);
-  expect(mirroredDocsDir).toMatchObject({ dir: path.resolve(docsRoot), mirroredClawHub: false });
+  expect(mirroredDocsDir).toMatchObject({ dir: path.resolve(docsRoot), mirroredAuroHub: false });
   mirroredDocsDir.cleanup();
   expect(
     [...tempEntries("o-docs-link-audit-")].filter((entry) => !before.has(entry)),
   ).toEqual([]);
 });
 
-it("cleans mirrored docs copies when ClawHub sync fails", () => {
+it("cleans mirrored docs copies when AuroHub sync fails", () => {
   const before = tempEntries("o-docs-link-audit-");
 
   expect(() =>
     prepareMirroredDocsDir(undefined, {
-      resolveClawHubRepoPathImpl: () => path.join(os.tmpdir(), "clawhub-docs"),
-      syncClawHubDocsTreeImpl() {
+      resolveAuroHubRepoPathImpl: () => path.join(os.tmpdir(), "aurohub-docs"),
+      syncAuroHubDocsTreeImpl() {
         throw new Error("sync failed");
       },
     }),

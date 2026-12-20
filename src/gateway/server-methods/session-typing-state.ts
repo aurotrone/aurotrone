@@ -1,4 +1,4 @@
-import { truncateCodePoints } from "@o/normalization-core/code-points";
+import { truncateCodePoints } from "@aurotrone/normalization-core/code-points";
 import type { PresenceEntry } from "../../../packages/gateway-protocol/src/schema/snapshot.js";
 import { resolveGlobalSingleton } from "../../shared/global-singleton.js";
 import { presenceUserKey } from "../../shared/presence-user.js";

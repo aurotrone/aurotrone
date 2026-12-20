@@ -1,10 +1,10 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
-import { normalizeClawHubSha256Integrity } from "../infra/clawhub-integrity.js";
+} from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
+import { normalizeAuroHubSha256Integrity } from "../infra/aurohub-integrity.js";
 import { resolvePluginInstallSources, type PluginInstallSource } from "./install-channel-specs.js";
 import { BUNDLED_OFFICIAL_EXTERNAL_PLUGIN_CATALOG_ENTRIES } from "./official-external-plugin-bundled-catalogs.js";
 import {
@@ -132,7 +132,7 @@ function resolveFeedEntryInstallSources(params: {
   catalogConfig?: OfficialExternalPluginCatalogProfileConfig;
 }): PluginInstallSource[] {
   const candidates = getFeedEntryInstallCandidates(params.entry);
-  return (["npm", "clawhub"] as const).flatMap((source) => {
+  return (["npm", "aurohub"] as const).flatMap((source) => {
     const candidate = candidates.find(
       (entry) =>
         getFeedEntryCandidateSourceType(entry, params.catalogConfig) === source &&
@@ -145,11 +145,11 @@ function resolveFeedEntryInstallSources(params: {
     const expectedIntegrity =
       source === "npm"
         ? normalizeNpmExpectedIntegrity(candidate.integrity)
-        : normalizeClawHubSha256ExpectedIntegrity(candidate.integrity);
+        : normalizeAuroHubSha256ExpectedIntegrity(candidate.integrity);
     return [
       {
         source,
-        spec: source === "clawhub" ? `clawhub:${spec}` : spec,
+        spec: source === "aurohub" ? `aurohub:${spec}` : spec,
         ...(expectedIntegrity ? { expectedIntegrity } : {}),
       },
     ];
@@ -163,7 +163,7 @@ function resolveFeedEntryInstallCandidate(params: {
   const source = resolveFeedEntryInstallSources(params)[0];
   return source
     ? {
-        ...(source.source === "npm" ? { npmSpec: source.spec } : { clawhubSpec: source.spec }),
+        ...(source.source === "npm" ? { npmSpec: source.spec } : { aurohubSpec: source.spec }),
         defaultChoice: source.source,
         ...(source.expectedIntegrity ? { expectedIntegrity: source.expectedIntegrity } : {}),
       }
@@ -185,9 +185,9 @@ export function resolveOfficialExternalPluginInstallSources(
   return candidates.length > 0 ? candidates : resolvePluginInstallSources(install);
 }
 
-function normalizeClawHubSha256ExpectedIntegrity(value: unknown): string | undefined {
+function normalizeAuroHubSha256ExpectedIntegrity(value: unknown): string | undefined {
   const integrity = normalizeOptionalString(value);
-  return integrity ? (normalizeClawHubSha256Integrity(integrity) ?? undefined) : undefined;
+  return integrity ? (normalizeAuroHubSha256Integrity(integrity) ?? undefined) : undefined;
 }
 
 function normalizeNpmExpectedIntegrity(value: unknown): string | undefined {
@@ -261,7 +261,7 @@ export function resolveOfficialExternalPluginInstall(
   }
   const manifest = getOfficialExternalPluginCatalogManifest(entry);
   const install = manifest?.install;
-  const clawhubSpec = normalizeOptionalString(install?.clawhubSpec);
+  const aurohubSpec = normalizeOptionalString(install?.aurohubSpec);
   const manifestNpmSpec = normalizeOptionalString(install?.npmSpec);
   const localPath = normalizeOptionalString(install?.localPath);
   const candidateInstall = resolveFeedEntryInstallCandidate({
@@ -278,15 +278,15 @@ export function resolveOfficialExternalPluginInstall(
   const hasFeedInstallCandidates = getFeedEntryInstallCandidateRecords(entry).length > 0;
   const npmSpec =
     manifestNpmSpec ??
-    (hasFeedInstallCandidates || clawhubSpec ? undefined : normalizeOptionalString(entry.name));
+    (hasFeedInstallCandidates || aurohubSpec ? undefined : normalizeOptionalString(entry.name));
   const defaultChoice =
     normalizePluginInstallDefaultChoice(install?.defaultChoice) ??
-    (npmSpec ? "npm" : clawhubSpec ? "clawhub" : localPath ? "local" : undefined);
-  if (!clawhubSpec && !npmSpec && !localPath) {
+    (npmSpec ? "npm" : aurohubSpec ? "aurohub" : localPath ? "local" : undefined);
+  if (!aurohubSpec && !npmSpec && !localPath) {
     return null;
   }
   return {
-    ...(clawhubSpec ? { clawhubSpec } : {}),
+    ...(aurohubSpec ? { aurohubSpec } : {}),
     ...(npmSpec ? { npmSpec } : {}),
     ...(localPath ? { localPath } : {}),
     ...(defaultChoice ? { defaultChoice } : {}),

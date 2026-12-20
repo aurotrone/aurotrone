@@ -44,7 +44,7 @@ These apply to docs and to help text longer than two sentences.
 ## Capitalization
 
 - Use sentence case for headings, titles, labels, and buttons: “Copy public link”, “Getting started”.
-- Capitalize product names as the glossary writes them: Aurotrone, Gateway, Control UI, ClawHub.
+- Capitalize product names as the glossary writes them: Aurotrone, Gateway, Control UI, AuroHub.
 - Names of pages and controls keep their on-screen capitalization: Settings, Labs, Models.
 
 ## Punctuation and typography

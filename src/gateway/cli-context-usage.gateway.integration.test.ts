@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it } from "vitest";
 import { withinTest } from "../../test/helpers/promise.js";
 import { testing as cliBackends } from "../agents/cli-backends.test-support.js";

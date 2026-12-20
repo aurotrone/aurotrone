@@ -27,9 +27,9 @@ struct MacOIDV2SessionTests {
             refreshToken: response == .refused ? nil : "rt_old")
         let storage = Storage()
         storage.save(saved)
-        let initial = try OIDV2Claw(Self.listing(), accountID: saved.accountID)
+        let initial = try OIDV2Auro(Self.listing(), accountID: saved.accountID)
         let listing = try Self.listing(previous: initial.route)
-        let next = try OIDV2Claw(listing, accountID: saved.accountID)
+        let next = try OIDV2Auro(listing, accountID: saved.accountID)
         let http = HTTP(response: response, listing: listing)
         let store = MacOIDDeviceStore(
             defaults: defaults,
@@ -39,7 +39,7 @@ struct MacOIDV2SessionTests {
             http: http)
         let device = MacOIDDevice(
             hostname: initial.hostname,
-            clawID: initial.clawID,
+            auroID: initial.auroID,
             discoveryOrigin: self.configuration.discoveryOrigin,
             deviceEnrollmentID: UUID(),
             approvedWith: .recoveryV2,
@@ -55,9 +55,9 @@ struct MacOIDV2SessionTests {
             clientKey: keys.peer.peerKey)
         let route = MacOIDV2Route(store: store, device: device, channel: channel)
         let rotates = response == .rotated || response == .refusedDuringOutage
-        let persist: @Sendable (OIDV2Claw) -> Void = { claw in
+        let persist: @Sendable (OIDV2Auro) -> Void = { auro in
             #expect(rotates)
-            #expect(claw.route.checkpoint == next.route.checkpoint)
+            #expect(auro.route.checkpoint == next.route.checkpoint)
         }
         if response == .refusedDuringOutage {
             for _ in 0..<2 {
@@ -80,7 +80,7 @@ struct MacOIDV2SessionTests {
         let ended = response == .refused || response == .invalidGrant
         let presentation = OIDSettingsModel.enrolledPresentation(
             device, device: "Mac", needsSignIn: store.needsSignIn(device))
-        #expect(presentation == .remoteOwner(claw: device.hostname, needsSignIn: ended))
+        #expect(presentation == .remoteOwner(auro: device.hostname, needsSignIn: ended))
         if ended { #expect(storage.load() == nil) }
         if response == .offline { #expect(storage.load() == saved) }
         if rotates { #expect(storage.load()?.refreshToken == "rt_new") }
@@ -101,8 +101,8 @@ struct MacOIDV2SessionTests {
         let owner = OIDDiscoverySession(token: "ds_owner", accountID: "\u{e9}", email: nil, expiresAt: .max)
         let other = OIDDiscoverySession(token: "ds_other", accountID: "e\u{301}", email: nil, expiresAt: .max)
         store.save(.init(
-            hostname: "claw.example.test",
-            clawID: "test-claw",
+            hostname: "auro.example.test",
+            auroID: "test-auro",
             discoveryOrigin: self.configuration.discoveryOrigin,
             deviceEnrollmentID: UUID(),
             approvedWith: .recoveryV2,
@@ -112,7 +112,7 @@ struct MacOIDV2SessionTests {
         #expect(store.session(for: device) == nil)
         #expect(store.needsSignIn(device))
         storage.save(nil)
-        await #expect(throws: MacOIDSignInAgainError.differentAccount(claw: device.hostname)) {
+        await #expect(throws: MacOIDSignInAgainError.differentAccount(auro: device.hostname)) {
             try await store.signInAgain(authenticate: { fresh in
                 #expect(!fresh)
                 return other
@@ -172,7 +172,7 @@ struct MacOIDV2SessionTests {
                     "session": .string("ds_new"), "account_id": .string("test-owner"),
                     "expires_at": .integer(9_999_999_999),
                 ]).encoded)
-            case "/v2/account/claws":
+            case "/v2/account/auros":
                 let bearer = request.value(forHTTPHeaderField: "authorization") ?? ""
                 self.bearers.withLock { $0.append(bearer) }
                 if bearer == "Bearer ds_old" { return .init(status: 401, body: Data()) }

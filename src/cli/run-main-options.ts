@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Command as CommanderCommand, Option as CommanderOption } from "commander";
 import { FLAG_TERMINATOR, isValueToken } from "../infra/cli-root-options.js";
 import { normalizeRootNoColorArgv } from "./argv.js";

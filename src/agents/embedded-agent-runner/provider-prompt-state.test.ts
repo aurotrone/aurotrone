@@ -1,7 +1,7 @@
 import { deepStrictEqual } from "node:assert";
 import { hash } from "node:crypto";
-import { responsesPromptObserver } from "@o/ai/internal/openai";
-import * as cjk from "@o/normalization-core/cjk-chars";
+import { responsesPromptObserver } from "@aurotrone/ai/internal/openai";
+import * as cjk from "@aurotrone/normalization-core/cjk-chars";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import {
   createAssistantMessageEventStream,
@@ -32,7 +32,7 @@ import {
 import { estimateProjectedRequestTokenPressure } from "./run/preemptive-compaction.js";
 import { applySessionForkRequest } from "./session-fork-request.js";
 
-vi.mock("@o/normalization-core/cjk-chars", async (importOriginal) => {
+vi.mock("@aurotrone/normalization-core/cjk-chars", async (importOriginal) => {
   const actual = await importOriginal<typeof cjk>();
   return { ...actual, estimateStringTokenPressure: vi.fn(actual.estimateStringTokenPressure) };
 });

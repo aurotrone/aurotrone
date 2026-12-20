@@ -14,7 +14,7 @@ Extract readable article content from local HTML web fetch responses.
 
 ## Distribution
 
-- Package: `@o/web-readability-plugin`
+- Package: `@aurotrone/web-readability-plugin`
 - Install route: included in Aurotrone
 
 ## Surface

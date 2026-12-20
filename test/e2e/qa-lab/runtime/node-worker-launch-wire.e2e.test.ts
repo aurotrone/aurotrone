@@ -4,7 +4,7 @@ import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { GatewayClient } from "o/plugin-sdk/gateway-runtime";
 import { redactSensitiveText } from "o/plugin-sdk/logging-core";
 import { describe, expect, it, onTestFailed } from "vitest";

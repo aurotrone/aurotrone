@@ -2,7 +2,7 @@ import type {
   CanvasDocumentViewResult,
   SessionsFilesAssetsResult,
   SessionsFilesPreviewResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ApplicationContext } from "../../../app/context.ts";
 import { bumpCanvasWidgetFrameConnectionGeneration } from "../../../lib/chat/canvas-widget-frame-generation.ts";

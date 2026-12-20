@@ -3,7 +3,7 @@ import { once } from "node:events";
 import { createServer } from "node:http";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { getEventStreamCompletion } from "@o/ai/internal/runtime";
+import { getEventStreamCompletion } from "@aurotrone/ai/internal/runtime";
 import { cleanupSessionResources } from "../../packages/ai/src/session-resources.ts";
 import { createOpenAIResponsesTransportStreamFn } from "../../packages/ai/src/transports/openai-responses-client.ts";
 import { admitProviderRateLimitStream } from "../../src/llm/provider-rate-limit-stream.ts";

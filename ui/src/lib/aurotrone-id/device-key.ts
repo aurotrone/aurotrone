@@ -54,8 +54,8 @@ async function generateOwnerDeviceKey(): Promise<{
   return { pair, signer: await toSigner(pair) };
 }
 
-export async function loadOwnerDeviceSigner(clawId: string): Promise<StatementSigner | undefined> {
-  const pair = await run<StoredDeviceKey | undefined>("readonly", (store) => store.get(clawId));
+export async function loadOwnerDeviceSigner(auroId: string): Promise<StatementSigner | undefined> {
+  const pair = await run<StoredDeviceKey | undefined>("readonly", (store) => store.get(auroId));
   return pair ? await toSigner(pair) : undefined;
 }
 
@@ -77,12 +77,12 @@ async function retainKey(key: string): Promise<StatementSigner> {
   }
 }
 
-export async function loadMailboxPeerSigner(clawId: string): Promise<StatementSigner> {
-  return await retainKey(`${clawId}:mailbox`);
+export async function loadMailboxPeerSigner(auroId: string): Promise<StatementSigner> {
+  return await retainKey(`${auroId}:mailbox`);
 }
 
-export async function ensureOwnerDeviceSigner(clawId: string): Promise<StatementSigner> {
-  return await retainKey(clawId);
+export async function ensureOwnerDeviceSigner(auroId: string): Promise<StatementSigner> {
+  return await retainKey(auroId);
 }
 
 export function announceOwnerDeviceKey(): void {

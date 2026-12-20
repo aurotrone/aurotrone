@@ -1,14 +1,14 @@
-import { ProcSafeError } from "@o/proc-safe/errors";
-import type { ProcessSnapshot } from "@o/proc-safe/inspect";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
+import type { ProcessSnapshot } from "@aurotrone/proc-safe/inspect";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const native = vi.hoisted(() => ({ census: vi.fn(), command: vi.fn(), identity: vi.fn() }));
-vi.mock("@o/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/identity")>()),
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/identity")>()),
   readProcessIdentity: native.identity,
 }));
-vi.mock("@o/proc-safe/inspect", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/inspect")>()),
+vi.mock("@aurotrone/proc-safe/inspect", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/inspect")>()),
   listProcesses: native.census,
   readProcessCommand: native.command,
 }));

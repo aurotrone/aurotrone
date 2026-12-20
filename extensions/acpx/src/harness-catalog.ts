@@ -2,7 +2,7 @@ import {
   createAcpRuntime,
   type AcpSessionRecord,
   type InspectAgentModelsOptions,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import type { ModelCatalogEntry } from "o/plugin-sdk/agent-runtime";
 import type { OPluginApi } from "../runtime-api.js";
 import { readAcpSelectOption } from "./harness-config-option.js";

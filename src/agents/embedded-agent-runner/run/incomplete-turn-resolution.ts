@@ -1,8 +1,8 @@
-import { hasOnlyAssistantReasoningContent } from "@o/ai/internal/shared";
+import { hasOnlyAssistantReasoningContent } from "@aurotrone/ai/internal/shared";
 import {
   isProviderRefusalAssistantError,
   REASONING_DISABLED_ERROR_CODE,
-} from "@o/llm-core/diagnostics";
+} from "@aurotrone/llm-core/diagnostics";
 import { getReplyPayloadMetadata } from "../../../auto-reply/reply-payload.js";
 import { formatErrorMessage } from "../../../infra/errors.js";
 import { classifyGatewayStorageFailure } from "../../../infra/sqlite-error-diagnostics.js";

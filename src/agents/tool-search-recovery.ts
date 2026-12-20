@@ -1,8 +1,8 @@
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeStringEntries,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { redactRegisteredSecretValues } from "../logging/secret-redaction-registry.js";
 import type { JsonSchemaValidationError } from "../plugins/schema-validator.js";
 import { levenshteinDistance } from "../shared/levenshtein-distance.js";

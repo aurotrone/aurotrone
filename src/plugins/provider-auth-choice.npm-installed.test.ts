@@ -66,7 +66,7 @@ it.each([
     fs.mkdirSync(workspaceDir, { recursive: true });
     const npmConfig = path.join(root, "npmrc");
     fs.writeFileSync(npmConfig, "");
-    const packageName = `@o/${pluginId}-provider`;
+    const packageName = `@aurotrone/${pluginId}-provider`;
     const methods = pluginId === "moonshot" ? ["api-key", "api-key-cn"] : ["api-key"];
     const choices = methods.map((method) => ({
       provider: pluginId,

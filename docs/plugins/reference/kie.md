@@ -14,7 +14,7 @@ Adds Kie model provider support to O.
 
 ## Distribution
 
-- Package: `@o/kie-provider`
+- Package: `@aurotrone/kie-provider`
 - Install route: included in Aurotrone
 
 ## Surface

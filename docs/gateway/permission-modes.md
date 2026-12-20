@@ -76,7 +76,7 @@ When a session uses **Agent default**, the Control UI permission picker shows th
 When a regular agent delegates a persistent change through its `aurotrone` tool,
 the host applies the requesting run's effective permission policy to the exact
 proposed operation. Explicit Full access supplies advance consent for the
-session's permitted changes, including non-ClawHub plugin sources and declared
+session's permitted changes, including non-AuroHub plugin sources and declared
 capabilities. These decisions are recorded as automatic, not as human clicks.
 Consent is recorded only for an authenticated explicit selection and is bound to
 that session incarnation. Configured new-session defaults and remembered native

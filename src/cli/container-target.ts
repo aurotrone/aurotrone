@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { isIP } from "node:net";
-import { expectDefined } from "@o/normalization-core";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { getPrimaryCommand, rewriteUpdateFlagArgv } from "./argv.js";
 import { scanCliRootOptions } from "./root-option-scan.js";
 import { takeCliRootOptionValue } from "./root-option-value.js";

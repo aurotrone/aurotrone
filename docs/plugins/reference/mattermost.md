@@ -14,8 +14,8 @@ Aurotrone Mattermost channel plugin.
 
 ## Distribution
 
-- Package: `@o/mattermost`
-- Install route: npm or ClawHub: `@o/mattermost`
+- Package: `@aurotrone/mattermost`
+- Install route: npm or AuroHub: `@aurotrone/mattermost`
 
 ## Surface
 

@@ -524,7 +524,7 @@ describe("loadOPlugins", () => {
       path.join(pluginRoot, "package.json"),
       JSON.stringify(
         {
-          name: "@o/discord",
+          name: "@aurotrone/discord",
           version: "1.0.0",
           type: "module",
           aurotrone: { extensions: ["./index.js"] },
@@ -868,7 +868,7 @@ describe("loadOPlugins", () => {
   it("preserves package.json metadata for bundled memory plugins", () => {
     const registry = loadBundledMemoryPluginRegistry({
       packageMeta: {
-        name: "@o/memory-core",
+        name: "@aurotrone/memory-core",
         version: "1.2.3",
         description: "Memory plugin package",
       },

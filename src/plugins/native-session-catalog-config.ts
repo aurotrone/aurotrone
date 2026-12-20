@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import catalogs from "../../scripts/lib/native-session-catalogs.json" with { type: "json" };
 import type { OConfig } from "../config/types.o.js";
 import type { PluginManifestNativeSessionCatalogSetup } from "./manifest-types.js";

@@ -1,8 +1,8 @@
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   hasAgentRosterProperty,
   type ListedAgentEntry,

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { decodeMountInfoPath } from "@o/normalization-core/mountinfo-path";
+import { decodeMountInfoPath } from "@aurotrone/normalization-core/mountinfo-path";
 import { hasErrnoCode } from "../infra/errno.js";
 
 function readDevice(file: string): string {

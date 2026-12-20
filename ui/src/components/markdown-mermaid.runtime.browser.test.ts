@@ -1,4 +1,4 @@
-import { renderMermaidSvg } from "@o/mermaid-renderer";
+import { renderMermaidSvg } from "@aurotrone/mermaid-renderer";
 import { afterAll, expect, it } from "vitest";
 import { parsePassiveSvg, renderSvg, theme } from "./markdown-mermaid.test-support.ts";
 

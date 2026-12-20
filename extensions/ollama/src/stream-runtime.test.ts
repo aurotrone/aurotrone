@@ -1,5 +1,5 @@
 /// <reference lib="esnext.array" />
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createAssistantMessageEventStream } from "o/plugin-sdk/llm";
 import type { AssistantMessage, AssistantMessageEvent, Model } from "o/plugin-sdk/llm";
 import { withProviderAcceptanceObserver } from "o/plugin-sdk/provider-transport-runtime";

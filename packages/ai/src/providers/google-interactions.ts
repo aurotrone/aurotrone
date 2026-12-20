@@ -1,10 +1,10 @@
-import { omitNullRequestHeaders } from "@o/llm-core";
-import { asNonNegativeInteger } from "@o/normalization-core/number-coercion";
+import { omitNullRequestHeaders } from "@aurotrone/llm-core";
+import { asNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
 import {
   asOptionalRecord,
   asRecord,
   readStringField,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import { getEnvApiKey } from "../env-api-keys.js";
 import { getAiTransportHost, resolveAiTransportHeaderSentinels } from "../host.js";
 import { applyProviderReportedUsageCost, calculateCost } from "../model-utils.js";

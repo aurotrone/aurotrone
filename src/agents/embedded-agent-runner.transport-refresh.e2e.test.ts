@@ -1,7 +1,7 @@
 // oxfmt-ignore
 import { usePreparedModelRuntimeHarness } from "./prepared-model-runtime.test-harness.js";
-import { createApiRegistry, createNodeLlmRuntime } from "@o/ai";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
+import { createApiRegistry, createNodeLlmRuntime } from "@aurotrone/ai";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
 import { Type } from "typebox";
 import { beforeEach, expect, it, vi } from "vitest";
 import { sseResponse } from "../../packages/ai/src/providers/provider-stream.test-support.js";

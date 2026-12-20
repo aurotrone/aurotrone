@@ -1,5 +1,5 @@
-import type { SessionParticipantIdentity } from "@o/gateway-protocol";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import type { SessionParticipantIdentity } from "@aurotrone/gateway-protocol";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { createMemo, For, Show } from "solid-js";
 import type { AgentIdentityResult, GatewaySessionRow } from "../../api/types.ts";
 import { Checkbox } from "../../components/solid/checkbox.tsx";

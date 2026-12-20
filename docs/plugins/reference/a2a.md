@@ -14,7 +14,7 @@ A2A v1.0 Agent-to-Agent protocol channel plugin.
 
 ## Distribution
 
-- Package: `@o/a2a`
+- Package: `@aurotrone/a2a`
 - Install route: included in Aurotrone
 
 ## Surface

@@ -1,18 +1,18 @@
 {
-  "name": "@o/zai-provider",
+  "name": "@aurotrone/zai-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Z.AI provider plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/zai-provider",
-      "npmSpec": "@o/zai-provider",
+      "aurohubSpec": "aurohub:@aurotrone/zai-provider",
+      "npmSpec": "@aurotrone/zai-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.6.9"
     },
@@ -24,12 +24,12 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   }
 }

@@ -50,7 +50,7 @@ const managedPlugin = (
   stateDir: string,
   pluginId: string,
   version: string,
-  packageName = `@o/${pluginId}`,
+  packageName = `@aurotrone/${pluginId}`,
 ) => writeManagedNpmPlugin({ stateDir, packageName, pluginId, version });
 
 function createPluginCandidate(stateDir: string, pluginId: string): PluginCandidate {
@@ -70,7 +70,7 @@ function createPluginCandidate(stateDir: string, pluginId: string): PluginCandid
 }
 
 function managedGeneration(stateDir: string, version = "2026.7.1") {
-  const packageName = "@o/discord";
+  const packageName = "@aurotrone/discord";
   const npmDir = path.join(stateDir, "npm");
   const packageDir = (generationKey: string) =>
     path.join(
@@ -164,8 +164,8 @@ describe("plugin index install records store", () => {
     const records = {
       twitch: {
         source: "npm" as const,
-        spec: "@o/plugin-twitch@1.0.0",
-        installPath: "plugins/npm/@o/plugin-twitch",
+        spec: "@aurotrone/plugin-twitch@1.0.0",
+        installPath: "plugins/npm/@aurotrone/plugin-twitch",
       },
     };
     const env = { ...process.env, AUROTRONE_STATE_DIR: stateDir };
@@ -202,7 +202,7 @@ describe("plugin index install records store", () => {
     managedPlugin(stateDir, "discord", "2026.5.2");
     const record: PluginInstallRecord = {
       source: "npm",
-      spec: "@o/discord@beta",
+      spec: "@aurotrone/discord@beta",
       installPath: customInstallPath,
       integrity: "sha512-persisted",
     };
@@ -242,7 +242,7 @@ describe("plugin index install records store", () => {
     await seedRecords(stateDir, {
       discord: {
         source: "npm",
-        spec: "@o/discord@latest",
+        spec: "@aurotrone/discord@latest",
         installPath: stalePackageDir.replace(stateDir, stateDir.toUpperCase()),
         resolvedName: packageName,
         resolvedVersion: "2026.6.4",
@@ -266,7 +266,7 @@ describe("plugin index install records store", () => {
       stateDir,
       {
         codex: {
-          ...npmRecord("@o/codex", "2026.5.16-beta.1", codexDir),
+          ...npmRecord("@aurotrone/codex", "2026.5.16-beta.1", codexDir),
           integrity: "sha512-stale",
           shasum: "stale",
           installedAt: "2026-05-16T01:42:54.609Z",
@@ -277,7 +277,7 @@ describe("plugin index install records store", () => {
     );
 
     expectObjectFields((await loadInstalledPluginIndexInstallRecords({ stateDir })).codex, {
-      ...npmRecord("@o/codex", "2026.5.18-beta.1", codexDir),
+      ...npmRecord("@aurotrone/codex", "2026.5.18-beta.1", codexDir),
       integrity: undefined,
       shasum: undefined,
       installedAt: undefined,

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { resolveDefaultAgentId } from "../../agents/agent-scope-config.js";
 import { MemoryFlushToolsUnavailableError } from "../../agents/agent-tools.memory-flush.js";
 import { resolveBootstrapWarningSignaturesSeen } from "../../agents/bootstrap-budget.js";

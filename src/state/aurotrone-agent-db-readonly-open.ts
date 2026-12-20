@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import type { DatabaseSync } from "node:sqlite";
 import { isMainThread } from "node:worker_threads";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { isDeletedAgentDatabasePath } from "../infra/agent-database-readers.js";
 import { assertEngineStoreExecutionAllowed } from "../infra/database-engine/admission-scope.js";
 import { observeConnection } from "../infra/database-engine/observation.js";

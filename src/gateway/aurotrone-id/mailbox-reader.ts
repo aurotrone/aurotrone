@@ -24,13 +24,13 @@ export type MailboxSink = {
 
 type ReaderLogger = { info: (message: string) => void; warn: (message: string) => void };
 
-export function createMailboxSink(owner: OIdAuthority, clawId: string): MailboxSink {
+export function createMailboxSink(owner: OIdAuthority, auroId: string): MailboxSink {
   return {
     submit: (statement) => owner.submit(statement, "mailbox"),
     redeem: (redemption, sender) => owner.redeem(redemption, sender),
     redeemNode: (redemption) => owner.redeemNode(redemption),
     memberBrowserRequest: (message) => owner.memberBrowserRequest(message),
-    saveCursor: (cursor) => owner.recordDiscovery({ mailbox_cursor: cursor }, clawId),
+    saveCursor: (cursor) => owner.recordDiscovery({ mailbox_cursor: cursor }, auroId),
   };
 }
 
@@ -98,7 +98,7 @@ export async function applyMailboxMessage(
 }
 
 export function startMailboxReader(params: {
-  clawId: string;
+  auroId: string;
   client: DiscoveryClient;
   sink: MailboxSink;
   cursor: string | null;
@@ -115,7 +115,7 @@ export function startMailboxReader(params: {
     while (!controller.signal.aborted) {
       try {
         const batch = await params.client.receiveMail(
-          params.clawId,
+          params.auroId,
           cursor,
           MAILBOX_MAX_WAIT_SECONDS,
           controller.signal,
@@ -159,7 +159,7 @@ export function startMailboxReader(params: {
           );
         }
         if (batch.messages.length > 0 && !controller.signal.aborted) {
-          await params.client.ackMail(params.clawId, batch.cursor);
+          await params.client.ackMail(params.auroId, batch.cursor);
           await params.sink.saveCursor(batch.cursor);
         }
         cursor = batch.cursor;

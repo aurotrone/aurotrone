@@ -1,5 +1,5 @@
-import { readByteStreamWithLimit } from "@o/media-core/read-byte-stream-with-limit";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { readByteStreamWithLimit } from "@aurotrone/media-core/read-byte-stream-with-limit";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { withGatewayServiceRebindCapture } from "../../daemon/service-rebind.js";
 import { withGatewayServiceUpdateAuthority } from "../../daemon/service-update-authority.js";
 import { resolveOPackageRoot } from "../../infra/o-root.js";

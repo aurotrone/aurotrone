@@ -1,4 +1,4 @@
-import { coerceErrorMessage } from "@o/normalization-core";
+import { coerceErrorMessage } from "@aurotrone/normalization-core";
 import { resolveAgentMainSessionKey } from "../config/sessions/main-session.js";
 import type {
   TemplateInstallEvent,

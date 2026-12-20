@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { resolveProviderThinkingLevel, type ThinkLevel } from "../../auto-reply/thinking.js";
 import type { OConfig } from "../../config/types.o.js";
 import type { ResolvedCliBackend } from "../cli-backends.js";

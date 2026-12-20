@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { OConfig } from "../config/types.o.js";
-import { normalizeClawHubSha256Integrity } from "../infra/clawhub-integrity.js";
+import { normalizeAuroHubSha256Integrity } from "../infra/aurohub-integrity.js";
 import { projectTemplateAddPlan } from "./gateway-plan-projection.js";
 import { packageInstallPlan } from "./packages.test-support.js";
 
@@ -13,14 +13,14 @@ function addPlan() {
   const plan = packageInstallPlan([
     {
       kind: "skill",
-      source: "clawhub",
+      source: "aurohub",
       ref: "triage",
       version: "1.0.0",
       integrity: oldIntegrity,
     },
   ]);
   plan.template.packageRoot = root;
-  plan.template.manifestPath = `${root}/CLAW.md`;
+  plan.template.manifestPath = `${root}/AURO.md`;
   plan.actions[0]!.digest = oldIntegrity;
   return plan;
 }
@@ -34,10 +34,10 @@ describe("Template skill artifact review", () => {
     expect(projected.actions[0]?.effect).toEqual({
       type: "skill-package",
       desired: {
-        source: "clawhub",
+        source: "aurohub",
         ref: "triage",
         version: "1.0.0",
-        integrity: normalizeClawHubSha256Integrity(oldIntegrity),
+        integrity: normalizeAuroHubSha256Integrity(oldIntegrity),
       },
     });
     expect(JSON.stringify(projected)).not.toContain(root);
@@ -56,7 +56,7 @@ describe("Template skill artifact review", () => {
     );
 
     const mismatched = addPlan();
-    mismatched.actions[0]!.target = "clawhub:other@1.0.0";
+    mismatched.actions[0]!.target = "aurohub:other@1.0.0";
     expect(projectTemplateAddPlan(mismatched, root, [], addConfig).blockers).toContainEqual(
       expect.objectContaining({ code: "effect_disclosure_unavailable" }),
     );

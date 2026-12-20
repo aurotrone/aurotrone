@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it } from "vitest";
 import {
   COLD_RUNNER_HTTP_TEST_TIMEOUT_MS,

@@ -14,7 +14,7 @@ Adds Together model provider support to O.
 
 ## Distribution
 
-- Package: `@o/together-provider`
+- Package: `@aurotrone/together-provider`
 - Install route: included in Aurotrone
 
 ## Surface

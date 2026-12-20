@@ -1,6 +1,6 @@
 await vi.hoisted(() => import("./launchd-ancestry.test-support.js"));
 import { PassThrough } from "node:stream";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { withEnvAsync } from "../test-utils/env.js";
 import { GATEWAY_SERVICE_KIND, GATEWAY_SERVICE_MARKER } from "./constants.js";

@@ -1,5 +1,5 @@
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isGatewayProtocolResponseError } from "../../../packages/gateway-client/src/protocol-request.js";
 import {
   classifyGatewayConnectFailure,

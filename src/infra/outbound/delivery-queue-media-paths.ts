@@ -1,6 +1,6 @@
 import path from "node:path";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { hasNonEmptyString as isNonEmptyMediaSource } from "@o/normalization-core/string-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { hasNonEmptyString as isNonEmptyMediaSource } from "@aurotrone/normalization-core/string-coerce";
 import type { ReplyPayload } from "../../auto-reply/types.js";
 import { resolveDeliveryQueueMediaDir } from "../../config/paths.js";
 

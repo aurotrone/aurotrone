@@ -1,10 +1,10 @@
 {
-  "name": "@o/requesty-provider",
+  "name": "@aurotrone/requesty-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Requesty provider plugin.",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

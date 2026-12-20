@@ -34,7 +34,7 @@ afterEach(() => {
 });
 
 function writePackage(packagePath: string, channel: PluginPackageChannel) {
-  writeJsonFile(packagePath, { name: "@o/matrix", aurotrone: { channel } });
+  writeJsonFile(packagePath, { name: "@aurotrone/matrix", aurotrone: { channel } });
 }
 
 function fixture(channel: PluginPackageChannel) {

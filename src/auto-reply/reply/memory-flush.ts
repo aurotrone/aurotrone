@@ -1,11 +1,11 @@
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { estimateMessagesTokens } from "../../agents/compaction-planning.js";
 import type { AgentMessage } from "../../agents/runtime/index.js";
 import { resolveFreshSessionTotalTokens, type SessionEntry } from "../../config/sessions.js";
 import type { TranscriptTokenEstimate } from "./agent-runner-memory-transcript-context.js";
 
-export { resolveCompactionThreshold } from "@o/ai/internal/shared";
+export { resolveCompactionThreshold } from "@aurotrone/ai/internal/shared";
 
 export function resolveProjectedPromptTokens(
   persistedPromptTokens: number | undefined,

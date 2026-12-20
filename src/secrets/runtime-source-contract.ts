@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AuthProfileStore } from "../agents/auth-profiles/types.js";
 import { compareCatalogInputs } from "../config/model-runtime-inputs.js";
 import { serializeConfigResolutionFacts } from "../config/resolution-facts.js";

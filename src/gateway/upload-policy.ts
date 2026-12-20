@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { ErrorCodes, errorShape } from "../../packages/gateway-protocol/src/index.js";
 import type { OConfig } from "../config/types.o.js";
 import { readOperatorToolGatewayAuthority } from "./operator-tool-gateway-authority.js";

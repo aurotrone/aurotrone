@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { isHostPluginApprovalMethod } from "../infra/approval-gateway-runtime-methods.js";
 import { roleScopesAllow } from "../shared/operator-scope-compat.js";
 import { matchesOperatorApprovalReviewerBinding } from "./operator-approval-reviewer-binding.js";

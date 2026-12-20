@@ -172,7 +172,7 @@ it("revalidates artifact identity after a transient metadata retry", async () =>
 
 it("verifies already-published registry bytes alongside qualified publishers in a mixed roster", async () => {
   const parent = await fixture("direct", "existing-package");
-  await expect(parent.verify("@o/existing", version, "beta")).resolves.toEqual({
+  await expect(parent.verify("@aurotrone/existing", version, "beta")).resolves.toEqual({
     disposition: "published",
   });
   await expect(parent.verify(packageName, version, "beta")).resolves.toEqual({
@@ -265,7 +265,7 @@ it("retains explicit authentication deferrals without fabricating a published di
       verification: "operator-deferred-auth",
       packageName,
       version,
-      evidence: "https://github.com/o/o/actions/runs/12/job/34",
+      evidence: "https://github.com/aurotrone/aurotrone/actions/runs/12/job/34",
     }),
   );
   expect(result.requests.some((url) => url.startsWith("https://registry.npmjs.org/"))).toBe(true);

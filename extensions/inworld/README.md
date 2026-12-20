@@ -5,7 +5,7 @@ Official Aurotrone plugin for Inworld.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/inworld-speech
+aurotrone plugins install @aurotrone/inworld-speech
 aurotrone gateway restart
 ```
 

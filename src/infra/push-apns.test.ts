@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import http2 from "node:http2";
 import net from "node:net";
 import path from "node:path";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDeferred, withTestTimeout } from "../../test/helpers/promise.js";

@@ -1,4 +1,4 @@
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 
 const EPOCH_MILLISECONDS_THRESHOLD = 1_000_000_000_000;
 

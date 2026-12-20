@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { redactSensitiveUrl } from "@o/net-policy/redact-sensitive-url";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { redactSensitiveUrl } from "@aurotrone/net-policy/redact-sensitive-url";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { stylePromptMessage } from "../../packages/terminal-core/src/prompt-style.js";
 import { formatCliCommand } from "../cli/command-format.js";
 import {

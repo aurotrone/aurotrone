@@ -1,4 +1,4 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { getRuntimeConfig } from "../../../config/config.js";
 import { runWithoutOwnedSessionTranscriptWrites } from "../../../config/sessions/transcript-write-context-store.js";
 import type { OConfig } from "../../../config/types.o.js";

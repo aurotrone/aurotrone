@@ -1,5 +1,5 @@
 import { performance } from "node:perf_hooks";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import { captureRuntimeConfigAsyncReader } from "../config/io.runtime.js";
 import {

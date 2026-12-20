@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { uuidv7 } from "../../packages/agent-core/src/harness/session/uuid.js";
 import type { AdmittedRunOperatorAuthority } from "../agents/admitted-run-context.js";
 import { resolveAgentEntry, tryResolveAmbientOwnerAgentId } from "../agents/agent-scope-config.js";

@@ -1,4 +1,4 @@
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import type { SchemaContract } from "../../../packages/gateway-protocol/src/schema-contract.js";
 import type { SessionToolOverrides as ProtocolSessionToolOverrides } from "../../../packages/gateway-protocol/src/schema/sessions-row.js";
 

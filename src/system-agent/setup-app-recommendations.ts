@@ -1,9 +1,9 @@
-import { extractBalancedJsonPrefix, safeParseJson } from "@o/normalization-core";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { extractBalancedJsonPrefix, safeParseJson } from "@aurotrone/normalization-core";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import pLimit from "p-limit";
 import { z } from "zod";
-import { searchClawHubSkills } from "../infra/clawhub-skills.js";
+import { searchAuroHubSkills } from "../infra/aurohub-skills.js";
 import type { InstalledApp, InstalledAppsResult } from "../infra/installed-apps.js";
 import {
   getOfficialExternalPluginCatalogManifest,
@@ -20,15 +20,15 @@ import { monotonicNow } from "../shared/monotonic-time.js";
 import type { OnboardingRecommendationMatch } from "../state/onboarding-recommendations.js";
 import { completeSetupInference } from "./setup-inference.js";
 
-const CLAWHUB_SEARCH_CONCURRENCY = 4;
-const CLAWHUB_SEARCH_LIMIT = 3;
-const CLAWHUB_SEARCH_TIMEOUT_MS = 5_000;
-const CLAWHUB_SEARCH_TOTAL_BUDGET_MS = 20_000;
+const AUROHUB_SEARCH_CONCURRENCY = 4;
+const AUROHUB_SEARCH_LIMIT = 3;
+const AUROHUB_SEARCH_TIMEOUT_MS = 5_000;
+const AUROHUB_SEARCH_TOTAL_BUDGET_MS = 20_000;
 const CANDIDATE_SOURCE_ORDER: Record<SetupAppCandidateSource, number> = {
   "official-plugin": 0,
   "official-channel": 1,
   "official-provider": 2,
-  "clawhub-skill": 3,
+  "aurohub-skill": 3,
 };
 
 type SetupAppInventoryItem = Pick<InstalledApp, "label" | "bundleId">;
@@ -136,7 +136,7 @@ function entryMatch(
 
 function officialCandidate(
   entry: OfficialExternalPluginCatalogEntry,
-  source: Exclude<SetupAppCandidateSource, "clawhub-skill">,
+  source: Exclude<SetupAppCandidateSource, "aurohub-skill">,
 ): SetupAppCandidate | null {
   const id = resolveOfficialExternalPluginId(entry);
   if (!id) {
@@ -188,8 +188,8 @@ async function gatherSetupAppCandidates(
         ? ("official-provider" as const)
         : ("official-plugin" as const),
   }));
-  const searchLimit = pLimit(CLAWHUB_SEARCH_CONCURRENCY);
-  const searchDeadline = monotonicNow() + CLAWHUB_SEARCH_TOTAL_BUDGET_MS;
+  const searchLimit = pLimit(AUROHUB_SEARCH_CONCURRENCY);
+  const searchDeadline = monotonicNow() + AUROHUB_SEARCH_TOTAL_BUDGET_MS;
 
   return await Promise.all(
     apps.map(async (app): Promise<SetupAppCandidateGroup> => {
@@ -215,20 +215,20 @@ async function gatherSetupAppCandidates(
           return [];
         }
         try {
-          const results = await searchClawHubSkills({
+          const results = await searchAuroHubSkills({
             query: app.label.normalize("NFKC").trim(),
-            limit: CLAWHUB_SEARCH_LIMIT,
-            timeoutMs: CLAWHUB_SEARCH_TIMEOUT_MS,
+            limit: AUROHUB_SEARCH_LIMIT,
+            timeoutMs: AUROHUB_SEARCH_TIMEOUT_MS,
           });
-          return results.slice(0, CLAWHUB_SEARCH_LIMIT).flatMap((result): SetupAppCandidate[] => {
+          return results.slice(0, AUROHUB_SEARCH_LIMIT).flatMap((result): SetupAppCandidate[] => {
             const ownerHandle = normalizeOptionalString(result.ownerHandle);
             return ownerHandle
               ? [
                   {
                     id: `@${ownerHandle}/${result.slug}`,
                     displayName: result.displayName,
-                    summary: result.summary?.trim() || "ClawHub skill",
-                    source: "clawhub-skill",
+                    summary: result.summary?.trim() || "AuroHub skill",
+                    source: "aurohub-skill",
                   },
                 ]
               : [];

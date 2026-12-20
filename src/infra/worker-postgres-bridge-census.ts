@@ -1,5 +1,5 @@
 import { threadId } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export type PostgresBridgeCounter = {
   threadId: number;

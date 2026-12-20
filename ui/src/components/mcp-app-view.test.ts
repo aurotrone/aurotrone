@@ -1,4 +1,4 @@
-import { GatewayErrorDetailCodes } from "@o/gateway-protocol/gateway-error-details";
+import { GatewayErrorDetailCodes } from "@aurotrone/gateway-protocol/gateway-error-details";
 import { createComponent, flush } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 import { createDeferred as deferred } from "../../../test/helpers/promise.js";

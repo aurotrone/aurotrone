@@ -1,4 +1,4 @@
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
 import { createSignal, Show } from "solid-js";
 import type { ApplicationContext } from "../../app/context.ts";
 import { registerOIdEnglish } from "../../i18n/locales/en-o-id.ts";

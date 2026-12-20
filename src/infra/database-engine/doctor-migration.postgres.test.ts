@@ -364,13 +364,13 @@ describe.skipIf(!connection)("Doctor PostgreSQL version migration", () => {
     async (provenance) => {
       await prepare(false, provenance, 35);
       await client.query(`
-        INSERT INTO "${namespace}".claw_package_refs VALUES (
-          'starter', 'skill', 'clawhub', '@fixture/claw', '0.1.1', 'sha256:claw',
-          'o.clawPackageRef.v1', '@fixture/claw', 'complete', 'managed',
-          'claw-introduced', 0, NULL, NULL, NULL, NULL, NULL, NULL, 100, 200);
+        INSERT INTO "${namespace}".auro_package_refs VALUES (
+          'starter', 'skill', 'aurohub', '@fixture/auro', '0.1.1', 'sha256:auro',
+          'o.auroPackageRef.v1', '@fixture/auro', 'complete', 'managed',
+          'auro-introduced', 0, NULL, NULL, NULL, NULL, NULL, NULL, 100, 200);
         ${
           provenance
-            ? `INSERT INTO "${namespace}".agent_provenance VALUES ('starter', 'claw', NULL, 100);`
+            ? `INSERT INTO "${namespace}".agent_provenance VALUES ('starter', 'auro', NULL, 100);`
             : ""
         }
       `);
@@ -385,7 +385,7 @@ describe.skipIf(!connection)("Doctor PostgreSQL version migration", () => {
         {
           schema_version: "o.templatePackageRef.v1",
           origin: "template-introduced",
-          package_integrity: "sha256:claw",
+          package_integrity: "sha256:auro",
         },
       ]);
       if (provenance) {

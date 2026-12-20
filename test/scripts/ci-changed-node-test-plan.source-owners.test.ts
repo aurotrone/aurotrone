@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildChildEnv } from "../../scripts/ci-run-node-test-shard.mts";
 import {
@@ -976,9 +976,9 @@ describe("CI changed Node test plan", () => {
   it.each([
     {
       source: "packages/example/src/value.ts",
-      specifier: "@o/example/value",
+      specifier: "@aurotrone/example/value",
       manifest: "packages/example/package.json",
-      document: { name: "@o/example", exports: { "./value": "./src/value.ts" } },
+      document: { name: "@aurotrone/example", exports: { "./value": "./src/value.ts" } },
     },
     {
       source: "src/plugin-sdk/example.ts",

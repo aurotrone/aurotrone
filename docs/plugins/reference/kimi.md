@@ -14,8 +14,8 @@ Adds Kimi, Kimi Code, Kimi Coding model provider support to O.
 
 ## Distribution
 
-- Package: `@o/kimi-provider`
-- Install route: npm or ClawHub: `@o/kimi-provider`
+- Package: `@aurotrone/kimi-provider`
+- Install route: npm or AuroHub: `@aurotrone/kimi-provider`
 
 ## Surface
 

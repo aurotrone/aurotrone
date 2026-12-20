@@ -1,4 +1,4 @@
-import type { ToolResultMessage } from "@o/llm-core";
+import type { ToolResultMessage } from "@aurotrone/llm-core";
 import type { ToolBatchContext } from "./agent-loop.js";
 import {
   emitToolExecutionStart,

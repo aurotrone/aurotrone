@@ -1,10 +1,10 @@
 {
-  "name": "@o/tencent-provider",
+  "name": "@aurotrone/tencent-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Tencent Cloud provider plugin (TokenHub + Token Plan)",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
@@ -12,8 +12,8 @@
     ],
     "setupEntry": "./setup-api.ts",
     "install": {
-      "clawhubSpec": "clawhub:@o/tencent-provider",
-      "npmSpec": "@o/tencent-provider",
+      "aurohubSpec": "aurohub:@aurotrone/tencent-provider",
+      "npmSpec": "@aurotrone/tencent-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.6.9"
     },
@@ -25,12 +25,12 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   }
 }

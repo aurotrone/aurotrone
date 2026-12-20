@@ -1,8 +1,8 @@
 import {
   SESSION_ROW_DELTA_MAX_ENTRIES,
   sessionRowIdentity,
-} from "@o/gateway-protocol/session-row-deltas";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-protocol/session-row-deltas";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 
 type RetainedRow = { version: number; row: Record<string, unknown> };
 type SessionRowEvent = { event: string; payload?: unknown };

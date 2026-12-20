@@ -6,8 +6,8 @@ import {
   resolveRuntimeHandleIdentifiersFromIdentity,
   resolveRuntimeResumeSessionId,
   resolveSessionIdentityFromMeta,
-} from "@o/acp-core/runtime/session-identity";
-import type { AcpRuntime, AcpRuntimeHandle } from "@o/acp-core/runtime/types";
+} from "@aurotrone/acp-core/runtime/session-identity";
+import type { AcpRuntime, AcpRuntimeHandle } from "@aurotrone/acp-core/runtime/types";
 import { logVerbose } from "../../globals.js";
 import {
   AcpRuntimeError,

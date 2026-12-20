@@ -1,8 +1,8 @@
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import * as observation from "@o/fs-safe/watch";
-import type { WatchOptions, WatchSubscription } from "@o/fs-safe/watch";
+import * as observation from "@aurotrone/fs-safe/watch";
+import type { WatchOptions, WatchSubscription } from "@aurotrone/fs-safe/watch";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
@@ -12,8 +12,8 @@ import * as configPaths from "./paths.js";
 import { admitConfigObservationRoots, configObservationEntries } from "./source-file-roots.js";
 import { createConfigFileAdapter } from "./source-file.js";
 
-vi.mock("@o/fs-safe/watch", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/watch")>()),
+vi.mock("@aurotrone/fs-safe/watch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/watch")>()),
 }));
 
 vi.mock("../infra/owned-directory-observation.js", async (importOriginal) => ({

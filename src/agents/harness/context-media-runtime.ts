@@ -1,4 +1,4 @@
-import { MAX_IMAGE_BYTES } from "@o/media-core/constants";
+import { MAX_IMAGE_BYTES } from "@aurotrone/media-core/constants";
 import { buildInboundMediaNoteProjection } from "../../auto-reply/media-note.js";
 import type { OConfig } from "../../config/types.o.js";
 import type { ImageContent } from "../../llm/types.js";

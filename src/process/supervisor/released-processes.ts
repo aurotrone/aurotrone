@@ -1,4 +1,4 @@
-import { readProcessIdentity, isSupported } from "@o/proc-safe/identity";
+import { readProcessIdentity, isSupported } from "@aurotrone/proc-safe/identity";
 import { resolveGlobalSingleton } from "../../shared/global-singleton.js";
 import { createLazyRuntimeModule } from "../../shared/lazy-runtime.js";
 import { isPidDefinitelyDead, isPidDefinitelyDeadAsync } from "../../shared/pid-alive.js";

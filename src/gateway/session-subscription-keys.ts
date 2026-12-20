@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeAgentId } from "../routing/session-key.js";
 
 export function resolveSessionSubscriptionKey(sessionKey: string, agentId: string): string {

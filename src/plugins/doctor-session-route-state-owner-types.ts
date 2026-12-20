@@ -1,5 +1,5 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 
 export type DoctorSessionRouteStateOwner = {
   id: string;

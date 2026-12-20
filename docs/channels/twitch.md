@@ -15,7 +15,7 @@ Twitch ships as an official plugin; it is not part of the core install.
 <Tabs>
   <Tab title="npm registry">
     ```bash
-    aurotrone plugins install @o/twitch
+    aurotrone plugins install @aurotrone/twitch
     ```
   </Tab>
   <Tab title="Local checkout">

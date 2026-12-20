@@ -267,7 +267,7 @@ public struct OChatMessageContent: Codable, Hashable, Sendable {
 
     var pluginRecommendation: (id: String, name: String)? {
         #if os(iOS)
-        guard self.type == "clawhub", self.kind == "plugin", let id, id.hasPrefix("ch_"),
+        guard self.type == "aurohub", self.kind == "plugin", let id, id.hasPrefix("ch_"),
               (4...512).contains(id.utf8.count), id.utf8.allSatisfy({
                   (65...90).contains($0) || (97...122).contains($0) || (48...57).contains($0) || $0 == 95 || $0 == 45
               }), let name, (1...120).contains(name.count) else { return nil }
@@ -441,7 +441,7 @@ public struct OChatMessageContent: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: DecodingKeys.self)
         self.type = try container.decodeIfPresent(String.self, forKey: .type)
-        self.kind = self.type == "clawhub" ? try? container.decode(String.self, forKey: .kind) : nil
+        self.kind = self.type == "aurohub" ? try? container.decode(String.self, forKey: .kind) : nil
         self.text = try container.decodeIfPresent(String.self, forKey: .text)
         self.textSignature = try container.decodeIfPresent(String.self, forKey: .textSignature)
         self.thinking = try container.decodeIfPresent(String.self, forKey: .thinking)

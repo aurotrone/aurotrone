@@ -5,16 +5,16 @@ import { tmpdir } from "node:os";
 import { delimiter, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { hasUnjoinedWork, runManagedCommand } from "./lib/managed-child-process.mts";
-import { collectClawHubPublishablePluginPackages } from "./lib/plugin-clawhub-release.ts";
+import { collectAuroHubPublishablePluginPackages } from "./lib/plugin-aurohub-release.ts";
 import { collectPublishablePluginPackages } from "./lib/plugin-npm-release.ts";
 
-const DEFAULT_CLAWHUB_CLI_PACKAGE = "clawhub@0.27.0";
+const DEFAULT_AUROHUB_CLI_PACKAGE = "aurohub@0.27.0";
 const PLUGIN_RELEASE_PRETAG_COMMAND_TIMEOUT_MS = 10 * 60_000;
 
 type PluginReleasePretagPackTarget = {
   packageDir: string;
   packageName: string;
-  packClawHub: boolean;
+  packAuroHub: boolean;
   packNpm: boolean;
 };
 
@@ -41,16 +41,16 @@ function collectPluginReleasePretagPackTargets(
     targets.set(plugin.packageDir, {
       packageDir: plugin.packageDir,
       packageName: plugin.packageName,
-      packClawHub: false,
+      packAuroHub: false,
       packNpm: true,
     });
   }
-  for (const plugin of collectClawHubPublishablePluginPackages(rootDir)) {
+  for (const plugin of collectAuroHubPublishablePluginPackages(rootDir)) {
     const existing = targets.get(plugin.packageDir);
     targets.set(plugin.packageDir, {
       packageDir: plugin.packageDir,
       packageName: plugin.packageName,
-      packClawHub: true,
+      packAuroHub: true,
       packNpm: existing?.packNpm ?? false,
     });
   }
@@ -110,23 +110,23 @@ export async function runPluginReleasePretagPackCheck(
   const tempRoot = mkdtempSync(join(tmpdir(), "o-plugin-pretag-pack-"));
   const wrapperDir = join(tempRoot, "bin");
   mkdirSync(wrapperDir);
-  const clawHubWrapper = join(wrapperDir, "clawhub");
+  const auroHubWrapper = join(wrapperDir, "aurohub");
   writeFileSync(
-    clawHubWrapper,
+    auroHubWrapper,
     [
       "#!/usr/bin/env bash",
       "set -euo pipefail",
-      'exec npm exec --yes --package "${CLAWHUB_CLI_PACKAGE}" -- clawhub "$@"',
+      'exec npm exec --yes --package "${AUROHUB_CLI_PACKAGE}" -- aurohub "$@"',
       "",
     ].join("\n"),
   );
-  chmodSync(clawHubWrapper, 0o755);
+  chmodSync(auroHubWrapper, 0o755);
 
   let unjoinedWork = false;
   try {
     const packEnv = {
       ...process.env,
-      CLAWHUB_CLI_PACKAGE: process.env.CLAWHUB_CLI_PACKAGE?.trim() || DEFAULT_CLAWHUB_CLI_PACKAGE,
+      AUROHUB_CLI_PACKAGE: process.env.AUROHUB_CLI_PACKAGE?.trim() || DEFAULT_AUROHUB_CLI_PACKAGE,
       PATH: `${wrapperDir}${delimiter}${process.env.PATH ?? ""}`,
     };
     const prebuiltPackEnv = {
@@ -166,21 +166,21 @@ export async function runPluginReleasePretagPackCheck(
           },
         );
       }
-      if (target.packClawHub) {
-        const outputDir = join(tempRoot, `clawhub-${index}`);
-        console.log(`ClawHub pack: ${target.packageName}`);
+      if (target.packAuroHub) {
+        const outputDir = join(tempRoot, `aurohub-${index}`);
+        console.log(`AuroHub pack: ${target.packageName}`);
         await runCommand(
           "bash",
-          ["scripts/plugin-clawhub-publish.sh", "--pack", target.packageDir],
+          ["scripts/plugin-aurohub-publish.sh", "--pack", target.packageDir],
           {
-            commandLabel: `bash scripts/plugin-clawhub-publish.sh --pack ${target.packageDir}`,
+            commandLabel: `bash scripts/plugin-aurohub-publish.sh --pack ${target.packageDir}`,
             cwd: rootDir,
             env: {
               ...prebuiltPackEnv,
-              AUROTRONE_CLAWHUB_PACK_OUTPUT_DIR: outputDir,
+              AUROTRONE_AUROHUB_PACK_OUTPUT_DIR: outputDir,
             },
             quietStdout: true,
-            stage: `ClawHub pack for ${target.packageName}`,
+            stage: `AuroHub pack for ${target.packageName}`,
             timeoutMs,
           },
         );

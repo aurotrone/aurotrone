@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { normalizeModelCatalog } from "@o/model-catalog-core/model-catalog-normalize";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-normalize";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { parseAgentProfileV2Yaml } from "agentprofiles";
 import { afterEach, assert, expect } from "vitest";
 import {

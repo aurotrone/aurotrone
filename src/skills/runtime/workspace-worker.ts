@@ -1,10 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Readable, Writable } from "node:stream";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createFileWatchNotifier } from "../../infra/file-watch-notifier.js";
 import type { applyExtractedSkillRoot } from "../lifecycle/archive-install.js";
-import type * as Uninstall from "../lifecycle/clawhub-uninstall.js";
+import type * as Uninstall from "../lifecycle/aurohub-uninstall.js";
 import { normalizeWorkspaceSkillRoots } from "../loading/workspace-skill-roots.js";
 import type { WorkspaceSkillSourceRequest } from "../loading/workspace-skill-sources.js";
 import {
@@ -17,7 +17,7 @@ type ApplyRequest = Omit<
   Parameters<typeof applyExtractedSkillRoot>[0],
   "workspaceDir" | "logger" | "beforeInstall" | "authorizeMutation"
 > & { publicationCheckpoints?: boolean };
-type RemovalRequest = { plan: Uninstall.ClawHubSkillUninstallPlan; reportChange?: boolean };
+type RemovalRequest = { plan: Uninstall.AuroHubSkillUninstallPlan; reportChange?: boolean };
 type Decision = { decision: null | { error: string; failureKind?: unknown } };
 type WatchRequest = Pick<WorkspaceSkillSourceRequest, "sourcePlan" | "executionWorkspaceDir">;
 
@@ -92,7 +92,7 @@ export async function serveWorkspaceSkills(options: {
     return;
   }
   if (operation === "removeSkill") {
-    const { applyClawHubSkillUninstall } = await import("../lifecycle/clawhub-uninstall.js");
+    const { applyAuroHubSkillUninstall } = await import("../lifecycle/aurohub-uninstall.js");
     const { resolveWorkspaceSkillInstallDir } = await import("../lifecycle/install-paths.js");
     const lines = skillWorkerLines(input);
     try {
@@ -120,7 +120,7 @@ export async function serveWorkspaceSkills(options: {
           throw new Error("Skill removal transport closed");
         }
       };
-      const result = await applyClawHubSkillUninstall(
+      const result = await applyAuroHubSkillUninstall(
         { ...request.plan, workspaceDir: workspace },
         {
           beforePersistentApply: assertConnected,
@@ -230,64 +230,64 @@ export async function serveWorkspaceSkills(options: {
     );
     return;
   }
-  if (operation.startsWith("clawhub")) {
-    const store = await import("../lifecycle/clawhub-store.js");
-    const status = await import("../lifecycle/clawhub-status.js");
-    const uninstall = await import("../lifecycle/clawhub-uninstall.js");
+  if (operation.startsWith("aurohub")) {
+    const store = await import("../lifecycle/aurohub-store.js");
+    const status = await import("../lifecycle/aurohub-status.js");
+    const uninstall = await import("../lifecycle/aurohub-uninstall.js");
     const hostRequest = { ...decoded, workspaceDir: workspace };
     try {
       let result: unknown;
-      if (operation === "clawhubReadFiles") {
+      if (operation === "aurohubReadFiles") {
         // SAFETY: The adapter sends the installed path; its workspace boundary is checked next.
-        const request = decoded as Parameters<typeof store.readInstalledClawHubSkillFiles>[0];
+        const request = decoded as Parameters<typeof store.readInstalledAuroHubSkillFiles>[0];
         assertSkillDir(request.skillDir, workspace);
-        result = await store.readInstalledClawHubSkillFiles(request);
-      } else if (operation === "clawhubRecordInstall") {
+        result = await store.readInstalledAuroHubSkillFiles(request);
+      } else if (operation === "aurohubRecordInstall") {
         // SAFETY: The adapter sends native provenance; path and slug consistency are checked below.
-        const request = hostRequest as Parameters<typeof store.recordClawHubSkillInstall>[0];
+        const request = hostRequest as Parameters<typeof store.recordAuroHubSkillInstall>[0];
         const { resolveWorkspaceSkillInstallDir } = await import("../lifecycle/install-paths.js");
         assertSkillDir(request.skillDir, workspace);
         if (request.skillDir !== resolveWorkspaceSkillInstallDir(workspace, request.origin.slug)) {
-          throw new Error("ClawHub metadata does not match the installed skill");
+          throw new Error("AuroHub metadata does not match the installed skill");
         }
-        await store.recordClawHubSkillInstall(request);
+        await store.recordAuroHubSkillInstall(request);
       } else {
         const operations: Record<string, () => Promise<unknown>> = {
-          clawhubPlanRemoval: () =>
-            uninstall.planClawHubSkillUninstall(
+          aurohubPlanRemoval: () =>
+            uninstall.planAuroHubSkillUninstall(
               // SAFETY: The paired adapter sends native removal arguments.
-              hostRequest as Parameters<typeof uninstall.planClawHubSkillUninstall>[0],
+              hostRequest as Parameters<typeof uninstall.planAuroHubSkillUninstall>[0],
             ),
-          clawhubVerifyTarget: () =>
-            status.resolveClawHubSkillVerificationTarget(
+          aurohubVerifyTarget: () =>
+            status.resolveAuroHubSkillVerificationTarget(
               // SAFETY: The paired adapter sends native verification arguments.
-              hostRequest as Parameters<typeof status.resolveClawHubSkillVerificationTarget>[0],
+              hostRequest as Parameters<typeof status.resolveAuroHubSkillVerificationTarget>[0],
             ),
-          clawhubPreflight: () =>
+          aurohubPreflight: () =>
             status.preflightSkillOwnerState(
               // SAFETY: The paired adapter sends native preflight arguments.
               hostRequest as Parameters<typeof status.preflightSkillOwnerState>[0],
             ),
-          clawhubReadLock: () => store.readClawHubSkillsLockfile(workspace),
-          clawhubUpdateSlug: () =>
+          aurohubReadLock: () => store.readAuroHubSkillsLockfile(workspace),
+          aurohubUpdateSlug: () =>
             status.resolveRequestedUpdateSlug(
               // SAFETY: The paired adapter sends the native selector and lock snapshot.
               hostRequest as Parameters<typeof status.resolveRequestedUpdateSlug>[0],
             ),
-          clawhubUpdateTarget: () =>
+          aurohubUpdateTarget: () =>
             status.resolveTrackedUpdateTarget(
               // SAFETY: The paired adapter sends native target lookup arguments.
               hostRequest as Parameters<typeof status.resolveTrackedUpdateTarget>[0],
             ),
-          clawhubUpdateGuard: () =>
+          aurohubUpdateGuard: () =>
             uninstall.guardTrackedSkillLocalState(
               // SAFETY: The paired adapter sends native guard arguments; the owner checks state.
               hostRequest as Parameters<typeof uninstall.guardTrackedSkillLocalState>[0],
             ),
-          clawhubCheckInstall: () =>
-            store.assertClawHubSkillInstallState(
+          aurohubCheckInstall: () =>
+            store.assertAuroHubSkillInstallState(
               // SAFETY: The paired adapter sends native install-check arguments.
-              hostRequest as Parameters<typeof store.assertClawHubSkillInstallState>[0],
+              hostRequest as Parameters<typeof store.assertAuroHubSkillInstallState>[0],
             ),
         };
         const invoke = Object.hasOwn(operations, operation) ? operations[operation] : undefined;
@@ -368,6 +368,6 @@ function assertWorkspace(request: WatchRequest, workspace: string) {
 
 function assertSkillDir(skillDir: string, workspace: string) {
   if (path.dirname(skillDir) !== path.join(workspace, "skills")) {
-    throw new Error("ClawHub skill is outside the provisioned workspace");
+    throw new Error("AuroHub skill is outside the provisioned workspace");
   }
 }

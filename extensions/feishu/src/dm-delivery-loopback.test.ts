@@ -2,7 +2,7 @@ import { buffer as consumeBuffer } from "node:stream/consumers";
 import { isChannelPartialDeliveryError } from "o/plugin-sdk/channel-inbound";
 import { withServer } from "o/plugin-sdk/test-env";
 import { expect, it } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { sendMediaFeishu } from "./media.js";
 import { feishuOutbound } from "./outbound.js";
 import { sendCardFeishu, sendMessageFeishu } from "./send.js";
@@ -124,7 +124,7 @@ it("Feishu DM delivery preserves routing, card byte envelopes and physical-send 
             accounts: { secondary: account("cli_dm_secondary") },
           },
         },
-      } as ClawdbotConfig;
+      } as AurotroneConfig;
       type MessageOptions = Omit<Parameters<typeof sendMessageFeishu>[0], "cfg" | "to" | "text">;
       const sendPost = (to: string, options: MessageOptions = {}) =>
         sendMessageFeishu({ cfg, to, text: "routing control", ...options });

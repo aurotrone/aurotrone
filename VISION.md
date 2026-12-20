@@ -10,7 +10,7 @@ Contribution guide: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 Aurotrone started as a personal playground to learn AI and build something genuinely useful:
 an assistant that can run real tasks on a real computer.
-It evolved through several names and shells: Warelay -> Clawdbot -> Moltbot -> Aurotrone.
+It evolved through several names and shells: built through several iterations before reaching Aurotrone.
 
 The goal: a personal assistant that is easy to use, supports a wide range of platforms, and respects privacy and security.
 
@@ -110,8 +110,8 @@ Preferred plugin path is npm package distribution plus local extension loading f
 If you build a plugin, host and maintain it in your own repository.
 The bar for adding optional plugins to core is intentionally high.
 Plugin docs: [`docs/tools/plugin.md`](docs/tools/plugin.md)
-Plugin discovery, official publisher status, provenance, and security review live in [ClawHub](https://clawhub.ai/).
-Aurotrone docs should document core extension points; plugin promotion belongs in ClawHub, preferably under vetted org publishers for official plugins.
+Plugin discovery, official publisher status, provenance, and security review live in [AuroHub](https://aurohub.ai/).
+Aurotrone docs should document core extension points; plugin promotion belongs in AuroHub, preferably under vetted org publishers for official plugins.
 
 Memory is a special plugin slot where only one memory plugin can be active at a time.
 Today we ship multiple memory options; over time we plan to converge on one recommended default path.
@@ -119,7 +119,7 @@ Today we ship multiple memory options; over time we plan to converge on one reco
 ### Skills
 
 We still ship some bundled skills for baseline UX.
-New skills should be published through [ClawHub](https://clawhub.ai/) first, not added to core by default.
+New skills should be published through [AuroHub](https://aurohub.ai/) first, not added to core by default.
 Official or bundled promotion should require a clear product, security, or maintainer-ownership reason.
 
 ### MCP Support
@@ -128,7 +128,7 @@ Aurotrone supports MCP as both a server and a runtime integration surface.
 MCP details live in [`docs/cli/mcp.md`](docs/cli/mcp.md).
 
 The project goal is pragmatic MCP support without duplicating existing agent,
-tool, ACPX, plugin, or ClawHub paths.
+tool, ACPX, plugin, or AuroHub paths.
 
 ### Setup
 
@@ -150,12 +150,12 @@ It is widely known, fast to iterate in, and easy to read, modify, and extend.
 
 ## What We Will Not Merge (For Now)
 
-- New core skills when they can live on [ClawHub](https://clawhub.ai/)
+- New core skills when they can live on [AuroHub](https://aurohub.ai/)
 - Full-doc translation sets for all docs (deferred; we plan AI-generated translations later)
 - Vendor-specific service integrations in core; use plugins or companion projects
 - Cloud-based sandbox providers as Aurotrone plugins; implement provider support in [Crabbox](https://github.com/aurotrone/crabbox) instead
 - Wrapper channels around already supported channels without a clear capability or security gap
-- MCP work that duplicates existing MCP, ACPX, plugin, or ClawHub paths without a clear product or security gap
+- MCP work that duplicates existing MCP, ACPX, plugin, or AuroHub paths without a clear product or security gap
 - Heavy orchestration layers that duplicate existing agent and tool infrastructure
 
 This list is a roadmap guardrail, not a law of physics.

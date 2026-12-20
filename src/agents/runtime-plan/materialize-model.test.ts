@@ -246,15 +246,15 @@ describe("materializePreparedRuntimeModel", () => {
           "private-model",
           "anthropic-messages",
           "https://router.example.test",
-          "clawrouter",
+          "aurorouter",
         );
     const authPlan: AgentRuntimeAuthPlan = routed
       ? { ...plan, forwardedAuthProfileId: "openai:backup" }
       : {
-          providerForAuth: "clawrouter",
-          authProfileProviderForAuth: "clawrouter",
+          providerForAuth: "aurorouter",
+          authProfileProviderForAuth: "aurorouter",
           modelId: model.id,
-          forwardedAuthProfileId: "clawrouter:backup",
+          forwardedAuthProfileId: "aurorouter:backup",
           selectedAuthMode: "api-key",
         };
     const rematerialized = { ...model, name: "backup-profile-model" };
@@ -271,7 +271,7 @@ describe("materializePreparedRuntimeModel", () => {
     expect(resolveModel).toHaveBeenCalledWith(
       routed
         ? expect.objectContaining({ authProfileId: "openai:backup" })
-        : { config: {}, authProfileId: "clawrouter:backup", authProfileMode: "api_key" },
+        : { config: {}, authProfileId: "aurorouter:backup", authProfileMode: "api_key" },
     );
   });
 

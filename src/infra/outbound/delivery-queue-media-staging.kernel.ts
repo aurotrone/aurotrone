@@ -1,5 +1,5 @@
-import { safeParseJsonRecord } from "@o/normalization-core";
-import { asNullableRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { asNullableRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import type { OStateDatabase } from "../../state/o-state-db-contract.js";
 import type { DB } from "../../state/o-state-db.generated.js";
 import { oldestDeliveryQueueMediaStageAdmission } from "../delivery-queue-cache.js";

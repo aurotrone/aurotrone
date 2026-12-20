@@ -367,7 +367,7 @@ it("uses the current PR renderer and preserves CI session identity and branch di
     expect(element.querySelector(".chat-pr__title")?.textContent).toBe("A compact PR title"),
   );
   const link = element.querySelector(".chat-pr__link")!;
-  expect(link.getAttribute("href")).toBe("https://github.com/o/o/pull/103469");
+  expect(link.getAttribute("href")).toBe("https://github.com/aurotrone/aurotrone/pull/103469");
   expect(element.querySelector("o-chat-ci-automation")).toBeNull();
   element.querySelector<HTMLButtonElement>(".chat-pr__actions button")!.click();
   flush();
@@ -783,7 +783,7 @@ it("keeps local Changes after publication and accepts a confirmed clean working 
         repository: "o/o",
         branch: branch.branch,
         headCommit: "a".repeat(40),
-        url: "https://github.com/o/o/pull/44",
+        url: "https://github.com/aurotrone/aurotrone/pull/44",
       },
     }),
   });

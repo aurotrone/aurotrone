@@ -6,7 +6,7 @@ models, usage tracking, and text-to-speech.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/xiaomi-provider
+aurotrone plugins install @aurotrone/xiaomi-provider
 aurotrone gateway restart
 ```
 

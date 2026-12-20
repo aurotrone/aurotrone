@@ -42,7 +42,7 @@ export function immutableDescriptor(
     current: { sha, path: current, identity: fileIdentity(current), pointerIdentity, buildDigest },
     service,
     runtime: { path: runtime, identity: packageActivationRuntimeIdentity(runtime) },
-    source: "https://github.com/o/o.git",
+    source: "https://github.com/aurotrone/aurotrone.git",
   };
 }
 

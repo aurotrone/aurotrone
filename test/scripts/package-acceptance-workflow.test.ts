@@ -84,7 +84,7 @@ const RELEASE_PUBLISH_WORKFLOW = ".github/workflows/o-release-publish.yml";
 const PLUGIN_PRERELEASE_WORKFLOW = ".github/workflows/plugin-prerelease.yml";
 const AUROTRONE_NPM_RELEASE_WORKFLOW = ".github/workflows/o-npm-release.yml";
 const AUROTRONE_NPM_PREFLIGHT_WORKFLOW = ".github/workflows/o-npm-preflight.yml";
-const PLUGIN_CLAWHUB_RELEASE_WORKFLOW = ".github/workflows/plugin-clawhub-release.yml";
+const PLUGIN_AUROHUB_RELEASE_WORKFLOW = ".github/workflows/plugin-aurohub-release.yml";
 const PLUGIN_NPM_RELEASE_WORKFLOW = ".github/workflows/plugin-npm-release.yml";
 const ANDROID_RELEASE_WORKFLOW = ".github/workflows/android-release.yml";
 const STABLE_MAIN_CLOSEOUT_WORKFLOW = ".github/workflows/o-stable-main-closeout.yml";
@@ -199,7 +199,7 @@ const SETUP_NODE_V6 = "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15
 const DOWNLOAD_ARTIFACT_V8 = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333";
 const UPLOAD_ARTIFACT_V7 = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9";
 const RUN_TESTBOX_WITH_FAILURE_REPORTING =
-  "steipete/run-testbox@2b6b1be536ec7f3c73757fedf5460a27ab4856b4";
+  "aarav/run-testbox@2b6b1be536ec7f3c73757fedf5460a27ab4856b4";
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const templateDirs = useAutoCleanupTempDirTracker(afterAll);
 const toolingTemplates = new Map<string, { directory: string; sha: string }>();
@@ -3031,7 +3031,7 @@ function releasePublishOrchestration(job: WorkflowJob): WorkflowStep {
       "Dispatch publish workflows",
       "Start core npm publication",
       "Complete publish workflows",
-      "Complete ClawHub publish workflows",
+      "Complete AuroHub publish workflows",
     ].includes(step.name ?? ""),
   );
   const functions = readFileSync("scripts/lib/release-publish-children.sh", "utf8");
@@ -3088,7 +3088,7 @@ function createReleasePublishFixture(
     `${readFileSync("scripts/lib/release-publish-children.sh", "utf8")}
 record() { printf '%s\\n' "$*" >> "$PUBLISH_EVENTS"; }
 verify_release_tag_target() { record verify-tag; }
-resolve_clawhub_release_plan() { :; }
+resolve_aurohub_release_plan() { :; }
 create_or_update_github_release() { record draft; }
 dispatch_workflow() { record "dispatch:$*"; printf '404\\n'; }
 wait_for_run() {
@@ -3099,8 +3099,8 @@ wait_for_run() {
     o-npm-release.yml)
       if [[ -n "\${4:-}" ]]; then result="\${MOCK_CORE_START_RESULT:-0}";
       else result="\${MOCK_CORE_RESULT:-0}"; fi ;;
-    plugin-clawhub-release.yml) result="\${MOCK_CLAWHUB_RESULT:-0}" ;;
-    plugin-clawhub-new.yml) result="\${MOCK_BOOTSTRAP_RESULT:-0}" ;;
+    plugin-aurohub-release.yml) result="\${MOCK_AUROHUB_RESULT:-0}" ;;
+    plugin-aurohub-new.yml) result="\${MOCK_BOOTSTRAP_RESULT:-0}" ;;
   esac
   if [[ -f "$RUNNER_TEMP/cancelled-$2" ]]; then result=1; fi
   record "finished:$1:\${result}"
@@ -3178,12 +3178,12 @@ ${functions}
           FULL_RELEASE_VALIDATION_RUN_ATTEMPT: inputs.full_release_validation_run_attempt,
           PLUGIN_SDK_API_ACKNOWLEDGEMENT: "",
           PUBLISH_AUROTRONE_NPM: inputs.publish_o_npm,
-          CLAWHUB_ONLY: "false",
+          AUROHUB_ONLY: "false",
           PLUGINS: "",
           NPM_TELEGRAM_RUN_ID: "",
           CHILD_PLUGIN_NPM_RUN_ID: "101",
-          CHILD_PLUGIN_CLAWHUB_RUN_ID: "202",
-          CHILD_PLUGIN_CLAWHUB_BOOTSTRAP_RUN_ID: "303",
+          CHILD_PLUGIN_AUROHUB_RUN_ID: "202",
+          CHILD_PLUGIN_AUROHUB_BOOTSTRAP_RUN_ID: "303",
           CHILD_BOOTSTRAP_WORKFLOW_SHA: "d".repeat(40),
           CHILD_AUROTRONE_NPM_ALREADY_PUBLISHED: "false",
           CHILD_AUROTRONE_NPM_EXPECTED_WORKFLOW_REF: "refs/heads/main",
@@ -3191,8 +3191,8 @@ ${functions}
           CHILD_AUROTRONE_NPM_RUN_ATTEMPT: "",
           CHILD_AUROTRONE_NPM_RUN_ID: outputs().o_npm_run_id ?? "",
           CORE_START_OUTCOME: "success",
-          CLAWHUB_AUTHORIZATION_OUTCOME: "success",
-          CLAWHUB_RECEIPT_OUTCOME: "success",
+          AUROHUB_AUTHORIZATION_OUTCOME: "success",
+          AUROHUB_RECEIPT_OUTCOME: "success",
           ...overrides,
           ...env,
         },
@@ -3733,7 +3733,7 @@ function runFullReleaseChildDispatch(
         event: env.MOCK_GH_RUN_EVENT,
         head_branch: env.MOCK_GH_RUN_HEAD_BRANCH,
         head_sha: env.MOCK_GH_CHILD_SHA,
-        html_url: "https://github.com/o/o/actions/runs/101",
+        html_url: "https://github.com/aurotrone/aurotrone/actions/runs/101",
         id: Number(env.MOCK_GH_RUN_ID),
         path: env.MOCK_GH_RUN_PATH,
         run_attempt: Number(env.MOCK_GH_RUN_ATTEMPT),
@@ -4316,7 +4316,7 @@ function runReleasePublishInputValidation(overrides: Record<string, string>) {
   const result = runBash(script, {
     env: {
       FAST_TRACK_REQUEST_JSON: "",
-      CLAWHUB_ONLY: "false",
+      AUROHUB_ONLY: "false",
       FINALIZE_RELEASE_BEFORE_DOCKER: "false",
       FULL_RELEASE_VALIDATION_RUN_ATTEMPT: "1",
       FULL_RELEASE_VALIDATION_RUN_ID: "222",
@@ -4961,7 +4961,7 @@ exit 64
         event: "workflow_dispatch",
         headBranch: params.preflightHeadBranch,
         headSha: params.preflightHeadSha,
-        url: "https://github.com/o/o/actions/runs/111",
+        url: "https://github.com/aurotrone/aurotrone/actions/runs/111",
         workflowName: params.fullReleasePreflight
           ? "Full Release Validation"
           : "Aurotrone NPM Release",
@@ -5288,7 +5288,7 @@ describe("package acceptance workflow", () => {
     const publishJob = publishJobs.job("publish");
     const dispatch = releasePublishOrchestration(publishJob);
 
-    for (const clawhubOnly of [false, true]) {
+    for (const aurohubOnly of [false, true]) {
       const group = workflow.concurrency?.group?.replace(/\$\{\{[^}]+\}\}/gu, (expression) =>
         String(
           evaluateWorkflowExpression(expression, {
@@ -5296,15 +5296,15 @@ describe("package acceptance workflow", () => {
             repository: "o/o",
             runAttempt: 1,
             inputs: {
-              release_profile: clawhubOnly ? "clawhub-only" : "from-validation",
+              release_profile: aurohubOnly ? "aurohub-only" : "from-validation",
               npm_dist_tag: "beta",
-              original_clawhub_run_id: "",
+              original_aurohub_run_id: "",
             },
           }),
         ),
       );
       expect(group).toBe(
-        "o-release-publish-" + (clawhubOnly ? "clawhub" : "core") + "-beta",
+        "o-release-publish-" + (aurohubOnly ? "aurohub" : "core") + "-beta",
       );
     }
 
@@ -5434,7 +5434,7 @@ describe("package acceptance workflow", () => {
     const selected = runReleasePublishInputValidation({
       FULL_RELEASE_VALIDATION_RUN_ATTEMPT: "",
       FULL_RELEASE_VALIDATION_RUN_ID: "",
-      PLUGINS: "@o/meta",
+      PLUGINS: "@aurotrone/meta",
       PLUGIN_PUBLISH_SCOPE: "selected",
       PREFLIGHT_RUN_ID: "",
       PUBLISH_AUROTRONE_NPM: "false",
@@ -5464,7 +5464,7 @@ describe("package acceptance workflow", () => {
     const partialEvidence = runReleasePublishInputValidation({
       FULL_RELEASE_VALIDATION_RUN_ATTEMPT: "",
       FULL_RELEASE_VALIDATION_RUN_ID: "",
-      PLUGINS: "@o/meta",
+      PLUGINS: "@aurotrone/meta",
       PLUGIN_PUBLISH_SCOPE: "selected",
       PUBLISH_AUROTRONE_NPM: "false",
     });
@@ -5485,7 +5485,7 @@ describe("package acceptance workflow", () => {
   it.each([
     { scope: "all-publishable", core: "true", plugins: "" },
     { scope: "all-publishable", core: "false", plugins: "" },
-    { scope: "selected", core: "false", plugins: "@o/meta" },
+    { scope: "selected", core: "false", plugins: "@aurotrone/meta" },
   ])("rejects main before publishing children (scope=$scope, core=$core)", (mode) => {
     const result = runReleasePublishInputValidation({
       WORKFLOW_REF: "refs/heads/main",
@@ -5503,7 +5503,7 @@ describe("package acceptance workflow", () => {
     { RELEASE_TAG: "v2026.9.1-alpha.1", RELEASE_NPM_DIST_TAG: "alpha" },
     { RELEASE_TAG: "v2026.9.1-alpha.1" },
     { RELEASE_NPM_DIST_TAG: "alpha" },
-    { WORKFLOW_REF: "refs/heads/tideclaw/alpha/2026-09-03-1200Z" },
+    { WORKFLOW_REF: "refs/heads/tideauro/alpha/2026-09-03-1200Z" },
   ])("rejects retired alpha publication inputs %j", (inputs) => {
     const result = runReleasePublishInputValidation(inputs);
     expect(result.status, result.stderr).toBe(1);
@@ -5513,7 +5513,7 @@ describe("package acceptance workflow", () => {
   it.each([
     { core: "true", prepared: "", allowed: true },
     { core: "false", prepared: "", allowed: false },
-    { core: "true", prepared: '{"npm":{},"clawhub":{}}', allowed: false },
+    { core: "true", prepared: '{"npm":{},"aurohub":{}}', allowed: false },
   ])(
     "admits early GitHub activation only for direct core publication: $core/$prepared",
     ({ core, prepared, allowed }) => {
@@ -5637,7 +5637,7 @@ describe("package acceptance workflow", () => {
     );
   });
 
-  it("keeps publish children on the parent's protected tag and rejects Tideclaw", () => {
+  it("keeps publish children on the parent's protected tag and rejects Tideauro", () => {
     const workflowSha = "a".repeat(40);
     const workflowRef = `release-publish/${workflowSha.slice(0, 12)}-123`;
 
@@ -5652,14 +5652,14 @@ describe("package acceptance workflow", () => {
     expect(protectedTag.status, protectedTag.stderr).toBe(0);
     expect(protectedTag.stdout.trim()).toBe(workflowRef);
 
-    const alphaRef = "tideclaw/alpha/2026-08-28-1400Z";
+    const alphaRef = "tideauro/alpha/2026-08-28-1400Z";
     const alpha = runReleasePublishChildWorkflowRef({
       WORKFLOW_FULL_REF: `refs/heads/${alphaRef}`,
     });
     expect(alpha.status, alpha.stderr).toBe(1);
     expect(alpha.stderr).toContain("Alpha releases are retired;");
 
-    const plan = publishJobs.step("publish", "Resolve ClawHub release plan");
+    const plan = publishJobs.step("publish", "Resolve AuroHub release plan");
     expect(plan.env?.PARENT_WORKFLOW_SHA).toBe("${{ github.workflow_sha }}");
     expectTextToIncludeAll(plan.run, [
       'source "${GITHUB_WORKSPACE}/.release-harness/scripts/lib/release-publish-children.sh"',
@@ -5679,13 +5679,13 @@ describe("package acceptance workflow", () => {
     { state: "waiting", otherRef: true, blocked: false },
     { state: "unavailable", blocked: true },
   ])(
-    "prevents a ClawHub dispatch from queuing behind $state (otherRef=$otherRef)",
+    "prevents a AuroHub dispatch from queuing behind $state (otherRef=$otherRef)",
     ({ state, otherRef, blocked }) => {
-      const root = tempDirs.make("clawhub-dispatch-collision-");
+      const root = tempDirs.make("aurohub-dispatch-collision-");
       const dispatchPath = join(root, "dispatch.json");
       const workflowRef = "release-publish/aaaaaaaaaaaa-123";
       const workflowSha = "a".repeat(40);
-      const runUrl = "https://github.com/o/o/actions/runs/91";
+      const runUrl = "https://github.com/aurotrone/aurotrone/actions/runs/91";
       writeExecutable(
         join(root, "gh"),
         `#!${process.execPath}
@@ -5696,19 +5696,19 @@ if (args[0] === 'run' && args[1] === 'list') {
   const matches = args[args.indexOf('--status') + 1] === ${JSON.stringify(state)};
   console.log(JSON.stringify(matches ? [{ databaseId: 91, headBranch: ${JSON.stringify(otherRef ? "release-publish/bbbbbbbbbbbb-456" : workflowRef)}, status: ${JSON.stringify(state)}, url: ${JSON.stringify(runUrl)} }] : []));
 } else if (args[0] === 'run' && args[1] === 'view') {
-  console.log(JSON.stringify({ headSha: ${JSON.stringify(workflowSha)}, url: 'https://github.com/o/o/actions/runs/92' }));
+  console.log(JSON.stringify({ headSha: ${JSON.stringify(workflowSha)}, url: 'https://github.com/aurotrone/aurotrone/actions/runs/92' }));
 } else if (args[0] === 'api' && args.some(arg => arg.includes('/commits/'))) {
   console.log(${JSON.stringify(workflowSha)});
 } else if (args[0] === 'api' && args.some(arg => arg.endsWith('/dispatches'))) {
   writeFileSync(${JSON.stringify(dispatchPath)}, readFileSync(0, 'utf8'));
-  console.log(JSON.stringify({ workflow_run_id: 92, html_url: 'https://github.com/o/o/actions/runs/92' }));
+  console.log(JSON.stringify({ workflow_run_id: 92, html_url: 'https://github.com/aurotrone/aurotrone/actions/runs/92' }));
 } else throw new Error('Unexpected GitHub operation: ' + JSON.stringify(args));
 `,
       );
       const result = runBash(
         `source "$HELPER_SCRIPT"
-require_clawhub_dispatch_available "$WORKFLOW_REF" plugin-clawhub-release.yml &&
-  dispatch_workflow_at_ref "$WORKFLOW_REF" "$PARENT_WORKFLOW_SHA" plugin-clawhub-release.yml -f ref="$TARGET_SHA"
+require_aurohub_dispatch_available "$WORKFLOW_REF" plugin-aurohub-release.yml &&
+  dispatch_workflow_at_ref "$WORKFLOW_REF" "$PARENT_WORKFLOW_SHA" plugin-aurohub-release.yml -f ref="$TARGET_SHA"
 `,
         {
           env: {
@@ -5771,9 +5771,9 @@ require_clawhub_dispatch_available "$WORKFLOW_REF" plugin-clawhub-release.yml &&
   });
 
   it.each(["source", "prepared", "dry-run"])(
-    "keeps staged ClawHub publications out of the %s publish roster",
+    "keeps staged AuroHub publications out of the %s publish roster",
     (mode) => {
-      const root = tempDirs.make("clawhub-publication-plan-");
+      const root = tempDirs.make("aurohub-publication-plan-");
       const bin = join(root, "bin");
       mkdirSync(bin);
       mkdirSync(join(root, ".release-tooling"));
@@ -5787,7 +5787,7 @@ case "$1" in
     cat > "$SUMMARY_MODULE"
     exec "$REAL_NODE" "$SUMMARY_MODULE" "$@"
     ;;
-  *.mjs) cp "$MOCK_MATRIX" .local/clawhub-matrix.json ;;
+  *.mjs) cp "$MOCK_MATRIX" .local/aurohub-matrix.json ;;
   *) cat "$MOCK_PLUGIN_PLAN" ;;
 esac
 `,
@@ -5800,7 +5800,7 @@ esac
         { state: "failed", recoverable: false, attemptId: "attempt_blocked" },
         { state: "failed", recoverable: true },
       ].map((publication, index) => ({
-        packageName: `@o/example-${index}`,
+        packageName: `@aurotrone/example-${index}`,
         packageDir: `extensions/example-${index}`,
         version: "2026.9.1",
         publishTag: "latest",
@@ -5825,7 +5825,7 @@ esac
       writeJson(planPath, plan);
       writeJson(matrixPath, all);
       const script = workflowStep(
-        workflowJob(PLUGIN_CLAWHUB_RELEASE_WORKFLOW, "preview_plugins_clawhub"),
+        workflowJob(PLUGIN_AUROHUB_RELEASE_WORKFLOW, "preview_plugins_aurohub"),
         "Resolve plugin release plan",
       ).run!;
       const result = spawnSync("/bin/bash", ["--noprofile", "--norc", "-c", script], {
@@ -5873,17 +5873,17 @@ esac
         mode === "dry-run" ? all.map((entry) => entry.publication.state) : ["absent"],
       );
       expect(publish.every((entry) => !("prepared" in entry))).toBe(true);
-      const resolvedPlan = readJson(join(root, ".local/plugin-clawhub-release-plan.json"));
+      const resolvedPlan = readJson(join(root, ".local/plugin-aurohub-release-plan.json"));
       expect(resolvedPlan.pendingPublication).toEqual(plan.pendingPublication);
       expect(resolvedPlan.failedPublication).toEqual(plan.failedPublication);
       const summary = readFileSync(summaryPath, "utf8");
       expect(summary).toContain("### Pending publications");
       expect(summary).toContain("### Failed publications");
       expect(summary).toContain(
-        "bun '<PINNED_CLAWHUB_CHECKOUT>/packages/clawhub/src/cli.ts' --no-input package recover 'attempt_recover' --manual-override-reason '<EDIT_RECOVERY_REASON>' --wait --wait-timeout 1800 --json",
+        "bun '<PINNED_AUROHUB_CHECKOUT>/packages/aurohub/src/cli.ts' --no-input package recover 'attempt_recover' --manual-override-reason '<EDIT_RECOVERY_REASON>' --wait --wait-timeout 1800 --json",
       );
       expect(summary).not.toContain("package recover 'attempt_blocked'");
-      expect(summary).toContain("new version or ask the ClawHub operator to discard");
+      expect(summary).toContain("new version or ask the AuroHub operator to discard");
       expect(summary).toContain("Locate the bound attempt");
       expect(result.stdout.match(/::warning::/gu)).toHaveLength(4);
     },
@@ -5891,10 +5891,10 @@ esac
 
   it.each([
     [PLUGIN_NPM_RELEASE_WORKFLOW, "preview_plugins_npm", "Resolve plugin release plan"],
-    [PLUGIN_CLAWHUB_RELEASE_WORKFLOW, "preview_plugins_clawhub", "Resolve plugin release plan"],
-    [RELEASE_PUBLISH_WORKFLOW, "publish", "Resolve ClawHub release plan"],
+    [PLUGIN_AUROHUB_RELEASE_WORKFLOW, "preview_plugins_aurohub", "Resolve plugin release plan"],
+    [RELEASE_PUBLISH_WORKFLOW, "publish", "Resolve AuroHub release plan"],
     [
-      ".github/workflows/plugin-clawhub-new.yml",
+      ".github/workflows/plugin-aurohub-new.yml",
       "resolve_bootstrap_plan",
       "Resolve plugin bootstrap plan",
     ],
@@ -5913,14 +5913,14 @@ esac
       );
     }
     const plugin = {
-      packageName: "@o/example",
+      packageName: "@aurotrone/example",
       packageDir: "extensions/example",
       version: "2026.9.1",
       channel: "stable",
       publishTag: "latest",
     };
     const warning =
-      '@o/example@2026.9.1: example-runtime pinned "1.2.3", npm latest is "1.2.4".';
+      '@aurotrone/example@2026.9.1: example-runtime pinned "1.2.3", npm latest is "1.2.4".';
     const planPath = join(root, "plan.json");
     writeJson(planPath, {
       all: [plugin],
@@ -5976,8 +5976,8 @@ esac
       parentPlan ? "bootstrap_should_dispatch=false" : "candidate_count=1",
     );
     if (
-      workflow === PLUGIN_CLAWHUB_RELEASE_WORKFLOW ||
-      workflow === ".github/workflows/plugin-clawhub-new.yml"
+      workflow === PLUGIN_AUROHUB_RELEASE_WORKFLOW ||
+      workflow === ".github/workflows/plugin-aurohub-new.yml"
     ) {
       const originalPlan = readFileSync(planPath, "utf8");
       for (const retired of [
@@ -5994,7 +5994,7 @@ esac
         expect(rejected.status, rejected.stderr).toBe(1);
         expect(rejected.stderr).toContain("Alpha releases are retired;");
       }
-      if (workflow === ".github/workflows/plugin-clawhub-new.yml") {
+      if (workflow === ".github/workflows/plugin-aurohub-new.yml") {
         for (const publication of [
           { state: "pending", stage: "checks", attemptId: "attempt_pending" },
           { state: "failed", recoverable: true, attemptId: "attempt_failed" },
@@ -6006,7 +6006,7 @@ esac
           const rejected = run();
           expect(rejected.status, rejected.stderr).toBe(1);
           expect(rejected.stdout).toContain(
-            "Pending or failed ClawHub publications cannot be bootstrapped again",
+            "Pending or failed AuroHub publications cannot be bootstrapped again",
           );
         }
       }
@@ -6027,22 +6027,22 @@ esac
       "Prepare immutable npm preflight artifact",
     ),
     toolingCase(
-      PLUGIN_CLAWHUB_RELEASE_WORKFLOW,
-      "preview_plugins_clawhub",
+      PLUGIN_AUROHUB_RELEASE_WORKFLOW,
+      "preview_plugins_aurohub",
       "Checkout trusted planning tooling",
       "Validate publishable plugin metadata",
     ),
     toolingCase(
-      ".github/workflows/plugin-clawhub-new.yml",
+      ".github/workflows/plugin-aurohub-new.yml",
       "resolve_bootstrap_plan",
       "Checkout trusted planning tooling",
       "Validate publishable plugin metadata",
     ),
     toolingCase(
-      ".github/workflows/plugin-clawhub-new.yml",
+      ".github/workflows/plugin-aurohub-new.yml",
       "pack_bootstrap_plugins",
       "Checkout trusted workflow tooling",
-      "Pack immutable ClawHub bootstrap artifacts",
+      "Pack immutable AuroHub bootstrap artifacts",
       ".release-harness",
       "${{ github.sha }}",
     ),
@@ -6536,14 +6536,14 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
     expect(proof.status, proof.stderr).toBe(0);
     const proofText = readFileSync(join(fixture.root, "release-verification.md"), "utf8");
     expect(proofText).toContain("npm Telegram beta E2E: not supplied");
-    expect(proofText).toContain("ClawHub registry update: independent publication");
+    expect(proofText).toContain("AuroHub registry update: independent publication");
     expect
       .soft(proofText)
       .toContain(
-        `- npm preflight: https://github.com/o/o/actions/runs/${producerRunId}`,
+        `- npm preflight: https://github.com/aurotrone/aurotrone/actions/runs/${producerRunId}`,
       );
     expect(proofText).toContain(
-      `- full release validation: https://github.com/o/o/actions/runs/${fullReleaseRunId}`,
+      `- full release validation: https://github.com/aurotrone/aurotrone/actions/runs/${fullReleaseRunId}`,
     );
   });
 
@@ -6728,7 +6728,7 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
     }
   });
 
-  it("finishes npm plugins before starting core without waiting for ClawHub", () => {
+  it("finishes npm plugins before starting core without waiting for AuroHub", () => {
     const fixture = createReleasePublishFixture();
     const job = publishJobs.job("publish");
     for (const stepName of ["Start core npm publication", "Complete publish workflows"]) {
@@ -6747,7 +6747,7 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
     expect(events).toContain("wait:plugin-npm-release.yml:terminal:false");
     expect(events).toContain("wait:o-npm-release.yml:publish_o_npm:false");
     expect(events).toContain("wait:o-npm-release.yml:terminal:false");
-    expect(events.some((event) => event.startsWith("wait:plugin-clawhub"))).toBe(false);
+    expect(events.some((event) => event.startsWith("wait:plugin-aurohub"))).toBe(false);
     expect(events).not.toContain("windows");
     expect(events).not.toContain("android");
     expect(events[dispatchIndex]).toContain("-f release_publish_run_id=44");
@@ -6781,7 +6781,7 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
         'import { appendFileSync } from "node:fs";',
         "export async function main(args) {",
         '  appendFileSync(process.env.PUBLISH_EVENTS, "load:" + args.join(" ") + "\\n");',
-        "  appendFileSync(process.env.GITHUB_OUTPUT, 'auth_deferred_plugins=[\"@o/gbrain\"]\\n');",
+        "  appendFileSync(process.env.GITHUB_OUTPUT, 'auth_deferred_plugins=[\"@aurotrone/gbrain\"]\\n');",
         "}",
       ].join("\n"),
     );
@@ -6793,16 +6793,16 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
     expect(events.some((event) => event.startsWith("dispatch:o-npm-release.yml"))).toBe(
       false,
     );
-    expect(fixture.outputs().auth_deferred_plugins).toBe('["@o/gbrain"]');
+    expect(fixture.outputs().auth_deferred_plugins).toBe('["@aurotrone/gbrain"]');
     expect(fixture.summary()).toContain("already on npm; resuming postpublish stages");
   });
 
-  it("keeps core evidence independent of failed ClawHub authorization and publication", () => {
+  it("keeps core evidence independent of failed AuroHub authorization and publication", () => {
     const env = {
-      CLAWHUB_AUTHORIZATION_OUTCOME: "failure",
-      CLAWHUB_RECEIPT_OUTCOME: "failure",
+      AUROHUB_AUTHORIZATION_OUTCOME: "failure",
+      AUROHUB_RECEIPT_OUTCOME: "failure",
       MOCK_BOOTSTRAP_RESULT: "1",
-      MOCK_CLAWHUB_RESULT: "1",
+      MOCK_AUROHUB_RESULT: "1",
     };
     const fixture = createReleasePublishFixture();
     const job = publishJobs.job("publish");
@@ -6812,7 +6812,7 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
     expect(completed.status, completed.stderr).toBe(0);
     const events = fixture.events();
     expect(events).toContain("wait:o-npm-release.yml:terminal:false");
-    expect(events.some((event) => event.startsWith("wait:plugin-clawhub"))).toBe(false);
+    expect(events.some((event) => event.startsWith("wait:plugin-aurohub"))).toBe(false);
     expect(events.indexOf("verify:workflow=refs/heads/main")).toBeGreaterThan(
       events.indexOf("finished:o-npm-release.yml:0"),
     );
@@ -6824,26 +6824,26 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
     ["success", {}, 0, true],
     [
       "receipt preparation",
-      { CLAWHUB_AUTHORIZATION_OUTCOME: "failure", CLAWHUB_RECEIPT_OUTCOME: "skipped" },
+      { AUROHUB_AUTHORIZATION_OUTCOME: "failure", AUROHUB_RECEIPT_OUTCOME: "skipped" },
       1,
       false,
     ],
-    ["receipt upload", { CLAWHUB_RECEIPT_OUTCOME: "failure" }, 1, false],
+    ["receipt upload", { AUROHUB_RECEIPT_OUTCOME: "failure" }, 1, false],
     ["bootstrap publication", { MOCK_BOOTSTRAP_RESULT: "1" }, 1, true],
-    ["normal publication", { MOCK_CLAWHUB_RESULT: "1" }, 1, true],
+    ["normal publication", { MOCK_AUROHUB_RESULT: "1" }, 1, true],
   ] as const)(
-    "settles independent ClawHub %s without collecting core",
+    "settles independent AuroHub %s without collecting core",
     (_name, env, status, approve) => {
       const fixture = createReleasePublishFixture({
-        CLAWHUB_ONLY: "true",
+        AUROHUB_ONLY: "true",
         PUBLISH_AUROTRONE_NPM: "false",
       });
       const job = publishJobs.job("publish");
-      const result = fixture.run(workflowStep(job, "Complete ClawHub publish workflows"), env);
+      const result = fixture.run(workflowStep(job, "Complete AuroHub publish workflows"), env);
       expect(result.status, result.stderr).toBe(status);
       const events = fixture.events();
-      expect(events).toContain("wait:plugin-clawhub-release.yml:terminal:" + approve);
-      expect(events).toContain("wait:plugin-clawhub-new.yml:terminal:" + approve);
+      expect(events).toContain("wait:plugin-aurohub-release.yml:terminal:" + approve);
+      expect(events).toContain("wait:plugin-aurohub-new.yml:terminal:" + approve);
       expect(events.some((event) => event.includes("o-npm-release.yml"))).toBe(false);
       expect(events.some((event) => event.includes("plugin-npm-release.yml"))).toBe(false);
       expect(events.some((event) => event.startsWith("verify:"))).toBe(false);
@@ -6857,7 +6857,7 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
     (uncertain) => {
       const prepared = JSON.stringify({
         npm: { runId: "333", artifact: "npm bytes" },
-        clawhub: { runId: "444", artifact: "ClawHub bytes" },
+        aurohub: { runId: "444", artifact: "AuroHub bytes" },
       });
       const acknowledgement = "Reviewed SDK changes\nincluding plugin contracts";
       const fixture = createReleasePublishFixture(
@@ -6875,18 +6875,18 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
         },
       );
       const job = publishJobs.job("publish");
-      const dispatch = workflowStep(job, "Dispatch detached ClawHub publication");
+      const dispatch = workflowStep(job, "Dispatch detached AuroHub publication");
       expect(dispatch["continue-on-error"]).toBe(true);
       const result = fixture.run(dispatch);
       expect(result.status, result.stderr).toBe(uncertain ? 7 : 0);
-      const receipt = readJson(join(fixture.root, "clawhub-detached-dispatch.json"));
+      const receipt = readJson(join(fixture.root, "aurohub-detached-dispatch.json"));
       expect(receipt).toMatchObject({
         state: uncertain ? "intent" : "dispatched",
         workflow: "o-release-publish.yml",
         ref: "release-publish/aaaaaaaaaaaa-42",
         workflowSha: "d".repeat(40),
         inputs: {
-          release_profile: "clawhub-only",
+          release_profile: "aurohub-only",
           publish_o_npm: "false",
           publish_docker_only: "false",
           finalize_release_before_docker: "false",
@@ -6946,8 +6946,8 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
         });
         const completed = fixture.run(workflowStep(job, "Complete publish workflows"), {
           CORE_START_OUTCOME: "failure",
-          CLAWHUB_AUTHORIZATION_OUTCOME: "skipped",
-          CLAWHUB_RECEIPT_OUTCOME: "skipped",
+          AUROHUB_AUTHORIZATION_OUTCOME: "skipped",
+          AUROHUB_RECEIPT_OUTCOME: "skipped",
         });
         expect(completed.status, completed.stderr).toBe(1);
         expect(fixture.events()).toContain("cancel:run cancel --repo o/o 404");
@@ -6981,7 +6981,7 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
     },
   );
 
-  it.each([false, true])("preserves detached ClawHub and npm resume=%s", (resume) => {
+  it.each([false, true])("preserves detached AuroHub and npm resume=%s", (resume) => {
     const fixture = createReleasePublishFixture({
       CHILD_AUROTRONE_NPM_ALREADY_PUBLISHED: String(resume),
       CHILD_AUROTRONE_NPM_EXPECTED_WORKFLOW_REF: "refs/tags/release-publish/aaaaaaaaaaaa-42",
@@ -6993,7 +6993,7 @@ render_github_release_notes() { cp "$2" "$1"; printf '%s\\n' '{"verificationIncl
       expect(result.status, result.stderr).toBe(0);
     }
     const events = fixture.events();
-    expect(events.some((event) => event.startsWith("wait:plugin-clawhub"))).toBe(false);
+    expect(events.some((event) => event.startsWith("wait:plugin-aurohub"))).toBe(false);
     expect(events.some((event) => event.startsWith("dispatch:"))).toBe(!resume);
     expect(events).toContain(`verify-attempt:${resume ? "1" : ""}`);
     expect(events).toContain("verify:workflow=refs/tags/release-publish/aaaaaaaaaaaa-42");
@@ -7110,7 +7110,7 @@ if (args[0] === "view") {
         verification: "success",
         stages: {
           coreNpm: { state: "success" },
-          clawHub: { state: "skipped" },
+          auroHub: { state: "skipped" },
           binding: { state: bindingFailed ? "failure" : "success" },
           assets: {
             state: bindingFailed ? "unattempted" : outcome === "assets" ? "failure" : "success",
@@ -7131,7 +7131,7 @@ if (args[0] === "view") {
               id: "66",
               runAttempt: "3",
               targetSha: "a".repeat(40),
-              url: "https://github.com/o/o/actions/runs/66",
+              url: "https://github.com/aurotrone/aurotrone/actions/runs/66",
               workflowRef: recovery ? "main" : "release-ci/tooling",
             }),
           ]),
@@ -7175,7 +7175,7 @@ if (args[0] === "view") {
       job.steps!.indexOf(workflowStep(job, "Verify all prepared plugin bytes before publication")),
     );
     const diagnostics = workflowStep(job, "Upload postpublish diagnostics");
-    expect(diagnostics.if).toBe("${{ always() && inputs.release_profile != 'clawhub-only' }}");
+    expect(diagnostics.if).toBe("${{ always() && inputs.release_profile != 'aurohub-only' }}");
     expect(diagnostics["continue-on-error"]).toBe(true);
     expect(diagnostics.uses).toBe(UPLOAD_ARTIFACT_V7);
     expect(diagnostics.with).toMatchObject({
@@ -7313,7 +7313,7 @@ gh() {
     fi
   elif [[ "$1 $2 $3" == "api -X GET" && "$MODE" == bootstrap-* ]]; then
     if [[ "$MODE" == "bootstrap-lagged" && "$iteration" -eq 0 ]]; then printf '[]\\n';
-    else printf '[{"environment":{"id":7,"name":"clawhub-plugin-bootstrap"},"current_user_can_approve":true}]\\n'; fi
+    else printf '[{"environment":{"id":7,"name":"aurohub-plugin-bootstrap"},"current_user_can_approve":true}]\\n'; fi
   elif [[ "$1 $2 $3" == "api -X POST" && "$MODE" == bootstrap-* ]]; then
     printf 'approval\\n' >> "$CALLS"
     if [[ "$MODE" == "bootstrap-approval-failed" ]]; then return 42; fi
@@ -7339,7 +7339,7 @@ wait_for_run "$WORKFLOW" 404 "$EXPECTED_SHA" "$STARTED_JOB" "$APPROVE_ENVIRONMEN
           GITHUB_STEP_SUMMARY: join(root, "summary"),
           APPROVED: join(root, "approved"),
           CALLS: calls,
-          WORKFLOW: bootstrap ? "plugin-clawhub-new.yml" : "o-npm-release.yml",
+          WORKFLOW: bootstrap ? "plugin-aurohub-new.yml" : "o-npm-release.yml",
           STARTED_JOB: bootstrap || mode === "terminal" ? "" : "publish_o_npm",
           APPROVE_ENVIRONMENTS: String(bootstrap),
         },
@@ -7566,7 +7566,7 @@ printf 'native_failed=%s\\n' "$native_failed"
         expect(summary).not.toContain("actions/runs/456");
       } else {
         expect(summary).toContain("completion not awaited");
-        expect(summary).toContain("https://github.com/o/o/actions/runs/456");
+        expect(summary).toContain("https://github.com/aurotrone/aurotrone/actions/runs/456");
       }
     },
   );
@@ -7631,10 +7631,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const args = process.argv.slice(2);
 if (args[0] === 'api' && args.some(arg => arg.endsWith('/workflows/ci.yml/dispatches'))) {
   writeFileSync(${JSON.stringify(dispatchPath)}, readFileSync(0, 'utf8'));
-  console.log(JSON.stringify({ workflow_run_id: 91, html_url: 'https://github.com/o/o/actions/runs/91' }));
+  console.log(JSON.stringify({ workflow_run_id: 91, html_url: 'https://github.com/aurotrone/aurotrone/actions/runs/91' }));
 } else if (args[0] === 'api' && args.some(arg => arg.endsWith('/workflows/android-release.yml/dispatches'))) {
   writeFileSync(${JSON.stringify(androidDispatchPath)}, readFileSync(0, 'utf8'));
-  console.log(JSON.stringify({ workflow_run_id: 92, html_url: 'https://github.com/o/o/actions/runs/92' }));
+  console.log(JSON.stringify({ workflow_run_id: 92, html_url: 'https://github.com/aurotrone/aurotrone/actions/runs/92' }));
 } else if (args[0] === 'api' && args.some(arg => arg.includes('/commits/'))) {
   const endpoint = args.find(arg => arg.includes('/commits/'));
   if (endpoint.endsWith('/v2026.8.1')) {
@@ -7655,7 +7655,7 @@ if (args[0] === 'api' && args.some(arg => arg.endsWith('/workflows/ci.yml/dispat
     headSha: args.includes('92') ? ${JSON.stringify(targetSha)} : run.head_sha,
     status: run.status, conclusion: run.conclusion,
     createdAt: '2026-08-30T10:00:00Z', updatedAt: '2026-08-30T10:01:00Z',
-    url: 'https://github.com/o/o/actions/runs/91',
+    url: 'https://github.com/aurotrone/aurotrone/actions/runs/91',
   }));
 } else throw new Error('Unexpected GitHub operation: ' + JSON.stringify(args));
 `,
@@ -8870,7 +8870,7 @@ test "$package_manager" = "pnpm@12.1.0"
     );
     expect(npmTelegramWorkflow).toContain('verify-upload "Prerelease plugin registry"');
     expect(npmTelegramWorkflow).toContain("Download prerelease plugin registry artifact");
-    expect(npmTelegramWorkflow).toContain("--required-packages-json '[\"@o/codex\"]'");
+    expect(npmTelegramWorkflow).toContain("--required-packages-json '[\"@aurotrone/codex\"]'");
     expect(packageTelegram.secrets).toEqual({
       OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}",
       AUROTRONE_QA_CONVEX_SECRET_CI: "${{ secrets.AUROTRONE_QA_CONVEX_SECRET_CI }}",
@@ -9019,7 +9019,7 @@ test "$package_manager" = "pnpm@12.1.0"
       expect(generated.result.status, generated.result.stderr).toBe(0);
       expect(generated.args).toContain("--plugin-registry-output-dir\n");
       expect(generated.args).toContain(".artifacts/package-acceptance-telegram-plugin-registry\n");
-      expect(generated.args).toContain('--required-plugin-packages-json\n["@o/codex"]\n');
+      expect(generated.args).toContain('--required-plugin-packages-json\n["@aurotrone/codex"]\n');
     }
 
     for (const source of ["npm", "url", "trusted-url"] as const) {
@@ -9183,7 +9183,7 @@ test "$package_manager" = "pnpm@12.1.0"
     expect(workflow).toContain("codex_plugin_spec:");
     expect(workflow).toContain('args+=(-f codex_plugin_spec="$CODEX_PLUGIN_SPEC")');
     expect(releaseChecksWorkflow).toContain(
-      'codex_plugin_spec="npm:@o/codex@${BASH_REMATCH[1]}"',
+      'codex_plugin_spec="npm:@aurotrone/codex@${BASH_REMATCH[1]}"',
     );
     expect(releaseChecksWorkflow.match(/run: pnpm build qaRuntime/gu)).toHaveLength(5);
     const parityReportJob = releaseChecks.job("qa_lab_parity_report_release_checks");
@@ -9288,7 +9288,7 @@ test "$package_manager" = "pnpm@12.1.0"
       });
     }
     expect(validationStep.env?.EXPECTED_RELEASE_PROFILE).toBe(
-      "${{ inputs.release_profile == 'clawhub-only' && 'from-validation' || inputs.release_profile }}",
+      "${{ inputs.release_profile == 'aurohub-only' && 'from-validation' || inputs.release_profile }}",
     );
     expect(validationStep.env?.PLUGIN_SDK_API_ACKNOWLEDGEMENT).toBe(
       "${{ inputs.plugin_sdk_api_acknowledgement }}",
@@ -9348,7 +9348,7 @@ test "$package_manager" = "pnpm@12.1.0"
     ),
   )("adopts and validates the exact $jobName run without waiting for terminal status", (child) => {
     const { calls, result } = runFullReleaseChildDispatch(child, {
-      MOCK_GH_DISPATCH_OUTPUT: "https://github.com/o/o/actions/runs/101",
+      MOCK_GH_DISPATCH_OUTPUT: "https://github.com/aurotrone/aurotrone/actions/runs/101",
       MOCK_GH_STATUSES: '["in_progress"]',
     });
 
@@ -9368,7 +9368,7 @@ test "$package_manager" = "pnpm@12.1.0"
       );
 
       const { calls, result } = runFullReleaseChildDispatch(child, {
-        MOCK_GH_DISPATCH_OUTPUT: "https://github.com/o/o/actions/runs/101",
+        MOCK_GH_DISPATCH_OUTPUT: "https://github.com/aurotrone/aurotrone/actions/runs/101",
         MOCK_GH_RUN_TITLES: JSON.stringify(titles),
       });
 
@@ -9387,7 +9387,7 @@ test "$package_manager" = "pnpm@12.1.0"
   ] as const)("rejects child %s without reposting", (mode, kind, error, reads) => {
     const child = fullReleaseChild(kind);
     const overrides: Record<string, string> = {
-      MOCK_GH_DISPATCH_OUTPUT: "https://github.com/o/o/actions/runs/101",
+      MOCK_GH_DISPATCH_OUTPUT: "https://github.com/aurotrone/aurotrone/actions/runs/101",
     };
     if (mode === "immutable mismatch") {
       overrides.MOCK_GH_RUN_EVENT = "push";
@@ -9591,7 +9591,7 @@ test "$package_manager" = "pnpm@12.1.0"
 
     const mismatched = runFullReleaseChildDispatch(FULL_RELEASE_CHILD_DISPATCHES[0], {
       MOCK_GH_CHILD_SHA: "c".repeat(40),
-      MOCK_GH_DISPATCH_OUTPUT: "https://github.com/o/o/actions/runs/101",
+      MOCK_GH_DISPATCH_OUTPUT: "https://github.com/aurotrone/aurotrone/actions/runs/101",
     });
     expect(mismatched.result.status).toBe(1);
     expect(mismatched.result.stderr).toContain("expected parent workflow SHA");
@@ -10242,7 +10242,7 @@ describe("package artifact reuse", () => {
     expect(publishedUpgradeSurvivor).toContain("AUROTRONE_UPGRADE_SURVIVOR_UPDATE_RESTART_MODE");
     expect(publishedUpgradeSurvivor).toContain("write_update_restart_service_env");
     expect(publishedUpgradeSurvivor).toContain("GATEWAY_AUTH_TOKEN_REF=%s");
-    expect(publishedUpgradeSurvivor).toContain("AUROTRONE_CLAWHUB_URL=%s");
+    expect(publishedUpgradeSurvivor).toContain("AUROTRONE_AUROHUB_URL=%s");
     expect(publishedUpgradeSurvivor).toContain("assert-no-requests");
     expect(publishedUpgradeSurvivor).toContain("phase prepare-update-restart-probe");
     expect(publishedUpgradeSurvivor).toContain("configure_watchos_tls_fixture");
@@ -15783,7 +15783,7 @@ promote_windows_release_assets
 
     expect(releaseWorkflow).toContain("finalize_github_release:");
 
-    expect(androidDocs).toContain("github.com/o/o/releases");
+    expect(androidDocs).toContain("github.com/aurotrone/aurotrone/releases");
     expect(androidDocs).not.toContain("releases/latest/download/O-Android.apk");
     expect(androidDocs).toContain("gh attestation verify O-Android.apk");
     expect(androidDocs).toContain('--source-ref "refs/tags/${release_tag}"');
@@ -15831,9 +15831,9 @@ promote_windows_release_assets
         "${{ inputs.release_publish_branch || github.ref_name }}",
       ],
       [
-        PLUGIN_CLAWHUB_RELEASE_WORKFLOW,
+        PLUGIN_AUROHUB_RELEASE_WORKFLOW,
         "validate_release_publish_approval",
-        "pack_plugins_clawhub_artifacts",
+        "pack_plugins_aurohub_artifacts",
         "${{ inputs.release_publish_branch || github.ref_name }}",
       ],
       [
@@ -15843,7 +15843,7 @@ promote_windows_release_assets
         "${{ inputs.release_publish_branch || github.ref_name }}",
       ],
       [
-        ".github/workflows/plugin-clawhub-new.yml",
+        ".github/workflows/plugin-aurohub-new.yml",
         "validate_release_publish_approval",
         "publish_bootstrap_plugins",
         "${{ inputs.release_publish_branch }}",
@@ -15893,44 +15893,44 @@ promote_windows_release_assets
       [PLUGIN_NPM_RELEASE_WORKFLOW, "publish_plugins_npm", "npm-publish"],
       [AUROTRONE_NPM_RELEASE_WORKFLOW, "publish_o_npm", "npm-publish"],
       [
-        ".github/workflows/plugin-clawhub-new.yml",
+        ".github/workflows/plugin-aurohub-new.yml",
         "publish_bootstrap_plugins",
-        "clawhub-plugin-bootstrap",
+        "aurohub-plugin-bootstrap",
       ],
     ] as const) {
       expect(workflowJob(workflowPath, publishJobName).environment, workflowPath).toBe(environment);
     }
 
-    const clawHubAuthorization = workflowStep(
-      workflowJob(PLUGIN_CLAWHUB_RELEASE_WORKFLOW, "validate_release_publish_approval"),
+    const auroHubAuthorization = workflowStep(
+      workflowJob(PLUGIN_AUROHUB_RELEASE_WORKFLOW, "validate_release_publish_approval"),
       "Validate release publish approval run",
     );
-    const clawHubPublish = workflowJob(PLUGIN_CLAWHUB_RELEASE_WORKFLOW, "publish_plugins_clawhub");
-    expect(clawHubAuthorization.run).toContain("repository: .repository.full_name");
-    expect(clawHubAuthorization.run).toContain(
+    const auroHubPublish = workflowJob(PLUGIN_AUROHUB_RELEASE_WORKFLOW, "publish_plugins_aurohub");
+    expect(auroHubAuthorization.run).toContain("repository: .repository.full_name");
+    expect(auroHubAuthorization.run).toContain(
       "actions/runs/${RELEASE_PUBLISH_RUN_ID}/attempts/${EXPECTED_RUN_ATTEMPT}",
     );
-    expect(clawHubAuthorization.run).toContain("path,");
-    expect(clawHubAuthorization.run).toContain("runAttempt: .run_attempt");
-    expect(clawHubAuthorization.run).not.toContain("gh run view");
-    expect(clawHubAuthorization.env).toMatchObject({
+    expect(auroHubAuthorization.run).toContain("path,");
+    expect(auroHubAuthorization.run).toContain("runAttempt: .run_attempt");
+    expect(auroHubAuthorization.run).not.toContain("gh run view");
+    expect(auroHubAuthorization.env).toMatchObject({
       EXPECTED_RUN_ATTEMPT: "${{ inputs.release_publish_run_attempt }}",
       EXPECTED_WORKFLOW_FULL_REF: "${{ inputs.release_publish_full_ref }}",
       EXPECTED_WORKFLOW_SHA: "${{ inputs.release_publish_workflow_sha }}",
     });
-    const clawHubInputs = readWorkflow(PLUGIN_CLAWHUB_RELEASE_WORKFLOW).on?.workflow_dispatch
+    const auroHubInputs = readWorkflow(PLUGIN_AUROHUB_RELEASE_WORKFLOW).on?.workflow_dispatch
       ?.inputs;
-    expect(clawHubInputs?.release_tag).toBeDefined();
-    expect(clawHubInputs?.release_publish_run_attempt).toBeDefined();
-    expect(clawHubInputs?.release_publish_full_ref).toBeDefined();
-    expect(clawHubInputs?.release_publish_workflow_sha).toBeDefined();
-    expect(clawHubPublish.needs).toContain("approve_plugins_clawhub_release");
+    expect(auroHubInputs?.release_tag).toBeDefined();
+    expect(auroHubInputs?.release_publish_run_attempt).toBeDefined();
+    expect(auroHubInputs?.release_publish_full_ref).toBeDefined();
+    expect(auroHubInputs?.release_publish_workflow_sha).toBeDefined();
+    expect(auroHubPublish.needs).toContain("approve_plugins_aurohub_release");
 
-    const bootstrapWorkflow = ".github/workflows/plugin-clawhub-new.yml";
+    const bootstrapWorkflow = ".github/workflows/plugin-aurohub-new.yml";
     const authorizationJob = workflowJob(bootstrapWorkflow, "validate_release_publish_approval");
     const approvalDownload = workflowStep(
       authorizationJob,
-      "Download parent ClawHub bootstrap approval",
+      "Download parent AuroHub bootstrap approval",
     );
     const authorization = workflowStep(authorizationJob, "Validate release publish approval run");
 
@@ -15940,11 +15940,11 @@ promote_windows_release_assets
       contents: "read",
     });
     expect(approvalDownload.with).toMatchObject({
-      name: "clawhub-bootstrap-approval-${{ inputs.release_publish_run_id }}-${{ inputs.release_publish_run_attempt }}",
+      name: "aurohub-bootstrap-approval-${{ inputs.release_publish_run_id }}-${{ inputs.release_publish_run_attempt }}",
       "run-id": "${{ inputs.release_publish_run_id }}",
     });
     expect(authorization.env).toMatchObject({
-      APPROVAL_PATH: "${{ runner.temp }}/clawhub-bootstrap-approval/approval.json",
+      APPROVAL_PATH: "${{ runner.temp }}/aurohub-bootstrap-approval/approval.json",
       CHILD_WORKFLOW_SHA: "${{ inputs.bootstrap_workflow_sha }}",
       EXPECTED_RUN_ATTEMPT: "${{ inputs.release_publish_run_attempt }}",
       EXPECTED_WORKFLOW_BRANCH: "${{ inputs.release_publish_branch }}",
@@ -15967,17 +15967,17 @@ promote_windows_release_assets
     };
     const releasePublishJob = publishJobs.job("publish");
     const releaseSteps = releasePublishJob.steps ?? [];
-    const clawHubApproval = workflowJob(
-      PLUGIN_CLAWHUB_RELEASE_WORKFLOW,
-      "approve_plugins_clawhub_release",
+    const auroHubApproval = workflowJob(
+      PLUGIN_AUROHUB_RELEASE_WORKFLOW,
+      "approve_plugins_aurohub_release",
     );
-    const clawHubPublish = workflowJob(PLUGIN_CLAWHUB_RELEASE_WORKFLOW, "publish_plugins_clawhub");
-    const clawHubBootstrapValidation = workflowJob(
-      ".github/workflows/plugin-clawhub-new.yml",
+    const auroHubPublish = workflowJob(PLUGIN_AUROHUB_RELEASE_WORKFLOW, "publish_plugins_aurohub");
+    const auroHubBootstrapValidation = workflowJob(
+      ".github/workflows/plugin-aurohub-new.yml",
       "validate_bootstrap_artifact",
     );
-    const clawHubBootstrapPublish = workflowJob(
-      ".github/workflows/plugin-clawhub-new.yml",
+    const auroHubBootstrapPublish = workflowJob(
+      ".github/workflows/plugin-aurohub-new.yml",
       "publish_bootstrap_plugins",
     );
     const postpublishEvidence = workflowStep(releasePublishJob, "Upload postpublish evidence");
@@ -16002,133 +16002,133 @@ promote_windows_release_assets
       (step) => step.name === "Dispatch publish workflows",
     );
     const authorizeIndex = releaseSteps.findIndex(
-      (step) => step.name === "Authorize exact ClawHub package transactions",
+      (step) => step.name === "Authorize exact AuroHub package transactions",
     );
     const receiptIndex = releaseSteps.findIndex(
-      (step) => step.name === "Upload immutable ClawHub parent authorization",
+      (step) => step.name === "Upload immutable AuroHub parent authorization",
     );
     const completionIndex = releaseSteps.findIndex(
-      (step) => step.name === "Complete ClawHub publish workflows",
+      (step) => step.name === "Complete AuroHub publish workflows",
     );
     expect(authorizeIndex).toBeGreaterThan(dispatchIndexForReceipt);
     expect(receiptIndex).toBeGreaterThan(authorizeIndex);
     expect(completionIndex).toBeGreaterThan(receiptIndex);
     expect(releasePublishJob.environment).toBe("npm-release");
     expect(releasePublishJob.name).toBe("Publish plugins, then Aurotrone");
-    for (const clawhubOnly of [false, true]) {
+    for (const aurohubOnly of [false, true]) {
       const context = {
         eventName: "workflow_dispatch" as const,
         repository: "o/o",
         runAttempt: 2,
         inputs: {
-          release_profile: clawhubOnly ? "clawhub-only" : "from-validation",
+          release_profile: aurohubOnly ? "aurohub-only" : "from-validation",
           npm_dist_tag: "beta",
-          original_clawhub_run_id: "",
+          original_aurohub_run_id: "",
         },
         steps: {
-          children: { outputs: { plugin_clawhub_run_id: "202" }, outcome: "success" as const },
+          children: { outputs: { plugin_aurohub_run_id: "202" }, outcome: "success" as const },
           core_start: { outputs: { plugin_npm_completed: "true" } },
         },
       };
       for (const name of [
-        "Resolve ClawHub release plan",
-        "Authorize exact ClawHub package transactions",
-        "Upload immutable ClawHub parent authorization",
-        "Complete ClawHub publish workflows",
+        "Resolve AuroHub release plan",
+        "Authorize exact AuroHub package transactions",
+        "Upload immutable AuroHub parent authorization",
+        "Complete AuroHub publish workflows",
       ]) {
         const step = workflowStep(releasePublishJob, name);
         const expression = step.if?.startsWith("${{") ? step.if : "${{ " + step.if + " }}";
-        expect(evaluateWorkflowExpression(expression, context), name).toBe(clawhubOnly);
+        expect(evaluateWorkflowExpression(expression, context), name).toBe(aurohubOnly);
       }
       for (const name of [
         "Start core npm publication",
         "Complete publish workflows",
-        "Dispatch detached ClawHub publication",
+        "Dispatch detached AuroHub publication",
       ]) {
         expect(
           evaluateWorkflowExpression(workflowStep(releasePublishJob, name).if, context),
           name,
-        ).toBe(!clawhubOnly);
+        ).toBe(!aurohubOnly);
       }
     }
     expect(
-      workflowStep(releasePublishJob, "Upload immutable ClawHub parent authorization").with?.[
+      workflowStep(releasePublishJob, "Upload immutable AuroHub parent authorization").with?.[
         "if-no-files-found"
       ],
     ).toBe("error");
     expect(
-      workflowJob(PLUGIN_CLAWHUB_RELEASE_WORKFLOW, "seal_clawhub_transactions").needs,
-    ).toContain("pack_plugins_clawhub_artifacts");
-    expect(clawHubApproval.needs).toContain("seal_clawhub_transactions");
+      workflowJob(PLUGIN_AUROHUB_RELEASE_WORKFLOW, "seal_aurohub_transactions").needs,
+    ).toContain("pack_plugins_aurohub_artifacts");
+    expect(auroHubApproval.needs).toContain("seal_aurohub_transactions");
     expect(
-      readWorkflow(PLUGIN_CLAWHUB_RELEASE_WORKFLOW).jobs?.verify_published_clawhub_package,
+      readWorkflow(PLUGIN_AUROHUB_RELEASE_WORKFLOW).jobs?.verify_published_aurohub_package,
     ).toBeUndefined();
-    expect(clawHubApproval.environment).toBe(
-      "${{ needs.validate_release_publish_approval.outputs.parent_approval != 'receipt' && 'clawhub-plugin-release' || '' }}",
+    expect(auroHubApproval.environment).toBe(
+      "${{ needs.validate_release_publish_approval.outputs.parent_approval != 'receipt' && 'aurohub-plugin-release' || '' }}",
     );
-    expect(clawHubPublish.needs).toEqual([
-      "preview_plugins_clawhub",
-      "pack_plugins_clawhub_artifacts",
-      "seal_clawhub_transactions",
-      "approve_plugins_clawhub_release",
+    expect(auroHubPublish.needs).toEqual([
+      "preview_plugins_aurohub",
+      "pack_plugins_aurohub_artifacts",
+      "seal_aurohub_transactions",
+      "approve_plugins_aurohub_release",
     ]);
-    expect(clawHubPublish.uses).toBe(
-      "o/clawhub/.github/workflows/package-publish.yml@11f935929080ad9ff2fc539154b6521c1b85c123",
+    expect(auroHubPublish.uses).toBe(
+      "o/aurohub/.github/workflows/package-publish.yml@11f935929080ad9ff2fc539154b6521c1b85c123",
     );
-    expect(clawHubPublish.permissions).toMatchObject({
+    expect(auroHubPublish.permissions).toMatchObject({
       actions: "read",
       contents: "read",
       "id-token": "write",
     });
-    expect(clawHubPublish.with?.trusted_tooling_identity_json).toBe(
-      "${{ needs.seal_clawhub_transactions.outputs.identity }}",
+    expect(auroHubPublish.with?.trusted_tooling_identity_json).toBe(
+      "${{ needs.seal_aurohub_transactions.outputs.identity }}",
     );
-    expect(clawHubPublish.with?.wait_for_publication).toBe(false);
-    const clawHubPreview = workflowJob(PLUGIN_CLAWHUB_RELEASE_WORKFLOW, "preview_plugins_clawhub");
+    expect(auroHubPublish.with?.wait_for_publication).toBe(false);
+    const auroHubPreview = workflowJob(PLUGIN_AUROHUB_RELEASE_WORKFLOW, "preview_plugins_aurohub");
     expect(
-      readWorkflow(PLUGIN_CLAWHUB_RELEASE_WORKFLOW).on?.workflow_dispatch?.inputs
+      readWorkflow(PLUGIN_AUROHUB_RELEASE_WORKFLOW).on?.workflow_dispatch?.inputs
         ?.release_publish_run_attempt,
     ).toBeDefined();
     expect(
-      readWorkflow(PLUGIN_CLAWHUB_RELEASE_WORKFLOW).on?.workflow_dispatch?.inputs
+      readWorkflow(PLUGIN_AUROHUB_RELEASE_WORKFLOW).on?.workflow_dispatch?.inputs
         ?.release_publish_full_ref,
     ).toBeDefined();
     expect(
-      readWorkflow(PLUGIN_CLAWHUB_RELEASE_WORKFLOW).on?.workflow_dispatch?.inputs
+      readWorkflow(PLUGIN_AUROHUB_RELEASE_WORKFLOW).on?.workflow_dispatch?.inputs
         ?.release_publish_workflow_sha,
     ).toBeDefined();
-    expect(clawHubPreview.outputs?.trusted_tooling_identity_json).toBeUndefined();
+    expect(auroHubPreview.outputs?.trusted_tooling_identity_json).toBeUndefined();
     const publishOrchestration = releasePublishOrchestration(releasePublishJob);
     expect(publishOrchestration.env?.PARENT_WORKFLOW_FULL_REF).toBe("${{ github.ref }}");
     expect(publishOrchestration.run).toContain(
-      'wait_for_run_background plugin-clawhub-release.yml "${plugin_clawhub_run_id}" "${PARENT_WORKFLOW_SHA}"',
+      'wait_for_run_background plugin-aurohub-release.yml "${plugin_aurohub_run_id}" "${PARENT_WORKFLOW_SHA}"',
     );
     expect(publishOrchestration.run).toContain("release_publish_full_ref");
-    expect(clawHubBootstrapValidation.environment).toBe("clawhub-plugin-bootstrap");
-    expect(clawHubBootstrapPublish.environment).toBe("clawhub-plugin-bootstrap");
+    expect(auroHubBootstrapValidation.environment).toBe("aurohub-plugin-bootstrap");
+    expect(auroHubBootstrapPublish.environment).toBe("aurohub-plugin-bootstrap");
 
-    const bootstrapSteps = clawHubBootstrapPublish.steps ?? [];
+    const bootstrapSteps = auroHubBootstrapPublish.steps ?? [];
     const bootstrapDownload = workflowStep(
-      clawHubBootstrapPublish,
-      "Download and verify immutable ClawHub bootstrap artifact",
+      auroHubBootstrapPublish,
+      "Download and verify immutable AuroHub bootstrap artifact",
     );
     const bootstrapRehash = workflowStep(
-      clawHubBootstrapPublish,
-      "Rehash immutable ClawHub bootstrap artifacts",
+      auroHubBootstrapPublish,
+      "Rehash immutable AuroHub bootstrap artifacts",
     );
     const bootstrapRegistry = workflowStep(
-      clawHubBootstrapPublish,
+      auroHubBootstrapPublish,
       "Reconfirm configure-only registry bytes before credentials",
     );
     const bootstrapTag = workflowStep(
-      clawHubBootstrapPublish,
+      auroHubBootstrapPublish,
       "Reconfirm release tag before credentials",
     );
     const bootstrapCredentials = workflowStep(
-      clawHubBootstrapPublish,
-      "Write ClawHub token config",
+      auroHubBootstrapPublish,
+      "Write AuroHub token config",
     );
-    expect(bootstrapDownload.run).toContain("clawhub-bootstrap-artifact.mjs download");
+    expect(bootstrapDownload.run).toContain("aurohub-bootstrap-artifact.mjs download");
     expect(bootstrapDownload.run).toContain('--target-sha "${TARGET_SHA}"');
     expect(bootstrapDownload.run).toContain('--workflow-sha "${WORKFLOW_SHA}"');
     expect(bootstrapTag.run).toContain("fetch --force --depth=1 --no-tags origin");
@@ -16170,11 +16170,11 @@ promote_windows_release_assets
     expect(dispatchIndex).toBeGreaterThan(notesIndex);
     expect(evidenceIndex).toBeGreaterThan(dispatchIndex);
 
-    const clawHubReleaseSource = readFileSync(PLUGIN_CLAWHUB_RELEASE_WORKFLOW, "utf8");
-    const clawHubBootstrapSource = readFileSync(".github/workflows/plugin-clawhub-new.yml", "utf8");
-    expect(clawHubReleaseSource).not.toContain("secrets.CLAWHUB_TOKEN");
-    expect(clawHubReleaseSource).not.toContain("clawhub_token:");
-    expect(clawHubBootstrapSource).toContain("secrets.CLAWHUB_TOKEN");
+    const auroHubReleaseSource = readFileSync(PLUGIN_AUROHUB_RELEASE_WORKFLOW, "utf8");
+    const auroHubBootstrapSource = readFileSync(".github/workflows/plugin-aurohub-new.yml", "utf8");
+    expect(auroHubReleaseSource).not.toContain("secrets.AUROHUB_TOKEN");
+    expect(auroHubReleaseSource).not.toContain("aurohub_token:");
+    expect(auroHubBootstrapSource).toContain("secrets.AUROHUB_TOKEN");
   });
 
   it("bounds the npm registry tarball download used for release resume", () => {
@@ -16214,7 +16214,7 @@ gh() {
   if [[ "$1" == "run" && "$2" == "cancel" ]]; then return 0; fi
   [[ "${matchingSha}" == true ]] || return 99
   if [[ "$1" == "api" && "$2" == "-X" && "$3" == "GET" ]]; then
-    printf '%s\\n' '[{"environment":{"id":7,"name":"clawhub-plugin-bootstrap"},"current_user_can_approve":true}]'
+    printf '%s\\n' '[{"environment":{"id":7,"name":"aurohub-plugin-bootstrap"},"current_user_can_approve":true}]'
     return 0
   fi
   if [[ "$1" == "api" && "$2" == "-X" && "$3" == "POST" ]]; then return 42; fi
@@ -16223,7 +16223,7 @@ gh() {
 print_failed_run_summary() { :; }
 ${["gh_read", "verify_child_run_sha", operation].map((name) => shellFunctionSource(publishRun, name)).join("\n")}
 status=0
-${operation} plugin-clawhub-new.yml 123 "${expectedSha}" || status=$?
+${operation} plugin-aurohub-new.yml 123 "${expectedSha}" || status=$?
 [[ "$status" -eq ${exitCode} ]]
 `,
       {},
@@ -16451,22 +16451,22 @@ esac
     }
   });
 
-  it("validates the exact ClawHub packaging target before checkout", () => {
-    const clawHubPackJob = workflowJob(
-      PLUGIN_CLAWHUB_RELEASE_WORKFLOW,
-      "pack_plugins_clawhub_artifacts",
+  it("validates the exact AuroHub packaging target before checkout", () => {
+    const auroHubPackJob = workflowJob(
+      PLUGIN_AUROHUB_RELEASE_WORKFLOW,
+      "pack_plugins_aurohub_artifacts",
     );
-    const clawHubPackTargetGuard = workflowStep(clawHubPackJob, "Validate target revision");
-    expect(clawHubPackTargetGuard.env?.TARGET_SHA).toBe(
-      "${{ needs.preview_plugins_clawhub.outputs.ref_revision }}",
+    const auroHubPackTargetGuard = workflowStep(auroHubPackJob, "Validate target revision");
+    expect(auroHubPackTargetGuard.env?.TARGET_SHA).toBe(
+      "${{ needs.preview_plugins_aurohub.outputs.ref_revision }}",
     );
-    expect(clawHubPackTargetGuard.run).toContain('[[ ! "${TARGET_SHA}" =~ ^[a-f0-9]{40}$ ]]');
-    expect(workflowStep(clawHubPackJob, "Checkout").with).toMatchObject({
-      ref: "${{ needs.preview_plugins_clawhub.outputs.ref_revision }}",
+    expect(auroHubPackTargetGuard.run).toContain('[[ ! "${TARGET_SHA}" =~ ^[a-f0-9]{40}$ ]]');
+    expect(workflowStep(auroHubPackJob, "Checkout").with).toMatchObject({
+      ref: "${{ needs.preview_plugins_aurohub.outputs.ref_revision }}",
       "fetch-depth": 1,
       "persist-credentials": false,
     });
-    expect(clawHubPackJob.steps?.map((step) => step.name)).not.toContain(
+    expect(auroHubPackJob.steps?.map((step) => step.name)).not.toContain(
       "Checkout target revision",
     );
   });
@@ -16539,7 +16539,7 @@ esac
 
   it("keeps tracked sync metadata and QA Mantis sources visible to remote full syncs", () => {
     for (const path of [
-      ".github/release/clawhub-cli/package-lock.json",
+      ".github/release/aurohub-cli/package-lock.json",
       ".gitignore",
       "apps/android/.gitignore",
       "docs/reference/templates/IDENTITY.md",

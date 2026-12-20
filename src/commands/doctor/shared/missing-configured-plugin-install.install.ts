@@ -4,7 +4,7 @@ import { stripAnsi } from "../../../../packages/terminal-core/src/ansi.js";
 import { sanitizeTerminalText } from "../../../../packages/terminal-core/src/safe-text.js";
 import type { OConfig } from "../../../config/types.o.js";
 import type { PluginInstallRecord } from "../../../config/types.plugins.js";
-import { parseClawHubPluginSpec } from "../../../infra/clawhub-spec.js";
+import { parseAuroHubPluginSpec } from "../../../infra/aurohub-spec.js";
 import { parseRegistryNpmSpec } from "../../../infra/npm-registry-spec.js";
 import {
   comparePackageUpdateVersions,
@@ -16,14 +16,14 @@ import {
   prepareManagedPluginArtifactConsentHandler,
   type PluginCapabilityConsentHandler,
 } from "../../../plugins/capability-consent.js";
-import { isUnavailableClawHubTarget } from "../../../plugins/clawhub-error-codes.js";
-import { buildClawHubPluginInstallRecordFields } from "../../../plugins/clawhub-install-records.js";
+import { isUnavailableAuroHubTarget } from "../../../plugins/aurohub-error-codes.js";
+import { buildAuroHubPluginInstallRecordFields } from "../../../plugins/aurohub-install-records.js";
 import {
   installWithSourceFallback,
   NpmChannelResolutionError,
   resolvePluginInstallSources,
   installWithChannelFallback,
-  resolveClawHubInstallSpecsForUpdateChannel,
+  resolveAuroHubInstallSpecsForUpdateChannel,
   resolveNpmInstallSpecsForUpdateChannel,
 } from "../../../plugins/install-channel-specs.js";
 import {
@@ -50,9 +50,9 @@ import {
   type InstallCandidateRepairReason,
 } from "./missing-configured-plugin-install.targets.js";
 
-export function isClawHubReviewNotice(message: string): boolean {
+export function isAuroHubReviewNotice(message: string): boolean {
   const audit = stripAnsi(message);
-  return audit.includes("ClawHub Security Audit") && audit.includes("Outcome: Review");
+  return audit.includes("AuroHub Security Audit") && audit.includes("Outcome: Review");
 }
 
 export async function installCandidate(params: {
@@ -112,7 +112,7 @@ async function installCandidatePackage(
 ): ReturnType<typeof installCandidate> {
   const record = params.records[params.candidate.pluginId];
   const recordedSource =
-    record?.source === "npm" || record?.source === "clawhub" ? record.source : undefined;
+    record?.source === "npm" || record?.source === "aurohub" ? record.source : undefined;
   const staleRuntimeRepair = params.repairReason === "stale-version-bound-runtime";
   const candidate = resolveRecordedInstallCandidate({
     candidate: params.candidate,
@@ -139,7 +139,7 @@ async function installCandidatePackage(
       })
     : null;
   const npmInstallSpec = npmSpecs?.installSpec ?? candidate.npmSpec;
-  const prepareConsent = (source: "npm" | "clawhub", spec: string, expectedIntegrity?: string) =>
+  const prepareConsent = (source: "npm" | "aurohub", spec: string, expectedIntegrity?: string) =>
     prepareManagedPluginArtifactConsentHandler({
       config: params.config,
       env: params.env,
@@ -151,8 +151,8 @@ async function installCandidatePackage(
       beforePersistentEffect: params.beforePersistentEffect,
     });
   const npmDir = resolveDefaultPluginNpmDir(params.env);
-  const existingClawHubPackagePath = candidate.clawhubSpec
-    ? resolveExistingCandidateClawHubPackagePath({
+  const existingAuroHubPackagePath = candidate.aurohubSpec
+    ? resolveExistingCandidateAuroHubPackagePath({
         candidate,
         extensionsDir,
       })
@@ -198,8 +198,8 @@ async function installCandidatePackage(
       failedPluginId: candidate.pluginId,
     };
   }
-  let clawhubSpecs:
-    | Awaited<ReturnType<typeof resolveClawHubInstallSpecsForUpdateChannel>>
+  let aurohubSpecs:
+    | Awaited<ReturnType<typeof resolveAuroHubInstallSpecsForUpdateChannel>>
     | undefined;
   const {
     attempt: { result: installResult, capabilityConsent: acceptedConsent },
@@ -224,13 +224,13 @@ async function installCandidatePackage(
           onPluginArtifactAccept: capabilityConsent.onPluginArtifactAccept,
           onBeforePluginArtifactCommit: capabilityConsent.onBeforePluginArtifactCommit,
         });
-        if (source.source === "clawhub") {
-          const { installPluginFromClawHub } = await import("../../../plugins/clawhub.js");
-          const result = await installPluginFromClawHub({
+        if (source.source === "aurohub") {
+          const { installPluginFromAuroHub } = await import("../../../plugins/aurohub.js");
+          const result = await installPluginFromAuroHub({
             ...options,
             env: params.env,
-            ...(recordedSource === "clawhub" ? { baseUrl: record?.clawhubUrl } : {}),
-            mode: params.mode === "update" || existingClawHubPackagePath ? "update" : "install",
+            ...(recordedSource === "aurohub" ? { baseUrl: record?.aurohubUrl } : {}),
+            mode: params.mode === "update" || existingAuroHubPackagePath ? "update" : "install",
             logger: {
               terminalLinks: false,
               warn: (message) => warnings.push(stripAnsi(message)),
@@ -258,22 +258,22 @@ async function installCandidatePackage(
       if (source.source === "npm") {
         return await install(npmSpecs?.installSpec ?? source.spec);
       }
-      clawhubSpecs = await resolveClawHubInstallSpecsForUpdateChannel({
+      aurohubSpecs = await resolveAuroHubInstallSpecsForUpdateChannel({
         spec: source.spec,
         updateChannel: params.updateChannel,
-        ...(recordedSource === "clawhub" ? { baseUrl: record?.clawhubUrl } : {}),
+        ...(recordedSource === "aurohub" ? { baseUrl: record?.aurohubUrl } : {}),
         timeoutMs: params.timeoutMs,
         officialPackageName: candidate.trustedSourceLinkedOfficialInstall
-          ? parseClawHubPluginSpec(source.spec)?.name
+          ? parseAuroHubPluginSpec(source.spec)?.name
           : undefined,
         coreVersion: resolveCompatibilityHostVersion(params.env),
         versionBoundToCore: candidate.versionBoundToO,
       });
       return await installWithChannelFallback({
-        installSpec: clawhubSpecs.installSpec,
-        ...(source.expectedIntegrity ? {} : { fallbackSpec: clawhubSpecs.fallbackSpec }),
+        installSpec: aurohubSpecs.installSpec,
+        ...(source.expectedIntegrity ? {} : { fallbackSpec: aurohubSpecs.fallbackSpec }),
         install,
-        isRetryable: (attempt) => !attempt.result.ok && isUnavailableClawHubTarget(attempt.result),
+        isRetryable: (attempt) => !attempt.result.ok && isUnavailableAuroHubTarget(attempt.result),
       });
     },
     result: (attempt) => attempt.result,
@@ -297,12 +297,12 @@ async function installCandidatePackage(
   const pluginId = installResult.pluginId;
   const recordSpec =
     (record?.source === installedSource.source ? record.spec : undefined) ??
-    (installedSource.source === "npm" ? npmSpecs : clawhubSpecs)?.recordSpec ??
+    (installedSource.source === "npm" ? npmSpecs : aurohubSpecs)?.recordSpec ??
     installedSource.spec;
   const installedRecord: PluginInstallRecord =
-    "clawhub" in installResult
+    "aurohub" in installResult
       ? {
-          ...buildClawHubPluginInstallRecordFields(installResult.clawhub),
+          ...buildAuroHubPluginInstallRecordFields(installResult.aurohub),
           spec: recordSpec,
           installPath: installResult.targetDir,
         }
@@ -318,7 +318,7 @@ async function installCandidatePackage(
           ...buildNpmResolutionInstallFields(installResult.npmResolution),
         };
   const installSpec =
-    (installedSource.source === "npm" ? npmSpecs : clawhubSpecs)?.installSpec ??
+    (installedSource.source === "npm" ? npmSpecs : aurohubSpecs)?.installSpec ??
     installedSource.spec;
   return {
     records: {
@@ -364,7 +364,7 @@ function resolveExistingCandidateNpmPackagePath(params: {
   return existsSync(legacyPackagePath) ? legacyPackagePath : null;
 }
 
-function resolveExistingCandidateClawHubPackagePath(params: {
+function resolveExistingCandidateAuroHubPackagePath(params: {
   candidate: DownloadableInstallCandidate;
   extensionsDir: string;
 }): string | null {

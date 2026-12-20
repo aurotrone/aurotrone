@@ -219,10 +219,10 @@ and the highest access level applies.
 
 ### Invite someone new from a mention
 
-When Aurotrone ID is on and you administer the claw, the `@` picker ends with
+When Aurotrone ID is on and you administer the assistant, the `@` picker ends with
 **Invite someone new…**:
 
-1. Enter the person's email and a role that can join sessions, then choose **Create invite link**. Only an owner browser (one holding this claw's owner key) can create it.
+1. Enter the person's email and a role that can join sessions, then choose **Create invite link**. Only an owner browser (one holding this assistant's owner key) can create it.
 2. Copy the link and send it privately.
 3. Choose **Mention them** to put `@<email>` in the composer with **Can send** access, or the most access the role allows.
 

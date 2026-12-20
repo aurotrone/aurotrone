@@ -1,4 +1,4 @@
-import { WorkerTaskError } from "@o/worker-runtime";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import type { SessionActorStorageBinding } from "../config/sessions/session-actor-storage-binding.js";
 import type { OConfig } from "../config/types.o.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";

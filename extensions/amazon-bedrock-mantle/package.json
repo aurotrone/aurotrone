@@ -1,10 +1,10 @@
 {
-  "name": "@o/amazon-bedrock-mantle-provider",
+  "name": "@aurotrone/amazon-bedrock-mantle-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Amazon Bedrock Mantle provider plugin for OpenAI-compatible model routing.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -12,15 +12,15 @@
     "@aws/bedrock-token-generator": "1.1.0"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/amazon-bedrock-mantle-provider",
-      "npmSpec": "@o/amazon-bedrock-mantle-provider",
+      "aurohubSpec": "aurohub:@aurotrone/amazon-bedrock-mantle-provider",
+      "npmSpec": "@aurotrone/amazon-bedrock-mantle-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.5.12-beta.1"
     },
@@ -32,7 +32,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

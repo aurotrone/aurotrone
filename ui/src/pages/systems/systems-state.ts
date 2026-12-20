@@ -1,5 +1,5 @@
-import type { SystemsHistoryResult } from "@o/gateway-protocol";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { SystemsHistoryResult } from "@aurotrone/gateway-protocol";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createChangeListeners } from "../../../../src/shared/listeners.js";
 import type { NodeListNode } from "../../../../src/shared/node-list-types.js";
 import type { ApplicationContext } from "../../app/context.ts";

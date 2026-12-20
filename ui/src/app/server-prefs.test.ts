@@ -94,7 +94,7 @@ function expectThemeState(
   expect(resolveServerUiPrefState(config, "theme", gateway, loadSettings(), { canSync })).toEqual({
     overridden: true,
     provenance,
-    resetValue: "claw",
+    resetValue: "auro",
     value,
   });
 }
@@ -207,12 +207,12 @@ describe("server preferences", () => {
     const config = configWithPrefs({ theme: "custom" });
     const onThemeChanged = vi.fn();
     expect(applyServerUiPrefs(config, { onApplied, onThemeChanged })).toBe(false);
-    expect(loadSettings().theme).toBe("claw");
+    expect(loadSettings().theme).toBe("auro");
     expect(onApplied).not.toHaveBeenCalled();
     expect(onThemeChanged).toHaveBeenCalledWith("custom");
     const state = resolveServerUiPrefState(config, "theme");
 
-    expectThemeState(config, "synced", "claw", "", true);
+    expectThemeState(config, "synced", "auro", "", true);
     patchSettings({ theme: "knot" });
     expectThemeState(config, "device-local", "knot", "");
 
@@ -264,7 +264,7 @@ describe("server preferences", () => {
     expect(applyPrefs({})).toBe(true);
     const reset = loadSettings();
     expect(changedServerUiPrefs(before, reset)).toEqual({
-      theme: "claw",
+      theme: "auro",
       themeMode: "system",
       accent: null,
       locale: null,
@@ -272,7 +272,7 @@ describe("server preferences", () => {
       chatFollowUpMode: null,
     });
     expect(reset).toMatchObject({
-      theme: "claw",
+      theme: "auro",
       themeMode: "system",
       locale: undefined,
       chatFollowUpMode: undefined,
@@ -295,11 +295,11 @@ describe("server preferences", () => {
     push(createClient(vi.fn(), scope, false), prefs ?? {});
 
     expect(readPending()).toEqual({ theme: null });
-    expect(resolveServerUiPrefState(configWithPrefs({ theme: "claw" }), "theme", scope)).toEqual({
+    expect(resolveServerUiPrefState(configWithPrefs({ theme: "auro" }), "theme", scope)).toEqual({
       overridden: false,
       provenance: "pending",
-      resetValue: "claw",
-      value: "claw",
+      resetValue: "auro",
+      value: "auro",
     });
   });
 
@@ -397,17 +397,17 @@ describe("server preferences", () => {
 describe("read-only server preference lifecycle", () => {
   const retainedKey = `o.control.serverPrefs.retained-local.v1:${scope}`;
   it("retains read-only edits made before the first snapshot", () => {
-    const initial = configWithPrefs({ theme: "claw" });
+    const initial = configWithPrefs({ theme: "auro" });
     patchSettings({ theme: "knot" });
     push(createClient(request, scope, true, { ok: true }, false), { theme: "knot" });
     expectApplied(initial, false, "knot");
     expect(localStorage.getItem(retainedKey)).toBeNull();
     resetServerUiPrefsSync();
-    expectApplied(configWithPrefs({ theme: "claw" }), false, "knot");
+    expectApplied(configWithPrefs({ theme: "auro" }), false, "knot");
     const previous = loadSettings();
     const state = resolveServerUiPrefState(initial, "theme", scope, previous, { canSync: false });
     const reset = resetServerUiPref("theme", state, scope);
-    expect(reset.theme).toBe("claw");
+    expect(reset.theme).toBe("auro");
     expect(changedServerUiPrefs(previous, reset)).toBeNull();
     expect(localStorage.getItem(retainedKey)).toBeNull();
     expectApplied(configWithPrefs({ theme: "dash" }), true, "dash");

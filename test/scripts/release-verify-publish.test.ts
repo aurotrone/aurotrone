@@ -88,7 +88,7 @@ globalThis.fetch = async (url) => {
       ..."--workflow-ref main".split(" "),
       "--plugin-npm-run",
       String(fixture.options.runId),
-      ..."--skip-postpublish --skip-github-release --skip-clawhub --evidence-out parent-evidence.json".split(
+      ..."--skip-postpublish --skip-github-release --skip-aurohub --evidence-out parent-evidence.json".split(
         " ",
       ),
     ],

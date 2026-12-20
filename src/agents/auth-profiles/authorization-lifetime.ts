@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AuthProfileCredential, AuthProfileSecretsStore } from "./types.js";
 
 export type AuthProfileAuthorizationLifetimes = Record<string, string>;

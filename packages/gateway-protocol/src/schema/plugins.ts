@@ -2,12 +2,12 @@ import type { Static } from "typebox";
 import { Type } from "typebox";
 import { PLUGIN_UI_CAPABILITIES } from "../plugin-ui-capabilities.js";
 import {
-  ClawHubDownloadabilitySchema,
-  ClawHubSelectedReleaseSchema,
-  ClawHubPluginMetadataSchema,
-  ClawHubPluginConfigFieldSchema,
-  ClawHubPluginMcpServerSchema,
-} from "./clawhub-listing.js";
+  AuroHubDownloadabilitySchema,
+  AuroHubSelectedReleaseSchema,
+  AuroHubPluginMetadataSchema,
+  AuroHubPluginConfigFieldSchema,
+  AuroHubPluginMcpServerSchema,
+} from "./aurohub-listing.js";
 import { closedObject } from "./closed-object.js";
 import {
   ControlUiLinkReaderMetadataSchema,
@@ -37,7 +37,7 @@ import { RecommendedPromptsSchema } from "./recommended-prompts.js";
 import { stringLiteralUnion } from "./string-literal-union.js";
 
 export {
-  PluginCatalogClawHubInstallSchema,
+  PluginCatalogAuroHubInstallSchema,
   PluginCatalogOfficialInstallSchema,
   PluginCatalogInstallActionSchema,
 } from "./plugin-catalog-install.js";
@@ -238,7 +238,7 @@ export const PluginCatalogEntrySchema = closedObject({
   id: NonEmptyString,
   name: NonEmptyString,
   packageName: Type.Optional(NonEmptyString),
-  clawhubPackage: Type.Optional(NonEmptyString),
+  aurohubPackage: Type.Optional(NonEmptyString),
   catalogId: Type.Optional(NonEmptyString),
   description: Type.Optional(Type.String()),
   recommendedPrompts: Type.Optional(RecommendedPromptsSchema),
@@ -314,7 +314,7 @@ export const PluginsRecipesResultSchema = closedObject({
 export const PluginsInspectParamsSchema = Type.Union([
   closedObject({ pluginId: NonEmptyString }),
   closedObject({
-    source: Type.Literal("clawhub"),
+    source: Type.Literal("aurohub"),
     packageName: NonEmptyString,
     version: Type.Optional(NonEmptyString),
   }),
@@ -394,7 +394,7 @@ export const PluginDiscoveryCatalogFactsSchema = closedObject({
   featuredRank: Type.Optional(Type.Integer({ minimum: 0 })),
   trendingRank: Type.Optional(Type.Integer({ minimum: 0 })),
   categoryRanks: Type.Optional(Type.Record(NonEmptyString, Type.Integer({ minimum: 0 }))),
-  publishedToClawHub: Type.Optional(Type.Boolean()),
+  publishedToAuroHub: Type.Optional(Type.Boolean()),
 });
 
 export const PluginDiscoveryLocalFactsSchema = closedObject({
@@ -473,15 +473,15 @@ const PluginDiscoveryVersionSchema = closedObject({
 });
 
 export const PluginDiscoveryDetailSchema = closedObject({
-  origin: stringLiteralUnion(["clawhub", "local"]),
+  origin: stringLiteralUnion(["aurohub", "local"]),
   packageName: Type.Optional(NonEmptyString),
   registry: Type.Optional(NonEmptyString),
   requestedVersion: Type.Optional(NonEmptyString),
   tags: Type.Optional(Type.Record(NonEmptyString, NonEmptyString)),
-  selectedRelease: Type.Optional(Type.Union([ClawHubSelectedReleaseSchema, Type.Null()])),
-  downloadability: Type.Optional(ClawHubDownloadabilitySchema),
+  selectedRelease: Type.Optional(Type.Union([AuroHubSelectedReleaseSchema, Type.Null()])),
+  downloadability: Type.Optional(AuroHubDownloadabilitySchema),
   remoteError: Type.Optional(Type.String()),
-  metadata: Type.Optional(ClawHubPluginMetadataSchema),
+  metadata: Type.Optional(AuroHubPluginMetadataSchema),
   author: Type.Optional(
     closedObject({
       handle: Type.Optional(NonEmptyString),
@@ -502,9 +502,9 @@ export const PluginDiscoveryDetailSchema = closedObject({
   channels: Type.Optional(Type.Array(NonEmptyString)),
   uiCapabilities: Type.Optional(PluginUiCapabilitiesSchema),
   recommendedPrompts: Type.Optional(RecommendedPromptsSchema),
-  configuration: Type.Array(ClawHubPluginConfigFieldSchema),
+  configuration: Type.Array(AuroHubPluginConfigFieldSchema),
   mcpServers: Type.Array(NonEmptyString),
-  mcpServerDetails: Type.Optional(Type.Array(ClawHubPluginMcpServerSchema)),
+  mcpServerDetails: Type.Optional(Type.Array(AuroHubPluginMcpServerSchema)),
   skills: Type.Array(
     closedObject({
       name: NonEmptyString,
@@ -605,7 +605,7 @@ const PluginInstallOptions = {
 export const PluginsInstallParamsSchema = Type.Union([
   closedObject({
     ...PluginInstallOptions,
-    source: Type.Literal("clawhub"),
+    source: Type.Literal("aurohub"),
     packageName: NonEmptyString,
     version: Type.Optional(NonEmptyString),
     expectedPluginId: Type.Optional(NonEmptyString),

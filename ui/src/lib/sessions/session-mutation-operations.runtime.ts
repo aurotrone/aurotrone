@@ -1,4 +1,4 @@
-import { ErrorCodes, GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { ErrorCodes, GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import type {
   SessionsPatchManyParams,
   SessionsPatchManyResult,

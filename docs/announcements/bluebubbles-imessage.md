@@ -9,7 +9,7 @@ title: "BlueBubbles removal and the imsg iMessage path"
 
 # BlueBubbles removal and the imsg iMessage path
 
-Aurotrone no longer ships the BlueBubbles channel. iMessage support runs through the official `@o/imessage` plugin: the Gateway spawns [`imsg`](https://github.com/steipete/imsg) as a child process, locally or through an SSH wrapper, and talks JSON-RPC over stdin/stdout. No server, no webhook, no port.
+Aurotrone no longer ships the BlueBubbles channel. iMessage support runs through the official `@aurotrone/imessage` plugin: the Gateway spawns [`imsg`](https://github.com/aurotrone/imsg) as a child process, locally or through an SSH wrapper, and talks JSON-RPC over stdin/stdout. No server, no webhook, no port.
 
 If your config still contains `channels.bluebubbles`, migrate it to `channels.imessage`. The legacy `/channels/bluebubbles` docs URL redirects to [Coming from BlueBubbles](/channels/imessage-from-bluebubbles), which has the full config translation table and cutover checklist.
 
@@ -26,13 +26,13 @@ If your config still contains `channels.bluebubbles`, migrate it to `channels.im
 1. Install the official plugin on the Gateway host, then restart the Gateway:
 
    ```bash
-   aurotrone plugins install @o/imessage
+   aurotrone plugins install @aurotrone/imessage
    ```
 
 2. Install and verify `imsg` on the Messages Mac:
 
    ```bash
-   brew install steipete/tap/imsg
+   brew install aarav/tap/imsg
    imsg --version
    imsg chats --limit 3
    imsg rpc --help

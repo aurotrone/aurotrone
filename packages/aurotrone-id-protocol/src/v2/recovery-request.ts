@@ -72,7 +72,7 @@ export async function clientRecoveryEnrollmentForRequest(
   request: ClientRecoveryRequest,
 ): Promise<ClientRecoveryEnrollment> {
   assertClientRecoveryRequest(request);
-  const { clawId, generation, role, rootPin, accountId, recoveryKey, challenge } = request;
+  const { auroId, generation, role, rootPin, accountId, recoveryKey, challenge } = request;
   const statement = canonicalize({
     v: 2,
     kind: "client-recovery-request",
@@ -82,7 +82,7 @@ export async function clientRecoveryEnrollmentForRequest(
   const requestDigest = bytesToBase64url(
     await sha256(utf8("o/client-recovery/request/v2\0" + statement)),
   );
-  return { clawId, generation, role, rootPin, accountId, recoveryKey, challenge, requestDigest };
+  return { auroId, generation, role, rootPin, accountId, recoveryKey, challenge, requestDigest };
 }
 
 export function enrollmentChallengeBytes(request: ClientRecoveryRequest) {

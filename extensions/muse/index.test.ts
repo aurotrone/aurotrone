@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { PluginRuntimeLifecycleRegistration } from "o/plugin-sdk/plugin-entry";
 import { createTestPluginApi } from "o/plugin-sdk/plugin-test-api";
 import { beforeEach, expect, it, vi } from "vitest";

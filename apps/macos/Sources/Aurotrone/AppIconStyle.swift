@@ -3,7 +3,7 @@ import AppKit
 enum AppIconStyle: String, CaseIterable {
     case paper
     case heritage
-    case clawmark
+    case auromark
     case origami
     case pincer
     case openC
@@ -12,7 +12,7 @@ enum AppIconStyle: String, CaseIterable {
         switch self {
         case .paper: String(localized: "Original")
         case .heritage: String(localized: "Heritage")
-        case .clawmark: String(localized: "Clawmark")
+        case .auromark: String(localized: "Auromark")
         case .origami: String(localized: "Origami")
         case .pincer: String(localized: "Pincer")
         case .openC: String(localized: "Open C")

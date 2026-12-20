@@ -63,7 +63,7 @@ function newCut(packageVersion = RELEASE, missing = ""): FakeStep[] {
       missing === "changelog" ? 1 : 0,
     ),
     gitShow(
-      `${CUT_SHA}:CHANGELOG/records/${RELEASE}.md`,
+      `${CUT_SHA}:CHANGELOG.md${RELEASE}.md`,
       "Contributor credit.\n",
       missing === "records" ? 1 : 0,
     ),
@@ -95,7 +95,7 @@ function publicationWatchFixture(approvalPending = false) {
     actor: { login: "release-test" },
     status: approvalPending ? "in_progress" : "completed",
     conclusion: approvalPending ? null : "success",
-    html_url: "https://github.com/o/o/actions/runs/301",
+    html_url: "https://github.com/aurotrone/aurotrone/actions/runs/301",
   };
   const plugin = {
     ...identity,
@@ -107,7 +107,7 @@ function publicationWatchFixture(approvalPending = false) {
     created_at: state.startedAt,
     status: approvalPending ? "waiting" : "completed",
     conclusion: approvalPending ? null : "success",
-    html_url: "https://github.com/o/o/actions/runs/701",
+    html_url: "https://github.com/aurotrone/aurotrone/actions/runs/701",
   };
   const readRun = (run: typeof parent) =>
     jsonStep("gh", ["api", `repos/${REPOSITORY}/actions/runs/${run.id}`], run);
@@ -118,8 +118,8 @@ function publicationWatchFixture(approvalPending = false) {
     observe: (observedChildren = [plugin], json = true) => {
       const inventory = [
         "plugin-npm-release.yml",
-        "plugin-clawhub-release.yml",
-        "plugin-clawhub-new.yml",
+        "plugin-aurohub-release.yml",
+        "plugin-aurohub-new.yml",
         "o-npm-release.yml",
       ].map((file) =>
         jsonStep("gh", ["api", "*"], {
@@ -224,7 +224,7 @@ describe("release:stable CLI", () => {
       step("git", ["merge-base", "--is-ancestor", CUT_SHA, tip]),
       gitShow(`${tip}:package.json`, JSON.stringify({ version: RELEASE })),
       gitShow(`${tip}:CHANGELOG/${RELEASE}.md`, `## ${RELEASE}\n`),
-      gitShow(`${tip}:CHANGELOG/records/${RELEASE}.md`),
+      gitShow(`${tip}:CHANGELOG.md${RELEASE}.md`),
     ]);
     expect(result.status, result.output).toBe(0);
     expect(release.readState().cut).toEqual({ cutSha: CUT_SHA, releaseSha: tip });
@@ -309,18 +309,18 @@ describe("release:stable CLI", () => {
     "reports a detached publication child with conclusion %s as exit 1",
     (conclusion) => {
       const { plugin, observe } = publicationWatchFixture();
-      const clawhub = {
+      const aurohub = {
         ...plugin,
         id: 702,
-        path: ".github/workflows/plugin-clawhub-release.yml",
-        display_title: `plugin-clawhub-release.yml [v${RELEASE}] publish parent=301/3`,
+        path: ".github/workflows/plugin-aurohub-release.yml",
+        display_title: `plugin-aurohub-release.yml [v${RELEASE}] publish parent=301/3`,
         conclusion,
-        html_url: "https://github.com/o/o/actions/runs/702",
+        html_url: "https://github.com/aurotrone/aurotrone/actions/runs/702",
       };
-      const result = observe([plugin, clawhub], false);
+      const result = observe([plugin, aurohub], false);
       expect(result.status, result.output).toBe(1);
       expect(result.stdout).toContain(
-        `failed publication run: .github/workflows/plugin-clawhub-release.yml run=702 conclusion=${conclusion}`,
+        `failed publication run: .github/workflows/plugin-aurohub-release.yml run=702 conclusion=${conclusion}`,
       );
     },
   );
@@ -475,18 +475,18 @@ describe("release:stable CLI", () => {
     ];
     const parentGates = [
       { id: 71, name: "npm-release" },
-      { id: 72, name: "clawhub-plugin-release" },
+      { id: 72, name: "aurohub-plugin-release" },
       { id: 73, name: "npm-release" },
       { id: 74, name: "mac-release" },
     ];
     const childGates = [
       { id: 81, name: "npm-release" },
-      { id: 82, name: "clawhub-plugin-release" },
+      { id: 82, name: "aurohub-plugin-release" },
       { id: 81, name: "npm-release" },
     ];
     const liveChildren = [
       child(701),
-      child(702, "Plugin ClawHub Release", "plugin-clawhub-release.yml"),
+      child(702, "Plugin AuroHub Release", "plugin-aurohub-release.yml"),
       child(703, "Aurotrone NPM Release", "o-npm-release.yml"),
       ...ignored,
     ];
@@ -568,7 +568,7 @@ describe("release:stable CLI", () => {
       ...publishPreparation(),
       pendingGates(301, [
         { id: 71, name: "npm-release" },
-        { id: 72, name: "clawhub-plugin-release" },
+        { id: 72, name: "aurohub-plugin-release" },
       ]),
       gateApproval(301, 71),
       npmVisibility(true, "array"),

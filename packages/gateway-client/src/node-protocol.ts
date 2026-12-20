@@ -1,6 +1,6 @@
-import { GATEWAY_CLIENT_MODES, GATEWAY_CLIENT_NAMES } from "@o/gateway-protocol/client-info";
-import type { ConnectParams } from "@o/gateway-protocol/frame-guards";
-import { MIN_NODE_PROTOCOL_VERSION, PROTOCOL_VERSION } from "@o/gateway-protocol/version";
+import { GATEWAY_CLIENT_MODES, GATEWAY_CLIENT_NAMES } from "@aurotrone/gateway-protocol/client-info";
+import type { ConnectParams } from "@aurotrone/gateway-protocol/frame-guards";
+import { MIN_NODE_PROTOCOL_VERSION, PROTOCOL_VERSION } from "@aurotrone/gateway-protocol/version";
 
 type NodeClientMetadata = Pick<
   ConnectParams["client"],

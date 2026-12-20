@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { err } from "@o/normalization-core/result";
+import { err } from "@aurotrone/normalization-core/result";
 import { resolveRealpathOrAbsolute as canonicalizePathForComparison } from "../../infra/boundary-path.js";
 import { isPathStrictlyInside } from "../../infra/path-guards.js";
 import {

@@ -17,8 +17,8 @@ it.each([390, 1440].flatMap((width) => [false, true].map((reduced) => ({ width, 
     onTestFinished(() => page.viewport(viewport.width, viewport.height));
     await page.viewport(width, 900);
     onTestFinished(startOIdFeatureLifetime());
-    const clawId = "removal-layout";
-    const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner(clawId)).publicKey);
+    const auroId = "removal-layout";
+    const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner(auroId)).publicKey);
     const device = (devicePub: string, label: string, deviceFp: string, approvedBy = "root") => ({
       devicePub,
       label,
@@ -41,7 +41,7 @@ it.each([390, 1440].flatMap((width) => [false, true].map((reduced) => ({ width, 
             return { status: "applied" };
           }
           return method === "oId.people"
-            ? { link: { linked: true, clawId, seq: 1, rootPub: own, ownerDevices } }
+            ? { link: { linked: true, auroId, seq: 1, rootPub: own, ownerDevices } }
             : { channel: "tunnel" };
         },
       } as unknown as GatewayBrowserClient,
@@ -173,7 +173,7 @@ it.each([
           ? {
               link: {
                 linked: true,
-                clawId: "remote-owner-proof",
+                auroId: "remote-owner-proof",
                 seq: 1,
                 rootPub: own,
                 ownerDevices: [

@@ -1,8 +1,8 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { isForegroundRestrictedPluginNodeCommand } from "../node-command-policy.js";
 
 export function shouldQueueAsPendingForegroundAction(params: {

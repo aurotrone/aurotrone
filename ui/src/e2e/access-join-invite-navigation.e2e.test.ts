@@ -63,11 +63,11 @@ suite.define(() => {
               status: { state: "on" },
               owner: true,
               channel: "local_operator",
-              link: { linked: true, clawId: "synthetic-claw", rootPub: "ed25519:root" },
+              link: { linked: true, auroId: "synthetic-auro", rootPub: "ed25519:root" },
               services: { issuerUrl: null, discoveryUrl: null, loaderDomain: null },
             },
             "oId.people": {
-              link: { linked: true, clawId: "synthetic-claw", rootPub: "ed25519:root" },
+              link: { linked: true, auroId: "synthetic-auro", rootPub: "ed25519:root" },
             },
           },
         };
@@ -88,7 +88,7 @@ suite.define(() => {
             open.addEventListener("success", () => {
               const db = open.result;
               const tx = db.transaction("owner-devices", "readwrite");
-              tx.objectStore("owner-devices").put(pair, "synthetic-claw");
+              tx.objectStore("owner-devices").put(pair, "synthetic-auro");
               tx.addEventListener("complete", () => {
                 db.close();
                 resolve();
@@ -115,7 +115,7 @@ suite.define(() => {
         ].map(member);
         const link = {
           linked: true,
-          clawId: "synthetic-claw",
+          auroId: "synthetic-auro",
           seq: 1,
           ownerDevices: [{ devicePub, label: "Fixture browser", peerKeys: [], cert: {} }],
           members: [],

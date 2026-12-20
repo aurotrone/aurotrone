@@ -237,7 +237,7 @@ export function createScreenTool(opts: ScreenToolOptions = {}): AnyAgentTool {
                   sessionKey: opts.agentSessionKey!.trim(),
                   draftId: payload.command.draftId,
                 },
-                summary: "Preview the assembled Template before publishing to ClawHub.",
+                summary: "Preview the assembled Template before publishing to AuroHub.",
               },
             },
           },

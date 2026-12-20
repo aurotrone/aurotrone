@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { callGateway as gatewayCall } from "../../gateway/call.js";
 import { createSessionsHistoryTool } from "./sessions-history-tool.js";
 

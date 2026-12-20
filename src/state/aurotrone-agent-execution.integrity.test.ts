@@ -2,7 +2,7 @@ import { fork } from "node:child_process";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { Worker } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, assert, expect, it, vi } from "vitest";
 import { withWorkerPreload } from "../../test/helpers/runtime-preload.js";
 import { stopChildProcess } from "../../test/helpers/stop-child-process.js";

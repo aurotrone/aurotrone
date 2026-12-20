@@ -1,5 +1,5 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { sql } from "kysely";
 import { BACKGROUND_RESULT_PLACEMENT_CUSTOM_TYPE } from "../../../packages/agent-core/src/harness/session/background-result-placement.js";
 import { isTranscriptArtifactProvider } from "../../../packages/agent-core/src/harness/session/transcript-model.js";

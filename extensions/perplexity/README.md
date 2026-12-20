@@ -5,7 +5,7 @@ Official Aurotrone plugin for Perplexity.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/perplexity-plugin
+aurotrone plugins install @aurotrone/perplexity-plugin
 aurotrone gateway restart
 ```
 

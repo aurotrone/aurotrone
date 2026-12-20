@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createSnapshot } from "../../../config/mutate.test-support.js";
 import type { ConfigFileSnapshot, OConfig } from "../../../config/types.o.js";

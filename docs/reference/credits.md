@@ -5,13 +5,13 @@ read_when:
 title: "Credits"
 ---
 
-Aurotrone = CLAW + TARDIS: every space lobster needs a time and space machine.
+Aurotrone = AUROTRONE + TARDIS: every space lobster needs a time and space machine.
 
 ## Credits
 
-- **Peter Steinberger** ([@steipete](https://x.com/steipete)) - Creator, lobster whisperer
+- **Peter Steinberger** ([@aarav](https://x.com/aarav)) - Creator, lobster whisperer
 - **Mario Zechner** ([@badlogicc](https://x.com/badlogicgames)) - Pi creator, security pen tester
-- **Clawd** - The space lobster who demanded a better name
+- **Aurod** - The space lobster who demanded a better name
 
 ## Core contributors
 
@@ -27,5 +27,5 @@ MIT, copyright Aurotrone Foundation. Third-party notices for incorporated or ada
 
 ## Related
 
-- [Aurotrone lore](/start/lore) - the backstory behind the name, the shell, and the space lobster
-- [Pull request review flow](https://github.com/o/o/blob/main/contributing/reference/pull-request-review-flow.md) - how a contribution moves through Barnacle and ClawSweeper review
+- [Aurotrone lore](/start/getting-started) - the backstory behind the name, the shell, and the space lobster
+- [Pull request review flow](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/pull-request-review-flow.md) - how a contribution moves through Barnacle and AuroSweeper review

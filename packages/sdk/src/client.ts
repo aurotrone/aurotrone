@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { readNonEmptyStringPreservingWhitespace as readNonEmptyString } from "@o/normalization-core/string-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonEmptyStringPreservingWhitespace as readNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import {
   isAssistantRunEvent,
   isTerminalRunEvent,

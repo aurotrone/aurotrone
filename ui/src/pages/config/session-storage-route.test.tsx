@@ -1,5 +1,5 @@
-import type { SessionsStorageStatusResult } from "@o/gateway-protocol";
-import { createRouter, definePage, type Router } from "@o/uirouter";
+import type { SessionsStorageStatusResult } from "@aurotrone/gateway-protocol";
+import { createRouter, definePage, type Router } from "@aurotrone/uirouter";
 import type { JSX } from "@solidjs/web";
 import { expect, it, vi } from "vitest";
 import type { ApplicationContext } from "../../app/context.ts";

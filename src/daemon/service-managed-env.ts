@@ -1,4 +1,4 @@
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { normalizeEnvVarKey } from "../infra/host-env-security.js";
 import { detectRespawnSupervisor } from "../infra/supervisor-markers.js";
 import { isSecretEgressProxyEnv } from "../secrets/egress-proxy/environment.js";

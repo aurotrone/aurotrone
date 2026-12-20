@@ -66,7 +66,7 @@ it("invokes the bundled skill in the existing main session, then reviews and pub
               included: true,
             },
           ],
-          files: [{ path: "CLAW.md", content: "Portable instructions" }],
+          files: [{ path: "AURO.md", content: "Portable instructions" }],
           scope,
         };
       }
@@ -74,7 +74,7 @@ it("invokes the bundled skill in the existing main session, then reviews and pub
         return {
           name: "@maker/release-brief",
           version: "0.1.0",
-          url: "https://clawhub.ai/packages/%40maker%2Frelease-brief",
+          url: "https://aurohub.ai/packages/%40maker%2Frelease-brief",
           publicationStatus: "pending",
         };
       default:

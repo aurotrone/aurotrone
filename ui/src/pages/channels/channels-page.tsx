@@ -1,4 +1,4 @@
-import { ErrorCodes, isGatewayProtocolResponseError } from "@o/gateway-client/browser";
+import { ErrorCodes, isGatewayProtocolResponseError } from "@aurotrone/gateway-client/browser";
 import { action, createMemo, createOptimisticStore, createSignal, onSettled } from "solid-js";
 import type { ChannelsPairingListResult, ChannelsPairingRequest } from "../../api/types.ts";
 import { openAgentMainChat, openDefaultAgentMainChat } from "../../app/agent-main-chat.ts";

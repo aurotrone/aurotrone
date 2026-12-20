@@ -1,5 +1,5 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readTranscriptDisplayPosition } from "../../../../src/chat/transcript-display-position.js";
 import { extractToolCardsCached } from "../../lib/chat/tool-cards.ts";
 import {

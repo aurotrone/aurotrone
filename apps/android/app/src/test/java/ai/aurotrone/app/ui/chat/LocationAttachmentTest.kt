@@ -1,6 +1,6 @@
 package ai.o.app.ui.chat
 
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.Manifest
 import android.content.Context
 import android.location.Location
@@ -47,7 +47,7 @@ class LocationAttachmentTest {
     shadowOf(manager).simulateLocation(LocationManager.GPS_PROVIDER, fix)
     val links = mutableListOf<String>()
     composeRule.setContent {
-      ClawDesignTheme { LocationAttachment(admit = { true }, onLocation = links::add) }
+      AuroDesignTheme { LocationAttachment(admit = { true }, onLocation = links::add) }
     }
     composeRule.onNodeWithText("Use current location").performClick()
     composeRule.runOnIdle {
@@ -68,7 +68,7 @@ class LocationAttachmentTest {
     provider.setProviderEnabled(LocationManager.GPS_PROVIDER, true)
     val links = mutableListOf<String>()
     composeRule.setContent {
-      ClawDesignTheme { LocationAttachment(admit = { true }, onLocation = { links.add(it) }) }
+      AuroDesignTheme { LocationAttachment(admit = { true }, onLocation = { links.add(it) }) }
     }
     for ((initial, final) in listOf(true to false, false to true)) {
       val fix =
@@ -106,7 +106,7 @@ class LocationAttachmentTest {
     val manager = app.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     shadowOf(manager).setProviderEnabled(LocationManager.NETWORK_PROVIDER, true)
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         LocationAttachment(admit = { true }, onLocation = { error("No location was supplied") })
       }
     }
@@ -130,7 +130,7 @@ class LocationAttachmentTest {
     val visible = mutableStateOf(true)
     var insertions = 0
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         if (visible.value) LocationAttachment(admit = { true }, onLocation = { insertions++ })
       }
     }

@@ -20,7 +20,7 @@ Requires Aurotrone 2026.5.29 or above. Run `aurotrone --version` to check. Upgra
   ```bash
   aurotrone channels login --channel feishu
   ```
-  This installs the `@o/feishu` plugin if it is missing, then walks through setup:
+  This installs the `@aurotrone/feishu` plugin if it is missing, then walks through setup:
 
 - **Manual setup**: paste an App ID and App Secret from Feishu Open Platform (`https://open.feishu.cn`) or Lark Developer (`https://open.larksuite.com`).
 - **QR setup**: scan a QR code in the Feishu app to create a bot automatically. This flow locks DMs to your own account (`dmPolicy: "allowlist"` with your `open_id`).

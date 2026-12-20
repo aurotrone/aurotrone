@@ -154,7 +154,7 @@ export async function createPublicationActionFixture(
           JSON.stringify({
             id: 123,
             html_url: `${publication.url}#issuecomment-123`,
-            body: "@clawsweeper re-review",
+            body: "@aurosweeper re-review",
             user: { id: 42 },
           }),
         );

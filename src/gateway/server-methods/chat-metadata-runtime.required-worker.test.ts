@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, test } from "vitest";
 import type { ChatMetadataResponse } from "../../../ui/src/lib/chat/chat-metadata-cache.ts";
 import {

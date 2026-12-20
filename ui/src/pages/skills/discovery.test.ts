@@ -39,7 +39,7 @@ const shelfText = (container: HTMLElement) =>
 
 const remoteSkill = (owner = "alice", slug = "repo", displayName = "Repo") => ({
   score: 1,
-  registry: "https://clawhub.ai",
+  registry: "https://aurohub.ai",
   slug,
   installRef: `@${owner}/${slug}`,
   displayName,
@@ -107,12 +107,12 @@ describe("unified skill discovery", () => {
     expect(search).toHaveBeenCalledTimes(2);
   });
 
-  describe.each(["", "calendar"])("discovery (query=%s)", (clawhubQuery) => {
+  describe.each(["", "calendar"])("discovery (query=%s)", (aurohubQuery) => {
     it.each([
       { source: "pending library", error: null },
       { source: "failed first report", error: "Installed skill inventory unavailable" },
     ])("waits for known inventory with a $source", ({ error }) => {
-      const props = { clawhubQuery, clawhubResults: [], report: createReport([]), error };
+      const props = { aurohubQuery, aurohubResults: [], report: createReport([]), error };
       const unknown = error ? { ...props, report: null } : { ...props, libraryEntries: undefined };
       const container = renderDiscovery(unknown);
       const alert = () => container.querySelector('[role="alert"]')?.textContent ?? null;
@@ -122,7 +122,7 @@ describe("unified skill discovery", () => {
         false,
       );
 
-      renderDiscovery({ ...unknown, clawhubResults: [remoteSkill()] }, container);
+      renderDiscovery({ ...unknown, aurohubResults: [remoteSkill()] }, container);
       expect(container.querySelector('[data-skill-id="remote:@alice/repo"]')).not.toBeNull();
       expect(container.querySelector(".settings-empty")).toBeNull();
 
@@ -132,7 +132,7 @@ describe("unified skill discovery", () => {
       );
       expect(alert()).toBe(error);
       expect(container.querySelector(".settings-empty")?.textContent).toBe(
-        clawhubQuery ? "No skills match your search." : "No skills yet. Search ClawHub to add one.",
+        aurohubQuery ? "No skills match your search." : "No skills yet. Search AuroHub to add one.",
       );
     });
   });
@@ -205,7 +205,7 @@ describe("unified skill discovery", () => {
       container
         .querySelector('[data-skill-id="remote:@alice/repo"]')
         ?.closest<HTMLElement>("[data-catalog-section]")?.dataset.catalogSection;
-    await waitForFast(() => expect(section()).toBe("clawhub"));
+    await waitForFast(() => expect(section()).toBe("aurohub"));
     expect(categories).not.toHaveBeenCalled();
     connection.publish({
       ...context.gateway.snapshot,
@@ -213,7 +213,7 @@ describe("unified skill discovery", () => {
     });
     const alert = () => container.querySelector('[role="alert"]');
     await waitForFast(() => expect(alert()?.textContent).toContain("Directory unavailable"));
-    expect(section()).toBe("clawhub");
+    expect(section()).toBe("aurohub");
     const reads = feed.mock.calls.length;
     alert()!.querySelector("button")!.click();
     await waitForFast(() => expect(section()).toBe("category-research"));
@@ -223,7 +223,7 @@ describe("unified skill discovery", () => {
   it("keeps cards visible without a loading label while loading", () => {
     const container = document.createElement("div");
     for (const loading of [true, false]) {
-      renderDiscovery({ loading, clawhubQuery: "repo" }, container);
+      renderDiscovery({ loading, aurohubQuery: "repo" }, container);
       expect(container.querySelectorAll(".plugin-catalog-card")).toHaveLength(1);
       expect(container.querySelector(".plugin-catalog-grid")?.getAttribute("aria-busy")).toBe(
         String(loading),
@@ -250,9 +250,9 @@ describe("unified skill discovery", () => {
 
   it("reports an empty category independently of installed matches or pending inventory", () => {
     const container = renderDiscovery({
-      clawhubCategory: { slug: "research", label: "Research" },
-      clawhubQuery: "repo",
-      clawhubResults: [],
+      aurohubCategory: { slug: "research", label: "Research" },
+      aurohubQuery: "repo",
+      aurohubResults: [],
       libraryEntries: undefined,
       loading: true,
     });
@@ -274,7 +274,7 @@ describe("unified skill discovery", () => {
       { ...remoteSkill("alice", "unknown"), categories: ["unadvertised"] },
     ];
     const onCategoryChange = vi.fn();
-    const props = { clawhubResults: [...tagged, ...uncategorized], onCategoryChange };
+    const props = { aurohubResults: [...tagged, ...uncategorized], onCategoryChange };
     const container = renderDiscovery({ ...props, readCategories: () => null });
     expect(
       container.querySelector('[role="status"][aria-busy="true"]')?.getAttribute("aria-label"),
@@ -297,7 +297,7 @@ describe("unified skill discovery", () => {
     expect(sections.map((section) => section.querySelector("h2")?.textContent)).toEqual([
       "On call",
       "Field work",
-      "ClawHub",
+      "AuroHub",
     ]);
     const ids = (section: Element) =>
       [...section.querySelectorAll("[data-skill-id]")].map((el) =>
@@ -316,27 +316,27 @@ describe("unified skill discovery", () => {
     expect(sections[2]!.querySelector(".plugin-catalog-section__view-all")).toBeNull();
   });
 
-  it("does not mistake an invalid namesake for a ClawHub install", () => {
+  it("does not mistake an invalid namesake for a AuroHub install", () => {
     const container = renderDiscovery({
       skill: {
         name: "Repo",
-        clawhub: { status: "invalid", valid: false, reason: "Origin does not match" },
+        aurohub: { status: "invalid", valid: false, reason: "Origin does not match" },
       },
-      clawhubResults: [remoteSkill()],
+      aurohubResults: [remoteSkill()],
     });
     expect(shelfText(container)).toContain("Repo");
     expect(container.querySelectorAll(".plugin-catalog-card")).toHaveLength(1);
     expect(container.querySelectorAll(".plugin-catalog-card__install")).toHaveLength(1);
   });
   it("combines installed and remote skills in one search with exclusive status/install actions", () => {
-    const onClawHubQueryChange = vi.fn();
-    const onClawHubInstall = vi.fn();
+    const onAuroHubQueryChange = vi.fn();
+    const onAuroHubInstall = vi.fn();
     const onDetailOpen = vi.fn();
     const container = renderDiscovery({
-      clawhubQuery: "repo",
-      clawhubResults: [remoteSkill("alice", "repo-helper", "Repo Helper")],
-      onClawHubQueryChange,
-      onClawHubInstall,
+      aurohubQuery: "repo",
+      aurohubResults: [remoteSkill("alice", "repo-helper", "Repo Helper")],
+      onAuroHubQueryChange,
+      onAuroHubInstall,
       onDetailOpen,
     });
     const inputs = container.querySelectorAll<HTMLInputElement>('input[type="search"]');
@@ -352,10 +352,10 @@ describe("unified skill discovery", () => {
     expect(onDetailOpen).toHaveBeenCalledWith("repo-skill");
     const remote = container.querySelector('[data-skill-id="remote:@alice/repo-helper"]')!;
     remote.querySelector<HTMLButtonElement>(".plugin-catalog-card__install")!.click();
-    expect(onClawHubInstall).toHaveBeenCalledWith("@alice/repo-helper");
+    expect(onAuroHubInstall).toHaveBeenCalledWith("@alice/repo-helper");
     inputs[0]!.value = "calendar";
     inputs[0]!.dispatchEvent(new Event("input", { bubbles: true }));
-    expect(onClawHubQueryChange).toHaveBeenCalledWith("calendar");
+    expect(onAuroHubQueryChange).toHaveBeenCalledWith("calendar");
   });
 
   it("merges a discovery page without comparing every remote row with every installation", () => {
@@ -367,7 +367,7 @@ describe("unified skill discovery", () => {
         sourceReads++;
         return "workspace";
       },
-      get clawhub() {
+      get aurohub() {
         originReads++;
         return undefined;
       },
@@ -378,7 +378,7 @@ describe("unified skill discovery", () => {
     );
     const container = renderDiscovery({
       report: createReport(skills),
-      clawhubResults: rows,
+      aurohubResults: rows,
       libraryEntries: libraries,
     });
     expect(shelfText(container)).toContain("62");
@@ -389,13 +389,13 @@ describe("unified skill discovery", () => {
 
   it("deduplicates verified registry identity without hiding namesakes or another publisher", () => {
     const container = renderDiscovery({
-      clawhubQuery: "repo",
+      aurohubQuery: "repo",
       skill: {
         name: "Local name",
-        clawhub: {
+        aurohub: {
           status: "linked",
           valid: true,
-          registry: "https://clawhub.ai",
+          registry: "https://aurohub.ai",
           slug: "repo",
           ownerHandle: "alice",
           installedVersion: "1.0.0",
@@ -404,7 +404,7 @@ describe("unified skill discovery", () => {
           lockPath: "/tmp/lock",
         },
       },
-      clawhubResults: ["alice", "bob"].map((owner) => remoteSkill(owner)),
+      aurohubResults: ["alice", "bob"].map((owner) => remoteSkill(owner)),
     });
     expect(container.querySelectorAll(".plugin-catalog-card")).toHaveLength(2);
     expect(container.querySelector('[data-skill-id="local:repo-skill"]')).not.toBeNull();
@@ -414,8 +414,8 @@ describe("unified skill discovery", () => {
 
   it("keeps local results usable during remote failure and explains missing setup in the dot", () => {
     const container = renderDiscovery({
-      clawhubQuery: "repo",
-      clawhubSearchError: "Registry unavailable",
+      aurohubQuery: "repo",
+      aurohubSearchError: "Registry unavailable",
       skill: {
         eligible: false,
         missing: { bins: ["repo-cli"], anyBins: [], env: [], config: [], os: [] },

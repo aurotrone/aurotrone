@@ -9,7 +9,7 @@ export type PublicKeyText = Ed25519PublicKey | IrohEndpointKey;
 const ED25519_RE = /^ed25519:[0-9a-f]{64}$/;
 const IROH_RE = /^iroh:[0-9a-f]{64}$/;
 const FP_RE = /^fp:[0-9a-f]{64}$/;
-const CLAW_ID_RE = /^[0-9a-f]{32}$/;
+const AURO_ID_RE = /^[0-9a-f]{32}$/;
 const HEX32_RE = /^[0-9a-f]{64}$/;
 const ID_RE = /^[0-9a-f]{32}$/;
 
@@ -25,8 +25,8 @@ export function isKeyFingerprint(value: unknown): value is KeyFingerprint {
   return typeof value === "string" && FP_RE.test(value);
 }
 
-export function isClawId(value: unknown): value is string {
-  return typeof value === "string" && CLAW_ID_RE.test(value);
+export function isAuroId(value: unknown): value is string {
+  return typeof value === "string" && AURO_ID_RE.test(value);
 }
 
 export function isRandomId(value: unknown): value is string {

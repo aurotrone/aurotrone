@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
-import type { MediaKind } from "@o/media-core/constants";
+import type { MediaKind } from "@aurotrone/media-core/constants";
 import {
   getFileExtension,
   kindFromMime,
   mimeTypeFromFilePath,
   normalizeMimeType,
-} from "@o/media-core/mime";
+} from "@aurotrone/media-core/mime";
 import { HostReadMediaTypeError } from "./local-media-access.js";
 
 const HOST_READ_TEXT_PLAIN_ALIASES = new Set([

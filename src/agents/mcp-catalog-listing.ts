@@ -2,8 +2,8 @@ import type { Client, McpSubscription, Prompt, Resource, Tool } from "@modelcont
 import {
   asPositiveFiniteNumber,
   clampPositiveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { racePromiseWithAbortSignal } from "../infra/abort-signal.js";
 import { boundedJsonUtf8Bytes } from "../infra/json-utf8-bytes.js";
 

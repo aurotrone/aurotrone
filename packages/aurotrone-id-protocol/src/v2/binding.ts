@@ -14,11 +14,11 @@ import {
 import { kitIdentity } from "./recovery-kit.js";
 
 type BindingKeys = { ownerKey: string; gatewayKey: string };
-export type ClawBinding = Readonly<
+export type AuroBinding = Readonly<
   OwnerContext &
     BindingKeys & {
       v: 2;
-      kind: "claw-binding";
+      kind: "auro-binding";
       profile: "ML-DSA-87";
       hostname: string;
       revision: number;
@@ -34,15 +34,15 @@ export type BindingRequest = BindingKeys & {
   grantDigest: string;
 } & (
     | { kind: "setup"; initial: OwnerContext & { hostname: string } }
-    | { kind: "upgrade"; current: ClawBinding; currentDigest: string }
+    | { kind: "upgrade"; current: AuroBinding; currentDigest: string }
   );
 
 export function gatewayKeyId(publicKey: string) {
   return signingKeyId("gateway", publicKey);
 }
 
-export async function hashBinding(binding: ClawBinding) {
-  return bytesToBase64url(await sha256(utf8(`o/claw-binding/v2\0${canonicalize(binding)}`)));
+export async function hashBinding(binding: AuroBinding) {
+  return bytesToBase64url(await sha256(utf8(`o/auro-binding/v2\0${canonicalize(binding)}`)));
 }
 
 export function signingPair(keys: BindingKeys, input: OwnershipChallenge) {
@@ -70,7 +70,7 @@ export function signature(value: unknown) {
   return value;
 }
 
-export async function prepareClawBinding(request: BindingRequest) {
+export async function prepareAuroBinding(request: BindingRequest) {
   const { kind, ownerKey, gatewayKey, audience, challenge, grantDigest } = request;
   if (kind !== "setup" && kind !== "upgrade") {
     throw new Error("Unsupported binding operation");
@@ -83,7 +83,7 @@ export async function prepareClawBinding(request: BindingRequest) {
     Object.keys(request).length !== (current ? 8 : 7) ||
     (current &&
       (current.v !== 2 ||
-        current.kind !== "claw-binding" ||
+        current.kind !== "auro-binding" ||
         current.profile !== "ML-DSA-87" ||
         Object.keys(current).length !== 15 ||
         !Number.isSafeInteger(current.revision) ||
@@ -118,7 +118,7 @@ export async function prepareClawBinding(request: BindingRequest) {
         gatewayKey === current.ownerKey ||
         (ownerKey === current.ownerKey && gatewayKey === current.gatewayKey)))
   ) {
-    throw new Error("Invalid claw binding");
+    throw new Error("Invalid auro binding");
   }
   const context: OwnerContext = { ...kitIdentity(source), role, rootPin: digest(rootPin) };
   digest(challenge);
@@ -139,9 +139,9 @@ export async function prepareClawBinding(request: BindingRequest) {
   ) {
     throw new Error("Initial trust pin mismatch");
   }
-  const binding: ClawBinding = Object.freeze({
+  const binding: AuroBinding = Object.freeze({
     v: 2,
-    kind: "claw-binding",
+    kind: "auro-binding",
     profile: "ML-DSA-87",
     ...context,
     hostname,

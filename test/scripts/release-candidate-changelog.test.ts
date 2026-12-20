@@ -16,7 +16,7 @@ import { fixtureGit } from "./release-publish.test-support.js";
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const checker = resolve("scripts/check-changelog-attributions.mts");
 const version = "2026.8.1";
-const clean = "- Fixes: keep replies threaded. Thanks @steipete.";
+const clean = "- Fixes: keep replies threaded. Thanks @aarav.";
 const bad = "- Fixes: keep replies threaded. Thanks @codex.";
 
 function createFixture(selectedVersion = version, split = true) {
@@ -40,9 +40,9 @@ function createFixture(selectedVersion = version, split = true) {
     const section = `## ${selectedVersion}\n\n${marker}${notes}\n\n${contribution}`;
     if (split) {
       write("CHANGELOG.md", "# Changelog\n\n<!-- aurotrone:split-changelog -->\n");
-      write("CHANGELOG/2026.7.1.md", historical);
+      write("CHANGELOG.md", historical);
       write("CHANGELOG/" + selectedVersion + ".md", section);
-      write("CHANGELOG/records/" + selectedVersion + ".md", frozen);
+      write("CHANGELOG.md" + selectedVersion + ".md", frozen);
     } else {
       write("CHANGELOG.md", "# Changelog\n\n" + section + "\n" + historical);
     }
@@ -263,7 +263,7 @@ describe("candidate publication changelog scope", () => {
     expect(() => checkFinalReleaseNotes({ ...input, targetSha: candidate })).toThrow(
       "changes still need a decision",
     );
-    const record = "CHANGELOG/records/" + version + ".md";
+    const record = "CHANGELOG.md" + version + ".md";
     f.write(
       record,
       f
@@ -272,9 +272,9 @@ describe("candidate publication changelog scope", () => {
     );
     const refreshed = f.commit();
     expect(() => checkFinalReleaseNotes({ ...input, targetSha: refreshed })).not.toThrow();
-    f.write("CHANGELOG/2026.7.1.md", "## 2026.7.1\n\n- Rewritten history.\n");
+    f.write("CHANGELOG.md", "## 2026.7.1\n\n- Rewritten history.\n");
     expect(() => checkFinalReleaseNotes({ ...input, targetSha: f.commit() })).toThrow(
-      "Unexpected release changelog delta after the notes audit: CHANGELOG/2026.7.1.md",
+      "Unexpected release changelog delta after the notes audit: CHANGELOG.md",
     );
   });
 
@@ -286,7 +286,7 @@ describe("candidate publication changelog scope", () => {
     const lint = spawnSync(process.execPath, [checker], { cwd: f.root, encoding: "utf8" });
     expect(lint.status, lint.stderr).toBe(1);
     expect(lint.stderr).toContain(
-      split ? "CHANGELOG/2026.7.1.md:3 uses Thanks @codex" : "uses Thanks @codex",
+      split ? "CHANGELOG.md:3 uses Thanks @codex" : "uses Thanks @codex",
     );
   });
 
@@ -304,7 +304,7 @@ describe("candidate publication changelog scope", () => {
     f.writeSelected(clean, bad, true);
     const target = f.commit();
     expect(() => f.validate(undefined, target)).toThrow(
-      `CHANGELOG/records/${version}.md:9 uses Thanks @codex`,
+      `CHANGELOG.md${version}.md:9 uses Thanks @codex`,
     );
   });
 

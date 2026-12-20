@@ -1,4 +1,4 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 
 export const WRITE_DIFF_MAX_BYTES = 1024 * 1024;
 

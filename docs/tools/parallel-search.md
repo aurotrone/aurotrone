@@ -33,7 +33,7 @@ Parallel Search (Free) must be selected explicitly.
 ## Install plugin
 
 ```bash
-aurotrone plugins install @o/parallel-plugin
+aurotrone plugins install @aurotrone/parallel-plugin
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes effect

@@ -1,4 +1,4 @@
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import { REDACTED_SENTINEL } from "../lib/config-form-utils.ts";
 import { installMockGateway, type ControlUiMockGateway } from "../test-helpers/control-ui-e2e.ts";

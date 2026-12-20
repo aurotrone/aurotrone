@@ -4,10 +4,10 @@ import type {
 } from "../../packages/gateway-protocol/src/schema/templates.js";
 import type { SessionEntry } from "../config/sessions/types.js";
 import type { OConfig } from "../config/types.o.js";
-import type { ClawHubFetchOptions } from "../infra/clawhub-client.js";
+import type { AuroHubFetchOptions } from "../infra/aurohub-client.js";
 import type { PluginInstallBatchReload } from "../plugins/install-runtime-batch.js";
 import type { StatelessTemplateAddOptions } from "./add-stateless-contract.js";
-import type { ClawHubCoordinate } from "./clawhub-source.js";
+import type { AuroHubCoordinate } from "./aurohub-source.js";
 import type { TemplateSetupOpening, TemplateSetupReport } from "./conversation.js";
 import type { TemplateCronGateway, PersistedTemplateCronRef } from "./cron.js";
 import type { GatewayTemplateAddPlanningContext } from "./gateway-add-plan.js";
@@ -24,11 +24,11 @@ export type PreparedAgentChat = (() => Promise<void>) & {
   ) => Promise<void>;
 };
 
-export type ChatTemplateAddInput = ClawHubFetchOptions & {
-  source: ClawHubCoordinate;
+export type ChatTemplateAddInput = AuroHubFetchOptions & {
+  source: AuroHubCoordinate;
   resume?: true;
   onSetupResumed?: (agentId: string) => void;
-  acknowledgeClawHubRisk?: boolean;
+  acknowledgeAuroHubRisk?: boolean;
   getPlanningContext: () => Promise<GatewayTemplateAddPlanningContext>;
   assertCurrent: () => void;
   signal?: AbortSignal;
@@ -58,7 +58,7 @@ export type ChatTemplateAddInput = ClawHubFetchOptions & {
 
 export type GatewayTemplateAddInput = Omit<ChatTemplateAddInput, "source"> &
   (
-    | { mode: "chat"; source: ClawHubCoordinate }
+    | { mode: "chat"; source: AuroHubCoordinate }
     | { mode?: undefined; source: TemplateAddSource }
   ) & {
     agentId?: string;

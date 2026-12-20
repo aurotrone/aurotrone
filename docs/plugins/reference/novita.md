@@ -14,8 +14,8 @@ Adds Novita, Novita AI, Novitaai model provider support to O.
 
 ## Distribution
 
-- Package: `@o/novita-provider`
-- Install route: npm or ClawHub: `@o/novita-provider`
+- Package: `@aurotrone/novita-provider`
+- Install route: npm or AuroHub: `@aurotrone/novita-provider`
 
 ## Surface
 

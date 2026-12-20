@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import { requireNodeSqlite } from "../infra/node-sqlite.js";
 import { closeOStateDatabaseAsync } from "../state/o-state-db.js";

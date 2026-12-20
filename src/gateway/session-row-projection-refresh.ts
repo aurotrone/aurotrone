@@ -1,4 +1,4 @@
-import { WorkerTaskError } from "@o/worker-runtime";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import { MAX_SESSION_ROW_FACTS_KEYS } from "../config/sessions/session-transcript-worker.types.js";
 import {
   DEFAULT_WORKER_PENDING_BYTES,

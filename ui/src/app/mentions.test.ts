@@ -1,4 +1,4 @@
-import { ConnectErrorDetailCodes } from "@o/gateway-client/browser";
+import { ConnectErrorDetailCodes } from "@aurotrone/gateway-client/browser";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type {
   MentionInboxItem,

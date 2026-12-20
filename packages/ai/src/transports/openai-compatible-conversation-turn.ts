@@ -1,4 +1,4 @@
-import { hasNonEmptyString } from "@o/normalization-core/string-coerce";
+import { hasNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 
 function hasNonEmptyMessageContent(content: unknown): boolean {
   if (hasNonEmptyString(content)) {

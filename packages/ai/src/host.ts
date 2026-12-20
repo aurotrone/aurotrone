@@ -1,4 +1,4 @@
-import type { Api, Context, Model, ModelRequestHeaders, StreamFn } from "@o/llm-core";
+import type { Api, Context, Model, ModelRequestHeaders, StreamFn } from "@aurotrone/llm-core";
 import type { ApiRegistry } from "./api-registry.js";
 import { transformMessages } from "./transcript-transform.js";
 

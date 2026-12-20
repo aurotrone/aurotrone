@@ -12,7 +12,7 @@ import type { ContextEngine, ContextEngineHostCapability } from "./types.js";
 function createEngine(requiredCapabilities: ContextEngineHostCapability[]): ContextEngine {
   return {
     info: {
-      id: "lossless-claw",
+      id: "lossless-auro",
       name: "Lossless",
       hostRequirements: {
         "agent-run": {
@@ -43,7 +43,7 @@ describe("context engine host compatibility", () => {
         host: buildGenericCliContextEngineHostSupport({ backendId: "claude-cli" }),
       }),
     ).toThrow(
-      'Context engine "lossless-claw" cannot run operation "agent-run" on CLI backend "claude-cli".',
+      'Context engine "lossless-auro" cannot run operation "agent-run" on CLI backend "claude-cli".',
     );
   });
 

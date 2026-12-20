@@ -6,15 +6,15 @@ import type {
   PromptResponse,
   StopReason,
 } from "@agentclientprotocol/sdk";
-import { readBool, readMetadataString, readNonNegativeInteger } from "@o/acp-core/meta";
-import type { AcpSessionStore } from "@o/acp-core/session";
-import type { AcpServerOptions, AcpSession } from "@o/acp-core/types";
-import { createAsyncLock } from "@o/fs-safe/advanced";
+import { readBool, readMetadataString, readNonNegativeInteger } from "@aurotrone/acp-core/meta";
+import type { AcpSessionStore } from "@aurotrone/acp-core/session";
+import type { AcpServerOptions, AcpSession } from "@aurotrone/acp-core/types";
+import { createAsyncLock } from "@aurotrone/fs-safe/advanced";
 import {
   classifyAgentRunTerminalOutcome,
   resolveAgentRunWaitTerminalFacts,
-} from "@o/normalization-core/agent-run-terminal-outcome";
-import { asRecord, isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/agent-run-terminal-outcome";
+import { asRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { mergeChatStreamMessage } from "../../packages/gateway-client/src/chat-stream-message.js";
 import { recoverTerminalReply } from "../../packages/gateway-client/src/run-recovery-text.js";
 import type { EventFrame } from "../../packages/gateway-protocol/src/index.js";

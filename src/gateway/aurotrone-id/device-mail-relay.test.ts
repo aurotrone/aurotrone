@@ -7,18 +7,18 @@ import {
 import { handleOIdDeviceMail } from "../server-methods/o-id-device-mail.js";
 import type { GatewayRequestHandlerOptions } from "../server-methods/types.js";
 import { relayDeviceMail } from "./device-mail-relay.js";
-import { linkedClaw, nowSeconds, serviceFor } from "./o-id.test-support.js";
+import { linkedAuro, nowSeconds, serviceFor } from "./o-id.test-support.js";
 
 afterEach(() => vi.restoreAllMocks());
 
 describe("owner-device mailbox relay", () => {
   it("forwards the exact D-signed body and certificate, without Gateway signatures", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const body = '{"to":"owners","payload": {"kind":"enrollment"}}';
-    const route = deviceMailRoute("send", claw.clawId, "0");
+    const route = deviceMailRoute("send", auro.auroId, "0");
     const signature = await signDiscoveryRequest(
       { ...route, body: new TextEncoder().encode(body), ts: nowSeconds() },
-      claw.device,
+      auro.device,
     );
     const request: DeviceMailRequest = {
       operation: "send",
@@ -26,7 +26,7 @@ describe("owner-device mailbox relay", () => {
       after: "0",
       signature,
       idToken: "test-id-token",
-      certificate: claw.cert,
+      certificate: auro.cert,
     };
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
@@ -34,9 +34,9 @@ describe("owner-device mailbox relay", () => {
     expect(
       await relayDeviceMail({
         baseUrl: "https://discovery.test/",
-        clawId: claw.clawId,
+        auroId: auro.auroId,
         request,
-        activeCertificates: [claw.cert],
+        activeCertificates: [auro.cert],
         stillAuthorized: async () => true,
       }),
     ).toEqual({ status: 200, body: '{"sent":true}' });
@@ -48,22 +48,22 @@ describe("owner-device mailbox relay", () => {
         redirect: "error",
         headers: expect.objectContaining({
           "o-signature": signature,
-          "o-owner-certificate": JSON.stringify(claw.cert),
+          "o-owner-certificate": JSON.stringify(auro.cert),
         }),
       }),
     );
     for (const invalid of [
       { ...request, operation: "https://evil.test" },
-      { ...request, after: "0&claw_id=other" },
+      { ...request, after: "0&auro_id=other" },
       { ...request, body: body + " " },
       { ...request, idToken: "" },
     ]) {
       await expect(
         relayDeviceMail({
           baseUrl: "https://discovery.test",
-          clawId: claw.clawId,
+          auroId: auro.auroId,
           request: invalid as DeviceMailRequest,
-          activeCertificates: [claw.cert],
+          activeCertificates: [auro.cert],
           stillAuthorized: async () => true,
         }),
       ).rejects.toThrow();
@@ -72,7 +72,7 @@ describe("owner-device mailbox relay", () => {
     await expect(
       relayDeviceMail({
         baseUrl: "https://discovery.test",
-        clawId: claw.clawId,
+        auroId: auro.auroId,
         request,
         activeCertificates: [],
         stillAuthorized: async () => true,
@@ -81,9 +81,9 @@ describe("owner-device mailbox relay", () => {
     await expect(
       relayDeviceMail({
         baseUrl: "https://discovery.test",
-        clawId: claw.clawId,
+        auroId: auro.auroId,
         request,
-        activeCertificates: [claw.cert],
+        activeCertificates: [auro.cert],
         stillAuthorized: async () => false,
       }),
     ).rejects.toThrow("no longer active");
@@ -91,12 +91,12 @@ describe("owner-device mailbox relay", () => {
   });
 
   it("returns approval context only to direct loopback or an active owner, never a member", async () => {
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority);
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority);
     try {
       for (const [internal, allowed] of [
         [{ isLocalClient: true }, true],
-        [{ isLocalClient: true, oIdPeerKey: claw.w1 }, true],
+        [{ isLocalClient: true, oIdPeerKey: auro.w1 }, true],
         [{ isLocalClient: true, oIdPeerKey: `iroh:${"00".repeat(32)}` }, false],
         [{ isLocalClient: false }, false],
       ] as const) {
@@ -120,8 +120,8 @@ describe("owner-device mailbox relay", () => {
   });
 
   it("gates both context and mailbox to current owners and withholds a late revoked response", async () => {
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority);
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority);
     let active = false;
     vi.spyOn(service, "prepareOwnerClientCheck").mockResolvedValue(() => active);
     const respond = vi.fn();
@@ -142,12 +142,12 @@ describe("owner-device mailbox relay", () => {
       active = true;
       await handleOIdDeviceMail(options, service);
       expect(respond.mock.lastCall?.[1]).toMatchObject({
-        binding: claw.authority.current()?.binding,
+        binding: auro.authority.current()?.binding,
       });
-      const route = deviceMailRoute("receive", claw.clawId, "0");
+      const route = deviceMailRoute("receive", auro.auroId, "0");
       const signature = await signDiscoveryRequest(
         { ...route, body: new Uint8Array(), ts: nowSeconds() },
-        claw.device,
+        auro.device,
       );
       options.params = {
         operation: "receive",
@@ -155,7 +155,7 @@ describe("owner-device mailbox relay", () => {
         body: "",
         idToken: "test-token",
         signature,
-        certificate: claw.cert,
+        certificate: auro.cert,
       };
       vi.spyOn(globalThis, "fetch").mockImplementation(async () => {
         active = false;

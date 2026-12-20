@@ -10,7 +10,7 @@ import ai.o.app.gateway.GatewayEndpoint
 import ai.o.app.gateway.GatewayRegistryEntry
 import ai.o.app.gateway.GatewayRegistryEntryKind
 import ai.o.app.node.DeviceNotificationListenerService
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.Manifest
 import android.app.Activity
 import android.app.NotificationManager
@@ -212,7 +212,7 @@ class NotificationSettingsScreenTest {
     val viewModel = MainViewModel(app, prefs, SavedStateHandle()).also { viewModels.put("notifications", it) }
     composeRule.setContent {
       activity = requireNotNull(LocalActivity.current)
-      ClawDesignTheme {
+      AuroDesignTheme {
         SettingsDetailScreen(
           viewModel = viewModel,
           route = SettingsRoute.Notifications,

@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
 export type CommandTurnKind = "native" | "text-slash" | "normal";
 type CommandTurnSource = "native" | "text" | "message";

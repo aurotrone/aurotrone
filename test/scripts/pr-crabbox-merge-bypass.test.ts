@@ -51,7 +51,7 @@ function input(testedBaseSha = baseSha) {
         {
           app: { id: 15368 },
           conclusion: "skipped",
-          details_url: `https://github.com/o/o/actions/runs/${ciRunId}/job/${ciGateJobId}`,
+          details_url: `https://github.com/aurotrone/aurotrone/actions/runs/${ciRunId}/job/${ciGateJobId}`,
           head_sha: headSha,
           id: 20,
           name: "o/ci-gate",
@@ -60,7 +60,7 @@ function input(testedBaseSha = baseSha) {
         {
           app: { id: 15368 },
           conclusion: "success",
-          details_url: "https://github.com/o/o/actions/runs/8001",
+          details_url: "https://github.com/aurotrone/aurotrone/actions/runs/8001",
           head_sha: headSha,
           id: 21,
           name: "o/crabbox-gate",
@@ -455,7 +455,7 @@ if (args[0] === "fixture-sleep") {
 const apiOut = (data) => out(args.includes("--jq")
   ? cp.execFileSync("jq", ["-r", args[args.indexOf("--jq") + 1]], {input:JSON.stringify(data),encoding:"utf8"}).trim()
   : data);
-const repo = {id:123,nameWithOwner:"o/o",url:"https://github.com/o/o"};
+const repo = {id:123,nameWithOwner:"o/o",url:"https://github.com/aurotrone/aurotrone"};
 const repoNodeId = "fixture-repo";
 const restRepo = {id:repo.id,node_id:repoNodeId,name:"aurotrone",full_name:repo.nameWithOwner,html_url:repo.url,owner:{login:"aurotrone"}};
 const headRepo = ${contributorFork} ? {...restRepo,id:456,node_id:"fixture-fork",full_name:"fixture-contributor/o",
@@ -570,7 +570,7 @@ else if (endpoint === "graphql" && args.some(arg => arg.includes("repository(own
       --version|merge-base) exit 0;;
       check-ref-format) command -p git "$@";;
       config) [ "$*" = 'config --bool remote.origin.promisor' ] && exit 1; exit 19;;
-      remote) [ "$2 $3" = 'get-url origin' ] || exit 19; echo 'https://github.com/o/o.git';;
+      remote) [ "$2 $3" = 'get-url origin' ] || exit 19; echo 'https://github.com/aurotrone/aurotrone.git';;
       merge-tree) echo candidate-tree;;
       diff) case "$*" in
         'diff --name-only --no-renames ${headSha}..${headSha}') ;;
@@ -836,7 +836,7 @@ finalize_remote_crabbox_aws_gate 131091 ${headSha}`,
           "merge",
           "131091",
           "--repo",
-          "https://github.com/o/o",
+          "https://github.com/aurotrone/aurotrone",
           "--squash",
           "--admin",
           "--match-head-commit",

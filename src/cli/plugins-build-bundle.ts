@@ -1,6 +1,6 @@
 import { createRequire, isBuiltin } from "node:module";
 import { dirname, join, resolve } from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { parse } from "acorn";
 import type { BuildOptions, BuildResult, PluginBuild } from "esbuild";
 import { ExpectedCliError, throwExpectedCliError } from "./expected-cli-error.js";

@@ -1,6 +1,6 @@
 import { deserialize, serialize } from "node:v8";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { sleepWithAbort } from "@o/retry";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { sleepWithAbort } from "@aurotrone/retry";
 import { createDeferredCore } from "../shared/deferred.js";
 import { notifyListeners } from "../shared/listeners.js";
 import { AUROTRONE_SQLITE_BUSY_TIMEOUT_MS } from "../state/o-state-db-contract.js";

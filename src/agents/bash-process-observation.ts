@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   SESSION_PROCESS_NAME_MAX_CHARS,
   SESSION_PROCESS_TAIL_MAX_CHARS,

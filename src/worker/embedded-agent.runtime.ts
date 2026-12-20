@@ -1,5 +1,5 @@
 import os from "node:os";
-import { getSupportedThinkingLevels } from "@o/ai/internal/runtime";
+import { getSupportedThinkingLevels } from "@aurotrone/ai/internal/runtime";
 import { projectSessionEntryMessage } from "../../packages/agent-core/src/harness/session/session.js";
 import type { WorkerToolSurface } from "../../packages/gateway-protocol/src/schema/worker-gateway-tool.js";
 import type { WorkerModelObserver } from "../../packages/gateway-protocol/src/schema/worker-model-observation.js";

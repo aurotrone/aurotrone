@@ -45,7 +45,7 @@ describe("Gateway startup copied auth SecretRef isolation", () => {
           [profileId]: {
             type: "api_key",
             provider: "openai",
-            keyRef: { source: "file", provider: "clawrouter_key", id: "value" },
+            keyRef: { source: "file", provider: "aurorouter_key", id: "value" },
           },
         },
       },

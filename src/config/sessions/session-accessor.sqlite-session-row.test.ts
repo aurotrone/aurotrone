@@ -295,7 +295,7 @@ it("persists private workspace facts but excludes runtime-only resolved skills f
   const entry: InternalSessionEntry = {
     sessionId: "runtime-skills-session",
     updatedAt: 42,
-    pendingProjectGitUrl: "https://github.com/o/o.git",
+    pendingProjectGitUrl: "https://github.com/aurotrone/aurotrone.git",
     pendingWorktree: {
       name: "session-startup",
       titleSource: "Start work",

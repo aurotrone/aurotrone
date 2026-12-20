@@ -1,5 +1,5 @@
 import { channel } from "node:diagnostics_channel";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it } from "vitest";
 import { startGatewayBenchDiagnostics } from "../../scripts/lib/gateway-bench-diagnostics.js";
 

@@ -168,8 +168,8 @@ not inherit another model's cap.
 
 Lossless remains supported as a context engine for assembly, ingestion, and
 maintenance around Codex turns, configured through
-`plugins.slots.contextEngine: "lossless-claw"` and
-`plugins.entries.lossless-claw.config.summaryModel`. `aurotrone doctor --fix`
+`plugins.slots.contextEngine: "lossless-assistant"` and
+`plugins.entries.lossless-assistant.config.summaryModel`. `aurotrone doctor --fix`
 migrates an older Lossless compaction setting to the Lossless context-engine
 slot when Codex is the active runtime, but native Codex still owns compaction. The native app-server harness supports context engines
 that need pre-prompt assembly; generic CLI backends, including `codex-cli`,

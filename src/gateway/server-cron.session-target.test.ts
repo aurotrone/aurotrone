@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { assert, afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { getActiveGatewayRootWorkCount } from "../process/gateway-work-admission.js";
 import * as cronNotifications from "./server-cron-notifications.js";

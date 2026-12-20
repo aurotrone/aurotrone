@@ -39,8 +39,8 @@ try {
         .split(path.sep)
         .join("/");
       if (
-        relative === "CHANGELOG/records" ||
-        relative.startsWith("CHANGELOG/records/") ||
+        relative === "CHANGELOG.md" ||
+        relative.startsWith("CHANGELOG.md") ||
         relative === "docs" ||
         relative.startsWith("docs/")
       ) {

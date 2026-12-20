@@ -25,11 +25,11 @@ final class MacNodeOIDSelectionStore {
               let hostname = fields["hostname"], !hostname.isEmpty,
               let rawID = fields["enrollmentID"], let enrollmentID = UUID(uuidString: rawID)
         else { throw LoadError.invalidSelection }
-        let clawID = fields["clawID"]
+        let auroID = fields["auroID"]
         let origin = fields["discoveryOrigin"]
         let discoveryOrigin: URL?
-        if clawID != nil || origin != nil {
-            guard let clawID, !clawID.isEmpty, let origin,
+        if auroID != nil || origin != nil {
+            guard let auroID, !auroID.isEmpty, let origin,
                   let validated = try? OIDNodeEnrollmentLink.discoveryOrigin(origin)
             else { throw LoadError.invalidSelection }
             discoveryOrigin = validated
@@ -41,7 +41,7 @@ final class MacNodeOIDSelectionStore {
             enrollmentID: enrollmentID,
             databaseURL: self.databaseURL,
             identityStore: OIDNodeIdentityKeychainStore(enrollmentID: enrollmentID),
-            clawID: clawID,
+            auroID: auroID,
             discoveryOrigin: discoveryOrigin)
     }
 
@@ -51,7 +51,7 @@ final class MacNodeOIDSelectionStore {
             return
         }
         var fields = ["hostname": target.hostname, "enrollmentID": target.enrollmentID.uuidString]
-        fields["clawID"] = target.clawID
+        fields["auroID"] = target.auroID
         fields["discoveryOrigin"] = target.discoveryOrigin?.absoluteString
         self.defaults.set(fields, forKey: self.key)
     }

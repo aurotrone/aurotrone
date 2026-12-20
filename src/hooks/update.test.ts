@@ -64,7 +64,7 @@ function configFor(
   recordHookInstall({
     hookId: "demo-hooks",
     source: "npm",
-    spec: params.spec ?? "@o/demo-hooks",
+    spec: params.spec ?? "@aurotrone/demo-hooks",
     installPath: params.installPath ?? "/tmp/hooks/demo-hooks",
     ...(params.integrity ? { integrity: params.integrity } : {}),
   });
@@ -81,7 +81,7 @@ async function packDir(version: string): Promise<string> {
   const dir = await tempDirs.make("o-hook-pack-");
   await fs.writeFile(
     path.join(dir, "package.json"),
-    JSON.stringify({ name: "@o/demo-hooks", version }),
+    JSON.stringify({ name: "@aurotrone/demo-hooks", version }),
   );
   return dir;
 }
@@ -126,10 +126,10 @@ describe("updateNpmInstalledHookPacks", () => {
     ["latest", false],
   ])("enforces integrity only for npm version selectors (%s)", async (selector, pinned) => {
     const warn = vi.fn();
-    const spec = `@o/demo-hooks@${selector}`;
+    const spec = `@aurotrone/demo-hooks@${selector}`;
     const resolution = {
       integrity: "sha512-new",
-      resolvedSpec: "@o/demo-hooks@1.0.0",
+      resolvedSpec: "@aurotrone/demo-hooks@1.0.0",
       version: "1.0.0",
     };
     installNpm.mockImplementation(async (params: Parameters<typeof installHooksFromNpmSpec>[0]) => {
@@ -183,9 +183,9 @@ describe("updateNpmInstalledHookPacks", () => {
     const config = configFor({ installPath });
     const previous = readHookInstalls();
     const resolution = {
-      name: "@o/demo-hooks",
+      name: "@aurotrone/demo-hooks",
       version: next,
-      resolvedSpec: `@o/demo-hooks@${next}`,
+      resolvedSpec: `@aurotrone/demo-hooks@${next}`,
       integrity: "sha512-new",
       shasum: "abc123",
       resolvedAt: "2026-05-11T20:00:00.000Z",
@@ -228,7 +228,7 @@ describe("updateNpmInstalledHookPacks", () => {
     } else {
       expect(readHookInstalls()["demo-hooks"]).toEqual({
         source: "npm",
-        spec: "@o/demo-hooks",
+        spec: "@aurotrone/demo-hooks",
         installPath,
         version: next,
         resolvedName: resolution.name,

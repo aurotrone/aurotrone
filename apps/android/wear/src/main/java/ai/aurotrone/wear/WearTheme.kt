@@ -89,7 +89,7 @@ internal data class WearColors(
   val canvas: Color = Color.Black
 }
 
-// Keep the companion surfaces aligned with the canonical Phone ClawTheme.
+// Keep the companion surfaces aligned with the canonical Phone AuroTheme.
 // Voice blue comes from the Phone MobileUiTokens and is intentionally not the
 // general control or panel color.
 private val DarkWearColors =

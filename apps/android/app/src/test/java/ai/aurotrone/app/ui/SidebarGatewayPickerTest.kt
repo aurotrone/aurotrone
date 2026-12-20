@@ -23,8 +23,8 @@ import ai.o.app.gateway.GatewaySession
 import ai.o.app.parseSessionCatalogs
 import ai.o.app.ui.chat.ChatScreen
 import ai.o.app.ui.chat.PendingAttachment
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.clawColorsForTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.auroColorsForTheme
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -149,7 +149,7 @@ class SidebarGatewayPickerTest {
   private val restoration = StateRestorationTester(composeRule)
   private val mounted = mutableStateOf(true)
   private val themeMode = mutableStateOf(AppearanceThemeMode.Dark)
-  private val themeFamily = mutableStateOf(AppearanceThemeFamily.Claw)
+  private val themeFamily = mutableStateOf(AppearanceThemeFamily.Auro)
   private val accentArgb = mutableStateOf<Long?>(null)
   private val tonalElevation = mutableStateOf(0.dp)
   private val servers = mutableListOf<MockWebServer>()
@@ -529,7 +529,7 @@ class SidebarGatewayPickerTest {
           }
           composeRule.waitForIdle()
           val systemDark = app.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-          val palette = sidebarPalette(clawColorsForTheme(dark = mode.isDark(systemDark), family = family, accentArgb = accent))
+          val palette = sidebarPalette(auroColorsForTheme(dark = mode.isDark(systemDark), family = family, accentArgb = accent))
           val sheet = composeRule.onNodeWithTag("gateway-picker-sheet").captureToImage().toPixelMap()
           val row = gatewayItem(alpha).captureToImage().toPixelMap()
           val navigation =
@@ -539,7 +539,7 @@ class SidebarGatewayPickerTest {
               .captureToImage()
               .toPixelMap()
           val sidebar = composeRule.onNodeWithTag("gateway-proof").captureToImage().toPixelMap()
-          if (family == AppearanceThemeFamily.Crt || family == AppearanceThemeFamily.Claw) {
+          if (family == AppearanceThemeFamily.Crt || family == AppearanceThemeFamily.Auro) {
             capture("palette-$family-$mode-${accent != null}", popup = true)
           }
           assertEquals("Sheet background must match sidebar: $family/$mode/$accent", palette.background.toArgb(), sheet[0, 0].toArgb())
@@ -1114,10 +1114,10 @@ class SidebarGatewayPickerTest {
         val density = LocalDensity.current
         CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale), LocalAbsoluteTonalElevation provides tonalElevation.value) {
           OTheme(themeMode = themeMode.value) {
-            ClawDesignTheme(dark = LocalResolvedAppearanceIsDark.current, family = themeFamily.value, accentArgb = accentArgb.value) {
+            AuroDesignTheme(dark = LocalResolvedAppearanceIsDark.current, family = themeFamily.value, accentArgb = accentArgb.value) {
               if (showShell) {
                 Box(Modifier.fillMaxSize().testTag("gateway-proof")) { ShellScreen(viewModel = model) }
-                return@ClawDesignTheme
+                return@AuroDesignTheme
               }
               Row(Modifier.fillMaxSize().testTag("gateway-proof")) {
                 Box(Modifier.width(300.dp)) {

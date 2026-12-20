@@ -100,7 +100,7 @@ function createMockChannelPlugin(overrides: {
 
 function createCatalogEntry(id: string, label: string): ChannelPluginCatalogEntry {
   return makeCatalogEntry(id, label, {
-    pluginId: `@o/${id}`,
+    pluginId: `@aurotrone/${id}`,
     meta: makeMeta(id, label, { blurb: label }),
   });
 }
@@ -244,7 +244,7 @@ describe("channels list", () => {
         discord: [
           {
             accountId: "default",
-            name: "clawsweeper",
+            name: "aurosweeper",
             configured: true,
             tokenSource: "env",
             tokenStatus: "available",
@@ -265,7 +265,7 @@ describe("channels list", () => {
     const output = stripAnsi(loggedText(runtime));
     const accountLines = output.split("\n").filter((line) => line.startsWith("- Discord "));
     expect(accountLines).toHaveLength(2);
-    expect(accountLines[0]).toContain("Discord default (clawsweeper):");
+    expect(accountLines[0]).toContain("Discord default (aurosweeper):");
     expect(accountLines[1]).toContain("Discord ops (operator):");
     expect(output).toContain("token=env");
     expect(output).not.toContain("not configured");
@@ -329,7 +329,7 @@ describe("channels list", () => {
     expect(output).toContain("configured");
     expect(output).toContain("disabled");
     expect(output).toContain(
-      "run aurotrone plugins install npm:@o/mattermost or aurotrone doctor --fix",
+      "run aurotrone plugins install npm:@aurotrone/mattermost or aurotrone doctor --fix",
     );
     expect(output).not.toContain("no configured chat channels");
   });

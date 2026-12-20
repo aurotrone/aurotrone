@@ -9,7 +9,7 @@ import {
 } from "./realtime-session-policy.js";
 
 const cfg = {
-  agents: { entries: { "agent-1": { name: "Clawbot", identity: { name: "Molty" } } } },
+  agents: { entries: { "agent-1": { name: "Aurobot", identity: { name: "Auro" } } } },
 } satisfies OConfig;
 
 function resolve(overrides: Partial<Parameters<typeof resolveRealtimeVoiceSessionPolicy>[0]> = {}) {
@@ -33,7 +33,7 @@ it("defaults agent-proxy sessions to owner consults and adaptive wake names", ()
     consultToolsAllow: undefined,
     consultPolicy: "always",
     wakeNamePolicy: "automatic",
-    wakeNames: ["aurotrone", "clawbot", "molty"],
+    wakeNames: ["aurotrone", "aurobot", "auro"],
     autoRespondToAudio: false,
   });
 });
@@ -101,13 +101,13 @@ it("normalizes configured wake names instead of adding defaults", () => {
     configuredToolPolicy: "safe-read-only",
     configuredConsultPolicy: "auto",
     requireWakeName: true,
-    configuredWakeNames: [" Claw ", "Claw Bot Helper", "claw"],
+    configuredWakeNames: [" Auro ", "Auro Bot Helper", "auro"],
   });
 
   expect(policy.toolPolicy).toBe("safe-read-only");
   const tools = ["read", "web_search", "web_fetch", "x_search", "memory_search", "memory_get"];
   expect(policy.consultToolsAllow).toEqual(tools);
-  expect(policy.wakeNames).toStrictEqual(["claw"]);
+  expect(policy.wakeNames).toStrictEqual(["auro"]);
 });
 
 it("requires automatic wake names only for shared human participation", () => {

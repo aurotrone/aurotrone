@@ -1,4 +1,4 @@
-import { formatByteSize } from "@o/normalization-core";
+import { formatByteSize } from "@aurotrone/normalization-core";
 import type { UpdateSnapshotCapacity } from "./update-snapshot-capacity-schema.js";
 
 export type { UpdateSnapshotCapacity } from "./update-snapshot-capacity-schema.js";

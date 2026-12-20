@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { pathForRoute } from "../../app-route-paths.ts";
 
 export type AccessParams = { member?: string; device?: string; request?: string };

@@ -1,5 +1,5 @@
-import { createApiRegistry, createNodeLlmRuntime, type Context, type Model } from "@o/ai";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
+import { createApiRegistry, createNodeLlmRuntime, type Context, type Model } from "@aurotrone/ai";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
 import { assert, beforeAll, expect, it, vi } from "vitest";
 import { resolveInitialThinkLevel } from "../../src/agents/embedded-agent-runner/run/runtime-resolution.js";
 import { prepareCandidateModelProfile } from "../../src/agents/model-profile-selection.js";

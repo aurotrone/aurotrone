@@ -55,7 +55,7 @@ struct ChatModelPickerPhoneTests {
         #expect(ChatProviderMarks.iconName(for: "anthropic") == "claude")
         #expect(ChatProviderMarks.iconName(for: "OpenAI") == "codex")
         #expect(ChatProviderMarks.iconName(for: "acp-kimi") == "kimi")
-        #expect(ChatProviderMarks.assetName(for: "clawrouter") == "ProviderIcon-clawrouter")
+        #expect(ChatProviderMarks.assetName(for: "aurorouter") == "ProviderIcon-aurorouter")
         #expect(ChatProviderMarks.assetName(for: "z-ai") == "ProviderIcon-zai")
         // No shipped mark: the picker draws a neutral glyph instead.
         #expect(ChatProviderMarks.iconName(for: "azure-openai") == nil)
@@ -72,13 +72,13 @@ struct ChatModelPickerPhoneTests {
         let direct = OChatModelChoice(
             modelID: "claude-opus-4-5", name: "Claude Opus 4.5", provider: "anthropic", contextWindow: nil)
         let routed = OChatModelChoice(
-            modelID: direct.selectionID, name: direct.name, provider: "clawrouter", contextWindow: nil)
+            modelID: direct.selectionID, name: direct.name, provider: "aurorouter", contextWindow: nil)
         let unbranded = OChatModelChoice(
             modelID: direct.selectionID, name: direct.name, provider: "custom", contextWindow: nil)
         model.modelChoices = [routed, direct, unbranded]
 
         let cases: [(OChatModelChoice, String?)] = [
-            (routed, "ProviderIcon-clawrouter"), (direct, "ProviderIcon-claude"), (unbranded, nil),
+            (routed, "ProviderIcon-aurorouter"), (direct, "ProviderIcon-claude"), (unbranded, nil),
         ]
         for (choice, asset) in cases {
             model.selectModel(choice.selectionID)

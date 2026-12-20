@@ -1,4 +1,4 @@
-import { buildOpenAICompletionsParams } from "@o/ai/transports";
+import { buildOpenAICompletionsParams } from "@aurotrone/ai/transports";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {

@@ -1,4 +1,4 @@
-import { asNullableRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { SettingsToggleRow } from "../../components/solid/settings-ui.tsx";
 import { registerSettingsEnglish } from "../../i18n/locales/en-settings.ts";
 import { registerEnglishCatalog, t } from "../../lib/reactive/i18n.ts";

@@ -1,6 +1,6 @@
 // @vitest-environment node
-import type { TalkCatalogResult } from "@o/gateway-protocol";
-import { expectDefined } from "@o/normalization-core/expect";
+import type { TalkCatalogResult } from "@aurotrone/gateway-protocol";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { buildOpenAIRealtimeVoiceProvider } from "../extensions/openai/api.js";
 import { setRuntimeConfigSnapshot } from "../src/config/runtime-snapshot.js";

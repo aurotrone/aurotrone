@@ -1,7 +1,7 @@
 import {
   findNormalizedProviderKey,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/provider-id";
 import type { AuthProfileConfig } from "../../config/types.js";
 import type { OConfig } from "../../config/types.o.js";
 import { resolveAuthProfileMetadata } from "./identity.js";

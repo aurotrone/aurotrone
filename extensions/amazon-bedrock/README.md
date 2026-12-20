@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Amazon Bedrock. It adds Bedrock model dis
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/amazon-bedrock-provider
+aurotrone plugins install @aurotrone/amazon-bedrock-provider
 ```
 
 Configure AWS credentials and region through your normal Aurotrone credential/profile setup, then select Bedrock models with the `amazon-bedrock/...` provider prefix.

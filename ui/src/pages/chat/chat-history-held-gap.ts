@@ -1,4 +1,4 @@
-import { asSafeIntegerInRange } from "@o/normalization-core/number-coercion";
+import { asSafeIntegerInRange } from "@aurotrone/normalization-core/number-coercion";
 import { findUniqueSnapshotTerminalMatch } from "../../../../packages/gateway-client/src/session-projection-final-identity.js";
 import {
   readSessionMessageIdentity,

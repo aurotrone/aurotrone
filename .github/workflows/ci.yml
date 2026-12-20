@@ -931,7 +931,7 @@ jobs:
                       checkout_harness(os.environ["WORKFLOW_SHA"])
                   return
               target = "refs/remotes/origin/ci-target" if kind in ("linux-node", "android") else "refs/remotes/origin/checkout"
-              sha = "refs/heads/main" if kind == "clawhub" else os.environ["CHECKOUT_SHA"]
+              sha = "refs/heads/main" if kind == "aurohub" else os.environ["CHECKOUT_SHA"]
               refs = [f"+{sha}:{target}"]
               base = os.environ.get("CHECKOUT_BASE_SHA") if kind == "linux-node" else None
               if base:
@@ -947,7 +947,7 @@ jobs:
                   if not os.access(os.path.join(workspace, "apps/android/gradlew"), os.X_OK):
                       raise GitFailure(1)
                   return
-              if kind in ("clawhub", "skills"):
+              if kind in ("aurohub", "skills"):
                   return
               checkout_harness(sha)
 
@@ -993,10 +993,10 @@ jobs:
               if token and os.environ["CHECKOUT_REPO"] == os.environ.get("GITHUB_REPOSITORY"):
                   checkout_environment.update(git_auth_environment(remote, token))
               del token
-              if kind == "clawhub":
-                  workspace = os.path.join(workspace, "clawhub-source")
-              reset = kind in ("linux-node", "android", "clawhub")
-              label = "ClawHub checkout" if kind == "clawhub" else "checkout"
+              if kind == "aurohub":
+                  workspace = os.path.join(workspace, "aurohub-source")
+              reset = kind in ("linux-node", "android", "aurohub")
+              label = "AuroHub checkout" if kind == "aurohub" else "checkout"
               started_at = time.monotonic()
               try:
                   for attempt in range(1, 6 if reset else 2):
@@ -1004,7 +1004,7 @@ jobs:
                           checkout()
                           if reset:
                               print(f"{label} attempt {attempt}/5 succeeded", flush=True)
-                          if kind == "clawhub":
+                          if kind == "aurohub":
                               print(f"{label} completed in {int(time.monotonic() - started_at)}s", flush=True)
                           raise SystemExit(0)
                       except (FetchTimeout, GitFailure) as error:
@@ -4974,25 +4974,25 @@ jobs:
         if: *docs_content_ready
         run: pnpm plugins:inventory:check
 
-      - name: Checkout ClawHub docs source
-        id: clawhub_docs
+      - name: Checkout AuroHub docs source
+        id: aurohub_docs
         if: *docs_content_ready
         shell: bash
         env:
-          CHECKOUT_KIND: clawhub
-          CHECKOUT_REPO: aurotrone/clawhub
+          CHECKOUT_KIND: aurohub
+          CHECKOUT_REPO: aurotrone/aurohub
         run: *owned_checkout_run
 
       - name: Record external documentation dependency
-        if: ${{ !cancelled() && steps.clawhub_docs.outcome == 'success' && needs.preflight.outputs.run_docs_content == 'true' }}
+        if: ${{ !cancelled() && steps.aurohub_docs.outcome == 'success' && needs.preflight.outputs.run_docs_content == 'true' }}
         run: |
-          printf 'ClawHub documentation dependency: aurotrone/clawhub@%s (external data, not qualification harness).\n' \
-            "$(git -C clawhub-source rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          printf 'AuroHub documentation dependency: aurotrone/aurohub@%s (external data, not qualification harness).\n' \
+            "$(git -C aurohub-source rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check docs
-        if: ${{ !cancelled() && steps.node_setup.outcome == 'success' && steps.clawhub_docs.outcome == 'success' && needs.preflight.outputs.run_docs_content == 'true' }}
+        if: ${{ !cancelled() && steps.node_setup.outcome == 'success' && steps.aurohub_docs.outcome == 'success' && needs.preflight.outputs.run_docs_content == 'true' }}
         env:
-          AUROTRONE_DOCS_SYNC_CLAWHUB_REPO: ${{ github.workspace }}/clawhub-source
+          AUROTRONE_DOCS_SYNC_AUROHUB_REPO: ${{ github.workspace }}/aurohub-source
         run: pnpm run --workspace-concurrency=2 --no-bail '/^(format:docs:check|check:docs:content)$/'
 
   skills-python:

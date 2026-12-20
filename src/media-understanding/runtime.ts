@@ -1,7 +1,7 @@
 import path from "node:path";
-import { kindFromMime, mimeTypeFromFilePath } from "@o/media-core/mime";
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import { hasHttpUrlPrefix } from "@o/net-policy/url-protocol";
+import { kindFromMime, mimeTypeFromFilePath } from "@aurotrone/media-core/mime";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { hasHttpUrlPrefix } from "@aurotrone/net-policy/url-protocol";
 import {
   findDecisionReason,
   normalizeDecisionReason,

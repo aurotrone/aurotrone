@@ -318,7 +318,7 @@ function resolveTsconfigPathAlias(key: string, target: string): ControlUiViteAli
 
 function sourcePackageAlias(packageId: string, subpath?: string): ControlUiViteAlias {
   return {
-    find: `@o/${packageId}${subpath ? `/${subpath}` : ""}`,
+    find: `@aurotrone/${packageId}${subpath ? `/${subpath}` : ""}`,
     replacement: path.join(
       repoRoot,
       "packages",
@@ -369,12 +369,12 @@ export function resolveExternalPackageAliasesForVite(
     path.dirname(resolvePackage(`${specifier}/package.json`));
   return [
     {
-      find: "@o/libterminal/browser",
-      replacement: path.join(packageRoot("@o/libterminal"), "dist/browser.js"),
+      find: "@aurotrone/libterminal/browser",
+      replacement: path.join(packageRoot("@aurotrone/libterminal"), "dist/browser.js"),
     },
     {
-      find: "@o/uirouter",
-      replacement: path.join(packageRoot("@o/uirouter"), "dist/index.js"),
+      find: "@aurotrone/uirouter",
+      replacement: path.join(packageRoot("@aurotrone/uirouter"), "dist/index.js"),
     },
   ];
 }

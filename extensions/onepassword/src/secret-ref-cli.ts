@@ -68,7 +68,7 @@ function writeLine(message = ""): void {
 }
 
 async function inspectSecretRefReadiness(tokenFile: string): Promise<SecretRefReadiness> {
-  const configuredOpCommand = normalizeOptionalString(process.env.CLAW_1PASSWORD_OP);
+  const configuredOpCommand = normalizeOptionalString(process.env.AURO_1PASSWORD_OP);
   const opCommand = configuredOpCommand ?? "op";
   let opBinaryPath: string | null = null;
   let opStatus: SecretRefReadiness["opStatus"];
@@ -164,7 +164,7 @@ async function runStatus(
     writeLine("  Generate and apply a 1Password SecretRef setup plan.");
   }
   if (readiness.opStatus === "not-found") {
-    writeLine("  Install the official 1Password CLI or set CLAW_1PASSWORD_OP.");
+    writeLine("  Install the official 1Password CLI or set AURO_1PASSWORD_OP.");
   } else if (readiness.opStatus === "untrusted") {
     writeLine("  Use an absolute 1Password CLI path that is not replaceable by another user.");
   }

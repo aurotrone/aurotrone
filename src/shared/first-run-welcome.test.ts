@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { makeAgentAssistantMessage } from "../agents/test-helpers/agent-message-fixtures.js";
 import { readAssistantDisplayContent } from "./assistant-display-content.js";
-import type { ClawHubRecommendation } from "./clawhub-recommendations.js";
+import type { AuroHubRecommendation } from "./aurohub-recommendations.js";
 import { SUPPORTED_LOCALES } from "./control-ui-locale.js";
 import {
   firstRunWelcomeCopy,
@@ -11,14 +11,14 @@ import {
 
 test("every saved welcome title starts with one lobster before its localized wording", () => {
   for (const locale of SUPPORTED_LOCALES) {
-    const { title } = firstRunWelcomeCopy(locale, "Molty");
+    const { title } = firstRunWelcomeCopy(locale, "Auro");
     expect(title, locale).toMatch(/^🦞 (?!🦞)\S/u);
   }
-  expect(firstRunWelcomeCopy("ja-JP", "Molty").title).toBe("🦞 Aurotrone へようこそ");
+  expect(firstRunWelcomeCopy("ja-JP", "Auro").title).toBe("🦞 Aurotrone へようこそ");
 });
 
-const card: ClawHubRecommendation = {
-  type: "clawhub",
+const card: AuroHubRecommendation = {
+  type: "aurohub",
   kind: "plugin",
   id: "ch_local_match",
   name: "Granola",

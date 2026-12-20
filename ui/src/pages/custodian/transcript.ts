@@ -1,7 +1,7 @@
 import type {
   SystemAgentChatHistoryResult,
   SystemAgentChatResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { WizardStep } from "../../api/types.ts";
 import type { ApplicationGatewaySnapshot } from "../../app/context.ts";

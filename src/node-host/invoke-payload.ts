@@ -1,8 +1,8 @@
 import {
   asNullableRecord,
   asOptionalObjectRecord,
-} from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { NodeInvokeCancelEvent } from "../../packages/gateway-protocol/src/schema/nodes.js";
 import type { NodeInvokeRequestPayload } from "./invoke-types.js";
 

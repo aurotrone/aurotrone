@@ -1,4 +1,4 @@
-import { normalizeMimeType } from "@o/media-core/mime";
+import { normalizeMimeType } from "@aurotrone/media-core/mime";
 
 type InputPdfLimits = {
   maxPages: number;

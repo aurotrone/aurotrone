@@ -68,24 +68,24 @@ struct ChatInfoAutomationTests {
     }
 
     @Test func `only the connected Gateway automation link opens the native detail`() throws {
-        let page = try #require(URL(string: "https://claw.example.ts.net:8448/ui/automations"))
+        let page = try #require(URL(string: "https://auro.example.ts.net:8448/ui/automations"))
         for (link, job) in [
-            "https://claw.example.ts.net:8448/ui/automations?job=release&run=r1": "release",
-            "https://CLAW.example.ts.net:8448/ui/automations/?job=sweep": "sweep",
+            "https://auro.example.ts.net:8448/ui/automations?job=release&run=r1": "release",
+            "https://AURO.example.ts.net:8448/ui/automations/?job=sweep": "sweep",
         ] {
             #expect(try AutomationLink.jobID(in: #require(URL(string: link)), automationsPage: page) == job)
         }
         for link in [
-            "https://claw.example.ts.net:8448/ui/automations",
-            "https://claw.example.ts.net:8448/ui/automations?job=",
-            "https://claw.example.ts.net:9000/ui/automations?job=release",
+            "https://auro.example.ts.net:8448/ui/automations",
+            "https://auro.example.ts.net:8448/ui/automations?job=",
+            "https://auro.example.ts.net:9000/ui/automations?job=release",
             "https://elsewhere.example.com:8448/ui/automations?job=release",
-            "https://claw.example.ts.net:8448/ui/sessions?job=release",
-            "aurotrone://claw.example.ts.net:8448/ui/automations?job=release",
+            "https://auro.example.ts.net:8448/ui/sessions?job=release",
+            "aurotrone://auro.example.ts.net:8448/ui/automations?job=release",
         ] {
             #expect(try AutomationLink.jobID(in: #require(URL(string: link)), automationsPage: page) == nil)
         }
-        let link = try #require(URL(string: "https://claw.example.ts.net:8448/ui/automations?job=release"))
+        let link = try #require(URL(string: "https://auro.example.ts.net:8448/ui/automations?job=release"))
         #expect(AutomationLink.jobID(in: link, automationsPage: nil) == nil)
     }
 

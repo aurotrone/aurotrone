@@ -1,13 +1,13 @@
 import {
   asPositiveFiniteNumber,
   resolvePositiveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { asRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { normalizeOptionalTrimmedStringList } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { normalizeOptionalTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import {
   resolveMeetingAudioRuntimeForFormat,
   type MeetingAudioBackendSelection,

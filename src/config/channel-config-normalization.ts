@@ -1,4 +1,4 @@
-import { asNullableRecord as asObjectRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { CompatMutationResult } from "../channels/plugins/dm-access.js";
 import type { OConfig } from "./types.o.js";
 

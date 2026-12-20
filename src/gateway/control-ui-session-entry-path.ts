@@ -1,5 +1,5 @@
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
-import { parseControlUiSessionPath } from "@o/session-url-contract/parse";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
+import { parseControlUiSessionPath } from "@aurotrone/session-url-contract/parse";
 
 const RETURN_PATH_QUERY_VALIDATORS = new Map<string, (value: string) => boolean>([
   ["dashboard", (value) => value === "expanded"],

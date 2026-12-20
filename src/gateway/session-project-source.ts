@@ -1,5 +1,5 @@
-import { err, ok, type Result } from "@o/normalization-core/result";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   ErrorCodes,
   errorShape,

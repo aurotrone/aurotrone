@@ -1,10 +1,10 @@
 {
-  "name": "@o/diffs",
+  "name": "@aurotrone/diffs",
   "version": "2026.12.15",
   "description": "Aurotrone read-only diff viewer plugin and file renderer for agents.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -15,15 +15,15 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "npmSpec": "@o/diffs",
-      "clawhubSpec": "clawhub:@o/diffs",
+      "npmSpec": "@aurotrone/diffs",
+      "aurohubSpec": "aurohub:@aurotrone/diffs",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.4.30"
     },
@@ -44,7 +44,7 @@
       ]
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

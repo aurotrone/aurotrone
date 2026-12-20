@@ -14,7 +14,7 @@ import {
 import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import {
   createEmptyChangedLanes,
@@ -1144,7 +1144,7 @@ describe("scripts/changed-lanes", () => {
 
   it("keeps release metadata commits off the full changed gate", () => {
     const result = detectChangedLanes([
-      "CHANGELOG/records/2026.9.4.md",
+      "CHANGELOG.md2026.9.4.md",
       "docs/.generated/config-baseline.sha256",
       "package.json",
     ]);

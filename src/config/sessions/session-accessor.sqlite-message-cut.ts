@@ -1,6 +1,6 @@
 import { isMainThread } from "node:worker_threads";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { runSqliteImmediateTransactionSync } from "../../infra/sqlite-transaction.js";
 import { readDatabasePathIdentitySync } from "../../infra/sqlite-worker-identity.js";
 import {

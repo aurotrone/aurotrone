@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { getAgentToolExecutionContext } from "../../../packages/agent-core/src/tool-execution-context.js";
 import { resolveReplyOperatorAuthorityKey } from "../../auto-reply/reply/reply-tool-authority.js";
 import { getRuntimeConfig } from "../../config/config.js";

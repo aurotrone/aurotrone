@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PLUGIN_CAPABILITY_CONSENT_REQUIRED } from "../../../../packages/gateway-protocol/src/capability-consent-error-details.js";
 import { useAutoCleanupTempDirTracker } from "../../../../test/helpers/temp-dir.js";
@@ -140,7 +140,7 @@ describe("runPostCorePluginConvergence", () => {
       version,
       configSchema: { type: "object" },
     });
-    writeJson(path.join(pluginDir, "package.json"), { name: `@o/${pluginId}`, version });
+    writeJson(path.join(pluginDir, "package.json"), { name: `@aurotrone/${pluginId}`, version });
   }
 
   it.each(["authority", "filesystem"] as const)(
@@ -509,23 +509,23 @@ describe("runPostCorePluginConvergence", () => {
     writeBundledPlugin(path.join(bundledRoot, "bundleddemo"), VERSION);
     const npmRoot = resolvePluginNpmGenerationProjectDir({
       npmDir: path.join(stateDir, "npm"),
-      packageName: "@o/bundleddemo",
-      generationKey: "@o/bundleddemo@2026.7.2-beta.7",
+      packageName: "@aurotrone/bundleddemo",
+      generationKey: "@aurotrone/bundleddemo@2026.7.2-beta.7",
     });
     const packageDir = path.join(npmRoot, "node_modules", "@o", "bundleddemo");
     writeBundledPlugin(packageDir, "2026.7.2-beta.7");
     writeJson(path.join(npmRoot, "package.json"), {
-      dependencies: { "@o/bundleddemo": "2026.7.2-beta.7" },
+      dependencies: { "@aurotrone/bundleddemo": "2026.7.2-beta.7" },
     });
     await seedInstalledPluginIndex(
       {
         bundleddemo: {
           source: "npm",
-          spec: "@o/bundleddemo@beta",
+          spec: "@aurotrone/bundleddemo@beta",
           installPath: packageDir,
           version: "2026.7.2-beta.7",
-          resolvedName: "@o/bundleddemo",
-          resolvedSpec: "@o/bundleddemo@2026.7.2-beta.7",
+          resolvedName: "@aurotrone/bundleddemo",
+          resolvedSpec: "@aurotrone/bundleddemo@2026.7.2-beta.7",
           resolvedVersion: "2026.7.2-beta.7",
         },
       },

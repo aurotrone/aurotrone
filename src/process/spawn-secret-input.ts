@@ -1,8 +1,8 @@
 import type { ChildProcess } from "node:child_process";
 import { createWriteStream, write, writev } from "node:fs";
 import type { Writable } from "node:stream";
-import { createPipe } from "@o/fs-safe/pipe";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { createPipe } from "@aurotrone/fs-safe/pipe";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import type { SpawnSecretInput } from "./supervisor/types.js";
 
 export type SpawnStdioEntry = "ignore" | "inherit" | "ipc" | "overlapped" | "pipe" | number;

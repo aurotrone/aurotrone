@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { replaceFileAtomic } from "@o/fs-safe/atomic";
+import { replaceFileAtomic } from "@aurotrone/fs-safe/atomic";
 import {
   asOptionalObjectRecord,
   readStringField,
-} from "@o/normalization-core/record-coerce";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import { createSqliteAuditRecordWriter } from "../infra/sqlite-audit-record-store.async.js";
 import { createSqliteAuditRecordStore } from "../infra/sqlite-audit-record-store.js";
 import { redactSecrets } from "../logging/redact.js";

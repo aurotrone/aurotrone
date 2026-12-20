@@ -1,6 +1,6 @@
 import { setImmediate as nextEventLoopTurn } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core/expect";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OPluginDefinition } from "o/plugin-sdk/plugin-entry";
 import { createTestPluginApi } from "o/plugin-sdk/plugin-test-api";
 import { createPluginRuntimeMock } from "o/plugin-sdk/plugin-test-runtime";

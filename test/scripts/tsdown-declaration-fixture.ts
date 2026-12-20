@@ -195,8 +195,8 @@ export function createFixture(
   for (const name of [
     ".bin",
     "@babel/parser",
-    "@o/fs-safe",
-    "@o/proc-safe",
+    "@aurotrone/fs-safe",
+    "@aurotrone/proc-safe",
     "@silvia-odwyer/photon-node",
     "highlight.js",
     "playwright-core",
@@ -279,7 +279,7 @@ export function createFixture(
       write(`extensions/${id}/o.plugin.json`, JSON.stringify({ id }));
       write(
         `extensions/${id}/package.json`,
-        JSON.stringify({ name: `@o/${id}`, exports: { ".": "./dist/index.js" } }),
+        JSON.stringify({ name: `@aurotrone/${id}`, exports: { ".": "./dist/index.js" } }),
       );
       write(`extensions/${id}/index.ts`, "export {};\n");
     }
@@ -316,8 +316,8 @@ export function createFixture(
         strict: true,
         types: [],
         paths: {
-          "@o/llm-core": ["./src/shared.ts"],
-          "@o/llm-core/contract": ["./contracts/current.ts"],
+          "@aurotrone/llm-core": ["./src/shared.ts"],
+          "@aurotrone/llm-core/contract": ["./contracts/current.ts"],
         },
       },
       include: ["src/**/*.ts"],
@@ -351,7 +351,7 @@ export function createFixture(
         [
           '/// <reference path="../schema.d.ts" />',
           'import schema from "../schema.sql";',
-          'export { Shared } from "@o/llm-core";',
+          'export { Shared } from "@aurotrone/llm-core";',
           "export function getSchema(): string { return schema; }",
         ].join("\n"),
       );
@@ -360,8 +360,8 @@ export function createFixture(
     write(
       source,
       [
-        'export { Shared } from "@o/llm-core";',
-        'export type { TransitiveAlias } from "@o/llm-core/contract";',
+        'export { Shared } from "@aurotrone/llm-core";',
+        'export type { TransitiveAlias } from "@aurotrone/llm-core/contract";',
         ...declarationInputs.map(({ file, name }) => {
           const relative = path.relative(path.dirname(source), file).replaceAll(path.sep, "/");
           const specifier = (relative.startsWith(".") ? relative : `./${relative}`).replace(

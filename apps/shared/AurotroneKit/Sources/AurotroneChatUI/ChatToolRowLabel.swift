@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The working claw keeps its own height; only its horizontal slot is shared with tool rows.
+/// The working auro keeps its own height; only its horizontal slot is shared with tool rows.
 struct ChatTranscriptIconColumn: DynamicProperty {
     #if os(iOS)
     @ScaledMetric(relativeTo: .body) var width: CGFloat = 20

@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import type { NormalizedModelCatalogRow } from "@o/model-catalog-core/model-catalog-types";
+import type { NormalizedModelCatalogRow } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveAgentEffectiveModelPrimary } from "../agents/agent-scope.js";
 import { testing as cliBackendsTesting } from "../agents/cli-backends.test-support.js";

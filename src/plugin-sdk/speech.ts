@@ -17,7 +17,7 @@ export type {
 
 export { parseTtsDirectives } from "../tts/directives.js";
 export { getSpeechProvider } from "../tts/provider-registry.js";
-export { asOptionalRecord as asObject } from "@o/normalization-core/record-coerce";
+export { asOptionalRecord as asObject } from "@aurotrone/normalization-core/record-coerce";
 export { asBoolean, asFiniteNumber, trimToUndefined } from "../agents/provider-http-errors.js";
 /** @deprecated Retained for plugins built against Aurotrone 2026.10.4 and earlier; tracked by `plugin-sdk-private-runtime-shipped-exports`. */
 export { readResponseTextLimited } from "../agents/provider-http-errors.js";

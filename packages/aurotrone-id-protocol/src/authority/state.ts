@@ -96,7 +96,7 @@ export type NodeInviteRecord = {
 };
 
 export type AuthorityState = {
-  claw_id: string;
+  auro_id: string;
   anchor: TrustAnchor;
   seq: number;
   owner_devices: Record<KeyFingerprint, OwnerDeviceRecord>;
@@ -172,8 +172,8 @@ export function certificateWindowError(
   return null;
 }
 
-export function linkClaw(
-  input: { claw_id: string; root_pub: Ed25519PublicKey },
+export function linkAuro(
+  input: { auro_id: string; root_pub: Ed25519PublicKey },
   channel: Channel,
 ): { ok: true; state: AuthorityState } | { ok: false; code: "not_local_operator" } {
   if (channel !== "local_operator") {
@@ -182,7 +182,7 @@ export function linkClaw(
   return {
     ok: true,
     state: {
-      claw_id: input.claw_id,
+      auro_id: input.auro_id,
       anchor: { root_pub: input.root_pub },
       seq: 0,
       owner_devices: {},
@@ -287,7 +287,7 @@ export function snapshotBody(
 ): MembershipSnapshotBody {
   const active = activeOwnerDevices(state, now);
   return {
-    claw_id: state.claw_id,
+    auro_id: state.auro_id,
     seq: state.seq,
     binding_seq: bindingSeq,
     owner_devices: active

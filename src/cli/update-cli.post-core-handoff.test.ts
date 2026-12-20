@@ -103,7 +103,7 @@ it.each(["spawn", "phase"])(
     const previousPersistedIndex = {
       policyHash: "previous-policy",
       installRecords: {
-        msteams: { source: "npm", spec: "@o/msteams", resolvedVersion: "2026.5.28" },
+        msteams: { source: "npm", spec: "@aurotrone/msteams", resolvedVersion: "2026.5.28" },
       } satisfies Record<string, PluginInstallRecord>,
     };
     mocks.writePersistedInstalledPluginIndexInstallRecordsWithLease.mockResolvedValue({

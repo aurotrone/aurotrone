@@ -1,5 +1,5 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { getCliSessionBinding } from "../../config/sessions/cli-session-binding.js";
 import { matchesSessionTranscriptRef } from "../../config/sessions/transcript-store-identity.js";
 import type { SessionEntry, SessionSystemPromptReport } from "../../config/sessions/types.js";

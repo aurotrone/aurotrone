@@ -14,7 +14,7 @@ Bounded research with source-backed findings and explicit gaps.
 
 ## Distribution
 
-- Package: `@o/deep-research`
+- Package: `@aurotrone/deep-research`
 - Install route: included in Aurotrone
 
 ## Surface

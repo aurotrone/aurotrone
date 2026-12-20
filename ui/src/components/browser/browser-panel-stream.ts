@@ -1,5 +1,5 @@
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { hasEmbedderTransport } from "../../app/remote-ingress.ts";
 import { resolveGatewayWebSocketUrl } from "../../lib/gateway-websocket-url.ts";
 import { listen } from "../../lib/reactive/listener.ts";

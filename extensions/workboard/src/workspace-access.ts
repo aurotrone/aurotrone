@@ -1,4 +1,4 @@
-import type { WorkboardWorkspace, WorkboardWorkspaceAccess } from "@o/workboard-contract";
+import type { WorkboardWorkspace, WorkboardWorkspaceAccess } from "@aurotrone/workboard-contract";
 import {
   listAgentIds,
   resolveAgentConfig,
@@ -16,7 +16,7 @@ import type {
 } from "o/plugin-sdk/plugin-entry";
 import { asOptionalRecord } from "o/plugin-sdk/string-coerce-runtime";
 
-export type { WorkboardWorkspaceAccess } from "@o/workboard-contract";
+export type { WorkboardWorkspaceAccess } from "@aurotrone/workboard-contract";
 
 type WorkboardConfig = NonNullable<OPluginToolContext["config"]>;
 type ResolveSandboxWorkspaceAuthority =

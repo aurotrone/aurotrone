@@ -1,6 +1,6 @@
 import os from "node:os";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveOCliInvocation } from "../../../cli-invocation.mjs";
 import {
   isUpdateDoctorInspectionReportMode,

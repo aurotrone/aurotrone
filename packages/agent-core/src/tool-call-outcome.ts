@@ -1,5 +1,5 @@
-import type { AssistantMessage } from "@o/llm-core";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import type { AssistantMessage } from "@aurotrone/llm-core";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import type {
   ExecutedToolCallOutcome,
   PreparedToolCall,

@@ -130,7 +130,7 @@ export function parseUpdateChannel(value?: string) {
   return channel;
 }
 
-const UPSTREAM_REPOSITORY_URL = "https://github.com/o/o.git";
+const UPSTREAM_REPOSITORY_URL = "https://github.com/aurotrone/aurotrone.git";
 const GIT_CLONE_BLOB_FILTER = "--filter=blob:none";
 
 export const DEFAULT_PACKAGE_NAME = "aurotrone";

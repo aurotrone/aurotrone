@@ -1,6 +1,6 @@
 import "../../test/dom.setup.ts";
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
-import { expectDefined } from "@o/normalization-core";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred } from "o/plugin-sdk/concurrency-runtime";
 import { flush } from "solid-js";
 import { describe, expect, it, onTestFinished, vi } from "vitest";

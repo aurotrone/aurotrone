@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assert, expect, it, vi } from "vitest";
 import * as transcriptSnapshot from "../../config/sessions/transcript-snapshot.js";
 import { resolveGlobalSet } from "../../shared/global-singleton.js";

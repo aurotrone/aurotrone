@@ -46,7 +46,7 @@ const ACCENT_PRESETS = [
     hex: undefined,
   },
   {
-    id: "claw",
+    id: "auro",
     hex: "#ff5c5c",
   },
   {
@@ -229,7 +229,7 @@ export function AppearanceSection(props: ConfigProps) {
     () =>
       selectedTheme() ?? {
         id: UI_APPEARANCE_DEFAULTS.theme,
-        label: t("configView.themes.claw.label"),
+        label: t("configView.themes.auro.label"),
       },
   );
   const themeScope = () =>

@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { runTranscriptSelectionScratchTransaction } from "../config/sessions/session-accessor.sqlite-archive-selection.js";
 import { readInheritedThrough } from "../config/sessions/transcript-header.js";
 import {

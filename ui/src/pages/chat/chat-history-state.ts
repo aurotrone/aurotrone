@@ -1,4 +1,4 @@
-import type { GatewaySessionInitialHistoryResult } from "@o/gateway-client/browser";
+import type { GatewaySessionInitialHistoryResult } from "@aurotrone/gateway-client/browser";
 import type { SessionApprovalEvent } from "../../../../packages/gateway-protocol/src/index.js";
 import { isIncognitoSessionKey } from "../../../../src/shared/incognito-session-key.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

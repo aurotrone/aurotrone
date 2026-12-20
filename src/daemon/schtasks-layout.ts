@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { readRegularFile } from "@o/fs-safe/advanced";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { readRegularFile } from "@aurotrone/fs-safe/advanced";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { normalizeProfileName } from "../cli/profile-utils.js";
 import { hasErrnoCode, ignoreMissingPath } from "../infra/errno.js";
 import { resolveEnvironmentValue } from "../infra/process-env.js";

@@ -1,4 +1,4 @@
-import type { Context } from "@o/llm-core";
+import type { Context } from "@aurotrone/llm-core";
 import { Type } from "typebox";
 import { expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";

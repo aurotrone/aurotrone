@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { validateGatewaySuspendStatusResult } from "../../packages/gateway-protocol/src/index.js";
 import { createGatewayHostLifecycle } from "../cli/gateway-cli/host-lifecycle.js";

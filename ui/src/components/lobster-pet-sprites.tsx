@@ -84,7 +84,7 @@ const PIXEL_PARTS = staticSprite(`
   <rect x="78" y="6" width="6" height="6"></rect>
   <rect x="72" y="12" width="6" height="6"></rect>
 </g>
-<g class="lob-pixel-claws">
+<g class="lob-pixel-auros">
   <path d="M18 42 H6 V48 H0 V60 H6 V66 H18 V60 H24 V48 H18 Z M6 48 H12 V60 H6 Z" fill="#d84c3e"></path>
   <rect x="6" y="60" width="12" height="6" fill="#a83428"></rect>
   <path d="M102 42 H114 V48 H120 V60 H114 V66 H102 V60 H96 V48 H102 Z M108 48 H114 V60 H108 Z" fill="#d84c3e"></path>
@@ -135,9 +135,9 @@ export const SPLIT_HALF = staticSprite(`
 <path class="lob-split-half" d="M60 8 C88 8 104 32 104 52 C104 72 90 90 76 95 L76 104 L66 104 L66 96 C64 96.8 62 97.1 60 97.1 L60 8 Z" fill="var(--lob-shell2, #46536b)"></path>
 `);
 
-export const RETRO_MEGA_CLAW = staticSprite(`
-<path d="M95 55 C112 53 119 39 116 25 C113 11 99 5 91 12 C88 15 87 19 88 23 C83 27 83 36 88 43 C91 49 93 52 95 55 Z" fill="var(--lob-claw)"></path>
-<path d="M92 14 C97 22 99 31 95 41" class="lob-retro-claw-line" stroke="#b8151b" stroke-width="3" stroke-linecap="round" fill="none"></path>
+export const RETRO_MEGA_AURO = staticSprite(`
+<path d="M95 55 C112 53 119 39 116 25 C113 11 99 5 91 12 C88 15 87 19 88 23 C83 27 83 36 88 43 C91 49 93 52 95 55 Z" fill="var(--lob-auro)"></path>
+<path d="M92 14 C97 22 99 31 95 41" class="lob-retro-auro-line" stroke="#b8151b" stroke-width="3" stroke-linecap="round" fill="none"></path>
 `);
 
 export const RETRO_ANTENNAE = staticSprite(`

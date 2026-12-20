@@ -238,8 +238,8 @@ suite.define(() => {
   it("keeps historical work with its author when switching routed models", async () => {
     const page = await newChatPage(suite);
     const key = "agent:main:dashboard:routed-history";
-    const claude = modelInfo("anthropic/claude-sonnet", "Claude", "clawrouter");
-    const gpt = modelInfo("openai/gpt-5", "GPT", "clawrouter");
+    const claude = modelInfo("anthropic/claude-sonnet", "Claude", "aurorouter");
+    const gpt = modelInfo("openai/gpt-5", "GPT", "aurorouter");
     const history = [claude, gpt].flatMap(({ id, name, provider }, i) => {
       const runId = `run-${i}`;
       const start = i * 100_000;
@@ -284,13 +284,13 @@ suite.define(() => {
     });
     const gateway = await installMockGateway(page, {
       sessionKey: key,
-      agentModel: `clawrouter/${claude.id}`,
+      agentModel: `aurorouter/${claude.id}`,
       sessions: [
         {
           key,
           kind: "direct",
           sessionId: "routed-history",
-          modelProvider: "clawrouter",
+          modelProvider: "aurorouter",
           model: claude.id,
           updatedAt: 3000,
         },
@@ -308,7 +308,7 @@ suite.define(() => {
       expect(await thread.getByText("Finding from GPT.", { exact: true }).isVisible()).toBe(false);
     };
     await expectHistory();
-    const selected = `clawrouter/${gpt.id}`;
+    const selected = `aurorouter/${gpt.id}`;
     await selectChatModel(page, selected);
     await page.getByRole("button", { name: "Switch model", exact: true }).click();
     await expectPatch(gateway, { key, model: selected });

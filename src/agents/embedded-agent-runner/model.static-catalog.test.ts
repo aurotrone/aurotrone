@@ -1,4 +1,4 @@
-import type { ModelCatalogAlias } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelCatalogAlias } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ModelDefinitionConfig } from "../../config/types.models.js";
 import type { PluginManifestRecord } from "../../plugins/manifest-registry.types.js";

@@ -84,7 +84,7 @@ Concrete paths preserve literal record keys and array indices: `headers["X.Trace
 
 ## secretProviderIntegrations reference
 
-Use `secretProviderIntegrations` when a plugin can publish a reusable SecretRef exec provider preset. Aurotrone reads this metadata before plugin runtime loads, stores plugin ownership in `secrets.providers.<alias>.pluginIntegration`, and leaves actual secret resolution to the SecretRef runtime. Presets are exposed only for bundled plugins and installed plugins discovered from the managed plugin install roots, such as git and ClawHub installs.
+Use `secretProviderIntegrations` when a plugin can publish a reusable SecretRef exec provider preset. Aurotrone reads this metadata before plugin runtime loads, stores plugin ownership in `secrets.providers.<alias>.pluginIntegration`, and leaves actual secret resolution to the SecretRef runtime. Presets are exposed only for bundled plugins and installed plugins discovered from the managed plugin install roots, such as git and AuroHub installs.
 
 ```json
 {

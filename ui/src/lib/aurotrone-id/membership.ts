@@ -34,7 +34,7 @@ export type Membership = {
   revision: number;
   digest: string;
   hostname: string;
-  clawId: string;
+  auroId: string;
   generation: string;
   rootPin: string;
   bindingDigest: string;
@@ -92,19 +92,19 @@ type Created = {
   discoveryUrl?: string | null;
 };
 
-export function usesMembership(link: { linked: boolean; clawId?: string; rootPub?: string }) {
-  return Boolean(link.linked && link.clawId && !link.rootPub);
+export function usesMembership(link: { linked: boolean; auroId?: string; rootPub?: string }) {
+  return Boolean(link.linked && link.auroId && !link.rootPub);
 }
 
 export async function readMembership(
   request: AccessRequest,
-  link: { clawId?: string },
+  link: { auroId?: string },
   accountId?: string,
 ) {
   const inventory = await request<Membership>("oId.membership", { action: "list" });
   if (
-    !inventory.clawId ||
-    inventory.clawId !== link.clawId ||
+    !inventory.auroId ||
+    inventory.auroId !== link.auroId ||
     !inventory.digest ||
     !Number.isSafeInteger(inventory.revision) ||
     (accountId === undefined

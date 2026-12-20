@@ -690,7 +690,7 @@ final class SettingsHubVisualProofTests: XCTestCase {
         defer { gateway.stop() }
         gateway.acceptedOperatorScopes = ["operator.read", "operator.admin"]
         gateway.requestHandler = { _, method, _ in method == "health" ? ["ok": true] : nil }
-        let bodyMarker = "Clawsweeper ingress settings fixture"
+        let bodyMarker = "Aurosweeper ingress settings fixture"
         let html = """
         <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head>
         <body><main class="o-native-embed">\(bodyMarker)</main><script>

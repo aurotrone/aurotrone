@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import bundledProviderNames from "../shared/provider-names.generated.js";
 import type { UsageProviderId } from "./provider-usage.types.js";
 
@@ -7,7 +7,7 @@ export const PROVIDER_USAGE_TIMEOUT_MS = 5000;
 
 export const PROVIDER_LABELS = {
   anthropic: bundledProviderNames.anthropic,
-  clawrouter: bundledProviderNames.clawrouter,
+  aurorouter: bundledProviderNames.aurorouter,
   deepseek: bundledProviderNames.deepseek,
   "github-copilot": bundledProviderNames["github-copilot"],
   "google-gemini-cli": bundledProviderNames["google-gemini-cli"],

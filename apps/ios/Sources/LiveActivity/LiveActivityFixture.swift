@@ -18,7 +18,7 @@ enum LiveActivityFixture {
 
     static func play(_ name: String) async {
         let manager = LiveActivityManager.shared
-        manager.updateContext(self.idle(), agentName: "Molty", badge: "M", avatar: self.avatar(), agentID: "main")
+        manager.updateContext(self.idle(), agentName: "Auro", badge: "M", avatar: self.avatar(), agentID: "main")
         manager.setProducerCanRenew(true)
         if let tour = self.tours[name] {
             for (state, seconds) in tour {

@@ -1,6 +1,6 @@
 import { toUSVString } from "node:util";
-import { basenameFromAnyPath } from "@o/media-core/file-name";
-import { kindFromMime } from "@o/media-core/mime";
+import { basenameFromAnyPath } from "@aurotrone/media-core/file-name";
+import { kindFromMime } from "@aurotrone/media-core/mime";
 
 export function resolveAssistantMediaFilename(
   fallback: string,

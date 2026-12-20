@@ -43,7 +43,7 @@ describe("private local checkout publication", () => {
       actual.managedWorktrees.resolveRepositoryIdentity.bind(actual.managedWorktrees),
     );
     mocks.readWorktree.mockImplementation(registry.readLiveRegistryWorktreeByOwner);
-    await source.git("remote", "add", "origin", "https://github.com/o/o.git");
+    await source.git("remote", "add", "origin", "https://github.com/aurotrone/aurotrone.git");
     await source.git("add", "artifact.txt");
     await source.git("commit", "-m", "Implement private task");
     const location = {

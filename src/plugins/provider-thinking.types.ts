@@ -1,4 +1,4 @@
-import type { ModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { AgentProfileV2Chat } from "agentprofiles";
 import type { ThinkLevel } from "../auto-reply/thinking.shared.js";
 import type { ThinkingLevelMap } from "../llm/types.js";

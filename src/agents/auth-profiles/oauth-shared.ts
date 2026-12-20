@@ -1,5 +1,5 @@
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { omitUndefinedFields } from "@o/normalization-core/record-coerce";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { omitUndefinedFields } from "@aurotrone/normalization-core/record-coerce";
 import type { ProviderExternalAuthProfile } from "../../plugins/provider-external-auth.types.js";
 import { cloneAuthProfileStore } from "./clone.js";
 import { hasUsableOAuthCredential } from "./credential-state.js";

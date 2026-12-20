@@ -1,4 +1,4 @@
-import { resolveCompactionThreshold } from "@o/ai/internal/shared";
+import { resolveCompactionThreshold } from "@aurotrone/ai/internal/shared";
 import {
   Agent as CoreAgent,
   type AgentOptions as CoreAgentOptions,

@@ -1,5 +1,5 @@
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { isConversationConfigChange } from "../../../../src/config/read-dependencies.js";
 import { createChangeListeners } from "../../../../src/shared/listeners.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

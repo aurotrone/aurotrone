@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Fireworks.
 ## Install
 
 ```sh
-aurotrone plugins install @o/fireworks-provider
+aurotrone plugins install @aurotrone/fireworks-provider
 ```
 
 ## Docs

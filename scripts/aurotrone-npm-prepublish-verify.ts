@@ -85,20 +85,20 @@ export function assertPreparedOAiDependency(params: {
   aiManifest: PackedPackageJson;
   rootManifest: PackedPackageJson;
 }): void {
-  if (params.aiManifest.name !== "@o/ai" || !params.aiManifest.version) {
-    throw new Error("Prepared dependency tarball must contain @o/ai with a version.");
+  if (params.aiManifest.name !== "@aurotrone/ai" || !params.aiManifest.version) {
+    throw new Error("Prepared dependency tarball must contain @aurotrone/ai with a version.");
   }
   if (params.rootManifest.name !== "aurotrone") {
     throw new Error("Prepared root tarball must contain the aurotrone package.");
   }
   if (!params.rootManifest.version || params.rootManifest.version !== params.aiManifest.version) {
     throw new Error(
-      `Prepared root and @o/ai tarballs must both be version ${params.aiManifest.version}.`,
+      `Prepared root and @aurotrone/ai tarballs must both be version ${params.aiManifest.version}.`,
     );
   }
-  if (params.rootManifest.dependencies?.["@o/ai"] !== params.aiManifest.version) {
+  if (params.rootManifest.dependencies?.["@aurotrone/ai"] !== params.aiManifest.version) {
     throw new Error(
-      `Prepared root tarball must depend on exact @o/ai@${params.aiManifest.version}.`,
+      `Prepared root tarball must depend on exact @aurotrone/ai@${params.aiManifest.version}.`,
     );
   }
 }
@@ -139,7 +139,7 @@ function main(argv = process.argv.slice(2)): void {
           {
             private: true,
             dependencies: {
-              "@o/ai": pathToFileURL(aiTarballPath).href,
+              "@aurotrone/ai": pathToFileURL(aiTarballPath).href,
               aurotrone: pathToFileURL(realpathSync(args.tarballPath)).href,
             },
           },

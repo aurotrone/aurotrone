@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { getAiTransportHost, type AssistantMessage, type Model } from "@o/ai";
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
-import { expectDefined } from "@o/normalization-core";
+import { getAiTransportHost, type AssistantMessage, type Model } from "@aurotrone/ai";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { withinTest, withTestTimeout } from "../../../test/helpers/promise.js";
 import { upsertSessionEntryCore } from "../../config/sessions/session-accessor.js";

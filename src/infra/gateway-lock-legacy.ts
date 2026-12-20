@@ -1,7 +1,7 @@
 import os from "node:os";
 import path from "node:path";
-import { normalizeWindowsPathForComparison } from "@o/fs-safe/path";
-import { listProcesses } from "@o/proc-safe/inspect";
+import { normalizeWindowsPathForComparison } from "@aurotrone/fs-safe/path";
+import { listProcesses } from "@aurotrone/proc-safe/inspect";
 import {
   GatewayLockError,
   readLockPayload,

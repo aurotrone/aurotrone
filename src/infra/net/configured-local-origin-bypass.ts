@@ -1,4 +1,4 @@
-import { isLoopbackIpAddress } from "@o/net-policy/ip";
+import { isLoopbackIpAddress } from "@aurotrone/net-policy/ip";
 import { normalizeHostname } from "./hostname.js";
 import { getActiveManagedProxyLoopbackMode } from "./proxy/active-proxy-state.js";
 import { withTrustedHostPodmanGatewayLinkLocalExemption } from "./ssrf-trusted-host-linklocal-exemptions.js";

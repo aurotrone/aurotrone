@@ -1,7 +1,7 @@
 import {
   ensureSystemPromptCacheBoundary,
   splitSystemPromptRelocatableBoundary,
-} from "@o/ai/internal/shared";
+} from "@aurotrone/ai/internal/shared";
 import { buildHarnessVisibleReplyGuidance } from "../../auto-reply/source-reply-delivery-mode.js";
 import type { ThinkLevel } from "../../auto-reply/thinking.js";
 import {

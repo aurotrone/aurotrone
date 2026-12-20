@@ -1,5 +1,5 @@
 import path from "node:path";
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type {
   PluginDeclaredSurface,
   PluginInstalledComponents,

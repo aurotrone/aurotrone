@@ -1,7 +1,7 @@
 import path from "node:path";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { resolveOCliInvocation } from "../../../cli-invocation.mjs";
 import { buildGatewayInstallPlan } from "../../commands/daemon-install-helpers.js";
 import { resolveGatewayInstallEntrypoint } from "../../daemon/gateway-entrypoint.js";

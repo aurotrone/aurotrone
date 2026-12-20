@@ -66,13 +66,13 @@ it.each([`DROP TABLE ${lifecycleTable}`, `DELETE FROM ${lifecycleTable}`])(
       status: "published",
       repository: "o/o",
       branch: legacy.branch,
-      url: "https://github.com/o/o/pull/12",
+      url: "https://github.com/aurotrone/aurotrone/pull/12",
       headCommit: NEW_HEAD,
     });
     const db = openOStateDatabase().db;
     db.exec(removeLifecycle);
     await expectOptions({
-      shared: { source: "system-configured", accountId: 42, login: "roboclaw-bot" },
+      shared: { source: "system-configured", accountId: 42, login: "roboauro-bot" },
       pendingPersonal: null,
       latestShared: null,
     });

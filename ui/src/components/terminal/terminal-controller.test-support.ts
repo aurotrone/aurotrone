@@ -1,4 +1,4 @@
-import type { GhosttyTerminalController } from "@o/libterminal/browser";
+import type { GhosttyTerminalController } from "@aurotrone/libterminal/browser";
 import { vi } from "vitest";
 import { terminalFontFamily } from "../../app/terminal-font.ts";
 

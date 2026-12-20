@@ -9,7 +9,7 @@ const { logger, makeStorePath } = setupCronServiceSuite();
 it("preserves a job edited after its removal revision was reviewed", async () => {
   const { storePath } = await makeStorePath();
   const job = cronTestJob({
-    id: "claw-schedule",
+    id: "auro-schedule",
     name: "Template schedule",
     createdAtMs: 1,
     updatedAtMs: 1,

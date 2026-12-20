@@ -3,7 +3,7 @@ import {
   type WorkboardCard,
   type WorkboardMetadata,
   type WorkboardExecution,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import {
   runEngineStoreReadSnapshot,
   type DatabaseEngineInput,

@@ -1,4 +1,4 @@
-import { WorkerTaskError } from "@o/worker-runtime";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ContextPreparationTimeoutError } from "../../agents/failover/local-preparation-error.js";
 import { WorkerTaskPool } from "../../infra/worker-task-pool.js";

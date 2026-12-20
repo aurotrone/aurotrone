@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import { resolveContextTokensForModel } from "../../agents/context.js";
 import { DEFAULT_CONTEXT_TOKENS } from "../../agents/defaults.js";
 import { hasRunEntryGoalUsage } from "../../agents/embedded-agent-runner/run-entry-goal-usage.js";

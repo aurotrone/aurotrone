@@ -1,4 +1,4 @@
-import { readGitHubPublicationSelectionRejectedError } from "@o/gateway-protocol/gateway-error-details";
+import { readGitHubPublicationSelectionRejectedError } from "@aurotrone/gateway-protocol/gateway-error-details";
 import type { Static } from "typebox";
 import type {
   GitHubPublicationPublisher,

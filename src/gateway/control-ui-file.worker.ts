@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { gzipControlUiAsset } from "../../ui/config/control-ui-gzip.js";
 import { serveWorkerTasks } from "../infra/worker-task-server.js";
 import { readControlUiFile, type ControlUiFileSnapshot } from "./control-ui-file.js";

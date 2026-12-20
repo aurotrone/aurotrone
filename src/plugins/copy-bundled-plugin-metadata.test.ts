@@ -43,7 +43,7 @@ function createPlugin(
     ...manifest,
   });
   writeJsonFile(path.join(pluginDir, "package.json"), {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     ...(!withoutEntry ? { aurotrone: { extensions: ["./index.ts"] } } : {}),
   });
   return pluginDir;
@@ -105,7 +105,7 @@ describe("copyBundledPluginMetadata", () => {
       writeFiles(distDir, { [controlUi.entry]: "export default {};" });
       if (generated) {
         writeJsonFile(path.join(pluginDir, "package.json"), {
-          name: "@o/panel-fixture",
+          name: "@aurotrone/panel-fixture",
           aurotrone: { extensions: ["./index.ts"], controlUi: "./browser.ts" },
         });
         writeJsonFile(path.join(pluginDir, "dist/o.plugin.json"), { controlUi });
@@ -147,7 +147,7 @@ describe("copyBundledPluginMetadata", () => {
       });
       if (generated) {
         writeJsonFile(path.join(pluginDir, "package.json"), {
-          name: "@o/profile-fixture",
+          name: "@aurotrone/profile-fixture",
           aurotrone: { extensions: ["./index.ts"], controlUi: "./browser.ts" },
         });
         writeJsonFile(path.join(pluginDir, "dist/o.plugin.json"), { controlUi });
@@ -342,7 +342,7 @@ describe("copyBundledPluginMetadata", () => {
     const pluginDir = path.join(repoRoot, "extensions", id);
     const distDir = bundledPluginDir(repoRoot, id);
     const packageJson = {
-      name: `@o/${id}`,
+      name: `@aurotrone/${id}`,
       version: "0.0.1",
       private: true,
       type: "module",
@@ -363,7 +363,7 @@ describe("copyBundledPluginMetadata", () => {
         configSchema: { type: "object" },
         skills: ["./bundled-skills/@scope/skill"],
       });
-      writeJsonFile(path.join(distDir, "package.json"), { name: `@o/${id}` });
+      writeJsonFile(path.join(distDir, "package.json"), { name: `@aurotrone/${id}` });
       if (kind === "manifestless") {
         fs.mkdirSync(path.join(pluginDir, "node_modules"), { recursive: true });
       }

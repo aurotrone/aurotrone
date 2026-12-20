@@ -14,7 +14,7 @@ Presents hosted widget documents on paired macOS panels.
 
 ## Distribution
 
-- Package: `@o/canvas-plugin`
+- Package: `@aurotrone/canvas-plugin`
 - Install route: included in Aurotrone
 
 ## Surface

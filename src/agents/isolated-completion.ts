@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
-import { withTempWorkspace } from "@o/fs-safe/temp";
+import { withTempWorkspace } from "@aurotrone/fs-safe/temp";
 import { requiredWorkerHelperError } from "../config/required-worker-profile.js";
 import { racePromiseWithAbortSignal } from "../infra/abort-signal.js";
 import { resolvePreferredOTmpDir } from "../infra/tmp-o-dir.js";

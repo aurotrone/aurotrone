@@ -1,6 +1,6 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { err } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err } from "@aurotrone/normalization-core/result";
 import { normalizeManifestControlUi } from "./manifest-setup-normalizers.js";
 import { controlUiSource } from "./package-manifest.js";
 import {

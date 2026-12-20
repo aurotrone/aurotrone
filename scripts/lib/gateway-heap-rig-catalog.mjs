@@ -70,7 +70,7 @@ export async function configureHeapRigCatalog(config, root) {
     writeFile(
       path.join(pluginDir, "package.json"),
       JSON.stringify({
-        name: "@o/heap-rig-catalog",
+        name: "@aurotrone/heap-rig-catalog",
         private: true,
         version: "1.0.0",
         type: "module",

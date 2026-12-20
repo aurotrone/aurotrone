@@ -2,12 +2,12 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { RemoteModelCatalogBundle } from "@o/model-catalog-core";
+import type { RemoteModelCatalogBundle } from "@aurotrone/model-catalog-core";
 import {
   LITELLM_PRICING_URL,
   MODELS_DEV_CATALOG_URL,
   OPENROUTER_MODELS_URL,
-} from "@o/model-catalog-core/model-catalog-pricing";
+} from "@aurotrone/model-catalog-core/model-catalog-pricing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   assembleModelCatalogBundle,

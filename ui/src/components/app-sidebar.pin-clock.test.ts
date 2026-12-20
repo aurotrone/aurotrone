@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { GatewayProtocolRequestTimeoutError } from "@o/gateway-client/browser";
+import { GatewayProtocolRequestTimeoutError } from "@aurotrone/gateway-client/browser";
 import { expect, it, vi } from "vitest";
 import type { ApplicationGatewaySnapshot } from "../app/context.ts";
 import {

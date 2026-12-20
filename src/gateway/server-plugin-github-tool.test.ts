@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { prepareConversationCapabilityProfile } from "../agents/conversation-capability-profile.js";
 import { clearGitHubCredentialVerificationCache } from "../agents/github-oauth-client.js";

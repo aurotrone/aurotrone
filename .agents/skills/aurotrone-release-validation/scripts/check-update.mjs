@@ -10,9 +10,9 @@ import { fileURLToPath } from "node:url";
 const OWNER = "aurotrone";
 const SLUG = "release-validation";
 const EXPECTED_REF = `@${OWNER}/${SLUG}`;
-const REGISTRY = "https://clawhub.ai";
+const REGISTRY = "https://aurohub.ai";
 const CHECK_TIMEOUT_MS = 10_000;
-const AUROTRONE_METADATA_DIRECTORIES = new Set([".clawhub", ".clawdhub"]);
+const AUROTRONE_METADATA_DIRECTORIES = new Set([".aurohub", ".aurodhub"]);
 const scriptPath = fileURLToPath(import.meta.url);
 const invokedScriptPath = process.argv[1] ? resolve(process.argv[1]) : scriptPath;
 const skillDirectory = resolve(dirname(invokedScriptPath), "..");
@@ -54,10 +54,10 @@ async function readMetadataJson(root, filename, isValid) {
     try {
       value = JSON.parse(raw);
     } catch (error) {
-      throw new Error(`Malformed ClawHub metadata at ${path}: ${String(error)}`);
+      throw new Error(`Malformed AuroHub metadata at ${path}: ${String(error)}`);
     }
     if (!isValid(value)) {
-      throw new Error(`Malformed ClawHub metadata at ${path}.`);
+      throw new Error(`Malformed AuroHub metadata at ${path}.`);
     }
     return value;
   }
@@ -99,7 +99,7 @@ async function collectAurotroneTreeEntries(directory, root = directory) {
   return collected;
 }
 
-// Keep this byte-compatible with Aurotrone's ClawHub update guard so the prompt
+// Keep this byte-compatible with Aurotrone's AuroHub update guard so the prompt
 // never offers an unforced update that Aurotrone will refuse as locally modified.
 async function digestAurotroneSkillTree(directory) {
   const entries = await collectAurotroneTreeEntries(directory);
@@ -147,22 +147,22 @@ function compareSemver(leftValue, rightValue) {
 }
 
 // Installed skill copies run outside Aurotrone's package graph, so mirror only
-// the ClawHub metadata trimming needed for update-command equivalence here.
-function trimClawHubMetadataText(value) {
+// the AuroHub metadata trimming needed for update-command equivalence here.
+function trimAuroHubMetadataText(value) {
   if (typeof value !== "string") return undefined;
   return value.trim() || undefined;
 }
 
 function normalizeRegistry(value) {
-  const normalized = trimClawHubMetadataText(value);
+  const normalized = trimAuroHubMetadataText(value);
   return normalized?.replace(/\/+$/, "") || normalized;
 }
 
 function normalizeArtifact(value) {
   if (
-    (value?.kind === "archive" || value?.kind === "clawpack") &&
-    trimClawHubMetadataText(value.sha256) &&
-    trimClawHubMetadataText(value.integrity)
+    (value?.kind === "archive" || value?.kind === "auropack") &&
+    trimAuroHubMetadataText(value.sha256) &&
+    trimAuroHubMetadataText(value.integrity)
   ) {
     return { kind: value.kind, sha256: value.sha256, integrity: value.integrity };
   }
@@ -170,7 +170,7 @@ function normalizeArtifact(value) {
 }
 
 function normalizeSkillFile(value) {
-  return trimClawHubMetadataText(value?.path) && trimClawHubMetadataText(value?.sha256)
+  return trimAuroHubMetadataText(value?.path) && trimAuroHubMetadataText(value?.sha256)
     ? { path: value.path, sha256: value.sha256 }
     : undefined;
 }
@@ -185,8 +185,8 @@ function hasCoreValidLink(origin, lockEntry) {
     lockEntry?.registry === undefined ? originRegistry : normalizeRegistry(lockEntry.registry);
   const originSkillFile = normalizeSkillFile(origin?.skillFile);
   const lockedSkillFile = normalizeSkillFile(lockEntry?.skillFile);
-  const originTree = trimClawHubMetadataText(origin?.fileTreeSha256);
-  const lockedTree = trimClawHubMetadataText(lockEntry?.fileTreeSha256);
+  const originTree = trimAuroHubMetadataText(origin?.fileTreeSha256);
+  const lockedTree = trimAuroHubMetadataText(lockEntry?.fileTreeSha256);
 
   return (
     origin?.version === 1 &&
@@ -194,13 +194,13 @@ function hasCoreValidLink(origin, lockEntry) {
     lockEntry.version === origin.installedVersion &&
     lockEntry.installedAt === origin.installedAt &&
     lockedRegistry === originRegistry &&
-    trimClawHubMetadataText(lockEntry.ownerHandle) ===
-      trimClawHubMetadataText(origin.ownerHandle)?.toLowerCase() &&
-    trimClawHubMetadataText(origin.requestedReference) === undefined &&
-    trimClawHubMetadataText(lockEntry.requestedReference) === undefined &&
+    trimAuroHubMetadataText(lockEntry.ownerHandle) ===
+      trimAuroHubMetadataText(origin.ownerHandle)?.toLowerCase() &&
+    trimAuroHubMetadataText(origin.requestedReference) === undefined &&
+    trimAuroHubMetadataText(lockEntry.requestedReference) === undefined &&
     origin.trustState === undefined &&
     lockEntry.trustState === undefined &&
-    trimClawHubMetadataText(lockEntry.sourceUrl) === trimClawHubMetadataText(origin.sourceUrl) &&
+    trimAuroHubMetadataText(lockEntry.sourceUrl) === trimAuroHubMetadataText(origin.sourceUrl) &&
     sameJson(normalizeArtifact(lockEntry.artifact), normalizeArtifact(origin.artifact)) &&
     originSkillFile !== undefined &&
     sameJson(lockedSkillFile, originSkillFile) &&
@@ -322,7 +322,7 @@ async function main() {
     }
 
     source = {
-      kind: "clawhub",
+      kind: "aurohub",
       ref: EXPECTED_REF,
       version: installedVersion,
       artifactSha256: origin?.artifact?.sha256 ?? null,
@@ -343,13 +343,13 @@ async function main() {
       },
       signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
     });
-    if (!response.ok) throw new Error(`ClawHub returned HTTP ${response.status}`);
+    if (!response.ok) throw new Error(`AuroHub returned HTTP ${response.status}`);
     const detail = await response.json();
     const latestVersion = detail?.latestVersion?.version ?? detail?.skill?.tags?.latest;
     if (typeof latestVersion !== "string")
-      throw new Error("ClawHub did not return a latest version");
+      throw new Error("AuroHub did not return a latest version");
     if (detail?.owner?.handle !== OWNER)
-      throw new Error("ClawHub returned a different skill owner");
+      throw new Error("AuroHub returned a different skill owner");
     canonical = { ref: EXPECTED_REF, version: latestVersion };
 
     const modified = await hasLocalModifications(origin);

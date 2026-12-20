@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { getNodeSqliteKysely, iterateSqliteQuerySync } from "../infra/kysely-sync.js";
 import { MEETING_TRANSCRIPT_START_TIME_SCHEMA_VERSION } from "./o-state-db-contract.js";
 import { ensureColumn, tableExists } from "./o-state-db-schema-helpers.js";

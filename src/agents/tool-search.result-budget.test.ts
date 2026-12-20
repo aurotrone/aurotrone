@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { SessionManager } from "o/plugin-sdk/agent-sessions";
 import { afterEach, expect, it } from "vitest";
 import { boundToolResult } from "./embedded-agent-runner/tool-result-bound.js";

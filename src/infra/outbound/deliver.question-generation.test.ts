@@ -3,7 +3,7 @@ import path from "node:path";
 import {
   collectNestedErrorCandidates,
   extractErrorCode,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import {
   createQuestionReactionTargetStore,
   questionGatewayRuntime as runtime,

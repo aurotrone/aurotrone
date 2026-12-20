@@ -1,6 +1,6 @@
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Agent, type AgentMessage } from "o/plugin-sdk/agent-core";
 import { createAssistantMessageEventStream, type Message } from "o/plugin-sdk/llm";
 import { Type } from "typebox";

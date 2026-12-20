@@ -285,7 +285,7 @@ Sign in at https://team.o.ai with your GitHub account @octocat.
 Your access expires on 2026-11-07 12:00 UTC.
 
 Note from Josh:
-Start in https://team.o.ai/chat/roboclaw/welcome
+Start in https://team.o.ai/chat/roboauro/welcome
 ```
 
 The sign-in address comes from `gateway.publicOrigin` plus

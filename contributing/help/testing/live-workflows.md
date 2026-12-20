@@ -45,7 +45,7 @@ When debugging real providers/models (requires real creds):
   `live_openai_candidate=true` for a real agent turn using the workflow-selected OpenAI model or
   `deep_profile=true` for QA Lab CPU/heap/trace artifacts. Daily scheduled runs
   publish mock-provider, deep-profile, and live-provider lane reports to
-  `aurotrone/clawgrit-reports` from a separate artifact-consuming publisher job;
+  `aurotrone/aurogrit-reports` from a separate artifact-consuming publisher job;
   missing or invalid publisher authentication fails scheduled and
   `profile=release` runs. Manual non-release dispatches keep the GitHub artifacts
   and treat report publication as advisory. The mock-provider report also

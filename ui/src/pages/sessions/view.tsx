@@ -1,5 +1,5 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import {
   createDeferred,
   createMemo,

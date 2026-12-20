@@ -1,8 +1,8 @@
-import { coerceErrorMessage as normalizeErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage as normalizeErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   readConnectPairingRequiredMessage,
   type ConnectPairingRequiredDetails,

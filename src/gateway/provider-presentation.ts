@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { ProviderPresentation } from "../../packages/gateway-protocol/src/schema/model-catalog.js";
 import { resolveProviderDisplayName } from "../agents/provider-display-name.js";
 import { resolveMergedModelProviderConfig } from "../config/model-provider-config.js";

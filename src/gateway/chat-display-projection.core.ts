@@ -1,6 +1,6 @@
-import { GATEWAY_ASSISTANT_ERROR_FALLBACK_TEXT } from "@o/gateway-protocol/gateway-error-details";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { GATEWAY_ASSISTANT_ERROR_FALLBACK_TEXT } from "@aurotrone/gateway-protocol/gateway-error-details";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { STREAM_ERROR_FALLBACK_TEXT } from "../../packages/ai/src/replay-turn-classification.js";
 import {
   renderAssistantRequestFailureCopy,

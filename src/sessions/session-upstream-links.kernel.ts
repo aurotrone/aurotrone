@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { safeParseJson } from "@o/normalization-core";
+import { safeParseJson } from "@aurotrone/normalization-core";
 import type { Selectable } from "kysely";
 import { registerNodeSqliteDisposeCallback } from "../infra/kysely-sync-cache-state.js";
 import {

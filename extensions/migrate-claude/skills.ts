@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { walkDirectory } from "@o/fs-safe/walk";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
 import {
   createMigrationItem,
   markMigrationItemConflict,

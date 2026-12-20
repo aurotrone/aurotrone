@@ -4,7 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { runInNewContext } from "node:vm";
 import { Worker } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect } from "vitest";
 import {
   buildPluginNpmRuntime,
@@ -26,7 +26,7 @@ const it = createCommandTest();
 
 function writePackage(packageDir: string, metadata: PluginPackageJson = {}) {
   writeJsonFile(path.join(packageDir, "package.json"), {
-    name: `@o/${path.basename(packageDir)}`,
+    name: `@aurotrone/${path.basename(packageDir)}`,
     version: "1.0.0",
     type: "module",
     ...metadata,
@@ -131,9 +131,9 @@ it("keeps newer compatibility bindings out of frozen source roots that predate t
 });
 
 it.for([
-  ["esm", "@o/telegram"],
-  ["cjs", "@o/telegram"],
-  ["esm", "@o/old-host-fixture"],
+  ["esm", "@aurotrone/telegram"],
+  ["cjs", "@aurotrone/telegram"],
+  ["esm", "@aurotrone/old-host-fixture"],
 ] as const)(
   "bundles compatible SDK operations while retaining host ownership (%s, %s)",
   ([runtimeFormat, packageName], { command }) =>
@@ -197,7 +197,7 @@ it.for([
           const migrated = entry.createLegacyWebhookListenerDoctorContract({
             channelKey: "telegram", defaultPort: 8787,
           }).normalizeCompatibilityConfig({ cfg });
-          if (probeData.packageName === "@o/telegram") {
+          if (probeData.packageName === "@aurotrone/telegram") {
             const lifecycle = entry.createLivePreviewLifecycle();
             lifecycle.beginFinalDelivery();
             lifecycle.observeSuppression();
@@ -362,7 +362,7 @@ it.each(["qa-lab", "qa-channel"])(
 it("builds a private worker without registering it as a plugin entry", async () => {
   const packageDir = tempDirs.make("o-plugin-runtime-worker-");
   writePackage(packageDir, {
-    name: "@o/worker-fixture",
+    name: "@aurotrone/worker-fixture",
     aurotrone: {
       compat: { pluginApi: "1.0.0" },
       build: { workerEntries: ["./src/store.worker.ts"] },
@@ -376,7 +376,7 @@ it("builds a private worker without registering it as a plugin entry", async () 
           currentModuleUrl: import.meta.url,
           sourceWorkerName: "store.worker",
           distWorkerPath: "extensions/worker-fixture/src/store.worker.js",
-          package: { name: "@o/worker-fixture", distWorkerPath: "src/store.worker.js" },
+          package: { name: "@aurotrone/worker-fixture", distWorkerPath: "src/store.worker.js" },
         });
 `,
     "src/store.worker.ts":
@@ -406,7 +406,7 @@ it("builds an executable TSX package entry", async () => {
   const entry = "src/index.tsx";
   const packageDir = tempDirs.make("o-plugin-runtime-tsx-");
   writePackage(packageDir, {
-    name: "@o/tsx-fixture",
+    name: "@aurotrone/tsx-fixture",
     aurotrone: { extensions: [`./${entry}`], compat: { pluginApi: "1.0.0" } },
   });
   writeSources(packageDir, {

@@ -194,7 +194,7 @@ export const {
 export function createCodexTestContextEngineBinding() {
   return {
     schemaVersion: 1 as const,
-    engineId: "lossless-claw",
+    engineId: "lossless-auro",
     policyFingerprint: "policy-1",
     projection: {
       schemaVersion: 1 as const,

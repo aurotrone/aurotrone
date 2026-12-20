@@ -22,7 +22,7 @@ WhatsApp and Matrix are unimplemented.
 - QA Lab (`extensions/qa-lab/src/live-transports/*`): live transport harness, driver/SUT bots, report/evidence writers.
 - Crabbox (`o/crabbox`): warmed Linux machines, leases, VNC, `crabbox media preview`.
 - GitHub Actions (`.github/workflows/mantis-*.yml`): remote entrypoints, artifact retention.
-- ClawSweeper: independently reviews proof and owns review/readiness policy. Mantis workflow dispatch and evidence publication are separate from ordinary review publication; a Mantis result does not itself grant readiness or merge permission.
+- AuroSweeper: independently reviews proof and owns review/readiness policy. Mantis workflow dispatch and evidence publication are separate from ordinary review publication; a Mantis result does not itself grant readiness or merge permission.
 
 ## CLI commands
 
@@ -357,15 +357,15 @@ before running with secret-bearing credentials.
 
 The legacy scenario workflows above remain available through manual Actions dispatch.
 
-Do not rely on the former `@clawsweeper mantis ...` example as a dedicated
-dispatch command. ClawSweeper's current command parser routes an unrecognized
+Do not rely on the former `@aurosweeper mantis ...` example as a dedicated
+dispatch command. AuroSweeper's current command parser routes an unrecognized
 mention to general assistance, not a typed Mantis dispatch.
 
-The request-bound integration between ClawSweeper and Aurotrone lets the
+The request-bound integration between AuroSweeper and Aurotrone lets the
 reviewer select relevant proof before completing its original review. It does
 not restore automatic post-review recording or require every check on every PR.
 Hosted execution requires trusted producer workflows on the `main` branch of
-`o/o` and the matching ClawSweeper Worker/runtime deployment.
+`o/o` and the matching AuroSweeper Worker/runtime deployment.
 Merging docs does not activate either side. The integration reuses the existing
 Convex credential service and its APIs without a Convex schema change or deployment.
 
@@ -373,10 +373,10 @@ Once that integration is deployed, a human maintainer can request a review with
 proof available, without supplying a SHA:
 
 ```text
-@clawsweeper proof
-@clawsweeper proof web-ui-chat-proof
-@clawsweeper proof telegram-bot-e2e-proof
-@clawsweeper proof web-ui-chat-proof,telegram-bot-e2e-proof
+@aurosweeper proof
+@aurosweeper proof web-ui-chat-proof
+@aurosweeper proof telegram-bot-e2e-proof
+@aurosweeper proof web-ui-chat-proof,telegram-bot-e2e-proof
 ```
 
 The bare command lets the reviewer select useful checks; explicit selections
@@ -421,12 +421,12 @@ The credential lease is not a scenario sandbox: custom command actions can use
 the leased test identity. Keep credential handling and execution in an explicitly
 authorized, isolated worker, never an ordinary read-only review.
 
-### Selected proof inside a ClawSweeper review
+### Selected proof inside a AuroSweeper review
 
-The request-bound proof integration lets ClawSweeper choose a relevant check
+The request-bound proof integration lets AuroSweeper choose a relevant check
 before finishing its current review. It does not run every check on every PR.
 The exact PR head is resolved by the review, not typed by the maintainer.
-`@clawsweeper proof` requests one review with proof available as a manual override;
+`@aurosweeper proof` requests one review with proof available as a manual override;
 the result is evaluated in that review rather than generating a second review.
 
 The automatic surfaces are:
@@ -452,7 +452,7 @@ smoke run does not establish that compatibility.
 The controller reuses the existing Convex acquire, heartbeat, payload, and
 release APIs. No Convex schema update, quarantine endpoint, or broker deployment
 is required. Review ownership and one-run authorization are checked by the
-ClawSweeper service using the trusted workflow's GitHub Actions OIDC identity.
+AuroSweeper service using the trusted workflow's GitHub Actions OIDC identity.
 Expired or revoked authority stops privileged sends and proxy forwarding.
 A recorder parent-death guard stops the recorder if its controller exits.
 These safeguards do not claim that native TDLib background traffic is zero.

@@ -1,8 +1,8 @@
 import {
   asOptionalObjectRecord,
   asOptionalRecord,
-} from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { isGatewayRestartUnavailableError } from "../../../../packages/gateway-protocol/src/restart-unavailable.js";
 import { completionRequiresMessageToolDelivery } from "../../../auto-reply/reply/completion-delivery-policy.js";
 import { matchesPersistedClientRunId } from "../../../config/sessions/terminal-status.js";

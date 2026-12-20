@@ -52,11 +52,11 @@ const enProfile = {
       link: "Link Aurotrone ID",
       linkShort: "Link",
       unlink: "Unlink",
-      ownerOf: "{email} · Owner of {claw}",
+      ownerOf: "{email} · Owner of {auro}",
       linkedElsewhere:
         "This Aurotrone ID is already linked to another profile. Unlink it from that profile first. If both profiles belong to you, an admin can merge them instead.",
       approvalRequired:
-        "You can link this Aurotrone ID yourself only if its verified email matches the email you signed in with. Otherwise, ask a Claw owner to invite it to your profile and approve your request in People.",
+        "You can link this Aurotrone ID yourself only if its verified email matches the email you signed in with. Otherwise, ask a Auro owner to invite it to your profile and approve your request in People.",
       profileLinked:
         "This profile already has an Aurotrone ID. To link another, use Unlink in Settings → Profile to remove this profile’s existing Aurotrone ID links.",
       failed: "Couldn’t update the Aurotrone ID link. Try again.",

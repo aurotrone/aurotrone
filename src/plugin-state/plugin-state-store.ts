@@ -1,5 +1,5 @@
 import { toUSVString } from "node:util";
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import type {
   SessionEntryCurrentCheck,
   SessionEntriesCurrentCheck,

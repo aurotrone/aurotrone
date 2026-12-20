@@ -1,5 +1,5 @@
-import { normalizeModelCatalog } from "@o/model-catalog-core/model-catalog-normalize";
-import { expectDefined } from "@o/normalization-core";
+import { normalizeModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-normalize";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import {
   generateModelProfileModules,

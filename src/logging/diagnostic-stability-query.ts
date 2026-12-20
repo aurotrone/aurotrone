@@ -1,4 +1,4 @@
-import { parseStrictNonNegativeInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
 
 export const DEFAULT_DIAGNOSTIC_STABILITY_CAPACITY = 1000;
 const DEFAULT_DIAGNOSTIC_STABILITY_LIMIT = 50;

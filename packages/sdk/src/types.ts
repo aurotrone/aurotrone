@@ -1,4 +1,4 @@
-import type { GatewayClientRequestOptions } from "@o/gateway-client";
+import type { GatewayClientRequestOptions } from "@aurotrone/gateway-client";
 import type {
   ArtifactSummary as GatewayArtifactSummaryType,
   ArtifactsDownloadResult as GatewayArtifactsDownloadResultType,
@@ -12,7 +12,7 @@ import type {
   SessionsSendParams as GatewaySessionsSendParamsType,
   ToolsInvokeParams as GatewayToolsInvokeParamsType,
   ToolsInvokeResult as GatewayToolsInvokeResultType,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 
 export type {
   AgentsCreateParams,
@@ -28,7 +28,7 @@ export type {
   WorkerEnvironmentMetadata,
   WorkerEnvironmentState,
   WorkerTunnelStatus,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 
 export type JsonObject = Record<string, unknown>;
 

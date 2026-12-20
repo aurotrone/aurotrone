@@ -449,24 +449,24 @@ it("keeps subscription blocks and inline-key billing on self-managed providers",
   expect(persisted.usageStats?.[inlineUsageId("local")]?.disabledReason).toBe("billing");
 });
 
-describe("ClawRouter capacity ownership", () => {
-  const clawRouterProfile = "clawrouter:default";
+describe("AuroRouter capacity ownership", () => {
+  const auroRouterProfile = "aurorouter:default";
   const models = [
     "anthropic/claude-opus-5-5",
     "anthropic/claude-fable-5-1",
     "openai/gpt-6.2-sol",
     "openai/gpt-6-astra",
   ];
-  const withBundledClawRouter = (run: () => Promise<void>) =>
+  const withBundledAuroRouter = (run: () => Promise<void>) =>
     withPluginMetadataSnapshotScope(
       createPluginMetadataSnapshotFixture(
         loadPluginManifestRegistryCore({
           installRecords: {},
           candidates: [
             {
-              idHint: "clawrouter",
-              rootDir: path.resolve("extensions", "clawrouter"),
-              source: path.resolve("extensions", "clawrouter", "index.ts"),
+              idHint: "aurorouter",
+              rootDir: path.resolve("extensions", "aurorouter"),
+              source: path.resolve("extensions", "aurorouter", "index.ts"),
               origin: "bundled" as const,
             },
           ],
@@ -475,27 +475,27 @@ describe("ClawRouter capacity ownership", () => {
       run,
       { trustConfigIdentity: true },
     );
-  const clawRouterFixture = () => {
-    const agentDir = tempDirs.make("o-clawrouter-auth-");
+  const auroRouterFixture = () => {
+    const agentDir = tempDirs.make("o-aurorouter-auth-");
     saveStore(
-      { version: 1, profiles: { [clawRouterProfile]: apiKey("clawrouter", "synthetic-key") } },
+      { version: 1, profiles: { [auroRouterProfile]: apiKey("aurorouter", "synthetic-key") } },
       agentDir,
       saveOptions,
     );
     return agentDir;
   };
   const blockedModels = (store: AuthProfileStore) =>
-    models.filter((model) => isProfileInCooldown(store, clawRouterProfile, Date.now(), model));
+    models.filter((model) => isProfileInCooldown(store, auroRouterProfile, Date.now(), model));
 
-  it("keeps OpenAI models admitted after Opus and Fable hit ClawRouter's day-long retry floor", async () => {
-    const agentDir = clawRouterFixture();
-    await withBundledClawRouter(async () => {
+  it("keeps OpenAI models admitted after Opus and Fable hit AuroRouter's day-long retry floor", async () => {
+    const agentDir = auroRouterFixture();
+    await withBundledAuroRouter(async () => {
       const store = loadStore(agentDir);
       for (const modelId of models.slice(0, 2)) {
         await markFailure({
           store,
           agentDir,
-          profileId: clawRouterProfile,
+          profileId: auroRouterProfile,
           reason: "rate_limit",
           modelId,
           retryAfterMs: 98_971_000,
@@ -507,10 +507,10 @@ describe("ClawRouter capacity ownership", () => {
     expect(readPersistedAuthProfileStateRaw(agentDir)).toBeNull();
   });
 
-  const storedClawRouterFixture = (stats: ProfileUsageStats) => {
-    const agentDir = clawRouterFixture();
+  const storedAuroRouterFixture = (stats: ProfileUsageStats) => {
+    const agentDir = auroRouterFixture();
     writePersistedAuthProfileStateRaw(
-      { version: 1, usageStats: { [clawRouterProfile]: stats } },
+      { version: 1, usageStats: { [auroRouterProfile]: stats } },
       agentDir,
     );
     clearRuntimeAuthProfileStoreSnapshots();
@@ -521,20 +521,20 @@ describe("ClawRouter capacity ownership", () => {
     await markFailure({
       store: loadStore(agentDir),
       agentDir,
-      profileId: clawRouterProfile,
+      profileId: auroRouterProfile,
       reason: "auth",
     });
     clearRuntimeAuthProfileStoreSnapshots();
-    return { failedAt, stats: loadStore(agentDir).usageStats?.[clawRouterProfile] };
+    return { failedAt, stats: loadStore(agentDir).usageStats?.[auroRouterProfile] };
   };
 
-  it("releases a profile-wide ClawRouter rate-limit window stored before the upgrade", async () => {
-    const agentDir = storedClawRouterFixture({
+  it("releases a profile-wide AuroRouter rate-limit window stored before the upgrade", async () => {
+    const agentDir = storedAuroRouterFixture({
       cooldownUntil: Date.now() + 98_971_000,
       cooldownReason: "rate_limit",
       lastRateLimitAt: Date.now(),
     });
-    await withBundledClawRouter(async () => {
+    await withBundledAuroRouter(async () => {
       expect(blockedModels(loadStore(agentDir))).toEqual([]);
     });
   });
@@ -547,14 +547,14 @@ describe("ClawRouter capacity ownership", () => {
     "gives a router-key failure its own first window after a stored $stored window",
     async ({ reason, untilOffsetMs }) => {
       const now = Date.now();
-      const agentDir = storedClawRouterFixture({
+      const agentDir = storedAuroRouterFixture({
         cooldownUntil: now + untilOffsetMs,
         cooldownReason: reason,
         errorCount: 2,
         failureCounts: { timeout: 2 },
         lastFailureAt: now - 60_000,
       });
-      await withBundledClawRouter(async () => {
+      await withBundledAuroRouter(async () => {
         const { failedAt, stats } = await failRouterKey(agentDir);
         expect(stats).toMatchObject({
           cooldownReason: "auth",

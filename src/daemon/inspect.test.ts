@@ -43,8 +43,8 @@ vi.mock("../process/exec.js", async (importOriginal) => {
 
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 
-const CLAWDBOT_GATEWAY_CONTENTS =
-  "[Service]\nExecStart=/usr/bin/node /opt/clawdbot/dist/entry.js gateway --port 18789\n";
+const AUROTRONE_GATEWAY_CONTENTS =
+  "[Service]\nExecStart=/usr/bin/node /opt/aurotrone/dist/entry.js gateway --port 18789\n";
 const CUSTOM_AUROTRONE_GATEWAY_CONTENTS =
   "[Service]\nExecStart=/usr/bin/node /opt/o/dist/entry.js gateway --port 18888\n";
 
@@ -69,21 +69,21 @@ const serviceMetadata = (kind: string) =>
 it.skipIf(process.platform !== "linux")("reports an orphaned legacy systemd backup", async () => {
   const tmpHome = tempDirs.make("o-test-", os.tmpdir());
   const systemdDir = path.join(tmpHome, ".config", "systemd", "user");
-  const unitPath = path.join(systemdDir, "clawdbot-gateway.service");
+  const unitPath = path.join(systemdDir, "aurotrone-gateway.service");
   const backupPath = `${unitPath}.bak`;
   await fs.mkdir(systemdDir, { recursive: true });
-  await fs.writeFile(backupPath, CLAWDBOT_GATEWAY_CONTENTS);
+  await fs.writeFile(backupPath, AUROTRONE_GATEWAY_CONTENTS);
 
   const result = await findExtraGatewayServices({ HOME: tmpHome });
 
   expect(result.services).toEqual([
     {
       platform: "linux",
-      label: "clawdbot-gateway.service",
+      label: "aurotrone-gateway.service",
       detail: `unit backup: ${backupPath}`,
       sourcePath: backupPath,
       scope: "user",
-      marker: "clawdbot",
+      marker: "aurotrone",
       legacy: true,
     },
   ]);
@@ -207,8 +207,8 @@ it.skipIf(originalPlatform === "win32").each(["", ".bak"])(
   async (suffix) => {
     const { home, write } = nativeFixture("linux");
     const configHome = path.join(home, ".xdg-config");
-    const unitPath = path.join(configHome, `systemd/user/clawdbot-gateway.service${suffix}`);
-    await write(unitPath, CLAWDBOT_GATEWAY_CONTENTS);
+    const unitPath = path.join(configHome, `systemd/user/aurotrone-gateway.service${suffix}`);
+    await write(unitPath, AUROTRONE_GATEWAY_CONTENTS);
 
     const result = await findExtraGatewayServices(
       { HOME: home, XDG_CONFIG_HOME: configHome },
@@ -218,7 +218,7 @@ it.skipIf(originalPlatform === "win32").each(["", ".bak"])(
     expect(result.errors).toEqual([]);
     expect(result.services).toMatchObject([
       {
-        label: "clawdbot-gateway.service",
+        label: "aurotrone-gateway.service",
         detail: `${suffix ? "unit backup" : "unit"}: ${unitPath}`,
         scope: "user",
         legacy: true,
@@ -317,10 +317,10 @@ it("includes current, sibling, custom, and template systemd Gateways while prese
   }
   await writeCommand(
     "runtime-options",
-    "/usr/bin/node -C development --import /opt/bootstrap.mjs /opt/clawdbot/dist/entry.js --profile rescue gateway run",
+    "/usr/bin/node -C development --import /opt/bootstrap.mjs /opt/aurotrone/dist/entry.js --profile rescue gateway run",
   );
-  await write(path.join(userDir, "clawdbot-gateway.service"), CLAWDBOT_GATEWAY_CONTENTS);
-  await write(path.join(userDir, "clawdbot-upgraded.service"), CUSTOM_AUROTRONE_GATEWAY_CONTENTS);
+  await write(path.join(userDir, "aurotrone-gateway.service"), AUROTRONE_GATEWAY_CONTENTS);
+  await write(path.join(userDir, "aurotrone-upgraded.service"), CUSTOM_AUROTRONE_GATEWAY_CONTENTS);
   await writeCommand(
     "shell",
     "/bin/sh -c 'NODE_ENV=production exec /usr/bin/o --profile rescue gateway run'",
@@ -331,18 +331,18 @@ it("includes current, sibling, custom, and template systemd Gateways while prese
   );
   await writeCommand(
     "env",
-    "/usr/bin/env NODE_ENV=production node /opt/clawdbot/dist/entry.js gateway run",
+    "/usr/bin/env NODE_ENV=production node /opt/aurotrone/dist/entry.js gateway run",
   );
   await write("/lib/systemd/system", "unreadable service directory");
 
   const managed = await expectProjections(home, {
     managed: unitLabels(
-      "clawdbot-upgraded o-gateway-dev o-gateway o@ rescue shell vendor-gateway",
+      "aurotrone-upgraded o-gateway-dev o-gateway o@ rescue shell vendor-gateway",
     ),
     extras: unitLabels(
-      "clawdbot-gateway clawdbot-upgraded env o@ rescue runtime-options shell vendor-gateway",
+      "aurotrone-gateway aurotrone-upgraded env o@ rescue runtime-options shell vendor-gateway",
     ),
-    selected: unitLabels("rescue clawdbot-gateway clawdbot-upgraded vendor-gateway"),
+    selected: unitLabels("rescue aurotrone-gateway aurotrone-upgraded vendor-gateway"),
     selector: "AUROTRONE_SYSTEMD_UNIT",
     omitted: "rescue.service",
     errorSource: "/lib/systemd/system",
@@ -513,60 +513,60 @@ it.each([
 
 it("does not resolve a wrapped relative launcher against the unit directory", async () => {
   const { home, write } = nativeFixture("linux", "legacy-cwd-");
-  await write(path.join(home, "package.json"), '{"name":"clawdbot"}');
+  await write(path.join(home, "package.json"), '{"name":"aurotrone"}');
   await write(path.join(home, "dist/entry.js"), "");
   const args = ["node", "dist/entry.js", "gateway"];
-  expect(await detectGatewayLauncherMarker("linux", args, home)).toBe("clawdbot");
+  expect(await detectGatewayLauncherMarker("linux", args, home)).toBe("aurotrone");
   const worker = path.join(home, "worker");
   await write(path.join(worker, "package.json"), '{"name":"worker"}');
   await write(path.join(worker, "dist/entry.js"), "");
   const bun = ["bun", "--cwd", worker, "./dist/entry.js", "gateway"];
-  expect(await detectGatewayLauncherMarker("linux", bun, home)).not.toBe("clawdbot");
+  expect(await detectGatewayLauncherMarker("linux", bun, home)).not.toBe("aurotrone");
   expect(
     await detectGatewayLauncherMarker("linux", ["bun", `--cwd=${home}`, ...args.slice(1)], worker),
-  ).toBe("clawdbot");
-  const wrapped = ["/usr/bin/env", "--chdir=/opt/clawdbot-tools", ...args];
-  expect(await detectGatewayLauncherMarker("linux", wrapped, home)).not.toBe("clawdbot");
+  ).toBe("aurotrone");
+  const wrapped = ["/usr/bin/env", "--chdir=/opt/aurotrone-tools", ...args];
+  expect(await detectGatewayLauncherMarker("linux", wrapped, home)).not.toBe("aurotrone");
 });
 
 it("identifies old LaunchAgents by the Gateway they run, not the label or filename", async () => {
   const { home, write, userDir } = nativeFixture("darwin", "launcher-identity-");
-  const backup = "com.example.clawdbot.backup";
+  const backup = "com.example.aurotrone.backup";
   await write(
     path.join(userDir, `${backup}.plist`),
     `<plist><dict><key>Label</key><string>${backup}</string><key>Program</key><string>/usr/bin/true</string></dict></plist>`,
   );
-  await write(path.join(userDir, "clawdbot.plist"), plist("org.example.clawdbot.current"));
-  const checkout = path.join(home, "aurotrone", "clawdbot");
+  await write(path.join(userDir, "aurotrone.plist"), plist("org.example.aurotrone.current"));
+  const checkout = path.join(home, "aurotrone", "aurotrone");
   const entry = path.join(checkout, "dist", "index.js");
   await write(path.join(checkout, "package.json"), '{"name":"aurotrone"}');
   await write(entry, "");
   const label = "ai.o.gateway.dev";
   await write(path.join(userDir, `${label}.plist`), plist(label, ["node", entry, "gateway"]));
-  await write(path.join(checkout, "clawdbot.mjs"), "");
+  await write(path.join(checkout, "aurotrone.mjs"), "");
   await write(
     path.join(userDir, "current.plist"),
-    plist("ai.o.current", ["node", path.join(checkout, "clawdbot.mjs"), "gateway"]),
+    plist("ai.o.current", ["node", path.join(checkout, "aurotrone.mjs"), "gateway"]),
   );
   await write(path.join(home, "o.mjs"), "");
-  await fs.symlink("o.mjs", path.join(home, "clawdbot.mjs"));
+  await fs.symlink("o.mjs", path.join(home, "aurotrone.mjs"));
   const cwd = `<key>WorkingDirectory</key><string>${home}</string>`;
   await write(
     path.join(userDir, "alias.plist"),
-    plist("ai.o.alias", ["node", "./clawdbot.mjs", "gateway"], "", cwd),
+    plist("ai.o.alias", ["node", "./aurotrone.mjs", "gateway"], "", cwd),
   );
-  await write(path.join(home, "clawdbot"), '#!/bin/sh\nexec /usr/bin/o "$@"\n');
+  await write(path.join(home, "aurotrone"), '#!/bin/sh\nexec /usr/bin/o "$@"\n');
   const alias = path.join(home, "bin", "aurotrone");
   await fs.mkdir(path.dirname(alias));
-  await fs.symlink("../clawdbot", alias);
+  await fs.symlink("../aurotrone", alias);
   await write(
     path.join(userDir, "wrapper.plist"),
     plist("ai.o.wrapper", [alias, "gateway"]),
   );
-  await write(path.join(userDir, "bare.plist"), plist("bare", ["clawdbot", "gateway"], "", cwd));
+  await write(path.join(userDir, "bare.plist"), plist("bare", ["aurotrone", "gateway"], "", cwd));
   await write(
     path.join(userDir, "missing.plist"),
-    plist("missing", ["node", "/opt/clawdbot/dist/entry.js", "gateway"]),
+    plist("missing", ["node", "/opt/aurotrone/dist/entry.js", "gateway"]),
   );
   const other = path.join(home, "aurotrone", "other");
   await write(path.join(other, "package.json"), '{"name":"other"}');
@@ -578,32 +578,32 @@ it("identifies old LaunchAgents by the Gateway they run, not the label or filena
   expect(managed.services).toMatchObject([
     { label, legacy: false },
     { label: "ai.o.alias", legacy: false },
-    { label: "org.example.clawdbot.current", legacy: false },
+    { label: "org.example.aurotrone.current", legacy: false },
     { label: "ai.o.current", legacy: false },
     { label: "ai.o.wrapper", legacy: false },
   ]);
-  const legacy = "/Users/o/lib/node_modules/clawdbot/dist/entry.js";
-  const args = ["/usr/bin/other", "gateway", "run", "--config", "/Users/test/.clawdbot/other.json"];
+  const legacy = "/Users/o/lib/node_modules/aurotrone/dist/entry.js";
+  const args = ["/usr/bin/other", "gateway", "run", "--config", "/Users/test/.aurotrone/other.json"];
   await write(path.join(userDir, "other.plist"), plist("other", args));
   const plistPath = path.join(userDir, "agent.plist");
   const programArguments = ["/usr/bin/node", legacy, "gateway"];
-  await write(plistPath, plist("ai.clawdbot.gateway", programArguments));
+  await write(plistPath, plist("ai.aurotrone.gateway", programArguments));
   const { services } = await findExtraGatewayServices({ HOME: home });
   expect(services).toMatchObject([
-    { label: "ai.clawdbot.gateway", sourcePath: plistPath, legacy: true },
+    { label: "ai.aurotrone.gateway", sourcePath: plistPath, legacy: true },
     { label: "bare", legacy: false },
-    { label: "org.example.clawdbot.current", legacy: false },
+    { label: "org.example.aurotrone.current", legacy: false },
     { label: backup, legacy: false },
     { label: "missing", legacy: false },
   ]);
   const loaded = {
-    target: `${launchdRuntime.resolveLaunchAgentGuiDomain()}/ai.clawdbot.gateway`,
+    target: `${launchdRuntime.resolveLaunchAgentGuiDomain()}/ai.aurotrone.gateway`,
     sourcePath: plistPath,
     program: "/usr/bin/node",
     programArguments,
     environment: {},
   };
-  const env = { HOME: home, AUROTRONE_LAUNCHD_LABEL: "ai.clawdbot.gateway" };
+  const env = { HOME: home, AUROTRONE_LAUNCHD_LABEL: "ai.aurotrone.gateway" };
   await expect(
     launchdRuntime.readCorrespondingLaunchAgentCommand(env, loaded, 5000, plistPath),
   ).resolves.toMatchObject({ sourcePath: plistPath, programArguments });
@@ -672,7 +672,7 @@ it("includes user and global launchd Gateways without admitting Node or legacy j
     "/Library/LaunchDaemons/ai.o.node.plist",
     plist("ai.o.node", ["/usr/bin/o", "node"], "", serviceMetadata("node")),
   );
-  await writePlist("com.clawdbot.gateway", ["/usr/bin/clawdbot", "gateway"]);
+  await writePlist("com.aurotrone.gateway", ["/usr/bin/aurotrone", "gateway"]);
   const unreadable = path.join(userDir, "ai.o.broken.plist");
   await write(unreadable, "malformed plist");
 
@@ -683,11 +683,11 @@ it("includes user and global launchd Gateways without admitting Node or legacy j
     ),
     extras: scopedLabels(
       "ai.o.gateway org.example.global",
-      "com.clawdbot.gateway org.example.direct-wrapper org.example.env org.example.program org.example.rescue org.example.shell org.example.wrapped",
+      "com.aurotrone.gateway org.example.direct-wrapper org.example.env org.example.program org.example.rescue org.example.shell org.example.wrapped",
     ),
     selected: [
       "org.example.rescue",
-      "com.clawdbot.gateway",
+      "com.aurotrone.gateway",
       "org.example.global",
       "ai.o.gateway",
     ],
@@ -711,7 +711,7 @@ function isolateDirectoryReads(home: string) {
 it.each([
   ["linux", ".config/systemd/user/custom-worker.service", false],
   ["linux", ".config/systemd/user/o-gateway.service", true],
-  ["linux", ".config/systemd/user/clawdbot-gateway.service.bak", true],
+  ["linux", ".config/systemd/user/aurotrone-gateway.service.bak", true],
 ] as const)(
   "handles unreadable paths in complete %s inventories: %s",
   async (platform, relative, required) => {

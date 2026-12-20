@@ -2,8 +2,8 @@ import { X509Certificate } from "node:crypto";
 import { constants } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import type * as Durability from "@o/fs-safe/durability";
-import { expectDefined } from "@o/normalization-core";
+import type * as Durability from "@aurotrone/fs-safe/durability";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { normalizeTlsFingerprint } from "../../../packages/gateway-client/src/client-address-utils.js";
 import {
@@ -30,8 +30,8 @@ const { publication, exec, resolveOpenSsl } = vi.hoisted(() => ({
   resolveOpenSsl: vi.fn<() => string | null>(() => "/usr/bin/openssl"),
 }));
 
-vi.mock("@o/fs-safe/durability", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/durability")>();
+vi.mock("@aurotrone/fs-safe/durability", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/durability")>();
   return {
     ...actual,
     publishFileExclusive: async (params: PublishParams) => {

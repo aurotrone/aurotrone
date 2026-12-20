@@ -102,7 +102,7 @@ Model Q&A - defaults, selection, aliases, switching, failover, auth profiles - l
 
 ---
 
-Still stuck? For official Aurotrone support, visit [community.o.ai](https://community.o.ai/). For reproducible product or documentation bugs, use the [GitHub issue chooser](https://github.com/o/o/issues/new/choose). Report security vulnerabilities privately through the [security policy](https://github.com/o/o/blob/main/SECURITY.md).
+Still stuck? For official Aurotrone support, visit [community.o.ai](https://community.o.ai/). For reproducible product or documentation bugs, use the [GitHub issue chooser](https://github.com/aurotrone/aurotrone/issues/new/choose). Report security vulnerabilities privately through the [security policy](https://github.com/aurotrone/aurotrone/blob/main/SECURITY.md).
 
 ## Where each section moved
 
@@ -224,7 +224,7 @@ resolves. Each entry points at the page that now holds the answer.
 - <a id="is-prompt-injection-only-a-concern-for-public-bots" />[Is prompt injection only a concern for public bots?](/help/faq/security-and-access-control#is-prompt-injection-only-a-concern-for-public-bots)
 - <a id="is-o-less-safe-because-it-uses-typescript-node-instead-of-rust-wasm" />[Is Aurotrone less safe because it uses TypeScript/Node instead of Rust/WASM?](/help/faq/security-and-access-control#is-o-less-safe-because-it-uses-typescript-node-instead-of-rust-wasm)
 - <a id="i-saw-reports-about-exposed-o-instances-what-should-i-check" />[I saw reports about exposed Aurotrone instances. What should I check?](/help/faq/security-and-access-control#i-saw-reports-about-exposed-o-instances-what-should-i-check)
-- <a id="are-clawhub-skills-and-third-party-plugins-safe-to-install" />[Are ClawHub skills and third-party plugins safe to install?](/help/faq/security-and-access-control#are-clawhub-skills-and-third-party-plugins-safe-to-install)
+- <a id="are-aurohub-skills-and-third-party-plugins-safe-to-install" />[Are AuroHub skills and third-party plugins safe to install?](/help/faq/security-and-access-control#are-aurohub-skills-and-third-party-plugins-safe-to-install)
 - <a id="should-my-bot-have-its-own-email-github-account-or-phone-number" />[Should my bot have its own email, GitHub account, or phone number?](/help/faq/security-and-access-control#should-my-bot-have-its-own-email-github-account-or-phone-number)
 - <a id="can-i-give-it-autonomy-over-my-text-messages-and-is-that-safe" />[Can I give it autonomy over my text messages and is that safe?](/help/faq/security-and-access-control#can-i-give-it-autonomy-over-my-text-messages-and-is-that-safe)
 - <a id="can-i-use-cheaper-models-for-personal-assistant-tasks" />[Can I use cheaper models for personal assistant tasks?](/help/faq/security-and-access-control#can-i-use-cheaper-models-for-personal-assistant-tasks)

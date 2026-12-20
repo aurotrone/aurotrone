@@ -1,4 +1,4 @@
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
 import OpenAI from "openai";
 import { expect, it } from "vitest";
 import type { Model } from "../../llm/types.js";

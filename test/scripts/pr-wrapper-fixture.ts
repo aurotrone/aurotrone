@@ -299,13 +299,13 @@ esac
       "config",
       "--add",
       "url." + join(fixture.root, "origin.git") + ".insteadOf",
-      "https://github.com/o/o.git",
+      "https://github.com/aurotrone/aurotrone.git",
     ]);
     fixture.git(fixture.canonical, [
       "remote",
       "set-url",
       "origin",
-      "https://github.com/o/o.git",
+      "https://github.com/aurotrone/aurotrone.git",
     ]);
   }
 

@@ -1,4 +1,4 @@
-import type { LlmRuntime } from "@o/ai";
+import type { LlmRuntime } from "@aurotrone/ai";
 import type { ThinkLevel } from "../../auto-reply/thinking.js";
 import type { OConfig } from "../../config/types.o.js";
 import { resolveDiagnosticModelContentCapturePolicy } from "../../infra/diagnostic-llm-content.js";

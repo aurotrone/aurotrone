@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { Insertable } from "kysely";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import * as sqliteQueries from "../../infra/kysely-sync.js";

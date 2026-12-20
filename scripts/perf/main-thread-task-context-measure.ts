@@ -7,7 +7,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { getHeapStatistics } from "node:v8";
-import { root } from "@o/fs-safe/root";
+import { root } from "@aurotrone/fs-safe/root";
 import * as candidate from "../../src/infra/main-thread-stall.js";
 import { createStallFlightRecorder } from "../../src/logging/diagnostic-stall-flight-recorder.js";
 
@@ -76,7 +76,7 @@ try {
   if (stallMs) {
     const native: {
       getNativeBinding(name: string): { createStagedFile: (...args: unknown[]) => unknown };
-    } = await import(new URL("native.js", import.meta.resolve("@o/fs-safe/root")).href);
+    } = await import(new URL("native.js", import.meta.resolve("@aurotrone/fs-safe/root")).href);
     const binding = native.getNativeBinding("createStagedFile");
     const original = binding.createStagedFile;
     const waiter = new Int32Array(new SharedArrayBuffer(4));

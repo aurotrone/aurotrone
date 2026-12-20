@@ -1,6 +1,6 @@
-import { isGatewayProtocolResponseError } from "@o/gateway-client/browser";
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { isGatewayProtocolResponseError } from "@aurotrone/gateway-client/browser";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   Errored,
   For,

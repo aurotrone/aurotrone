@@ -12,7 +12,7 @@ import {
 
 function mockBundledSource(localPath: string) {
   vi.spyOn(bundledSources, "resolveBundledPluginSources").mockReturnValue(
-    new Map([["feishu", { pluginId: "feishu", localPath, npmSpec: "@o/feishu" }]]),
+    new Map([["feishu", { pluginId: "feishu", localPath, npmSpec: "@aurotrone/feishu" }]]),
   );
 }
 

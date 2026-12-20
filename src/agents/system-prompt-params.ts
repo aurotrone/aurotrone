@@ -1,6 +1,6 @@
 import path from "node:path";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { ChatType } from "../channels/chat-type.js";
 import { resolveControlUiPublicSessionUrl } from "../config/control-ui-link-base.js";
 import type { InternalSessionEntry } from "../config/sessions/types.js";

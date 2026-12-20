@@ -41,7 +41,7 @@ export const instance = {};
   return `
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { parseBoolean } from "@o/normalization-core/boolean-coercion";
+import { parseBoolean } from "@aurotrone/normalization-core/boolean-coercion";
 enum Transformed { Value = "transformed" }
 try {
 const require = createRequire(${JSON.stringify(pathToFileURL(pluginPath).href)});

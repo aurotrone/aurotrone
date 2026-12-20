@@ -208,7 +208,7 @@ describe("full release execution plan", () => {
       displayTitle: "CI full-release-validation-88-1-ci",
       sourceParentRunId: "88",
       sourceParentAttempt: 1,
-      url: "https://github.com/o/o/actions/runs/999",
+      url: "https://github.com/aurotrone/aurotrone/actions/runs/999",
       receiptSha256: "d".repeat(64),
       inputs: { target_ref: TARGET_SHA },
       artifact: { id: "701" },
@@ -402,7 +402,7 @@ exit 1
         candidateRequest: canonicalCandidateRequest(),
         candidate,
         evidenceReuse: {
-          changedPaths: [`CHANGELOG/${version}.md`, `CHANGELOG/records/${version}.md`],
+          changedPaths: [`CHANGELOG/${version}.md`, `CHANGELOG.md${version}.md`],
           evidenceSha: TARGET_SHA,
           policy: "split-changelog-release-v1",
           requested: true,
@@ -736,7 +736,7 @@ exit 1
           repository: "o/o",
           targetSha: TARGET_SHA,
           coveragePolicy,
-          log: `TARGET_SHA: ${TARGET_SHA}\n${scope ? `CI_RELEASE_SCOPE: ${scope}\n` : ""}Dispatched ci.yml: https://github.com/o/o/actions/runs/101 (attempt 1)`,
+          log: `TARGET_SHA: ${TARGET_SHA}\n${scope ? `CI_RELEASE_SCOPE: ${scope}\n` : ""}Dispatched ci.yml: https://github.com/aurotrone/aurotrone/actions/runs/101 (attempt 1)`,
         });
       if (accepted) {
         expect(verify).not.toThrow();

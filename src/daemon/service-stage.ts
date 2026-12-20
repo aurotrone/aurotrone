@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { readRegularFile, sameFileIdentity } from "@o/fs-safe/advanced";
-import { replaceFileAtomic } from "@o/fs-safe/atomic";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { readRegularFile, sameFileIdentity } from "@aurotrone/fs-safe/advanced";
+import { replaceFileAtomic } from "@aurotrone/fs-safe/atomic";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { z } from "zod";
 import { ignoreMissingPath } from "../infra/errno.js";
 import type { SystemdUserUnitIdentity } from "../infra/gateway-supervision.js";

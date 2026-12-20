@@ -1,5 +1,5 @@
-import type { FileIdentityStat } from "@o/fs-safe/advanced";
-import type { FsSafeNativeMode } from "@o/fs-safe/config";
+import type { FileIdentityStat } from "@aurotrone/fs-safe/advanced";
+import type { FsSafeNativeMode } from "@aurotrone/fs-safe/config";
 import type { FsSafeErrorCode } from "../infra/fs-safe.js";
 import type { NativeWorkerFailure } from "../infra/worker-native-error.js";
 import type { SandboxStateOwnerPath } from "./sandbox/state-owner-path.js";

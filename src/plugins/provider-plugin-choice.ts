@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
 export const PROVIDER_PLUGIN_CHOICE_PREFIX = "provider-plugin:";
 

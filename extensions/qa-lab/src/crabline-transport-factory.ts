@@ -16,7 +16,7 @@ export function createQaCrablineTransportAdapterFactory(
       const [
         { resolveOCrablineChannelDriverSelection },
         { createQaCrablineTransportDefinition },
-      ] = await Promise.all([import("@o/crabline"), import("./crabline-transport.js")]);
+      ] = await Promise.all([import("@aurotrone/crabline"), import("./crabline-transport.js")]);
       const selection = resolveOCrablineChannelDriverSelection({
         channel: context.channelId,
       });

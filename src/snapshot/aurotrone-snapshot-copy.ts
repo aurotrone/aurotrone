@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import path from "node:path";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import { resolveStateDir } from "../config/paths.js";
 import { prepareSessionArchiveSnapshot } from "../config/sessions/session-cold-storage-backup.js";
 import { withSessionColdBackupCustody } from "../infra/session-cold-backup-custody.js";

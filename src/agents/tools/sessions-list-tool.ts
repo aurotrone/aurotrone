@@ -1,4 +1,4 @@
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import pMap from "p-map";
 import { Type } from "typebox";
 import { Value } from "typebox/value";

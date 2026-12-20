@@ -179,7 +179,7 @@ describe.concurrent("fresh compiled subprocess invocation", () => {
       const relocated = fs.realpathSync(
         workerArtifacts.fixtureLifetime.createTempDir("worker-package-proof-"),
       );
-      const native = path.join(relocated, "node_modules/@o/fs-safe/node_modules");
+      const native = path.join(relocated, "node_modules/@aurotrone/fs-safe/node_modules");
       return preparedCompiler.use(async (directory, track) => {
         const { nativePackages } = await copyCompiledFsSafeRuntimeFixture(directory, relocated);
         expect(nativePackages.length).toBeGreaterThan(0);
@@ -1674,7 +1674,7 @@ export default class {
              import path from 'node:path';
              import {createRequire} from 'node:module';
              import {pathToFileURL} from 'node:url';
-             import {configureFsSafeNative,getFsSafeNativeConfig} from '@o/fs-safe/config';
+             import {configureFsSafeNative,getFsSafeNativeConfig} from '@aurotrone/fs-safe/config';
              assert.equal(getFsSafeNativeConfig().mode,'auto');
              await import(pathToFileURL(process.argv[1]));
              assert.equal(getFsSafeNativeConfig().mode,'auto');
@@ -1787,7 +1787,7 @@ export default class {
           fixture,
           `${privatePackage}/package.json`,
           JSON.stringify({
-            name: "@o/private-worker-fixture",
+            name: "@aurotrone/private-worker-fixture",
             private: true,
             type: "module",
             dependencies: { "worker-private-version": "1.0.0" },

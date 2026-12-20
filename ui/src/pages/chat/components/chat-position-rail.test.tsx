@@ -605,7 +605,7 @@ describe("conversation position rail", () => {
 
   it.each([
     { role: "user", senderName: "Alice Example", label: "Alice Example" },
-    { role: "assistant", senderName: "Alice Example", label: "Molty" },
+    { role: "assistant", senderName: "Alice Example", label: "Auro" },
   ])(
     "renders safe Markdown and attribution in $role previews ($label)",
     async ({ role, senderName, label }) => {
@@ -633,17 +633,17 @@ describe("conversation position rail", () => {
       const preview = part(container, "preview-copy")!;
       const avatar = () => query(".chat-position-rail__preview .chat-author-avatar");
       expect(avatar()?.getAttribute("aria-label") ?? null).toBe(
-        role === "user" ? (senderName ?? null) : "Molty",
+        role === "user" ? (senderName ?? null) : "Auro",
       );
       if (role === "assistant") {
         expect(avatar()?.querySelector(".identity-avatar__text")?.getAttribute("data-avatar")).toBe(
           "🦞",
         );
-        expect(markers()[0]?.getAttribute("aria-label")).toContain("Molty");
-        props.assistantName = "Roboclaw";
+        expect(markers()[0]?.getAttribute("aria-label")).toContain("Auro");
+        props.assistantName = "Roboauro";
         rerender();
-        expect(part(container, "preview-label")?.textContent).toBe("Roboclaw");
-        expect(avatar()?.getAttribute("aria-label")).toBe("Roboclaw");
+        expect(part(container, "preview-label")?.textContent).toBe("Roboauro");
+        expect(avatar()?.getAttribute("aria-label")).toBe("Roboauro");
       }
       expect(preview.querySelector("strong")?.textContent).toBe("Important");
       expect(preview.querySelector(".markdown-hex-color")?.textContent).toBe(

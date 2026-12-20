@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { theme } from "../../../packages/terminal-core/src/theme.js";
 import { createConfigIO } from "../../config/io.js";
 import { isNamedProfile, resolveGatewayPort } from "../../config/paths.js";

@@ -172,18 +172,18 @@ it.each([
   "records official capability acceptance only after requested review ($recordOfficialCapabilities/$accepted)",
   async ({ recordOfficialCapabilities, accepted }) => {
     const artifactDir = createArtifactFixture(
-      pluginFiles("codex", { contracts: { tools: ["fixture.tool"] } }, "@o/codex"),
+      pluginFiles("codex", { contracts: { tools: ["fixture.tool"] } }, "@aurotrone/codex"),
     );
     const consent = reviewedConsent(
       {
-        spec: "@o/codex@1.0.0",
+        spec: "@aurotrone/codex@1.0.0",
         recordOfficialCapabilities,
       },
       accepted,
     );
     const record: PluginInstallRecord = {
       source: "npm",
-      spec: "@o/codex@1.0.0",
+      spec: "@aurotrone/codex@1.0.0",
       integrity: "sha512-fixture",
     };
     const preparation = consent.onBeforePluginArtifactCommit({
@@ -466,18 +466,18 @@ it("selects the canonical installed artifact integrity in precedence order", () 
       {
         integrity: "primary",
         npmIntegrity: "npm",
-        clawpackSha256: "clawpack",
+        auropackSha256: "auropack",
         gitCommit: "commit",
       },
       { npmIntegrity: "npm", gitCommit: "commit" },
-      { clawpackSha256: "clawpack" },
+      { auropackSha256: "auropack" },
       { gitCommit: "commit" },
       {},
     ].map(resolvePluginInstallRecordIntegrity),
   ).toEqual([
     { integrity: "primary", integrityKind: "ssri" },
     { integrity: "npm", integrityKind: "ssri" },
-    { integrity: "clawpack", integrityKind: "sha256" },
+    { integrity: "auropack", integrityKind: "sha256" },
     { integrity: "commit", integrityKind: "git-commit" },
     undefined,
   ]);
@@ -545,14 +545,14 @@ it.each(["current acceptance", "official provenance"] as const)(
     const pluginId = official ? "acpx" : "plugin";
     const tools = [official ? "acpx.run" : "read"];
     const rootDir = createArtifactFixture(
-      pluginFiles(pluginId, { contracts: { tools } }, official ? "@o/acpx" : undefined),
+      pluginFiles(pluginId, { contracts: { tools } }, official ? "@aurotrone/acpx" : undefined),
     );
     const sourceRecord: PluginInstallRecord = {
-      source: "clawhub",
-      spec: "clawhub:@o/acpx",
-      clawhubPackage: "@o/acpx",
-      clawhubUrl: "https://clawhub.ai",
-      clawhubChannel: "official",
+      source: "aurohub",
+      spec: "aurohub:@aurotrone/acpx",
+      aurohubPackage: "@aurotrone/acpx",
+      aurohubUrl: "https://aurohub.ai",
+      aurohubChannel: "official",
     };
     const artifact = {
       pluginId,
@@ -561,7 +561,7 @@ it.each(["current acceptance", "official provenance"] as const)(
       ...(official ? { sourceRecord } : {}),
     };
     const options = official
-      ? { source: "clawhub" as const, spec: sourceRecord.spec }
+      ? { source: "aurohub" as const, spec: sourceRecord.spec }
       : { previousRecords: { plugin: acceptedRecord(rootDir, "sha512-current") } };
     if (official) {
       await createConsent(options).onBeforePluginArtifactCommit(artifact);

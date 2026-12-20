@@ -99,7 +99,7 @@ it("rejects invalid Discord realtime voice modes", () => {
     { mode: "bidi", realtime: { bootstrapContextFiles: ["AGENTS.md"] } },
     { mode: "agent-proxy", realtime: { wakeNames: [] } },
     { mode: "agent-proxy", realtime: { wakeNames: [""] } },
-    { mode: "agent-proxy", realtime: { wakeNames: ["Claw Bot Helper"] } },
+    { mode: "agent-proxy", realtime: { wakeNames: ["Auro Bot Helper"] } },
     { mode: "agent-proxy", realtime: { debounceMs: 10_001 } },
     { mode: "agent-proxy", realtime: { minBargeInAudioEndMs: -1 } },
     { mode: "agent-proxy", realtime: { minBargeInAudioEndMs: 10_001 } },

@@ -1,7 +1,7 @@
 package ai.o.app.ui.chat
 
 import ai.o.app.gateway.GatewayLoadedImage
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.ComponentName
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
@@ -324,7 +324,7 @@ class ChatImagePreviewTest {
         LocalDensity provides Density(LocalDensity.current.density, appFontScale),
         LocalChatImageDecodeDispatcher provides imageDecodeDispatcher,
       ) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           Box(Modifier.fillMaxSize()) {
             ChatManagedImage("fixture-image", "Sample image", true) { GatewayLoadedImage(bytes, "image/png") }
           }

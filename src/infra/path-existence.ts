@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import fsPromises from "node:fs/promises";
 import path from "node:path";
-import { hasNodeErrorCode, isNotFoundPathError } from "@o/fs-safe/path";
+import { hasNodeErrorCode, isNotFoundPathError } from "@aurotrone/fs-safe/path";
 import { ignoreMissingPath, isMissingPathError } from "./errno.js";
 
 export async function realpathOrResolve(candidate: string): Promise<string> {

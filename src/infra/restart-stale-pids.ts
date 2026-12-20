@@ -1,9 +1,9 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { formatErrorMessage as formatRawErrorMessage } from "@o/normalization-core/error-coercion";
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
-import { uniqueValues } from "@o/normalization-core/string-normalization";
-import { readProcessAncestry } from "@o/proc-safe/identity";
+import { formatErrorMessage as formatRawErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { uniqueValues } from "@aurotrone/normalization-core/string-normalization";
+import { readProcessAncestry } from "@aurotrone/proc-safe/identity";
 import { resolveGatewayPort } from "../config/paths.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { readUnixProcessGroupMembers, signalProcessTree } from "../process/kill-tree.js";

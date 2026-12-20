@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 let { clearPluginDoctorContractRegistryCache } =
@@ -75,7 +75,7 @@ function writePlugin(
   id: string,
   actions: ActionFixture[],
   sessionIds?: string[],
-  packageInfo = { name: `@o/${id}`, version: "0.0.0-test" },
+  packageInfo = { name: `@aurotrone/${id}`, version: "0.0.0-test" },
 ) {
   fs.mkdirSync(root, { recursive: true });
   writeJson(path.join(root, "o.plugin.json"), {
@@ -427,7 +427,7 @@ export const stateMigrations = ${JSON.stringify(runtimeIds)}.map((id) => ({
       const fixture = await makeFixture();
       fs.unlinkSync(path.join(fixture.root, "extensions"));
       const legacyStateDir = legacyRoot
-        ? path.join(fixture.homeDir, ".clawdbot")
+        ? path.join(fixture.homeDir, ".aurotrone")
         : fixture.stateDir;
       const pluginId = "relocated-owner";
       const pluginRoot = fromInstallIndex

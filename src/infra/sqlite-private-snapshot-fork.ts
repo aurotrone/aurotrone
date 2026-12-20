@@ -1,7 +1,7 @@
 import fs, { type BigIntStats } from "node:fs";
 import path from "node:path";
-import { openRootFileSync } from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { openRootFileSync } from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { runWithSqliteCleanup, throwSqliteLifecycleErrors } from "./sqlite-lifecycle-errors.js";
 import {
   publishPreparedCopy,

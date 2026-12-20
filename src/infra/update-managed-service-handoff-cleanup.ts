@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { positiveSecondsToSafeMilliseconds } from "@o/normalization-core/number-coercion";
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { positiveSecondsToSafeMilliseconds } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { ignoreMissingPath } from "./errno.js";
 import type { ManagedHandoffRepairFacts } from "./update-managed-service-handoff-database.js";
 import type { ManagedHandoffLease } from "./update-managed-service-handoff-lease-types.js";

@@ -1,5 +1,5 @@
 type ResolveSecureTempRoot =
-  typeof import("@o/fs-safe/secure-temp-root").resolveSecureTempRoot;
+  typeof import("@aurotrone/fs-safe/secure-temp-root").resolveSecureTempRoot;
 
 type SealedRuntime = { json5: unknown; resolveSecureTempRoot: ResolveSecureTempRoot };
 let runtime: SealedRuntime | undefined;

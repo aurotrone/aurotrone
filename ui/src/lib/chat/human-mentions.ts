@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { MAX_HUMAN_MENTIONS } from "../../../../packages/gateway-protocol/src/human-mention-limits.js";
 import type { HumanMention } from "./chat-types.ts";
 

@@ -1,11 +1,11 @@
 import path from "node:path";
-import { mimeTypeFromFilePath } from "@o/media-core/mime";
+import { mimeTypeFromFilePath } from "@aurotrone/media-core/mime";
 import {
   asFiniteNumberInRange,
   asPositiveSafeInteger,
-} from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { AgentMessage } from "../../packages/agent-core/src/types.js";
 import {
   isMediaKind,

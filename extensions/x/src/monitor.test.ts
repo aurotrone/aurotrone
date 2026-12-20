@@ -52,7 +52,7 @@ function guestConfig(maxMentionsPerAuthorPerDay?: number) {
     },
   };
 }
-function withRecipient(value: ReturnType<typeof post>, id = "100", username = "roboclawbot") {
+function withRecipient(value: ReturnType<typeof post>, id = "100", username = "roboaurobot") {
   return { ...value, entities: { mentions: [{ id, username }] } };
 }
 function registerWork(
@@ -151,7 +151,7 @@ describe("X account monitor", () => {
       displayName: "Private implementation notes must not be copied",
     });
     test.api.getMentions.mockResolvedValue(
-      page([post("502", "10", "@roboclawbot update your demo")]),
+      page([post("502", "10", "@roboaurobot update your demo")]),
     );
     await vi.advanceTimersByTimeAsync(60_000);
     await test.completed;
@@ -162,7 +162,7 @@ describe("X account monitor", () => {
     expect(body).toContain(workKey);
     expect(body).toContain("https://x.com/config_maintainer/status/501");
     expect(body).not.toContain("Private implementation notes");
-    expect(payload).toMatchObject({ RawBody: "@roboclawbot update your demo", ReplyToId: "502" });
+    expect(payload).toMatchObject({ RawBody: "@roboaurobot update your demo", ReplyToId: "502" });
     expect(await openXWorkOrigins(test.runtime).lookup(workKey)).toMatchObject({ postId: "501" });
   });
 
@@ -229,7 +229,7 @@ describe("X account monitor", () => {
 
   it("bounds references deterministically without treating a new topic as routed work", async () => {
     const test = fixture({
-      posts: [post("502", "10", "@roboclawbot a new, unrelated topic"), post("501", "10")],
+      posts: [post("502", "10", "@roboaurobot a new, unrelated topic"), post("501", "10")],
       completeOn: "502",
     });
     for (let index = 9; index >= 0; index--) {
@@ -255,7 +255,7 @@ describe("X account monitor", () => {
     expect(context).toContain("do not route by thread membership alone");
     expect(context).toContain("do not spawn a duplicate or claim the work resumed");
     expect(second!.route.sessionKey).toBe(frontDoor);
-    expect(second!.ctxPayload.RawBody).toBe("@roboclawbot a new, unrelated topic");
+    expect(second!.ctxPayload.RawBody).toBe("@roboaurobot a new, unrelated topic");
   });
 
   it.each([
@@ -513,10 +513,10 @@ describe("X account monitor", () => {
       SenderName: "@config_maintainer",
       MessageSid: "501",
       ReplyToId: "501",
-      RawBody: "@roboclawbot please help",
+      RawBody: "@roboaurobot please help",
       To: "x:501",
     });
-    expect(turn.ctxPayload.ChannelContext).toEqual({ chat: { botUsername: "roboclawbot" } });
+    expect(turn.ctxPayload.ChannelContext).toEqual({ chat: { botUsername: "roboaurobot" } });
     expect(turn.ctxPayload.BodyForAgent).toContain("Original thread");
     expect(turn.ctxPayload.BodyForAgent).toContain("[triggering mention]");
     expect(test.resolveStable).toHaveBeenCalledWith(

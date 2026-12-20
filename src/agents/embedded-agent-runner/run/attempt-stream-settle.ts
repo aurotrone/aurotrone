@@ -4,8 +4,8 @@ import {
   PROVIDER_MODEL_INPUT,
   PROVIDER_STATE_SCOPE,
   PROVIDER_STATE_SOURCE,
-} from "@o/ai/provider-types";
-import { isAnthropicServerToolClearingEnabled } from "@o/ai/transports";
+} from "@aurotrone/ai/provider-types";
+import { isAnthropicServerToolClearingEnabled } from "@aurotrone/ai/transports";
 import type { ModelCompatConfig } from "../../../config/zod-schema.model-compat.js";
 import { formatErrorMessage } from "../../../infra/errors.js";
 import { withGuardedFetchBeforeRequest } from "../../../infra/net/fetch-request-authority.js";

@@ -1,4 +1,4 @@
-import { MAX_DATE_TIMESTAMP_MS } from "@o/normalization-core/number-coercion";
+import { MAX_DATE_TIMESTAMP_MS } from "@aurotrone/normalization-core/number-coercion";
 import { z } from "zod";
 import { decodeQueuedOperatorRecoverySource } from "../gateway/operator-run-recovery-source.codec.js";
 import { getFileLockProcessStartTime } from "../shared/pid-alive.js";

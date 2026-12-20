@@ -124,7 +124,7 @@ Run `aurotrone infer embedding providers` to see providers on this host.
 | Provider id      | Plugin                                              | Availability                                                         |
 | ---------------- | --------------------------------------------------- | -------------------------------------------------------------------- |
 | `bedrock`        | [amazon-bedrock](/plugins/reference/amazon-bedrock) | [Install separately](/plugins/reference/amazon-bedrock#distribution) |
-| `clawrouter`     | [clawrouter](/plugins/reference/clawrouter)         | Included in Aurotrone                                                 |
+| `aurorouter`     | [aurorouter](/plugins/reference/aurorouter)         | Included in Aurotrone                                                 |
 | `deepinfra`      | [deepinfra](/plugins/reference/deepinfra)           | [Install separately](/plugins/reference/deepinfra#distribution)      |
 | `gemini`         | [google](/plugins/reference/google)                 | Included in Aurotrone                                                 |
 | `github-copilot` | [github-copilot](/plugins/reference/github-copilot) | Included in Aurotrone                                                 |

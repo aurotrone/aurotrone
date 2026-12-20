@@ -1,11 +1,11 @@
-import { mergeChatStreamMessage, recoverTerminalReply } from "@o/gateway-client";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { computeBackoff, sleepWithAbort } from "@o/retry";
+import { mergeChatStreamMessage, recoverTerminalReply } from "@aurotrone/gateway-client";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { computeBackoff, sleepWithAbort } from "@aurotrone/retry";
 import {
   normalizeSessionKeyPreservingOpaquePeerIds,
   parseAgentSessionKey,
-} from "@o/session-url-contract/session-key-normalization";
+} from "@aurotrone/session-url-contract/session-key-normalization";
 import { isTerminalRunEvent, readChatProjection } from "./chat-projection.js";
 import { EventHub } from "./event-hub.js";
 import { normalizeGatewayEvent } from "./normalize.js";

@@ -46,7 +46,7 @@ function assessEligibility(candidateTarball) {
   }
   const registryRoot = required("AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR");
   const registry = readJson(path.join(registryRoot, "prepublish-plugin-registry.json"));
-  const codex = registry.packages.find((entry) => entry.name === "@o/codex");
+  const codex = registry.packages.find((entry) => entry.name === "@aurotrone/codex");
   assert(codex, "retirement candidate omitted its Codex companion archive");
   assert.equal(codex.version, candidate.packageJson.version);
   assert.equal(path.basename(codex.tarball), codex.tarball);
@@ -493,7 +493,7 @@ async function seed() {
   assert.equal(record?.source, "npm", "native writer plugin was not the published npm package");
   const installPath = record.installPath.replace(/^~(?=$|\/)/u, required("HOME"));
   const plugin = readJson(path.join(installPath, "package.json"));
-  assert.equal(plugin.name, "@o/codex");
+  assert.equal(plugin.name, "@aurotrone/codex");
   assert.equal(plugin.version, "2026.9.4");
   const integrity = record.integrity ?? record.npmIntegrity;
   assert(

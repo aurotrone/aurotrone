@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 /* @vitest-environment jsdom */
 import { prepareChatMessageRender } from "../../../lib/chat/message-display.ts";

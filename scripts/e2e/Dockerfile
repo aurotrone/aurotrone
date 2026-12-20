@@ -21,7 +21,7 @@ RUN npm install -g tsx@4.23.15 --no-fund --no-audit
 
 # Mounted helpers resolve their tooling independently of installed packages.
 COPY package.json /tmp/aurotrone-e2e-package.json
-ENV AUROTRONE_E2E_CLAWHUB_FIXTURE_ROOT="/opt/aurotrone-e2e/clawhub-fixture"
+ENV AUROTRONE_E2E_AUROHUB_FIXTURE_ROOT="/opt/aurotrone-e2e/aurohub-fixture"
 RUN <<'INSTALL_TEST_TOOLS'
 set -eu
 typescript_version="$(node -p 'require("/tmp/aurotrone-e2e-package.json").devDependencies.typescript')"
@@ -30,7 +30,7 @@ npm install --prefix /opt/aurotrone-e2e "typescript@$typescript_version" \
 ln -s /opt/aurotrone-e2e/node_modules /node_modules
 # Keep fixture-only tar out of /node_modules so it cannot satisfy product imports.
 tar_version="$(node -p 'require("/tmp/aurotrone-e2e-package.json").devDependencies.tar')"
-npm install --prefix "$AUROTRONE_E2E_CLAWHUB_FIXTURE_ROOT" "tar@$tar_version" \
+npm install --prefix "$AUROTRONE_E2E_AUROHUB_FIXTURE_ROOT" "tar@$tar_version" \
   --ignore-scripts --no-save --package-lock=false --no-fund --no-audit
 rm /tmp/aurotrone-e2e-package.json
 INSTALL_TEST_TOOLS

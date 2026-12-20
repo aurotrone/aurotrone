@@ -97,14 +97,14 @@ const {
 });
 
 const mockedModuleIds = [
-  "@o/proxyline/dispatcher-brand",
+  "@aurotrone/proxyline/dispatcher-brand",
   "node:net",
   "./proxy-env.js",
   "./undici-runtime.js",
   "../wsl.js",
 ] as const;
 
-vi.mock("@o/proxyline/dispatcher-brand", () => ({
+vi.mock("@aurotrone/proxyline/dispatcher-brand", () => ({
   isProxylineDispatcher,
 }));
 

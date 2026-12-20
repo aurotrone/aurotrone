@@ -389,7 +389,7 @@ describe("buildDeveloperInstructions delegation guidance", () => {
 
 describe("buildDeveloperInstructions UI presentation guidance", () => {
   const uiTools = ["screen", "show_widget", "dashboard", "portal", "message"].map((name) =>
-    tool(name, name === "message" ? { clawhub: {} } : {}, true),
+    tool(name, name === "message" ? { aurohub: {} } : {}, true),
   );
 
   it("explains the actual namespaced deferred presentation routes", () => {
@@ -401,7 +401,7 @@ describe("buildDeveloperInstructions UI presentation guidance", () => {
       expect(instructions).toContain(`o.${uiTool.name}`);
     }
     expect(instructions).toContain(
-      '`o.message(action="send", clawhub={query:"capability"})`',
+      '`o.message(action="send", aurohub={query:"capability"})`',
     );
   });
 });

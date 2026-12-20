@@ -6,7 +6,7 @@ export {
   resolveSafeInstallDir,
   safeDirName,
   safePathSegmentHashed,
-} from "@o/fs-safe/advanced";
+} from "@aurotrone/fs-safe/advanced";
 
 export function unscopedPackageName(name: string): string {
   const trimmed = name.trim();

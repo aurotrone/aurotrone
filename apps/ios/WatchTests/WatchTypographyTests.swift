@@ -20,14 +20,14 @@ struct WatchTypographyTests {
     @available(watchOS 26.0, *)
     @Test func `watch text fonts scale with Dynamic Type`() {
         let fonts: [(String, Font)] = [
-            ("title", WatchClawType.title(size: 17)),
-            ("body", WatchClawType.body(size: 15)),
-            ("label", WatchClawType.label()),
-            ("avatar", WatchClawType.avatar(size: 12)),
-            ("captionSemiBold", WatchClawType.captionSemiBold),
-            ("captionBold", WatchClawType.captionBold),
-            ("caption2", WatchClawType.caption2),
-            ("command", WatchClawType.command),
+            ("title", WatchAuroType.title(size: 17)),
+            ("body", WatchAuroType.body(size: 15)),
+            ("label", WatchAuroType.label()),
+            ("avatar", WatchAuroType.avatar(size: 12)),
+            ("captionSemiBold", WatchAuroType.captionSemiBold),
+            ("captionBold", WatchAuroType.captionBold),
+            ("caption2", WatchAuroType.caption2),
+            ("command", WatchAuroType.command),
         ]
         for (name, font) in fonts {
             #expect(

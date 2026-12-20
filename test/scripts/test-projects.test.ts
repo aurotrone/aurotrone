@@ -816,13 +816,13 @@ export const single = {
           compilerOptions: {
             paths: {
               "o/plugin-sdk/*": ["./src/plugin-sdk/*.ts"],
-              "@o/library/*": ["./packages/library/src/*.ts"],
+              "@aurotrone/library/*": ["./packages/library/src/*.ts"],
               "@test-fixture/*": ["./test/fixtures/*/index.test.ts"],
             },
           },
         }),
         "packages/library/package.json": JSON.stringify({
-          name: "@o/library",
+          name: "@aurotrone/library",
           exports: {
             ".": { default: "./src/index.ts" },
             "./test-entry": { import: "./src/import.test.ts", require: "./src/require.test.ts" },
@@ -837,14 +837,14 @@ export const single = {
         "packages/library/src/import.test.ts": "export const importValue = 1;\n",
         "packages/library/src/require.test.ts": "export const requireValue = 1;\n",
         "test/fixtures/owner/index.test.ts": "export const value = 1;\n",
-        "extensions/consumer/conditional.test.ts": 'import "@o/library/test-entry";\n',
+        "extensions/consumer/conditional.test.ts": 'import "@aurotrone/library/test-entry";\n',
         "extensions/consumer/fixture.test.ts": 'import "@test-fixture/owner";\n',
-        "extensions/consumer/shared.test.ts": 'import "@o/library";\n',
+        "extensions/consumer/shared.test.ts": 'import "@aurotrone/library";\n',
         "extensions/consumer/downstream.test.ts": 'import "./shared.test.js";\n',
         "extensions/consumer/direct.test.ts": 'require("o/plugin-sdk/public");\n',
         "extensions/consumer/type-only.test.ts":
           'import type { value } from "o/plugin-sdk/public";\n',
-        "extensions/consumer/other.test.ts": 'import "@o/library/other";\n',
+        "extensions/consumer/other.test.ts": 'import "@aurotrone/library/other";\n',
       },
       (cwd) => {
         const expected = testFiles("extensions/consumer", "direct downstream shared");

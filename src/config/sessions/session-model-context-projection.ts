@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { SessionTreeEntry } from "@o/agent-core";
+import type { SessionTreeEntry } from "@aurotrone/agent-core";
 import { sql, type Expression, type RawBuilder } from "kysely";
 import { BACKGROUND_RESULT_PLACEMENT_CUSTOM_TYPE } from "../../../packages/agent-core/src/harness/session/background-result-placement.js";
 import {

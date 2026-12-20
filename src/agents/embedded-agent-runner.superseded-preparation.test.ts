@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import path from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { setRuntimeConfigSnapshot } from "../config/io.js";
 import { upsertSessionEntryCore } from "../config/sessions/session-accessor.js";

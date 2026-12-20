@@ -1,4 +1,4 @@
-import type { Context } from "@o/llm-core";
+import type { Context } from "@aurotrone/llm-core";
 import { assert, expect, it, onTestFinished, vi } from "vitest";
 import { transformTransportMessages } from "../../../../src/agents/transport-message-transform.js";
 import { makeTextToolResult } from "../../../../test/helpers/text-tool-result.js";

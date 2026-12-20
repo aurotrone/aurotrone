@@ -1,4 +1,4 @@
-import type { AssistantMessage, AssistantMessageEvent } from "@o/llm-core";
+import type { AssistantMessage, AssistantMessageEvent } from "@aurotrone/llm-core";
 import { makeProviderModel } from "../providers/provider-model.test-support.js";
 import { createAssistantOutput } from "./assistant-output.js";
 import { processResponsesStream as processTransportStream } from "./openai-responses-stream-internal.js";

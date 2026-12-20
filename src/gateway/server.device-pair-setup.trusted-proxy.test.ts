@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, test } from "vitest";
 import type { DevicePairSetupCodeResult } from "../../packages/gateway-protocol/src/index.js";
 import { replaceConfigFile } from "../config/config.js";

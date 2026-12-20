@@ -1,22 +1,22 @@
 {
-  "name": "@o/qwen-provider",
+  "name": "@aurotrone/qwen-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Qwen Cloud provider plugin.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/qwen-provider",
-      "npmSpec": "@o/qwen-provider",
+      "aurohubSpec": "aurohub:@aurotrone/qwen-provider",
+      "npmSpec": "@aurotrone/qwen-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.6.8"
     },
@@ -28,7 +28,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

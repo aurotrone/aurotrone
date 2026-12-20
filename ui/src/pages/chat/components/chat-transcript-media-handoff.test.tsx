@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
 import { Buffer } from "node:buffer";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createSignal } from "solid-js";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { notifyBrowserAuthRestored } from "../../../app/browser-http.ts";

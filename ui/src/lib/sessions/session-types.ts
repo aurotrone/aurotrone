@@ -1,4 +1,4 @@
-import type { GatewaySessionMessageSubscription } from "@o/gateway-client/browser";
+import type { GatewaySessionMessageSubscription } from "@aurotrone/gateway-client/browser";
 import type {
   PreservedSessionWorktree,
   SessionsDeleteResult,

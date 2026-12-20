@@ -1,23 +1,23 @@
 import type { persistPluginInstall } from "../../plugins/install-persistence.js";
 import { metadataSnapshot } from "../../plugins/management-service.test-helpers.js";
 
-export function clawHubInstallResult(pluginId: string, clawhubPackage: string, official = false) {
+export function auroHubInstallResult(pluginId: string, aurohubPackage: string, official = false) {
   const version = "1.2.3";
   return {
     ok: true,
     pluginId,
     targetDir: `/tmp/${pluginId}`,
     version,
-    ...(official ? { extensions: ["index.js"], packageName: clawhubPackage } : {}),
-    clawhub: {
-      source: "clawhub",
-      clawhubUrl: "https://clawhub.ai",
-      clawhubPackage,
-      clawhubFamily: "code-plugin",
+    ...(official ? { extensions: ["index.js"], packageName: aurohubPackage } : {}),
+    aurohub: {
+      source: "aurohub",
+      aurohubUrl: "https://aurohub.ai",
+      aurohubPackage,
+      aurohubFamily: "code-plugin",
       version,
       ...(official
         ? {
-            clawhubChannel: "official",
+            aurohubChannel: "official",
             integrity: "sha512-demo",
             resolvedAt: "2026-03-22T12:00:00.000Z",
           }

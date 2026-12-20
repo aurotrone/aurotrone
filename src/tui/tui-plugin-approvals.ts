@@ -1,5 +1,5 @@
 import type { Component, OverlayHandle, SelectItem } from "@earendil-works/pi-tui";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isApprovalStaleError } from "../infra/approval-errors.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { PLUGIN_APPROVAL_DETAIL_TRUNCATION_SUFFIX } from "../infra/plugin-approvals.js";

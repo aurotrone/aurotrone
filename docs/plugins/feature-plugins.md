@@ -507,7 +507,7 @@ self-contained bounded data as a snapshot.
 - Never persist credentials, secrets, or bearer-capability references in a payload or summary.
 - On every backend request, authorize the **current viewer**; a saved resource id is not authorization.
 
-See the runnable [incident example](https://github.com/o/o/tree/main/examples/inline-incident).
+See the runnable [incident example](https://github.com/aurotrone/aurotrone/tree/main/examples/inline-incident).
 
 ## Build and reload
 

@@ -6,9 +6,9 @@ import {
 } from "./official-external-plugin-catalog.js";
 
 it.each([
-  ["slack-huddles", "@o/slack-huddles", "slack_huddles", "slack-huddle"],
-  ["teams-meetings", "@o/teams-meetings", "teams_meetings", "teams"],
-  ["zoom-meetings", "@o/zoom-meetings", "zoom_meetings", "zoom"],
+  ["slack-huddles", "@aurotrone/slack-huddles", "slack_huddles", "slack-huddle"],
+  ["teams-meetings", "@aurotrone/teams-meetings", "teams_meetings", "teams"],
+  ["zoom-meetings", "@aurotrone/zoom-meetings", "zoom_meetings", "zoom"],
 ] as const)(
   "lists %s as an official external meeting plugin",
   (id, npmSpec, toolId, transcriptSourceProviderId) => {
@@ -19,7 +19,7 @@ it.each([
     const contracts = getOfficialExternalPluginCatalogManifest(entry)?.contracts;
 
     expect(resolveOfficialExternalPluginInstall(entry)).toEqual({
-      clawhubSpec: `clawhub:${npmSpec}`,
+      aurohubSpec: `aurohub:${npmSpec}`,
       npmSpec,
       defaultChoice: "npm",
       minHostVersion: ">=2026.9.8",

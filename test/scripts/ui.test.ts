@@ -38,7 +38,7 @@ import { writeFixtureFiles as writeFiles } from "./z0632-fixtures.test-support.j
 
 const testNodeExecPath = resolveTestNodeExecPath();
 const procSafeRoot = fs.realpathSync(
-  path.dirname(createRequire(import.meta.url).resolve("@o/proc-safe/package.json")),
+  path.dirname(createRequire(import.meta.url).resolve("@aurotrone/proc-safe/package.json")),
 );
 const fixtureLifetime = createFixtureLifetime();
 const tempDirs = useAutoCleanupTempDirTracker((cleanup) =>
@@ -88,7 +88,7 @@ function copyUiFixture(root: string, extra: string[] = []): void {
     "scripts/prepare-protocol-validators.mjs": "export {};\n",
   });
   fs.mkdirSync(path.join(root, ".git"));
-  for (const name of ["tsx", "@o/fs-safe"]) {
+  for (const name of ["tsx", "@aurotrone/fs-safe"]) {
     fs.symlinkSync(
       path.resolve("node_modules", name),
       path.join(root, "node_modules", name),
@@ -446,7 +446,7 @@ process.exitCode = 0;\n`,
     ]);
     fs.mkdirSync(path.join(root, "extensions"));
     writeFiles(root, {
-      "extensions/qa-lab/package.json": JSON.stringify({ name: "@o/qa-lab" }),
+      "extensions/qa-lab/package.json": JSON.stringify({ name: "@aurotrone/qa-lab" }),
       "extensions/qa-lab/o.plugin.json": JSON.stringify({ id: "qa-lab" }),
       "extensions/qa-lab/index.ts": "export {};\n",
       "ui/src/cache-only.test.ts": "export const fixture = 1;\n",
@@ -503,7 +503,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     );
     expect(fs.readFileSync(cachedHtml, "utf8")).toBe(cachedSource);
     writeFiles(root, {
-      "dist/extensions/qa-lab/package.json": JSON.stringify({ name: "@o/qa-lab" }),
+      "dist/extensions/qa-lab/package.json": JSON.stringify({ name: "@aurotrone/qa-lab" }),
       "dist/extensions/qa-lab/o.plugin.json": JSON.stringify({ id: "qa-lab" }),
     });
     expect(await run(0, true)).toContain("reused content cache");
@@ -521,7 +521,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const plugin = path.join(root, "extensions/new-board");
     writeFiles(plugin, {
       "package.json": JSON.stringify({
-        name: "@o/new-board",
+        name: "@aurotrone/new-board",
         aurotrone: { controlUi: "browser.ts" },
       }),
       "o.plugin.json": JSON.stringify({ id: "new-board" }),
@@ -529,7 +529,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     expect(await run()).toContain("fixture-bundler-ran");
     writeFiles(root, {
       "dist/extensions/new-board/package.json": JSON.stringify({
-        name: "@o/new-board",
+        name: "@aurotrone/new-board",
         version: "1.0.0",
       }),
       "dist/extensions/new-board/o.plugin.json": JSON.stringify({

@@ -94,7 +94,7 @@ IDs only as identifiers.
    The minimal set is the `recommended` matches; maximum convenience adds the
    `optional` ones.
 2. Install official plugin matches from the chosen set with
-   `aurotrone plugins install <id>`. ClawHub skills are third-party: list them
+   `aurotrone plugins install <id>`. AuroHub skills are third-party: list them
    separately and install one with `aurotrone skills install <id>` only when the
    user opts into that specific skill.
 3. When every chosen install succeeds, record the answer so the offer never

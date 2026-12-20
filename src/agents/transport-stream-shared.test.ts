@@ -4,7 +4,7 @@ import {
   mergeTransportHeaders,
   sanitizeNonEmptyTransportPayloadText,
   sanitizeTransportPayloadText,
-} from "@o/ai/transports";
+} from "@aurotrone/ai/transports";
 import OpenAI from "openai";
 import type { AssistantMessage } from "o/plugin-sdk/llm";
 import { describe, expect, it } from "vitest";

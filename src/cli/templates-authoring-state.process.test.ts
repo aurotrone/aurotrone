@@ -41,11 +41,11 @@ async function writeProject(root: string): Promise<void> {
     `${JSON.stringify({
       name: "authoring-state-test",
       version: "1.0.0",
-      aurotrone: { template: "CLAW.md" },
+      aurotrone: { template: "AURO.md" },
     })}\n`,
   );
   await fs.writeFile(
-    path.join(root, "CLAW.md"),
+    path.join(root, "AURO.md"),
     ["---", "schemaVersion: 1", "agent:", "  id: authoring-state-test", "---", ""].join("\n"),
   );
 }

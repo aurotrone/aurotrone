@@ -14,8 +14,8 @@ Adds Venice model provider support to O.
 
 ## Distribution
 
-- Package: `@o/venice-provider`
-- Install route: npm or ClawHub: `@o/venice-provider`
+- Package: `@aurotrone/venice-provider`
+- Install route: npm or AuroHub: `@aurotrone/venice-provider`
 
 ## Surface
 

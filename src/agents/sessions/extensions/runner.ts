@@ -1,5 +1,5 @@
 import type { KeyId } from "@earendil-works/pi-tui";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { cloneTranscriptView } from "../../../config/sessions/transcript-snapshot.js";
 import type { ImageContent, Model } from "../../../llm/types.js";
 import { registerListener } from "../../../shared/listeners.js";

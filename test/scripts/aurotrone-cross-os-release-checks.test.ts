@@ -725,7 +725,7 @@ describe("scripts/o-cross-os-release-checks", () => {
     ).toBe("openai/gpt-5.4-nano");
     expect(resolveProviderConfig("openai", {})?.model).toBe("openai/gpt-5.6-luna");
     expect(resolveProviderConfig("openai", {})?.requiredCompanionPackages).toEqual([
-      "@o/codex",
+      "@aurotrone/codex",
     ]);
     expect(resolveProviderConfig("anthropic", {})?.requiredCompanionPackages).toEqual([]);
     expect(resolveProviderConfig("minimax", {})?.requiredCompanionPackages).toEqual([]);
@@ -929,7 +929,7 @@ describe("scripts/o-cross-os-release-checks", () => {
         name: "aurotrone",
         version: "2026.8.1",
         dependencies: {
-          "@o/ai": "workspace:*",
+          "@aurotrone/ai": "workspace:*",
           "partial-json": "0.1.8",
         },
       }),
@@ -937,7 +937,7 @@ describe("scripts/o-cross-os-release-checks", () => {
     writeFileSync(
       join(sourceDir, "packages", "ai", "package.json"),
       JSON.stringify({
-        name: "@o/ai",
+        name: "@aurotrone/ai",
         version: "2026.8.1",
         dependencies: {
           "partial-json": "0.1.7",

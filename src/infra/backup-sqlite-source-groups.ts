@@ -1,6 +1,6 @@
 import type { BigIntStats } from "node:fs";
 import fs from "node:fs/promises";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
 import type { BackupResourceInventory } from "../commands/backup-resource-inventory.js";
 import { BackupSqliteSourceAppearedError } from "./backup-sqlite-discovery-retry.js";
 import { ignoreMissingPath } from "./errno.js";

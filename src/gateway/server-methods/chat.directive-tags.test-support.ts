@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { asOptionalRecord, expectDefined } from "@o/normalization-core";
+import { asOptionalRecord, expectDefined } from "@aurotrone/normalization-core";
 import { CURRENT_SESSION_VERSION } from "o/plugin-sdk/agent-sessions";
 import { expect, vi } from "vitest";
 import {

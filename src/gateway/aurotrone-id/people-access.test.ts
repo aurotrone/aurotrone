@@ -14,7 +14,7 @@ import {
 } from "../server-methods.authorization.test-support.js";
 import { oIdHandlers } from "../server-methods/o-id.js";
 import type { GatewayRequestHandlerOptions } from "../server-methods/types.js";
-import { linkedClaw, nowSeconds, serviceFor, type LinkedClaw } from "./o-id.test-support.js";
+import { linkedAuro, nowSeconds, serviceFor, type LinkedAuro } from "./o-id.test-support.js";
 import type { OIdService } from "./service.js";
 
 type Response = {
@@ -46,20 +46,20 @@ async function call(
   return response!;
 }
 
-async function addMember(claw: LinkedClaw, accountId: string, role: "operator" | "viewer") {
+async function addMember(auro: LinkedAuro, accountId: string, role: "operator" | "viewer") {
   const peerKey = formatIrohEndpointKey(randomBytes(32));
-  const add = await claw.sign({
+  const add = await auro.sign({
     op: "add",
     account_id: accountId,
     role,
     peer_keys: [peerKey],
     invite_id: null,
   });
-  expect(await claw.authority.submit(add, "tunnel")).toMatchObject({ ok: true });
+  expect(await auro.authority.submit(add, "tunnel")).toMatchObject({ ok: true });
   return peerKey;
 }
 
-async function addExpiringOwner(claw: LinkedClaw, seconds: number) {
+async function addExpiringOwner(auro: LinkedAuro, seconds: number) {
   const device = await generateEd25519Signer();
   const peerKey = formatIrohEndpointKey(randomBytes(32));
   const cert = await signStatement(
@@ -74,14 +74,14 @@ async function addExpiringOwner(claw: LinkedClaw, seconds: number) {
       expires_at: nowSeconds() + seconds,
       root_epoch: 1,
     },
-    claw.device,
+    auro.device,
   );
-  const change = await claw.sign({ op: "add_owner_device", cert });
-  expect(await claw.authority.submit(change, "tunnel")).toMatchObject({ ok: true });
+  const change = await auro.sign({ op: "add_owner_device", cert });
+  expect(await auro.authority.submit(change, "tunnel")).toMatchObject({ ok: true });
   return peerKey;
 }
 
-const SUMMARY_KEYS = ["clawId", "hostname", "linked", "rootPub"];
+const SUMMARY_KEYS = ["auroId", "hostname", "linked", "rootPub"];
 
 afterEach(() => {
   vi.useRealTimers();
@@ -94,10 +94,10 @@ describe("Aurotrone ID people access", () => {
   });
 
   it("admits a verified viewer status read through the dispatcher without granting owner methods", async () => {
-    const claw = await linkedClaw();
-    const peerKey = await addMember(claw, "acct-viewer", "viewer");
-    await addMember(claw, "acct-other", "operator");
-    const { service } = serviceFor(claw.authority);
+    const auro = await linkedAuro();
+    const peerKey = await addMember(auro, "acct-viewer", "viewer");
+    await addMember(auro, "acct-other", "operator");
+    const { service } = serviceFor(auro.authority);
     const client = authorizationClient("viewer", ["operator.sessions.read"], {
       ...tunnel(peerKey),
       authenticatedUserProfile: {
@@ -152,10 +152,10 @@ describe("Aurotrone ID people access", () => {
   });
 
   it("gives a viewer and an operator member only the summary and refuses them people", async () => {
-    const claw = await linkedClaw();
-    const viewer = await addMember(claw, "acct-viewer", "viewer");
-    const operator = await addMember(claw, "acct-operator", "operator");
-    const { service } = serviceFor(claw.authority);
+    const auro = await linkedAuro();
+    const viewer = await addMember(auro, "acct-viewer", "viewer");
+    const operator = await addMember(auro, "acct-operator", "operator");
+    const { service } = serviceFor(auro.authority);
     for (const [key, self, other] of [
       [viewer, "acct-viewer", "acct-operator"],
       [operator, "acct-operator", "acct-viewer"],
@@ -175,14 +175,14 @@ describe("Aurotrone ID people access", () => {
   });
 
   it("answers an owner device over the tunnel with members and their activity", async () => {
-    const claw = await linkedClaw();
-    await addMember(claw, "acct-operator", "operator");
-    const { service } = serviceFor(claw.authority);
-    const status = await call(service, "oId.status", tunnel(claw.w1));
+    const auro = await linkedAuro();
+    await addMember(auro, "acct-operator", "operator");
+    const { service } = serviceFor(auro.authority);
+    const status = await call(service, "oId.status", tunnel(auro.w1));
     expect(status.payload?.owner).toBe(true);
     expect(status.payload?.ownerDeviceCount).toBe(1);
     expect(Object.keys(status.payload!.link!).toSorted()).toEqual(SUMMARY_KEYS);
-    const people = await call(service, "oId.people", tunnel(claw.w1));
+    const people = await call(service, "oId.people", tunnel(auro.w1));
     expect(people.ok).toBe(true);
     expect(people.payload?.link).toMatchObject({
       members: [
@@ -196,15 +196,15 @@ describe("Aurotrone ID people access", () => {
   });
 
   it("tells each connection who it is: loopback, owner device, member, anything else", async () => {
-    const claw = await linkedClaw();
-    const viewer = await addMember(claw, "acct-viewer", "viewer");
-    const { service } = serviceFor(claw.authority);
+    const auro = await linkedAuro();
+    const viewer = await addMember(auro, "acct-viewer", "viewer");
+    const { service } = serviceFor(auro.authority);
     expect((await call(service, "oId.status", loopback)).payload?.connection).toEqual({
       kind: "local",
       accountEmail: null,
       accountName: null,
     });
-    expect((await call(service, "oId.status", tunnel(claw.w1))).payload?.connection).toEqual(
+    expect((await call(service, "oId.status", tunnel(auro.w1))).payload?.connection).toEqual(
       {
         kind: "owner",
         deviceLabel: "phone",
@@ -230,17 +230,17 @@ describe("Aurotrone ID people access", () => {
   });
 
   it("shows the linked owner's verified name/email, and only inviter display details to members", async () => {
-    const claw = await linkedClaw();
-    await claw.authority.recordDiscovery({ owner_account_id: "acct-owner" });
-    await claw.authority.recordVerifiedAccount({
+    const auro = await linkedAuro();
+    await auro.authority.recordDiscovery({ owner_account_id: "acct-owner" });
+    await auro.authority.recordVerifiedAccount({
       sub: "acct-owner",
       email: "owner@example.test",
       name: "Owner",
       exp: 2_000_000_000,
     });
-    const member = await addMember(claw, "acct-member", "viewer");
-    const { service } = serviceFor(claw.authority);
-    for (const client of [loopback, tunnel(claw.w1)]) {
+    const member = await addMember(auro, "acct-member", "viewer");
+    const { service } = serviceFor(auro.authority);
+    for (const client of [loopback, tunnel(auro.w1)]) {
       const status = await call(service, "oId.status", client);
       expect(status.payload?.connection).toMatchObject({
         accountEmail: "owner@example.test",
@@ -259,8 +259,8 @@ describe("Aurotrone ID people access", () => {
   });
 
   it("answers the direct-loopback operator and refuses a LAN client", async () => {
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority);
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority);
     expect((await call(service, "oId.people", loopback)).ok).toBe(true);
     expect((await call(service, "oId.status", lan)).payload?.owner).toBe(false);
     expect(await call(service, "oId.people", lan)).toMatchObject({
@@ -271,9 +271,9 @@ describe("Aurotrone ID people access", () => {
 
   it("refuses an owner device once its certificate has expired", async () => {
     vi.useFakeTimers({ toFake: ["Date"], now: Date.UTC(2026, 9, 31, 12) });
-    const claw = await linkedClaw();
-    const expiring = await addExpiringOwner(claw, 60);
-    const { service } = serviceFor(claw.authority);
+    const auro = await linkedAuro();
+    const expiring = await addExpiringOwner(auro, 60);
+    const { service } = serviceFor(auro.authority);
     expect((await call(service, "oId.people", tunnel(expiring))).ok).toBe(true);
     vi.setSystemTime(Date.UTC(2026, 9, 31, 12, 1));
     expect((await call(service, "oId.status", tunnel(expiring))).payload?.owner).toBe(false);
@@ -281,12 +281,12 @@ describe("Aurotrone ID people access", () => {
       ok: false,
       error: { details: { code: "not_owner" } },
     });
-    expect((await call(service, "oId.people", tunnel(claw.w1))).ok).toBe(true);
+    expect((await call(service, "oId.people", tunnel(auro.w1))).ok).toBe(true);
   });
 
   it("refuses publication to a non-owner, which would disclose the owner account", async () => {
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority);
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority);
     const publish = vi.spyOn(service, "publish");
     let response: { ok: boolean; error?: { details?: { code?: string } } } | undefined;
     await oIdHandlers["oId.authority"]!({

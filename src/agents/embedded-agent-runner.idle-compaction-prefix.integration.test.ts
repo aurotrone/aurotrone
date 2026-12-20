@@ -1,7 +1,7 @@
 import path from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
-import { expectDefined } from "@o/normalization-core";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import {
   assertStableProviderPrefix,

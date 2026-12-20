@@ -1,4 +1,4 @@
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import { isRequestedExecTargetAllowed } from "./bash-tools.exec-target.js";
 import type { ExecToolDefaults } from "./bash-tools.exec-types.js";

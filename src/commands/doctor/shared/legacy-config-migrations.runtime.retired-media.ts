@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getRecord } from "../../../config/legacy.shared.js";
 import {
   deleteRetiredPath,

@@ -1,6 +1,6 @@
 import path from "node:path";
-import { asNullableRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString as toOptionalTrimmedString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString as toOptionalTrimmedString } from "@aurotrone/normalization-core/string-coerce";
 import { readProviderJsonResponse } from "../agents/provider-http-errors.js";
 import { runCommandWithTimeout } from "../process/exec.js";
 import {

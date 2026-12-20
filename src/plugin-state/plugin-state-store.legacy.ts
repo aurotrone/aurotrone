@@ -1,4 +1,4 @@
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { warnPluginSdkDeprecation } from "../plugins/sdk-deprecation.js";
 import { isRetainedPluginStateNamespace } from "./plugin-state-store.kernel.js";
 import {

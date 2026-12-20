@@ -110,7 +110,7 @@ reader job. Open the page that matches your task.
 | Page                                                              | Read it when                                                                     |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | [Author plugins](/cli/plugins/authoring)                          | You are creating, building, validating, or packing a plugin project.             |
-| [Install plugins](/cli/plugins/install)                           | You are installing from ClawHub, npm, git, a path, an archive, or a marketplace. |
+| [Install plugins](/cli/plugins/install)                           | You are installing from AuroHub, npm, git, a path, an archive, or a marketplace. |
 | [List installed plugins](/cli/plugins/list)                       | You want the installed inventory, discovery diagnostics, or the plugin index.    |
 | [Uninstall and update plugins](/cli/plugins/uninstall-and-update) | You are removing or reloading a plugin, or updating its version and source.      |
 | [Inspect and diagnose plugins](/cli/plugins/inspect-and-diagnose) | You need plugin identity, runtime registrations, load errors, or registry state. |
@@ -130,7 +130,7 @@ points at the page that now holds the content.
 - <a id="force-confirmation-and-reinstall-vs-update" />[`--force` confirmation and reinstall vs update](/cli/plugins/install#force-confirmation-and-reinstall-vs-update)
 - <a id="pin-scope" />[`--pin` scope](/cli/plugins/install#pin-scope)
 - <a id="acknowledge-install-policy-warning" />[`--acknowledge-install-policy-warning`](/cli/plugins/install#acknowledge-install-policy-warning)
-- <a id="clawhub-security-audit" />[ClawHub Security Audit](/cli/plugins/install#clawhub-security-audit)
+- <a id="aurohub-security-audit" />[AuroHub Security Audit](/cli/plugins/install#aurohub-security-audit)
 - <a id="hook-packs-and-npm-specs" />[Hook packs and npm specs](/cli/plugins/install#hook-packs-and-npm-specs)
 - <a id="git-repositories" />[Git repositories](/cli/plugins/install#git-repositories)
 - <a id="archives" />[Archives](/cli/plugins/install#archives)
@@ -150,7 +150,7 @@ points at the page that now holds the content.
 - <a id="existing-plugin-source-choices" />[Existing plugin source choices](/cli/plugins/uninstall-and-update#existing-plugin-source-choices)
 - <a id="version-checks-and-integrity-drift" />[Version checks and integrity drift](/cli/plugins/uninstall-and-update#version-checks-and-integrity-drift)
 - <a id="acknowledge-install-policy-warning-on-update" />[`--acknowledge-install-policy-warning` on update](/cli/plugins/uninstall-and-update#acknowledge-install-policy-warning-on-update)
-- <a id="clawhub-security-audit-on-update" />[ClawHub Security Audit on update](/cli/plugins/uninstall-and-update#clawhub-security-audit-on-update)
+- <a id="aurohub-security-audit-on-update" />[AuroHub Security Audit on update](/cli/plugins/uninstall-and-update#aurohub-security-audit-on-update)
 - <a id="inspect" />[Inspect](/cli/plugins/inspect-and-diagnose#inspect)
 - <a id="doctor" />[Doctor](/cli/plugins/inspect-and-diagnose#doctor)
 - <a id="registry" />[Registry](/cli/plugins/inspect-and-diagnose#registry)
@@ -161,6 +161,6 @@ points at the page that now holds the content.
 - [Runtime compatibility lint](/plugins/runtime-compatibility)
 - [Building plugins](/plugins/building-plugins)
 - [CLI reference](/cli)
-- [ClawHub](/clawhub)
-- [ClawHub CLI](/clawhub/cli) - standalone registry commands
-- [ClawHub publishing](/clawhub/publishing) - owners, scopes, and release review
+- [AuroHub](/aurohub)
+- [AuroHub CLI](/aurohub/cli) - standalone registry commands
+- [AuroHub publishing](/aurohub/publishing) - owners, scopes, and release review

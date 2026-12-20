@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ResponseFormatTextConfig } from "openai/resources/responses/responses.js";
 
 const JSON_SCHEMA_RESPONSE_FORMAT_NAME = "o_response";

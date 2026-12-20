@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { Message } from "o/plugin-sdk/llm";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { createReadTool } from "../agents/sessions/tools/read.js";

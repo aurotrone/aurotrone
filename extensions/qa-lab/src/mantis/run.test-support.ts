@@ -1,14 +1,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { vi } from "vitest";
 import type { CommandRunner, CrabboxInspect } from "./crabbox-runtime.js";
 import type { MantisCommandResult, MantisCommandRunner } from "./run-command.runtime.js";
 
 export async function mockManagedCrabboxBinary() {
   const actual = await vi.importActual<
-    typeof import("@o/crabbox-provider/cli-runtime-api.js")
-  >("@o/crabbox-provider/cli-runtime-api.js");
+    typeof import("@aurotrone/crabbox-provider/cli-runtime-api.js")
+  >("@aurotrone/crabbox-provider/cli-runtime-api.js");
   return {
     ...actual,
     ensureManagedCrabboxBinary: vi.fn(async ({ binary }: { binary: string }) => ({

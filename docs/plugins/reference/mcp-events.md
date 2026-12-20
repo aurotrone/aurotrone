@@ -14,7 +14,7 @@ Subscribe to events from configured MCP accounts and trigger authored automation
 
 ## Distribution
 
-- Package: `@o/mcp-events`
+- Package: `@aurotrone/mcp-events`
 - Install route: included in Aurotrone
 
 ## Surface

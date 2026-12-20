@@ -1,22 +1,22 @@
 {
-  "name": "@o/diffs-language-pack",
+  "name": "@aurotrone/diffs-language-pack",
   "version": "2026.12.15",
   "description": "Aurotrone diffs viewer syntax highlighting language pack",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "npmSpec": "@o/diffs-language-pack",
-      "clawhubSpec": "clawhub:@o/diffs-language-pack",
+      "npmSpec": "@aurotrone/diffs-language-pack",
+      "aurohubSpec": "aurohub:@aurotrone/diffs-language-pack",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.5.27"
     },
@@ -37,7 +37,7 @@
       ]
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

@@ -1,4 +1,4 @@
-import type { WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 import { jsonResult, readStringParam } from "o/plugin-sdk/core";
 import { safeEqualSecret } from "o/plugin-sdk/security-runtime";
 import { asRecord, readStringValue } from "o/plugin-sdk/string-coerce-runtime";

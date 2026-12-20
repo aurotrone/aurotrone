@@ -5,7 +5,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../../test/helpers/temp-dir.js";
 import { withEnvAsync } from "../../test-utils/env.js";
-import { readLocalSkillCardContentSync } from "../lifecycle/clawhub-status.js";
+import { readLocalSkillCardContentSync } from "../lifecycle/aurohub-status.js";
 import { getSkillsSnapshotVersion } from "../runtime/refresh-state.js";
 import { closeSkillsWatchers } from "../runtime/refresh.js";
 import { writeSkill } from "../test-support/e2e-test-helpers.js";
@@ -45,7 +45,7 @@ async function cardFixture(content = "# Card\n") {
 }
 
 function expectInvalidLink(skill: SkillStatus | undefined, reason: string, slug?: string) {
-  expect(skill?.clawhub).toMatchObject({
+  expect(skill?.aurohub).toMatchObject({
     status: "invalid",
     valid: false,
     reason: expect.stringContaining(reason),
@@ -223,19 +223,19 @@ describe("buildWorkspaceSkillStatus", () => {
     },
   );
 
-  it("surfaces malformed or mismatched ClawHub linkage without trusting it", async () => {
+  it("surfaces malformed or mismatched AuroHub linkage without trusting it", async () => {
     const skillDir = (name: string) => path.join(workspaceDir, "skills", name);
     const malformedDir = skillDir("malformed");
 
-    await fs.mkdir(path.join(malformedDir, ".clawhub"), { recursive: true });
-    await fs.writeFile(path.join(malformedDir, ".clawhub", "origin.json"), "{not json", "utf8");
-    await writeClawHubStatusFixture(workspaceDir, skillDir("copied"), "mismatch");
+    await fs.mkdir(path.join(malformedDir, ".aurohub"), { recursive: true });
+    await fs.writeFile(path.join(malformedDir, ".aurohub", "origin.json"), "{not json", "utf8");
+    await writeAuroHubStatusFixture(workspaceDir, skillDir("copied"), "mismatch");
 
     for (const [name, version] of [
       ["missing-lock", false],
       ["mismatch", "9.9.9"],
     ] as const) {
-      await writeClawHubStatusFixture(workspaceDir, skillDir(name), name, version);
+      await writeAuroHubStatusFixture(workspaceDir, skillDir(name), name, version);
     }
 
     const report = buildWorkspaceSkillStatus(workspaceDir, {
@@ -245,12 +245,12 @@ describe("buildWorkspaceSkillStatus", () => {
     });
     const [malformed, missing, mismatch, local, copied] = report.skills;
 
-    expectInvalidLink(malformed, "Malformed ClawHub origin metadata");
-    expectInvalidLink(missing, "not tracked by the workspace ClawHub lockfile");
-    expectInvalidLink(mismatch, "does not match the workspace ClawHub lockfile");
-    expectInvalidLink(copied, "expected ClawHub install directory", "mismatch");
+    expectInvalidLink(malformed, "Malformed AuroHub origin metadata");
+    expectInvalidLink(missing, "not tracked by the workspace AuroHub lockfile");
+    expectInvalidLink(mismatch, "does not match the workspace AuroHub lockfile");
+    expectInvalidLink(copied, "expected AuroHub install directory", "mismatch");
     expect(local).toMatchObject({ name: "local-only" });
-    expect(local?.clawhub).toBeUndefined();
+    expect(local?.aurohub).toBeUndefined();
     expect(local?.skillCard).toBeUndefined();
   });
 
@@ -266,7 +266,7 @@ describe("buildWorkspaceSkillStatus", () => {
       if (linked) {
         await fs.symlink(skillDir, installDir);
       }
-      await writeClawHubStatusFixture(
+      await writeAuroHubStatusFixture(
         managedParentDir,
         skillDir,
         "global-skill",
@@ -279,14 +279,14 @@ describe("buildWorkspaceSkillStatus", () => {
         expect(skill).toMatchObject({
           source: "o-managed",
           baseDir: await fs.realpath(skillDir),
-          clawhub: {
+          aurohub: {
             status: "linked",
             valid: true,
-            lockPath: path.join(managedParentDir, ".clawhub", "lock.json"),
+            lockPath: path.join(managedParentDir, ".aurohub", "lock.json"),
           },
         });
       } else {
-        expectInvalidLink(skill, "not tracked by the managed ClawHub lockfile");
+        expectInvalidLink(skill, "not tracked by the managed AuroHub lockfile");
       }
     },
   );
@@ -334,7 +334,7 @@ describe("buildWorkspaceSkillStatus", () => {
   it("preserves source, keys, order and distinct visibility reasons in a mixed skill pack", () => {
     const missingBin = "o-test-definitely-missing-skill-bin";
     const env = "AUROTRONE_TEST_MISSING_SKILL_KEY";
-    const pkg = "@o/missing-skill-bin";
+    const pkg = "@aurotrone/missing-skill-bin";
     const visible = { eligible: true, modelVisible: true, commandVisible: true };
     const hidden = { eligible: false, modelVisible: false, commandVisible: false };
     const cases: Array<[string, Parameters<typeof createEntry>[1], Partial<SkillStatus>]> = [
@@ -466,15 +466,15 @@ function createEntry(
   };
 }
 
-async function writeClawHubStatusFixture(
+async function writeAuroHubStatusFixture(
   lockDir: string,
   skillDir: string,
   slug: string,
   lockVersion: string | false = "1.2.3",
 ) {
-  const common = { installedAt: 123, registry: "https://clawhub.ai" };
+  const common = { installedAt: 123, registry: "https://aurohub.ai" };
   const writeMetadata = async (dir: string, file: string, data: unknown) => {
-    const target = path.join(dir, ".clawhub", file);
+    const target = path.join(dir, ".aurohub", file);
     await fs.mkdir(path.dirname(target), { recursive: true });
     await fs.writeFile(target, `${JSON.stringify(data, null, 2)}\n`, "utf8");
   };

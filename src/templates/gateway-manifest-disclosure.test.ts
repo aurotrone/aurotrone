@@ -11,7 +11,7 @@ afterEach(() => vi.unstubAllEnvs());
 
 async function verifiedSource(name: string): Promise<Extract<TemplateReadResult, { ok: true }>> {
   const loaded = await readTemplateManifestFile(
-    path.resolve("src/templates/fixtures/workspace-agent/CLAW.md"),
+    path.resolve("src/templates/fixtures/workspace-agent/AURO.md"),
   );
   if (!loaded.ok) {
     throw new Error("The workspace agent fixture must be readable.");
@@ -31,7 +31,7 @@ async function verifiedSource(name: string): Promise<Extract<TemplateReadResult,
 }
 
 describe("Template manifest disclosure", () => {
-  it.each(["@maker/workspace-agent", "workspace-agent", "@o/workspace-agent"])(
+  it.each(["@maker/workspace-agent", "workspace-agent", "@aurotrone/workspace-agent"])(
     "includes the verified %s manifest in the real Add plan projection",
     async (name) => {
       vi.stubEnv("AUROTRONE_STATE_DIR", tempDirs.make("o-template-disclosure-"));

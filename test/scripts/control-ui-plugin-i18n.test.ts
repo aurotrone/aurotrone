@@ -37,7 +37,7 @@ function createPluginFixture(
   fs.writeFileSync(
     path.join(pluginRoot, "package.json"),
     JSON.stringify({
-      name: "@o/example",
+      name: "@aurotrone/example",
       type: "module",
       aurotrone: {
         controlUi: `./${browserDir}/index.ts`,

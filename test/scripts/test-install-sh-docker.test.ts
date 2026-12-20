@@ -11,7 +11,7 @@ import {
 import { createRequire } from "node:module";
 import path, { join } from "node:path";
 import { runInNewContext } from "node:vm";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, describe, expect, it, type TestContext } from "vitest";
 import { resolveTestNodeExecPath } from "../../src/test-utils/node-process.js";
 import {
@@ -526,7 +526,7 @@ function runRestoreLocalDistFixture(
   });
   writeFiles(imageRoot, {
     "app/dist/root.txt": "new-root",
-    "app/node_modules/@o/ai/dist/ai.txt": "new-ai",
+    "app/node_modules/@aurotrone/ai/dist/ai.txt": "new-ai",
   });
 
   if (options.symlinkEscape) {
@@ -2042,11 +2042,11 @@ syncBuiltinESMExports();
       "package.json": JSON.stringify({
         name: "aurotrone",
         version: "2026.6.17",
-        dependencies: { "@o/ai": "2026.6.17" },
-        bundleDependencies: ["@o/ai"],
+        dependencies: { "@aurotrone/ai": "2026.6.17" },
+        bundleDependencies: ["@aurotrone/ai"],
       }),
-      "node_modules/@o/ai/package.json": JSON.stringify({
-        name: "@o/ai",
+      "node_modules/@aurotrone/ai/package.json": JSON.stringify({
+        name: "@aurotrone/ai",
         version: aiVersion,
       }),
     });
@@ -2102,7 +2102,7 @@ mkdir -p "$BUN_INSTALL/install/global"
 if [ ! -f "$BUN_INSTALL/install/global/package.json" ]; then
   echo '{}' >"$BUN_INSTALL/install/global/package.json"
 fi
-override="$(node -e 'const p=require(process.argv[1]);process.stdout.write(p.overrides["@o/ai"])' "$BUN_INSTALL/install/global/package.json")"
+override="$(node -e 'const p=require(process.argv[1]);process.stdout.write(p.overrides["@aurotrone/ai"])' "$BUN_INSTALL/install/global/package.json")"
 case "\${override#file:}" in
   *.tgz) ;;
   *) exit 1 ;;
@@ -2183,7 +2183,7 @@ node -e 'const fs=require("node:fs");const p=process.argv[1];const value=JSON.pa
       expect(result).toMatchObject({
         status: 1,
         stderr: expect.stringContaining(
-          "candidate version mismatch: aurotrone=2026.6.17, dependency=2026.6.17, @o/ai=2026.6.18",
+          "candidate version mismatch: aurotrone=2026.6.17, dependency=2026.6.17, @aurotrone/ai=2026.6.18",
         ),
       });
       expect(existsSync(statePath)).toBe(false);

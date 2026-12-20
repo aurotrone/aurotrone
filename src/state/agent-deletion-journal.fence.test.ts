@@ -217,7 +217,7 @@ it.each(["draining", "legacy-null"] as const)(
 
 it.each([false, true])("preserves Template cleanup custody: gateway=%s", (gatewayOwned) => {
   const { input, open, write } = phaseFixture({
-    agentId: "claw-worker",
+    agentId: "auro-worker",
     operationId: "interrupted",
     deleteFiles: false,
     ...(gatewayOwned ? { phase: "draining" as const } : {}),

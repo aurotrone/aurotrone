@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isPathInside } from "../infra/path-guards.js";
 import type { OPackageManifest } from "./manifest.js";
 import {

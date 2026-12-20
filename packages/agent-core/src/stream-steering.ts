@@ -1,4 +1,4 @@
-import type { StreamOptions, UserMessage } from "@o/llm-core";
+import type { StreamOptions, UserMessage } from "@aurotrone/llm-core";
 import {
   getInternalSteeringQueueObserver,
   hasInternalSteeringPreparation,

@@ -90,13 +90,13 @@ describe("buildConfiguredAgentSystemPrompt", () => {
   });
 
   it.each(["available", "source-reply-only", "not-callable", "absent"] as const)(
-    "advertises ClawHub from the actual %s message tool schema",
+    "advertises AuroHub from the actual %s message tool schema",
     async (surface) => {
       const message = createStubTool("message");
       message.parameters = Type.Object({
         message: Type.Optional(Type.String()),
         ...(surface === "available" || surface === "not-callable"
-          ? { clawhub: Type.Object({ query: Type.String() }) }
+          ? { aurohub: Type.Object({ query: Type.String() }) }
           : {}),
       });
       const prompt = await buildConfiguredAgentSystemPrompt({
@@ -106,10 +106,10 @@ describe("buildConfiguredAgentSystemPrompt", () => {
         capabilityToolNames: surface === "not-callable" || surface === "absent" ? [] : ["message"],
       });
 
-      expect(prompt.includes("follow the ClawHub skill when available")).toBe(
+      expect(prompt.includes("follow the AuroHub skill when available")).toBe(
         surface === "available",
       );
-      expect(prompt.includes('message(action="send", clawhub={query:"capability"})')).toBe(
+      expect(prompt.includes('message(action="send", aurohub={query:"capability"})')).toBe(
         surface === "available",
       );
     },

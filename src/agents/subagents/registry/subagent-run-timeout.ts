@@ -1,4 +1,4 @@
-import { asDateTimestampMs, asFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asDateTimestampMs, asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { OConfig } from "../../../config/types.o.js";
 import { resolveAgentTimeoutMs } from "../../timeout.js";
 import type { SubagentRunRecord } from "./subagent-registry.types.js";

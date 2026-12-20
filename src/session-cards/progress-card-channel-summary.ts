@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { stripMarkdown } from "../shared/text/strip-markdown.js";
 import { normalizeProgressCardInput, ProgressCardInputError } from "./progress-card-input.js";
 

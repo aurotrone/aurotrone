@@ -30,7 +30,7 @@ const run = {
   path: ".github/workflows/ci.yml",
   status: "completed",
   run_number: 10,
-  html_url: "https://github.com/o/o/actions/runs/100",
+  html_url: "https://github.com/aurotrone/aurotrone/actions/runs/100",
 };
 const failure = (file: string, tests: string[] = [], classification = "new") => ({
   job: "checks-node",

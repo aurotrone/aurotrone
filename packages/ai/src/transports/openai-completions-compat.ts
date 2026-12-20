@@ -1,6 +1,6 @@
-import type { Model, OpenAICompletionsCompat } from "@o/llm-core";
-import { resolveOpenAIThinkingApi } from "@o/model-catalog-core/model-catalog-types";
-import { normalizeOpenRouterModelFamilyId } from "@o/model-catalog-core/provider-model-id-normalize";
+import type { Model, OpenAICompletionsCompat } from "@aurotrone/llm-core";
+import { resolveOpenAIThinkingApi } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { normalizeOpenRouterModelFamilyId } from "@aurotrone/model-catalog-core/provider-model-id-normalize";
 import type { AiProviderRequestCapabilities, AiProviderRequestPolicyInput } from "../host.js";
 import {
   resolveOpenAIModelReasoningEfforts,

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import { hasCommandProcessCleanupError } from "../process/exec-result.js";
 import { withCommandProcessScope } from "../process/exec-spawn.js";
 import { hasErrnoCode } from "./errno.js";

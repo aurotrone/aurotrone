@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { buildControlUiSessionPath } from "@o/session-url-contract";
+import { buildControlUiSessionPath } from "@aurotrone/session-url-contract";
 import { SESSION_TOTAL_TOKENS_VERSION } from "../../src/config/sessions/types.js";
 import type { OConfig } from "../../src/config/types.o.js";
 import { applyMockOpenAiModelConfig } from "../e2e/lib/fixtures/mock-openai-config.mjs";

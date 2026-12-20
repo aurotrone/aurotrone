@@ -3,14 +3,14 @@ import {
   SYSTEM_PROMPT_CACHE_BOUNDARY,
   SYSTEM_PROMPT_RELOCATABLE_BOUNDARY,
   SYSTEM_PROMPT_RELOCATABLE_BOUNDARY_END,
-} from "@o/ai/internal/shared";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/ai/internal/shared";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import {
   normalizeStringEntries,
   normalizeStringEntriesLower,
   normalizeUniqueStringEntries,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import type { SourceReplyDeliveryMode } from "../auto-reply/get-reply-options.types.js";
 import type { ReasoningLevel } from "../auto-reply/thinking.js";
 import { SILENT_REPLY_TOKEN } from "../auto-reply/tokens.js";

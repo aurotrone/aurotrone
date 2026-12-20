@@ -1,4 +1,4 @@
-import { mimeTypeFromFilePath, normalizeMimeType } from "@o/media-core/mime";
+import { mimeTypeFromFilePath, normalizeMimeType } from "@aurotrone/media-core/mime";
 import { readImageMetadataFromHeader } from "../media/image-header-metadata.js";
 import { ImageOptimizationLimitError } from "../media/image-optimization-error.js";
 import { MAX_IMAGE_DOWNSCALE_SOURCE_PIXELS } from "../media/image-processor-config.js";

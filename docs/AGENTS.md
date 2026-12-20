@@ -2,8 +2,8 @@
 
 ## Source Ownership
 
-- Author `/clawhub/**` and standalone CLI/publishing docs in [ClawHub](https://github.com/o/clawhub/tree/main/docs). `scripts/docs-sync-publish.mjs` replaces that tree. Keep Aurotrone installation, updates, verification, removal and release trust in `docs/cli/skills.md` and `docs/cli/plugins.md`.
-- `pnpm docs:check-links` accepts only declared ClawHub routes, not fragment proof. For fragments run `pnpm docs:check-links:anchors` with `AUROTRONE_DOCS_SYNC_CLAWHUB_REPO` pointing to source.
+- Author `/aurohub/**` and standalone CLI/publishing docs in [AuroHub](https://github.com/o/aurohub/tree/main/docs). `scripts/docs-sync-publish.mjs` replaces that tree. Keep Aurotrone installation, updates, verification, removal and release trust in `docs/cli/skills.md` and `docs/cli/plugins.md`.
+- `pnpm docs:check-links` accepts only declared AuroHub routes, not fragment proof. For fragments run `pnpm docs:check-links:anchors` with `AUROTRONE_DOCS_SYNC_AUROHUB_REPO` pointing to source.
 - Release-doc/changelog edits: follow the `o-changelog-update` skill.
 
 ## Local Preview
@@ -19,7 +19,7 @@
 
 ## Docs Content Rules
 
-- Apply the [repository source-comment rule](https://github.com/o/o/blob/main/AGENTS.md#design) to executable docs tooling. Preserve published examples and fence annotations such as `validate=false`.
+- Apply the [repository source-comment rule](https://github.com/aurotrone/aurotrone/blob/main/AGENTS.md#design) to executable docs tooling. Preserve published examples and fence annotations such as `validate=false`.
 - Runtime floor changes: update support and history in `docs/install/node-compatibility.md` and `docs/install/bun-compatibility.md`.
 - Alphabetize services/providers in docs, UI and pickers except explicit runtime or discovery order.
 - Check whole JSON/JSON5 configs with `pnpm docs:check-config-examples`. Mark partial or legacy examples `validate=false`.
@@ -41,7 +41,7 @@ Keep durable operator docs private. Use ignored `docs/internal/` for scratch cop
 
 ## Maturity Scorecard Editing
 
-Use `claw-score`. Edit `taxonomy.yaml` and `qa/maturity-scores.yaml`, never generated pages. Run `pnpm maturity:render` then `pnpm maturity:check`. Keep `qa-evidence.json.scorecard` in Actions unless maintainers request a sanitized projection. Human overrides need a source-state PR with reasons and publishable evidence.
+Use `assistant-score`. Edit `taxonomy.yaml` and `qa/maturity-scores.yaml`, never generated pages. Run `pnpm maturity:render` then `pnpm maturity:check`. Keep `qa-evidence.json.scorecard` in Actions unless maintainers request a sanitized projection. Human overrides need a source-state PR with reasons and publishable evidence.
 
 ## Docs i18n
 

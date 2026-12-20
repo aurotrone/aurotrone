@@ -1,4 +1,4 @@
-import type { SystemAgentChatHistoryResult } from "@o/gateway-protocol";
+import type { SystemAgentChatHistoryResult } from "@aurotrone/gateway-protocol";
 /* @vitest-environment jsdom */
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.ts";

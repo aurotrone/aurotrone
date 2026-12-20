@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { afterEach, expect, it } from "vitest";
 import { declareAgentWorkspaceAccess } from "../agents/workspace-access.js";
 import {

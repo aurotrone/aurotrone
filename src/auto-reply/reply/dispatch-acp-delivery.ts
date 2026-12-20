@@ -1,7 +1,7 @@
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { hasOutboundReplyContent } from "o/plugin-sdk/reply-payload";
 import { createChannelReplyTransform } from "../../channels/message/reply-transform.js";
 import { logVerbose } from "../../globals.js";

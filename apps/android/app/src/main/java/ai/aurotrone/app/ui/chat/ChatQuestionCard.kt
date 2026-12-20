@@ -5,8 +5,8 @@ import ai.o.app.chat.ChatQuestionPrompt
 import ai.o.app.chat.ChatQuestionStatus
 import ai.o.app.gateway.Question
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawPrimaryButton
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroPrimaryButton
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -91,16 +91,16 @@ internal fun ChatQuestionCard(
 
   Surface(
     modifier = modifier.fillMaxWidth(),
-    shape = RoundedCornerShape(ClawTheme.radii.sheet),
-    color = ClawTheme.colors.surfaceRaised,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    shape = RoundedCornerShape(AuroTheme.radii.sheet),
+    color = AuroTheme.colors.surfaceRaised,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     Column(
       modifier = Modifier.padding(16.dp),
       verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
       prompt.record.message?.let { message ->
-        Text(text = remember(message) { questionMessageText(message) }, style = ClawTheme.type.body, color = ClawTheme.colors.text)
+        Text(text = remember(message) { questionMessageText(message) }, style = AuroTheme.type.body, color = AuroTheme.colors.text)
       }
       prompt.record.questions.forEach { question ->
         SecretStoreConsent(
@@ -139,27 +139,27 @@ private fun SecretStoreConsent(
   Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Text(
       text = nativeString("Requested by \$agent • \$session", prompt.record.agentId ?: nativeString("Unknown"), prompt.record.sessionKey ?: nativeString("Unknown")),
-      style = ClawTheme.type.caption,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.caption,
+      color = AuroTheme.colors.textMuted,
     )
     Text(
       text = nativeString("Stores \$name as \$kind", store.name, if (store.kind == "secret") nativeString("Protected secret") else nativeString("Agent-readable environment")),
-      style = ClawTheme.type.body,
-      color = ClawTheme.colors.text,
+      style = AuroTheme.type.body,
+      color = AuroTheme.colors.text,
     )
     store.reason?.takeIf { it.isNotEmpty() }?.let {
-      Text(text = it, style = ClawTheme.type.body, color = ClawTheme.colors.text)
+      Text(text = it, style = AuroTheme.type.body, color = AuroTheme.colors.text)
     }
     question.secretStoreExisting?.let { existing ->
       val updated = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(existing.updatedAtMs))
       Text(
         text = nativeString("Replaces \$name — last updated \$updated", store.name, updated),
-        style = ClawTheme.type.caption,
+        style = AuroTheme.type.caption,
         fontWeight = FontWeight.SemiBold,
-        color = ClawTheme.colors.danger,
+        color = AuroTheme.colors.danger,
       )
       existing.updatedBy?.let {
-        Text(text = nativeString("Updated by \$name", it), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+        Text(text = nativeString("Updated by \$name", it), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
       }
     }
     if (store.kind == "secret") {
@@ -168,16 +168,16 @@ private fun SecretStoreConsent(
         onValueChange = { value -> onDraftChanged { it.copy(secretStoreAllowedHostsText = value) } },
         modifier = Modifier.fillMaxWidth(),
         enabled = enabled,
-        label = { Text(nativeString("Allowed HTTPS hosts"), style = ClawTheme.type.body.copy(fontSize = LocalTextStyle.current.fontSize)) },
-        placeholder = { Text(nativeString("api.example.com, uploads.example.com"), style = ClawTheme.type.body) },
-        textStyle = ClawTheme.type.body,
+        label = { Text(nativeString("Allowed HTTPS hosts"), style = AuroTheme.type.body.copy(fontSize = LocalTextStyle.current.fontSize)) },
+        placeholder = { Text(nativeString("api.example.com, uploads.example.com"), style = AuroTheme.type.body) },
+        textStyle = AuroTheme.type.body,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
         maxLines = 4,
       )
       Text(
         text = nativeString("Exact hostnames only, separated by commas or spaces. Leave empty for config SecretRefs without proxy use."),
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
       )
     }
   }
@@ -191,9 +191,9 @@ private fun ChatQuestionSummary(
 ) {
   Surface(
     modifier = modifier.fillMaxWidth(),
-    shape = RoundedCornerShape(ClawTheme.radii.row),
-    color = ClawTheme.colors.surfaceRaised,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    shape = RoundedCornerShape(AuroTheme.radii.row),
+    color = AuroTheme.colors.surfaceRaised,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     Column(
       modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -203,14 +203,14 @@ private fun ChatQuestionSummary(
         Column {
           Text(
             text = question.header + ':',
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.text,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.text,
             fontWeight = FontWeight.SemiBold,
           )
           Text(
             text = terminalQuestionAnswer(prompt, question, status),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
         }
       }
@@ -229,12 +229,12 @@ private fun QuestionSection(
   Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Text(
       text = question.header.uppercase(),
-      style = ClawTheme.type.caption,
-      color = ClawTheme.colors.text,
+      style = AuroTheme.type.caption,
+      color = AuroTheme.colors.text,
       fontWeight = FontWeight.SemiBold,
     )
     if (showQuestionText) {
-      Text(text = question.question, style = ClawTheme.type.body, color = ClawTheme.colors.text)
+      Text(text = question.question, style = AuroTheme.type.body, color = AuroTheme.colors.text)
     }
     question.options.forEach { option ->
       val selected = (option.value ?: option.label) in draft.selectedOptions[question.questionId].orEmpty()
@@ -251,8 +251,8 @@ private fun QuestionSection(
             }
           },
         enabled = enabled,
-        shape = RoundedCornerShape(ClawTheme.radii.row),
-        color = if (selected) ClawTheme.colors.surfacePressed else ClawTheme.colors.surface,
+        shape = RoundedCornerShape(AuroTheme.radii.row),
+        color = if (selected) AuroTheme.colors.surfacePressed else AuroTheme.colors.surface,
       ) {
         Row(
           modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
@@ -265,9 +265,9 @@ private fun QuestionSection(
           }
           Spacer(Modifier.width(6.dp))
           Column(modifier = Modifier.weight(1f)) {
-            Text(text = option.label, style = ClawTheme.type.body, color = ClawTheme.colors.text)
+            Text(text = option.label, style = AuroTheme.type.body, color = AuroTheme.colors.text)
             option.description?.takeIf { it.isNotBlank() }?.let { description ->
-              Text(text = description, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+              Text(text = description, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
             }
           }
         }
@@ -303,8 +303,8 @@ private fun QuestionFooter(
   Row(verticalAlignment = Alignment.CenterVertically) {
     Text(
       text = questionCountdown(prompt.record.expiresAtMs, nowMs),
-      style = ClawTheme.type.caption,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.caption,
+      color = AuroTheme.colors.textMuted,
     )
     Spacer(Modifier.weight(1f))
     TextButton(
@@ -313,7 +313,7 @@ private fun QuestionFooter(
     ) {
       Text(nativeString("Skip"))
     }
-    ClawPrimaryButton(
+    AuroPrimaryButton(
       text =
         if (status == ChatQuestionStatus.Submitting && !prompt.skipping) {
           nativeString("Submitting…")
@@ -325,7 +325,7 @@ private fun QuestionFooter(
     )
   }
   prompt.errorText?.let { error ->
-    Text(text = error, style = ClawTheme.type.caption, color = ClawTheme.colors.danger)
+    Text(text = error, style = AuroTheme.type.caption, color = AuroTheme.colors.danger)
   }
 }
 

@@ -1,10 +1,10 @@
 import type { SessionInfo, SessionUpdate } from "@agentclientprotocol/sdk";
-import { toAcpSessionLineageMeta } from "@o/acp-core/session-lineage-meta";
-import { timestampMsToIsoString } from "@o/normalization-core/number-coercion";
+import { toAcpSessionLineageMeta } from "@aurotrone/acp-core/session-lineage-meta";
+import { timestampMsToIsoString } from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeFastMode,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { GatewayClient } from "../gateway/client.js";
 import type { GatewaySessionRow, SessionsListResult } from "../gateway/session-utils.js";
 import {

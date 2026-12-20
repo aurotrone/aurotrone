@@ -1,9 +1,9 @@
 import crypto from "node:crypto";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import {
   normalizeOptionalString,
   normalizeLowercaseStringOrEmpty,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { Type } from "typebox";
 import { readConnectPairingRequiredMessage } from "../../../packages/gateway-protocol/src/connect-error-details.js";
 import type { OConfig } from "../../config/types.o.js";

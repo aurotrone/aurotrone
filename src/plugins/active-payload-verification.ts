@@ -9,7 +9,7 @@ import { normalizePluginsConfig, resolveEffectiveEnableState } from "./config-st
 import { loadInstalledPluginIndex } from "./installed-plugin-index.js";
 import { createInstalledPluginOwnershipResolver } from "./installed-plugin-package-ownership.js";
 import {
-  resolveTrustedSourceLinkedOfficialClawHubInstall,
+  resolveTrustedSourceLinkedOfficialAuroHubInstall,
   resolveTrustedSourceLinkedOfficialNpmInstall,
 } from "./official-external-install-records.js";
 import {
@@ -69,11 +69,11 @@ export function filterRecordsToActive(params: {
       continue;
     }
     const officialNpm = resolveTrustedSourceLinkedOfficialNpmInstall({ pluginId, record })?.npmSpec;
-    const officialClawHub = resolveTrustedSourceLinkedOfficialClawHubInstall({
+    const officialAuroHub = resolveTrustedSourceLinkedOfficialAuroHubInstall({
       pluginId,
       record,
-    })?.clawhubSpec;
-    if (officialNpm || officialClawHub) {
+    })?.aurohubSpec;
+    if (officialNpm || officialAuroHub) {
       setPluginInstallRecordMapEntry(filtered, pluginId, record);
     }
   }

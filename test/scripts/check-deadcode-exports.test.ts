@@ -1052,7 +1052,7 @@ function other(lineageCompletion: typeof lineageWriter) {
 
   it("models retained updater named exports without fabricating private imports", () => {
     mockUpdaterBindings([
-      { module: "@o/fs-safe/path", symbol: "isPathInside" },
+      { module: "@aurotrone/fs-safe/path", symbol: "isPathInside" },
       { module: "src/infra/boundary-path.ts", symbol: "resolvePathViaExistingAncestorSync$1" },
     ]);
     const manifest = fs.readFileSync("package.json", "utf8");
@@ -1062,7 +1062,7 @@ function other(lineageCompletion: typeof lineageWriter) {
     expect(compiled).toMatch(
       /import \{ isPathInside as __updateCompatibilityConsumer\d+ \} from "@o\/fs-safe\/path";/u,
     );
-    expect(compiled).not.toContain('from "./@o/fs-safe/path"');
+    expect(compiled).not.toContain('from "./@aurotrone/fs-safe/path"');
     expect(compiled).toMatch(
       /import \{ resolvePathViaExistingAncestorSync as __updateCompatibilityConsumer\d+ \} from "\.\/src\/infra\/boundary-path\.ts";/u,
     );

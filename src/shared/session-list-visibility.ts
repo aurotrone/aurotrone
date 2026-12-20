@@ -1,7 +1,7 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { isSubagentSessionKey, parseAgentSessionKey } from "../sessions/session-key-utils.js";
 
 export function isSubagentSessionRow(

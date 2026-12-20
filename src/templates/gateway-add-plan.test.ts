@@ -33,7 +33,7 @@ async function readFixture(
   name = "workspace-agent",
 ): Promise<Extract<TemplateReadResult, { ok: true }>> {
   const source = await readTemplateManifestFile(
-    path.resolve(`src/templates/fixtures/${name}/CLAW.md`),
+    path.resolve(`src/templates/fixtures/${name}/AURO.md`),
   );
   if (!source.ok) {
     throw new Error(JSON.stringify(source.diagnostics));
@@ -44,8 +44,8 @@ async function readFixture(
 const trust = {
   riskAcknowledgementRequired: false,
   trustRecord: {
-    clawhubTrustDisposition: "clean" as const,
-    clawhubTrustCheckedAt: "2026-09-30T00:00:00.000Z",
+    aurohubTrustDisposition: "clean" as const,
+    aurohubTrustCheckedAt: "2026-09-30T00:00:00.000Z",
   },
 };
 
@@ -58,7 +58,7 @@ async function readGatewayPackageFixture(
     source: {
       ...source.source,
       kind: "package",
-      name: "@o/gateway-plan-fixture",
+      name: "@aurotrone/gateway-plan-fixture",
       integrityKind: "artifact",
     },
   };
@@ -587,7 +587,7 @@ describe("Gateway Template Add plan", () => {
         },
       ],
     });
-    expect(projected.manifestDisclosure?.source.packageName).toBe("@o/gateway-plan-fixture");
+    expect(projected.manifestDisclosure?.source.packageName).toBe("@aurotrone/gateway-plan-fixture");
     expect(projected.manifestDisclosure?.manifestJson).toContain("${STATUSPAGE_TOKEN}");
     const response = JSON.stringify({ ...projected, manifestDisclosure: undefined });
     expect(response).not.toContain(source.source.packageRoot);

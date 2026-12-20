@@ -5,11 +5,11 @@ import type {
   WorkboardPriority,
   WorkboardStatus,
   WorkboardTemplateId,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import type { GatewaySessionRow } from "../../api/types.ts";
 
-export * from "@o/workboard-contract";
-export type { WorkboardBoardSummary } from "@o/workboard-contract";
+export * from "@aurotrone/workboard-contract";
+export type { WorkboardBoardSummary } from "@aurotrone/workboard-contract";
 
 type WorkboardLifecycleState =
   | "unlinked"

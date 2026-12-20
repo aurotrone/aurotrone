@@ -27,12 +27,12 @@ const packageJson = JSON.stringify({
   name: "reader-package",
   version: "1.0.0",
   description: "Café",
-  aurotrone: { template: "CLAW.md" },
+  aurotrone: { template: "AURO.md" },
 });
 
 async function sourceFixture(kind: "package" | "manifest") {
   const root = tempDirs.make("o-template-source-");
-  const manifestPath = join(root, "CLAW.md");
+  const manifestPath = join(root, "AURO.md");
   const packagePath = join(root, "package.json");
   const manifest = ["---", manifestJson, "---", ""].join("\n");
   await writeFile(manifestPath, manifest);
@@ -111,7 +111,7 @@ describe("Template source reader", () => {
 
   it("reads an unpackaged Template directory without bypassing declared package metadata", async () => {
     const root = tempDirs.make("o-standalone-template-");
-    const source = join(root, "CLAW.md");
+    const source = join(root, "AURO.md");
     await writeFile(
       source,
       "---\nschemaVersion: 1\nagent:\n  id: researcher\n  name: Café\n---\nResearch carefully.\n",
@@ -129,7 +129,7 @@ describe("Template source reader", () => {
 
   it("rejects a body with a case-folded nested workspace collision", async () => {
     const root = tempDirs.make("o-template-markdown-soul-hierarchy-");
-    const manifestPath = join(root, "CLAW.md");
+    const manifestPath = join(root, "AURO.md");
     await writeFile(
       manifestPath,
       markdown(
@@ -160,7 +160,7 @@ describe("Template source reader", () => {
         name: "local:triage",
         version: "0.0.0-development",
         packageRoot: root,
-        manifestPath: join(root, "CLAW.md"),
+        manifestPath: join(root, "AURO.md"),
         integrityKind: "development-snapshot",
         integrity: "sha256:fixture",
         byteLength: 1,
@@ -177,10 +177,10 @@ describe("Template source reader", () => {
     expect(JSON.stringify(plan)).not.toContain("Portable soul");
   });
 
-  it("rejects a hardlinked CLAW.md before planning", async () => {
+  it("rejects a hardlinked AURO.md before planning", async () => {
     const root = tempDirs.make("o-template-markdown-hardlink-");
     const original = join(root, "original.md");
-    const manifestPath = join(root, "CLAW.md");
+    const manifestPath = join(root, "AURO.md");
     await writeFile(original, markdown("---\nPortable soul\n"), "utf8");
     await link(original, manifestPath);
 
@@ -202,7 +202,7 @@ describe("Template source reader", () => {
     "rejects HEARTBEAT.md that Add cannot import as cron scratch from $name",
     async ({ workspace }) => {
       const root = tempDirs.make("o-template-heartbeat-");
-      await writeFile(join(root, "CLAW.md"), markdown(`workspace:\n${workspace}---\n`));
+      await writeFile(join(root, "AURO.md"), markdown(`workspace:\n${workspace}---\n`));
       const heartbeat = join(root, "hb.md");
 
       await writeFile(heartbeat, Buffer.alloc(CRON_JOB_SCRATCH_MAX_BYTES, 0x61));

@@ -1,7 +1,7 @@
 import { base64urlToBytes, bytesToBase64url, utf8 } from "../bytes.js";
 import { sha256 } from "../crypto.js";
 import { canonicalize } from "../jcs.js";
-import { prepareClawBinding, signingPair, signature, type ClawBinding } from "./binding.js";
+import { prepareAuroBinding, signingPair, signature, type AuroBinding } from "./binding.js";
 import type { MlDsa87Verifier } from "./browser-device.js";
 import {
   verifyDiscoveryProjection,
@@ -14,12 +14,12 @@ import { prepareGrantSnapshot, type GrantInventory } from "./grant-snapshot.js";
 import { digest } from "./ownership.js";
 
 export type ResetPredecessor = Readonly<{
-  binding: ClawBinding;
+  binding: AuroBinding;
   bindingDigest: string;
   checkpoint: DiscoveryCheckpoint;
   route: DiscoveryRouteCheckpoint;
 }>;
-type ReplacementKeys = Pick<ClawBinding, "generation" | "rootPin" | "ownerKey" | "gatewayKey">;
+type ReplacementKeys = Pick<AuroBinding, "generation" | "rootPin" | "ownerKey" | "gatewayKey">;
 export type ResetSuccessor = ReplacementKeys & { grantDigest: string };
 export type ResetRequest = {
   current: ResetPredecessor;
@@ -35,7 +35,7 @@ export async function prepareResetSuccessor(
   inventory: GrantInventory,
   replacement: ReplacementKeys & { grantId: string; recoveryKey: string; scopeDigest: string },
 ): Promise<ResetSuccessor> {
-  const { accountId, clawId, role, ownerKey: oldOwner, gatewayKey: oldGateway } = current.binding;
+  const { accountId, auroId, role, ownerKey: oldOwner, gatewayKey: oldGateway } = current.binding;
   const { generation, rootPin, ownerKey, gatewayKey, grantId, recoveryKey, scopeDigest } =
     replacement;
   const keys = new Set([oldOwner, oldGateway, ownerKey, gatewayKey, recoveryKey]);
@@ -59,7 +59,7 @@ export async function prepareResetSuccessor(
   if (original.grantDigest !== oldDigest) {
     throw new Error("Stale reset inventory");
   }
-  const identity = { accountId, role, clawId, generation, rootPin, bindingDigest: null };
+  const identity = { accountId, role, auroId, generation, rootPin, bindingDigest: null };
   const { grantDigest } = await prepareGrantSnapshot(identity, {
     subjects: [
       {
@@ -99,7 +99,7 @@ function commitments(current: ResetPredecessor) {
   };
 }
 
-export async function prepareClawReset(request: ResetRequest) {
+export async function prepareAuroReset(request: ResetRequest) {
   const { audience, operationId, challenge } = request;
   const old = { ...request.current.binding };
   const before = commitments(request.current);
@@ -118,12 +118,12 @@ export async function prepareClawReset(request: ResetRequest) {
     throw new Error("Invalid reset operation or reused authority");
   }
   await checkPinnedBinding(old, before.bindingDigest);
-  const setup = await prepareClawBinding({
+  const setup = await prepareAuroBinding({
     kind: "setup",
     initial: {
       role: old.role,
       accountId: old.accountId,
-      clawId: old.clawId,
+      auroId: old.auroId,
       hostname: old.hostname,
       generation,
       rootPin,

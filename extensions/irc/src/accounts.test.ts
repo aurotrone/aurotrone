@@ -13,12 +13,12 @@ describe("listIrcAccountIds", () => {
   it("keeps the implicit default account when named accounts are added to top-level connection config", () => {
     const cfg = asConfig({
       host: "irc.example.com",
-      nick: "claw",
+      nick: "auro",
       accounts: {
         work: {
           enabled: false,
           host: "irc-work.example.com",
-          nick: "claw-work",
+          nick: "auro-work",
         },
       },
     });
@@ -117,7 +117,7 @@ describe("resolveIrcAccount", () => {
 
     const cfg = asConfig({
       host: "irc.example.com",
-      nick: "claw",
+      nick: "auro",
       passwordFile: passwordLink,
     });
 
@@ -141,7 +141,7 @@ describe("resolveIrcAccount", () => {
 
     const cfg = asConfig({
       host: "irc.example.com",
-      nick: "claw",
+      nick: "auro",
       nickserv: {
         passwordFile: passwordLink,
       },
@@ -167,7 +167,7 @@ describe("resolveIrcAccount", () => {
         accounts: {
           work: {
             host: "irc.example.com",
-            nick: "claw",
+            nick: "auro",
             password: "test-password",
             passwordFile,
           },
@@ -186,7 +186,7 @@ describe("resolveIrcAccount", () => {
     const account = resolveIrcAccount({
       cfg: asConfig({
         host: "irc.example.com",
-        nick: "claw",
+        nick: "auro",
         nickserv: {
           service: "NickServ",
         },

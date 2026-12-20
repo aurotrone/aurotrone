@@ -220,9 +220,9 @@ test("reuses npm tarballs across isolated same-commit package installs", async (
     dependencies: { "@openai/codex-win32-x64": `${origin}/codex.tgz` },
   };
   write(source, "package.json", manifest);
-  write(source, "extensions/codex/package.json", { name: "@o/codex" });
+  write(source, "extensions/codex/package.json", { name: "@aurotrone/codex" });
   write(source, "scripts/lib/official-external-plugin-catalog.json", {
-    entries: [{ name: "@o/codex" }],
+    entries: [{ name: "@aurotrone/codex" }],
   });
   execFileSync("git", ["init", "--quiet", source]);
   execFileSync("git", ["-C", source, "-c", "user.name=Fixture", "-c",

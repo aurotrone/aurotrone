@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import { parse } from "yaml";
 import { runAuthFixture } from "./ci-checkout-auth.test-support.js";

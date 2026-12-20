@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { AgentMessage } from "../../types.js";
 
 export type ToolCallLike = { id: string; name?: string };

@@ -8,7 +8,7 @@ const AUROTRONE_ID = {
   issuerUrl: ISSUER,
   clientId: "control-ui",
   discoveryUrl: DISCOVERY,
-  loaderDomain: "claws.example.test",
+  loaderDomain: "auros.example.test",
 };
 
 // mock-isolation: profile storage has its own tests; this file proves which binding the
@@ -149,13 +149,13 @@ afterAll(() => {
 const config = { gateway: { oId: { ...AUROTRONE_ID } } };
 const live = new Set<Client>();
 const service = {
-  checkClawName: vi.fn(async () => ({
+  checkAuroName: vi.fn(async () => ({
     name: "lab",
     accountTag: "e61zr",
-    hostname: "lab-e61zr.claws.example.test",
+    hostname: "lab-e61zr.auros.example.test",
     available: true,
   })),
-  prepareLink: vi.fn(async () => ({ claw_id: "c1", hostname: "lab-e61zr.claws.example.test" })),
+  prepareLink: vi.fn(async () => ({ auro_id: "c1", hostname: "lab-e61zr.auros.example.test" })),
   commitLink: vi.fn(
     async (
       _channel: unknown,
@@ -177,7 +177,7 @@ const service = {
   recordVerifiedAccount: vi.fn(async () => {}),
   prepareOwnerClientCheck: vi.fn(async (channel: unknown) => () => channel === "local_operator"),
   isOwnerClient: vi.fn(async (channel: unknown) => channel === "local_operator"),
-  linkSummary: vi.fn(async () => ({ linked: true, clawId: "c1" })),
+  linkSummary: vi.fn(async () => ({ linked: true, auroId: "c1" })),
   linkStatus: vi.fn(async () => ({
     linked: true,
     publication: { state: "failed", code: "needs_link_code" },
@@ -254,7 +254,7 @@ describe("Turn on remote access over a personal sign-in", () => {
       ok: true,
       payload: { linked: true, profileLink: "linked", publication: { state: "published" } },
     });
-    expect(service.checkClawName).toHaveBeenCalledWith("local_operator", expect.anything());
+    expect(service.checkAuroName).toHaveBeenCalledWith("local_operator", expect.anything());
     expect(service.prepareLink).toHaveBeenCalledWith("local_operator", expect.anything());
     expect(service.commitLink).toHaveBeenCalledWith(
       "local_operator",
@@ -310,7 +310,7 @@ describe("Turn on remote access over a personal sign-in", () => {
     );
   });
 
-  it("keeps the claw linked but reports why the profile was not linked", async () => {
+  it("keeps the auro linked but reports why the profile was not linked", async () => {
     const josh = admin();
     for (const presented of [undefined, idToken({ iss: ISSUER, aud: "control-ui", sub: "x" })]) {
       expect(await authority(josh, { ...commitParams, idToken: presented })).toMatchObject({
@@ -410,7 +410,7 @@ describe("Turn on remote access over a personal sign-in", () => {
     expect(
       await authority(client as Client, { action: "publish", enrollmentCode: "c" }),
     ).toMatchObject({ ok: false, code: "not_owner" });
-    expect(service.checkClawName).not.toHaveBeenCalled();
+    expect(service.checkAuroName).not.toHaveBeenCalled();
     expect(service.prepareLink).not.toHaveBeenCalled();
     expect(service.commitLink).not.toHaveBeenCalled();
     expect(service.publish).not.toHaveBeenCalled();
@@ -421,7 +421,7 @@ describe("Turn on remote access over a personal sign-in", () => {
     }
   });
 
-  it("keeps Move to new keys on the computer that runs the claw", async () => {
+  it("keeps Move to new keys on the computer that runs the auro", async () => {
     for (const action of ["rebind_prepare", "rebind_commit", "rebind_cancel"]) {
       expect(await authority(admin(), { action })).toMatchObject({
         ok: false,

@@ -14,7 +14,7 @@ Adds video generation provider support.
 
 ## Distribution
 
-- Package: `@o/alibaba-provider`
+- Package: `@aurotrone/alibaba-provider`
 - Install route: included in Aurotrone
 
 ## Surface

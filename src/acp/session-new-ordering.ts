@@ -1,5 +1,5 @@
 import type { AnyMessage, JsonRpcId } from "@agentclientprotocol/sdk";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 
 const SESSION_ESTABLISHING_METHODS = new Set(["session/load", "session/resume"]);
 

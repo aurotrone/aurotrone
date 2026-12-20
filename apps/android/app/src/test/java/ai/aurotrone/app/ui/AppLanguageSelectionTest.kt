@@ -7,7 +7,7 @@ import ai.o.app.SecurePrefs
 import ai.o.app.currentAppLanguage
 import ai.o.app.i18n.NativeStringResources
 import ai.o.app.setAppLanguage
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableStateOf
@@ -144,7 +144,7 @@ class AppLanguageSelectionTest {
   private fun showAppearance() {
     composeRule.setContent {
       if (mounted.value) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           SettingsDetailScreen(viewModel = model, route = SettingsRoute.Appearance, onBack = {})
         }
       }

@@ -1,5 +1,5 @@
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeBuiltInProviderModelId } from "@o/model-catalog-core/provider-model-id-normalization";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeBuiltInProviderModelId } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
 import { stripRedundantProviderPrefix } from "../shared/model-key.js";
 
 export type CompiledModelAllowlist = ReturnType<typeof compileModelAllowlist>;

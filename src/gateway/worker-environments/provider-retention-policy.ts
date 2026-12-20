@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { WorkerProfile, WorkerProvider } from "../../plugins/types.js";
 import {
   requireWorkerRetentionPolicy,

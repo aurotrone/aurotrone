@@ -1,4 +1,4 @@
-import type { Model } from "@o/llm-core";
+import type { Model } from "@aurotrone/llm-core";
 import { describe, expect, it } from "vitest";
 import { makeProviderModel } from "../../ai/src/providers/provider-model.test-support.js";
 import { resolveAgentReasoningOption } from "./reasoning.js";

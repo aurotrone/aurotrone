@@ -1,4 +1,4 @@
-import type { MediaKind } from "@o/media-core/constants";
+import type { MediaKind } from "@aurotrone/media-core/constants";
 import type { ChatAppContextAttachment } from "../../../../packages/gateway-protocol/src/chat-app-context.js";
 import type { ChatWorkContext } from "../../../../packages/gateway-protocol/src/chat-work-context.js";
 import type { ChatAttachment, ChatQueueItem, HumanMention } from "../../lib/chat/chat-types.ts";

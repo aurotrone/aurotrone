@@ -14,7 +14,7 @@ const temps = useAutoCleanupTempDirTracker(afterEach);
 const version = "2026.9.5";
 const sourceSha = "a".repeat(40);
 const pkg = (packageName: string) => ({ packageName, version });
-const corePackages = [pkg("@o/ai"), pkg("@o/gateway-protocol")];
+const corePackages = [pkg("@aurotrone/ai"), pkg("@aurotrone/gateway-protocol")];
 const npmOptions = { version, npmDistTag: "latest", plugins: [] };
 const distTags = (latest: string, beta = latest) => ({ latest, beta });
 function registry(name: string, versions = [version], tags = distTags(version)) {
@@ -43,7 +43,7 @@ function workflowRun(id: number, status: string, display_title: string, run_atte
     display_title,
     run_attempt,
     event: "workflow_dispatch",
-    html_url: `https://github.com/o/o/actions/runs/${id}`,
+    html_url: `https://github.com/aurotrone/aurotrone/actions/runs/${id}`,
   };
 }
 const runInventory = (
@@ -58,7 +58,7 @@ const pluginOptions = {
     {
       extensionId: "example",
       packageDir: "extensions/example",
-      packageName: "@o/example",
+      packageName: "@aurotrone/example",
       version,
       channel: "stable",
       publishTag: "latest",
@@ -112,12 +112,12 @@ describe("release publication state", () => {
         vi.fn(async (input: string) =>
           input.endsWith(`/${version}`)
             ? new Response("{}", { status: 404 })
-            : registry("@o/example", versions, distTags(latest, beta)),
+            : registry("@aurotrone/example", versions, distTags(latest, beta)),
         ),
       );
       const result = await observeReleaseNpmState(pluginOptions);
       expectGate(result.gates, {
-        id: "npm.package.@o/example",
+        id: "npm.package.@aurotrone/example",
         status: published === 1 ? "WARN" : "FAIL",
         ...(message
           ? { message: expect.stringContaining(message) }
@@ -170,12 +170,12 @@ describe("release publication state", () => {
     writeJsonFile(join(rootDir, "package.json"), {
       name: "aurotrone",
       version,
-      dependencies: { "@o/ai": version },
+      dependencies: { "@aurotrone/ai": version },
     });
     writePublishablePluginFixture(rootDir, { version, publishTo: "both" });
     const writePackage = (name: string, packageVersion = version, publishToNpm?: boolean) =>
       writeJsonFile(join(rootDir, `packages/${name}/package.json`), {
-        name: `@o/${name}`,
+        name: `@aurotrone/${name}`,
         version: packageVersion,
         ...(publishToNpm === undefined ? {} : { aurotrone: { release: { publishToNpm } } }),
       });
@@ -200,8 +200,8 @@ describe("release publication state", () => {
     expect(packages.corePackages).toEqual(corePackages);
     expect(packages).toMatchObject({
       version,
-      npmPlugins: [pkg("@o/demo-plugin")],
-      clawhubPlugins: [pkg("@o/demo-plugin")],
+      npmPlugins: [pkg("@aurotrone/demo-plugin")],
+      aurohubPlugins: [pkg("@aurotrone/demo-plugin")],
     });
     expect(() => readPackages(sourceSha)).toThrow(`git fetch --no-tags origin ${sourceSha}`);
   });
@@ -268,7 +268,7 @@ function observeRuns(params: { workflow: string; title?: string; log?: string; c
 describe("release concurrency observations", () => {
   it.each([
     {
-      title: `ClawHub registry update [v${version}]`,
+      title: `AuroHub registry update [v${version}]`,
       branch: "release-publish/aaaaaaaaaaaa-123",
       status: "PASS",
     },
@@ -277,9 +277,9 @@ describe("release concurrency observations", () => {
       branch: "release-publish/aaaaaaaaaaaa-123",
       status: "FAIL",
     },
-    { title: `ClawHub registry update [v${version}]`, branch: "main", status: "FAIL" },
+    { title: `AuroHub registry update [v${version}]`, branch: "main", status: "FAIL" },
   ])(
-    "excludes only protected detached ClawHub owners: $title on $branch",
+    "excludes only protected detached AuroHub owners: $title on $branch",
     ({ title, branch, status }) => {
       const runGh = vi.fn((args: string[]) => {
         const endpoint = args[1] ?? "";
@@ -312,7 +312,7 @@ describe("release concurrency observations", () => {
         id: `concurrency.o-release-publish.yml.${status === "PASS" ? "clear" : "123"}`,
         status,
       });
-      expect(runGh.mock.calls.some(([args]) => args[1]?.includes("/plugin-clawhub-"))).toBe(false);
+      expect(runGh.mock.calls.some(([args]) => args[1]?.includes("/plugin-aurohub-"))).toBe(false);
       if (status === "PASS") {
         expect(runGh.mock.calls.some(([args]) => args[1]?.includes("/actions/runs/123/"))).toBe(
           false,
@@ -374,7 +374,7 @@ describe("release concurrency observations", () => {
       draft: false,
       prerelease: false,
       tag_name: `v${version}`,
-      html_url: `https://github.com/o/o/releases/tag/v${version}`,
+      html_url: `https://github.com/aurotrone/aurotrone/releases/tag/v${version}`,
       target_commitish: sourceSha,
       body: "Published release notes",
       assets: [{ name: "dependency-evidence.zip" }],

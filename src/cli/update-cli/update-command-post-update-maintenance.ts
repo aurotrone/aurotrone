@@ -1,5 +1,5 @@
 import path from "node:path";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import {
   findServiceOwnershipRefusal,
   hasGatewayServiceStopUnsafeError,

@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { chromium, type CDPSession, type Page } from "playwright";
 import { buildSandboxHostPath } from "../src/agents/sandbox-host.ts";
 import { createControlUiE2eArtifactDir } from "../ui/src/test-helpers/control-ui-e2e-artifacts.ts";
@@ -647,7 +647,7 @@ try {
                 "link-providers": { A: 100, B: 30 },
                 "link-metadata": { A: 100, B: 30 },
                 "ci-pairs": { A: 100, B: 30 },
-                "clawhub-cards": { A: 100, B: 30 },
+                "aurohub-cards": { A: 100, B: 30 },
               },
               publications: 20,
               nativeResourceWork: {
@@ -655,7 +655,7 @@ try {
                 "link-providers": "20 native child-list mutation batches in A",
                 "link-metadata": "20 replay request events; two actual panel producers",
                 "ci-pairs": "20 native A Gateway snapshots",
-                "clawhub-cards": "20 native A Gateway snapshots",
+                "aurohub-cards": "20 native A Gateway snapshots",
                 idle: "No deliberate publication; three native-clock seconds",
               },
               note: "Extra benchmark-only entry changes the build graph; compare identical entry builds and measure shipping bytes separately.",
@@ -1289,14 +1289,14 @@ try {
                 "link-providers",
                 "link-metadata",
                 "ci-pairs",
-                "clawhub-cards",
+                "aurohub-cards",
               ].includes(scenario.projectionFamily);
               const method =
                 scenario.projectionFamily === "board-pins"
                   ? "board.get"
                   : scenario.projectionFamily === "ci-pairs"
                     ? "controlUi.sessionPullRequests.checks"
-                    : scenario.projectionFamily === "clawhub-cards"
+                    : scenario.projectionFamily === "aurohub-cards"
                       ? "plugins.catalog.get"
                       : resourceFamily
                         ? "forge.detail"

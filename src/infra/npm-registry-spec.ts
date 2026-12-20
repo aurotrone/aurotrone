@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { prerelease as parseSemverPrerelease, valid as validSemver } from "semver";
 import {
   compareOReleaseVersions,

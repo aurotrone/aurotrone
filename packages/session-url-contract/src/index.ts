@@ -1,5 +1,5 @@
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import {
   controlUiSessionSlug,
   DEFAULT_MAIN_KEY,

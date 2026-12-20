@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/plugin-entry";
 import { createProviderUsageFetch, makeResponse } from "o/plugin-sdk/test-env";
 import { oversizedJsonResponse } from "o/plugin-sdk/test-fixtures";

@@ -78,7 +78,7 @@ Basic non-interactive creation uses the local Gateway while it is running and ne
 
 `--role` works in interactive and non-interactive creation, including `--json`.
 Bundled roles are [Template sources](/cli/templates): each role directory contains a
-`CLAW.md` manifest with identity and `SOUL.md` content, plus its operating
+`AUROTRONE.md` manifest with identity and `SOUL.md` content, plus its operating
 program in `workspace/AGENTS.md`. Available roles:
 
 | Role          | Title          | Purpose                                                              |

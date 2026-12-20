@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { listNodeTestConfigFiles } from "../../scripts/lib/ci-node-test-inventory.mts";
 import * as inventories from "../../scripts/lib/ci-node-test-inventory.mts";

@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 
 type NetworkModeBlockReason = "host" | "container_namespace_join" | "podman_host_loopback";
 

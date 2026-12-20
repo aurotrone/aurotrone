@@ -1,8 +1,8 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import { afterEach, describe, expect, it } from "vitest";
 import { createControlUiE2eArtifactDir } from "../../../../ui/src/test-helpers/control-ui-e2e-artifacts.js";

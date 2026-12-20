@@ -16,7 +16,7 @@ export type JoinTarget =
   | { role: "member"; accountId: string; label: string }
   | { role: "node"; description: NodeDescription };
 export type JoinRequest = {
-  clawId: string;
+  auroId: string;
   generation: string;
   bindingDigest: string;
   inviteId: string;
@@ -42,9 +42,9 @@ function valid(input: unknown): input is JoinRequest {
   if (!record(input) || Object.keys(input).length !== 7) {
     return false;
   }
-  const { clawId, generation, bindingDigest, inviteId, peerKey, keys, target } = input;
+  const { auroId, generation, bindingDigest, inviteId, peerKey, keys, target } = input;
   if (
-    !text(clawId) ||
+    !text(auroId) ||
     !text(generation) ||
     !text(inviteId) ||
     !binary(bindingDigest) ||
@@ -70,7 +70,7 @@ export function joinSigningContext(request: JoinRequest): BrowserDeviceContext {
     throw new Error("Invalid Aurotrone ID join request");
   }
   return {
-    clawId: request.clawId,
+    auroId: request.auroId,
     generation: request.generation,
     role: request.target.role,
     purpose: "enroll",

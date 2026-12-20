@@ -1383,7 +1383,7 @@ describe("doctor health contributions", () => {
           installedVersion: "2026.5.30-beta.1",
           gatewayVersion: "2026.6.1",
           source: "npm" as const,
-          spec: "@o/codex@2026.5.30-beta.1",
+          spec: "@aurotrone/codex@2026.5.30-beta.1",
         },
       ],
     };
@@ -1439,7 +1439,7 @@ describe("doctor health contributions", () => {
       },
     });
     expect(fetchNpmPackageTargetStatus).toHaveBeenCalledWith({
-      packageName: "@o/codex",
+      packageName: "@aurotrone/codex",
       target: "2026.6.1",
     });
     expect(mocks.gatherDaemonStatus).toHaveBeenCalledWith({

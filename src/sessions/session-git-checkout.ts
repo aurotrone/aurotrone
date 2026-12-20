@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isPathInside } from "@o/fs-safe/path";
+import { isPathInside } from "@aurotrone/fs-safe/path";
 import { runGit } from "../agents/worktrees/git.js";
 import { createGitCommandError, normalizeGitPathForFilesystem } from "../infra/git-exec.js";
 import type { GitCheckoutComparison, GitCheckoutLocation } from "../infra/git-read-operations.js";

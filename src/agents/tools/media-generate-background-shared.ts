@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { formatErrorMessage as formatToolErrorMessage } from "@o/normalization-core/error-coercion";
-import { computeBackoffSchedule, sleepWithAbort } from "@o/retry";
+import { formatErrorMessage as formatToolErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { computeBackoffSchedule, sleepWithAbort } from "@aurotrone/retry";
 import { getRuntimeConfig } from "../../config/config.js";
 import { resolveSessionStorePathCore } from "../../config/sessions/paths.js";
 import { readSessionEntryReadOnlyInWorker } from "../../config/sessions/session-entry-read-runtime.js";

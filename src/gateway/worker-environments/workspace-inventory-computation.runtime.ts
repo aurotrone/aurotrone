@@ -1,7 +1,7 @@
 import { createReadStream, lstatSync, readlinkSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { root as fsRoot } from "../../infra/fs-safe.js";
 import { requestGitWorkerEffect } from "../../infra/git-worker-context.js";
 import { hasNodeErrorCode } from "../../infra/path-guards.js";

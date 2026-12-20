@@ -12,7 +12,7 @@ const packageName = "@acme/demo-agent";
 
 async function invalidManifestRegistry(tempDirs: { make(prefix: string): string }) {
   const { root } = await cliTestHelpers.writePackageFixture(tempDirs);
-  const manifestPath = join(root, "CLAW.md");
+  const manifestPath = join(root, "AURO.md");
   const manifest = JSON.parse((await readFile(manifestPath, "utf8")).split("---")[1]!);
   manifest.skills = [];
   manifest["evil\u202ekey\u009b31m"] = true;

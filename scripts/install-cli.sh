@@ -1217,7 +1217,7 @@ install_o() {
 
 install_o_from_git() {
   local repo_dir="$1"
-  local repo_url="https://github.com/o/o.git"
+  local repo_url="https://github.com/aurotrone/aurotrone.git"
   local fresh_checkout=0
 
   if [[ -z "$repo_dir" ]]; then
@@ -1314,9 +1314,9 @@ install_o_from_git() {
 }
 
 gateway_service_refresh_scope() {
-  local claw="$1"
+  local auro="$1"
 
-  { "$claw" gateway status --json 2>/dev/null || true; } | "${PREFIX}/tools/node/bin/node" -e '
+  { "$auro" gateway status --json 2>/dev/null || true; } | "${PREFIX}/tools/node/bin/node" -e '
 const fs = require("node:fs");
 const path = require("node:path");
 const [prefix, gitDir] = process.argv.slice(1);
@@ -1373,15 +1373,15 @@ if (service?.loaded !== true) {
 }
 
 refresh_gateway_service_if_loaded() {
-  local claw="${PREFIX}/bin/o" refresh_output scope port
+  local auro="${PREFIX}/bin/o" refresh_output scope port
   local install_args=(gateway install --force)
-  if [[ ! -x "$claw" ]]; then
+  if [[ ! -x "$auro" ]]; then
     return 0
   fi
 
-  read -r scope port <<<"$(gateway_service_refresh_scope "$claw" || echo unknown)"
+  read -r scope port <<<"$(gateway_service_refresh_scope "$auro" || echo unknown)"
   if [[ "$scope" == inactive ]]; then
-    if ! can_refresh_stopped_gateway "$claw"; then
+    if ! can_refresh_stopped_gateway "$auro"; then
       emit_json step name gateway-service status skip reason stage-unavailable
       return 0
     fi
@@ -1402,7 +1402,7 @@ refresh_gateway_service_if_loaded() {
     install_args+=(--port "$port")
   fi
 
-  if ! refresh_output="$({ set +x; "$claw" "${install_args[@]}"; } 2>&1 | sed -n -e 's/^Replacing unsupported Gateway service Node .*; refreshing the install\.$/node-runtime-replaced/p' -e 's/^Replacing missing Gateway service Node .*; refreshing the install\.$/node-runtime-replaced/p' -e 's/.*SERVICE_DEFINITION_SEALED:.*/ask the privileged deployment owner to manually repair it/p' -e 's/.*SERVICE_DEFINITION_UNKNOWN:.*/inspect service-definition access and manually repair it/p')"; then
+  if ! refresh_output="$({ set +x; "$auro" "${install_args[@]}"; } 2>&1 | sed -n -e 's/^Replacing unsupported Gateway service Node .*; refreshing the install\.$/node-runtime-replaced/p' -e 's/^Replacing missing Gateway service Node .*; refreshing the install\.$/node-runtime-replaced/p' -e 's/.*SERVICE_DEFINITION_SEALED:.*/ask the privileged deployment owner to manually repair it/p' -e 's/.*SERVICE_DEFINITION_UNKNOWN:.*/inspect service-definition access and manually repair it/p')"; then
     refresh_output="$(printf '%s\n' "$refresh_output" | sed '/^node-runtime-replaced$/d')"
     if [[ -n "$refresh_output" ]]; then
       emit_json step name gateway-service status warn reason definition-mutation-denied
@@ -1425,7 +1425,7 @@ refresh_gateway_service_if_loaded() {
 
 
   if [[ "$scope" != inactive ]]; then
-    "$claw" gateway status --json >/dev/null 2>&1 || true
+    "$auro" gateway status --json >/dev/null 2>&1 || true
   fi
   emit_json step name gateway-service status ok
 }
@@ -1548,9 +1548,9 @@ main() {
     echo "  For future shells, check your shell startup file."
 
     if [[ "$RUN_ONBOARD" -eq 0 || "$RUNTIME_ONLY" -eq 1 ]]; then
-      local quoted_claw=""
-      printf -v quoted_claw '%q' "${bin_dir}/o"
-      echo "Run ${quoted_claw} onboard to finish setup."
+      local quoted_auro=""
+      printf -v quoted_auro '%q' "${bin_dir}/o"
+      echo "Run ${quoted_auro} onboard to finish setup."
     fi
   fi
   log "Support: https://community.o.ai/"
@@ -1561,9 +1561,9 @@ main() {
 
     "${PREFIX}/bin/o" onboard <>"$onboard_tty" >&0
   elif [[ "$RUN_ONBOARD" -eq 1 && "$RUNTIME_ONLY" -eq 0 ]]; then
-    local quoted_claw=""
-    printf -v quoted_claw '%q' "${bin_dir}/o"
-    printf '%s\n' "No terminal available; run ${quoted_claw} onboard to finish setup." >&2
+    local quoted_auro=""
+    printf -v quoted_auro '%q' "${bin_dir}/o"
+    printf '%s\n' "No terminal available; run ${quoted_auro} onboard to finish setup." >&2
   fi
 }
 

@@ -22,7 +22,7 @@ markdown body.
   <Card title="Skills config" href="/tools/skills-config" icon="gear">
     Full `skills.*` config schema and agent allowlists.
   </Card>
-  <Card title="ClawHub" href="/clawhub" icon="cloud">
+  <Card title="AuroHub" href="/aurohub" icon="cloud">
     Browse and install community skills.
   </Card>
 </CardGroup>
@@ -80,7 +80,7 @@ the node. Restart the node host after changing them. See
 On a shared Gateway, signed-in operators can keep a personal skill library without
 permission to change workspace skills or Gateway configuration. Open
 **Plugins → Skills → My skills** to create a skill, import a `SKILL.md` or ZIP
-bundle, or add one from ClawHub. You can also ask the agent, which uses its
+bundle, or add one from AuroHub. You can also ask the agent, which uses its
 `skill_library` tool; ask explicitly to use the new revision in the current session
 or to share it.
 
@@ -233,7 +233,7 @@ Use $github and $release_notes to summarize this change for the release.
 </Steps>
 
 Tell the model _what_ to do, not how to be an AI. If the skill uses `exec`, do not let
-untrusted input inject commands. Check [clawhub.ai](https://clawhub.ai) before building
+untrusted input inject commands. Check [aurohub.ai](https://aurohub.ai) before building
 from scratch.
 
 <a id="skillmd-format" />
@@ -296,7 +296,7 @@ If a skill is installed but missing for an agent, run
 [`aurotrone skills check`](/cli/skills#commands).
 
 <Note>
-  Aurotrone does not read the pre-July 2026 `metadata.clawdbot` block. Rename it
+  Aurotrone does not read the pre-July 2026 `metadata.aurotrone` block. Rename it
   to `metadata.aurotrone`. Until you do, its gates and installer hints are ignored.
 </Note>
 
@@ -377,9 +377,9 @@ aurotrone skills workshop restore hello-world
 
 See [`aurotrone skills workshop`](/cli/skills#skill-workshop) for every option.
 
-## Installing from ClawHub
+## Installing from AuroHub
 
-[ClawHub](https://clawhub.ai) is the public skills registry.
+[AuroHub](https://aurohub.ai) is the public skills registry.
 
 | Action                             | Command                                                |
 | ---------------------------------- | ------------------------------------------------------ |
@@ -393,27 +393,27 @@ See [`aurotrone skills workshop`](/cli/skills#skill-workshop) for every option.
 | Update all shared managed skills   | `aurotrone skills update --all --global`                |
 | Verify a skill's trust envelope    | `aurotrone skills verify @owner/<slug>`                 |
 | Print the generated Skill Card     | `aurotrone skills verify @owner/<slug> --card`          |
-| Publish / sync via ClawHub CLI     | `clawhub sync --all`                                   |
+| Publish / sync via AuroHub CLI     | `aurohub sync --all`                                   |
 
 - Installs go to the workspace `skills/` directory. `--global` installs to
   `~/.aurotrone/skills` for all local agents, subject to allowlists.
 - Git and local installs expect `SKILL.md` at the source root. `--as <slug>` overrides the
-  name. `aurotrone skills update` covers ClawHub installs only; reinstall Git or local
+  name. `aurotrone skills update` covers AuroHub installs only; reinstall Git or local
   sources to refresh them.
-- ClawHub tracking uses `.clawhub/lock.json` in the workspace and `.clawhub/origin.json` in
-  each skill. Rename a pre-July 2026 `.clawdhub` directory to `.clawhub` before updating,
+- AuroHub tracking uses `.aurohub/lock.json` in the workspace and `.aurohub/origin.json` in
+  each skill. Rename a pre-July 2026 `.aurodhub` directory to `.aurohub` before updating,
   and merge any existing metadata.
-- `verify` checks the `clawhub.skill.verify.v1` trust envelope and exits non-zero on
-  failure. ClawHub pages also show scan results; publishers can request a rescan with
-  `clawhub skill rescan @owner/<slug>`.
+- `verify` checks the `aurohub.skill.verify.v1` trust envelope and exits non-zero on
+  failure. AuroHub pages also show scan results; publishers can request a rescan with
+  `aurohub skill rescan @owner/<slug>`.
 - Gateway clients can install a private zip with `skills.upload.begin`,
   `skills.upload.chunk`, and `skills.upload.commit`, then
   `skills.install({ source: "upload", ... })`. This requires
   `skills.install.allowUploadedArchives: true`.
 
-<a id="publishing-to-clawhub" />
+<a id="publishing-to-aurohub" />
 
-### Publish to ClawHub
+### Publish to AuroHub
 
 <a id="ensure-your-skillmd-is-complete" />
 
@@ -421,15 +421,15 @@ Set `name`, `description`, any `metadata.aurotrone` gating fields, and optionall
 `homepage`. Then:
 
 ```bash
-npm i -g clawhub
-clawhub login
-clawhub skill publish ./path/to/hello-world
+npm i -g aurohub
+aurohub login
+aurohub skill publish ./path/to/hello-world
 ```
 
 Add `--version <version>` or `--owner <owner>` to override the inferred values. An owner is
 a publisher handle such as `@alice` or `@your-org`. Publishing for an organization needs the
 `owner`, `admin`, or `publisher` role. See
-[ClawHub — Publishing](/clawhub/publishing) and [ClawHub CLI](/clawhub/cli).
+[AuroHub — Publishing](/aurohub/publishing) and [AuroHub CLI](/aurohub/cli).
 
 ## Security
 
@@ -476,7 +476,7 @@ Skills that do not fit in the prompt stay available through these tools:
 | `skills_read({ name })`               | Loads the complete `SKILL.md` with its location. Instructions omitted from the prompt directory are limited to 256 KiB and rejected if larger.                               |
 | `skills_read({ name, relativePath })` | Reads a companion file relative to `SKILL.md`, for example `references/workflow.md`. Local Gateway skills only; UTF-8 text up to 256 KiB.                                    |
 
-- **Scope:** search covers the session's eligible skills, not ClawHub. It does not install
+- **Scope:** search covers the session's eligible skills, not AuroHub. It does not install
   skills or grant permission to run their commands.
 - **Policy:** a `read` grant also permits `skills_read`. An explicit `skills_read` denial
   wins. When reads are denied, search uses metadata only.
@@ -516,7 +516,7 @@ skills. Run `aurotrone skills check` to see the result.
   <Card title="Slash commands" href="/tools/slash-commands" icon="terminal">
     How skill slash commands are registered and routed.
   </Card>
-  <Card title="ClawHub" href="/clawhub" icon="cloud">
+  <Card title="AuroHub" href="/aurohub" icon="cloud">
     Browse and publish skills on the public registry.
   </Card>
   <Card title="Plugins" href="/tools/plugin" icon="plug">

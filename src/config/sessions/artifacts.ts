@@ -1,4 +1,4 @@
-import { timestampMsToIsoFileStamp } from "@o/normalization-core/number-coercion";
+import { timestampMsToIsoFileStamp } from "@aurotrone/normalization-core/number-coercion";
 import { escapeRegExp } from "../../shared/regexp.js";
 import {
   hasArchiveSuffix,

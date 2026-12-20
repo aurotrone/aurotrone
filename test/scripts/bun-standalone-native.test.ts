@@ -707,13 +707,13 @@ console.log("full-ws loaded without node_modules");
     const pluginB = path.join(root, "dist/extensions/b");
     writeManifest(
       {
-        name: "@o/a",
+        name: "@aurotrone/a",
         dependencies: { declared: "1" },
         optionalDependencies: { optional: "1", missing: "1" },
       },
       pluginA,
     );
-    writeManifest({ name: "@o/b", dependencies: { declared: "2" } }, pluginB);
+    writeManifest({ name: "@aurotrone/b", dependencies: { declared: "2" } }, pluginB);
     fs.mkdirSync(path.join(pluginA, "node_modules"));
     fs.symlinkSync(first, path.join(pluginA, "node_modules/declared"));
     const adapter = nativeAdapter(root);
@@ -1097,19 +1097,19 @@ console.log("full-ws loaded without node_modules");
   it("captures computed fs-safe/proc-safe and sqlite-vec imports without a pnpm tree", () => {
     const { root, pkg, writeManifest } = fixture();
     const fsNative = pkg(
-      "@o/fs-safe-darwin-arm64",
+      "@aurotrone/fs-safe-darwin-arm64",
       { main: "fs-safe-native.node", os: ["darwin"], cpu: ["arm64"] },
       { "fs-safe-native.node": "fs" },
     );
     const procNative = pkg(
-      "@o/proc-safe-darwin-arm64",
+      "@aurotrone/proc-safe-darwin-arm64",
       { main: "proc-safe-native.node", os: ["darwin"], cpu: ["arm64"] },
       { "proc-safe-native.node": "proc" },
     );
     const vecNative = pkg("sqlite-vec-darwin-arm64", {}, { "vec0.dylib": "vec" });
     const fsOwner = pkg(
-      "@o/fs-safe",
-      { optionalDependencies: { "@o/fs-safe-darwin-arm64": "1.0.0" } },
+      "@aurotrone/fs-safe",
+      { optionalDependencies: { "@aurotrone/fs-safe-darwin-arm64": "1.0.0" } },
       {
         "dist/native.js": "export const url = import.meta.url;",
         "dist/archive-parser.wasm": "wasm",
@@ -1118,8 +1118,8 @@ console.log("full-ws loaded without node_modules");
     );
     fs.chmodSync(path.join(fsOwner, "LICENSE"), 0o755);
     const procOwner = pkg(
-      "@o/proc-safe",
-      { optionalDependencies: { "@o/proc-safe-darwin-arm64": "1.0.0" } },
+      "@aurotrone/proc-safe",
+      { optionalDependencies: { "@aurotrone/proc-safe-darwin-arm64": "1.0.0" } },
       { "dist/native.js": "export const url = import.meta.url;" },
     );
     const vecOwner = pkg(
@@ -1129,8 +1129,8 @@ console.log("full-ws loaded without node_modules");
     );
     writeManifest({
       dependencies: {
-        "@o/fs-safe": "1.0.0",
-        "@o/proc-safe": "1.0.0",
+        "@aurotrone/fs-safe": "1.0.0",
+        "@aurotrone/proc-safe": "1.0.0",
         "sqlite-vec": "1.0.0",
       },
     });
@@ -1145,8 +1145,8 @@ console.log("full-ws loaded without node_modules");
     const { context, finalized, root: destination } = evaluate(adapter);
     const resolve = context["__oStandaloneNativeResolve"];
     const resolutions: Array<[string, string, string]> = [
-      [path.join(fsOwner, "dist/native.js"), "@o/fs-safe-darwin-arm64", fsNative],
-      [path.join(procOwner, "dist/native.js"), "@o/proc-safe-darwin-arm64", procNative],
+      [path.join(fsOwner, "dist/native.js"), "@aurotrone/fs-safe-darwin-arm64", fsNative],
+      [path.join(procOwner, "dist/native.js"), "@aurotrone/proc-safe-darwin-arm64", procNative],
       [path.join(vecOwner, "index.mjs"), "sqlite-vec-darwin-arm64/vec0.dylib", vecNative],
     ];
     for (const [owner, specifier, expected] of resolutions) {
@@ -1180,7 +1180,7 @@ console.log("full-ws loaded without node_modules");
     expect(report.categories.dependencyLicenses?.files).toBe(1);
     expect(
       fs.readFileSync(
-        path.join(root, "native/@o+fs-safe@1.0.0/@o/fs-safe/LICENSE"),
+        path.join(root, "native/@o+fs-safe@1.0.0/@aurotrone/fs-safe/LICENSE"),
         "utf8",
       ),
     ).toBe("MIT");

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { buildQaTarget, qaChannelPlugin } from "@o/qa-channel/api.js";
+import { buildQaTarget, qaChannelPlugin } from "@aurotrone/qa-channel/api.js";
 import { createOCodingTools } from "o/plugin-sdk/agent-harness";
 import { resolveCommandAuthorization } from "o/plugin-sdk/command-auth-native";
 import type { OConfig } from "o/plugin-sdk/config-contracts";

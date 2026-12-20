@@ -1,4 +1,4 @@
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeFastMode } from "../auto-reply/thinking.shared.js";
 import type { SessionEntry } from "../config/sessions.js";
 import type { OConfig } from "../config/types.o.js";

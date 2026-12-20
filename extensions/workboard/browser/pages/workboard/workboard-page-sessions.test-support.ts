@@ -1,8 +1,8 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type {
   WorkboardSessionsBoard,
   WorkboardSessionsBoardRead,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { vi } from "vitest";
 import { mountPage } from "./workboard-page.test-support.ts";
 

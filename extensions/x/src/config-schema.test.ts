@@ -28,7 +28,7 @@ describe("X GitHub verification configuration", () => {
   });
 
   it.each([
-    { repo: "https://github.com/o/o" },
+    { repo: "https://github.com/aurotrone/aurotrone" },
     { repo: "aurotrone" },
     { repo: "o/../other" },
     { repo: "o/.." },

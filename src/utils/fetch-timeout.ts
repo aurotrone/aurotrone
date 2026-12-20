@@ -1,5 +1,5 @@
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { monotonicNow } from "../shared/monotonic-time.js";
 import { resolveSafeTimeoutDelayMs } from "./timer-delay.js";

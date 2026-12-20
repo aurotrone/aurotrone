@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core/expect";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { captureSessionMaintenanceMcpRuntimes } from "../../agents/agent-bundle-mcp-manager-cleanup.js";
 import type { captureRuntimeWorkerGenerationContext } from "../../infra/runtime-worker-generation.js";
 import { getChildLogger } from "../../logging/logger.js";

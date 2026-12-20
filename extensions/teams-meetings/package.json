@@ -1,14 +1,14 @@
 {
-  "name": "@o/teams-meetings",
+  "name": "@aurotrone/teams-meetings",
   "version": "2026.12.15",
   "description": "Aurotrone Microsoft Teams browser meeting participant plugin.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -24,8 +24,8 @@
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/teams-meetings",
-      "npmSpec": "@o/teams-meetings",
+      "aurohubSpec": "aurohub:@aurotrone/teams-meetings",
+      "npmSpec": "@aurotrone/teams-meetings",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.8"
     },
@@ -37,7 +37,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

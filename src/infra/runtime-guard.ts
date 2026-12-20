@@ -1,6 +1,6 @@
 import process from "node:process";
 import { format } from "node:util";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import {
   detectCurrentSqliteCapabilities,
   nodeRuntimeFailure,

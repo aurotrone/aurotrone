@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
-import type { ProgressCard } from "@o/gateway-protocol";
-import { expectDefined } from "@o/normalization-core";
+import type { ProgressCard } from "@aurotrone/gateway-protocol";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import type { GatewayBrowserClient, GatewayEventFrame } from "../../api/gateway.ts";

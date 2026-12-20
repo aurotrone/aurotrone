@@ -1,6 +1,6 @@
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import { setCurrentManifestModelIdNormalizationPolicies } from "@o/model-catalog-core/provider-model-id-normalization";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { setCurrentManifestModelIdNormalizationPolicies } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { describe, expect, it } from "vitest";
 import type { OConfig } from "../config/types.js";
 import type { MediaUnderstandingModelConfig } from "../config/types.tools.js";

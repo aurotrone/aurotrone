@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { MsgContext } from "o/plugin-sdk/reply-runtime";
 import { beforeEach, expect, it, vi } from "vitest";
 import type { SignalEventHandlerDeps } from "./event-handler.types.js";

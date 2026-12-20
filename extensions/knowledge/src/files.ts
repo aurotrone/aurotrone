@@ -1,4 +1,4 @@
-import { root, type Root, type RootReadOptions } from "@o/fs-safe/root";
+import { root, type Root, type RootReadOptions } from "@aurotrone/fs-safe/root";
 import { parseDocument } from "yaml";
 import { AUXILIARY_MAX_BYTES } from "./limits.js";
 export const safeRoot = (rootPath: string) =>

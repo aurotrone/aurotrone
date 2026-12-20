@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { OVERSIZED_TOOL_CALL_ARGUMENTS_ERROR_CODE } from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { OVERSIZED_TOOL_CALL_ARGUMENTS_ERROR_CODE } from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ChatCompletionChunk } from "openai/resources/chat/completions.js";
 import { measureUtf8AppendBytes } from "../transports/openai-transport-shared.js";
 import {

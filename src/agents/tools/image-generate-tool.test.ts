@@ -11,7 +11,7 @@ vi.mock("../media-generation-activity.js", async (importOriginal) => {
     listOperations: mediaActivityMocks.listOperations,
   });
 });
-import { MAX_IMAGE_BYTES } from "@o/media-core/constants";
+import { MAX_IMAGE_BYTES } from "@aurotrone/media-core/constants";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";

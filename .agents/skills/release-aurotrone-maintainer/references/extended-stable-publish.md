@@ -32,7 +32,7 @@ or candidate backport, never a moving-main fallback.
 
 1. On `extended-stable/YYYY.M.33`, verify the root and every publishable official
    plugin have the intended version. Generate and commit the complete
-   `CHANGELOG/YYYY.M.P.md` entry with `### Highlights`, `### Changes`, and
+   `CHANGELOG.md` entry with `### Highlights`, `### Changes`, and
    `### Fixes`. Carry the full current-main Docker
    release-channel unit: workflow, promoter, policy, shared classifier, tests,
    and workflow validation. Run focused checks and freeze the untagged tip SHA.
@@ -68,7 +68,7 @@ or candidate backport, never a moving-main fallback.
    preflight and Full Release Validation run IDs, and the saved validation run
    attempt. The parent derives `release_candidate_branch`, creates the draft,
    successfully publishes every selected official npm plugin before core under
-   `extended-stable`, attaches release evidence, skips ClawHub/native publication,
+   `extended-stable`, attaches release evidence, skips AuroHub/native publication,
    publishes Docker, and finalizes the release with `latest=false`.
 7. If core npm already published, resume the parent from the same protected
    tooling tag with `aurotrone_npm_resume_run_id` bound to the successful original core publish.
@@ -121,7 +121,7 @@ or candidate backport, never a moving-main fallback.
    tag; never rebuild or move the release tag.
 10. Verify the non-Latest GitHub Release and its dependency, validation, and
     postpublish evidence. Do not publish macOS, Windows, mobile, website,
-    ClawHub, regular npm `latest`, or private dist-tag artifacts from this path.
+    AuroHub, regular npm `latest`, or private dist-tag artifacts from this path.
 11. Open the required [retrospective](retrospective.md) PR.
 
 ## Trusted-main npm recovery

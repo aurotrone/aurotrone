@@ -1,4 +1,4 @@
-# @o/openshell-sandbox
+# @aurotrone/openshell-sandbox
 
 Official NVIDIA OpenShell sandbox backend for O.
 
@@ -21,7 +21,7 @@ fallback when no ambient selection exists.
 ## Install
 
 ```bash
-aurotrone plugins install @o/openshell-sandbox
+aurotrone plugins install @aurotrone/openshell-sandbox
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -62,5 +62,5 @@ credential custody, image requirements, and live-proof limitations.
 ## Package
 
 - Plugin id: `openshell`
-- Package: `@o/openshell-sandbox`
+- Package: `@aurotrone/openshell-sandbox`
 - Minimum Aurotrone host: `2026.5.12-beta.1`

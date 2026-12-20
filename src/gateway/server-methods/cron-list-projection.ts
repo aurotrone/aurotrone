@@ -1,4 +1,4 @@
-import { timestampMsToIsoString } from "@o/normalization-core/number-coercion";
+import { timestampMsToIsoString } from "@aurotrone/normalization-core/number-coercion";
 import type { CronCompactJob } from "../../../packages/gateway-protocol/src/index.js";
 import { tryResolveCronJobEffectiveAgentId } from "../../cron/agent-id.js";
 import { cronJobReadView } from "../../cron/job-read-view.js";

@@ -3,13 +3,13 @@ import { createDecipheriv, hash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { isPathInside } from "@o/fs-safe/path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString as readNonEmptyString } from "@o/normalization-core/string-coerce";
+import { isPathInside } from "@aurotrone/fs-safe/path";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString as readNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import {
   normalizeUniqueTrimmedStringList,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { coerceLegacyAuthStore } from "../../../agents/auth-profiles/legacy-flat-credential.js";
 import {
   isLegacyOAuthRef,

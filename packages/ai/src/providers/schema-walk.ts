@@ -1,4 +1,4 @@
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export const SCHEMA_MAP_KEYS = new Set([
   "$defs",

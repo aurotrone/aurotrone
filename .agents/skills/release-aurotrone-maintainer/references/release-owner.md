@@ -196,9 +196,9 @@ reconciling actual registry, workflow, and artifact state before retrying. Never
 replace published release tags or rebuild immutable published versions.
 
 Track every selected surface independently in the handoff table. A successful
-parent does not prove detached ClawHub or native-app completion. Preserve the
-track's scope: extended-stable excludes native apps and ClawHub. Native
-publication does not hold the priority npm/GitHub/main-closeout path. ClawHub
+parent does not prove detached AuroHub or native-app completion. Preserve the
+track's scope: extended-stable excludes native apps and AuroHub. Native
+publication does not hold the priority npm/GitHub/main-closeout path. AuroHub
 starts at its existing dispatch point and runs independently thereafter; its
 authorization, failures, and recovery never block core or the closeout and
 retrospective PRs. Pending work still needs an owner and an accurate status.

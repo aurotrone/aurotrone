@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import * as fsSafe from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
+import * as fsSafe from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import {
@@ -12,8 +12,8 @@ import {
 import { createPluginGenerationReceipt } from "./plugin-generation-receipt.js";
 import { copyPluginSourceFile, pluginSourceStatIdentity } from "./plugin-source-file.js";
 
-vi.mock("@o/fs-safe/advanced", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/advanced")>()),
+vi.mock("@aurotrone/fs-safe/advanced", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/advanced")>()),
 }));
 
 const dirs = useAutoCleanupTempDirTracker(afterEach);

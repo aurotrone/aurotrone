@@ -156,7 +156,7 @@ describe("Control UI controller guard", () => {
     "extensions/memory-core/browser/page.tsx",
     "extensions/nostr/browser/page.tsx",
     "extensions/whatsapp/browser/page.tsx",
-    "extensions/clawrouter/src/control-ui.tsx",
+    "extensions/aurorouter/src/control-ui.tsx",
     "extensions/x/src/control-ui.tsx",
   ])("rejects forbidden Solid patterns in the plugin view %s", (file) => {
     const root = fixture();

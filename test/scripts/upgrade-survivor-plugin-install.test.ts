@@ -11,7 +11,7 @@ import { writeJson } from "./upgrade-survivor-io.test-support.js";
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const version = "2026.11.5-beta.1";
 const candidateVersion = "2026.11.5-beta.2";
-const packageName = "@o/discord";
+const packageName = "@aurotrone/discord";
 const sourceSha = "a".repeat(40);
 
 async function pluginFixture() {
@@ -51,16 +51,16 @@ async function pluginFixture() {
   mkdirSync(installPath, { recursive: true });
   writeJson(join(installPath, "package.json"), { name: packageName, version });
   const record = {
-    source: "clawhub",
-    spec: `clawhub:${packageName}@beta`,
+    source: "aurohub",
+    spec: `aurohub:${packageName}@beta`,
     version,
     installPath,
-    clawhubPackage: packageName,
-    clawhubChannel: "official",
+    aurohubPackage: packageName,
+    aurohubChannel: "official",
     artifactKind: "npm-pack",
     integrity,
     npmIntegrity,
-    clawpackSha256: sha256,
+    auropackSha256: sha256,
   };
   return {
     record,
@@ -102,12 +102,12 @@ async function pluginFixture() {
   };
 }
 
-it("accepts official ClawHub npm-pack records and retained published artifact digests", async () => {
+it("accepts official AuroHub npm-pack records and retained published artifact digests", async () => {
   const { record, run } = await pluginFixture();
   for (const fields of [
     record,
-    { ...record, npmIntegrity: undefined, clawpackSha256: undefined },
-    { ...record, integrity: undefined, clawpackSha256: undefined },
+    { ...record, npmIntegrity: undefined, auropackSha256: undefined },
+    { ...record, integrity: undefined, auropackSha256: undefined },
     { ...record, integrity: undefined, npmIntegrity: undefined },
   ]) {
     const result = run(fields);
@@ -117,7 +117,7 @@ it("accepts official ClawHub npm-pack records and retained published artifact di
 
 it("preserves npm install verification", async () => {
   const { record, stateDir, run } = await pluginFixture();
-  const installPath = join(stateDir, "npm/projects/discord/node_modules/@o/discord");
+  const installPath = join(stateDir, "npm/projects/discord/node_modules/@aurotrone/discord");
   mkdirSync(installPath, { recursive: true });
   writeJson(join(installPath, "package.json"), { name: packageName, version });
   const result = run({
@@ -133,17 +133,17 @@ it("preserves npm install verification", async () => {
 it.each([
   { source: "unknown" },
   { source: "path" },
-  { clawhubChannel: "community" },
+  { aurohubChannel: "community" },
   { artifactKind: "legacy-zip" },
 ])("rejects an unqualified install source: %j", async (change) => {
   const { record, run } = await pluginFixture();
   const result = run({ ...record, ...change });
   expect(result.status, result.stderr).toBe(1);
-  expect(result.stderr).toContain("must be installed from npm or official ClawHub npm-pack");
+  expect(result.stderr).toContain("must be installed from npm or official AuroHub npm-pack");
 });
 
-it.each(["integrity", "npmIntegrity", "clawpackSha256"])(
-  "rejects mismatched ClawHub artifact bytes in %s",
+it.each(["integrity", "npmIntegrity", "auropackSha256"])(
+  "rejects mismatched AuroHub artifact bytes in %s",
   async (field) => {
     const { record, run } = await pluginFixture();
     const result = run({ ...record, [field]: "wrong-artifact" });

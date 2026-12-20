@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { constants, zstdCompressSync } from "node:zlib";
-import * as fileReads from "@o/fs-safe/advanced";
+import * as fileReads from "@aurotrone/fs-safe/advanced";
 import { afterEach, expect, test, vi } from "vitest";
 import { withinTest } from "../../test/helpers/promise.js";
 import { realisticTranscriptText } from "../../test/helpers/session-archive.js";
@@ -21,8 +21,8 @@ import type {
 } from "./session-transcript-read.types.js";
 import * as recordParser from "./session-transcript-record-parser.js";
 
-vi.mock("@o/fs-safe/advanced", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/advanced")>()),
+vi.mock("@aurotrone/fs-safe/advanced", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/advanced")>()),
 }));
 
 vi.mock("./session-transcript-record-parser.js", async (importOriginal) => ({

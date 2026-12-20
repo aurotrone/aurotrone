@@ -1,11 +1,11 @@
 import type { OConfig } from "../config/types.o.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
-import type { ClawHubTrustErrorCode } from "../infra/clawhub-install-trust.js";
+import type { AuroHubTrustErrorCode } from "../infra/aurohub-install-trust.js";
 import {
-  fetchClawHubPackageDetail,
+  fetchAuroHubPackageDetail,
   resolveLatestVersionFromPackage,
-} from "../infra/clawhub-packages.js";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+} from "../infra/aurohub-packages.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import { unscopedPackageName } from "../infra/install-safe-path.js";
 import { resolveNpmSpecMetadata } from "../infra/install-source-utils.js";
 import {
@@ -26,7 +26,7 @@ import { resolveCompatibilityHostVersion } from "../version.js";
 import type { PluginCapabilityConsentHandler } from "./capability-consent.js";
 import type { ExternalizedBundledPluginBridge } from "./externalized-bundled-plugins.js";
 import {
-  resolveClawHubInstallSpecsForUpdateChannel,
+  resolveAuroHubInstallSpecsForUpdateChannel,
   resolveDefaultNpmSpec,
   resolveNpmInstallSpecsForUpdateChannel,
   resolveStableOfficialPluginSpec,
@@ -101,7 +101,7 @@ export type PluginUpdateOutcome =
       })
   | (BasePluginUpdateOutcome & {
       status: "skipped";
-      code?: ClawHubTrustErrorCode;
+      code?: AuroHubTrustErrorCode;
     })
   | (BasePluginUpdateOutcome & {
       status: Exclude<PluginUpdateStatus, "skipped">;
@@ -173,7 +173,7 @@ export type UpdateInstalledPluginsParams = {
 };
 
 export type UpdatablePluginInstallRecord = PluginInstallRecord & {
-  source: "npm" | "marketplace" | "clawhub" | "git";
+  source: "npm" | "marketplace" | "aurohub" | "git";
 };
 
 export function isPluginInstallRecordUpdateSource(
@@ -182,7 +182,7 @@ export function isPluginInstallRecordUpdateSource(
   return (
     record?.source === "npm" ||
     record?.source === "marketplace" ||
-    record?.source === "clawhub" ||
+    record?.source === "aurohub" ||
     record?.source === "git"
   );
 }
@@ -336,31 +336,31 @@ export async function resolveNewerExactPinnedNpmDefaultLine(params: {
     : undefined;
 }
 
-export async function resolveNewerExactPinnedClawHubDefaultLine(params: {
+export async function resolveNewerExactPinnedAuroHubDefaultLine(params: {
   currentVersion: string | undefined;
   recordedSpec: string | undefined;
-  probeClawHubVersion: string | undefined;
+  probeAuroHubVersion: string | undefined;
   baseUrl?: string;
   updateChannel?: UpdateChannel;
   timeoutMs?: number;
 }): Promise<{ packageName: string; registryLine: "beta" | "latest"; version: string } | undefined> {
-  if (!params.currentVersion || !params.probeClawHubVersion || !params.recordedSpec) {
+  if (!params.currentVersion || !params.probeAuroHubVersion || !params.recordedSpec) {
     return undefined;
   }
-  const parsed = parseClawHubPluginSpec(params.recordedSpec);
+  const parsed = parseAuroHubPluginSpec(params.recordedSpec);
   const exactVersion = normalizeExactSemverVersion(parsed?.version);
-  const probeClawHubVersion = normalizeExactSemverVersion(params.probeClawHubVersion);
+  const probeAuroHubVersion = normalizeExactSemverVersion(params.probeAuroHubVersion);
   if (
     !parsed?.name ||
     !parsed.version ||
     !exactVersion ||
-    !probeClawHubVersion ||
-    probeClawHubVersion !== exactVersion
+    !probeAuroHubVersion ||
+    probeAuroHubVersion !== exactVersion
   ) {
     return undefined;
   }
 
-  const detail = await fetchClawHubPackageDetail({
+  const detail = await fetchAuroHubPackageDetail({
     name: parsed.name,
     baseUrl: params.baseUrl,
     timeoutMs: params.timeoutMs,
@@ -433,7 +433,7 @@ function resolveUnpinnedOfficialReleaseSpec(params: {
   if (
     recorded?.selectorKind !== "exact-version" ||
     !pinnedVersion ||
-    !official?.name.startsWith("@o/") ||
+    !official?.name.startsWith("@aurotrone/") ||
     recorded.name !== official.name ||
     !coreVersion
   ) {
@@ -498,7 +498,7 @@ export function resolveNpmUpdateTarget(params: {
   };
 }
 
-export async function resolveClawHubUpdateSpecs(params: {
+export async function resolveAuroHubUpdateSpecs(params: {
   record: PluginInstallRecord;
   officialSpec?: string;
   officialSpecOverride?: string;
@@ -513,19 +513,19 @@ export async function resolveClawHubUpdateSpecs(params: {
   fallbackSpec?: string;
   minimumStableVersion?: string;
 }> {
-  const clawhubPackage =
-    params.record.clawhubPackage ??
-    parseClawHubPluginSpec(params.record.spec ?? "")?.name ??
-    parseClawHubPluginSpec(params.record.resolvedSpec ?? "")?.name;
-  if (!params.officialSpecOverride && !clawhubPackage) {
+  const aurohubPackage =
+    params.record.aurohubPackage ??
+    parseAuroHubPluginSpec(params.record.spec ?? "")?.name ??
+    parseAuroHubPluginSpec(params.record.resolvedSpec ?? "")?.name;
+  if (!params.officialSpecOverride && !aurohubPackage) {
     return {};
   }
   const recordSpec =
     params.record.spec ??
     params.officialSpecOverride ??
     params.record.resolvedSpec ??
-    `clawhub:${clawhubPackage}`;
-  const recorded = parseClawHubPluginSpec(recordSpec);
+    `aurohub:${aurohubPackage}`;
+  const recorded = parseAuroHubPluginSpec(recordSpec);
   const stableSpec = recorded
     ? resolveStableOfficialPluginSpec({
         spec: `${recorded.name}${recorded.version ? `@${recorded.version}` : ""}`,
@@ -533,7 +533,7 @@ export async function resolveClawHubUpdateSpecs(params: {
         updateChannel: params.updateChannel,
       })
     : undefined;
-  const official = params.officialSpec ? parseClawHubPluginSpec(params.officialSpec) : null;
+  const official = params.officialSpec ? parseAuroHubPluginSpec(params.officialSpec) : null;
   const unpinnedSpec =
     recorded && official
       ? resolveUnpinnedOfficialReleaseSpec({
@@ -542,10 +542,10 @@ export async function resolveClawHubUpdateSpecs(params: {
           coreVersion: params.coreVersion,
         })
       : undefined;
-  return resolveClawHubInstallSpecsForUpdateChannel({
-    spec: stableSpec || unpinnedSpec ? `clawhub:${stableSpec ?? unpinnedSpec}` : recordSpec,
+  return resolveAuroHubInstallSpecsForUpdateChannel({
+    spec: stableSpec || unpinnedSpec ? `aurohub:${stableSpec ?? unpinnedSpec}` : recordSpec,
     updateChannel: params.updateChannel,
-    baseUrl: params.record.clawhubUrl,
+    baseUrl: params.record.aurohubUrl,
     timeoutMs: params.timeoutMs,
     officialPackageName: params.officialPackageName,
     coreVersion: params.coreVersion ?? (stableSpec ? resolveCompatibilityHostVersion() : undefined),
@@ -554,17 +554,17 @@ export async function resolveClawHubUpdateSpecs(params: {
   });
 }
 
-export function resolveClawHubNpmUpdateFallback(
+export function resolveAuroHubNpmUpdateFallback(
   officialInstall: ReturnType<
-    typeof officialInstallRecords.resolveTrustedSourceLinkedOfficialClawHubInstall
+    typeof officialInstallRecords.resolveTrustedSourceLinkedOfficialAuroHubInstall
   >,
-  clawhubSpecs: { installSpec?: string; recordSpec?: string } | undefined,
+  aurohubSpecs: { installSpec?: string; recordSpec?: string } | undefined,
 ) {
   const { npmSpec, expectedIntegrity } = officialInstall ?? {};
-  const target = parseClawHubPluginSpec(clawhubSpecs?.installSpec ?? "");
+  const target = parseAuroHubPluginSpec(aurohubSpecs?.installSpec ?? "");
   if (
     !npmSpec ||
-    clawhubSpecs?.installSpec === clawhubSpecs?.recordSpec ||
+    aurohubSpecs?.installSpec === aurohubSpecs?.recordSpec ||
     !target?.version ||
     !isExactSemverVersion(target.version)
   ) {
@@ -595,7 +595,7 @@ export function isBridgeRegistryInstall(
       resolveNpmSpecPackageName(record.resolvedSpec);
     return Boolean(packageName && packageName === recordedName);
   }
-  const packageName = parseClawHubPluginSpec(bridge.clawhubSpec ?? "")?.name;
-  const recordedName = record.clawhubPackage ?? parseClawHubPluginSpec(record.spec ?? "")?.name;
-  return record.source === "clawhub" && Boolean(packageName && packageName === recordedName);
+  const packageName = parseAuroHubPluginSpec(bridge.aurohubSpec ?? "")?.name;
+  const recordedName = record.aurohubPackage ?? parseAuroHubPluginSpec(record.spec ?? "")?.name;
+  return record.source === "aurohub" && Boolean(packageName && packageName === recordedName);
 }

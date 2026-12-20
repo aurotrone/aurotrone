@@ -1,4 +1,4 @@
-import { createRouter } from "@o/uirouter";
+import { createRouter } from "@aurotrone/uirouter";
 import { describe, expect, it, vi } from "vitest";
 import type { RouteId } from "../app-route-paths.ts";
 import { sessionRefFromPath } from "../app-session-route-paths.ts";

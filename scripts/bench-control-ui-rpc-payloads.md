@@ -46,7 +46,7 @@ benchmark checkout before setup creates the workspace repository.
 Add `--first-run-plugins` for the packaged Memory Core, Nostr, and WhatsApp views.
 Dynamic plugin pages are visited only when actually registered; missing pages are
 reported explicitly. `--empty-plugin-installation` enables empty Workboard, X,
-ClawRouter, Knowledge, and MCP Relay installations in a separate synthetic seed.
+AuroRouter, Knowledge, and MCP Relay installations in a separate synthetic seed.
 It assigns Knowledge the memory slot and points MCP Relay at the loopback fixture.
 It never requests a QR code, publishes a profile, or sends a social message.
 Applying the fresh setup authors Gateway settings and schedules a restart. The

@@ -619,8 +619,8 @@ pre-upgrade backup and matching build:
 
 Agent 47 folds letter case before [keyword matching](#search-on-postgresql). Older builds that accept reader version 43 can still open the store; see [agent schema history](/reference/database-schemas/agent-schema-history).
 
-Contributors can read the [ordering migration contract](https://github.com/o/o/blob/main/contributing/reference/database-schemas/storage-changes.md#postgresql-index-ordering-migrations)
-and [generated state DDL checks](https://github.com/o/o/blob/main/contributing/reference/database-schemas/storage-changes.md#shared-state-postgresql-schema-generation).
+Contributors can read the [ordering migration contract](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/database-schemas/storage-changes.md#postgresql-index-ordering-migrations)
+and [generated state DDL checks](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/database-schemas/storage-changes.md#shared-state-postgresql-schema-generation).
 
 After a PostgreSQL major-version upgrade, `REINDEX` the
 `idx_memory_index_sources_exact_path`, `idx_memory_index_sources_basename`, and
@@ -840,7 +840,7 @@ support.
 ## Qualification scope
 
 Run labels, versions, and measurements are in the
-[PostgreSQL qualification evidence](https://github.com/o/o/blob/main/contributing/gateway/postgresql-qualification.md).
+[PostgreSQL qualification evidence](https://github.com/aurotrone/aurotrone/blob/main/contributing/gateway/postgresql-qualification.md).
 
 ### Server-major qualification
 

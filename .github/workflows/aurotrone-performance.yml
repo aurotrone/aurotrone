@@ -63,7 +63,7 @@ on:
         default: false
         type: boolean
       publish_reports:
-        description: Publish completed reports to aurotrone/clawgrit-reports
+        description: Publish completed reports to aurotrone/aurogrit-reports
         required: false
         default: true
         type: boolean
@@ -542,7 +542,7 @@ jobs:
 
           reports = str(Path(os.environ["RUNNER_TEMP"]) / "aurotrone-source-baseline")
           Path(reports).mkdir(parents=True, exist_ok=True)
-          remote = "https://github.com/aurotrone/clawgrit-reports.git"
+          remote = "https://github.com/aurotrone/aurogrit-reports.git"
           token = os.environ.pop("GH_TOKEN")
           print("::add-mask::" + base64.b64encode(f"x-access-token:{token}".encode()).decode(), flush=True)
           checkout_environment.update(git_auth_environment(remote, token))
@@ -649,7 +649,7 @@ jobs:
           - lane: live-openai-candidate
             title: live OpenAI candidate
     concurrency:
-      group: aurotrone-performance-publish-clawgrit-reports-main
+      group: aurotrone-performance-publish-aurogrit-reports-main
       cancel-in-progress: false
       queue: max
     env:
@@ -752,8 +752,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          input_root="$(mktemp -d "${RUNNER_TEMP}/clawgrit-input.XXXXXX")"
-          reports_root="$(mktemp -d "${RUNNER_TEMP}/clawgrit-reports.XXXXXX")"
+          input_root="$(mktemp -d "${RUNNER_TEMP}/aurogrit-input.XXXXXX")"
+          reports_root="$(mktemp -d "${RUNNER_TEMP}/aurogrit-reports.XXXXXX")"
           chmod 0700 "$input_root" "$reports_root"
           echo "input_root=$input_root" >> "$GITHUB_OUTPUT"
           echo "reports_root=$reports_root" >> "$GITHUB_OUTPUT"
@@ -774,7 +774,7 @@ jobs:
           node-version: "24.22.1"
           package-manager-cache: false
 
-      - name: Prepare clawgrit report commit
+      - name: Prepare aurogrit report commit
         id: prepare
         if: steps.download.outcome == 'success'
         continue-on-error: ${{ env.REPORT_PUBLISH_REQUIRED != 'true' }}
@@ -841,7 +841,7 @@ jobs:
 
           python3 -I -S "$CI_GIT_OWNER" --git 0 -C "$reports_root" init -b main
           python3 -I -S "$CI_GIT_OWNER" --git 0 -C "$reports_root" config core.hooksPath /dev/null
-          python3 -I -S "$CI_GIT_OWNER" --git 0 -C "$reports_root" remote add origin "https://github.com/aurotrone/clawgrit-reports.git"
+          python3 -I -S "$CI_GIT_OWNER" --git 0 -C "$reports_root" remote add origin "https://github.com/aurotrone/aurogrit-reports.git"
           python3 -I -S "$CI_GIT_OWNER" --policy - "$reports_root" "$annotation" <<'PYTHON'
           import base64
           import os
@@ -849,12 +849,12 @@ jobs:
           from ci_git_owner import checkout_environment, fetch, git_auth_environment, GitFailure, FetchTimeout
           token = os.environ.pop("GH_TOKEN")
           print("::add-mask::" + base64.b64encode(f"x-access-token:{token}".encode()).decode(), flush=True)
-          checkout_environment.update(git_auth_environment("https://github.com/aurotrone/clawgrit-reports.git", token))
+          checkout_environment.update(git_auth_environment("https://github.com/aurotrone/aurogrit-reports.git", token))
           del token
           try:
               fetch(sys.argv[3], "main", max_attempts=3, retry_failures=True)
           except (GitFailure, FetchTimeout):
-              print(f"::{sys.argv[4]}::Unable to fetch aurotrone/clawgrit-reports before publishing.")
+              print(f"::{sys.argv[4]}::Unable to fetch aurotrone/aurogrit-reports before publishing.")
               raise SystemExit(1)
           PYTHON
           unset GH_TOKEN
@@ -867,11 +867,11 @@ jobs:
           fi
           run_slug="${GITHUB_RUN_ID}-${PRODUCER_ATTEMPT}"
           dest_rel="aurotrone-performance/${ref_slug}/${run_slug}/${LANE_ID}"
-          report_url="https://github.com/aurotrone/clawgrit-reports/tree/main/${dest_rel}"
+          report_url="https://github.com/aurotrone/aurogrit-reports/tree/main/${dest_rel}"
           existing_report="$(python3 -I -S "$CI_GIT_OWNER" --git 0 -C "$reports_root" ls-tree --name-only HEAD -- "${dest_rel}/qa-performance.json")"
           if [[ -n "$existing_report" ]]; then
             {
-              echo "### Clawgrit report already published"
+              echo "### Aurogrit report already published"
               echo
               echo "- Published report: ${report_url}"
             } >> "$GITHUB_STEP_SUMMARY"
@@ -946,16 +946,16 @@ jobs:
           echo "report_url=$report_url" >> "$GITHUB_OUTPUT"
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
-      - name: Publish to clawgrit reports
+      - name: Publish to aurogrit reports
         if: ${{ needs.resolve_target.outputs.secret_eligible == 'true' && steps.prepare.outputs.ready == 'true' && steps.prepare.outputs.already_published != 'true' }}
         continue-on-error: ${{ env.REPORT_PUBLISH_REQUIRED != 'true' }}
         uses: ./.github/actions/publish-generated-pr
         with:
-          repository: clawgrit-reports
+          repository: aurogrit-reports
           contents-client-id: Iv23liOECG0slfuhz093
-          contents-private-key: ${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}
+          contents-private-key: ${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}
           pull-request-client-id: Iv23liOECG0slfuhz093
-          pull-request-private-key: ${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}
+          pull-request-private-key: ${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}
           working-directory: ${{ steps.prepare.outputs.reports_root }}
           base-branch: main
           head-branch: perf/aurotrone-${{ github.run_id }}-${{ steps.artifact.outputs.producer_attempt }}-${{ matrix.lane }}
@@ -994,7 +994,7 @@ jobs:
           {
             echo "### Artifact-only report mode"
             echo
-            echo "Clawgrit report publication stayed disabled; QA Lab evidence is available only as workflow artifacts."
+            echo "Aurogrit report publication stayed disabled; QA Lab evidence is available only as workflow artifacts."
           } >> "$GITHUB_STEP_SUMMARY"
 
   gateway_concurrency:

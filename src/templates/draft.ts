@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import { extname, join } from "node:path";
-import { tempWorkspace } from "@o/fs-safe/temp";
+import { tempWorkspace } from "@aurotrone/fs-safe/temp";
 import { stringify } from "yaml";
 import {
   type TemplateDraftDocument,
@@ -130,7 +130,7 @@ function parseProposal(content: string): TemplateDraftDocument {
   if (!validateTemplateDraftDocument(value) || !isExactSemVer(value.version)) {
     throw new TemplateProjectError(
       "invalid_draft",
-      "The draft must contain a name, semantic version, scope, CLAW.md manifest, and text files. An avatar, when present, must be a workspace-relative image path.",
+      "The draft must contain a name, semantic version, scope, AURO.md manifest, and text files. An avatar, when present, must be a workspace-relative image path.",
     );
   }
   if (value.scope && Object.values(value.scope).some((item) => !item.trim())) {
@@ -212,7 +212,7 @@ async function readDraftAvatarIcon(workspaceDir: string, path: string): Promise<
 }
 
 function manifestFromDraft(markdown: string) {
-  const parsed = parseTemplateMarkdown(Buffer.from(markdown), "CLAW.md");
+  const parsed = parseTemplateMarkdown(Buffer.from(markdown), "AURO.md");
   const manifest = parsed.ok ? parseTemplateManifest(parsed.value) : null;
   if (!parsed.ok || !manifest?.ok) {
     throw new TemplateProjectError(
@@ -235,7 +235,7 @@ function titleCaseTemplateName(value: string) {
 function packageReviewId(kind: "skill" | "plugin", pkg: TemplateManifest["skills"][number]) {
   return "path" in pkg
     ? `package:${kind}:bundled:${pkg.path}`
-    : `package:${kind}:clawhub:${pkg.ref}`;
+    : `package:${kind}:aurohub:${pkg.ref}`;
 }
 
 export async function prepareTemplateDraft(params: {
@@ -247,7 +247,7 @@ export async function prepareTemplateDraft(params: {
   if (!/^[a-z0-9][a-z0-9._-]*$/.test(params.publisher)) {
     throw new TemplateProjectError(
       "invalid_publisher",
-      "ClawHub did not return a valid personal publisher handle.",
+      "AuroHub did not return a valid personal publisher handle.",
     );
   }
   const draft = await readTemplateDraft(params.workspaceDir, params.draftId);
@@ -408,9 +408,9 @@ export async function prepareTemplateDraft(params: {
   const files: Array<{ path: string; content: string | Buffer; executable?: true }> = [
     {
       path: "package.json",
-      content: `${JSON.stringify({ name, version: proposal.version, aurotrone: { template: "CLAW.md" } }, null, 2)}\n`,
+      content: `${JSON.stringify({ name, version: proposal.version, aurotrone: { template: "AURO.md" } }, null, 2)}\n`,
     },
-    { path: "CLAW.md", content: manifest },
+    { path: "AURO.md", content: manifest },
     ...proposal.files,
     ...(icon ? [{ path: PORTABLE_PLUGIN_ICON_PATH, content: icon }] : []),
   ];
@@ -444,7 +444,7 @@ export async function prepareTemplateDraft(params: {
         mode: file.executable ? 0o700 : 0o600,
       });
     }
-    const built = await buildTemplateProject(project, staging.path("template.tgz"), "clawhub");
+    const built = await buildTemplateProject(project, staging.path("template.tgz"), "aurohub");
     await using extracted = await extractBuiltTemplateArtifact(built.artifact);
     const archiveRoot = await fsSafeRoot(extracted.packageRoot);
     const workspaceFiles = [

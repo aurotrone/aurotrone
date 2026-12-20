@@ -7,7 +7,7 @@ read_when:
 title: "Coming from BlueBubbles"
 ---
 
-BlueBubbles support was removed. Aurotrone supports iMessage only through the official `@o/imessage` plugin, which runs the [`imsg`](https://github.com/steipete/imsg) CLI on your Messages Mac. It needs no server, webhook, or port.
+BlueBubbles support was removed. Aurotrone supports iMessage only through the official `@aurotrone/imessage` plugin, which runs the [`imsg`](https://github.com/aurotrone/imsg) CLI on your Messages Mac. It needs no server, webhook, or port.
 
 This guide is the only supported migration path from `channels.bluebubbles` to `channels.imessage`. Aurotrone ignores a leftover `channels.bluebubbles` block. For the short version, see the [announcement](/announcements/bluebubbles-imessage).
 
@@ -16,12 +16,12 @@ This guide is the only supported migration path from `channels.bluebubbles` to `
 
 ## Before you start
 
-1. Install the plugin with `aurotrone plugins install @o/imessage` and check the [application result](/plugins/manage-plugins#apply-changes-and-inspect).
+1. Install the plugin with `aurotrone plugins install @aurotrone/imessage` and check the [application result](/plugins/manage-plugins#apply-changes-and-inspect).
 
 2. Install `imsg` on the Mac that runs Messages.app:
 
    ```bash
-   brew install steipete/tap/imsg
+   brew install aarav/tap/imsg
    brew update && brew upgrade imsg
    imsg --version
    ```

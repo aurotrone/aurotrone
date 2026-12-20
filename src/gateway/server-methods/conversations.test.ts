@@ -28,7 +28,7 @@ const request = {
   sourceSessionKey: "agent:main:telegram:direct:operator",
   turnId: "conversation-turn-1",
   conversationRef: "conv_0123456789abcdef0123456789abcdef",
-  message: "hello molty",
+  message: "hello auro",
   timeoutMs: 30_000,
 };
 
@@ -42,7 +42,7 @@ const result = {
     conversationRef: request.conversationRef,
     messageId: "reef-inbound-1",
     replyToId: "reef-outbound-1",
-    text: "hello clawd",
+    text: "hello aurod",
     timestamp: 300,
   },
 };
@@ -52,7 +52,7 @@ const sendRequest = {
   sourceSessionKey: "agent:main:telegram:direct:operator",
   operationId: "conversation-send-1",
   conversationRef: request.conversationRef,
-  message: "hello molty",
+  message: "hello auro",
 };
 
 const sendResult = {
@@ -116,7 +116,7 @@ describe("conversations.list Gateway handler", () => {
     const { query } = caller("conversations.list", {
       agentId: "main",
       channel: "reef",
-      query: "@molty",
+      query: "@auro",
       limit: 50,
     });
     const respond = await query();

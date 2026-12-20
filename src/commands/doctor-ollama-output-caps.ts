@@ -1,5 +1,5 @@
-import { isCloudModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import type { ModelCatalogProvider } from "@o/model-catalog-core/model-catalog-types";
+import { isCloudModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import type { ModelCatalogProvider } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { resolveDefaultModelMaxTokens } from "../agents/defaults.js";
 import { applyUnsetPathsForWrite } from "../config/config-path-mutation.js";

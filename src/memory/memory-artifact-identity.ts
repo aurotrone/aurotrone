@@ -1,6 +1,6 @@
 import { realpathSync } from "node:fs";
 import path from "node:path";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { isMissingPathError } from "../infra/errors.js";
 
 export function canonicalWorkspaceKey(canonical: string): string {

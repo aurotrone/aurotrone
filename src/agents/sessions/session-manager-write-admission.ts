@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { err, ok } from "@o/normalization-core/result";
+import { err, ok } from "@aurotrone/normalization-core/result";
 import { captureRuntimeConfig } from "../../config/runtime-source-projection.js";
 import {
   resolveSqliteReadScope,

@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { afterEach, beforeEach, expect, vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { subagentRuns } from "../agents/subagents/registry/subagent-registry-memory.js";

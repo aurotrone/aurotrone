@@ -1,5 +1,5 @@
-import { asNonNegativeFiniteNumber } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { hasRecordedUsageCost, normalizeUsage, type UsageLike } from "../../agents/usage.js";
 import type { OConfig } from "../../config/types.o.js";
 import type { PreparedDecisionBillingFacts } from "../../decisions/host-billing.js";

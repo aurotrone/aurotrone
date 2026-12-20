@@ -1,9 +1,9 @@
 import path from "node:path";
-import { mediaKindFromMime } from "@o/media-core/constants";
-import { basenameFromAnyPath } from "@o/media-core/file-name";
-import { isPassThroughRemoteMediaSource } from "@o/media-core/media-source-url";
-import { detectMime, mimeTypeFromFilePath } from "@o/media-core/mime";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { mediaKindFromMime } from "@aurotrone/media-core/constants";
+import { basenameFromAnyPath } from "@aurotrone/media-core/file-name";
+import { isPassThroughRemoteMediaSource } from "@aurotrone/media-core/media-source-url";
+import { detectMime, mimeTypeFromFilePath } from "@aurotrone/media-core/mime";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { resolveSendableOutboundReplyParts } from "o/plugin-sdk/reply-payload";
 import { resolveSessionAgentId } from "../../agents/agent-scope.js";
 import {

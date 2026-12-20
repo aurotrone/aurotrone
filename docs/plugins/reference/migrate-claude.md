@@ -14,7 +14,7 @@ Imports Claude Code and Claude Desktop instructions, MCP servers, skills, and sa
 
 ## Distribution
 
-- Package: `@o/migrate-claude`
+- Package: `@aurotrone/migrate-claude`
 - Install route: included in Aurotrone
 
 ## Surface

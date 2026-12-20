@@ -1,7 +1,7 @@
 import {
   MODEL_CATALOG_THINKING_LEVELS,
   resolveOpenAIThinkingApi,
-} from "@o/model-catalog-core/model-catalog-types";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
 import { clampThinkingLevel } from "../model-utils.js";
 import { resolveOpenAIRequestReasoningEfforts } from "../transports/openai-completions-compat.js";
 import { resolveOpenAIReasoningEffortMap } from "../transports/openai-reasoning-compat.js";

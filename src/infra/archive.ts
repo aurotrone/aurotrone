@@ -1,7 +1,7 @@
 import {
   extractArchive as extractArchiveWithFsSafe,
   type ExtractArchiveOptions,
-} from "@o/fs-safe/archive";
+} from "@aurotrone/fs-safe/archive";
 
 export {
   ARCHIVE_LIMIT_ERROR_CODE,
@@ -19,7 +19,7 @@ export {
   type ArchiveEntryKind,
   type ArchiveExtractLimits,
   type ExtractArchiveOptions,
-} from "@o/fs-safe/archive";
+} from "@aurotrone/fs-safe/archive";
 
 export async function extractArchive(params: ExtractArchiveOptions): Promise<void> {
   return await extractArchiveWithFsSafe({

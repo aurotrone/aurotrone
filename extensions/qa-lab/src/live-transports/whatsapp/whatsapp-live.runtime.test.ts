@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type {
   WhatsAppQaDriverObservedMessage,
   WhatsAppQaDriverSession,
-} from "@o/whatsapp/api.js";
-import { WhatsAppChannelConfigSchema } from "@o/whatsapp/channel-config-api.js";
+} from "@aurotrone/whatsapp/api.js";
+import { WhatsAppChannelConfigSchema } from "@aurotrone/whatsapp/channel-config-api.js";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { validateJsonSchemaValue } from "o/plugin-sdk/json-schema-runtime";
 import { afterEach, expect, it, vi } from "vitest";

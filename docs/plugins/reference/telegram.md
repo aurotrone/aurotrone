@@ -14,7 +14,7 @@ Aurotrone Telegram channel plugin.
 
 ## Distribution
 
-- Package: `@o/telegram`
+- Package: `@aurotrone/telegram`
 - Install route: included in Aurotrone
 
 ## Surface

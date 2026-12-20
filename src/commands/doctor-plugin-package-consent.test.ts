@@ -16,9 +16,9 @@ vi.mock("../plugins/install.js", async (original) => ({
     return { ok: false as const, error: "Synthetic package registry is offline" };
   },
 }));
-vi.mock("../plugins/clawhub.js", async (original) => ({
-  ...(await original<typeof import("../plugins/clawhub.js")>()),
-  installPluginFromClawHub: async (params: { spec: string }) => {
+vi.mock("../plugins/aurohub.js", async (original) => ({
+  ...(await original<typeof import("../plugins/aurohub.js")>()),
+  installPluginFromAuroHub: async (params: { spec: string }) => {
     downloads.specs.push(params.spec);
     return { ok: false as const, error: "Synthetic package registry is offline" };
   },

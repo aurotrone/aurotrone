@@ -1,14 +1,14 @@
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import {
   normalizeGooglePreviewModelId,
   normalizeTogetherModelId,
-} from "@o/model-catalog-core/provider-model-id-normalize";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { isRecord as isPlainRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/model-catalog-core/provider-model-id-normalize";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord as isPlainRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalString,
   resolvePrimaryStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { AgentModelEntryConfig } from "./types.agent-defaults.js";
 import type { AgentModelConfig, AgentToolModelConfig } from "./types.agents-shared.js";
 import type { ModelDefinitionConfig } from "./types.models.js";

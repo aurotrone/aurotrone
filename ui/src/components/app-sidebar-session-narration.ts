@@ -1,4 +1,4 @@
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { SessionObserverDigest } from "../../../packages/gateway-protocol/src/schema/sessions.js";
 import { extractAssistantPhaseText } from "../../../src/shared/chat-message-content.js";
 import { createChangeListeners } from "../../../src/shared/listeners.js";

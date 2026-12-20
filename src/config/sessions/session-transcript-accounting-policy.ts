@@ -1,5 +1,5 @@
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createTurnTaintReader } from "../../../packages/agent-core/src/turn-taint.js";
 import type { AgentMessage } from "../../../packages/agent-core/src/types.js";
 import { deriveContextPromptTokens, hasNonzeroUsage, normalizeUsage } from "../../agents/usage.js";

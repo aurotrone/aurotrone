@@ -1,7 +1,7 @@
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 
 const MODEL_POLICY_COMPAT_SELECTORS = new Set(["openrouter:auto", "openrouter:free"]);
 

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { coerceErrorMessage } from "@o/normalization-core";
+import { coerceErrorMessage } from "@aurotrone/normalization-core";
 import { resolveAgentMainSessionKey } from "../config/sessions/main-session.js";
 import { resolveSessionStorePathCore } from "../config/sessions/paths.js";
 import { patchSessionEntryCore } from "../config/sessions/session-accessor.sqlite-entry.js";
@@ -8,7 +8,7 @@ import { sessionEntryCommitGuardOptions } from "../config/sessions/session-sourc
 import { normalizeAgentId } from "../routing/session-key.js";
 import { withOStateLeaseAsync } from "../state/o-state-lease.js";
 import type { OStateWorkerContext } from "../state/o-state-worker-context.types.js";
-import { withResolvedClawHubSource } from "./clawhub-source.js";
+import { withResolvedAuroHubSource } from "./aurohub-source.js";
 import type { ChatTemplateAddInput } from "./gateway-add-input.js";
 import type { GatewayTemplateAddApplyResult } from "./gateway-add-result.js";
 import { finishTemplateDependencies } from "./setup-dependencies.js";
@@ -150,7 +150,7 @@ export async function continueTemplateSetup(
               "Cannot verify required automations without an exact Template version.",
             );
           }
-          const { value: requiredAutomationIds } = await withResolvedClawHubSource({
+          const { value: requiredAutomationIds } = await withResolvedAuroHubSource({
             ...input,
             coordinate: setup.source,
             mode: "preview",
@@ -192,7 +192,7 @@ export async function continueTemplateSetup(
             if (preparedSource) {
               return await run(preparedSource);
             }
-            const resolved = await withResolvedClawHubSource({
+            const resolved = await withResolvedAuroHubSource({
               ...input,
               coordinate: input.source,
               mode: "apply",

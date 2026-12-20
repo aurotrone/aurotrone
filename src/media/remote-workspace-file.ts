@@ -1,4 +1,4 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { SaveMediaSourceError } from "./store.shared.js";
 
 const REMOTE_FILE_READER = String.raw`

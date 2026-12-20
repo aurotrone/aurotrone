@@ -118,7 +118,7 @@ export type ReportedNodeSender = {
 
 export type MailboxMessage = {
   message_id: string;
-  claw_id: string;
+  auro_id: string;
   to: MailboxRecipient;
   from: ReportedSender | ReportedNodeSender;
   location_hint: string | null;

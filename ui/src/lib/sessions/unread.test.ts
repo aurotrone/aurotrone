@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { ErrorCodes, GatewayProtocolRequestError } from "@o/gateway-client/browser";
+import { ErrorCodes, GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SessionUnreadPatchGuard } from "./unread.ts";
 

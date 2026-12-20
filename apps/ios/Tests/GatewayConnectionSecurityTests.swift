@@ -313,16 +313,16 @@ import Testing
             token: nil,
             password: nil,
             fallbackEndpoints: [
-                .init(host: "clawmac.tail.ts.net", port: 8443, tls: true),
+                .init(host: "auromac.tail.ts.net", port: 8443, tls: true),
             ])
 
         let selected = await controller.selectReachableSetupLink(link)
 
-        #expect(selected.host == "clawmac.tail.ts.net")
+        #expect(selected.host == "auromac.tail.ts.net")
         #expect(selected.port == 8443)
         #expect(selected.tls)
         #expect(selected.bootstrapToken == "boot")
-        #expect(probes.withLock { $0.map(\.0) } == ["192.168.139.3", "clawmac.tail.ts.net"])
+        #expect(probes.withLock { $0.map(\.0) } == ["192.168.139.3", "auromac.tail.ts.net"])
     }
 
     @Test @MainActor func `setup route selection keeps legacy endpoint when every probe fails`() async {
@@ -338,7 +338,7 @@ import Testing
             token: nil,
             password: nil,
             fallbackEndpoints: [
-                .init(host: "clawmac.tail.ts.net", port: 8443, tls: true),
+                .init(host: "auromac.tail.ts.net", port: 8443, tls: true),
             ])
 
         #expect(await controller.selectReachableSetupLink(link) == link)

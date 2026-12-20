@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect } from "vitest";
 import { managedWorktrees } from "../agents/worktrees/service.js";
 import { borrowOStateDatabaseForAsyncRead } from "../state/o-state-db-cache.js";

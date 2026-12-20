@@ -1684,7 +1684,7 @@ private final class TimingOutDeviceStatusService: DeviceStatusServicing {
     }
 
     @Test @MainActor func `session key extracts canonical agent ID`() {
-        #expect(OChatSessionKey.agentID(from: "agent:rust-claw:mattermost:channel:w6g") == "rust-claw")
+        #expect(OChatSessionKey.agentID(from: "agent:rust-auro:mattermost:channel:w6g") == "rust-auro")
         #expect(OChatSessionKey.agentID(from: " agent:main:main ") == "main")
         #expect(OChatSessionKey.agentID(from: "main") == nil)
         #expect(OChatSessionKey.agentID(from: "agent::main") == nil)
@@ -1704,8 +1704,8 @@ private final class TimingOutDeviceStatusService: DeviceStatusServicing {
                 model: nil,
                 agentruntime: nil),
             AgentSummary(
-                id: "rust-claw",
-                name: "Rust Claw",
+                id: "rust-auro",
+                name: "Rust Auro",
                 identity: nil,
                 workspace: nil,
                 workspacegit: nil,
@@ -1714,12 +1714,12 @@ private final class TimingOutDeviceStatusService: DeviceStatusServicing {
         ]
         appModel.setSelectedAgentId("main")
 
-        appModel.openChat(sessionKey: "agent:rust-claw:mattermost:channel:w6gjp6iz3fyp3fo15q4fwfpnno")
+        appModel.openChat(sessionKey: "agent:rust-auro:mattermost:channel:w6gjp6iz3fyp3fo15q4fwfpnno")
 
         #expect(appModel.selectedAgentId == "main")
         #expect(appModel.activeAgentName == "Joshtimus Prime")
-        #expect(appModel.chatAgentId == "rust-claw")
-        #expect(appModel.chatAgentName == "Rust Claw")
+        #expect(appModel.chatAgentId == "rust-auro")
+        #expect(appModel.chatAgentName == "Rust Auro")
     }
 
     @Test @MainActor func `chat agent name falls back to selected agent for unscoped session`() {
@@ -1727,28 +1727,28 @@ private final class TimingOutDeviceStatusService: DeviceStatusServicing {
         appModel.gatewayDefaultAgentId = "main"
         appModel.gatewayAgents = [
             AgentSummary(
-                id: "rust-claw",
-                name: "Rust Claw",
+                id: "rust-auro",
+                name: "Rust Auro",
                 identity: nil,
                 workspace: nil,
                 workspacegit: nil,
                 model: nil,
                 agentruntime: nil),
         ]
-        appModel.setSelectedAgentId("rust-claw")
+        appModel.setSelectedAgentId("rust-auro")
 
         appModel.openChat(sessionKey: "incident-42")
 
-        #expect(appModel.chatAgentId == "rust-claw")
-        #expect(appModel.chatAgentName == "Rust Claw")
+        #expect(appModel.chatAgentId == "rust-auro")
+        #expect(appModel.chatAgentName == "Rust Auro")
     }
 
     @Test @MainActor func `selecting agent clears explicit chat focus`() {
         let appModel = NodeAppModel()
         appModel.gatewayDefaultAgentId = "main"
-        let rustSessionKey = SessionKey.makeAgentSessionKey(agentId: "rust-claw", baseKey: "main")
+        let rustSessionKey = SessionKey.makeAgentSessionKey(agentId: "rust-auro", baseKey: "main")
 
-        appModel.setSelectedAgentId("rust-claw")
+        appModel.setSelectedAgentId("rust-auro")
         #expect(appModel.chatSessionKey == rustSessionKey)
         appModel.focusChatSession(rustSessionKey)
 
@@ -1771,11 +1771,11 @@ private final class TimingOutDeviceStatusService: DeviceStatusServicing {
     @Test @MainActor func `main session key ignores explicit chat focus`() {
         let appModel = NodeAppModel()
         appModel.gatewayDefaultAgentId = "main"
-        appModel.setSelectedAgentId("rust-claw")
+        appModel.setSelectedAgentId("rust-auro")
         appModel.openChat(sessionKey: "incident-42")
 
         #expect(appModel.mainSessionKey == SessionKey.makeAgentSessionKey(
-            agentId: "rust-claw",
+            agentId: "rust-auro",
             baseKey: "main"))
         #expect(appModel.chatSessionKey == "incident-42")
     }
@@ -1796,13 +1796,13 @@ private final class TimingOutDeviceStatusService: DeviceStatusServicing {
     @Test @MainActor func `opening nil chat session clears explicit chat focus`() {
         let appModel = NodeAppModel()
         appModel.gatewayDefaultAgentId = "main"
-        appModel.setSelectedAgentId("rust-claw")
+        appModel.setSelectedAgentId("rust-auro")
         appModel.openChat(sessionKey: "incident-42")
 
         appModel.openChat(sessionKey: nil)
 
         #expect(appModel.chatSessionKey == SessionKey.makeAgentSessionKey(
-            agentId: "rust-claw",
+            agentId: "rust-auro",
             baseKey: "main"))
 
         appModel.setSelectedAgentId("main")

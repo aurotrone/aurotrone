@@ -91,7 +91,7 @@ export const GENERATED_BUNDLED_CHANNEL_REGISTRATION: readonly {
   {
     channelId: "reef",
     label: "Reef",
-    description: "Guarded end-to-end encrypted claw messaging.",
+    description: "Guarded end-to-end encrypted auro messaging.",
   },
   {
     channelId: "signal",

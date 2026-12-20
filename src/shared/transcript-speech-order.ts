@@ -1,4 +1,4 @@
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 
 export function createTranscriptSpeechOrder<T>() {
   const ordered: T[] = [];

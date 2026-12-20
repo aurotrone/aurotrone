@@ -1,8 +1,8 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { shortenHomeInString } from "../utils.js";
 import { formatSubagentProgressReference } from "./agent-activity-presentation.js";
 import { unwrapToolCallForDisplay } from "./tool-display-call.js";

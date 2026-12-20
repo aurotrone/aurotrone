@@ -1,8 +1,8 @@
 import path from "node:path";
-import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@o/fs-safe/advanced";
-import { estimateBase64DecodedBytes } from "@o/media-core/base64";
-import { isAudioFileName, mimeTypeFromFilePath } from "@o/media-core/mime";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@aurotrone/fs-safe/advanced";
+import { estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
+import { isAudioFileName, mimeTypeFromFilePath } from "@aurotrone/media-core/mime";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import {
   getReplyPayloadMetadata,
   stripReplyMediaFailureFallback,

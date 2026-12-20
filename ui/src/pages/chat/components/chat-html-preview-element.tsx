@@ -2,7 +2,7 @@ import type {
   CanvasDocumentViewResult,
   SessionsFilesAssetsResult,
   SessionsFilesPreviewResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { defaultTreeAdapter, html, parse, type DefaultTreeAdapterTypes } from "parse5";
 import { Errored, Show, createMemo, createSignal, onCleanup, onSettled } from "solid-js";
 import type { ApplicationContext } from "../../../app/context.ts";

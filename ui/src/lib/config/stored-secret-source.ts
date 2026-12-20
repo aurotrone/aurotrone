@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isSecretRefShape } from "../../../../src/config/redact-snapshot.secret-ref.js";
 import type { ConfigSnapshot } from "../../api/types.ts";
 import { isEnvPlaceholder, REDACTED_SENTINEL } from "../config-form-utils.ts";

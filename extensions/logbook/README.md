@@ -1,4 +1,4 @@
-# @o/logbook
+# @aurotrone/logbook
 
 An automatic work journal for O. Logbook captures periodic screen
 snapshots from a paired node, builds a timeline of your day, and produces

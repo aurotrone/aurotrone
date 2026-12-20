@@ -123,7 +123,7 @@ One-time passcodes are filled by 1Password on the same page; never relay verific
 - Before passing the service-account token, the plugin resolves the `op`
   executable and rejects paths that are writable by another local account or
   have unverifiable Windows ACLs or ownership. An absolute
-  `CLAW_1PASSWORD_OP` override is subject to the same check.
+  `AURO_1PASSWORD_OP` override is subject to the same check.
 - A resolver request is limited to 32 references. Reads run four at a time with
   a seven-second per-read timeout; the provider-wide 90-second timeout covers
   the full supported batch plus process and permission-check overhead.
@@ -133,7 +133,7 @@ One-time passcodes are filled by 1Password on the same page; never relay verific
 ## Troubleshooting
 
 - `op` is missing: install the CLI on the Gateway host, check that it is on `PATH`,
-  or set `CLAW_1PASSWORD_OP` to its absolute path.
+  or set `AURO_1PASSWORD_OP` to its absolute path.
 - `op` is not trusted: use an executable owned by the current user or root and
   remove group/other write access from the executable and its parent chain.
 - Authentication fails: check the plugin token file, its contents, and the
@@ -153,7 +153,7 @@ a later package upgrade or cleanup can remove it.
 
 The plugin resolves `op` from the Gateway process's `PATH` for each resolver
 request, then checks the real executable and its parent directories before
-passing the service-account token. An existing `CLAW_1PASSWORD_OP` override
+passing the service-account token. An existing `AURO_1PASSWORD_OP` override
 can name the stable absolute Homebrew link and receives the same checks.
 The plugin follows a replacement link after an upgrade without storing its
 versioned target in `aurotrone.json`. Group- or other-writable executables still

@@ -37,7 +37,7 @@ describe("typeface presentation", () => {
   afterEach(resetTypefacePresentation);
 
   it.each([
-    ["claw", ["instrument-sans", "instrument-sans"]],
+    ["auro", ["instrument-sans", "instrument-sans"]],
     ["dash", ["dm-sans", "fraunces"]],
     ["phosphor", ["jetbrains-mono", "jetbrains-mono"]],
     ["custom", ["system", "system"]],

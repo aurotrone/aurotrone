@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { isFutureDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { isFutureDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveProviderIdForAuth } from "../../agents/provider-auth-aliases.js";
 import {
   createAgentRunDirectAbortError,

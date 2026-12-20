@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { UsersMentionableResult } from "@o/gateway-protocol";
+import type { UsersMentionableResult } from "@aurotrone/gateway-protocol";
 import { createComponent, createMemo, merge } from "solid-js";
 import { expect, it, vi } from "vitest";
 import { composeTranscriptDisplay } from "../../../../src/chat/transcript-display-position.ts";

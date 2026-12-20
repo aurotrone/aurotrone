@@ -2,7 +2,7 @@ import type {
   EnvironmentSummary,
   EnvironmentsListResult,
   SystemInfoResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { createEffect, createMemo, createSignal, latest, onSettled, Show } from "solid-js";
 import { GATEWAY_EVENT_DEVICE_PAIR_CHANGED } from "../../../../src/gateway/events.js";
 import type { PresenceEntry } from "../../api/types.ts";

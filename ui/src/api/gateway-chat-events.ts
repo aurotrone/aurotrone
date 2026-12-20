@@ -2,9 +2,9 @@ import {
   GatewayChatStreamProjection,
   type EventFrame,
   type GatewayProtocolRequestOptions,
-} from "@o/gateway-client/browser";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { parseAgentSessionKeyParts } from "@o/session-url-contract";
+} from "@aurotrone/gateway-client/browser";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { parseAgentSessionKeyParts } from "@aurotrone/session-url-contract";
 import { traceChatReply } from "./gateway-request-trace.ts";
 import { GatewaySessionRowEvents } from "./gateway-session-row-events.ts";
 

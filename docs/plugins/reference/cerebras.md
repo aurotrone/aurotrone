@@ -14,8 +14,8 @@ Adds Cerebras model provider support to O.
 
 ## Distribution
 
-- Package: `@o/cerebras-provider`
-- Install route: npm or ClawHub: `@o/cerebras-provider`
+- Package: `@aurotrone/cerebras-provider`
+- Install route: npm or AuroHub: `@aurotrone/cerebras-provider`
 
 ## Surface
 

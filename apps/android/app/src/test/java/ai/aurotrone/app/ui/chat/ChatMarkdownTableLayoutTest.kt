@@ -1,7 +1,7 @@
 package ai.o.app.ui.chat
 
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -26,7 +26,7 @@ class ChatMarkdownTableLayoutTest {
   @Test
   fun headerAndBodyTextFollowColumnAlignment() {
     composeRule.setContent {
-      ClawDesignTheme(dark = true) {
+      AuroDesignTheme(dark = true) {
         ChatMarkdown(
           text =
             """
@@ -34,7 +34,7 @@ class ChatMarkdownTableLayoutTest {
             | ----- | :---- | :---: | ----: |
             | Pear  | Green | 7     | 15    |
             """.trimIndent(),
-          textColor = ClawTheme.colors.text,
+          textColor = AuroTheme.colors.text,
         )
       }
     }

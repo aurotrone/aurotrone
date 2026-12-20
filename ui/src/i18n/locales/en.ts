@@ -65,7 +65,7 @@ type EnglishCatalog = TranslationMap & {
       | "sessionDiscussion",
       TranslationMap
     > & {
-      clawhub: TranslationMap;
+      aurohub: TranslationMap;
       sidebar: TranslationMap;
       composer: TranslationMap;
       queue: TranslationMap;
@@ -1414,7 +1414,7 @@ const startupEnglish = {
     historyRequestTimedOut: "The request didn’t finish in time. Try again.",
     historySessionChanged:
       "The session changed while Aurotrone was connecting to live updates. Try again.",
-    clawhub: {},
+    aurohub: {},
     modelAccounts: {
       section: "Account",
       automatic: "Automatic",

@@ -1,5 +1,5 @@
 import {
-  isClawId,
+  isAuroId,
   isEd25519PublicKey,
   isIrohEndpointKey,
   isKeyFingerprint,
@@ -84,7 +84,7 @@ const versionList: Check = predicate(
     ),
   "expected ascending list of versions",
 );
-const clawId: Check = predicate(isClawId, "expected claw id (32 lowercase hex)");
+const auroId: Check = predicate(isAuroId, "expected auro id (32 lowercase hex)");
 const randomId: Check = predicate(isRandomId, "expected id (32 lowercase hex)");
 const ed25519Key: Check = predicate(isEd25519PublicKey, "expected ed25519:<64 hex>");
 const irohKey: Check = predicate(isIrohEndpointKey, "expected iroh:<64 hex>");
@@ -228,7 +228,7 @@ function envelope(type: StatementType, version: StatementVersion, body: Check): 
 const V1_BODIES: Record<StatementType, Check> = {
   OwnerDeviceCert: ownerDeviceCertBody,
   ServerBinding: object({
-    claw_id: clawId,
+    auro_id: auroId,
     hostname,
     k_srv: irohKey,
     k_gw: ed25519Key,
@@ -237,7 +237,7 @@ const V1_BODIES: Record<StatementType, Check> = {
     issued_at: seconds,
   }),
   InviteCap: object({
-    claw_id: clawId,
+    auro_id: auroId,
     invite_id: randomId,
     role,
     audience: tagged("kind", {
@@ -251,7 +251,7 @@ const V1_BODIES: Record<StatementType, Check> = {
     secret_hash: sha256Hex,
   }),
   NodeInviteCap: object({
-    claw_id: clawId,
+    auro_id: auroId,
     invite_id: randomId,
     label: text,
     created_at: seconds,
@@ -260,14 +260,14 @@ const V1_BODIES: Record<StatementType, Check> = {
   }),
   NodeRedemption: object({
     description: nodeDescription,
-    claw_id: clawId,
+    auro_id: auroId,
     invite_id: randomId,
     peer_key: irohKey,
     proof: sha256Hex,
     requested_at: seconds,
   }),
   MembershipChange: object({
-    claw_id: clawId,
+    auro_id: auroId,
     seq: positive,
     target: tagged("op", {
       add: object({
@@ -309,7 +309,7 @@ const V1_BODIES: Record<StatementType, Check> = {
     issued_at: seconds,
   }),
   Revocation: object({
-    claw_id: clawId,
+    auro_id: auroId,
     seq: nonNegative,
     target_fp: keyFp,
     target_kind: oneOf(REVOCATION_KINDS),
@@ -318,7 +318,7 @@ const V1_BODIES: Record<StatementType, Check> = {
     issued_at: seconds,
   }),
   MembershipSnapshot: object({
-    claw_id: clawId,
+    auro_id: auroId,
     seq: nonNegative,
     binding_seq: positive,
     owner_devices: list(object({ device_pub: ed25519Key, caps: list(oneOf(OWNER_CAPABILITIES)) })),
@@ -330,7 +330,7 @@ const V1_BODIES: Record<StatementType, Check> = {
   }),
   InviteRedemption: object({
     label: text,
-    claw_id: clawId,
+    auro_id: auroId,
     invite_id: randomId,
     account_id: nonEmptyText,
     device_pub: ed25519Key,
@@ -339,13 +339,13 @@ const V1_BODIES: Record<StatementType, Check> = {
     requested_at: seconds,
   }),
   RootReset: object({
-    claw_id: clawId,
+    auro_id: auroId,
     new_root_pub: ed25519Key,
     binding_seq: positive,
     issued_at: seconds,
   }),
-  ClawUnlink: object({
-    claw_id: clawId,
+  AuroUnlink: object({
+    auro_id: auroId,
     binding_seq: positive,
   }),
 };

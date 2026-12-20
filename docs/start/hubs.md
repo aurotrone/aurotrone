@@ -23,7 +23,7 @@ Use these hubs to discover more of the documentation, including deep dives and r
 - [Configuration](/gateway/configuration)
 - [Configuration examples](/gateway/configuration-examples)
 - [Aurotrone assistant](/start/o)
-- [Lore](/start/lore)
+- [Lore](/start/getting-started)
 
 ## Installation + updates
 
@@ -140,7 +140,7 @@ Use these hubs to discover more of the documentation, including deep dives and r
 
 ## macOS companion app (advanced)
 
-- [macOS dev setup](https://github.com/o/o/blob/main/contributing/platforms/mac/dev-setup.md)
+- [macOS dev setup](https://github.com/aurotrone/aurotrone/blob/main/contributing/platforms/mac/dev-setup.md)
 - [macOS menu bar](/platforms/mac/menu-bar)
 - [macOS voice wake](/platforms/mac/voicewake)
 - [macOS voice overlay](/platforms/mac/voice-overlay)
@@ -165,7 +165,7 @@ Use these hubs to discover more of the documentation, including deep dives and r
 - [Plugin manifest](/plugins/manifest)
 - [Agent tools](/plugins/building-plugins#registering-agent-tools)
 - [Plugin bundles](/plugins/bundles)
-- [ClawHub](/clawhub)
+- [AuroHub](/aurohub)
 - [Adding capabilities](/plugins/adding-capabilities)
 - [Voice call plugin](/plugins/voice-call)
 - [Zalo user plugin](/plugins/zalouser)
@@ -173,7 +173,7 @@ Use these hubs to discover more of the documentation, including deep dives and r
 ## Workspace + templates
 
 - [Skills](/tools/skills)
-- [ClawHub](/clawhub)
+- [AuroHub](/aurohub)
 - [Skills config](/tools/skills-config)
 - [Default AGENTS](/reference/AGENTS.default)
 - [Templates: AGENTS](/reference/templates/AGENTS)
@@ -190,8 +190,8 @@ Use these hubs to discover more of the documentation, including deep dives and r
 
 ## Testing + release
 
-- [Testing](https://github.com/o/o/blob/main/contributing/reference/test.md)
-- [Release policy](https://github.com/o/o/blob/main/contributing/reference/RELEASING.md)
+- [Testing](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/test.md)
+- [Release policy](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/RELEASING.md)
 - [Device models](/reference/device-models)
 
 ## Related

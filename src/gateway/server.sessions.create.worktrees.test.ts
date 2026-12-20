@@ -360,13 +360,13 @@ test("sessions.create runs an existing managed worktree cwd for initial and foll
   const root = tempDirs.make("o-session-existing-worktree-cwd-");
   const workspace = await copyGitWorkspace(gitWorkspaceTemplate, root);
   testState.agentsConfig = {
-    entries: { main: {}, roboclaw: { workspace } },
+    entries: { main: {}, roboauro: { workspace } },
   };
   const { dir, storePath } = await createSessionStoreDir();
   const worktree = await managedWorktrees.create({
     repoRoot: workspace,
     ownerKind: "manual",
-    name: "roboclaw-existing-worktree",
+    name: "roboauro-existing-worktree",
     runSetupScript: false,
   });
   const requestedCwd = await fs.realpath(worktree.path);
@@ -385,7 +385,7 @@ test("sessions.create runs an existing managed worktree cwd for initial and foll
     mockGetReplyFromConfigOnce(async (ctx, opts) => {
       await prepareInitialRun.promise;
       const sessionKey = requireNonEmptyString(ctx.SessionKey, "prepared session key");
-      const loaded = loadSessionEntry({ agentId: "roboclaw", sessionKey, storePath });
+      const loaded = loadSessionEntry({ agentId: "roboauro", sessionKey, storePath });
       const workspaceDir =
         resolveIngressWorkspaceOverrideForSessionRun({
           spawnedBy: loaded?.spawnedBy,
@@ -394,7 +394,7 @@ test("sessions.create runs an existing managed worktree cwd for initial and foll
         }) ?? workspace;
       const prepared = await prepareAgentCommandExecution(
         {
-          agentId: "roboclaw",
+          agentId: "roboauro",
           message: "exercise the prepared runtime cwd",
           runId: opts?.runId,
           sessionKey,
@@ -405,7 +405,7 @@ test("sessions.create runs an existing managed worktree cwd for initial and foll
       const terminalPersisted = createDeferredCore();
       const stopTerminalObserver = sessionChanges.subscribe((change) => {
         if ("sessionKey" in change && change.sessionKey === sessionKey) {
-          const entry = loadSessionEntry({ agentId: "roboclaw", sessionKey, storePath });
+          const entry = loadSessionEntry({ agentId: "roboauro", sessionKey, storePath });
           if (entry?.status === "done" && entry.lastRunId === prepared.runId) {
             terminalPersisted.resolve();
           }
@@ -442,13 +442,13 @@ test("sessions.create runs an existing managed worktree cwd for initial and foll
     });
   const { ws } = await openClient({
     scopes: ["operator.admin"],
-    deviceIdentityPath: path.join(root, "roboclaw-device", "client", "credentials.sqlite"),
+    deviceIdentityPath: path.join(root, "roboauro-device", "client", "credentials.sqlite"),
   });
 
   try {
     mockPreparedRuntime();
     const created = await rpcReq<SessionsCreateResult>(ws, "sessions.create", {
-      agentId: "roboclaw",
+      agentId: "roboauro",
       cwd: requestedCwd,
       permissionMode: "full",
       task: "start in the existing worktree",
@@ -461,17 +461,17 @@ test("sessions.create runs an existing managed worktree cwd for initial and foll
       permissionMode: "full",
     });
     expect(created.payload?.runStarted).toBe(true);
-    const sessionKey = requireNonEmptyString(created.payload?.key, "roboclaw session key");
-    const sessionId = requireNonEmptyString(created.payload?.sessionId, "roboclaw session id");
+    const sessionKey = requireNonEmptyString(created.payload?.key, "roboauro session key");
+    const sessionId = requireNonEmptyString(created.payload?.sessionId, "roboauro session id");
     await expect(
       loadTranscriptEvents({
-        agentId: "roboclaw",
+        agentId: "roboauro",
         sessionId,
         sessionKey,
         storePath,
       }),
     ).resolves.toContainEqual(expect.objectContaining({ cwd: requestedCwd, type: "session" }));
-    const createRunId = requireNonEmptyString(created.payload?.runId, "roboclaw create run id");
+    const createRunId = requireNonEmptyString(created.payload?.runId, "roboauro create run id");
     const pendingCreateWait = rpcReq(ws, "agent.wait", { runId: createRunId, timeoutMs: 10_000 });
     actualConfigIo.getRuntimeConfig();
     prepareInitialRun.resolve();
@@ -491,7 +491,7 @@ test("sessions.create runs an existing managed worktree cwd for initial and foll
     const followup = await rpcReq<{ runId?: string }>(ws, "sessions.send", {
       key: sessionKey,
       message: "continue in the existing worktree",
-      idempotencyKey: "roboclaw-existing-worktree-followup",
+      idempotencyKey: "roboauro-existing-worktree-followup",
     });
     expect(followup.ok, JSON.stringify(followup.error)).toBe(true);
     const followupRunId = requireNonEmptyString(followup.payload?.runId, "follow-up run id");

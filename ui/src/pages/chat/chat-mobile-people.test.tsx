@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import type { UsersMentionableResult } from "@o/gateway-protocol";
+import type { UsersMentionableResult } from "@aurotrone/gateway-protocol";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { mountSolid } from "../../test-helpers/mount-solid.ts";

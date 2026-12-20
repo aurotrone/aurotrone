@@ -1,4 +1,4 @@
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import type { EngineConnection } from "../../infra/sql-connection.js";
 import { hasSqlitePostCommitScope } from "../../infra/sqlite-post-commit.js";
 import { getSqliteReadScopeRevision } from "../../infra/sqlite-schema-facts.js";

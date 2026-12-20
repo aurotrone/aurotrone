@@ -1,9 +1,9 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { fnv1aUtf16 } from "../../../src/shared/fnv1a.js";
 import type {
   LobsterPetAccessory,
   LobsterPetAntennae,
-  LobsterPetClawSize,
+  LobsterPetAuroSize,
   LobsterPetLook,
   LobsterPetPalette,
   LobsterPetPersonalityId,
@@ -15,8 +15,8 @@ const CHIMERA_DONOR_IDS = ["crimson", "blue", "gold", "banana", "watermelon"] as
 
 const CANONICAL_CHIMERA_PARTS: NonNullable<LobsterPetLook["chimeraParts"]> = {
   body: "#ff4f40",
-  clawLeft: "#4a7dfc",
-  clawRight: "#f4b840",
+  auroLeft: "#4a7dfc",
+  auroRight: "#f4b840",
   antennae: "#3f9d63",
 };
 
@@ -31,7 +31,7 @@ export function canonicalLobsterLook(palette: LobsterPetPalette): LobsterPetLook
     facing: 1,
     personality: "friendly",
     blinkDelayS: (paletteHash % 36) / 10,
-    clawSize: "regular",
+    auroSize: "regular",
     tailFan: false,
     shiny: false,
     crusherSide: null,
@@ -82,13 +82,13 @@ const SCALES: Array<[number, number]> = [
   [2.5, 20],
 ];
 
-const CLAW_SIZES: Array<[LobsterPetClawSize, number]> = [
+const AURO_SIZES: Array<[LobsterPetAuroSize, number]> = [
   ["regular", 55],
   ["dainty", 25],
   ["mighty", 20],
 ];
 
-const LOBSTER_PET_CLAW_MULS: Record<LobsterPetClawSize, number> = {
+const LOBSTER_PET_AURO_MULS: Record<LobsterPetAuroSize, number> = {
   dainty: 0.85,
   regular: 1,
   mighty: 1.18,
@@ -143,7 +143,7 @@ export function createLobsterPetLook(seed: number, now: Date = new Date()): Lobs
   const personality = pickWeighted(rng, PERSONALITY_IDS);
   const blinkDelayS = Math.round(randomBetween(rng, 0, 4) * 10) / 10;
   rng();
-  const clawSize = pickWeighted(rng, CLAW_SIZES);
+  const auroSize = pickWeighted(rng, AURO_SIZES);
   const tailFan = rng() < 0.3;
   const shiny = rng() < 1 / 512;
   const crusherRoll = rng();
@@ -165,8 +165,8 @@ export function createLobsterPetLook(seed: number, now: Date = new Date()): Lobs
   };
   const rolledChimeraParts = {
     body: pick().shell,
-    clawLeft: pick().shell,
-    clawRight: pick().shell,
+    auroLeft: pick().shell,
+    auroRight: pick().shell,
     antennae: pick().shell,
   };
   const chimeraParts = palette.id === "chimera" ? rolledChimeraParts : null;
@@ -179,7 +179,7 @@ export function createLobsterPetLook(seed: number, now: Date = new Date()): Lobs
     facing,
     personality,
     blinkDelayS,
-    clawSize,
+    auroSize,
     tailFan,
     shiny,
     crusherSide,
@@ -187,7 +187,7 @@ export function createLobsterPetLook(seed: number, now: Date = new Date()): Lobs
     glint,
     chimeraParts,
   };
-  let preparedLook = palette.id === "clawtron" ? { ...look, antennae: "perky" as const } : look;
+  let preparedLook = palette.id === "aurotron" ? { ...look, antennae: "perky" as const } : look;
   if (palette.id === "zombie") {
     preparedLook = { ...look, antennae: "droopy" };
   }
@@ -210,26 +210,26 @@ export function lobsterLookStyle(look: LobsterPetLook): string {
   const paletteHash = fnv1aUtf16(look.palette.id);
   const breatheDelayS = ((paletteHash >>> 8) % 34) / 10;
   const chimeraParts = look.chimeraParts;
-  const bodyDonorClaw = chimeraParts
-    ? LOBSTER_PET_PALETTES.find((palette) => palette.shell === chimeraParts.body)?.claw
+  const bodyDonorAuro = chimeraParts
+    ? LOBSTER_PET_PALETTES.find((palette) => palette.shell === chimeraParts.body)?.auro
     : undefined;
-  const clawMul = (side: "left" | "right") =>
+  const auroMul = (side: "left" | "right") =>
     crusher === null
-      ? LOBSTER_PET_CLAW_MULS[look.clawSize]
+      ? LOBSTER_PET_AURO_MULS[look.auroSize]
       : crusher === side
-        ? LOBSTER_PET_CLAW_MULS.mighty
-        : LOBSTER_PET_CLAW_MULS.dainty;
+        ? LOBSTER_PET_AURO_MULS.mighty
+        : LOBSTER_PET_AURO_MULS.dainty;
   return [
     `--lob-shell:${look.chimeraParts?.body ?? look.palette.shell}`,
-    `--lob-claw:${bodyDonorClaw ?? look.palette.claw}`,
+    `--lob-auro:${bodyDonorAuro ?? look.palette.auro}`,
     `--lob-blink-delay:${look.blinkDelayS}s`,
     `--lob-breathe-delay:-${breatheDelayS}s`,
-    `--lob-claw-l:${clawMul("left")}`,
-    `--lob-claw-r:${clawMul("right")}`,
+    `--lob-auro-l:${auroMul("left")}`,
+    `--lob-auro-r:${auroMul("right")}`,
     ...(look.chimeraParts
       ? [
-          `--lob-chimera-l:${look.chimeraParts.clawLeft}`,
-          `--lob-chimera-r:${look.chimeraParts.clawRight}`,
+          `--lob-chimera-l:${look.chimeraParts.auroLeft}`,
+          `--lob-chimera-r:${look.chimeraParts.auroRight}`,
           `--lob-antennae-color:${look.chimeraParts.antennae}`,
         ]
       : []),

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { WhatsAppQaDriverSession } from "@o/whatsapp/api.js";
+import type { WhatsAppQaDriverSession } from "@aurotrone/whatsapp/api.js";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { buildQaTarget } from "o/plugin-sdk/qa-channel-protocol";
 import type { QaRunnerCliRegistration } from "o/plugin-sdk/qa-runner-runtime";

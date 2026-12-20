@@ -118,7 +118,7 @@ describe("Gateway upload admission", () => {
       ["sessions.files.set", { path: "existing.txt", content: "edited", expectedHash: "hash" }],
       ["agents.update", { avatar: "https://example.test/existing.png" }],
       ["send", { mediaUrl: "/existing/output.png" }],
-      ["skills.install", { source: "clawhub", slug: "example" }],
+      ["skills.install", { source: "aurohub", slug: "example" }],
       ["skills.library.save", { markdown: "# Edited skill" }],
       ["themes.import", { id: "custom", definition: { name: "Custom", description: "Palette" } }],
       ["send", { buffer: "aGVsbG8=" }, true],

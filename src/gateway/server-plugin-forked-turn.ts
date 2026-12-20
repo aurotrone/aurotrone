@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { resolveSessionAgentIdsStrict } from "../agents/agent-scope.js";
 import type { ModelRef } from "../agents/model-ref-shared.js";
 import { normalizeToolPolicyName } from "../agents/tool-policy.js";

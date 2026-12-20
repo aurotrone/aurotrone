@@ -17,7 +17,7 @@ import {
   ensureCanonicalUserProfileForEmail,
   linkCanonicalOIdUserProfile,
 } from "../state/user-profile-writes.js";
-import { linkedClaw } from "./o-id/o-id.test-support.js";
+import { linkedAuro } from "./o-id/o-id.test-support.js";
 import { setOIdMemberAccountLookup } from "./o-id/tunnel-principal.js";
 export const TRUSTED_PROXY = {
   userHeader: "cf-access-authenticated-user-email",
@@ -244,17 +244,17 @@ export async function prepareIngressMember(
   config: OConfig,
   configure: (config: OConfig) => Promise<void>,
 ) {
-  const claw = await linkedClaw();
+  const auro = await linkedAuro();
   const profile = await ensureCanonicalUserProfileForEmail("id-member@ingress.example.test");
   const peerKey = formatIrohEndpointKey(new Uint8Array(32).fill(172));
   const accountId = "ingress-id-member";
   await linkCanonicalOIdUserProfile({ profileId: profile.id, accountId, email: null });
   await configure({ ...config, gateway: { ...config.gateway, oId: { enabled: true } } });
   setOIdMemberAccountLookup((id) =>
-    Boolean(claw.authority.current()?.authority?.members[id]),
+    Boolean(auro.authority.current()?.authority?.members[id]),
   );
   return {
-    claw,
+    auro,
     profile,
     peerKey,
     accountId,

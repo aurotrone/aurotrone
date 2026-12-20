@@ -193,7 +193,7 @@ describe("buildPluginRegistrySnapshotReport", () => {
     const config = { plugins: { entries: { whatsapp: { enabled: true } } } };
     const whatsappDir = writeManagedNpmPlugin({
       stateDir,
-      packageName: "@o/whatsapp",
+      packageName: "@aurotrone/whatsapp",
       pluginId: "whatsapp",
       version: "2026.5.2",
       name: "WhatsApp",

@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { resolveAgentConfig } from "../agents/agent-scope-config.js";
 import type { OConfig } from "../config/types.o.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";

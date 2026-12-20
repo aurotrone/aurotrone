@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { matchesDeclaredProviderOwner } from "./provider-owner-index.js";
 import type { PluginProviderRegistration } from "./provider-plugin.types.js";
 import { getProviderRegistryIndex } from "./provider-registry-index.js";

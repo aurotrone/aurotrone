@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isPathRelativeEscape } from "@o/fs-safe/path";
+import { isPathRelativeEscape } from "@aurotrone/fs-safe/path";
 import { indexFirstByKey } from "../../shared/dedupe-by-key.js";
 import { MATERIALIZED_SANDBOX_SKILLS_WORKSPACE_PARTS } from "../../shared/sandbox-workspace-paths.js";
 import { resolveExplicitSkillSelectionFileHost } from "../../skills/discovery/skill-command-provenance.js";

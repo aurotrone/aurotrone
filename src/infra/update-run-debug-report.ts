@@ -1,4 +1,4 @@
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { UpdateRunRecord } from "../../packages/gateway-protocol/src/schema/update-runs.js";
 import { resolveStateDir } from "../config/paths.js";
 import {

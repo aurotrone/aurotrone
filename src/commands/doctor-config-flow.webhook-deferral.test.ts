@@ -57,7 +57,7 @@ it("publishes deferred official Teams listener pins before candidate startup", a
       const root = path.join(home, ".aurotrone", "extensions", "msteams");
       await fs.mkdir(root, { recursive: true });
       await write(root, "package.json", {
-        name: "@o/msteams",
+        name: "@aurotrone/msteams",
         version: "2026.9.9",
         aurotrone: { extensions: ["./index.cjs"] },
       });
@@ -76,8 +76,8 @@ it("publishes deferred official Teams listener pins before candidate startup", a
         {
           msteams: {
             source: "npm",
-            spec: "@o/msteams@2026.9.9",
-            resolvedName: "@o/msteams",
+            spec: "@aurotrone/msteams@2026.9.9",
+            resolvedName: "@aurotrone/msteams",
             version: "2026.9.9",
             installPath: root,
           },

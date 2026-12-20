@@ -79,7 +79,7 @@ const enSkillLibrary = {
       "Choose SKILL.md together with its supporting files, or a folder containing SKILL.md at its root.",
     uploadFailed: "Couldn’t confirm the upload. Check your library before importing again.",
     importHelp: "Import a skill into your private library.",
-    importClawHub: "Import {source} into your private library.",
+    importAuroHub: "Import {source} into your private library.",
     files: "Files",
     filesHelp: "SKILL.md with supporting files, a folder, or a ZIP (saved on import).",
     chooseFilesButton: "Choose files",

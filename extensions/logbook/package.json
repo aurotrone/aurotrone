@@ -1,10 +1,10 @@
 {
-  "name": "@o/logbook",
+  "name": "@aurotrone/logbook",
   "version": "2026.12.15",
   "description": "Aurotrone automatic work journal plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -33,21 +33,21 @@
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/logbook",
-      "npmSpec": "@o/logbook",
-      "defaultChoice": "clawhub",
+      "aurohubSpec": "aurohub:@aurotrone/logbook",
+      "npmSpec": "@aurotrone/logbook",
+      "defaultChoice": "aurohub",
       "minHostVersion": ">=2026.9.5"
     },
     "compat": {
       "pluginApi": ">=2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   }
 }

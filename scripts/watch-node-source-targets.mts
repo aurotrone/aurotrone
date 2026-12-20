@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { root, type Root } from "@o/fs-safe/root";
-import type { WatchEntry, WatchScope } from "@o/fs-safe/watch";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { root, type Root } from "@aurotrone/fs-safe/root";
+import type { WatchEntry, WatchScope } from "@aurotrone/fs-safe/watch";
 import { admitObservationRoot, observationPrefixKind } from "../src/infra/fs-observation-root.ts";
 import { runTasksWithConcurrency } from "../src/utils/run-with-concurrency.ts";
 import { runNodeConfigFiles } from "./run-node-watch-paths.mts";

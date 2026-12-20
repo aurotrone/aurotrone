@@ -1,4 +1,4 @@
-import { createRouter, type RouteLocation } from "@o/uirouter";
+import { createRouter, type RouteLocation } from "@aurotrone/uirouter";
 import { createComponent, createSignal, flush } from "solid-js";
 import { onTestFinished, vi } from "vitest";
 import { createPluginDeclaredSurface } from "../../../../test/helpers/plugin-declared-surface.ts";
@@ -161,7 +161,7 @@ export function createDiscoveryDetail(plugin = createPlugin()): PluginDiscoveryD
       },
     },
     detail: {
-      origin: "clawhub",
+      origin: "aurohub",
       packageName: plugin.packageName ?? plugin.id,
       topics: [],
       configuration: [],

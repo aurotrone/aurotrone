@@ -1,7 +1,7 @@
 import { realpath } from "node:fs/promises";
 import { join } from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { createAssistantMessageEventStream } from "o/plugin-sdk/llm";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi, type Mock } from "vitest";
@@ -1726,8 +1726,8 @@ describe("compactEmbeddedAgentSession hooks (ownsCompaction engine)", () => {
   it("does not require an implicit default owner for queued compaction", async () => {
     await upsertSessionEntryCore(
       {
-        agentId: "marie-clawndo",
-        sessionKey: "agent:marie-clawndo:dashboard:session-1",
+        agentId: "marie-aurondo",
+        sessionKey: "agent:marie-aurondo:dashboard:session-1",
         storePath: TEST_STORE_PATH,
       },
       { sessionId: TEST_SESSION_ID, updatedAt: 1 },
@@ -1736,23 +1736,23 @@ describe("compactEmbeddedAgentSession hooks (ownsCompaction engine)", () => {
       throw new Error("ambiguous default agent");
     });
     resolveSessionAgentIdsMock.mockReturnValue({
-      defaultAgentId: "marie-clawndo",
-      sessionAgentId: "marie-clawndo",
+      defaultAgentId: "marie-aurondo",
+      sessionAgentId: "marie-aurondo",
     });
 
     const result = await compactQueued({
-      agentId: "marie-clawndo",
+      agentId: "marie-aurondo",
       config: {
         agents: {
           ownership: "explicit",
-          list: [{ id: "main" }, { id: "marie-clawndo" }],
+          list: [{ id: "main" }, { id: "marie-aurondo" }],
         },
       },
-      sessionKey: "agent:marie-clawndo:dashboard:session-1",
+      sessionKey: "agent:marie-aurondo:dashboard:session-1",
       sessionTarget: {
         ...defaultSessionTarget(),
-        agentId: "marie-clawndo",
-        sessionKey: "agent:marie-clawndo:dashboard:session-1",
+        agentId: "marie-aurondo",
+        sessionKey: "agent:marie-aurondo:dashboard:session-1",
       },
     });
 

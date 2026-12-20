@@ -1,4 +1,4 @@
-import type { Context, Model } from "@o/llm-core";
+import type { Context, Model } from "@aurotrone/llm-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   freezeJsonSnapshot,

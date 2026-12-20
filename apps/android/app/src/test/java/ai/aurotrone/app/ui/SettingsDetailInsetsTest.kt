@@ -8,9 +8,9 @@ import ai.o.app.SecurePrefs
 import ai.o.app.appearanceAccentPalette
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.gateway.GatewayMethod
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawPrimaryButton
-import ai.o.app.ui.design.ClawTextField
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroPrimaryButton
+import ai.o.app.ui.design.AuroTextField
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -140,7 +140,7 @@ class SettingsDetailInsetsTest {
       models.put("gateway", viewModel)
       ReflectionHelpers.getField<MutableStateFlow<NodeRuntime?>>(viewModel, "runtimeRef").value = runtime
       composeRule.setContent {
-        ClawDesignTheme {
+        AuroDesignTheme {
           SettingsDetailScreen(viewModel, SettingsRoute.Gateway, onBack = {})
         }
       }
@@ -749,7 +749,7 @@ class SettingsDetailInsetsTest {
     try {
       composeRule.setContent {
         density = LocalDensity.current.density
-        ClawDesignTheme {
+        AuroDesignTheme {
           Box(Modifier.fillMaxSize().testTag("appearance-host")) {
             SettingsDetailScreen(viewModel, SettingsRoute.Appearance, onBack = {})
           }
@@ -1008,7 +1008,7 @@ class SettingsDetailInsetsTest {
           fixture.view = view
           fixture.observedBottomInsets = imeBottom to safeBottom
         }
-        ClawDesignTheme {
+        AuroDesignTheme {
           wrapContent {
             SettingsDetailScreen(viewModel, SettingsRoute.SystemAgent, onBack = {})
           }
@@ -1196,7 +1196,7 @@ class SettingsDetailInsetsTest {
         view = localView
         observedBottomInsets = imeBottom to safeBottom
       }
-      ClawDesignTheme {
+      AuroDesignTheme {
         Box(Modifier.fillMaxSize().testTag("settings-host")) {
           FoldAwareContent(features) {
             Box(Modifier.fillMaxSize().testTag("settings-pane")) {
@@ -1205,9 +1205,9 @@ class SettingsDetailInsetsTest {
                 drawerContent = {},
               ) {
                 SettingsDetailFrame(route = SettingsRoute.Gateway, title = "Gateway", subtitle = "", onBack = {}) {
-                  repeat(20) { index -> ClawTextField("Field $index", {}, "") }
-                  ClawTextField("Unsubmitted draft", {}, "Password", modifier = Modifier.testTag("last-field"))
-                  ClawPrimaryButton(text = "Save", onClick = {})
+                  repeat(20) { index -> AuroTextField("Field $index", {}, "") }
+                  AuroTextField("Unsubmitted draft", {}, "Password", modifier = Modifier.testTag("last-field"))
+                  AuroPrimaryButton(text = "Save", onClick = {})
                 }
               }
             }

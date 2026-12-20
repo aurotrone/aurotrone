@@ -1,5 +1,5 @@
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { resolveOStateSqlitePath } from "../state/o-state-db.paths.js";
 import { resolvePathViaExistingAncestorSync } from "./boundary-path.js";
 import {

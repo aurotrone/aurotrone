@@ -42,7 +42,7 @@ import Testing
             homeDirectory: home).path == checkout.path)
     }
 
-    @Test func `prefers open claw binary`() async throws {
+    @Test func `prefers open auro binary`() async throws {
         let tmp = try makeTempDirForTests()
         defer { try? FileManager.default.removeItem(at: tmp) }
 
@@ -112,7 +112,7 @@ import Testing
         }
     }
 
-    @Test func `prefers open claw binary over pnpm`() async throws {
+    @Test func `prefers open auro binary over pnpm`() async throws {
         let tmp = try makeTempDirForTests()
         defer { try? FileManager.default.removeItem(at: tmp) }
 
@@ -130,7 +130,7 @@ import Testing
         #expect(cmd.prefix(2).elementsEqual([oPath.path, "rpc"]))
     }
 
-    @Test func `uses open claw binary without node runtime`() async throws {
+    @Test func `uses open auro binary without node runtime`() async throws {
         let tmp = try makeTempDirForTests()
         defer { try? FileManager.default.removeItem(at: tmp) }
 

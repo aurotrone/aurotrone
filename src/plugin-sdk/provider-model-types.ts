@@ -1,5 +1,5 @@
-import type { ModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import type { ModelInferenceCapabilities } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import type { ModelInferenceCapabilities } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { ModelApi } from "../config/types.models.js";
 import type { OConfig } from "../config/types.o.js";
 

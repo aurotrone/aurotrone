@@ -1,5 +1,5 @@
 import type { Server as HttpServer } from "node:http";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import photon from "@silvia-odwyer/photon-node";
 import type { Locator, Page } from "playwright";
 import { afterAll, beforeAll, expect, it } from "vitest";
@@ -270,7 +270,7 @@ suite.define(() => {
         },
         async ({ page }) => {
           await seedChatSettings(page, suite.server.baseUrl, {
-            theme: "claw",
+            theme: "auro",
             themeMode: guest ? "dark" : "light",
           });
           await installMockGateway(page, {

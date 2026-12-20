@@ -1,9 +1,9 @@
 import { isUtf8 } from "node:buffer";
 import fs from "node:fs";
 import path from "node:path";
-import { readRegularFile } from "@o/fs-safe/advanced";
-import { replaceFileAtomic } from "@o/fs-safe/atomic";
-import { safeStatSync } from "@o/fs-safe/path";
+import { readRegularFile } from "@aurotrone/fs-safe/advanced";
+import { replaceFileAtomic } from "@aurotrone/fs-safe/atomic";
+import { safeStatSync } from "@aurotrone/fs-safe/path";
 import { note } from "../../packages/terminal-core/src/note.js";
 import { DEFAULT_AGENTS_FILENAME } from "../agents/workspace.js";
 import { safeRealpathSync } from "../infra/boundary-path.js";
@@ -28,8 +28,8 @@ export const MEMORY_SYSTEM_PROMPT = [
   "Paste this into your agent:",
   "",
   "Install the memory system by applying:",
-  "https://github.com/o/o/commit/9ffea23f31ca1df5183b25668f8f814bee0fb34e",
-  "https://github.com/o/o/commit/7d1fee70e76f2f634f1b41fca927ee663914183a",
+  "https://github.com/aurotrone/aurotrone/commit/9ffea23f31ca1df5183b25668f8f814bee0fb34e",
+  "https://github.com/aurotrone/aurotrone/commit/7d1fee70e76f2f634f1b41fca927ee663914183a",
 ].join("\n");
 
 export function collectWorkspaceBackupTip(workspaceDir: string): string | null {

@@ -11,7 +11,7 @@ read_when:
 ## Quick start
 
 ```bash
-aurotrone plugins install @o/diagnostics-otel
+aurotrone plugins install @aurotrone/diagnostics-otel
 ```
 
 ```json5

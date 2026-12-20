@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import type { RouteLocation } from "@o/uirouter";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { z } from "zod";
 import { routeIdFromPath } from "../app-route-paths.ts";
 import { t } from "../i18n/index.ts";

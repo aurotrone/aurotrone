@@ -42,12 +42,12 @@ if (fsSafeNativeContract === "not-applicable") {
 
 const { mode, packageRoot } = parseArgs(process.argv.slice(2));
 const requireFromPackage = createRequire(path.join(packageRoot, "package.json"));
-const fsSafeEntryPath = requireFromPackage.resolve("@o/fs-safe");
+const fsSafeEntryPath = requireFromPackage.resolve("@aurotrone/fs-safe");
 const fsSafeManifestPath = path.resolve(fsSafeEntryPath, "..", "..", "package.json");
 const fsSafeManifest = JSON.parse(await fsPromises.readFile(fsSafeManifestPath, "utf8"));
 const requireFromFsSafe = createRequire(fsSafeManifestPath);
 const platformPackageNames = Object.keys(fsSafeManifest.optionalDependencies ?? {}).filter((name) =>
-  name.startsWith("@o/fs-safe-"),
+  name.startsWith("@aurotrone/fs-safe-"),
 );
 const installedPlatformPackages = platformPackageNames.flatMap((name) => {
   try {
@@ -58,8 +58,8 @@ const installedPlatformPackages = platformPackageNames.flatMap((name) => {
   }
 });
 
-const configPath = requireFromPackage.resolve("@o/fs-safe/config");
-const durabilityPath = requireFromPackage.resolve("@o/fs-safe/durability");
+const configPath = requireFromPackage.resolve("@aurotrone/fs-safe/config");
+const durabilityPath = requireFromPackage.resolve("@aurotrone/fs-safe/durability");
 const { configureFsSafeNative } = await import(pathToFileURL(configPath).href);
 const { sha256File } = await import(pathToFileURL(durabilityPath).href);
 configureFsSafeNative({ mode: mode === "require" ? "require" : "off" });

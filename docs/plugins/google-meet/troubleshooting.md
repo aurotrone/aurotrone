@@ -77,7 +77,7 @@ On Linux, local Chrome talk-back requires PipeWire-Pulse in the Chrome desktop u
 On the node host:
 
 ```bash
-aurotrone plugins install @o/google-meet
+aurotrone plugins install @aurotrone/google-meet
 aurotrone plugins enable browser
 AUROTRONE_ALLOW_INSECURE_PRIVATE_WS=1 \
   aurotrone node run --host <gateway-lan-ip> --port 18789 --display-name parallels-macos

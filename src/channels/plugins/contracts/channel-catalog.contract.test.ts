@@ -43,10 +43,10 @@ afterEach(() => {
 });
 
 for (const [channelId, npmSpec, alias] of [
-  ["msteams", "@o/msteams", "teams"],
+  ["msteams", "@aurotrone/msteams", "teams"],
   ["wecom", "@wecom/wecom-o-plugin@2026.7.2", "wework"],
   ["yuanbao", "o-plugin-yuanbao@2.18.2", "yb"],
-  ["o-zaloclawbot", "@zalo-platforms/o-zaloclawbot@0.1.4", "zaloclawbot"],
+  ["o-zaloaurobot", "@zalo-platforms/o-zaloaurobot@0.1.4", "zaloaurobot"],
 ] as const) {
   describeChannelCatalogEntryContract({ channelId, npmSpec, alias });
 }
@@ -66,8 +66,8 @@ if (!whatsappNpmSpec || !whatsappVersion) {
 const whatsappCatalog = {
   pluginId: "whatsapp",
   channelId: "whatsapp",
-  packageName: "@o/whatsapp",
-  npmSpec: "@o/whatsapp",
+  packageName: "@aurotrone/whatsapp",
+  npmSpec: "@aurotrone/whatsapp",
   meta: {
     id: "whatsapp",
     label: "WhatsApp",

@@ -1,4 +1,4 @@
-import type { Question } from "@o/gateway-protocol";
+import type { Question } from "@aurotrone/gateway-protocol";
 import {
   action,
   createMemo,

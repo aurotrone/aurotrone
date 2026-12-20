@@ -29,7 +29,7 @@ The older Coding Plan does not include these models. `qwen3.7-max` and
 `qwen` ships as an official external plugin, not bundled with core. Install it:
 
 ```bash
-aurotrone plugins install @o/qwen-provider
+aurotrone plugins install @aurotrone/qwen-provider
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes effect

@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveOCliInvocation } from "../../cli-invocation.mjs";
 import { tryReadJson } from "../infra/json-files.js";
 import { openNodeSqliteDatabase } from "../infra/node-sqlite.js";

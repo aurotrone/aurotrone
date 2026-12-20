@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi, type Mock } from "vitest";
 import type { SystemAgentSetupAuthStartParams } from "../../../packages/gateway-protocol/src/index.js";
 import { resetCommandQueueStateForTest } from "../../process/command-queue.test-support.js";

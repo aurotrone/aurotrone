@@ -1,4 +1,4 @@
-import { safeParseJsonRecord } from "@o/normalization-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
 import { normalizeStoreSessionKey } from "../../config/sessions/store-entry.js";
 import type {
   AcpSessionRuntimeOptions,

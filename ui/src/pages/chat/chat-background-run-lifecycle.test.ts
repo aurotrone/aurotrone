@@ -1,4 +1,4 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
 import { describe, expect, it } from "vitest";
 import {
   messageSubagentCompletions,

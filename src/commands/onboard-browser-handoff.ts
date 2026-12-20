@@ -1,4 +1,4 @@
-import { buildControlUiSessionPath } from "@o/session-url-contract";
+import { buildControlUiSessionPath } from "@aurotrone/session-url-contract";
 import {
   GATEWAY_CLIENT_IDS,
   GATEWAY_CLIENT_MODES,

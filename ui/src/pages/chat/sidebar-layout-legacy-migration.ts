@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core";
 import { patchSettings, type UiSettings } from "../../app/settings.ts";
 import { getSafeLocalStorage } from "../../local-storage.ts";
 import { updateSidebarSessionLayout } from "./sidebar-layout-persistence.ts";

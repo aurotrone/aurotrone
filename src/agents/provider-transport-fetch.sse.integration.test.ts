@@ -1,12 +1,12 @@
 import { channel } from "node:diagnostics_channel";
 import { createServer, type ServerResponse } from "node:http";
 import { setImmediate } from "node:timers/promises";
-import { streamAnthropic } from "@o/ai/internal/anthropic";
+import { streamAnthropic } from "@aurotrone/ai/internal/anthropic";
 import {
   createAnthropicMessagesTransportStreamFn,
   createOpenAICompletionsTransportStreamFn,
   createOpenAIResponsesTransportStreamFn,
-} from "@o/ai/transports";
+} from "@aurotrone/ai/transports";
 import type { DiagnosticsChannel } from "undici";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

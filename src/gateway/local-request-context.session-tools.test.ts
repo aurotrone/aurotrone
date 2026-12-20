@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from "vitest";
 import type { SessionsCreateResult } from "../../packages/gateway-protocol/src/index.js";
 import { captureAgentHarnessCompletionCustody } from "../agents/agent-harness-completion-custody.js";

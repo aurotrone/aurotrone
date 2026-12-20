@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Qianfan.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/qianfan-provider
+aurotrone plugins install @aurotrone/qianfan-provider
 aurotrone gateway restart
 ```
 

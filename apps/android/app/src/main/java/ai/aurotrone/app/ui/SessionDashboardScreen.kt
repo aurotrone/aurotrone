@@ -2,7 +2,7 @@ package ai.o.app.ui
 
 import ai.o.app.MainViewModel
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawPlainIconButton
+import ai.o.app.ui.design.AuroPlainIconButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
@@ -53,7 +53,7 @@ internal fun SessionDashboardScreen(
     onBack = onBack,
     headerActions = {
       if (desktopObserveAvailable && dashboardUrl != null) {
-        ClawPlainIconButton(
+        AuroPlainIconButton(
           icon = Icons.Outlined.DesktopWindows,
           contentDescription = nativeString("Open desktop"),
           onClick = { showingDesktop = true },

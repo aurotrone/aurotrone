@@ -66,7 +66,7 @@ function fixtureDocument() {
     <div class="chat-text">
       ${samples(null, "underline", '<a href="https://example.com">Chat link</a>')}
       ${samples(null, "none", '<a class="btn" href="/new">Chat action</a>')}
-      ${samples("pointer", "none", '<a class="markdown-file-link">src/index.ts</a>', '<a class="markdown-github-link markdown-github-item" data-github-kind="pull" href="https://github.com/o/o/pull/3434" target="_blank">#3434</a>')}
+      ${samples("pointer", "none", '<a class="markdown-file-link">src/index.ts</a>', '<a class="markdown-github-link markdown-github-item" data-github-kind="pull" href="https://github.com/aurotrone/aurotrone/pull/3434" target="_blank">#3434</a>')}
     </div>
     <div class="sidebar-markdown">${samples(null, "underline", '<a href="https://example.com">Sidebar link</a>')}</div>
     ${["markdown", "chat-thinking", "markdown-body"].map((name) => `<div class="${name}">${samples(null, "underline", '<a class="markdown-bare-url" href="https://example.com">Content link</a>')}</div>`).join("")}

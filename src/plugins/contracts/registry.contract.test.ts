@@ -1,4 +1,4 @@
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { describe, expect, it } from "vitest";
 import {
   CORE_TOOL_DEFINITIONS,

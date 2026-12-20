@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
-import { bindResponsesInputMessage, responsesRequestLifecycle } from "@o/ai/internal/openai";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { bindResponsesInputMessage, responsesRequestLifecycle } from "@aurotrone/ai/internal/openai";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { hasRuntimeContextMarker } from "../../../llm/types.js";
 import {
   acceptProviderReviewAcknowledgment,

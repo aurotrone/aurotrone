@@ -1,5 +1,5 @@
 {
-  "name": "@o/memory-wiki",
+  "name": "@aurotrone/memory-wiki",
   "version": "2026.12.15",
   "description": "Aurotrone persistent wiki plugin",
   "type": "module",
@@ -10,8 +10,8 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/memory-core": "workspace:*",
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/memory-core": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -27,9 +27,9 @@
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/memory-wiki",
-      "npmSpec": "@o/memory-wiki",
-      "defaultChoice": "clawhub",
+      "aurohubSpec": "aurohub:@aurotrone/memory-wiki",
+      "npmSpec": "@aurotrone/memory-wiki",
+      "defaultChoice": "aurohub",
       "minHostVersion": ">=2026.9.4"
     },
     "compat": {
@@ -43,12 +43,12 @@
       ]
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   }
 }

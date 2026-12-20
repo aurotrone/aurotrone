@@ -53,10 +53,10 @@ vi.mock("../../plugins/official-external-plugin-repair-hints.js", () => ({
           pluginId: channelId,
           channelId,
           label: channelId === "whatsapp" ? "WhatsApp" : "Feishu",
-          installSpec: `@o/${channelId}`,
-          installCommand: `aurotrone plugins install @o/${channelId}`,
+          installSpec: `@aurotrone/${channelId}`,
+          installCommand: `aurotrone plugins install @aurotrone/${channelId}`,
           doctorFixCommand: "aurotrone doctor --fix",
-          repairHint: `Install the official external plugin with: aurotrone plugins install @o/${channelId}, or run: aurotrone doctor --fix.`,
+          repairHint: `Install the official external plugin with: aurotrone plugins install @aurotrone/${channelId}, or run: aurotrone doctor --fix.`,
         }
       : null,
   resolveMissingOfficialExternalChannelPluginRepairHints: ({
@@ -71,10 +71,10 @@ vi.mock("../../plugins/official-external-plugin-repair-hints.js", () => ({
               pluginId: channelId,
               channelId,
               label: channelId === "whatsapp" ? "WhatsApp" : "Feishu",
-              installSpec: `@o/${channelId}`,
-              installCommand: `aurotrone plugins install @o/${channelId}`,
+              installSpec: `@aurotrone/${channelId}`,
+              installCommand: `aurotrone plugins install @aurotrone/${channelId}`,
               doctorFixCommand: "aurotrone doctor --fix",
-              repairHint: `Install the official external plugin with: aurotrone plugins install @o/${channelId}, or run: aurotrone doctor --fix.`,
+              repairHint: `Install the official external plugin with: aurotrone plugins install @aurotrone/${channelId}, or run: aurotrone doctor --fix.`,
             },
           ]
         : [],
@@ -338,7 +338,7 @@ describe("resolveMessageChannelSelection", () => {
         channel: "feishu",
       },
       expectedMessage:
-        "Channel is unavailable: feishu. Install the official external plugin with: aurotrone plugins install @o/feishu, or run: aurotrone doctor --fix.",
+        "Channel is unavailable: feishu. Install the official external plugin with: aurotrone plugins install @aurotrone/feishu, or run: aurotrone doctor --fix.",
     },
     {
       setup: () => {
@@ -347,7 +347,7 @@ describe("resolveMessageChannelSelection", () => {
       },
       params: { cfg: { channels: { whatsapp: { enabled: true } } } as never },
       expectedMessage:
-        "Channel is required (no available channels detected). Configured official external channel WhatsApp is missing its plugin. Install the official external plugin with: aurotrone plugins install @o/whatsapp, or run: aurotrone doctor --fix.",
+        "Channel is required (no available channels detected). Configured official external channel WhatsApp is missing its plugin. Install the official external plugin with: aurotrone plugins install @aurotrone/whatsapp, or run: aurotrone doctor --fix.",
     },
     {
       setup: () => {

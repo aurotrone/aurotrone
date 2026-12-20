@@ -29,7 +29,7 @@ Open **Plugins** in the Control UI, or `/plugins` under the configured base path
 
 **Installed plugins** shows up to 12 plugins, starting with those that are enabled or need
 setup or attention. Choose **Show all** for the rest. If a catalog page fails to load,
-choose **Try again**. A package from another ClawHub registry appears under **Installed
+choose **Try again**. A package from another AuroHub registry appears under **Installed
 plugins** but does not mark a same-name catalog package as installed.
 
 Bundled plugins need no install and cannot be removed. Some, such as Workboard, are
@@ -78,7 +78,7 @@ aurotrone plugins list --json \
 `plugins list` reads config, manifests, and the plugin registry. It does not prove that a
 running Gateway loaded the plugin. JSON output includes registry diagnostics and each
 plugin's `dependencyStatus` (whether declared `dependencies`/`optionalDependencies` resolve
-on disk). `plugins search` queries ClawHub and prints an install command for each result.
+on disk). `plugins search` queries AuroHub and prints an install command for each result.
 
 ## Enable and disable plugins
 
@@ -97,7 +97,7 @@ version, artifact integrity, trust information, declared capabilities, dangerous
 configuration flags, and the operator grants for hooks, model access, and subagents.
 
 Bundled plugins and verified first-party plugins from Aurotrone's official catalog skip this
-review. Local copies, archives, git installs, custom ClawHub registries, and conflicting
+review. Local copies, archives, git installs, custom AuroHub registries, and conflicting
 source records still need it, even when the plugin id or package name matches. Skipping the
 review does not grant OAuth access, operating-system permissions, or runtime tool approvals.
 
@@ -147,10 +147,10 @@ the flag:
 ## Install plugins
 
 ```bash
-# Search ClawHub for plugin packages.
+# Search AuroHub for plugin packages.
 aurotrone plugins search "calendar"
 
-# Install from ClawHub.
+# Install from AuroHub.
 aurotrone plugins install <package>
 aurotrone plugins install <package>@1.2.3
 aurotrone plugins install <package>@beta
@@ -158,7 +158,7 @@ aurotrone plugins install <package>@beta
 # Install from npm.
 aurotrone plugins install npm:<package>
 aurotrone plugins install npm:@scope/o-plugin@1.2.3
-aurotrone plugins install npm:@o/codex
+aurotrone plugins install npm:@aurotrone/codex
 
 # Install from a local npm-pack artifact.
 aurotrone plugins install npm-pack:<path.tgz>
@@ -169,11 +169,11 @@ aurotrone plugins install ./my-plugin
 aurotrone plugins install --link ./my-plugin
 ```
 
-Package specs, including `@o/*`, install from ClawHub by default. Only a bare plugin
+Package specs, including `@aurotrone/*`, install from AuroHub by default. Only a bare plugin
 id without a version or tag can select a bundled copy or official catalog entry. Use
-`clawhub:`, `npm:`, `git:`, or `npm-pack:` to choose the source.
+`aurohub:`, `npm:`, `git:`, or `npm-pack:` to choose the source.
 
-ClawHub packages and Aurotrone's bundled and official catalog packages are trusted. Other npm,
+AuroHub packages and Aurotrone's bundled and official catalog packages are trusted. Other npm,
 git, local, `npm-pack:`, and marketplace sources need `--force` in noninteractive installs,
 after you review and trust the source.
 
@@ -227,8 +227,8 @@ the Gateway exits. Restart the Gateway if those leftovers cause problems.
 ## Manage plugins from an agent conversation
 
 The owner-only `plugins` tool can list, inspect, search, install, enable, disable, uninstall, and
-reload plugins. It installs official catalog plugin IDs or ClawHub packages; `version` applies only
-to ClawHub installs. Installing from local, npm, Git, or archive sources needs the CLI.
+reload plugins. It installs official catalog plugin IDs or AuroHub packages; `version` applies only
+to AuroHub installs. Installing from local, npm, Git, or archive sources needs the CLI.
 
 - After editing an installed local TypeScript plugin, use `reload` with its plugin ID. When the
   current turn uses that plugin, use `reloadAndResume`: it ends the turn, reloads, then resumes the
@@ -268,10 +268,10 @@ Run `aurotrone plugins registry --refresh`, check `aurotrone plugins doctor`, an
 release exists, Aurotrone prints the command that replaces the pin. Official plugins without a pin
 follow `update.channel` and the installed core version.
 
-To return an exact-pinned ClawHub plugin to the default release line:
+To return an exact-pinned AuroHub plugin to the default release line:
 
 ```bash
-aurotrone plugins install clawhub:<package> --force
+aurotrone plugins install aurohub:<package> --force
 ```
 
 For npm installs, pass a package spec to switch the tracked version. Without a tag, it returns to the
@@ -314,7 +314,7 @@ Manage plugins in the Nix source.
 
 | Source      | Use when                                                                    | Example                                                        |
 | ----------- | --------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| ClawHub     | You want O-native discovery, scan summaries, versions, and hints     | `aurotrone plugins install <package>`                           |
+| AuroHub     | You want O-native discovery, scan summaries, versions, and hints     | `aurotrone plugins install <package>`                           |
 | git         | You want a branch, tag, or commit from a repository                         | `aurotrone plugins install git:github.com/<owner>/<repo>@<ref>` |
 | local path  | You are developing or testing a plugin on the same machine                  | `aurotrone plugins install --link ./my-plugin`                  |
 | marketplace | You are installing a Claude-compatible marketplace plugin                   | `aurotrone plugins install <plugin> --marketplace <source>`     |
@@ -326,14 +326,14 @@ A managed local install must be a plugin directory or archive. Put standalone pl
 
 ## Publish plugins
 
-Publish to ClawHub so users can find your plugin's metadata, versions, and scan results:
+Publish to AuroHub so users can find your plugin's metadata, versions, and scan results:
 
 ```bash
-npm i -g clawhub
-clawhub login
-clawhub package publish your-org/your-plugin --dry-run
-clawhub package publish your-org/your-plugin
-clawhub package publish your-org/your-plugin@v1.0.0
+npm i -g aurohub
+aurohub login
+aurohub package publish your-org/your-plugin --dry-run
+aurohub package publish your-org/your-plugin
+aurohub package publish your-org/your-plugin@v1.0.0
 ```
 
 Native npm plugins must ship `o.plugin.json` and `package.json` metadata:
@@ -356,12 +356,12 @@ aurotrone plugins install npm:@acme/o-plugin@beta
 aurotrone plugins install npm:@acme/o-plugin@1.0.0
 ```
 
-For the full contract, see [ClawHub publishing](/clawhub/publishing),
+For the full contract, see [AuroHub publishing](/aurohub/publishing),
 [Building plugins](/plugins/building-plugins), and [Plugin manifest](/plugins/manifest).
 
 ## Related
 
 - [Plugins](/tools/plugin) - install, configure, reload, and troubleshoot
 - [Install plugins](/cli/plugins/install) - source selection and flags
-- [Community plugins](/plugins/community) - public discovery and ClawHub publishing
-- [ClawHub](/clawhub/cli) - registry CLI operations
+- [Community plugins](/plugins/community) - public discovery and AuroHub publishing
+- [AuroHub](/aurohub/cli) - registry CLI operations

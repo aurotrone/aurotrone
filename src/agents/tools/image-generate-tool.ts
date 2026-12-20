@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { extnameFromAnyPath } from "@o/media-core/file-name";
-import { extensionForMime } from "@o/media-core/mime";
+import { extnameFromAnyPath } from "@aurotrone/media-core/file-name";
+import { extensionForMime } from "@aurotrone/media-core/mime";
 import { Type } from "typebox";
 import { readOperatorToolRunAuthority } from "../../gateway/operator-invocation-authority.js";
 import type { ImageGenerationSourceImage } from "../../image-generation/asset-types.js";

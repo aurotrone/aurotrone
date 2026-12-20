@@ -3,7 +3,7 @@ import {
   prependSystemPromptAdditionAfterCacheBoundary,
   splitSystemPromptRelocatableBoundary,
   stripSystemPromptCacheBoundary,
-} from "@o/ai/internal/shared";
+} from "@aurotrone/ai/internal/shared";
 import { afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from "vitest";
 import {
   captureAnthropicRequest,

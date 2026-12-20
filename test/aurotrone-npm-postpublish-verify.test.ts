@@ -106,12 +106,12 @@ const buildProvenancePayload = (
   workflowSha?: string,
 ) => {
   const workflow = {
-    repository: "https://github.com/o/o",
+    repository: "https://github.com/aurotrone/aurotrone",
     path: ".github/workflows/o-npm-release.yml",
     ref: workflowRef,
   };
   const dependency = {
-    uri: `git+https://github.com/o/o@${workflowRef}`,
+    uri: `git+https://github.com/aurotrone/aurotrone@${workflowRef}`,
     digest: { gitCommit: workflowSha },
   };
   const digest = {
@@ -142,7 +142,7 @@ const attestationsFor = (payload: unknown) => [
 
 const releaseIdentity = (ref: string) => ({
   certificateIssuer: "https://token.actions.githubusercontent.com",
-  certificateIdentityURI: `https://github.com/o/o/.github/workflows/o-npm-release.yml@${ref}`,
+  certificateIdentityURI: `https://github.com/aurotrone/aurotrone/.github/workflows/o-npm-release.yml@${ref}`,
 });
 const makeBundleVerifier = () =>
   vi.fn<NonNullable<ProvenanceOptions["verifyBundle"]>>(async () => undefined);
@@ -571,7 +571,7 @@ function makeCompanionImportFixture(params: {
 
 const companionSource = 'require("@discordjs/voice");';
 const discordManifest = {
-  name: "@o/discord",
+  name: "@aurotrone/discord",
   dependencies: { "@discordjs/voice": "0.19.2" },
 };
 const companionOwnership = (extensions = ["discord"]) => ({
@@ -725,7 +725,7 @@ function writePluginManifest(
   owner: string,
   dependencies: Record<string, string> = pluginDependencies,
 ) {
-  const manifest = { name: `@o/${owner}`, dependencies };
+  const manifest = { name: `@aurotrone/${owner}`, dependencies };
   writePackageFile(root, `dist/extensions/${owner}/package.json`, manifest);
 }
 

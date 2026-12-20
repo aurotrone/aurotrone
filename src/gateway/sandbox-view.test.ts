@@ -1,13 +1,13 @@
 import { afterEach, expect, it } from "vitest";
 import vectors from "../../test/fixtures/o-id/sandbox-host-vectors.json" with { type: "json" };
-import { setOIdClawOriginResolver } from "./o-id/claw-origin.js";
+import { setOIdAuroOriginResolver } from "./o-id/auro-origin.js";
 import { resolveSandboxView } from "./sandbox-view.js";
 import { makeClient } from "./server-broadcast.test-helpers.js";
 
-afterEach(() => setOIdClawOriginResolver(undefined));
+afterEach(() => setOIdAuroOriginResolver(undefined));
 
 function viewForOrigin(origin: string) {
-  setOIdClawOriginResolver(() => origin);
+  setOIdAuroOriginResolver(() => origin);
   const { client } = makeClient("sandbox-view", "operator", ["operator.read"]);
   client.browserOrigin = { oIdTunnel: true };
   return resolveSandboxView("/mcp-app-sandbox", client);
@@ -15,20 +15,20 @@ function viewForOrigin(origin: string) {
 
 it.each(vectors.filter(({ name }) => name !== "test-host-with-port"))(
   "maps $name to its fixed-length production sandbox URL",
-  ({ clawHost, sandboxLabel }) => {
-    const result = viewForOrigin(`https://${clawHost}`);
+  ({ auroHost, sandboxLabel }) => {
+    const result = viewForOrigin(`https://${auroHost}`);
     if (!result) {
-      throw new Error("Missing linked claw sandbox");
+      throw new Error("Missing linked auro sandbox");
     }
     const url = new URL(result.sandboxUrl);
-    const separator = clawHost.indexOf(".");
-    const sandboxHost = sandboxLabel + clawHost.slice(separator).toLowerCase();
+    const separator = auroHost.indexOf(".");
+    const sandboxHost = sandboxLabel + auroHost.slice(separator).toLowerCase();
     expect(url.host).toBe(sandboxHost);
     expect(url.hostname.split(".")[0]).toHaveLength(37);
     expect(url.origin).toBe(`https://${sandboxHost}`);
     expect(result.sandboxOrigin).toBe(url.origin);
     expect(url.pathname).toBe("/mcp-app-sandbox");
-    expect(url.searchParams.get("claw")).toBe(clawHost.slice(0, separator).toLowerCase());
+    expect(url.searchParams.get("auro")).toBe(auroHost.slice(0, separator).toLowerCase());
     expect(url.searchParams.get("cspv")).toBe("1");
     expect(result.sandboxShellHtml).toContain("ui/notifications/sandbox-proxy-ready");
   },
@@ -36,10 +36,10 @@ it.each(vectors.filter(({ name }) => name !== "test-host-with-port"))(
 
 it.each(vectors.filter(({ name }) => name === "test-host-with-port"))(
   "hashes the complete $name input including its port",
-  ({ clawHost, sandboxLabel }) => {
-    const result = viewForOrigin(`http://${clawHost}`);
+  ({ auroHost, sandboxLabel }) => {
+    const result = viewForOrigin(`http://${auroHost}`);
     if (!result) {
-      throw new Error("Missing linked claw sandbox");
+      throw new Error("Missing linked auro sandbox");
     }
     expect(new URL(result.sandboxUrl).hostname.split(".")[0]).toBe(sandboxLabel);
   },

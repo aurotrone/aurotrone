@@ -1,7 +1,7 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeStringifiedOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveGatewayAuthOptions } from "./gateway-secret-options.js";
 
 type ClaudeChannelMode = "auto" | "on" | "off";

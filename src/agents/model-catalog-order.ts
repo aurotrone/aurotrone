@@ -1,5 +1,5 @@
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { OConfig } from "../config/types.o.js";
 import { getRemoteModelCatalogProviderRecommendations } from "../model-catalog/remote-overlay.js";
 import type { ModelCatalogEntry } from "./model-catalog.types.js";
@@ -84,7 +84,7 @@ export function createModelPickerRecommendationRank(
     if (ranks.size > 0) {
       return ranks.get(keyOf(entry));
     }
-    const upstreamRef = provider === "clawrouter" ? parseModelCatalogRef(entry.id) : null;
+    const upstreamRef = provider === "aurorouter" ? parseModelCatalogRef(entry.id) : null;
     if (upstreamRef) {
       const upstreamRanks = providerRanks(upstreamRef.provider);
       return upstreamRanks.size > 0

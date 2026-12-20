@@ -1,6 +1,6 @@
-import { collectConfiguredModelRefValues } from "@o/model-catalog-core/configured-model-refs";
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { collectConfiguredModelRefValues } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import {
   dedupeProfileIds,
   ensureAuthProfileStore,

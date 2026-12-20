@@ -1,5 +1,5 @@
 import { lookup as dnsLookup } from "node:dns/promises";
-import { toErrorObject as toLintErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject as toLintErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { createRequireRecord } from "o/plugin-sdk/test-fixtures";
 import { getGlobalDispatcher, setGlobalDispatcher, type Dispatcher } from "undici";
 import { afterEach, describe, expect, it, vi } from "vitest";

@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export function applyImplicitAgentRosterDefaults(raw: unknown): unknown {
   if (!isRecord(raw) || (raw.agents !== undefined && !isRecord(raw.agents))) {

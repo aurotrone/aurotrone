@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export function normalizeRoute(p: string) {
   const withoutFragment = p.split("#")[0] ?? "";
@@ -52,7 +52,7 @@ export function collectMirroredDocsRoutes(navigation: unknown): Set<string> {
   const routes = new Set<string>();
   for (const page of collectNavPageEntries(navigation)) {
     const route = normalizeRoute(page);
-    if (route === "/clawhub" || route.startsWith("/clawhub/")) {
+    if (route === "/aurohub" || route.startsWith("/aurohub/")) {
       addRoute(routes, page);
     }
   }

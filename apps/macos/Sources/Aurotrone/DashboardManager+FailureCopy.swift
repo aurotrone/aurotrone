@@ -12,17 +12,17 @@ extension DashboardManager {
         let state = AppStateStore.shared
         return Self.failureCopy(
             error: error,
-            joinedClaw: MacOIDJoinCompletion.primaryIsJoinedClaw(
+            joinedAuro: MacOIDJoinCompletion.primaryIsJoinedAuro(
                 mode: state.connectionMode, remoteUrl: state.remoteUrl),
             issue: MacOIDConnectionIssue.current(error))
     }
 
     /// A route or lease superseded while opening surfaces as CancellationError; the failure page
     /// keeps observing the endpoint and reopens the dashboard, so it reads as reconnecting. The SSH
-    /// tunnel reset does not apply to a claw reached over Aurotrone ID. An ended Aurotrone ID sign-in
+    /// tunnel reset does not apply to a auro reached over Aurotrone ID. An ended Aurotrone ID sign-in
     /// offers Sign In instead of Reload.
     nonisolated static func failureCopy(
-        error: Error, joinedClaw: Bool, issue: MacOIDConnectionIssue? = nil) -> DashboardFailureCopy
+        error: Error, joinedAuro: Bool, issue: MacOIDConnectionIssue? = nil) -> DashboardFailureCopy
     {
         if let issue {
             let detail: String? = switch issue {
@@ -45,8 +45,8 @@ extension DashboardManager {
         let message = superseded
             ? "The connection changed while the dashboard was opening. It reopens when the connection is ready."
             : (error as NSError).localizedDescription
-        let detail = joinedClaw
-            ? "This Mac reaches its claw over Aurotrone ID. Check that the claw is online and that this Mac is " +
+        let detail = joinedAuro
+            ? "This Mac reaches its auro over Aurotrone ID. Check that the auro is online and that this Mac is " +
             "still allowed on its Access page."
             : "Open Connection or use Debug → Reset Remote Tunnel, then try again."
         return .init(title: title, message: message, detail: detail, offersSignIn: false)

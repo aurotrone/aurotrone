@@ -9,7 +9,7 @@ import {
   computeSkillReasons,
   isSkillAvailable,
 } from "../../lib/skills-shared.ts";
-import { clawhubVerdictKey, type ClawHubSkillSecurityVerdict } from "../../lib/skills/index.ts";
+import { aurohubVerdictKey, type AuroHubSkillSecurityVerdict } from "../../lib/skills/index.ts";
 
 registerSkillsBrowserEnglish();
 
@@ -59,7 +59,7 @@ export function SkillStatusChips(props: { skill: SkillStatusEntry; showBundledBa
 }
 
 export function installedReference(skill: SkillStatusEntry): string | null {
-  const link = skill.clawhub;
+  const link = skill.aurohub;
   if (!link?.valid) {
     return null;
   }
@@ -68,15 +68,15 @@ export function installedReference(skill: SkillStatusEntry): string | null {
 
 export function verdictForSkill(
   skill: SkillStatusEntry,
-  verdicts: Record<string, ClawHubSkillSecurityVerdict>,
+  verdicts: Record<string, AuroHubSkillSecurityVerdict>,
 ) {
-  const link = skill.clawhub;
+  const link = skill.aurohub;
   if (!link?.valid) {
     return null;
   }
   return (
     verdicts[
-      clawhubVerdictKey({
+      aurohubVerdictKey({
         registry: link.registry,
         slug: link.slug,
         ownerHandle: link.ownerHandle,
@@ -88,12 +88,12 @@ export function verdictForSkill(
 
 type SkillStateProps = {
   skill: SkillStatusEntry | { disabled: boolean };
-  verdict?: ClawHubSkillSecurityVerdict | null;
+  verdict?: AuroHubSkillSecurityVerdict | null;
 };
 
 function skillStateStatus({ skill, verdict }: SkillStateProps) {
   const invalid =
-    "clawhub" in skill && skill.clawhub?.status === "invalid" ? skill.clawhub.reason : null;
+    "aurohub" in skill && skill.aurohub?.status === "invalid" ? skill.aurohub.reason : null;
   const available = "eligible" in skill ? isSkillAvailable(skill) : !skill.disabled;
   const flagged = verdict && (!verdict.ok || verdict.decision !== "pass");
   const blocked = flagged && verdict.securityStatus === "malicious";
@@ -167,7 +167,7 @@ export function SkillStateStatus(props: SkillStateProps & { showLabel?: boolean 
 }
 
 export function verdictStatus(
-  verdict: ClawHubSkillSecurityVerdict | null | undefined,
+  verdict: AuroHubSkillSecurityVerdict | null | undefined,
   loading: boolean,
 ): { label: string; kind: "ok" | "warn" | "muted"; chipClass: string } {
   if (!verdict) {

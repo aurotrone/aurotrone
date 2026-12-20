@@ -1,5 +1,5 @@
 import type http2 from "node:http2";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { restoreTimersAndEnvs } from "../test-utils/mock-cleanup.js";
 import {
@@ -9,7 +9,7 @@ import {
 import { connectApnsHttp2Session, probeApnsHttp2ReachabilityViaProxy } from "./push-apns-http2.js";
 
 type ProxyConnectTunnelParams = Parameters<
-  typeof import("@o/proxyline").openProxyConnectTunnel
+  typeof import("@aurotrone/proxyline").openProxyConnectTunnel
 >[0];
 
 const {
@@ -91,7 +91,7 @@ vi.mock("node:tls", () => ({
   connect: tlsConnectSpy,
 }));
 
-vi.mock("@o/proxyline", () => ({
+vi.mock("@aurotrone/proxyline", () => ({
   openProxyConnectTunnel: tunnelSpy,
 }));
 

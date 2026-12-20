@@ -2,12 +2,12 @@ import type {
   SkillsDetailResult,
   SkillsSecurityVerdictsResult,
   SkillsSkillCardResult,
-} from "@o/gateway-protocol";
-import { readClawHubTrustErrorDetails } from "../../../../packages/gateway-protocol/src/clawhub-trust-error-details.js";
+} from "@aurotrone/gateway-protocol";
+import { readAuroHubTrustErrorDetails } from "../../../../packages/gateway-protocol/src/aurohub-trust-error-details.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type {
   AgentsListResult,
-  SkillClawHubLink,
+  SkillAuroHubLink,
   SkillStatusEntry,
   SkillStatusReport,
 } from "../../api/types.ts";
@@ -19,13 +19,13 @@ import {
 } from "../config/config-mutation-runner.ts";
 import { formatUiError, formatUiExternalText } from "../format-error.ts";
 import { registerEnglishCatalog } from "../reactive/i18n.ts";
-import type { ClawHubSearchResult } from "./clawhub-search.ts";
+import type { AuroHubSearchResult } from "./aurohub-search.ts";
 import { loadSkillStatusReport } from "./status-report.ts";
 
 registerEnglishCatalog(registerSkillsBrowserEnglish);
 
-export type ClawHubSkillDetail = SkillsDetailResult;
-export type ClawHubSkillSecurityVerdict = SkillsSecurityVerdictsResult["items"][number];
+export type AuroHubSkillDetail = SkillsDetailResult;
+export type AuroHubSkillSecurityVerdict = SkillsSecurityVerdictsResult["items"][number];
 
 type SkillsReadResult<T> = { value: T; error: string | null };
 type SkillsRead<T> = { completion: Promise<SkillsReadResult<T>> };
@@ -50,10 +50,10 @@ function retireSkillsRead(read: SkillsRead<unknown> | null | undefined) {
 
 export function retireSkillsReads(state: SkillsState) {
   retireSkillsRead(state.skillsRead);
-  retireSkillsRead(state.clawhubVerdictsRead);
+  retireSkillsRead(state.aurohubVerdictsRead);
   Object.values(state.skillCardReads).forEach(retireSkillsRead);
   state.skillsRead = null;
-  state.clawhubVerdictsRead = null;
+  state.aurohubVerdictsRead = null;
   state.skillCardReads = {};
   activeSkillCardReads.get(state)?.clear();
   activeSkillCardReads.delete(state);
@@ -84,19 +84,19 @@ export type SkillsState = {
   skillOperation: SkillOperation;
   skillEdits: Record<string, string>;
   skillMessages: Record<string, SkillMessage>;
-  clawhubSearchResults: ClawHubSearchResult[] | null;
-  clawhubIconUrls: Record<string, string>;
-  clawhubDetail: ClawHubSkillDetail | null;
-  clawhubDetailRef: string | null;
-  clawhubDetailError: string | null;
-  clawhubInstallMessage: {
+  aurohubSearchResults: AuroHubSearchResult[] | null;
+  aurohubIconUrls: Record<string, string>;
+  aurohubDetail: AuroHubSkillDetail | null;
+  aurohubDetailRef: string | null;
+  aurohubDetailError: string | null;
+  aurohubInstallMessage: {
     ref: string;
     kind: "success" | "error";
     text: string;
   } | null;
-  clawhubVerdicts: Record<string, ClawHubSkillSecurityVerdict>;
-  clawhubVerdictsRead: SkillsRead<Record<string, ClawHubSkillSecurityVerdict>> | null;
-  clawhubVerdictsError: string | null;
+  aurohubVerdicts: Record<string, AuroHubSkillSecurityVerdict>;
+  aurohubVerdictsRead: SkillsRead<Record<string, AuroHubSkillSecurityVerdict>> | null;
+  aurohubVerdictsError: string | null;
   skillCardContents: Record<string, string>;
   skillCardContentKeys: Record<string, string>;
   skillCardErrors: Record<string, string>;
@@ -106,7 +106,7 @@ export type SkillsState = {
 type SkillOperation =
   | { kind: "refresh" }
   | { kind: "skill"; skillKey: string }
-  | { kind: "clawhub"; ref: string }
+  | { kind: "aurohub"; ref: string }
   | null;
 
 type ActiveSkillOperation = Exclude<SkillOperation, null>;
@@ -137,17 +137,17 @@ function setSkillMessage(state: SkillsState, key: string, message: SkillMessage)
   state.skillMessages = { ...state.skillMessages, [key]: message };
 }
 
-function getClawHubTrustDetailsFromError(err: unknown) {
+function getAuroHubTrustDetailsFromError(err: unknown) {
   if (!err || typeof err !== "object" || !("details" in err)) {
     return undefined;
   }
-  return readClawHubTrustErrorDetails(err.details);
+  return readAuroHubTrustErrorDetails(err.details);
 }
 
-const formatClawHubInstallMessage = (message: string, warning?: string): string =>
+const formatAuroHubInstallMessage = (message: string, warning?: string): string =>
   warning ? `${message}\n\n${warning}` : message;
 
-export function clawhubVerdictKey(target: {
+export function aurohubVerdictKey(target: {
   registry: string;
   slug: string;
   ownerHandle?: string;
@@ -156,9 +156,9 @@ export function clawhubVerdictKey(target: {
   return `${target.registry}\0${target.ownerHandle ?? ""}\0${target.slug}\0${target.version}`;
 }
 
-function isValidClawHubLink(
-  link: SkillClawHubLink | undefined,
-): link is Extract<SkillClawHubLink, { status: "linked"; valid: true }> {
+function isValidAuroHubLink(
+  link: SkillAuroHubLink | undefined,
+): link is Extract<SkillAuroHubLink, { status: "linked"; valid: true }> {
   return Boolean(link && link.status === "linked" && link.valid);
 }
 
@@ -166,7 +166,7 @@ function skillCardCacheKey(skill: SkillStatusEntry): string | undefined {
   if (!skill.skillCard?.present) {
     return undefined;
   }
-  const installedVersion = isValidClawHubLink(skill.clawhub) ? skill.clawhub.installedVersion : "";
+  const installedVersion = isValidAuroHubLink(skill.aurohub) ? skill.aurohub.installedVersion : "";
   return `${skill.skillCard.path}\0${skill.skillCard.sizeBytes}\0${installedVersion}`;
 }
 
@@ -206,9 +206,9 @@ export function setSkillsAgentId(
   state.skillsError = null;
   state.skillEdits = {};
   state.skillMessages = {};
-  state.clawhubInstallMessage = null;
-  state.clawhubVerdicts = {};
-  state.clawhubVerdictsError = null;
+  state.aurohubInstallMessage = null;
+  state.aurohubVerdicts = {};
+  state.aurohubVerdictsError = null;
   state.skillCardContents = {};
   state.skillCardContentKeys = {};
   state.skillCardErrors = {};
@@ -291,21 +291,21 @@ export async function loadSkills(
 
 function acceptSkillsReport(state: SkillsState, report: SkillStatusReport) {
   state.skillsReport = report;
-  const result = state.clawhubInstallMessage;
+  const result = state.aurohubInstallMessage;
   if (
     result?.kind === "success" &&
     !report.skills.some(
-      ({ clawhub }) =>
-        isValidClawHubLink(clawhub) &&
-        (clawhub.requestedReference === result.ref ||
-          clawhub.slug === result.ref ||
-          `@${clawhub.ownerHandle}/${clawhub.slug}` === result.ref),
+      ({ aurohub }) =>
+        isValidAuroHubLink(aurohub) &&
+        (aurohub.requestedReference === result.ref ||
+          aurohub.slug === result.ref ||
+          `@${aurohub.ownerHandle}/${aurohub.slug}` === result.ref),
     )
   ) {
-    state.clawhubInstallMessage = null;
+    state.aurohubInstallMessage = null;
   }
   pruneSkillCardState(state, report);
-  void loadClawHubSecurityVerdicts(state, report);
+  void loadAuroHubSecurityVerdicts(state, report);
 }
 
 export function createSkillsChangeReloader(state: SkillsState) {
@@ -457,28 +457,28 @@ export async function loadSkillCard(state: SkillsState, skillKey: string) {
   }
 }
 
-async function loadClawHubSecurityVerdicts(state: SkillsState, report: SkillStatusReport) {
+async function loadAuroHubSecurityVerdicts(state: SkillsState, report: SkillStatusReport) {
   const client = state.client;
   const isCurrentAgent = captureSkillsAgentScope(state);
-  retireSkillsRead(state.clawhubVerdictsRead);
+  retireSkillsRead(state.aurohubVerdictsRead);
   if (
     !client ||
     !state.connected ||
-    !report.skills.some((skill) => isValidClawHubLink(skill.clawhub))
+    !report.skills.some((skill) => isValidAuroHubLink(skill.aurohub))
   ) {
-    state.clawhubVerdicts = {};
-    state.clawhubVerdictsRead = null;
-    state.clawhubVerdictsError = null;
+    state.aurohubVerdicts = {};
+    state.aurohubVerdictsRead = null;
+    state.aurohubVerdictsError = null;
     return;
   }
-  const { read, finish } = createSkillsRead(state.clawhubVerdicts);
-  state.clawhubVerdictsRead = read;
+  const { read, finish } = createSkillsRead(state.aurohubVerdicts);
+  state.aurohubVerdictsRead = read;
   const isCurrent = () =>
     state.connected &&
     state.client === client &&
     isCurrentAgent() &&
-    state.clawhubVerdictsRead === read;
-  state.clawhubVerdictsError = null;
+    state.aurohubVerdictsRead === read;
+  state.aurohubVerdictsError = null;
   try {
     const response = await client.request<SkillsSecurityVerdictsResult>(
       "skills.securityVerdicts",
@@ -487,9 +487,9 @@ async function loadClawHubSecurityVerdicts(state: SkillsState, report: SkillStat
     if (!isCurrent()) {
       return;
     }
-    state.clawhubVerdicts = Object.fromEntries(
+    state.aurohubVerdicts = Object.fromEntries(
       (response?.items ?? []).map((item) => [
-        clawhubVerdictKey({
+        aurohubVerdictKey({
           registry: item.registry,
           slug: item.requestedSlug,
           ownerHandle: item.requestedOwnerHandle,
@@ -502,12 +502,12 @@ async function loadClawHubSecurityVerdicts(state: SkillsState, report: SkillStat
     if (!isCurrent()) {
       return;
     }
-    state.clawhubVerdicts = {};
-    state.clawhubVerdictsError = formatUiError(err);
+    state.aurohubVerdicts = {};
+    state.aurohubVerdictsError = formatUiError(err);
   } finally {
     finish({
-      value: isCurrent() ? state.clawhubVerdicts : {},
-      error: isCurrent() ? state.clawhubVerdictsError : null,
+      value: isCurrent() ? state.aurohubVerdicts : {},
+      error: isCurrent() ? state.aurohubVerdictsError : null,
     });
   }
 }
@@ -534,7 +534,7 @@ async function runSkillMutation(
   if (operation.kind === "skill") {
     state.skillsError = null;
   } else {
-    state.clawhubInstallMessage = null;
+    state.aurohubInstallMessage = null;
   }
   try {
     const message = await run(client);
@@ -548,7 +548,7 @@ async function runSkillMutation(
     if (operation.kind === "skill") {
       setSkillMessage(state, operation.skillKey, message);
     } else {
-      state.clawhubInstallMessage = {
+      state.aurohubInstallMessage = {
         ref: operation.ref,
         kind: message.kind,
         text: message.message,
@@ -563,11 +563,11 @@ async function runSkillMutation(
       state.skillsError = message;
       setSkillMessage(state, operation.skillKey, { kind: "error", message });
     } else {
-      const trustDetails = getClawHubTrustDetailsFromError(err);
-      state.clawhubInstallMessage = {
+      const trustDetails = getAuroHubTrustDetailsFromError(err);
+      state.aurohubInstallMessage = {
         ref: operation.ref,
         kind: "error",
-        text: formatClawHubInstallMessage(message, trustDetails?.warning),
+        text: formatAuroHubInstallMessage(message, trustDetails?.warning),
       };
     }
   } finally {
@@ -665,51 +665,51 @@ export async function installSkill(
   });
 }
 
-export async function loadClawHubDetail(state: SkillsState, ref: string) {
+export async function loadAuroHubDetail(state: SkillsState, ref: string) {
   if (!state.client || !state.connected) {
     return;
   }
   const client = state.client;
   const isCurrentAgent = captureSkillsAgentScope(state);
-  state.clawhubDetailRef = ref;
-  state.clawhubDetailError = null;
-  state.clawhubDetail = null;
+  state.aurohubDetailRef = ref;
+  state.aurohubDetailError = null;
+  state.aurohubDetail = null;
   const isCurrent = () =>
     state.connected &&
     state.client === client &&
-    ref === state.clawhubDetailRef &&
+    ref === state.aurohubDetailRef &&
     isCurrentAgent();
   try {
-    const res = await client.request<ClawHubSkillDetail>("skills.detail", { slug: ref });
+    const res = await client.request<AuroHubSkillDetail>("skills.detail", { slug: ref });
     if (!isCurrent()) {
       return;
     }
-    state.clawhubDetail = res ?? null;
+    state.aurohubDetail = res ?? null;
   } catch (err) {
     if (!isCurrent()) {
       return;
     }
-    state.clawhubDetailError = formatUiError(err);
+    state.aurohubDetailError = formatUiError(err);
   }
 }
 
-export function closeClawHubDetail(state: SkillsState) {
-  state.clawhubDetailRef = null;
-  state.clawhubDetail = null;
-  state.clawhubDetailError = null;
+export function closeAuroHubDetail(state: SkillsState) {
+  state.aurohubDetailRef = null;
+  state.aurohubDetail = null;
+  state.aurohubDetailError = null;
 }
 
-export async function installFromClawHub(state: SkillsState, ref: string, version?: string) {
-  await runSkillMutation(state, { kind: "clawhub", ref }, async (client) => {
+export async function installFromAuroHub(state: SkillsState, ref: string, version?: string) {
+  await runSkillMutation(state, { kind: "aurohub", ref }, async (client) => {
     const result = await client.request<{ message?: string; warning?: string }>("skills.install", {
       ...stateSkillsAgentParams(state),
-      source: "clawhub",
+      source: "aurohub",
       slug: ref,
       ...(version ? { version } : {}),
     });
     return {
       kind: "success",
-      message: formatClawHubInstallMessage(
+      message: formatAuroHubInstallMessage(
         formatUiExternalText(result?.message, i18n.t("skillsPage.installedRef", { ref })),
         result?.warning ? formatUiExternalText(result.warning) : undefined,
       ),

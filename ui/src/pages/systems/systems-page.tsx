@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { JSX } from "@solidjs/web";
 import { Errored, For, Loading, Show, createEffect, createMemo, latest, onSettled } from "solid-js";
 import { DESKTOP_PANEL_TOGGLE_EVENT } from "../../components/panel-toggle-contract.ts";

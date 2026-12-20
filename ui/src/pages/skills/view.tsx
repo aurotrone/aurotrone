@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { JSX } from "@solidjs/web";
 import {
   createMemo,
@@ -44,8 +44,8 @@ registerSkillLibraryEnglish();
 const InstalledSkillPage = lazy(() => import("./skill-detail.tsx"), {
   export: "InstalledSkillPage",
 });
-const ClawHubSkillPage = lazy(() => import("./clawhub-skill-page.tsx"), {
-  export: "ClawHubSkillPage",
+const AuroHubSkillPage = lazy(() => import("./aurohub-skill-page.tsx"), {
+  export: "AuroHubSkillPage",
 });
 const SkillPageAbsent = lazy(() => import("./skill-page-shell.tsx"), {
   export: "SkillPageAbsent",
@@ -135,7 +135,7 @@ export function Skills(props: SkillsProps) {
       ? (skills().find((skill) => skill.skillKey === props.state.skillsDetailKey) ?? null)
       : null,
   );
-  const pageOpen = () => Boolean(props.state.skillsDetailKey || props.state.clawhubDetailRef);
+  const pageOpen = () => Boolean(props.state.skillsDetailKey || props.state.aurohubDetailRef);
   let list!: HTMLDivElement;
   let opener: HTMLElement | null = null;
   return (
@@ -228,9 +228,9 @@ export function Skills(props: SkillsProps) {
                 </SkillPageBoundary>
               )}
             </Show>
-            <Show when={props.state.clawhubDetailRef}>
+            <Show when={props.state.aurohubDetailRef}>
               <SkillPageBoundary onBack={() => props.onDetailClose()}>
-                <ClawHubSkillPage view={props} installLocked={skillInstallLocked(props)} />
+                <AuroHubSkillPage view={props} installLocked={skillInstallLocked(props)} />
               </SkillPageBoundary>
             </Show>
           </SettingsPage>
@@ -391,14 +391,14 @@ function SkillsToolbar(props: {
 }
 
 function SkillRow(props: { skill: SkillStatusEntry; view: SkillsProps }) {
-  const verdict = createMemo(() => verdictForSkill(props.skill, props.view.state.clawhubVerdicts));
+  const verdict = createMemo(() => verdictForSkill(props.skill, props.view.state.aurohubVerdicts));
   const owner = () => {
-    const link = props.skill.clawhub;
+    const link = props.skill.aurohub;
     return link?.valid && link.ownerHandle ? `@${link.ownerHandle}` : null;
   };
   const status = () => {
-    latest(props.view.readClawHubVerdicts);
-    return verdictStatus(verdict(), isPending(props.view.readClawHubVerdicts));
+    latest(props.view.readAuroHubVerdicts);
+    return verdictStatus(verdict(), isPending(props.view.readAuroHubVerdicts));
   };
   return (
     <div
@@ -425,9 +425,9 @@ function SkillRow(props: { skill: SkillStatusEntry; view: SkillsProps }) {
       <div class="settings-row__control">
         <SkillStateStatus skill={props.skill} verdict={verdict()} showLabel />
         <Show
-          when={props.skill.clawhub?.status === "linked"}
+          when={props.skill.aurohub?.status === "linked"}
           fallback={
-            <Show when={props.skill.clawhub?.status === "invalid"}>
+            <Show when={props.skill.aurohub?.status === "invalid"}>
               <SettingsStatus kind="warn" label={t("skillsPage.invalidLink")} />
             </Show>
           }
@@ -436,7 +436,7 @@ function SkillRow(props: { skill: SkillStatusEntry; view: SkillsProps }) {
             fallback={() => (
               <Loading fallback={<SettingsStatus {...verdictStatus(null, true)} />}>
                 <SettingsStatus
-                  {...verdictStatus(null, isPending(props.view.readClawHubVerdicts))}
+                  {...verdictStatus(null, isPending(props.view.readAuroHubVerdicts))}
                 />
               </Loading>
             )}

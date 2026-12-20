@@ -1,4 +1,4 @@
-import { ok, type Result } from "@o/normalization-core/result";
+import { ok, type Result } from "@aurotrone/normalization-core/result";
 import type { ErrorShape } from "../../packages/gateway-protocol/src/index.js";
 import {
   AgentSelectionRequiredError,

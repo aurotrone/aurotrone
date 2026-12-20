@@ -73,7 +73,7 @@ internal fun ProviderBrandIcon(
   val slug = providerIconSlug(provider)
   val painter = rememberAsyncImagePainter(slug?.let { "file:///android_asset/ProviderIcon-$it.svg" })
   val painterState by painter.state.collectAsState()
-  val iconTint = providerBrandTintArgb(slug)?.let { argb -> Color(argb) } ?: ClawTheme.colors.text
+  val iconTint = providerBrandTintArgb(slug)?.let { argb -> Color(argb) } ?: AuroTheme.colors.text
 
   Box(
     modifier = modifier.size(size),
@@ -91,13 +91,13 @@ internal fun ProviderBrandIcon(
       Surface(
         modifier = Modifier.fillMaxSize(),
         shape = CircleShape,
-        color = ClawTheme.colors.surfacePressed,
-        contentColor = ClawTheme.colors.textMuted,
+        color = AuroTheme.colors.surfacePressed,
+        contentColor = AuroTheme.colors.textMuted,
       ) {
         Box(contentAlignment = Alignment.Center) {
           Text(
             text = providerFallbackLabel(provider),
-            style = ClawTheme.type.caption,
+            style = AuroTheme.type.caption,
             maxLines = 1,
           )
         }

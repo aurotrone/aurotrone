@@ -1,7 +1,7 @@
 import {
   normalizeOptionalString,
   resolvePrimaryStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveAgentRunCwd } from "../agents/agent-scope-config.js";
 import { resolveAgentConfig, resolveAgentWorkspaceDir } from "../agents/agent-scope.js";
 import { AGENT_LANE_SUBAGENT } from "../agents/lanes.js";

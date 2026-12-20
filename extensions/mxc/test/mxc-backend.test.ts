@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { isPathInside } from "o/plugin-sdk/file-access-runtime";
 import type { CreateSandboxBackendParams } from "o/plugin-sdk/sandbox";
 import { useAutoCleanupTempDirTracker } from "o/plugin-sdk/test-env";

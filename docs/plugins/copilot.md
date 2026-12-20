@@ -7,7 +7,7 @@ read_when:
   - You are wiring an agent to subscription Copilot (github / aurotrone / copilot) and want it to run through the Copilot CLI
 ---
 
-The external `@o/copilot` plugin runs embedded subscription Copilot
+The external `@aurotrone/copilot` plugin runs embedded subscription Copilot
 agent turns through the GitHub Copilot CLI (`@microsoft/copilot-sdk`) instead of
 Aurotrone's built-in harness. The Copilot CLI session owns the low-level
 agent loop: native tool execution, native compaction (`state.infiniteSessions`), and
@@ -25,10 +25,10 @@ For the broader model/provider/runtime split, start with
 
 ## Requirements
 
-- Aurotrone with the `@o/copilot` plugin installed.
+- Aurotrone with the `@aurotrone/copilot` plugin installed.
 - If your config uses `plugins.allow`, include `copilot` (the manifest id the
   plugin declares). An allowlist entry for the npm package name
-  `@o/copilot` will not match and leaves the plugin blocked, even with
+  `@aurotrone/copilot` will not match and leaves the plugin blocked, even with
   `agentRuntime.id: "copilot"` set.
 - A GitHub Copilot subscription that can drive the Copilot CLI, or a
   `gitHubToken` env var / auth-profile entry for headless or cron runs.
@@ -58,7 +58,7 @@ dependencies enabled during installation so the native runtime is included.
 Install it only for agents that opt into this runtime:
 
 ```bash
-aurotrone plugins install @o/copilot
+aurotrone plugins install @aurotrone/copilot
 ```
 
 The setup wizard installs the plugin automatically the first time you select
@@ -69,7 +69,7 @@ GitHub Copilot provider and never installs this plugin.
 
 The runtime resolves the SDK in this order:
 
-1. `import("@microsoft/copilot-sdk")` from the installed `@o/copilot`
+1. `import("@microsoft/copilot-sdk")` from the installed `@aurotrone/copilot`
    package.
 2. The fallback dir `~/.aurotrone/npm-runtime/copilot/` (legacy on-demand
    install target).

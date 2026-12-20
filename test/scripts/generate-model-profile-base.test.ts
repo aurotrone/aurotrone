@@ -1,6 +1,6 @@
 import { globSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { ModelCatalogModel } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelCatalogModel } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { assert, expect, it } from "vitest";
 import { generateModelProfileModules } from "../../scripts/generate-model-profile-base.mjs";
 import { PLUGIN_MODEL_PROFILE_BINDINGS } from "../../src/agents/model-profiles/plugin-bindings.generated.js";

@@ -1,5 +1,5 @@
-import { MAX_IMAGE_BYTES } from "@o/media-core/constants";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { MAX_IMAGE_BYTES } from "@aurotrone/media-core/constants";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { listAgentIds } from "../agents/agent-scope-config.js";
 import { resolveSessionPublicShare } from "../config/sessions/session-public-share.js";
 import { resolvePersistedSessionStoreOwnerForKey } from "../config/sessions/session-store-owner.js";

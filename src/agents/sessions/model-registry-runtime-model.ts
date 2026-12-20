@@ -1,6 +1,6 @@
-import { normalizeResolvedPricing } from "@o/llm-core";
-import { normalizeModelFamily } from "@o/model-catalog-core/model-catalog-types";
-import { ModelInferenceCapabilitiesSchema } from "@o/model-catalog-core/model-inference-capabilities";
+import { normalizeResolvedPricing } from "@aurotrone/llm-core";
+import { normalizeModelFamily } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { ModelInferenceCapabilitiesSchema } from "@aurotrone/model-catalog-core/model-inference-capabilities";
 import type { Api, Model } from "../../llm/types.js";
 import type { ProviderModelCatalog } from "../models-config.merge.js";
 import { storeModelHeaders, type RegistryProviderSources } from "./model-registry-sources.js";

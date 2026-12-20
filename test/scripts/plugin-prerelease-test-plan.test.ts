@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, matchesGlob } from "node:path";
 import { runInNewContext } from "node:vm";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { listAvailableExtensionIds } from "../../scripts/lib/changed-extensions.mts";
@@ -251,7 +251,7 @@ describe("scripts/lib/plugin-prerelease-test-plan.mts", () => {
     );
   });
 
-  it("uses kitchen-sink npm and ClawHub scenarios as the registry install canary", () => {
+  it("uses kitchen-sink npm and AuroHub scenarios as the registry install canary", () => {
     const lane = getDockerLane("kitchen-sink-plugin");
     const script = readFileSync("scripts/e2e/kitchen-sink-plugin-docker.sh", "utf8");
     const sweepScript = readFileSync("scripts/e2e/lib/kitchen-sink-plugin/sweep.sh", "utf8");
@@ -274,12 +274,12 @@ describe("scripts/lib/plugin-prerelease-test-plan.mts", () => {
       "utf8",
     ).trim();
     expect(recordedVersion).toMatch(/^\d+\.\d+\.\d+(?:[+-][0-9A-Za-z.-]+)?$/);
-    expect(script).toContain("npm:@o/kitchen-sink@beta");
-    expect(script).toContain("clawhub:@o/kitchen-sink@latest");
-    expect(script).toContain("clawhub:@o/kitchen-sink@beta");
+    expect(script).toContain("npm:@aurotrone/kitchen-sink@beta");
+    expect(script).toContain("aurohub:@aurotrone/kitchen-sink@latest");
+    expect(script).toContain("aurohub:@aurotrone/kitchen-sink@beta");
     expect(script).toContain("AUROTRONE_KITCHEN_SINK_PLUGIN_MAX_MEMORY_MIB");
     expect(script).toContain(
-      "npm-to-clawhub|clawhub:@o/kitchen-sink@latest|o-kitchen-sink-fixture|clawhub|success|basic||${KITCHEN_SINK_NPM_SPEC}",
+      "npm-to-aurohub|aurohub:@aurotrone/kitchen-sink@latest|o-kitchen-sink-fixture|aurohub|success|basic||${KITCHEN_SINK_NPM_SPEC}",
     );
     expect(script).toContain("scripts/e2e/lib/kitchen-sink-plugin/sweep.sh");
     expect(sweepScript).toContain('plugins install "$KITCHEN_SINK_SPEC" --force');
@@ -304,19 +304,19 @@ describe("scripts/lib/plugin-prerelease-test-plan.mts", () => {
     expect(sweepScript).toContain("run_failure_scenario");
     expect(assertionsScript).toContain("assertCutoverPreinstalled");
     expect(assertionsScript).toContain("record.source !== source");
-    expect(assertionsScript).toContain("record.clawhubPackage !== packageName");
+    expect(assertionsScript).toContain("record.aurohubPackage !== packageName");
     expect(assertionsScript).toContain("record.artifactKind");
-    expect(assertionsScript).toContain("assertClawHubExternalInstallContract");
+    expect(assertionsScript).toContain("assertAuroHubExternalInstallContract");
     expect(assertionsScript).toContain("expectedErrorMessages");
     expect(assertionsScript).toContain(
       'const INVALID_PROBE_DIAGNOSTIC_SURFACE_MODES = new Set(["full", "adversarial"]);',
     );
     expect(assertionsScript).toContain("!INVALID_PROBE_DIAGNOSTIC_SURFACE_MODES.has(surfaceMode)");
-    expect(readFileSync("scripts/e2e/lib/clawhub-fixture-server.cjs", "utf8")).toContain(
+    expect(readFileSync("scripts/e2e/lib/aurohub-fixture-server.cjs", "utf8")).toContain(
       'from "o/plugin-sdk/plugin-entry"',
     );
-    expect(readFileSync("scripts/e2e/lib/clawhub-fixture-server.cjs", "utf8")).toContain(
-      "X-ClawHub-Artifact-Sha256",
+    expect(readFileSync("scripts/e2e/lib/aurohub-fixture-server.cjs", "utf8")).toContain(
+      "X-AuroHub-Artifact-Sha256",
     );
     expect(script).toContain("docker_e2e_sample_stats_until_exit");
     expect(script).toContain("scripts/e2e/lib/docker-stats/assert-resource-ceiling.mjs");
@@ -326,9 +326,9 @@ describe("scripts/lib/plugin-prerelease-test-plan.mts", () => {
   it("keeps the generic plugin Docker lane as an external install contract canary", () => {
     const lane = getDockerLane("plugins");
     const sweepScript = readFileSync("scripts/e2e/lib/plugins/sweep.sh", "utf8");
-    const clawhubScript = readFileSync("scripts/e2e/lib/plugins/clawhub.sh", "utf8");
+    const aurohubScript = readFileSync("scripts/e2e/lib/plugins/aurohub.sh", "utf8");
     const assertionsScript = readFileSync("scripts/e2e/lib/plugins/assertions.mjs", "utf8");
-    const fixtureServer = readFileSync("scripts/e2e/lib/clawhub-fixture-server.cjs", "utf8");
+    const fixtureServer = readFileSync("scripts/e2e/lib/aurohub-fixture-server.cjs", "utf8");
     const prereleasePlan = createPluginPrereleaseTestPlan();
 
     expect(lane).toEqual({
@@ -341,9 +341,9 @@ describe("scripts/lib/plugin-prerelease-test-plan.mts", () => {
       weight: 6,
     });
     expect(prereleasePlan.surfaces).toContain("external-install-boundary");
-    expect(sweepScript).toContain("run_plugins_clawhub_scenario");
-    expect(clawhubScript).toContain('plugins install "$CLAWHUB_PLUGIN_SPEC"');
-    expect(assertionsScript).toContain("assertClawHubExternalInstallContract");
+    expect(sweepScript).toContain("run_plugins_aurohub_scenario");
+    expect(aurohubScript).toContain('plugins install "$AUROHUB_PLUGIN_SPEC"');
+    expect(assertionsScript).toContain("assertAuroHubExternalInstallContract");
     expect(fixtureServer).toContain('"is-number": "7.0.0"');
     expect(fixtureServer).toContain('aurotrone: ">=2026.4.11"');
     expect(fixtureServer).toContain(

@@ -54,12 +54,12 @@ The explicit tsdown heap override is also the supported opt-in for attempting a 
 
 ## Telemetry
 
-To opt out of Gateway update telemetry and ClawHub reporting, add these lines to
+To opt out of Gateway update telemetry and AuroHub reporting, add these lines to
 the official Compose project's `.env`. Both the Gateway and CLI services read it.
 
 ```dotenv
 AUROTRONE_NO_AUTO_UPDATE=1
-CLAWHUB_DISABLE_TELEMETRY=1
+AUROHUB_DISABLE_TELEMETRY=1
 ```
 
 Apply the new environment to the Gateway with `docker compose up -d o-gateway`.

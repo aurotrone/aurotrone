@@ -1,11 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
-import { readRegularFileSync } from "@o/fs-safe/advanced";
+import { readRegularFileSync } from "@aurotrone/fs-safe/advanced";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   parseFrontmatterBlock,
   stripFrontmatterBlock,

@@ -14,7 +14,7 @@ Hardened JavaScript execution for Code Mode using QuickJS in WebAssembly.
 
 ## Distribution
 
-- Package: `@o/code-mode-quickjs`
+- Package: `@aurotrone/code-mode-quickjs`
 - Install route: included in Aurotrone
 
 ## Surface

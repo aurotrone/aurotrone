@@ -7,7 +7,7 @@ import ai.o.app.gateway.GatewayTlsParams
 import ai.o.app.gateway.buildGatewayTlsConfig
 import ai.o.app.i18n.nativeString
 import ai.o.app.ui.AppDropdownMenu
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import android.annotation.SuppressLint
 import android.os.Handler
 import android.os.Looper
@@ -180,8 +180,8 @@ internal fun ChatInlineWidget(
     preview.title?.trim()?.takeIf(String::isNotEmpty)?.let { title ->
       Text(
         text = title,
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
         modifier = Modifier.padding(bottom = 6.dp),
       )
     }
@@ -195,8 +195,8 @@ internal fun ChatInlineWidget(
             Surface(
               modifier = Modifier.fillMaxWidth().height(preview.height.dp),
               shape = RoundedCornerShape(10.dp),
-              border = BorderStroke(1.dp, ClawTheme.colors.border),
-              color = ClawTheme.colors.surface,
+              border = BorderStroke(1.dp, AuroTheme.colors.border),
+              color = AuroTheme.colors.surface,
             ) {
               InlineWidgetWebView(
                 resource = resource,
@@ -240,14 +240,14 @@ internal fun ChatInlineWidget(
       unavailable || resolvedResource != null -> {
         Text(
           text = nativeString("Widget unavailable"),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
         )
       }
 
       else -> {
         Box(modifier = Modifier.fillMaxWidth().height(44.dp), contentAlignment = Alignment.Center) {
-          CircularProgressIndicator(color = ClawTheme.colors.textMuted)
+          CircularProgressIndicator(color = AuroTheme.colors.textMuted)
         }
       }
     }

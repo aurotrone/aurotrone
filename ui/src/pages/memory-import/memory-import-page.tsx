@@ -1,4 +1,4 @@
-import { ErrorCodes, isGatewayProtocolResponseError } from "@o/gateway-client/browser";
+import { ErrorCodes, isGatewayProtocolResponseError } from "@aurotrone/gateway-client/browser";
 import { action, createMemo, createOptimistic, onSettled } from "solid-js";
 import type {
   MigrationsMemoryApplyResult,

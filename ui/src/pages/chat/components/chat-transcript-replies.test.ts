@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { GatewaySessionRow } from "../../../api/types.ts";
 import { flush, waitForSolid } from "../../../test-helpers/solid-settle.ts";
@@ -198,7 +198,7 @@ it.each([
       expectDefined(container.querySelector<HTMLButtonElement>(inlineReply), "reply preview"),
     );
     if (!textless) {
-      expect(preview?.getAttribute("aria-label")).toBe("Replying to Molty");
+      expect(preview?.getAttribute("aria-label")).toBe("Replying to Auro");
     }
     expect(preview?.textContent).not.toContain("source");
 
@@ -252,7 +252,7 @@ it("hydrates an unloaded reply preview without inserting its source row", async 
   rerender();
 
   const preview = container.querySelector<HTMLButtonElement>(inlineReply);
-  expect(preview?.querySelector(replyName)?.textContent?.trim()).toBe("Molty");
+  expect(preview?.querySelector(replyName)?.textContent?.trim()).toBe("Auro");
   expect(container.querySelector("[data-entry-id='source']")).toBeNull();
   preview?.click();
   expect(access.open).toHaveBeenCalledWith("source");
@@ -549,7 +549,7 @@ it.each([
             ...followUp,
             __o: {
               ...followUp["__o"],
-              replyToPreview: { text: "The original answer", senderLabel: "Molty" },
+              replyToPreview: { text: "The original answer", senderLabel: "Auro" },
             },
           },
         ],

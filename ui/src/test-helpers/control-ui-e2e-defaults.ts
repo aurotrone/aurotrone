@@ -111,7 +111,7 @@ export function createControlUiDefaultResponses(scenario: {
     : null;
   const selection = {
     theme: BUILTIN_THEMES[0],
-    current: { id: "claw", mode: "system", scope: "gateway", overrides: {} },
+    current: { id: "auro", mode: "system", scope: "gateway", overrides: {} },
   };
   const now = new Date();
   const date = now.toISOString().slice(0, 10);

@@ -11,19 +11,19 @@ enum OnboardingFirstRun {
         connectionMode: AppState.ConnectionMode,
         onboardingSeen: Bool,
         onboardingVersion: Int,
-        joinedClaw: Bool = false,
-        removedClaw: Bool = false,
+        joinedAuro: Bool = false,
+        removedAuro: Bool = false,
         markComplete: () -> Void,
         show: () -> Void,
         openDashboard: () -> Void = {},
         showRemoval: () -> Void = {})
     {
-        // A Mac whose primary is its Aurotrone ID claw has nothing to set up here: the claw owns AI
+        // A Mac whose primary is its Aurotrone ID auro has nothing to set up here: the auro owns AI
         // and Gateway setup, which a member key cannot run. An unfinished first run (such as a join
-        // interrupted before completion) finishes into the claw's dashboard.
-        if connectionMode == .unconfigured, removedClaw {
+        // interrupted before completion) finishes into the auro's dashboard.
+        if connectionMode == .unconfigured, removedAuro {
             showRemoval()
-        } else if joinedClaw {
+        } else if joinedAuro {
             if !onboardingSeen {
                 markComplete()
                 openDashboard()

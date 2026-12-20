@@ -1,5 +1,5 @@
-import type { McpAuthStatusResult } from "@o/gateway-protocol";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import type { McpAuthStatusResult } from "@aurotrone/gateway-protocol";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { createMemo, Errored, Loading } from "solid-js";
 import type { ApplicationContext } from "../../app/context-types.ts";
 import { hasOperatorReadAccess } from "../../app/operator-access.ts";

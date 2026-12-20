@@ -16,7 +16,7 @@ it("settles the workspace sidecar off the hook thread through contention, failur
     `import files from "node:fs/promises";
 import path from "node:path";
 import { BroadcastChannel } from "node:worker_threads";
-import { __setFsSafeTestHooksForTest } from ${JSON.stringify(import.meta.resolve("@o/fs-safe/test-hooks"))};
+import { __setFsSafeTestHooksForTest } from ${JSON.stringify(import.meta.resolve("@aurotrone/fs-safe/test-hooks"))};
 
 const workspace = ${JSON.stringify(workspace)};
 const events = new BroadcastChannel(workspace);

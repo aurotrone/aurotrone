@@ -1,11 +1,11 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resolvePluginUpdateSelection } from "../cli/plugins-update-selection.js";
 import type { PluginInstallRecord as InstallRecord } from "../config/types.plugins.js";
 import {
-  fetchClawHubPackageDetail,
+  fetchAuroHubPackageDetail,
   resolveLatestVersionFromPackage,
-} from "../infra/clawhub-packages.js";
+} from "../infra/aurohub-packages.js";
 import { fetchNpmPackageTargetStatus } from "../infra/update-check-package-target.js";
 import { withEnvAsync } from "../test-utils/env.js";
 import {
@@ -14,21 +14,21 @@ import {
   resolvePluginVersionDriftUpdateCommand as repairCommand,
   resolvePluginVersionDriftTargets as resolveTargets,
 } from "./plugin-version-drift.js";
-import { resolveClawHubUpdateSpecs } from "./update-source.js";
+import { resolveAuroHubUpdateSpecs } from "./update-source.js";
 
 vi.mock("../infra/update-check-package-target.js", () => ({
   fetchNpmPackageTargetStatus: vi.fn(),
 }));
-vi.mock("../infra/clawhub-packages.js", () => ({
-  fetchClawHubPackageDetail: vi.fn(),
+vi.mock("../infra/aurohub-packages.js", () => ({
+  fetchAuroHubPackageDetail: vi.fn(),
   resolveLatestVersionFromPackage: vi.fn(),
 }));
 
-const hubPackage = "@o/whatsapp";
-const hubSpec = (tag = "") => `clawhub:${hubPackage}${tag ? `@${tag}` : ""}`;
+const hubPackage = "@aurotrone/whatsapp";
+const hubSpec = (tag = "") => `aurohub:${hubPackage}${tag ? `@${tag}` : ""}`;
 
 function npmRecord(version: string, patch: Partial<InstallRecord> = {}): InstallRecord {
-  const resolvedName = patch.resolvedName ?? "@o/whatsapp";
+  const resolvedName = patch.resolvedName ?? "@aurotrone/whatsapp";
   return {
     source: "npm",
     spec: `${resolvedName}@latest`,
@@ -38,11 +38,11 @@ function npmRecord(version: string, patch: Partial<InstallRecord> = {}): Install
   };
 }
 
-function clawhubRecord(version: string, patch: Partial<InstallRecord> = {}): InstallRecord {
+function aurohubRecord(version: string, patch: Partial<InstallRecord> = {}): InstallRecord {
   return {
-    source: "clawhub",
+    source: "aurohub",
     spec: hubSpec(),
-    clawhubPackage: hubPackage,
+    aurohubPackage: hubPackage,
     resolvedVersion: version,
     ...patch,
   };
@@ -52,8 +52,8 @@ function firstDrift(report: ReturnType<typeof detectDrift>) {
   return expectDefined(report.drifts[0], "detected plugin drift");
 }
 
-function expectRegistryLookup(name = "@o/whatsapp") {
-  expect(fetchClawHubPackageDetail).toHaveBeenCalledWith({ name, baseUrl: "https://clawhub.ai" });
+function expectRegistryLookup(name = "@aurotrone/whatsapp") {
+  expect(fetchAuroHubPackageDetail).toHaveBeenCalledWith({ name, baseUrl: "https://aurohub.ai" });
 }
 
 function hubTarget<T extends object>(fields: T) {
@@ -63,7 +63,7 @@ function hubTarget<T extends object>(fields: T) {
 function expectNoRepair(entry: ReturnType<typeof firstDrift>) {
   expect(entry.targetResolution?.status).toBe("unresolved");
   expect(repairCommand(entry)).toBeUndefined();
-  expect(fetchClawHubPackageDetail).not.toHaveBeenCalled();
+  expect(fetchAuroHubPackageDetail).not.toHaveBeenCalled();
 }
 
 it("reports only active, unpinned cohort mismatches in plugin order", () => {
@@ -71,15 +71,15 @@ it("reports only active, unpinned cohort mismatches in plugin order", () => {
     gatewayVersion: "2026.5.4-1",
     installRecords: {
       whatsapp: npmRecord("2026.5.4"),
-      discord: npmRecord("2026.5.4-1", { resolvedName: "@o/discord" }),
+      discord: npmRecord("2026.5.4-1", { resolvedName: "@aurotrone/discord" }),
       slack: npmRecord("2026.5.3", {
-        resolvedName: "@o/slack",
+        resolvedName: "@aurotrone/slack",
         resolvedVersion: undefined,
         version: "2026.5.3",
       }),
-      matrix: npmRecord("2026.5.3", { resolvedName: "@o/matrix" }),
-      telegram: npmRecord("2026.5.3", { resolvedName: "@o/telegram" }),
-      brave: { source: "npm", spec: "@o/brave-plugin@latest" },
+      matrix: npmRecord("2026.5.3", { resolvedName: "@aurotrone/matrix" }),
+      telegram: npmRecord("2026.5.3", { resolvedName: "@aurotrone/telegram" }),
+      brave: { source: "npm", spec: "@aurotrone/brave-plugin@latest" },
       "wecom-o-plugin": npmRecord("2026.5.6", {
         resolvedName: "@wecom/wecom-o-plugin",
         spec: "@wecom/wecom-o-plugin@2026.5.6",
@@ -97,31 +97,31 @@ describe("resolvePluginVersionDriftTargets", () => {
 
   function driftReport(
     gatewayVersion = "2026.7.1-2",
-    spec = "@o/brave-plugin@2026.7.1-beta.2",
+    spec = "@aurotrone/brave-plugin@2026.7.1-beta.2",
   ) {
     return detectDrift({
       gatewayVersion,
       installRecords: {
-        brave: npmRecord("2026.7.1-beta.2", { resolvedName: "@o/brave-plugin", spec }),
+        brave: npmRecord("2026.7.1-beta.2", { resolvedName: "@aurotrone/brave-plugin", spec }),
       },
     });
   }
 
   it.each([
-    { version: "2026.7.1", command: "aurotrone plugins update @o/brave-plugin@2026.7.1" },
+    { version: "2026.7.1", command: "aurotrone plugins update @aurotrone/brave-plugin@2026.7.1" },
     { version: null, error: "HTTP 404", command: undefined },
     { version: "2026.7.1-2", command: undefined },
   ])("repairs confirmed npm cohorts: $version", async ({ command, ...result }) => {
     vi.mocked(fetchNpmPackageTargetStatus).mockResolvedValue({ nodeEngine: null, ...result });
     const entry = firstDrift(await resolveTargets(driftReport()));
     expect(fetchNpmPackageTargetStatus).toHaveBeenCalledWith({
-      packageName: "@o/brave-plugin",
+      packageName: "@aurotrone/brave-plugin",
       target: "2026.7.1",
     });
     if (!command) {
       expect(entry.targetResolution).toMatchObject({
         status: "unresolved",
-        packageName: "@o/brave-plugin",
+        packageName: "@aurotrone/brave-plugin",
         requestedTarget: "2026.7.1",
         error: expect.stringContaining(result.error ?? JSON.stringify(result.version)),
       });
@@ -132,19 +132,19 @@ describe("resolvePluginVersionDriftTargets", () => {
   it("does not query npm for non-release cohorts or floating installs", async () => {
     const invalid = await resolveTargets(driftReport("unknown"));
     expect(repairCommand(firstDrift(invalid))).toBeUndefined();
-    const floating = await resolveTargets(driftReport("2026.7.1", "@o/brave-plugin@latest"));
+    const floating = await resolveTargets(driftReport("2026.7.1", "@aurotrone/brave-plugin@latest"));
     expect(repairCommand(firstDrift(floating))).toBe("aurotrone plugins update brave");
     expect(fetchNpmPackageTargetStatus).not.toHaveBeenCalled();
   });
 });
 
-describe("resolvePluginVersionDriftTargets for ClawHub installs", () => {
+describe("resolvePluginVersionDriftTargets for AuroHub installs", () => {
   beforeEach(() => {
-    vi.mocked(fetchClawHubPackageDetail).mockReset();
+    vi.mocked(fetchAuroHubPackageDetail).mockReset();
     vi.mocked(resolveLatestVersionFromPackage).mockReset();
     vi.mocked(resolveLatestVersionFromPackage).mockReturnValue("2026.9.3");
-    vi.mocked(fetchClawHubPackageDetail).mockResolvedValue(
-      {} as Awaited<ReturnType<typeof fetchClawHubPackageDetail>>,
+    vi.mocked(fetchAuroHubPackageDetail).mockResolvedValue(
+      {} as Awaited<ReturnType<typeof fetchAuroHubPackageDetail>>,
     );
   });
 
@@ -156,7 +156,7 @@ describe("resolvePluginVersionDriftTargets for ClawHub installs", () => {
     const { gatewayVersion = "2026.9.4", config, pluginId = "whatsapp", ...overrides } = options;
     return detectDrift({
       gatewayVersion,
-      installRecords: { [pluginId]: clawhubRecord(installedVersion, overrides) },
+      installRecords: { [pluginId]: aurohubRecord(installedVersion, overrides) },
       config,
     });
   }
@@ -186,7 +186,7 @@ describe("resolvePluginVersionDriftTargets for ClawHub installs", () => {
       resolution: expect.objectContaining({ status: "resolved", version: "2026.9.3+hotfix.2" }),
       command: "aurotrone plugins update whatsapp",
     },
-  ])("ClawHub $installed -> $latest", async ({ installed, latest, resolution, lag, command }) => {
+  ])("AuroHub $installed -> $latest", async ({ installed, latest, resolution, lag, command }) => {
     vi.mocked(resolveLatestVersionFromPackage).mockReturnValue(latest);
     const entry = await hubEntry(installed);
     expect({
@@ -198,50 +198,50 @@ describe("resolvePluginVersionDriftTargets for ClawHub installs", () => {
   });
 
   it.each([
-    { spec: "clawhub:@o/slack", clawhubPackage: "@o/slack" },
-    { spec: "clawhub:@o/slack", clawhubPackage: undefined },
-    { spec: undefined, clawhubPackage: "@o/slack" },
-  ])("resolves recorded ClawHub identities: %j", async (identity) => {
+    { spec: "aurohub:@aurotrone/slack", aurohubPackage: "@aurotrone/slack" },
+    { spec: "aurohub:@aurotrone/slack", aurohubPackage: undefined },
+    { spec: undefined, aurohubPackage: "@aurotrone/slack" },
+  ])("resolves recorded AuroHub identities: %j", async (identity) => {
     const entry = await hubEntry("2026.9.3", {
       pluginId: "slack",
       ...identity,
-      clawhubChannel: "official",
-      clawhubUrl: "https://clawhub.ai",
+      aurohubChannel: "official",
+      aurohubUrl: "https://aurohub.ai",
     });
-    expectRegistryLookup("@o/slack");
+    expectRegistryLookup("@aurotrone/slack");
     expect(entry.targetResolution).toMatchObject({
       status: "registry-current",
-      packageName: "@o/slack",
+      packageName: "@aurotrone/slack",
       version: "2026.9.3",
     });
   });
 
   it.each<Partial<InstallRecord>>([
-    { clawhubUrl: "https://registry.example.test" },
-    { clawhubChannel: "community" },
+    { aurohubUrl: "https://registry.example.test" },
+    { aurohubChannel: "community" },
     { resolvedName: "@vendor/slack" },
-    { clawhubPackage: "@vendor/slack" },
-    { spec: undefined, clawhubPackage: undefined, resolvedSpec: "clawhub:@o/slack" },
-  ])("rejects untrusted ClawHub identities: %j", async (overrides) => {
+    { aurohubPackage: "@vendor/slack" },
+    { spec: undefined, aurohubPackage: undefined, resolvedSpec: "aurohub:@aurotrone/slack" },
+  ])("rejects untrusted AuroHub identities: %j", async (overrides) => {
     const report = await resolveTargets(
       hubReport("2026.9.3", {
         pluginId: "slack",
-        spec: "clawhub:@o/slack",
-        clawhubPackage: "@o/slack",
-        clawhubChannel: "official",
-        clawhubUrl: "https://clawhub.ai",
+        spec: "aurohub:@aurotrone/slack",
+        aurohubPackage: "@aurotrone/slack",
+        aurohubChannel: "official",
+        aurohubUrl: "https://aurohub.ai",
         ...overrides,
       }),
     );
     expect(report.drifts).toEqual([]);
-    expect(fetchClawHubPackageDetail).not.toHaveBeenCalled();
+    expect(fetchAuroHubPackageDetail).not.toHaveBeenCalled();
   });
 
   it("prefers the recorded registry to the environment", async () => {
-    await withEnvAsync({ AUROTRONE_CLAWHUB_URL: "https://alternate.example.test" }, async () => {
+    await withEnvAsync({ AUROTRONE_AUROHUB_URL: "https://alternate.example.test" }, async () => {
       const entry = await hubEntry("2026.9.3", {
-        clawhubUrl: "https://clawhub.ai",
-        clawhubChannel: "official",
+        aurohubUrl: "https://aurohub.ai",
+        aurohubChannel: "official",
       });
       expectRegistryLookup();
       expect(entry.targetResolution?.status).toBe("registry-current");
@@ -250,7 +250,7 @@ describe("resolvePluginVersionDriftTargets for ClawHub installs", () => {
 
   it("prescribes a stale-pin repair accepted by the current selector and update owner", async () => {
     const installRecords: Record<string, InstallRecord> = {
-      whatsapp: clawhubRecord("2026.9.2", { spec: hubSpec("2026.9.2") }),
+      whatsapp: aurohubRecord("2026.9.2", { spec: hubSpec("2026.9.2") }),
     };
     const report = await resolveTargets(
       detectDrift({
@@ -274,14 +274,14 @@ describe("resolvePluginVersionDriftTargets for ClawHub installs", () => {
     expect(selection).toEqual({ pluginIds: ["whatsapp"] });
     const selectedId = expectDefined(selection.pluginIds[0], "selected install owner");
     const record = expectDefined(installRecords[selectedId], "selected install record");
-    const specs = await resolveClawHubUpdateSpecs({
+    const specs = await resolveAuroHubUpdateSpecs({
       record,
-      officialSpec: entry.clawhubOfficialSpec,
-      updateChannel: entry.clawhubUpdateChannel,
-      officialPackageName: entry.clawhubPackage,
+      officialSpec: entry.aurohubOfficialSpec,
+      updateChannel: entry.aurohubUpdateChannel,
+      officialPackageName: entry.aurohubPackage,
       coreVersion: entry.gatewayVersion,
     });
-    expect(specs.installSpec).toBe("clawhub:@o/whatsapp");
+    expect(specs.installSpec).toBe("aurohub:@aurotrone/whatsapp");
     for (const rejectedId of ["whatsapp", "whatsapp-alias"]) {
       expect(
         resolvePluginUpdateSelection({
@@ -303,10 +303,10 @@ describe("resolvePluginVersionDriftTargets for ClawHub installs", () => {
   it.each<Parameters<typeof hubReport>>([
     ["2026.9.3", { spec: hubSpec(), config: { update: { channel: "beta" } } }],
     ["2026.9.3", { gatewayVersion: "2026.9.4-beta.1" }],
-  ])("withholds repair while a newer ClawHub beta is selected: %s %j", async (...args) => {
-    vi.mocked(fetchClawHubPackageDetail).mockResolvedValue({
+  ])("withholds repair while a newer AuroHub beta is selected: %s %j", async (...args) => {
+    vi.mocked(fetchAuroHubPackageDetail).mockResolvedValue({
       package: {
-        name: "@o/whatsapp",
+        name: "@aurotrone/whatsapp",
         displayName: "WhatsApp",
         family: "code-plugin",
         channel: "official",
@@ -327,9 +327,9 @@ describe("resolvePluginVersionDriftTargets for ClawHub installs", () => {
   it.each([{ pluginApiRange: ">=2026.10.1" }, { minGatewayVersion: "2026.10.1" }])(
     "keeps incompatible latest installs visible: %j",
     async (compatibility) => {
-      vi.mocked(fetchClawHubPackageDetail).mockResolvedValue({
+      vi.mocked(fetchAuroHubPackageDetail).mockResolvedValue({
         package: {
-          name: "@o/whatsapp",
+          name: "@aurotrone/whatsapp",
           displayName: "WhatsApp",
           family: "code-plugin",
           channel: "official",
@@ -351,7 +351,7 @@ describe("resolvePluginVersionDriftTargets for ClawHub installs", () => {
   it.each([
     {
       label: "lookup fails",
-      arrange: () => vi.mocked(fetchClawHubPackageDetail).mockRejectedValue(new Error("HTTP 503")),
+      arrange: () => vi.mocked(fetchAuroHubPackageDetail).mockRejectedValue(new Error("HTTP 503")),
       error: "HTTP 503",
     },
     {
@@ -375,14 +375,14 @@ it("prefers the parsed exact npm spec package over inconsistent drift metadata",
       installedVersion: "2026.6.9",
       gatewayVersion: "2026.6.10-beta.1",
       source: "npm",
-      packageName: "@o/other-plugin",
-      spec: "@o/brave-plugin@2026.6.9",
+      packageName: "@aurotrone/other-plugin",
+      spec: "@aurotrone/brave-plugin@2026.6.9",
       targetResolution: {
         status: "resolved",
-        packageName: "@o/brave-plugin",
+        packageName: "@aurotrone/brave-plugin",
         requestedTarget: "2026.6.10-beta.1",
         version: "2026.6.10-beta.1",
       },
     }),
-  ).toBe("aurotrone plugins update @o/brave-plugin@2026.6.10-beta.1");
+  ).toBe("aurotrone plugins update @aurotrone/brave-plugin@2026.6.10-beta.1");
 });

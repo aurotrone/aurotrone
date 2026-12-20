@@ -1,10 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { err, ok, type Result } from "@o/normalization-core/result";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   GATEWAY_CLIENT_MODES,
   GATEWAY_CLIENT_NAMES,

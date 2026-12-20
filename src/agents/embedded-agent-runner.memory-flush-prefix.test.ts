@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
 import { assert, expect, it } from "vitest";
 import { runMemoryFlushIfNeeded } from "../auto-reply/reply/agent-runner-memory.js";
 import { createTestFollowupRun } from "../auto-reply/reply/agent-runner.test-fixtures.js";

@@ -1,6 +1,6 @@
-import { omitUndefinedFields } from "@o/normalization-core/record-coerce";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { omitUndefinedFields } from "@aurotrone/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { readRuntimeConfig as getRuntimeConfig } from "../config/runtime-snapshot.js";
 import type { OConfig } from "../config/types.o.js";
 import { sha256Base64Url } from "../infra/crypto-digest.js";

@@ -1,6 +1,6 @@
 import type { Tool } from "@modelcontextprotocol/client";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { McpServerToolFilterConfig } from "../config/types.mcp.js";
 import { matchesStarSegments } from "../shared/star-pattern.js";
 import type { McpServerCatalog, McpToolCatalog } from "./agent-bundle-mcp-catalog.types.js";

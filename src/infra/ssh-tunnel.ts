@@ -3,7 +3,7 @@ import { isIPv6 } from "node:net";
 import {
   containsAsciiControlCharacter,
   normalizeStringEntries,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { createAbortError, isAbortError, racePromiseWithAbortSignal } from "./abort-signal.js";
 import { sleepWithAbort } from "./backoff.js";
 import { formatErrorMessage, isErrno } from "./errors.js";

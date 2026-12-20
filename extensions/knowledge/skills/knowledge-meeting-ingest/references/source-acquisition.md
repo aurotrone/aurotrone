@@ -18,7 +18,7 @@ the first page of a transcript is not a complete original.
 ## Structured transcript originals
 
 When the existing authorized source route provides structured originals, prefer
-them to generated notes: [Aurotrone’s transcript summaries](https://github.com/o/o/blob/main/src/transcripts/summary.ts)
+them to generated notes: [Aurotrone’s transcript summaries](https://github.com/aurotrone/aurotrone/blob/main/src/transcripts/summary.ts)
 keep speaker labels, not the original speaker IDs.
 Native transcript JSONL uses nested `speaker.id` and `speaker.label`; reader
 JSONL uses `speakerId` and `speakerLabel`. Preserve supplied IDs, labels, order

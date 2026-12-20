@@ -1,8 +1,8 @@
 import crypto from "node:crypto";
 import path from "node:path";
-import type { AcpRuntimeTurnAttachment as AcpInlineImageAttachment } from "@o/acp-core/runtime/types";
-import { resolveNonNegativeIntegerOption } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import type { AcpRuntimeTurnAttachment as AcpInlineImageAttachment } from "@aurotrone/acp-core/runtime/types";
+import { resolveNonNegativeIntegerOption } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../../../config/types.o.js";
 import { privateFileStore } from "../../../infra/private-file-store.js";
 import { getSandboxBackendCapabilities } from "../../sandbox/backend.js";

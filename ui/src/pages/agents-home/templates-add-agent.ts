@@ -1,10 +1,10 @@
 import {
   GatewayProtocolRequestError,
   isGatewayProtocolResponseError,
-} from "@o/gateway-client/browser";
-import type { TemplatesAddApplyResult } from "@o/gateway-protocol";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { readClawHubRiskAcknowledgementRequiredError } from "../../../../packages/gateway-protocol/src/clawhub-trust-error-details.js";
+} from "@aurotrone/gateway-client/browser";
+import type { TemplatesAddApplyResult } from "@aurotrone/gateway-protocol";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readAuroHubRiskAcknowledgementRequiredError } from "../../../../packages/gateway-protocol/src/aurohub-trust-error-details.js";
 import {
   selectNextTemplateAgentId,
   templateAgentCopyNumber,
@@ -74,7 +74,7 @@ export async function addTemplateAgent(
     agentName?: string;
     resolveAgent?: () => Promise<{ agentId: string }>;
   },
-  acknowledgeClawHubRisk: boolean,
+  acknowledgeAuroHubRisk: boolean,
 ) {
   const { source } = template;
   let client = context.gateway.snapshot.client;
@@ -280,7 +280,7 @@ export async function addTemplateAgent(
         result = await applyTemplateAdd(client, source, {
           agentId: requestAgentId,
           ...(retry ? { resume: true as const } : {}),
-          acknowledgeClawHubRisk,
+          acknowledgeAuroHubRisk,
           onSent: (id) => {
             requestId = id;
           },
@@ -339,8 +339,8 @@ export async function addTemplateAgent(
           void context.agents.refreshList();
         }
         const trustWarning =
-          !acknowledgeClawHubRisk && rejected
-            ? readClawHubRiskAcknowledgementRequiredError(error)?.warning
+          !acknowledgeAuroHubRisk && rejected
+            ? readAuroHubRiskAcknowledgementRequiredError(error)?.warning
             : undefined;
         const failure: TemplateAddFailure = {
           entry: template.entry,

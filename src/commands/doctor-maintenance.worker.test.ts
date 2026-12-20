@@ -87,7 +87,7 @@ describe("Doctor maintenance with shared-state workers", () => {
     async (kind) => {
       await reloadStateDirFixtureGraph();
       await api.withState({ layout: "home", scenario: "external-service" }, async (state) => {
-        const legacy = path.join(state.home, ".clawdbot");
+        const legacy = path.join(state.home, ".aurotrone");
         const source = kind === "symlink" ? path.join(state.home, "retained-state") : legacy;
         fs.renameSync(state.stateDir, source);
         const original = fs.statSync(source, { bigint: true });
@@ -147,7 +147,7 @@ describe("Doctor maintenance with shared-state workers", () => {
             VALUES ('doctor-relocation-sentinel', '{"keep":true}', 1);
         `);
           await api.close();
-          const legacy = path.join(state.home, ".clawdbot");
+          const legacy = path.join(state.home, ".aurotrone");
           fs.renameSync(state.stateDir, legacy);
           if (scenario === "resident-worker") {
             await api.withEnv(

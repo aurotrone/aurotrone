@@ -87,7 +87,7 @@ export const TOOL_DISPLAY_BASE = {
     dismiss_task: displayTool("trash", "Dismiss Task", ["task_id", "reason"]),
     skill_workshop: displayTool("wrench", "Skill Workshop", ["action", "name", "proposal_id"]),
     skill_library: displayTool("wrench", "Skill Library", ["action", "name", "skill_id"]),
-    aurotrone: displayTool("claw", "Aurotrone", ["action", "path", "model"]),
+    aurotrone: displayTool("auro", "Aurotrone", ["action", "path", "model"]),
     gateway: displayTool("plug", "Gateway", ["action", "path"]),
     plugins: displayTool("puzzle", "Plugins", ["action", "pluginId", "packageName", "query"]),
     exec: displayTool("squareTerminal", "Exec", ["command"]),

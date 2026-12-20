@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import http from "node:http";
 import { withEnvAsync, withServer, withTempDir } from "o/plugin-sdk/test-env";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { saveMessageResourceFeishu } from "./media.js";
 
 const messageResourceGet = vi.hoisted(() => vi.fn());
@@ -10,7 +10,7 @@ vi.mock("./client.js", () => ({
   createFeishuClient: () => ({ im: { messageResource: { get: messageResourceGet } } }),
 }));
 
-const cfg: ClawdbotConfig = {
+const cfg: AurotroneConfig = {
   channels: { feishu: { appId: "synthetic-app-id", appSecret: "synthetic-app-secret" } },
 };
 

@@ -1,4 +1,4 @@
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import type { ErrorShape } from "../../packages/gateway-protocol/src/index.js";
 import type { SessionMentionInvitation } from "../config/sessions/session-sharing-authority.types.js";
 import type { GatewayOperatorRoleDefinition } from "../config/types.gateway.js";

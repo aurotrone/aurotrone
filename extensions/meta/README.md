@@ -48,7 +48,7 @@ effort does not upgrade Wonder to Full. See
 Install the plugin and restart Gateway:
 
 ```bash
-aurotrone plugins install @o/meta-provider
+aurotrone plugins install @aurotrone/meta-provider
 aurotrone gateway restart
 ```
 

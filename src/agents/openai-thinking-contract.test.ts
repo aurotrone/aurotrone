@@ -1,4 +1,4 @@
-import { createLlmRuntime } from "@o/ai";
+import { createLlmRuntime } from "@aurotrone/ai";
 import { Agent, type StreamFn } from "o/plugin-sdk/agent-core";
 import {
   type Context,

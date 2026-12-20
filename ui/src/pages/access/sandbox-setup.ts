@@ -16,13 +16,13 @@ function problem(role: Role): string | undefined {
     : `- The ${name} role requires a sandbox, but the sandbox image ${readiness.image} is missing from ${engine}.${
         readiness.doctorBuilds
           ? " It is Aurotrone's default sandbox image."
-          : " It is a custom image configured for this claw."
+          : " It is a custom image configured for this auro."
       }`;
 }
 
 function sandboxSetupPrompt(roles: readonly Role[]): string {
   return [
-    "Please set up sandboxing on this claw so I can invite people with these roles from the Access page.",
+    "Please set up sandboxing on this auro so I can invite people with these roles from the Access page.",
     "",
     "The Access page reports:",
     ...roles.flatMap((role) => problem(role) ?? []),

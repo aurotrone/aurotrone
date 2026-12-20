@@ -344,11 +344,11 @@ export const fakeOverviewLoader =
     gateway: { url: "ws://127.0.0.1:18789", source: "local", reachable: false },
     references: {
       docsUrl: "https://docs.o.ai",
-      sourceUrl: "https://github.com/o/o",
+      sourceUrl: "https://github.com/aurotrone/aurotrone",
     },
   });
 
-export { expectDefined } from "@o/normalization-core";
+export { expectDefined } from "@aurotrone/normalization-core";
 export { hashSystemAgentOperation } from "./operator-approval.js";
 export type { OConfig };
 export type { WizardPrompter } from "../wizard/prompts.js";

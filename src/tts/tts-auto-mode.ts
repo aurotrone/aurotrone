@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import type { TtsAutoMode } from "../config/types.tts.js";
 import { TtsAutoSchema } from "../config/zod-schema.tts-auto.js";
 

@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { walkDirectory } from "@o/fs-safe/walk";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
 import { resolveAgentPortRoots } from "../infra/database-engine/agent-port.js";
 import { resolveDatabaseEngineSelection } from "../infra/database-engine/config.js";
 import { withDatabaseEngineSelection } from "../infra/database-engine/context.js";

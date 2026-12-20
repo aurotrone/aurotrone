@@ -1,7 +1,7 @@
 import { hash } from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
-import type { Context } from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { Context } from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it, vi } from "vitest";
 import { transformTransportMessages } from "../../../src/agents/transport-message-transform.js";
 import {

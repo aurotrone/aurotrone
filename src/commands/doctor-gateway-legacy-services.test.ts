@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { ExtraGatewayService, GatewayServiceInventory } from "../daemon/inspect.js";
 import type { LaunchctlResult } from "../daemon/launchd-exec.js";
@@ -27,7 +27,7 @@ await vi.hoisted(() => import("./doctor-gateway-services.native.test-support.js"
 
 const originalPlatform = process.platform;
 
-const LEGACY_MAC_LABEL = "com.clawdbot.gateway";
+const LEGACY_MAC_LABEL = "com.aurotrone.gateway";
 const LEGACY_MAC_PLIST = `/Users/test/Library/LaunchAgents/${LEGACY_MAC_LABEL}.plist`;
 
 function inventory(
@@ -230,16 +230,16 @@ it("names only removable LaunchAgents and defaults to keeping them", async () =>
   mockProcessPlatform("darwin");
   inventory([
     fileService("darwin", LEGACY_MAC_LABEL, "user", true),
-    fileService("darwin", "com.clawdbot.system", "system", true),
+    fileService("darwin", "com.aurotrone.system", "system", true),
     { ...fileService("darwin", "missing", "user", true), sourcePath: undefined },
-    fileService("darwin", "com.clawdbot.work", "user", true),
+    fileService("darwin", "com.aurotrone.work", "user", true),
   ]);
   const prompts = makeDoctorPrompts();
   prompts.confirmRuntimeRepair.mockResolvedValue(false);
   await scan(false, undefined, prompts);
   expect(prompts.confirmRuntimeRepair).toHaveBeenCalledExactlyOnceWith(
     expect.objectContaining({
-      message: "Stop and remove com.clawdbot.gateway and com.clawdbot.work?",
+      message: "Stop and remove com.aurotrone.gateway and com.aurotrone.work?",
       initialValue: false,
     }),
   );
@@ -250,7 +250,7 @@ it.each([false, true])(
   "removes only an orphaned backup (unit restored during confirmation: %s)",
   async (restored) => {
     mockProcessPlatform("linux");
-    const unit = fileService("linux", "clawdbot-gateway.service", "user", true);
+    const unit = fileService("linux", "aurotrone-gateway.service", "user", true);
     await withTempDir("legacy-backup-", async (dir) => {
       const sourcePath = path.join(dir, `${unit.label}.bak`).replaceAll("\\", "/");
       await fs.writeFile(sourcePath, "[Service]\n", { mode: 0o600 });
@@ -274,7 +274,7 @@ it.each([false, true])(
       }
       expect(prompts.confirmRuntimeRepair).toHaveBeenCalledWith(
         expect.objectContaining({
-          message: "Remove the backup file clawdbot-gateway.service.bak?",
+          message: "Remove the backup file aurotrone-gateway.service.bak?",
         }),
       );
     });
@@ -309,10 +309,10 @@ it.each(linuxCleanupCases)(
   async (kind) => {
     mockProcessPlatform("linux");
     const label =
-      kind === "unsupported" ? "clawdbot-gateway-custom.service" : "clawdbot-gateway.service";
+      kind === "unsupported" ? "aurotrone-gateway-custom.service" : "aurotrone-gateway.service";
     const mixed = kind === "recognized" || kind === "mapping-changed";
     const service = fileService("linux", label, "user", !mixed);
-    inventory([{ ...service, marker: mixed ? "aurotrone" : "clawdbot" }]);
+    inventory([{ ...service, marker: mixed ? "aurotrone" : "aurotrone" }]);
     const available = vi
       .spyOn(await import("../daemon/systemd-exec.js"), "isSystemctlAvailable")
       .mockResolvedValue(!kind.startsWith("offline"));
@@ -323,7 +323,7 @@ it.each(linuxCleanupCases)(
       async (file) => file,
     );
     vi.spyOn(await import("../infra/package-json.js"), "readPackageName").mockResolvedValue(
-      kind.endsWith("worker") || kind === "unverified" ? null : "clawdbot",
+      kind.endsWith("worker") || kind === "unverified" ? null : "aurotrone",
     );
     const read = vi.spyOn(
       await import("../daemon/systemd-service-files.js"),
@@ -333,22 +333,22 @@ it.each(linuxCleanupCases)(
       programArguments: [
         "/usr/bin/node",
         kind.endsWith("worker")
-          ? "/srv/clawdbot-tools/dist/entry.js"
-          : `/opt/${mixed ? "o/lib/node_modules/" : ""}clawdbot/dist/entry.js`,
+          ? "/srv/aurotrone-tools/dist/entry.js"
+          : `/opt/${mixed ? "o/lib/node_modules/" : ""}aurotrone/dist/entry.js`,
         "gateway",
         "--port",
         "18789",
       ],
       environment: {
-        CLAWDBOT_SERVICE_MARKER: "clawdbot",
-        CLAWDBOT_SERVICE_KIND: "gateway",
-        CLAWDBOT_SYSTEMD_UNIT: label,
-        CLAWDBOT_GATEWAY_PORT: "18789",
+        AUROTRONE_SERVICE_MARKER: "aurotrone",
+        AUROTRONE_SERVICE_KIND: "gateway",
+        AUROTRONE_SYSTEMD_UNIT: label,
+        AUROTRONE_GATEWAY_PORT: "18789",
       },
       sourcePath: service.sourcePath,
     };
     if (kind === "help") {
-      command.programArguments = ["/bin/sh", "-c", "/opt/clawdbot/clawdbot.mjs --help gateway"];
+      command.programArguments = ["/bin/sh", "-c", "/opt/aurotrone/aurotrone.mjs --help gateway"];
     }
     read.mockResolvedValue(command);
     if (kind === "offline-incomplete") {
@@ -380,7 +380,7 @@ it.each(linuxCleanupCases)(
       vi.spyOn(
         await import("../infra/gateway-lock-process.js"),
         "readGatewayLockProcessCmdline",
-      ).mockReturnValue([kind === "parent" ? "clawdbot" : "clawdbot-gateway"]);
+      ).mockReturnValue([kind === "parent" ? "aurotrone" : "aurotrone-gateway"]);
       vi.spyOn(await import("../infra/ports-inspect.js"), "inspectPortUsage").mockResolvedValue({
         status: "busy",
         port: 18789,
@@ -433,8 +433,8 @@ it.each(linuxCleanupCases)(
           initialValue: false,
           message:
             kind === "offline"
-              ? "The service may keep running. Remove the service file clawdbot-gateway.service and the backup file clawdbot-gateway.service.bak?"
-              : "The service may keep running. Remove the service file clawdbot-gateway.service?",
+              ? "The service may keep running. Remove the service file aurotrone-gateway.service and the backup file aurotrone-gateway.service.bak?"
+              : "The service may keep running. Remove the service file aurotrone-gateway.service?",
         }),
       );
       expect(mocks.uninstallUserSystemdGatewayUnit).not.toHaveBeenCalled();
@@ -484,7 +484,7 @@ it.each(["replacement", "foreign", "changed", "unreadable"])(
     const domain = typeof process.getuid === "function" ? `gui/${process.getuid()}` : "gui/501";
     const source = kind === "foreign" ? "/other/job.plist" : LEGACY_MAC_PLIST;
     const entry =
-      kind === "foreign" ? "/opt/node_modules/clawdbot/dist/entry.js" : "/opt/worker.js";
+      kind === "foreign" ? "/opt/node_modules/aurotrone/dist/entry.js" : "/opt/worker.js";
     const replacement = launchctlResult({
       stdout: `${domain}/${LEGACY_MAC_LABEL} = {\n\tpath = ${source}\n\tprogram = /usr/bin/node\n\targuments = {\n\t\t/usr/bin/node\n\t\t${entry}\n\t\tgateway\n\t}\n}\n`,
     });

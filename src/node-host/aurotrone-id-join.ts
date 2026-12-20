@@ -47,10 +47,10 @@ export async function runNodeJoin(linkText: string, opts: NodeJoinOptions): Prom
   const previous = saved?.gateway?.oId;
   const discovery =
     opts.discoveryUrl ??
-    ("claw_id" in link ? (link.discovery_url ?? previous?.discoveryUrl) : undefined);
-  if ("claw_id" in link && !discovery) {
+    ("auro_id" in link ? (link.discovery_url ?? previous?.discoveryUrl) : undefined);
+  if ("auro_id" in link && !discovery) {
     throw new Error(
-      "Discovery API origin is not configured; pass --discovery-url <https-origin> from the claw owner.",
+      "Discovery API origin is not configured; pass --discovery-url <https-origin> from the auro owner.",
     );
   }
   const discoveryUrl = discovery ? parseNodeDiscoveryOrigin(discovery) : undefined;
@@ -86,7 +86,7 @@ export async function runNodeJoin(linkText: string, opts: NodeJoinOptions): Prom
     log: (message: string) => defaultRuntime.log(message),
   };
   let target;
-  if ("claw_id" in link) {
+  if ("auro_id" in link) {
     if (previous?.v === 2) {
       throw new Error("A v2 node target requires a v2 invitation");
     }
@@ -111,7 +111,7 @@ export async function runNodeJoin(linkText: string, opts: NodeJoinOptions): Prom
           : undefined,
     });
   } else {
-    if (previous?.v === 2 && previous.clawId === link.clawId && sameGeneration(previous, link)) {
+    if (previous?.v === 2 && previous.auroId === link.auroId && sameGeneration(previous, link)) {
       const admitted = await refreshNodeV2Route(
         previous,
         enrollment.signal ?? new AbortController().signal,

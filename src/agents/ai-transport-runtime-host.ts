@@ -2,7 +2,7 @@ import {
   configureAiTransportHost,
   getDefaultAiTransportHost,
   type AiProviderRequestCapabilities,
-} from "@o/ai";
+} from "@aurotrone/ai";
 import type { OConfig } from "../config/types.o.js";
 import { configureAiTransportBaseHost } from "../llm/ai-transport-host.js";
 import {

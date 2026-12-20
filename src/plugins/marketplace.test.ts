@@ -4,7 +4,7 @@ import { constants } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { configureFsSafeNative, getFsSafeNativeConfig } from "@o/fs-safe/config";
+import { configureFsSafeNative, getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeStallingStream } from "../infra/http-body.test-support.js";
 import { resolvePreferredOTmpDir } from "../infra/tmp-o-dir.js";

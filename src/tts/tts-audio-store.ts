@@ -1,4 +1,4 @@
-import { mimeTypeFromFilePath } from "@o/media-core/mime";
+import { mimeTypeFromFilePath } from "@aurotrone/media-core/mime";
 import { resolveGeneratedMediaMaxBytes } from "../media/configured-max-bytes.js";
 import { saveMediaBuffer } from "../media/store.js";
 import type { TtsAudioPersistence } from "./tts-synthesis.js";

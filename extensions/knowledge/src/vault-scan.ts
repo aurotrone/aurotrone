@@ -5,7 +5,7 @@ import {
   openRootFileSync,
   readFileDescriptorBoundedSync,
   readFileWindowFullySync,
-} from "@o/fs-safe/advanced";
+} from "@aurotrone/fs-safe/advanced";
 import { Compile } from "typebox/compile";
 import { annotationEvidence, annotationProblems } from "./annotations.js";
 import { isOccurrencePeriod, readClaimOccurrence } from "./claim-occurrence.js";

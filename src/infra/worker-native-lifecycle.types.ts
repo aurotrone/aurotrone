@@ -9,7 +9,7 @@ import type { NativeWorkerFailure } from "./worker-native-error.js";
 
 export const NATIVE_WORKER_LIFETIMES_KEY = Symbol.for("o.nativeWorkerLifetimes");
 
-export type { NativeWorkerEvents, RetainedNativeWorker } from "@o/worker-runtime/lifecycle";
+export type { NativeWorkerEvents, RetainedNativeWorker } from "@aurotrone/worker-runtime/lifecycle";
 
 export type NativeWorkerTaskPorts = { host: MessagePort; worker: MessagePort };
 

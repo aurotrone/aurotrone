@@ -25,7 +25,7 @@ const hasModule = (ids: Iterable<string>, ...suffixes: string[]) =>
 
 it("preserves installed native and asset locations when filesystem helpers are bundled", () => {
   const require = createRequire(import.meta.url);
-  const packageRoot = path.dirname(require.resolve("@o/fs-safe/package.json"));
+  const packageRoot = path.dirname(require.resolve("@aurotrone/fs-safe/package.json"));
   const root = fs.realpathSync(createTempDir("o-reader-dependency-build-"));
   const result = execFileSync(
     process.execPath,

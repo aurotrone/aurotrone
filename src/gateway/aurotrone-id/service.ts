@@ -12,8 +12,8 @@ import { notifyListeners, registerListener } from "../../shared/listeners.js";
 import { isOIdEnabled } from "../../shared/o-id-policy.js";
 import type { AuthorityAccepted, AuthorityRefusal } from "./authority-result.js";
 import type { LinkCommit, LinkPreparation, OIdAuthority } from "./authority.js";
-import type { ClawNameRequest } from "./claw-name-check.js";
-import type { OIdAccount, StoredClaw } from "./claw-store.js";
+import type { AuroNameRequest } from "./auro-name-check.js";
+import type { OIdAccount, StoredAuro } from "./auro-store.js";
 import { createOIdConnectionAccess } from "./connection-identity.js";
 import { setDeviceTokenBindingOwner } from "./device-token-binding.js";
 import { createEndpointKeyPin } from "./endpoint-key-pin.js";
@@ -439,9 +439,9 @@ export function createOIdService(params: {
     return removal ? { ...result, removal } : result;
   };
 
-  const stopRetiredWork = async (trust: NonNullable<StoredClaw["client_trust"]>) => {
-    const { clawId, generation } = trust.binding;
-    const lineage = trust.pendingReset?.lineage ?? { v: 2 as const, clawId, generation };
+  const stopRetiredWork = async (trust: NonNullable<StoredAuro["client_trust"]>) => {
+    const { auroId, generation } = trust.binding;
+    const lineage = trust.pendingReset?.lineage ?? { v: 2 as const, auroId, generation };
     const nodes = (trust.nodes ?? []).map((node) => node.peerKey);
     const cancelRemoteRuns = async () => {
       const effects = await getEffects();
@@ -495,15 +495,15 @@ export function createOIdService(params: {
     if (live && registration?.state === "unlinked") {
       const trust = owner.current()?.client_trust;
       const stopping =
-        trust?.binding.clawId === registration.clawId ? stopRetiredWork(trust) : undefined;
+        trust?.binding.auroId === registration.auroId ? stopRetiredWork(trust) : undefined;
       await stopRuntime();
       status = { state: "standby", reason: "checking" };
       try {
-        await live.retire(registration.clawId);
+        await live.retire(registration.auroId);
       } catch {
         const reason = owner.current()
-          ? "Could not finish unlinking this claw. Check local storage; the Gateway will retry automatically."
-          : "Could not verify local storage after unlinking this claw. Check storage and restart the Gateway.";
+          ? "Could not finish unlinking this auro. Check local storage; the Gateway will retry automatically."
+          : "Could not verify local storage after unlinking this auro. Check storage and restart the Gateway.";
         status = { state: "failed", reason };
         params.log.warn(`o-id: ${reason}`);
       }
@@ -653,7 +653,7 @@ export function createOIdService(params: {
     if (!config?.discoveryUrl || !relayUrl || !record?.authority) {
       return undefined;
     }
-    const [{ publishClaw }, { createDiscoveryClient }] = await Promise.all([
+    const [{ publishAuro }, { createDiscoveryClient }] = await Promise.all([
       import("./publisher.js"),
       import("./discovery-client.js"),
     ]);
@@ -675,7 +675,7 @@ export function createOIdService(params: {
     record = owner.current()!;
     const outcome =
       recoveryFailure ??
-      (await publishClaw({
+      (await publishAuro({
         record,
         readMemberProfiles: owner.memberProfiles,
         relayUrl,
@@ -686,8 +686,8 @@ export function createOIdService(params: {
     lastPublish = localPrincipals.observePublication(outcome);
     peopleChanged();
     ownerAttention.observePublication(outcome);
-    const settled = (update: Partial<StoredClaw["discovery"]>) =>
-      owner.recordDiscovery(update, record.claw_id);
+    const settled = (update: Partial<StoredAuro["discovery"]>) =>
+      owner.recordDiscovery(update, record.auro_id);
     if (outcome.state === "published") {
       const bindingSeq = record.binding?.body.binding_seq ?? 0;
       if (rebindPublication.published(bindingSeq, record.discovery.published_binding_seq)) {
@@ -897,10 +897,10 @@ export function createOIdService(params: {
     }
     const client = createDiscoveryClient({ baseUrl: config.discoveryUrl, signer, signal });
     mailbox = startMailboxReader({
-      clawId: record.claw_id,
+      auroId: record.auro_id,
       client,
       cursor: record.discovery.mailbox_cursor,
-      sink: createMailboxSink(owner, record.claw_id),
+      sink: createMailboxSink(owner, record.auro_id),
       onEffects: async (events) => {
         await applyEvents(events);
       },
@@ -911,7 +911,7 @@ export function createOIdService(params: {
             message,
             currentSeq: owner.current()?.authority?.seq ?? 0,
             republish: () => publicationRetry.request(),
-            target: async () => ({ clawId: record.claw_id, client }),
+            target: async () => ({ auroId: record.auro_id, client }),
             log: params.log,
           });
         }
@@ -962,20 +962,20 @@ export function createOIdService(params: {
     return status.tunnel.endpointKey as IrohEndpointKey;
   };
 
-  const checkClawName = async (channel: Channel | undefined, request: ClawNameRequest) => {
+  const checkAuroName = async (channel: Channel | undefined, request: AuroNameRequest) => {
     const signal = lifecycle.signal;
     const config = params.getConfig();
-    const { checkClawName: check } = await import("./claw-name-check.js");
+    const { checkAuroName: check } = await import("./auro-name-check.js");
     return await check({ channel, request, config, signal, gatewayKey });
   };
 
-  const accountUnlinkUrl = (channel: Channel | undefined, clawId: string) => {
+  const accountUnlinkUrl = (channel: Channel | undefined, auroId: string) => {
     const domain = params.getConfig()?.loaderDomain;
     if (channel !== "local_operator" || !domain) {
       return undefined;
     }
-    const url = new URL(`https://claws.${domain}/`);
-    url.searchParams.set("unlink", clawId);
+    const url = new URL(`https://auros.${domain}/`);
+    url.searchParams.set("unlink", auroId);
     return url.href;
   };
 
@@ -1077,9 +1077,9 @@ export function createOIdService(params: {
           ? {
               version: 2 as const,
               linked: true as const,
-              clawId: binding.clawId,
+              auroId: binding.auroId,
               hostname: binding.hostname,
-              accountUnlinkUrl: accountUnlinkUrl(channel, binding.clawId),
+              accountUnlinkUrl: accountUnlinkUrl(channel, binding.auroId),
             }
           : { version: 2 as const, linked: false as const };
       }
@@ -1096,12 +1096,12 @@ export function createOIdService(params: {
 
     async prepareLink(
       channel: Channel | undefined,
-      request: ClawNameRequest & { guard?: () => void },
+      request: AuroNameRequest & { guard?: () => void },
     ): Promise<LinkPreparation | AuthorityRefusal> {
       if (v2) {
         return refusal("not_available", "Use Aurotrone ID v2 setup");
       }
-      const checked = await checkClawName(channel, request);
+      const checked = await checkAuroName(channel, request);
       if ("ok" in checked) {
         return checked;
       }
@@ -1118,7 +1118,7 @@ export function createOIdService(params: {
       ).prepareLink({ kSrv, kGw: pub, hostname: checked.hostname, guard: request.guard });
     },
 
-    checkClawName,
+    checkAuroName,
 
     async commitLink(
       channel: Channel | undefined,
@@ -1135,7 +1135,7 @@ export function createOIdService(params: {
       }
       const { pub: kGw }: { pub: Ed25519PublicKey } = await gatewayKey.load();
       const owner = await getAuthority();
-      endpointKeyPin.retain(kSrv, owner.current()?.claw_id);
+      endpointKeyPin.retain(kSrv, owner.current()?.auro_id);
       const result = await owner.commitLink(input, channel, { kSrv, kGw, guard });
       if (!result.ok) {
         return result;
@@ -1159,7 +1159,7 @@ export function createOIdService(params: {
       if (channel !== "local_operator") {
         return refusal(
           "not_local_operator",
-          "Reset preview only works on the computer that runs this claw",
+          "Reset preview only works on the computer that runs this auro",
         );
       }
       return (await createdAuthority()).resetImpact(params.scheduledWorkImpact);
@@ -1172,14 +1172,14 @@ export function createOIdService(params: {
             if (channel !== "local_operator") {
               return refusal(
                 "not_local_operator",
-                "Unlink only works on the computer that runs this claw",
+                "Unlink only works on the computer that runs this auro",
               );
             }
             const binding = (await getAuthority()).current()?.client_trust?.publicBinding;
-            const url = binding && accountUnlinkUrl(channel, binding.clawId);
+            const url = binding && accountUnlinkUrl(channel, binding.auroId);
             return url
               ? { accountUnlinkUrl: url }
-              : refusal("not_available", "Unlink this claw from your Aurotrone ID account");
+              : refusal("not_available", "Unlink this auro from your Aurotrone ID account");
           },
           run: async () =>
             refusal("not_available", "Legacy unlink is unavailable in Aurotrone ID v2"),
@@ -1195,14 +1195,14 @@ export function createOIdService(params: {
       input: unknown,
     ): Promise<(AuthorityAccepted & { removal?: OIdRemovalSummary }) | AuthorityRefusal> {
       if (!channel) {
-        return refusal("not_direct", "membership changes come from an owner device on this claw");
+        return refusal("not_direct", "membership changes come from an owner device on this auro");
       }
       return await applyResult(await (await getAuthority()).submit(input, channel));
     },
 
     async registerInvite(channel: Channel | undefined, input: InviteRegistration) {
       if (!channel) {
-        return refusal("not_direct", "invites are registered from an owner device on this claw");
+        return refusal("not_direct", "invites are registered from an owner device on this auro");
       }
       const result = await (await getAuthority()).registerInvite(input, channel);
       if (result.ok) {
@@ -1216,7 +1216,7 @@ export function createOIdService(params: {
       input: { cap: unknown; proofKey: Uint8Array },
     ): Promise<AuthorityAccepted | AuthorityRefusal> {
       if (!channel) {
-        return refusal("not_direct", "invites are registered from an owner device on this claw");
+        return refusal("not_direct", "invites are registered from an owner device on this auro");
       }
       const result = await (await getAuthority()).registerNodeInvite(input, channel);
       if (result.ok) {

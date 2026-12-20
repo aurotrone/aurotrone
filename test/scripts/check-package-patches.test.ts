@@ -38,7 +38,7 @@ it("allows approved pnpm patches together", () => {
     ["acorn@8.19.0", "patches/acorn@8.19.0.patch"],
     ["@homebridge/ciao@1.3.12", "patches/@homebridge__ciao@1.3.12.patch"],
     ["proper-lockfile@4.1.2", "patches/proper-lockfile@4.1.2.patch"],
-    ["@clawdbot/lobster@2026.10.1", "patches/@clawdbot__lobster@2026.10.1.patch"],
+    ["@aurotrone/lobster@2026.10.1", "patches/@aurotrone__lobster@2026.10.1.patch"],
     ["@shinyoshiaki/binary-data@0.6.1", "patches/@shinyoshiaki__binary-data@0.6.1.patch"],
     ["playwright-core@1.66.0", "patches/playwright-core@1.66.0.patch"],
     ["baileys@7.0.0-rc14", "patches/baileys@7.0.0-rc14.patch"],

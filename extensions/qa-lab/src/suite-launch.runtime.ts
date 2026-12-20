@@ -494,7 +494,7 @@ async function resolveQaFlowChannelGroups(
     ];
   }
   const { isCrablineServerChannel, AUROTRONE_CRABLINE_DEFAULT_CHANNEL } =
-    await import("@o/crabline");
+    await import("@aurotrone/crabline");
   if (runParams.expandScenarioChannels) {
     const groups = groupQaScenariosByExecutionCell(
       scenarios,

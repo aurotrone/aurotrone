@@ -17,7 +17,7 @@ import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { parse, stringify } from "yaml";
-import { collectClawHubPublishablePluginPackages } from "../../scripts/lib/plugin-clawhub-release.ts";
+import { collectAuroHubPublishablePluginPackages } from "../../scripts/lib/plugin-aurohub-release.ts";
 import { collectPublishablePluginPackages } from "../../scripts/lib/plugin-npm-release.ts";
 import { collectExtensionPackageJsonCandidates } from "../../scripts/lib/plugin-publication-candidates.ts";
 import {
@@ -114,13 +114,13 @@ function buildFixtureRepo(root: string, version: string, options: FixtureOptions
     JSON.stringify({
       name: "aurotrone",
       version,
-      dependencies: { "@o/ai": "workspace:*" },
+      dependencies: { "@aurotrone/ai": "workspace:*" },
     }),
   );
   for (const [path, name] of [
-    ["packages/ai", "@o/ai"],
-    ["packages/gateway-client", "@o/gateway-client"],
-    ["packages/gateway-protocol", "@o/gateway-protocol"],
+    ["packages/ai", "@aurotrone/ai"],
+    ["packages/gateway-client", "@aurotrone/gateway-client"],
+    ["packages/gateway-protocol", "@aurotrone/gateway-protocol"],
   ]) {
     writeFixture(
       root,
@@ -135,22 +135,22 @@ function buildFixtureRepo(root: string, version: string, options: FixtureOptions
   if (options.corePackageNameCollision) {
     writePublishablePluginFixture(root, {
       extensionId: "shadow-ai",
-      packageName: "@o/ai",
+      packageName: "@aurotrone/ai",
       version,
       publishTo: "both",
     });
   } else if (options.duplicateCrossTargetPackageName) {
     writePublishablePluginFixture(root, {
       extensionId: "duplicate-npm",
-      packageName: "@o/duplicate",
+      packageName: "@aurotrone/duplicate",
       version,
       publishTo: "npm",
     });
     writePublishablePluginFixture(root, {
-      extensionId: "duplicate-clawhub",
-      packageName: "@o/duplicate",
+      extensionId: "duplicate-aurohub",
+      packageName: "@aurotrone/duplicate",
       version,
-      publishTo: "clawhub",
+      publishTo: "aurohub",
     });
   } else if (options.malformedPluginJson) {
     writeFixture(root, "extensions/broken/package.json", "{ not-json\n");
@@ -159,16 +159,16 @@ function buildFixtureRepo(root: string, version: string, options: FixtureOptions
       root,
       "extensions/broken/package.json",
       JSON.stringify({
-        name: "@o/broken",
+        name: "@aurotrone/broken",
         version,
         type: "commonjs",
         private: true,
-        repository: { type: "git", url: "https://github.com/o/o" },
+        repository: { type: "git", url: "https://github.com/aurotrone/aurotrone" },
         aurotrone: {
           extensions: ["./index.ts"],
           compat: { pluginApi: `>=${version}` },
           build: { oVersion: version },
-          install: { npmSpec: "@o/broken" },
+          install: { npmSpec: "@aurotrone/broken" },
           release: { publishToNpm: true },
         },
       }),
@@ -635,9 +635,9 @@ exit 1
 
   it.each([
     ["refs/heads/topic/alpha", "workflow ref is not a trusted direct"],
-    ["refs/heads/tideclaw/alpha/not-a-date", "Alpha releases are retired;"],
+    ["refs/heads/tideauro/alpha/not-a-date", "Alpha releases are retired;"],
     [
-      "refs/tags/tideclaw/alpha/2026-09-13-1200Z",
+      "refs/tags/tideauro/alpha/2026-09-13-1200Z",
       "release tooling identity must be trusted main or an exact protected tag",
     ],
     ["a".repeat(40), "release tooling identity must be trusted main or an exact protected tag"],
@@ -712,12 +712,12 @@ exit 1
   });
 
   it.each(["2026.9.9", "2026.9.9-beta.1", "2026.9.9-alpha.1"])(
-    "rejects retired Tideclaw inventory for %s",
+    "rejects retired Tideauro inventory for %s",
     (version) => {
       const { result } = runYamlPackageSubprocess({
         inventory: true,
         version,
-        toolingFullRef: "refs/heads/tideclaw/alpha/2026-09-13-1200Z",
+        toolingFullRef: "refs/heads/tideauro/alpha/2026-09-13-1200Z",
       });
       expect(result.status).toBe(1);
       expect(result.stderr).toContain("Alpha releases are retired;");
@@ -924,9 +924,9 @@ exit 1
       soak: false,
     });
     expect(plan.inventory.packages).toEqual([
-      { name: "@o/ai", targets: ["npm"], version: "2026.8.1-beta.2" },
-      { name: "@o/gateway-client", targets: ["npm"], version: "2026.8.1-beta.2" },
-      { name: "@o/gateway-protocol", targets: ["npm"], version: "2026.8.1-beta.2" },
+      { name: "@aurotrone/ai", targets: ["npm"], version: "2026.8.1-beta.2" },
+      { name: "@aurotrone/gateway-client", targets: ["npm"], version: "2026.8.1-beta.2" },
+      { name: "@aurotrone/gateway-protocol", targets: ["npm"], version: "2026.8.1-beta.2" },
       { name: "aurotrone", targets: ["npm"], version: "2026.8.1-beta.2" },
     ]);
     expect(plan.inventory.platforms).toEqual([
@@ -1617,17 +1617,17 @@ mutateModule.syncBuiltinESMExports();
     const fixture = createFixtureRepo("2026.8.1-beta.2", { malformedPluginJson: true });
     const error = "plugin candidate manifest is malformed JSON: extensions/broken/package.json";
     expect(() => collectPublishablePluginPackages(fixture.root)).toThrow(error);
-    expect(() => collectClawHubPublishablePluginPackages(fixture.root)).toThrow(error);
+    expect(() => collectAuroHubPublishablePluginPackages(fixture.root)).toThrow(error);
     expect(() => produceReleasePlan(sourceParams(fixture))).toThrow(error);
   });
 
-  it("rejects duplicate package names split across npm and ClawHub plugin sources", () => {
+  it("rejects duplicate package names split across npm and AuroHub plugin sources", () => {
     const fixture = createFixtureRepo("2026.8.1-beta.2", {
       duplicateCrossTargetPackageName: true,
     });
 
     expect(() => produceReleasePlan(sourceParams(fixture))).toThrow(
-      "package @o/duplicate is declared by multiple plugin sources",
+      "package @aurotrone/duplicate is declared by multiple plugin sources",
     );
   });
 
@@ -1637,7 +1637,7 @@ mutateModule.syncBuiltinESMExports();
     });
 
     expect(() => produceReleasePlan(sourceParams(fixture))).toThrow(
-      "package inventory source mismatch for @o/ai: extensions/shadow-ai/package.json and packages/ai/package.json",
+      "package inventory source mismatch for @aurotrone/ai: extensions/shadow-ai/package.json and packages/ai/package.json",
     );
   });
 
@@ -1786,7 +1786,7 @@ mutateModule.syncBuiltinESMExports();
     expect(existsSync(sentinel)).toBe(false);
   });
 
-  it("matches the exact current npm and ClawHub publisher inventories", () => {
+  it("matches the exact current npm and AuroHub publisher inventories", () => {
     const root = tempDirs.make("o-release-plan-current-");
     const candidateSha = execFileSync("git", ["rev-parse", "HEAD"], {
       cwd: resolve("."),
@@ -1840,13 +1840,13 @@ mutateModule.syncBuiltinESMExports();
       runGh: () => JSON.stringify({ status: "identical" }),
     });
     const npmPackages = plan.inventory.packages.filter((entry) => entry.targets.includes("npm"));
-    const clawHubPackages = plan.inventory.packages.filter((entry) =>
-      entry.targets.includes("clawhub"),
+    const auroHubPackages = plan.inventory.packages.filter((entry) =>
+      entry.targets.includes("aurohub"),
     );
     const coreNpmPackages = [
-      "@o/ai",
-      "@o/gateway-client",
-      "@o/gateway-protocol",
+      "@aurotrone/ai",
+      "@aurotrone/gateway-client",
+      "@aurotrone/gateway-protocol",
       "aurotrone",
     ];
     expect(npmPackages.map((entry) => entry.name).toSorted()).toEqual(
@@ -1855,8 +1855,8 @@ mutateModule.syncBuiltinESMExports();
         ...collectPublishablePluginPackages(root).map((plugin) => plugin.packageName),
       ].toSorted(),
     );
-    expect(clawHubPackages.map((entry) => entry.name).toSorted()).toEqual(
-      collectClawHubPublishablePluginPackages(root)
+    expect(auroHubPackages.map((entry) => entry.name).toSorted()).toEqual(
+      collectAuroHubPublishablePluginPackages(root)
         .map((plugin) => plugin.packageName)
         .toSorted(),
     );

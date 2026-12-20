@@ -411,7 +411,7 @@ async function untouched(api, ref, files, signatures) {
     const subjects = new Set([`${posix.dirname(file)}/`]);
     const aliases = new Map();
     for (const match of text.matchAll(/(["'])(@o\/([a-z0-9-]+)(?:\/[^"'\\\s]+)?)\1/gu)) {
-      const packageName = `@o/${match[3]}`;
+      const packageName = `@aurotrone/${match[3]}`;
       const directory = `packages/${match[3]}/`;
       if (match[2].split("/").some((part) => part === "." || part === "..")) {
         return false;

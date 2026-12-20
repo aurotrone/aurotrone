@@ -16,7 +16,7 @@ Use this path to prepare application or deployment artifacts from a source
 checkout. For a normal CLI installation, start with [Install](/install).
 
 For a manually enabled, unsigned macOS 27-only CI artifact, see
-[Experimental AOT Actions builds](https://github.com/o/o/blob/main/contributing/install/standalone-aot-actions.md). This experiment
+[Experimental AOT Actions builds](https://github.com/aurotrone/aurotrone/blob/main/contributing/install/standalone-aot-actions.md). This experiment
 does not replace the Mac app release or qualify macOS 15 support.
 
 ## Build the default JIT executable
@@ -109,7 +109,7 @@ follows the current canary and keeps no support for older ones. Selecting `--com
 capability stops with a diagnostic; it does not silently fall back to JIT or
 bytecode. An AOT artifact needs its own runtime and signing qualification.
 
-AOT artifacts select the `embedded-aot` [runtime execution profile](https://github.com/o/o/blob/main/contributing/concepts/runtime-profiles.md).
+AOT artifacts select the `embedded-aot` [runtime execution profile](https://github.com/aurotrone/aurotrone/blob/main/contributing/concepts/runtime-profiles.md).
 Host Code Mode using the Node executor, QA expressions, and plugins fetched after
 the build run interpreted. Each feature emits one performance notice per process;
 use a JIT build for full speed. Fetched CJS/TypeScript plugins load from disk
@@ -326,7 +326,7 @@ Selected plugins follow the normal discovery entry contract. A plugin without
 entry. Invalid or empty declarations still fail, and runtime and setup entries
 must be present in the compiled image.
 
-An omitted plugin must have an npm or ClawHub installation route in the existing
+An omitted plugin must have an npm or AuroHub installation route in the existing
 official external catalogs. Unpublished core plugins must remain embedded; the
 error names the plugin to add. The repository's source-only dev/QA plugin class
 is exempt. If a selected plugin declares `requiresPlugins`, include each required
@@ -441,7 +441,7 @@ AUROTRONE_DESKTOP_AOT_ARTIFACT=/absolute/path/to/standalone-aot \
 ```
 
 This command packages a macOS Tauri app. Linux builds use `--bundles deb,appimage`
-with the [AppImage preparation steps](https://github.com/o/o/blob/main/apps/linux/README.md#packaging).
+with the [AppImage preparation steps](https://github.com/aurotrone/aurotrone/blob/main/apps/linux/README.md#packaging).
 The normal app workflow never builds the AOT compiler. Produce and qualify the
 standalone artifact separately, then supply the directory containing its
 `manifest.json`, executable, and `runtime/` sidecar. Its Aurotrone version and
@@ -576,7 +576,7 @@ hashes. Installed plugins keep their normal filesystem admission and loading
 rules and live in the configured state directory.
 
 Standalone builds retain Jiti and its lazy Babel transformer in one host-owned package under
-`runtime/node_modules/@o/plugin-loader/`. The package loads only when a
+`runtime/node_modules/@aurotrone/plugin-loader/`. The package loads only when a
 plugin needs source transformation.
 Native plugin loading leaves Jiti and Babel uninitialized. The `pluginLoader`
 resource category includes the bundle, package metadata, and license.

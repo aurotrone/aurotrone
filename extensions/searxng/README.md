@@ -5,7 +5,7 @@ Official Aurotrone plugin for SearXNG.
 ## Install
 
 ```sh
-aurotrone plugins install @o/searxng-plugin
+aurotrone plugins install @aurotrone/searxng-plugin
 ```
 
 ## Docs

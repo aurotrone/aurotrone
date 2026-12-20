@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { resolveOStateSqlitePath } from "../../state/o-state-db.paths.js";
 import { captureOStateWorkerContext } from "../../state/o-state-worker-context.js";
 import { replaceAuthProfileAuthorization } from "./authorization-lifetime.js";

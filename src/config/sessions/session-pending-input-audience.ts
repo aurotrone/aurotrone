@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expressionBuilder } from "kysely";
 import { jsonPathValue } from "../../infra/database-engine/json-values.js";
 import type { DB } from "../../state/o-agent-db.generated.js";

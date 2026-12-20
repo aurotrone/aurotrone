@@ -86,7 +86,7 @@ async function withCaptureHistory(
   };
   await withEnvAsync(env, async () => {
     const root = resolveUpdateCaptureRoot(
-      location === "pre-migration" ? path.join(home, ".clawdbot") : stateDir,
+      location === "pre-migration" ? path.join(home, ".aurotrone") : stateDir,
     );
     fs.mkdirSync(root);
     fs.writeFileSync(

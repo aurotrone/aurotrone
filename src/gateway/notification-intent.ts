@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import { normalizeOptionalString } from "@o/normalization-core";
-import { flattenMarkdownToPlainText } from "@o/normalization-core/markdown-plain-text";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { normalizeOptionalString } from "@aurotrone/normalization-core";
+import { flattenMarkdownToPlainText } from "@aurotrone/normalization-core/markdown-plain-text";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type {
   WebPushDetailLevel,
   WebPushNotificationCategory,
@@ -412,7 +412,7 @@ function oIdAttentionCopy(item: OwnerAttention): {
     return {
       category: "account-security",
       title: "Recovery kit used",
-      identifiedBody: "A recovery kit was used to add a device to this claw.",
+      identifiedBody: "A recovery kit was used to add a device to this auro.",
       path: ACCESS_PAGE_PATH,
     };
   }
@@ -426,7 +426,7 @@ function oIdAttentionCopy(item: OwnerAttention): {
   }
   const cause =
     item.reason === "binding_superseded"
-      ? "Newer keys are in use for this claw."
+      ? "Newer keys are in use for this auro."
       : `Remote access is off: a key file ${item.reason === "key_mismatch" ? "doesn't match" : "is missing"}.`;
   return {
     category: "account-security",

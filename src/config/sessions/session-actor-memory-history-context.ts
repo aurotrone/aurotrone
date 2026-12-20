@@ -1,5 +1,5 @@
-import type { SessionTreeEntry } from "@o/agent-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { SessionTreeEntry } from "@aurotrone/agent-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { iterateSessionContextMessages } from "../../../packages/agent-core/src/harness/session/session.js";
 import type { UserTurnTranscriptAdmissionReceipt } from "../../sessions/user-turn-transcript.types.js";
 import type { SessionActorMemoryHistoryScope } from "./session-actor-memory-history-projection.js";

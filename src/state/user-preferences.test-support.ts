@@ -1,4 +1,4 @@
-import { ok, type Result } from "@o/normalization-core/result";
+import { ok, type Result } from "@aurotrone/normalization-core/result";
 import {
   openOStateDatabase,
   runOStateWriteTransaction,

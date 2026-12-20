@@ -14,7 +14,7 @@ describe("aurotrone id status", () => {
 
   it("tells a standby copy what is happening and what to stop", () => {
     const elsewhere = describeKeysState({ state: "standby", reason: "held_elsewhere" });
-    expect(elsewhere).toContain("another copy of this claw is running");
+    expect(elsewhere).toContain("another copy of this auro is running");
     expect(elsewhere).toContain("stop the Gateway on the old computer");
     expect(elsewhere).toContain("up to 5 minutes");
     const stale = describeKeysState({ state: "standby", reason: "stale" });

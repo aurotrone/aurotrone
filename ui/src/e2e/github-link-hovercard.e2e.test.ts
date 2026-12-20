@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { BrowserContext, Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import {
@@ -112,7 +112,7 @@ async function openPullPreviewPage(
       "forge.preview": {
         cases: [
           {
-            match: { url: "https://github.com/o/o/pull/99816" },
+            match: { url: "https://github.com/aurotrone/aurotrone/pull/99816" },
             response: previewResponse,
           },
         ],
@@ -274,7 +274,7 @@ suite.define(() => {
     expect(await part(card, "metric").count()).toBe(2);
     expect(await part(card, "coauthor").count()).toBe(3);
     await expectText(part(card, "coauthors-more"), "+2");
-    await expectAttr(part(card, "author"), "href", "https://github.com/steipete");
+    await expectAttr(part(card, "author"), "href", "https://github.com/aarav");
     const overflow = await card.evaluate((element) => {
       const bounds = element.getBoundingClientRect();
       return {
@@ -318,7 +318,7 @@ suite.define(() => {
     const context = await newBrowserContext();
     const page = await context.newPage();
     const repository = { owner: "aurotrone", repo: "aurotrone" };
-    const namedRepository = { owner: "aurotrone", repo: "clawsweeper" };
+    const namedRepository = { owner: "aurotrone", repo: "aurosweeper" };
     const gateway = await installPreview(page, {
       featureMethods: [
         ...defaultControlUiFeatureMethods,
@@ -331,8 +331,8 @@ suite.define(() => {
         assistantMessage(
           [
             "Synthetic cross-repository reproduction",
-            "Original PR **o/clawsweeper#1558 merged**",
-            "Follow-up PR **o/clawsweeper#1576 opened**",
+            "Original PR **o/aurosweeper#1558 merged**",
+            "Follow-up PR **o/aurosweeper#1576 opened**",
             "Explicit checkout: PR o/o#1576.",
             "Unqualified: Aurotrone PR #1576 and PR #1558.",
           ].join("\n\n"),
@@ -343,7 +343,7 @@ suite.define(() => {
         "projects.list": {
           projects: [
             ["aurotrone", "Aurotrone"],
-            ["clawsweeper", "ClawSweeper"],
+            ["aurosweeper", "AuroSweeper"],
           ].map(([id, displayName]) => ({
             id,
             displayName,
@@ -357,8 +357,8 @@ suite.define(() => {
               referencePreview(
                 `https://github.com/${repo.owner}/${repo.repo}/pull/${number}`,
                 `${repo.owner}/${repo.repo} #${number}`,
-                repo.repo === "clawsweeper"
-                  ? "Synthetic ClawSweeper pull request"
+                repo.repo === "aurosweeper"
+                  ? "Synthetic AuroSweeper pull request"
                   : "Synthetic Aurotrone pull request",
               ),
             ),
@@ -380,15 +380,15 @@ suite.define(() => {
     await followUp.focus();
     const card = page.locator(".link-reader-hovercard");
     await card.waitFor({ state: "visible" });
-    const href = "https://github.com/o/clawsweeper/pull/1576";
+    const href = "https://github.com/o/aurosweeper/pull/1576";
     await expectAttr(followUp, "href", href);
     await expectAttr(part(card, "title"), "href", href);
-    await expectText(card, "Synthetic ClawSweeper pull request");
+    await expectText(card, "Synthetic AuroSweeper pull request");
     expect(
-      await page.locator('a[href="https://github.com/o/clawsweeper/pull/1558"]').count(),
+      await page.locator('a[href="https://github.com/o/aurosweeper/pull/1558"]').count(),
     ).toBe(1);
     expect(
-      await page.locator('a[href="https://github.com/o/o/pull/1576"]').count(),
+      await page.locator('a[href="https://github.com/aurotrone/aurotrone/pull/1576"]').count(),
     ).toBe(1);
     for (const [repo, number] of [
       [namedRepository, 1558],
@@ -400,8 +400,8 @@ suite.define(() => {
       await expectPolledAttr(part(card, "title"), "href", target);
       await expectText(
         card,
-        repo.repo === "clawsweeper"
-          ? "Synthetic ClawSweeper pull request"
+        repo.repo === "aurosweeper"
+          ? "Synthetic AuroSweeper pull request"
           : "Synthetic Aurotrone pull request",
       );
     }
@@ -415,8 +415,8 @@ suite.define(() => {
       return new URL(params.url).pathname.slice(1);
     });
     expect(requests.toSorted()).toEqual([
-      "o/clawsweeper/pull/1558",
-      "o/clawsweeper/pull/1576",
+      "o/aurosweeper/pull/1558",
+      "o/aurosweeper/pull/1576",
       "o/o/pull/1576",
     ]);
   });
@@ -647,15 +647,15 @@ suite.define(() => {
         "forge.preview": {
           cases: [
             {
-              match: { url: "https://github.com/o/o/pull/99816" },
+              match: { url: "https://github.com/aurotrone/aurotrone/pull/99816" },
               response: pullPreviewResponse,
             },
             {
-              match: { url: "https://github.com/o/o/issues/99815" },
+              match: { url: "https://github.com/aurotrone/aurotrone/issues/99815" },
               response: {
                 imageUrl:
                   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9WlY9Z8AAAAASUVORK5CYII=",
-                url: "https://github.com/o/o/issues/99815",
+                url: "https://github.com/aurotrone/aurotrone/issues/99815",
                 subtitle: "o/o #99815",
                 author: "octocat",
                 badge: { label: "Open", tone: "positive" },
@@ -666,7 +666,7 @@ suite.define(() => {
               },
             },
             {
-              match: { url: "https://github.com/o/o/issues/999999" },
+              match: { url: "https://github.com/aurotrone/aurotrone/issues/999999" },
               response: {},
             },
           ],
@@ -675,10 +675,10 @@ suite.define(() => {
       historyMessages: [
         assistantMessage(
           [
-            "Review https://github.com/o/o/pull/99816,",
-            "then https://github.com/o/o/issues/99815.",
-            "A [missing item](https://github.com/o/o/issues/999999) stays usable.",
-            "The [repository](https://github.com/o/o) has no item preview.",
+            "Review https://github.com/aurotrone/aurotrone/pull/99816,",
+            "then https://github.com/aurotrone/aurotrone/issues/99815.",
+            "A [missing item](https://github.com/aurotrone/aurotrone/issues/999999) stays usable.",
+            "The [repository](https://github.com/aurotrone/aurotrone) has no item preview.",
             "The skill lives at https://github.com/blader/humanizer/blob/main/SKILL.md.",
             "Styling notes live in [the docs](https://docs.o.ai/web/control-ui).",
           ].join(" "),
@@ -769,9 +769,9 @@ suite.define(() => {
     await expectAttr(
       card.getByRole("link", { name: "Open on Forge" }),
       "href",
-      "https://github.com/o/o/issues/999999",
+      "https://github.com/aurotrone/aurotrone/issues/999999",
     );
-    await expectAttr(missingLink, "href", "https://github.com/o/o/issues/999999");
+    await expectAttr(missingLink, "href", "https://github.com/aurotrone/aurotrone/issues/999999");
     await page.mouse.move(1, 1);
 
     await page.emulateMedia({ colorScheme: "dark" });

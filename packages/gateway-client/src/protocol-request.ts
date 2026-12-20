@@ -1,4 +1,4 @@
-import type { ErrorShape } from "@o/gateway-protocol";
+import type { ErrorShape } from "@aurotrone/gateway-protocol";
 
 const gatewayResponseErrors = new WeakSet<Error>();
 

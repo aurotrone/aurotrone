@@ -1,8 +1,8 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
-import { err, ok, type Result } from "@o/normalization-core/result";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   GATEWAY_CLIENT_IDS,
   GATEWAY_CLIENT_MODES,

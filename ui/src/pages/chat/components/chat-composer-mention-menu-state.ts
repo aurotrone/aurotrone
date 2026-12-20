@@ -1,4 +1,4 @@
-import type { UsersMentionableParams, UsersMentionableResult } from "@o/gateway-protocol";
+import type { UsersMentionableParams, UsersMentionableResult } from "@aurotrone/gateway-protocol";
 import { createStore } from "solid-js";
 import { findMarkdownCodeRegions } from "../../../../../packages/markdown-core/src/markdown-code-regions.js";
 import type { GatewayBrowserClient } from "../../../api/gateway.ts";

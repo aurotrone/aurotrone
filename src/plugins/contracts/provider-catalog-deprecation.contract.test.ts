@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { asOptionalRecord as readRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import { buildWorkspaceSkillStatus } from "../../skills/discovery/status.js";
@@ -202,7 +202,7 @@ describe("bundled channel-provider skill contracts", () => {
       /feishu_doc_delete_block/u,
       /["']components["']\s*:\s*["']\[Carbon v2 components\]["']/u,
       /## 备用方案（直接使用 `cron` 工具）/u,
-      /github\.com\/steipete\/wacli\/cmd\/wacli@latest/u,
+      /github\.com\/aarav\/wacli\/cmd\/wacli@latest/u,
     ];
     expect(skills.length).toBeGreaterThan(0);
     const failures = [...new Set(skills)].flatMap((file) => {

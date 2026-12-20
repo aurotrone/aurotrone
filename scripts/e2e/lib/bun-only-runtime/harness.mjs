@@ -249,7 +249,7 @@ function prepareInstall(name) {
     path.join(install, "install/global/package.json"),
     JSON.stringify({
       private: true,
-      ...(ai ? { overrides: { "@o/ai": `file:${ai}` } } : {}),
+      ...(ai ? { overrides: { "@aurotrone/ai": `file:${ai}` } } : {}),
     }),
   );
   return install;

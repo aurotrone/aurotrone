@@ -198,7 +198,7 @@ it.each([
 );
 
 it.each([
-  ...[undefined, "voice-call", "@o/voice-call"].flatMap((pluginId) =>
+  ...[undefined, "voice-call", "@aurotrone/voice-call"].flatMap((pluginId) =>
     [false, true].map((enabled) => ({ pluginId, enabled, envKey: undefined })),
   ),
   ...["AUROTRONE_AGENT_DIR", "PI_CODING_AGENT_DIR"].map((envKey) => ({

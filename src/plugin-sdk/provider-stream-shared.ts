@@ -1,12 +1,12 @@
 import {
   resolveOpenAIReasoningEffortForModel,
   type OpenAIResponsesOptions,
-} from "@o/ai/internal/openai";
+} from "@aurotrone/ai/internal/openai";
 import {
   createEmptyTransportUsage,
   resolveOpenAIReasoningEffortMap,
-} from "@o/ai/transports";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/ai/transports";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   createPromotedPlainTextToolCallBlock,
   createPromotedPlainTextToolCallEvents,
@@ -33,24 +33,24 @@ import { mapAssistantMessageStream } from "../llm/utils/stream-wrapper.js";
 import { createCodeRegionResolver } from "../shared/text/code-regions.js";
 import { assertProviderStreamEvent } from "./provider-stream-event-normalization.js";
 export { stripReasoningReplayPayload } from "./provider-reasoning-replay.js";
-export { recordSuppressedReasoning } from "@o/llm-core/diagnostics";
+export { recordSuppressedReasoning } from "@aurotrone/llm-core/diagnostics";
 export {
   applyOpenAICompletionsToolReasoning,
   resolveOpenAICompletionsResponseFormat,
-} from "@o/ai/internal/openai";
+} from "@aurotrone/ai/internal/openai";
 export {
   isGoogleGemini3FlashModel,
   isGoogleGemini3ProModel,
   isGoogleGemini3ThinkingLevelModel,
-} from "@o/ai/internal/google-model-family";
+} from "@aurotrone/ai/internal/google-model-family";
 export {
   applyAnthropicRefusal,
   applyAnthropicThinkingBindingControls,
   isAnthropicOAuthApiKey,
   resolveAnthropicThinkingEffort,
-} from "@o/ai/internal/anthropic";
-export { createDeferredEventBuffer } from "@o/ai/internal/runtime";
-export { notifyLlmRequestActivity, onLlmRequestActivity } from "@o/ai/internal/runtime";
+} from "@aurotrone/ai/internal/anthropic";
+export { createDeferredEventBuffer } from "@aurotrone/ai/internal/runtime";
+export { notifyLlmRequestActivity, onLlmRequestActivity } from "@aurotrone/ai/internal/runtime";
 export { buildAssistantMessage } from "../agents/stream-message-shared.js";
 export {
   boundToolCallArgumentsForReplay,
@@ -61,7 +61,7 @@ export {
   sortPromptCacheToolsByName,
   splitSystemPromptRelocatableBoundary,
   stripSystemPromptCacheBoundary,
-} from "@o/ai/internal/shared";
+} from "@aurotrone/ai/internal/shared";
 export {
   applyProviderPayloadHook,
   createEmptyTransportUsage,
@@ -71,7 +71,7 @@ export {
   MALFORMED_STREAMING_FRAGMENT_ERROR_MESSAGE,
   notifyProviderHttpResponse,
   parseTerminalToolCallArguments,
-} from "@o/ai/transports";
+} from "@aurotrone/ai/transports";
 
 type ProviderWrapStreamFnContext = import("../plugins/types.js").ProviderWrapStreamFnContext;
 
@@ -682,7 +682,7 @@ export {
   applyAnthropicEphemeralCacheControlMarkers,
   applyAnthropicPayloadPolicyToParams,
   resolveAnthropicPayloadPolicy,
-} from "@o/ai/transports";
+} from "@aurotrone/ai/transports";
 export {
   createMoonshotThinkingWrapper,
   resolveMoonshotThinkingKeep,
@@ -695,5 +695,5 @@ export { wrapProviderPayloadHook } from "../llm/providers/stream-wrappers/stream
 export { mapAssistantMessageStream };
 export { createToolStreamWrapper } from "../llm/providers/stream-wrappers/zai.js";
 
-export { applyCompletionsAnthropicCacheControl } from "@o/ai/transports";
-export { projectCopilotRequestFacts } from "@o/ai/internal/shared";
+export { applyCompletionsAnthropicCacheControl } from "@aurotrone/ai/transports";
+export { projectCopilotRequestFacts } from "@aurotrone/ai/internal/shared";

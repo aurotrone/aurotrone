@@ -1,5 +1,5 @@
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { ConnectErrorDetailCodes } from "../../../packages/gateway-protocol/src/connect-error-details.js";
 import { readResponseTextWithLimit } from "../lib/response-body.ts";
 import type { ApplicationGateway, ApplicationGatewaySnapshot } from "./gateway.ts";

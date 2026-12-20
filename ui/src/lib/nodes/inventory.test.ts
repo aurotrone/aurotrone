@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import type { PairedDevice } from "./index.ts";
 import {
@@ -27,7 +27,7 @@ function inventory(
 }
 
 function duplicate(deviceId: string, overrides: Partial<PairedDevice> = {}) {
-  return device({ deviceId, displayName: "megaclaw", ...overrides });
+  return device({ deviceId, displayName: "megaauro", ...overrides });
 }
 
 it("preserves interleaved groups, tied ordering, and first-admitted source records", () => {
@@ -175,8 +175,8 @@ it("lists offline auto-approved duplicates only", () => {
       duplicate("legacy-old"),
     ],
     [
-      { nodeId: "live-old", displayName: "megaclaw", connected: true, paired: true },
-      { nodeId: "catalog-old", displayName: "megaclaw", connected: false, paired: true },
+      { nodeId: "live-old", displayName: "megaauro", connected: true, paired: true },
+      { nodeId: "catalog-old", displayName: "megaauro", connected: false, paired: true },
     ],
   );
   expect(listStaleInventoryEntries(groups).map((entry) => entry.id)).toEqual([
@@ -237,10 +237,10 @@ it("groups duplicate pairings by display name with the freshest entry first", ()
 it("prefers connected entries as group primary over fresher offline ones", () => {
   const groups = buildDeviceInventory({
     paired: [
-      device({ deviceId: "offline-1", displayName: "megaclaw", lastSeenAtMs: 9_000 }),
+      device({ deviceId: "offline-1", displayName: "megaauro", lastSeenAtMs: 9_000 }),
       device({
         deviceId: "live-1",
-        displayName: "megaclaw",
+        displayName: "megaauro",
         roles: ["node"],
         lastSeenAtMs: 1_000,
       }),
@@ -255,7 +255,7 @@ it("prefers connected entries as group primary over fresher offline ones", () =>
 it("keeps legacy node-only rows and marks them with the node role", () => {
   const groups = buildDeviceInventory({
     paired: [],
-    nodes: [{ nodeId: "legacy-1", displayName: "clawmac", paired: true, connected: false }],
+    nodes: [{ nodeId: "legacy-1", displayName: "auromac", paired: true, connected: false }],
   });
 
   expect(groups).toHaveLength(1);
@@ -267,7 +267,7 @@ it("flags silent trusted-cidr and ssh-verified pairings as auto-approved", () =>
   const groups = buildDeviceInventory({
     paired: [
       device({ deviceId: "cli-1", clientId: "cli", approvedVia: "silent" }),
-      device({ deviceId: "cidr-1", displayName: "megaclaw", approvedVia: "trusted-cidr" }),
+      device({ deviceId: "cidr-1", displayName: "megaauro", approvedVia: "trusted-cidr" }),
       device({ deviceId: "ssh-1", displayName: "remote-mac", approvedVia: "ssh-verified" }),
       device({ deviceId: "owner-1", displayName: "iPhone", approvedVia: "owner" }),
     ],
@@ -281,7 +281,7 @@ it("flags silent trusted-cidr and ssh-verified pairings as auto-approved", () =>
 });
 it("routes node-role entries through node removal", () => {
   const groups = buildDeviceInventory({
-    paired: [device({ deviceId: "node-1", roles: ["node"], displayName: "megaclaw" })],
+    paired: [device({ deviceId: "node-1", roles: ["node"], displayName: "megaauro" })],
     nodes: [],
   });
   expect(resolveInventoryRemoval(firstGroup(groups).primary)).toEqual({

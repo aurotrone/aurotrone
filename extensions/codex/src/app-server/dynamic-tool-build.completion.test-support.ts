@@ -1,5 +1,5 @@
 import "./dynamic-tool-build.test-support.js";
-import { expectDefined, isRecord } from "@o/normalization-core";
+import { expectDefined, isRecord } from "@aurotrone/normalization-core";
 import { createOCodingTools } from "o/plugin-sdk/agent-harness";
 import {
   abortAndDrainAgentHarnessRun,

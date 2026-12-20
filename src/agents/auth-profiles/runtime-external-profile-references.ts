@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { omitUndefinedFields } from "@o/normalization-core/record-coerce";
+import { omitUndefinedFields } from "@aurotrone/normalization-core/record-coerce";
 import { isUserModelAuthProfileId } from "../../state/user-model-account-id.js";
 import { cloneAuthProfileStore } from "./clone.js";
 import type { AuthProfileStore, RuntimeAuthProfileStore } from "./types.js";

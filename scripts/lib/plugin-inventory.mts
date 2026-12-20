@@ -12,7 +12,7 @@ import { assertPluginInventoryCoverage } from "./plugin-inventory-doc.mts";
 export type PluginManifest = Partial<RuntimePluginManifest>;
 export type PluginPackageJson = Partial<RuntimePackageManifest> & {
   aurotrone?: RuntimePackageManifest["aurotrone"] & {
-    release?: Partial<Record<"publishToClawHub" | "publishToNpm", boolean>>;
+    release?: Partial<Record<"publishToAuroHub" | "publishToNpm", boolean>>;
   };
 };
 export type PluginStatus = "core" | "external" | "source";
@@ -63,12 +63,12 @@ export function resolvePluginStatus(
 ): PluginStatus {
   const release = packageJson.aurotrone?.release;
   const hasInstallSpec =
-    typeof packageJson.aurotrone?.install?.clawhubSpec === "string" ||
+    typeof packageJson.aurotrone?.install?.aurohubSpec === "string" ||
     typeof packageJson.aurotrone?.install?.npmSpec === "string";
   if (!excludedDirs.has(dirName)) {
     return "core";
   }
-  if (release?.publishToClawHub === true || release?.publishToNpm === true || hasInstallSpec) {
+  if (release?.publishToAuroHub === true || release?.publishToNpm === true || hasInstallSpec) {
     return "external";
   }
   return "source";

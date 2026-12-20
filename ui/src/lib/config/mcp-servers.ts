@@ -1,6 +1,6 @@
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { isHttpUrl } from "@o/net-policy/url-protocol";
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { isHttpUrl } from "@aurotrone/net-policy/url-protocol";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { collectBaseArrayPaths } from "../../../../src/config/patch-replace-paths.js";
 import { t } from "../../i18n/index.ts";
 import { registerMcpEnglish } from "../../i18n/locales/en-mcp.ts";

@@ -1,5 +1,5 @@
 {
-  "name": "@o/acp-core",
+  "name": "@aurotrone/acp-core",
   "version": "0.0.0-private",
   "private": true,
   "files": [
@@ -66,7 +66,7 @@
     }
   },
   "dependencies": {
-    "@o/normalization-core": "workspace:*"
+    "@aurotrone/normalization-core": "workspace:*"
   },
   "scripts": {
     "build": "node --import ../../scripts/tsx.mjs ../../scripts/build-workspace-package.mts acp-core"

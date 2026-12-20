@@ -1,5 +1,5 @@
 import { readFile, stat } from "node:fs/promises";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { hasErrnoCode } from "../infra/errno.js";
 import { parseGatewayLockPayload } from "../infra/gateway-lock-payload.js";
 import {

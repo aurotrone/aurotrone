@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AutomationCreationSlot } from "./automation-creation.js";
 import type { AutomationSavedDefinition } from "./automation-saved-definition.js";
 

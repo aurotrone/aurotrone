@@ -29,7 +29,7 @@ reader job. Open the page that matches your task.
 | [How active memory works](/concepts/active-memory/how-it-works)                | You want the escalation flow, or you are checking whether a conversation is eligible.                  |
 | [Session controls](/concepts/active-memory/session-controls)                   | You want to pause it for one conversation, or see what it injected.                                    |
 | [Query modes, prompts, and models](/concepts/active-memory/tuning)             | You are trading recall quality against latency, or picking a recall model.                             |
-| [Memory tools](/concepts/active-memory/memory-tools)                           | You are choosing recall tools, or wiring active memory to built-in memory, LanceDB, or Lossless Claw.  |
+| [Memory tools](/concepts/active-memory/memory-tools)                           | You are choosing recall tools, or wiring active memory to built-in memory, LanceDB, or Lossless Aurotrone.  |
 | [Advanced overrides and transcripts](/concepts/active-memory/advanced-options) | You need a prompt or thinking override, or blocking sub-agent transcripts on disk.                     |
 | [Configuration reference](/concepts/active-memory/configuration)               | You need the type, range, or default for an active memory key.                                         |
 | [Recommended setup](/concepts/active-memory/recommended-setup)                 | You want a starting configuration, or the cold-start grace budget after a v2026.4.x upgrade.           |
@@ -38,7 +38,7 @@ reader job. Open the page that matches your task.
 ## Where each section moved
 
 Every section heading from the previous single-page version keeps its anchor
-here, so an existing link such as `/concepts/active-memory#lossless-claw` still
+here, so an existing link such as `/concepts/active-memory#lossless-assistant` still
 resolves. Each entry points at the page that now holds the content.
 
 - <a id="remember-across-conversations" />[Remember across conversations](/concepts/active-memory/enabling#remember-across-conversations)
@@ -59,7 +59,7 @@ resolves. Each entry points at the page that now holds the content.
 - <a id="memory-tools" />[Memory tools](/concepts/active-memory/memory-tools#memory-tools)
   - <a id="built-in-memory" />[Built-in memory](/concepts/active-memory/memory-tools#built-in-memory)
   - <a id="lancedb-memory" />[LanceDB memory](/concepts/active-memory/memory-tools#lancedb-memory)
-  - <a id="lossless-claw" />[Lossless Claw](/concepts/active-memory/memory-tools#lossless-claw)
+  - <a id="lossless-assistant" />[Lossless Aurotrone](/concepts/active-memory/memory-tools#lossless-assistant)
 - <a id="advanced-escape-hatches" />[Advanced escape hatches](/concepts/active-memory/advanced-options#advanced-escape-hatches)
 - <a id="transcript-persistence" />[Transcript persistence](/concepts/active-memory/advanced-options#transcript-persistence)
 - <a id="configuration" />[Configuration](/concepts/active-memory/configuration#configuration)

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { createCanonicalFixtureSkill } from "../../skills/test-support/test-helpers.js";
 import { readCodeModeSkill } from "../code-mode-skills.js";

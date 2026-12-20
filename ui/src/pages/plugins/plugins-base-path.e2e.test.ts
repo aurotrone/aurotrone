@@ -81,7 +81,7 @@ suite.define(() => {
                 plugin,
                 detail: {
                   ...matrixDetail.detail,
-                  packageName: "@o/linear",
+                  packageName: "@aurotrone/linear",
                   readme: summary,
                 },
               },

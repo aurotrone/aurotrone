@@ -7,7 +7,7 @@ import type {
   MatrixVerificationBootstrapResult,
   MatrixVerificationSummary,
   MessageEventContent,
-} from "@o/matrix/test-api.js";
+} from "@aurotrone/matrix/test-api.js";
 import type {
   OpenAsyncKeyedStoreOptions,
   PluginStateActionAuthority,
@@ -23,7 +23,7 @@ import {
 import { findMatrixQaObservedEventMatch, normalizeMatrixQaObservedEvent } from "./events.js";
 import type { MatrixQaObservedEvent } from "./events.js";
 
-type MatrixQaE2eeRuntime = typeof import("@o/matrix/test-api.js");
+type MatrixQaE2eeRuntime = typeof import("@aurotrone/matrix/test-api.js");
 type MatrixQaCrypto = NonNullable<MatrixClient["crypto"]>;
 const matrixQaStateOwners = new Map<string, { active: boolean }>();
 

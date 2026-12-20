@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import {
   buildDefaultControlUiAllowedOrigins,
   hasConfiguredControlUiAllowedOrigins,
@@ -31,30 +31,30 @@ function escapeControlForLog(value: string): string {
 
 export const LEGACY_CONFIG_MIGRATIONS_RUNTIME_GATEWAY: LegacyConfigMigrationSpec[] = [
   {
-    id: "gateway.controlUi.experimental.claws->templates",
+    id: "gateway.controlUi.experimental.auros->templates",
     legacyRules: [
       {
-        path: ["gateway", "controlUi", "experimental", "claws"],
+        path: ["gateway", "controlUi", "experimental", "auros"],
         message:
-          'gateway.controlUi.experimental.claws moved to gateway.controlUi.experimental.templates. Run "aurotrone doctor --fix".',
+          'gateway.controlUi.experimental.auros moved to gateway.controlUi.experimental.templates. Run "aurotrone doctor --fix".',
       },
     ],
     apply: (raw, changes) => {
       const experimental = getRecord(getRecord(getRecord(raw.gateway)?.controlUi)?.experimental);
-      if (!experimental || !Object.hasOwn(experimental, "claws")) {
+      if (!experimental || !Object.hasOwn(experimental, "auros")) {
         return;
       }
       if (Object.hasOwn(experimental, "templates")) {
         changes.push(
-          "Removed gateway.controlUi.experimental.claws; kept explicit gateway.controlUi.experimental.templates.",
+          "Removed gateway.controlUi.experimental.auros; kept explicit gateway.controlUi.experimental.templates.",
         );
       } else {
-        experimental.templates = experimental.claws;
+        experimental.templates = experimental.auros;
         changes.push(
-          "Moved gateway.controlUi.experimental.claws to gateway.controlUi.experimental.templates.",
+          "Moved gateway.controlUi.experimental.auros to gateway.controlUi.experimental.templates.",
         );
       }
-      delete experimental.claws;
+      delete experimental.auros;
     },
   },
   {

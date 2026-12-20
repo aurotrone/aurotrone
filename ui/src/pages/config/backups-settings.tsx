@@ -1,4 +1,4 @@
-import type { BackupStatusResult, StorageLocationsProbeResult } from "@o/gateway-protocol";
+import type { BackupStatusResult, StorageLocationsProbeResult } from "@aurotrone/gateway-protocol";
 import { Errored, For, Loading, Show, createSignal, onSettled } from "solid-js";
 import { hasOperatorReadAccess } from "../../app/operator-access.ts";
 import { RefreshButton } from "../../components/solid/refresh-button.tsx";

@@ -1,6 +1,6 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { MAX_PAYLOAD_BYTES } from "../../gateway/payload-limits.js";
 import type { PersistedUserTurnMessage } from "../../sessions/user-turn-input.types.js";
 import {

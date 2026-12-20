@@ -1,5 +1,5 @@
-import type { AcpRuntimeConfigOptionResult } from "@o/acp-core/runtime/types";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import type { AcpRuntimeConfigOptionResult } from "@aurotrone/acp-core/runtime/types";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../../config/types.o.js";
 import { AcpRuntimeError, withAcpRuntimeErrorBoundary } from "../runtime/errors.js";
 import { resolveManagerRuntimeCapabilities } from "./manager.runtime-controls.js";

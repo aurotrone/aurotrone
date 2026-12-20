@@ -1,7 +1,7 @@
-import { isOpenAIGpt56Model } from "@o/ai/internal/openai";
-import { projectRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { isOpenAIGpt56Model } from "@aurotrone/ai/internal/openai";
+import { projectRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { StreamFn } from "../../../agents/runtime/index.js";
 import { streamSimple } from "../../stream.js";
 import { streamWithPayloadPatch } from "./stream-payload-utils.js";

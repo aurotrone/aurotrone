@@ -11,7 +11,7 @@ import { setImmediate } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { MessageChannel } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SqliteTranscriptSnapshotState } from "../../src/config/sessions/session-accessor.sqlite-read.js";
 import type { AgentWorkerOperationContext } from "../../src/state/o-agent-operation-context.js";
 import { startCollectedHeapSampling, sumSampledHeapBytes } from "../lib/heap-sampling.ts";

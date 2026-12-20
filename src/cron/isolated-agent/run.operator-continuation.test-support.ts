@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { vi } from "vitest";
 import type { SessionGitHubPublicationPublished } from "../../../packages/gateway-protocol/src/schema/session-github-publication.js";
 import { setRuntimeConfigSnapshot } from "../../config/config.js";
@@ -86,7 +86,7 @@ export const publication: SessionGitHubPublicationPublished = {
   branch: "reviewed-change",
   headCommit: "a".repeat(40),
   url: "https://github.com/fixture/repository/pull/7",
-  publisher: { source: "agent-override", accountId: 42, login: "roboclaw-bot" },
+  publisher: { source: "agent-override", accountId: 42, login: "roboauro-bot" },
 };
 
 export function publicationCommandResult(merged: boolean) {

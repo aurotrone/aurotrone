@@ -1,5 +1,5 @@
 import net from "node:net";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import { describe, expect, it, vi } from "vitest";
 import { inspectPortUsage, inspectPortUsages } from "./ports-inspect.js";
 

@@ -4,7 +4,7 @@ import {
   assertDirectoryIdentitySync,
   readDirectoryIdentity,
   type DirectoryIdentity,
-} from "@o/fs-safe/advanced";
+} from "@aurotrone/fs-safe/advanced";
 import { extractErrorCode } from "o/plugin-sdk/error-runtime";
 import { assertNoSymlinkParents, pathScope } from "o/plugin-sdk/security-runtime";
 

@@ -1,9 +1,9 @@
 import fs, { type BigIntStats } from "node:fs";
 import path from "node:path";
-import { openRootFileSync } from "@o/fs-safe/advanced";
-import { sha256FileSync } from "@o/fs-safe/durability";
+import { openRootFileSync } from "@aurotrone/fs-safe/advanced";
+import { sha256FileSync } from "@aurotrone/fs-safe/durability";
 
-export { copyFileHandle, writeFileWindowFully } from "@o/fs-safe/advanced";
+export { copyFileHandle, writeFileWindowFully } from "@aurotrone/fs-safe/advanced";
 
 export type FileMutationFingerprint = Pick<
   BigIntStats,

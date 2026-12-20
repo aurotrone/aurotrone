@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import * as replaceFile from "@o/fs-safe/atomic";
-import { expectDefined } from "@o/normalization-core";
+import * as replaceFile from "@aurotrone/fs-safe/atomic";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import {
   loadSessionEntry,
@@ -43,8 +43,8 @@ import {
 
 const { createLegacyStore } = useDoctorSessionSqliteTestFixture();
 
-vi.mock("@o/fs-safe/atomic", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/atomic")>()),
+vi.mock("@aurotrone/fs-safe/atomic", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/atomic")>()),
 }));
 
 async function createImportedManifest() {

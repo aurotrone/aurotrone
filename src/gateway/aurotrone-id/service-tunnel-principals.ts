@@ -1,10 +1,10 @@
 import { isIrohEndpointKey } from "../../../packages/o-id-protocol/src/index.js";
 import type { OIdAuthority } from "./authority.js";
 import {
-  clawOriginOfRecord,
-  setOIdClawOriginResolver,
+  auroOriginOfRecord,
+  setOIdAuroOriginResolver,
   setOIdLinkOriginResolver,
-} from "./claw-origin.js";
+} from "./auro-origin.js";
 import { setOIdOwnerAccountResolver } from "./owner-account.js";
 import type { PublishOutcome } from "./publisher.js";
 import type { OIdStatus } from "./service-status.js";
@@ -104,8 +104,8 @@ export function createTunnelPrincipalPublisher(params: {
             );
         }
       });
-      setOIdClawOriginResolver(() =>
-        params.enabled() ? clawOriginOfRecord(params.current()?.current()) : undefined,
+      setOIdAuroOriginResolver(() =>
+        params.enabled() ? auroOriginOfRecord(params.current()?.current()) : undefined,
       );
       setOIdLinkOriginResolver(() => {
         const record = params.current()?.current();
@@ -113,7 +113,7 @@ export function createTunnelPrincipalPublisher(params: {
           serving() &&
           record?.binding &&
           record.discovery.published_binding_seq >= record.binding.body.binding_seq
-          ? clawOriginOfRecord(record)
+          ? auroOriginOfRecord(record)
           : undefined;
       });
       setOIdOwnerAccountResolver(() =>
@@ -130,7 +130,7 @@ export function createTunnelPrincipalPublisher(params: {
       setOIdTunnelActivityRecorder(undefined);
       setOIdTunnelPrincipalResolver(undefined);
       setOIdTunnelPrincipalLookup(undefined);
-      setOIdClawOriginResolver(undefined);
+      setOIdAuroOriginResolver(undefined);
       setOIdLinkOriginResolver(undefined);
       setOIdOwnerAccountResolver(undefined);
     },

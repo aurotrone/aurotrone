@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { toErrorObject as toLintErrorObject } from "o/plugin-sdk/error-runtime";
 import type { Model, ProviderContext } from "o/plugin-sdk/llm";
 import { onLlmRequestActivity } from "o/plugin-sdk/provider-stream-shared";

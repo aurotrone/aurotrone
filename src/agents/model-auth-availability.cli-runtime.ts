@@ -1,7 +1,7 @@
 import {
   normalizeProviderId,
   normalizeProviderIdForAuth,
-} from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/provider-id";
 import type { OConfig } from "../config/types.o.js";
 import { normalizePluginsConfig } from "../plugins/config-state.js";
 import { passesManifestOwnerBasePolicy } from "../plugins/manifest-owner-policy.js";

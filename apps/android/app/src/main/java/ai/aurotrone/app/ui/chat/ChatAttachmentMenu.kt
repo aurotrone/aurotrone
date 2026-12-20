@@ -5,7 +5,7 @@ import ai.o.app.chat.ChatPermissionMode
 import ai.o.app.i18n.nativeString
 import ai.o.app.node.LocationCaptureManager
 import ai.o.app.node.LocationDisclosure
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -114,7 +114,7 @@ internal fun ChatAttachmentMenu(
           AttachmentMenuAction(nativeString("Location"), onClick = { if (admitAction()) page = AttachmentPage.Location }) {
             Icon(Icons.Default.LocationOn, contentDescription = null, modifier = Modifier.size(22.dp))
           }
-          HorizontalDivider(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), color = ClawTheme.colors.border)
+          HorizontalDivider(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), color = AuroTheme.colors.border)
           AttachmentMenuAction(
             label = nativeString("Permissions"),
             description = if (permissionModePending) nativeString("Applying permissions…") else chatPermissionModeLabel(permissionMode),
@@ -148,7 +148,7 @@ private fun AttachmentMenuAction(
       },
     shape = RoundedCornerShape(16.dp),
     color = Color.Transparent,
-    contentColor = if (enabled) ClawTheme.colors.text else ClawTheme.colors.textSubtle,
+    contentColor = if (enabled) AuroTheme.colors.text else AuroTheme.colors.textSubtle,
   ) {
     Row(
       Modifier.heightIn(min = 56.dp).padding(horizontal = 12.dp, vertical = 8.dp),
@@ -156,12 +156,12 @@ private fun AttachmentMenuAction(
       horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       Box(
-        Modifier.size(40.dp).background(ClawTheme.colors.text.copy(alpha = 0.06f), CircleShape),
+        Modifier.size(40.dp).background(AuroTheme.colors.text.copy(alpha = 0.06f), CircleShape),
         contentAlignment = Alignment.Center,
       ) { icon() }
       Column(Modifier.weight(1f)) {
-        Text(label, style = ClawTheme.type.body)
-        if (description != null) Text(description, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+        Text(label, style = AuroTheme.type.body)
+        if (description != null) Text(description, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
       }
       if (description != null) Icon(Icons.Default.ChevronRight, contentDescription = null, modifier = Modifier.size(20.dp))
     }
@@ -224,8 +224,8 @@ internal fun LocationAttachment(
     }
   Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
     Text(nativeString("Add your current location to the draft. Review it before sending."))
-    if (failed) Text(nativeString("Could not get your location. Check device location settings and try again."), color = ClawTheme.colors.warning)
-    if (permissionDenied) Text(nativeString("Location permission is required. Allow it in Android settings or try again."), color = ClawTheme.colors.warning)
+    if (failed) Text(nativeString("Could not get your location. Check device location settings and try again."), color = AuroTheme.colors.warning)
+    if (permissionDenied) Text(nativeString("Location permission is required. Allow it in Android settings or try again."), color = AuroTheme.colors.warning)
     Button(
       enabled = !busy,
       onClick = {

@@ -5,7 +5,7 @@ import type {
   SetSessionConfigOptionRequest,
   SetSessionModeRequest,
 } from "@agentclientprotocol/sdk";
-import { createInMemorySessionStore } from "@o/acp-core/session";
+import { createInMemorySessionStore } from "@aurotrone/acp-core/session";
 import { expect, vi } from "vitest";
 import type { EventFrame } from "../../packages/gateway-protocol/src/index.js";
 import { createRequireRecord } from "../../test/helpers/record.js";

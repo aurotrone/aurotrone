@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { asSafeIntegerInRange } from "@o/normalization-core/number-coercion";
+import { asSafeIntegerInRange } from "@aurotrone/normalization-core/number-coercion";
 import type {
   ClientCredentialDatabase,
   ClientCredentialResult,

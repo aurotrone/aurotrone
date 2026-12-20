@@ -16,9 +16,9 @@ import {
 describe("AppSidebar session catalog request errors", () => {
   beforeEach(() => vi.useFakeTimers());
   it.each([
-    ["hello default", "roboclaw", "roboclaw", null, "roboclaw"],
-    ["pre-roster conflict", "roboclaw", "main", null, null],
-    ["unknown selection", "main", "main", agentList([{ id: "roboclaw" }], "roboclaw"), "roboclaw"],
+    ["hello default", "roboauro", "roboauro", null, "roboauro"],
+    ["pre-roster conflict", "roboauro", "main", null, null],
+    ["unknown selection", "main", "main", agentList([{ id: "roboauro" }], "roboauro"), "roboauro"],
     ["missing default", null, "main", null, null],
   ] as const)(
     "resolves the catalog agent: %s",
@@ -48,7 +48,7 @@ describe("AppSidebar session catalog request errors", () => {
       gateway.gateway,
       createSessions("main", ["agent:main:main"]),
       "panel",
-      agentList([{ id: "main" }, { id: "roboclaw" }], "roboclaw"),
+      agentList([{ id: "main" }, { id: "roboauro" }], "roboauro"),
     );
     context.agentSelection.state.selectedId = null;
     await startCatalog(sidebar);
@@ -56,21 +56,21 @@ describe("AppSidebar session catalog request errors", () => {
     expect(request).toHaveBeenCalledTimes(1);
     expect(request).toHaveBeenCalledWith(
       "sessions.catalog.list",
-      expect.objectContaining({ agentId: "roboclaw" }),
+      expect.objectContaining({ agentId: "roboauro" }),
     );
   });
 
   it("ignores a roster owned by a replaced gateway client", async () => {
     const request = vi.fn().mockResolvedValue({ catalogs: [] });
     const currentClient = { request } as unknown as GatewayBrowserClient;
-    const gateway = catalogGateway(currentClient, { assistantAgentId: "roboclaw" });
+    const gateway = catalogGateway(currentClient, { assistantAgentId: "roboauro" });
     const { sidebar, context } = await mountSidebar(
       gateway.gateway,
-      createSessions("roboclaw", ["agent:roboclaw:main"]),
+      createSessions("roboauro", ["agent:roboauro:main"]),
       "panel",
-      agentList([{ id: "roboclaw" }], "roboclaw"),
+      agentList([{ id: "roboauro" }], "roboauro"),
     );
-    expect(context.agentSelection.state.selectedId).toBe("roboclaw");
+    expect(context.agentSelection.state.selectedId).toBe("roboauro");
     context.agents.state.client = {
       request: vi.fn(),
     } as unknown as GatewayBrowserClient;
@@ -80,7 +80,7 @@ describe("AppSidebar session catalog request errors", () => {
     expect(request).toHaveBeenCalledTimes(1);
     expect(request).toHaveBeenCalledWith(
       "sessions.catalog.list",
-      expect.objectContaining({ agentId: "roboclaw" }),
+      expect.objectContaining({ agentId: "roboauro" }),
     );
   });
 

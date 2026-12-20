@@ -14,8 +14,8 @@ Adds Celeris model provider support to O.
 
 ## Distribution
 
-- Package: `@o/celeris`
-- Install route: npm or ClawHub: `@o/celeris`
+- Package: `@aurotrone/celeris`
+- Install route: npm or AuroHub: `@aurotrone/celeris`
 
 ## Surface
 

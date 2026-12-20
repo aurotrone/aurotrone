@@ -6,7 +6,7 @@ import { availableParallelism, cpus } from "node:os";
 import { createHistogram, performance } from "node:perf_hooks";
 import { setImmediate } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getTrackedWorkerLifecycleSnapshot } from "../src/infra/worker-cpu.js";
 import {
   captureRetainedNativeWorkerSource,

@@ -1,4 +1,4 @@
-import { GatewayClientRequestError } from "@o/gateway-client";
+import { GatewayClientRequestError } from "@aurotrone/gateway-client";
 import { Command } from "commander";
 import "o/plugin-sdk/compiled-subprocess-testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";

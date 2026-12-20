@@ -310,7 +310,7 @@ export function seedLegacyOperatorExternalPlugin() {
   assert(!records?.duckduckgo, "formerly bundled plugin must have no baseline install record");
   writeJson(artifact("legacy-operator-external-plugin.json"), {
     pluginId: "duckduckgo",
-    packageName: "@o/duckduckgo-plugin",
+    packageName: "@aurotrone/duckduckgo-plugin",
     baselineState: bundled ? "bundled" : "missing",
     installRecord: null,
   });

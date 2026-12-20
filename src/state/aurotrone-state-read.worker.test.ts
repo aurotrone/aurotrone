@@ -6,7 +6,7 @@ import {
   type WorkerTaskChannel,
   type WorkerTaskControl,
   type WorkerTaskHandler,
-} from "@o/worker-runtime/worker";
+} from "@aurotrone/worker-runtime/worker";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import type { PostgresPhysicalFacts } from "../infra/database-engine/physical-facts.js";

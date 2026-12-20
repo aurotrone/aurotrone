@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { JSX } from "@solidjs/web";
 import { createMemo } from "solid-js";
 import type { SessionsUsageResult } from "../../api/types.ts";

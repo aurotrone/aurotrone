@@ -5,11 +5,11 @@ import {
   normalizeResolvedPricing,
   type ModelCostConfig,
   type RawModelCostConfig,
-} from "@o/llm-core";
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeBuiltInProviderModelId } from "@o/model-catalog-core/provider-model-id-normalization";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/llm-core";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeBuiltInProviderModelId } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   listAgentEntries,
   resolveAgentDir,

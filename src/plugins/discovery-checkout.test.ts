@@ -25,7 +25,7 @@ function makeDir(prefix: string) {
 
 function writePlugin(root: string, id: string, extension: string) {
   writeJsonFile(path.join(root, "package.json"), {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     aurotrone: { extensions: [`./index.${extension}`] },
   });
   writeJsonFile(path.join(root, "o.plugin.json"), { id, configSchema: { type: "object" } });
@@ -60,11 +60,11 @@ it.each(["home", "state"])(
     const workspaceDir = workspace === "home" ? home : stateDir;
     const installRecords: Record<string, PluginInstallRecord> = {
       codex: {
-        source: "clawhub",
-        spec: "clawhub:@o/codex",
-        clawhubPackage: "@o/codex",
-        clawhubUrl: "https://clawhub.ai",
-        clawhubChannel: "official",
+        source: "aurohub",
+        spec: "aurohub:@aurotrone/codex",
+        aurohubPackage: "@aurotrone/codex",
+        aurohubUrl: "https://aurohub.ai",
+        aurohubChannel: "official",
         installPath: pluginDir,
       },
     };

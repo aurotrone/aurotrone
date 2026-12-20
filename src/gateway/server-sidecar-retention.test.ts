@@ -91,4 +91,4 @@ it("retains shutdown dependencies after public close failure until the kernel re
     }
   }
 });
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";

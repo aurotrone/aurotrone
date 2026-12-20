@@ -14,8 +14,8 @@ Aurotrone IRC channel plugin.
 
 ## Distribution
 
-- Package: `@o/irc`
-- Install route: npm or ClawHub: `@o/irc`
+- Package: `@aurotrone/irc`
+- Install route: npm or AuroHub: `@aurotrone/irc`
 
 ## Surface
 

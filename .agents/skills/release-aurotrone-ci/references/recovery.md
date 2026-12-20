@@ -76,7 +76,7 @@ Conceptual phases:
 
 An `all` run without soak for an actual beta package on its matching canonical release branch or beta tag records `coveragePolicy=npm-beta-v1`:
 
-- Keeps Linux/macOS/Windows Node, Control UI, plugin, package, install/update, Linux/Windows/macOS cross-OS, QA parity, runtime-pair/restart, and tool coverage; all selected tests gate npm/ClawHub.
+- Keeps Linux/macOS/Windows Node, Control UI, plugin, package, install/update, Linux/Windows/macOS cross-OS, QA parity, runtime-pair/restart, and tool coverage; all selected tests gate npm/AuroHub.
 - Defers native app CI, performance, and published-package Telegram to confidence. Beta `all` without soak also defers Package Acceptance Telegram, including beta-profile main checks.
 - Record deferred checks as **not run**, never passed. Stable/full, soak, and focused groups retain coverage; selected children require terminal evidence. An absent coverage policy retains historical full behavior.
 

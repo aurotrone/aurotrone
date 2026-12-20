@@ -1,4 +1,4 @@
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { isErrno } from "../../infra/errno.js";
 import { createWindowsOutputDecoder } from "../../infra/windows-encoding.js";
 import { createChildProcessOutputRelease } from "../../process/child-process.js";

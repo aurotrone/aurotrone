@@ -400,7 +400,7 @@ const catalog = {
     progressLabels: {
       shelling: "Shelling",
       scuttling: "Scuttling",
-      clawing: "Clawing",
+      auroing: "Auroing",
       pinching: "Pinching",
       molting: "Molting",
       bubbling: "Bubbling",

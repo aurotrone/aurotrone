@@ -40,7 +40,7 @@ async function writeFiles(directory: string, files: Record<string, string | obje
 async function sourcePlugin(id: string, manifest: object, browser?: string) {
   await writeFiles(at("extensions", id), {
     "package.json": {
-      name: `@o/${id}`,
+      name: `@aurotrone/${id}`,
       ...(browser ? { version: "1.0.0", type: "module" } : {}),
       aurotrone: { extensions: ["./index.ts"], controlUi: "./browser.ts" },
     },
@@ -67,7 +67,7 @@ async function fixture() {
   const pluginRoot = path.join(root, "dist/extensions/workboard");
   await writeFiles(pluginRoot, {
     ...Object.fromEntries(files.map(([name, body]) => [`${generation}/${name}`, body])),
-    "package.json": { name: "@o/workboard", version: "1.0.0" },
+    "package.json": { name: "@aurotrone/workboard", version: "1.0.0" },
     "o.plugin.json": {
       id: "  workboard  ",
       configSchema: { type: "object" },
@@ -135,7 +135,7 @@ it("publishes the complete immutable generation with only useful eligible sideca
         .map((name) => readText(assets, name)),
     )
   ).join("\n");
-  expect(source).toContain("@o/workboard");
+  expect(source).toContain("@aurotrone/workboard");
   expect(source).toContain(revisions[0]);
   expect(source).toContain("import.meta.url");
   expect(source).not.toContain("ROLLUP_FILE_URL");
@@ -280,7 +280,7 @@ it("builds bundled and root-excluded source Settings assets while preserving sib
       readText(at("ui-output", file)),
     ),
   );
-  expect(boot.join("\n")).toContain("@o/workboard");
+  expect(boot.join("\n")).toContain("@aurotrone/workboard");
   for (const { id, manifest } of settings) {
     expect(boot.join("\n")).not.toContain(id);
     const packaged = JSON.parse(await readText(at("dist/extensions", id, "o.plugin.json")));
@@ -294,5 +294,5 @@ it("builds bundled and root-excluded source Settings assets while preserving sib
   for (const [name, body] of files) {
     expect(await readText(pluginRoot, generation, name)).toBe(body);
   }
-  expect(JSON.parse(await readText(pluginRoot, "package.json")).name).toBe("@o/workboard");
+  expect(JSON.parse(await readText(pluginRoot, "package.json")).name).toBe("@aurotrone/workboard");
 });

@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { VideoContent } from "../provider-types.js";
 
 export const GOOGLE_VIDEO_SLOT_OMISSION = "(video omitted: native video slot unavailable)";

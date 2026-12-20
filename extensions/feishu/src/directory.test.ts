@@ -1,6 +1,6 @@
 import { importFreshModule } from "o/plugin-sdk/test-fixtures";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import {
   FEISHU_SELECTED_SECRET_ENV,
   FEISHU_SIBLING_SECRET_ENV,
@@ -26,7 +26,7 @@ const { listAuthorizedFeishuDirectoryGroups, listAuthorizedFeishuDirectoryPeers 
     "./directory.static.js?authorized-directory-test",
   );
 
-function makeStaticCfg(overrides: Partial<FeishuConfig> = {}): ClawdbotConfig {
+function makeStaticCfg(overrides: Partial<FeishuConfig> = {}): AurotroneConfig {
   return {
     channels: {
       feishu: {
@@ -37,10 +37,10 @@ function makeStaticCfg(overrides: Partial<FeishuConfig> = {}): ClawdbotConfig {
         ...overrides,
       },
     },
-  } as ClawdbotConfig;
+  } as AurotroneConfig;
 }
 
-function makeConfiguredCfg(): ClawdbotConfig {
+function makeConfiguredCfg(): AurotroneConfig {
   return makeStaticCfg({ appId: "cli_test_app_id", appSecret: "cli_test_app_secret" });
 }
 

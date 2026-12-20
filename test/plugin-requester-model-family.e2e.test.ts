@@ -78,10 +78,10 @@ it(
       mode: "merge",
       providers: {
         ...config.models?.providers,
-        clawrouter: { baseUrl: `${baseUrl}/v1`, models: [] },
+        aurorouter: { baseUrl: `${baseUrl}/v1`, models: [] },
       },
     };
-    const visible = [`${CUSTOM}/${CUSTOM}`, "kimi/k3", ...ROUTED.map((id) => `clawrouter/${id}`)];
+    const visible = [`${CUSTOM}/${CUSTOM}`, "kimi/k3", ...ROUTED.map((id) => `aurorouter/${id}`)];
     config.agents!.defaults!.models = Object.fromEntries(
       visible.map((ref) => [
         ref,
@@ -97,7 +97,7 @@ it(
       name: "plugin-requester-family",
       config,
       env: {
-        CLAWROUTER_API_KEY: "synthetic-router-key",
+        AUROROUTER_API_KEY: "synthetic-router-key",
         KIMICODE_API_KEY: "synthetic-kimi-key",
         AUROTRONE_DISABLE_BUNDLED_PLUGINS: undefined,
         AUROTRONE_SKIP_PROVIDERS: undefined,
@@ -174,8 +174,8 @@ it(
         expect(families).toEqual({
           [`${CUSTOM}/${CUSTOM}`]: undefined,
           "kimi/k3": "moonshot",
-          "clawrouter/anthropic/claude-opus-5-5": undefined,
-          "clawrouter/openai/gpt-6.1-sol": undefined,
+          "aurorouter/anthropic/claude-opus-5-5": undefined,
+          "aurorouter/openai/gpt-6.1-sol": undefined,
         });
         for (const model of catalog!.models) {
           if (model.family === undefined) {

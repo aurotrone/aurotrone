@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { readResponsesOutputIndex } from "../transports/openai-responses-stream-slots-internal.js";
 
 export type ResponsesToolCallIdentity = { itemId?: string; callId?: string };

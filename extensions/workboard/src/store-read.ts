@@ -1,4 +1,4 @@
-import type { WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 import type { WorkboardCardReadScope, WorkboardCardStore } from "./persistence-types.js";
 import { compareCards } from "./store-card-helpers.js";
 

@@ -180,7 +180,7 @@ turn runs inside a Git repository with `memory-core` selected, memory written by
 that work carries a trailing project annotation:
 
 ```markdown
-- Use the release helper for package validation. <!-- project: github.com/o/o -->
+- Use the release helper for package validation. <!-- project: github.com/aurotrone/aurotrone -->
 ```
 
 The identity comes from the normalized `origin` remote, so ordinary clones and

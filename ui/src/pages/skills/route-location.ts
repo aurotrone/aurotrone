@@ -1,8 +1,8 @@
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import {
   INTERNAL_SKILL_SETTINGS_PATH_PARAM,
   INTERNAL_SKILLS_PATH_PARAM,
-  pathForClawHubSkill,
+  pathForAuroHubSkill,
   pathForRoute,
   restoreBridgedRouteLocation,
   skillPageFromPath,
@@ -28,17 +28,17 @@ export function canonicalSkillsRouteLocation(
     return null;
   }
   const search = new URLSearchParams(location.search);
-  const ref = search.get("clawhub")?.trim();
+  const ref = search.get("aurohub")?.trim();
   if (!ref) {
     return null;
   }
   let pathname: string;
   try {
-    pathname = pathForClawHubSkill(ref, basePath);
+    pathname = pathForAuroHubSkill(ref, basePath);
   } catch {
     return null;
   }
-  search.delete("clawhub");
+  search.delete("aurohub");
   const rest = search.toString();
   return { pathname, search: rest ? `?${rest}` : "", hash: location.hash };
 }

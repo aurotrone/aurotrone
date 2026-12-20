@@ -20,10 +20,10 @@ vi.mock("../plugins/install.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../plugins/install.js")>()),
   installPluginFromNpmSpec: npmInstall,
 }));
-vi.mock("../plugins/clawhub.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../plugins/clawhub.js")>()),
-  installPluginFromClawHub: () => {
-    throw new Error("unselected plugin reached ClawHub installation");
+vi.mock("../plugins/aurohub.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../plugins/aurohub.js")>()),
+  installPluginFromAuroHub: () => {
+    throw new Error("unselected plugin reached AuroHub installation");
   },
 }));
 
@@ -107,7 +107,7 @@ describe.each(["startup", "repair"] as const)("%s consent inventory", (first) =>
       const home = tempDirs.make("o-consent-inventory-");
       const bundledRoot = path.join(home, "bundled");
       const pluginId = "bundled-consent-fixture";
-      const packageName = "@o/bundled-consent-fixture";
+      const packageName = "@aurotrone/bundled-consent-fixture";
       const rootDir = path.join(bundledRoot, pluginId);
       fs.mkdirSync(rootDir, { recursive: true });
       const fixture = createColdPluginFixture({ rootDir, pluginId, packageName });
@@ -156,11 +156,11 @@ describe.each(["startup", "repair"] as const)("%s consent inventory", (first) =>
     {
       envVar: "OPENCODE_API_KEY",
       packages: {
-        opencode: "@o/opencode-provider",
-        "opencode-go": "@o/opencode-go-provider",
+        opencode: "@aurotrone/opencode-provider",
+        "opencode-go": "@aurotrone/opencode-go-provider",
       },
     },
-    { envVar: "OPENROUTER_API_KEY", packages: { perplexity: "@o/perplexity-plugin" } },
+    { envVar: "OPENROUTER_API_KEY", packages: { perplexity: "@aurotrone/perplexity-plugin" } },
   ])(
     "converges verified official packages selected only by $envVar",
     async ({ envVar, packages }) => {

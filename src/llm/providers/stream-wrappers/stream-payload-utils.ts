@@ -1,6 +1,6 @@
-import { markModelPayloadObserver } from "@o/ai/internal/model-request-body";
-import type { StreamFn } from "@o/llm-core";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { markModelPayloadObserver } from "@aurotrone/ai/internal/model-request-body";
+import type { StreamFn } from "@aurotrone/llm-core";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 
 type PayloadHook = NonNullable<NonNullable<Parameters<StreamFn>[2]>["onPayload"]>;
 

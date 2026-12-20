@@ -55,7 +55,7 @@ it("installs, discovers, toggles, and dispatches an authored hook pack", async (
   await fs.writeFile(
     path.join(packageDir, "package.json"),
     JSON.stringify({
-      name: "@o/qa-lifecycle-hooks",
+      name: "@aurotrone/qa-lifecycle-hooks",
       version: "1.0.0",
       aurotrone: { hooks: [`./hooks/${hookName}`] },
     }),

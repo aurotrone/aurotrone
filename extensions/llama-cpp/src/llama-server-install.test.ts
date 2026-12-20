@@ -4,7 +4,7 @@ import nodeFs from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import * as fileDurability from "@o/fs-safe/durability";
+import * as fileDurability from "@aurotrone/fs-safe/durability";
 import JSZip from "jszip";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import * as tar from "tar/raw";
@@ -19,8 +19,8 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("node:child_process", () => ({ execFile: mocks.execFile }));
-vi.mock("@o/fs-safe/durability", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/durability")>()),
+vi.mock("@aurotrone/fs-safe/durability", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/durability")>()),
 }));
 vi.mock("o/plugin-sdk/ssrf-runtime", async (importOriginal) => ({
   ...(await importOriginal<typeof import("o/plugin-sdk/ssrf-runtime")>()),

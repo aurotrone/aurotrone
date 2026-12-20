@@ -1,4 +1,4 @@
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import { redactToolPayloadText } from "../logging/redact.js";
 import { createCommandError } from "../process/command-error.js";

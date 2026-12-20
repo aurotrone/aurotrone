@@ -107,7 +107,7 @@ it.each([false, true])("isolates incompatible plugins (runtime=%s)", async (runt
   const incompatible = createColdPluginFixture({
     rootDir: incompatibleRoot,
     pluginId: "codex",
-    packageName: "@o/codex",
+    packageName: "@aurotrone/codex",
     packageVersion: "2026.9.6",
     manifest: { providers: [], channels: [], providerAuthChoices: [] },
   });

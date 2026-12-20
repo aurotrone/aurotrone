@@ -30,7 +30,7 @@ describe("WhatsApp QA transport boundary", () => {
     }
     expect(
       sources
-        .filter(([, source]) => source.includes("@o/whatsapp/api.js"))
+        .filter(([, source]) => source.includes("@aurotrone/whatsapp/api.js"))
         .map(([file]) => path.relative(process.cwd(), file)),
     ).toContain("extensions/qa-lab/src/live-transports/whatsapp/adapter.runtime.ts");
   });

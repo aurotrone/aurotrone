@@ -878,7 +878,7 @@ const definitions: Partial<Record<RouteId, PageDefinition>> = {
     ready: '.skill-installed-shelf data[value="1000"]',
     rows: {
       selector:
-        '.skill-discovery [data-catalog-section="clawhub"] [aria-busy="false"] [data-skill-id]',
+        '.skill-discovery [data-catalog-section="aurohub"] [aria-busy="false"] [data-skill-id]',
       minimum: 20,
     },
     action: {
@@ -1542,7 +1542,7 @@ function createPageFixture(
                   installRef: `@census/registry-skill-${index}`,
                   displayName: `Registry skill ${index}`,
                   summary: "Synthetic registry skill for discovery.",
-                  registry: "https://clawhub.example.invalid",
+                  registry: "https://aurohub.example.invalid",
                   ownerHandle: "census",
                   score: 1,
                 })),
@@ -2217,7 +2217,7 @@ export function createEnginePageScenarios(
                   },
                 },
                 detail: {
-                  origin: "clawhub",
+                  origin: "aurohub",
                   packageName: "@synthetic/data-plugin-0900",
                   topics: [],
                   configuration: [],

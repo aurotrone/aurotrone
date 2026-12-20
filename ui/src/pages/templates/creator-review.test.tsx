@@ -54,7 +54,7 @@ function setup(review = reviewed) {
         return {
           plugin: { catalog: { summary: pluginContent } },
           detail: {
-            origin: "clawhub",
+            origin: "aurohub",
             packageName: "@maker/github",
             selectedRelease: { version: "2.0.0" },
           },
@@ -104,9 +104,9 @@ afterEach(() => {
 });
 
 it.each(["copied", "denied", "blocked"])(
-  "hands the code to ClawHub (%s), then resumes the same draft",
+  "hands the code to AuroHub (%s), then resumes the same draft",
   async (outcome) => {
-    const verificationUrl = "https://clawhub.example/cli/device";
+    const verificationUrl = "https://aurohub.example/cli/device";
     const userCode = "ZYXW-2345";
     const { agentId, draftId, sessionKey: sourceSessionKey } = target;
     const started = createDeferred();
@@ -155,14 +155,14 @@ it.each(["copied", "denied", "blocked"])(
     const tab = { location: { replace }, close } as unknown as Window;
     const open = vi.spyOn(window, "open").mockReturnValue(outcome === "blocked" ? null : tab);
     await vi.advanceTimersByTimeAsync(1);
-    expect(page.getByRole("status").textContent).toBe("Sign in to ClawHub");
+    expect(page.getByRole("status").textContent).toBe("Sign in to AuroHub");
     const button = page.getByRole("button", { name: "Sign in" });
     expect(page.getAllByRole("button")).toEqual([button]);
     fireEvent.click(button);
     fireEvent.click(button);
     await vi.advanceTimersByTimeAsync(1);
     expect(page.getByRole("button", { name: "Sign in", busy: true })).toBe(button);
-    expect(page.getByRole("status").textContent).toBe("Sign in to ClawHub");
+    expect(page.getByRole("status").textContent).toBe("Sign in to AuroHub");
     started.resolve();
     await vi.advanceTimersByTimeAsync(1);
     expect(call.mock.calls.filter(([, p]) => p.action === "start")).toHaveLength(1);
@@ -170,7 +170,7 @@ it.each(["copied", "denied", "blocked"])(
     expect(open).not.toHaveBeenCalled();
     expect(writeText).not.toHaveBeenCalled();
     expect(page.getAllByRole("button")).toEqual([
-      page.getByRole("button", { name: "Copy & open ClawHub" }),
+      page.getByRole("button", { name: "Copy & open AuroHub" }),
     ]);
     expect(page.queryByRole("link")).toBeNull();
     fireEvent.click(button);
@@ -192,7 +192,7 @@ it.each(["copied", "denied", "blocked"])(
       expect(page.getByRole("alert").textContent).toContain(
         outcome === "denied" ? "Copy the code manually" : "Code copied",
       );
-      expect(page.getByRole("link", { name: "Open ClawHub" }).getAttribute("href")).toBe(
+      expect(page.getByRole("link", { name: "Open AuroHub" }).getAttribute("href")).toBe(
         verificationUrl,
       );
       if (outcome === "denied") {
@@ -439,7 +439,7 @@ it("retains pending receipt across remount and promotes only a matching registry
   const remounted = mountInline(context);
   await waitForSolid(() => expect(remounted.getByText("Published", { exact: true })).toBeTruthy());
   expect(remounted.getByRole("button", { name: "Copy link" }).textContent).toBe("Copy link");
-  expect(remounted.queryByRole("link", { name: "View on ClawHub" })).toBeNull();
+  expect(remounted.queryByRole("link", { name: "View on AuroHub" })).toBeNull();
   expect(request.mock.calls.findLast(([m]) => m === "templates.drafts.review")?.[1]).toMatchObject({
     checkPublication: true,
     attemptId: "attempt-1",

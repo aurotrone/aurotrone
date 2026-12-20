@@ -18,7 +18,7 @@ struct StatusMenuDescriptor {
         var gateways: [DashboardGatewayMenuItem] = []
         var removal: MacOIDRemoval?
         var AurotroneIDAvailable = false
-        /// This Mac's Aurotrone ID claw needs a new sign-in before it can reconnect.
+        /// This Mac's Aurotrone ID auro needs a new sign-in before it can reconnect.
         var AurotroneIDSignInEnded = false
         var now = Date()
     }

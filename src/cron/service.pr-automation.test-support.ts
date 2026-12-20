@@ -1,6 +1,6 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assert, beforeEach, expect, onTestFinished, vi } from "vitest";
 import {
   ciAutomationJobSpec,

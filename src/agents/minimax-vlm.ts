@@ -1,4 +1,4 @@
-import { resolvePositiveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolvePositiveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { readResponseBodySnippet } from "../infra/http-error-body.js";
 import {
   postJsonRequest,

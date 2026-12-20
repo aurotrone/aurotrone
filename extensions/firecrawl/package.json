@@ -1,25 +1,25 @@
 {
-  "name": "@o/firecrawl-plugin",
+  "name": "@aurotrone/firecrawl-plugin",
   "version": "2026.12.15",
   "description": "Aurotrone Firecrawl plugin.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
     "typebox": "1.4.5"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/firecrawl-plugin",
-      "npmSpec": "@o/firecrawl-plugin",
+      "aurohubSpec": "aurohub:@aurotrone/firecrawl-plugin",
+      "npmSpec": "@aurotrone/firecrawl-plugin",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.6.8"
     },
@@ -31,7 +31,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

@@ -13,7 +13,7 @@ function write(root: string, relative: string, content: string) {
 export function installDistArtifactScripts(
   root: string,
   scripts: string[],
-  { compiler = true, dependencies = ["tsx", "@o/fs-safe"] } = {},
+  { compiler = true, dependencies = ["tsx", "@aurotrone/fs-safe"] } = {},
 ) {
   const sourceRoot = process.cwd();
   if (compiler && !fs.existsSync(path.join(root, "node_modules/typescript/package.json"))) {

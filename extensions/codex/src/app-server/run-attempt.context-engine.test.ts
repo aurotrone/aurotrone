@@ -77,7 +77,7 @@ function bootstrapBinding(threadId = "thread-old", epoch = "epoch-1") {
     cwd: workspaceDir,
     epoch,
     policyFingerprint:
-      '{"schemaVersion":1,"engineId":"lossless-claw","ownsCompaction":true,"projectionMaxChars":24000}',
+      '{"schemaVersion":1,"engineId":"lossless-auro","ownsCompaction":true,"projectionMaxChars":24000}',
   });
 }
 

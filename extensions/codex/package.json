@@ -1,15 +1,15 @@
 {
-  "name": "@o/codex",
+  "name": "@aurotrone/codex",
   "version": "2026.12.15",
   "description": "Aurotrone Codex app-server harness and native session supervision plugin.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
     "@openai/codex": "0.179.0",
-    "@o/fs-safe": "0.28.2",
+    "@aurotrone/fs-safe": "0.28.2",
     "acorn": "8.19.0",
     "semver": "7.8.6",
     "smol-toml": "1.9.1",
@@ -21,15 +21,15 @@
     "acorn"
   ],
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/codex",
-      "npmSpec": "@o/codex",
+      "aurohubSpec": "aurohub:@aurotrone/codex",
+      "npmSpec": "@aurotrone/codex",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.5.1-beta.1",
       "requiredPlatformPackages": [
@@ -53,7 +53,7 @@
       ]
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true,
       "requireLatestDependencies": [
         "@openai/codex"

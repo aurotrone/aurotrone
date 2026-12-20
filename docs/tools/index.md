@@ -68,7 +68,7 @@ only when the agent should see fewer tools or needs explicit host access.
     realtime voice, media generation, web search, web fetch, hooks, and other
     runtime capabilities. Use a plugin when the capability has code,
     credentials, lifecycle hooks, manifest metadata, or installable
-    packaging. Existing plugins can be installed from ClawHub, npm, git,
+    packaging. Existing plugins can be installed from AuroHub, npm, git,
     local directories, or archives.
 
     [Install and configure plugins](/tools/plugin) | [Build plugins](/plugins/building-plugins) | [Plugin SDK](/plugins/sdk-overview)

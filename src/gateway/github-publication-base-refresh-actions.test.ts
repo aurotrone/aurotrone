@@ -175,7 +175,7 @@ it("recovers a retargeted guest PR, retains saved data and publishes the resolve
       argv.includes("fetch") &&
       (argv.some((arg) => arg.split(":")[0] === partialBase) || argv.includes("--stdin"))
     ) {
-      expect(argv).toContain("https://github.com/o/o.git");
+      expect(argv).toContain("https://github.com/aurotrone/aurotrone.git");
       expect(argv).toContain("credential.helper=!gh auth git-credential");
       if (argv.includes("--stdin")) {
         contentFetches++;
@@ -186,7 +186,7 @@ it("recovers a retargeted guest PR, retains saved data and publishes the resolve
         commitFetches++;
       }
       return await runCommandBuffered(
-        argv.map((arg) => (arg === "https://github.com/o/o.git" ? upstreamUrl : arg)),
+        argv.map((arg) => (arg === "https://github.com/aurotrone/aurotrone.git" ? upstreamUrl : arg)),
         { ...options, cwd, timeoutMs: 10_000 },
       );
     }

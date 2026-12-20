@@ -285,8 +285,8 @@ it("does not apply one profile rejection to a different selected profile", () =>
   });
 });
 
-it.each([false, true])("isolates ClawRouter cooldowns (managed=%s)", async (managed) => {
-  const bundled = loadPluginManifest(path.resolve("extensions", "clawrouter"), false);
+it.each([false, true])("isolates AuroRouter cooldowns (managed=%s)", async (managed) => {
+  const bundled = loadPluginManifest(path.resolve("extensions", "aurorouter"), false);
   assert(bundled.ok);
   expect(bundled.manifest.managesOwnAvailability).toBe(true);
   const scopedMetadataSnapshot = createPluginMetadataSnapshotFixture({
@@ -294,7 +294,7 @@ it.each([false, true])("isolates ClawRouter cooldowns (managed=%s)", async (mana
   });
   const limited = "anthropic/limited";
   const sibling = "openai/healthy";
-  const catalog = [limited, sibling].map((id) => ({ id, name: id, provider: "clawrouter" }));
+  const catalog = [limited, sibling].map((id) => ({ id, name: id, provider: "aurorouter" }));
   const now = Date.now();
   const until = now + 15 * 60 * 60_000;
   const keyUntil = now + 60_000;
@@ -310,7 +310,7 @@ it.each([false, true])("isolates ClawRouter cooldowns (managed=%s)", async (mana
       metadataSnapshot: scopedMetadataSnapshot,
       preparedAuthStore: {
         version: 1,
-        profiles: { shared: { provider: "clawrouter", type: "api_key", key: "fixture" } },
+        profiles: { shared: { provider: "aurorouter", type: "api_key", key: "fixture" } },
         usageStats: {
           shared: {
             cooldownReason,
@@ -395,14 +395,14 @@ it.each([false, true])("projects cooldown only when unavailable (%s)", async (av
 });
 
 it("publishes discovered audio inputs in models.list without widening runtime inputs", async () => {
-  const provider = "clawrouter";
+  const provider = "aurorouter";
   const id = "openai/fixture";
   const metadata = createPluginMetadataSnapshotFixture({
     plugins: [
       {
         id: provider,
         providers: [provider],
-        modelCatalog: { discovery: { clawrouter: "runtime" } },
+        modelCatalog: { discovery: { aurorouter: "runtime" } },
       },
     ],
   });
@@ -418,7 +418,7 @@ it("publishes discovered audio inputs in models.list without widening runtime in
           contents: JSON.stringify({
             generatedBy: PLUGIN_MODEL_CATALOG_GENERATED_BY,
             providers: {
-              clawrouter: {
+              aurorouter: {
                 api: "openai-responses",
                 baseUrl: "https://router.example/v1",
                 models: [{ id, input: ["text", "image", "audio"] }],
@@ -444,7 +444,7 @@ it("publishes discovered audio inputs in models.list without widening runtime in
     catalog: snapshot.entries,
     catalogComplete: true,
     preparedAuthStore: modelAuthStore({
-      "clawrouter:default": { type: "api_key", provider, key: "fixture" },
+      "aurorouter:default": { type: "api_key", provider, key: "fixture" },
     }),
     catalogDiagnostics: { providerOutcomes: [{ provider, status: "ready" }] },
   });

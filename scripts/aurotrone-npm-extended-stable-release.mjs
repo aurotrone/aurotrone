@@ -127,7 +127,7 @@ export function validateExtendedStableNpmReleaseRequest(request) {
     request.npmDistTag === "alpha" ||
     request.releaseTag?.includes("-alpha.") ||
     parseReleaseVersion(request.packageVersion ?? "")?.channel === "alpha" ||
-    request.npmWorkflowRef?.includes("tideclaw/alpha/")
+    request.npmWorkflowRef?.includes("tideauro/alpha/")
   ) {
     throw new Error("Alpha releases are retired; use a beta prerelease instead.");
   }

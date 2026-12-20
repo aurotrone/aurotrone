@@ -41,7 +41,7 @@ suite.define(() => {
               displayName: "sam.rivera",
               invitedBy: { name: "Demo owner", email: null },
             },
-            link: { linked: true, hostname: "harbor-a1b2.claws.example.test" },
+            link: { linked: true, hostname: "harbor-a1b2.auros.example.test" },
             services: { issuerUrl: null, discoveryUrl: null, loaderDomain: null },
           };
           const scenario = {

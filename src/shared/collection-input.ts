@@ -1,6 +1,6 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
-export { isStringArray } from "@o/normalization-core/record-coerce";
+export { isStringArray } from "@aurotrone/normalization-core/record-coerce";
 
 export function normalizeOptionalTrimmedStringRecord(
   record: Record<string, unknown>,

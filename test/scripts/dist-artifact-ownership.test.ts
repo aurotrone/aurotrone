@@ -340,7 +340,7 @@ describe("native check launchers in paths with spaces", () => {
           ],
           {
             compiler: false,
-            dependencies: ["tsx", "@o/fs-safe", "json5", "p-map", "@o/proc-safe"],
+            dependencies: ["tsx", "@aurotrone/fs-safe", "json5", "p-map", "@aurotrone/proc-safe"],
           },
         );
         const compiler = script === "run-tsgo-core-test-shards.mts";
@@ -1056,7 +1056,7 @@ describe.skipIf(process.platform === "win32")("dist artifact ownership", () => {
       const root = createCheckout();
       installScripts(root, ["run-tsgo-core-test-shards.mts", "run-tsgo.mts"], {
         compiler: false,
-        dependencies: ["@o/fs-safe"],
+        dependencies: ["@aurotrone/fs-safe"],
       });
       fs.unlinkSync(path.join(root, "scripts/tsx.mjs"));
       const compiler = executable(
@@ -1101,7 +1101,7 @@ describe.skipIf(process.platform === "win32")("dist artifact ownership", () => {
           "prepare-extension-package-boundary-artifacts.mts",
           "compile-extension-boundary.mts",
         ],
-        { dependencies: ["tsx", "@o/fs-safe", "json5"] },
+        { dependencies: ["tsx", "@aurotrone/fs-safe", "json5"] },
       );
       write(root, "tsconfig.json", "{}");
       write(

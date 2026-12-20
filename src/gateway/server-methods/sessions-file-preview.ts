@@ -13,7 +13,7 @@ import {
 import {
   MANAGED_TAILSCALE_SANDBOX_UNAVAILABLE,
   resolveSandboxOrigin,
-  usesClawSandbox,
+  usesAuroSandbox,
 } from "../sandbox-view.js";
 import {
   analyzeSessionHtmlPreview,
@@ -127,7 +127,7 @@ export async function respondSessionFilePreview({
     } satisfies SessionsFilesPreviewResult);
     return;
   }
-  if (usesClawSandbox(options.client)) {
+  if (usesAuroSandbox(options.client)) {
     unsupported();
     return;
   }

@@ -12,7 +12,7 @@ const pendingKey = "o.control.serverPrefs.pending.v1:" + scope + ":profile:a";
 const group = { id: "first", label: "First", sessionKeys: ["agent:main:saved"] };
 const stableSettings = {
   gatewayUrl: scope,
-  theme: "claw",
+  theme: "auro",
   themeMode: "light",
   fontUi: "geist",
   chatShowThinking: true,
@@ -173,7 +173,7 @@ it("defaults the Talk chime preferences on for stable settings and keeps explici
 });
 
 const v20261108Settings =
-  '{"gatewayUrl":"wss://gateway.example","theme":"claw","themeMode":"light","chatShowThinking":true,"chatShowToolCalls":true,"chatPersistCommentary":true,"navWidth":320,"sidebarAgentsMode":"chip","navigationByProfile":{},"sessionsByGateway":{"wss://gateway.example":{"sessionKey":"main","lastActiveSessionKey":"main"}},"locale":"de"}';
+  '{"gatewayUrl":"wss://gateway.example","theme":"auro","themeMode":"light","chatShowThinking":true,"chatShowToolCalls":true,"chatPersistCommentary":true,"navWidth":320,"sidebarAgentsMode":"chip","navigationByProfile":{},"sessionsByGateway":{"wss://gateway.example":{"sessionKey":"main","lastActiveSessionKey":"main"}},"locale":"de"}';
 
 it("loads settings saved by v2026.11.8 with Talk chimes on, and keeps a later opt-out", () => {
   localStorage.removeItem(pendingKey);

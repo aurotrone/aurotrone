@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import { createPluginToolAllowlist } from "../plugins/tool-grant-allowlist.js";

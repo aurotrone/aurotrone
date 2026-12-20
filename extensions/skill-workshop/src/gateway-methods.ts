@@ -7,7 +7,7 @@ import {
   validateSkillsWorkshopRestoreParams,
   validateSkillsWorkshopUndoParams,
   type ValidationError,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { listAgentIds, resolveDefaultAgentId } from "o/plugin-sdk/agent-scope-runtime";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import {

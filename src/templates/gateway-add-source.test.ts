@@ -18,12 +18,12 @@ it("snapshots and retains only canonical local project content without claiming 
     JSON.stringify({
       name: "@fixture/local-template",
       version: "1.0.0",
-      aurotrone: { template: "CLAW.md" },
+      aurotrone: { template: "AURO.md" },
     }),
   );
   const manifest =
     "---\nschemaVersion: 1\nagent: { id: local-template }\n---\nLocal instructions.\n";
-  await writeFile(join(project, "CLAW.md"), manifest);
+  await writeFile(join(project, "AURO.md"), manifest);
   await writeFile(join(project, "private.txt"), "not selected");
   const result = await withResolvedTemplateAddSource({
     coordinate: { kind: "local", path: project },
@@ -35,10 +35,10 @@ it("snapshots and retains only canonical local project content without claiming 
         trustWarning: expect.stringContaining("not published to or scanned"),
       });
       expect(trust).not.toHaveProperty("trustRecord");
-      await writeFile(join(project, "CLAW.md"), manifest + "Changed after build.");
+      await writeFile(join(project, "AURO.md"), manifest + "Changed after build.");
       const retained = await persist();
       expect(retained.source.integrity).toBe(source.source.integrity);
-      expect(await readFile(join(retained.source.packageRoot, "CLAW.md"), "utf8")).toBe(manifest);
+      expect(await readFile(join(retained.source.packageRoot, "AURO.md"), "utf8")).toBe(manifest);
       await expect(
         readFile(join(retained.source.packageRoot, "private.txt")),
       ).rejects.toMatchObject({ code: "ENOENT" });
@@ -65,11 +65,11 @@ async function uploadFixture(extra = "") {
     JSON.stringify({
       name: "@fixture/upload-template",
       version: "1.0.0",
-      aurotrone: { template: "CLAW.md" },
+      aurotrone: { template: "AURO.md" },
     }),
   );
   await writeFile(
-    join(root, "CLAW.md"),
+    join(root, "AURO.md"),
     `---\nschemaVersion: 1\nagent: { id: upload-template }\n${extra}---\nUploaded instructions.\n`,
   );
   const archive = join(dirs.make("upload-archive-"), "template.tgz");
@@ -87,7 +87,7 @@ it("discloses local review text from the exact archive while keeping unselected 
   await writeFile(join(root, "private.txt"), "not selected");
   tar.createSync({ cwd: root, file: archive, gzip: true, prefix: "package" }, [
     "package.json",
-    "CLAW.md",
+    "AURO.md",
   ]);
   const bytes = await readFile(archive);
   const plan = await planTemplateAddForGateway({
@@ -105,7 +105,7 @@ it("discloses local review text from the exact archive while keeping unselected 
   });
   expect(JSON.stringify(plan)).not.toContain("dummy-value");
   expect(plan.reviewFiles).toEqual([
-    { path: "CLAW.md#body", content: "Uploaded instructions.\n", workspacePaths: ["SOUL.md"] },
+    { path: "AURO.md#body", content: "Uploaded instructions.\n", workspacePaths: ["SOUL.md"] },
   ]);
   expect(plan.manifestDisclosure?.source.integrity).toBe(
     "sha256:" + createHash("sha256").update(bytes).digest("hex"),
@@ -118,7 +118,7 @@ it("keeps exact uploaded bytes and identity through preview and retained apply",
   const stateDir = dirs.make("upload-state-");
   tar.createSync({ cwd: root, file: archive, gzip: false, prefix: "package" }, [
     "package.json",
-    "CLAW.md",
+    "AURO.md",
   ]);
   await writeFile(archive, gzipSync(await readFile(archive)));
   const bytes = await readFile(archive);
@@ -144,7 +144,7 @@ it("keeps exact uploaded bytes and identity through preview and retained apply",
           await expect(persist()).rejects.toThrow("preview cannot persist");
         } else {
           const retained = await persist();
-          expect(await readFile(join(retained.source.packageRoot, "CLAW.md"), "utf8")).toContain(
+          expect(await readFile(join(retained.source.packageRoot, "AURO.md"), "utf8")).toContain(
             "Uploaded instructions",
           );
           expect(await readFile(join(stateDir, "templates", "sources", `${digest}.tgz`))).toEqual(
@@ -168,7 +168,7 @@ it.each(["!!!!", "YWJj", "", "A".repeat(1398108), Buffer.alloc(1048577).toString
         run: async () => undefined,
       }),
     ).rejects.toMatchObject({
-      name: "ClawHubSourceError",
+      name: "AuroHubSourceError",
       code: "template_upload_invalid",
       message: expect.stringContaining("valid .tgz Template project"),
     });
@@ -182,13 +182,13 @@ it.each(["symlink", "hardlink", "traversal", "expanded-size", "invalid-project"]
   "rejects unsafe uploaded archives: %s",
   async (kind) => {
     const { root, archive } = await uploadFixture();
-    const files = ["package.json", "CLAW.md"];
+    const files = ["package.json", "AURO.md"];
     if (kind === "symlink") {
-      await symlink("CLAW.md", join(root, "link"));
+      await symlink("AURO.md", join(root, "link"));
       files.push("link");
     }
     if (kind === "hardlink") {
-      await link(join(root, "CLAW.md"), join(root, "link"));
+      await link(join(root, "AURO.md"), join(root, "link"));
       files.push("link");
     }
     if (kind === "expanded-size") {
@@ -218,7 +218,7 @@ it.each(["symlink", "hardlink", "traversal", "expanded-size", "invalid-project"]
           throw new Error("unsafe archive reached lifecycle");
         },
       }),
-    ).rejects.toMatchObject({ name: "ClawHubSourceError", code: "template_upload_invalid" });
+    ).rejects.toMatchObject({ name: "AuroHubSourceError", code: "template_upload_invalid" });
     expect(onStage.mock.calls.at(-1)?.[0]).toBe(
       kind === "invalid-project" ? "upload_validation" : "upload_extraction",
     );

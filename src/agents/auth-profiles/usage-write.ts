@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import type { Result } from "@o/normalization-core/result";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { cloneEnvWithPlatformSemantics } from "../../config/config-env-vars.js";
 import { resolveStateDir } from "../../config/paths.js";
 import { runtimeProcessEntrypoints } from "../../infra/runtime-process-entrypoints.js";

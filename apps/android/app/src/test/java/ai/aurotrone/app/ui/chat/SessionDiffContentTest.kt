@@ -2,7 +2,7 @@ package ai.o.app.ui.chat
 
 import ai.o.app.chat.SessionDiffFile
 import ai.o.app.chat.SessionDiffSnapshot
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.ClipboardManager
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -54,7 +54,7 @@ class SessionDiffContentTest {
     val snapshot = snapshot()
     val files = prepareSessionDiffFiles(snapshot)
     composeRule.setContent {
-      ClawDesignTheme(dark = dark.value) {
+      AuroDesignTheme(dark = dark.value) {
         SessionDiffContent(snapshot, files, false, null, {}, {}, Modifier.fillMaxSize(), {})
       }
     }
@@ -108,7 +108,7 @@ class SessionDiffContentTest {
       )
     val files = prepareSessionDiffFiles(snapshot)
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         SessionDiffContent(snapshot, files, false, null, {}, {}, Modifier.fillMaxSize(), {})
       }
     }
@@ -188,7 +188,7 @@ class SessionDiffContentTest {
     val snapshot = snapshot()
     val files = prepareSessionDiffFiles(snapshot)
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         SessionDiffContent(
           snapshot,
           files,
@@ -231,7 +231,7 @@ class SessionDiffContentTest {
     val error = mutableStateOf<String?>(null)
     var retries = 0
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         SessionDiffContent(
           null,
           emptyList(),
@@ -263,7 +263,7 @@ class SessionDiffContentTest {
     val files = prepareSessionDiffFiles(snapshot)
     val references = mutableListOf<String>()
     composeRule.setContent {
-      ClawDesignTheme(dark = dark.value) {
+      AuroDesignTheme(dark = dark.value) {
         SessionDiffContent(
           snapshot,
           files,
@@ -402,7 +402,7 @@ class SessionDiffContentTest {
     val files = prepareSessionDiffFiles(snapshot)
     val references = mutableListOf<String>()
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         SessionDiffContent(
           snapshot,
           files,
@@ -447,7 +447,7 @@ class SessionDiffContentTest {
     val files = prepareSessionDiffFiles(snapshot)
     val dark = mutableStateOf(false)
     composeRule.setContent {
-      ClawDesignTheme(dark = dark.value) {
+      AuroDesignTheme(dark = dark.value) {
         SessionDiffContent(snapshot, files, false, null, {}, {}, Modifier.fillMaxSize().padding(bottom = 200.dp), {})
       }
     }

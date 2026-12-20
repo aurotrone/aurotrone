@@ -23,7 +23,7 @@ describeLive("SenseAudio live", () => {
     await withTempDir("o-senseaudio-live-", async (tempDir) => {
       const aiffPath = path.join(tempDir, "speech.aiff");
       const mp3Path = path.join(tempDir, "speech.mp3");
-      const sayResult = spawnSync("say", ["-o", aiffPath, "open claw live transcription test"], {
+      const sayResult = spawnSync("say", ["-o", aiffPath, "open auro live transcription test"], {
         encoding: "utf8",
       });
       expect(sayResult.status).toBe(0);

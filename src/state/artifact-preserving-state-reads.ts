@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { isPathInside } from "@o/fs-safe/path";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPathInside } from "@aurotrone/fs-safe/path";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { withStateDatabaseColdAdmissionAsync } from "../infra/gateway-state-owner-cold-admission.js";
 import {
   throwSqliteLifecycleErrors,

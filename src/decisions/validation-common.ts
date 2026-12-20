@@ -1,5 +1,5 @@
 import { isProxy } from "node:util/types";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export const decisionJsonLimits = { maxBytes: 1_048_576, maxNodes: 20_000, maxDepth: 32 };
 

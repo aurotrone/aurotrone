@@ -1,4 +1,4 @@
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { compileGlobPatterns, matchesAnyGlobPattern } from "../agents/glob-pattern.js";
 import {
   DEFAULT_PLUGIN_TOOLS_ALLOWLIST_ENTRY,

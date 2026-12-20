@@ -23,7 +23,7 @@ async function prepareMessageReadPlugin(root: string): Promise<string> {
   const pluginDir = path.join(bundledDir, "discord");
   await writeCliPluginFixture(
     pluginDir,
-    "@o/discord",
+    "@aurotrone/discord",
     { id: "discord", channels: ["discord"] },
     `const plugin = {
   id: "discord",

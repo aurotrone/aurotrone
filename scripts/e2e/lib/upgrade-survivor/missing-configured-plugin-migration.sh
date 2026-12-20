@@ -11,15 +11,15 @@ run_missing_configured_plugin_migration() {
   mkdir -p "$fixture_root"
   rm -f "$port_file"
   phase configure-missing-plugin-registry configure_plugin_registry
-  phase configure-missing-plugin-clawhub configure_clawhub_fixture
-  node "$helper" serve "$port_file" "$NPM_CONFIG_REGISTRY" "$AUROTRONE_CLAWHUB_URL" \
+  phase configure-missing-plugin-aurohub configure_aurohub_fixture
+  node "$helper" serve "$port_file" "$NPM_CONFIG_REGISTRY" "$AUROTRONE_AUROHUB_URL" \
     >"$fixture_root/registry.log" 2>&1 &
   missing_plugin_registry_pid="$!"
   wait_for_fixture_port "$missing_plugin_registry_pid" "$port_file" "$fixture_root/registry.log" "missing Codex registry"
   export NPM_CONFIG_REGISTRY="$(node -p 'require(process.argv[1]).npm' "$port_file")"
   export npm_config_registry="$NPM_CONFIG_REGISTRY"
   export BUN_CONFIG_REGISTRY="$NPM_CONFIG_REGISTRY"
-  export AUROTRONE_CLAWHUB_URL="$(node -p 'require(process.argv[1]).clawhub' "$port_file")"
+  export AUROTRONE_AUROHUB_URL="$(node -p 'require(process.argv[1]).aurohub' "$port_file")"
   export AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_URL="$NPM_CONFIG_REGISTRY"
 
 

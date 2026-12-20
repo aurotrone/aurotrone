@@ -1,4 +1,4 @@
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import {
   resolveSqliteReadScope,
   toDatabaseOptions,

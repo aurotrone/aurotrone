@@ -1,4 +1,4 @@
-import { asNullableRecord, readStringField } from "@o/normalization-core/record-coerce";
+import { asNullableRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
 import type { JSX } from "@solidjs/web";
 import { For, Show, createMemo, createSignal, createUniqueId } from "solid-js";
 import { GENERATED_BUNDLED_CHANNEL_IDS } from "../../../src/channels/bundled-channel-ids.generated.ts";

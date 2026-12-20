@@ -1,9 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
 import path from "node:path";
-import { root, type Root } from "@o/fs-safe";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { err, ok } from "@o/normalization-core/result";
+import { root, type Root } from "@aurotrone/fs-safe";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, ok } from "@aurotrone/normalization-core/result";
 import { z } from "zod";
 import { withExistingOStateDatabaseArtifactPreservingReadOnlyAsync } from "../state/o-state-db-readonly.js";
 import { tableExists } from "../state/o-state-db-schema-helpers.js";

@@ -5,7 +5,7 @@ import {
   runOCrablineProviderReadiness,
   startOCrablineAdapter,
   type OCrablineChannelDriverSelection,
-} from "@o/crabline";
+} from "@aurotrone/crabline";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import {
   buildQaTarget as buildQaConversationTarget,
@@ -123,7 +123,7 @@ export async function createQaCrablineTransportAdapter(params: {
       selection: params.selection,
     });
     if (adapter.manifest.provider === "whatsapp") {
-      const { createWhatsAppQaAuthState } = await import("@o/whatsapp/api.js");
+      const { createWhatsAppQaAuthState } = await import("@aurotrone/whatsapp/api.js");
       whatsappAuthDir = await createWhatsAppQaAuthState({
         parentDir: resolvePreferredOTmpDir(),
         selfJid: adapter.manifest.selfJid,

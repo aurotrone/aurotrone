@@ -1,4 +1,4 @@
-import { buildControlUiFocusPath } from "@o/session-url-contract";
+import { buildControlUiFocusPath } from "@aurotrone/session-url-contract";
 import { merge } from "solid-js";
 import type { GatewaySessionRow } from "../../api/types.ts";
 import { availableLinkReaders } from "../../app/link-reader-routing.ts";

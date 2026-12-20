@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { validateToolCall } from "@o/llm-core/validation";
+import { validateToolCall } from "@aurotrone/llm-core/validation";
 import { normalizeToolParameterSchema } from "./agent-tools-parameter-schema.js";
 
 let metadata: Record<string, unknown> = { type: "string" };

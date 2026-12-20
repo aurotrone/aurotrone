@@ -477,7 +477,7 @@ describe("server-runtime-services", () => {
       recovery.deliver({
         cfg: {},
         channel: "reef",
-        to: "reef:molty",
+        to: "reef:auro",
         payloads: [{ text: "hello" }],
         conversationDeliveryAttemptAuthority: {
           agentId: "main",

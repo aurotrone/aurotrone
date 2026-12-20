@@ -46,7 +46,7 @@ import {
   writeTarball,
 } from "./prepublish-plugin-registry.fixture.js";
 
-const PACKAGE_NAME = "@o/discord";
+const PACKAGE_NAME = "@aurotrone/discord";
 const SCRIPT = path.resolve("scripts/prepublish-plugin-registry-artifact.mjs");
 const BUILD_AND_PACK = path.resolve("scripts/lib/plugin-npm-build-and-pack.mts");
 const registryTempDirs = useAutoCleanupTempDirTracker(afterEach);
@@ -126,7 +126,7 @@ function createRegistry(
 function preparedBundleFixture(repoRoot: string, sourceSha: string) {
   const preparedBundleDir = path.join(repoRoot, "prepared-bundle");
   mkdirSync(preparedBundleDir);
-  const entries = ["aurotrone", "@o/ai", "@o/gateway-protocol"].map((name) => {
+  const entries = ["aurotrone", "@aurotrone/ai", "@aurotrone/gateway-protocol"].map((name) => {
     const tarballName = `${name.replace(/^@/u, "").replace("/", "-")}.tgz`;
     const tarballPath = path.join(preparedBundleDir, tarballName);
     writeTarball(path.join(repoRoot, "prepared-staging"), tarballPath, name);
@@ -168,7 +168,7 @@ describe("prepublish plugin registry artifact", () => {
   });
 
   it("builds distinct runtimes in bounded serial batches and restores each source", async () => {
-    const names = ["alpha", "beta", "gamma", "delta", "epsilon"].map((id) => `@o/${id}`);
+    const names = ["alpha", "beta", "gamma", "delta", "epsilon"].map((id) => `@aurotrone/${id}`);
     const source = cliFixture(names, "batch");
     const directories = names.map((name) =>
       path.join(source.repoRoot, "extensions", name.split("/")[1]!),
@@ -193,7 +193,7 @@ describe("prepublish plugin registry artifact", () => {
   });
 
   it("stops a batch at a failed build without packing later plugins or publishing a manifest", () => {
-    const names = ["alpha", "beta", "gamma"].map((id) => `@o/${id}`);
+    const names = ["alpha", "beta", "gamma"].map((id) => `@aurotrone/${id}`);
     const source = cliFixture(names, "batch");
     const directories = names.map((name) =>
       path.join(source.repoRoot, "extensions", name.split("/")[1]!),
@@ -275,7 +275,7 @@ describe("prepublish plugin registry artifact", () => {
     const lane = findLaneByName("npm-onboard-slack-candidate-channel-agent");
     expect(lane).toBeDefined();
     const requiredPackages = requiredPrepublishPluginPackagesForLanes([lane!]);
-    const expectedPackages = ["@o/codex", "@o/slack"];
+    const expectedPackages = ["@aurotrone/codex", "@aurotrone/slack"];
     const { repoRoot, sourceSha } = cliFixture(expectedPackages);
     const artifactDir = path.join(repoRoot, "artifact");
     const result = createRegistry({ repoRoot, sourceSha }, { requiredPackages });
@@ -364,14 +364,14 @@ describe("prepublish plugin registry artifact", () => {
   });
 
   it("extracts only required cross-OS companions from the validated registry", () => {
-    const paths = fixture([PACKAGE_NAME, "@o/feishu"]);
+    const paths = fixture([PACKAGE_NAME, "@aurotrone/feishu"]);
 
     expect(
-      resolveCrossOsPackageSet({ ...crossOsTuple(paths), requiredPackages: ["@o/feishu"] })
+      resolveCrossOsPackageSet({ ...crossOsTuple(paths), requiredPackages: ["@aurotrone/feishu"] })
         .companions,
     ).toEqual([
       {
-        name: "@o/feishu",
+        name: "@aurotrone/feishu",
         tarballPath: path.join(paths.artifactDir, "o-feishu-2026.8.1-beta.1.tgz"),
       },
     ]);
@@ -382,7 +382,7 @@ describe("prepublish plugin registry artifact", () => {
       resolveCrossOsRegistryDistTags([registryPackage("aurotrone", version)]);
     expect(tagged("2026.8.34")).toBe("extended-stable=2026.8.34");
     expect(tagged("2026.9.1")).toBeUndefined();
-    const codex = registryPackage("@o/codex", "2026.9.1", "/tmp/codex.tgz");
+    const codex = registryPackage("@aurotrone/codex", "2026.9.1", "/tmp/codex.tgz");
     expect(
       omitCrossOsCandidateRootPackage([codex, registryPackage("aurotrone", "2026.9.1")]),
     ).toEqual([codex]);
@@ -525,7 +525,7 @@ describe("prepublish plugin registry artifact", () => {
     duplicate.manifest.packages.push({ ...duplicate.manifest.packages[0]! });
     duplicate.writeManifest();
     expect(() =>
-      validate(duplicate, { requiredPackages: [PACKAGE_NAME, "@o/feishu"] }),
+      validate(duplicate, { requiredPackages: [PACKAGE_NAME, "@aurotrone/feishu"] }),
     ).toThrow("duplicate package");
   });
 
@@ -541,14 +541,14 @@ describe("prepublish plugin registry artifact", () => {
 
   it("rejects package identity and required-set mismatches", () => {
     const identity = fixture();
-    identity.manifest.packages[0]!.name = "@o/feishu";
+    identity.manifest.packages[0]!.name = "@aurotrone/feishu";
     identity.writeManifest();
-    expect(() => validate(identity, { requiredPackages: ["@o/feishu"] })).toThrow(
+    expect(() => validate(identity, { requiredPackages: ["@aurotrone/feishu"] })).toThrow(
       "tarball identity mismatch",
     );
 
     const required = fixture();
-    expect(() => validate(required, { requiredPackages: ["@o/feishu"] })).toThrow(
+    expect(() => validate(required, { requiredPackages: ["@aurotrone/feishu"] })).toThrow(
       "missing Docker-plan package",
     );
   });

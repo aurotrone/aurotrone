@@ -34,7 +34,7 @@ export function LibraryDialog(props: {
           if (props.editor) {
             void props.library.save();
           } else if (source) {
-            void props.library.importClawHub(current().importSlug, source.slug, source.version);
+            void props.library.importAuroHub(current().importSlug, source.slug, source.version);
           } else {
             void props.library.importFiles(current().importSelection);
           }

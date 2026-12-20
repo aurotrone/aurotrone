@@ -1,5 +1,5 @@
 import { StatementSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import type { SystemAgentChatParams } from "../../../packages/gateway-protocol/src/index.js";
 import { createSqliteAuditRecordStore } from "../../infra/sqlite-audit-record-store.js";

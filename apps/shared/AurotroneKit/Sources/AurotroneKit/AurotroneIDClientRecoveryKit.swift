@@ -7,7 +7,7 @@ struct OIDClientRecoveryContext: Sendable {
     }
 
     let role: Role
-    let clawID: String
+    let auroID: String
     let generation: String
     let rootPin: String
     let accountID: String
@@ -26,7 +26,7 @@ struct OIDClientRecoveryContext: Sendable {
     }
 
     var subject: [String: OIDCanonicalJSON] {
-        ["clawId": .string(self.clawID), "generation": .string(self.generation), "accountId": .string(self.accountID)]
+        ["auroId": .string(self.auroID), "generation": .string(self.generation), "accountId": .string(self.accountID)]
     }
 
     private var recoveryIdentity: [String: OIDCanonicalJSON] {
@@ -39,7 +39,7 @@ struct OIDClientRecoveryContext: Sendable {
     }
 
     private func kitSecret(from text: String) throws -> SymmetricKey {
-        let fields = [self.clawID, self.generation, self.rootPin, self.accountID]
+        let fields = [self.auroID, self.generation, self.rootPin, self.accountID]
         guard self.role != .node, fields.allSatisfy(Self.validField), text.utf16.count <= 8192 else {
             throw OIDNodeEnrollmentError.malformed
         }

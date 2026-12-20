@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import * as processIdentity from "@o/proc-safe/identity";
+import * as processIdentity from "@aurotrone/proc-safe/identity";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import * as processGroups from "../process/supervisor/service-child-group-ownership.js";
 import type { ManagedRun, SpawnInput } from "../process/supervisor/types.js";
@@ -14,8 +14,8 @@ import { launchdDurableSupervisor as supervisor } from "./bash-process-launchd.j
 const { spawn } = vi.hoisted(() => ({
   spawn: vi.fn<(input: SpawnInput) => Promise<ManagedRun>>(),
 }));
-vi.mock("@o/proc-safe/identity", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/proc-safe/identity")>();
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/proc-safe/identity")>();
   return {
     ...actual,
     isSupported: () => actual.isSupported(),

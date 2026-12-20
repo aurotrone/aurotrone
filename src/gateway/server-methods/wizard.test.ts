@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { setImmediate } from "node:timers/promises";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
-import { expectDefined } from "@o/normalization-core";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { WizardStartResult } from "../../../packages/gateway-protocol/src/schema/wizard.js";
 import { createDeferred } from "../../../test/helpers/promise.js";

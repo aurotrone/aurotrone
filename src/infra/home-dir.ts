@@ -4,7 +4,7 @@ import {
   normalizeHomeDirValue,
   resolveEffectiveHomeDir,
   resolveOsHomeDir,
-} from "@o/normalization-core/home-dir";
+} from "@aurotrone/normalization-core/home-dir";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { tryProcessCwd } from "./safe-cwd.js";
 

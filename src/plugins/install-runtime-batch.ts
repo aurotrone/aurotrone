@@ -1,6 +1,6 @@
 import fs from "node:fs";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ConfigReplaceResult } from "../config/mutate.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import type { OStateDatabaseOptions } from "../state/o-state-db.js";

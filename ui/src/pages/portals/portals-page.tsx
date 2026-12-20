@@ -1,4 +1,4 @@
-import type { ClosedPermanentPortal, PortalSummary } from "@o/gateway-protocol";
+import type { ClosedPermanentPortal, PortalSummary } from "@aurotrone/gateway-protocol";
 import type { JSX } from "@solidjs/web";
 import {
   Errored,

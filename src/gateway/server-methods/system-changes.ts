@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   ErrorCodes,
   errorShape,

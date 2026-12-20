@@ -5,7 +5,7 @@ import {
   createReplyPrefixContext,
 } from "o/plugin-sdk/channel-outbound";
 import { createChannelPairingController } from "o/plugin-sdk/channel-pairing";
-import type { OConfig as ClawdbotConfig } from "o/plugin-sdk/config-contracts";
+import type { OConfig as AurotroneConfig } from "o/plugin-sdk/config-contracts";
 import { parseStrictNonNegativeInteger } from "o/plugin-sdk/number-runtime";
 import { resolveSendableOutboundReplyParts } from "o/plugin-sdk/reply-payload";
 import type { RuntimeEnv } from "o/plugin-sdk/runtime";
@@ -32,7 +32,7 @@ import {
 import { getFeishuRuntime } from "./runtime.js";
 
 type HandleFeishuCommentEventParams = {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   accountId: string;
   runtime?: RuntimeEnv;
   event: FeishuDriveCommentNoticeEvent;
@@ -81,7 +81,7 @@ export async function handleFeishuCommentEvent(
     accountId: account.accountId,
   });
   const resolveCommentAuthorization = async (
-    candidateCfg: ClawdbotConfig,
+    candidateCfg: AurotroneConfig,
     mayPair: boolean,
     contextBinding?: Parameters<typeof resolveFeishuDmIngressAccess>[0]["contextBinding"],
   ) => {
@@ -145,7 +145,7 @@ export async function handleFeishuCommentEvent(
   }
 
   let effectiveCfg = params.cfg;
-  const currentCfg = core.config.current() as ClawdbotConfig;
+  const currentCfg = core.config.current() as AurotroneConfig;
   if (currentCfg !== effectiveCfg) {
     const currentAuthorization = await resolveCommentAuthorization(currentCfg, true);
     if (currentAuthorization.ingress.ingress.admission !== "dispatch") {
@@ -154,7 +154,7 @@ export async function handleFeishuCommentEvent(
     }
     effectiveCfg = currentCfg;
   }
-  const resolveRoute = (cfg: ClawdbotConfig) =>
+  const resolveRoute = (cfg: AurotroneConfig) =>
     core.channel.routing.resolveAgentRoute({
       cfg,
       channel: "feishu",

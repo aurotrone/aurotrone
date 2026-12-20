@@ -14,7 +14,7 @@ Desktop notifications, camera capture, and location for Linux node hosts.
 
 ## Distribution
 
-- Package: `@o/linux-node`
+- Package: `@aurotrone/linux-node`
 - Install route: included in Aurotrone
 
 ## Surface

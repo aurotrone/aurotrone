@@ -14,8 +14,8 @@ Aurotrone Anthropic Vertex provider plugin for Claude models on Google Vertex AI
 
 ## Distribution
 
-- Package: `@o/anthropic-vertex-provider`
-- Install route: npm or ClawHub: `@o/anthropic-vertex-provider`
+- Package: `@aurotrone/anthropic-vertex-provider`
+- Install route: npm or AuroHub: `@aurotrone/anthropic-vertex-provider`
 
 ## Surface
 

@@ -1,6 +1,6 @@
 package ai.o.app.ui.chat
 
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -19,7 +19,7 @@ class ChatComposerMicButtonTest {
   fun micButtonIsNamedForScreenReaders() {
     val state = mutableStateOf<ChatDictationState>(ChatDictationState.Idle)
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         ChatComposerMicButton(
           dictationState = state.value,
           dictationEnabled = true,

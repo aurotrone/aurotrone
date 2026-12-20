@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
 export function formatAgentRuntimeLabel(agentRuntime?: { id?: string; fallback?: string }): string {
   const id = normalizeOptionalString(agentRuntime?.id) ?? "-";

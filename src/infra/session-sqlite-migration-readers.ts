@@ -3,8 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { TextDecoder } from "node:util";
-import { safeStatSync } from "@o/fs-safe/path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { safeStatSync } from "@aurotrone/fs-safe/path";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   classifySessionFileEntry,
   migrateSessionFileEntryToCurrentVersion,

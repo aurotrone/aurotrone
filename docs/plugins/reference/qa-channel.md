@@ -14,7 +14,7 @@ Aurotrone QA synthetic channel plugin.
 
 ## Distribution
 
-- Package: `@o/qa-channel`
+- Package: `@aurotrone/qa-channel`
 - Install route: source checkout only
 
 ## Surface

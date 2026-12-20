@@ -14,8 +14,8 @@ Aurotrone Twitch channel plugin for chat and moderation workflows.
 
 ## Distribution
 
-- Package: `@o/twitch`
-- Install route: npm or ClawHub: `@o/twitch`
+- Package: `@aurotrone/twitch`
+- Install route: npm or AuroHub: `@aurotrone/twitch`
 
 ## Surface
 

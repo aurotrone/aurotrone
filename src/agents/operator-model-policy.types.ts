@@ -1,4 +1,4 @@
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 
 export type PreparedOperatorModelPolicy = Readonly<{
   models: readonly ProviderModelRef[];

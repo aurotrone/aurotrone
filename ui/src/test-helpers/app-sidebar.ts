@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { flush } from "solid-js";
 import { onTestFinished, vi } from "vitest";
 import type {
@@ -667,7 +667,7 @@ export const TWO_AGENTS = {
   defaultId: "main",
   mainKey: "main",
   scope: "per-sender",
-  agents: [{ id: "main", identity: { name: "Molty" } }, { id: "research" }],
+  agents: [{ id: "main", identity: { name: "Auro" } }, { id: "research" }],
 } as AgentsListResult;
 
 export { manyAgents } from "./app-sidebar-setup.ts";

@@ -410,7 +410,7 @@ function publicationFixture() {
       plugins: [],
       pluginsTruncated: false,
       workflowRef: PUBLISH_REF,
-      clawHubWorkflowRef: PUBLISH_REF,
+      auroHubWorkflowRef: PUBLISH_REF,
     },
     verification: "failure",
     currentStage: "pluginNpm",
@@ -420,11 +420,11 @@ function publicationFixture() {
       coreNpm: stage("success", "observed"),
       postpublish: stage("success"),
       pluginNpm: stage("failure"),
-      clawHub: stage(),
+      auroHub: stage(),
       fullReleaseValidation: stage(),
       pluginNpmRun: stage(),
-      pluginClawHubRun: stage(),
-      pluginClawHubBootstrap: stage("skipped"),
+      pluginAuroHubRun: stage(),
+      pluginAuroHubBootstrap: stage("skipped"),
       oNpm: stage(),
       npmTelegram: stage("skipped"),
       evidence: stage(),
@@ -436,8 +436,8 @@ function publicationFixture() {
         "fullReleaseValidation",
         "oNpm",
         "pluginNpm",
-        "pluginClawHub",
-        "pluginClawHubBootstrap",
+        "pluginAuroHub",
+        "pluginAuroHubBootstrap",
         "npmTelegram",
       ].map((name) => [
         name,
@@ -835,9 +835,9 @@ describe("publication status real CLI", () => {
     if (kind === "truncated packages") {
       Object.assign(fixture.diagnostic.stages.pluginNpm, {
         packages: [
-          { name: "@o/first", state: "success", publication: "observed", error: null },
+          { name: "@aurotrone/first", state: "success", publication: "observed", error: null },
           {
-            name: "@o/second",
+            name: "@aurotrone/second",
             state: "failure",
             publication: "unknown",
             error: { class: "registry-not-visible", status: 1 },
@@ -1338,16 +1338,16 @@ describe("publication status real CLI", () => {
   );
 
   it.each(["main", "foreign", null])(
-    "binds normal ClawHub dispatches to their recorded child ref %s",
+    "binds normal AuroHub dispatches to their recorded child ref %s",
     async (childRef) => {
       const fixture = publicationFixture();
-      const parentRef = childRef === null ? PUBLISH_REF : "tideclaw/alpha/fixture";
+      const parentRef = childRef === null ? PUBLISH_REF : "tideauro/alpha/fixture";
       const fullRef = `refs/${childRef === null ? "tags" : "heads"}/${parentRef}`;
       fixture.publisher.head_branch = parentRef;
       fixture.publisher.path = `${PUBLISH_PATH}@${fullRef}`;
       fixture.diagnostic.context.suppliedToolingRef = fullRef;
       if (childRef !== null) {
-        fixture.diagnostic.selection.clawHubWorkflowRef = "main";
+        fixture.diagnostic.selection.auroHubWorkflowRef = "main";
       }
       const result = await runPublicationCli(fixture, undefined, async (responses, artifact) => {
         await artifact(4, fixture.publisher, "o-release-children-88-1", "dispatch.json", {
@@ -1360,8 +1360,8 @@ describe("publication status real CLI", () => {
           toolingFullRef: fullRef,
           toolingSha: PUBLISH_SHA,
           candidateSha: TARGET_SHA,
-          normalClawHubRunId: childRef === null ? null : "909",
-          normalClawHubRunAttempt: childRef === null ? null : "1",
+          normalAuroHubRunId: childRef === null ? null : "909",
+          normalAuroHubRunAttempt: childRef === null ? null : "1",
         });
         if (childRef !== null) {
           responses[`repos/${REPOSITORY}/actions/runs/909`] = {
@@ -1369,11 +1369,11 @@ describe("publication status real CLI", () => {
             id: 909,
             workflow_id: 9090,
             head_branch: childRef,
-            path: ".github/workflows/plugin-clawhub-release.yml",
+            path: ".github/workflows/plugin-aurohub-release.yml",
           };
           responses[`repos/${REPOSITORY}/actions/workflows/9090`] = {
             id: 9090,
-            path: ".github/workflows/plugin-clawhub-release.yml",
+            path: ".github/workflows/plugin-aurohub-release.yml",
           };
         }
       });
@@ -1381,12 +1381,12 @@ describe("publication status real CLI", () => {
       const publication = JSON.parse(result.stdout).publication;
       expect(publication.relationship.status).toBe("verified");
       expect(publication.dispatches[0]).toMatchObject({
-        scope: "normal-clawhub",
+        scope: "normal-aurohub",
         state: childRef === null ? "not-dispatched" : "acknowledged",
       });
       expect(publication.surfaces.pluginNpm.selection).toBe("unknown");
       if (childRef === "main") {
-        expect(publication.surfaces.clawHub.children[0]).toMatchObject({
+        expect(publication.surfaces.auroHub.children[0]).toMatchObject({
           runId: "909",
           workflowRef: "main",
           workflowSha: PUBLISH_SHA,
@@ -1701,7 +1701,7 @@ describe("publication status real CLI", () => {
         fixture.diagnostic.stages.pluginNpm,
         "packages",
         Array.from({ length: 256 }, (_, index) => ({
-          name: `@o/fixture-${index}`,
+          name: `@aurotrone/fixture-${index}`,
           state: "success",
           publication: "observed",
           error: null,
@@ -1762,7 +1762,7 @@ describe("publication status real CLI", () => {
         expect(publication.surfaces.pluginNpm.packages).toHaveLength(4);
         expect(publication.surfaces.pluginNpm.packagesOmitted).toBe(252);
         expect(publication.surfaces.pluginNpm.packages[0]).toMatchObject({
-          name: "@o/fixture-0",
+          name: "@aurotrone/fixture-0",
           state: "success",
           publication: "observed",
         });

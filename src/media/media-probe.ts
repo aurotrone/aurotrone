@@ -1,10 +1,10 @@
-import type { MediaKind } from "@o/media-core/constants";
+import type { MediaKind } from "@aurotrone/media-core/constants";
 import {
   asPositiveSafeInteger as parsePositiveInteger,
   asSafeIntegerInRange,
-} from "@o/normalization-core/number-coercion";
-import { asOptionalRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { openLocalFileSafely } from "../infra/fs-safe.js";
 import {
   bindCommandStdinFile,

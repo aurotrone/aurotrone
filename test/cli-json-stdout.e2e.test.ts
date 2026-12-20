@@ -121,9 +121,9 @@ describe("cli json stdout contract", () => {
   it("keeps `update status --json` stdout parseable even with legacy doctor preflight inputs", async () => {
     await withTempHome(
       async (tempHome) => {
-        const legacyDir = path.join(tempHome, ".clawdbot");
+        const legacyDir = path.join(tempHome, ".aurotrone");
         await fs.mkdir(legacyDir, { recursive: true });
-        await fs.writeFile(path.join(legacyDir, "clawdbot.json"), "{}", "utf8");
+        await fs.writeFile(path.join(legacyDir, "aurotrone.json"), "{}", "utf8");
 
         const result = runBuiltCli(tempHome, ["update", "status", "--json", "--timeout", "1"]);
 
@@ -430,7 +430,7 @@ describe("cli json stdout contract", () => {
 
   it.each([
     { name: "qr", command: ["qr"] },
-    { name: "clawbot qr", command: ["clawbot", "qr"] },
+    { name: "aurobot qr", command: ["aurobot", "qr"] },
   ])("renders conflicting $name options as one canonical JSON document", async (testCase) => {
     await withTempHome(
       async (tempHome) => {
@@ -465,7 +465,7 @@ describe("cli json stdout contract", () => {
 
   it.each([
     { name: "qr", command: ["qr"] },
-    { name: "clawbot qr", command: ["clawbot", "qr"] },
+    { name: "aurobot qr", command: ["aurobot", "qr"] },
   ])("keeps combined $name output flags as one JSON document on stdout", async ({ command }) => {
     await withTempHome(
       async (tempHome) => {

@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net";
 import { setImmediate as yieldImmediate } from "node:timers/promises";
 import { promisify } from "node:util";
 import { constants, createDeflateRaw, deflateRawSync } from "node:zlib";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { ClientOptions } from "ws";
 import * as Ws from "../../../packages/gateway-client/src/websocket.test-support.js";

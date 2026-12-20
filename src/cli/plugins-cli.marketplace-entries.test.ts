@@ -277,10 +277,10 @@ describe("plugins marketplace refresh", () => {
   it("rejects a pinned refresh when the feed falls back", async () => {
     loadFeed.mockResolvedValue({
       source: "bundled-fallback",
-      entries: [{ name: "@o/acpx" }],
+      entries: [{ name: "@aurotrone/acpx" }],
       error: "hosted catalog feed checksum mismatch: expected sha256:expected",
       metadata: {
-        url: "https://clawhub.ai/v1/feeds/plugins",
+        url: "https://aurohub.ai/v1/feeds/plugins",
         status: 200,
         checksum: "sha256:actual",
       },

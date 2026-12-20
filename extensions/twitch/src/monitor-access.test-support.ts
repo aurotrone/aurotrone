@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createPluginRuntimeMock } from "o/plugin-sdk/channel-test-helpers";
 import { vi } from "vitest";
 import { monitorTwitchProvider } from "./monitor.js";

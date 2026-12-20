@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { readRootStructuredFileSync } from "@o/fs-safe/json";
+import { readRootStructuredFileSync } from "@aurotrone/fs-safe/json";
 import { collectStandaloneDoctorCaptures } from "../infra/doctor-capture-retention.js";
 import { hasErrnoCode, isMissingPathError } from "../infra/errno.js";
 import { formatErrorMessage } from "../infra/errors.js";

@@ -53,7 +53,7 @@ const files = {
 };
 const dependencies = {
   owner: {
-    "@o/normalization-core/record-coerce": "record",
+    "@aurotrone/normalization-core/record-coerce": "record",
     "./sqlite-lifecycle-errors.js": "errors",
   },
 };

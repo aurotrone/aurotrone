@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import os from "node:os";
-import { normalizeOptionalString as normalizeOptionalPathInput } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as normalizeOptionalPathInput } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeOptionalSecretInput } from "../utils/normalize-secret-input.js";
 import type { ProviderAuthEvidence } from "./provider-env-vars.js";
 

@@ -3,9 +3,9 @@ import type {
   AcpSessionRuntimeOptions,
   SessionAcpIdentity,
   SessionAcpMeta,
-} from "@o/acp-core/types";
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString, type FastMode } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/acp-core/types";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString, type FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type {
   SessionEntryArchiveReason,
   SessionRow,
@@ -519,7 +519,7 @@ export type InternalSessionEntryCore = Omit<SessionEntryCore, "forkSource"> & {
   pendingFirstRunWelcome?: {
     locale: import("../../shared/control-ui-locale.js").Locale;
     agentName: string;
-    cards: import("../../shared/clawhub-recommendations.js").ClawHubRecommendation[];
+    cards: import("../../shared/aurohub-recommendations.js").AuroHubRecommendation[];
   };
   titleFallbackReady?: true;
   skillLibraryAuthoringPresentation?: SavedSkillPresentation;

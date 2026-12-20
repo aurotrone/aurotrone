@@ -1,9 +1,9 @@
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { listAgentEntriesWithSource, readAgentRosterProperty } from "../agents/agent-roster.js";
 import { resolveConfiguredProviderFallback } from "../agents/configured-provider-fallback.js";
 import { splitTrailingAuthProfile } from "../agents/model-ref-profile.js";

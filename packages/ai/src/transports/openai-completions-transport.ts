@@ -5,8 +5,8 @@ import type {
   Model,
   SimpleStreamOptions,
   StreamFn,
-} from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type OpenAI from "openai";
 import type { ChatCompletion, ChatCompletionChunk } from "openai/resources/chat/completions.js";
 import { getEnvApiKey } from "../env-api-keys.js";

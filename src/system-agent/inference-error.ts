@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { formatErrorMessage } from "../infra/errors.js";
 
 type SystemAgentInferenceStage = "agent-turn" | "planner" | "conversation";

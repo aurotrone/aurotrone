@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { safeFileURLToPath } from "@o/fs-safe/advanced";
-import { isInboundPathAllowed } from "@o/media-core/inbound-path-policy";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { safeFileURLToPath } from "@aurotrone/fs-safe/advanced";
+import { isInboundPathAllowed } from "@aurotrone/media-core/inbound-path-policy";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { resolveSessionAgentId } from "../../agents/agent-scope.js";
 import { assertSandboxPath } from "../../agents/sandbox-paths.js";
 import { resolveSandboxConfigForAgent } from "../../agents/sandbox/config.js";

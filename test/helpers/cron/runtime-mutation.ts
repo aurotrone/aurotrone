@@ -1,6 +1,6 @@
 import { deserialize } from "node:v8";
 import { Worker } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { vi } from "vitest";
 import * as cronStore from "../../../src/cron/store.js";
 import { cronStoreKey } from "../../../src/cron/store/key.js";

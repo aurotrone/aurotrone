@@ -122,7 +122,7 @@ async function main(): Promise<void> {
         await copyWorkerNativeArchiveCache(
           repoRoot,
           baseRoot,
-          path.join(baseRoot, "node_modules/@o/fs-safe/package.json"),
+          path.join(baseRoot, "node_modules/@aurotrone/fs-safe/package.json"),
           {
             optional: true,
           },

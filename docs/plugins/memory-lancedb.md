@@ -18,7 +18,7 @@ a memory store outside the default built-in memory backend.
 ## Installation
 
 ```bash
-aurotrone plugins install @o/memory-lancedb
+aurotrone plugins install @aurotrone/memory-lancedb
 ```
 
 The plugin is published to npm; it is not bundled into the Aurotrone runtime

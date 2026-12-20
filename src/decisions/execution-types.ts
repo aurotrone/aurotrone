@@ -1,4 +1,4 @@
-import type { ModelDecisionCapabilities } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelDecisionCapabilities } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { DecisionEntry, DecisionReasoning } from "./input-types.js";
 
 export type PrepareDecisionState = (

@@ -1,7 +1,7 @@
 import { lstat, mkdir, rm } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { coerceErrorMessage } from "@o/normalization-core";
+import { coerceErrorMessage } from "@aurotrone/normalization-core";
 import { claimCompletedAgentDeletion } from "../agents/agent-lifecycle-registry.js";
 import { listAgentEntries } from "../agents/agent-scope.js";
 import { deferWorkspaceBootstrap } from "../agents/workspace-preparation.js";

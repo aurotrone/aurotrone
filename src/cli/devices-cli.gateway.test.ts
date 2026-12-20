@@ -1,5 +1,5 @@
 import { createServer } from "node:net";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Command } from "commander";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { resetConfigRuntimeState } from "../config/config.js";

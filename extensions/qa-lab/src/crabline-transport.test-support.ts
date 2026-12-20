@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import type { OCrablineChannelDriverSelection } from "@o/crabline";
+import type { OCrablineChannelDriverSelection } from "@aurotrone/crabline";
 import { fetchWithSsrFGuard } from "o/plugin-sdk/ssrf-runtime";
 import { isRecord } from "o/plugin-sdk/string-coerce-runtime";
 import { withTempDir } from "o/plugin-sdk/test-env";

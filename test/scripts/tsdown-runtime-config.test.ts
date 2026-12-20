@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import type { TsdownPluginOption, UserConfig } from "tsdown";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildPluginSdkPackageExports } from "../../scripts/lib/plugin-sdk-entries.mts";
@@ -196,7 +196,7 @@ describe("tsdown config", () => {
     expect(graph.minify).toEqual(runtimeGraph("plugins/runtime/index").minify);
     const plugins = await resolvePluginNames(graph.plugins);
     expect(plugins).toContain("aurotrone:compact-module-labels");
-    expect(plugins).toContain("aurotrone:package-runtime-url:@o/fs-safe");
+    expect(plugins).toContain("aurotrone:package-runtime-url:@aurotrone/fs-safe");
     expect(plugins).not.toContain("aurotrone:runtime-dependency-ownership");
   });
 
@@ -261,14 +261,14 @@ describe("tsdown config", () => {
         throw new Error("expected runtime graph dependency predicates");
       }
 
-      for (const specifier of ["@o/fs-safe/advanced", "@o/fs-safe/path"]) {
+      for (const specifier of ["@aurotrone/fs-safe/advanced", "@aurotrone/fs-safe/path"]) {
         expect(alwaysBundle(specifier, undefined)).toBe(bundleFsSafe);
         expect(external(specifier, undefined, false)).toBe(!bundleFsSafe);
       }
       for (const specifier of ["semver", "tslog"]) {
         expect(alwaysBundle(specifier, undefined)).toBe(bundleHelpers);
       }
-      for (const specifier of ["@o/proc-safe/windows-job"]) {
+      for (const specifier of ["@aurotrone/proc-safe/windows-job"]) {
         expect(alwaysBundle(specifier.split("/").slice(0, 2).join("/"), undefined)).toBe(false);
         expect(alwaysBundle(specifier, undefined)).toBe(false);
         expect(external(specifier, undefined, false)).toBe(true);

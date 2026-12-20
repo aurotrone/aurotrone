@@ -1,8 +1,8 @@
 import { createReadStream, existsSync } from "node:fs";
 import path from "node:path";
 import { TextDecoder } from "node:util";
-import { readByteStreamWithLimit } from "@o/media-core/read-byte-stream-with-limit";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { readByteStreamWithLimit } from "@aurotrone/media-core/read-byte-stream-with-limit";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { formatConfigIssueLines } from "../config/issue-format.js";
 import type { OConfig } from "../config/types.o.js";
 import { mergeDeep } from "../infra/deep-merge.js";

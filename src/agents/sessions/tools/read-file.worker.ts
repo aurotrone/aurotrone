@@ -1,5 +1,5 @@
 import { serialize } from "node:v8";
-import { readRegularFile } from "@o/fs-safe/advanced";
+import { readRegularFile } from "@aurotrone/fs-safe/advanced";
 import type { ReadFilePage, ReadFilePageParams } from "./read-file-page.js";
 
 export type FileReadResult = ReadFilePage | { error: Error; code?: string };

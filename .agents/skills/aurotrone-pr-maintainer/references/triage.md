@@ -2,7 +2,7 @@
 
 ## Discovery
 
-For duplicate groups, conversation handoffs, repair sweeps or ClawSweeper
+For duplicate groups, conversation handoffs, repair sweeps or AuroSweeper
 queue operations, use the [maintainer skill catalog](https://github.com/aurotrone/maintainers/blob/main/.agents/skills/AGENTS.md#queue-and-qa-campaigns).
 Public PR work needs no private checkout.
 

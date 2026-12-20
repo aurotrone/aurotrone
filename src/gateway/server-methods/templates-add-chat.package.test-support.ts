@@ -6,8 +6,8 @@ export const coordinate = { packageName: "@fixture/travel-copilot", version: "0.
 export const trust = {
   riskAcknowledgementRequired: false,
   trustRecord: {
-    clawhubTrustDisposition: "clean" as const,
-    clawhubTrustCheckedAt: "2026-11-12T00:00:00.000Z",
+    aurohubTrustDisposition: "clean" as const,
+    aurohubTrustCheckedAt: "2026-11-12T00:00:00.000Z",
   },
 };
 export const skillIntegrity = `sha256-${Buffer.from("a".repeat(64), "hex").toString("base64")}`;
@@ -24,7 +24,7 @@ export const travelCopilot = {
     bootstrapFiles: { "SOUL.md": { source: "workspace/SOUL.md" } },
     files: [{ path: "reference/airports.md", source: "workspace/reference/airports.md" }],
   },
-  skills: [{ ref: "@steipete/goplaces", version: "1.0.0" }, { path: "skills/itinerary" }],
+  skills: [{ ref: "@aarav/goplaces", version: "1.0.0" }, { path: "skills/itinerary" }],
   plugins: [expedia, { path: "plugins/trip-notes" }],
   mcpServers: { docs: { url: "https://mcp.example.com/docs", transport: "streamable-http" } },
 };
@@ -37,13 +37,13 @@ export async function writeTemplate(
     "package.json": JSON.stringify({
       ...coordinate,
       name: coordinate.packageName,
-      aurotrone: { template: "CLAW.md" },
+      aurotrone: { template: "AURO.md" },
     }),
-    "CLAW.md": `---\n${JSON.stringify(manifest)}\n---\n`,
+    "AURO.md": `---\n${JSON.stringify(manifest)}\n---\n`,
     "BOOTSTRAP.md": "Ask where the traveller wants to go first.\n",
     "workspace/SOUL.md": "Plan practical trips.\n",
     "workspace/reference/airports.md": "LIS: Lisbon.\n",
-    "workspace/CLAW.md": "The Template's own notes.\n",
+    "workspace/AURO.md": "The Template's own notes.\n",
     "skills/itinerary/SKILL.md":
       "---\nname: itinerary\ndescription: Build a day-by-day itinerary.\n---\nList each day.\n",
     "plugins/trip-notes/package.json": JSON.stringify({

@@ -1,9 +1,9 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
 import { composeConfigWriteAssertions } from "../config/write-authority.js";
-import { isDefaultClawHubBaseUrl, resolveClawHubBaseUrl } from "../infra/clawhub-client.js";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { isDefaultAuroHubBaseUrl, resolveAuroHubBaseUrl } from "../infra/aurohub-client.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import {
   buildNpmResolutionFields,
   parseRegistryNpmSpec,
@@ -20,19 +20,19 @@ import {
   type PluginCapabilityConsentAcknowledgment,
   type PluginCapabilityConsentHandler,
 } from "./capability-consent.js";
-import { isUnavailableClawHubTarget } from "./clawhub-error-codes.js";
+import { isUnavailableAuroHubTarget } from "./aurohub-error-codes.js";
 import {
-  buildClawHubPluginInstallRecordFields,
-  type ClawHubPluginInstallRecordFields,
-} from "./clawhub-install-records.js";
-import { installPluginFromClawHub } from "./clawhub.js";
+  buildAuroHubPluginInstallRecordFields,
+  type AuroHubPluginInstallRecordFields,
+} from "./aurohub-install-records.js";
+import { installPluginFromAuroHub } from "./aurohub.js";
 import { installPluginFromGitSpec } from "./git-install.js";
 import {
   installWithChannelFallback,
   installWithSourceFallback,
   NpmChannelResolutionError,
   type PluginInstallSource,
-  resolveClawHubInstallSpecsForUpdateChannel,
+  resolveAuroHubInstallSpecsForUpdateChannel,
   resolveNpmInstallSpecsForUpdateChannel,
 } from "./install-channel-specs.js";
 import type { ConfigSnapshotForInstallPersist } from "./install-config-mutation.js";
@@ -88,8 +88,8 @@ export type ManagedPluginSourceInstallRequest =
       mode: "install" | "update";
     }
   | {
-      source: "clawhub";
-      clawhubUrl?: string;
+      source: "aurohub";
+      aurohubUrl?: string;
       spec: string;
       recordSpec?: string;
       mode?: "install" | "update";
@@ -97,7 +97,7 @@ export type ManagedPluginSourceInstallRequest =
       expectedIntegrity?: string;
       trustedSourceLinkedOfficialInstall?: true;
       confirmInstall?: NonNullable<
-        Parameters<typeof installPluginFromClawHub>[0]["confirmInstall"]
+        Parameters<typeof installPluginFromAuroHub>[0]["confirmInstall"]
       >;
     }
   | {
@@ -108,7 +108,7 @@ export type ManagedPluginSourceInstallRequest =
     }
   | {
       source: "official";
-      clawhubUrl?: string;
+      aurohubUrl?: string;
       spec: string;
       installSources: PluginInstallSource[];
       expectedPluginId?: string;
@@ -135,7 +135,7 @@ type ManagedPluginSourceInstallResult =
       targetDir?: string;
       version?: string;
       npmResolution?: NpmSpecResolution;
-      clawhub?: ClawHubPluginInstallRecordFields;
+      aurohub?: AuroHubPluginInstallRecordFields;
     }
   | {
       ok: false;
@@ -152,23 +152,23 @@ type SourceInstallerResult =
   | Extract<ManagedPluginSourceInstallResult, { ok: false }>;
 
 async function resolveOfficialManagedInstallSpec(params: {
-  request: Extract<ManagedPluginSourceInstallRequest, { source: "npm" | "clawhub" }>;
+  request: Extract<ManagedPluginSourceInstallRequest, { source: "npm" | "aurohub" }>;
   config: OConfig;
-}): Promise<Awaited<ReturnType<typeof resolveClawHubInstallSpecsForUpdateChannel>> | null> {
+}): Promise<Awaited<ReturnType<typeof resolveAuroHubInstallSpecsForUpdateChannel>> | null> {
   const { request } = params;
   const trustedSourceLinkedOfficialInstall = request.trustedSourceLinkedOfficialInstall === true;
   if (
     !trustedSourceLinkedOfficialInstall &&
-    (request.source === "npm" || !isDefaultClawHubBaseUrl(request.clawhubUrl))
+    (request.source === "npm" || !isDefaultAuroHubBaseUrl(request.aurohubUrl))
   ) {
     return null;
   }
-  if (request.expectedIntegrity && !(request.source === "clawhub" && request.recordSpec)) {
+  if (request.expectedIntegrity && !(request.source === "aurohub" && request.recordSpec)) {
     return null;
   }
   const packageName =
-    request.source === "clawhub"
-      ? parseClawHubPluginSpec(request.spec)?.name
+    request.source === "aurohub"
+      ? parseAuroHubPluginSpec(request.spec)?.name
       : parseRegistryNpmSpec(request.spec)?.name;
   if (
     !packageName ||
@@ -184,19 +184,19 @@ async function resolveOfficialManagedInstallSpec(params: {
   if (request.source === "npm" && updateChannel !== "beta" && updateChannel !== "extended-stable") {
     return null;
   }
-  const clawhub =
-    request.source === "clawhub"
-      ? await resolveClawHubInstallSpecsForUpdateChannel({
+  const aurohub =
+    request.source === "aurohub"
+      ? await resolveAuroHubInstallSpecsForUpdateChannel({
           spec: request.recordSpec ?? request.spec,
           updateChannel,
-          baseUrl: request.clawhubUrl,
+          baseUrl: request.aurohubUrl,
           officialPackageName: packageName,
           coreVersion: resolveCompatibilityHostVersion(),
           preferCoreVersion: true,
         })
       : undefined;
   const specs =
-    clawhub ??
+    aurohub ??
     (await resolveNpmInstallSpecsForUpdateChannel({
       spec: request.spec,
       updateChannel,
@@ -208,7 +208,7 @@ async function resolveOfficialManagedInstallSpec(params: {
     : {
         ...specs,
         fallbackSpec:
-          updateChannel === "stable" && clawhub?.fallbackSpec ? request.spec : undefined,
+          updateChannel === "stable" && aurohub?.fallbackSpec ? request.spec : undefined,
       };
 }
 
@@ -225,7 +225,7 @@ type ManagedPluginSourceInstallParams = {
   acknowledgeCapabilities?: PluginCapabilityConsentAcknowledgment;
   onCapabilityConsent?: PluginCapabilityConsentHandler;
   requireCapabilityConsent?: boolean;
-  requireClawHubTrust?: boolean;
+  requireAuroHubTrust?: boolean;
   applyRuntime?: PluginLifecycleRuntimeApply;
   deferRuntime?: PluginInstallRuntimeDeferral;
   beforePersistentApply?: () => void;
@@ -243,7 +243,7 @@ export type ManagedPluginInstallOptions = Omit<
   | "acknowledgeCapabilities"
   | "enable"
   | "replaceUninstallMarker"
-  | "requireClawHubTrust"
+  | "requireAuroHubTrust"
 > & {
   templateManaged?: boolean;
   snapshot?: ConfigSnapshotForInstallPersist;
@@ -256,10 +256,10 @@ export async function installManagedPluginSource(
   input: ManagedPluginSourceInstallParams,
 ): Promise<ManagedPluginSourceInstallResult> {
   const request =
-    input.request.source === "clawhub" || input.request.source === "official"
+    input.request.source === "aurohub" || input.request.source === "official"
       ? {
           ...input.request,
-          clawhubUrl: resolveClawHubBaseUrl(input.request.clawhubUrl, input.env),
+          aurohubUrl: resolveAuroHubBaseUrl(input.request.aurohubUrl, input.env),
         }
       : input.request;
   return await withPluginLifecycleLeaseAsync({ env: input.env }, async (lease) => {
@@ -283,17 +283,17 @@ export async function installManagedPluginSource(
           ? request.installSources.filter((source) => source.source === "npm")
           : request.installSources,
         install: async (source) => {
-          const clawhub = source.source === "clawhub" ? parseClawHubPluginSpec(source.spec) : null;
+          const aurohub = source.source === "aurohub" ? parseAuroHubPluginSpec(source.spec) : null;
           return await installManagedPluginSource({
             ...params,
             request: {
               source: source.source,
               spec: source.spec,
-              ...(clawhub ? { recordSpec: `clawhub:${clawhub.name}` } : {}),
+              ...(aurohub ? { recordSpec: `aurohub:${aurohub.name}` } : {}),
               mode: request.mode,
               expectedPluginId: request.expectedPluginId,
               trustedSourceLinkedOfficialInstall: true,
-              ...(source.source === "clawhub" ? { clawhubUrl: request.clawhubUrl } : {}),
+              ...(source.source === "aurohub" ? { aurohubUrl: request.aurohubUrl } : {}),
               ...(source.expectedIntegrity ? { expectedIntegrity: source.expectedIntegrity } : {}),
               ...(source.source === "npm" && request.pin ? { pin: true } : {}),
             },
@@ -306,7 +306,7 @@ export async function installManagedPluginSource(
         ? installAttempt
         : { ...installAttempt, installSource: installedSource };
     }
-    if (request.source !== "npm" && request.source !== "clawhub") {
+    if (request.source !== "npm" && request.source !== "aurohub") {
       return await installResolvedManagedPluginSource(
         { ...params, request },
         assertCurrent,
@@ -333,7 +333,7 @@ export async function installManagedPluginSource(
       );
     }
     const isUnavailableTarget =
-      request.source === "clawhub" ? isUnavailableClawHubTarget : isUnavailableNpmTarget;
+      request.source === "aurohub" ? isUnavailableAuroHubTarget : isUnavailableNpmTarget;
     const install = (spec: string) =>
       installResolvedManagedPluginSource(
         {
@@ -354,7 +354,7 @@ export async function installManagedPluginSource(
         : await installWithChannelFallback({
             ...specs,
             install,
-            isRetryable: (attempt) => !attempt.ok && isUnavailableClawHubTarget(attempt),
+            isRetryable: (attempt) => !attempt.ok && isUnavailableAuroHubTarget(attempt),
           });
     if (result.ok || !isUnavailableTarget(result)) {
       return result;
@@ -400,7 +400,7 @@ async function installResolvedManagedPluginSource(
       : request.source === "npm-pack"
         ? "npm"
         : request.source;
-  const finalClawArtifactReview =
+  const finalAuroArtifactReview =
     params.requireCapabilityConsent &&
     (params.onBeforePluginArtifactCommit || params.beforePersistentEffect)
       ? async (artifact: PluginInstallArtifactConsentRequest) => {
@@ -425,7 +425,7 @@ async function installResolvedManagedPluginSource(
         acknowledgeCapabilities: params.acknowledgeCapabilities,
         onCapabilityConsent: params.onCapabilityConsent,
         requireCapabilityConsent: params.requireCapabilityConsent,
-        ...(finalClawArtifactReview ? { beforePersistentEffect: finalClawArtifactReview } : {}),
+        ...(finalAuroArtifactReview ? { beforePersistentEffect: finalAuroArtifactReview } : {}),
       });
 
   const common = requestDeferredPluginInstall(
@@ -445,7 +445,7 @@ async function installResolvedManagedPluginSource(
         ? {
             onBeforePluginArtifactCommit: async (artifact: PluginInstallArtifactConsentRequest) => {
               await capabilityConsent?.onBeforePluginArtifactCommit(artifact);
-              if (!finalClawArtifactReview) {
+              if (!finalAuroArtifactReview) {
                 await params.onBeforePluginArtifactCommit?.(artifact, params.snapshot.config);
                 await params.beforePersistentEffect?.();
               }
@@ -617,23 +617,23 @@ async function installResolvedManagedPluginSource(
     );
   }
 
-  if (request.source === "clawhub") {
+  if (request.source === "aurohub") {
     return await complete(
-      installPluginFromClawHub({
+      installPluginFromAuroHub({
         ...common,
-        baseUrl: request.clawhubUrl,
+        baseUrl: request.aurohubUrl,
         spec: request.spec,
         mode: request.mode,
         ...(request.expectedPluginId ? { expectedPluginId: request.expectedPluginId } : {}),
         ...(request.expectedIntegrity ? { expectedIntegrity: request.expectedIntegrity } : {}),
         ...(request.confirmInstall ? { confirmInstall: request.confirmInstall } : {}),
         ...(params.requireCapabilityConsent ? { confirmOnUpdate: true } : {}),
-        ...(params.requireClawHubTrust ? { requireClawHubTrust: true } : {}),
+        ...(params.requireAuroHubTrust ? { requireAuroHubTrust: true } : {}),
       }),
       {
         expectedPluginId: request.expectedPluginId,
         install: (result) => ({
-          ...buildClawHubPluginInstallRecordFields(result.clawhub),
+          ...buildAuroHubPluginInstallRecordFields(result.aurohub),
           spec: request.recordSpec ?? request.spec,
           installPath: result.targetDir,
         }),

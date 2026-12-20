@@ -550,7 +550,7 @@ describe("runNodeHost", () => {
             relayUrl: "https://relay.example/",
             discoveryUrl: "https://discovery.example",
             pin: {
-              claw_id: world.binding.body.claw_id,
+              auro_id: world.binding.body.auro_id,
               root_fp: await fingerprint(world.rootPub),
               binding_seq: 1,
             },

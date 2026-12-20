@@ -1,5 +1,5 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { ErrorCodes } from "../../packages/gateway-protocol/src/gateway-error-codes.js";
 import type { ErrorShape } from "../../packages/gateway-protocol/src/index.js";
 import { GATEWAY_OWNER_PROFILE_ID } from "../../packages/gateway-protocol/src/schema/users.js";

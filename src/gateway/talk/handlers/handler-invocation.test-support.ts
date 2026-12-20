@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { vi } from "vitest";
 import type { OConfig } from "../../../config/config.js";
 import * as gatewayWork from "../../../process/gateway-work-admission.js";

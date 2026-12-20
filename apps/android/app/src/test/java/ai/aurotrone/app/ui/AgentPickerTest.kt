@@ -1,7 +1,7 @@
 package ai.o.app.ui
 
 import ai.o.app.GatewayAgentSummary
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,7 +36,7 @@ class AgentPickerTest {
   fun unknownSelectionRemainsVisibleAndCanSwitchToAnAvailableAgent() {
     var selectedAgentId: String? = null
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         AgentPicker(
           state =
             AgentPickerState(
@@ -67,7 +67,7 @@ class AgentPickerTest {
         GatewayAgentSummary(id = "work", name = "Work", emoji = null, kind = null),
       )
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         AgentPicker(
           state = AgentPickerState(agents = agents, selectedAgentId = selectedAgentId.value),
           onSelectAgent = { selectedAgentId.value = it },
@@ -90,7 +90,7 @@ class AgentPickerTest {
   @Test
   fun compactPickerLeavesRoomForSidebarHeaderActions() {
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         Row(Modifier.width(360.dp)) {
           AgentPicker(
             state =

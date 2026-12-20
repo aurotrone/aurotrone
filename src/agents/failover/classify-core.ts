@@ -1,9 +1,9 @@
-import { LOCAL_SERVICE_ERROR_CODE } from "@o/ai/diagnostics";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { LOCAL_SERVICE_ERROR_CODE } from "@aurotrone/ai/diagnostics";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { matchesContextOverflowMessage } from "../../../packages/ai/src/utils/overflow.js";
 import { inspectTlsCertificateError } from "../../infra/tls-certificate-errors.js";
 import {

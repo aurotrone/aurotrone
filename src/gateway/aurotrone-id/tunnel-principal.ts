@@ -8,7 +8,7 @@ import { notifyListeners, registerListener } from "../../shared/listeners.js";
 import { OperatorRefusalError } from "../operator-refusal.js";
 import { sameScheduleLineage, type GenerationLineage } from "./schedule-lineage.js";
 
-type Listing = { clawId: string; rootPub: string; listedSeq: number; ownerDevice?: string };
+type Listing = { auroId: string; rootPub: string; listedSeq: number; ownerDevice?: string };
 type ClientAuthority = Listing | (GenerationLineage & { grantId: string });
 
 export type OIdTunnelPrincipal =

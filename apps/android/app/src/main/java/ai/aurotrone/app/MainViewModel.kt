@@ -456,7 +456,7 @@ class MainViewModel internal constructor(
     }
     prefs.setOnboardingCompleted(true)
     prefs.setAppearanceThemeMode(AppearanceThemeMode.Dark)
-    prefs.setAppearanceThemeFamily(AppearanceThemeFamily.Claw)
+    prefs.setAppearanceThemeFamily(AppearanceThemeFamily.Auro)
     prefs.setAppearanceAccentArgb(null)
     prefs.setDisplayName("Pixel")
     prefs.setSpeakerEnabled(true)
@@ -587,11 +587,11 @@ class MainViewModel internal constructor(
   val pendingCronRunJobIds: StateFlow<Set<String>> = runtimeState(initial = emptySet()) { it.pendingCronRunJobIds }
   internal val usageState = runtimeState(initial = GatewaySummaryState<GatewayUsageSummary>()) { it.usageState }
   internal val skillsState = runtimeState(initial = GatewaySummaryState<List<GatewaySkillSummary>>()) { it.skillsState }
-  val clawHubSkillMethodsAvailable: StateFlow<Boolean> =
-    runtimeState(initial = false) { it.clawHubSkillMethodsAvailable }
+  val auroHubSkillMethodsAvailable: StateFlow<Boolean> =
+    runtimeState(initial = false) { it.auroHubSkillMethodsAvailable }
   val skillMutationKeys: StateFlow<Set<String>> = runtimeState(initial = emptySet()) { it.skillMutationKeys }
-  val clawHubSkillSearchState: StateFlow<GatewayClawHubSkillSearchState> =
-    runtimeState(initial = GatewayClawHubSkillSearchState()) { it.clawHubSkillSearchState }
+  val auroHubSkillSearchState: StateFlow<GatewayAuroHubSkillSearchState> =
+    runtimeState(initial = GatewayAuroHubSkillSearchState()) { it.auroHubSkillSearchState }
   val nodesDevicesSummary: StateFlow<GatewayNodesDevicesSummary> =
     runtimeState(initial = GatewayNodesDevicesSummary(nodes = emptyList(), pendingDevices = emptyList(), pairedDevices = emptyList())) { it.nodesDevicesSummary }
   val nodesDevicesRefreshing: StateFlow<Boolean> = runtimeState(initial = false) { it.nodesDevicesRefreshing }
@@ -1560,20 +1560,20 @@ class MainViewModel internal constructor(
     enabled: Boolean,
   ): Unit = ensureRuntime().setSkillEnabled(skillKey, enabled)
 
-  fun searchClawHubSkills(query: String): Unit = ensureRuntime().searchClawHubSkills(query)
+  fun searchAuroHubSkills(query: String): Unit = ensureRuntime().searchAuroHubSkills(query)
 
-  fun reviewClawHubSkillInstall(skill: GatewayClawHubSkillSummary): Unit = ensureRuntime().reviewClawHubSkillInstall(skill)
+  fun reviewAuroHubSkillInstall(skill: GatewayAuroHubSkillSummary): Unit = ensureRuntime().reviewAuroHubSkillInstall(skill)
 
-  fun dismissClawHubSkillInstallReview(): Unit = ensureRuntime().dismissClawHubSkillInstallReview()
+  fun dismissAuroHubSkillInstallReview(): Unit = ensureRuntime().dismissAuroHubSkillInstallReview()
 
-  fun installClawHubSkill(
+  fun installAuroHubSkill(
     slug: String,
     version: String? = null,
   ) {
-    ensureRuntime().installClawHubSkill(slug, version)
+    ensureRuntime().installAuroHubSkill(slug, version)
   }
 
-  fun clearClawHubSkillMessage(): Unit = ensureRuntime().clearClawHubSkillMessage()
+  fun clearAuroHubSkillMessage(): Unit = ensureRuntime().clearAuroHubSkillMessage()
 
   fun refreshNodesDevices(): Unit = ensureRuntime().refreshNodesDevices()
 

@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { OAgentDatabase } from "../../state/o-agent-db-contract.js";
 import type { AgentWorkerOperationContext } from "../../state/o-agent-operation-context.js";
 import { withSqliteSessionDeletionWorkerParticipant } from "./session-accessor.sqlite-deletion.js";

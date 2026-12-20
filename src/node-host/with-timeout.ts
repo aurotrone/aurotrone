@@ -1,4 +1,4 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { racePromiseWithAbortSignal } from "../infra/abort-signal.js";
 import { monotonicDeadlineAfter, remainingMonotonicMs } from "../shared/monotonic-time.js";
 

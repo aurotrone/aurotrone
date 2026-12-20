@@ -464,11 +464,11 @@ describe("Gateway core reload policy", () => {
 
     it.each([
       { source: "npm", field: "resolvedSpec", value: "telemetry@1.0.0" },
-      { source: "clawhub", field: "clawhubPackage", value: "telemetry" },
+      { source: "aurohub", field: "aurohubPackage", value: "telemetry" },
     ])(
       "keeps an unchanged resolved $source package when its selector changes",
       ({ source, field, value }) => {
-        const prefix = source === "clawhub" ? "clawhub:" : "";
+        const prefix = source === "aurohub" ? "aurohub:" : "";
         const previous: Record<string, unknown> = {
           source,
           spec: `${prefix}telemetry@1.0.0`,
@@ -480,7 +480,7 @@ describe("Gateway core reload policy", () => {
         const current = { ...previous, spec: `${prefix}telemetry` };
         const plan = planInstallChange({ telemetry: current }, { telemetry: previous });
         expect(isNoopGatewayReloadPlan(plan)).toBe(true);
-        if (source === "clawhub") {
+        if (source === "aurohub") {
           expect(
             planInstallChange(
               { telemetry: { ...current, spec: "telemetry" } },
@@ -490,7 +490,7 @@ describe("Gateway core reload policy", () => {
           const unresolvedPackage = {
             ...previous,
             spec: undefined,
-            clawhubPackage: "telemetry@1.0.0",
+            aurohubPackage: "telemetry@1.0.0",
           };
           expect(
             planInstallChange(

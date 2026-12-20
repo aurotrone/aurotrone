@@ -1,7 +1,7 @@
 import {
   isSensitiveUrlConfigPath,
   SENSITIVE_URL_HINT_TAG,
-} from "@o/net-policy/redact-sensitive-url";
+} from "@aurotrone/net-policy/redact-sensitive-url";
 import type { z } from "zod";
 import type { ConfigUiHints } from "../shared/config-ui-hints-types.js";
 import { isPluginOwnedChannelConfigPath } from "./channel-config-keys.js";

@@ -22,11 +22,11 @@ export async function applyRevocation(
   revocation: SignedStatement<"Revocation">,
 ): Promise<AuthorityResult> {
   const body = revocation.body;
-  if (body.claw_id !== state.claw_id) {
-    return refuse(state, "wrong_claw", "revocation is for another claw");
+  if (body.auro_id !== state.auro_id) {
+    return refuse(state, "wrong_auro", "revocation is for another auro");
   }
   if (body.seq > state.seq) {
-    return refuse(state, "seq_conflict", `revocation seq is ahead of the claw's seq ${state.seq}`);
+    return refuse(state, "seq_conflict", `revocation seq is ahead of the auro's seq ${state.seq}`);
   }
   const matches =
     body.target_kind === "owner_device"

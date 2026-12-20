@@ -1,7 +1,7 @@
 import {
   asNullableObjectRecord as readRecord,
   isRecord,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import type { LiveToolOutput, ToolCard } from "./chat-types.ts";
 import type { DiffStat } from "./tool-call-diff.ts";
 

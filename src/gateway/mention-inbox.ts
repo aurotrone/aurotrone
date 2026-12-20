@@ -3,8 +3,8 @@ import {
   extractErrorCode,
   formatErrorMessage,
   readErrorName,
-} from "@o/normalization-core/error-coercion";
-import { err, ok, type Result } from "@o/normalization-core/result";
+} from "@aurotrone/normalization-core/error-coercion";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import type {
   ErrorShape,
   MentionInboxItem,

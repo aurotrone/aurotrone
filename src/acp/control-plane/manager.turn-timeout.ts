@@ -1,5 +1,5 @@
-import type { AcpRuntimeSessionMode } from "@o/acp-core/runtime/types";
-import { clampTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import type { AcpRuntimeSessionMode } from "@aurotrone/acp-core/runtime/types";
+import { clampTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { resolveAgentTimeoutMs } from "../../agents/timeout.js";
 import type { OConfig } from "../../config/types.o.js";
 import { logVerbose } from "../../globals.js";

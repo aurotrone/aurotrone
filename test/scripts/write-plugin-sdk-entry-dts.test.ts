@@ -98,7 +98,7 @@ describe("write-plugin-sdk-entry-dts", { timeout: WRITER_TEST_TIMEOUT_MS }, () =
     command,
   }) =>
     command.lifetime.run(async () => {
-      const watchWorker = path.resolve("node_modules/@o/fs-safe/dist/watch-io-worker.js");
+      const watchWorker = path.resolve("node_modules/@aurotrone/fs-safe/dist/watch-io-worker.js");
       const dependencyBefore = fs.readFileSync(watchWorker);
       const { root, write, declarations, production } = createFixture(command);
       for (const [name, roots] of Object.entries(declarations)) {
@@ -137,7 +137,7 @@ describe("write-plugin-sdk-entry-dts", { timeout: WRITER_TEST_TIMEOUT_MS }, () =
           write(
             `extensions/${id}/package.json`,
             JSON.stringify({
-              name: `@o/${id}`,
+              name: `@aurotrone/${id}`,
               aurotrone: { build: { bundledDist: id !== "external" } },
             }),
           );

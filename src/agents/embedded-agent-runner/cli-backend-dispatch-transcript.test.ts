@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { isActiveTurnTainted } from "../../../packages/agent-core/src/turn-taint.js";
 import type { AgentMessage } from "../runtime/index.js";

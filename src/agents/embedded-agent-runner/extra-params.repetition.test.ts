@@ -1,6 +1,6 @@
 import { setImmediate } from "node:timers/promises";
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
-import type { AssistantMessage, Message } from "@o/llm-core";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
+import type { AssistantMessage, Message } from "@aurotrone/llm-core";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   finishMessageStream,

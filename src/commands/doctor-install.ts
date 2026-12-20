@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { parseDocument } from "yaml";
 import { note } from "../../packages/terminal-core/src/note.js";
 import { formatInstallOwnerMessage, readInstallOwner } from "../infra/install-owner.js";

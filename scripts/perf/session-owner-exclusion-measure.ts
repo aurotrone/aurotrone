@@ -7,7 +7,7 @@ import path from "node:path";
 import { mock } from "node:test";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { GatewayBrowserClient, type GatewayEventFrame } from "../../ui/src/api/gateway.ts";
 import type { GatewaySessionRow } from "../../ui/src/api/types.ts";
 import type { SessionGateway } from "../../ui/src/lib/sessions/session-types.ts";

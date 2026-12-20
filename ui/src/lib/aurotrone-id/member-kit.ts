@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { listen } from "../reactive/listener.ts";
 import type { Membership } from "./membership.ts";
 import { openSameOriginWindow } from "./same-origin-window.ts";
@@ -28,7 +28,7 @@ export function openMemberKit(inventory: Membership, receive: (key: string | nul
     }
     stop();
     receive(
-      data.clawId === inventory.clawId &&
+      data.auroId === inventory.auroId &&
         data.generation === inventory.generation &&
         data.accountId === inventory.accountId &&
         data.grantId === member?.grantId &&

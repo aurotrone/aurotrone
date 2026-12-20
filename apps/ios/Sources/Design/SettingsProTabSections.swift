@@ -478,7 +478,7 @@ extension SettingsProTab {
                 self.aboutLinkRow(title: "Support", url: URL(string: "https://community.o.ai/")!)
                 self.aboutLinkRow(title: "Website", url: URL(string: "https://o.ai")!)
                 self.aboutLinkRow(title: "Docs", url: URL(string: "https://docs.o.ai")!)
-                self.aboutLinkRow(title: "GitHub", url: URL(string: "https://github.com/o/o")!)
+                self.aboutLinkRow(title: "GitHub", url: URL(string: "https://github.com/aurotrone/aurotrone")!)
                 self.aboutLinkRow(
                     title: "Discord",
                     url: URL(string: "https://o.ai/discord?from=o-app-ios-settings")!)

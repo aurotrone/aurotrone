@@ -1,7 +1,7 @@
-import { normalizeMimeType } from "@o/media-core/mime";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeMimeType } from "@aurotrone/media-core/mime";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { Type } from "typebox";
 import { attachInternalToolResultContentSource } from "../../../packages/agent-core/src/internal-hooks.js";
 import { omitNullRequestHeaders } from "../../../packages/llm-core/src/utils/request-headers.js";

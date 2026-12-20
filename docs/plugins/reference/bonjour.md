@@ -14,7 +14,7 @@ Advertise the local Aurotrone gateway over Bonjour/mDNS.
 
 ## Distribution
 
-- Package: `@o/bonjour`
+- Package: `@aurotrone/bonjour`
 - Install route: included in Aurotrone
 
 ## Surface

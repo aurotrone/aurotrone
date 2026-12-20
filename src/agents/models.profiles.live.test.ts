@@ -1,8 +1,8 @@
 import { writeSync } from "node:fs";
-import { defaultApiRegistry } from "@o/ai/internal/runtime";
-import { prepareModelForSimpleCompletion } from "@o/ai/transports";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { expectDefined } from "@o/normalization-core";
+import { defaultApiRegistry } from "@aurotrone/ai/internal/runtime";
+import { prepareModelForSimpleCompletion } from "@aurotrone/ai/transports";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { type Api, completeSimple, type Model } from "o/plugin-sdk/llm";
 import { Type } from "typebox";
 import { describe, expect, it, vi } from "vitest";

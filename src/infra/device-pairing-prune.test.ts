@@ -164,7 +164,7 @@ describe("pruneSupersededSilentPairedDevices", () => {
       approvedVia: "silent",
       clientId: "node-host",
       clientMode: "node",
-      displayName: "megaclaw",
+      displayName: "megaauro",
     });
     const anchor = await pairDevice({ baseDir, deviceId: "anchor", approvedVia: "silent" });
 
@@ -234,7 +234,7 @@ describe("pruneSupersededSilentPairedDevices", () => {
       approvedVia: "trusted-cidr",
       clientId: "node-host",
       clientMode: "node",
-      displayName: "megaclaw",
+      displayName: "megaauro",
     } as const;
     await pairDevice({ ...metadata, deviceId: "cidr-stale" });
     const anchor = await pairDevice({ ...metadata, deviceId: "cidr-anchor" });

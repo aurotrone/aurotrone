@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import process from "node:process";
-import { expectDefined } from "@o/normalization-core";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { theme } from "../../packages/terminal-core/src/theme.js";
 import { captureRuntimeConfigAsyncReader } from "../config/config.js";
 import { throwCollectedErrors } from "../infra/error-graph-internal.js";

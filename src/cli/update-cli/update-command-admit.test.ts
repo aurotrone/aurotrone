@@ -142,10 +142,10 @@ afterEach(() => {
 });
 
 describe("candidate update admission", () => {
-  it("admits the legacy Claws preference for candidate Doctor without rewriting config", async () => {
+  it("admits the legacy Auros preference for candidate Doctor without rewriting config", async () => {
     writeConfig({
       gateway: {
-        controlUi: { experimental: { customPlugins: true, chatBubbles: true, claws: true } },
+        controlUi: { experimental: { customPlugins: true, chatBubbles: true, auros: true } },
       },
     });
     const before = snapshotFiles();
@@ -773,7 +773,7 @@ describe("candidate update admission", () => {
       const pluginDir = path.join(home, "older-whatsapp");
       fs.mkdirSync(pluginDir);
       writeFixtureJsonSync(path.join(pluginDir, "package.json"), {
-        name: "@o/whatsapp",
+        name: "@aurotrone/whatsapp",
         version: "2026.9.7",
         aurotrone: { extensions: ["./index.js"] },
       });

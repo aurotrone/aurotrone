@@ -1,4 +1,4 @@
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { Usage } from "../types.js";
 
 export function resolveOpenAICacheSplit(params: {

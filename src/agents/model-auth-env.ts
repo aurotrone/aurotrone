@@ -1,4 +1,4 @@
-import { normalizeProviderIdForAuth } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderIdForAuth } from "@aurotrone/model-catalog-core/provider-id";
 import type { OConfig } from "../config/types.o.js";
 import { isShellEnvAppliedKey } from "../infra/shell-env.js";
 import { resolvePluginSetupProviderCore } from "../plugins/setup-registry.js";

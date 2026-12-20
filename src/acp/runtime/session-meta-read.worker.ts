@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core/expect";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { isInternalSessionEffectsKey } from "../../config/sessions/internal-session-key.js";
 import { resolveSqliteSessionKey } from "../../config/sessions/session-accessor.sqlite-scope-helpers.js";
 import {

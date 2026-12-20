@@ -1,4 +1,4 @@
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { afterEach, assert, beforeEach, expect, it, vi } from "vitest";
 import { SqliteWorkerError } from "../infra/sqlite-worker-contract.js";
 import { OStateLeaseError, withOStateLease } from "./o-state-lease.js";

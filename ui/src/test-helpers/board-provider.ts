@@ -1,4 +1,4 @@
-import type { BoardCommand, BoardCommandEvent, BoardSnapshot } from "@o/gateway-protocol";
+import type { BoardCommand, BoardCommandEvent, BoardSnapshot } from "@aurotrone/gateway-protocol";
 import { EventStream, ValueSignal } from "../lib/board/provider-signals.ts";
 import type { BoardProvider } from "../lib/board/provider-types.ts";
 import type { BoardWidgetAppViewState } from "../lib/board/view-types.ts";

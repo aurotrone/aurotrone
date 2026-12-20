@@ -1,7 +1,7 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { err, type Result } from "@o/normalization-core/result";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, type Result } from "@aurotrone/normalization-core/result";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import {
   ErrorCodes,
   MAX_HUMAN_MENTIONS,

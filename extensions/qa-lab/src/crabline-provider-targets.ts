@@ -3,7 +3,7 @@ import type {
   OCrablineInbound,
   OCrablineInboundInput,
   StartedOCrablineCorrelatedAdapter,
-} from "@o/crabline";
+} from "@aurotrone/crabline";
 import {
   parseQaTarget,
   type QaBusInboundMessageInput,

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it } from "vitest";
 import { canonicalLobsterLook, lobsterLookStyle } from "./lobster-pet-identity.ts";
 import { renderLobsterSvg } from "./lobster-pet-look.tsx";
@@ -18,10 +18,10 @@ function sampleOutline(path: SVGPathElement, steps: number): DOMPoint[] {
   );
 }
 
-it("wraps Clawnstantine's sash to the shell edge with the highlight inset", () => {
+it("wraps Auronstantine's sash to the shell edge with the highlight inset", () => {
   const palette = expectDefined(
-    LOBSTER_PET_PALETTES.find((entry) => entry.id === "clawnstantine"),
-    "Clawnstantine palette",
+    LOBSTER_PET_PALETTES.find((entry) => entry.id === "auronstantine"),
+    "Auronstantine palette",
   );
   document.body.append(container);
   container.replaceChildren(renderLobsterSvg(canonicalLobsterLook(palette), { standalone: true }));
@@ -30,11 +30,11 @@ it("wraps Clawnstantine's sash to the shell edge with the highlight inset", () =
     "shell path",
   );
   const sash = expectDefined(
-    container.querySelector<SVGPathElement>('.lob-clawnstantine > path[fill="#e5bc62"]'),
+    container.querySelector<SVGPathElement>('.lob-auronstantine > path[fill="#e5bc62"]'),
     "sash path",
   );
   const highlight = expectDefined(
-    container.querySelector<SVGPathElement>('.lob-clawnstantine > path[stroke="#fff0bc"]'),
+    container.querySelector<SVGPathElement>('.lob-auronstantine > path[stroke="#fff0bc"]'),
     "highlight path",
   );
   const shellOutline = sampleOutline(dome, 512);
@@ -67,29 +67,29 @@ it.each([
   ["shellvis", ".lob-microphone"],
   ["leonardodepinchy", ".lob-leonardodepinchy__brush"],
   ["alexandergrahamshell", ".lob-telephone-receiver"],
-  ["santaclaws", ".lob-candy-cane"],
-  ["clawnadian", ".lob-hockey-stick"],
-  ["clawlombian", ".lob-maraca"],
-] as const)("keeps %s’s prop attached through claw sizes and wave poses", (id, propSelector) => {
+  ["santaauros", ".lob-candy-cane"],
+  ["auronadian", ".lob-hockey-stick"],
+  ["aurolombian", ".lob-maraca"],
+] as const)("keeps %s’s prop attached through auro sizes and wave poses", (id, propSelector) => {
   const palette = expectDefined(
     LOBSTER_PET_PALETTES.find((entry) => entry.id === id),
     "prop palette",
   );
   document.body.append(container);
   container.className = `lobster-pet lobster-pet--palette-${id} lobster-pet--act-wave`;
-  for (const clawSize of ["dainty", "regular", "mighty"] as const) {
-    const look = { ...canonicalLobsterLook(palette), clawSize };
+  for (const auroSize of ["dainty", "regular", "mighty"] as const) {
+    const look = { ...canonicalLobsterLook(palette), auroSize };
     container.style.cssText = lobsterLookStyle(look);
     container.replaceChildren(renderLobsterSvg(look));
-    const claw = expectDefined(container.querySelector<SVGGElement>(".lob-claw--r"), "right claw");
+    const auro = expectDefined(container.querySelector<SVGGElement>(".lob-auro--r"), "right auro");
     const hand = expectDefined(
-      claw.querySelector<SVGPathElement>(`path:not(${propSelector})`),
+      auro.querySelector<SVGPathElement>(`path:not(${propSelector})`),
       "hand",
     );
     const prop = container.querySelectorAll<SVGPathElement>(propSelector);
     expect(prop.length).toBeGreaterThan(0);
     const wave = expectDefined(
-      claw
+      auro
         .getAnimations()
         .find((animation) => (animation as CSSAnimation).animationName === "lobster-pet-wave"),
       "wave animation",
@@ -102,7 +102,7 @@ it.each([
       const transform = [matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f];
       poses.add(transform.join(","));
       for (const part of prop) {
-        expect(part.parentElement).toBe(claw);
+        expect(part.parentElement).toBe(auro);
         const attached = expectDefined(part.getCTM(), "prop transform");
         expect([attached.a, attached.b, attached.c, attached.d, attached.e, attached.f]).toEqual(
           transform,
@@ -118,7 +118,7 @@ it.each([
   expect(container.querySelector(propSelector)).toBeNull();
 });
 
-it("keeps the moving-in bag for unoccupied claws", () => {
+it("keeps the moving-in bag for unoccupied auros", () => {
   for (const id of ["crimson", "blue"]) {
     const palette = expectDefined(
       LOBSTER_PET_PALETTES.find((entry) => entry.id === id),

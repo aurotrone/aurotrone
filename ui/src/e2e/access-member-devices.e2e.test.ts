@@ -44,7 +44,7 @@ suite.define(() => {
             open.addEventListener("success", () => {
               const db = open.result;
               const tx = db.transaction("owner-devices", "readwrite");
-              tx.objectStore("owner-devices").put(pair, "synthetic-claw");
+              tx.objectStore("owner-devices").put(pair, "synthetic-auro");
               tx.addEventListener("complete", () => {
                 db.close();
                 resolve();
@@ -105,7 +105,7 @@ suite.define(() => {
         };
         const link = {
           linked: true,
-          clawId: "synthetic-claw",
+          auroId: "synthetic-auro",
           seq: 4,
           ownerDevices: [{ devicePub, label: "Synthetic owner browser", peerKeys: [], cert: {} }],
           members: [member],

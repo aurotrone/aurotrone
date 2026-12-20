@@ -9,7 +9,7 @@ import {
   type MessagePresentation,
 } from "o/plugin-sdk/interactive-runtime";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ClawdbotConfig, ReplyPayload } from "../runtime-api.js";
+import type { AurotroneConfig, ReplyPayload } from "../runtime-api.js";
 import {
   FEISHU_SELECTED_SECRET_ENV,
   FEISHU_SIBLING_SECRET_ENV,
@@ -106,7 +106,7 @@ import { FEISHU_PROPAGATE_MEDIA_UPLOAD_FAILURE_MARKER, feishuOutbound } from "./
 
 type TextContext = Parameters<NonNullable<typeof feishuOutbound.sendText>>[0];
 type PayloadContext = Parameters<NonNullable<typeof feishuOutbound.sendPayload>>[0];
-const cfg: ClawdbotConfig = {};
+const cfg: AurotroneConfig = {};
 const context = { cfg, to: "chat_1", accountId: "main" };
 const commentTarget = "comment:docx:doxcn123:7623358762119646411";
 const imageUrl = "https://example.com/image.png";
@@ -117,7 +117,7 @@ const implicitReply = {
   replyToIdSource: "implicit",
   replyToMode: "first",
 } as const;
-const cardConfig: ClawdbotConfig = { channels: { feishu: { renderMode: "card" } } };
+const cardConfig: AurotroneConfig = { channels: { feishu: { renderMode: "card" } } };
 const card = {
   schema: "2.0",
   header: { title: { tag: "plain_text", content: "Raw card" } },

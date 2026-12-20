@@ -15,7 +15,7 @@ it("expires the idle parent and its tools without retiring independent nodes or 
     scopeDigest: "scope",
     keys: { ed25519: "ed", mlDsa87: "pq" },
   });
-  const binding = { clawId: "claw", generation: "g", rootPin: "pin", bindingDigest: "digest" };
+  const binding = { auroId: "auro", generation: "g", rootPin: "pin", bindingDigest: "digest" };
   const owner = device("owner");
   const member = device("member");
   const subject = (role: "owner" | "member", enrolled: typeof owner) => ({

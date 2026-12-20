@@ -5,8 +5,8 @@ import { pipeline } from "node:stream/promises";
 import {
   parseStrictFiniteNumber,
   parseStrictPositiveInteger,
-} from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { Command } from "commander";
 import { getAsyncWorkSignal } from "../../shared/async-work-scope.js";
 import { positiveDurationError } from "../../shared/positive-duration.js";

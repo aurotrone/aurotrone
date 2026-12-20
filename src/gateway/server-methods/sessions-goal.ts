@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core";
 import {
   ErrorCodes,
   errorShape,

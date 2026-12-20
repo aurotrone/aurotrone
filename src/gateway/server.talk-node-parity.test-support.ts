@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import { approveNodePairing, requestNodePairing } from "../infra/device-pairing-node.js";

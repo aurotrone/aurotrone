@@ -70,7 +70,7 @@ it.each(["admitted", "other-session"] as const)(
         canDisplay: () => true,
       }),
     );
-    const targetAgentId = scenario === "admitted" ? "new-agent" : "roboclaw";
+    const targetAgentId = scenario === "admitted" ? "new-agent" : "roboauro";
     const location = sessionRouteLocation(
       sessionNavigationTarget({
         face: "chat",

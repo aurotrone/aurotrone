@@ -17,8 +17,8 @@ afterEach(() => {
 });
 
 const identity = {
-  clawId: "claw-1",
-  hostname: "claw.example.test",
+  auroId: "auro-1",
+  hostname: "auro.example.test",
   generation: "gen-1",
   rootPin: "root-pin",
   accountId: "acct-a",
@@ -30,7 +30,7 @@ function setup(member = false, review?: string) {
   const summary = {
     ...linked(),
     owner: !member,
-    link: { linked: true, clawId: identity.clawId },
+    link: { linked: true, auroId: identity.auroId },
     connection: member
       ? { kind: "member", accountId: identity.accountId, role: "viewer" }
       : { kind: "owner" },
@@ -143,7 +143,7 @@ it("directs a native member to an approved browser instead of opening a local ki
   const { container } = setup(true);
   await waitForSolid(() =>
     expect(container.textContent).toContain(
-      "open claw.example.test in a browser approved for your account",
+      "open auro.example.test in a browser approved for your account",
     ),
   );
   expect(button(container, "Save recovery kit")).toBeUndefined();
@@ -152,7 +152,7 @@ it("directs a native member to an approved browser instead of opening a local ki
 
 it("offers both service commands for a v2 node invitation", async () => {
   const { container, mutate, inventory } = setup();
-  const url = "o-node://claw.example.test/join#v=2&inviteId=node";
+  const url = "o-node://auro.example.test/join#v=2&inviteId=node";
   mutate.mockResolvedValue({
     inviteId: "node",
     url,
@@ -184,7 +184,7 @@ it("offers both service commands for a v2 node invitation", async () => {
 
 it("keeps a created node invitation's link when the refresh after creation fails", async () => {
   const { container, mutate, list } = setup();
-  const url = "o-node://claw.example.test/join#v=2&inviteId=node";
+  const url = "o-node://auro.example.test/join#v=2&inviteId=node";
   await waitForSolid(() => expect(button(container, "Add node")).toBeDefined());
   button(container, "Add node")!.click();
   await waitForSolid(() =>
@@ -225,7 +225,7 @@ it("issues a scoped link, preserving the selected existing profile", async () =>
   mutate.mockResolvedValue({ inviteId: "fresh", url: "https://example.test/join#synthetic" });
   await waitForSolid(() => expect(button(container, "Create invite link")).toBeDefined());
   const profile = container.querySelector<HTMLSelectElement>(
-    'select[aria-label="Existing person on this claw"]',
+    'select[aria-label="Existing person on this auro"]',
   )!;
   profile.value = "profile-1";
   profile.dispatchEvent(new Event("change", { bubbles: true }));

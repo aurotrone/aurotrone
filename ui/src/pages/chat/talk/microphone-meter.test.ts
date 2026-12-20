@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { createFrameClock } from "../../../test-helpers/animation-frame-clock.ts";
 import { createMicrophoneMeter } from "./microphone-meter.ts";

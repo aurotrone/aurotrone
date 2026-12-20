@@ -12,7 +12,7 @@ import { authorizeWsControlUiGatewayConnect, authorizeHttpGatewayConnect } from 
 import type { GatewayIngressAttribution } from "../ingress-attribution.js";
 import { createOIdAuthority } from "./authority.js";
 import { MEMBER_ROLE_PRESETS } from "./member-role-presets.test-support.js";
-import { linkedClaw } from "./o-id.test-support.js";
+import { linkedAuro } from "./o-id.test-support.js";
 import {
   operatorRecoveryPrincipalSchema,
   AurotroneIdRecoveryPrincipalSchema,
@@ -49,48 +49,48 @@ function tunnelAttribution(peerKey: string): GatewayIngressAttribution {
 
 describe("Aurotrone ID tunnel principals", () => {
   it("resolves owner devices, members with their role, and nothing else", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const op = formatIrohEndpointKey(randomBytes(32));
     const viewer = formatIrohEndpointKey(randomBytes(32));
     for (const [account, role, key] of [
       ["acct-op", "operator", op],
       ["acct-view", "viewer", viewer],
     ] as const) {
-      const add = await claw.sign({
+      const add = await auro.sign({
         op: "add",
         account_id: account,
         role,
         peer_keys: [key],
         invite_id: null,
       });
-      expect(await claw.authority.submit(add, "tunnel")).toMatchObject({ ok: true });
+      expect(await auro.authority.submit(add, "tunnel")).toMatchObject({ ok: true });
     }
-    expect(await claw.authority.resolvePeer(claw.w1)).toMatchObject({
+    expect(await auro.authority.resolvePeer(auro.w1)).toMatchObject({
       kind: "owner",
-      peerKey: claw.w1,
+      peerKey: auro.w1,
     });
-    expect(await claw.authority.resolvePeer(op)).toMatchObject({
+    expect(await auro.authority.resolvePeer(op)).toMatchObject({
       kind: "member",
       peerKey: op,
       accountId: "acct-op",
       role: "operator",
     });
-    expect(await claw.authority.resolvePeer(viewer)).toMatchObject({ role: "viewer" });
+    expect(await auro.authority.resolvePeer(viewer)).toMatchObject({ role: "viewer" });
 
-    const change = await claw.sign({ op: "set_role", account_id: "acct-view", role: "operator" });
-    expect(await claw.authority.submit(change, "tunnel")).toMatchObject({
+    const change = await auro.sign({ op: "set_role", account_id: "acct-view", role: "operator" });
+    expect(await auro.authority.submit(change, "tunnel")).toMatchObject({
       ok: true,
       events: expect.arrayContaining([{ type: "disconnect", peer_keys: [viewer] }]),
     });
-    expect(await claw.authority.resolvePeer(viewer)).toMatchObject({ role: "operator" });
+    expect(await auro.authority.resolvePeer(viewer)).toMatchObject({ role: "operator" });
     expect(
-      await claw.authority.resolvePeer(formatIrohEndpointKey(randomBytes(32))),
+      await auro.authority.resolvePeer(formatIrohEndpointKey(randomBytes(32))),
     ).toBeUndefined();
-    expect(await claw.authority.resolvePeer("not-a-key")).toBeUndefined();
+    expect(await auro.authority.resolvePeer("not-a-key")).toBeUndefined();
 
-    const remove = await claw.sign({ op: "remove", account_id: "acct-op" });
-    expect(await claw.authority.submit(remove, "tunnel")).toMatchObject({ ok: true });
-    expect(await claw.authority.resolvePeer(op)).toBeUndefined();
+    const remove = await auro.sign({ op: "remove", account_id: "acct-op" });
+    expect(await auro.authority.submit(remove, "tunnel")).toMatchObject({ ok: true });
+    expect(await auro.authority.resolvePeer(op)).toBeUndefined();
   });
 
   it("leaves member policy to profiles and owner devices uncapped", () => {
@@ -115,7 +115,7 @@ describe("Aurotrone ID tunnel principals", () => {
       peerKey: `iroh:${"ab".repeat(32)}`,
       accountId: "acct-guest",
       role: "unconfigured-role",
-      authority: { clawId: "claw", rootPub: "root", listedSeq: 1 },
+      authority: { auroId: "auro", rootPub: "root", listedSeq: 1 },
     };
     setOIdTunnelPrincipalResolver(async () => principal);
     setOIdTunnelPrincipalLookup(() => principal);
@@ -140,7 +140,7 @@ describe("Aurotrone ID tunnel principals", () => {
       peerKey: `iroh:${"ab".repeat(32)}`,
       accountId: "acct-guest",
       role: "unconfigured-role",
-      authority: { clawId: "claw", rootPub: "root", listedSeq: 1 },
+      authority: { auroId: "auro", rootPub: "root", listedSeq: 1 },
     };
     expect(AurotroneIdRecoveryPrincipalSchema.parse(principal)).toEqual(principal);
     for (const role of ["", "Guest", "2guest", "a".repeat(65), "guest\n"]) {
@@ -148,11 +148,11 @@ describe("Aurotrone ID tunnel principals", () => {
         false,
       );
     }
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const peer = formatIrohEndpointKey(randomBytes(32));
     expect(
-      await claw.authority.submit(
-        await claw.sign({
+      await auro.authority.submit(
+        await auro.sign({
           op: "add",
           account_id: "acct-guest",
           role: "unconfigured-role",
@@ -162,7 +162,7 @@ describe("Aurotrone ID tunnel principals", () => {
         "tunnel",
       ),
     ).toMatchObject({ ok: true });
-    const reloaded = createOIdAuthority(claw.store);
+    const reloaded = createOIdAuthority(auro.store);
     await reloaded.load();
     setOIdTunnelPrincipalResolver((key) => reloaded.resolvePeer(key));
     setOIdTunnelPrincipalLookup((key) => reloaded.currentPeer(key));
@@ -216,29 +216,29 @@ describe("Aurotrone ID tunnel principals", () => {
 });
 
 it("retains the original signed listing across authority reload, not a later approval of the same peer", async () => {
-  const claw = await linkedClaw();
+  const auro = await linkedAuro();
   const peer = formatIrohEndpointKey(randomBytes(32));
   const add = () =>
-    claw.sign({
+    auro.sign({
       op: "add",
       account_id: "acct-durable",
       role: "operator",
       peer_keys: [peer],
       invite_id: null,
     });
-  expect(await claw.authority.submit(await add(), "tunnel")).toMatchObject({ ok: true });
-  const admitted = AurotroneIdRecoveryPrincipalSchema.parse(await claw.authority.resolvePeer(peer));
-  const owner = AurotroneIdRecoveryPrincipalSchema.parse(await claw.authority.resolvePeer(claw.w1));
-  const reloaded = createOIdAuthority(claw.store);
+  expect(await auro.authority.submit(await add(), "tunnel")).toMatchObject({ ok: true });
+  const admitted = AurotroneIdRecoveryPrincipalSchema.parse(await auro.authority.resolvePeer(peer));
+  const owner = AurotroneIdRecoveryPrincipalSchema.parse(await auro.authority.resolvePeer(auro.w1));
+  const reloaded = createOIdAuthority(auro.store);
   await reloaded.load();
   setOIdTunnelPrincipalLookup((key) => reloaded.currentPeer(key));
   const serialized = JSON.stringify(admitted);
   expect(isOIdTunnelPrincipalCurrent(JSON.parse(serialized))).toBe(true);
   expect(isOIdTunnelPrincipalCurrent(owner)).toBe(true);
-  const remove = await claw.sign({ op: "remove", account_id: "acct-durable" });
-  expect(await claw.authority.submit(remove, "tunnel")).toMatchObject({ ok: true });
-  expect(await claw.authority.submit(await add(), "tunnel")).toMatchObject({ ok: true });
-  setOIdTunnelPrincipalLookup((key) => claw.authority.currentPeer(key));
+  const remove = await auro.sign({ op: "remove", account_id: "acct-durable" });
+  expect(await auro.authority.submit(remove, "tunnel")).toMatchObject({ ok: true });
+  expect(await auro.authority.submit(await add(), "tunnel")).toMatchObject({ ok: true });
+  setOIdTunnelPrincipalLookup((key) => auro.authority.currentPeer(key));
   expect(isOIdTunnelPrincipalCurrent(admitted)).toBe(false);
   expect(isOIdTunnelPrincipalCurrent(owner)).toBe(true);
 });
@@ -270,7 +270,7 @@ it("does not use edited or deleted role labels as device authority", async () =>
 });
 
 it("requires an independently current peer, generation and grant for v2 operator recovery", () => {
-  const authority = { v: 2, clawId: "claw", generation: "g1", grantId: "grant-a" } as const;
+  const authority = { v: 2, auroId: "auro", generation: "g1", grantId: "grant-a" } as const;
   const principal = {
     kind: "member",
     accountId: "member",
@@ -287,8 +287,8 @@ it("requires an independently current peer, generation and grant for v2 operator
   for (const other of [
     { ...principal, authority: { ...authority, generation: "g2" } },
     { ...principal, authority: { ...authority, grantId: "grant-b" } },
-    { ...principal, authority: { ...authority, clawId: "other" } },
-    { ...principal, authority: { clawId: "claw", rootPub: "g1", listedSeq: 1 } },
+    { ...principal, authority: { ...authority, auroId: "other" } },
+    { ...principal, authority: { auroId: "auro", rootPub: "g1", listedSeq: 1 } },
     { ...principal, accountId: "other" },
     { ...principal, peerKey: `iroh:${"34".repeat(32)}` },
   ]) {
@@ -300,7 +300,7 @@ it("requires an independently current peer, generation and grant for v2 operator
 
 it("keeps unversioned root listings bounded and rejects ambiguous v2 operator identities", () => {
   const owner = { kind: "owner", peerKey: `iroh:${"12".repeat(32)}` };
-  const grant = { clawId: "claw", generation: "g1", grantId: "grant" };
+  const grant = { auroId: "auro", generation: "g1", grantId: "grant" };
   for (const authority of [
     grant,
     { ...grant, v: 1 },
@@ -309,8 +309,8 @@ it("keeps unversioned root listings bounded and rejects ambiguous v2 operator id
     { ...grant, v: 2, generation: " " },
     { ...grant, v: 2, grantId: "" },
     { ...grant, v: 2, generation: "g".repeat(257) },
-    { v: 2, clawId: "claw", generation: "g1" },
-    { clawId: "claw", rootPub: "k".repeat(257), listedSeq: 1 },
+    { v: 2, auroId: "auro", generation: "g1" },
+    { auroId: "auro", rootPub: "k".repeat(257), listedSeq: 1 },
   ]) {
     expect(operatorRecoveryPrincipalSchema.safeParse({ ...owner, authority }).success).toBe(false);
   }

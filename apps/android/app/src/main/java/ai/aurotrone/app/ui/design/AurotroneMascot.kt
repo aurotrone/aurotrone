@@ -33,14 +33,14 @@ import kotlin.math.max
 import kotlin.math.sin
 
 // Canonical 120x120 mascot geometry from ui/public/favicon.svg; parts stay
-// separate paths so claws, antennae, and eyes can animate independently.
+// separate paths so auros, antennae, and eyes can animate independently.
 private val BodyPath =
   mascotPath(
     "M60 10 C30 10 15 35 15 55 C15 75 30 95 45 100 L45 110 L55 110 L55 100 " +
       "C55 100 60 102 65 100 L65 110 L75 110 L75 100 C90 95 105 75 105 55 C105 35 90 10 60 10Z",
   )
-private val LeftClawPath = mascotPath("M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z")
-private val RightClawPath = mascotPath("M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z")
+private val LeftAuroPath = mascotPath("M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z")
+private val RightAuroPath = mascotPath("M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z")
 private val LeftAntennaPath = mascotPath("M45 15 Q35 5 30 8")
 private val RightAntennaPath = mascotPath("M75 15 Q85 5 90 8")
 private val HardHatDomePath = mascotPath("M45 15 C47 7 54 3 60 3 C66 3 73 7 75 15 L45 15 Z")
@@ -57,8 +57,8 @@ private val HatLight = Color(0xFFFFD659)
 private val HatOutline = Color(0xB8B8731F)
 private val SweatBlue = Color(0xFF80D4FF)
 
-private val LeftClawPivot = Offset(26f, 53f)
-private val RightClawPivot = Offset(94f, 53f)
+private val LeftAuroPivot = Offset(26f, 53f)
+private val RightAuroPivot = Offset(94f, 53f)
 private val LeftAntennaPivot = Offset(37.5f, 11f)
 private val RightAntennaPivot = Offset(82.5f, 11f)
 private val LeftEyeCenter = Offset(45f, 35f)
@@ -131,15 +131,15 @@ private fun DrawScope.drawMascot(
           end = end,
         )
     val bodyBrush = coralBrush(Offset(15f, 10f), Offset(105f, 110f))
-    val leftClawBrush = coralBrush(Offset(3.125f, 43.67f), Offset(26.197f, 65.451f))
-    val rightClawBrush = coralBrush(Offset(93.803f, 43.67f), Offset(116.875f, 65.451f))
+    val leftAuroBrush = coralBrush(Offset(3.125f, 43.67f), Offset(26.197f, 65.451f))
+    val rightAuroBrush = coralBrush(Offset(93.803f, 43.67f), Offset(116.875f, 65.451f))
 
     drawPath(BodyPath, bodyBrush)
-    withTransform({ rotate(pose.leftClawDegrees.toFloat(), pivot = LeftClawPivot) }) {
-      drawPath(LeftClawPath, leftClawBrush)
+    withTransform({ rotate(pose.leftAuroDegrees.toFloat(), pivot = LeftAuroPivot) }) {
+      drawPath(LeftAuroPath, leftAuroBrush)
     }
-    withTransform({ rotate(pose.rightClawDegrees.toFloat(), pivot = RightClawPivot) }) {
-      drawPath(RightClawPath, rightClawBrush)
+    withTransform({ rotate(pose.rightAuroDegrees.toFloat(), pivot = RightAuroPivot) }) {
+      drawPath(RightAuroPath, rightAuroBrush)
     }
 
     val antennaColor = tint ?: CoralBright

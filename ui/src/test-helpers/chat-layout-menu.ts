@@ -1,4 +1,4 @@
-import { withTimeout } from "@o/fs-safe/advanced";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
 import type { JSHandle, Locator, Page } from "playwright";
 import { waitForLayoutSettled } from "../pages/chat/chat-layout.browser.test-support.ts";
 import { observeChatLayoutMenu } from "./chat-layout-menu-diagnostics.ts";

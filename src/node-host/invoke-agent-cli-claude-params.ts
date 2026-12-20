@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SystemRunApprovalPlan } from "../infra/exec-approvals.js";
 import { decodeNodeInvokeParams } from "./invoke-payload.js";
 

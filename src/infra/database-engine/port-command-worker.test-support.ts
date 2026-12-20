@@ -15,7 +15,7 @@ vi.mock("../worker-task-server.js", async (importOriginal) => ({
 }));
 vi.mock("../worker-task-pool.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../worker-task-pool.js")>();
-  const native = await import("@o/worker-runtime/worker");
+  const native = await import("@aurotrone/worker-runtime/worker");
   const { resolveBackupNativeWorkerTestOptions } =
     await import("./backup-native-worker.test-support.js");
   return {

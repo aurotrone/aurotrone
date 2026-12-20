@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import { expectDefined } from "@o/normalization-core";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { isHeartbeatUserMessage } from "../auto-reply/heartbeat-filter.js";
 import { HEARTBEAT_PROMPT } from "../auto-reply/heartbeat.js";
 import type { PendingTurnBoundary } from "../config/sessions/session-history-types.js";

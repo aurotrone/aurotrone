@@ -1,5 +1,5 @@
 import "o/plugin-sdk/compiled-subprocess-testing";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import type { SecretInput } from "o/plugin-sdk/secret-input";
 import type { fetchWithSsrFGuard } from "o/plugin-sdk/ssrf-runtime";

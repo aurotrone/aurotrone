@@ -395,14 +395,14 @@ A running local Gateway applies the install automatically; otherwise start it. T
 
 ## Publish
 
-`clawhub package publish` takes a local folder, a GitHub repo (`owner/repo[@ref]`), or a tarball URL:
+`aurohub package publish` takes a local folder, a GitHub repo (`owner/repo[@ref]`), or a tarball URL:
 
 ```bash
-clawhub package publish ./stock-quotes --dry-run
-clawhub package publish ./stock-quotes
+aurohub package publish ./stock-quotes --dry-run
+aurohub package publish ./stock-quotes
 ```
 
-Users then install it with `aurotrone plugins install your-org/stock-quotes`. ClawHub is the default source; use `npm:<package>` for npm. See [ClawHub publishing](/clawhub/publishing) for owner scope and release review.
+Users then install it with `aurotrone plugins install your-org/stock-quotes`. AuroHub is the default source; use `npm:<package>` for npm. See [AuroHub publishing](/aurohub/publishing) for owner scope and release review.
 
 ## Troubleshooting
 

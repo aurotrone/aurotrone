@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AuthProfileCredential } from "../agents/auth-profiles/types.js";
 import type { ModelAccountRole } from "../gateway/model-account-authority.js";
 import {

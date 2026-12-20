@@ -1,4 +1,4 @@
-import type { RouteLocation, RouterState } from "@o/uirouter";
+import type { RouteLocation, RouterState } from "@aurotrone/uirouter";
 import type { AgentsListResult, SessionsListResult } from "../api/types.ts";
 import type { RouteId } from "../app-route-paths.ts";
 import type { AgentSelectionCapability } from "./agent-selection.ts";

@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
-import { getAiTransportHost } from "@o/ai";
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
-import { resolveCompactionThreshold } from "@o/ai/internal/shared";
-import { expectDefined } from "@o/normalization-core";
+import { getAiTransportHost } from "@aurotrone/ai";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
+import { resolveCompactionThreshold } from "@aurotrone/ai/internal/shared";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isCompactionSummaryRequest } from "../../test/helpers/compaction-summary-request.js";
 import { installPrivateUpdateHandoffStore } from "../../test/helpers/private-update-handoff-store.js";

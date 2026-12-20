@@ -16,8 +16,8 @@ const durabilityTestState = vi.hoisted(() => ({
     | undefined,
 }));
 
-vi.mock("@o/fs-safe/durability", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/durability")>();
+vi.mock("@aurotrone/fs-safe/durability", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/durability")>();
   return {
     ...actual,
     publishFileExclusive: async (...args: Parameters<typeof actual.publishFileExclusive>) => {

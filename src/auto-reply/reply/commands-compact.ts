@@ -1,9 +1,9 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { floorPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { floorPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { parseCompactionDetails } from "../../../packages/agent-core/src/harness/compaction/compaction-details.js";
 import { resolveAgentDir, resolveSessionAgentId } from "../../agents/agent-scope.js";
 import { resolveContextTokensForModel } from "../../agents/context.js";

@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { replaceFileAtomicSync } from "@o/fs-safe/atomic";
-import { expectDefined } from "@o/normalization-core";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { replaceFileAtomicSync } from "@aurotrone/fs-safe/atomic";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { resolveStateDir } from "../config/paths.js";
 import {
   DIAGNOSTIC_MEMORY_PRESSURE_METRICS,

@@ -9,14 +9,14 @@ import { registerEnglishCatalog, t } from "../../lib/reactive/i18n.ts";
 import { listen } from "../../lib/reactive/listener.ts";
 import { showToast } from "../../lib/toast.ts";
 import { withPromiseModalHost } from "../promise-modal-host.ts";
-import { clawNameFromHostname } from "./claw-name.ts";
+import { auroNameFromHostname } from "./auro-name.ts";
 import { OIdErrorMessage } from "./error-message.tsx";
 
 registerEnglishCatalog(registerOIdDialogsEnglish);
 registerEnglishCatalog(registerOIdEnglish);
 
 export type UnlinkPreview = {
-  claw_id: string;
+  auro_id: string;
   hostname: string;
   people: number;
   devices: number;
@@ -88,7 +88,7 @@ export function showUnlinkDialog(params: {
         return stopFeature;
       });
 
-      const unlink = async (clawId: string) => {
+      const unlink = async (auroId: string) => {
         unlinking = true;
         setBusy(true);
         setError(null);
@@ -96,7 +96,7 @@ export function showUnlinkDialog(params: {
         try {
           result = await params.client.request<UnlinkResult>("oId.authority", {
             action: "unlink",
-            clawId,
+            auroId,
           });
         } catch (cause) {
           setError(AurotroneIdUiError(cause, "unlink"));
@@ -162,7 +162,7 @@ export function showUnlinkDialog(params: {
                   <li>{t("oId.unlinkAddressStops", { host: current().hostname })}</li>
                   <li>
                     {t("oId.unlinkNameRetired", {
-                      name: clawNameFromHostname(current().hostname),
+                      name: auroNameFromHostname(current().hostname),
                     })}
                   </li>
                   <li>{t("oId.unlinkLocalStays")}</li>
@@ -187,7 +187,7 @@ export function showUnlinkDialog(params: {
                 onClick={() => {
                   const current = preview();
                   if (current) {
-                    void unlink(current.claw_id);
+                    void unlink(current.auro_id);
                   }
                 }}
               >

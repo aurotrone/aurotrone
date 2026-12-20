@@ -1,6 +1,6 @@
 import "../shared/detached-async-context.js";
 import { MessagePort, parentPort, workerData } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { routeLogsToStderr } from "../logging/state.js";
 import { installDatabaseEngineSelection } from "./database-engine/context.js";
 import {

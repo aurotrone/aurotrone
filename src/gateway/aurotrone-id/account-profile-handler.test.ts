@@ -3,8 +3,8 @@ import { stateTest } from "../../plugin-state/plugin-state-fixtures.test-support
 import type { GatewayRequestHandlerOptions } from "../server-methods/types.js";
 import { createContext } from "../server-plugin-in-process-dispatch.test-support.js";
 import { gatewayConnect } from "../server/client-fixtures.test-support.js";
-import { readStoredClaw } from "./claw-store.js";
-import { linkedClaw, serviceFor } from "./o-id.test-support.js";
+import { readStoredAuro } from "./auro-store.js";
+import { linkedAuro, serviceFor } from "./o-id.test-support.js";
 import { createOIdService } from "./service.js";
 
 const issuer = vi.hoisted(() => ({ nonce: "", invalidNonce: false }));
@@ -48,9 +48,9 @@ describe("verified account profile RPC boundary", () => {
     "ignores browser-asserted profile fields (invalid nonce=%s)",
     async (invalidNonce) => {
       issuer.invalidNonce = invalidNonce;
-      const claw = await linkedClaw();
-      await claw.authority.recordDiscovery({ owner_account_id: "acct-owner" });
-      const { service } = serviceFor(claw.authority);
+      const auro = await linkedAuro();
+      await auro.authority.recordDiscovery({ owner_account_id: "acct-owner" });
+      const { service } = serviceFor(auro.authority);
       const call = async (params: Record<string, unknown>) => {
         const respond = vi.fn();
         await oIdHandlers["oId.authority"]!({
@@ -89,7 +89,7 @@ describe("verified account profile RPC boundary", () => {
           idToken: "browser-assertion",
         });
         expect(complete.mock.calls[0]![0]).toBe(!invalidNonce);
-        expect((await claw.store.read())?.owner_profile).toEqual(
+        expect((await auro.store.read())?.owner_profile).toEqual(
           invalidNonce
             ? undefined
             : {
@@ -199,7 +199,7 @@ setupTest(
           })
         )[0],
       ).toBe(true);
-      expect(await readStoredClaw()).toBeUndefined();
+      expect(await readStoredAuro()).toBeUndefined();
       expect((await call(start, new AbortController().signal))[0]).toBe(false);
       expect((await call(start, local.signal, true))[0]).toBe(false);
       expect(await call(start)).toMatchObject([

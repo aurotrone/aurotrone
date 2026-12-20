@@ -1759,7 +1759,7 @@ describe("codex command", () => {
             clientId: "client-recovered-compact",
             contextEngine: {
               schemaVersion: 1,
-              engineId: "lossless-claw",
+              engineId: "lossless-auro",
               policyFingerprint: "policy-1",
               projection: { schemaVersion: 1, mode: "thread_bootstrap", epoch: "epoch-1" },
             },

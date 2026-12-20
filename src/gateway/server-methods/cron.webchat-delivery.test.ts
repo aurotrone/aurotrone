@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createCronTool } from "../../agents/tools/cron-tool.js";
 import * as gatewayModule from "../../agents/tools/gateway.js";

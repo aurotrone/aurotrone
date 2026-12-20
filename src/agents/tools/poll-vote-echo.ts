@@ -1,4 +1,4 @@
-import { normalizeOptionalStringifiedId } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalStringifiedId } from "@aurotrone/normalization-core/string-coerce";
 import { getChannelPlugin } from "../../channels/plugins/index.js";
 import type { PreparedMessageToolCatalog } from "../../channels/plugins/message-action-discovery.js";
 import type { ChannelMessageActionName } from "../../channels/plugins/types.public.js";

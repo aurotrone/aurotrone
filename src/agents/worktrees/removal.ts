@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { OConfig } from "../../config/config.js";
 import { formatErrorMessage } from "../../infra/errors.js";
 import type { startGitOperationTiming } from "../../infra/git-operation-timing.js";

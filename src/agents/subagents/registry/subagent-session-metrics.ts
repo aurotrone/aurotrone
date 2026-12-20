@@ -1,4 +1,4 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { subagentWorkerOutcomeStatus } from "./subagent-lifecycle-events.js";
 import type { SubagentRunRecord } from "./subagent-registry.types.js";
 import { isSubagentPausedByYield } from "./subagent-requester-turn-custody.js";

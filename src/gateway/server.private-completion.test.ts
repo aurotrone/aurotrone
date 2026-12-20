@@ -1,6 +1,6 @@
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { expectDefined } from "@o/normalization-core/expect";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred, withinTest } from "../../test/helpers/promise.js";
 import { observeHostDataSql } from "../../test/helpers/sqlite-statement-execution-counter.js";

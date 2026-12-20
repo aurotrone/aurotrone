@@ -1,7 +1,7 @@
-import { resolveHomeRelativePath } from "@o/fs-safe/advanced";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { FsSafeError } from "@o/fs-safe/errors";
-import type { SecretFileReadOptions } from "@o/fs-safe/secret";
+import { resolveHomeRelativePath } from "@aurotrone/fs-safe/advanced";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import type { SecretFileReadOptions } from "@aurotrone/fs-safe/secret";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { resolveRuntimeProcessEntrypointUrl } from "./runtime-process-url.js";
 import type { SecretFileReadRequest, SecretFileReadReply } from "./secret-file-read.worker.js";

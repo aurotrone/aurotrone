@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import {
   buildPublicSessionPlayerAssetPath,
   type PublicSessionPlayerAsset,
-} from "@o/session-url-contract/public-share";
+} from "@aurotrone/session-url-contract/public-share";
 import type { OConfig } from "../config/types.o.js";
 import { getGlobalHookRunner } from "../plugins/hook-runner-global.js";
 import { withHookTimeout } from "../plugins/hook-timeout.js";

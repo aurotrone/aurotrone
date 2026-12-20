@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ManagedWorktreeService } from "../../agents/worktrees/service.js";
 import { setRuntimeConfigSnapshot } from "../../config/runtime-snapshot.js";

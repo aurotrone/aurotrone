@@ -1,5 +1,5 @@
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
-import { expectDefined } from "@o/normalization-core";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getInternalToolExecutionPreparer } from "../../packages/agent-core/src/internal-hooks.js";

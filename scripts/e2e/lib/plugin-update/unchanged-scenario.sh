@@ -46,7 +46,7 @@ plugin_update_timeout_seconds="$(o_e2e_read_positive_int_env AUROTRONE_PLUGIN_UP
 node "$probe" snapshot > /tmp/plugin-update-before.json
 
 set +e
-o_e2e_maybe_timeout "${plugin_update_timeout_seconds}s" node "$entry" plugins update lossless-claw > /tmp/plugin-update-output.log 2>&1
+o_e2e_maybe_timeout "${plugin_update_timeout_seconds}s" node "$entry" plugins update lossless-auro > /tmp/plugin-update-output.log 2>&1
 plugin_update_status=$?
 set -e
 if [ "$plugin_update_status" -ne 0 ]; then

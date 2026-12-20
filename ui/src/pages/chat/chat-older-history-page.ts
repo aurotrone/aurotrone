@@ -1,8 +1,8 @@
 import {
   readSessionMessageIdentity,
   reduceSessionProjection,
-} from "@o/gateway-client/browser";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client/browser";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { AUROTRONE_TRANSCRIPT_ARTIFACT_PROVIDER } from "../../../../src/shared/transcript-only-o-assistant.js";
 import { t } from "../../i18n/index.ts";
 import {

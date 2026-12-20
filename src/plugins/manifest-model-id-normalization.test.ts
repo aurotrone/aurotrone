@@ -1,4 +1,4 @@
-import { normalizeConfiguredProviderCatalogModelId } from "@o/model-catalog-core/provider-model-id-normalization";
+import { normalizeConfiguredProviderCatalogModelId } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import { normalizeStaticProviderModelId } from "../agents/model-selection-normalize.js";
 import { withPluginMetadataSnapshotScope } from "./current-plugin-metadata-snapshot.js";

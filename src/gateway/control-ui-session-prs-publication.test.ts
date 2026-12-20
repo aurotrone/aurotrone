@@ -42,7 +42,7 @@ it("shows the bound original PR before any publication, independent of the check
         branch: "o/task",
         repoRoot: "/synthetic/repository",
         githubPullRequest: {
-          url: "https://github.com/o/o/pull/103469",
+          url: "https://github.com/aurotrone/aurotrone/pull/103469",
           host: "github.com",
           number: 103469,
           base: {
@@ -96,7 +96,7 @@ it("shows the bound original PR before any publication, independent of the check
   expect(result.pullRequests).toMatchObject([
     {
       number: 103469,
-      url: "https://github.com/o/o/pull/103469",
+      url: "https://github.com/aurotrone/aurotrone/pull/103469",
       branch: "original",
       state: "closed",
     },

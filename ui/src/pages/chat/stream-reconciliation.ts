@@ -2,13 +2,13 @@ import {
   projectSessionTerminalReplyMessage,
   readAssistantStreamSegmentIdentity,
   readSessionMessageIdentity,
-} from "@o/gateway-client/browser";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client/browser";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   accumulatedStreamText,
   advanceAccumulatedStreamText,

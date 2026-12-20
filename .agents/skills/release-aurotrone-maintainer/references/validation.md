@@ -73,7 +73,7 @@ pnpm test:install:smoke
 
 Use existing equivalent exact-SHA release evidence; do not repeat successful
 checks solely because this list mentions them. Source CI, including `pnpm check`,
-`pnpm check:test-types`, and cross-OS outcomes, must pass when selected for npm/ClawHub validation.
+`pnpm check:test-types`, and cross-OS outcomes, must pass when selected for npm/AuroHub validation.
 Artifact, install-smoke, survivor, first-hop, pack/npm qualification, target,
 and provenance proofs remain required. Code SHA and Release SHA may be the
 same commit when it contains final notes; the same successful full parent
@@ -85,7 +85,7 @@ Core npm preflight blocks packaging if the full public Plugin SDK declaration
 graph exceeds its size budget. It reports the measured size, budget, and overage.
 
 `release:fast-pretag-check` protects package-root README, plugin-local runtime,
-and npm/ClawHub metadata contracts. Fix real packaging defects before tagging.
+and npm/AuroHub metadata contracts. Fix real packaging defects before tagging.
 For newly publishable packages, read [first-package registry
 preparation](first-package.md); do not discover missing ownership during publish
 or consume the next beta with ad-hoc bootstrap publication.
@@ -241,7 +241,7 @@ source. Aim to seal within approximately 20 minutes
 and publish within an hour; report observed blockers and timing rather than
 claiming those objectives as measured guarantees.
 
-Selected validation tests block the npm/ClawHub decision on failure. Native
+Selected validation tests block the npm/AuroHub decision on failure. Native
 publication retains independent artifact and updater gates.
 
 Local proof is targeted: never mirror Full Release Validation locally or put

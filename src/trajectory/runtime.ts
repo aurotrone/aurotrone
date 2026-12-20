@@ -1,8 +1,8 @@
 import { hash } from "node:crypto";
-import type { DiagnosticProjectionPolicy } from "@o/ai/diagnostics";
-import { projectPreparedDiagnosticValue } from "@o/ai/internal/shared";
-import { getPublishedRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import type { DiagnosticProjectionPolicy } from "@aurotrone/ai/diagnostics";
+import { projectPreparedDiagnosticValue } from "@aurotrone/ai/internal/shared";
+import { getPublishedRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { parseByteSize } from "../cli/parse-bytes.js";
 import { getRuntimeConfigSnapshot } from "../config/runtime-snapshot.js";
 import type { SessionTranscriptRuntimeTarget } from "../config/sessions/session-accessor.js";

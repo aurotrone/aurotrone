@@ -1,9 +1,9 @@
 /* @vitest-environment jsdom */
 /* @vitest-environment-options {"url":"http://chat-page.test/"} */
 
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
-import { expectDefined } from "@o/normalization-core";
-import type { RouteLocation } from "@o/uirouter";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
+import { expectDefined } from "@aurotrone/normalization-core";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 // mock-isolation: Observe page bindings without registering the real pane tag and starting its domain owners.

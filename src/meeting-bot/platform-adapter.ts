@@ -1,4 +1,4 @@
-import { addTimerTimeoutGraceMs } from "@o/normalization-core/number-coercion";
+import { addTimerTimeoutGraceMs } from "@aurotrone/normalization-core/number-coercion";
 import type { Command } from "commander";
 import { Type } from "typebox";
 import { z } from "zod";

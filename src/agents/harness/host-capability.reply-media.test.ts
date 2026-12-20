@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import * as mediaMime from "@o/media-core/mime";
+import * as mediaMime from "@aurotrone/media-core/mime";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { getReplyPayloadMetadata } from "../../auto-reply/reply-payload.js";
 import { resetAgentRunRegistryForTest } from "../../infra/agent-run-registry.js";

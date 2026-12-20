@@ -1,4 +1,4 @@
-import { withTimeout } from "@o/fs-safe/advanced";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
 import type { Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import type { GatewayClient } from "../../../src/gateway/client.ts";

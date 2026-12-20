@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveControlUiAssetHealth } from "./control-ui-assets.js";
 import { sha256Hex } from "./crypto-digest.js";
 import { tryReadJson } from "./json-files.js";

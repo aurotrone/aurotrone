@@ -10,14 +10,14 @@ import { listen } from "../lib/reactive/listener.ts";
 import { inferControlUiPublicAssetPath } from "./public-assets.ts";
 export type ThemeName = ThemeId | "custom";
 export type { ThemeMode };
-type ThemeFamily = Exclude<BuiltinThemeId, "claw" | "knot"> | "openknot" | "custom";
+type ThemeFamily = Exclude<BuiltinThemeId, "auro" | "knot"> | "openknot" | "custom";
 type ResolvedTheme = "dark" | "light" | ThemeFamily | `${ThemeFamily}-light`;
 
 export function parseThemeSelection(
   themeRaw: unknown,
   modeRaw: unknown,
 ): { theme: ThemeName; mode: ThemeMode } {
-  const normalizedTheme = themeRaw === "custom" || isThemeId(themeRaw) ? themeRaw : "claw";
+  const normalizedTheme = themeRaw === "custom" || isThemeId(themeRaw) ? themeRaw : "auro";
   const normalizedMode = normalizeThemeMode(modeRaw) ?? "system";
 
   return { theme: normalizedTheme, mode: normalizedMode };
@@ -30,7 +30,7 @@ export function resolveTheme(theme: ThemeName, mode: ThemeMode): ResolvedTheme {
       ? "light"
       : "dark";
   }
-  if (theme === "claw") {
+  if (theme === "auro") {
     return resolvedMode;
   }
   const family = !isBuiltinThemeId(theme) ? "custom" : theme === "knot" ? "openknot" : theme;
@@ -43,7 +43,7 @@ export function syncThemePaletteStylesheet(theme: ThemeName, ready: () => void):
     document.documentElement.classList.contains("o-native-ios");
   if (
     typeof document === "undefined" ||
-    (!nativeIOS && (theme === "claw" || !isBuiltinThemeId(theme)))
+    (!nativeIOS && (theme === "auro" || !isBuiltinThemeId(theme)))
   ) {
     ready();
     return;

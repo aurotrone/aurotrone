@@ -30,7 +30,7 @@ import { findUndeclaredBundlerHelperDtsExports } from "./lib/sanitize-bundler-he
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(scriptDir, "..");
 const tsgoPath = resolveRepoToolBinPath("tsgo", { cwd: repoRoot });
-const forbiddenPublicDeclarationSpecifiers = ["@o/llm-core"];
+const forbiddenPublicDeclarationSpecifiers = ["@aurotrone/llm-core"];
 const FORBIDDEN_PUBLIC_PROTOCOL_REGISTRY_RE = /\bdeclare\s+const\s+ProtocolSchemas(?:\$\d+)?\b/u;
 const RELATIVE_DECLARATION_SPECIFIER_RE = /\b(?:from|import)\s*(?:\(\s*)?["']([^"']+)["']/gu;
 const requiredSubpathExports: Record<string, string[]> = {

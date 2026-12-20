@@ -1,4 +1,4 @@
-import type { DesktopObserveResult, DesktopSource } from "@o/gateway-protocol";
+import type { DesktopObserveResult, DesktopSource } from "@aurotrone/gateway-protocol";
 import type { DesktopCredentials } from "./desktop-panel-connection.ts";
 
 const DESKTOP_CREDENTIALS_REQUIRED_CODE = "DESKTOP_CREDENTIALS_REQUIRED";

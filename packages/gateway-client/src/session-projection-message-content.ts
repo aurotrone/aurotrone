@@ -1,6 +1,6 @@
-import { GATEWAY_ASSISTANT_ERROR_FALLBACK_TEXT } from "@o/gateway-protocol/gateway-error-details";
-import { asNullableRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString as readNonemptyString } from "@o/normalization-core/string-coerce";
+import { GATEWAY_ASSISTANT_ERROR_FALLBACK_TEXT } from "@aurotrone/gateway-protocol/gateway-error-details";
+import { asNullableRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString as readNonemptyString } from "@aurotrone/normalization-core/string-coerce";
 
 export function readSessionMessageDisplayContent(message: unknown): {
   text: string;

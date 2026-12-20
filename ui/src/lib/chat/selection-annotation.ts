@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ChatSelectionAnnotation } from "./chat-types.ts";
 
 export function readChatSelectionAnnotation(value: unknown): ChatSelectionAnnotation | undefined {

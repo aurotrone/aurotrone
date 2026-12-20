@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
@@ -11,7 +11,7 @@ import {
 } from "../config/runtime-snapshot.js";
 import { captureRuntimeConfig } from "../config/runtime-source-projection.js";
 import type { OConfig } from "../config/types.o.js";
-import { joinClawHubPluginCatalog } from "./catalog-discovery.js";
+import { joinAuroHubPluginCatalog } from "./catalog-discovery.js";
 import {
   emptyMetadataSnapshot,
   hostedDiffsEntry,
@@ -43,11 +43,11 @@ vi.mock("./provider-auth-choices.js", () => ({
   resolveManifestProviderAuthChoices: (...args: unknown[]) => mocks.providerAuthChoices(...args),
 }));
 
-vi.mock("../infra/clawhub-plugin-catalog.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-plugin-catalog.js")>()),
-  fetchClawHubPluginVersionCategories: (...args: unknown[]) =>
+vi.mock("../infra/aurohub-plugin-catalog.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-plugin-catalog.js")>()),
+  fetchAuroHubPluginVersionCategories: (...args: unknown[]) =>
     mocks.pluginVersionCategories(...args),
-  fetchClawHubPluginDetail: (...args: unknown[]) => mocks.pluginDetail(...args),
+  fetchAuroHubPluginDetail: (...args: unknown[]) => mocks.pluginDetail(...args),
 }));
 
 vi.mock("./recommended-tool-installs.js", () => ({
@@ -71,19 +71,19 @@ const activityIcon = (pluginId: string, toolName?: string) =>
   resolveManagedPluginActivityIconSource({ config: {}, env: {}, pluginId, toolName });
 const mockMetadata = (params: Parameters<typeof metadataSnapshot>[0]) =>
   mocks.metadata.mockReturnValue(metadataSnapshot(params));
-const categoryRequest = (baseUrl = "https://clawhub.ai", version = "4.5.6") => ({
+const categoryRequest = (baseUrl = "https://aurohub.ai", version = "4.5.6") => ({
   baseUrl,
   skipAuth: true,
   packages: [{ name: "community/memory", version }],
 });
-function installedMemory(clawhubUrl?: string, version = "4.5.6", materialize = false) {
+function installedMemory(aurohubUrl?: string, version = "4.5.6", materialize = false) {
   const metadata = metadataSnapshot({
     enabled: true,
     id: "community-memory",
     name: "Community Memory",
     origin: "global",
     packageVersion: "4.5.6",
-    installRecord: { source: "clawhub", clawhubUrl, clawhubPackage: "community/memory", version },
+    installRecord: { source: "aurohub", aurohubUrl, aurohubPackage: "community/memory", version },
   });
   if (materialize) {
     const root = tempDirs.make("managed-plugin-installed-");
@@ -199,7 +199,7 @@ describe("managed plugin catalog", () => {
         name: "community/impostor",
         aurotrone: {
           ...hostedDiffsEntry.aurotrone,
-          install: { clawhubSpec: "clawhub:community/impostor", defaultChoice: "clawhub" },
+          install: { aurohubSpec: "aurohub:community/impostor", defaultChoice: "aurohub" },
         },
       },
     ]);
@@ -209,50 +209,50 @@ describe("managed plugin catalog", () => {
     expect(catalog.plugins).toEqual([]);
   });
 
-  const privateRegistry = "https://private.example/clawhub";
+  const privateRegistry = "https://private.example/aurohub";
   it.each([
-    ["foreign registry", "clawhub", `${privateRegistry}/`, undefined, false],
-    ["public registry", "clawhub", "https://clawhub.ai/", undefined, true],
-    ["custom primary override", "clawhub", `${privateRegistry}/`, privateRegistry, true],
+    ["foreign registry", "aurohub", `${privateRegistry}/`, undefined, false],
+    ["public registry", "aurohub", "https://aurohub.ai/", undefined, true],
+    ["custom primary override", "aurohub", `${privateRegistry}/`, privateRegistry, true],
     [
       "custom secondary override",
-      "clawhub",
+      "aurohub",
       `${privateRegistry}/`,
       privateRegistry,
       true,
-      "CLAWHUB_URL",
+      "AUROHUB_URL",
     ],
-    ["different custom registry", "clawhub", "https://other.example/", privateRegistry, false],
+    ["different custom registry", "aurohub", "https://other.example/", privateRegistry, false],
     ["public npm counterpart", "npm", undefined, undefined, true],
     ["public npm counterpart on custom registry", "npm", undefined, privateRegistry, false],
-    ["unproven registry", "clawhub", undefined, undefined, false],
+    ["unproven registry", "aurohub", undefined, undefined, false],
   ] as const)(
     "binds remote discovery to the effective registry: %s",
     async (
       _label,
       source,
-      clawhubUrl,
+      aurohubUrl,
       activeRegistry,
       matches,
-      registryEnv: "AUROTRONE_CLAWHUB_URL" | "CLAWHUB_URL" = "AUROTRONE_CLAWHUB_URL",
+      registryEnv: "AUROTRONE_AUROHUB_URL" | "AUROHUB_URL" = "AUROTRONE_AUROHUB_URL",
     ) => {
-      vi.stubEnv("AUROTRONE_CLAWHUB_URL", undefined);
-      vi.stubEnv("CLAWHUB_URL", undefined);
+      vi.stubEnv("AUROTRONE_AUROHUB_URL", undefined);
+      vi.stubEnv("AUROHUB_URL", undefined);
       vi.stubEnv(registryEnv, activeRegistry);
-      const packageName = "@o/diffs";
+      const packageName = "@aurotrone/diffs";
       mockMetadata({
         enabled: false,
         id: "diffs",
         origin: "global",
         categories: ["tools"],
         installRecord:
-          source === "clawhub"
-            ? { source, clawhubUrl, clawhubPackage: packageName, version: "1.0.0" }
+          source === "aurohub"
+            ? { source, aurohubUrl, aurohubPackage: packageName, version: "1.0.0" }
             : { source, spec: packageName, resolvedName: packageName },
       });
 
       const local = await listLocalPlugins();
-      const [entry] = joinClawHubPluginCatalog({
+      const [entry] = joinAuroHubPluginCatalog({
         local,
         remote: [
           {
@@ -273,9 +273,9 @@ describe("managed plugin catalog", () => {
       expect(entry?.local.pluginId).toBe(matches ? "diffs" : undefined);
       const sources = await iconSources("diffs");
       const expectedRegistry =
-        source === "npm" ? "https://clawhub.ai" : clawhubUrl?.replace(/\/+$/, "");
+        source === "npm" ? "https://aurohub.ai" : aurohubUrl?.replace(/\/+$/, "");
       expect(sources).toEqual(
-        expectedRegistry ? [{ kind: "clawhub", baseUrl: expectedRegistry, packageName }] : [],
+        expectedRegistry ? [{ kind: "aurohub", baseUrl: expectedRegistry, packageName }] : [],
       );
       expect(local.plugins[0]?.hasIcon).toBe(expectedRegistry ? true : undefined);
     },
@@ -284,7 +284,7 @@ describe("managed plugin catalog", () => {
   it.each([false, true])(
     "serves installed rows during category enrichment (offline: %s)",
     async (offline) => {
-      mocks.metadata.mockReturnValue(installedMemory("https://clawhub.ai", "4.5.6", true));
+      mocks.metadata.mockReturnValue(installedMemory("https://aurohub.ai", "4.5.6", true));
       const categories =
         createDeferred<Array<{ name: string; version: string; categories: string[] }>>();
       mocks.pluginVersionCategories.mockReturnValue(categories.promise);
@@ -320,7 +320,7 @@ describe("managed plugin catalog", () => {
         installed: true,
         enabled: true,
         state: "enabled",
-        clawhubPackage: "community/memory",
+        aurohubPackage: "community/memory",
       });
       expect(prepared.plugins[0]?.categories).toEqual(offline ? undefined : ["memory", "tools"]);
       expect(prepared.plugins[0]).not.toHaveProperty("category");
@@ -336,7 +336,7 @@ describe("managed plugin catalog", () => {
   );
 
   it.each(["registry", "version"])(
-    "keeps category enrichment scoped to the installed ClawHub %s",
+    "keeps category enrichment scoped to the installed AuroHub %s",
     async (scope) => {
       mocks.pluginVersionCategories.mockImplementation(
         async ({
@@ -356,16 +356,16 @@ describe("managed plugin catalog", () => {
         ],
       );
 
-      mocks.metadata.mockReturnValue(installedMemory("https://private.example/clawhub/"));
+      mocks.metadata.mockReturnValue(installedMemory("https://private.example/aurohub/"));
       const privateCatalog = await listLocalPlugins();
       const nextUrl =
-        scope === "registry" ? "https://public.example" : "https://private.example/clawhub";
+        scope === "registry" ? "https://public.example" : "https://private.example/aurohub";
       const nextVersion = scope === "version" ? "7.8.9" : "4.5.6";
       mocks.metadata.mockReturnValue(installedMemory(nextUrl, nextVersion));
       const publicCatalog = await listLocalPlugins();
 
       expect(mocks.pluginVersionCategories.mock.calls).toEqual([
-        [categoryRequest("https://private.example/clawhub")],
+        [categoryRequest("https://private.example/aurohub")],
         [categoryRequest(nextUrl, nextVersion)],
       ]);
       expect(privateCatalog.plugins[0]?.categories).toEqual(["tools"]);
@@ -389,7 +389,7 @@ describe("managed plugin catalog", () => {
           origin === "official"
             ? [
                 {
-                  name: "@o/workboard",
+                  name: "@aurotrone/workboard",
                   aurotrone: {
                     plugin: { id },
                     catalog: { featured: true },
@@ -432,10 +432,10 @@ describe("managed plugin catalog", () => {
   });
 
   it.each([
-    ["external publisher, including an Aurotrone package scope", "global", "clawhub", "alice", true],
-    ["Aurotrone publisher", "global", "clawhub", "Aurotrone", false],
-    ["unknown publisher", "global", "clawhub", undefined, false],
-    ["bundled plugin", "bundled", "clawhub", "alice", false],
+    ["external publisher, including an Aurotrone package scope", "global", "aurohub", "alice", true],
+    ["Aurotrone publisher", "global", "aurohub", "Aurotrone", false],
+    ["unknown publisher", "global", "aurohub", undefined, false],
+    ["bundled plugin", "bundled", "aurohub", "alice", false],
     ["npm scope is not publisher provenance", "global", "npm", "alice", false],
     ["local package is not publisher provenance", "global", "path", "alice", false],
   ] as const)(
@@ -449,9 +449,9 @@ describe("managed plugin catalog", () => {
           categories: ["tools"],
           installRecord: {
             source,
-            clawhubUrl: "https://clawhub.ai",
-            clawhubPackage: "@o/workboard",
-            spec: "@o/workboard",
+            aurohubUrl: "https://aurohub.ai",
+            aurohubPackage: "@aurotrone/workboard",
+            spec: "@aurotrone/workboard",
           },
         }),
       );
@@ -462,20 +462,20 @@ describe("managed plugin catalog", () => {
       expect(catalog.plugins[0]?.hasIcon).toBe(true);
       expect(catalog.plugins[0]?.hasToolBrandIcon).toBe(eligible ? true : undefined);
       expect(mocks.pluginDetail).toHaveBeenCalledTimes(
-        origin !== "bundled" && source === "clawhub" ? 1 : 0,
+        origin !== "bundled" && source === "aurohub" ? 1 : 0,
       );
     },
   );
 
   it("prepares registry-scoped tool publisher facts without blocking the cold list", async () => {
-    const installed = (clawhubUrl: string) =>
+    const installed = (aurohubUrl: string) =>
       metadataSnapshot({
         enabled: true,
         origin: "global",
         categories: ["tools"],
-        installRecord: { source: "clawhub", clawhubUrl, clawhubPackage: "community/workboard" },
+        installRecord: { source: "aurohub", aurohubUrl, aurohubPackage: "community/workboard" },
       });
-    mocks.metadata.mockReturnValue(installed("https://clawhub.ai"));
+    mocks.metadata.mockReturnValue(installed("https://aurohub.ai"));
     const detail = createDeferred<{ ownerHandle: string }>();
     mocks.pluginDetail.mockReturnValue(detail.promise);
     const params = {
@@ -492,12 +492,12 @@ describe("managed plugin catalog", () => {
     expect((await listManagedPlugins(params)).plugins[0]?.hasToolBrandIcon).toBe(true);
     expect(mocks.pluginDetail).toHaveBeenCalledOnce();
     expect(mocks.pluginDetail).toHaveBeenCalledWith({
-      baseUrl: "https://clawhub.ai",
+      baseUrl: "https://aurohub.ai",
       packageName: "community/workboard",
       skipAuth: true,
     });
 
-    mocks.metadata.mockReturnValue(installed("https://private.example/clawhub"));
+    mocks.metadata.mockReturnValue(installed("https://private.example/aurohub"));
     mocks.pluginDetail.mockRejectedValue(new Error("offline"));
     expect((await listLocalPlugins()).plugins[0]).not.toHaveProperty("hasToolBrandIcon");
     await listLocalPlugins();

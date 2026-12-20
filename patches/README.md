@@ -43,7 +43,7 @@ the patch SHA-256 is
 
 The root package bundles Acorn so npm installations retain the patched runtime.
 Codex explicitly bundles only Acorn while retaining its native-heavy full-closure
-opt-out; the shared npm/ClawHub packaging owner preserves that selected patch.
+opt-out; the shared npm/AuroHub packaging owner preserves that selected patch.
 Remove this patch, its registration, Acorn bundle entries, and exact-version guard when
 an upstream release passes `src/agents/code-mode-engine-parity.test.ts` and the
 existing syntax/module-access controls without the patch. Upstream commit
@@ -307,7 +307,7 @@ normal exit, and signal cleanup. Its package file list explicitly retains the
 published changelog during patch regeneration. The existing Crabline package
 patch is unchanged.
 
-`@clawdbot/lobster@2026.10.1` has an approved temporary validation patch. Its two
+`@aurotrone/lobster@2026.10.1` has an approved temporary validation patch. Its two
 fixed LLM payload/envelope checks are generated with Ajv at build time. A scoped
 compiler callback lets the Aurotrone plugin use the shared codegen-free validator
 on AOT hosts while keeping native Ajv validation on Node and JIT Bun. The scope
@@ -327,7 +327,7 @@ Normalize pnpm's trailing header tabs, then refresh the native patch hash:
 ```sh
 node --input-type=module <<'JS'
 import { readFileSync, writeFileSync } from "node:fs";
-const patch = "patches/@clawdbot__lobster@2026.10.1.patch";
+const patch = "patches/@aurotrone__lobster@2026.10.1.patch";
 const source = readFileSync(patch, "utf8");
 writeFileSync(patch, source.replace(/^(?:---|\+\+\+) .+\t$/gm, (line) => line.slice(0, -1)));
 JS

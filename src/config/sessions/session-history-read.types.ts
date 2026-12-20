@@ -1,4 +1,4 @@
-import type { AgentMessage } from "@o/agent-core";
+import type { AgentMessage } from "@aurotrone/agent-core";
 import type { SessionForkTurn } from "../../agents/session-fork-requester.js";
 import type { UserTurnTranscriptAdmissionReceipt } from "../../sessions/user-turn-transcript.types.js";
 import type { ConversationRecord } from "./conversation-registry.types.js";

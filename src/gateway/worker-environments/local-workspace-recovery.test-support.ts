@@ -347,7 +347,7 @@ export async function proveRecurrentWorkspaceOmission(
 ) {
   const { scope, prepareSandbox } = await prepareRecoverySandbox(fixture);
   const sessions = await import("../../config/sessions/session-accessor.js");
-  const { isRecord } = await import("@o/normalization-core/record-coerce");
+  const { isRecord } = await import("@aurotrone/normalization-core/record-coerce");
   const readNotices = async () =>
     (await sessions.loadTranscriptEvents(scope)).filter(
       (event) =>

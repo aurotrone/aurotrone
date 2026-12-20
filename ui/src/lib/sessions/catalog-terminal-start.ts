@@ -1,4 +1,4 @@
-import type { SessionsCatalogStartTerminalParams } from "@o/gateway-protocol";
+import type { SessionsCatalogStartTerminalParams } from "@aurotrone/gateway-protocol";
 import { BoundedBuffer } from "../../../../src/shared/bounded-buffer.ts";
 import {
   TerminalConnection,

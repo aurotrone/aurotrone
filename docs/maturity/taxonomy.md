@@ -22,7 +22,7 @@ A surface is a product area such as Gateway runtime, Discord, or the macOS app. 
 | M2 Alpha        | Real users can try it, but breaking changes and incomplete UX are expected.                 | Documented setup, basic tests, known caveats, and at least one real-environment proof.                                 |
 | M3 Beta         | Public path exists and the main workflow is usable with bounded caveats.                    | Install/update docs, regression tests, support runbook, and successful scenario proof across the expected environment. |
 | M4 Stable       | Recommended path for normal users. Failures are treated as regressions.                     | Release gate, doctor/troubleshooting path, broad docs, and repeated real-world proof.                                  |
-| M5 Clawesome    | Polished, delightful, well-instrumented, and competitive with the best comparable workflow. | Stable plus user scorecard pass across representative users.                                                           |
+| M5 Auroesome    | Polished, delightful, well-instrumented, and competitive with the best comparable workflow. | Stable plus user scorecard pass across representative users.                                                           |
 
 ## Core surfaces
 
@@ -107,11 +107,11 @@ Categories: [Talk Providers](/providers/openai), [Realtime Talk Sessions](/nodes
 
 Categories: [Runtime Modes](/cli/tui), [Input and Commands](/web/tui), [Session Management](/web/tui), [Local Shell Execution](/web/tui), [Rendering and Output Safety](/web/tui).
 
-<a id="clawhub" />
+<a id="aurohub" />
 
-**ClawHub**: M2 Alpha. Public docs and ecosystem concept exist. Needs install, trust, update, rollback, and compatibility scorecards.
+**AuroHub**: M2 Alpha. Public docs and ecosystem concept exist. Needs install, trust, update, rollback, and compatibility scorecards.
 
-Categories: [Publishing](/clawhub/publishing), [Catalog Discovery](/tools/plugin), [Compatibility and Trust](/tools/plugin), [Plugin Lifecycle and Health](/tools/plugin).
+Categories: [Publishing](/aurohub/publishing), [Catalog Discovery](/tools/plugin), [Compatibility and Trust](/tools/plugin), [Plugin Lifecycle and Health](/tools/plugin).
 
 <a id="external-apps-and-interoperability" />
 <a id="o-app-sdk" />
@@ -273,7 +273,7 @@ Categories: [Channel Setup and Operations](/channels/signal), [Access and Identi
 
 Categories: [Channel Setup and Operations](/channels/index), [Access and Identity](/channels/pairing), [Conversation Routing and Delivery](/channels/channel-routing), [Media and Rich Content](/channels/feishu).
 
-**Current catalog members:** [Feishu](/channels/feishu), [QQ bot](/channels/qqbot), [WeChat](/channels/wechat), [WeCom](/channels/wecom), [Yuanbao](/channels/yuanbao), [Zalo](/channels/zalo), [Zalo ClawBot](/channels/zaloclawbot), [Zalo personal](/channels/zalouser)
+**Current catalog members:** [Feishu](/channels/feishu), [QQ bot](/channels/qqbot), [WeChat](/channels/wechat), [WeCom](/channels/wecom), [Yuanbao](/channels/yuanbao), [Zalo](/channels/zalo), [Zalo AuroBot](/channels/zaloaurobot), [Zalo personal](/channels/zalouser)
 
 <a id="community-channel-cohort" />
 <a id="mattermost-line-irc-nextcloud-talk-nostr-twitch-tlon-synology-chat" />
@@ -350,6 +350,6 @@ Categories: [Hosted LLM Providers](/providers/index), [Hosted Media Providers](/
 
 These pages are summaries. The full data lives in the repository:
 
-- [`taxonomy.yaml`](https://github.com/o/o/blob/main/taxonomy.yaml): surfaces, categories, capabilities, coverage IDs, and canonical docs links.
-- [`qa/maturity-scores.yaml`](https://github.com/o/o/blob/main/qa/maturity-scores.yaml): per-category quality, completeness, and LTS review state.
-- [Maturity scorecard workflow](https://github.com/o/o/actions/workflows/maturity-scorecard.yml): QA evidence (`qa-evidence.json`) artifacts. Run `pnpm aurotrone qa coverage --evidence <qa-evidence.json>` for the per-coverage-ID gap report. See [QA reporting](/concepts/qa-e2e-automation/qa-reporting).
+- [`taxonomy.yaml`](https://github.com/aurotrone/aurotrone/blob/main/taxonomy.yaml): surfaces, categories, capabilities, coverage IDs, and canonical docs links.
+- [`qa/maturity-scores.yaml`](https://github.com/aurotrone/aurotrone/blob/main/qa/maturity-scores.yaml): per-category quality, completeness, and LTS review state.
+- [Maturity scorecard workflow](https://github.com/aurotrone/aurotrone/actions/workflows/maturity-scorecard.yml): QA evidence (`qa-evidence.json`) artifacts. Run `pnpm aurotrone qa coverage --evidence <qa-evidence.json>` for the per-coverage-ID gap report. See [QA reporting](/concepts/qa-e2e-automation/qa-reporting).

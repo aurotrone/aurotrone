@@ -20,7 +20,7 @@ fs.writeFileSync(
 );
 NODE
 
-for plugin_id in clickclack slack msteams whatsapp clawrouter; do
+for plugin_id in clickclack slack msteams whatsapp aurorouter; do
   node /app/o.mjs plugins inspect "$plugin_id" --runtime --json \
     >"/tmp/o-${plugin_id}-inspect.json"
 done

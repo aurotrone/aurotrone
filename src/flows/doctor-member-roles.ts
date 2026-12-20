@@ -48,8 +48,8 @@ export const memberRolesCheck: HealthCheck = {
       } catch {
         warn(
           "membership-unreadable",
-          "Doctor could not read Aurotrone ID membership from the local claw record.",
-          "Check the local claw storage and linking status on Access, then rerun Doctor; membership was not verified.",
+          "Doctor could not read Aurotrone ID membership from the local auro record.",
+          "Check the local auro storage and linking status on Access, then rerun Doctor; membership was not verified.",
         );
       }
     }

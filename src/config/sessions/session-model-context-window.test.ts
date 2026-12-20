@@ -1,4 +1,4 @@
-import type { AgentMessage } from "@o/agent-core";
+import type { AgentMessage } from "@aurotrone/agent-core";
 import { expect, it } from "vitest";
 import { makeAgentAssistantMessage } from "../../agents/test-helpers/agent-message-fixtures.js";
 import { projectSessionModelContext } from "./session-model-context-read.js";

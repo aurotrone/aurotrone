@@ -1,4 +1,4 @@
-import { prepareSystemPrompt, providerToolResultObserver } from "@o/ai/internal/shared";
+import { prepareSystemPrompt, providerToolResultObserver } from "@aurotrone/ai/internal/shared";
 import type {
   ImageContent,
   Message,
@@ -8,7 +8,7 @@ import type {
   TextContent,
   ThinkingBudgets,
   Transport,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import { runAgentLoop } from "./agent-loop.js";
 import { TranscriptNotContinuableError } from "./errors.js";
 import {

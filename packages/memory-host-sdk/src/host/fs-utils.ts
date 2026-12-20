@@ -1,9 +1,9 @@
 import path from "node:path";
 
-export { root } from "@o/fs-safe/root";
-export { isPathInside } from "@o/fs-safe/path";
-export { readRegularFile, statRegularFile } from "@o/fs-safe/advanced";
-export { walkDirectory } from "@o/fs-safe/walk";
+export { root } from "@aurotrone/fs-safe/root";
+export { isPathInside } from "@aurotrone/fs-safe/path";
+export { readRegularFile, statRegularFile } from "@aurotrone/fs-safe/advanced";
+export { walkDirectory } from "@aurotrone/fs-safe/walk";
 
 export function normalizeComparablePath(pathname: string): string {
   const resolved = path.resolve(pathname);

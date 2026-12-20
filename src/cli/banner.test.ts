@@ -14,7 +14,7 @@ const bannerOptions = {
 const formatBanner = (options: Parameters<typeof formatCliBannerLine>[1] = {}) =>
   formatCliBannerLine("2026.3.7", { ...bannerOptions, ...options });
 const firstTagline =
-  "Your terminal just grew claws—type something and let the bot pinch the busywork.";
+  "Your terminal just grew auros—type something and let the bot pinch the busywork.";
 
 beforeEach(() => {
   setStdoutIsTty(true);

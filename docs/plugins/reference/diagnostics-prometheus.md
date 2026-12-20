@@ -14,8 +14,8 @@ Aurotrone diagnostics Prometheus exporter for runtime metrics.
 
 ## Distribution
 
-- Package: `@o/diagnostics-prometheus`
-- Install route: npm or ClawHub: `@o/diagnostics-prometheus`
+- Package: `@aurotrone/diagnostics-prometheus`
+- Install route: npm or AuroHub: `@aurotrone/diagnostics-prometheus`
 
 ## Surface
 

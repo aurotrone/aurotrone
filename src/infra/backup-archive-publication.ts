@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import type { BigIntStats } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
-import { isPathInside } from "@o/fs-safe/path";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
+import { isPathInside } from "@aurotrone/fs-safe/path";
 import { resolveCommandProcessSignal } from "../process/exec-spawn.js";
 import {
   removePreparedBackupArchive,

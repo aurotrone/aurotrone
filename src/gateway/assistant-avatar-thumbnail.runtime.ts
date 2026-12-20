@@ -1,4 +1,4 @@
-import { normalizeMimeType } from "@o/media-core/mime";
+import { normalizeMimeType } from "@aurotrone/media-core/mime";
 import { createImageProcessor, isAnimatedWebpBuffer } from "../media/image-ops.js";
 import { isAvatarImageMimeType, isRenderableAvatarImageDataUrl } from "../shared/avatar-limits.js";
 import { AVATAR_MAX_BYTES, resolveAvatarMime } from "../shared/avatar-policy.js";

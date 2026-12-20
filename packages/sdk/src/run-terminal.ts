@@ -3,9 +3,9 @@ import {
   isDefinitiveRunLifecycle,
   resolveAgentRunLifecycleTerminalFacts,
   resolveAgentRunWaitTerminalFacts,
-} from "@o/normalization-core/agent-run-terminal-outcome";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { readNonEmptyStringPreservingWhitespace } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/agent-run-terminal-outcome";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonEmptyStringPreservingWhitespace } from "@aurotrone/normalization-core/string-coerce";
 import type { JsonObject, OEventType, RunResult, RunTimestamp } from "./types.js";
 
 const SDK_STATUS_BY_TERMINAL_CLASSIFICATION = {

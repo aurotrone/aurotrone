@@ -55,7 +55,7 @@ For a dedicated 1Password guide covering service accounts, the bundled agent ski
 
   </Accordion>
   <Accordion title="Bitwarden Secrets Manager (`bws`)">
-    Use a resolver wrapper to map SecretRef ids to Bitwarden Secrets Manager item keys. The repository includes [`scripts/secrets/o-bws-resolver.mjs`](https://github.com/o/o/blob/main/scripts/secrets/o-bws-resolver.mjs); install or copy it to an absolute trusted path on the host that runs the Gateway.
+    Use a resolver wrapper to map SecretRef ids to Bitwarden Secrets Manager item keys. The repository includes [`scripts/secrets/o-bws-resolver.mjs`](https://github.com/aurotrone/aurotrone/blob/main/scripts/secrets/o-bws-resolver.mjs); install or copy it to an absolute trusted path on the host that runs the Gateway.
 
     Requirements:
 

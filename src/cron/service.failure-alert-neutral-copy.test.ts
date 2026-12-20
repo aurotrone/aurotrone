@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import { coerceToFailoverError, FailoverError } from "../agents/failover-error.js";
 import { makeIsolatedAgentParamsFixture } from "./isolated-agent/job-fixtures.js";

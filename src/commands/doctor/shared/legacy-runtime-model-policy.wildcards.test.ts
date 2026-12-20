@@ -21,8 +21,8 @@ const originalStdinIsTTY = process.stdin.isTTY;
 const copied = [
   "openai/gpt-6-luna",
   "openai/gpt-6-astra",
-  "clawrouter/anthropic/claude-fable-5-1",
-  "clawrouter/anthropic/claude-opus-5-5",
+  "aurorouter/anthropic/claude-fable-5-1",
+  "aurorouter/anthropic/claude-opus-5-5",
 ];
 
 function config(allow: string[], models = copied): OConfig {
@@ -61,11 +61,11 @@ describe("doctor model allowlist wildcard offer", () => {
     expect(mocks.confirm).toHaveBeenCalledWith(expect.objectContaining({ initialValue: false }));
     expect(next.agents?.defaults?.modelPolicy?.allow).toEqual([
       "openai/*",
-      "clawrouter/anthropic/*",
+      "aurorouter/anthropic/*",
     ]);
     expect(Object.keys(next.agents?.defaults?.models ?? {})).toEqual(copied);
     expect(changes).toEqual([
-      "- agents.defaults.modelPolicy.allow: openai/*, clawrouter/anthropic/*",
+      "- agents.defaults.modelPolicy.allow: openai/*, aurorouter/anthropic/*",
     ]);
     expect(mocks.note).toHaveBeenCalledOnce();
   });

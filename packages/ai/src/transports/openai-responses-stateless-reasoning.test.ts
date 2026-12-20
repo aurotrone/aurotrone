@@ -1,4 +1,4 @@
-import type { Context } from "@o/llm-core";
+import type { Context } from "@aurotrone/llm-core";
 import { describe, expect, it, vi } from "vitest";
 import { makeTextToolResult } from "../../../../test/helpers/text-tool-result.js";
 import { convertResponsesMessages as convertProviderResponsesMessages } from "../providers/openai-responses-shared.js";

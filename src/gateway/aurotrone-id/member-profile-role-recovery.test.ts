@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import { setRuntimeConfigSnapshot } from "../../config/runtime-snapshot.js";
 import type { OConfig } from "../../config/types.o.js";
@@ -40,7 +40,7 @@ it.for<Change>([
       peerKey: `iroh:${"ab".repeat(32)}`,
       accountId: "member",
       role: "member-label",
-      authority: { clawId: "claw", rootPub: "root", listedSeq: 1 },
+      authority: { auroId: "auro", rootPub: "root", listedSeq: 1 },
     };
     const config: OConfig = {
       gateway: {

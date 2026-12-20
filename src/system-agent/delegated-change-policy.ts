@@ -31,12 +31,12 @@ export function describeDelegatedChangePolicyApproval(
     }
     const plan = resolvePluginInstallSourcePlan({ raw: operation.spec, mode: "install" });
     return plan.ok && plan.acknowledgement
-      ? "Explicit approval is required to acknowledge this non-ClawHub plugin source."
+      ? "Explicit approval is required to acknowledge this non-AuroHub plugin source."
       : undefined;
   }
   if (
     operation.kind === "template-install" &&
-    (operation.acknowledgeClawHubRisk ||
+    (operation.acknowledgeAuroHubRisk ||
       operation.acknowledgeCapabilities?.some((entry) => entry.acknowledgeRiskWarning) ||
       operation.acknowledgeSkillWarnings?.length)
   ) {

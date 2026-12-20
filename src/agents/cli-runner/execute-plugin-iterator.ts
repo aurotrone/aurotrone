@@ -1,4 +1,4 @@
-import { racePromiseWithAbortSignal, raceWithTimeout } from "@o/retry";
+import { racePromiseWithAbortSignal, raceWithTimeout } from "@aurotrone/retry";
 import { toErrorObject } from "../../infra/errors.js";
 import { recordAgentCleanupFailure } from "../run-cleanup-timeout.js";
 

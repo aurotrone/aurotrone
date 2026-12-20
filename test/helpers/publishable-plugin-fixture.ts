@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { writeJsonFile } from "./temp-repo.js";
 
-type PublishablePluginSurface = "npm" | "clawhub" | "both" | "clawhub-disabled";
+type PublishablePluginSurface = "npm" | "aurohub" | "both" | "aurohub-disabled";
 
 type PublishablePluginFixtureOptions = {
   extensionId?: string;
@@ -22,14 +22,14 @@ export function writePublishablePluginFixture(
   options: PublishablePluginFixtureOptions,
 ) {
   const extensionId = options.extensionId ?? "demo-plugin";
-  const packageName = options.packageName ?? `@o/${extensionId}`;
+  const packageName = options.packageName ?? `@aurotrone/${extensionId}`;
   const packageDir = join(repoDir, "extensions", extensionId);
   const publishToNpm = options.publishTo === "npm" || options.publishTo === "both";
-  const publishToClawHub = options.publishTo === "clawhub" || options.publishTo === "both";
+  const publishToAuroHub = options.publishTo === "aurohub" || options.publishTo === "both";
   const release = {
     ...(publishToNpm ? { publishToNpm: true } : {}),
-    ...(publishToClawHub ? { publishToClawHub: true } : {}),
-    ...(options.publishTo === "clawhub-disabled" ? { publishToClawHub: false } : {}),
+    ...(publishToAuroHub ? { publishToAuroHub: true } : {}),
+    ...(options.publishTo === "aurohub-disabled" ? { publishToAuroHub: false } : {}),
     ...(options.dependency?.requireLatest
       ? { requireLatestDependencies: [options.dependency.packageName] }
       : {}),
@@ -40,7 +40,7 @@ export function writePublishablePluginFixture(
     type: "module",
     repository: {
       type: "git",
-      url: "https://github.com/o/o",
+      url: "https://github.com/aurotrone/aurotrone",
     },
     ...(options.dependency
       ? { dependencies: { [options.dependency.packageName]: options.dependency.version } }

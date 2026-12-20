@@ -104,7 +104,7 @@ describe("agent defaults schema", () => {
           allow: [
             "openai/gpt-5.6-sol",
             "provider/a/b/c/d/e/f",
-            "clawrouter/anthropic/*",
+            "aurorouter/anthropic/*",
             "provider/a/b/c/d/*",
             "sonnet",
             "openrouter:free",

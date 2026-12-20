@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { isStringArray } from "@o/normalization-core/record-coerce";
+import { isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { NODE_DESKTOP_STREAM_COMMAND } from "../shared/node-desktop-stream.js";
 import { isArtifactPreservingStateRead } from "../state/artifact-preserving-state-reads.js";

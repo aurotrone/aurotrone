@@ -1,5 +1,5 @@
-import { isRecord as isPlainRecord } from "@o/normalization-core/record-coerce";
-import { uniqueValues } from "@o/normalization-core/string-normalization";
+import { isRecord as isPlainRecord } from "@aurotrone/normalization-core/record-coerce";
+import { uniqueValues } from "@aurotrone/normalization-core/string-normalization";
 import type {
   ConfigFileSnapshot,
   ReadConfigFileSnapshotWithPluginMetadataResult,

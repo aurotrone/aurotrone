@@ -59,7 +59,7 @@ describe("session-store-runtime recovery boundary", () => {
   });
 
   it("keeps pending remote-project recovery private across public session mutations", async () => {
-    const pendingProjectGitUrl = "https://github.com/o/o.git";
+    const pendingProjectGitUrl = "https://github.com/aurotrone/aurotrone.git";
     await replaceInternalSessionEntry(scope, {
       pendingProjectGitUrl,
       sessionId: "project-session",

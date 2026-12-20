@@ -2,9 +2,9 @@ import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { isInboundPathAllowed } from "@o/media-core/inbound-path-policy";
-import { collectManifestModelIdNormalizationPolicies } from "@o/model-catalog-core/provider-model-id-normalization";
-import { expectDefined } from "@o/normalization-core";
+import { isInboundPathAllowed } from "@aurotrone/media-core/inbound-path-policy";
+import { collectManifestModelIdNormalizationPolicies } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../../config/config.js";
 import { createPluginMetadataSnapshot } from "../../config/plugin-auto-enable.test-helpers.js";
@@ -1424,7 +1424,7 @@ describe("image tool implicit imageModel config", () => {
 
       const res = await tool.execute("t1", {
         prompt: "Describe the image.",
-        path: "@/Users/steipete/.aurotrone/media/inbound/photo.png",
+        path: "@/Users/aarav/.aurotrone/media/inbound/photo.png",
       });
 
       expect(fetch).toHaveBeenCalledTimes(1);

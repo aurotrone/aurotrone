@@ -2,7 +2,7 @@ import {
   asNullableObjectRecord,
   asNullableRecord,
   isStringArray,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import type { ConfigSnapshot } from "../api/types.ts";
 
 export function isPluginEnabledInConfigSnapshot(

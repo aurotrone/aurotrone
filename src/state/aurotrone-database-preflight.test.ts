@@ -39,8 +39,8 @@ import {
 } from "./o-database-preflight.test-support.js";
 import { agentReaderFloor } from "./o-schema-versions.js";
 import {
-  CLAW_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS,
-  CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS,
+  AURO_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS,
+  AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS,
 } from "./o-state-db-additive-columns.js";
 import { repairAuditEventsSchema } from "./o-state-db-audit-migration.js";
 import { AUROTRONE_STATE_SCHEMA_VERSION } from "./o-state-db-contract.js";
@@ -830,7 +830,7 @@ it("keeps every same-version additive column bare and canonical", () => {
   }
   database.exec("DROP INDEX idx_user_profile_identities_authorization;");
   database.exec("DROP INDEX idx_subagent_runs_maintenance_protected;");
-  for (const { columnName, dataType, tableName } of CLAW_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS) {
+  for (const { columnName, dataType, tableName } of AURO_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS) {
     expectBareColumn(database, tableName, columnName, dataType);
     database.exec(`ALTER TABLE "${tableName}" DROP COLUMN "${columnName}";`);
   }
@@ -842,7 +842,7 @@ it("keeps every same-version additive column bare and canonical", () => {
       pathname: "global.sqlite",
     }),
   ).not.toThrow();
-  for (const column of CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS) {
+  for (const column of AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS) {
     expectBareColumn(database, column.tableName, column.columnName, column.dataType);
   }
   expect(readColumn(database, "device_bootstrap_tokens", "setup_id")).toBeUndefined();

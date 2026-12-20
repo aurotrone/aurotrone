@@ -1,5 +1,5 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { readStringField } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { readStringField } from "@aurotrone/normalization-core/record-coerce";
 import { isDevicePairingJoinCode } from "../pairing/join-code.js";
 import type { RedactPattern } from "./redact-pattern-runtime.js";
 

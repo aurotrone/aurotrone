@@ -14,7 +14,7 @@ import ai.o.app.NodeRuntimeMode
 import ai.o.app.SecurePrefs
 import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
-import ai.o.app.ui.design.clawColorsForTheme
+import ai.o.app.ui.design.auroColorsForTheme
 import ai.o.app.ui.design.renderedLabelContrast
 import android.content.Context
 import android.graphics.Bitmap
@@ -228,7 +228,7 @@ class OverviewLayoutTest {
           .assertHasClickAction()
       capture(if (dark) "primary-dark" else "primary-light")
       val pixels = chat.captureToImage().toPixelMap()
-      paints += clawColorsForTheme(dark = dark, accentArgb = null).primary.toArgb() to pixels[pixels.width / 2, 4].toArgb()
+      paints += auroColorsForTheme(dark = dark, accentArgb = null).primary.toArgb() to pixels[pixels.width / 2, 4].toArgb()
     }
     paints.forEach { (expected, actual) ->
       assertEquals("Chat must paint the shared primary color, not another gray panel", expected, actual)

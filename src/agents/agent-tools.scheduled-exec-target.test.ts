@@ -1,6 +1,6 @@
 import "./test-helpers/fast-coding-tools.js";
 import "./test-helpers/fast-o-tools.js";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createOCodingToolsInternal as createOCodingTools } from "./agent-tools.js";
 import type { ExecToolDefaults } from "./bash-tools.exec-types.js";

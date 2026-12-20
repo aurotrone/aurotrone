@@ -386,7 +386,7 @@ describe("frozen admission upgrade Docker aliases", () => {
     (lane) => {
       const files: Record<string, string> = {
         "package.json": '{"type":"module","version":"invalid"}',
-        "src/infra/clawhub-install-trust.ts":
+        "src/infra/aurohub-install-trust.ts":
           "throw new Error('unselected upgrade code executed');",
         "scripts/print-cli-backend-live-metadata.ts":
           "throw new Error('unselected CLI code executed');",
@@ -397,7 +397,7 @@ describe("frozen admission upgrade Docker aliases", () => {
       }
       const f = fixture(files);
       for (const path of [
-        "src/infra/clawhub-install-trust.ts",
+        "src/infra/aurohub-install-trust.ts",
         "scripts/print-cli-backend-live-metadata.ts",
       ]) {
         removeBlob(f.selected, path);
@@ -587,7 +587,7 @@ describe("frozen admission entry", () => {
     (shape) => {
       const manifest = "extensions/codex/package.json";
       const f = fixture(
-        shape === "absent" ? {} : { [manifest]: '{"name":"@o/codex"}' },
+        shape === "absent" ? {} : { [manifest]: '{"name":"@aurotrone/codex"}' },
         true,
       );
       if (shape === "missing object") {

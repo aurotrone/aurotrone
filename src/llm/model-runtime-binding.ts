@@ -1,4 +1,4 @@
-import type { LlmRuntime } from "@o/ai";
+import type { LlmRuntime } from "@aurotrone/ai";
 import type { Model } from "./types.js";
 
 const MODEL_LLM_RUNTIME = Symbol("o.modelLlmRuntime");

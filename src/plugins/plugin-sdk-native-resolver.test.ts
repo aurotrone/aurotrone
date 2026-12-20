@@ -63,7 +63,7 @@ function writeInternalCorePackageExports(
   subpaths: readonly string[],
 ): void {
   writeJsonFile(path.join(root, "packages", packageDir, "package.json"), {
-    name: `@o/${packageDir}`,
+    name: `@aurotrone/${packageDir}`,
     type: "module",
     exports: Object.fromEntries(
       subpaths.map((subpath) => {
@@ -151,7 +151,7 @@ describe("installOInternalCorePackageNativeResolver", () => {
     installOInternalCorePackageNativeResolver({ moduleUrl: second.moduleUrl });
     expect(existsSync).toHaveBeenCalledWith(second.sourcePath);
     for (const host of [first, second]) {
-      expectResolved(host.coreSourceParent, "@o/markdown-core/code-spans", host.sourcePath);
+      expectResolved(host.coreSourceParent, "@aurotrone/markdown-core/code-spans", host.sourcePath);
     }
     existsSync.mockClear();
     installOInternalCorePackageNativeResolver({ moduleUrl: first.moduleUrl });
@@ -265,7 +265,7 @@ describe("installOPluginSdkNativeResolver", () => {
     );
     const coreEntryPath = writeFile(
       path.join(root, "src/schema-probe.mjs"),
-      'export { schemaSource } from "@o/ai/internal/tool-schema";\n',
+      'export { schemaSource } from "@aurotrone/ai/internal/tool-schema";\n',
     );
     writeInternalCorePackageExports(root, "worker-runtime", ["", "worker", "lifecycle"]);
     for (const entry of ["index", "worker", "lifecycle"]) {
@@ -276,7 +276,7 @@ describe("installOPluginSdkNativeResolver", () => {
     }
     writeFile(
       path.join(root, "src/plugin-sdk/process-runtime.ts"),
-      'export { source as poolSource } from "@o/worker-runtime"; export { source as workerSource } from "@o/worker-runtime/worker"; export { source as lifecycleSource } from "@o/worker-runtime/lifecycle";\n',
+      'export { source as poolSource } from "@aurotrone/worker-runtime"; export { source as workerSource } from "@aurotrone/worker-runtime/worker"; export { source as lifecycleSource } from "@aurotrone/worker-runtime/lifecycle";\n',
     );
     const entryPath = writeExternalPluginEntry(path.join(root, "external-plugin"));
     writeFile(
@@ -391,7 +391,7 @@ console.log(JSON.stringify({ aliasFreeUnchanged, eager: module.eager, lazy: lazy
         writeInternalCorePackageExports(root, packageDir, subpaths.toSorted());
       }
       return subpaths.map((subpath) => ({
-        specifier: `@o/${packageDir}${subpath ? `/${subpath}` : ""}`,
+        specifier: `@aurotrone/${packageDir}${subpath ? `/${subpath}` : ""}`,
         sourcePath: writeFile(
           path.join(root, "packages", packageDir, "src", `${subpath || "index"}.ts`),
           "export {};\n",

@@ -1,4 +1,4 @@
-import { isValidAgentId } from "@o/normalization-core/agent-id";
+import { isValidAgentId } from "@aurotrone/normalization-core/agent-id";
 import {
   SESSION_DASHBOARD_ROW_FIELDS,
   SESSION_ROW_DETAIL_FIELDS,

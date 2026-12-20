@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { clean } from "semver";
 import { listenLoopback } from "../../../test/helpers/gateway-integration-fixtures.js";
 import type { Deferred } from "../../shared/deferred.js";

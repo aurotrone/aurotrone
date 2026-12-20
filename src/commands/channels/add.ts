@@ -1,5 +1,5 @@
-import { parseStrictNonNegativeInteger } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { parseStrictNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeTerminalText } from "../../../packages/terminal-core/src/safe-text.js";
 import {
   applyPreparedChannelAccountConfiguration,

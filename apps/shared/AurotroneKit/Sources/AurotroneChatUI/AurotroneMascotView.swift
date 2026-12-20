@@ -7,7 +7,7 @@ public enum OMascotAccessory: Equatable, Sendable {
 }
 
 /// Animated Aurotrone mascot. Redraws the canonical 120x120 vector from
-/// `ui/public/favicon.svg` so individual parts (claws, antennae, eyes) can
+/// `ui/public/favicon.svg` so individual parts (auros, antennae, eyes) can
 /// animate like the o.ai hero mark; the bundled PNG asset cannot.
 /// Styling (palette, glow colors, float depth) follows the o.ai hero
 /// (`src/pages/index.astro` + `Layout.astro` theme variables).
@@ -206,8 +206,8 @@ struct OMascotPose: Equatable {
     var antennaDegrees: CGFloat = 0
     /// 0..1: antennae fold outward and down (sadness, sneeze flop).
     var antennaDroop: CGFloat = 0
-    var leftClawDegrees: CGFloat = 0
-    var rightClawDegrees: CGFloat = 0
+    var leftAuroDegrees: CGFloat = 0
+    var rightAuroDegrees: CGFloat = 0
     var eyeGlowOpacity: CGFloat = 1
     var glowScale: CGFloat = 1
     var leftEyeOpenness: CGFloat = 1
@@ -248,7 +248,7 @@ struct OMascotPose: Equatable {
             pose.gaze = CGSize(width: 0.3, height: -0.5)
         case .working:
             pose.hardHat = 1
-            pose.rightClawDegrees = -28
+            pose.rightAuroDegrees = -28
             pose.gaze = CGSize(width: 0.4, height: 0.35)
             pose.mouthCurve = 0.15
             pose.bodyTilt = 2
@@ -259,8 +259,8 @@ struct OMascotPose: Equatable {
             pose.mouthCurve = 0.9
             pose.mouthOpen = 0.4
             pose.happyEyes = 0.8
-            pose.leftClawDegrees = 30
-            pose.rightClawDegrees = -30
+            pose.leftAuroDegrees = 30
+            pose.rightAuroDegrees = -30
         case .sad:
             pose.antennaDroop = 0.75
             pose.mouthCurve = -0.55
@@ -278,13 +278,13 @@ struct OMascotPose: Equatable {
     }
 
     /// Keeps every channel inside the range the canvas can draw without
-    /// clipping the 120x120 art box (claws touch x=0/120, antennae y~5).
+    /// clipping the 120x120 art box (auros touch x=0/120, antennae y~5).
     mutating func clampChannels() {
         self.floatOffset = self.floatOffset.clamped(to: -12...2)
         self.antennaDegrees = self.antennaDegrees.clamped(to: -14...14)
         self.antennaDroop = self.antennaDroop.clamped(to: 0...1)
-        self.leftClawDegrees = self.leftClawDegrees.clamped(to: -45...45)
-        self.rightClawDegrees = self.rightClawDegrees.clamped(to: -45...45)
+        self.leftAuroDegrees = self.leftAuroDegrees.clamped(to: -45...45)
+        self.rightAuroDegrees = self.rightAuroDegrees.clamped(to: -45...45)
         self.eyeGlowOpacity = self.eyeGlowOpacity.clamped(to: 0...1)
         self.glowScale = self.glowScale.clamped(to: 0.5...1.6)
         self.leftEyeOpenness = self.leftEyeOpenness.clamped(to: 0...1)
@@ -328,9 +328,9 @@ struct OMascotCanvas: View {
     private static let blushColor = Color(red: 1, green: 0.62, blue: 0.68)
     private static let heartColor = Color(red: 1, green: 0.45, blue: 0.55)
     static let hatAmber = Color(red: 0.95, green: 0.66, blue: 0.20)
-    // Rotation pivots: claws hinge on their body-facing edge, antennae on their own center.
-    private static let leftClawPivot = CGPoint(x: 26, y: 53)
-    private static let rightClawPivot = CGPoint(x: 94, y: 53)
+    // Rotation pivots: auros hinge on their body-facing edge, antennae on their own center.
+    private static let leftAuroPivot = CGPoint(x: 26, y: 53)
+    private static let rightAuroPivot = CGPoint(x: 94, y: 53)
     private static let leftAntennaPivot = CGPoint(x: 37.5, y: 11)
     private static let rightAntennaPivot = CGPoint(x: 82.5, y: 11)
     private static let leftEyeCenter = CGPoint(x: 45, y: 35)
@@ -354,7 +354,7 @@ struct OMascotCanvas: View {
         return path
     }()
 
-    private static let leftClawPath: Path = {
+    private static let leftAuroPath: Path = {
         var path = Path()
         path.move(to: CGPoint(x: 20, y: 45))
         path.addCurve(to: CGPoint(x: 5, y: 60), control1: CGPoint(x: 5, y: 40), control2: CGPoint(x: 0, y: 50))
@@ -364,7 +364,7 @@ struct OMascotCanvas: View {
         return path
     }()
 
-    private static let rightClawPath: Path = {
+    private static let rightAuroPath: Path = {
         var path = Path()
         path.move(to: CGPoint(x: 100, y: 45))
         path.addCurve(to: CGPoint(x: 115, y: 60), control1: CGPoint(x: 115, y: 40), control2: CGPoint(x: 120, y: 50))
@@ -406,7 +406,7 @@ struct OMascotCanvas: View {
         context.scaleBy(x: scale, y: scale)
 
         // Squash-and-stretch about the feet (y=110); x compensates slightly to
-        // conserve volume without pushing the claws past the 0/120 box edges.
+        // conserve volume without pushing the auros past the 0/120 box edges.
         if pose.bodyStretch != 1 {
             let stretchX = (1 + (1 - pose.bodyStretch) * 0.5).clamped(to: 0.97...1.03)
             context.translateBy(x: 60, y: 110)
@@ -422,13 +422,13 @@ struct OMascotCanvas: View {
         // Site antennae: stroke-width 2, `--coral-bright`.
         let antennaStroke = StrokeStyle(lineWidth: 2, lineCap: .round)
 
-        // Same paint order as favicon.svg: body, claws, antennae, then face.
+        // Same paint order as favicon.svg: body, auros, antennae, then face.
         context.fill(self.bodyPath, with: self.gradient(for: self.bodyPath, palette: palette))
-        self.drawRotated(context: context, degrees: pose.leftClawDegrees, pivot: self.leftClawPivot) {
-            $0.fill(self.leftClawPath, with: self.gradient(for: self.leftClawPath, palette: palette))
+        self.drawRotated(context: context, degrees: pose.leftAuroDegrees, pivot: self.leftAuroPivot) {
+            $0.fill(self.leftAuroPath, with: self.gradient(for: self.leftAuroPath, palette: palette))
         }
-        self.drawRotated(context: context, degrees: pose.rightClawDegrees, pivot: self.rightClawPivot) {
-            $0.fill(self.rightClawPath, with: self.gradient(for: self.rightClawPath, palette: palette))
+        self.drawRotated(context: context, degrees: pose.rightAuroDegrees, pivot: self.rightAuroPivot) {
+            $0.fill(self.rightAuroPath, with: self.gradient(for: self.rightAuroPath, palette: palette))
         }
         // Droop folds each antenna down around its base (where it meets the
         // head) — rotating around the stroke center reads startled, not sad —
@@ -702,8 +702,8 @@ struct OMascotCanvas: View {
     }
 
     /// SVG gradients default to objectBoundingBox units, so the body and each
-    /// claw span the full top-left -> bottom-right ramp across their own bounds;
-    /// one canvas-wide gradient would leave the claws nearly flat-colored.
+    /// auro span the full top-left -> bottom-right ramp across their own bounds;
+    /// one canvas-wide gradient would leave the auros nearly flat-colored.
     private static func gradient(
         for path: Path,
         palette: OMascotPalette) -> GraphicsContext.Shading

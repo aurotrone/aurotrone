@@ -123,7 +123,7 @@ describe("persisted plugin registry Doctor contract freshness", () => {
     const pluginId = "doctor-replay";
     const pluginDir = writeManagedNpmPlugin({
       stateDir,
-      packageName: "@o/doctor-replay",
+      packageName: "@aurotrone/doctor-replay",
       pluginId,
       version: "1.0.0",
     });

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ChannelDoctorConfigMutation } from "../../../channels/plugins/types.adapters.js";
 import { getConfigValueAtPath, setConfigValueAtPath } from "../../../config/config-paths.js";
 import { resolveConfigPath, resolveIsConfigReadOnly } from "../../../config/paths.js";

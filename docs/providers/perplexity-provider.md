@@ -26,7 +26,7 @@ This page covers the Perplexity **provider** setup. For the Perplexity **tool** 
 ## Install plugin
 
 ```bash
-aurotrone plugins install @o/perplexity-plugin
+aurotrone plugins install @aurotrone/perplexity-plugin
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes effect

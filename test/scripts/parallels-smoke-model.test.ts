@@ -17,7 +17,7 @@ import { pathToFileURL } from "node:url";
 import {
   MAX_TIMER_TIMEOUT_MS,
   MAX_TIMER_TIMEOUT_SECONDS,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   extractLastOVersionFromLog,
@@ -602,11 +602,11 @@ describe("Parallels smoke model selection", () => {
   const windows = readScriptSource("windows-smoke");
 
   it("parses macOS dscl user homes with spaces on mounted volumes", () => {
-    expect(parseMacosDsclUserHomeLine("clawuser /Volumes/Macintosh HD/Users/clawuser")).toEqual({
-      user: "clawuser",
-      home: "/Volumes/Macintosh HD/Users/clawuser",
+    expect(parseMacosDsclUserHomeLine("aurouser /Volumes/Macintosh HD/Users/aurouser")).toEqual({
+      user: "aurouser",
+      home: "/Volumes/Macintosh HD/Users/aurouser",
     });
-    expect(isLikelyMacosDesktopHome("/Volumes/Macintosh HD/Users/clawuser")).toBe(true);
+    expect(isLikelyMacosDesktopHome("/Volumes/Macintosh HD/Users/aurouser")).toBe(true);
     expect(isLikelyMacosDesktopHome("/var/empty")).toBe(false);
   });
 

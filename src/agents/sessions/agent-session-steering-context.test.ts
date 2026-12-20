@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setImmediate } from "node:timers/promises";
-import { streamOpenAIResponses } from "@o/ai/internal/openai";
+import { streamOpenAIResponses } from "@aurotrone/ai/internal/openai";
 import type { Context, Model } from "o/plugin-sdk/llm";
 import { Type } from "typebox";
 import { afterEach, expect, it, vi } from "vitest";

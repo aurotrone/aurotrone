@@ -34,7 +34,7 @@ export async function enrollNode(params: {
   const deadline = AbortSignal.timeout(MAX_NODE_INVITE_LIFETIME_SECONDS * 1000);
   const signal = AbortSignal.any([deadline, ...(params.signal ? [params.signal] : [])]);
   const peer_key = formatIrohEndpointKey(params.signer.publicKey);
-  const parts = { claw_id: params.link.claw_id, invite_id: params.link.invite_id, peer_key };
+  const parts = { auro_id: params.link.auro_id, invite_id: params.link.invite_id, peer_key };
   const proofKey = await deriveInviteProofKey(params.link.secret);
   let proof: string;
   try {
@@ -61,7 +61,7 @@ export async function enrollNode(params: {
     nodeDiscoveryCall({
       origin: params.discoveryUrl,
       signer: params.signer,
-      clawId: params.link.claw_id,
+      auroId: params.link.auro_id,
       endpoint,
       body,
       signal,
@@ -95,27 +95,27 @@ export async function enrollNode(params: {
       try {
         const raw = await call("getNodeDescriptor");
         const previous = params.previous;
-        const sameClaw =
-          previous?.target.pin.claw_id === params.link.claw_id &&
+        const sameAuro =
+          previous?.target.pin.auro_id === params.link.auro_id &&
           previous.target.pin.root_fp === params.link.root_fp &&
           previous.target.hostname === params.link.hostname;
         const assessed = await assessNodeDescriptor(raw, {
           hostname: params.link.hostname,
-          pin: sameClaw
+          pin: sameAuro
             ? previous.target.pin
             : {
-                claw_id: params.link.claw_id,
+                auro_id: params.link.auro_id,
                 root_fp: params.link.root_fp,
                 binding_seq: 0,
               },
           discoveryUrl: params.discoveryUrl,
-          relayUrl: sameClaw ? previous.target.relayUrl : undefined,
-          stored: sameClaw ? previous.target.freshness : undefined,
+          relayUrl: sameAuro ? previous.target.relayUrl : undefined,
+          stored: sameAuro ? previous.target.freshness : undefined,
           peerKey: peer_key,
           joining: true,
         });
         signal.throwIfAborted();
-        if (sameClaw) {
+        if (sameAuro) {
           await previous.persist(assessed.target);
         }
         if (assessed.error) {

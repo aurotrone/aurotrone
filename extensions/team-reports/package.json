@@ -1,14 +1,14 @@
 {
-  "name": "@o/team-reports",
+  "name": "@aurotrone/team-reports",
   "version": "2026.12.15",
   "description": "Aurotrone team activity reports plugin (GitHub org + Discord activity with model summaries)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -27,8 +27,8 @@
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/team-reports",
-      "npmSpec": "@o/team-reports",
+      "aurohubSpec": "aurohub:@aurotrone/team-reports",
+      "npmSpec": "@aurotrone/team-reports",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.2"
     },
@@ -54,7 +54,7 @@
       ]
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

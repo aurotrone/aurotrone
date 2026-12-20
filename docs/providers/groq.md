@@ -15,7 +15,7 @@ for install, auth, and config; Groq-specific values are below.
 | Property               | Value                                                       |
 | ---------------------- | ----------------------------------------------------------- |
 | Provider id            | `groq`                                                      |
-| Package                | `@o/groq-provider`                                   |
+| Package                | `@aurotrone/groq-provider`                                   |
 | Auth env var           | `GROQ_API_KEY` ([get a key](https://console.groq.com/keys)) |
 | API                    | OpenAI-compatible (`openai-completions`)                    |
 | Base URL               | `https://api.groq.com/openai/v1`                            |

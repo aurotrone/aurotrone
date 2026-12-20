@@ -124,7 +124,7 @@ describe("runDaemonStatus", () => {
           installedVersion: "2026.7.0",
           gatewayVersion: "2026.7.1-2",
           source: "npm",
-          spec: "@o/brave-plugin@2026.7.0",
+          spec: "@aurotrone/brave-plugin@2026.7.0",
         },
       ],
     };

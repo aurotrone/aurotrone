@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import { dirname, relative } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { readRegularFileSync } from "@o/fs-safe/advanced";
+import { readRegularFileSync } from "@aurotrone/fs-safe/advanced";
 import { resolveAgentDir } from "../agents/agent-scope.js";
 import { loadAuthProfileStoreForSecretsRuntime } from "../agents/auth-profiles.js";
 import { AUTH_STORE_VERSION } from "../agents/auth-profiles/constants.js";

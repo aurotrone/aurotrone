@@ -1,6 +1,6 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import type { NodeRuntimeInstallCommand } from "../../../node-runtime-recovery.mjs";
 import { parseNodeReleaseVersion } from "../../../node-version.mjs";
 import { readResponseWithLimit } from "../../infra/http-response-body.js";

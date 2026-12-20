@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import type { SessionsResolveResult } from "../../../../packages/gateway-protocol/src/index.js";
 import { createDeferredCore } from "../../../../src/shared/deferred.js";
@@ -193,7 +193,7 @@ describe("loadChatRoute", () => {
   it.each(["slug", "prefix"] as const)("builds working links for ambiguous %s", async (kind) => {
     const slug = kind === "slug";
     const face = slug ? "chat" : "dashboard";
-    const agents = slug ? ["roboclaw", "research"] : ["main", "work"];
+    const agents = slug ? ["roboauro", "research"] : ["main", "work"];
     const name = slug ? "Default mode with rare surprises" : "Deploy Monitor";
     const rows = ["0aaa-4000-8000-000000000001", "0bbb-4000-8000-000000000002"].map(
       (suffix, index) =>
@@ -213,7 +213,7 @@ describe("loadChatRoute", () => {
     const ambiguous = await loadRoute(
       context,
       slug
-        ? "/chat/roboclaw/default-mode-with-rare-surprises"
+        ? "/chat/roboauro/default-mode-with-rare-surprises"
         : "/dashboard/ignored/deploy-12345678",
       slug ? "" : "?dashboard=expanded&draft=ship%20%26%20review&__oComposerFocus=1",
       face,
@@ -224,7 +224,7 @@ describe("loadChatRoute", () => {
       ...(slug
         ? {
             shortId: "default-mode-with-rare-surprises",
-            candidates: [{ agentId: "roboclaw" }, { agentId: "research" }],
+            candidates: [{ agentId: "roboauro" }, { agentId: "research" }],
           }
         : {}),
     });
@@ -234,7 +234,7 @@ describe("loadChatRoute", () => {
     expect(ambiguous.candidates.map((candidate) => candidate.href)).toEqual(
       slug
         ? [
-            "/chat/roboclaw/default-mode-with-rare-surprises-123456780a",
+            "/chat/roboauro/default-mode-with-rare-surprises-123456780a",
             "/chat/research/default-mode-with-rare-surprises-123456780b",
           ]
         : [

@@ -1,11 +1,11 @@
-import { ProcSafeError } from "@o/proc-safe/errors";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
 import {
   SystemdBus,
   type AuthenticatedSystemdBus,
   type SystemdArg,
   type SystemdSignature,
   type SystemdValue,
-} from "@o/proc-safe/systemd";
+} from "@aurotrone/proc-safe/systemd";
 import { getProcessStartTime, isPidAlive } from "../shared/pid-alive.js";
 import {
   getServiceInspectionClock,

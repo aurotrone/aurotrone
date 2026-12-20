@@ -5,7 +5,7 @@ Official Aurotrone channel plugin for Synology Chat conversations and direct mes
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/synology-chat
+aurotrone plugins install @aurotrone/synology-chat
 ```
 
 Configure Synology Chat credentials and allowed conversations in Aurotrone, then use the plugin to route messages between Synology Chat and Aurotrone agents.

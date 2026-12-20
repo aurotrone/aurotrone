@@ -2,7 +2,7 @@ import { AsyncResource } from "node:async_hooks";
 import type { ChildProcess, MessageOptions, SendHandle, Serializable } from "node:child_process";
 import { EventEmitter } from "node:events";
 import { Socket } from "node:net";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { createDeferredCore } from "../../shared/deferred.js";
 import type { SpawnInitiation } from "../spawn-initiation.js";
 import type { BrokerSpawnInitiation } from "./ipc.js";

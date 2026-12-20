@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect as expectBrowser } from "playwright/test";
 import { expect, it } from "vitest";
 import {

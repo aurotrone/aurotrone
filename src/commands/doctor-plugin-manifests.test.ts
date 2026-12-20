@@ -29,7 +29,7 @@ async function createManifestFixture(
   const root = path.join(pluginsRoot, manifest.id);
   fs.mkdirSync(root, { recursive: true });
   writeJson(root, "package.json", {
-    name: "@o/test-plugin",
+    name: "@aurotrone/test-plugin",
     version: "1.0.0",
     aurotrone: { extensions: ["./index.ts"] },
   });

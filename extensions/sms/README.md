@@ -5,7 +5,7 @@ Official Aurotrone channel plugin for Twilio SMS and MMS.
 ## Install
 
 ```sh
-aurotrone plugins install @o/sms
+aurotrone plugins install @aurotrone/sms
 ```
 
 ## Docs

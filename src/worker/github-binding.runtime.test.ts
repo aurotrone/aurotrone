@@ -13,8 +13,8 @@ const { warn, inspectPathPermissions } = vi.hoisted(() => ({
   warn: vi.fn(),
   inspectPathPermissions: vi.fn(),
 }));
-vi.mock("@o/fs-safe/permissions", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/permissions")>();
+vi.mock("@aurotrone/fs-safe/permissions", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/permissions")>();
   inspectPathPermissions.mockImplementation(actual.inspectPathPermissions);
   return { ...actual, inspectPathPermissions };
 });

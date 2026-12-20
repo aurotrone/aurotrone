@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { root, type Root } from "@o/fs-safe";
+import { root, type Root } from "@aurotrone/fs-safe";
 import { resolveOStateSqlitePath } from "../state/o-state-db.paths.js";
 import { importClientCredentialLegacy } from "./client-credential-legacy.js";
 import {

@@ -243,7 +243,7 @@ function buildVoiceTestHarness() {
     return turn;
   };
 
-  const createWakeNameFixture = async (agentName = "Molty") =>
+  const createWakeNameFixture = async (agentName = "Auro") =>
     joinManagerFixture(
       createAgentProxyManager(
         undefined,

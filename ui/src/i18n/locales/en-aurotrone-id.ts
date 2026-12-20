@@ -14,36 +14,36 @@ const enOId = {
       "Wait for the verification number on both screens. Approve only if the numbers match.",
     technicalDetails: "Technical details",
     errorRegistrationUnsettled:
-      "This claw's registration with Aurotrone ID isn't finished. Publish it first, then move to new keys.",
+      "This auro's registration with Aurotrone ID isn't finished. Publish it first, then move to new keys.",
     errorNotPrepared:
-      "Aurotrone hasn’t prepared this Claw for remote access. Close this dialog and start setup again.",
+      "Aurotrone hasn’t prepared this Auro for remote access. Close this dialog and start setup again.",
     errorAlreadyLinked:
-      "This Claw is already linked to Aurotrone ID. Close this dialog and check remote access in the account menu.",
+      "This Auro is already linked to Aurotrone ID. Close this dialog and check remote access in the account menu.",
     errorBindingUnpublished:
-      "Aurotrone ID doesn't have this claw's new keys yet. Publish them from the account menu, then unlink.",
-    errorClawChanged: "Aurotrone stopped this action because the Claw’s remote-access link changed.",
-    errorUnlinkClawChanged:
-      "Aurotrone stopped the unlink because the Claw’s remote-access link changed. Select Cancel, then reopen Unlink from Aurotrone ID to review the current link.",
-    errorNotLinked: "Aurotrone couldn’t find a remote-access link for this Claw.",
+      "Aurotrone ID doesn't have this auro's new keys yet. Publish them from the account menu, then unlink.",
+    errorAuroChanged: "Aurotrone stopped this action because the Auro’s remote-access link changed.",
+    errorUnlinkAuroChanged:
+      "Aurotrone stopped the unlink because the Auro’s remote-access link changed. Select Cancel, then reopen Unlink from Aurotrone ID to review the current link.",
+    errorNotLinked: "Aurotrone couldn’t find a remote-access link for this Auro.",
     errorIssuerUnavailable: "Could not reach Aurotrone ID. Try again shortly.",
     errorIssuerInvalid:
-      "Aurotrone couldn’t verify the sign-in information from Aurotrone ID. Ask the person who manages this Claw to check its setup.",
+      "Aurotrone couldn’t verify the sign-in information from Aurotrone ID. Ask the person who manages this Auro to check its setup.",
     errorAccountInvalid: "Aurotrone couldn’t verify your Aurotrone ID account. Start sign-in again.",
     errorSignInExpired: "This sign-in expired or was already used. Start sign-in again.",
     errorSignedOut:
       "Aurotrone can’t use your Aurotrone ID sign-in. In the account menu, sign out if that option is available, then sign in again.",
     errorTokenExchange: "Could not finish signing in. Start again.",
     errorVerification:
-      "This change stopped because the claw or access request could not be verified. Review its details before trying again.",
+      "This change stopped because the auro or access request could not be verified. Review its details before trying again.",
     errorAddressMismatch:
-      "Aurotrone ID returned an address that doesn’t match this Claw’s setup. Ask the person who manages this Claw to check it.",
+      "Aurotrone ID returned an address that doesn’t match this Auro’s setup. Ask the person who manages this Auro to check it.",
     errorRegistrationMismatch:
-      "Aurotrone couldn’t match this Claw to its registration in Aurotrone ID. Ask the person who manages this Claw to check its setup.",
-    errorNotOwner: "Use a browser that’s approved to manage access to this Claw.",
+      "Aurotrone couldn’t match this Auro to its registration in Aurotrone ID. Ask the person who manages this Auro to check its setup.",
+    errorNotOwner: "Use a browser that’s approved to manage access to this Auro.",
     errorCapsEscalation:
       "This browser can't give another device more owner permissions than it has. Use your recovery kit to grant them.",
     errorLimitReached:
-      "This claw has reached its limit for owner devices or people. Remove one to add another.",
+      "This auro has reached its limit for owner devices or people. Remove one to add another.",
     errorExpired:
       "This access approval expired. Use an approved owner browser or your recovery kit.",
     errorNotYetValid:
@@ -51,7 +51,7 @@ const enOId = {
     errorConcurrentChange:
       "Access changed before Aurotrone could finish this update. Review the device list before trying again.",
     errorNotPending: "This request is no longer waiting for approval. Refresh to see its status.",
-    errorNameTaken: "This claw name is taken. Choose another name.",
+    errorNameTaken: "This auro name is taken. Choose another name.",
     errorRemoteNotReady: "Remote access is not ready yet. Try again shortly.",
     errorConflict:
       "The saved setup or access details conflict with this request. Refresh and review them before trying again.",
@@ -64,7 +64,7 @@ const enOId = {
       "Could not confirm that setup finished. Check remote access in the account menu before trying again.",
     error_signIn: "Sign-in with Aurotrone ID didn’t finish. You can start sign-in again.",
     error_linkCode:
-      "Could not prepare setup automatically. Get a link code from Add a claw and paste it below.",
+      "Could not prepare setup automatically. Get a link code from Add a auro and paste it below.",
     error_devices:
       "Aurotrone couldn’t load your signed-in devices. Close and reopen Signed-in devices to try again.",
     error_remove:
@@ -93,24 +93,24 @@ const enOId = {
     kitUsedNotice: "Your recovery kit was used to add {device}",
     kitUsedNoticeUnknown: "Your recovery kit was used to add a device",
     kitUsedNoticeBody:
-      "If this wasn’t you, remove it in Signed-in devices. Your recovery kit can still add devices: to stop it, relink this claw as a new claw on the computer that runs it.",
+      "If this wasn’t you, remove it in Signed-in devices. Your recovery kit can still add devices: to stop it, relink this auro as a new auro on the computer that runs it.",
     signIn: "Sign in with Aurotrone ID",
     signInLocalOnly:
-      "Sign in through Tailscale or another personal sign-in, or on the computer that runs this claw.",
+      "Sign in through Tailscale or another personal sign-in, or on the computer that runs this auro.",
     errorSignInCancelled: "Sign-in was cancelled in Aurotrone ID.",
     errorDeviceSignInUnsupported:
       "Aurotrone ID doesn’t offer this kind of sign-in. On the computer running Aurotrone, open the Control UI at its localhost address and sign in there.",
     signInUnconfigured:
-      "Aurotrone ID is not set up for this claw. Ask the person who manages it to finish setup.",
+      "Aurotrone ID is not set up for this auro. Ask the person who manages it to finish setup.",
     signedIn: "Signed in to Aurotrone ID as {account}",
     signOut: "Sign out of Aurotrone ID",
-    signOutReachability: "This claw stays reachable for you and the people you've invited.",
+    signOutReachability: "This auro stays reachable for you and the people you've invited.",
     localOperator: "Local access",
     thisComputer: "This computer",
     accountFallback: "Aurotrone ID account",
     ownerRole: "Owner",
-    memberRoleOnClaw: "{role} on {claw}",
-    thisClaw: "this claw",
+    memberRoleOnAuro: "{role} on {auro}",
+    thisAuro: "this auro",
     encryptedConnection: "End-to-end encrypted",
     thisDevice: "{label} · this device",
     unnamedDevice: "Approved browser",
@@ -118,17 +118,17 @@ const enOId = {
     remoteAccessOn: "Remote access on",
     online: "Online",
     offline: "Offline",
-    copyRemoteLink: "Copy claw link",
-    remoteLinkCopied: "Claw link copied",
+    copyRemoteLink: "Copy auro link",
+    remoteLinkCopied: "Auro link copied",
     remoteLinkCopyFailed:
-      "Aurotrone couldn’t copy the Claw link. Try copying it again from the account menu.",
+      "Aurotrone couldn’t copy the Auro link. Try copying it again from the account menu.",
     yourDevices: "Signed-in devices",
-    reachOffer: "Signed in as {account}. Reach this claw from anywhere?",
+    reachOffer: "Signed in as {account}. Reach this auro from anywhere?",
     makeReachableLocalOnly:
-      "To turn on remote access, sign in as an admin through Tailscale or another personal sign-in, or open Aurotrone on the computer that runs this claw.",
-    makeReachableAdminOnly: "Only an admin can turn on remote access for this claw.",
+      "To turn on remote access, sign in as an admin through Tailscale or another personal sign-in, or open Aurotrone on the computer that runs this auro.",
+    makeReachableAdminOnly: "Only an admin can turn on remote access for this auro.",
     needsLoaderDomain:
-      "Remote access is not set up for this claw. Ask the person who manages it to finish setup.",
+      "Remote access is not set up for this auro. Ask the person who manages it to finish setup.",
     makeReachable: "Turn on remote access",
     roleOperator: "Operator",
     roleViewer: "Viewer",
@@ -140,10 +140,10 @@ const enOId = {
     keysMismatch: "Remote access is off: a key file has the wrong key",
     keysRefusedDetail:
       "If you have the original key files, restore them on the computer running Aurotrone and restart the Gateway. Or use your recovery kit to move to new keys on that computer.",
-    standbyHeldElsewhere: "Another copy of this claw is running",
+    standbyHeldElsewhere: "Another copy of this auro is running",
     standbyHeldElsewhereDetail:
-      "Another Gateway is serving {hostname} right now, so remote access is off on this one.\nTwo running copies of one claw drift apart: chats, schedules and settings change in one and not the other, and scheduled work can run twice.\nStop the copy you don't want. If you moved this claw here, stop the Gateway on the old computer. This copy takes over automatically. If the old Gateway stopped without releasing its registration, you may need to wait up to 5 minutes.",
-    standbyStale: "This copy of the claw is out of date",
+      "Another Gateway is serving {hostname} right now, so remote access is off on this one.\nTwo running copies of one auro drift apart: chats, schedules and settings change in one and not the other, and scheduled work can run twice.\nStop the copy you don't want. If you moved this auro here, stop the Gateway on the old computer. This copy takes over automatically. If the old Gateway stopped without releasing its registration, you may need to wait up to 5 minutes.",
+    standbyStale: "This copy of the auro is out of date",
     standbyStaleDetail:
       "Another copy of {hostname} has changes this one doesn't, usually because this copy was restored from an older backup.\nRemote access stays off here so people and devices removed since then can't get back in.\nStop this Gateway and keep using the current copy.",
     standbyUnreachable: "Remote access is paused: Aurotrone ID can't be reached",
@@ -151,11 +151,11 @@ const enOId = {
       "This Gateway turns remote access off when it can't confirm it is the only running copy of {hostname}.\nIt retries automatically. Check this computer's internet connection.",
     standbyChecking: "Starting remote access",
     standbyCheckingDetail: "Confirming this is the running copy of {hostname}.",
-    bindingSuperseded: "Newer keys are in use for this claw",
+    bindingSuperseded: "Newer keys are in use for this auro",
     bindingSupersededDetail:
-      "Moving the Claw or restoring a backup can leave its keys out of sync with Aurotrone ID. If you didn’t move the keys, use your recovery kit to move to new keys on the computer running the Claw.",
+      "Moving the Auro or restoring a backup can leave its keys out of sync with Aurotrone ID. If you didn’t move the keys, use your recovery kit to move to new keys on the computer running the Auro.",
     needsLinkCode: "New keys aren't published yet",
-    needsLinkCodeDetail: "Publish them so your devices can reach this claw.",
+    needsLinkCodeDetail: "Publish them so your devices can reach this auro.",
     publishNewKeys: "Publish new keys",
     newKeysPublished: "New keys published",
     memberAskedToJoin: "{name} asked to join",

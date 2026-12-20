@@ -1,4 +1,4 @@
-import { raceWithTimeout } from "@o/retry";
+import { raceWithTimeout } from "@aurotrone/retry";
 import type { ControlUiSettingsPlacement } from "../../../src/plugin-sdk/control-ui-settings.js";
 import { registerPluginManagementEnglish } from "../i18n/locales/en-plugin-management.ts";
 import { registerEnglishCatalog, t } from "../lib/reactive/i18n.ts";

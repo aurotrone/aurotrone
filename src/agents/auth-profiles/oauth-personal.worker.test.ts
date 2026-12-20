@@ -1,7 +1,7 @@
 import { deserialize } from "node:v8";
 import { Worker } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core/expect";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it as baseIt, vi } from "vitest";
 import { fetchWithSsrFGuard } from "../../infra/net/fetch-guard.js";
 import {

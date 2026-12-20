@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createMemo, createSignal } from "solid-js";
 import { afterEach, expect, it } from "vitest";
 import { mountSolid } from "../../test-helpers/mount-solid.ts";

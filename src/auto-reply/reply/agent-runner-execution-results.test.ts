@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { assert, expect, it, vi } from "vitest";
 import { prepareAttempt } from "../../agents/embedded-agent-runner/run/terminal-preparation.test-support.js";
 import { resolveEmbeddedRunTerminal } from "../../agents/embedded-agent-runner/run/terminal-resolution.js";

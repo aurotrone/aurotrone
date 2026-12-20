@@ -3588,7 +3588,7 @@ o-tooltip:last-child > .refresh-button,
 .provider-brand-icon[data-provider-icon="pi"] {
   color: var(--text-strong);
 }
-@keyframes chatWorkingClawFlex {
+@keyframes chatWorkingAuroFlex {
   0%,
   6%,
   42%,
@@ -3608,7 +3608,7 @@ o-tooltip:last-child > .refresh-button,
   }
 }
 
-@keyframes chatWorkingClawSnip {
+@keyframes chatWorkingAuroSnip {
   0%,
   6%,
   42%,

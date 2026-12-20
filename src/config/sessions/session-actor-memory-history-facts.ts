@@ -1,5 +1,5 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { selectResetKeptEntries } from "../../../packages/agent-core/src/harness/session/tool-result-pairing.js";
 import {
   CODE_MODE_STORE_CUSTOM_TYPE,

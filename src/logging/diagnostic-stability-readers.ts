@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export const SAFE_REASON_CODE = /^[A-Za-z0-9_.:-]{1,120}$/u;
 

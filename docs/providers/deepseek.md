@@ -15,7 +15,7 @@ locally, see [ds4](/providers/ds4).
 | Property        | Value                                                                    |
 | --------------- | ------------------------------------------------------------------------ |
 | Provider id     | `deepseek`                                                               |
-| Package         | `@o/deepseek-provider`                                            |
+| Package         | `@aurotrone/deepseek-provider`                                            |
 | Auth env var    | `DEEPSEEK_API_KEY` ([get a key](https://platform.deepseek.com/api_keys)) |
 | Onboarding flag | `--auth-choice deepseek-api-key`                                         |
 | Direct CLI flag | `--deepseek-api-key <key>`                                               |

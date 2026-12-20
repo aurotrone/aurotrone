@@ -1,10 +1,10 @@
 {
-  "name": "@o/msteams",
+  "name": "@aurotrone/msteams",
   "version": "2026.12.15",
   "description": "Aurotrone Microsoft Teams channel plugin for bot conversations.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@microsoft/teams.common": "2.1.1",
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "jose": "6.2.18",
     "aurotrone": "workspace:*"
   },
@@ -118,8 +118,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/msteams",
-      "npmSpec": "@o/msteams",
+      "aurohubSpec": "aurohub:@aurotrone/msteams",
+      "npmSpec": "@aurotrone/msteams",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.4.10"
     },
@@ -132,7 +132,7 @@
     },
     "release": {
       "bundleRuntimeDependencies": false,
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

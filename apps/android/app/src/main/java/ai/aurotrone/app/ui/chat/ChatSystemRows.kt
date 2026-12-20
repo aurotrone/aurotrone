@@ -1,7 +1,7 @@
 package ai.o.app.ui.chat
 
 import ai.o.app.i18n.nativeStringResource
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -69,40 +69,40 @@ private fun ChatSystemRow(
       HorizontalDivider(
         modifier = Modifier.weight(1f),
         thickness = 0.5.dp,
-        color = ClawTheme.colors.border,
+        color = AuroTheme.colors.border,
       )
       Icon(
         imageVector = icon,
         contentDescription = null,
-        tint = ClawTheme.colors.textSubtle,
+        tint = AuroTheme.colors.textSubtle,
         modifier = Modifier.size(14.dp),
       )
       Text(
         text = label,
         style =
-          ClawTheme.type.caption.copy(
+          AuroTheme.type.caption.copy(
             lineHeight = 13.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.6.sp,
           ),
-        color = ClawTheme.colors.textMuted,
+        color = AuroTheme.colors.textMuted,
       )
       metric?.let {
-        Text(text = nativeStringResource("·"), style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle)
-        Text(text = it, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+        Text(text = nativeStringResource("·"), style = AuroTheme.type.caption, color = AuroTheme.colors.textSubtle)
+        Text(text = it, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
       }
       HorizontalDivider(
         modifier = Modifier.weight(1f),
         thickness = 0.5.dp,
-        color = ClawTheme.colors.border,
+        color = AuroTheme.colors.border,
       )
     }
     body?.takeIf { it.isNotBlank() }?.let {
       Text(
         text = it,
         modifier = Modifier.fillMaxWidth(),
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
         textAlign = TextAlign.Center,
       )
     }

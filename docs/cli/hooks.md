@@ -218,10 +218,10 @@ regardless of npm's `dry-run` or `pack-destination` settings.
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-l, --link`                           | Add the exact local hook or pack root to `hooks.internal.load.extraDirs` instead of copying it. Single hooks and nested pack layouts work.  |
 | `--pin`                                | Record the resolved exact npm `name@version` in install state when available; does not apply to local paths.                                |
-| `--force`                              | Acknowledge a non-ClawHub source and allow replacement of an existing copied install. For links it acknowledges the source without copying. |
+| `--force`                              | Acknowledge a non-AuroHub source and allow replacement of an existing copied install. For links it acknowledges the source without copying. |
 | `--acknowledge-install-policy-warning` | Acknowledge an operator `security.installPolicy` warning without its prompt. Blocks and policy failures still stop the install.             |
 
-Interactive non-ClawHub installs ask you to confirm trust. Noninteractive
+Interactive non-AuroHub installs ask you to confirm trust. Noninteractive
 installs require `--force`. Neither `plugins install` nor the `hooks install`
 alias accepts a `--yes` flag. `--force` is also not a substitute for
 acknowledging an install-policy warning. Review the source before supplying

@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { toErrorObject as toLintErrorObject } from "@o/normalization-core/error-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { toErrorObject as toLintErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { vi } from "vitest";
 
 const realSetTimeout = globalThis.setTimeout.bind(globalThis);

@@ -5,7 +5,7 @@ import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { createInboundDebouncer, createReplyDispatcher } from "o/plugin-sdk/reply-runtime";
 import { closeOStateDatabaseAsync } from "o/plugin-sdk/sqlite-runtime-testing";
 import { expect, vi } from "vitest";
-import type { ClawdbotConfig, PluginRuntime, RuntimeEnv } from "../../runtime-api.js";
+import type { AurotroneConfig, PluginRuntime, RuntimeEnv } from "../../runtime-api.js";
 import { resolveFeishuAccount } from "../accounts.js";
 import {
   createFeishuTestConfig,
@@ -129,7 +129,7 @@ type LifecycleConfigParams = LifecycleCredentials & {
 const lifecycleDefaults = { enabled: true, requireMention: false, resolveSenderNames: false };
 const lifecycleAccountDefaults = { ...lifecycleDefaults, connectionMode: "websocket" as const };
 
-export function createFeishuLifecycleConfig(params: LifecycleConfigParams): ClawdbotConfig {
+export function createFeishuLifecycleConfig(params: LifecycleConfigParams): AurotroneConfig {
   return withFeishuRuntimeDefaults(
     createFeishuTestConfig(
       {
@@ -245,7 +245,7 @@ export function expectFeishuReplyDispatcherSentFinalReplyOnce(params: {
 export async function setupFeishuLifecycleHandler(params: {
   createEventDispatcherMock: LifecycleMocks["createEventDispatcherMock"];
   runtime: RuntimeEnv;
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   account: ResolvedFeishuAccount;
   handlerKey: string;
   missingHandlerMessage: string;

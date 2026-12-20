@@ -1,4 +1,4 @@
-import { stringifyNonErrorCause } from "@o/normalization-core/error-coercion";
+import { stringifyNonErrorCause } from "@aurotrone/normalization-core/error-coercion";
 
 type NativeErrorValue =
   | NativeWorkerError

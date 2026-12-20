@@ -228,7 +228,7 @@ extension DashboardManager {
         let config = endpoint.config
         let browserSession = endpoint.browserSession
         try browserSession?.validate(for: config.url)
-        // The Aurotrone ID operator proxy is this Mac's dashboard route; never the claw's
+        // The Aurotrone ID operator proxy is this Mac's dashboard route; never the auro's
         // browser sign-in origin, which would need a separate browser approval.
         // Ready-state notifications omit the native session. Resolve the proxy and its
         // cookie together, so every path loading the proxy uses its isolated store.

@@ -1,4 +1,4 @@
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
 import { fireEvent } from "@solidjs/testing-library";
 import { createSignal, Show } from "solid-js";
 import { expect, it } from "vitest";

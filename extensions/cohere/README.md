@@ -6,7 +6,7 @@ API.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/cohere-provider
+aurotrone plugins install @aurotrone/cohere-provider
 aurotrone gateway restart
 ```
 

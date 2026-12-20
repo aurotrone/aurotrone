@@ -1,5 +1,5 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { raceWithTimeout } from "@o/retry";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { raceWithTimeout } from "@aurotrone/retry";
 import type { Agent } from "../runtime/index.js";
 import type { guardSessionManager } from "../session-tool-result-guard-wrapper.js";
 

@@ -1,12 +1,12 @@
 import { base64urlToBytes, bytesToBase64url, utf8, type Bytes } from "../bytes.js";
 import { canonicalize, type JsonValue } from "../jcs.js";
-import type { ClawBinding } from "./binding.js";
+import type { AuroBinding } from "./binding.js";
 import type { MlDsa87Verifier } from "./browser-device.js";
 import { checkPinnedBinding } from "./grant-publication.js";
 import { digest } from "./ownership.js";
 
 export type RegistrationLeaseOp = "acquire" | "renew" | "release";
-export type RegistrationLeasePin = Readonly<{ binding: ClawBinding; bindingDigest: string }>;
+export type RegistrationLeasePin = Readonly<{ binding: AuroBinding; bindingDigest: string }>;
 export type RegistrationLeaseRequest = Readonly<{
   op: RegistrationLeaseOp;
   audience: string;
@@ -47,7 +47,7 @@ async function statement(pin: RegistrationLeasePin, request: Readonly<Record<str
       v: 2,
       kind: "registration-lease",
       op: checkedOp,
-      clawId: binding.clawId,
+      auroId: binding.auroId,
       bindingDigest,
       audience,
       challenge,

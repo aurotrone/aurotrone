@@ -7,7 +7,7 @@ import ai.o.app.NodeRuntime
 import ai.o.app.SecurePrefs
 import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.provider.Settings
 import android.view.View
@@ -133,7 +133,7 @@ class WorkspaceBottomInsetsTest {
         view = localView
         observedBottom = bottom
       }
-      ClawDesignTheme {
+      AuroDesignTheme {
         Box(Modifier.fillMaxSize().testTag("window")) {
           val padding = if (consumeBottom) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)) else Modifier
           Box(Modifier.fillMaxSize().then(padding)) {

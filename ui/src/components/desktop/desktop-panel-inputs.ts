@@ -1,5 +1,5 @@
-import type { EnvironmentSummary } from "@o/gateway-protocol";
-import type { ControlUiFocusBuildTarget } from "@o/session-url-contract";
+import type { EnvironmentSummary } from "@aurotrone/gateway-protocol";
+import type { ControlUiFocusBuildTarget } from "@aurotrone/session-url-contract";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { SessionCapability } from "../../lib/sessions/session-capability.ts";
 import type { DesktopFullscreen } from "../desktop-fullscreen.ts";

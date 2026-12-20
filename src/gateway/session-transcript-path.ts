@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveRealpathOrAbsolute } from "../infra/boundary-path.js";
 import type { InternalSessionTranscriptUpdate } from "../sessions/transcript-events.js";
 

@@ -10,7 +10,7 @@ import type {
 } from "../plugins/gateway-ingress.types.js";
 import { createOIdAuthority } from "./o-id/authority.js";
 import { MEMBER_ROLE_PRESETS } from "./o-id/member-role-presets.test-support.js";
-import { linkedClaw } from "./o-id/o-id.test-support.js";
+import { linkedAuro } from "./o-id/o-id.test-support.js";
 import { setOIdTunnelPrincipalLookup } from "./o-id/tunnel-principal.js";
 import { captureGatewayIngressPersonPrincipal } from "./remote-ingress-principal-admission.js";
 import {
@@ -31,21 +31,21 @@ it("keeps the original app admission through recovery without revoking independe
       roles: { definitions: { operator: structuredClone(MEMBER_ROLE_PRESETS.operator) } },
     },
   });
-  const claw = await linkedClaw();
+  const auro = await linkedAuro();
   const peerKey = formatIrohEndpointKey(new Uint8Array(32).fill(171));
   const accountId = "recovered-member";
   const profileId = "recovered-person";
   const add = () =>
-    claw.sign({
+    auro.sign({
       op: "add",
       account_id: accountId,
       role: "operator",
       peer_keys: [peerKey],
       invite_id: null,
     });
-  expect(await claw.authority.submit(await add(), "tunnel")).toMatchObject({ ok: true });
-  setOIdTunnelPrincipalLookup((key) => claw.authority.currentPeer(key));
-  const principal = await claw.authority.resolvePeer(peerKey);
+  expect(await auro.authority.submit(await add(), "tunnel")).toMatchObject({ ok: true });
+  setOIdTunnelPrincipalLookup((key) => auro.authority.currentPeer(key));
+  const principal = await auro.authority.resolvePeer(peerKey);
   assert(principal, "Missing signed member admission");
   const captured = captureGatewayIngressPersonPrincipal({
     connect: gatewayConnect(["operator.read"]),
@@ -86,7 +86,7 @@ it("keeps the original app admission through recovery without revoking independe
       ["operator.read"],
     );
   const reloadAuthority = async () => {
-    const reloaded = createOIdAuthority(claw.store);
+    const reloaded = createOIdAuthority(auro.store);
     setOIdTunnelPrincipalLookup(
       (key) => reloaded.currentPeer(key),
       async () => {
@@ -116,19 +116,19 @@ it("keeps the original app admission through recovery without revoking independe
       });
     }
     expect(
-      await claw.authority.submit(
-        await claw.sign({ op: "remove", account_id: accountId }),
+      await auro.authority.submit(
+        await auro.sign({ op: "remove", account_id: accountId }),
         "tunnel",
       ),
     ).toMatchObject({ ok: true });
-    setOIdTunnelPrincipalLookup((key) => claw.authority.currentPeer(key));
+    setOIdTunnelPrincipalLookup((key) => auro.authority.currentPeer(key));
     expect(original.signal.aborted).toBe(true);
     expect(original.assertCurrent).toThrow();
     await expect(restore()).rejects.toMatchObject({
       name: "OperatorRefusalError",
     });
 
-    expect(await claw.authority.submit(await add(), "tunnel")).toMatchObject({ ok: true });
+    expect(await auro.authority.submit(await add(), "tunnel")).toMatchObject({ ok: true });
     await reloadAuthority();
     await expect(restore()).rejects.toMatchObject({
       name: "OperatorRefusalError",

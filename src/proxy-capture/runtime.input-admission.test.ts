@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { deserialize } from "node:v8";
 import { Worker } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import type { SqliteWorkerRequest } from "../infra/sqlite-worker-contract.js";
 import { reserveSqliteWorkerInputPreparation as reserveInput } from "../infra/sqlite-worker-store.js";

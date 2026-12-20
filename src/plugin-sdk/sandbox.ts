@@ -76,7 +76,7 @@ export {
   type TempWorkspaceOptions,
   type TempWorkspaceSync,
   withTempWorkspaceSync,
-} from "@o/fs-safe/temp";
+} from "@aurotrone/fs-safe/temp";
 
 export {
   tempWorkspace,

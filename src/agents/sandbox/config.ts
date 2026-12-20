@@ -1,8 +1,8 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { AgentSandboxConfig } from "../../config/types.agents-shared.js";
 import type { OConfig } from "../../config/types.o.js";
 import type { SandboxSshSettings } from "../../config/types.sandbox.js";

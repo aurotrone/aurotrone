@@ -14,8 +14,8 @@ Native Yes/No, Choice, Scale, Sort, and Tags decisions with explicit abstention.
 
 ## Distribution
 
-- Package: `@o/levanto`
-- Install route: npm or ClawHub: `@o/levanto`
+- Package: `@aurotrone/levanto`
+- Install route: npm or AuroHub: `@aurotrone/levanto`
 
 ## Surface
 

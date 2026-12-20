@@ -21,9 +21,9 @@ import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.resolveNativeText
 import ai.o.app.operatorScopesAllowWrite
 import ai.o.app.sanitizeSidebarPageOrder
-import ai.o.app.ui.design.ClawColors
-import ai.o.app.ui.design.ClawIcons
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroColors
+import ai.o.app.ui.design.AuroIcons
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.OMascot
 import ai.o.app.ui.design.ProviderBrandIcon
 import androidx.compose.foundation.background
@@ -126,10 +126,10 @@ internal enum class SidebarDestination(
   val icon: ImageVector = checkNotNull(settingsRoute).icon,
 ) {
   Settings(stableId = "settings", settingsRoute = SettingsRoute.Home),
-  Work(stableId = "work", tab = Tab.Overview, icon = ClawIcons.Overview),
-  Home(stableId = "home", tab = Tab.Chat, icon = ClawIcons.Chat),
+  Work(stableId = "work", tab = Tab.Overview, icon = AuroIcons.Overview),
+  Home(stableId = "home", tab = Tab.Chat, icon = AuroIcons.Chat),
   Skills(stableId = "skills", settingsRoute = SettingsRoute.Skills),
-  Threads(stableId = "threads", tab = Tab.Sessions, icon = ClawIcons.Threads),
+  Threads(stableId = "threads", tab = Tab.Sessions, icon = AuroIcons.Threads),
   Agents(stableId = "agents", settingsRoute = SettingsRoute.Agents),
   Automations(stableId = "automations", settingsRoute = SettingsRoute.CronJobs),
   Usage(stableId = "usage", settingsRoute = SettingsRoute.Usage),
@@ -517,7 +517,7 @@ internal data class SidebarPalette(
   val hairline: Color,
 )
 
-internal fun sidebarPalette(colors: ClawColors): SidebarPalette =
+internal fun sidebarPalette(colors: AuroColors): SidebarPalette =
   SidebarPalette(
     background = colors.canvas,
     elevated = colors.surfaceRaised,
@@ -580,7 +580,7 @@ internal fun OSidebar(
   onCreateCatalogSession: (String) -> Unit,
   onSelectDestination: (SidebarDestination) -> Unit,
 ) {
-  val palette = sidebarPalette(ClawTheme.colors)
+  val palette = sidebarPalette(AuroTheme.colors)
   var sessionNowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
   val scope = rememberCoroutineScope()
   val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -874,7 +874,7 @@ internal fun OSidebar(
         Text(
           text = "Aurotrone",
           modifier = Modifier.weight(1f),
-          style = ClawTheme.type.title,
+          style = AuroTheme.type.title,
           color = palette.text,
           maxLines = 1,
         )
@@ -951,7 +951,7 @@ internal fun OSidebar(
           if (searchResults.isEmpty()) {
             Text(
               text = if (searchState.loading) nativeString("Searching threads") else nativeString("No matching threads"),
-              style = ClawTheme.type.caption,
+              style = AuroTheme.type.caption,
               color = palette.muted,
               modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
             )
@@ -1020,7 +1020,7 @@ internal fun OSidebar(
             if (pinnedSessions.isEmpty()) {
               Text(
                 text = nativeString("No pinned sessions"),
-                style = ClawTheme.type.caption,
+                style = AuroTheme.type.caption,
                 color = palette.muted,
                 modifier = Modifier.padding(horizontal = 40.dp, vertical = 10.dp),
               )
@@ -1139,7 +1139,7 @@ internal fun OSidebar(
                   if (recentRows.isEmpty()) {
                     Text(
                       nativeString("No recent sessions"),
-                      style = ClawTheme.type.caption,
+                      style = AuroTheme.type.caption,
                       color = palette.muted,
                       modifier = Modifier.padding(horizontal = 40.dp, vertical = 10.dp),
                     )
@@ -1228,7 +1228,7 @@ private fun SidebarPagesHeader(
       SidebarDisclosureIcon(expanded, palette)
       Text(
         text = nativeString("Pages"),
-        style = ClawTheme.type.caption.copy(fontWeight = FontWeight.Medium),
+        style = AuroTheme.type.caption.copy(fontWeight = FontWeight.Medium),
         color = palette.muted,
         maxLines = 1,
       )
@@ -1303,7 +1303,7 @@ private fun SidebarPagesHeader(
             Text(
               text = nativeString("EDIT PINNED ITEMS"),
               style =
-                ClawTheme.type.caption.copy(
+                AuroTheme.type.caption.copy(
                   fontWeight = FontWeight.SemiBold,
                   letterSpacing = 0.8.sp,
                 ),
@@ -1399,7 +1399,7 @@ private fun SidebarSessionCatalog(
           )
           Text(
             text = host.label,
-            style = ClawTheme.type.caption,
+            style = AuroTheme.type.caption,
             color = palette.muted,
             modifier = Modifier.weight(1f),
             maxLines = 1,
@@ -1408,13 +1408,13 @@ private fun SidebarSessionCatalog(
             Icon(
               imageVector = Icons.Outlined.ErrorOutline,
               contentDescription = nativeString("Host error"),
-              tint = ClawTheme.colors.danger,
+              tint = AuroTheme.colors.danger,
               modifier = Modifier.size(16.dp),
             )
           } else {
             Text(
               text = if (host.connected) host.workspaces.sumOf { it.sessions.size }.toString() else nativeString("Offline"),
-              style = ClawTheme.type.caption,
+              style = AuroTheme.type.caption,
               color = palette.muted,
               maxLines = 1,
             )
@@ -1450,14 +1450,14 @@ private fun SidebarSessionCatalog(
               Column(modifier = Modifier.weight(1f)) {
                 Text(
                   text = workspace.label,
-                  style = ClawTheme.type.body,
+                  style = AuroTheme.type.body,
                   color = palette.text,
                   maxLines = 1,
                 )
                 workspace.path?.takeIf { it != workspace.label }?.let { path ->
                   Text(
                     text = path,
-                    style = ClawTheme.type.caption,
+                    style = AuroTheme.type.caption,
                     color = palette.muted,
                     maxLines = 1,
                   )
@@ -1465,7 +1465,7 @@ private fun SidebarSessionCatalog(
               }
               Text(
                 text = workspace.sessions.size.toString(),
-                style = ClawTheme.type.caption,
+                style = AuroTheme.type.caption,
                 color = palette.muted,
                 maxLines = 1,
               )
@@ -1571,7 +1571,7 @@ private fun SidebarCatalogSessionRow(
     Column(modifier = Modifier.weight(1f)) {
       Text(
         text = liveSession?.let { sessionPresentationTitle(it) { nativeTitle } } ?: nativeTitle,
-        style = ClawTheme.type.body,
+        style = AuroTheme.type.body,
         color = if (enabled) palette.text else palette.muted,
         maxLines = 1,
       )
@@ -1581,7 +1581,7 @@ private fun SidebarCatalogSessionRow(
           session.gitBranch,
         ).joinToString(" \u00b7 ")
       if (detail.isNotEmpty()) {
-        Text(text = detail, style = ClawTheme.type.caption, color = palette.muted, maxLines = 1)
+        Text(text = detail, style = AuroTheme.type.caption, color = palette.muted, maxLines = 1)
       }
     }
     if (attention != null) {
@@ -1610,6 +1610,6 @@ private fun SidebarCatalogStatus(
         strokeWidth = 2.dp,
       )
     }
-    Text(text = text, style = ClawTheme.type.caption, color = palette.muted)
+    Text(text = text, style = AuroTheme.type.caption, color = palette.muted)
   }
 }

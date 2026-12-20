@@ -1,4 +1,4 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
 import type { ChatPendingInputsPage } from "../../../../packages/gateway-protocol/src/schema/logs-chat.js";
 import { compareChatQueueOrder } from "../../lib/chat/chat-queue-order.ts";
 import type { ChatItem, ChatQueueItem } from "../../lib/chat/chat-types.ts";

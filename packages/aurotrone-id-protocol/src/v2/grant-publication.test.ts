@@ -16,7 +16,7 @@ import {
   canonicalize,
   nativeMlDsa87,
   nativeRecoveryMlDsa87,
-  prepareClawBinding,
+  prepareAuroBinding,
   prepareGrantSnapshot,
   signGrantPublication,
   utf8,
@@ -28,7 +28,7 @@ async function fixture() {
   if (request.kind !== "setup" || request.initial.role !== "owner") {
     throw new Error("Expected owner setup fixture");
   }
-  const plan = await prepareClawBinding({
+  const plan = await prepareAuroBinding({
     ...request,
     kind: request.kind,
     initial: { ...request.initial, role: request.initial.role },
@@ -133,9 +133,9 @@ describe("v2 grant publication", () => {
 
   it("keeps the complete maximum inventory local and publishes a fixed-size commitment", async () => {
     const { current, sign } = await fixture();
-    const { clawId, generation, rootPin, accountId } = current.binding;
+    const { auroId, generation, rootPin, accountId } = current.binding;
     const context = {
-      clawId,
+      auroId,
       generation,
       rootPin,
       accountId,

@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { Model } from "../llm/types.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { modelTransportRoutesPhysicallyMatch } from "./model-compat-catalog.js";

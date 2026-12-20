@@ -1,6 +1,6 @@
 import path from "node:path";
-import { formatErrorStackWithMessage } from "@o/normalization-core/error-coercion";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { formatErrorStackWithMessage } from "@aurotrone/normalization-core/error-coercion";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveOCliRespawn } from "../cli-invocation.mjs";
 import { resolveNodeStartupTlsEnvironment } from "./bootstrap/node-startup-env.js";
 import {

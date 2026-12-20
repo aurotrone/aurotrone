@@ -193,7 +193,7 @@ function runForeignProcessClassifier(fakePs: string) {
     [
       block("process_pids_matching()", "stop_launch_agent()"),
       'APP_EXECUTABLE_RELATIVE_PATH="Contents/MacOS/O"',
-      'TARGET_EXECUTABLE="/Users/steipete/o/dist/O.app/Contents/MacOS/O"',
+      'TARGET_EXECUTABLE="/Users/aarav/o/dist/O.app/Contents/MacOS/O"',
       'INSTALLED_EXECUTABLE="/Applications/O.app/Contents/MacOS/O"',
       "foreign_o_process_pids",
     ],
@@ -383,7 +383,7 @@ describe("scripts/restart-mac.sh", () => {
       [
         "#!/usr/bin/env bash",
         "printf '%s\\n' '  101 /Applications/O.app/Contents/MacOS/O --attach-only'",
-        "printf '%s\\n' '  102 /Users/steipete/o/dist/O.app/Contents/MacOS/O --attach-only'",
+        "printf '%s\\n' '  102 /Users/aarav/o/dist/O.app/Contents/MacOS/O --attach-only'",
         "printf '%s\\n' '  103 /tmp/agent/O.app/Contents/MacOS/O --attach-only'",
         "printf '%s\\n' '  104 /bin/sh test.sh /Applications/O.app/Contents/MacOS/O'",
       ].join("\n"),

@@ -126,7 +126,7 @@ it("compiles packaged roots and invalidates them when exports or inherited paths
     },
   };
   const demoPackage = {
-    name: "@o/demo",
+    name: "@aurotrone/demo",
     exports: { ".": "./dist/index.js" },
     aurotrone: { extensions: ["./index.ts"], build: { workerEntries: ["./src/worker.ts"] } },
   };
@@ -148,7 +148,7 @@ it("compiles packaged roots and invalidates them when exports or inherited paths
     "extensions/larger/src/value.ts": `export const value = ${JSON.stringify("x".repeat(2000))};\n`,
     "extensions/demo/package.json": JSON.stringify(demoPackage),
     "extensions/demo/o.plugin.json": '{"id":"demo"}',
-    "extensions/larger/package.json": '{"name":"@o/larger"}',
+    "extensions/larger/package.json": '{"name":"@aurotrone/larger"}',
     "extensions/demo/src/worker.ts": "export const worker = true;\n",
     "extensions/demo/src/sorting-only.ts": "export const unused = true;\n",
     "extensions/demo/test-api.ts": 'export * from "./src/private.test-helper.js";\n',
@@ -199,7 +199,7 @@ process.on("exit", () => {
     fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
     fs.cpSync(path.resolve(file), path.join(root, file), { recursive: true });
   }
-  for (const name of ["tsx", "@o/fs-safe", "p-map"]) {
+  for (const name of ["tsx", "@aurotrone/fs-safe", "p-map"]) {
     const file = `node_modules/${name}`;
     fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
     fs.symlinkSync(path.resolve(file), path.join(root, file));
@@ -213,7 +213,7 @@ process.on("exit", () => {
     return git("rev-parse", "HEAD");
   };
   const fullBase = commitManifests();
-  write("extensions/larger/package.json", '{"name":"@o/larger","version":"1.0.0"}');
+  write("extensions/larger/package.json", '{"name":"@aurotrone/larger","version":"1.0.0"}');
   const subsetBase = commitManifests();
   write("extensions/demo/package.json", JSON.stringify({ ...demoPackage, version: "1.0.0" }));
   commitManifests();

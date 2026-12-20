@@ -7,12 +7,12 @@ import {
 } from "../../../packages/o-id-protocol/src/index.js";
 import type { AuthorityAccepted, AuthorityRefusal } from "./authority-result.js";
 import { verifyBinding } from "./binding-check.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 
 type BoundKeys = { k_srv: IrohEndpointKey; k_gw: Ed25519PublicKey };
 
 export type RebindPreparation = BoundKeys & {
-  claw_id: string;
+  auro_id: string;
   hostname: string;
   root_pub: Ed25519PublicKey;
   binding_seq: number;
@@ -22,13 +22,13 @@ export type RebindPreparation = BoundKeys & {
 
 const nowSeconds = () => Math.floor(Date.now() / 1000);
 
-function nextBindingSeq(record: StoredClaw & { binding: NonNullable<StoredClaw["binding"]> }) {
+function nextBindingSeq(record: StoredAuro & { binding: NonNullable<StoredAuro["binding"]> }) {
   return record.binding.body.binding_seq + 1;
 }
 
-function linkedRecord(record: StoredClaw | undefined) {
+function linkedRecord(record: StoredAuro | undefined) {
   if (!record?.authority || !record.binding || !record.hostname) {
-    return { ok: false as const, code: "not_linked", detail: "this claw is not linked" };
+    return { ok: false as const, code: "not_linked", detail: "this auro is not linked" };
   }
   return {
     ok: true as const,
@@ -42,7 +42,7 @@ function linkedRecord(record: StoredClaw | undefined) {
 }
 
 function replacesBoth(
-  record: StoredClaw & { binding: NonNullable<StoredClaw["binding"]> },
+  record: StoredAuro & { binding: NonNullable<StoredAuro["binding"]> },
   keys: { kSrv: IrohEndpointKey; kGw: Ed25519PublicKey },
 ) {
   return record.binding.body.k_srv !== keys.kSrv && record.binding.body.k_gw !== keys.kGw;
@@ -50,8 +50,8 @@ function replacesBoth(
 
 export function createRebindOperations(owner: {
   serialize: <T>(work: () => Promise<T>) => Promise<T>;
-  load: () => Promise<StoredClaw | undefined>;
-  commit: (record: StoredClaw, assertCurrent?: () => void) => Promise<void>;
+  load: () => Promise<StoredAuro | undefined>;
+  commit: (record: StoredAuro, assertCurrent?: () => void) => Promise<void>;
 }) {
   const { serialize, load, commit } = owner;
   return {
@@ -70,7 +70,7 @@ export function createRebindOperations(owner: {
         }
         const current = record.binding.body;
         return {
-          claw_id: record.claw_id,
+          auro_id: record.auro_id,
           hostname: record.hostname,
           root_pub: record.authority.anchor.root_pub,
           k_srv: staged.kSrv,

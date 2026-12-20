@@ -4,7 +4,7 @@ import { readFile, unlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { webkit, type Browser, type BrowserContext, type JSHandle, type Page } from "playwright";
 import { expect } from "playwright/test";
 import { normalizeControlUiBuildInfo } from "../ui/src/build-info-normalizers.ts";

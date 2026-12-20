@@ -5,14 +5,14 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { createProcessor } from "@mdx-js/mdx";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import MarkdownIt from "markdown-it";
 import type { Nodes } from "mdast";
 import {
-  CLAWHUB_REPO_ENV,
-  resolveClawHubRepoPath,
-  syncClawHubDocsTree,
+  AUROHUB_REPO_ENV,
+  resolveAuroHubRepoPath,
+  syncAuroHubDocsTree,
 } from "./docs-sync-publish.mjs";
 import { parseDocsDocument, resolveDocsFragment } from "./lib/docs-markdown.mjs";
 import {
@@ -293,7 +293,7 @@ function createRedirectMap(docsConfig: Record<string, unknown>): Map<string, str
 
 function buildAuditIndex(
   docsDir = DOCS_DIR,
-  options: { allowExternalClawHubRoutes?: boolean } = {},
+  options: { allowExternalAuroHubRoutes?: boolean } = {},
 ) {
   const docsJsonPath = path.join(docsDir, "docs.json");
   const parsedConfig: unknown = JSON.parse(fs.readFileSync(docsJsonPath, "utf8"));
@@ -320,7 +320,7 @@ function buildAuditIndex(
   }
 
   const mirroredRoutes = new Set<string>();
-  if (options.allowExternalClawHubRoutes === true) {
+  if (options.allowExternalAuroHubRoutes === true) {
     for (const route of collectMirroredDocsRoutes(docsConfig.navigation)) {
       routes.add(route);
       mirroredRoutes.add(route);
@@ -365,11 +365,11 @@ function resolveRoute(
 export function prepareMirroredDocsDir(
   sourceDir = DOCS_DIR,
   options: {
-    resolveClawHubRepoPathImpl?: (
+    resolveAuroHubRepoPathImpl?: (
       value?: string,
       options?: { required?: boolean },
     ) => string | undefined;
-    syncClawHubDocsTreeImpl?: (
+    syncAuroHubDocsTreeImpl?: (
       targetDocsDir: string,
       options?: { repoPath?: string; required?: boolean },
     ) => unknown;
@@ -377,24 +377,24 @@ export function prepareMirroredDocsDir(
 ) {
   const sourceRoot = path.resolve(sourceDir);
   if (sourceRoot !== path.resolve(DOCS_DIR)) {
-    return { dir: sourceRoot, mirroredClawHub: false, cleanup: () => {} };
+    return { dir: sourceRoot, mirroredAuroHub: false, cleanup: () => {} };
   }
 
-  const resolveClawHubRepoPathImpl = options.resolveClawHubRepoPathImpl ?? resolveClawHubRepoPath;
-  const syncClawHubDocsTreeImpl = options.syncClawHubDocsTreeImpl ?? syncClawHubDocsTree;
-  const clawhubRepo = resolveClawHubRepoPathImpl("", { required: false });
-  if (!clawhubRepo) {
-    return { dir: sourceRoot, mirroredClawHub: false, cleanup: () => {} };
+  const resolveAuroHubRepoPathImpl = options.resolveAuroHubRepoPathImpl ?? resolveAuroHubRepoPath;
+  const syncAuroHubDocsTreeImpl = options.syncAuroHubDocsTreeImpl ?? syncAuroHubDocsTree;
+  const aurohubRepo = resolveAuroHubRepoPathImpl("", { required: false });
+  if (!aurohubRepo) {
+    return { dir: sourceRoot, mirroredAuroHub: false, cleanup: () => {} };
   }
 
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "o-docs-link-audit-"));
   const tempDir = path.join(tempRoot, "docs");
   try {
     fs.cpSync(sourceRoot, tempDir, { recursive: true });
-    syncClawHubDocsTreeImpl(tempDir, { repoPath: clawhubRepo, required: false });
+    syncAuroHubDocsTreeImpl(tempDir, { repoPath: aurohubRepo, required: false });
     return {
       dir: tempDir,
-      mirroredClawHub: true,
+      mirroredAuroHub: true,
       cleanup: () => fs.rmSync(tempRoot, { recursive: true, force: true }),
     };
   } catch (error) {
@@ -421,15 +421,15 @@ function parseAuditUrl(
 }
 
 function mirroredFragmentReason(terminal: string, hash: string) {
-  return `fragment unverified without the ClawHub source checkout (terminal: ${terminal}${hash}); set ${CLAWHUB_REPO_ENV}`;
+  return `fragment unverified without the AuroHub source checkout (terminal: ${terminal}${hash}); set ${AUROHUB_REPO_ENV}`;
 }
 
 export function auditDocsLinks(
-  options: { docsDir?: string; allowExternalClawHubRoutes?: boolean; anchors?: boolean } = {},
+  options: { docsDir?: string; allowExternalAuroHubRoutes?: boolean; anchors?: boolean } = {},
 ) {
   const docsDir = options.docsDir ?? DOCS_DIR;
   const index = buildAuditIndex(docsDir, {
-    allowExternalClawHubRoutes: options.allowExternalClawHubRoutes === true,
+    allowExternalAuroHubRoutes: options.allowExternalAuroHubRoutes === true,
   });
   const broken: Array<{ file: string; line: number; link: string; reason: string }> = [];
   let checked = 0;
@@ -638,7 +638,7 @@ function runDocsLinkAuditCli() {
   try {
     const { checked, broken, collisions, unverifiedMirroredFragments } = auditDocsLinks({
       docsDir: mirroredDocsDir.dir,
-      allowExternalClawHubRoutes: !mirroredDocsDir.mirroredClawHub,
+      allowExternalAuroHubRoutes: !mirroredDocsDir.mirroredAuroHub,
       anchors: args.includes("--anchors"),
     });
     console.log(`checked_internal_links=${checked}`);
@@ -647,13 +647,13 @@ function runDocsLinkAuditCli() {
       console.log(
         `omitted_compatibility_aliases=${collisions.filter((item) => item.reason === "compatibility alias collision").length}`,
       );
-      console.log(`mirrored_clawhub_docs=${mirroredDocsDir.mirroredClawHub ? "yes" : "no"}`);
-      if (!mirroredDocsDir.mirroredClawHub) {
+      console.log(`mirrored_aurohub_docs=${mirroredDocsDir.mirroredAuroHub ? "yes" : "no"}`);
+      if (!mirroredDocsDir.mirroredAuroHub) {
         console.error(
-          `docs:check-links: ClawHub docs are authored in o/clawhub and are absent from this checkout. ` +
-            `/clawhub/** routes were accepted from docs.json navigation and their fragments were not checked` +
+          `docs:check-links: AuroHub docs are authored in o/aurohub and are absent from this checkout. ` +
+            `/aurohub/** routes were accepted from docs.json navigation and their fragments were not checked` +
             `${unverifiedMirroredFragments > 0 ? ` (${unverifiedMirroredFragments} reported unverified)` : ""}. ` +
-            `Set ${CLAWHUB_REPO_ENV} to a ClawHub checkout to verify them.`,
+            `Set ${AUROHUB_REPO_ENV} to a AuroHub checkout to verify them.`,
         );
       }
     }

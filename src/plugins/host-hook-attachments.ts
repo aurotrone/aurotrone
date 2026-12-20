@@ -4,8 +4,8 @@ import {
   detectMime,
   FILE_TYPE_SNIFF_MAX_BYTES,
   normalizeMimeType,
-} from "@o/media-core/mime";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/media-core/mime";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveAgentWorkspaceDir } from "../agents/agent-scope.js";
 import { resolvePathFromInput } from "../agents/path-policy.js";
 import { resolveWorkspaceRoot } from "../agents/workspace-dir.js";

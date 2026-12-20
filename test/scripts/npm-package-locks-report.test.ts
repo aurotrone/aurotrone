@@ -36,7 +36,7 @@ function sourceFixture(packages: Record<string, Record<string, unknown>>) {
     writeFileSync(
       path.join(root, dir, "package.json"),
       JSON.stringify({
-        name: dir === "." ? "aurotrone" : `@o/${path.basename(dir)}`,
+        name: dir === "." ? "aurotrone" : `@aurotrone/${path.basename(dir)}`,
         version: "2026.9.1",
         dependencies: { fixture: "1.0.0" },
         ...fields,
@@ -121,7 +121,7 @@ describe("npm package-lock release report", () => {
         const lock = lockFor(path.join(rootDir, packageDir));
         return {
           packageDir,
-          name: packageDir === "." ? "aurotrone" : `@o/${path.basename(packageDir)}`,
+          name: packageDir === "." ? "aurotrone" : `@aurotrone/${path.basename(packageDir)}`,
           version: "2026.9.1",
           bundleRuntimeDependencies:
             packageDir === "extensions/beta" || packageDir === "packages/zulu",
@@ -139,13 +139,13 @@ describe("npm package-lock release report", () => {
 
   it("marks only the root and gateway client partial in the release-split fixture", async () => {
     const root = sourceFixture({
-      ".": { dependencies: { "@o/ai": "workspace:*", fixture: "1.0.0" } },
+      ".": { dependencies: { "@aurotrone/ai": "workspace:*", fixture: "1.0.0" } },
       "packages/gateway-client": {
-        dependencies: { "@o/gateway-protocol": "workspace:*", fixture: "1.0.0" },
+        dependencies: { "@aurotrone/gateway-protocol": "workspace:*", fixture: "1.0.0" },
         aurotrone: { release: { publishToNpm: true } },
       },
       "extensions/acpx": {
-        devDependencies: { "@o/plugin-sdk": "workspace:*" },
+        devDependencies: { "@aurotrone/plugin-sdk": "workspace:*" },
         aurotrone: { release: { publishToNpm: true, bundleRuntimeDependencies: false } },
       },
     });
@@ -154,16 +154,16 @@ describe("npm package-lock release report", () => {
       packageVersion: "2026.9.1",
       packagesWithOmittedWorkspaceDependencies: 2,
       packages: [
-        { name: "aurotrone", omittedWorkspaceDependencies: ["@o/ai"] },
+        { name: "aurotrone", omittedWorkspaceDependencies: ["@aurotrone/ai"] },
         {
-          name: "@o/acpx",
+          name: "@aurotrone/acpx",
           bundleRuntimeDependencies: false,
           omittedWorkspaceDependencies: [],
         },
         {
-          name: "@o/gateway-client",
+          name: "@aurotrone/gateway-client",
           bundleRuntimeDependencies: true,
-          omittedWorkspaceDependencies: ["@o/gateway-protocol"],
+          omittedWorkspaceDependencies: ["@aurotrone/gateway-protocol"],
         },
       ],
     });
@@ -186,14 +186,14 @@ describe("npm package-lock release report", () => {
   });
 
   it("rejects an omission claim when the generated lock resolves that workspace package", async () => {
-    const root = sourceFixture({ ".": { dependencies: { "@o/ai": "workspace:*" } } });
+    const root = sourceFixture({ ".": { dependencies: { "@aurotrone/ai": "workspace:*" } } });
     mockLocks((dir) => {
       const lock = lockFor(dir);
-      Object.assign(lock.packages, { "node_modules/@o/ai": dependency });
+      Object.assign(lock.packages, { "node_modules/@aurotrone/ai": dependency });
       return lock;
     });
     await expect(generateNpmPackageLocksReport({ rootDir: root })).rejects.toThrow(
-      ".: npm lock contains omitted workspace dependency @o/ai",
+      ".: npm lock contains omitted workspace dependency @aurotrone/ai",
     );
   });
 

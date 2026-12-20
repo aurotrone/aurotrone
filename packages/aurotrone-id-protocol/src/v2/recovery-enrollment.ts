@@ -156,10 +156,10 @@ export async function verifyClientRecoveryEnrollment(
 }
 
 function approvalContext(expected: ClientRecoveryEnrollment): BrowserDeviceContext {
-  const { clawId, generation, role, accountId, rootPin, recoveryKey, challenge, requestDigest } =
+  const { auroId, generation, role, accountId, rootPin, recoveryKey, challenge, requestDigest } =
     expected;
   return {
-    clawId,
+    auroId,
     generation,
     role,
     purpose: "enroll",

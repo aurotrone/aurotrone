@@ -1,11 +1,11 @@
 import {
   resolveResponsesOutputIdentityRetry,
   WEBSOCKET_NON_RETRYABLE_CLOSE_ERROR_CODE,
-} from "@o/ai/diagnostics";
+} from "@aurotrone/ai/diagnostics";
 import {
   isProviderRefusalAssistantError,
   REASONING_DISABLED_ERROR_CODE,
-} from "@o/llm-core/diagnostics";
+} from "@aurotrone/llm-core/diagnostics";
 import { TOOL_REPEAT_LIMIT_CODE } from "../../../packages/agent-core/src/tool-repeat-guard.js";
 import { classifyFailoverSignal } from "../../agents/failover/classify.js";
 import {

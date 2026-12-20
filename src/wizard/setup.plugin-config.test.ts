@@ -245,7 +245,7 @@ it("offers only unconfigured generic plugins and installs the selected plugin", 
     plugins: {
       entries: { acpx: { enabled: true } },
       installs: {
-        "diagnostics-otel": { source: "npm" as const, spec: "@o/diagnostics-otel" },
+        "diagnostics-otel": { source: "npm" as const, spec: "@aurotrone/diagnostics-otel" },
       },
     },
   };
@@ -265,7 +265,7 @@ it("offers only unconfigured generic plugins and installs the selected plugin", 
     entry: expect.objectContaining({
       pluginId: "diagnostics-prometheus",
       trustedSourceLinkedOfficialInstall: true,
-      install: expect.objectContaining({ npmSpec: "@o/diagnostics-prometheus" }),
+      install: expect.objectContaining({ npmSpec: "@aurotrone/diagnostics-prometheus" }),
     }),
   });
 });

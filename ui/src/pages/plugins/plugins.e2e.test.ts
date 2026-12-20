@@ -80,7 +80,7 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
     const result = {
       plugin,
       detail: {
-        origin: "clawhub",
+        origin: "aurohub",
         packageName: "@shopify/ai-toolkit",
         author: { handle: "shopify", displayName: "Shopify", official: true },
         topics: [],
@@ -470,7 +470,7 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
     }
   });
 
-  it("opens a routed ClawHub-style plugin detail page with normalized metadata", async () => {
+  it("opens a routed AuroHub-style plugin detail page with normalized metadata", async () => {
     const context = await newContext();
     const page = await context.newPage();
     const gateway = await installMockGateway(page, {
@@ -513,14 +513,14 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
         await detailSidebar
           .getByRole("link", { name: /^aurotrone\/\s*aurotrone$/u })
           .getAttribute("href"),
-      ).toBe("https://github.com/o/o");
+      ).toBe("https://github.com/aurotrone/aurotrone");
       expect(
         await page.getByRole("link", { name: "@o", exact: true }).getAttribute("href"),
-      ).toBe("https://clawhub.ai/o");
+      ).toBe("https://aurohub.ai/o");
       expect(await page.getByRole("link", { name: "Security audit" }).getAttribute("href")).toBe(
-        "https://clawhub.ai/o/plugins/matrix/security-audit",
+        "https://aurohub.ai/o/plugins/matrix/security-audit",
       );
-      expect(await page.getByRole("link", { name: "View on ClawHub" }).count()).toBe(0);
+      expect(await page.getByRole("link", { name: "View on AuroHub" }).count()).toBe(0);
       expect(await page.getByRole("tab", { name: "Plugins", exact: true }).count()).toBe(0);
 
       expect(await detailSidebar.getByText("2.1.0", { exact: true }).count()).toBe(1);
@@ -543,7 +543,7 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
     await gateway.deferNext("plugins.install");
     await role(page, "button", "Install").click();
     expect((await gateway.waitForRequest("plugins.install")).params).toEqual({
-      source: "clawhub",
+      source: "aurohub",
       packageName: "matrix",
     });
     expect(await page.locator("o-modal-dialog").count()).toBe(0);
@@ -593,7 +593,7 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
       "plugins.install": {
         __mockError: {
           code: "UNAVAILABLE",
-          message: "ClawHub package download failed; check the network and retry.",
+          message: "AuroHub package download failed; check the network and retry.",
           details: {
             pluginInstallRejected: true,
             pluginInstallCode: "artifact_download_unavailable",
@@ -606,7 +606,7 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
     await role(card, "button", "Install Matrix").click();
     const retry = role(card, "button", "Retry");
     await retry.hover();
-    await card.getByText("ClawHub package download failed; check the network and retry.").waitFor();
+    await card.getByText("AuroHub package download failed; check the network and retry.").waitFor();
     await gateway.setMethodResponse("plugins.install", {
       __mockError: {
         code: "UNAVAILABLE",
@@ -653,7 +653,7 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
     expect(await gateway.getRequests("gateway.restart.request")).toHaveLength(0);
   });
 
-  it("renders local-only discovery without inventing ClawHub popularity or provenance", async () => {
+  it("renders local-only discovery without inventing AuroHub popularity or provenance", async () => {
     const { page, gateway } = await setup();
     await page.goto(`${server.baseUrl}plugins`);
     const row = page.locator(`[data-plugin-id="${localOnlyDiscoveryPlugin.id}"]`).first();
@@ -670,8 +670,8 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
     await text(page.locator(".plugin-capabilities"), "Calendar planning").waitFor();
   });
 
-  it("keeps local-only rows visible beside an isolated ClawHub outage", async () => {
-    const message = "ClawHub is unavailable: service unavailable. Local plugins remain available.";
+  it("keeps local-only rows visible beside an isolated AuroHub outage", async () => {
+    const message = "AuroHub is unavailable: service unavailable. Local plugins remain available.";
     const { page } = await setup({
       "plugins.catalog.browse": {
         items: [localOnlyDiscoveryPlugin],
@@ -963,12 +963,12 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
       .toBe(`/plugins/${localOnlyDiscoveryPlugin.id}`);
   });
 
-  it("recovers unified discovery after a ClawHub retry", async () => {
+  it("recovers unified discovery after a AuroHub retry", async () => {
     const { page, gateway } = await setup({
       "plugins.catalog.browse": {
         __mockError: {
           code: "UNAVAILABLE",
-          message: "Plugin discovery is unavailable. Retry to reconnect to ClawHub.",
+          message: "Plugin discovery is unavailable. Retry to reconnect to AuroHub.",
         },
       },
     });
@@ -981,7 +981,7 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
     await page.locator('.plugin-catalog-card[data-plugin-id="ch_bWF0cml4"]').first().waitFor();
   });
 
-  it("explains a successful empty ClawHub response", async () => {
+  it("explains a successful empty AuroHub response", async () => {
     const { page } = await setup({ "plugins.catalog.browse": { items: [] } });
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto(`${server.baseUrl}plugins`);
@@ -997,7 +997,7 @@ describeControlUiE2e("Control UI Plugins mocked Gateway E2E", () => {
     }
   });
 
-  it("reloads ClawHub discovery after the Gateway reconnects", async () => {
+  it("reloads AuroHub discovery after the Gateway reconnects", async () => {
     const { page, gateway } = await setup();
     await page.goto(`${server.baseUrl}plugins`);
     await page.locator('.plugin-catalog-card[data-plugin-id="ch_bWF0cml4"]').first().waitFor();

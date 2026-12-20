@@ -57,7 +57,7 @@ import { resolveOfficialPluginCohortNpmSpecs } from "../plugins/plugin-version-d
 import { refreshPluginRegistryAfterConfigMutation } from "../plugins/registry-refresh.js";
 import {
   createOperatorManagedPluginUpdateOutcome,
-  isClawHubTrustSkippedOutcome,
+  isAuroHubTrustSkippedOutcome,
   isPluginInstallRecordUpdateSource,
   pluginInstallRecordMayMigrateConfigId,
   updateNpmInstalledPlugins,
@@ -92,7 +92,7 @@ function logPluginUpdateOutcomes(
       exitCode = 1;
       defaultRuntime.error(theme.error(message));
     } else if (outcome.status === "skipped") {
-      if (isClawHubTrustSkippedOutcome(outcome)) {
+      if (isAuroHubTrustSkippedOutcome(outcome)) {
         exitCode = 1;
       }
       defaultRuntime.log(theme.warn(message));
@@ -134,8 +134,8 @@ function mayMutatePluginInstallRecord(
   if (record?.source === "git") {
     return Boolean(record.spec);
   }
-  if (record?.source === "clawhub") {
-    return Boolean(record.clawhubPackage);
+  if (record?.source === "aurohub") {
+    return Boolean(record.aurohubPackage);
   }
   return Boolean(record?.marketplaceSource && record.marketplacePlugin);
 }

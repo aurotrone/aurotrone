@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import { writeHeapSnapshot } from "node:v8";
 import { Worker } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { hasNodeInspectorLoggingConflict } from "../../node-runtime-env.mjs";
 import { observeRuntimeProfileCapability } from "../infra/runtime-capabilities.js";
 import { findTrackedWorker } from "../infra/worker-cpu.js";

@@ -13,7 +13,7 @@ const enRouteSubtitles = {
     portals: "Live previews from agent-run applications.",
     approvals: "Recent exec, plugin, and system-agent approvals.",
     roles: "What each person can do on this Gateway.",
-    access: "Who can reach this claw from other devices through Aurotrone ID.",
+    access: "Who can reach this auro from other devices through Aurotrone ID.",
     workboard: "Agent work queue and session handoff.",
     worktrees: "Isolated agent task checkouts and recovery snapshots.",
     projects: "Repositories and workspaces people can start sessions in.",

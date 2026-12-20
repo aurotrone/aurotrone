@@ -35,7 +35,7 @@ describe("device enrollment", () => {
     const request: ClientRecoveryRequest = {
       role: "owner",
       accountId: "owner",
-      clawId: "claw",
+      auroId: "auro",
       generation: "new",
       rootPin: digest(),
       recoveryKey: bytesToBase64url(randomBytes(2592)),

@@ -49,7 +49,7 @@ it.each([false, undefined])(
   "installs an ordinary automation with enabled=%s and configures the same job before activation",
   async (enabled) => {
     await withOTestState({ label: "template-paused-add" }, async (fixture) => {
-      const manifestPath = fixture.statePath("CLAW.md");
+      const manifestPath = fixture.statePath("AURO.md");
       await writeFile(
         manifestPath,
         `---\n${JSON.stringify({
@@ -163,7 +163,7 @@ it.each(["main", "isolated"] as const)(
   "preserves the declared %s session for a last-channel automation without delivery",
   async (session) => {
     await withOTestState({ label: "template-multi-channel-add" }, async (fixture) => {
-      const manifestPath = fixture.statePath("CLAW.md");
+      const manifestPath = fixture.statePath("AURO.md");
       await writeFile(
         manifestPath,
         `---\n${JSON.stringify({
@@ -241,7 +241,7 @@ async function portableSource(
   const packageRoot = fixture.statePath("package");
   await mkdir(packageRoot, { recursive: true });
   await writeFile(
-    path.join(packageRoot, "CLAW.md"),
+    path.join(packageRoot, "AURO.md"),
     `---\n${JSON.stringify({
       schemaVersion: 1,
       agent: { id: "portable", name: "Portable" },
@@ -253,7 +253,7 @@ async function portableSource(
     path.join(packageRoot, "HEARTBEAT.md"),
     `${checklist}tasks:\n- name: Summary\n  interval: 15m\n  prompt: Prepare a summary.\n`,
   );
-  const source = await readTemplateManifestFile(path.join(packageRoot, "CLAW.md"));
+  const source = await readTemplateManifestFile(path.join(packageRoot, "AURO.md"));
   assert(source.ok, JSON.stringify(source.diagnostics));
   return source;
 }

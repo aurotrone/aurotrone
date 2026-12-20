@@ -14,7 +14,7 @@ import {
 
 const filename = fileURLToPath(import.meta.url);
 const helper = path.resolve(path.dirname(filename), "../../../lib/o-e2e-instance.sh");
-const syntheticUrl = "https://github.com/o/o/issues/999999999";
+const syntheticUrl = "https://github.com/aurotrone/aurotrone/issues/999999999";
 const menu = "Choose the next action for this failed update";
 const submit = "Submit this sanitized report to o/o now?";
 const status = "Check whether this report was submitted to o/o?";
@@ -153,7 +153,7 @@ async function fakeGh(cell, callsFile, args) {
       "issue",
       "list",
       "--repo",
-      "github.com/o/o",
+      "github.com/aurotrone/aurotrone",
       "--state",
       "all",
       "--search",

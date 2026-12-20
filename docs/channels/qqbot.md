@@ -22,7 +22,7 @@ Status: official downloadable plugin.
 aurotrone plugins install @tencent-connect/o-qqbot
 ```
 
-If the bot was installed as `@o/qqbot` under plugin id `qqbot`,
+If the bot was installed as `@aurotrone/qqbot` under plugin id `qqbot`,
 `aurotrone plugins update qqbot` and `aurotrone update` rewrite it to
 `@tencent-connect/o-qqbot` under plugin id `o-qqbot`. Channel
 config stays under `channels.qqbot`.

@@ -1,5 +1,5 @@
-import type { AssistantMessage, Model } from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { AssistantMessage, Model } from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readTransportDiagnosticLabel } from "../utils/provider-error.js";
 import { emitModelTransportError, resolveModelPayloadDebugMode } from "./model-transport-debug.js";
 import { RESPONSE_FAILED_NO_DETAILS_MESSAGE } from "./openai-responses-contracts.js";

@@ -3,7 +3,7 @@ import type {
   BoardGetParams,
   SessionRow,
   SessionsListParams,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import type { ControlUiComponents } from "./control-ui-components.js";
 export { createSessionHeaderLink } from "./control-ui-session-link.js";
 export { translateControlUiMessage } from "./control-ui-translation.js";
@@ -14,7 +14,7 @@ export type {
   ControlUiDashboardProps,
   ControlUiDialogProps,
 } from "./control-ui-components.js";
-export type { AgentsWorkspaceGetResult } from "@o/gateway-protocol";
+export type { AgentsWorkspaceGetResult } from "@aurotrone/gateway-protocol";
 export type { MemorySearchResponse } from "../../packages/memory-host-sdk/src/host/types.js";
 export type ControlUiDisposer = () => void;
 

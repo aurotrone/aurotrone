@@ -47,7 +47,7 @@ vi.mock("./slack-live.observations.js", async (importOriginal) => ({
 }));
 
 vi.mock("./slack-plugin.runtime.js", async () => {
-  const runtime = await import("@o/slack/test-api.js");
+  const runtime = await import("@aurotrone/slack/test-api.js");
   return { loadSlackQaRuntime: () => runtime };
 });
 

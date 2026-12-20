@@ -1,4 +1,4 @@
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import type { McpAppDiscoveredServer } from "../../../src/shared/mcp-app-extensions.js";
 
 export type McpAppRoute = { toolName: string; deepLink: string } & (

@@ -21,7 +21,7 @@ function writePreSplitSdkBridgeConsumerFixture() {
   );
   fs.mkdirSync(path.join(pluginRoot, "dist"));
   writeFixtureJson(pluginRoot, "package.json", {
-    name: "@o/sdk-bridge-consumer",
+    name: "@aurotrone/sdk-bridge-consumer",
     version: "2026.7.2-beta.7",
     type: "module",
     aurotrone: { extensions: ["./dist/index.js"], runtimeExtensions: ["./dist/index.js"] },

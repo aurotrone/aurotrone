@@ -70,7 +70,7 @@ Example:
 
 The `read`, `search`, `reactions`, `list-pins`, `member-info`, `channel-info`, and
 `channel-list` actions follow these access rules. With compatible core and Teams
-versions, reads from an installed plugin work for verified official npm and ClawHub
+versions, reads from an installed plugin work for verified official npm and AuroHub
 installations. Listing a team's channels requires
 access to the whole team; access to one channel does not grant that permission.
 [Member lookups](/channels/msteams/cards-and-actions#member-info-action) are limited

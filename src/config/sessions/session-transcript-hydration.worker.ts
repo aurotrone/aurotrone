@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import type { WorkerTaskControl } from "@o/worker-runtime/worker";
+import { expectDefined } from "@aurotrone/normalization-core";
+import type { WorkerTaskControl } from "@aurotrone/worker-runtime/worker";
 import { sql, type Expression } from "kysely";
 import { beginEngineStoreReadSnapshot } from "../../infra/database-engine/adapters.js";
 import { jsonArrayElements } from "../../infra/database-engine/json-values.js";

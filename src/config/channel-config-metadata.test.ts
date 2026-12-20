@@ -187,7 +187,7 @@ describe("collectChannelDmPolicyMetadata", () => {
     { name: "explicit wildcard exemption", declared: false, expected: false },
     { name: "different plugin ID", pluginId: "lookalike-qqbot", expected: undefined },
     { name: "different package", packageName: "community-qqbot", expected: undefined },
-    { name: "legacy package", packageName: "@o/qqbot", expected: undefined },
+    { name: "legacy package", packageName: "@aurotrone/qqbot", expected: undefined },
     { name: "different package channel", packageChannelId: "other-chat", expected: undefined },
     {
       name: "explicit community capability",

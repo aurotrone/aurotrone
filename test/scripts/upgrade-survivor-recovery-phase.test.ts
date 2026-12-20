@@ -70,7 +70,7 @@ node() {
     scripts/e2e/lib/update-first-hop-package-fixtures.mjs)
       printf '{"targetVersion":"2026.10.3"}\\n' ;;
     -p) printf '2026.10.3' ;;
-    --input-type=module) cat >/dev/null; printf '@o/codex\t%s\n' runtime.tgz ;;
+    --input-type=module) cat >/dev/null; printf '@aurotrone/codex\t%s\n' runtime.tgz ;;
     scripts/e2e/lib/upgrade-survivor/diagnostics.mjs)
       printf 'capture\\t%s\\t%s\\n' "$4" "$5" >&3 ;;
     *) return 91 ;;
@@ -206,7 +206,7 @@ baseline_plugin_version=""
 published_plugin_registry_args=()
 SCENARIO=base
 UPDATE_RESTART_MODE="$1"
-AUROTRONE_CLAWHUB_URL=fixture
+AUROTRONE_AUROHUB_URL=fixture
 restart_fixture_version=2026.10.11-first-hop.0
 restart_plugin_fixture_dir="$2/restart-plugins"
 prepublish_capability_consent_supported=1
@@ -221,7 +221,7 @@ node() {
   [ "$1" = scripts/e2e/lib/upgrade-survivor/assertions.mjs ] || return 90
   [ "$2" = assert-npm-plugin-install ] || return 91
   [ "$3" = whatsapp ] || return 92
-  [ "$4" = @o/whatsapp ] || return 93
+  [ "$4" = @aurotrone/whatsapp ] || return 93
   [ "\${11}" = "$candidate_version" ] || return 98
   if [ "$UPDATE_RESTART_MODE" = auto-auth ]; then
     [ "$5" = "$restart_fixture_version" ] || return 94

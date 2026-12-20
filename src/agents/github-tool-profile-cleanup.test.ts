@@ -12,8 +12,8 @@ const directoryReadState = vi.hoisted(() => ({
 }));
 
 vi.mock("./github-oauth-records.js", () => ({ listGitHubOAuthRecords: oauthMocks.list }));
-vi.mock("@o/fs-safe/advanced", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/advanced")>();
+vi.mock("@aurotrone/fs-safe/advanced", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/advanced")>();
   return {
     ...actual,
     readDirectoryIdentity: async (...args: Parameters<typeof actual.readDirectoryIdentity>) => {

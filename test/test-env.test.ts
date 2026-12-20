@@ -214,7 +214,7 @@ describe("installTestEnv", () => {
     );
     writeHomeFiles(AurotroneHome, {
       ".o/credentials/token.txt": "secret\n",
-      ".o/external-plugins/glueclaw/o.plugin.json": '{"id":"glueclaw"}\n',
+      ".o/external-plugins/glueauro/o.plugin.json": '{"id":"glueauro"}\n',
     });
     const realStateDir = path.join(AurotroneHome, ".o");
     const realAgentDir = path.join(realStateDir, "agents", "main", "agent");
@@ -320,7 +320,7 @@ describe("installTestEnv", () => {
       testEnv.tempHome,
       [
         ".o/credentials/token.txt",
-        ".o/external-plugins/glueclaw/o.plugin.json",
+        ".o/external-plugins/glueauro/o.plugin.json",
         ...Object.keys(copiedFiles),
       ],
       [

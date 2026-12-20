@@ -7,7 +7,7 @@ title: "macOS signing"
 
 # mac signing (debug builds)
 
-[`scripts/package-mac-app.sh`](https://github.com/o/o/blob/main/scripts/package-mac-app.sh) builds a staged app, calls [`scripts/codesign-mac-app.sh`](https://github.com/o/o/blob/main/scripts/codesign-mac-app.sh), and verifies the signed runtime before replacing `dist/O.app`. macOS ties TCC permissions to the bundle ID and code signature. Keep both stable across rebuilds, and keep the app at a fixed path. macOS then keeps its TCC grants (notifications, accessibility, screen recording, mic, speech).
+[`scripts/package-mac-app.sh`](https://github.com/aurotrone/aurotrone/blob/main/scripts/package-mac-app.sh) builds a staged app, calls [`scripts/codesign-mac-app.sh`](https://github.com/aurotrone/aurotrone/blob/main/scripts/codesign-mac-app.sh), and verifies the signed runtime before replacing `dist/O.app`. macOS ties TCC permissions to the bundle ID and code signature. Keep both stable across rebuilds, and keep the app at a fixed path. macOS then keeps its TCC grants (notifications, accessibility, screen recording, mic, speech).
 
 - Debug bundle identifier defaults to `ai.o.mac.debug` (override with `BUNDLE_ID=...`).
 - Build-time Node: `>=24.16.0 <25` or `>=26.1.0` (repo `package.json` `engines`); 24.24.0+/26.15.1+ is strongly recommended for security. The app bundles the pinned Aurotrone Bun fork instead of Node, plus the Aurotrone package and Control UI (`pnpm ui:build`).

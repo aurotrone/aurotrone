@@ -3,11 +3,11 @@ import {
   mapJsonSchema,
   type JsonSchemaRefinement,
   type JsonSchemaValue,
-} from "@o/normalization-core/json-schema";
+} from "@aurotrone/normalization-core/json-schema";
 import {
   createJsonSchemaValidator,
   type JsonSchemaValidator as PreparedValidator,
-} from "@o/normalization-core/json-schema-validator";
+} from "@aurotrone/normalization-core/json-schema-validator";
 import { Meta } from "typebox/schema";
 import { findJsonSchemaShapeError } from "./json-schema-defaults.js";
 import {

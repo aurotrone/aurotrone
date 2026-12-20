@@ -188,7 +188,7 @@ struct MacNodeOIDBridgeTests {
             .frame(body))
         let tunnel = self.tunnel(stream)
         let bridge = try await MacNodeOIDBridge.start(
-            tunnel: tunnel, logicalOrigin: #require(URL(string: "wss://claw.invalid")), onUnexpectedStop: {})
+            tunnel: tunnel, logicalOrigin: #require(URL(string: "wss://auro.invalid")), onUnexpectedStop: {})
         do {
             let handle = try self.connect(bridge.socketPath)
             defer { try? handle.close() }
@@ -225,7 +225,7 @@ struct MacNodeOIDBridgeTests {
         let stream = BridgeTestStream(response: Data())
         let tunnel = self.tunnel(stream)
         let bridge = try await MacNodeOIDBridge.start(
-            tunnel: tunnel, logicalOrigin: #require(URL(string: "wss://claw.invalid")), onUnexpectedStop: {})
+            tunnel: tunnel, logicalOrigin: #require(URL(string: "wss://auro.invalid")), onUnexpectedStop: {})
         let directory = URL(fileURLWithPath: bridge.socketPath).deletingLastPathComponent().path
         do {
             var metadata = stat()
@@ -258,7 +258,7 @@ struct MacNodeOIDBridgeTests {
         let tunnel = self.tunnel(BridgeTestStream(response: Data()))
         let bridge = try await MacNodeOIDBridge.start(
             tunnel: tunnel,
-            logicalOrigin: #require(URL(string: "wss://claw.invalid")),
+            logicalOrigin: #require(URL(string: "wss://auro.invalid")),
             workerWebSocket: { _, reader, _ in
                 entered.continuation.yield(())
                 entered.continuation.finish()
@@ -287,7 +287,7 @@ struct MacNodeOIDBridgeTests {
         let tunnel = self.tunnel(BridgeTestStream(response: Data()))
         let bridge = try await MacNodeOIDBridge.start(
             tunnel: tunnel,
-            logicalOrigin: #require(URL(string: "wss://claw.invalid")),
+            logicalOrigin: #require(URL(string: "wss://auro.invalid")),
             workerWebSocket: { _, reader, io in
                 try await io.write(Data([1]))
                 entered.continuation.yield(())
@@ -368,7 +368,7 @@ struct MacNodeOIDBridgeTests {
         let stream = BridgeTestStream(response: response, readChunkBytes: 65536)
         let tunnel = self.tunnel(stream)
         let bridge = try await MacNodeOIDBridge.start(
-            tunnel: tunnel, logicalOrigin: #require(URL(string: "wss://claw.invalid")), onUnexpectedStop: {})
+            tunnel: tunnel, logicalOrigin: #require(URL(string: "wss://auro.invalid")), onUnexpectedStop: {})
         do {
             let handle = try self.connect(bridge.socketPath)
             defer { try? handle.close() }
@@ -412,7 +412,7 @@ struct MacNodeOIDBridgeTests {
             webSocketResponseHeadBytes: head.count)
         let tunnel = self.tunnel(stream)
         let bridge = try await MacNodeOIDBridge.start(
-            tunnel: tunnel, logicalOrigin: #require(URL(string: "wss://claw.invalid")), onUnexpectedStop: {})
+            tunnel: tunnel, logicalOrigin: #require(URL(string: "wss://auro.invalid")), onUnexpectedStop: {})
         do {
             let handle = try self.connect(bridge.socketPath)
             defer { try? handle.close() }

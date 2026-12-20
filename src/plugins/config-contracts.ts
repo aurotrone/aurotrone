@@ -1,4 +1,4 @@
-import { normalizeSortedUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeSortedUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../config/types.o.js";
 import { findBundledPluginMetadataById } from "./bundled-plugin-metadata.js";
 import { getGatewayPluginMetadataSnapshot } from "./current-plugin-metadata-state.js";

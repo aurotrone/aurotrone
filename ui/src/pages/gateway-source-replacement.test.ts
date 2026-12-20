@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
 
-import type { SkillsLibraryListResult } from "@o/gateway-protocol";
-import { createRouter } from "@o/uirouter";
+import type { SkillsLibraryListResult } from "@aurotrone/gateway-protocol";
+import { createRouter } from "@aurotrone/uirouter";
 import { createComponent, flush } from "solid-js";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferred as deferred } from "../../../test/helpers/promise.js";
@@ -114,7 +114,7 @@ function securityVerdicts() {
     schema: "o.skills.security-verdicts.v1",
     items: [
       {
-        registry: "https://clawhub.ai",
+        registry: "https://aurohub.ai",
         ok: true,
         decision: "pass",
         requestedSlug: "agentreceipt",
@@ -268,15 +268,15 @@ function linkedSkillReport() {
   return skillReport("Repo Skill", {
     skillKey: "repo-skill",
     skillCard: { present: true, path: "/tmp/skill-card.md", sizeBytes: 20 },
-    clawhub: {
+    aurohub: {
       status: "linked",
       valid: true,
-      registry: "https://clawhub.ai",
+      registry: "https://aurohub.ai",
       slug: "agentreceipt",
       installedVersion: "1.2.3",
       installedAt: 123,
-      originPath: "/tmp/.clawhub/origin.json",
-      lockPath: "/tmp/workspace/.clawhub/lock.json",
+      originPath: "/tmp/.aurohub/origin.json",
+      lockPath: "/tmp/workspace/.aurohub/lock.json",
     },
   });
 }

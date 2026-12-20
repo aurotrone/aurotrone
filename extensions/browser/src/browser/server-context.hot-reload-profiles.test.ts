@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";

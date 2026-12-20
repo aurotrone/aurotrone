@@ -1,4 +1,4 @@
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 
 const EMPTY_OUTPUT = { order: 0, text: Buffer.alloc(0) };
 

@@ -1,6 +1,6 @@
-import { parseStreamingJson } from "@o/ai/internal/runtime";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { parseStreamingJson } from "@aurotrone/ai/internal/runtime";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { emitAgentEvent } from "../infra/agent-events.js";
 import {
   WIDGET_INPUT_PREVIEW_MAX_CHARS,

@@ -470,12 +470,12 @@ it("keeps verified task PR facts visible without checkout CI actions and removes
     repo: "aurotrone",
     branch: "fix/setup-labels",
     title: "fix: let people choose their AI during setup",
-    url: "https://github.com/o/o/pull/208412",
+    url: "https://github.com/aurotrone/aurotrone/pull/208412",
     state: "draft" as const,
     additions: 148,
     deletions: 32,
     checks: { state: "passing" as const, passed: 14, failed: 0, skipped: 1, running: 0 },
-    checksUrl: "https://github.com/o/o/pull/208412/checks",
+    checksUrl: "https://github.com/aurotrone/aurotrone/pull/208412/checks",
     taskOnly: true as const,
   };
   const mergedTask = {
@@ -484,7 +484,7 @@ it("keeps verified task PR facts visible without checkout CI actions and removes
     repo: "aurotrone",
     branch: "fix/keyboard-selection",
     title: "fix: wait for keyboard selection in picker",
-    url: "https://github.com/o/o/pull/208390",
+    url: "https://github.com/aurotrone/aurotrone/pull/208390",
     state: "merged" as const,
     additions: 24,
     deletions: 6,
@@ -496,7 +496,7 @@ it("keeps verified task PR facts visible without checkout CI actions and removes
     repo: "aurotrone",
     branch: "chore/lazy-preview",
     title: "chore: wait for lazy Files preview mount",
-    url: "https://github.com/o/o/pull/208415",
+    url: "https://github.com/aurotrone/aurotrone/pull/208415",
     state: undefined,
     taskOnly: true as const,
   };

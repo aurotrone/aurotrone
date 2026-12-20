@@ -14,7 +14,7 @@ import { renderOAuthPage } from "../shared/oauth-page.js";
 import { isGatewayAuthPolicyCurrent } from "./auth-policy.js";
 import type { GatewayAuthPolicy } from "./auth-policy.types.js";
 import { isLoopbackHost } from "./net.js";
-import { isOIdClawOrigin } from "./o-id/claw-origin.js";
+import { isOIdAuroOrigin } from "./o-id/auro-origin.js";
 import { isGatewayHostBrowserOrigin } from "./origin-check.js";
 import type { GatewayWsBrowserOrigin } from "./server/ws-types.js";
 import { getTailscalePublishedOrigin } from "./tailscale-published-origin.js";
@@ -62,7 +62,7 @@ function resolveBrowserAuthOrigin(
     browser.oIdTunnel &&
     !cookieBound &&
     browser.origin &&
-    isOIdClawOrigin(browser.origin)
+    isOIdAuroOrigin(browser.origin)
   ) {
     return { origin: new URL(browser.origin).origin, signal };
   }

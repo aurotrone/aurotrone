@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import https from "node:https";
 import type { AddressInfo, Server } from "node:net";
-import type { AssistantMessage, Context, Model } from "@o/llm-core";
+import type { AssistantMessage, Context, Model } from "@aurotrone/llm-core";
 import { afterEach, describe, expect, it } from "vitest";
 import { writerState } from "../provider-state.test-support.js";
 import { makeProviderModel } from "../providers/provider-model.test-support.js";

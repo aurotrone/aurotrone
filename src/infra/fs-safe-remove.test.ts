@@ -1,12 +1,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { setImmediate } from "node:timers/promises";
-import { root as fsSafeRoot, type Root } from "@o/fs-safe/root";
+import { root as fsSafeRoot, type Root } from "@aurotrone/fs-safe/root";
 import {
   __setFsSafeTestHooksForTest,
   holdWindowsSharingLock,
   setWindowsFileAttributes,
-} from "@o/fs-safe/test-hooks";
+} from "@aurotrone/fs-safe/test-hooks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { captureEnv } from "../test-utils/env.js";

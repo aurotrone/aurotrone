@@ -127,7 +127,7 @@ struct OIDV2Route: Sendable {
               case let .string(gatewayKey) = fields["gatewayKey"],
               case let .string(grantDigest) = fields["grantDigest"],
               ownerKey != gatewayKey,
-              [ownerID, context.clawID, context.generation].allSatisfy(OIDClientRecoveryContext.validField),
+              [ownerID, context.auroID, context.generation].allSatisfy(OIDClientRecoveryContext.validField),
               context.role == .node ? context.accountID.isEmpty :
               OIDClientRecoveryContext.validField(context.accountID),
               ownerID.utf8.elementsEqual(context.accountID.utf8) == (context.role == .owner)
@@ -135,13 +135,13 @@ struct OIDV2Route: Sendable {
         _ = try Identity.decodeBase64URL(grantDigest, count: 32)
         let profile = JSON.string(OIDOwnershipChallenge.profile)
         let expected = JSON.object([
-            "v": .integer(2), "kind": .string("claw-binding"), "profile": profile,
-            "role": .string("owner"), "clawId": .string(context.clawID), "generation": .string(context.generation),
+            "v": .integer(2), "kind": .string("auro-binding"), "profile": profile,
+            "role": .string("owner"), "auroId": .string(context.auroID), "generation": .string(context.generation),
             "accountId": .string(ownerID), "rootPin": .string(context.rootPin), "hostname": .string(hostname),
             "ownerKey": .string(ownerKey), "gatewayKey": .string(gatewayKey), "grantDigest": .string(grantDigest),
             "revision": .integer(0), "keyRevision": .integer(0), "predecessorDigest": .null,
         ]).encoded
-        let digest = Self.digest(Data("o/claw-binding/v2\0".utf8) + expected)
+        let digest = Self.digest(Data("o/auro-binding/v2\0".utf8) + expected)
         guard binding.encoded == expected, digest.utf8.elementsEqual(bindingDigest.utf8)
         else { throw OIDNodeEnrollmentError.rootMismatch }
 
@@ -151,7 +151,7 @@ struct OIDV2Route: Sendable {
             "profile": profile, "purpose": .string("gateway"), "publicKey": .string(gatewayKey),
         ]).encoded)
         let pin = Self.digest(Data("o/initial-trust/v2\0".utf8) + JSON.object([
-            "accountId": .string(ownerID), "clawId": .string(context.clawID), "generation": .string(context.generation),
+            "accountId": .string(ownerID), "auroId": .string(context.auroID), "generation": .string(context.generation),
             "ownerKeyId": .string(OIDOwnershipChallenge.keyID(owner, purpose: .ownership)),
             "gatewayKeyId": .string(gatewayID),
         ]).encoded)

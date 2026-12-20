@@ -1,4 +1,4 @@
-import { asNonArrayRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asNonArrayRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { copyWithPathPatch, objectFormOfUnion, schemaType } from "../lib/config-form-utils.ts";
 import {
   objectAdditionalPropertiesSchema,

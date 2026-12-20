@@ -22,7 +22,7 @@ Run one Aurotrone installation behind a Cloudflare Worker and a named Durable Ob
 - Node.js and npm
 - Provider and channel credentials for your Aurotrone setup
 
-The template lives in [`scripts/cloudflare`](https://github.com/o/o/tree/main/scripts/cloudflare). It deploys a `standard-2` Container with `max_instances: 1`.
+The template lives in [`scripts/cloudflare`](https://github.com/aurotrone/aurotrone/tree/main/scripts/cloudflare). It deploys a `standard-2` Container with `max_instances: 1`.
 
 ## How it works
 
@@ -61,7 +61,7 @@ Measured on this template against a real R2 bucket: about 2.4 seconds from write
     Clone Aurotrone and enter the template directory:
 
     ```bash
-    git clone https://github.com/o/o.git
+    git clone https://github.com/aurotrone/aurotrone.git
     cd o/scripts/cloudflare
     npm install
     npx wrangler login

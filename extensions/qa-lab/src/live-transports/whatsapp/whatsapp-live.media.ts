@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { WhatsAppQaDriverSession } from "@o/whatsapp/api.js";
+import type { WhatsAppQaDriverSession } from "@aurotrone/whatsapp/api.js";
 import type { WhatsAppQaMessageScenarioContext } from "./whatsapp-live.contracts.js";
 import {
   callWhatsAppGatewaySend,

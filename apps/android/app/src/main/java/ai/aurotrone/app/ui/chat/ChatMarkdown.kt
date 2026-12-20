@@ -2,7 +2,7 @@ package ai.o.app.ui.chat
 
 import ai.o.app.chat.CHAT_IMAGE_MAX_BASE64_CHARS
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -118,15 +118,15 @@ fun ChatMarkdown(
   text: String,
   textColor: Color,
   isStreaming: Boolean = false,
-  bodyStyle: TextStyle = ClawTheme.type.body,
+  bodyStyle: TextStyle = AuroTheme.type.body,
   progressBars: Boolean = false,
 ) {
   val blocks = remember(text, isStreaming) { segmentChatMarkdown(text, isStreaming) }
   // Parsed nodes survive theme changes; span caches must also key on these styles.
   val inlineStyles =
     InlineStyles(
-      inlineCodeBg = ClawTheme.colors.codeBg,
-      inlineCodeColor = ClawTheme.colors.codeText,
+      inlineCodeBg = AuroTheme.colors.codeBg,
+      inlineCodeColor = AuroTheme.colors.codeText,
       linkColor = textColor,
       baseCallout = bodyStyle,
     )
@@ -241,7 +241,7 @@ private fun MarkdownRendering.RenderCommonMarkBlock(current: Node) {
             Modifier
               .width(2.dp)
               .fillMaxHeight()
-              .background(ClawTheme.colors.textMuted.copy(alpha = 0.35f)),
+              .background(AuroTheme.colors.textMuted.copy(alpha = 0.35f)),
         )
         Column(
           modifier = Modifier.weight(1f),
@@ -266,7 +266,7 @@ private fun MarkdownRendering.RenderCommonMarkBlock(current: Node) {
           Modifier
             .fillMaxWidth()
             .height(1.dp)
-            .background(ClawTheme.colors.textMuted.copy(alpha = 0.25f)),
+            .background(AuroTheme.colors.textMuted.copy(alpha = 0.25f)),
       )
     }
 
@@ -286,7 +286,7 @@ private fun RenderLiteralHtml(
     val anchor = rememberChatReaderAnchor()
     Text(
       text = literal,
-      style = ClawTheme.type.body.copy(fontFamily = FontFamily.Monospace),
+      style = AuroTheme.type.body.copy(fontFamily = FontFamily.Monospace),
       color = textColor,
       modifier = anchor?.modifier ?: Modifier,
       onTextLayout = anchor?.onTextLayout,
@@ -307,9 +307,9 @@ private fun MarkdownRendering.RenderMarkdownDisclosure(disclosure: ChatMarkdownR
     Surface(
       onClick = { isExpanded = !isExpanded },
       shape = RoundedCornerShape(8.dp),
-      color = ClawTheme.colors.surfaceRaised.copy(alpha = 0.72f),
-      contentColor = ClawTheme.colors.textMuted,
-      border = BorderStroke(1.dp, ClawTheme.colors.border.copy(alpha = 0.6f)),
+      color = AuroTheme.colors.surfaceRaised.copy(alpha = 0.72f),
+      contentColor = AuroTheme.colors.textMuted,
+      border = BorderStroke(1.dp, AuroTheme.colors.border.copy(alpha = 0.6f)),
     ) {
       Row(
         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -318,11 +318,11 @@ private fun MarkdownRendering.RenderMarkdownDisclosure(disclosure: ChatMarkdownR
       ) {
         Text(
           text = if (isExpanded) "▾" else "▸",
-          style = ClawTheme.type.body.copy(fontWeight = FontWeight.SemiBold),
+          style = AuroTheme.type.body.copy(fontWeight = FontWeight.SemiBold),
         )
         Text(
           text = summary,
-          style = ClawTheme.type.body.copy(fontWeight = FontWeight.SemiBold),
+          style = AuroTheme.type.body.copy(fontWeight = FontWeight.SemiBold),
           color = textColor,
         )
       }
@@ -463,7 +463,7 @@ private fun MarkdownRendering.RenderTableBlock(table: TableBlock) {
       Modifier
         .fillMaxWidth()
         .horizontalScroll(scrollState)
-        .border(1.dp, ClawTheme.colors.textMuted.copy(alpha = 0.25f)),
+        .border(1.dp, AuroTheme.colors.textMuted.copy(alpha = 0.25f)),
   ) {
     for (row in rows) {
       Row(
@@ -475,13 +475,13 @@ private fun MarkdownRendering.RenderTableBlock(table: TableBlock) {
           Text(
             text = cell?.text ?: AnnotatedString(""),
             textAlign = cell?.alignment,
-            style = if (row.isHeader) ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold) else inlineStyles.baseCallout,
+            style = if (row.isHeader) AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold) else inlineStyles.baseCallout,
             color = textColor,
             onTextLayout = anchor?.onTextLayout ?: {},
             modifier =
               Modifier
                 .then(anchor?.modifier ?: Modifier)
-                .border(1.dp, ClawTheme.colors.textMuted.copy(alpha = 0.22f))
+                .border(1.dp, AuroTheme.colors.textMuted.copy(alpha = 0.22f))
                 .padding(horizontal = 8.dp, vertical = 6.dp)
                 .width(160.dp),
           )
@@ -1101,8 +1101,8 @@ private fun InlineBase64Image(
     Text(
       text = nativeString("Image unavailable"),
       modifier = Modifier.padding(vertical = 2.dp),
-      style = ClawTheme.type.caption,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.caption,
+      color = AuroTheme.colors.textMuted,
     )
   }
 }

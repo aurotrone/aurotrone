@@ -1,5 +1,5 @@
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 
 export class SqliteSnapshotCleanupError extends Error {}

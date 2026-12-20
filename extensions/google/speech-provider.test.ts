@@ -23,7 +23,7 @@ const transcode = vi.hoisted(() =>
   vi.fn<typeof import("o/plugin-sdk/media-runtime").transcodeAudioBufferToOpus>(),
 );
 vi.mock("o/plugin-sdk/media-runtime", async () => ({
-  canonicalizeBase64: (await import("@o/media-core/base64")).canonicalizeBase64,
+  canonicalizeBase64: (await import("@aurotrone/media-core/base64")).canonicalizeBase64,
   transcodeAudioBufferToOpus: transcode,
 }));
 const { assertOkOrThrowProviderErrorMock, postJsonRequestMock: post } = getProviderHttpMocks();

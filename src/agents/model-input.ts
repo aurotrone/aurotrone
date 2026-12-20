@@ -1,4 +1,4 @@
-import type { ProviderModel } from "@o/ai/provider-types";
+import type { ProviderModel } from "@aurotrone/ai/provider-types";
 import {
   findConfiguredProviderModel,
   resolveMergedModelProviderConfig,

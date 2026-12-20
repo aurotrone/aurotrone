@@ -1,8 +1,8 @@
 /* @vitest-environment jsdom */
 /* @vitest-environment-options {"url":"http://chat-page-retained.test/"} */
 
-import { expectDefined } from "@o/normalization-core";
-import { createRouter } from "@o/uirouter";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { createRouter } from "@aurotrone/uirouter";
 import { describe, expect, it, onTestFinished as registerTestCleanup, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 

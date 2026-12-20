@@ -1,4 +1,4 @@
-import type { TransportStream } from "@o/ai/transports";
+import type { TransportStream } from "@aurotrone/ai/transports";
 import type { AgentMessage, StreamFn } from "../../packages/agent-core/src/types.js";
 import type { AuthProfileCredential, OAuthCredential } from "../agents/auth-profiles/types.js";
 import type { ProviderFailoverReason } from "../agents/failover/signal.js";

@@ -1,6 +1,6 @@
 import path from "node:path";
-import { readRegularFile } from "@o/fs-safe/advanced";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { readRegularFile } from "@aurotrone/fs-safe/advanced";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { MANIFEST_KEY } from "../compat/legacy-names.js";
 import {
   copyPackageDirInstallTransactionRequest,

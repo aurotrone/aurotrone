@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { root } from "@o/fs-safe/root";
+import { root } from "@aurotrone/fs-safe/root";
 import { closeOStateDatabaseAsync } from "../state/o-state-db.js";
 import {
   readLegacyAuditSourceSnapshot,

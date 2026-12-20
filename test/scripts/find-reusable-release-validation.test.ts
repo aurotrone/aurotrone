@@ -2,7 +2,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { createTempDirTracker } from "../helpers/temp-dir.js";
 
@@ -765,14 +765,14 @@ describe("scripts/github/find-reusable-release-validation.sh", () => {
   );
 
   it.each([
-    { changedPaths: ["CHANGELOG/2026.7.1.md", "CHANGELOG/records/2026.7.1.md"], reuse: "true" },
-    { changedPaths: ["CHANGELOG/2026.7.1.md", "index.ts"], reuse: "false" },
+    { changedPaths: ["CHANGELOG.md", "CHANGELOG.md2026.7.1.md"], reuse: "true" },
+    { changedPaths: ["CHANGELOG.md", "index.ts"], reuse: "false" },
   ])(
     "carries candidate-owned qualification across a classified descendant ($reuse)",
     ({ changedPaths, reuse }) => {
       const { origin, priorSha } = createRepo({ version: "2026.7.1" });
-      mkdirSync(join(origin, "CHANGELOG/records"), { recursive: true });
-      commitFile(origin, "CHANGELOG/2026.7.1.md", "## 2026.7.1\n", "docs: release entry");
+      mkdirSync(join(origin, "CHANGELOG.md"), { recursive: true });
+      commitFile(origin, "CHANGELOG.md", "## 2026.7.1\n", "docs: release entry");
       const changedPath = changedPaths[1];
       expect(changedPath).toBeDefined();
       const targetSha = commitFile(

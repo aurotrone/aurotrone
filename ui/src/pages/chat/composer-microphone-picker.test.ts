@@ -203,16 +203,16 @@ it("loads only session-scoped dictation readiness for a guest", async () => {
     auth: { role: "operator", scopes: ["operator.sessions.write"] },
   } as unknown as GatewayBrowserClient;
   picker = new ComposerMicrophoneOwner();
-  picker.syncCatalog(client, true, "agent:roboclaw:guest-chat");
+  picker.syncCatalog(client, true, "agent:roboauro:guest-chat");
   await vi.waitFor(() => expect(picker.dictationStatus).toBe("ready"));
   expect(request.mock.calls).toEqual([
-    ["talk.catalog", { sessionKey: "agent:roboclaw:guest-chat" }],
+    ["talk.catalog", { sessionKey: "agent:roboauro:guest-chat" }],
   ]);
   expect(picker.realtimeStatus).toBe("unavailable");
   expect(picker.canConfigure).toBe(false);
 });
 
-it.each([undefined, "agent:roboclaw:guest-chat"])(
+it.each([undefined, "agent:roboauro:guest-chat"])(
   "does not discover dictation without writable session authority (%s)",
   async (sessionKey) => {
     const request = vi.fn();

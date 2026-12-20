@@ -14,7 +14,7 @@ import {
 } from "./control-ui-e2e-suite.test-support.ts";
 
 const suite = createControlUiE2eSuite({ name: "Aurotrone ID reset" });
-const hostname = "studio-test.claws.example.test";
+const hostname = "studio-test.auros.example.test";
 const approval = {
   code: "2345ABCD",
   approveUrl: "https://id.example.test/reset",
@@ -49,7 +49,7 @@ suite.define(() => {
               services: {
                 issuerUrl: "https://issuer.example.test",
                 clientId: "control-ui",
-                loaderDomain: "claws.example.test",
+                loaderDomain: "auros.example.test",
               },
             },
             "oId.people": { link },

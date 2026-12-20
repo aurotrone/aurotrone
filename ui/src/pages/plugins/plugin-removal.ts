@@ -60,7 +60,7 @@ export function createPluginRemoval(options: {
           const notice = pluginMutationWarnings(result, refreshError);
           setState({ pageNotice: notice });
           if (options.surface() === "settings" && activeRoutePluginId() === pluginId) {
-            if (removed?.clawhubPackage && removed.catalogId) {
+            if (removed?.aurohubPackage && removed.catalogId) {
               replaceWithRemovedPlugin(
                 context,
                 pathForPluginCatalogEntry(removed.catalogId, context.basePath),

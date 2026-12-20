@@ -1,5 +1,5 @@
 import { spawn, type ChildProcess } from "node:child_process";
-import { isSupported as isSystemdSupported } from "@o/proc-safe/systemd";
+import { isSupported as isSystemdSupported } from "@aurotrone/proc-safe/systemd";
 import { resolveOCliInvocation } from "../../cli-invocation.mjs";
 import { scheduleDetachedLaunchdRestartHandoff } from "../daemon/launchd-restart-handoff.js";
 import { isNodeRuntime } from "../daemon/runtime-binary.js";

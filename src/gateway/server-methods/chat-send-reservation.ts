@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { cancelSelfSnooze } from "../../sessions/session-self-snooze.js";
 import { resolveChatRunExpiresAtMs } from "../chat-abort.js";
 import type { DedupeEntry } from "../server-shared.js";

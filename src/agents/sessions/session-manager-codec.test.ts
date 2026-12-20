@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assert, describe, expect, it, vi } from "vitest";
 import { runNodeScript } from "../../../test/helpers/run-node-script.js";
 import { partitionSessionFileEntries } from "../../config/sessions/session-entry-codec.js";

@@ -8,7 +8,7 @@ bun="${4:?expected its pinned Bun executable}"
 installer="$(cd "$(dirname "$0")/.." && pwd)/install.sh"
 state="$HOME/.aurotrone"
 prefix="$HOME/.npm"
-claw="$prefix/bin/o"
+auro="$prefix/bin/o"
 unit=o-gateway.service
 if [[ $(id -un) != o-e2e || -e "$prefix" || -e "$state" ||
   $(systemctl --user show "$unit" --property=LoadState --value) != not-found ]]; then
@@ -20,11 +20,11 @@ bash "$(dirname "$installer")/install-cli.sh" --node-only --prefix "$state"
 export PATH="$state/tools/node/bin:$prefix/bin:$PATH"
 export npm_config_prefix="$prefix"
 npm install -g --no-audit --no-fund "o@$driver"
-"$claw" config set gateway.mode local
-"$claw" gateway install --runtime node --runtime-path "$(command -v node)"
+"$auro" config set gateway.mode local
+"$auro" gateway install --runtime node --runtime-path "$(command -v node)"
 ready() { curl -fsS --retry-all-errors --retry 24 --retry-delay 2 http://127.0.0.1:18789/readyz >/dev/null; }
 ready
-"$claw" update --yes --tag "$resident"
+"$auro" update --yes --tag "$resident"
 ready
 trial="$state/git-install/releases/.trial"
 before="$(jq -er .runId "$trial")"
@@ -36,7 +36,7 @@ ready
 status="$(mktemp)"
 trap 'rm -f "$status"' EXIT
 for attempt in {1..60}; do
-  if "$claw" gateway status --deep --require-rpc --json >"$status"; then break; fi
+  if "$auro" gateway status --deep --require-rpc --json >"$status"; then break; fi
   sleep 1
 done
 jq -e --arg build "$expected" --arg bun "$bun" '

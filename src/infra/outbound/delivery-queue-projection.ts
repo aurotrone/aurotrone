@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { DeliveryQueueEntryState } from "../delivery-queue-sqlite.types.js";
 import {
   COMMAND_OWNER_OUTBOUND_DELIVERY_QUEUE_NAME,

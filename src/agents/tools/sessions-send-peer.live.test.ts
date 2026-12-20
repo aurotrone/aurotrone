@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it } from "vitest";
 import { loadSessionEntry } from "../../config/sessions/session-accessor.js";
 import { isTruthyEnvValue } from "../../infra/env.js";

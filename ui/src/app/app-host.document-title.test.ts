@@ -227,8 +227,8 @@ describe("Aurotrone shell document title", () => {
   it("uses the selected agent name for a global-scope main chat", () => {
     const shell = createShell(
       createContext({
-        assistantAgentId: "molty",
-        agentsList: roster("main", [{ id: "molty", name: "Molty" }]),
+        assistantAgentId: "auro",
+        agentsList: roster("main", [{ id: "auro", name: "Auro" }]),
       }),
     );
     shell.routeState = { routeId: "chat" };
@@ -236,7 +236,7 @@ describe("Aurotrone shell document title", () => {
 
     shell.syncDocumentTitle();
 
-    expect(document.title).toBe("Molty — Aurotrone");
+    expect(document.title).toBe("Auro — Aurotrone");
   });
 
   it("falls back to the session display name when the main agent is missing", () => {

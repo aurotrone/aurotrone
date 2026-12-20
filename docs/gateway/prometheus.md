@@ -30,7 +30,7 @@ For traces, logs, OTLP push, and OpenTelemetry GenAI semantic attributes, see [O
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/diagnostics-prometheus
+    aurotrone plugins install @aurotrone/diagnostics-prometheus
     ```
   </Step>
   <Step title="Enable the plugin">

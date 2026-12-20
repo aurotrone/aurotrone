@@ -1,5 +1,5 @@
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";
 import { CONTROL_UI_SESSION_PULL_REQUESTS_CHANGED_EVENT } from "../../../src/gateway/control-ui-contract.js";
@@ -121,7 +121,7 @@ suite.define(() => {
           const currentRow = row(keys.current);
           expect(await currentRow.locator(".session-row__time").textContent()).toContain("1m");
           expect(await currentRow.locator(".session-row__agent").getAttribute("aria-label")).toBe(
-            "Roboclaw",
+            "Roboauro",
           );
           expect(
             await currentRow.locator(".session-owner-chip").getAttribute("aria-label"),

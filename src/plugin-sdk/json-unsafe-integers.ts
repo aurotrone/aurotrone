@@ -2,4 +2,4 @@ export {
   parseJsonObjectPreservingUnsafeIntegers,
   parseJsonPreservingUnsafeIntegers,
   quoteUnsafeIntegerLiterals,
-} from "@o/ai/transports";
+} from "@aurotrone/ai/transports";

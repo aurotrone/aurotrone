@@ -1,9 +1,9 @@
 import {
   splitSystemPromptCacheBoundary,
   SYSTEM_PROMPT_CACHE_BOUNDARY,
-} from "@o/ai/internal/shared";
-import { getPublishedRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+} from "@aurotrone/ai/internal/shared";
+import { getPublishedRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { SessionSystemPromptReport } from "../config/sessions/types.js";
 import { pruneMapToMaxSize } from "../infra/map-size.js";
 import { classifyAgentToolSource } from "../plugins/tool-metadata.js";

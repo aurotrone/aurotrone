@@ -1,4 +1,4 @@
-import { resolveNonNegativeIntegerOption } from "@o/normalization-core/number-coercion";
+import { resolveNonNegativeIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 import type { ChannelDirectoryEntryKind, ChannelId } from "../../channels/plugins/types.public.js";
 import type { OConfig } from "../../config/types.o.js";
 import { monotonicNow } from "../../shared/monotonic-time.js";

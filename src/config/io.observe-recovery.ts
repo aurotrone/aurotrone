@@ -1,6 +1,6 @@
 import type fs from "node:fs";
 import path from "node:path";
-import { replaceFileAtomic, replaceFileAtomicSync } from "@o/fs-safe/atomic";
+import { replaceFileAtomic, replaceFileAtomicSync } from "@aurotrone/fs-safe/atomic";
 import JSON5 from "json5";
 import { stateRootDirectoryMode } from "../infra/private-dir-mode.js";
 import { resolveFutureConfigActionBlock } from "./future-version-guard.js";

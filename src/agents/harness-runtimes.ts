@@ -1,8 +1,8 @@
 import {
   listModelRefsFromConfigValue,
   type ConfiguredModelRef,
-} from "@o/model-catalog-core/configured-model-refs";
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+} from "@aurotrone/model-catalog-core/configured-model-refs";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { OConfig } from "../config/types.o.js";
 import { isRecord } from "../utils.js";
 import {

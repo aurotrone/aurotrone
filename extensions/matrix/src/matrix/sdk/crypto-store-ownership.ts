@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { constants } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { syncDirectory } from "@o/fs-safe/durability";
+import { syncDirectory } from "@aurotrone/fs-safe/durability";
 import {
   acquireFileLock,
   FILE_LOCK_STALE_ERROR_CODE,

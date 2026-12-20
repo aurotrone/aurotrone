@@ -2,35 +2,35 @@ import { bytesToBase64url, concatBytes, utf8 } from "../bytes.js";
 import type { StatementSigner } from "../crypto.js";
 import { canonicalize } from "../jcs.js";
 import { signStatement, statementDomain } from "../statements/envelope.js";
-import type { ClawPin } from "../statements/pin.js";
+import type { AuroPin } from "../statements/pin.js";
 import type { SignedStatement } from "../statements/types.js";
 import type { VerifyErrorCode } from "../statements/verify.js";
 import type { InvalidStatementVector } from "./vectors.js";
 
 export type UnlinkPinVector = {
   name: string;
-  pin: ClawPin;
-  statement: SignedStatement<"ClawUnlink">;
+  pin: AuroPin;
+  statement: SignedStatement<"AuroUnlink">;
   expected: { ok: true } | { ok: false; error: VerifyErrorCode };
 };
 
 export async function buildUnlinkVectors(input: {
-  clawId: string;
+  auroId: string;
   gateway: StatementSigner;
   mallory: StatementSigner;
-  keyedPin: ClawPin;
-  seenPin: ClawPin;
+  keyedPin: AuroPin;
+  seenPin: AuroPin;
 }): Promise<{
-  statement: SignedStatement<"ClawUnlink">;
+  statement: SignedStatement<"AuroUnlink">;
   invalid: InvalidStatementVector[];
   pins: UnlinkPinVector[];
 }> {
-  const body = { claw_id: input.clawId, binding_seq: 2 };
+  const body = { auro_id: input.auroId, binding_seq: 2 };
   const sign = (signer: StatementSigner, change: Partial<typeof body> = {}) =>
-    signStatement("ClawUnlink", { ...body, ...change }, signer);
+    signStatement("AuroUnlink", { ...body, ...change }, signer);
   const unlink = await sign(input.gateway);
   const forged = await sign(input.mallory);
-  const otherClaw = await sign(input.gateway, { claw_id: "f".repeat(32) });
+  const otherAuro = await sign(input.gateway, { auro_id: "f".repeat(32) });
   const older = await sign(input.gateway, { binding_seq: 1 });
   const ahead = await sign(input.gateway, { binding_seq: 3 });
   const corrupted = { ...unlink, sig: older.sig };
@@ -44,20 +44,20 @@ export async function buildUnlinkVectors(input: {
   };
   const refused = (
     name: string,
-    statement: SignedStatement<"ClawUnlink">,
+    statement: SignedStatement<"AuroUnlink">,
     expected_error: VerifyErrorCode,
   ): InvalidStatementVector => ({ name, verifier: "unlink", statement, expected_error });
   const pin = (
     name: string,
-    pinned: ClawPin,
-    statement: SignedStatement<"ClawUnlink">,
+    pinned: AuroPin,
+    statement: SignedStatement<"AuroUnlink">,
     expected: UnlinkPinVector["expected"],
   ): UnlinkPinVector => ({ name, pin: pinned, statement, expected });
   return {
     statement: unlink,
     invalid: [
       refused("unlink not signed by K_gw", forged, "wrong_signer"),
-      refused("unlink for another claw", otherClaw, "wrong_claw"),
+      refused("unlink for another auro", otherAuro, "wrong_auro"),
       refused("unlink replayed from an older binding", older, "rollback"),
       refused("unlink for a binding that was never published", ahead, "not_yet_valid"),
       refused("unlink from K_gw with a signature over another body", corrupted, "bad_signature"),
@@ -82,9 +82,9 @@ export async function buildUnlinkVectors(input: {
         ok: false,
         error: "bad_signature",
       }),
-      pin("unlink for another claw", input.keyedPin, otherClaw, {
+      pin("unlink for another auro", input.keyedPin, otherAuro, {
         ok: false,
-        error: "wrong_claw",
+        error: "wrong_auro",
       }),
       pin("unlink for a binding older than the pin", input.keyedPin, older, {
         ok: false,

@@ -1,4 +1,4 @@
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { formatCliCommand } from "../cli/command-format.js";
 import { formatErrorMessage } from "./errors.js";
 import {

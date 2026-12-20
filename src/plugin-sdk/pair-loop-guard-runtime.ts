@@ -1,4 +1,4 @@
-import { floorPositiveFiniteNumber as positiveInteger } from "@o/normalization-core/number-coercion";
+import { floorPositiveFiniteNumber as positiveInteger } from "@aurotrone/normalization-core/number-coercion";
 
 export type PairLoopGuardSettings = {
   enabled: boolean;

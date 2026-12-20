@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
-import type { Model } from "@o/ai";
+import type { Model } from "@aurotrone/ai";
 import type {
   WorkerModelEvent,
   WorkerModelObserver,

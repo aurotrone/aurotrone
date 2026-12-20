@@ -1,6 +1,6 @@
 import path from "node:path";
 import { setImmediate as waitForPluginEventHandlers } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import {
   createPluginRegistryFixture,
   registerTestPlugin,
@@ -432,10 +432,10 @@ describe("host-hook fixture plugin contract", () => {
   });
 
   it.each([
-    ["official npm", "global", undefined, "/tmp/.aurotrone/npm/node_modules/@o/codex", true],
-    ["official ClawHub", "global", "@o/codex", "/tmp/.aurotrone/extensions/codex", true],
+    ["official npm", "global", undefined, "/tmp/.aurotrone/npm/node_modules/@aurotrone/codex", true],
+    ["official AuroHub", "global", "@aurotrone/codex", "/tmp/.aurotrone/extensions/codex", true],
     ["unofficial global", "global", undefined, "/tmp/.aurotrone/extensions/codex", false],
-    ["workspace spoof", "workspace", "@o/codex", "/tmp/workspace/codex", false],
+    ["workspace spoof", "workspace", "@aurotrone/codex", "/tmp/workspace/codex", false],
   ] as const)(
     "checks reserved /codex ownership for %s plugins",
     (_label, origin, packageName, rootDir, allowed) => {

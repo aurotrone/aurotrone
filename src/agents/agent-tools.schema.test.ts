@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { normalizeToolParameterSchema } from "@o/ai/internal/tool-schema";
+import { normalizeToolParameterSchema } from "@aurotrone/ai/internal/tool-schema";
 import { runAgentLoop, type AgentEvent, type StreamFn } from "o/plugin-sdk/agent-core";
 import { createReadTool } from "o/plugin-sdk/agent-sessions";
 import { createAssistantMessageEventStream, validateToolArguments } from "o/plugin-sdk/llm";

@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveMutableAgentEntry } from "../../../agents/agent-scope-config.js";
 import type { OConfigWithLegacyRoster } from "../../../config/legacy.roster.js";
 import { mergeAgentModelEntryForConfig } from "../../../config/model-input.js";

@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
-import { resolveExpiresAtMsFromDurationMs } from "@o/normalization-core/number-coercion";
-import { writeStableStringify } from "@o/normalization-core/stable-stringify";
+import { resolveExpiresAtMsFromDurationMs } from "@aurotrone/normalization-core/number-coercion";
+import { writeStableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { racePromiseWithAbortSignal } from "../../infra/abort-signal.js";
 import { isApprovalNotFoundError } from "../../infra/approval-errors.js";
 import { pruneMapToMaxSize } from "../../infra/map-size.js";

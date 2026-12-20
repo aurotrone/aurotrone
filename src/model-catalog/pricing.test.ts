@@ -3,8 +3,8 @@ import path from "node:path";
 import type {
   RemoteModelCatalogPricing,
   RemoteModelCatalogPricingV2,
-} from "@o/model-catalog-core";
-import { expectDefined } from "@o/normalization-core";
+} from "@aurotrone/model-catalog-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { MODELS_JSON_STATE, publishModelsJsonCostSource } from "../agents/models-config-state.js";

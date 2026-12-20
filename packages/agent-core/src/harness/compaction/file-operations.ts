@@ -1,5 +1,5 @@
-import type { ToolCall } from "@o/llm-core";
-import { asOptionalRecord as asRecord } from "@o/normalization-core/record-coerce";
+import type { ToolCall } from "@aurotrone/llm-core";
+import { asOptionalRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AgentMessage } from "../../types.js";
 import { createToolCallOccurrenceQueue } from "../session/tool-result-pairing.js";
 import type { FileOperations } from "../types.js";

@@ -33,7 +33,7 @@ function plan(): TemplateAddReviewPlan {
         effect: {
           type: "skill-package",
           desired: {
-            source: "clawhub",
+            source: "aurohub",
             ref: "@example/weather",
             version: "1.0.0",
             integrity: "sha256:" + "a".repeat(64),
@@ -76,7 +76,7 @@ describe("shared local Template review", () => {
     ];
     value.skillReviews = [
       {
-        source: "clawhub",
+        source: "aurohub",
         actionId: "skill:@example/weather",
         ref: "@example/weather",
         version: "1.0.0",

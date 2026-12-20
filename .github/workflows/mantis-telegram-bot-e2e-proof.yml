@@ -63,7 +63,7 @@ jobs:
             }
             const allowed = new Set(["write", "maintain", "admin"]);
             // GitHub owns the actor identity; the consumer already checks the human request.
-            if (context.actor !== "clawsweeper[bot]") {
+            if (context.actor !== "aurosweeper[bot]") {
               const permission = await github.rest.repos.getCollaboratorPermissionLevel({
                 ...context.repo,
                 username: context.actor,

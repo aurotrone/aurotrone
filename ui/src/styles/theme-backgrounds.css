@@ -1,9 +1,9 @@
 :root {
-  --app-background-image: url("../assets/themes/claw-dark.webp?no-inline");
+  --app-background-image: url("../assets/themes/auro-dark.webp?no-inline");
 }
 
 :root[data-theme-mode="light"] {
-  --app-background-image: url("../assets/themes/claw-light.webp?no-inline");
+  --app-background-image: url("../assets/themes/auro-light.webp?no-inline");
 }
 
 :root[data-theme="openknot"] {

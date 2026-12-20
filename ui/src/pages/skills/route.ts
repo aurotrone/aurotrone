@@ -1,4 +1,4 @@
-import { definePage, type RouteLoaderOptions } from "@o/uirouter";
+import { definePage, type RouteLoaderOptions } from "@aurotrone/uirouter";
 import { routePageSpec } from "../../app-route-paths.ts";
 import type { ApplicationContext } from "../../app/context.ts";
 import { hasOperatorReadAccess } from "../../app/operator-access.ts";

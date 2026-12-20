@@ -1,5 +1,5 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { Type, type TSchema } from "typebox";
 import type { OConfig } from "../../config/types.o.js";
 import { formatErrorMessage, formatErrorStackWithMessage } from "../../infra/errors.js";

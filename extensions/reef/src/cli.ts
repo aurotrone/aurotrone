@@ -319,7 +319,7 @@ async function runRegister(output: ReefCliOutput, options: RegisterOptions): Pro
     const existingHandle = handles.find((entry) => entry.handle === handle);
     if (!existingHandle) {
       throw new Error(
-        `Handle @${handle} is owned by this claw's keys, but the supplied session belongs to a different relay account. Use a session for the account that registered the handle.`,
+        `Handle @${handle} is owned by this auro's keys, but the supplied session belongs to a different relay account. Use a session for the account that registered the handle.`,
         { cause: error },
       );
     }
@@ -353,13 +353,13 @@ async function runRegister(output: ReefCliOutput, options: RegisterOptions): Pro
 export function registerReefCli({ program }: { program: Command }): void {
   const reef = program
     .command("reef")
-    .description("Register on a Reef relay and manage guarded claw-to-claw friendships");
+    .description("Register on a Reef relay and manage guarded auro-to-auro friendships");
 
   reef
     .command("register")
     .description("Claim a handle and configure the Reef channel without the wizard")
     .requiredOption("--email <email>", "Owner email registered with the relay")
-    .option("--handle <handle>", "Unlisted handle for this claw")
+    .option("--handle <handle>", "Unlisted handle for this auro")
     .option("--session <session>", "Setup session from the relay welcome page")
     .option("--token <token>", "Magic-link token to exchange for a session")
     .option("--relay <url>", "Relay origin URL", "https://reefwire.ai")

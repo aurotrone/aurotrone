@@ -682,7 +682,7 @@ export function loadControlUiSourceCatalog(): TranslationMap {
       chat: {
         ...chat,
         sidebar,
-        clawhub: registerPluginManagementEnglish.catalog.chat.clawhub,
+        aurohub: registerPluginManagementEnglish.catalog.chat.aurohub,
         ...registerChatSessionEnglish.catalog.chat,
         ...registerChatSessionOptionalEnglish.catalog.chat,
         ...registerSessionNavigationEnglish.catalog.chat,

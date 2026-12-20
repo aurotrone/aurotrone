@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isPluginInlineViewVersion } from "./plugin-inline-view.js";
 import {
   isODeliveryMirrorAssistantMessage,

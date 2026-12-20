@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import { createServer } from "node:http";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it, vi } from "vitest";
 import type { AgentsCreateResult } from "../../packages/gateway-protocol/src/schema/agents-create.js";
 import { writeOpenAiResponsesText } from "../../test/helpers/openai-responses-sse.js";

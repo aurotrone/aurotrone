@@ -1,5 +1,5 @@
 import { ChildProcess } from "node:child_process";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { BrowserExecutable } from "./browser/chrome.executables.js";

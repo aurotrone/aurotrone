@@ -1,5 +1,5 @@
-import { parseProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { parseProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { AutoFallbackPrimaryProbe } from "../agents/agent-scope.js";
 import { areRuntimeModelRefsEquivalent } from "../agents/model-runtime-aliases.js";
 import type { SessionEntry } from "../config/sessions.js";

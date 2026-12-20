@@ -31,7 +31,7 @@ function pluginAssetFixture(initialScripts: Record<string, unknown> = {}) {
       ...overrides,
     };
     write("package.json", {
-      name: "@o/canvas-plugin",
+      name: "@aurotrone/canvas-plugin",
       aurotrone: { assetScripts },
     });
   };
@@ -144,7 +144,7 @@ it("keeps browser manifest producers early while deferring selected isolated hoo
 it("prepares release assets only for plugins present in the built distribution", async () => {
   const { rootDir } = pluginAssetFixture({ package: "node scripts/package-runtime.mjs" });
   await expect(readHooks(rootDir, { phase: "package" })).resolves.toEqual([]);
-  fileWriter(rootDir)("dist/extensions/canvas/package.json", { name: "@o/canvas" });
+  fileWriter(rootDir)("dist/extensions/canvas/package.json", { name: "@aurotrone/canvas" });
   const hooks = await readHooks(rootDir, { phase: "package" });
   expect(hooks).toMatchObject([{ phase: "package", command: "node scripts/package-runtime.mjs" }]);
 });
@@ -173,7 +173,7 @@ process.stdout.write("/out/o.tgz\\n");`,
   expect(skipped).toMatchObject({ status: 0, stdout: "/out/o.tgz\n" });
   expect(skipped.stderr).toContain("No bundled plugin asset package hooks; skipping.");
 
-  write("dist/extensions/canvas/package.json", { name: "@o/canvas" });
+  write("dist/extensions/canvas/package.json", { name: "@aurotrone/canvas" });
   const packaged = runPackagePhase();
   expect(packaged).toMatchObject({ status: 0, stdout: "/out/o.tgz\n" });
   expect(packaged.stderr).toContain("[canvas] package: node scripts/package-runtime.mjs");

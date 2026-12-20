@@ -4,7 +4,7 @@ import { createServer, type ServerResponse } from "node:http";
 import type { Socket } from "node:net";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { __setFsSafeTestHooksForTest, getFsSafeTestHooks } from "@o/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest, getFsSafeTestHooks } from "@aurotrone/fs-safe/test-hooks";
 import JSZip from "jszip";
 import * as tar from "tar/raw";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";

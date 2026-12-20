@@ -1,4 +1,4 @@
-import type { CanvasDocumentViewResult } from "@o/gateway-protocol";
+import type { CanvasDocumentViewResult } from "@aurotrone/gateway-protocol";
 import { afterEach, beforeEach, expect, onTestFinished, vi } from "vitest";
 import type { GatewayEventListener } from "../api/gateway.ts";
 import {

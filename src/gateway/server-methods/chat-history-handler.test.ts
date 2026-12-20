@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { expectDefined } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import {
   GATEWAY_CLIENT_CAPS,
@@ -970,7 +970,7 @@ it("projects manually linked Slack mentions for the captured account without rew
         senderId: "u1111111111",
         fallbackLabel: "Slack Alice",
       },
-      { token: "<@U2222222222> (Roboclaw)", senderId: "u2222222222", fallbackLabel: "Roboclaw" },
+      { token: "<@U2222222222> (Roboauro)", senderId: "u2222222222", fallbackLabel: "Roboauro" },
       { token: "<@U3333333333>", senderId: "u3333333333", fallbackLabel: undefined },
     ];
     const channelPlugin = {
@@ -1019,7 +1019,7 @@ it("projects manually linked Slack mentions for the captured account without rew
       createdActor: { type: "human", source: "profile", id: alice.id },
     });
     const source =
-      "<@U1111111111> (Slack Alice), ask <@U2222222222> (Roboclaw). Unknown: <@U3333333333>. Code: `<@U1111111111> (Slack Alice)`.";
+      "<@U1111111111> (Slack Alice), ask <@U2222222222> (Roboauro). Unknown: <@U3333333333>. Code: `<@U1111111111> (Slack Alice)`.";
     await sessions.appendTranscriptMessage(scope, {
       eventId: "slack-inline-proof",
       message: {
@@ -1064,7 +1064,7 @@ it("projects manually linked Slack mentions for the captured account without rew
     const response = expectSuccess(
       await requestHistory("chat.history", { sessionKey: scope.sessionKey }, context, aliceClient),
     );
-    expect(JSON.stringify(response.messages)).toContain("@Gateway Alice, ask @Roboclaw");
+    expect(JSON.stringify(response.messages)).toContain("@Gateway Alice, ask @Roboauro");
     await setCanonicalUserProfileDisplayName(profile.id, `Gateway ${"A".repeat(100)}`);
     await prepareUserProfileCatalog();
     const capped = expectSuccess(
@@ -1081,7 +1081,7 @@ it("projects manually linked Slack mentions for the captured account without rew
     await prepareUserProfileCatalog();
     expect(JSON.stringify(response.messages)).toContain("<@U3333333333>");
     expect(JSON.stringify(response.messages)).toContain("`<@U1111111111> (Slack Alice)`");
-    expect(JSON.stringify(response.messages)).toContain("@Slack Alice, ask @Roboclaw");
+    expect(JSON.stringify(response.messages)).toContain("@Slack Alice, ask @Roboauro");
     expect(JSON.stringify(response.messages)).toContain(source);
     expect(JSON.stringify(response.messages)).not.toContain("requesterOrigin");
     const internal = expectSuccess(
@@ -1096,7 +1096,7 @@ it("projects manually linked Slack mentions for the captured account without rew
     const self = expectSuccess(
       await requestHistory("chat.history", { sessionKey: scope.sessionKey }, context, bobClient),
     );
-    expect(JSON.stringify(self.messages)).toContain("@Gateway Alice, ask @Roboclaw");
+    expect(JSON.stringify(self.messages)).toContain("@Gateway Alice, ask @Roboauro");
     const full = expectSuccess(
       await requestHistory(
         "chat.message.get",
@@ -1105,7 +1105,7 @@ it("projects manually linked Slack mentions for the captured account without rew
         aliceClient,
       ),
     );
-    expect(JSON.stringify(full.message)).toContain("@Gateway Alice, ask @Roboclaw");
+    expect(JSON.stringify(full.message)).toContain("@Gateway Alice, ask @Roboauro");
     const stored = await readSessionMessageByIdAsync(scope, "slack-inline-proof");
     expect(asOptionalRecord(stored.message)?.content).toBe(source);
     await setCanonicalUserProfileDisplayName(profile.id, 'Gateway [Alice] <b>& "co"');

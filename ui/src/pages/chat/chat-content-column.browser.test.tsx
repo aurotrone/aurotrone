@@ -306,7 +306,7 @@ it.each(["light", "dark"])(
       group(
         id,
         "user",
-        "A message. [Guide](https://example.com/guide) [#1](https://github.com/o/o/issues/1)",
+        "A message. [Guide](https://example.com/guide) [#1](https://github.com/aurotrone/aurotrone/issues/1)",
         {
           sender: { id, name: id, identity: { type: "profile", id } },
         },

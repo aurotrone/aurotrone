@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import path from "node:path";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import {
   captureDiagnosticToolExecutionAwaiting,
   recordDiagnosticToolExecutionDeadline,

@@ -112,7 +112,7 @@ The capability uses the existing native device-settings transport and its
 document token, origin/path, and generation checks. Reading tabs receive no
 access. Failed actions show the dashboard's native notice.
 
-## ClawHub review links
+## AuroHub review links
 
 The Tauri companion accepts these identity-only links:
 
@@ -134,7 +134,7 @@ Review opens in the **main window's currently selected, ready Gateway**, retaini
 its base path, trusted authentication fragment, and existing authentication
 session. External-link fragments remain rejected. It reuses the Gateway window
 navigation owner: plugins open `/plugins/ch_<base64url-name>`, skills open
-`/skills?clawhub=<encoded-name>`, and Templates open
+`/skills?aurohub=<encoded-name>`, and Templates open
 `/templates/packages/<encoded-name>`. Links cannot select a Gateway, supply
 authentication, install a package, or enable anything. If the main dashboard is
 not ready (including cold startup), connect first and open the link again; the
@@ -762,7 +762,7 @@ with this Tauri feature.
 ## Icons
 
 The icon sources of truth live next to the PNGs: `icons/icon.svg` (transparent
-claw mark, used by the tray) and `icons/icon-tile.svg` (claw mark on the dark
+assistant mark, used by the tray) and `icons/icon-tile.svg` (assistant mark on the dark
 brand tile, used for the app and package icons). Regenerate the committed PNGs
 with librsvg:
 
@@ -866,7 +866,7 @@ Core finalization remains independent of Linux readiness. After finalization,
 a detached mirror-only request catches up the legacy endpoint. A dispatch is
 not a successful mirror: cancellation, queue overflow, timeout, or readback
 failure leaves a visible degraded result for reconciliation. See the
-[Linux publication contract](https://github.com/o/o/blob/main/.agents/skills/release-o-maintainer/references/platform-publication.md#linux).
+[Linux publication contract](https://github.com/aurotrone/aurotrone/blob/main/.agents/skills/release-o-maintainer/references/platform-publication.md#linux).
 
 The website selects desktop assets at build time. After publication, rebuild
 `o.ai` through its existing deployment owner and verify the deployed Apps

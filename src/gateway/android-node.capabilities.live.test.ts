@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { expectDefined } from "@o/normalization-core";
-import { asRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { unwrapRemoteConfigSnapshot } from "../../test/helpers/gateway/android-node-capabilities-policy-config.js";
 import { shouldFetchRemotePolicyConfig } from "../../test/helpers/gateway/android-node-capabilities-policy-source.js";

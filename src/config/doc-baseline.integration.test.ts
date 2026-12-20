@@ -1,7 +1,7 @@
 import "../test-utils/prepare-compiled-subprocesses.js";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { SENSITIVE_URL_HINT_TAG } from "@o/net-policy/redact-sensitive-url";
+import { SENSITIVE_URL_HINT_TAG } from "@aurotrone/net-policy/redact-sensitive-url";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { withTestDir } from "../test-helpers/temp-dir.js";
 import {
@@ -124,7 +124,7 @@ describe("config doc baseline integration", () => {
     const msteamsEntry = requireEntry(byPath, "channels.msteams");
     expect(msteamsEntry.label).toBe("Microsoft Teams");
     expect(msteamsEntry.help).toBe("Teams SDK; enterprise support.");
-    expect(msteamsEntry.label).not.toContain("@o/");
+    expect(msteamsEntry.label).not.toContain("@aurotrone/");
 
     const matrixEntry = requireEntry(byPath, "channels.matrix");
     expect(matrixEntry.label).toBe("Matrix");

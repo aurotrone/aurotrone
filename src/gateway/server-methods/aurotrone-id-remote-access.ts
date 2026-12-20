@@ -46,7 +46,7 @@ export async function prepareRemoteAccessSetup(
   if (resolveOIdSignInRoute(opts.client) !== "device") {
     return refusal(
       "not_local_operator",
-      "Turn on remote access from the computer that runs this claw, or as an admin signed in through a personal sign-in such as Tailscale",
+      "Turn on remote access from the computer that runs this auro, or as an admin signed in through a personal sign-in such as Tailscale",
     );
   }
   const changed = () => new Error("this connection changed");

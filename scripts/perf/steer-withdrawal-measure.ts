@@ -6,7 +6,7 @@ import { loadavg } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { activateBenchmarkBaseline } from "../lib/benchmark-baseline.ts";
 import { createGatewayBenchEnv } from "../lib/gateway-bench-runtime.ts";
 import { startCollectedHeapSampling } from "../lib/heap-sampling.ts";
@@ -221,7 +221,7 @@ async function measureSendNow() {
   const { enqueueFollowupRun } = await import("../../src/auto-reply/reply/queue/enqueue.js");
   const { Type } = await import("typebox");
   const { Agent } = await import("../../packages/agent-core/src/agent.js");
-  const { createAssistantMessageEventStream } = await import("@o/ai/event-stream");
+  const { createAssistantMessageEventStream } = await import("@aurotrone/ai/event-stream");
   const { createAssistantOutput } =
     await import("../../packages/ai/src/transports/assistant-output.js");
   const { createDeferredCore } = await import("../../src/shared/deferred.js");

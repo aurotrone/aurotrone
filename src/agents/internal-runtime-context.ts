@@ -1,4 +1,4 @@
-import type { RuntimeContextDataRange } from "@o/llm-core/types";
+import type { RuntimeContextDataRange } from "@aurotrone/llm-core/types";
 import { isRuntimeContextCarrier } from "../../packages/agent-core/src/harness/messages.js";
 import {
   RUNTIME_CONTEXT_HEADER,

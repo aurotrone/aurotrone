@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { safeRealpathSync } from "@o/fs-safe/path";
-import { walkDirectorySync } from "@o/fs-safe/walk";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { safeRealpathSync } from "@aurotrone/fs-safe/path";
+import { walkDirectorySync } from "@aurotrone/fs-safe/walk";
 import { openRootFileSync } from "../infra/boundary-file-read.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { hashFileDescriptorSync } from "../infra/file-descriptor.js";

@@ -1,6 +1,6 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import type { AssistantMessageEventStreamContract, Context, Model } from "@o/llm-core";
+import type { AssistantMessageEventStreamContract, Context, Model } from "@aurotrone/llm-core";
 import OpenAI from "openai";
 import { afterEach, describe, expect, it, vi } from "vitest";
 

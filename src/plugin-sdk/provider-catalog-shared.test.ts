@@ -1,4 +1,4 @@
-import type { ModelCatalogProvider } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelCatalogProvider } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { buildOpenAICompatibleLiveModels } from "o/plugin-sdk/provider-catalog-live-runtime";
 import { applyProviderManifestModelDefaults } from "o/plugin-sdk/provider-catalog-shared";
 import { assert, beforeEach, expect, it, vi } from "vitest";

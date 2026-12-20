@@ -127,7 +127,7 @@ describe("native host repair", () => {
       const value = await fixture();
       const deps = {
         ...configDeps(value, installedConfig),
-        stateDir: path.join(value.homeDir, "claw $& state's dir"),
+        stateDir: path.join(value.homeDir, "auro $& state's dir"),
       };
       await prepareUnpacked(value, deps);
       const initial = await installChromeExtensionBootstrap({

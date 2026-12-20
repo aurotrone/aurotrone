@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export const NATIVE_HISTORY_STATE_EVENT = "aurotrone:native-history-state";
 

@@ -8,9 +8,9 @@ import {
 } from "./member-recovery-kit.js";
 
 describe("member kit artifact", () => {
-  it("round trips its account and independent claw pin without deriving owner authority", async () => {
+  it("round trips its account and independent auro pin without deriving owner authority", async () => {
     const identity = {
-      claw_id: "12".repeat(16),
+      auro_id: "12".repeat(16),
       account_id: "synthetic-member",
       hostname: "recovery.example.test",
       root_fp: `fp:${"34".repeat(32)}` as const,
@@ -30,14 +30,14 @@ describe("member kit artifact", () => {
   });
   it("requires the whole artifact and refuses malformed identities and owner codes", async () => {
     const { kit } = await createMemberRecoveryKit({
-      claw_id: "12".repeat(16),
+      auro_id: "12".repeat(16),
       account_id: "member",
       hostname: "recovery.example.test",
       root_fp: `fp:${"34".repeat(32)}`,
     });
     for (const changed of [
       { ...kit, code: kit.code.replace("OCM1", "OCK1") },
-      { ...kit, claw_id: "wrong" },
+      { ...kit, auro_id: "wrong" },
       { ...kit, root_fp: "wrong" },
       { ...kit, account_id: "" },
       { ...kit, unknown: true },

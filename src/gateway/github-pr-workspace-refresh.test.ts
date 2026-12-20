@@ -209,7 +209,7 @@ describe("imported PR source refresh", () => {
     }
     const upstreamGit = (...args: string[]) => f.local!.git("-C", f.upstream, ...args);
     await f.git("push", f.upstream, `${published.headCommit}:refs/heads/${published.branch}`);
-    f.pr.user = { id: 42, login: "roboclaw-bot" };
+    f.pr.user = { id: 42, login: "roboauro-bot" };
     Object.assign(f.pr, {
       number: Number(published.url.split("/").at(-1)),
       html_url: published.url,
@@ -337,7 +337,7 @@ describe("imported PR source refresh", () => {
 
   it("refuses an unrelated bot-authored PR when the linked account has no commit credit", async () => {
     const f = await fixture({ priorPublication: true });
-    f.pr.user = { id: 42, login: "roboclaw-bot" };
+    f.pr.user = { id: 42, login: "roboauro-bot" };
     overrideCommands((argv) => {
       if (!argv.includes("graphql")) {
         return undefined;
@@ -399,7 +399,7 @@ describe("imported PR source refresh", () => {
         mocks.prepareIdentity.mockResolvedValue({
           source: "system-configured",
           profileId: "ghp_22222222222222222222222222222222",
-          account: { accountId: 42, login: "roboclaw-bot" },
+          account: { accountId: 42, login: "roboauro-bot" },
           env: {},
         });
       } else {

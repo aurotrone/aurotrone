@@ -65,7 +65,7 @@ suite.define(() => {
         },
       },
       detail: {
-        origin: "clawhub",
+        origin: "aurohub",
         packageName: ref,
         selectedRelease: { version },
         author: { handle: ref.split("/")[0]?.replace(/^@/u, ""), official: true },
@@ -98,15 +98,15 @@ suite.define(() => {
           instructions: [],
           skills: [
             {
-              name: "@steipete/goplaces",
-              source: "clawhub",
-              ref: "@steipete/goplaces",
+              name: "@aarav/goplaces",
+              source: "aurohub",
+              ref: "@aarav/goplaces",
               version: "1.0.0",
             },
           ],
           integrations: packages.map(({ ref, version }) => ({
             kind: "plugin",
-            source: "clawhub",
+            source: "aurohub",
             name: ref,
             ref,
             version,
@@ -126,7 +126,7 @@ suite.define(() => {
     const rows = plugins.locator("button.settings-row");
     const titles = rows.locator(".settings-row__title");
     await rows.last().waitFor();
-    await detail.getByRole("button", { name: "@steipete/goplaces" }).waitFor();
+    await detail.getByRole("button", { name: "@aarav/goplaces" }).waitFor();
     expect(await titles.locator(".skeleton").count()).toBe(2);
     await gateway.resolveDeferred("plugins.list", {
       plugins: [],
@@ -187,7 +187,7 @@ suite.define(() => {
       false,
       [workflowOperator, researchTemplate],
     );
-    const ref = "@o/workflow-tools";
+    const ref = "@aurotrone/workflow-tools";
     const version = "2.0.0";
     const unavailable = { ref: "@maker/scout-tools", version: "3.0.0" };
     await gateway.setMethodResponse("plugins.list", {
@@ -216,14 +216,14 @@ suite.define(() => {
           instructions: [],
           skills: [],
           integrations: [
-            { kind: "plugin", source: "clawhub", name: ref, ref, version },
+            { kind: "plugin", source: "aurohub", name: ref, ref, version },
             {
               kind: "plugin",
               source: "bundled",
               name: ref,
               path: "plugins/bundled-workflow-tools",
             },
-            { kind: "plugin", source: "clawhub", name: unavailable.ref, ...unavailable },
+            { kind: "plugin", source: "aurohub", name: unavailable.ref, ...unavailable },
           ],
           automations: [],
         },
@@ -277,7 +277,7 @@ suite.define(() => {
     const missing = page.getByRole("dialog", { name: "scout-tools" });
     await missing.getByText("No description available for this plugin.").waitFor();
     expect(await missing.getByRole("link", { name: "View plugin" }).getAttribute("href")).toBe(
-      "https://clawhub.ai/maker/plugins/scout-tools",
+      "https://aurohub.ai/maker/plugins/scout-tools",
     );
     await capture(page, "plugin-preview-missing", missing);
     await missing.getByRole("button", { name: "Close" }).click();
@@ -299,7 +299,7 @@ suite.define(() => {
                 {
                   id: "workflow-tools",
                   name: "Uninstalled official entry",
-                  clawhubPackage: "@o/workflow-tools",
+                  aurohubPackage: "@aurotrone/workflow-tools",
                   origin: "official",
                   installed: false,
                   enabled: false,
@@ -310,7 +310,7 @@ suite.define(() => {
                 {
                   id: "workflow-tools",
                   name: exactInstall ? "Workflow Tools" : "Other Release",
-                  clawhubPackage: "@o/workflow-tools",
+                  aurohubPackage: "@aurotrone/workflow-tools",
                   version: exactInstall ? "1.2.0" : "1.1.0",
                   hasIcon: true,
                   installed: true,
@@ -324,7 +324,7 @@ suite.define(() => {
       const imageUrl = "https://icons.example.test/workflow.png";
       await gateway.setMethodResponse(
         "plugins.catalog.get",
-        pluginRelease("@o/workflow-tools", "1.2.0", "Workflow Tools", imageUrl),
+        pluginRelease("@aurotrone/workflow-tools", "1.2.0", "Workflow Tools", imageUrl),
       );
       await page.route(/\/__o__\/(?:plugin-icon|catalog-icon)\//u, (route) =>
         route.fulfill({
@@ -369,7 +369,7 @@ suite.define(() => {
           .evaluateAll((paths) => paths.map((path) => path.getAttribute("d"))),
       ).toEqual(iconData.sparkles.children.map(([, attributes]) => attributes.d));
       const rows = detail.locator(".plugin-capabilities");
-      expect((await rows.allTextContents()).join(" ")).not.toContain("ClawHub · Version");
+      expect((await rows.allTextContents()).join(" ")).not.toContain("AuroHub · Version");
       await detail.getByText("Workflow Tools", { exact: true }).waitFor();
       expect(await detail.getByText("Installed", { exact: true }).count()).toBe(
         Number(exactInstall),
@@ -383,7 +383,7 @@ suite.define(() => {
       await dialog.waitFor({ timeout: 3000 });
       const link = dialog.getByRole("link", { name: "View plugin" });
       expect(await link.getAttribute("href")).toBe(
-        "https://clawhub.ai/o/plugins/workflow-tools",
+        "https://aurohub.ai/o/plugins/workflow-tools",
       );
       expect(await link.getAttribute("target")).toBe("_blank");
       expect(await link.evaluate((el) => el.matches("o-modal-actions .btn.primary"))).toBe(

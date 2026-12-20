@@ -2,8 +2,8 @@ import {
   hasSensitiveUrlHintTag,
   isSensitiveUrlConfigPath,
   redactSensitiveUrlLikeString,
-} from "@o/net-policy/redact-sensitive-url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/net-policy/redact-sensitive-url";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { CHANNEL_IDS } from "../channels/ids.js";
 import { getAtPath, parseConfigSetPath, parseConfigSetValue } from "../cli/config-cli-path.js";
 import { isKernelOwnedChannelConfigKey } from "../config/channel-config-keys.js";

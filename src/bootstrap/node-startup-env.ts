@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { matchesVersionManagerPath } from "../shared/version-manager-path.js";
 
 export const LINUX_CA_BUNDLE_PATHS = [

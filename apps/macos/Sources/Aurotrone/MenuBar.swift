@@ -497,7 +497,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             alert.alertStyle = .critical
             alert.messageText = title
             alert.informativeText = message
-            let releases = URL(string: "https://github.com/o/o/releases")
+            let releases = URL(string: "https://github.com/aurotrone/aurotrone/releases")
             let opensReleases = error is NewerStateSchemaError || error is InvalidStartupConfigError
             if let url = helpURL ?? (opensReleases ? releases : nil) {
                 // This path cannot depend on Sparkle or Gateway credentials having started.
@@ -691,10 +691,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             connectionMode: AppStateStore.shared.connectionMode,
             onboardingSeen: AppStateStore.shared.onboardingSeen,
             onboardingVersion: AppDefaults.standard.integer(forKey: onboardingVersionKey),
-            joinedClaw: MacOIDJoinCompletion.primaryIsJoinedClaw(
+            joinedAuro: MacOIDJoinCompletion.primaryIsJoinedAuro(
                 mode: AppStateStore.shared.connectionMode,
                 remoteUrl: AppStateStore.shared.remoteUrl),
-            removedClaw: MacOIDFeature.isEnabled && MacOIDDeviceStore.shared.lastRemoval() != nil,
+            removedAuro: MacOIDFeature.isEnabled && MacOIDDeviceStore.shared.lastRemoval() != nil,
             markComplete: { OnboardingController.markComplete() },
             show: {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {

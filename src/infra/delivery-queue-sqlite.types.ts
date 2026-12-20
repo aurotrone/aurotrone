@@ -1,5 +1,5 @@
-import { asPositiveSafeInteger } from "@o/normalization-core/number-coercion";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asPositiveSafeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { CronRunDeliveryReceipt } from "../cron/store/run-receipt.types.js";
 
 export type DeliveryQueueCompletionRetention =

@@ -1,4 +1,4 @@
-import { asOptionalRecord as record } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as record } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, Show } from "solid-js";
 import { ALL_THINKING_LEVELS } from "../../../../src/auto-reply/thinking.shared.js";
 import { SettingsDisclosure } from "../../components/solid/settings-disclosure.tsx";

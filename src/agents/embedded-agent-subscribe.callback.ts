@@ -1,4 +1,4 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import type { EmbeddedAgentEvent } from "./embedded-agent-subscribe.shared-types.js";
 
 export function serializeAgentEventCallback(

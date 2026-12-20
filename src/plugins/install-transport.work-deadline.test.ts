@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { beforeEach, expect, it, vi } from "vitest";
 import { withTempDir } from "../test-utils/temp-dir.js";
-import { installPluginFromClawHub } from "./clawhub.js";
+import { installPluginFromAuroHub } from "./aurohub.js";
 import { installPluginFromMarketplace } from "./marketplace.js";
 
 const transport = vi.hoisted(() => ({
@@ -22,15 +22,15 @@ vi.mock("./install.js", async (original) => ({
   installPluginFromArchive: transport.archive,
   installPluginFromPath: transport.directory,
 }));
-vi.mock("../infra/clawhub-packages.js", async (original) => ({
-  ...(await original<typeof import("../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: transport.metadata,
-  fetchClawHubPackageVersion: async () => ({ version }),
-  fetchClawHubPackageArtifact: async () => ({ version }),
+vi.mock("../infra/aurohub-packages.js", async (original) => ({
+  ...(await original<typeof import("../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: transport.metadata,
+  fetchAuroHubPackageVersion: async () => ({ version }),
+  fetchAuroHubPackageArtifact: async () => ({ version }),
 }));
-vi.mock("../infra/clawhub-artifacts.js", async (original) => ({
-  ...(await original<typeof import("../infra/clawhub-artifacts.js")>()),
-  downloadClawHubPackageArchive: transport.download,
+vi.mock("../infra/aurohub-artifacts.js", async (original) => ({
+  ...(await original<typeof import("../infra/aurohub-artifacts.js")>()),
+  downloadAuroHubPackageArchive: transport.download,
 }));
 
 beforeEach(() => {
@@ -77,25 +77,25 @@ function installMarketplace(workTimeoutMs: number | null | undefined) {
 }
 
 it.each([
-  ["ClawHub", undefined],
-  ["ClawHub", null],
-  ["ClawHub", 5000],
+  ["AuroHub", undefined],
+  ["AuroHub", null],
+  ["AuroHub", 5000],
   ["marketplace", undefined],
   ["marketplace", null],
   ["marketplace", 5000],
 ] as const)("%s preserves work policy %s", async (source, workTimeoutMs) => {
-  const clawhub = source === "ClawHub";
-  const result = await (clawhub
-    ? installPluginFromClawHub({
+  const aurohub = source === "AuroHub";
+  const result = await (aurohub
+    ? installPluginFromAuroHub({
         ...installOptions,
-        spec: "clawhub:demo@2026.3.22",
+        spec: "aurohub:demo@2026.3.22",
         workTimeoutMs,
       })
     : installMarketplace(workTimeoutMs));
-  const install = clawhub ? transport.archive : transport.directory;
+  const install = aurohub ? transport.archive : transport.directory;
   expect(result.ok).toBe(true);
   expect(install.mock.calls).toEqual([[expect.objectContaining({ workTimeoutMs })]]);
-  if (clawhub) {
+  if (aurohub) {
     for (const request of [transport.metadata, transport.download]) {
       expect(request).toHaveBeenCalledWith(expect.objectContaining({ timeoutMs: 1000 }));
     }

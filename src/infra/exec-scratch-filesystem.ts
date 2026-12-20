@@ -1,6 +1,6 @@
 import path from "node:path";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { root as openRoot } from "@o/fs-safe/root";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { root as openRoot } from "@aurotrone/fs-safe/root";
 import { hasErrnoCode } from "./errno.js";
 import { resolvePreferredOTmpDir } from "./tmp-o-dir.js";
 

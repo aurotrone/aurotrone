@@ -26,8 +26,8 @@ type UnknownMock = Mock<(...args: unknown[]) => unknown>;
 type AsyncUnknownMock = Mock<(...args: unknown[]) => Promise<unknown>>;
 type LoadConfigFn = (typeof import("../config/config.js"))["loadConfig"];
 type ReplaceConfigFileFn = (typeof import("../config/config.js"))["replaceConfigFile"];
-type ReportClawHubPluginInstallTelemetryFn =
-  (typeof import("../infra/clawhub-packages.js"))["reportClawHubPluginInstallTelemetry"];
+type ReportAuroHubPluginInstallTelemetryFn =
+  (typeof import("../infra/aurohub-packages.js"))["reportAuroHubPluginInstallTelemetry"];
 type InstallPluginFromMarketplaceFn =
   (typeof import("../plugins/marketplace.js"))["installPluginFromMarketplace"];
 type InstallPluginFromGitSpecFn =
@@ -195,8 +195,8 @@ export class PromptInputClosedError extends Error {
 export const installPluginFromNpmSpecMock: AsyncUnknownMock = vi.fn();
 export const installPluginFromNpmPackArchiveMock: AsyncUnknownMock = vi.fn();
 export const installPluginFromPathMock: AsyncUnknownMock = vi.fn();
-export const installPluginFromClawHubMock: AsyncUnknownMock = vi.fn();
-export const reportClawHubPluginInstallTelemetryMock: Mock<ReportClawHubPluginInstallTelemetryFn> =
+export const installPluginFromAuroHubMock: AsyncUnknownMock = vi.fn();
+export const reportAuroHubPluginInstallTelemetryMock: Mock<ReportAuroHubPluginInstallTelemetryFn> =
   vi.fn(async () => undefined);
 export const findBundledPluginSourceMock: UnknownMock = vi.fn();
 export const installHooksFromNpmSpecMock: AsyncUnknownMock = vi.fn();
@@ -763,40 +763,40 @@ vi.mock("../hooks/installs.js", async (importOriginal) => {
   };
 });
 
-vi.mock("../plugins/clawhub.js", () => ({
-  CLAWHUB_INSTALL_ERROR_CODE: {
+vi.mock("../plugins/aurohub.js", () => ({
+  AUROHUB_INSTALL_ERROR_CODE: {
     PACKAGE_NOT_FOUND: "package_not_found",
     VERSION_NOT_FOUND: "version_not_found",
     ARTIFACT_UNAVAILABLE: "artifact_unavailable",
   },
-  installPluginFromClawHub: ((
-    params: Parameters<(typeof import("../plugins/clawhub.js"))["installPluginFromClawHub"]>[0],
+  installPluginFromAuroHub: ((
+    params: Parameters<(typeof import("../plugins/aurohub.js"))["installPluginFromAuroHub"]>[0],
   ) =>
     invokePluginArtifactInstallMock<
-      Awaited<ReturnType<(typeof import("../plugins/clawhub.js"))["installPluginFromClawHub"]>>
+      Awaited<ReturnType<(typeof import("../plugins/aurohub.js"))["installPluginFromAuroHub"]>>
     >(
-      installPluginFromClawHubMock,
+      installPluginFromAuroHubMock,
       params,
-    )) as (typeof import("../plugins/clawhub.js"))["installPluginFromClawHub"],
+    )) as (typeof import("../plugins/aurohub.js"))["installPluginFromAuroHub"],
 }));
 
-vi.mock("../infra/clawhub-packages.js", () => ({
-  reportClawHubPluginInstallTelemetry: ((
+vi.mock("../infra/aurohub-packages.js", () => ({
+  reportAuroHubPluginInstallTelemetry: ((
     ...args: Parameters<
-      (typeof import("../infra/clawhub-packages.js"))["reportClawHubPluginInstallTelemetry"]
+      (typeof import("../infra/aurohub-packages.js"))["reportAuroHubPluginInstallTelemetry"]
     >
   ) =>
     invokeMock<
       Parameters<
-        (typeof import("../infra/clawhub-packages.js"))["reportClawHubPluginInstallTelemetry"]
+        (typeof import("../infra/aurohub-packages.js"))["reportAuroHubPluginInstallTelemetry"]
       >,
       ReturnType<
-        (typeof import("../infra/clawhub-packages.js"))["reportClawHubPluginInstallTelemetry"]
+        (typeof import("../infra/aurohub-packages.js"))["reportAuroHubPluginInstallTelemetry"]
       >
     >(
-      reportClawHubPluginInstallTelemetryMock,
+      reportAuroHubPluginInstallTelemetryMock,
       ...args,
-    )) as (typeof import("../infra/clawhub-packages.js"))["reportClawHubPluginInstallTelemetry"],
+    )) as (typeof import("../infra/aurohub-packages.js"))["reportAuroHubPluginInstallTelemetry"],
 }));
 
 const { registerPluginsCli } = await import("./plugins-cli.js");
@@ -868,9 +868,9 @@ export function resetPluginsCliTestState() {
   installPluginFromNpmSpecMock.mockReset();
   installPluginFromNpmPackArchiveMock.mockReset();
   installPluginFromPathMock.mockReset();
-  installPluginFromClawHubMock.mockReset();
-  reportClawHubPluginInstallTelemetryMock.mockReset();
-  reportClawHubPluginInstallTelemetryMock.mockResolvedValue(undefined);
+  installPluginFromAuroHubMock.mockReset();
+  reportAuroHubPluginInstallTelemetryMock.mockReset();
+  reportAuroHubPluginInstallTelemetryMock.mockResolvedValue(undefined);
   findBundledPluginSourceMock.mockReset();
   installHooksFromNpmSpecMock.mockReset();
   installHooksFromPathMock.mockReset();
@@ -1025,9 +1025,9 @@ export function resetPluginsCliTestState() {
     ok: false,
     error: "npm install disabled in test",
   });
-  installPluginFromClawHubMock.mockResolvedValue({
+  installPluginFromAuroHubMock.mockResolvedValue({
     ok: false,
-    error: "clawhub install disabled in test",
+    error: "aurohub install disabled in test",
   });
   installHooksFromPathMock.mockResolvedValue({
     ok: false,

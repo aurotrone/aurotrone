@@ -1,6 +1,6 @@
-import { reduceSessionProjection } from "@o/gateway-client/browser";
+import { reduceSessionProjection } from "@aurotrone/gateway-client/browser";
 /* @vitest-environment jsdom */
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { awaitGateBeforeSettlement, createDeferred } from "../../../../test/helpers/promise.js";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";

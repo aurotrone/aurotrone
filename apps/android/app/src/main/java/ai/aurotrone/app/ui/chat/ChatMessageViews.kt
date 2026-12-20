@@ -14,7 +14,7 @@ import ai.o.app.gateway.GatewayMediaKind
 import ai.o.app.gateway.isInboundMediaSource
 import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.nativeStringResource
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.image.RemoteImageResult
 import ai.o.app.ui.image.safeRemoteImageStore
 import androidx.compose.foundation.BorderStroke
@@ -131,8 +131,8 @@ internal fun ChatMessageTextSurface(
         layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
       },
     shape = RoundedCornerShape(if (user) CHAT_BUBBLE_CORNER_RADIUS_DP.dp else 0.dp),
-    color = if (user) ClawTheme.colors.userMessageSurface else Color.Transparent,
-    contentColor = ClawTheme.colors.text,
+    color = if (user) AuroTheme.colors.userMessageSurface else Color.Transparent,
+    contentColor = AuroTheme.colors.text,
     tonalElevation = 0.dp,
     shadowElevation = 0.dp,
   ) {
@@ -186,8 +186,8 @@ private fun ChatLinkPreview(
     Surface(
       onClick = { expanded = true },
       shape = RoundedCornerShape(8.dp),
-      color = ClawTheme.colors.surfaceRaised,
-      border = BorderStroke(1.dp, ClawTheme.colors.border),
+      color = AuroTheme.colors.surfaceRaised,
+      border = BorderStroke(1.dp, AuroTheme.colors.border),
     ) {
       Row(
         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -196,8 +196,8 @@ private fun ChatLinkPreview(
       ) {
         Text(
           text = nativeString("Preview · \$domain", domain),
-          style = ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
+          color = AuroTheme.colors.textMuted,
           modifier = Modifier.weight(1f),
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
@@ -205,7 +205,7 @@ private fun ChatLinkPreview(
         androidx.compose.material3.Icon(
           imageVector = Icons.Default.ExpandMore,
           contentDescription = nativeString("Expand link preview"),
-          tint = ClawTheme.colors.textMuted,
+          tint = AuroTheme.colors.textMuted,
         )
       }
     }
@@ -225,13 +225,13 @@ private fun ChatLinkPreview(
       }
   }
   val uriHandler = LocalUriHandler.current
-  val cardShape = RoundedCornerShape(ClawTheme.radii.sheet)
+  val cardShape = RoundedCornerShape(AuroTheme.radii.sheet)
   val metadataAnchor = rememberChatReaderAnchor(result)
   Surface(
     onClick = { uriHandler.openUri(url) },
     shape = cardShape,
-    color = ClawTheme.colors.surfaceRaised,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    color = AuroTheme.colors.surfaceRaised,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     Column(modifier = Modifier.fillMaxWidth()) {
       previewImage?.let { image ->
@@ -259,8 +259,8 @@ private fun ChatLinkPreview(
         ) {
           Text(
             text = domain,
-            style = ClawTheme.type.captionSmall,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.captionSmall,
+            color = AuroTheme.colors.textMuted,
             modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -273,25 +273,25 @@ private fun ChatLinkPreview(
             Icon(
               imageVector = Icons.Default.ExpandLess,
               contentDescription = nativeString("Collapse link preview"),
-              tint = ClawTheme.colors.textMuted,
+              tint = AuroTheme.colors.textMuted,
             )
           }
         }
         when (val preview = result) {
           null -> {
-            Text(nativeString("Loading preview…"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+            Text(nativeString("Loading preview…"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
           }
 
           LinkPreviewResult.Failed -> {
-            Text(nativeString("No preview available"), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+            Text(nativeString("No preview available"), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
           }
 
           is LinkPreviewResult.Loaded -> {
             preview.metadata.title?.let { title ->
               Text(
                 text = title,
-                style = ClawTheme.type.body.copy(fontWeight = FontWeight.SemiBold),
-                color = ClawTheme.colors.text,
+                style = AuroTheme.type.body.copy(fontWeight = FontWeight.SemiBold),
+                color = AuroTheme.colors.text,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
               )
@@ -299,8 +299,8 @@ private fun ChatLinkPreview(
             preview.metadata.description?.let { description ->
               Text(
                 text = description,
-                style = ClawTheme.type.caption,
-                color = ClawTheme.colors.textMuted,
+                style = AuroTheme.type.caption,
+                color = AuroTheme.colors.textMuted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
@@ -338,17 +338,17 @@ fun ChatTypingIndicatorBubble(
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-      WorkingClawIcon(runKey = runKey, color = ClawTheme.colors.accent)
+      WorkingAuroIcon(runKey = runKey, color = AuroTheme.colors.accent)
       Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
       ) {
-        Text(formatLocalizedChatDurationCompact(elapsedMs), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+        Text(formatLocalizedChatDurationCompact(elapsedMs), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
         tokens?.let {
-          Text(nativeStringResource("·"), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
-          Text(it, style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+          Text(nativeStringResource("·"), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
+          Text(it, style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
         }
-        phrase?.let { Text(nativeStringResource("· \$phrase", it), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted) }
+        phrase?.let { Text(nativeStringResource("· \$phrase", it), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted) }
       }
     }
   }
@@ -365,9 +365,9 @@ fun ChatOutboxBubble(
 ) {
   val statusColor =
     when (item.status) {
-      ChatOutboxStatus.Stopped -> ClawTheme.colors.textMuted
-      ChatOutboxStatus.Failed -> ClawTheme.colors.danger
-      else -> ClawTheme.colors.warning
+      ChatOutboxStatus.Stopped -> AuroTheme.colors.textMuted
+      ChatOutboxStatus.Failed -> AuroTheme.colors.danger
+      else -> AuroTheme.colors.warning
     }
   val statusLabel =
     when (item.status) {
@@ -423,7 +423,7 @@ fun ChatOutboxBubble(
       }
       when {
         content.type == "text" -> {
-          ChatMarkdown(text = content.text.orEmpty(), textColor = ClawTheme.colors.text)
+          ChatMarkdown(text = content.text.orEmpty(), textColor = AuroTheme.colors.text)
         }
 
         attachment != null && content.type == "image" -> {
@@ -437,8 +437,8 @@ fun ChatOutboxBubble(
         else -> {
           Text(
             text = nativeString("📎 \${attachment.fileName}", content.fileName.orEmpty()),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
         }
       }
@@ -455,17 +455,17 @@ fun ChatOutboxBubble(
     ) {
       Text(
         text = statusLabel,
-        style = ClawTheme.type.caption,
+        style = AuroTheme.type.caption,
         color = statusColor,
         modifier = Modifier.weight(1f),
       )
       if (item.canRetry && retryEnabled) {
-        ChatOutboxAction(label = nativeString("Retry"), borderColor = ClawTheme.colors.accent, onClick = onRetry)
+        ChatOutboxAction(label = nativeString("Retry"), borderColor = AuroTheme.colors.accent, onClick = onRetry)
       }
       // Sending rows are mid-dispatch and accepted rows may already be delivered; both stay
       // action-free until reconciliation resolves them, so a delete can never race a send.
       if (item.status == ChatOutboxStatus.Queued || !item.status.isPending) {
-        ChatOutboxAction(label = nativeString("Delete"), borderColor = ClawTheme.colors.textMuted, onClick = onDelete)
+        ChatOutboxAction(label = nativeString("Delete"), borderColor = AuroTheme.colors.textMuted, onClick = onDelete)
       }
     }
   }
@@ -506,9 +506,9 @@ private fun ChatOutboxPhotoRow() {
       imageVector = Icons.Default.Image,
       contentDescription = null,
       modifier = Modifier.size(16.dp),
-      tint = ClawTheme.colors.textMuted,
+      tint = AuroTheme.colors.textMuted,
     )
-    Text(text = nativeString("Photo"), style = ClawTheme.type.body, color = ClawTheme.colors.text)
+    Text(text = nativeString("Photo"), style = AuroTheme.type.body, color = AuroTheme.colors.text)
   }
 }
 
@@ -522,12 +522,12 @@ private fun ChatOutboxAction(
     onClick = onClick,
     shape = RoundedCornerShape(8.dp),
     color = Color.Transparent,
-    contentColor = ClawTheme.colors.text,
+    contentColor = AuroTheme.colors.text,
     border = BorderStroke(1.dp, borderColor.copy(alpha = 0.5f)),
   ) {
     Text(
       text = label,
-      style = ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
+      style = AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
       modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
     )
   }
@@ -593,7 +593,7 @@ internal fun ChatMessageAttachmentGroup(
               }
 
               else -> {
-                Text(part.fileName ?: nativeString("Attachment"), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+                Text(part.fileName ?: nativeString("Attachment"), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
               }
             }
           }
@@ -616,7 +616,7 @@ internal fun ChatBase64Image(
   if (image != null) {
     ChatImagePreview(image = image, description = mimeType ?: nativeString("Attachment"), stateKey = base64, compact = compact)
   } else if (imageState.failed) {
-    Text(nativeString("Unsupported attachment"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+    Text(nativeString("Unsupported attachment"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
   }
 }
 
@@ -662,8 +662,8 @@ internal fun ChatManagedImage(
       Surface(
         onClick = { retryGeneration += 1 },
         shape = RoundedCornerShape(10.dp),
-        border = BorderStroke(1.dp, ClawTheme.colors.border),
-        color = ClawTheme.colors.surfaceRaised,
+        border = BorderStroke(1.dp, AuroTheme.colors.border),
+        color = AuroTheme.colors.surfaceRaised,
         modifier = Modifier.fillMaxWidth(),
       ) {
         ChatImageStatus(nativeString("Image unavailable · Tap to retry"))
@@ -678,7 +678,7 @@ internal fun ChatManagedImage(
 
 @Composable
 private fun ChatImageStatus(text: String) {
-  Text(text, modifier = Modifier.padding(12.dp), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+  Text(text, modifier = Modifier.padding(12.dp), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
 }
 
 @Composable
@@ -692,8 +692,8 @@ private fun ChatImagePreview(
   var previewVisible by rememberSaveable(stateKey) { mutableStateOf(false) }
   Surface(
     shape = RoundedCornerShape(10.dp),
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
-    color = ClawTheme.colors.surfaceRaised,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
+    color = AuroTheme.colors.surfaceRaised,
     modifier =
       Modifier
         .widthIn(min = 48.dp, max = if (compact) 136.dp else 360.dp)
@@ -734,10 +734,10 @@ fun ChatCodeBlock(
   // A custom accent may be too light for keywords on the code surface.
   val tokenColors =
     CodeTokenColors(
-      keyword = ClawTheme.colors.codeText,
-      string = ClawTheme.colors.success,
-      comment = ClawTheme.colors.textMuted,
-      number = ClawTheme.colors.danger,
+      keyword = AuroTheme.colors.codeText,
+      string = AuroTheme.colors.success,
+      comment = AuroTheme.colors.textMuted,
+      number = AuroTheme.colors.danger,
     )
   // Keyed on content: streaming re-renders of unchanged blocks reuse the tokenized result,
   // and still-open fences stay plain until the closing fence arrives.
@@ -748,16 +748,16 @@ fun ChatCodeBlock(
   val ranges = remember(display) { chatTextLayoutRanges(display, maxLines = 256) }
   Surface(
     shape = RoundedCornerShape(8.dp),
-    color = ClawTheme.colors.codeBg,
-    border = BorderStroke(1.dp, ClawTheme.colors.codeBorder),
+    color = AuroTheme.colors.codeBg,
+    border = BorderStroke(1.dp, AuroTheme.colors.codeBorder),
     modifier = Modifier.fillMaxWidth(),
   ) {
     Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
       if (!language.isNullOrBlank()) {
         Text(
           text = language.uppercase(Locale.US),
-          style = ClawTheme.type.captionSmall,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.captionSmall,
+          color = AuroTheme.colors.textMuted,
         )
       }
       if (ranges.size == 1) {
@@ -854,8 +854,8 @@ private fun ChatCodeText(
     fontFamily = FontFamily.Monospace,
     // Every layout is part of the same code block; trimming each fragment's first
     // and last line would change spacing at otherwise invisible boundaries.
-    style = ClawTheme.type.body.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Proportional, LineHeightStyle.Trim.None)),
-    color = ClawTheme.colors.codeText,
+    style = AuroTheme.type.body.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Proportional, LineHeightStyle.Trim.None)),
+    color = AuroTheme.colors.codeText,
     modifier = anchor?.modifier ?: Modifier,
     onTextLayout = anchor?.onTextLayout ?: {},
   )

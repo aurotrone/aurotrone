@@ -435,7 +435,7 @@
 
 - Version alignment with core Aurotrone release numbers.
 
-This file tracks Matrix-related release notes for the local `@o/matrix`
+This file tracks Matrix-related release notes for the local `@aurotrone/matrix`
 plugin since the `matrix-js-sdk` migration. Source release notes live in
 `../../changelog.md`; exact repeated entries inside the same version are
 collapsed here.

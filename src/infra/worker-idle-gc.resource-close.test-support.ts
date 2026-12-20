@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { MessagePort, parentPort } from "node:worker_threads";
-import { serveOwnedWorkerTasks } from "@o/worker-runtime/worker";
+import { serveOwnedWorkerTasks } from "@aurotrone/worker-runtime/worker";
 import { collectForRetentionCheck } from "../test-utils/retention.js";
 import { cancelWorkerIdleGc, scheduleWorkerIdleGc } from "./worker-idle-gc.js";
 

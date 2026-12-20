@@ -2,7 +2,7 @@ import type {
   TranscriptSessionSummary,
   TranscriptsGetResult,
   TranscriptsListResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 
 const HOUR_MS = 3_600_000;
 const MINUTE_MS = 60_000;

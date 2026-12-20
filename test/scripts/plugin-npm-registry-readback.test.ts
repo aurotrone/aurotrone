@@ -12,7 +12,7 @@ function readback(fault: string, deferVisibility = true, route = "npm-oidc") {
   const bytes = Buffer.from("qualified plugin bytes");
   const tarball = join(root, "plugin.tgz");
   const summary = join(root, "summary.md");
-  const name = "@o/demo";
+  const name = "@aurotrone/demo";
   const version = "2026.9.2-beta.1";
   const packument = npmRegistryPackument(name, version, bytes);
   writeFileSync(tarball, bytes);
@@ -33,7 +33,7 @@ if (fault === "integrity") packument.versions[${JSON.stringify(version)}].dist.s
 if (fault === "selector") packument["dist-tags"].beta = "2026.9.1-beta.1";
 if (fault === "ahead-selector") packument["dist-tags"].beta = "2026.9.3-beta.1";
 if (fault === "malformed-selector") packument["dist-tags"].beta = {};
-if (fault === "package-name") packument.versions[${JSON.stringify(version)}].name = "@o/other";
+if (fault === "package-name") packument.versions[${JSON.stringify(version)}].name = "@aurotrone/other";
 if (fault === "package-version") packument.versions[${JSON.stringify(version)}].version = "2026.9.2-beta.2";
 globalThis.fetch = async (url, init) => {
   if (!url.startsWith("https://registry.npmjs.org/") || (init?.method ?? "GET") !== "GET") {

@@ -94,7 +94,7 @@ jobs:
           RELEASE_NPM_DIST_TAG: ${{ inputs.npm_dist_tag }}
         run: |
           set -euo pipefail
-          if [[ "${RELEASE_REF}" == *"-alpha."* || "${RELEASE_NPM_DIST_TAG}" == "alpha" || "${GITHUB_REF:-}" == *tideclaw/alpha/* ]]; then
+          if [[ "${RELEASE_REF}" == *"-alpha."* || "${RELEASE_NPM_DIST_TAG}" == "alpha" || "${GITHUB_REF:-}" == *tideauro/alpha/* ]]; then
             echo "Alpha releases are retired; use a beta prerelease." >&2
             exit 1
           fi

@@ -1,9 +1,9 @@
-import { isHttpUrl } from "@o/net-policy/url-protocol";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { isHttpUrl } from "@aurotrone/net-policy/url-protocol";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalString as asNonEmptyString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { ArtifactSummary } from "../../packages/gateway-protocol/src/index.js";
 import { isScratchFileExpired, resolveScratchFilePath } from "../infra/scratch-expiry.js";
 import { SCRATCH_EXPIRED_MESSAGE } from "../shared/scratch-expiry.js";

@@ -1,5 +1,5 @@
 import { setTimeout as pause } from "node:timers/promises";
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import { resolveConfiguredAgentId } from "../agents/agent-scope-config.js";
 import { throwExpectedCliError } from "../cli/expected-cli-error.js";
 import { parseByteSize } from "../cli/parse-bytes.js";

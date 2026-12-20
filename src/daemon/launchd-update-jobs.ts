@@ -2,7 +2,7 @@ import path from "node:path";
 import {
   parseStrictInteger,
   parseStrictPositiveInteger,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import {
   GATEWAY_SERVICE_KIND,
   GATEWAY_SERVICE_MARKER,

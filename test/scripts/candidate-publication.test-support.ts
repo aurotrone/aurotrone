@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { parse } from "yaml";
 import { dockerReleaseArtifactName } from "../../scripts/docker-release-artifacts.mjs";
 import { buildFullReleaseCandidateBinding } from "../../scripts/full-release-candidate-contract.mjs";
@@ -228,11 +228,11 @@ export function candidatePublicationFixture(
           },
         },
       ],
-      clawhub: [],
+      aurohub: [],
       pendingAuthority: [],
       plans: {
         npm: { all: [], candidates: [], skippedPublished: [], warnings: [] },
-        clawhub: {
+        aurohub: {
           all: [],
           candidates: [],
           skippedPublished: [],

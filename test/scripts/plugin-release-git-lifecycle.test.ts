@@ -8,9 +8,9 @@ const mainTip = "c".repeat(40);
 const monthlyTip = "d".repeat(40);
 const releaseTag = "v2026.8.1";
 const releaseTagRef = `refs/tags/${releaseTag}`;
-const alphaBranch = "tideclaw/alpha/2026-08-30-1200Z";
+const alphaBranch = "tideauro/alpha/2026-08-30-1200Z";
 const packageDir = "extensions/fixture";
-const packageJson = '{"name":"@o/fixture","version":"2026.8.33"}\n';
+const packageJson = '{"name":"@aurotrone/fixture","version":"2026.8.33"}\n';
 const monthlyBranch = "extended-stable/2026.8.33";
 const mainRef = "refs/heads/main";
 const releaseBranchQuery = "ls-remote --heads origin refs/heads/main refs/heads/release/*";
@@ -40,7 +40,7 @@ type PluginMode = keyof typeof modes;
 type RunOptions = Partial<Parameters<typeof runCiGitStep>[0]>;
 
 function modeConfig(
-  registry: "npm" | "clawhub",
+  registry: "npm" | "aurohub",
   step: string,
   env: Record<string, string> = {},
   job = `preview_plugins_${registry}`,
@@ -49,11 +49,11 @@ function modeConfig(
 }
 
 const modes = {
-  "clawhub-resolve": modeConfig("clawhub", "Resolve checked-out ref", {
+  "aurohub-resolve": modeConfig("aurohub", "Resolve checked-out ref", {
     RELEASE_TAG: "",
     TARGET_REF: "",
   }),
-  "clawhub-oidc": modeConfig("clawhub", "Validate OIDC source matches workflow ref", {
+  "aurohub-oidc": modeConfig("aurohub", "Validate OIDC source matches workflow ref", {
     DRY_RUN: "false",
     RELEASE_PUBLISH_RUN_ATTEMPT: "",
     RELEASE_PUBLISH_RUN_ID: "",
@@ -62,7 +62,7 @@ const modes = {
     WORKFLOW_REF: "refs/heads/main",
     WORKFLOW_SHA: sha,
   }),
-  "clawhub-trust": modeConfig("clawhub", "Validate ref is on a trusted publish branch", {
+  "aurohub-trust": modeConfig("aurohub", "Validate ref is on a trusted publish branch", {
     TRUSTED_PUBLISH_BRANCH: "main",
   }),
   "npm-resolve": modeConfig("npm", "Resolve checked-out ref", { PUSH_BASE_SHA: "" }),
@@ -117,9 +117,9 @@ function gitCommands(report: Awaited<ReturnType<typeof pluginRun>>) {
 }
 
 posixIt.for([
-  ["clawhub-resolve", `sha=${sha}\n`],
+  ["aurohub-resolve", `sha=${sha}\n`],
   ["npm-resolve", `sha=${sha}\n`],
-  ["clawhub-trust", ""],
+  ["aurohub-trust", ""],
   ["npm-trust", ""],
 ] as const)(
   "%s succeeds and publishes its expected output",
@@ -206,9 +206,9 @@ posixIt("npm resolves HEAD after one bounded fetch of the exact push base", asyn
 });
 
 posixIt(
-  "ClawHub fetches only the exact release tag at depth one",
+  "AuroHub fetches only the exact release tag at depth one",
   async ({ signal }) => {
-    const report = await pluginRun(signal, "clawhub-resolve", {
+    const report = await pluginRun(signal, "aurohub-resolve", {
       env: { RELEASE_TAG: releaseTag },
     });
     expect(report.code, report.output).toBe(0);
@@ -228,10 +228,10 @@ posixIt(
 );
 
 posixIt.for([0, 1, 125])(
-  "ClawHub protected tooling binds the exact peeled tag (lookup exit %s)",
+  "AuroHub protected tooling binds the exact peeled tag (lookup exit %s)",
   { timeout: 55_000 },
   async (code, { signal }) => {
-    const report = await pluginRun(signal, "clawhub-oidc", {
+    const report = await pluginRun(signal, "aurohub-oidc", {
       env: protectedReleaseEnv,
       ...(code
         ? { commandResults: { [`rev-parse ${releaseTagRef}^{commit}`]: { code } } }
@@ -240,13 +240,13 @@ posixIt.for([0, 1, 125])(
     expect(report.code, report.output).toBe(code ? 1 : 0);
     expect(report.output).toContain(
       code
-        ? "Plugin ClawHub OIDC publish target is not bound to protected tooling and the exact release tag."
+        ? "Plugin AuroHub OIDC publish target is not bound to protected tooling and the exact release tag."
         : "Protected release tooling is publishing the exact immutable release tag target.",
     );
   },
 );
 
-posixIt.for(["clawhub-trust", "npm-trust"] as const)(
+posixIt.for(["aurohub-trust", "npm-trust"] as const)(
   "%s accepts a release branch only after successful enumeration",
   { timeout: 55_000 },
   async (mode, { signal }) => {
@@ -293,16 +293,16 @@ posixIt.for([false, true])(
         : "Plugin npm publishes must target a commit reachable from main or release/*.",
     );
     if (preflight) {
-      expect(report.output).not.toContain("matching Tideclaw alpha branch");
+      expect(report.output).not.toContain("matching Tideauro alpha branch");
     }
     expect(report.fetches).toEqual([]);
   },
 );
 
 posixIt(
-  "clawhub-trust rejects a retired Tideclaw alpha branch before ancestry admission",
+  "aurohub-trust rejects a retired Tideauro alpha branch before ancestry admission",
   async ({ signal }) => {
-    const report = await pluginRun(signal, "clawhub-trust", {
+    const report = await pluginRun(signal, "aurohub-trust", {
       env: { TRUSTED_PUBLISH_BRANCH: alphaBranch },
     });
     expect(report.code, report.output).toBe(1);
@@ -415,7 +415,7 @@ posixIt.for(candidateAdmissionCases)(
   },
 );
 
-posixIt.for(["clawhub-trust", "npm-trust"] as const)(
+posixIt.for(["aurohub-trust", "npm-trust"] as const)(
   "%s treats remote branch enumeration failure as terminal",
   { timeout: 55_000 },
   async (mode, { signal }) => {
@@ -428,7 +428,7 @@ posixIt.for(["clawhub-trust", "npm-trust"] as const)(
 );
 
 posixIt("rejects publication on a GitHub compare outage", async ({ signal }) => {
-  const report = await pluginRun(signal, "clawhub-trust", {
+  const report = await pluginRun(signal, "aurohub-trust", {
     ...releaseMiss,
     pluginComparisons: { [`${sha}...${mainTip}`]: { error: "HTTP 503" } },
   });
@@ -445,8 +445,8 @@ function terminalCase(
   return { mode, operation, match, ...options };
 }
 const terminalCases = [
-  terminalCase("clawhub-resolve", "rev-parse"),
-  terminalCase("clawhub-oidc", "rev-parse", {
+  terminalCase("aurohub-resolve", "rev-parse"),
+  terminalCase("aurohub-oidc", "rev-parse", {
     env: {
       ...protectedReleaseEnv,
       RELEASE_PUBLISH_RUN_ATTEMPT: "1",
@@ -454,7 +454,7 @@ const terminalCases = [
       WORKFLOW_REF: "refs/tags/release-publish/abcdef123456-1",
     },
   }),
-  terminalCase("clawhub-trust", "ls-remote"),
+  terminalCase("aurohub-trust", "ls-remote"),
   terminalCase("npm-trust", "ls-remote"),
 ];
 

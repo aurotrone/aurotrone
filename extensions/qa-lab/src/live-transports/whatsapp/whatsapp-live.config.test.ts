@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { resolveWhatsAppAccount } from "@o/whatsapp/api.js";
+import { resolveWhatsAppAccount } from "@aurotrone/whatsapp/api.js";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { readConfigFileSnapshot, resolveAgentWorkspaceDir } from "o/plugin-sdk/health";
 import { resolveAgentRoute } from "o/plugin-sdk/routing";

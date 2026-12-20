@@ -120,7 +120,7 @@ describe("Google continuation through managed HTTP", () => {
         }
       },
       async (origin) => {
-        const model = makeProviderModel("google-generative-ai", "clawrouter", "gemini-3.5-flash", {
+        const model = makeProviderModel("google-generative-ai", "aurorouter", "gemini-3.5-flash", {
           baseUrl: `${origin}/v1/native/google-gemini/v1beta`,
         });
         const streamFn = buildGoogleProvider().createStreamFn?.({

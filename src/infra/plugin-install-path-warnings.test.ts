@@ -22,7 +22,7 @@ const format = (
   formatPluginInstallPathIssue({
     issue,
     pluginLabel: "Matrix",
-    defaultInstallCommand: "aurotrone plugins install @o/matrix",
+    defaultInstallCommand: "aurotrone plugins install @aurotrone/matrix",
     repoInstallCommand: MATRIX_REPO_INSTALL_COMMAND,
     ...options,
   });
@@ -44,7 +44,7 @@ describe("plugin install path warnings", () => {
     });
     expect(format(issue!)).toEqual([
       "Matrix is installed from a custom path that no longer exists: /tmp/o-matrix-missing",
-      'Reinstall with "aurotrone plugins install @o/matrix".',
+      'Reinstall with "aurotrone plugins install @aurotrone/matrix".',
       `If you are running from a repo checkout, you can also use "${MATRIX_REPO_INSTALL_COMMAND}".`,
     ]);
   });
@@ -70,7 +70,7 @@ describe("plugin install path warnings", () => {
     ).toEqual([
       "Matrix is installed from a custom path: /tmp/matrix-plugin",
       "Main updates will not automatically replace that plugin with the repo's default Matrix package.",
-      'Reinstall with "<aurotrone plugins install @o/matrix>" when you want to return to the standard Matrix plugin.',
+      'Reinstall with "<aurotrone plugins install @aurotrone/matrix>" when you want to return to the standard Matrix plugin.',
       `If you are intentionally running from a repo checkout, reinstall that checkout explicitly with "<${MATRIX_REPO_INSTALL_COMMAND}>" after updates.`,
     ]);
   });
@@ -83,7 +83,7 @@ describe("plugin install path warnings", () => {
       ),
     ).toEqual([
       "Matrix is installed from a custom path that no longer exists: /tmp/o-matrix-missing",
-      'Reinstall with "aurotrone plugins install @o/matrix".',
+      'Reinstall with "aurotrone plugins install @aurotrone/matrix".',
     ]);
   });
 });

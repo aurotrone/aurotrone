@@ -1,9 +1,9 @@
-import { canonicalizeBase64, estimateBase64DecodedBytes } from "@o/media-core/base64";
+import { canonicalizeBase64, estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
 import {
   detectMime,
   FILE_TYPE_SNIFF_MAX_BYTES,
   normalizeMimeType,
-} from "@o/media-core/mime";
+} from "@aurotrone/media-core/mime";
 import { memoizeFrozenPlainDataProjection } from "../shared/immutable-data.js";
 
 const ANTHROPIC_SUPPORTED_IMAGE_MIMES = [

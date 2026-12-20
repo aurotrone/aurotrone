@@ -34,9 +34,9 @@ export async function prepareCopiedSourceModules(
       : {}),
     deps: {
       alwaysBundle: (id) =>
-        id.startsWith("@o/") &&
-        !id.startsWith("@o/fs-safe") &&
-        !id.startsWith("@o/proxyline"),
+        id.startsWith("@aurotrone/") &&
+        !id.startsWith("@aurotrone/fs-safe") &&
+        !id.startsWith("@aurotrone/proxyline"),
       neverBundle(id, importer) {
         if (externalModules[id]) {
           return false;

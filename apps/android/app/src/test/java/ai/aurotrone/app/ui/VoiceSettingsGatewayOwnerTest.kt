@@ -9,7 +9,7 @@ import ai.o.app.NodeRuntimeMode
 import ai.o.app.SecurePrefs
 import ai.o.app.drainWithMainLooper
 import ai.o.app.gateway.GatewayEndpoint
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.speech.SpeechRecognizer
 import androidx.compose.runtime.mutableStateOf
@@ -113,7 +113,7 @@ class VoiceSettingsGatewayOwnerTest {
       }
       composeRule.setContent {
         if (mounted.value) {
-          ClawDesignTheme(dark = true) {
+          AuroDesignTheme(dark = true) {
             SettingsDetailScreen(model, SettingsRoute.Voice, onBack = {})
           }
         }
@@ -240,7 +240,7 @@ class VoiceSettingsGatewayOwnerTest {
       awaitRuntime { model.isConnected.first { it } }
       composeRule.setContent {
         if (mounted.value) {
-          ClawDesignTheme(dark = true) {
+          AuroDesignTheme(dark = true) {
             SettingsDetailScreen(model, SettingsRoute.Voice, onBack = {})
           }
         }

@@ -1,6 +1,6 @@
 package ai.o.app.ui.chat
 
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
@@ -40,7 +40,7 @@ class ChatTurnRecapLayoutTest {
     composeRule.setContent {
       val density = LocalDensity.current
       CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale.value)) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           Box(Modifier.width(320.dp)) {
             ChatTurnRecapRow(TurnRecap(runtimeMs = 90_000L, outputTokens = 1_234L))
           }
@@ -78,7 +78,7 @@ class ChatTurnRecapLayoutTest {
   @Test
   fun durationWithoutTokenMetadataDoesNotRenderASeparator() {
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         Box(Modifier.width(320.dp)) {
           ChatTurnRecapRow(TurnRecap(runtimeMs = 90_000L, outputTokens = null))
         }

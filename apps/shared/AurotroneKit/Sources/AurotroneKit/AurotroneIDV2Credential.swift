@@ -38,14 +38,14 @@ public struct OIDV2Credential: Sendable {
     public static func restore(
         enrollmentID: UUID,
         hostname: String,
-        clawID: String,
+        auroID: String,
         discoveryOrigin: URL,
         store: OIDNodeNativeTrustStore) async throws -> Self
     {
         try await self.load(
             enrollmentID: enrollmentID,
             hostname: hostname,
-            clawID: clawID,
+            auroID: auroID,
             discoveryOrigin: discoveryOrigin,
             store: store).credential
     }
@@ -53,7 +53,7 @@ public struct OIDV2Credential: Sendable {
     private static func load(
         enrollmentID: UUID,
         hostname: String,
-        clawID: String,
+        auroID: String,
         discoveryOrigin: URL,
         store: OIDNodeNativeTrustStore) async throws -> (credential: Self, secret: SymmetricKey, evidence: Data)
     {
@@ -70,7 +70,7 @@ public struct OIDV2Credential: Sendable {
             evidence: record.evidence,
             secret: SymmetricKey(data: bytes.prefix(96)),
             hostname: hostname,
-            clawID: clawID,
+            auroID: auroID,
             nodeRoute: { try OIDV2NodeRoute(enrollmentID: enrollmentID) })
         guard credential.identity.peerKey == record.peerKey, credential.serverKey == record.serverKey,
               credential.relayURL == record.relayURL else { throw OIDNodeEnrollmentError.invalidIdentity }
@@ -83,22 +83,22 @@ public struct OIDV2Credential: Sendable {
     {
         guard self.isNode, let nodeRoute else { throw OIDNodeEnrollmentError.notAdmitted }
         let context = self.channel.context
-        let path = try "/v2/claws/\(OIDV2Relay.segment(context.clawID))/node-route/\(nodeRoute.requestID)"
+        let path = try "/v2/auros/\(OIDV2Relay.segment(context.auroID))/node-route/\(nodeRoute.requestID)"
         let data = try await discovery.call("GET", path, bearer: nil, expectedStatus: 200)
-        let state = try OIDCanonicalJSON.parse(data).fields(["result", "claw"])
+        let state = try OIDCanonicalJSON.parse(data).fields(["result", "auro"])
         let result = try state["result"]!.fields(["ok", "grantId", "scopeDigest"])
-        let claw = try OIDV2Claw(state["claw"]!, accountID: nil)
+        let auro = try OIDV2Auro(state["auro"]!, accountID: nil)
         guard result["ok"] == .bool(true), result["grantId"] == .string(self.channel.grantID),
               result["scopeDigest"] == .string(self.channel.scopeDigest),
-              claw.route.bindingDigest == self.channel.route.bindingDigest
+              auro.route.bindingDigest == self.channel.route.bindingDigest
         else {
             throw OIDNodeEnrollmentError.notAdmitted
         }
-        try nodeRoute.accept(claw.route, enrolled: self.channel.route, assertCurrent: assertCurrent)
+        try nodeRoute.accept(auro.route, enrolled: self.channel.route, assertCurrent: assertCurrent)
         return OIDV2Channel(
             device: self.channel.device,
             context: context,
-            route: claw.route,
+            route: auro.route,
             grantID: self.channel.grantID,
             scopeDigest: self.channel.scopeDigest,
             clientKey: self.channel.clientKey)
@@ -106,14 +106,14 @@ public struct OIDV2Credential: Sendable {
 
     public enum RouteUpdate: Sendable {
         case signed(String)
-        case discovered(OIDV2Claw)
+        case discovered(OIDV2Auro)
     }
 
     public static func updateRoute(
         _ update: RouteUpdate,
         enrollmentID: UUID,
         hostname: String,
-        clawID: String,
+        auroID: String,
         discoveryOrigin: URL,
         databaseURL: URL) async throws -> UUID
     {
@@ -124,7 +124,7 @@ public struct OIDV2Credential: Sendable {
         let current = try await Self.load(
             enrollmentID: enrollmentID,
             hostname: hostname,
-            clawID: clawID,
+            auroID: auroID,
             discoveryOrigin: discoveryOrigin,
             store: source)
         await source.close()
@@ -132,7 +132,7 @@ public struct OIDV2Credential: Sendable {
         if next == current.evidence { return enrollmentID }
         let id = UUID()
         let updated = OIDNodeNativeTrustStore(databaseURL: databaseURL, enrollmentID: id, assertCurrent: {})
-        let credential = try self.restore(evidence: next, secret: current.secret, hostname: hostname, clawID: clawID)
+        let credential = try self.restore(evidence: next, secret: current.secret, hostname: hostname, auroID: auroID)
         try await updated.saveV2Evidence(
             .init(
                 enrollmentID: id,
@@ -175,22 +175,22 @@ public struct OIDV2Credential: Sendable {
                 text: text,
                 previous: current)
             predecessor = current.checkpoint
-        case let .discovered(claw):
-            guard claw.route.bindingDigest == current.bindingDigest,
-                  claw.context.role == self.channel.context.role,
-                  claw.context.accountID.utf8.elementsEqual(self.channel.context.accountID.utf8),
-                  claw.route.revision > current.revision || claw.route.checkpoint == current.checkpoint
+        case let .discovered(auro):
+            guard auro.route.bindingDigest == current.bindingDigest,
+                  auro.context.role == self.channel.context.role,
+                  auro.context.accountID.utf8.elementsEqual(self.channel.context.accountID.utf8),
+                  auro.route.revision > current.revision || auro.route.checkpoint == current.checkpoint
             else {
                 throw OIDNodeEnrollmentError.rollback
             }
-            if let scope = claw.memberScope, scope != self.channel.scopeDigest {
+            if let scope = auro.memberScope, scope != self.channel.scopeDigest {
                 guard case var .object(grant) = fields["grant"] else { throw OIDNodeEnrollmentError.malformed }
                 grant["scopeDigest"] = .string(scope)
                 fields["grant"] = .object(grant)
                 record["scopeDigest"] = .string(scope)
             }
-            route = claw.route
-            predecessor = claw.predecessor
+            route = auro.route
+            predecessor = auro.predecessor
         }
         if route.revision == current.revision {
             record["approval"] = .object(fields)
@@ -210,7 +210,7 @@ public struct OIDV2Credential: Sendable {
         evidence: Data,
         secret: SymmetricKey,
         hostname: String,
-        clawID: String,
+        auroID: String,
         nodeRoute: () throws -> OIDV2NodeRoute? = { nil }) throws -> Self
     {
         let record = try OIDCanonicalJSON.parse(evidence).fields([
@@ -219,7 +219,7 @@ public struct OIDV2Credential: Sendable {
         guard record["v"] == .integer(2) else { throw OIDNodeEnrollmentError.unsupportedVersion }
         let target = try OIDV2Target(record["approval"]!)
         let keys = try OIDV2Keys(secret: secret)
-        guard target.hostname == hostname, target.context.clawID.utf8.elementsEqual(clawID.utf8),
+        guard target.hostname == hostname, target.context.auroID.utf8.elementsEqual(auroID.utf8),
               record["keys"] == keys.device.keys, record["peerKey"] == .string(keys.peer.peerKey)
         else { throw OIDNodeEnrollmentError.invalidIdentity }
         let id = try record["grantId"]!.text()
@@ -293,7 +293,7 @@ extension OIDV2Enrollment {
                     evidence: evidence,
                     secret: self.keys.secret,
                     hostname: self.target.hostname,
-                    clawID: self.target.clawID)
+                    auroID: self.target.auroID)
                 let store = OIDNodeNativeTrustStore(
                     databaseURL: databaseURL,
                     enrollmentID: id,
@@ -330,13 +330,13 @@ public actor OIDV2DialRoute {
     public func resolve(
         session: OIDDiscoverySession?,
         discovery: OIDDiscoveryAccount,
-        persist: @Sendable (OIDV2Claw) async throws -> Void) async throws -> OIDV2Channel
+        persist: @Sendable (OIDV2Auro) async throws -> Void) async throws -> OIDV2Channel
     {
         let context = self.channel.context
         guard let session, session.accountID.utf8.elementsEqual(context.accountID.utf8) else { return self.channel }
-        let owned: [OIDV2Claw]
+        let owned: [OIDV2Auro]
         do {
-            owned = try await discovery.accessibleClaws(session)
+            owned = try await discovery.accessibleAuros(session)
         } catch OIDNodeEnrollmentError.discoveryRejected(401) {
             throw OIDNodeEnrollmentError.discoveryRejected(401)
         } catch {
@@ -344,24 +344,24 @@ public actor OIDV2DialRoute {
             return self.channel
         }
         try Task.checkCancellation()
-        guard let claw = owned.first(where: { $0.clawID.utf8.elementsEqual(context.clawID.utf8) }) else {
+        guard let auro = owned.first(where: { $0.auroID.utf8.elementsEqual(context.auroID.utf8) }) else {
             throw OIDNodeEnrollmentError.notAdmitted
         }
-        guard claw.context.generation.utf8.elementsEqual(context.generation.utf8) else {
+        guard auro.context.generation.utf8.elementsEqual(context.generation.utf8) else {
             throw OIDNodeEnrollmentError.ownerReset
         }
-        guard claw.context.role == context.role, claw.route.bindingDigest == self.channel.route.bindingDigest else {
+        guard auro.context.role == context.role, auro.route.bindingDigest == self.channel.route.bindingDigest else {
             throw OIDNodeEnrollmentError.notAdmitted
         }
-        let scope = claw.memberScope ?? self.channel.scopeDigest
-        guard claw.route.revision > self.channel.route.revision ||
-            (claw.route.checkpoint == self.channel.route.checkpoint && scope != self.channel.scopeDigest)
+        let scope = auro.memberScope ?? self.channel.scopeDigest
+        guard auro.route.revision > self.channel.route.revision ||
+            (auro.route.checkpoint == self.channel.route.checkpoint && scope != self.channel.scopeDigest)
         else { return self.channel }
-        try await persist(claw)
+        try await persist(auro)
         self.channel = OIDV2Channel(
             device: self.channel.device,
             context: context,
-            route: claw.route,
+            route: auro.route,
             grantID: self.channel.grantID,
             scopeDigest: scope,
             clientKey: self.channel.clientKey)

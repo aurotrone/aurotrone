@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import type { Result } from "@o/normalization-core/result";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import type { Result } from "@aurotrone/normalization-core/result";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { ErrorShape } from "../../packages/gateway-protocol/src/index.js";
 import type { AdmittedRunOperatorAuthority } from "../agents/admitted-run-context.js";
 import { resolveSessionStorePathCore } from "../config/sessions/paths.js";

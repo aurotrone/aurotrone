@@ -7,7 +7,7 @@ import {
   collectBundledPluginBuildEntries,
   collectRootPackageExcludedExtensionDirs,
 } from "../scripts/lib/bundled-plugin-build-entries.mjs";
-import { collectClawHubPublishablePluginPackages } from "../scripts/lib/plugin-clawhub-release.ts";
+import { collectAuroHubPublishablePluginPackages } from "../scripts/lib/plugin-aurohub-release.ts";
 import {
   assertPluginReleaseDependencyFreshness,
   collectChangedExtensionIdsFromPaths,
@@ -34,13 +34,13 @@ const makeRepo = () => makeTempRepoRoot(tempDirs, "o-plugin-npm-release-");
 const makePlugin = (extensionId: string): PublishablePluginPackage => ({
   extensionId,
   packageDir: bundledPluginRoot(extensionId),
-  packageName: `@o/${extensionId}`,
+  packageName: `@aurotrone/${extensionId}`,
   version: "2026.6.11",
   channel: "stable",
   publishTag: "latest",
 });
 const allPublishable = () =>
-  collectPublishablePluginPackages().concat(collectClawHubPublishablePluginPackages());
+  collectPublishablePluginPackages().concat(collectAuroHubPublishablePluginPackages());
 const readPackage = (packageDir: string): PluginPackageJson =>
   JSON.parse(readFileSync(join(packageDir, "package.json"), "utf8"));
 const isExternal = (pluginId: string, packageJson: PluginPackageJson) =>
@@ -89,14 +89,14 @@ it("warns once per stale dependency without blocking or inspecting Git", () => {
   });
   const resolveLatest = vi.fn(() => "0.153.0");
   const warnings = assertPluginReleaseDependencyFreshness(
-    [plugin, { ...plugin, packageName: "@o/another-harness" }],
+    [plugin, { ...plugin, packageName: "@aurotrone/another-harness" }],
     "release check",
     resolveLatest,
   );
 
   expect(warnings).toEqual([
-    '@o/codex@2026.6.11: @openai/codex pinned "0.139.0", npm latest is "0.153.0". Freshness is advisory; retain the release-validated pin.',
-    '@o/another-harness@2026.6.11: @openai/codex pinned "0.139.0", npm latest is "0.153.0". Freshness is advisory; retain the release-validated pin.',
+    '@aurotrone/codex@2026.6.11: @openai/codex pinned "0.139.0", npm latest is "0.153.0". Freshness is advisory; retain the release-validated pin.',
+    '@aurotrone/another-harness@2026.6.11: @openai/codex pinned "0.139.0", npm latest is "0.153.0". Freshness is advisory; retain the release-validated pin.',
   ]);
   expect(warn.mock.calls).toEqual(
     warnings.map((warning) => [`release check: warning: ${warning}`]),
@@ -164,14 +164,14 @@ it("rejects duplicate npm package names from different plugin directories", () =
   for (const extensionId of ["demo-one", "demo-two"]) {
     writePublishablePluginFixture(repoDir, {
       extensionId,
-      packageName: "@o/shared-plugin",
+      packageName: "@aurotrone/shared-plugin",
       version,
       publishTo: "npm",
     });
   }
 
   expect(() => collectPublishablePluginPackages(repoDir)).toThrow(
-    "package @o/shared-plugin is declared by multiple plugin sources: demo-one (extensions/demo-one), demo-two (extensions/demo-two).",
+    "package @aurotrone/shared-plugin is declared by multiple plugin sources: demo-one (extensions/demo-one), demo-two (extensions/demo-two).",
   );
 });
 
@@ -199,11 +199,11 @@ it("keeps deferred publication targets bundled with staged release metadata", ()
   ]) {
     const packageJson = readPackage(join("extensions", id));
     expect(packageJson, id).toMatchObject({
-      name: `@o/${id}`,
+      name: `@aurotrone/${id}`,
       aurotrone: {
         build: { bundledDist: true },
         install: { minHostVersion },
-        release: { publishToNpm, publishToClawHub: true },
+        release: { publishToNpm, publishToAuroHub: true },
       },
     });
     expect(
@@ -225,7 +225,7 @@ it("rejects duplicate selected package provenance instead of choosing the last e
     { ...firstPlugin, extensionId: "feishu-shadow", packageDir: "extensions/feishu-shadow" },
   ];
   expect(() =>
-    resolveSelectedPublishablePluginPackages({ plugins, selection: ["@o/feishu"] }),
+    resolveSelectedPublishablePluginPackages({ plugins, selection: ["@aurotrone/feishu"] }),
   ).toThrow("Plugin selection has conflicting plugin package provenance");
 });
 

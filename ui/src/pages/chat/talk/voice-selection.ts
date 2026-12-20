@@ -1,4 +1,4 @@
-import type { TalkVoiceChangeEvent, TalkVoiceCompleteParams } from "@o/gateway-protocol";
+import type { TalkVoiceChangeEvent, TalkVoiceCompleteParams } from "@aurotrone/gateway-protocol";
 import { TALK_VOICE_CHANGE_TIMEOUT_MS } from "../../../../../packages/gateway-protocol/src/talk-voice-limits.js";
 import type { GatewayBrowserClient } from "../../../api/gateway.ts";
 import { t } from "../../../i18n/index.ts";

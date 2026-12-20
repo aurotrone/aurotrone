@@ -21,7 +21,7 @@ private enum class Gesture(
   Celebrate(2.4),
   Sigh(1.8),
   Yawn(2.0),
-  ClawSnap(0.6),
+  AuroSnap(0.6),
   DonHardHat(1.0),
   WipeBrow(2.0),
 }
@@ -74,7 +74,7 @@ private class SeededGenerator(
   }
 }
 
-/** Pure deterministic mood loops plus randomized blink, gaze, claw-snap, and mood-beat schedules. */
+/** Pure deterministic mood loops plus randomized blink, gaze, auro-snap, and mood-beat schedules. */
 class MascotAnimator(
   seed: ULong = System.nanoTime().toULong(),
 ) {
@@ -93,7 +93,7 @@ class MascotAnimator(
   private var gazeHoldUntil = 0.0
   private var gazeTarget = MascotGaze()
   private var currentGaze = MascotGaze()
-  private var nextClawSnapAt = 0.0
+  private var nextAuroSnapAt = 0.0
   private var nextMoodBeatAt = 0.0
 
   fun setMood(
@@ -138,7 +138,7 @@ class MascotAnimator(
     lastPoseTime = timeSeconds
     nextBlinkAt = timeSeconds + random(0.8, 2.4)
     nextGlanceAt = timeSeconds + random(1.5, 4.0)
-    nextClawSnapAt = timeSeconds + random(2.0, 5.0)
+    nextAuroSnapAt = timeSeconds + random(2.0, 5.0)
     rescheduleMoodBeat(timeSeconds)
     if (currentMood == MascotMood.Idle || currentMood == MascotMood.Curious || currentMood == MascotMood.Happy) {
       pendingGesture = Gesture.Wave
@@ -162,11 +162,11 @@ class MascotAnimator(
       gazeTarget = MascotGaze()
     }
 
-    if (timeSeconds >= nextClawSnapAt) {
+    if (timeSeconds >= nextAuroSnapAt) {
       if (activeGesture == null && currentMood != MascotMood.Sad && currentMood != MascotMood.Working) {
-        startGesture(Gesture.ClawSnap, timeSeconds)
+        startGesture(Gesture.AuroSnap, timeSeconds)
       }
-      nextClawSnapAt = timeSeconds + random(4.0, 9.0)
+      nextAuroSnapAt = timeSeconds + random(4.0, 9.0)
     }
 
     if (timeSeconds >= nextMoodBeatAt) {
@@ -214,7 +214,7 @@ class MascotAnimator(
 
       MascotMood.Working -> {
         val phase = cyclePhase(timeSeconds, 0.95)
-        pose.rightClawDegrees =
+        pose.rightAuroDegrees =
           when {
             phase < 0.05 -> {
               -6.0
@@ -233,7 +233,7 @@ class MascotAnimator(
               12.0 - 18.0 * easeInOut((phase - 0.72) / 0.28)
             }
           }
-        pose.leftClawDegrees = 4.0 + 2.0 * sin(TAU * phase)
+        pose.leftAuroDegrees = 4.0 + 2.0 * sin(TAU * phase)
         val impact = mascotBell(clamp((phase - 0.72) / 0.14))
         pose.floatOffset = -2.0 * (1.0 - cos(TAU * cyclePhase(timeSeconds, 3.8))) + 0.8 * impact
         pose.bodyStretch = 1.0 - 0.03 * impact
@@ -263,9 +263,9 @@ class MascotAnimator(
         pose.floatOffset = -9.0 * hop
         pose.bodyStretch = 1.0 + 0.03 * hop
         pose.antennaDegrees = -6.0 * sin(TAU * cyclePhase(timeSeconds, 0.8))
-        val clawWave = sin(TAU * cyclePhase(timeSeconds, 0.9))
-        pose.leftClawDegrees = 20.0 + 8.0 * clawWave
-        pose.rightClawDegrees = -20.0 + 8.0 * clawWave
+        val auroWave = sin(TAU * cyclePhase(timeSeconds, 0.9))
+        pose.leftAuroDegrees = 20.0 + 8.0 * auroWave
+        pose.rightAuroDegrees = -20.0 + 8.0 * auroWave
         pose.mouthCurve = 0.9
         pose.mouthOpen = 0.35
         pose.happyEyes = 0.7
@@ -375,7 +375,7 @@ class MascotAnimator(
     when (gesture) {
       Gesture.Wave -> {
         val raised = plateau(p, 0.18, 0.82)
-        pose.rightClawDegrees += raised * (-28.0 + 9.0 * sin(p * 6.0 * PI))
+        pose.rightAuroDegrees += raised * (-28.0 + 9.0 * sin(p * 6.0 * PI))
         pose.bodyTilt += -2.0 * raised
         pose.mouthCurve = max(pose.mouthCurve, 0.5 * raised)
       }
@@ -395,8 +395,8 @@ class MascotAnimator(
         val hops = abs(sin(p * 4.0 * PI))
         pose.floatOffset += -11.0 * hops * envelope
         pose.bodyStretch += 0.035 * hops * envelope
-        pose.leftClawDegrees += 38.0 * envelope
-        pose.rightClawDegrees += -38.0 * envelope
+        pose.leftAuroDegrees += 38.0 * envelope
+        pose.rightAuroDegrees += -38.0 * envelope
         pose.happyEyes = max(pose.happyEyes, envelope)
         pose.mouthCurve = max(pose.mouthCurve, envelope)
         pose.mouthOpen = max(pose.mouthOpen, 0.6 * mascotBell(p))
@@ -423,9 +423,9 @@ class MascotAnimator(
         pose.bodyTilt += -2.0 * openness
       }
 
-      Gesture.ClawSnap -> {
-        pose.leftClawDegrees += -8.0 * mascotBell(clamp(p / 0.7))
-        pose.rightClawDegrees += -8.0 * mascotBell(clamp((p - 0.25) / 0.7))
+      Gesture.AuroSnap -> {
+        pose.leftAuroDegrees += -8.0 * mascotBell(clamp(p / 0.7))
+        pose.rightAuroDegrees += -8.0 * mascotBell(clamp((p - 0.25) / 0.7))
       }
 
       Gesture.DonHardHat -> {
@@ -434,15 +434,15 @@ class MascotAnimator(
         if (p < 0.55) pose.gaze = MascotGaze(x = 0.0, y = -0.9 * (1.0 - p))
         pose.bodyStretch -= 0.04 * mascotBell(clamp((p - 0.5) / 0.2))
         val ready = mascotBell(clamp((p - 0.7) / 0.3))
-        pose.leftClawDegrees += -8.0 * ready
-        pose.rightClawDegrees += 8.0 * ready
+        pose.leftAuroDegrees += -8.0 * ready
+        pose.rightAuroDegrees += 8.0 * ready
       }
 
       Gesture.WipeBrow -> {
         val envelope = plateau(p, 0.2, 0.8)
-        pose.leftClawDegrees *= 1.0 - envelope
-        pose.rightClawDegrees *= 1.0 - envelope
-        pose.leftClawDegrees += 38.0 * envelope * (0.9 + 0.1 * sin(p * 5.0 * PI))
+        pose.leftAuroDegrees *= 1.0 - envelope
+        pose.rightAuroDegrees *= 1.0 - envelope
+        pose.leftAuroDegrees += 38.0 * envelope * (0.9 + 0.1 * sin(p * 5.0 * PI))
         pose.bodyTilt *= 1.0 - envelope
         pose.bodyStretch += 0.02 * envelope
         pose.happyEyes = max(pose.happyEyes, 0.7 * envelope)

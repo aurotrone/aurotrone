@@ -15,7 +15,7 @@ import { showToast } from "../../lib/toast.ts";
 import { accessPageHref } from "../../pages/access/access-location.ts";
 import { withPromiseModalHost } from "../promise-modal-host.ts";
 import { IconButton } from "../solid/icon-button.tsx";
-import { clawNameFromHostname } from "./claw-name.ts";
+import { auroNameFromHostname } from "./auro-name.ts";
 import { OIdErrorMessage } from "./error-message.tsx";
 import { createOwnerDialogMotion } from "./owner-dialog-motion.ts";
 
@@ -24,7 +24,7 @@ registerEnglishCatalog(registerOIdEnglish);
 
 function ApprovalRow(props: {
   request: OwnerApprovalRequest;
-  claw: string;
+  auro: string;
   onDecide: (...args: Parameters<OwnerApproval["decide"]>) => void;
   onDevices: () => void;
   onClose: () => void;
@@ -69,7 +69,7 @@ function ApprovalRow(props: {
           <p class="o-id-devices__description o-id-owner-enter">
             {t("oId.approvalRunsTools", {
               device: props.request.label,
-              claw: props.claw,
+              auro: props.auro,
               surface:
                 [...new Set([...tools().caps, ...tools().commands])].join(", ") ||
                 t("oId.approvalNoTools"),
@@ -241,7 +241,7 @@ export function showOwnerApprovalDialog(params: {
             <h2 class="o-id-devices__title">
               <Show when={projection?.read().hostname} fallback={t("oId.approveNewDevice")}>
                 {(hostname) =>
-                  t("oId.approveNewDeviceFor", { claw: clawNameFromHostname(hostname()) })
+                  t("oId.approveNewDeviceFor", { auro: auroNameFromHostname(hostname()) })
                 }
               </Show>
             </h2>
@@ -282,9 +282,9 @@ export function showOwnerApprovalDialog(params: {
               {(request) => (
                 <ApprovalRow
                   request={request()}
-                  claw={
-                    clawNameFromHostname(projection?.read().hostname ?? "") ||
-                    t("oId.yourClaw")
+                  auro={
+                    auroNameFromHostname(projection?.read().hostname ?? "") ||
+                    t("oId.yourAuro")
                   }
                   onDecide={(...args) => void decide(...args)}
                   onClose={() => modal.finish(undefined)}

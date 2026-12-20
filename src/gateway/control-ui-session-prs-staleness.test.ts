@@ -79,7 +79,7 @@ it.each(["list", "warm metadata", "cold metadata"])(
                 : githubJson([
                     pullListItem({
                       number,
-                      html_url: `https://github.com/o/o/pull/${number}`,
+                      html_url: `https://github.com/aurotrone/aurotrone/pull/${number}`,
                       ...(metadata ? {} : { state: "closed", merged_at: "2026-09-01T00:00:00Z" }),
                     }),
                   ]),
@@ -244,7 +244,7 @@ it("retires a repository-only target without falling back to its local workspace
     const repository = await repositories.create({
       agentId: "main",
       sessionKey,
-      url: "https://github.com/o/o",
+      url: "https://github.com/aurotrone/aurotrone",
       branch: "repository-only",
       assertCurrent: () => {},
     });

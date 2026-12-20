@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveEmbeddedRunCompactionSteeringRejection } from "../agents/embedded-agent-runner/runs.probes.js";
 import {
   bindMessageInjectionV2,

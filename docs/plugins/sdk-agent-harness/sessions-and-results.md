@@ -107,7 +107,7 @@ Set `AgentHarnessAttemptResult.hostOwnedToolMediaUrls` only for native artifacts
 
 Set `deliveryDefaults.visibleReplies` to `"automatic"` or `"message_tool"` when a harness needs a default visible-reply policy. Explicit message config takes precedence.
 
-The deprecated `sourceVisibleReplies` field still works for published harness plugins, including July 2026 versions of `@o/codex`. `visibleReplies` wins when both are present. Migrate to it.
+The deprecated `sourceVisibleReplies` field still works for published harness plugins, including July 2026 versions of `@aurotrone/codex`. `visibleReplies` wins when both are present. Migrate to it.
 
 ## Terminal tool outcomes
 

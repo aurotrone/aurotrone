@@ -16,7 +16,7 @@ it("requires both enrolled signatures for the exact current action, consumes onc
   const peerKey = formatIrohEndpointKey(randomBytes(32));
   const digest = () => bytesToBase64url(randomBytes(32));
   const binding = {
-    clawId: "example",
+    auroId: "example",
     generation: "g1",
     bindingDigest: digest(),
     rootPin: digest(),
@@ -56,7 +56,7 @@ it("requires both enrolled signatures for the exact current action, consumes onc
   const sign = async () => {
     const statement = approvals.prepare(actor, { action: "prepare", method, params });
     const device = await signer.sign({
-      clawId: binding.clawId,
+      auroId: binding.auroId,
       generation: "g1",
       role: "owner",
       purpose: "statement",

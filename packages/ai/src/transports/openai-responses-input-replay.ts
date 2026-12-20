@@ -1,6 +1,6 @@
-import type { AssistantHistoryMessage, AssistantMessage, Model, Context } from "@o/llm-core";
-import { stableStringify } from "@o/normalization-core";
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import type { AssistantHistoryMessage, AssistantMessage, Model, Context } from "@aurotrone/llm-core";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import type { ResponseInput } from "openai/resources/responses/responses.js";
 import { projectJsonObject, projectedJsonEqual } from "./openai-responses-json-projection.js";
 import {

@@ -59,10 +59,10 @@ tsx scripts/e2e/mcp-code-mode-gateway-seed.ts >"$log_prefix-seed.log"
 
 
 o_prepublish_plugin_registry_start_mounted \
-  "$log_prefix-plugin-registry" plugin_registry_pid '["@o/codex"]'
+  "$log_prefix-plugin-registry" plugin_registry_pid '["@aurotrone/codex"]'
 codex_install_args=(codex)
 if [ -n "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ]; then
-  codex_install_args=("npm:@o/codex@${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_CANDIDATE_VERSION:?missing candidate version}" --pin)
+  codex_install_args=("npm:@aurotrone/codex@${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_CANDIDATE_VERSION:?missing candidate version}" --pin)
 fi
 o_e2e_fixture_plugin_command o_e2e_run_command node "$entry" -- \
   plugins install "${codex_install_args[@]}" >"$log_prefix-plugin-install.log" 2>&1

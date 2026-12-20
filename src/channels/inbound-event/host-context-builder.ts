@@ -1,4 +1,4 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { bindCommandOwnerAuthority } from "../../auto-reply/command-owner-authority.js";
 import {
   bindRequesterProfile,

@@ -1,9 +1,9 @@
-import { normalizeConfiguredProviderCatalogModelId } from "@o/model-catalog-core/provider-model-id-normalization";
+import { normalizeConfiguredProviderCatalogModelId } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   resolveModelAgentRuntimeMetadata,
   resolveCurrentSessionAgentRuntimeMetadata,

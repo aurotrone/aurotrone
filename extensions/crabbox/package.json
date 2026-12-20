@@ -1,5 +1,5 @@
 {
-  "name": "@o/crabbox-provider",
+  "name": "@aurotrone/crabbox-provider",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone cloud worker provider backed by the Crabbox CLI",
@@ -8,8 +8,8 @@
     "./cli-runtime-api.js": "./cli-runtime-api.ts"
   },
   "devDependencies": {
-    "@o/gateway-protocol": "workspace:*",
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/gateway-protocol": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "@solidjs/compiler": "2.0.4",
     "esbuild": "0.28.2"
   },

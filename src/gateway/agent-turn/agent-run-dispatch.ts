@@ -1,4 +1,4 @@
-import { normalizeAgentRunTimeoutPhase } from "@o/normalization-core/agent-run-terminal-outcome";
+import { normalizeAgentRunTimeoutPhase } from "@aurotrone/normalization-core/agent-run-terminal-outcome";
 import { ErrorCodes, errorShape } from "../../../packages/gateway-protocol/src/index.js";
 import { withAgentCommandExecutionIdentitySpawnFacts } from "../../agents/agent-command-execution-identity-spawn.js";
 import {

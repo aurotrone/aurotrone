@@ -6,7 +6,7 @@ const read = vi.hoisted(() => vi.fn());
 vi.mock("../session-transcript-readers.js", () => ({ readSessionMessageByIdAsync: read }));
 const base = {
   replyToId: "msg-1",
-  cfg: { agents: { entries: { main: { identity: { name: "Molty" } } } } },
+  cfg: { agents: { entries: { main: { identity: { name: "Auro" } } } } },
   agentId: "main",
   sessionKey: "agent:main:webchat",
   sessionEntry: { sessionFile: "session.jsonl", sessionId: "session-1" },
@@ -48,7 +48,7 @@ it("hydrates display-visible assistant content without tool payloads", async () 
   });
   expect(fields).toMatchObject({
     ReplyToBody: expect.stringContaining("visible answer"),
-    ReplyToSender: "Molty",
+    ReplyToSender: "Auro",
   });
   expect(fields.ReplyToBody).not.toContain("tool_call");
 });
@@ -59,7 +59,7 @@ it("keeps the visible quote after hidden reasoning within the display window", a
       role: "assistant",
       content: "<think>" + "x".repeat(4_000) + "</think>visible answer",
     }),
-  ).toEqual({ ReplyToId: "msg-1", ReplyToBody: "visible answer", ReplyToSender: "Molty" });
+  ).toEqual({ ReplyToId: "msg-1", ReplyToBody: "visible answer", ReplyToSender: "Auro" });
 });
 
 it("retains exactly the first 2,000 characters of an oversized reply body", async () => {

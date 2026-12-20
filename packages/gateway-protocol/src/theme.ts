@@ -38,10 +38,10 @@ export const THEME_COLOR_KEYS = [
   "ring",
 ] as const;
 export const THEME_FONT_KEYS = ["font-sans", "font-mono"] as const;
-export const THEME_MASCOT_VALUES = ["claw", "none"] as const;
+export const THEME_MASCOT_VALUES = ["auro", "none"] as const;
 export type ThemeMascot = (typeof THEME_MASCOT_VALUES)[number];
-export const THEME_BRAND_ICON_IDS = ["claw", "mark"] as const;
-export const THEME_WORKING_INDICATOR_VALUES = ["claw", "dots", "brand", "none"] as const;
+export const THEME_BRAND_ICON_IDS = ["auro", "mark"] as const;
+export const THEME_WORKING_INDICATOR_VALUES = ["auro", "dots", "brand", "none"] as const;
 export type ThemeWorkingIndicator = (typeof THEME_WORKING_INDICATOR_VALUES)[number];
 export const THEME_BRAND_NAME_MAX_LENGTH = 80;
 export const THEME_CRITTER_IDS = ["penguin", "fedora"] as const;

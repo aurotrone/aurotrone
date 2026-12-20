@@ -1,4 +1,4 @@
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { loadAgentTeamPreset, validateAgentTeamMemberIds } from "../agents/agent-roles.js";
 import type { WizardPrompter } from "../wizard/prompts.js";
 import { type FirstOnboardingAgent, validateFirstOnboardingAgentName } from "./onboard-agent.js";

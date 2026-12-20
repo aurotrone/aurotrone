@@ -1,5 +1,5 @@
-import type { AcpRuntime } from "@o/acp-core/runtime/types";
-import { expectDefined } from "@o/normalization-core";
+import type { AcpRuntime } from "@aurotrone/acp-core/runtime/types";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { observeHostDataSql } from "../../../../test/helpers/sqlite-statement-execution-counter.js";
 import { runManagerInitializeSession } from "../../../acp/control-plane/manager.initialize-session.js";

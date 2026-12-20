@@ -46,7 +46,7 @@ describe("Markdown hex colors", () => {
       toSanitizedMarkdownHtml("PR o/o#178969, color #aabbcc.", {}),
     );
     expect(fragment.querySelector("a")?.getAttribute("href")).toBe(
-      "https://github.com/o/o/pull/178969",
+      "https://github.com/aurotrone/aurotrone/pull/178969",
     );
     expect(swatches(fragment).map((image) => image.parentElement?.textContent)).toEqual([
       "#aabbcc",

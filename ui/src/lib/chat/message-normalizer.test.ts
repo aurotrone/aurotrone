@@ -331,9 +331,9 @@ describe("message-normalizer", () => {
   it.each([
     [{ __o: { senderId: "alice@example.com" } }, "alice", { id: "alice@example.com" }],
     [
-      { senderLabel: "steipete (c3e32452-0467-47e5-aafa-233cd5dae29f)" },
-      "steipete",
-      { name: "steipete" },
+      { senderLabel: "aarav (c3e32452-0467-47e5-aafa-233cd5dae29f)" },
+      "aarav",
+      { name: "aarav" },
     ],
   ])("formats sender attribution %j without inventing identity", (fields, label, sender) => {
     const result = user({ content: "Hello", ...fields });

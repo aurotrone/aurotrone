@@ -205,8 +205,8 @@ describe("regional channel declarations", () => {
       category.features.flatMap((feature) => feature.coverageIds),
     );
     expect(new Set(claims).size).toBe(34);
-    expect(claims).toContain("regional-channels.zaloclawbot-owner-binding");
-    expect(claims).toContain("regional-channels.zaloclawbot-owner-delivery");
+    expect(claims).toContain("regional-channels.zaloaurobot-owner-binding");
+    expect(claims).toContain("regional-channels.zaloaurobot-owner-delivery");
     for (const id of [
       "regional-channels.access-and-identity",
       "regional-channels.conversation-routing-and-delivery",

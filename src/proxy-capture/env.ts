@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { Agent } from "node:http";
 import path from "node:path";
 import process from "node:process";
-import { isLoopbackIpAddress } from "@o/net-policy/ip";
+import { isLoopbackIpAddress } from "@aurotrone/net-policy/ip";
 import { resolveStateDir } from "../config/paths.js";
 import { normalizeHostname } from "../infra/net/hostname.js";
 import { loadProxyline } from "../infra/net/proxyline-runtime.js";

@@ -1,6 +1,6 @@
-import { streamSimpleAnthropic } from "@o/ai/internal/anthropic";
-import { streamSimpleOpenAIResponses } from "@o/ai/internal/openai";
-import { expectDefined } from "@o/normalization-core";
+import { streamSimpleAnthropic } from "@aurotrone/ai/internal/anthropic";
+import { streamSimpleOpenAIResponses } from "@aurotrone/ai/internal/openai";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveThinkingProfile } from "./provider-policy-api.js";
 import { CopilotRuntimeAuthError } from "./runtime-auth-error.js";

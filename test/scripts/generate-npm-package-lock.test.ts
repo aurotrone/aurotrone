@@ -44,7 +44,7 @@ describe("generate-npm-package-lock", () => {
       {
         bundleDependencies: ["chalk"],
         bundledDependencies: ["chalk"],
-        dependencies: { "@o/ai": "workspace:2026.6.11", chalk: "5.6.2" },
+        dependencies: { "@aurotrone/ai": "workspace:2026.6.11", chalk: "5.6.2" },
         devDependencies: { local: "workspace:*" },
         peerDependencies: { host: "workspace:^1.2.3" },
       },
@@ -428,15 +428,15 @@ console.log(JSON.stringify({ first, firstReads, nextReads: reads - firstReads, e
 
   it("parses nested scoped package paths", () => {
     expect(
-      parseLockPackagePath("node_modules/@o/codex/node_modules/@anthropic-ai/sdk"),
+      parseLockPackagePath("node_modules/@aurotrone/codex/node_modules/@anthropic-ai/sdk"),
     ).toEqual([
       {
-        name: "@o/codex",
-        path: "node_modules/@o/codex",
+        name: "@aurotrone/codex",
+        path: "node_modules/@aurotrone/codex",
       },
       {
         name: "@anthropic-ai/sdk",
-        path: "node_modules/@o/codex/node_modules/@anthropic-ai/sdk",
+        path: "node_modules/@aurotrone/codex/node_modules/@anthropic-ai/sdk",
       },
     ]);
   });

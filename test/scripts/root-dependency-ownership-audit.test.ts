@@ -41,11 +41,11 @@ it("catches dependencies mirrored at root but only imported by one extension", (
 it("classifies root dependencies referenced through constant dynamic imports", () => {
   const records = audit(
     {
-      "package.json": { dependencies: { clawpdf: "^0.2.0", "sqlite-vec": "0.1.9" } },
+      "package.json": { dependencies: { "@aurotrone/pdf": "^0.2.0", "sqlite-vec": "0.1.9" } },
       "src/media/pdf-extract.ts": `
-        const CLAWPDF_MODULE = "clawpdf";
+        const AUROPDF_MODULE = "@aurotrone/pdf";
         export async function loadPdf() {
-          return import(CLAWPDF_MODULE);
+          return import(AUROPDF_MODULE);
         }
       `,
       "packages/memory-host-sdk/src/host/sqlite-vec.ts": `
@@ -59,7 +59,7 @@ it("classifies root dependencies referenced through constant dynamic imports", (
   );
 
   expect(records.map(({ depName, category }) => [depName, category])).toEqual([
-    ["clawpdf", "core_runtime"],
+    ["@aurotrone/pdf", "core_runtime"],
     ["sqlite-vec", "core_runtime"],
   ]);
 });

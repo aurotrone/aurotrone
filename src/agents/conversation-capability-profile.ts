@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { getChannelPlugin } from "../channels/plugins/registry.js";
 import type { OConfig } from "../config/types.o.js";
 import type { GroupToolPolicyConfig } from "../config/types.tools.js";

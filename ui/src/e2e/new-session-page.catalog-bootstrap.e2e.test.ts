@@ -1,5 +1,5 @@
-import { gatewayOriginScope } from "@o/gateway-client/browser";
-import { GATEWAY_SERVER_CAPS } from "@o/gateway-protocol/frame-guards";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
+import { GATEWAY_SERVER_CAPS } from "@aurotrone/gateway-protocol/frame-guards";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";
 import {

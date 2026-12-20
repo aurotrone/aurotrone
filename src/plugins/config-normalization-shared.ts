@@ -1,9 +1,9 @@
-import { asSafeIntegerInRange } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { asSafeIntegerInRange } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   filterStringEntries,
   normalizeArrayBackedTrimmedStringList,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import type { SchemaContract } from "../../packages/gateway-protocol/src/schema-contract.js";
 import { normalizeChatChannelId } from "../channels/ids.js";
 import type { OConfig } from "../config/types.o.js";

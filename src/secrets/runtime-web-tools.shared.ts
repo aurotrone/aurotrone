@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { ensureRecord as ensureConfigObject } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { ensureRecord as ensureConfigObject } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { coerceSecretRef, type SecretRef } from "../config/types.secrets.js";
 import type {

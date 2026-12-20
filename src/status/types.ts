@@ -1,4 +1,4 @@
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionKind } from "../sessions/classify-session-kind.js";
 
 export type SessionStatus = {

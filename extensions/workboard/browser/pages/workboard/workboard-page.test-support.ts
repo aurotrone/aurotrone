@@ -1,9 +1,9 @@
 import "../../test/dom.setup.ts";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import {
   createDefaultWorkboardSessionsBoardSpec,
   patchWorkboardSessionsBoardSpec,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import type { ControlUiSessionListResult } from "o/plugin-sdk/control-ui";
 import { expect, onTestFinished, vi } from "vitest";
 import type { AgentsListResult } from "../../api/types.ts";

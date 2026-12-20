@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: anthropic-fable-5
   sources:
-    - uri: https://github.com/o/o/blob/a160e0019dfaf0dd705433c72a8d9e845ea4cf45/packages/llm-core/src/model-contracts/anthropic.ts#L20-L24
+    - uri: https://github.com/aurotrone/aurotrone/blob/a160e0019dfaf0dd705433c72a8d9e845ea4cf45/packages/llm-core/src/model-contracts/anthropic.ts#L20-L24
       revision: a160e0019dfaf0dd705433c72a8d9e845ea4cf45
 extends: o/base
 appliesTo:

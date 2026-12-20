@@ -14,8 +14,8 @@ Aurotrone sandbox backend for the NVIDIA OpenShell CLI with mirrored local works
 
 ## Distribution
 
-- Package: `@o/openshell-sandbox`
-- Install route: npm or ClawHub: `@o/openshell-sandbox`
+- Package: `@aurotrone/openshell-sandbox`
+- Install route: npm or AuroHub: `@aurotrone/openshell-sandbox`
 
 ## Surface
 

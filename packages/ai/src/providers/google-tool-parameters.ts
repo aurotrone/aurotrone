@@ -1,4 +1,4 @@
-import { asRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { asRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import type { Tool } from "../types.js";
 
 const PYTHON_KEYWORDS = new Set(

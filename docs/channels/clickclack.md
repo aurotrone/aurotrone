@@ -125,7 +125,7 @@ use it; browser links keep using `baseUrl`:
 
 With a non-empty `plugins.allow`, channel setup, onboarding,
 `aurotrone plugins enable clickclack`, and
-`aurotrone plugins install @o/clickclack` add `clickclack` to the list.
+`aurotrone plugins install @aurotrone/clickclack` add `clickclack` to the list.
 None of these override `plugins.deny` or `plugins.enabled: false`.
 
 ## Multiple bots
@@ -234,7 +234,7 @@ inherited prefix. For explicit sends, see
 
 For request tracing, `agent` mode uses the run id `clickclack:<message-id>`.
 Model calls appear as `clickclack:<message-id>:model:<n>` and are sent to
-ClawRouter as `X-Request-ID`. A valid realtime `payload.correlation_id` (`A-Z`,
+AuroRouter as `X-Request-ID`. A valid realtime `payload.correlation_id` (`A-Z`,
 `a-z`, `0-9`, `.`, `_`, `:`, `-`, up to 128 characters) is forwarded as
 `X-Correlation-ID`.
 

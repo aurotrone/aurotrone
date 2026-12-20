@@ -1,4 +1,4 @@
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
 import { streamSimple, type Model } from "o/plugin-sdk/llm";
 import { registerSingleProviderPlugin } from "o/plugin-sdk/plugin-test-runtime";
 import { extractNonEmptyAssistantText, isLiveTestEnabled } from "o/plugin-sdk/test-live";

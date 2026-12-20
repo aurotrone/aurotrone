@@ -2093,7 +2093,7 @@ function publishedSuccessSummary(artifactRoot, sanitize) {
   const companion = snapshot.baselineCompanion;
   if (companion !== null && companion !== undefined) {
     if (
-      !["@o/discord", "@o/msteams"].includes(companion.package) ||
+      !["@aurotrone/discord", "@aurotrone/msteams"].includes(companion.package) ||
       typeof companion.version !== "string" ||
       !/^\d{4}\.\d{1,2}\.\d{1,3}(?:-(?:\d+|(?:alpha|beta)\.\d+))?$/.test(companion.version) ||
       !["available", "unavailable"].includes(companion.availability) ||

@@ -1,7 +1,7 @@
 import * as crypto from "node:crypto";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { normalizeOptionalString as pickString } from "o/plugin-sdk/string-coerce-runtime";
-import type { ClawdbotConfig, PluginRuntime, RuntimeEnv } from "../runtime-api.js";
+import type { AurotroneConfig, PluginRuntime, RuntimeEnv } from "../runtime-api.js";
 import { handleFeishuMessage } from "./bot.js";
 import { claimUnprocessedFeishuMessage } from "./dedup.js";
 import { resolveFeishuMessageDedupeKey } from "./dedupe-key.js";
@@ -19,7 +19,7 @@ function parseInviteTimestamp(value: string | undefined): number {
 }
 
 export function createFeishuVcMeetingInvitedHandler(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   accountId: string;
   runtime?: RuntimeEnv;
   channelRuntime?: PluginRuntime["channel"];

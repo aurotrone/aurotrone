@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { TLSSocket } from "node:tls";
-import { parseControlUiSessionPath } from "@o/session-url-contract/parse";
+import { parseControlUiSessionPath } from "@aurotrone/session-url-contract/parse";
 import { escapeHtml } from "../shared/html-escape.js";
 import { isReadHttpMethod, respondNotFound } from "./control-ui-http-utils.js";
 import {

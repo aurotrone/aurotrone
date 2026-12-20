@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, vi } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import { createEmptyPluginRegistry } from "../../plugins/registry-empty.js";

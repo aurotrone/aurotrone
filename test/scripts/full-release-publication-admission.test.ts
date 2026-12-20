@@ -14,7 +14,7 @@ import {
 import { delimiter, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createContext, runInContext } from "node:vm";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterAll, beforeAll, describe, expect, vi, type TestContext } from "vitest";
 import { parse } from "yaml";
 import {
@@ -28,7 +28,7 @@ import {
   validatePublicationSourceBinding,
   type PublicationSourceFact,
 } from "../../scripts/full-release-publication-contract.mjs";
-import type { ClawHubPublicationState } from "../../scripts/lib/clawhub-publication-state.mjs";
+import type { AuroHubPublicationState } from "../../scripts/lib/aurohub-publication-state.mjs";
 import { resolveReleaseContextIdentity } from "../../scripts/lib/release-context.mjs";
 import { getProcessStartTime, isPidDefinitelyDead } from "../../src/shared/pid-alive.js";
 import { createCommandTest, type CommandFixture } from "../helpers/command-fixture.js";
@@ -441,10 +441,10 @@ async function fixture(
       | "healthy"
       | "npm-empty-history"
       | "npm-error"
-      | "clawhub-error"
+      | "aurohub-error"
       | "prepared-trust"
       | "npm-absent"
-      | "clawhub-absent"
+      | "aurohub-absent"
       | "missing-trust"
       | "advisory-error"
       | "advisory-budget"
@@ -455,10 +455,10 @@ async function fixture(
       | "abort-peer";
     rerunGroup?: string;
     pluginCount?: number;
-    clawhubPublication?: Record<string, ClawHubPublicationState>;
+    aurohubPublication?: Record<string, AuroHubPublicationState>;
     pluginVersion?: string;
     npmOnlyPlugin?: boolean;
-    absentNpmPackage?: "aurotrone" | "@o/demo-plugin" | "@o/gateway-client";
+    absentNpmPackage?: "aurotrone" | "@aurotrone/demo-plugin" | "@aurotrone/gateway-client";
     includeCorePackage?: boolean;
     latestDependency?: boolean;
     advisoryCount?: number;
@@ -536,7 +536,7 @@ async function fixture(
     }
     if (options.includeCorePackage) {
       writeJson(directory, "packages/gateway-client/package.json", {
-        name: "@o/gateway-client",
+        name: "@aurotrone/gateway-client",
         version,
         aurotrone: { release: { publishToNpm: true } },
       });
@@ -720,7 +720,7 @@ process.once("exit", () => record({
 }));
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(input instanceof Request ? input.url : String(input));
-  if (!["https://registry.npmjs.org", "https://clawhub.ai"].includes(url.origin) ||
+  if (!["https://registry.npmjs.org", "https://aurohub.ai"].includes(url.origin) ||
       (init.method ?? "GET") !== "GET") throw new Error("Unplanned fixture request");
   const headers = new Headers(init.headers);
   if ([...headers.keys()].some((key) => !["accept"].includes(key))) {
@@ -769,7 +769,7 @@ globalThis.fetch = async (input, init = {}) => {
       return response('{"versions":{"1.2.3":{}},"dist-tags":{"latest":"1.2.3"},"padding":"' + "x".repeat(15 * 1024 * 1024) + '"}');
     }
     if (${JSON.stringify(options.registry)} === "npm-absent" &&
-        url.pathname === ${JSON.stringify(`/${encodeURIComponent(options.absentNpmPackage ?? "@o/demo-plugin")}`)}) return response("", 404);
+        url.pathname === ${JSON.stringify(`/${encodeURIComponent(options.absentNpmPackage ?? "@aurotrone/demo-plugin")}`)}) return response("", 404);
     if (${JSON.stringify(options.registry)} === "abort-peer") {
       if (url.pathname === "/o") {
         await new Promise((resolve) => setTimeout(resolve, 10));
@@ -785,11 +785,11 @@ globalThis.fetch = async (input, init = {}) => {
     const versions = ${JSON.stringify(options.registry)} === "npm-empty-history" ? {} : { "2026.9.3": {} };
     return response({ versions, "dist-tags": { latest: url.pathname === "/demo-runtime" ? "1.2.4" : "2026.9.3" } });
   }
-  if (${JSON.stringify(options.registry)} === "clawhub-error") return response("denied", 403);
-  if (${JSON.stringify(options.registry)} === "clawhub-absent") return response("", 404);
+  if (${JSON.stringify(options.registry)} === "aurohub-error") return response("denied", 403);
+  if (${JSON.stringify(options.registry)} === "aurohub-absent") return response("", 404);
   if (url.pathname.endsWith("/publication")) {
     const name = decodeURIComponent(url.pathname.split("/")[4]);
-    const publication = ${JSON.stringify(options.clawhubPublication ?? {})}[name];
+    const publication = ${JSON.stringify(options.aurohubPublication ?? {})}[name];
     if (publication) return response({ name, version: ${JSON.stringify(version)}, ...publication });
   }
   if (url.pathname.includes("/versions/")) return response("", 404);
@@ -797,7 +797,7 @@ globalThis.fetch = async (input, init = {}) => {
     return response({ trustedPublisher: ${JSON.stringify(options.registry)} === "missing-trust" ? null : {
       provider: ${JSON.stringify(options.registry)} === "prepared-trust" ? "other-provider" : "github-actions",
       repository: "o/o",
-      workflowFilename: "plugin-clawhub-release.yml",
+      workflowFilename: "plugin-aurohub-release.yml",
       environment: null
     } });
   }
@@ -870,7 +870,7 @@ globalThis.fetch = async (input, init = {}) => {
     ["candidate-object", target, "extensions/demo-plugin/README.md"],
     ["tooling-object", tooling, "scripts/release-plan-producer-core.mts"],
     ["platform-helper-object", tooling, "scripts/lib/release-publish-children.sh"],
-    ["worker-object", tooling, "src/infra/clawhub-retry.ts"],
+    ["worker-object", tooling, "src/infra/aurohub-retry.ts"],
   ] as const) {
     if (options.fault === fault) {
       const oid = git(directory, "rev-parse", `HEAD:${path}`);
@@ -880,7 +880,7 @@ globalThis.fetch = async (input, init = {}) => {
   for (const [fault, path, label] of [
     ["bootstrap", "scripts/release-plan-producer.mts", "bootstrap"],
     ["import", "scripts/lib/bounded-response.mjs", "import"],
-    ["worker-import", "src/infra/clawhub-retry.ts", "worker import"],
+    ["worker-import", "src/infra/aurohub-retry.ts", "worker import"],
   ] as const) {
     if (options.fault === fault) {
       write(tooling, path, readFileSync(join(tooling, path), "utf8") + `\n// changed ${label}\n`);
@@ -1356,8 +1356,8 @@ globalThis.Date = class extends OriginalDate {
 const stable = "2026.9.9";
 const beta = "2026.9.9-beta.1";
 const extended = "2026.8.33";
-const pluginName = "@o/demo-plugin";
-const coreName = "@o/gateway-client";
+const pluginName = "@aurotrone/demo-plugin";
+const coreName = "@aurotrone/gateway-client";
 const releaseRef = "release/2026.9.9";
 
 function npmBootstrap(
@@ -1368,7 +1368,7 @@ function npmBootstrap(
     pluginVersion: string;
     route: string;
     npmDistTag: string;
-    absentNpmPackage: "aurotrone" | "@o/demo-plugin" | "@o/gateway-client";
+    absentNpmPackage: "aurotrone" | "@aurotrone/demo-plugin" | "@aurotrone/gateway-client";
     registry: "npm-absent" | "npm-empty-history";
     npmOnlyPlugin: boolean;
   }> = {},
@@ -1487,7 +1487,7 @@ describe("FRV required registry admission", () => {
     ["healthy", "normal", stable, "latest", ["normal_ci", "prepare_npm_package"]],
     ["npm-empty-history", "normal", stable, "latest", []],
     ["npm-error", "normal", stable, "latest", []],
-    ["clawhub-error", "normal", stable, "latest", []],
+    ["aurohub-error", "normal", stable, "latest", []],
     ["prepared-trust", "prepared", stable, "latest", []],
   ] as const)(
     "keeps selected fanout closed for %s through %s",
@@ -1509,15 +1509,15 @@ describe("FRV required registry admission", () => {
         check(actualRequests.length).toBeGreaterThan(0);
         if (registry === "healthy") {
           const npm = "https://registry.npmjs.org";
-          const clawhub = "https://clawhub.ai";
+          const aurohub = "https://aurohub.ai";
           check(actualRequests).toEqual(
             expect.arrayContaining(
               [
                 [npm, "/o"],
                 [npm, "/%40o%2Fdemo-plugin"],
-                [clawhub, "/api/v1/packages/%40o%2Fdemo-plugin"],
-                [clawhub, "/api/v1/packages/%40o%2Fdemo-plugin/trusted-publisher"],
-                [clawhub, `/api/v1/packages/%40o%2Fdemo-plugin/versions/${version}`],
+                [aurohub, "/api/v1/packages/%40o%2Fdemo-plugin"],
+                [aurohub, "/api/v1/packages/%40o%2Fdemo-plugin/trusted-publisher"],
+                [aurohub, `/api/v1/packages/%40o%2Fdemo-plugin/versions/${version}`],
               ].map(([origin, path]) => ({ kind: "request", origin, path })),
             ),
           );
@@ -1529,8 +1529,8 @@ describe("FRV required registry admission", () => {
         }
         check(result.firstHopJobs, result.stderr).toEqual(expectedJobs);
         check(result.status, result.stderr).toBe(registry === "healthy" ? 0 : 1);
-        if (registry === "clawhub-error") {
-          check(result.stderr).toContain("required ClawHub observation http-403");
+        if (registry === "aurohub-error") {
+          check(result.stderr).toContain("required AuroHub observation http-403");
         }
       },
     ),
@@ -1541,35 +1541,35 @@ describe("FRV observation worker boundary", () => {
   publicationIt.concurrent(
     "retains publication states through isolated observation, planning, and artifact admission",
     withCommand(async (processFixture, check) => {
-      const publications: Record<string, ClawHubPublicationState> = {
+      const publications: Record<string, AuroHubPublicationState> = {
         [pluginName]: { state: "absent" },
-        "@o/demo-1": { state: "published" },
-        "@o/demo-2": { state: "pending", stage: "staging" },
-        "@o/demo-3": { state: "pending", stage: "checks", attemptId: "attempt_checks" },
-        "@o/demo-4": {
+        "@aurotrone/demo-1": { state: "published" },
+        "@aurotrone/demo-2": { state: "pending", stage: "staging" },
+        "@aurotrone/demo-3": { state: "pending", stage: "checks", attemptId: "attempt_checks" },
+        "@aurotrone/demo-4": {
           state: "pending",
           stage: "finalization",
           attemptId: "attempt_final",
         },
-        "@o/demo-5": { state: "failed", recoverable: true, attemptId: "attempt_recover" },
-        "@o/demo-6": { state: "failed", recoverable: false },
+        "@aurotrone/demo-5": { state: "failed", recoverable: true, attemptId: "attempt_recover" },
+        "@aurotrone/demo-6": { state: "failed", recoverable: false },
       };
       const result = await fixture(processFixture, check, {
         registry: "healthy",
         pluginCount: 7,
-        clawhubPublication: publications,
+        aurohubPublication: publications,
       });
       check(result.status, result.stderr).toBe(0);
       const { observations } = result;
-      check(observations.plans.clawhub).toMatchObject({
+      check(observations.plans.aurohub).toMatchObject({
         candidates: [pluginName],
-        skippedPublished: ["@o/demo-1"],
-        pendingPublication: ["@o/demo-2", "@o/demo-3", "@o/demo-4"],
-        failedPublication: ["@o/demo-5", "@o/demo-6"],
+        skippedPublished: ["@aurotrone/demo-1"],
+        pendingPublication: ["@aurotrone/demo-2", "@aurotrone/demo-3", "@aurotrone/demo-4"],
+        failedPublication: ["@aurotrone/demo-5", "@aurotrone/demo-6"],
       });
       for (const [name, publication] of Object.entries(publications)) {
         const entry = { name, publication, alreadyPublished: publication.state === "published" };
-        check(observations.clawhub).toContainEqual(
+        check(observations.aurohub).toContainEqual(
           expect.objectContaining({
             name,
             state: expect.objectContaining({
@@ -1578,11 +1578,11 @@ describe("FRV observation worker boundary", () => {
             }),
           }),
         );
-        check(observations.plans.clawhub.all).toContainEqual(expect.objectContaining(entry));
+        check(observations.plans.aurohub.all).toContainEqual(expect.objectContaining(entry));
       }
       const source = expectDefined(result.fact, "publication source");
       const shells = structuredClone(observations);
-      for (const row of shells.clawhub) {
+      for (const row of shells.aurohub) {
         if (["pending", "failed"].includes(row.state.publication.state)) {
           row.state.hasTrustedPublisher = false;
           row.state.trustedPublisher = null;
@@ -1590,24 +1590,24 @@ describe("FRV observation worker boundary", () => {
       }
       check(createPublicationObservations(source, shells)).toEqual(shells);
       const malformed = structuredClone(observations);
-      delete malformed.clawhub[0].state.publication;
+      delete malformed.aurohub[0].state.publication;
       check(() => createPublicationObservations(source, malformed)).toThrow("outcome mismatch");
       const missingBucket = structuredClone(observations);
-      delete missingBucket.plans.clawhub.pendingPublication;
+      delete missingBucket.plans.aurohub.pendingPublication;
       check(() => createPublicationObservations(source, missingBucket)).toThrow("incomplete");
       const republish = structuredClone(observations);
-      republish.plans.clawhub.candidates.push("@o/demo-2");
+      republish.plans.aurohub.candidates.push("@aurotrone/demo-2");
       check(() => createPublicationObservations(source, republish)).toThrow("outcome mismatch");
       const legacy = structuredClone(observations);
-      for (const row of legacy.clawhub) {
+      for (const row of legacy.aurohub) {
         delete row.state.publication;
       }
-      for (const row of legacy.plans.clawhub.all) {
+      for (const row of legacy.plans.aurohub.all) {
         delete row.publication;
       }
-      delete legacy.plans.clawhub.pendingPublication;
-      delete legacy.plans.clawhub.failedPublication;
-      legacy.plans.clawhub.candidates = legacy.plans.clawhub.all
+      delete legacy.plans.aurohub.pendingPublication;
+      delete legacy.plans.aurohub.failedPublication;
+      legacy.plans.aurohub.candidates = legacy.plans.aurohub.all
         .filter((row: { alreadyPublished: boolean }) => !row.alreadyPublished)
         .map((row: { name: string }) => row.name);
       const originalBytes = JSON.stringify(legacy);
@@ -1760,10 +1760,10 @@ describe("FRV observation worker boundary", () => {
   );
 
   publicationIt.concurrent.for([
-    ["clawhub-absent", "normal", true, "clawhub", "bootstrap-and-owner-access"],
-    ["clawhub-absent", "prepared", false, "clawhub", ""],
-    ["missing-trust", "normal", true, "clawhub", "publisher-repair"],
-    ["missing-trust", "prepared", false, "clawhub", ""],
+    ["aurohub-absent", "normal", true, "aurohub", "bootstrap-and-owner-access"],
+    ["aurohub-absent", "prepared", false, "aurohub", ""],
+    ["missing-trust", "normal", true, "aurohub", "publisher-repair"],
+    ["missing-trust", "prepared", false, "aurohub", ""],
   ] as const)(
     "distinguishes %s on %s without claiming downstream authority",
     { timeout: 30_000 },
@@ -1810,7 +1810,7 @@ describe("FRV observation worker boundary", () => {
       if (registry === "concurrency") {
         check(settlement?.maximumActive).toBe(8);
       }
-      for (const plan of [result.observations.plans.npm, result.observations.plans.clawhub]) {
+      for (const plan of [result.observations.plans.npm, result.observations.plans.aurohub]) {
         check(plan.all).toHaveLength(count);
         check(plan.warnings).toHaveLength(count);
       }
@@ -1849,7 +1849,7 @@ describe("FRV observation worker boundary", () => {
       });
       check(result.status, result.stderr).toBe(0);
       check(result.observations.plans.npm.warnings).toHaveLength(80);
-      check(result.observations.plans.clawhub.warnings).toHaveLength(80);
+      check(result.observations.plans.aurohub.warnings).toHaveLength(80);
       check(result.registryCalls.filter((entry) => entry.path === "/demo-runtime")).toHaveLength(1);
     }),
     30_000,
@@ -1885,7 +1885,7 @@ describe("FRV publication source admission", () => {
       "alpha inventory through divergent tooling",
       "Alpha releases are retired;",
       {
-        toolingFullRef: "refs/heads/tideclaw/alpha/2026-09-13-1200Z",
+        toolingFullRef: "refs/heads/tideauro/alpha/2026-09-13-1200Z",
         version: "2026.9.9-alpha.1",
         targetContextRef: "v2026.9.9-alpha.1",
         selection: { ...selection, route: "alpha", npmDistTag: "alpha" },
@@ -1898,7 +1898,7 @@ describe("FRV publication source admission", () => {
       selection: selectedPlugins(pluginName),
     }),
     rejection("unknown selected package", /unknown|not found|not publishable/iu, {
-      selection: selectedPlugins("@o/unknown"),
+      selection: selectedPlugins("@aurotrone/unknown"),
     }),
     rejection(
       "core plus selected plugins",
@@ -2136,7 +2136,7 @@ describe("FRV publication source admission", () => {
       check(result.fact?.projection?.packages).toEqual(
         expect.arrayContaining([
           { name: "aurotrone", version: stable, targets: ["npm"] },
-          { name: pluginName, version: stable, targets: ["clawhub", "npm"] },
+          { name: pluginName, version: stable, targets: ["aurohub", "npm"] },
         ]),
       );
       check(result.fact?.projection?.platforms).toEqual(
@@ -2293,7 +2293,7 @@ describe("FRV publication source admission", () => {
       });
       check(result.status, result.stderr).toBe(0);
       check(result.fact?.projection?.packages).toEqual([
-        { name: pluginName, version: stable, targets: ["clawhub", "npm"] },
+        { name: pluginName, version: stable, targets: ["aurohub", "npm"] },
       ]);
       check(result.steps.plugin_npm_preflight?.outputs).toEqual({
         required: "true",

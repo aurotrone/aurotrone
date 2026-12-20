@@ -1251,7 +1251,7 @@ the Vite config resolves this setting before Chokidar selects its native backend
 `lib/dev-tool.mts` selects the pinned Bun fork for local formatting and linting,
 with oxfmt and oxlint fallbacks. CI gates on oxfmt and oxlint and checks Bun
 parity in the same jobs. See the
-[local development tools reference](https://github.com/o/o/blob/main/contributing/reference/test/local.md#o-bun-fork)
+[local development tools reference](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/test/local.md#o-bun-fork)
 for overrides, staging, and benchmark details. On a clean AWS `c7a.8xlarge`,
 three interleaved runs measured `pnpm format` at 0.62 s with Bun versus 1.41 s
 with oxfmt, and `pnpm format:check` at 0.62 s versus 1.38 s. The loaded Mac

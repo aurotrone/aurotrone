@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { redactSensitiveText } from "../../logging/redact.js";
 import { releaseChildProcessOutputAfterExit } from "../../process/child-process.js";
 import {

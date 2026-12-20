@@ -1,5 +1,5 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { isForegroundGatewayRunArgv } from "../cli/gateway-run-argv.js";
 import { execLaunchctl, formatLaunchctlResultDetail } from "../daemon/launchd-exec.js";
 import { resolveLaunchAgentLabel } from "../daemon/launchd-label.js";

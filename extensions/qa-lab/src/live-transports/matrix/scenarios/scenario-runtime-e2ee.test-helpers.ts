@@ -1,4 +1,4 @@
-import type { MatrixVerificationBootstrapResult } from "@o/matrix/test-api.js";
+import type { MatrixVerificationBootstrapResult } from "@aurotrone/matrix/test-api.js";
 import type { MatrixQaScenarioContext } from "./scenario-runtime-shared.js";
 
 function unexpectedMatrixQaCapability(): never {

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type * as ChannelOperatorAuthority from "../gateway/channel-operator-authority.js";
 import {
   withArtifactPreservingStateReads,

@@ -15,7 +15,7 @@ For compatibility, Aurotrone also supports legacy Perplexity Sonar/OpenRouter se
 Install the official plugin:
 
 ```bash
-aurotrone plugins install @o/perplexity-plugin
+aurotrone plugins install @aurotrone/perplexity-plugin
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes effect

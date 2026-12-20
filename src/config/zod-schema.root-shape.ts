@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeStringifiedOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeStringifiedOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { z } from "zod";
 import { UI_PREFERENCE_DEFAULTS } from "../../packages/gateway-protocol/src/schema/ui-appearance-preferences.js";
 import { parseDurationMs } from "../cli/parse-duration.js";
@@ -62,7 +62,7 @@ const browserProfilesSchema = z.util.cached(() =>
           driver: z
             .union([
               z.literal("aurotrone"),
-              z.literal("clawd"),
+              z.literal("aurod"),
               z.literal("existing-session"),
               z.literal("extension"),
             ])
@@ -284,7 +284,7 @@ export const OSchemaShape = {
         .strictObject({
           theme: z
             .union([
-              z.literal("claw"),
+              z.literal("auro"),
               z.literal("knot"),
               z.literal("dash"),
               z.literal("absolutely"),

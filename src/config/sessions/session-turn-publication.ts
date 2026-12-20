@@ -1,4 +1,4 @@
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import type { OAgentDatabaseOptions } from "../../state/o-agent-db-contract.js";
 import type { OAgentDatabaseExecution } from "../../state/o-agent-execution-contract.js";
 import type { retainSessionEntryWorkerPublication } from "./session-accessor.sqlite-entry-worker-publication.js";

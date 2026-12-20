@@ -1,4 +1,4 @@
-import type { ProjectRecord, ProjectsListResult } from "@o/gateway-protocol";
+import type { ProjectRecord, ProjectsListResult } from "@aurotrone/gateway-protocol";
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.ts";
 import { createTestGatewayClient } from "../test-helpers/gateway-client.ts";
@@ -8,10 +8,10 @@ import { projectsForGateway } from "./projects.ts";
 
 const project: ProjectRecord = {
   id: "registered",
-  displayName: "ClawSweeper",
+  displayName: "AuroSweeper",
   repoRoot: "/workspace/project",
   source: "registered",
-  originUrl: "https://github.com/o/clawsweeper.git",
+  originUrl: "https://github.com/o/aurosweeper.git",
 };
 
 function harness() {
@@ -125,7 +125,7 @@ describe("registered project catalog", () => {
     expect(listener).toHaveBeenCalledTimes(3);
     expect(h.store.snapshot).toMatchObject({ result: null, ready: false });
     expect(h.store.snapshot.error).toEqual(new Error("catalog unavailable"));
-    const replacement = { ...project, originUrl: "https://github.com/replacement/clawsweeper.git" };
+    const replacement = { ...project, originUrl: "https://github.com/replacement/aurosweeper.git" };
     await h.replace([replacement]);
     expect(h.store.snapshot.result?.projects).toEqual([replacement]);
     expect(h.store.snapshot.error).toBeNull();

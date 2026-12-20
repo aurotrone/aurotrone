@@ -1,4 +1,4 @@
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import createDOMPurify from "dompurify";
 import frameScriptUrl from "./frame.js?url&no-inline";
 import peleScriptUrl from "./pele-script-url.ts";

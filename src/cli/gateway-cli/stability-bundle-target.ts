@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
 export function normalizeStabilityBundleTarget(raw: unknown): string | null {
   if (raw === undefined || raw === false) {

@@ -30,7 +30,7 @@ export function memberSourceCase(name: (typeof memberSourceCases)[number]) {
     peerKey: `iroh:${"ab".repeat(32)}`,
     accountId: "guest-account",
     role: "guest",
-    authority: { clawId: "claw", rootPub: "root", listedSeq: 1 },
+    authority: { auroId: "auro", rootPub: "root", listedSeq: 1 },
   } satisfies OIdTunnelPrincipal;
   const role = {
     sessions: { others: "view" as const },

@@ -1,4 +1,4 @@
-import { reduceSessionProjection } from "@o/gateway-client/browser";
+import { reduceSessionProjection } from "@aurotrone/gateway-client/browser";
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { missingScopeErrorShape } from "../../../../packages/gateway-protocol/src/schema/error-codes.js";

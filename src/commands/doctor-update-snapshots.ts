@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { formatByteSize } from "@o/normalization-core";
+import { formatByteSize } from "@aurotrone/normalization-core";
 import type { HealthFinding } from "../flows/health-checks.js";
 import { hasErrnoCode } from "../infra/errno.js";
 import { resolveOPackageRoot } from "../infra/o-root.js";

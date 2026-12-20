@@ -1,5 +1,5 @@
-import { normalizeModelCatalogProviderRows } from "@o/model-catalog-core/model-catalog-normalize";
-import type { ModelCatalogProvider } from "@o/model-catalog-core/model-catalog-types";
+import { normalizeModelCatalogProviderRows } from "@aurotrone/model-catalog-core/model-catalog-normalize";
+import type { ModelCatalogProvider } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { assert, describe, expect, it } from "vitest";
 import { resolveCatalogOwnedModelCompat } from "../agents/model-thinking-compat.js";
 import type { ModelProviderConfig } from "../config/types.models.js";

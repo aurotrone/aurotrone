@@ -14,8 +14,8 @@ Adds agent-callable tools. Adds web search provider support.
 
 ## Distribution
 
-- Package: `@o/tavily-plugin`
-- Install route: npm or ClawHub: `@o/tavily-plugin`
+- Package: `@aurotrone/tavily-plugin`
+- Install route: npm or AuroHub: `@aurotrone/tavily-plugin`
 
 ## Surface
 

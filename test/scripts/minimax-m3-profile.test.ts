@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { getAiTransportHost } from "@o/ai";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { getAiTransportHost } from "@aurotrone/ai";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { parseAgentProfileV2Yaml } from "agentprofiles";
 import { afterEach, assert, expect, it, vi } from "vitest";
 import { resolveAgentReasoningOption } from "../../packages/agent-core/src/reasoning.js";

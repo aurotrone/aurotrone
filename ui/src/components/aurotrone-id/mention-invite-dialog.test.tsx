@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { setImmediate as nextTurn } from "node:timers/promises";
-import type { UsersMentionableResult } from "@o/gateway-protocol";
+import type { UsersMentionableResult } from "@aurotrone/gateway-protocol";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { formatEd25519PublicKey } from "../../../../packages/o-id-protocol/src/index.ts";
@@ -65,10 +65,10 @@ const ready = (label: string) => waitForSolid(() => expect(button(label)?.disabl
 
 async function inviteDana() {
   const expiresAt = Math.floor(Date.now() / 1000) + 3600;
-  const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner("claw-1")).publicKey);
+  const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner("auro-1")).publicKey);
   const link = {
     linked: true,
-    clawId: "claw-1",
+    auroId: "auro-1",
     rootPub: "ed25519:root",
     ownerDevices: [{ devicePub: own, label: "This browser", peerKeys: [], approvedBy: "root" }],
     roles: [
@@ -88,7 +88,7 @@ async function inviteDana() {
   const registered = {
     inviteId: "invite-dana",
     email: "dana@example.test",
-    url: "https://claw.example.test/join#secret",
+    url: "https://auro.example.test/join#secret",
     expiresAt,
     profileId: "placeholder-dana",
   };
@@ -147,7 +147,7 @@ it("shares the registered link while lookup is pending or failed and retries wit
   await ready("Retry");
   expect(copy()?.disabled).toBe(false);
   expect(document.querySelector(".ocid-access__url")?.textContent).toBe(
-    "https://claw.example.test/join#secret",
+    "https://auro.example.test/join#secret",
   );
   const expiry = new Date(registered.expiresAt * 1000).toLocaleDateString("en", {
     month: "short",
@@ -318,10 +318,10 @@ it("uses one eligibility check when Mention them starts", async () => {
 });
 
 it("defaults to a role that sees only the sessions it is invited into", async () => {
-  const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner("claw-1")).publicKey);
+  const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner("auro-1")).publicKey);
   const link = {
     linked: true,
-    clawId: "claw-1",
+    auroId: "auro-1",
     rootPub: "ed25519:root",
     ownerDevices: [{ devicePub: own, label: "This browser", peerKeys: [], approvedBy: "root" }],
     roles: [
@@ -350,10 +350,10 @@ it("defaults to a role that sees only the sessions it is invited into", async ()
 });
 
 it("asks before inviting an email that already belongs to a member", async () => {
-  const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner("claw-1")).publicKey);
+  const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner("auro-1")).publicKey);
   const link = {
     linked: true,
-    clawId: "claw-1",
+    auroId: "auro-1",
     rootPub: "ed25519:root",
     ownerDevices: [{ devicePub: own, label: "This browser", peerKeys: [], approvedBy: "root" }],
     roles: [
@@ -392,10 +392,10 @@ it("asks before inviting an email that already belongs to a member", async () =>
 });
 
 it("offers only roles that can reach the mentioned session", async () => {
-  const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner("claw-1")).publicKey);
+  const own = formatEd25519PublicKey((await ensureOwnerDeviceSigner("auro-1")).publicKey);
   const link = {
     linked: true,
-    clawId: "claw-1",
+    auroId: "auro-1",
     rootPub: "ed25519:root",
     ownerDevices: [{ devicePub: own, label: "This browser", peerKeys: [], approvedBy: "root" }],
     roles: [
@@ -419,14 +419,14 @@ it("offers only roles that can reach the mentioned session", async () => {
 it("uses the v2 membership head and resolves the Gateway's placeholder without an owner signing key", async () => {
   const request = vi.fn(async (method: string, params?: Record<string, unknown>) => {
     if (method === "oId.status") {
-      return { link: { linked: true, clawId: "claw-2" } };
+      return { link: { linked: true, auroId: "auro-2" } };
     }
     if (method !== "oId.membership") {
       throw new Error("Unexpected legacy call");
     }
     return params?.action === "list"
       ? {
-          clawId: "claw-2",
+          auroId: "auro-2",
           role: "owner",
           members: [],
           invites: [],
@@ -442,7 +442,7 @@ it("uses the v2 membership head and resolves the Gateway's placeholder without a
             },
           ],
         }
-      : { url: "https://claw.test/join#synthetic", inviteId: "new", profileId: "profile-a" };
+      : { url: "https://auro.test/join#synthetic", inviteId: "new", profileId: "profile-a" };
   });
   const client = { request } as unknown as GatewayBrowserClient;
   const resolvePerson = vi.fn(async () => ({
@@ -478,16 +478,16 @@ it("checks a v2 invitation against the membership inventory after People changes
   let invites: unknown[] = [];
   const request = vi.fn(async (method: string, params?: Record<string, unknown>) => {
     if (method === "oId.status") {
-      return { link: { linked: true, clawId: "claw-2" } };
+      return { link: { linked: true, auroId: "auro-2" } };
     }
     if (method !== "oId.membership") {
       throw new Error("Unexpected legacy call");
     }
     if (params?.action !== "list") {
-      return { url: "https://claw.test/join#synthetic", inviteId: "new", profileId: "profile-a" };
+      return { url: "https://auro.test/join#synthetic", inviteId: "new", profileId: "profile-a" };
     }
     return {
-      clawId: "claw-2",
+      auroId: "auro-2",
       role: "owner",
       members: [],
       invites,
@@ -546,13 +546,13 @@ it("refreshes a stale v2 membership head and waits for another confirmed submiss
   const invites: unknown[] = [];
   const request = vi.fn(async (method: string, params?: Record<string, unknown>) => {
     if (method === "oId.status") {
-      return { link: { linked: true, clawId: "claw-2" } };
+      return { link: { linked: true, auroId: "auro-2" } };
     }
     if (method !== "oId.membership") {
       throw new Error("Unexpected legacy call");
     }
     if (params?.action === "list") {
-      return { clawId: "claw-2", role: "owner", members: [], invites: [], ...inventory };
+      return { auroId: "auro-2", role: "owner", members: [], invites: [], ...inventory };
     }
     invites.push(params);
     if (params?.revision === 8) {
@@ -561,7 +561,7 @@ it("refreshes a stale v2 membership head and waits for another confirmed submiss
         code: "membership_changed",
       });
     }
-    return { url: "https://claw.test/join#synthetic", inviteId: "new", profileId: "profile-a" };
+    return { url: "https://auro.test/join#synthetic", inviteId: "new", profileId: "profile-a" };
   });
   const client = { request } as unknown as GatewayBrowserClient;
   void showMentionInviteDialog({

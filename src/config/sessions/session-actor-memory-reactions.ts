@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionActorMemoryReaction } from "./session-actor-memory-collaboration-state.js";
 import {
   resolveSessionActorMemoryWindow,

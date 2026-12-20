@@ -5,7 +5,7 @@ Put plugin-specific instructions in the owning plugin. For contributor and
 maintainer workflows, follow [skill ownership](../.agents/skills/AGENTS.md).
 
 - For a new skill, explain what users gain by having it available before
-  they install anything from ClawHub.
+  they install anything from AuroHub.
 - Check examples from a workspace outside the repository. Quote helper paths
   under `{baseDir}` so they work when the installation path contains spaces.
 - Treat `requires` as an eligibility filter. Before adding a requirement,

@@ -55,10 +55,10 @@ function fixture(dependencies?: Record<string, string>) {
   });
   writeJson(root, "dist/build-info.json", { commit, buildId: "fixture" });
   writeJson(root, "scripts/lib/official-external-plugin-catalog.json", {
-    entries: [{ name: "@o/codex" }, { name: "@o/extra" }],
+    entries: [{ name: "@aurotrone/codex" }, { name: "@aurotrone/extra" }],
   });
   for (const id of ["codex", "extra"]) {
-    writeJson(root, `extensions/${id}/package.json`, { name: `@o/${id}` });
+    writeJson(root, `extensions/${id}/package.json`, { name: `@aurotrone/${id}` });
     writePlugin(root, id);
   }
   return { root, commit };
@@ -221,7 +221,7 @@ it("lets a desktop stage only Codex without requiring other plugins' builds", ()
 it.each([false, true])("excludes core dependencies from the 300 MiB budget (%s)", (inCore) => {
   const { root } = fixture(inCore ? { large: "1.0.0" } : undefined);
   writeJson(root, "extensions/extra/package.json", {
-    name: "@o/extra",
+    name: "@aurotrone/extra",
     dependencies: { large: "1.0.0" },
   });
   writeJson(root, "node_modules/large/package.json", {});

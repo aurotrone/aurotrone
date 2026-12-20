@@ -15,7 +15,7 @@ const steps = {
   tested: ["qa_lab", "Record tested revision"],
   harness: ["qa_lab", "Prepare trusted QA harness"],
   baseline: ["source_performance", "Fetch previous source performance baseline"],
-  prepare: ["publish", "Prepare clawgrit report commit"],
+  prepare: ["publish", "Prepare aurogrit report commit"],
 } as const;
 
 function performanceRun(
@@ -154,7 +154,7 @@ posixIt(
     expect(report.githubOutput).toContain("already_published=true\n");
     expect(report.githubOutput).toContain("ready=true\n");
     expect(report.githubOutput).not.toContain("report_commit=");
-    expect(report.githubSummary).toContain("### Clawgrit report already published");
+    expect(report.githubSummary).toContain("### Aurogrit report already published");
     expect(report.commands.some(({ args }) => args[0] === "commit")).toBe(false);
     expect(
       report.commands.every(

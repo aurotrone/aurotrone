@@ -2,8 +2,8 @@ import {
   DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS,
   GatewayProtocolClient,
   type GatewayProtocolSocketHandlers,
-} from "@o/gateway-client/browser";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client/browser";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it, vi } from "vitest";
 // @vitest-environment node
 import { SIDEBAR_SESSION_ROSTER_LIMIT } from "../../../../src/shared/session-list-limits.ts";
@@ -260,20 +260,20 @@ it("lets a queued foreground refresh supersede bootstrap during profile hydratio
 });
 
 it("uses the selected agent before a session key is available", async () => {
-  const result = sessionsResult([row("agent:roboclaw:dashboard:one")], 1);
+  const result = sessionsResult([row("agent:roboauro:dashboard:one")], 1);
   const request = requestFor(
     () => ({ subscribed: true }),
     () => result,
   );
-  const h = connection(request as unknown as GatewayBrowserClient["request"], "roboclaw", {
+  const h = connection(request as unknown as GatewayBrowserClient["request"], "roboauro", {
     sessionKey: "",
-    assistantAgentId: "roboclaw",
+    assistantAgentId: "roboauro",
   });
   const { sessions, client } = h;
   h.update({ client, phase: "connected" });
 
-  await waitForFast(() => expectList(request, { agentId: "roboclaw", includeDerivedTitles: true }));
-  await waitForFast(() => expect(sessions.state.agentId).toBe("roboclaw"));
+  await waitForFast(() => expectList(request, { agentId: "roboauro", includeDerivedTitles: true }));
+  await waitForFast(() => expect(sessions.state.agentId).toBe("roboauro"));
   expect(sessions.state.result).toStrictEqual(result);
 });
 

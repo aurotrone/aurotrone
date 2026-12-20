@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { resolveAgentEntry } from "../../agents/agent-scope-config.js";
 import { resolveModelProviderAuthConfig } from "../../agents/model-auth-provider-route.js";
 import { buildAllowedModelSet } from "../../agents/model-selection-shared.js";

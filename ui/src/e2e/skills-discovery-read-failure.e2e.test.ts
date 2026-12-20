@@ -24,7 +24,7 @@ suite.define(() => {
       await searching.waitFor();
       await gateway.resolveDeferred("skills.search");
       await searching.waitFor({ state: "hidden" });
-      const emptyClaim = page.getByText("No skills yet. Search ClawHub to add one.", {
+      const emptyClaim = page.getByText("No skills yet. Search AuroHub to add one.", {
         exact: true,
       });
       expect(await emptyClaim.count()).toBe(0);

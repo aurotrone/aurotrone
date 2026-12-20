@@ -1,4 +1,4 @@
-import { isValidAgentId } from "@o/normalization-core/agent-id";
+import { isValidAgentId } from "@aurotrone/normalization-core/agent-id";
 
 export function isTelegramGroupDeliveryAddress(
   channel: string | undefined,

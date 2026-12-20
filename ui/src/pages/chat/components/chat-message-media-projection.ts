@@ -1,4 +1,4 @@
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import { t } from "../../../i18n/index.ts";
 import { registerChatComposerEnglish } from "../../../i18n/locales/en-chat-composer.ts";
 import { registerChatMediaEnglish } from "../../../i18n/locales/en-chat-media.ts";
@@ -132,7 +132,7 @@ export function projectMessageMedia(message: unknown, content: readonly MessageC
       }
       continue;
     }
-    if (item.type === "clawhub" && item.kind === "plugin" && item.loadOn === "interaction") {
+    if (item.type === "aurohub" && item.kind === "plugin" && item.loadOn === "interaction") {
       orderedContent.push(item);
       continue;
     }

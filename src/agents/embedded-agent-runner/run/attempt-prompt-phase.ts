@@ -1,4 +1,4 @@
-import { resolveMaxTokensParam } from "@o/ai/transports";
+import { resolveMaxTokensParam } from "@aurotrone/ai/transports";
 import { scheduledNoticePrompt } from "../../../infra/scheduled-notice.js";
 import {
   mergeAgentRunAttemptTerminal,

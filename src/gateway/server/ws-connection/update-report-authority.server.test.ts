@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GATEWAY_OWNER_PROFILE_ID } from "../../../../packages/gateway-protocol/src/schema/users.js";
 import { createEnteredGate } from "../../../agents/entered-gate.test-support.js";
@@ -49,7 +49,7 @@ const { updateReportHandler } = await import("../../server-methods/update-report
 
 const runId = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
 
-const issueUrl = "https://github.com/o/o/issues/999999";
+const issueUrl = "https://github.com/aurotrone/aurotrone/issues/999999";
 const createdResponse = { ok: true, payload: { status: "created", url: issueUrl } };
 let stateDir = "";
 
@@ -223,7 +223,7 @@ describe("update report live authority boundary", () => {
           started: true,
           status: 0,
           stdout: Buffer.from(
-            "HTTP/2.0 201 Created\nhttps://github.com/o/o/issues/999999\n",
+            "HTTP/2.0 201 Created\nhttps://github.com/aurotrone/aurotrone/issues/999999\n",
           ),
         };
       });
@@ -288,7 +288,7 @@ describe("update report live authority boundary", () => {
           throw new Error("Missing browser handoff");
         }
         const url = new URL(submitted.payload.fallbackUrl);
-        expect(url.origin + url.pathname).toBe("https://github.com/o/o/issues/new");
+        expect(url.origin + url.pathname).toBe("https://github.com/aurotrone/aurotrone/issues/new");
         expect(url.searchParams.get("body")).toBe(preview.body);
         expect(url.searchParams.get("title")).toBe(preview.title);
       }

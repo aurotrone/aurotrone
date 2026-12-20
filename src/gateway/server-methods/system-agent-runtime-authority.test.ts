@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, expect, it, vi } from "vitest";
 import type { AgentHarness } from "../../agents/harness/types.js";
 import type { ConfigFileSnapshot, OConfig } from "../../config/types.o.js";

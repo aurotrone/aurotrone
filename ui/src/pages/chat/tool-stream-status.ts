@@ -1,8 +1,8 @@
-import { asNullableObjectRecord as readRecord } from "@o/normalization-core/record-coerce";
+import { asNullableObjectRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeNullableString as toTrimmedString,
   normalizeLowercaseStringOrEmpty,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { SessionOperationEvent } from "../../../../packages/gateway-protocol/src/schema/sessions.js";
 import { readContextHandoff } from "../../../../src/shared/context-handoff-fact.js";
 import {

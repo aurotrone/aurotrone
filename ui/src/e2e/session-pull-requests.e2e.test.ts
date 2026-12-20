@@ -63,7 +63,7 @@ suite.define(() => {
                 owner: "aurotrone",
                 repo: "aurotrone",
                 title: "Synthetic subscription recovery",
-                url: "https://github.com/o/o/pull/123",
+                url: "https://github.com/aurotrone/aurotrone/pull/123",
                 state: "open",
               },
             ],

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { ProviderAuthPersistenceError } from "@o/normalization-core/error-coercion";
+import { ProviderAuthPersistenceError } from "@aurotrone/normalization-core/error-coercion";
 import { persistAuthProfileBatch } from "../agents/auth-profiles.js";
 import { OAUTH_REFRESH_LOCK_OPTIONS } from "../agents/auth-profiles/constants.js";
 import { resolveStateDir } from "../config/paths.js";

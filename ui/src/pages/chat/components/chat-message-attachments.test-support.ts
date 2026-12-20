@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, vi } from "vitest";
 import { createAssistantAudioMessage, type TestMessage } from "./chat-message.test-support.ts";
 

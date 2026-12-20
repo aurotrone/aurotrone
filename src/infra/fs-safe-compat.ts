@@ -1,11 +1,11 @@
-import type { ExactIdentityReceipt } from "@o/fs-safe/durability";
-import type { Root as FsSafeRoot } from "@o/fs-safe/root";
-import type { FileStore as FsSafeFileStore } from "@o/fs-safe/store";
+import type { ExactIdentityReceipt } from "@aurotrone/fs-safe/durability";
+import type { Root as FsSafeRoot } from "@aurotrone/fs-safe/root";
+import type { FileStore as FsSafeFileStore } from "@aurotrone/fs-safe/store";
 import {
   tempWorkspace as fsSafeTempWorkspace,
   withTempWorkspace as fsSafeWithTempWorkspace,
   type TempWorkspace as FsSafeTempWorkspace,
-} from "@o/fs-safe/temp";
+} from "@aurotrone/fs-safe/temp";
 
 export type LegacyNonBlockingReadOption = {
   /** @deprecated Omit this hint; safe reads always use nonblocking admission where supported. */

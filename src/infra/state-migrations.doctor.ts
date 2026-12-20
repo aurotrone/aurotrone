@@ -1,9 +1,9 @@
 import { lstatSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { listAgentIds } from "../agents/agent-scope-config.js";
 import {
   discardLegacyRegistryWorktrees,

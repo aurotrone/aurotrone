@@ -1,15 +1,15 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { OwnerAndDaclResult, WindowsAccessControlEntry } from "@o/fs-safe/permissions";
+import type { OwnerAndDaclResult, WindowsAccessControlEntry } from "@aurotrone/fs-safe/permissions";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createWindowsAllowEntry } from "../test-utils/windows-acl.test-support.js";
 
 const inspections = vi.hoisted(() => ({
-  batch: vi.fn<typeof import("@o/fs-safe/permissions").readOwnerAndDaclBatch>(),
+  batch: vi.fn<typeof import("@aurotrone/fs-safe/permissions").readOwnerAndDaclBatch>(),
 }));
-vi.mock("@o/fs-safe/permissions", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/permissions")>()),
+vi.mock("@aurotrone/fs-safe/permissions", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/permissions")>()),
   readOwnerAndDaclBatch: inspections.batch,
 }));
 

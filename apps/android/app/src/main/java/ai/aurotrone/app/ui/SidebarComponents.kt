@@ -4,7 +4,7 @@ import ai.o.app.R
 import ai.o.app.chat.ChatSessionEntry
 import ai.o.app.chat.isSessionRunActive
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.sessionColor
 import ai.o.app.ui.design.sessionColorStripe
 import androidx.compose.foundation.background
@@ -109,7 +109,7 @@ internal fun SidebarSearchField(
         focusedContainerColor = palette.elevated,
         unfocusedContainerColor = palette.elevated,
         cursorColor = palette.text,
-        focusedBorderColor = ClawTheme.colors.primary,
+        focusedBorderColor = AuroTheme.colors.primary,
         unfocusedBorderColor = palette.hairline,
         focusedLabelColor = palette.text,
         unfocusedLabelColor = palette.muted,
@@ -129,7 +129,7 @@ internal fun SidebarSectionTitle(
 ) {
   Text(
     text = label,
-    style = ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
+    style = AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
     color = palette.muted,
     modifier = modifier.semantics { heading() }.padding(horizontal = 12.dp, vertical = 6.dp),
     maxLines = 1,
@@ -180,7 +180,7 @@ internal fun SidebarCollapsibleHeader(
     iconContent?.invoke()
     Text(
       text = label,
-      style = ClawTheme.type.body,
+      style = AuroTheme.type.body,
       color = palette.text,
       modifier = Modifier.weight(1f),
       maxLines = 1,
@@ -203,7 +203,7 @@ internal fun SidebarActionRow(
     Spacer(modifier = Modifier.size(28.dp))
     Text(
       text = label,
-      style = ClawTheme.type.body,
+      style = AuroTheme.type.body,
       color = palette.muted,
       modifier = Modifier.weight(1f),
       maxLines = 1,
@@ -244,7 +244,7 @@ internal fun SidebarNavigationRow(
         ) {
           Text(
             text = destination.localizedLabel(),
-            style = ClawTheme.type.body,
+            style = AuroTheme.type.body,
             modifier = Modifier.weight(1f),
             maxLines = 1,
           )
@@ -342,14 +342,14 @@ internal fun SidebarSessionActivityIndicator(
         imageVector = if (failed) Icons.Default.ErrorOutline else Icons.Default.HourglassEmpty,
         contentDescription = if (failed) nativeString("Run failed") else nativeString("Queued"),
         modifier = Modifier.size(if (failed) 16.dp else 15.dp),
-        tint = if (failed) ClawTheme.colors.danger else palette.muted,
+        tint = if (failed) AuroTheme.colors.danger else palette.muted,
       )
     }
 
     SidebarSessionActivity.Running -> {
       CircularProgressIndicator(
         modifier = Modifier.size(15.dp).clearAndSetSemantics { stateDescription = nativeString("Working") },
-        color = ClawTheme.colors.primary,
+        color = AuroTheme.colors.primary,
         strokeWidth = 2.dp,
       )
     }
@@ -360,7 +360,7 @@ internal fun SidebarSessionActivityIndicator(
           Modifier
             .size(7.dp)
             .clip(CircleShape)
-            .background(ClawTheme.colors.primary)
+            .background(AuroTheme.colors.primary)
             .clearAndSetSemantics { stateDescription = nativeString("Needs attention") },
       )
     }
@@ -403,7 +403,7 @@ internal fun SidebarSessionRow(
     selected = selected,
     stateDescription = sessionStateDescription,
     palette = palette,
-    stripeColor = ClawTheme.colors.sessionColor(session.color),
+    stripeColor = AuroTheme.colors.sessionColor(session.color),
     onClick = onClick,
     dragKey = session.key,
     onDragCommit = onDragCommit,
@@ -413,14 +413,14 @@ internal fun SidebarSessionRow(
     Column(modifier = Modifier.weight(1f)) {
       Text(
         text = sessionPresentationTitle(session) { session.key },
-        style = ClawTheme.type.body,
+        style = AuroTheme.type.body,
         color = palette.text,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
       Text(
         text = attention?.status ?: sessionListSubtitle(session, fallback = sessionSourceLabel(session.key), activeRunLabel = sessionStateDescription),
-        style = ClawTheme.type.caption,
+        style = AuroTheme.type.caption,
         color = palette.muted,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -463,7 +463,7 @@ private fun SidebarSessionChildrenToggle(
     if (!children.expanded) {
       children.collapsedActivity?.let { SidebarSessionActivityIndicator(activity = it, palette = palette) }
     }
-    Text(text = children.count.toString(), style = ClawTheme.type.caption, color = palette.muted)
+    Text(text = children.count.toString(), style = AuroTheme.type.caption, color = palette.muted)
     Icon(
       imageVector = if (children.expanded) Icons.Default.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
       contentDescription =
@@ -606,7 +606,7 @@ private fun SidebarRowDrag(
     content(visualDragging, dragModifier)
     if (visualDragging) {
       HorizontalDivider(
-        color = ClawTheme.colors.primary,
+        color = AuroTheme.colors.primary,
         thickness = 2.dp,
         modifier = Modifier.align(if (dragOffset < 0f) Alignment.TopCenter else Alignment.BottomCenter),
       )

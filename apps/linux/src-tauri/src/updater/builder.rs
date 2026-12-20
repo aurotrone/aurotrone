@@ -4,10 +4,10 @@ use tauri_plugin_updater::{UpdaterBuilder, UpdaterExt};
 #[cfg(target_os = "macos")]
 // Test desktop builds need a channel that Linux-only releases never replace.
 const DESKTOP_TEST_UPDATE_ENDPOINT: &str =
-    "https://github.com/o/o/releases/download/desktop-test/latest-desktop-test.json";
+    "https://github.com/aurotrone/aurotrone/releases/download/desktop-test/latest-desktop-test.json";
 #[cfg(target_os = "windows")]
 const WINDOWS_UPDATE_ENDPOINT: &str =
-    "https://github.com/o/o/releases/download/windows-stable/latest-windows.json";
+    "https://github.com/aurotrone/aurotrone/releases/download/windows-stable/latest-windows.json";
 
 fn calendar_release_key(version: &str) -> Option<(u64, u64, u64, u8, u64)> {
     // Keep recognition and safe integer bounds aligned with scripts/lib/release-version.mjs.

@@ -46,7 +46,7 @@ vi.mock("../plugins/bundled-sources.js", () => ({
 const installers = vi.hoisted(() => ({
   npm: vi.fn<(params: NpmSpecInstallCall) => Promise<unknown>>(),
   archive: vi.fn<(params: NpmPackInstallCall) => Promise<unknown>>(),
-  clawhub: vi.fn<(params: ClawHubInstallCall) => Promise<unknown>>(),
+  aurohub: vi.fn<(params: AuroHubInstallCall) => Promise<unknown>>(),
 }));
 const runCommandWithTimeout = vi.hoisted(() => vi.fn());
 vi.mock("../process/exec.js", async (importOriginal) => ({
@@ -59,23 +59,23 @@ vi.mock("../plugins/install.js", () => ({
   installPluginFromNpmPackArchive: installers.archive,
 }));
 
-// mock-isolation: beta-channel tag selection reads ClawHub; offline keeps the @beta attempt.
-const fetchClawHubPackageDetail = vi.hoisted(() =>
+// mock-isolation: beta-channel tag selection reads AuroHub; offline keeps the @beta attempt.
+const fetchAuroHubPackageDetail = vi.hoisted(() =>
   vi.fn(() => Promise.reject(new Error("offline"))),
 );
-vi.mock("../infra/clawhub-packages.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail,
+vi.mock("../infra/aurohub-packages.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail,
 }));
 // mock-isolation: package lookup and installation use fixtures instead of the live registry.
-vi.mock("../plugins/clawhub.js", () => ({
-  CLAWHUB_INSTALL_ERROR_CODE: {
+vi.mock("../plugins/aurohub.js", () => ({
+  AUROHUB_INSTALL_ERROR_CODE: {
     PACKAGE_NOT_FOUND: "package_not_found",
     VERSION_NOT_FOUND: "version_not_found",
     ARTIFACT_UNAVAILABLE: "artifact_unavailable",
     ARTIFACT_DOWNLOAD_UNAVAILABLE: "artifact_download_unavailable",
   },
-  installPluginFromClawHub: installers.clawhub,
+  installPluginFromAuroHub: installers.aurohub,
 }));
 
 const enablePluginInConfig = vi.hoisted(() =>
@@ -142,8 +142,8 @@ import { ensureChannelSetupPluginInstalled } from "./channel-setup/plugin-instal
 import { ensureOnboardingPluginInstalled } from "./onboarding-plugin-install.js";
 import {
   bundledDirectory,
-  type ClawHubInstallCall,
-  clawHubRecord,
+  type AuroHubInstallCall,
+  auroHubRecord,
   firstCall,
   type InstallChoice,
   installEntry,
@@ -172,8 +172,8 @@ function choose(
   return { select: vi.fn(async () => choice), ...prompts } as never;
 }
 
-function clawHubPrompter(confirm = vi.fn(async () => true)) {
-  return choose("clawhub", { confirm, note: vi.fn(async () => {}), progress: progress() });
+function auroHubPrompter(confirm = vi.fn(async () => true)) {
+  return choose("aurohub", { confirm, note: vi.fn(async () => {}), progress: progress() });
 }
 
 function installOverrides(...entries: Array<[string, string]>) {
@@ -198,7 +198,7 @@ function installRecord() {
 }
 
 type ConsentScenario = {
-  source: "npm-pack" | "local" | "npm" | "clawhub";
+  source: "npm-pack" | "local" | "npm" | "aurohub";
   accepted?: boolean;
   official?: boolean;
   promptError?: Error;
@@ -249,7 +249,7 @@ describe("ensureOnboardingPluginInstalled", () => {
     const release = createDeferredCore();
     const update = vi.fn();
     const stop = vi.fn();
-    const install = async (params: ClawHubInstallCall) => {
+    const install = async (params: AuroHubInstallCall) => {
       params.logger?.info?.("Downloading demo-plugin\u001b[31m from registry…");
       started.resolve();
       await release.promise;
@@ -282,10 +282,10 @@ describe("ensureOnboardingPluginInstalled", () => {
     ...(["npm-pack", "local"] as const).flatMap((source) =>
       [false, true].map((accepted) => ({ source, accepted })),
     ),
-    { source: "clawhub" },
-    ...(["npm", "clawhub"] as const).map((source) => ({ source, official: true })),
+    { source: "aurohub" },
+    ...(["npm", "aurohub"] as const).map((source) => ({ source, official: true })),
     { source: "local", promptError: new WizardNavigationError("back") },
-    ...(["npm", "clawhub"] as const).map((source) => ({
+    ...(["npm", "aurohub"] as const).map((source) => ({
       source,
       promptError: new Error("capability review guard rejected the operation"),
     })),
@@ -297,19 +297,19 @@ describe("ensureOnboardingPluginInstalled", () => {
       await useArtifactConsent();
       await withTestDir({ prefix: "o-onboarding-consent-" }, async (artifactDir) => {
         const pluginId = official ? "diffs" : "demo-plugin";
-        const packageName = official ? "@o/diffs" : "demo-plugin";
-        const npmSpec = official ? "@o/diffs@1.0.0" : "@example/demo-plugin@1.0.0";
-        const clawhubSpec = `clawhub:${packageName}@1.0.0`;
+        const packageName = official ? "@aurotrone/diffs" : "demo-plugin";
+        const npmSpec = official ? "@aurotrone/diffs@1.0.0" : "@example/demo-plugin@1.0.0";
+        const aurohubSpec = `aurohub:${packageName}@1.0.0`;
         const sourceRecord: PersistedPluginInstallRecord | undefined = !official
           ? undefined
           : source === "npm"
             ? { source: "npm", spec: npmSpec, resolvedName: packageName, resolvedSpec: npmSpec }
             : {
-                source: "clawhub",
-                spec: clawhubSpec,
-                clawhubPackage: packageName,
-                clawhubUrl: "https://clawhub.ai",
-                clawhubChannel: "official",
+                source: "aurohub",
+                spec: aurohubSpec,
+                aurohubPackage: packageName,
+                aurohubUrl: "https://aurohub.ai",
+                aurohubChannel: "official",
               };
         createColdPluginFixture({
           rootDir: artifactDir,
@@ -333,16 +333,16 @@ describe("ensureOnboardingPluginInstalled", () => {
             pluginId,
             targetDir: artifactDir,
             version: "1.0.0",
-            ...(source === "clawhub"
-              ? { clawhub: { source: "clawhub", clawhubPackage: packageName } }
+            ...(source === "aurohub"
+              ? { aurohub: { source: "aurohub", aurohubPackage: packageName } }
               : {}),
           };
         };
         if (source === "npm-pack") {
           installOverrides(["demo-plugin", `npm-pack:${path.join(artifactDir, "plugin.tgz")}`]);
           installers.archive.mockImplementationOnce(install);
-        } else if (source === "clawhub") {
-          installers.clawhub.mockImplementationOnce(install);
+        } else if (source === "aurohub") {
+          installers.aurohub.mockImplementationOnce(install);
         } else if (source === "npm") {
           installers.npm.mockImplementationOnce(install);
         }
@@ -368,8 +368,8 @@ describe("ensureOnboardingPluginInstalled", () => {
           installEntry(
             source === "local"
               ? { localPath: artifactDir, npmSpec, defaultChoice: "local" }
-              : source === "clawhub"
-                ? { clawhubSpec }
+              : source === "aurohub"
+                ? { aurohubSpec }
                 : { npmSpec },
             { pluginId },
           ),
@@ -562,14 +562,14 @@ describe("ensureOnboardingPluginInstalled", () => {
     vi.stubEnv("AUROTRONE_NIX_MODE", "1");
     await expect(
       runInstall(
-        installEntry({ npmSpec: "@o/demo-plugin@1.2.3" }, { label: "Demo Provider" }),
+        installEntry({ npmSpec: "@aurotrone/demo-plugin@1.2.3" }, { label: "Demo Provider" }),
         choose("npm", { progress: vi.fn() }),
         { promptInstall: false },
       ),
     ).rejects.toThrow("AUROTRONE_NIX_MODE=1");
 
     expect(installers.npm).not.toHaveBeenCalled();
-    expect(installers.clawhub).not.toHaveBeenCalled();
+    expect(installers.aurohub).not.toHaveBeenCalled();
     expect(enablePluginInConfig).not.toHaveBeenCalled();
   });
 
@@ -577,7 +577,7 @@ describe("ensureOnboardingPluginInstalled", () => {
     "uses a guarded %s override without catalog trust",
     async (kind) => {
       const archivePath = path.resolve("tmp/demo-plugin.tgz");
-      const spec = "@o/demo-plugin@2026.5.8";
+      const spec = "@aurotrone/demo-plugin@2026.5.8";
       const cfg = installPolicyConfig();
       installOverrides(
         ["other-plugin", "npm:@demo/other@1.0.0"],
@@ -637,52 +637,52 @@ describe("ensureOnboardingPluginInstalled", () => {
     },
   );
 
-  it("opens the source menu without waiting on ClawHub", async () => {
+  it("opens the source menu without waiting on AuroHub", async () => {
     const select = vi.fn(async (_input: InstallPrompt) => "skip");
     const cfg = { update: { channel: "beta" as const } };
-    const entry = installEntry({ clawhubSpec: "clawhub:demo-plugin" });
+    const entry = installEntry({ aurohubSpec: "aurohub:demo-plugin" });
     const result = await runInstall(entry, { select } as never, { cfg });
     expect(result.status).toBe("skipped");
     expect(select).toHaveBeenCalledOnce();
-    expect(fetchClawHubPackageDetail).not.toHaveBeenCalled();
+    expect(fetchAuroHubPackageDetail).not.toHaveBeenCalled();
   });
 
-  it("installs from npm without contacting ClawHub", async () => {
+  it("installs from npm without contacting AuroHub", async () => {
     installers.npm.mockResolvedValue(installedPlugin({ version: "1.2.3" }));
     const result = await runInstall(
-      installEntry({ npmSpec: "@demo/plugin@1.2.3", clawhubSpec: "clawhub:demo-plugin" }),
+      installEntry({ npmSpec: "@demo/plugin@1.2.3", aurohubSpec: "aurohub:demo-plugin" }),
       { note: vi.fn(), progress: progress() } as never,
       { cfg: { update: { channel: "beta" as const } }, promptInstall: false },
     );
     expect(result.status).toBe("installed");
-    expect(fetchClawHubPackageDetail).not.toHaveBeenCalled();
+    expect(fetchAuroHubPackageDetail).not.toHaveBeenCalled();
   });
 
-  it("retries the operator ClawHub selector when no beta release is published", async () => {
-    const spec = "clawhub:demo-plugin@latest";
-    installers.clawhub
+  it("retries the operator AuroHub selector when no beta release is published", async () => {
+    const spec = "aurohub:demo-plugin@latest";
+    installers.aurohub
       .mockResolvedValueOnce({
         ok: false,
         code: "version_not_found",
-        error: "Version not found on ClawHub: demo-plugin@beta.",
+        error: "Version not found on AuroHub: demo-plugin@beta.",
       })
       .mockResolvedValue(
         installedPlugin({
           version: "2026.5.2",
           packageName: "demo-plugin",
-          clawhub: clawHubRecord(),
+          aurohub: auroHubRecord(),
         }),
       );
     const note = vi.fn();
 
     await runInstall(
-      installEntry({ clawhubSpec: spec, defaultChoice: "clawhub" }, { label: "Demo Provider" }),
-      choose("clawhub", { note, progress: progress() }),
+      installEntry({ aurohubSpec: spec, defaultChoice: "aurohub" }, { label: "Demo Provider" }),
+      choose("aurohub", { note, progress: progress() }),
       { cfg: { update: { channel: "beta" } } },
     );
 
-    const calls = installers.clawhub.mock.calls;
-    expect(calls[0]?.[0]?.spec).toBe("clawhub:demo-plugin@beta");
+    const calls = installers.aurohub.mock.calls;
+    expect(calls[0]?.[0]?.spec).toBe("aurohub:demo-plugin@beta");
     expect(calls[1]?.[0]?.spec).toBe(spec);
     expect(note).not.toHaveBeenCalledWith(
       expect.stringContaining("release is published"),
@@ -759,7 +759,7 @@ describe("ensureOnboardingPluginInstalled", () => {
     const update = vi.fn();
 
     const result = await runInstall(
-      installEntry({ npmSpec: "@o/codex@beta" }, { pluginId: "codex", label: "Codex" }),
+      installEntry({ npmSpec: "@aurotrone/codex@beta" }, { pluginId: "codex", label: "Codex" }),
       choose("npm", { progress: progress(update, stop) }),
       { runtime: { log } as never },
     );
@@ -833,9 +833,9 @@ describe("ensureOnboardingPluginInstalled", () => {
     );
   });
 
-  it("uses the declared ClawHub secondary when npm is absent on official beta core", async () => {
+  it("uses the declared AuroHub secondary when npm is absent on official beta core", async () => {
     const installVersion = "2026.8.1-beta.3";
-    const clawhubSpec = "clawhub:demo-plugin";
+    const aurohubSpec = "aurohub:demo-plugin";
     coreVersion.value = installVersion;
     runCommandWithTimeout
       .mockResolvedValueOnce({ code: 1, stdout: "", stderr: "npm error code E404" })
@@ -843,14 +843,14 @@ describe("ensureOnboardingPluginInstalled", () => {
     installers.npm.mockResolvedValueOnce({
       ok: false,
       code: "npm_package_not_found",
-      error: "npm artifact absent: @o/demo-plugin@latest",
+      error: "npm artifact absent: @aurotrone/demo-plugin@latest",
     });
-    installers.clawhub.mockResolvedValueOnce(
+    installers.aurohub.mockResolvedValueOnce(
       installedPlugin({
         version: installVersion,
-        clawhub: {
-          source: "clawhub",
-          clawhubPackage: "demo-plugin",
+        aurohub: {
+          source: "aurohub",
+          aurohubPackage: "demo-plugin",
           version: installVersion,
         },
       }),
@@ -858,46 +858,46 @@ describe("ensureOnboardingPluginInstalled", () => {
 
     const result = await runInstall(
       installEntry(
-        { clawhubSpec, npmSpec: "@o/demo-plugin", defaultChoice: "clawhub" },
+        { aurohubSpec, npmSpec: "@aurotrone/demo-plugin", defaultChoice: "aurohub" },
         { trustedSourceLinkedOfficialInstall: true },
       ),
-      clawHubPrompter(),
+      auroHubPrompter(),
       { promptInstall: false },
     );
 
     const npmCalls = installers.npm.mock.calls;
-    expect(npmCalls.map(([call]) => call.spec)).toEqual(["@o/demo-plugin@latest"]);
+    expect(npmCalls.map(([call]) => call.spec)).toEqual(["@aurotrone/demo-plugin@latest"]);
     expect(npmCall().expectedPluginId).toBe("demo-plugin");
-    expect(installers.clawhub).toHaveBeenCalledOnce();
-    const [clawhubCall] = firstCall(installers.clawhub);
-    expect(clawhubCall).toMatchObject({
-      spec: "clawhub:demo-plugin@beta",
+    expect(installers.aurohub).toHaveBeenCalledOnce();
+    const [aurohubCall] = firstCall(installers.aurohub);
+    expect(aurohubCall).toMatchObject({
+      spec: "aurohub:demo-plugin@beta",
       expectedPluginId: "demo-plugin",
     });
     expect(installRecord()).toMatchObject({
-      source: "clawhub",
-      spec: clawhubSpec,
+      source: "aurohub",
+      spec: aurohubSpec,
       version: installVersion,
     });
     expect(result.installed).toBe(true);
   });
 
-  it("does not fall back from ClawHub after integrity refusal", async () => {
-    const error = "ClawHub ClawPack integrity mismatch.";
+  it("does not fall back from AuroHub after integrity refusal", async () => {
+    const error = "AuroHub AuroPack integrity mismatch.";
     const confirm = vi.fn(async () => true);
     const runtimeError = vi.fn();
-    installers.clawhub.mockResolvedValueOnce({
+    installers.aurohub.mockResolvedValueOnce({
       ok: false,
       code: "archive_integrity_mismatch",
       error,
     });
     const result = await runInstall(
       installEntry({
-        clawhubSpec: "clawhub:demo-plugin@2026.5.2",
-        npmSpec: "@o/demo-plugin@2026.5.2",
-        defaultChoice: "clawhub",
+        aurohubSpec: "aurohub:demo-plugin@2026.5.2",
+        npmSpec: "@aurotrone/demo-plugin@2026.5.2",
+        defaultChoice: "aurohub",
       }),
-      clawHubPrompter(confirm),
+      auroHubPrompter(confirm),
       { runtime: { error: runtimeError } as never, promptInstall: true },
     );
     expect(confirm).not.toHaveBeenCalled();
@@ -906,10 +906,10 @@ describe("ensureOnboardingPluginInstalled", () => {
     expect(result).toStrictEqual(notInstalled("failed", { error }));
   });
 
-  it("returns bounded multiline ClawHub failure detail to non-interactive callers", async () => {
+  it("returns bounded multiline AuroHub failure detail to non-interactive callers", async () => {
     const runtimeError = vi.fn();
     const summaryPrefix = "x".repeat(178);
-    installers.clawhub.mockResolvedValueOnce({
+    installers.aurohub.mockResolvedValueOnce({
       ok: false,
       code: "archive_integrity_mismatch",
       error: `Install failed: ${summaryPrefix}🚀tail\tvalue[31m\nsecond\tline\n${"y".repeat(20_000)}`,
@@ -917,10 +917,10 @@ describe("ensureOnboardingPluginInstalled", () => {
 
     const result = await runInstall(
       installEntry({
-        clawhubSpec: "clawhub:demo-plugin@2026.5.2",
-        defaultChoice: "clawhub",
+        aurohubSpec: "aurohub:demo-plugin@2026.5.2",
+        defaultChoice: "aurohub",
       }),
-      clawHubPrompter(),
+      auroHubPrompter(),
       { runtime: { error: runtimeError } as never, promptInstall: false },
     );
 
@@ -1167,7 +1167,7 @@ describe("ensureOnboardingPluginInstalled", () => {
 
       await runInstall(
         installEntry(
-          { npmSpec: "@o/tlon", defaultChoice: "npm" },
+          { npmSpec: "@aurotrone/tlon", defaultChoice: "npm" },
           { pluginId: "tlon", label: "Tlon" },
         ),
         { select } as never,
@@ -1193,7 +1193,7 @@ describe("ensureOnboardingPluginInstalled", () => {
       });
 
       const result = await runInstall(
-        installEntry({ npmSpec: "@o/discord" }, { pluginId: "discord", label: "Discord" }),
+        installEntry({ npmSpec: "@aurotrone/discord" }, { pluginId: "discord", label: "Discord" }),
         choose("local"),
         { promptInstall: false },
       );

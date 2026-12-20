@@ -14,8 +14,8 @@ Aurotrone ACP runtime backend with plugin-owned session and transport management
 
 ## Distribution
 
-- Package: `@o/acpx`
-- Install route: npm or ClawHub: `@o/acpx`
+- Package: `@aurotrone/acpx`
+- Install route: npm or AuroHub: `@aurotrone/acpx`
 
 ## Surface
 

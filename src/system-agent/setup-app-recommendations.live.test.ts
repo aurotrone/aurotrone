@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useLiveTestRuntimeConfig } from "../agents/live-test-helpers.js";
 import { resolveRunWorkspaceDir } from "../agents/workspace-run.js";
@@ -78,7 +78,7 @@ describe("setup app recommendations fixture", () => {
 });
 
 describeLive("setup app recommendations live", () => {
-  it("uses real ClawHub search and OpenAI while rejecting substring traps", async () => {
+  it("uses real AuroHub search and OpenAI while rejecting substring traps", async () => {
     using _ = useLiveTestRuntimeConfig(config);
     let completion: CompleteSetupInferenceResult | undefined;
     vi.spyOn(inference, "completeSetupInference").mockImplementation(async ({ prompt }) => {

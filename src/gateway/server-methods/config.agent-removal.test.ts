@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, expect, it, vi } from "vitest";
 import { resolvePersistCandidateForWrite } from "../../config/io.write-prepare.js";
 import type { OConfig } from "../../config/types.o.js";

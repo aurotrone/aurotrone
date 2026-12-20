@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { normalizeModelCatalog } from "@o/model-catalog-core/model-catalog-normalize";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { normalizeModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-normalize";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it } from "vitest";
 import { buildManifestModelProviderConfig } from "../plugin-sdk/provider-catalog-shared.js";
 

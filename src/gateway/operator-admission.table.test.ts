@@ -1,6 +1,6 @@
 import "../agents/prepared-model-runtime.js";
 import "./server-start.js";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { TurnGrant } from "../agents/admitted-run-operator-authority.types.js";
 import type { OConfig } from "../config/types.o.js";

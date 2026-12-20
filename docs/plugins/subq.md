@@ -30,7 +30,7 @@ supporting release publishes it, use a source checkout containing
 `extensions/subq`, install its dependencies, and build O. The packaged
 plugin declares Aurotrone and Plugin API `2026.10.3` or newer.
 
-After publication, install it with `aurotrone plugins install @o/subq`.
+After publication, install it with `aurotrone plugins install @aurotrone/subq`.
 Create a SubQ API key at [console.subq.ai](https://console.subq.ai/) and store it
 in **Settings → Secrets**. Merge this configuration with your existing settings;
 preserve other entries in `plugins.allow`:

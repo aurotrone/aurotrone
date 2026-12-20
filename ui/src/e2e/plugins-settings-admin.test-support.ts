@@ -19,7 +19,7 @@ export const pluginMethods = [
 export const workboard = {
   id: "workboard",
   name: "Workboard",
-  packageName: "@o/workboard",
+  packageName: "@aurotrone/workboard",
   description: "Plan and track agent-owned work.",
   version: "1.2.3",
   kind: ["productivity"],
@@ -33,7 +33,7 @@ export const workboard = {
 const calendar = {
   id: "calendar",
   name: "Calendar",
-  packageName: "@o/calendar",
+  packageName: "@aurotrone/calendar",
   description: "Coordinate schedules and events.",
   kind: ["productivity"],
   origin: "bundled",
@@ -105,8 +105,8 @@ export const inspection = {
       },
     },
     detail: {
-      origin: "clawhub",
-      packageName: "@o/workboard",
+      origin: "aurohub",
+      packageName: "@aurotrone/workboard",
       author: { handle: "aurotrone", displayName: "Aurotrone" },
       topics: ["planning"],
       updatedAt: 1_788_000_000_000,
@@ -121,7 +121,7 @@ export const inspection = {
       security: {
         status: "clean",
         verdict: "clean",
-        auditUrl: "https://clawhub.ai/o/plugins/workboard/security-audit",
+        auditUrl: "https://aurohub.ai/o/plugins/workboard/security-audit",
       },
     },
   },

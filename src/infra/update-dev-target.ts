@@ -1,6 +1,6 @@
-import { safeParseJson, stableStringify } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { safeParseJson, stableStringify } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 
 const UPDATE_DEV_TARGET_REF_ENV = "AUROTRONE_UPDATE_DEV_TARGET_REF";
 const TRACKED_DEV_TARGET_PREFIX = "o-dev-target:v1:";

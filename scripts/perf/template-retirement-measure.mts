@@ -8,8 +8,8 @@ import path from "node:path";
 import { monitorEventLoopDelay, performance } from "node:perf_hooks";
 import { setTimeout } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
-import { configureFsSafeNative } from "@o/fs-safe/config";
-import { copyTree, createCloneSource, probeTreeClone } from "@o/fs-safe/copy";
+import { configureFsSafeNative } from "@aurotrone/fs-safe/config";
+import { copyTree, createCloneSource, probeTreeClone } from "@aurotrone/fs-safe/copy";
 
 const args = process.argv.slice(2);
 const option = (name: string) => args[args.indexOf(name) + 1];

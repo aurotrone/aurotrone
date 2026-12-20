@@ -5,8 +5,8 @@ import {
   probePathCaseInsensitiveSync,
   resolvePathPrefixSync,
   retainEntryForPublication,
-} from "@o/fs-safe/advanced";
-import { isPathInside } from "@o/fs-safe/path";
+} from "@aurotrone/fs-safe/advanced";
+import { isPathInside } from "@aurotrone/fs-safe/path";
 import { resolveProfileStateDir } from "../cli/profile-utils.js";
 import { inspectLegacyOAuthSidecarsBeforeConfigRecovery } from "../commands/doctor-auth-legacy-paths.js";
 import type { OConfigWithLegacyRoster } from "../config/legacy.roster.js";
@@ -206,7 +206,7 @@ export function resolvePendingLegacyStateDirMigrationPaths(params: {
 
 export function resolveLegacyStateConfigPath(stateDir: string): string {
   const canonical = path.join(stateDir, "aurotrone.json");
-  return fs.existsSync(canonical) ? canonical : path.join(stateDir, "clawdbot.json");
+  return fs.existsSync(canonical) ? canonical : path.join(stateDir, "aurotrone.json");
 }
 
 function renameLegacyPath(source: string, target: string, kind: "directory" | "file") {
@@ -326,14 +326,14 @@ function migrateLegacyStateDirRoot(params: StateDirMigrationParams): StateDirMig
 
 export function hasPendingLegacyConfigFileRename(stateDir: string): boolean {
   return (
-    Boolean(lstatIfPresent(path.join(stateDir, "clawdbot.json"))) &&
+    Boolean(lstatIfPresent(path.join(stateDir, "aurotrone.json"))) &&
     !lstatIfPresent(path.join(stateDir, "aurotrone.json")) &&
-    !lstatIfPresent(path.join(path.dirname(stateDir), ".clawdbot"))
+    !lstatIfPresent(path.join(path.dirname(stateDir), ".aurotrone"))
   );
 }
 
 export function renameLegacyConfigFile(stateDir: string): string[] {
-  const source = path.join(stateDir, "clawdbot.json");
+  const source = path.join(stateDir, "aurotrone.json");
   const target = path.join(stateDir, "aurotrone.json");
   if (!hasPendingLegacyConfigFileRename(stateDir)) {
     return [];

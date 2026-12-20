@@ -37,7 +37,7 @@ import {
   type WorkboardWorkerLog,
   type WorkboardWorkerProtocol,
   type WorkboardWorkspace,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import {
   resolveIntegerOption,
   resolveOptionalIntegerOption,

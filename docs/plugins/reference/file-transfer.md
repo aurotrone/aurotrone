@@ -14,7 +14,7 @@ Fetch, list, and write files on paired nodes via dedicated node commands. Bypass
 
 ## Distribution
 
-- Package: `@o/file-transfer`
+- Package: `@aurotrone/file-transfer`
 - Install route: included in Aurotrone
 
 ## Surface

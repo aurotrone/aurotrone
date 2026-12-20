@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
-import { tryReadJson } from "@o/fs-safe/json";
+import { tryReadJson } from "@aurotrone/fs-safe/json";
 import { isRecord as isConfigRecord } from "o/plugin-sdk/string-coerce-runtime";
 import { escapeRegExp } from "o/plugin-sdk/text-utility-runtime";
 import { parse as parseToml } from "smol-toml";
@@ -40,7 +40,7 @@ function readSelfManifest(): PackageManifest {
 function readManifestDependencyVersion(packageName: string): string {
   const version = readSelfManifest().dependencies?.[packageName];
   if (typeof version !== "string" || version.trim() === "") {
-    throw new Error(`Missing ${packageName} dependency version in @o/acpx manifest`);
+    throw new Error(`Missing ${packageName} dependency version in @aurotrone/acpx manifest`);
   }
   return version;
 }

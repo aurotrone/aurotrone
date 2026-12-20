@@ -6,7 +6,7 @@ import path from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { MessageChannel, threadId, Worker } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   openFixtureReceiptChannel,
@@ -151,7 +151,7 @@ describe("prepared model catalog worker boundary", () => {
       await import(workerData.runtime);
       workerData.result.postMessage([cold, initialized()]);
     `;
-    const runtime = createRequire(import.meta.url).resolve("@o/ai/internal/runtime");
+    const runtime = createRequire(import.meta.url).resolve("@aurotrone/ai/internal/runtime");
     const { port1, port2 } = new MessageChannel();
     const worker = new Worker(new URL(`data:text/javascript,${encodeURIComponent(source)}`), {
       execArgv: [],

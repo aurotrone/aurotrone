@@ -14,8 +14,8 @@ Aurotrone Slack channel plugin for channels, DMs, commands, and app events.
 
 ## Distribution
 
-- Package: `@o/slack`
-- Install route: npm or ClawHub: `@o/slack`
+- Package: `@aurotrone/slack`
+- Install route: npm or AuroHub: `@aurotrone/slack`
 
 ## Surface
 

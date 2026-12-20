@@ -4,7 +4,7 @@ import {
   inspectPathPermissions,
   type PermissionCheck,
   type PermissionCheckOptions,
-} from "@o/fs-safe/permissions";
+} from "@aurotrone/fs-safe/permissions";
 import type { SecurityAuditFinding } from "./audit.types.js";
 
 export {
@@ -12,7 +12,7 @@ export {
   safeStat,
   type PermissionCheck,
   type PermissionCheckOptions,
-} from "@o/fs-safe/permissions";
+} from "@aurotrone/fs-safe/permissions";
 
 export function createPermissionAuditor(
   findings: SecurityAuditFinding[],

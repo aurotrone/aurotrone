@@ -1,6 +1,6 @@
 import path from "node:path";
 import { deserialize } from "node:v8";
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { scheduleOCompileCacheFlush } from "../../node-compile-cache.mjs";
 import type { AuthProfileReadDatabaseOpener } from "../agents/auth-profiles/sqlite-read-pool.js";
 import { routeLogsToStderr } from "../logging/console.js";

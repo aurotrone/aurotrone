@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { hasNodeErrorCode } from "@o/fs-safe/path";
-import * as mediaMime from "@o/media-core/mime";
+import { hasNodeErrorCode } from "@aurotrone/fs-safe/path";
+import * as mediaMime from "@aurotrone/media-core/mime";
 import { saveMediaBuffer } from "o/plugin-sdk/media-store";
 import { createAdmittedHostCapabilityTestFixture } from "o/plugin-sdk/plugin-test-runtime";
 import {

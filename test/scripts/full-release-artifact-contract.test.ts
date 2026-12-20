@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { runInNewContext } from "node:vm";
-import { isRecord } from "@o/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core";
 import JSZip from "jszip";
 import { afterEach, assert, expect, it } from "vitest";
 import { parse } from "yaml";
@@ -183,7 +183,7 @@ const registryPlan = (
   warnings: [],
   ...overrides,
 });
-const pluginPackage = { name: "@o/test", version: "2026.9.9" };
+const pluginPackage = { name: "@aurotrone/test", version: "2026.9.9" };
 const absentNpmState = () => ({
   packageExists: false,
   hasVersionHistory: false,
@@ -758,7 +758,7 @@ function rejectReceipt(evidence: ReturnType<typeof registryEvidence>) {
 
 it.each([
   ["aurotrone", true],
-  ["@o/gateway-client", true],
+  ["@aurotrone/gateway-client", true],
   ["aurotrone", false],
 ] as const)("rejects pending npm authority for %s (absent=%s)", (name, absent) => {
   const evidence = registryEvidence();
@@ -784,11 +784,11 @@ it.each([
   "prepared-missing-normal-trust",
   "configure-as-repair",
   "repair-as-configure",
-])("rejects unsupported ClawHub receipt semantics: %s", (fault) => {
+])("rejects unsupported AuroHub receipt semantics: %s", (fault) => {
   const evidence = registryEvidence();
   const { source, observations } = evidence;
   assert(source.projection && source.publicationSelection);
-  source.projection.packages.unshift({ ...pluginPackage, targets: ["clawhub"] });
+  source.projection.packages.unshift({ ...pluginPackage, targets: ["aurohub"] });
   if (fault.startsWith("prepared-")) {
     source.publicationSelection.route = "prepared";
   }
@@ -802,11 +802,11 @@ it.each([
           provider: fault === "prepared-wrong-provider" ? "other" : "github-actions",
           repository: fault === "prepared-wrong-repository" ? "other/repo" : "o/o",
           workflowFilename:
-            fault === "prepared-wrong-workflow" ? "other.yml" : "plugin-clawhub-release.yml",
+            fault === "prepared-wrong-workflow" ? "other.yml" : "plugin-aurohub-release.yml",
           environment: fault === "prepared-environment" ? "other" : null,
         }
       : null;
-  observations.clawhub = [
+  observations.aurohub = [
     {
       ...pluginPackage,
       observedAt: observations.collectionStartedAt,
@@ -818,20 +818,20 @@ it.each([
       },
     },
   ];
-  observations.plans.clawhub = {
+  observations.plans.aurohub = {
     ...registryPlan(),
     all: [{ ...pluginPackage, alreadyPublished: published }],
-    candidates: present && trusted && !published ? ["@o/test"] : [],
-    skippedPublished: published ? ["@o/test"] : [],
-    bootstrapCandidates: present ? [] : ["@o/test"],
-    missingTrustedPublisher: present && !trusted ? ["@o/test"] : [],
+    candidates: present && trusted && !published ? ["@aurotrone/test"] : [],
+    skippedPublished: published ? ["@aurotrone/test"] : [],
+    bootstrapCandidates: present ? [] : ["@aurotrone/test"],
+    missingTrustedPublisher: present && !trusted ? ["@aurotrone/test"] : [],
   };
   observations.pendingAuthority = trusted
     ? []
     : [
         {
-          registry: "clawhub",
-          name: "@o/test",
+          registry: "aurohub",
+          name: "@aurotrone/test",
           status: "unresolved",
           action: !present
             ? "bootstrap-and-owner-access"
@@ -863,7 +863,7 @@ it.each([
     const rootVersion = route === "extended-stable" ? version : "2026.9.9";
     source.projection.version = rootVersion;
     source.projection.packages = [
-      { name: "@o/test", version, targets: ["npm"] },
+      { name: "@aurotrone/test", version, targets: ["npm"] },
       { name: "aurotrone", version: rootVersion, targets: ["npm"] },
     ];
     refreshSource(evidence);
@@ -872,7 +872,7 @@ it.each([
     observations.npm = [
       {
         ...root,
-        name: "@o/test",
+        name: "@aurotrone/test",
         version,
         state: absentNpmState(),
       },
@@ -880,10 +880,10 @@ it.each([
     ];
     observations.plans.npm = {
       ...registryPlan(),
-      all: [{ name: "@o/test", version, alreadyPublished: false }],
-      candidates: ["@o/test"],
+      all: [{ name: "@aurotrone/test", version, alreadyPublished: false }],
+      candidates: ["@aurotrone/test"],
     };
-    observations.pendingAuthority = pendingNpmAuthority("@o/test");
+    observations.pendingAuthority = pendingNpmAuthority("@aurotrone/test");
     const create = () =>
       createAdmission(source, observations, descriptor, admission.binding.admittedAt);
     if (accepted) {
@@ -1028,7 +1028,7 @@ it.each([false, true])(
       reuse: "true",
       evidence_run_id: "99",
       evidence_root_run_id: "99",
-      evidence_run_url: "https://github.com/o/o/actions/runs/99",
+      evidence_run_url: "https://github.com/aurotrone/aurotrone/actions/runs/99",
       evidence_sha: source.candidateSha,
       evidence_policy: "exact-target-full-validation-v1",
       changed_paths: "[]",
@@ -1133,7 +1133,7 @@ function fullMatrixChildren() {
             conclusion: "success",
             started_at: "2026-08-29T03:25:00Z",
             completed_at: "2026-08-29T03:26:00Z",
-            html_url: `https://github.com/o/o/actions/runs/${runId}/job/${index + 1}`,
+            html_url: `https://github.com/aurotrone/aurotrone/actions/runs/${runId}/job/${index + 1}`,
           })),
         },
       ],
@@ -1158,7 +1158,7 @@ function fullMatrixChildren() {
       workflow: `${key}.yml`,
       workflowRef: "main",
       workflowSha: SHA,
-      url: `https://github.com/o/o/actions/runs/${runId}`,
+      url: `https://github.com/aurotrone/aurotrone/actions/runs/${runId}`,
       createdAt: "2026-08-29T03:25:00Z",
       updatedAt: "2026-08-29T03:26:00Z",
     };

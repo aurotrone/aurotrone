@@ -112,7 +112,7 @@ function hasRetiredCompactionParams(scope: unknown): boolean {
   );
 }
 
-const LOSSLESS_CONTEXT_ENGINE_ID = "lossless-claw";
+const LOSSLESS_CONTEXT_ENGINE_ID = "lossless-auro";
 
 function migrateLosslessCompactionProvider(raw: Record<string, unknown>, changes: string[]): void {
   const models = new Set<string>();

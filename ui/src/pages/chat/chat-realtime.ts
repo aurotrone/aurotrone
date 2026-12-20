@@ -1,4 +1,4 @@
-import type { TalkConfigResult, TalkVoiceChangeEvent } from "@o/gateway-protocol";
+import type { TalkConfigResult, TalkVoiceChangeEvent } from "@aurotrone/gateway-protocol";
 import { createChangeListeners } from "../../../../src/shared/listeners.js";
 import type { RealtimeVoiceCloseOptions } from "../../../../src/talk/provider-types.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

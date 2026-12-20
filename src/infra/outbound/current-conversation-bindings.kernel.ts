@@ -1,8 +1,8 @@
 import {
   asDateTimestampMs,
   isFutureDateTimestampMs,
-} from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { isPluginOwnedBindingMetadata } from "../../plugins/conversation-binding-metadata.js";
 import { groupPluginRecords as groupRecords } from "../../plugins/record-groups.js";
 import type { DB as OStateKyselyDatabase } from "../../state/o-state-db.generated.js";

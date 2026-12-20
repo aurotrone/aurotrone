@@ -44,7 +44,7 @@ const chip = (overrides: Record<string, unknown>) => ({
   branch: context.branch,
   headSha: "a".repeat(40),
   title: "fix(macos): tighten the link-browser tab header",
-  url: "https://github.com/o/o/pull/103469",
+  url: "https://github.com/aurotrone/aurotrone/pull/103469",
   state: "open",
   ...overrides,
 });
@@ -98,7 +98,7 @@ describe("parseGitHubRemoteUrl", () => {
     ["https://github.com/acme/private-repo.git", "ghe.example.test", null],
     ["https://gitlab.com/o/o.git", undefined, null],
     ["git@github.com:aurotrone", undefined, null],
-    ["https://github.com/o/o/extra", undefined, null],
+    ["https://github.com/aurotrone/aurotrone/extra", undefined, null],
     ["/local/path/repo.git", undefined, null],
   ] as const)("resolves GitHub remote %s against host %s", (remote, host, expected) => {
     expect(parseGitHubRemoteUrl(remote, host)).toEqual(expected);
@@ -126,7 +126,7 @@ describe("loadControlUiSessionPullRequests", () => {
   const forkPull = (number: number, head: { owner: string; repo: string }) =>
     pullListItem({
       number,
-      html_url: `https://github.com/o/o/pull/${number}`,
+      html_url: `https://github.com/aurotrone/aurotrone/pull/${number}`,
       head: {
         sha: "b".repeat(40),
         ref: context.branch,
@@ -521,7 +521,7 @@ describe("loadControlUiSessionPullRequests", () => {
   });
 
   it("reuses an owner's list while finding a renamed fork among its repositories", async () => {
-    const head = { owner: "lonexreb", repo: "paloa-claw" };
+    const head = { owner: "lonexreb", repo: "paloa-auro" };
     const fetchImpl = routedFetch(forkRoutes(183571, head));
     vi.stubGlobal("fetch", fetchImpl);
     const result = await loadFork([{ ...head, repo: "another-repository" }, head]);

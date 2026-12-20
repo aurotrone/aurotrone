@@ -14,8 +14,8 @@ const Attachment = lazy(() => import("./chat-message-attachments-solid.tsx"), {
   export: "MessageAttachment",
 });
 const Preview = lazy(() => import("./widget-card-view.tsx"), { export: "AssistantViewPreview" });
-const Recommendation = lazy(() => import("./chat-clawhub-card.tsx"), {
-  export: "ChatClawHubCard",
+const Recommendation = lazy(() => import("./chat-aurohub-card.tsx"), {
+  export: "ChatAuroHubCard",
 });
 const PermissionCard = lazy(() => import("./chat-permission-card.tsx"), {
   export: "ChatPermissionCard",
@@ -124,8 +124,8 @@ export function ToolPreview(
   );
 }
 
-export function ChatClawHubCard(
-  props: Parameters<typeof import("./chat-clawhub-card.tsx").ChatClawHubCard>[0],
+export function ChatAuroHubCard(
+  props: Parameters<typeof import("./chat-aurohub-card.tsx").ChatAuroHubCard>[0],
 ) {
   return (
     <ChatLazyBoundary>

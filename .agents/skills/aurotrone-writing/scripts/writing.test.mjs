@@ -31,7 +31,7 @@ test("lookup returns relevant meanings from the same source as copy checks", () 
   const owners = lookup(entries, "owner");
   assert(owners.some((row) => row.use === "creator"));
   assert(owners.some((row) => row.use === "owner"));
-  assert(owners.some((row) => row.use === "Claw owner"));
+  assert(owners.some((row) => row.use === "Auro owner"));
   assert(owners.length < entries.length);
   assert.deepEqual(lookup(entries, "not-a-product-term"), []);
   assert.throws(() => lookup(entries, " "), /nonempty/);

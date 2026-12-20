@@ -111,7 +111,7 @@ export type Role = { name: string; requiresSandbox: boolean } & (
 
 export type Link = {
   linked: boolean;
-  clawId?: string;
+  auroId?: string;
   hostname?: string;
   rootPub?: string;
   seq?: number;

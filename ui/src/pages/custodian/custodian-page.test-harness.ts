@@ -1,4 +1,4 @@
-import { GATEWAY_SERVER_CAPS } from "@o/gateway-protocol/frame-guards";
+import { GATEWAY_SERVER_CAPS } from "@aurotrone/gateway-protocol/frame-guards";
 import { type Mock, vi } from "vitest";
 import type {
   GatewayBrowserClient,

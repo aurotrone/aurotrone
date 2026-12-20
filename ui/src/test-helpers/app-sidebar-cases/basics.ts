@@ -257,7 +257,7 @@ it.each([true, false])(
     await clickAgentMenu(sidebar);
     const entry = find<HTMLElement>(`.sidebar-agent-menu [data-value="agent:${agent}"]`);
     if (cached) {
-      expect(entry?.textContent).toContain("Molty");
+      expect(entry?.textContent).toContain("Auro");
     }
     entry!.click();
     await sidebar.updateComplete;
@@ -398,7 +398,7 @@ it("routes the agent header to its main session and marks it active there", asyn
 it("treats the global key as the main session under global scope", async () => {
   const harness = createSessionsHarness("main", ["global"]);
   const globalAgents = {
-    ...agentList([{ id: "main", identity: { name: "Molty" } }]),
+    ...agentList([{ id: "main", identity: { name: "Auro" } }]),
     scope: "global" as const,
   };
   const { sidebar, find } = await mountAgentSidebar(harness.sessions, globalAgents);
@@ -424,7 +424,7 @@ it("keeps main-session activity on its agent header without duplicate main or su
   const harness = createSessionsHarness("main", [key]);
   const { sidebar, context, find, findAll } = await mountAgentSidebar(
     harness.sessions,
-    agentList([{ id: "main", identity: { name: "Molty" } }]),
+    agentList([{ id: "main", identity: { name: "Auro" } }]),
   );
   const header = "[data-agent-group=main] .sidebar-agent-roster__header";
   harness.publishList({

@@ -1,5 +1,5 @@
-import { safeParseJsonRecord } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { escapeRegExp } from "../../shared/regexp.js";
 import type { TextProjection } from "../../shared/text/text-projection.js";
 import { MESSAGE_TOOL_DELIVERY_HINTS } from "./delivery-hints.js";

@@ -2,8 +2,8 @@ import {
   normalizeOptionalString,
   readNonEmptyStringPreservingWhitespace,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
-import { normalizeCsvOrLooseStringList } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { normalizeCsvOrLooseStringList } from "@aurotrone/normalization-core/string-normalization";
 import { parseFrontmatterBlockResult } from "../../../packages/markdown-core/src/frontmatter.js";
 import { validateRegistryNpmSpec } from "../../infra/npm-registry-spec.js";
 import {

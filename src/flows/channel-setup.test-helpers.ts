@@ -38,7 +38,7 @@ export function makeCatalogEntry(
     id,
     pluginId: id,
     meta: makeMeta(id, label, overrides.meta),
-    install: { npmSpec: `@o/${id}` },
+    install: { npmSpec: `@aurotrone/${id}` },
     ...overrides,
   };
 }

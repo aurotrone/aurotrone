@@ -3,7 +3,7 @@ package ai.o.app.ui
 import ai.o.app.NodeRuntime
 import ai.o.app.gateway.GatewayEndpoint
 import ai.o.app.gateway.GatewayTlsProbeFailure
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -35,7 +35,7 @@ class GatewayTrustIdentityTest {
     val accepted = mutableListOf<NodeRuntime.GatewayTrustPrompt>()
     composeRule.setContent {
       val shown = current.value
-      ClawDesignTheme {
+      AuroDesignTheme {
         GatewayTrustDialog(
           prompt = shown,
           confirmLabel = "Trust",
@@ -73,7 +73,7 @@ class GatewayTrustIdentityTest {
         .copy(fingerprintSha256 = null, probeFailure = GatewayTlsProbeFailure.TLS_UNAVAILABLE)
     val accepted = mutableListOf<String?>()
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         GatewayTrustDialog(
           prompt = manual,
           confirmLabel = "Trust",

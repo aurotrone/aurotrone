@@ -30,8 +30,8 @@ const unlink: OwnershipChallenge = {
   role: vector.challenge.role,
   intent: vector.challenge.intent,
 };
-const { accountId, clawId, generation, role, rootPin } = unlink;
-const context = { accountId, clawId, generation, role, rootPin };
+const { accountId, auroId, generation, role, rootPin } = unlink;
+const context = { accountId, auroId, generation, role, rootPin };
 const fresh = () => bytesToBase64url(randomBytes(32));
 
 describe("external ownership", () => {
@@ -59,7 +59,7 @@ describe("external ownership", () => {
   });
 
   it("issues the owner key before the pin, without granting ownership to members", async () => {
-    const issued = await issueOwnerKit({ accountId, clawId, generation }, gatewayKeyId, provider);
+    const issued = await issueOwnerKit({ accountId, auroId, generation }, gatewayKeyId, provider);
     expect(issued.context.rootPin).toBe(
       await initialTrustPin(context, issued.ownerKeyId, gatewayKeyId),
     );
@@ -88,7 +88,7 @@ describe("external ownership", () => {
     for (const change of [
       unlink,
       { generation: "g2" },
-      { clawId: "other" },
+      { auroId: "other" },
       { accountId: "other" },
       { audience: "other" },
       { bindingDigest: fresh() },

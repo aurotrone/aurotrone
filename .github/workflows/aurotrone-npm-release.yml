@@ -166,7 +166,7 @@ jobs:
         run: |
           set -euo pipefail
           release_candidate_branch="${RELEASE_CANDIDATE_BRANCH:-}"
-          if [[ "${RELEASE_TAG}" == *-alpha.* || "${RELEASE_NPM_DIST_TAG}" == alpha || "${WORKFLOW_REF}" == *tideclaw/alpha/* ]]; then
+          if [[ "${RELEASE_TAG}" == *-alpha.* || "${RELEASE_NPM_DIST_TAG}" == alpha || "${WORKFLOW_REF}" == *tideauro/alpha/* ]]; then
             echo "Alpha releases are retired; use a beta prerelease." >&2
             exit 1
           fi
@@ -387,7 +387,7 @@ jobs:
           RELEASE_NPM_DIST_TAG: ${{ inputs.npm_dist_tag }}
         run: |
           set -euo pipefail
-          if [[ "${RELEASE_TAG}" == *-alpha.* || "${RELEASE_NPM_DIST_TAG}" == alpha || "${GITHUB_REF:-}" == *tideclaw/alpha/* ]]; then
+          if [[ "${RELEASE_TAG}" == *-alpha.* || "${RELEASE_NPM_DIST_TAG}" == alpha || "${GITHUB_REF:-}" == *tideauro/alpha/* ]]; then
             echo "Alpha releases are retired; use a beta prerelease." >&2
             exit 1
           fi

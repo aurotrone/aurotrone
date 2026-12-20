@@ -1,12 +1,12 @@
 import { lstat, realpath } from "node:fs/promises";
 import { relative, resolve } from "node:path";
-import { assertNoSymlinkParents } from "@o/fs-safe/advanced";
+import { assertNoSymlinkParents } from "@aurotrone/fs-safe/advanced";
 import { scanEnvTemplateTokens } from "../config/env-substitution.js";
 import { resolveStateDir } from "../config/paths.js";
 import { resolvePathViaExistingAncestorSync } from "../infra/boundary-path.js";
 import { FsSafeError, root as fsSafeRoot } from "../infra/fs-safe.js";
 import { isPathInside } from "../infra/path-guards.js";
-import { parseRequestedClawHubSkillRef } from "../skills/lifecycle/clawhub-store.js";
+import { parseRequestedAuroHubSkillRef } from "../skills/lifecycle/aurohub-store.js";
 import { isReservedSystemAgentId } from "../system-agent/agent-id.js";
 import { resolveUserPath } from "../utils.js";
 import { templateAgentCopyNumber, selectNextTemplateAgentId } from "./add-agent-id.js";
@@ -324,7 +324,7 @@ export async function buildTemplateAddPlan(params: {
       const diagnostic = blocker(
         "template_body_soul_conflict",
         "$.workspace",
-        "CLAW.md body content and an explicit SOUL.md workspace declaration cannot both be present.",
+        "AURO.md body content and an explicit SOUL.md workspace declaration cannot both be present.",
       );
       blockers.push(diagnostic);
       actions.push({
@@ -434,8 +434,8 @@ export async function buildTemplateAddPlan(params: {
 
   const referencedSkillTargets = new Set(
     templateDependencyInventory(params.manifest).flatMap((dependency) =>
-      dependency.kind === "skill" && dependency.source === "clawhub"
-        ? [parseRequestedClawHubSkillRef(dependency.ref).slug.toLowerCase()]
+      dependency.kind === "skill" && dependency.source === "aurohub"
+        ? [parseRequestedAuroHubSkillRef(dependency.ref).slug.toLowerCase()]
         : [],
     ),
   );

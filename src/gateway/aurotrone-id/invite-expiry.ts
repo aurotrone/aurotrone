@@ -6,7 +6,7 @@ import {
   type NodeInviteRecord,
   type UnixSeconds,
 } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 
 export function isPendingExpired(
   invite: InviteRecord | NodeInviteRecord,
@@ -60,7 +60,7 @@ function nextInviteExpiry(
   return deadlines.length > 0 ? Math.min(...deadlines) : undefined;
 }
 
-export function nextPeopleExpiry(record: StoredClaw | undefined, now: number): number | undefined {
+export function nextPeopleExpiry(record: StoredAuro | undefined, now: number): number | undefined {
   const state = record?.authority;
   const deadlines = [
     ...(record?.client_trust?.invites ?? [])

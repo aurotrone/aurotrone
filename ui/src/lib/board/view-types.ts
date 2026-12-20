@@ -1,4 +1,4 @@
-import type { BoardOp } from "@o/gateway-protocol";
+import type { BoardOp } from "@aurotrone/gateway-protocol";
 
 export type BoardGrantDecision = "granted" | "rejected";
 export type BoardWidgetAppViewState =

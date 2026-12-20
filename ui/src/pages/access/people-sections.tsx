@@ -343,7 +343,7 @@ export function Members(props: {
       </Show>
       <Show when={!props.selectedMember}>
         <p class="ocid-access__hint">
-          Who can open this claw. Members can approve their own additional devices. Only you can
+          Who can open this auro. Members can approve their own additional devices. Only you can
           invite or remove people.
         </p>
       </Show>

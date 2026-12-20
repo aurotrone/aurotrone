@@ -1,6 +1,6 @@
 import { isProxy } from "node:util/types";
 import { MessageChannel } from "node:worker_threads";
-import type { WorkerTaskHost } from "@o/worker-runtime";
+import type { WorkerTaskHost } from "@aurotrone/worker-runtime";
 import { runInDetachedAsyncContext } from "../shared/detached-async-context.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { createLazyRuntimeModule } from "../shared/lazy-runtime.js";

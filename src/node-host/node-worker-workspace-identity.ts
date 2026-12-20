@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import { resolveRuntimeScriptPosition } from "../daemon/runtime-binary.js";
 import { normalizeExecutableToken } from "../infra/exec-wrapper-tokens.js";
 import { hasNodeErrorCode, isPathInside } from "../infra/path-guards.js";

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterAll, afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { createTestOperatorAuthority } from "../../agents/admitted-run-context.test-support.js";
@@ -748,7 +748,7 @@ describe("initSessionState RawBody", () => {
   it.each([
     {
       name: "group mention prefix and bracketed multiline payload",
-      body: "@o/new review [Q3]\n[Current message - respond to this]\nand explain /new syntax",
+      body: "@aurotrone/new review [Q3]\n[Current message - respond to this]\nand explain /new syntax",
       resetTriggers: ["/new"],
       expected: "review [Q3]\n[Current message - respond to this]\nand explain /new syntax",
       omitBotUsername: true,

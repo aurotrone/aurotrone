@@ -1,4 +1,4 @@
-import { buildControlUiSessionPath } from "@o/session-url-contract";
+import { buildControlUiSessionPath } from "@aurotrone/session-url-contract";
 import type { SessionMemberPermissionLevel } from "../../../../packages/gateway-protocol/src/schema/sessions-sharing.js";
 import { isIncognitoSessionKey } from "../../../../src/shared/incognito-session-key.js";
 import type {

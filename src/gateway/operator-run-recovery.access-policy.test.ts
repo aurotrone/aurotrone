@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import { GatewayOperatorAccessUnavailableError } from "../infra/operator-authority-error.js";

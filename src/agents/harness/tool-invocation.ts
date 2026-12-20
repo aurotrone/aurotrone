@@ -1,5 +1,5 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { asNonArrayRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { asNonArrayRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AgentToolResult } from "../../../packages/agent-core/src/types.js";
 import type { AgentToolResultMiddlewareEvent } from "../../plugins/agent-tool-result-middleware-types.js";
 import { classifyAgentToolSource } from "../../plugins/tool-metadata.js";

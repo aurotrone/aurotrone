@@ -1,6 +1,6 @@
-import { expectDefined } from "@o/normalization-core";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { prepareGatewayRunShutdown } from "../../../gateway/server-run-shutdown.js";

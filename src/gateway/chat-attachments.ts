@@ -1,11 +1,11 @@
 import { MIMEType } from "node:util";
-import { classifyAttachmentBytes } from "@o/media-core/attachment-classify";
+import { classifyAttachmentBytes } from "@aurotrone/media-core/attachment-classify";
 import {
   isNativeAudioMime,
   MAX_AUDIO_BYTES,
   MAX_IMAGE_BYTES,
   type MediaKind,
-} from "@o/media-core/constants";
+} from "@aurotrone/media-core/constants";
 import {
   extensionForMime,
   getFileExtension,
@@ -13,7 +13,7 @@ import {
   HEADERLESS_CSV_MIME_TYPE,
   kindFromMime,
   normalizeMimeType,
-} from "@o/media-core/mime";
+} from "@aurotrone/media-core/mime";
 import { formatErrorMessage, formatUncaughtError } from "../infra/errors.js";
 import { WorkerTaskError } from "../infra/worker-task-pool.js";
 import type { ImageContent } from "../llm/types.js";

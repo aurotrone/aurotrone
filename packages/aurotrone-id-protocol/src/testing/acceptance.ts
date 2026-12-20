@@ -113,7 +113,7 @@ export const SPEC_11_ACCEPTANCE: readonly AcceptanceCase[] = [
   },
   {
     id: 9,
-    title: "only an owner reset vouched for by K_gw replaces a claw's root, and no pin moves to it",
+    title: "only an owner reset vouched for by K_gw replaces a auro's root, and no pin moves to it",
     protocol: true,
     integration: [
       {

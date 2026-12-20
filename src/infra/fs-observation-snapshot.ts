@@ -1,4 +1,4 @@
-import type { Root } from "@o/fs-safe/root";
+import type { Root } from "@aurotrone/fs-safe/root";
 
 export class ObservationSampleCloseError extends Error {
   constructor(cause: unknown) {

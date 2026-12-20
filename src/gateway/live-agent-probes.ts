@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 import {
   resolveExpiresAtMsFromDurationSeconds,
   resolveTimestampMsToIsoString,
-} from "@o/normalization-core/number-coercion";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import {
   isStandaloneRuntimeExecutable,
   resolveOCliInvocation,

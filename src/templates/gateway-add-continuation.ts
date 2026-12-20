@@ -1,6 +1,6 @@
 import { rmdir } from "node:fs/promises";
 import { resolve } from "node:path";
-import { coerceErrorMessage } from "@o/normalization-core";
+import { coerceErrorMessage } from "@aurotrone/normalization-core";
 import { resolveStateDir } from "../config/paths.js";
 import type { SessionEntry } from "../config/sessions/types.js";
 import type { OConfig } from "../config/types.o.js";
@@ -15,9 +15,9 @@ import {
 import type { StatelessTemplateAddOptions } from "./add-stateless-contract.js";
 import {
   readVerifiedArtifactSource,
-  type ResolvedClawHubSource,
-} from "./clawhub-source-artifact.js";
-import type { ClawHubCoordinate } from "./clawhub-source.js";
+  type ResolvedAuroHubSource,
+} from "./aurohub-source-artifact.js";
+import type { AuroHubCoordinate } from "./aurohub-source.js";
 import type { ChatTemplateAddInput, PreparedAgentChat } from "./gateway-add-input.js";
 import { templateSourceDirectory } from "./manifest-contract.js";
 import type { TemplateAddPlan } from "./types.js";
@@ -39,7 +39,7 @@ export async function resumeTemplateCheckpoint(
   pending: AdmittedTemplateAgent | undefined,
   plan: TemplateAddPlan,
   stateDir: string | undefined,
-  buildPlan: (source: ResolvedClawHubSource) => Promise<TemplateAddPlan>,
+  buildPlan: (source: ResolvedAuroHubSource) => Promise<TemplateAddPlan>,
 ) {
   const saved = pending?.configured ?? pending?.preparing;
   if (!saved || !plan.template.scripts || configuredPlanDigest(plan) === saved.planDigest) {
@@ -75,7 +75,7 @@ export async function resumeTemplateCheckpoint(
 
 export function templateInitializationCheckpoints(
   pending: AdmittedTemplateAgent,
-  source: ClawHubCoordinate,
+  source: AuroHubCoordinate,
 ): Pick<StatelessTemplateAddOptions, "onAgentConfiguring" | "onAgentConfigured"> {
   const checkpoint = async (initialization: Initialization) => {
     if (!pending.chat.checkpoint) {

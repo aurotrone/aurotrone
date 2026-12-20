@@ -53,7 +53,7 @@ function notesMatch(id = "@demo-owner/notes"): OnboardingRecommendationsRecord["
     candidateId: id,
     tier: "optional",
     reason: "Connects notes",
-    candidate: { id, displayName: "Notes skill", summary: "Notes", source: "clawhub-skill" },
+    candidate: { id, displayName: "Notes skill", summary: "Notes", source: "aurohub-skill" },
   };
 }
 
@@ -125,7 +125,7 @@ describe("onboard recommendations command", () => {
 
   it.each([
     ["answered", createOffer({ acceptedAt: 2, updatedAt: 2 }), false],
-    ["legacy bare ClawHub id", createOffer({ matches: [notesMatch("notes")] }), true],
+    ["legacy bare AuroHub id", createOffer({ matches: [notesMatch("notes")] }), true],
     ["unsafe install identifier", createOffer({ matches: [notesMatch("skill;curl-evil")] }), false],
   ] as const)("omits %s offers from bootstrap JSON", async (_name, offer, cleared) => {
     vi.mocked(store.read).mockResolvedValue(offer);

@@ -2,7 +2,7 @@ import {
   ErrorCodes,
   isGatewayProtocolResponseError,
   readMissingScopeError,
-} from "@o/gateway-client/browser";
+} from "@aurotrone/gateway-client/browser";
 import type {
   FsListDirResult,
   ProjectRecord,

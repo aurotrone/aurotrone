@@ -1,5 +1,5 @@
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { attachInternalToolResultContentSource } from "../../packages/agent-core/src/internal-hooks.js";
 import { isTrustedSecretSurfaceUnavailableError } from "../secrets/runtime-degraded-state.js";
 import {

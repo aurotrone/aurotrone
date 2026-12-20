@@ -14,7 +14,7 @@ import { createOIdAuthority } from "./authority.js";
 import { applyMailboxMessage } from "./mailbox-reader.js";
 import * as membershipViews from "./membership-views.js";
 import {
-  linkedClaw,
+  linkedAuro,
   memoryStore,
   ownerInvite,
   redemptionMail,
@@ -40,27 +40,27 @@ describe("Gateway member recovery", () => {
     "persists recovery history with the canonical label %j and retains it after removal",
     async (label) => {
       const store = memoryStore();
-      const claw = await linkedClaw(store);
-      const invite = await ownerInvite(claw, { email: "recovery@example.test", role: "viewer" });
+      const auro = await linkedAuro(store);
+      const invite = await ownerInvite(auro, { email: "recovery@example.test", role: "viewer" });
       expect(
-        await claw.authority.registerInvite(
+        await auro.authority.registerInvite(
           { cap: invite.cap, proofKey: invite.proofKey },
           "tunnel",
         ),
       ).toMatchObject({ ok: true });
       const mail = await redemptionMail({
-        clawId: claw.clawId,
+        auroId: auro.auroId,
         inviteId: invite.inviteId,
         proofKey: invite.proofKey,
         accountId: "recovery-member",
         email: "recovery@example.test",
       });
       expect(
-        await claw.authority.redeem(mail.message.payload.redemption, mail.message.from),
+        await auro.authority.redeem(mail.message.payload.redemption, mail.message.from),
       ).toMatchObject({ ok: true });
       expect(
-        await claw.authority.submit(
-          await claw.sign({
+        await auro.authority.submit(
+          await auro.sign({
             op: "add",
             account_id: "recovery-member",
             role: "viewer",
@@ -71,12 +71,12 @@ describe("Gateway member recovery", () => {
         ),
       ).toMatchObject({ ok: true });
       const { signer: kit } = await createMemberRecoveryKit({
-        claw_id: claw.clawId,
+        auro_id: auro.auroId,
         account_id: "recovery-member",
-        hostname: claw.prep.hostname,
-        root_fp: await fingerprint(formatEd25519PublicKey(claw.root.publicKey)),
+        hostname: auro.prep.hostname,
+        root_fp: await fingerprint(formatEd25519PublicKey(auro.root.publicKey)),
       });
-      const registration = await claw.sign(
+      const registration = await auro.sign(
         {
           op: "set_member_recovery_kit",
           account_id: "recovery-member",
@@ -84,7 +84,7 @@ describe("Gateway member recovery", () => {
         },
         mail.signer,
       );
-      expect(await claw.authority.submit(registration, "tunnel")).toMatchObject({ ok: true });
+      expect(await auro.authority.submit(registration, "tunnel")).toMatchObject({ ok: true });
       const restarted = createOIdAuthority(store);
       await restarted.load();
       const { service } = serviceFor(restarted);
@@ -96,7 +96,7 @@ describe("Gateway member recovery", () => {
           saved_at: registration.body.issued_at,
         },
       });
-      expect((await restarted.ownerView(claw.w1))?.members[0]?.recovery_kit).toEqual({
+      expect((await restarted.ownerView(auro.w1))?.members[0]?.recovery_kit).toEqual({
         device_pub: formatEd25519PublicKey(kit.publicKey),
         saved_at: registration.body.issued_at,
       });
@@ -106,7 +106,7 @@ describe("Gateway member recovery", () => {
       const recovered = await signStatement(
         "MembershipChange",
         {
-          claw_id: claw.clawId,
+          auro_id: auro.auroId,
           seq: restarted.current()!.authority!.seq + 1,
           issued_at: Math.floor(Date.now() / 1000),
           target: {
@@ -190,12 +190,12 @@ describe("Gateway member recovery", () => {
           await signStatement(
             "MembershipChange",
             {
-              claw_id: claw.clawId,
+              auro_id: auro.auroId,
               seq: restarted.current()!.authority!.seq + 1,
               issued_at: Math.floor(Date.now() / 1000),
               target: { op: "remove", account_id: "recovery-member" },
             },
-            claw.device,
+            auro.device,
           ),
           "tunnel",
         ),

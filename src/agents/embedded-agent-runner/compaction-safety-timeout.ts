@@ -1,4 +1,4 @@
-import { finiteSecondsToTimerSafeMilliseconds } from "@o/normalization-core/number-coercion";
+import { finiteSecondsToTimerSafeMilliseconds } from "@aurotrone/normalization-core/number-coercion";
 import type { OConfig } from "../../config/types.o.js";
 import { compactionWatchdogs } from "../../context-engine/compaction-watchdog.js";
 import type { CompactResult, ContextEngine } from "../../context-engine/types.js";

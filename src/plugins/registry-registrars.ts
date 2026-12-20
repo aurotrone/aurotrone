@@ -1,9 +1,9 @@
 import path from "node:path";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   normalizeStringEntries,
   uniqueValues,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import type { AnyAgentTool } from "../agents/tools/common.js";
 import { registerContextEngineInRegistry } from "../context-engine/registry.js";
 import { DecisionProviderHost } from "../decisions/provider-host.js";

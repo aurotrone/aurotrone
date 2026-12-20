@@ -1,5 +1,5 @@
-import { createIdentityFromEnsure } from "@o/acp-core/runtime/session-identity";
-import type { AcpRuntime, AcpRuntimeHandle } from "@o/acp-core/runtime/types";
+import { createIdentityFromEnsure } from "@aurotrone/acp-core/runtime/session-identity";
+import type { AcpRuntime, AcpRuntimeHandle } from "@aurotrone/acp-core/runtime/types";
 import { logVerbose } from "../../globals.js";
 import { normalizeAgentId } from "../../routing/session-key.js";
 import { AcpRuntimeError, withAcpRuntimeErrorBoundary } from "../runtime/errors.js";

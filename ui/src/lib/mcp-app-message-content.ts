@@ -1,5 +1,5 @@
 import type { ContentBlock } from "@modelcontextprotocol/client";
-import { estimateBase64DecodedBytes } from "@o/media-core/base64";
+import { estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
 import { revealInvisibleConfirmChars } from "./mcp-app-confirm-text.ts";
 
 export function mcpAppMessageText(content: readonly ContentBlock[]): string {

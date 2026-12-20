@@ -1,9 +1,9 @@
-import type { ApiRegistry } from "@o/ai";
+import type { ApiRegistry } from "@aurotrone/ai";
 import {
   createTransportAwareStreamFnForModel,
   resolveWrappedOutputReservation,
   type TransportStream,
-} from "@o/ai/transports";
+} from "@aurotrone/ai/transports";
 import type { OConfig } from "../config/types.o.js";
 import { getModelLlmRuntime } from "../llm/model-runtime-binding.js";
 import type { Api, Model } from "../llm/types.js";

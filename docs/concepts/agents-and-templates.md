@@ -116,7 +116,7 @@ and needs an administrator connection.
    /skill create-template Draft a new assistant for a chess club from this description. Open the private draft for review.
    ```
 
-2. If the card asks you to **Sign in**, approve ClawHub access in your browser.
+2. If the card asks you to **Sign in**, approve AuroHub access in your browser.
    When the draft is ready, its card appears in the same chat. Select **Preview**
    to inspect the exact files, skills, plugins, MCP servers, and automations. The preview is
    read-only, so ask the agent to revise the proposal when something should
@@ -124,7 +124,7 @@ and needs an administrator connection.
    the remaining text for personal details yourself.
 3. To share the Template, select **Publish** on the card or in the preview.
    The agent cannot publish for you. The card shows **Pending**
-   while ClawHub checks the submission and **Published** once the Template is
+   while AuroHub checks the submission and **Published** once the Template is
    available, with a link you can share.
 
 You can also write a Template by hand. See
@@ -132,9 +132,9 @@ You can also write a Template by hand. See
 
 ## Start from someone else's Template
 
-Published Templates live on [ClawHub](/clawhub). Open **Customize → Templates**
+Published Templates live on [AuroHub](/aurohub). Open **Customize → Templates**
 to browse and search them. If Customize is not pinned, find it in **Pages**. You can also add a Template
-from the command line when someone shares its ClawHub reference:
+from the command line when someone shares its AuroHub reference:
 
 ```bash
 aurotrone templates add @<publisher>/<slug>
@@ -151,7 +151,7 @@ and requirements come from another author. On the Template detail page, use
 **Show more** under **Personality** to read the full `SOUL.md`. You can also see
 its skills, plugins, MCP servers, and automations. **Add** creates the agent
 right away, so read those details first.
-A Template that ClawHub flagged for review shows a warning and asks you to
+A Template that AuroHub flagged for review shows a warning and asks you to
 confirm. From the command line, preview without creating anything:
 
 ```bash

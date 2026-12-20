@@ -1,4 +1,4 @@
-import { isControlUiReservedRouteSegment } from "@o/session-url-contract";
+import { isControlUiReservedRouteSegment } from "@aurotrone/session-url-contract";
 import {
   validateSessionCatalogShareRoute,
   type SessionCatalogShareRoute,

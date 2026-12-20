@@ -1,22 +1,22 @@
 {
-  "name": "@o/diagnostics-prometheus",
+  "name": "@aurotrone/diagnostics-prometheus",
   "version": "2026.12.15",
   "description": "Aurotrone diagnostics Prometheus exporter for runtime metrics.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/diagnostics-prometheus",
-      "npmSpec": "@o/diagnostics-prometheus",
+      "aurohubSpec": "aurohub:@aurotrone/diagnostics-prometheus",
+      "npmSpec": "@aurotrone/diagnostics-prometheus",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.4.25"
     },
@@ -27,7 +27,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

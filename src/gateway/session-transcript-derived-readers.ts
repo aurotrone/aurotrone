@@ -1,9 +1,9 @@
 import {
   estimateStringChars,
   estimateTokensFromChars,
-} from "@o/normalization-core/cjk-chars";
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/cjk-chars";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isTranscriptArtifactProvider } from "../../packages/agent-core/src/harness/session/transcript-model.js";
 import {
   deriveSessionTotalTokens,

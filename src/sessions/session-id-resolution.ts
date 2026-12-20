@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionEntry } from "../config/sessions/types.js";
 import { groupPluginRecords as groupRecords } from "../plugins/record-groups.js";
 import { toAgentRequestSessionKey } from "../routing/session-key.js";

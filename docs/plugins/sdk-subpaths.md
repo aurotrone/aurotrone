@@ -498,7 +498,7 @@ classification and transcript filename parsing) and `node-crypto-runtime`
     | --- | --- |
     | `plugin-sdk/codex-mcp-projection` | Bundled Codex: project user MCP server config into Codex thread config |
     | `plugin-sdk/codex-session-transcript-runtime` | Bundled Codex: transcript-mirror writes and owner-bound context reads |
-    | `plugin-sdk/ssrf-runtime-internal` | Configured loopback requests from bundled Ollama/browser and the official `@o/llama-cpp-provider` package |
+    | `plugin-sdk/ssrf-runtime-internal` | Configured loopback requests from bundled Ollama/browser and the official `@aurotrone/llama-cpp-provider` package |
 
   </Accordion>
 </AccordionGroup>
@@ -530,7 +530,7 @@ data.
 ### Sensitive text redaction
 
 The `o/plugin-sdk/security-runtime` export and its
-`@o/plugin-sdk/security-runtime` package facade expose
+`@aurotrone/plugin-sdk/security-runtime` package facade expose
 `redactSensitiveText(text, options?)`, which returns the redacted string. Without
 `options`, it uses logging configuration.
 

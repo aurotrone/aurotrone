@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createComponent } from "solid-js";
 import { beforeAll, describe, expect, it, onTestFinished } from "vitest";
 import { bytesToBase64 } from "../../../lib/bytes-base64.ts";

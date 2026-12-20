@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { replaceFileAtomic } from "@o/fs-safe/atomic";
-import { expectDefined } from "@o/normalization-core";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { replaceFileAtomic } from "@aurotrone/fs-safe/atomic";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { fnv1aUtf16 } from "../shared/fnv1a.js";
 import { CONFIG_DIR } from "../utils.js";
 import { ignoreMissingPath } from "./errno.js";

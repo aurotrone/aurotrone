@@ -1,4 +1,4 @@
-import { normalizeStructuredPromptSection } from "@o/ai/internal/shared";
+import { normalizeStructuredPromptSection } from "@aurotrone/ai/internal/shared";
 
 const HOOK_SYSTEM_CONTEXT_HEADER =
   "Aurotrone plugin-injected system context. This block is not workspace file content.";

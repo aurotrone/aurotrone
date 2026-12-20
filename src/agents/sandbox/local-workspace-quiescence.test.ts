@@ -1,5 +1,5 @@
 import { once } from "node:events";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { beforeEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import type { SandboxPersistentExecRecord } from "./persistent-exec-store.types.js";

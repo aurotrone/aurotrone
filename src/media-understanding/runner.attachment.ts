@@ -1,4 +1,4 @@
-import { ok } from "@o/normalization-core/result";
+import { ok } from "@aurotrone/normalization-core/result";
 import { isMediaUnderstandingSkipError } from "../../packages/media-understanding-common/src/errors.js";
 import { formatModelDecisionLabel } from "../../packages/media-understanding-common/src/format.js";
 import type {

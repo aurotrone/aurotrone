@@ -3,10 +3,10 @@ import OKit
 import Testing
 
 struct ShareDestinationTests {
-    private let home = "agent:molty:main"
+    private let home = "agent:auro:main"
 
     private func recent(
-        agentID: String? = "molty",
+        agentID: String? = "auro",
         home: String? = nil,
         avatar: Data? = nil,
         badge: String? = nil,
@@ -16,7 +16,7 @@ struct ShareDestinationTests {
             gatewayStableID: "gw",
             homeSessionKey: home,
             agentID: agentID,
-            agentName: "Molty",
+            agentName: "Auro",
             agentAvatar: avatar,
             agentBadge: badge,
             sessions: sessions.map { ShareRecentSession(sessionKey: $0.0, title: $0.1, updatedAtMs: nil) })
@@ -24,9 +24,9 @@ struct ShareDestinationTests {
 
     @Test func `offers Home first, then recent sessions in the saved order`() {
         let choices = ShareDestinationPlan.choices(homeKey: self.home, recent: self.recent([
-            ("agent:molty:ios-1", "Balcony garden"),
+            ("agent:auro:ios-1", "Balcony garden"),
             (self.home, "Main chat"),
-            ("agent:molty:ios-2", "Lisbon trip"),
+            ("agent:auro:ios-2", "Lisbon trip"),
         ]))
         #expect(choices.map(\.title) == ["Main chat", "Balcony garden", "Lisbon trip"])
         #expect(choices.first?.sessionKey == self.home)
@@ -45,29 +45,29 @@ struct ShareDestinationTests {
     }
 
     @Test func `caps the recent sessions and skips blank titles`() {
-        let sessions = (1...9).map { ("agent:molty:ios-\($0)", $0 == 2 ? "  " : "Chat \($0)") }
+        let sessions = (1...9).map { ("agent:auro:ios-\($0)", $0 == 2 ? "  " : "Chat \($0)") }
         let choices = ShareDestinationPlan.choices(homeKey: self.home, recent: self.recent(sessions), limit: 3)
         #expect(choices.map(\.title) == ["Main chat", "Chat 1", "Chat 3"])
     }
 
     @Test func `shows at most five conversations, the main chat included`() {
-        let sessions = (1...9).map { ("agent:molty:ios-\($0)", "Chat \($0)") }
+        let sessions = (1...9).map { ("agent:auro:ios-\($0)", "Chat \($0)") }
         let choices = ShareDestinationPlan.choices(homeKey: self.home, recent: self.recent(sessions))
         #expect(choices.map(\.title) == ["Main chat", "Chat 1", "Chat 2", "Chat 3", "Chat 4"])
     }
 
     @Test func `a bare main Home uses the list the app saved for it`() {
-        let recent = self.recent(agentID: "molty", home: "main", [("main", "Main chat"), ("agent:molty:ios-1", "Trip")])
+        let recent = self.recent(agentID: "auro", home: "main", [("main", "Main chat"), ("agent:auro:ios-1", "Trip")])
         let choices = ShareDestinationPlan.choices(homeKey: "main", recent: recent)
         #expect(choices.map(\.title) == ["Main chat", "Trip"])
-        #expect(ShareDestinationPlan.homeAgentID(homeKey: "main", recent: recent) == "molty")
+        #expect(ShareDestinationPlan.homeAgentID(homeKey: "main", recent: recent) == "auro")
         #expect(ShareDestinationPlan.homeAgentID(homeKey: "main", recent: nil) == nil)
     }
 
     @Test func `new session keys stay with the Home agent`() throws {
         let id = try #require(UUID(uuidString: "6F0E1C2A-0000-4000-8000-000000000001"))
-        #expect(ShareDestinationPlan.newSessionKey(agentID: "Molty", id: id) ==
-            "agent:molty:ios-6f0e1c2a-0000-4000-8000-000000000001")
+        #expect(ShareDestinationPlan.newSessionKey(agentID: "Auro", id: id) ==
+            "agent:auro:ios-6f0e1c2a-0000-4000-8000-000000000001")
         #expect(ShareDestinationPlan.newSessionKey(agentID: nil, id: id) ==
             "ios-6f0e1c2a-0000-4000-8000-000000000001")
     }
@@ -75,11 +75,11 @@ struct ShareDestinationTests {
     @Test func `the title shows the agent only with its own avatar`() {
         let image = Data([1, 2, 3])
         #expect(ShareRecipientLook.resolve(contactName: nil, contactAvatar: nil, recent: self.recent(avatar: image, []))
-            == .avatar(name: "Molty", image: image))
+            == .avatar(name: "Auro", image: image))
         #expect(ShareRecipientLook.resolve(contactName: nil, contactAvatar: nil, recent: self.recent(badge: "🦞", []))
-            == .badge(name: "Molty", text: "🦞"))
+            == .badge(name: "Auro", text: "🦞"))
         // A known name without an avatar names the app, never the agent next to the app's icon.
-        #expect(ShareRecipientLook.resolve(contactName: "Molty", contactAvatar: nil, recent: nil) == .app)
+        #expect(ShareRecipientLook.resolve(contactName: "Auro", contactAvatar: nil, recent: nil) == .app)
         #expect(ShareRecipientLook.resolve(contactName: nil, contactAvatar: nil, recent: self.recent([])) == .app)
         #expect(ShareRecipientLook.resolve(contactName: "Pacino", contactAvatar: image, recent: nil)
             == .avatar(name: "Pacino", image: image))
@@ -89,7 +89,7 @@ struct ShareDestinationTests {
         #expect(ShareDestinationPlan.deliversToSavedRoute(
             selectedKey: self.home, routeSessionKey: self.home, isAddressed: false))
         #expect(!ShareDestinationPlan.deliversToSavedRoute(
-            selectedKey: "agent:molty:ios-1", routeSessionKey: self.home, isAddressed: false))
+            selectedKey: "agent:auro:ios-1", routeSessionKey: self.home, isAddressed: false))
         #expect(!ShareDestinationPlan.deliversToSavedRoute(
             selectedKey: self.home, routeSessionKey: self.home, isAddressed: true))
     }

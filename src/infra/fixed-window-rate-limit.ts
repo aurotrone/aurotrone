@@ -1,4 +1,4 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 import { monotonicNow } from "../shared/monotonic-time.js";
 
 export function createFixedWindowBudget(params: {

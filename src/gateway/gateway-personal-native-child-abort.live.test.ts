@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import net from "node:net";
 import path from "node:path";
 import { createServer } from "node:tls";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { bundledPluginFileAt } from "o/plugin-sdk/test-fixtures";
 import { describe, expect, it } from "vitest";
 import type { NativeSubagentsSnapshot } from "../../packages/gateway-protocol/src/index.js";

@@ -39,7 +39,7 @@ type AgentHarnessToolSurfaceOptions = Omit<
 
 type AgentHarnessModelExecutionBinder = (
   model:
-    | (import("@o/model-catalog-core/model-catalog-refs").ProviderModelRef & {
+    | (import("@aurotrone/model-catalog-core/model-catalog-refs").ProviderModelRef & {
         cyberAccessProgram?: import("../../../packages/gateway-protocol/src/schema/sessions-row.js").CyberAccessProgram;
       })
     | undefined,

@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeChatType } from "../channels/chat-type.js";
 import type { OConfig } from "../config/types.o.js";
 import { isDiagnosticsEnabled } from "../infra/diagnostic-events.js";

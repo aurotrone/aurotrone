@@ -14,8 +14,8 @@ Adds Particle model provider support to O.
 
 ## Distribution
 
-- Package: `@o/particle-provider`
-- Install route: npm or ClawHub: `@o/particle-provider`
+- Package: `@aurotrone/particle-provider`
+- Install route: npm or AuroHub: `@aurotrone/particle-provider`
 
 ## Surface
 

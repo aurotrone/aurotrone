@@ -1,8 +1,8 @@
 import {
   asNullableRecord,
   asOptionalObjectRecord,
-} from "@o/normalization-core/record-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 
 export function hasAllowFromEntries(list?: unknown) {
   return Array.isArray(list) && normalizeStringEntries(list).length > 0;

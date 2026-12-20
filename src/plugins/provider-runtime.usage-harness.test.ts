@@ -21,7 +21,7 @@ function makeCodexManifestEnv(): NodeJS.ProcessEnv {
   const bundledPluginsDir = path.join(makeTempDir(), "extensions");
   const pluginDir = path.join(bundledPluginsDir, "codex");
   writeArtifacts(pluginDir, {
-    "package.json": { name: "@o/codex-test", aurotrone: { extensions: ["./index.cjs"] } },
+    "package.json": { name: "@aurotrone/codex-test", aurotrone: { extensions: ["./index.cjs"] } },
     "o.plugin.json": {
       id: "codex",
       activation: { onAgentHarnesses: ["codex"] },

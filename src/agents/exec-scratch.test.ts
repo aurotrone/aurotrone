@@ -1,15 +1,15 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { FsSafeError } from "@o/fs-safe/errors";
-import * as fsSafe from "@o/fs-safe/root";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import * as fsSafe from "@aurotrone/fs-safe/root";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { prepareExecScratchDirectory } from "../infra/exec-scratch-filesystem.js";
 import { restoreMocksAndEnvs } from "../test-utils/mock-cleanup.js";
 import { prepareAgentExecScratch } from "./exec-scratch.js";
 
-vi.mock("@o/fs-safe/root", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/root")>();
+vi.mock("@aurotrone/fs-safe/root", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/root")>();
   return { ...actual, root: vi.fn(actual.root) };
 });
 

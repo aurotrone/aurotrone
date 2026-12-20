@@ -85,17 +85,17 @@ vi.mock("../agents/agent-scope.js", async (importOriginal) => ({
   resolveAgentWorkspaceDir: mocks.workspace,
 }));
 // mock-isolation: Command fixtures own registry results and never download or install real skills.
-vi.mock("../skills/lifecycle/clawhub.js", () => ({
-  installSkillFromClawHub: mocks.install,
-  updateSkillsFromClawHub: mocks.update,
-  readTrackedClawHubSkillSlugs: mocks.tracked,
-  readVerifiedClawHubSkillSourceUrl: () => undefined,
-  resolveClawHubSkillVerificationTarget: mocks.target,
-  verifySkillWithClawHub: mocks.verify,
+vi.mock("../skills/lifecycle/aurohub.js", () => ({
+  installSkillFromAuroHub: mocks.install,
+  updateSkillsFromAuroHub: mocks.update,
+  readTrackedAuroHubSkillSlugs: mocks.tracked,
+  readVerifiedAuroHubSkillSourceUrl: () => undefined,
+  resolveAuroHubSkillVerificationTarget: mocks.target,
+  verifySkillWithAuroHub: mocks.verify,
 }));
-vi.mock("../infra/clawhub-skills.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-skills.js")>()),
-  fetchClawHubSkillCard: mocks.card,
+vi.mock("../infra/aurohub-skills.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-skills.js")>()),
+  fetchAuroHubSkillCard: mocks.card,
 }));
 // mock-isolation: Exercise command routing without filesystem or network skill installation.
 vi.mock("../skills/lifecycle/source-install.js", async (importOriginal) => ({
@@ -303,7 +303,7 @@ describe("skills cli commands", () => {
     vi.unstubAllEnvs();
   });
 
-  it("installs a versioned ClawHub skill globally with interactive confirmation", async () => {
+  it("installs a versioned AuroHub skill globally with interactive confirmation", async () => {
     setTty(true);
     mocks.gateway.mockResolvedValue(mocks.report);
     mocks.install.mockResolvedValue(installedCalendar("/tmp/o-config/skills/calendar"));
@@ -331,10 +331,10 @@ describe("skills cli commands", () => {
       "skills-sh:o/skills/weather --version 1.2.3",
       "--version is not supported for skills-sh references.",
     ],
-    ["git:owner/tools --version 1.2.3", "--version is only supported for ClawHub skill installs."],
+    ["git:owner/tools --version 1.2.3", "--version is only supported for AuroHub skill installs."],
     [
       "./local-skill --force-install",
-      "--force-install is only supported for ClawHub skill installs.",
+      "--force-install is only supported for AuroHub skill installs.",
     ],
   ])("rejects invalid install arguments: %s", async (args, error) => {
     await expectFailure(`install ${args}`, error);
@@ -379,8 +379,8 @@ describe("skills cli commands", () => {
   });
   it("prints a blocked install failure when no trust warning was emitted", async () => {
     const error =
-      'ClawHub blocked artifact download for "calendar@1.2.3"; install was not started.';
-    mocks.install.mockResolvedValue({ ok: false, code: "clawhub_download_blocked", error });
+      'AuroHub blocked artifact download for "calendar@1.2.3"; install was not started.';
+    mocks.install.mockResolvedValue({ ok: false, code: "aurohub_download_blocked", error });
     await expectFailure("install calendar", error);
   });
   it("updates tracked skills with the requested force options", async () => {
@@ -413,7 +413,7 @@ describe("skills cli commands", () => {
     mocks.config.mockReturnValueOnce({ agents: { defaults: { skills: ["apple-notes"] } } });
     await run("update --all");
     expect(mocks.update).not.toHaveBeenCalled();
-    expect(runtime.log).toHaveBeenCalledWith("No tracked ClawHub skills to update.");
+    expect(runtime.log).toHaveBeenCalledWith("No tracked AuroHub skills to update.");
     expect(errors).toEqual([]);
   });
   it.each([
@@ -436,8 +436,8 @@ describe("skills cli commands", () => {
 
   it.each([
     [{ available: false }, "Skill Card is not available."],
-    [null, "ClawHub verification response did not include a Skill Card URL."],
-    [{ available: true }, "ClawHub verification response did not include a Skill Card URL."],
+    [null, "AuroHub verification response did not include a Skill Card URL."],
+    [{ available: true }, "AuroHub verification response did not include a Skill Card URL."],
   ])("rejects verified Skill Card metadata %s", async (card, error) => {
     primeVerification({ card });
     await expectFailure("verify agentreceipt --card", error);
@@ -481,7 +481,7 @@ describe("skills cli commands", () => {
     expect(stdout).toEqual([
       json
         ? JSON.stringify({ ok: false, error, skill: "missing-skill" }, null, 2)
-        : 'Skill "missing-skill" not found. Run `aurotrone skills list` to see available skills.\n\nTip: use `aurotrone skills search`, `aurotrone skills install`, and `aurotrone skills update` for ClawHub-backed skills.',
+        : 'Skill "missing-skill" not found. Run `aurotrone skills list` to see available skills.\n\nTip: use `aurotrone skills search`, `aurotrone skills install`, and `aurotrone skills update` for AuroHub-backed skills.',
     ]);
     expect(errors).toEqual([]);
     expect(runtime.exit).toHaveBeenCalledExactlyOnceWith(1);

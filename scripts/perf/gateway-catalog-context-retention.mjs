@@ -56,7 +56,7 @@ writeFileSync(path.join(pluginDir, "index.mjs"), PLUGIN_SOURCE);
 writeFileSync(
   path.join(pluginDir, "package.json"),
   JSON.stringify({
-    name: "@o/lease-retention-capture",
+    name: "@aurotrone/lease-retention-capture",
     private: true,
     type: "module",
     version: "1.0.0",

@@ -1,4 +1,4 @@
-import { tempWorkspace } from "@o/fs-safe/temp";
+import { tempWorkspace } from "@aurotrone/fs-safe/temp";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { listAgentIds, resolveAgentWorkspaceDir } from "../agents/agent-scope-config.js";
 import { readConfigFileSnapshot } from "../config/config.js";

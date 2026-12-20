@@ -47,7 +47,7 @@ describe.skipIf(process.platform !== "darwin")("Mac runtime bundled filesystem p
         .slice(0, specifier.startsWith("@") ? 2 : 1)
         .join("/");
       expect(Object.hasOwn(dependencies, packageName), specifier).toBe(true);
-      if (packageName === "@o/fs-safe") {
+      if (packageName === "@aurotrone/fs-safe") {
         continue;
       }
       const destination = path.join(compiled, "node_modules", packageName);
@@ -72,7 +72,7 @@ describe.skipIf(process.platform !== "darwin")("Mac runtime bundled filesystem p
     fs.mkdirSync(home);
     const { dependencyRoot, nativePackages } = copyFsSafePackageFixture(packageRoot);
     const nativePackage = nativePackages.find(
-      ({ name }) => name === `@o/fs-safe-${process.platform}-${process.arch}`,
+      ({ name }) => name === `@aurotrone/fs-safe-${process.platform}-${process.arch}`,
     )!;
     expect(nativePackage).toBeDefined();
     const native = createRequire(path.join(dependencyRoot, "package.json")).resolve(

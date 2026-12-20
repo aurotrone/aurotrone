@@ -4,8 +4,8 @@ import ai.o.app.chat.ChatMessage
 import ai.o.app.chat.ChatMessageContent
 import ai.o.app.chat.ChatPendingToolCall
 import ai.o.app.i18n.NativeStringResources
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -1014,7 +1014,7 @@ class ChatReaderScrollOwnershipLayoutTest {
         listOf(message("old user", "user", 1)) + (0 until historyAssistantCount).map { message("assistant $it", "assistant", it + 2) }
       }
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         var messages by remember { mutableStateOf(initialMessages) }
         var localSendAdmission by remember { mutableStateOf<String?>(null) }
         var historyLoading by remember { mutableStateOf(initialHistoryLoading) }
@@ -1104,7 +1104,7 @@ class ChatReaderScrollOwnershipLayoutTest {
                       if (captionedStream) {
                         ReaderFixtureBubble(messageId = null, role = "assistant", live = true, content = listOf(ChatMessageContent(text = item.text)))
                       } else {
-                        ChatMarkdown(text = item.text, textColor = ClawTheme.colors.text, isStreaming = true, bodyStyle = ClawTheme.type.body)
+                        ChatMarkdown(text = item.text, textColor = AuroTheme.colors.text, isStreaming = true, bodyStyle = AuroTheme.type.body)
                       }
                     }
 
@@ -1129,7 +1129,7 @@ class ChatReaderScrollOwnershipLayoutTest {
                         ReaderFixtureBubble(messageId = item.message.id, role = "user", live = false, content = item.message.content)
                       } else if (captionedStream && item.message.id == "assistant 59") {
                         DisposableEffect(item.message.id) { onDispose { olderReadingDisposals++ } }
-                        ChatMarkdown(text = olderReadingText(), textColor = ClawTheme.colors.text, bodyStyle = ClawTheme.type.body)
+                        ChatMarkdown(text = olderReadingText(), textColor = AuroTheme.colors.text, bodyStyle = AuroTheme.type.body)
                       } else if (deferredPrefix != null && item.message.id == "assistant 59") {
                         Column {
                           // A preview image can arrive above already-rendered metadata without changing the message.
@@ -1141,8 +1141,8 @@ class ChatReaderScrollOwnershipLayoutTest {
                               } else {
                                 streamText((if (prefixVisible && appendDeferredSuffix) 16 else 8) + deferredTailLines)
                               },
-                            textColor = ClawTheme.colors.text,
-                            bodyStyle = ClawTheme.type.body,
+                            textColor = AuroTheme.colors.text,
+                            bodyStyle = AuroTheme.type.body,
                           )
                           if (removeDeferredSuffix && !prefixVisible) Box(Modifier.fillMaxWidth().height(120.dp))
                         }

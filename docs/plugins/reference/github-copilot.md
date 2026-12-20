@@ -14,7 +14,7 @@ Adds GitHub Copilot model provider support to O.
 
 ## Distribution
 
-- Package: `@o/github-copilot-provider`
+- Package: `@aurotrone/github-copilot-provider`
 - Install route: included in Aurotrone
 
 ## Surface

@@ -1,4 +1,4 @@
-import { readSessionProjectionFinalMessageIdentity } from "@o/gateway-client/browser";
+import { readSessionProjectionFinalMessageIdentity } from "@aurotrone/gateway-client/browser";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import { parseGitHubLinkTarget } from "../../components/github-link-target.ts";
 import {

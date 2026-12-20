@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { isRecord as hasRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString as normalizeString } from "@o/normalization-core/string-coerce";
+import { isRecord as hasRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString as normalizeString } from "@aurotrone/normalization-core/string-coerce";
 import { collectConfiguredAgentHarnessRuntimes } from "../../../agents/harness-runtimes.js";
 import type { OConfig } from "../../../config/types.o.js";
 import { canAccess, safeStat } from "../../../infra/path-existence.js";
@@ -147,7 +147,7 @@ export async function collectCodexNativeAssetInfoNotes(params: {
   return [
     [
       `- Personal Codex CLI assets found (${counts.join(", ")}) in ${resolveCodexHome(env)} and ${resolvePersonalAgentSkillsDir(env)}; native Codex-mode agents use isolated per-agent homes and will not load them.`,
-      "- To review or promote them: install the Codex plugin (aurotrone plugins install npm:@o/codex), then run aurotrone migrate plan codex.",
+      "- To review or promote them: install the Codex plugin (aurotrone plugins install npm:@aurotrone/codex), then run aurotrone migrate plan codex.",
     ].join("\n"),
   ];
 }

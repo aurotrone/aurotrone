@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { getProviderRegistryIndex } from "./provider-registry-index.js";
 import type {
   ProviderDefaultThinkingPolicyContext,

@@ -1,11 +1,8 @@
 # Third-party notices
 
-## clawdbot-feishu
 
 Parts of the Feishu channel implementation and the `feishu-doc`, `feishu-drive`,
 `feishu-perm`, and `feishu-wiki` skills were adapted from m1heng's
-[clawdbot-feishu](https://github.com/m1heng/clawdbot-feishu/tree/84324f532cc4125acd9a7a957ba7cca837b80e3d).
-Its [license](https://github.com/m1heng/clawdbot-feishu/blob/84324f532cc4125acd9a7a957ba7cca837b80e3d/LICENSE) follows.
 
 MIT License
 

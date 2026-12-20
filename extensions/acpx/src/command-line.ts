@@ -1,5 +1,5 @@
-import { createAgentRegistry, resolvePreferredInstalledAgentCommand } from "acpx/agent-registry";
-import type { AcpAgentRegistry } from "acpx/runtime";
+import { createAgentRegistry, resolvePreferredInstalledAgentCommand } from "@aurotrone/acpx-cli/agent-registry";
+import type { AcpAgentRegistry } from "@aurotrone/acpx-cli/runtime";
 import { getRootOptionAwareCommandPath } from "o/plugin-sdk/cli-argv";
 import { normalizeOptionalLowercaseString } from "o/plugin-sdk/string-coerce-runtime";
 import { CODEX_ACP_PACKAGE } from "./codex-adapter.js";

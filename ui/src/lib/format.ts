@@ -3,14 +3,14 @@ import {
   formatByteSize,
   formatCompactTokenCount as formatTokenUnits,
   type RelativeTimeUnit,
-} from "@o/normalization-core";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { DurationPart } from "../../../src/infra/format-time/format-duration-internal.ts";
 import { i18n, t } from "../i18n/index.ts";
 import { formatUiError } from "./format-error.ts";
 
-export { formatByteSize } from "@o/normalization-core";
+export { formatByteSize } from "@aurotrone/normalization-core";
 
 export function formatResourceBytes(bytes: number): string {
   return formatByteSize(bytes, {

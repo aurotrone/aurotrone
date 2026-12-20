@@ -1,5 +1,5 @@
-import { FsSafeError } from "@o/fs-safe/errors";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import { writeFileWithinRoot } from "o/plugin-sdk/file-access-runtime";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { captureEnv, setTestEnvValue } from "../test-utils/env.js";

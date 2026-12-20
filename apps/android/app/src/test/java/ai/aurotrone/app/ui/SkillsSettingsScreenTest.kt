@@ -1,6 +1,6 @@
 package ai.o.app.ui
 
-import ai.o.app.GatewayClawHubSkillSearchState
+import ai.o.app.GatewayAuroHubSkillSearchState
 import ai.o.app.MainViewModel
 import ai.o.app.NodeApp
 import ai.o.app.NodeRuntime
@@ -11,7 +11,7 @@ import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.gateway.ErrorShape
 import ai.o.app.gateway.GatewayRequestRejected
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
@@ -65,30 +65,30 @@ class SkillsSettingsScreenTest {
       @Suppress("UNCHECKED_CAST")
       val state =
         NodeRuntime::class.java
-          .getDeclaredField("_clawHubSkillSearchState")
+          .getDeclaredField("_auroHubSkillSearchState")
           .apply { isAccessible = true }
-          .get(runtime) as MutableStateFlow<GatewayClawHubSkillSearchState>
+          .get(runtime) as MutableStateFlow<GatewayAuroHubSkillSearchState>
 
       viewModel.refreshSkills()
       composeRule.setContent {
-        ClawDesignTheme { SkillsSettingsScreen(viewModel = viewModel, onBack = {}) }
+        AuroDesignTheme { SkillsSettingsScreen(viewModel = viewModel, onBack = {}) }
       }
       composeRule.onNodeWithText("Browse").performClick()
 
       for (isError in listOf(false, true)) {
-        val message = if (isError) "Blocked by ClawHub." else "Installed @alice/alpha."
+        val message = if (isError) "Blocked by AuroHub." else "Installed @alice/alpha."
         composeRule.runOnIdle {
           state.value =
-            GatewayClawHubSkillSearchState(
-              errorText = "$message\n\nClawHub audit details.".takeIf { isError },
-              messageText = "$message\n\nClawHub audit details.".takeUnless { isError },
+            GatewayAuroHubSkillSearchState(
+              errorText = "$message\n\nAuroHub audit details.".takeIf { isError },
+              messageText = "$message\n\nAuroHub audit details.".takeUnless { isError },
             )
         }
 
         composeRule.onNodeWithText(message).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("ClawHub audit details.").assertDoesNotExist()
+        composeRule.onNodeWithText("AuroHub audit details.").assertDoesNotExist()
         composeRule.onNodeWithText("Review").performScrollTo().performClick()
-        composeRule.onNodeWithText("ClawHub audit details.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("AuroHub audit details.").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Acknowledge Gateway warning and install").assertDoesNotExist()
         composeRule.onNodeWithText("Dismiss").performScrollTo().performClick()
         composeRule.onNodeWithText(message).assertDoesNotExist()
@@ -161,7 +161,7 @@ class SkillsSettingsScreenTest {
       viewModel.refreshSkills()
       composeRule.setContent {
         if (mounted.value) {
-          ClawDesignTheme { SkillsSettingsScreen(viewModel = viewModel, onBack = {}) }
+          AuroDesignTheme { SkillsSettingsScreen(viewModel = viewModel, onBack = {}) }
         }
       }
       composeRule.waitUntil {

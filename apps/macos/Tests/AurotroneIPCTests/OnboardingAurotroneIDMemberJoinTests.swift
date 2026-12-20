@@ -13,8 +13,8 @@ struct OnboardingOIDMemberJoinTests {
         issuer: URL(string: "https://id.example.test/api/auth")!,
         clientID: "fixture-client",
         discoveryOrigin: URL(string: "https://discovery.example.test")!)
-    private nonisolated static let claw = "team-k7x2q.crabd.me"
-    private nonisolated static let clawID = "2123456789abcdef0123456789abcdef"
+    private nonisolated static let auro = "team-k7x2q.crabd.me"
+    private nonisolated static let auroID = "2123456789abcdef0123456789abcdef"
 
     /// What one test observes of the service's effects.
     private final class Effects {
@@ -34,19 +34,19 @@ struct OnboardingOIDMemberJoinTests {
         let effects = Effects()
         let digest = OIDNodeIdentity.base64URL(Data(repeating: 1, count: 32))
         let secret = OIDNodeIdentity.base64URL(Data(repeating: 2, count: 32))
-        effects.clipboard = "https://\(Self.claw)/join#v=2&clawId=test&generation=g1&bindingDigest=\(digest)" +
+        effects.clipboard = "https://\(Self.auro)/join#v=2&auroId=test&generation=g1&bindingDigest=\(digest)" +
             "&inviteId=be6d608a-6460-4a87-83f6-7b40a3dbc31e&secret=\(secret)"
         let service = Self.service(http: http, effects: effects, defaults: defaults)
         _ = try await service.perform(.signIn)
         _ = try await service.perform(.joinWithInvite)
         #expect(try await service.perform(.pasteInvite) == .memberRequest(
-            claw: Self.claw, device: "Fixture Mac", account: "bob@example.test"))
+            auro: Self.auro, device: "Fixture Mac", account: "bob@example.test"))
         #expect(await http.redemptions == 0)
         let store = MacOIDDeviceStore(defaults: defaults, databaseURL: Self.database())
         let step = try await service.perform(.requestJoin)
         let pending = try #require(store.pendingJoin())
         let code = try #require(pending.comparisonCode)
-        #expect(step == .memberPending(claw: Self.claw, device: "Fixture Mac", code: code))
+        #expect(step == .memberPending(auro: Self.auro, device: "Fixture Mac", code: code))
         let before = try OIDV2Join.resume(
             record: #require(effects.staged[pending.deviceEnrollmentID]), origin: Self.configuration.discoveryOrigin)
         #expect(!before.submitted)
@@ -78,11 +78,11 @@ struct OnboardingOIDMemberJoinTests {
         _ = try await service.perform(.signIn)
         #expect(try await service.perform(.joinWithInvite) == .inviteEntry)
         #expect(try await service.perform(.pasteInvite) == .memberRequest(
-            claw: Self.claw, device: "Fixture Mac", account: "bob@example.test"))
-        #expect(try await service.perform(.requestJoin) == .memberPending(claw: Self.claw, device: "Fixture Mac"))
+            auro: Self.auro, device: "Fixture Mac", account: "bob@example.test"))
+        #expect(try await service.perform(.requestJoin) == .memberPending(auro: Self.auro, device: "Fixture Mac"))
         let pending = try #require(MacOIDDeviceStore(defaults: defaults, databaseURL: Self.database())
             .pendingJoin())
-        #expect(pending.clawID == Self.clawID && pending.accountID == "acct_bob")
+        #expect(pending.auroID == Self.auroID && pending.accountID == "acct_bob")
         #expect(await http.redemptions == 1)
         #expect(effects.saved?.token == "ds_member")
         #expect(effects.saved?.refreshToken == "fixture-refresh")
@@ -92,7 +92,7 @@ struct OnboardingOIDMemberJoinTests {
         for _ in 0..<200 where effects.installed.isEmpty {
             try await Task.sleep(for: .milliseconds(5))
         }
-        #expect(model.step == .memberConnected(claw: Self.claw, device: "Fixture Mac", role: "Viewer"))
+        #expect(model.step == .memberConnected(auro: Self.auro, device: "Fixture Mac", role: "Viewer"))
         let device = try #require(effects.installed.first)
         #expect(device.memberRole == "viewer")
         #expect(device.nodeEnrollmentID == nil)
@@ -100,7 +100,7 @@ struct OnboardingOIDMemberJoinTests {
         #expect(device.deviceEnrollmentID == pending.deviceEnrollmentID)
         #expect(device.admission == .member)
         #expect(device.memberAccountID == "acct_bob")
-        #expect(effects.joined == [Self.claw])
+        #expect(effects.joined == [Self.auro])
         #expect(MacOIDDeviceStore(defaults: defaults, databaseURL: Self.database()).pendingJoin() == nil)
         model.cancel()
     }
@@ -112,17 +112,17 @@ struct OnboardingOIDMemberJoinTests {
         let effects = Effects()
         let service = Self.service(http: http, effects: effects, defaults: defaults)
         _ = try await service.perform(.signIn)
-        #expect(try await service.perform(.selectClaw(Self.clawID)) == .addMemberDevice(
-            claw: Self.claw, device: "Fixture Mac"))
+        #expect(try await service.perform(.selectAuro(Self.auroID)) == .addMemberDevice(
+            auro: Self.auro, device: "Fixture Mac"))
         let compare = try await service.perform(.approveFromDevice)
-        guard case let .deviceCompareCode(claw, _, code, _, false, true) = compare else {
+        guard case let .deviceCompareCode(auro, _, code, _, false, true) = compare else {
             Issue.record("expected the member's code comparison, got \(compare)")
             return
         }
-        #expect(claw == Self.claw && code.count == 7)
+        #expect(auro == Self.auro && code.count == 7)
         _ = try await service.perform(.confirmCode(matches: true))
         #expect(try await service.perform(.checkApproval) == .memberConnected(
-            claw: Self.claw, device: "Fixture Mac", role: nil))
+            auro: Self.auro, device: "Fixture Mac", role: nil))
         let device = try #require(effects.installed.first)
         #expect(device.memberRole == "operator")
         #expect(device.nodeEnrollmentID == nil)
@@ -141,7 +141,7 @@ struct OnboardingOIDMemberJoinTests {
         let effects = Effects()
         let service = Self.service(http: MemberDiscovery(member: true), effects: effects, defaults: defaults)
         _ = try await service.perform(.signIn)
-        _ = try await service.perform(.selectClaw(Self.clawID))
+        _ = try await service.perform(.selectAuro(Self.auroID))
         _ = try await service.perform(.approveFromDevice)
         #expect(try await service.perform(.joinWithInvite) == .inviteEntry)
         for _ in 0..<200 where effects.forgotten.isEmpty {
@@ -152,7 +152,7 @@ struct OnboardingOIDMemberJoinTests {
     }
 
     @Test(arguments: [false, true])
-    func `cancelling a resumed join requires issuer sign in only for v2 claws`(ownsV2: Bool) async throws {
+    func `cancelling a resumed join requires issuer sign in only for v2 auros`(ownsV2: Bool) async throws {
         let (defaults, suite) = try Self.defaults()
         defer { defaults.removePersistentDomain(forName: suite) }
         let effects = Effects()
@@ -173,16 +173,16 @@ struct OnboardingOIDMemberJoinTests {
             http: MemberDiscovery(account: account, owned: owned),
             effects: effects,
             defaults: defaults)
-        #expect(try await reopened.start(.connect) == .memberPending(claw: Self.claw, device: "Fixture Mac"))
+        #expect(try await reopened.start(.connect) == .memberPending(auro: Self.auro, device: "Fixture Mac"))
         let cancelled = try await reopened.perform(.cancelJoin)
         if ownsV2 {
             #expect(cancelled == .signIn)
-            guard case .claws = try await reopened.perform(.signIn) else {
-                Issue.record("Expected the claw picker after issuer sign-in")
+            guard case .auros = try await reopened.perform(.signIn) else {
+                Issue.record("Expected the auro picker after issuer sign-in")
                 return
             }
-            #expect(try await reopened.perform(.selectClaw("test-claw")) == .requestV2(
-                claw: "claw.example.test",
+            #expect(try await reopened.perform(.selectAuro("test-auro")) == .requestV2(
+                auro: "auro.example.test",
                 member: false))
         } else {
             #expect(cancelled == .problem(.notInvited(account: "bob@example.test")))
@@ -205,8 +205,8 @@ struct OnboardingOIDMemberJoinTests {
         let store = MacOIDDeviceStore(defaults: defaults, databaseURL: Self.database())
         let deviceID = UUID()
         store.savePendingJoin(.init(
-            hostname: Self.claw,
-            clawID: Self.clawID,
+            hostname: Self.auro,
+            auroID: Self.auroID,
             rootFingerprint: "fp:" + String(repeating: "a", count: 64),
             discoveryOrigin: Self.configuration.discoveryOrigin,
             deviceEnrollmentID: deviceID,
@@ -214,13 +214,13 @@ struct OnboardingOIDMemberJoinTests {
             requestedAt: effects.now.addingTimeInterval(-7 * 86400)))
         let http = MemberDiscovery()
         let service = Self.service(http: http, effects: effects, defaults: defaults)
-        #expect(try await service.perform(.signIn) == .memberPending(claw: Self.claw, device: "Fixture Mac"))
+        #expect(try await service.perform(.signIn) == .memberPending(auro: Self.auro, device: "Fixture Mac"))
         #expect(effects.forgotten.isEmpty)
-        #expect(try await service.perform(.checkApproval) == .problem(.inviteExpired(claw: Self.claw)))
-        #expect(await http.claws > 0)
+        #expect(try await service.perform(.checkApproval) == .problem(.inviteExpired(auro: Self.auro)))
+        #expect(await http.auros > 0)
         #expect(effects.forgotten == [deviceID])
         #expect(store.pendingJoin() == nil)
-        effects.clipboard = "https://\(Self.claw)/join#i=nope"
+        effects.clipboard = "https://\(Self.auro)/join#i=nope"
         #expect(try await service.perform(.pasteInvite) == .problem(.inviteInvalid))
         effects.clipboard = nil
         #expect(try await service.perform(.pasteInvite) == .problem(.inviteInvalid))
@@ -246,15 +246,15 @@ struct OnboardingOIDMemberJoinTests {
         } else {
             // Discovery may have accepted it: the screen waits on it, these keys stay, and
             // reopening resumes the same wait.
-            #expect(try await service.perform(.requestJoin) == .memberPending(claw: Self.claw, device: "Fixture Mac"))
+            #expect(try await service.perform(.requestJoin) == .memberPending(auro: Self.auro, device: "Fixture Mac"))
             #expect(store.pendingJoin() != nil)
             #expect(effects.forgotten.isEmpty)
             let reopened = Self.service(http: http, effects: effects, defaults: defaults)
-            #expect(try await reopened.start(.connect) == .memberPending(claw: Self.claw, device: "Fixture Mac"))
+            #expect(try await reopened.start(.connect) == .memberPending(auro: Self.auro, device: "Fixture Mac"))
         }
     }
 
-    @Test func `a failed claw lookup keeps the pasted invite for another try`() async throws {
+    @Test func `a failed auro lookup keeps the pasted invite for another try`() async throws {
         let (defaults, suite) = try Self.defaults()
         defer { defaults.removePersistentDomain(forName: suite) }
         let effects = Effects()
@@ -268,7 +268,7 @@ struct OnboardingOIDMemberJoinTests {
         #expect(MacOIDDeviceStore(defaults: defaults, databaseURL: Self.database()).pendingJoin() == nil)
         effects.clipboard = nil
         // Ask to join again, without pasting: the same invite is sent once the lookup works.
-        #expect(try await service.perform(.requestJoin) == .memberPending(claw: Self.claw, device: "Fixture Mac"))
+        #expect(try await service.perform(.requestJoin) == .memberPending(auro: Self.auro, device: "Fixture Mac"))
         #expect(await http.redemptions == 1)
     }
 
@@ -283,11 +283,11 @@ struct OnboardingOIDMemberJoinTests {
         _ = try await service.perform(.joinWithInvite)
         _ = try await service.perform(.pasteInvite)
         await #expect(throws: URLError.self) { try await service.perform(.requestJoin) }
-        // Nothing reached the claw: no pending request, and that attempt's keys are gone.
+        // Nothing reached the auro: no pending request, and that attempt's keys are gone.
         #expect(MacOIDDeviceStore(defaults: defaults, databaseURL: Self.database()).pendingJoin() == nil)
         #expect(effects.forgotten.count == 1)
         #expect(await http.redemptions == 0)
-        #expect(try await service.perform(.requestJoin) == .memberPending(claw: Self.claw, device: "Fixture Mac"))
+        #expect(try await service.perform(.requestJoin) == .memberPending(auro: Self.auro, device: "Fixture Mac"))
         #expect(await http.redemptions == 1)
     }
 
@@ -302,7 +302,7 @@ struct OnboardingOIDMemberJoinTests {
         FileManager.default.temporaryDirectory.appendingPathComponent("ocid-member-\(UUID().uuidString).sqlite")
     }
 
-    /// The fixture claw's root key.
+    /// The fixture auro's root key.
     private nonisolated static func root() throws -> OIDNodeIdentity {
         try OIDNodeIdentity(seed: Data(repeating: 9, count: 32))
     }
@@ -310,7 +310,7 @@ struct OnboardingOIDMemberJoinTests {
     private static func link() throws -> String {
         let fp = try OIDStatement.fingerprint(self.root().signingKey).dropFirst(3)
         let secret = OIDNodeIdentity.base64URL(Data(repeating: 7, count: 32))
-        return "https://\(self.claw)/join#i=00112233445566778899aabbccddeeff.\(secret)&r=\(fp)"
+        return "https://\(self.auro)/join#i=00112233445566778899aabbccddeeff.\(secret)&r=\(fp)"
     }
 
     private static func service(
@@ -387,7 +387,7 @@ struct OnboardingOIDMemberJoinTests {
         }
     }
 
-    /// Discovery for an invitee: a join ticket names the claw, and once an owner approves, the
+    /// Discovery for an invitee: a join ticket names the auro, and once an owner approves, the
     /// account lists it and its snapshot names the redeemed W as a member. For an existing `member`,
     /// it also plays the member's other device approving this Mac over SAS.
     private actor MemberDiscovery: OIDNodeEnrollmentHTTP {
@@ -405,7 +405,7 @@ struct OnboardingOIDMemberJoinTests {
         private var start: [String: OIDCanonicalJSON]?
         private var inbox: [OIDCanonicalJSON] = []
         private(set) var redemptions = 0
-        private(set) var claws = 0
+        private(set) var auros = 0
         private(set) var recipients: [String] = []
 
         private var lookupFailures: Int
@@ -442,30 +442,30 @@ struct OnboardingOIDMemberJoinTests {
                     "session": .string("ds_member"), "account_id": .string(self.account),
                     "email": .string("bob@example.test"), "expires_at": .integer(9_999_999_999),
                 ]))
-            case ("GET", "/v2/account/claws"): return json(.array(self.owned))
-            case ("POST", "/v2/claws/test/join-requests"):
+            case ("GET", "/v2/account/auros"): return json(.array(self.owned))
+            case ("POST", "/v2/auros/test/join-requests"):
                 self.v2Requests += 1
                 #expect(request.value(forHTTPHeaderField: "authorization") == "Bearer fixture-id-token")
                 return .init(status: 201, body: Data(#"{"requestId":"receipt"}"#.utf8))
-            case ("GET", "/v2/claws/test/join-requests/receipt"):
+            case ("GET", "/v2/auros/test/join-requests/receipt"):
                 #expect(request.value(forHTTPHeaderField: "authorization") == "Bearer ds_member")
                 throw URLError(.networkConnectionLost)
-            case ("GET", "/v1/claws"):
-                self.claws += 1
-                let claws: [OIDCanonicalJSON] = listed || self.member ? [.object([
-                    "claw_id": .string(OnboardingOIDMemberJoinTests.clawID),
-                    "hostname": .string(OnboardingOIDMemberJoinTests.claw),
+            case ("GET", "/v1/auros"):
+                self.auros += 1
+                let auros: [OIDCanonicalJSON] = listed || self.member ? [.object([
+                    "auro_id": .string(OnboardingOIDMemberJoinTests.auroID),
+                    "hostname": .string(OnboardingOIDMemberJoinTests.auro),
                     "relationship": .string("member"), "role": .string(self.role ?? "operator"),
                     "online": .bool(true),
                 ])] : []
-                return json(.object(["claws": .array(claws)]))
+                return json(.object(["auros": .array(auros)]))
             case ("POST", "/v1/join-tickets") where self.lookupFailures > 0:
                 self.lookupFailures -= 1
                 throw URLError(.timedOut)
             case ("POST", "/v1/join-tickets"):
                 return json(.object([
                     "ticket": .string("dt_unused"), "origin": .string("https://unused.example.test"),
-                    "expires_at": .integer(1), "claw_id": .string(OnboardingOIDMemberJoinTests.clawID),
+                    "expires_at": .integer(1), "auro_id": .string(OnboardingOIDMemberJoinTests.auroID),
                 ]))
             case ("POST", "/v1/devices") where self.bindFailures > 0:
                 self.bindFailures -= 1
@@ -490,7 +490,7 @@ struct OnboardingOIDMemberJoinTests {
                     .fields(["to", "payload"])["payload"]!.fields(["kind", "redemption"])
                 let body = try payload["redemption"]!.fields(["v", "type", "body", "signer", "alg", "sig"])["body"]!
                 let fields = try body.fields([
-                    "claw_id", "invite_id", "account_id", "device_pub", "peer_key", "label", "proof", "requested_at",
+                    "auro_id", "invite_id", "account_id", "device_pub", "peer_key", "label", "proof", "requested_at",
                 ])
                 #expect(fields["label"] == .string("Fixture Mac"))
                 self.peer = try fields["peer_key"]!.text()
@@ -547,7 +547,7 @@ struct OnboardingOIDMemberJoinTests {
                     info: Data(("o/sas-mac/v1" + OIDNodeIdentity.hex(transcript)).utf8),
                     outputByteCount: 32)
                 let descriptor = try self.descriptor().fields([
-                    "v", "claw_id", "transport", "relay_url", "root_pub", "binding", "published_at",
+                    "v", "auro_id", "transport", "relay_url", "root_pub", "binding", "published_at",
                 ])
                 let handoff = OIDCanonicalJSON.object([
                     "root_pub": descriptor["root_pub"]!, "binding": descriptor["binding"]!, "cert": .null,
@@ -568,10 +568,10 @@ struct OnboardingOIDMemberJoinTests {
             let binding = try OIDStatement.sign(
                 "ServerBinding",
                 body: .object([
-                    "claw_id": .string(OnboardingOIDMemberJoinTests
-                        .clawID),
+                    "auro_id": .string(OnboardingOIDMemberJoinTests
+                        .auroID),
                     "hostname": .string(OnboardingOIDMemberJoinTests
-                        .claw),
+                        .auro),
                     "k_srv": .string("iroh:" + String(
                         repeating: "5",
                         count: 64)),
@@ -582,7 +582,7 @@ struct OnboardingOIDMemberJoinTests {
                 ]),
                 signer: root)
             return .object([
-                "v": .integer(1), "claw_id": .string(OnboardingOIDMemberJoinTests.clawID),
+                "v": .integer(1), "auro_id": .string(OnboardingOIDMemberJoinTests.auroID),
                 "transport": .string("iroh"), "relay_url": .string("https://relay.example.test"),
                 "root_pub": .string(root.signingKey), "binding": binding, "published_at": .integer(now),
             ])
@@ -590,7 +590,7 @@ struct OnboardingOIDMemberJoinTests {
 
         private func snapshot() throws -> OIDCanonicalJSON {
             let body = OIDCanonicalJSON.object([
-                "claw_id": .string(OnboardingOIDMemberJoinTests.clawID), "seq": .integer(2),
+                "auro_id": .string(OnboardingOIDMemberJoinTests.auroID), "seq": .integer(2),
                 "binding_seq": .integer(1), "issued_at": .integer(Int64(Date().timeIntervalSince1970)),
                 "owner_devices": .array([]), "owner_peer_keys": .array([]), "node_peer_keys": .array([]),
                 "members": .array([.object([

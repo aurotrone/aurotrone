@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { EnvironmentSummary } from "@o/gateway-protocol";
+import type { EnvironmentSummary } from "@aurotrone/gateway-protocol";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { waitForSolid } from "../../test-helpers/solid-settle.ts";
 import type { DesktopClient } from "./desktop-client.ts";

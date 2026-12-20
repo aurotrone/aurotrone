@@ -1,10 +1,10 @@
 import { isUtf8 } from "node:buffer";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { createAsyncLock, readFileWindowFully } from "@o/fs-safe/advanced";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { createAsyncLock, readFileWindowFully } from "@aurotrone/fs-safe/advanced";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import type {
   SessionFileBrowserEntry,
   SessionFileRelevance,

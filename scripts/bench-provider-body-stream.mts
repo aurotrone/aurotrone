@@ -71,7 +71,7 @@ if (process.argv.includes("--serve")) {
   process.send!((server.address() as AddressInfo).port);
 } else {
   await import("../src/llm/ai-transport-host.js");
-  const { createOpenAICompletionsTransportStreamFn } = await import("@o/ai/transports");
+  const { createOpenAICompletionsTransportStreamFn } = await import("@aurotrone/ai/transports");
   const { makeProviderModelFixture } =
     await import("../src/agents/test-helpers/provider-model-fixture.js");
   const { createMainThreadStallMonitor } = await import("../src/infra/main-thread-stall.js");

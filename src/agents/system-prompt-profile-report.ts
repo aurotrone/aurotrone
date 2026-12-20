@@ -1,4 +1,4 @@
-import { hasNonEmptyString } from "@o/normalization-core/string-coerce";
+import { hasNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import type { AgentProfileV2Origin } from "agentprofiles";
 import type { SessionSystemPromptReport } from "../config/sessions/session-system-prompt-report.js";
 import type { PreparedModelProfile } from "./model-profile.types.js";

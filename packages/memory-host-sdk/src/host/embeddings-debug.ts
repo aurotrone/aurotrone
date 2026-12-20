@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 
 const debugEmbeddings = ["true", "1", "on", "yes"].includes(
   normalizeLowercaseStringOrEmpty(process.env.AUROTRONE_DEBUG_MEMORY_EMBEDDINGS),

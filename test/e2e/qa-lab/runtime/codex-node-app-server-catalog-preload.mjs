@@ -72,7 +72,7 @@ globalThis.fetch = async (input, init) => {
         ? "/platform/access-programs"
         : undefined;
   if (!route) {
-    if (method === "GET" && url.href === "https://clawhub.ai/v1/feeds/plugins") {
+    if (method === "GET" && url.href === "https://aurohub.ai/v1/feeds/plugins") {
       console.info("P8_BLOCKED_OPTIONAL_PLUGIN_FEED");
       throw new Error("P8 offline fixture: optional hosted plugin feed unavailable");
     }

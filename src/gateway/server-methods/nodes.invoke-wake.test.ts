@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { WebSocket } from "ws";
 import { ErrorCodes } from "../../../packages/gateway-protocol/src/index.js";
@@ -18,7 +18,7 @@ import {
   getNodeWakeStateSnapshot,
   resetNodeWakeStateForTest,
 } from "../node-wake-state.test-support.js";
-import { linkedClaw } from "../o-id/o-id.test-support.js";
+import { linkedAuro } from "../o-id/o-id.test-support.js";
 import { setOIdTunnelPrincipalLookup } from "../o-id/tunnel-principal.js";
 import { expectRecordFields, requireGatewayRecord } from "../test-helpers.assertions.js";
 import {
@@ -1714,11 +1714,11 @@ describe("node.invoke APNs wake path", () => {
     async ({ removalAt, sameKey }) => {
       mocks.loadApnsRegistration.mockResolvedValue(null);
       const nodeId = `ios-node-id-removal-${removalAt}-${sameKey}`;
-      const claw = await linkedClaw();
+      const auro = await linkedAuro();
       const peerKey = `iroh:${"a".repeat(64)}` as const;
       expect(
-        await claw.authority.submit(
-          await claw.sign({
+        await auro.authority.submit(
+          await auro.sign({
             op: "add",
             account_id: "member",
             role: "operator",
@@ -1728,8 +1728,8 @@ describe("node.invoke APNs wake path", () => {
           "tunnel",
         ),
       ).toMatchObject({ ok: true });
-      setOIdTunnelPrincipalLookup(claw.authority.currentPeer);
-      const principal = expectDefined(claw.authority.currentPeer(peerKey), "admitted member");
+      setOIdTunnelPrincipalLookup(auro.authority.currentPeer);
+      const principal = expectDefined(auro.authority.currentPeer(peerKey), "admitted member");
       const connection = new AbortController();
       const client = {
         ...createOperatorClient(),
@@ -1753,19 +1753,19 @@ describe("node.invoke APNs wake path", () => {
         "local queued",
       ).queuedActionId;
       expect(localId).not.toBe(revokedId);
-      const remove = await claw.sign({ op: "remove", account_id: "member" });
+      const remove = await auro.sign({ op: "remove", account_id: "member" });
       if (removalAt === "before pull") {
-        expect(await claw.authority.submit(remove, "tunnel")).toMatchObject({ ok: true });
+        expect(await auro.authority.submit(remove, "tunnel")).toMatchObject({ ok: true });
       } else {
         mocks.isNodePairingGenerationCurrent.mockImplementationOnce(async () => {
-          expect(await claw.authority.submit(remove, "tunnel")).toMatchObject({ ok: true });
+          expect(await auro.authority.submit(remove, "tunnel")).toMatchObject({ ok: true });
           return true;
         });
       }
       expectQueuedAction(await pendingPayload(nodeId), { id: localId });
       expect(
-        await claw.authority.submit(
-          await claw.sign({
+        await auro.authority.submit(
+          await auro.sign({
             op: "add",
             account_id: "member",
             role: "operator",

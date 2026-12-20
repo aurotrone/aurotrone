@@ -18,8 +18,8 @@ export type MascotPose = {
   floatOffset: number;
   antennaDegrees: number;
   antennaDroop: number;
-  leftClawDegrees: number;
-  rightClawDegrees: number;
+  leftAuroDegrees: number;
+  rightAuroDegrees: number;
   eyeGlowOpacity: number;
   glowScale: number;
   leftEyeOpenness: number;
@@ -55,8 +55,8 @@ export function createMascotPose(): MascotPose {
     floatOffset: 0,
     antennaDegrees: 0,
     antennaDroop: 0,
-    leftClawDegrees: 0,
-    rightClawDegrees: 0,
+    leftAuroDegrees: 0,
+    rightAuroDegrees: 0,
     eyeGlowOpacity: 1,
     glowScale: 1,
     leftEyeOpenness: 1,
@@ -92,8 +92,8 @@ export function clampMascotPose(pose: MascotPose): MascotPose {
   pose.floatOffset = clampMascotValue(pose.floatOffset, -12, 2);
   pose.antennaDegrees = clampMascotValue(pose.antennaDegrees, -14, 14);
   pose.antennaDroop = clampMascotValue(pose.antennaDroop, 0, 1);
-  pose.leftClawDegrees = clampMascotValue(pose.leftClawDegrees, -45, 45);
-  pose.rightClawDegrees = clampMascotValue(pose.rightClawDegrees, -45, 45);
+  pose.leftAuroDegrees = clampMascotValue(pose.leftAuroDegrees, -45, 45);
+  pose.rightAuroDegrees = clampMascotValue(pose.rightAuroDegrees, -45, 45);
   pose.eyeGlowOpacity = clampMascotValue(pose.eyeGlowOpacity, 0, 1);
   pose.glowScale = clampMascotValue(pose.glowScale, 0.5, 1.6);
   pose.leftEyeOpenness = clampMascotValue(pose.leftEyeOpenness, 0, 1);
@@ -122,7 +122,7 @@ export function staticMascotPose(mood: MascotMood): MascotPose {
       break;
     case "working":
       pose.hardHat = 1;
-      pose.rightClawDegrees = -28;
+      pose.rightAuroDegrees = -28;
       pose.gaze = { x: 0.4, y: 0.35 };
       pose.mouthCurve = 0.15;
       pose.bodyTilt = 2;
@@ -135,8 +135,8 @@ export function staticMascotPose(mood: MascotMood): MascotPose {
       pose.mouthCurve = 0.9;
       pose.mouthOpen = 0.4;
       pose.happyEyes = 0.8;
-      pose.leftClawDegrees = 30;
-      pose.rightClawDegrees = -30;
+      pose.leftAuroDegrees = 30;
+      pose.rightAuroDegrees = -30;
       break;
     case "sad":
       pose.antennaDroop = 0.75;

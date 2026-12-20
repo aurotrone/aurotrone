@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import type { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay, setImmediate as yieldImmediate } from "node:timers/promises";
-import type { ModelCostConfig } from "@o/llm-core";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import type { WorkerTaskControl } from "@o/worker-runtime/worker";
+import type { ModelCostConfig } from "@aurotrone/llm-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { WorkerTaskControl } from "@aurotrone/worker-runtime/worker";
 import {
   openSessionArchiveDecodedStream,
   SESSION_ARCHIVE_ZSTD_SUFFIX,

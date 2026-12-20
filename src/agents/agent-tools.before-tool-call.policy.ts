@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { freezeDiagnosticTraceContext } from "../infra/diagnostic-trace-context.js";
 import { buildAgentHookContextExecRequestFields } from "../plugins/hook-agent-context.js";
 import { cloneHookIsolationValue } from "../plugins/hook-isolation.js";

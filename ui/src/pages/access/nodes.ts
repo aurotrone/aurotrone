@@ -36,14 +36,14 @@ export async function createNodeInvite(
   const linkFields = {
     invite_id,
     secret,
-    claw_id: link.clawId ?? "",
+    auro_id: link.auroId ?? "",
     root_fp: rootFp,
     hostname: link.hostname ?? "",
     relay_url: relayUrl,
   };
   buildNodeJoinLink(linkFields);
   const cap = await signAsOwner(link, "NodeInviteCap", {
-    claw_id: link.clawId ?? "",
+    auro_id: link.auroId ?? "",
     invite_id,
     label,
     created_at: now,

@@ -1,4 +1,4 @@
-import { createRouter } from "@o/uirouter";
+import { createRouter } from "@aurotrone/uirouter";
 import { flush } from "solid-js";
 import { onTestFinished, vi } from "vitest";
 import { registerListener } from "../../../../src/shared/listeners.ts";

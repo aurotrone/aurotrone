@@ -1,10 +1,10 @@
 {
-  "name": "@o/a2a",
+  "name": "@aurotrone/a2a",
   "version": "2026.12.15",
   "description": "Aurotrone A2A v1.0 Agent-to-Agent protocol channel plugin",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "exports": {
@@ -16,7 +16,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {

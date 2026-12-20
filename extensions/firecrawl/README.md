@@ -5,7 +5,7 @@ Official Aurotrone plugin for Firecrawl.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/firecrawl-plugin
+aurotrone plugins install @aurotrone/firecrawl-plugin
 aurotrone gateway restart
 ```
 

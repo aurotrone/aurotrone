@@ -5,8 +5,8 @@ import type {
   ProviderResponse,
   StreamOptions,
   Usage,
-} from "@o/llm-core";
-import { asNonArrayRecord, asOptionalRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/llm-core";
+import { asNonArrayRecord, asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { racePromiseWithAbortSignal } from "../../../retry/src/index.js";
 import { getAiTransportHost } from "../host.js";
 import {

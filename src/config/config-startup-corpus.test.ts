@@ -53,7 +53,7 @@ const expectations: Record<
       },
     },
   },
-  "crossclaw.json": {
+  "crossauro.json": {
     providers: ["openai"],
     sourceConfig: {
       agents: { defaults: { modelPolicy: { allow: ["openai/gpt-5.4"] } } },

@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { expectDefined } from "@o/normalization-core";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { formatErrorMessageWithCode } from "../../infra/errors.js";
 import { pruneMapToMaxSize } from "../../infra/map-size.js";
 import { firstCronActiveTimeInRange, OUTSIDE_CRON_ACTIVE_HOURS } from "../active-hours.js";

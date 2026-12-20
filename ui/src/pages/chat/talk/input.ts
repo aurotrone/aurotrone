@@ -1,4 +1,4 @@
-import { racePromiseWithAbortSignal } from "@o/retry";
+import { racePromiseWithAbortSignal } from "@aurotrone/retry";
 import { t } from "../../../i18n/index.ts";
 import { registerChatComposerEnglish } from "../../../i18n/locales/en-chat-composer.ts";
 import { UserFacingError } from "../../../lib/format-error.ts";

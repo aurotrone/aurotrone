@@ -1,6 +1,6 @@
 import type { TUI } from "@earendil-works/pi-tui";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString, type FastMode } from "@o/normalization-core/string-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString, type FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionsPatchResult } from "../../packages/gateway-protocol/src/index.js";
 import type { ChatInputReceipts } from "../../packages/gateway-protocol/src/schema/logs-chat.js";
 import { resolveSessionInfoModelSelection } from "../agents/model-selection-display.js";

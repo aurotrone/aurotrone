@@ -1,6 +1,6 @@
 import path from "node:path";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { cloneEnvWithPlatformSemantics } from "../../config/config-env-vars.js";
 import { expandHomePrefix } from "../../infra/home-dir.js";
 import type { EngineConnection } from "../../infra/sql-connection.js";

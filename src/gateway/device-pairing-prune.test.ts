@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { approveDevicePairing } from "../infra/device-pairing-approval.js";
 import {
@@ -83,7 +83,7 @@ async function pairSilentDevice(baseDir: string, deviceId: string, roles = ["ope
       publicKey: `pk-${deviceId}`,
       clientId: node ? "node-host" : "cli",
       clientMode: node ? "node" : "cli",
-      displayName: node ? "megaclaw" : undefined,
+      displayName: node ? "megaauro" : undefined,
       role: roles[0],
       roles,
       scopes: [],
@@ -194,7 +194,7 @@ describe("pruneSupersededSilentPairingsAfterApproval", () => {
     const baseDir = await makeStateDir();
     await pairSilentDevice(baseDir, "node-stale", ["node"]);
     const nodeRequest = await requestNodePairing(
-      { nodeId: "node-stale", displayName: "megaclaw" },
+      { nodeId: "node-stale", displayName: "megaauro" },
       baseDir,
     );
     await approveNodePairing(nodeRequest.request.requestId, { callerScopes: [] }, baseDir);

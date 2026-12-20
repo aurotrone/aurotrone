@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { bundledPluginRootAt } from "o/plugin-sdk/test-fixtures";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../config/config.js";
@@ -42,8 +42,8 @@ const appBundledPluginRoot = (pluginId: string) => bundledPluginRootAt(APP_ROOT,
 
 const installPluginFromNpmSpecMock = vi.fn();
 const installPluginFromMarketplaceMock = vi.fn();
-const installPluginFromClawHubMock = vi.fn();
-const fetchClawHubPackageDetailMock = vi.fn();
+const installPluginFromAuroHubMock = vi.fn();
+const fetchAuroHubPackageDetailMock = vi.fn();
 const installPluginFromGitSpecMock = vi.fn();
 const resolveBundledPluginSourcesMock = vi.fn();
 const runCommandWithTimeoutMock = vi.fn();
@@ -56,7 +56,7 @@ const failedNpmVersionQueryResult: SpawnResult = {
   termination: "exit",
 };
 const validatePackageExtensionEntriesForInstallMock = vi.fn();
-const withClawPackageLifecycleLeaseMock = vi.fn(
+const withAuroPackageLifecycleLeaseMock = vi.fn(
   async (_artifact: unknown, operation: () => Promise<unknown>, _options?: unknown) =>
     await operation(),
 );
@@ -121,33 +121,33 @@ vi.mock("./marketplace.js", () => ({
   installPluginFromMarketplace: (...args: unknown[]) => installPluginFromMarketplaceMock(...args),
 }));
 
-vi.mock("./clawhub.js", () => ({
-  CLAWHUB_INSTALL_ERROR_CODE: {
+vi.mock("./aurohub.js", () => ({
+  AUROHUB_INSTALL_ERROR_CODE: {
     PACKAGE_NOT_FOUND: "package_not_found",
     VERSION_NOT_FOUND: "version_not_found",
     ARTIFACT_UNAVAILABLE: "artifact_unavailable",
     ARCHIVE_INTEGRITY_MISMATCH: "archive_integrity_mismatch",
     ARTIFACT_DOWNLOAD_UNAVAILABLE: "artifact_download_unavailable",
-    CLAWHUB_SECURITY_UNAVAILABLE: "clawhub_security_unavailable",
-    CLAWHUB_DOWNLOAD_BLOCKED: "clawhub_download_blocked",
+    AUROHUB_SECURITY_UNAVAILABLE: "aurohub_security_unavailable",
+    AUROHUB_DOWNLOAD_BLOCKED: "aurohub_download_blocked",
   },
-  installPluginFromClawHub: (...args: unknown[]) => installPluginFromClawHubMock(...args),
+  installPluginFromAuroHub: (...args: unknown[]) => installPluginFromAuroHubMock(...args),
 }));
 
-vi.mock("../infra/clawhub-packages.js", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../infra/clawhub-packages.js")>();
+vi.mock("../infra/aurohub-packages.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../infra/aurohub-packages.js")>();
   return {
     ...actual,
-    fetchClawHubPackageDetail: (...args: unknown[]) => fetchClawHubPackageDetailMock(...args),
+    fetchAuroHubPackageDetail: (...args: unknown[]) => fetchAuroHubPackageDetailMock(...args),
   };
 });
 
-vi.mock("../state/claw-package-lifecycle-lease.js", () => ({
-  withClawPackageLifecycleLease: (
+vi.mock("../state/auro-package-lifecycle-lease.js", () => ({
+  withAuroPackageLifecycleLease: (
     artifact: unknown,
     operation: () => Promise<unknown>,
     options?: unknown,
-  ) => withClawPackageLifecycleLeaseMock(artifact, operation, options),
+  ) => withAuroPackageLifecycleLeaseMock(artifact, operation, options),
 }));
 
 vi.mock("./bundled-sources.js", async (importOriginal) => ({
@@ -204,11 +204,11 @@ function mockSuccessfulNpmUpdate(params: Parameters<typeof createSuccessfulNpmUp
   installPluginFromNpmSpecMock.mockResolvedValue(createSuccessfulNpmUpdateResult(params));
 }
 
-function createSuccessfulClawHubUpdateResult(params?: {
+function createSuccessfulAuroHubUpdateResult(params?: {
   pluginId?: string;
   targetDir?: string;
   version?: string;
-  clawhubPackage?: string;
+  aurohubPackage?: string;
 }) {
   return {
     ok: true,
@@ -216,25 +216,25 @@ function createSuccessfulClawHubUpdateResult(params?: {
     targetDir: params?.targetDir ?? "/tmp/o-plugins/legacy-chat",
     version: params?.version ?? "2026.5.1-beta.2",
     extensions: ["index.ts"],
-    packageName: params?.clawhubPackage ?? "legacy-chat",
-    clawhub: {
-      source: "clawhub" as const,
-      clawhubUrl: "https://clawhub.ai",
-      clawhubPackage: params?.clawhubPackage ?? "legacy-chat",
-      clawhubFamily: "code-plugin" as const,
-      clawhubChannel: "official" as const,
+    packageName: params?.aurohubPackage ?? "legacy-chat",
+    aurohub: {
+      source: "aurohub" as const,
+      aurohubUrl: "https://aurohub.ai",
+      aurohubPackage: params?.aurohubPackage ?? "legacy-chat",
+      aurohubFamily: "code-plugin" as const,
+      aurohubChannel: "official" as const,
       version: params?.version ?? "2026.5.1-beta.2",
-      integrity: "sha256-clawpack",
+      integrity: "sha256-auropack",
       resolvedAt: "2026-05-01T00:00:00.000Z",
       artifactKind: "npm-pack" as const,
       artifactFormat: "tgz" as const,
-      npmIntegrity: "sha512-clawpack",
+      npmIntegrity: "sha512-auropack",
       npmShasum: "2".repeat(40),
-      npmTarballName: `${params?.clawhubPackage ?? "legacy-chat"}-${params?.version ?? "2026.5.1-beta.2"}.tgz`,
-      clawpackSha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      clawpackSpecVersion: 1,
-      clawpackManifestSha256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      clawpackSize: 4096,
+      npmTarballName: `${params?.aurohubPackage ?? "legacy-chat"}-${params?.version ?? "2026.5.1-beta.2"}.tgz`,
+      auropackSha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      auropackSpecVersion: 1,
+      auropackManifestSha256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      auropackSize: 4096,
     },
   };
 }
@@ -281,35 +281,35 @@ function resolvedNpmInstall(
   };
 }
 
-function createClawHubInstallConfig(
+function createAuroHubInstallConfig(
   params: {
     pluginId?: string;
     installPath?: string;
-    clawhubUrl?: string;
-    clawhubPackage?: string;
-    clawhubFamily?: "bundle-plugin" | "code-plugin";
-    clawhubChannel?: "community" | "official" | "private";
+    aurohubUrl?: string;
+    aurohubPackage?: string;
+    aurohubFamily?: "bundle-plugin" | "code-plugin";
+    aurohubChannel?: "community" | "official" | "private";
     spec?: string;
   } = {},
 ): OConfig {
   const pluginId = params.pluginId ?? "demo";
-  const clawhubPackage = params.clawhubPackage ?? pluginId;
+  const aurohubPackage = params.aurohubPackage ?? pluginId;
   return pluginConfig({
     [pluginId]: {
-      source: "clawhub" as const,
-      spec: params.spec ?? `clawhub:${clawhubPackage}`,
+      source: "aurohub" as const,
+      spec: params.spec ?? `aurohub:${aurohubPackage}`,
       installPath: params.installPath ?? `/tmp/${pluginId}`,
-      clawhubUrl: params.clawhubUrl ?? "https://clawhub.ai",
-      clawhubPackage,
-      clawhubFamily: params.clawhubFamily ?? "code-plugin",
-      clawhubChannel: params.clawhubChannel ?? "official",
+      aurohubUrl: params.aurohubUrl ?? "https://aurohub.ai",
+      aurohubPackage,
+      aurohubFamily: params.aurohubFamily ?? "code-plugin",
+      aurohubChannel: params.aurohubChannel ?? "official",
     },
   });
 }
 
-function createEnabledDemoClawHubInstallConfig(): OConfig {
+function createEnabledDemoAuroHubInstallConfig(): OConfig {
   const installPath = createInstalledPackageDir("demo", "1.2.3");
-  const config = createClawHubInstallConfig({ installPath });
+  const config = createAuroHubInstallConfig({ installPath });
   config.plugins = {
     ...config.plugins,
     entries: { demo: { enabled: true, config: { preserved: true } } },
@@ -461,8 +461,8 @@ function npmInstallCall(index = 0): Record<string, unknown> | undefined {
   return calls[index]?.[0];
 }
 
-function clawHubInstallCall(index = 0): Record<string, unknown> | undefined {
-  const calls = installPluginFromClawHubMock.mock.calls as unknown as Array<
+function auroHubInstallCall(index = 0): Record<string, unknown> | undefined {
+  const calls = installPluginFromAuroHubMock.mock.calls as unknown as Array<
     [Record<string, unknown>]
   >;
   return calls[index]?.[0];
@@ -510,7 +510,7 @@ const QQBOT_EXPECTED_INTEGRITY =
   "sha512-yngu/2cPeZjJfIfHWCXWB2/6KlDHrb9vpOUjKLdQxePLSp6wCn3CFOALcBIVq/9o6jlYz9WTU9idW6nfX1xpFA==";
 
 function createBundledSource(pluginId = "feishu", localPath = appBundledPluginRoot(pluginId)) {
-  return { pluginId, localPath, npmSpec: `@o/${pluginId}` };
+  return { pluginId, localPath, npmSpec: `@aurotrone/${pluginId}` };
 }
 
 type ExternalizedPluginBridge = NonNullable<
@@ -554,7 +554,7 @@ function syncExternalizedPlugin(params: {
     externalizedBundledPluginBridges: [
       {
         bundledPluginId: "legacy-chat",
-        npmSpec: "@o/legacy-chat",
+        npmSpec: "@aurotrone/legacy-chat",
         channelIds: ["legacy-chat"],
         ...params.bridge,
       },
@@ -583,8 +583,8 @@ describe("updateNpmInstalledPlugins", () => {
   beforeEach(() => {
     installPluginFromNpmSpecMock.mockReset();
     installPluginFromMarketplaceMock.mockReset();
-    installPluginFromClawHubMock.mockReset();
-    fetchClawHubPackageDetailMock.mockReset();
+    installPluginFromAuroHubMock.mockReset();
+    fetchAuroHubPackageDetailMock.mockReset();
     installPluginFromGitSpecMock.mockReset();
     resolveBundledPluginSourcesMock.mockReset().mockReturnValue(new Map());
     runCommandWithTimeoutMock.mockReset();
@@ -1070,22 +1070,22 @@ describe("updateNpmInstalledPlugins", () => {
     });
   });
 
-  it("targets the activated core for version-bound post-update plugin @o/codex@latest", async () => {
-    const spec = "@o/codex@latest";
+  it("targets the activated core for version-bound post-update plugin @aurotrone/codex@latest", async () => {
+    const spec = "@aurotrone/codex@latest";
     const targetVersion = "2026.9.4";
     const { config } = createNpmUpdateFixture({
       pluginId: "codex",
-      packageName: "@o/codex",
+      packageName: "@aurotrone/codex",
       installedVersion: "2026.9.2",
       spec,
       installerVersion: targetVersion,
-      installerResolvedSpec: `@o/codex@${targetVersion}`,
+      installerResolvedSpec: `@aurotrone/codex@${targetVersion}`,
     });
     runCommandWithTimeoutMock.mockImplementation(async (argv) => ({
       code: 0,
       stdout: JSON.stringify({
-        name: "@o/codex",
-        version: argv.includes(`@o/codex@${targetVersion}`) ? targetVersion : "2026.9.2",
+        name: "@aurotrone/codex",
+        version: argv.includes(`@aurotrone/codex@${targetVersion}`) ? targetVersion : "2026.9.2",
       }),
       stderr: "",
     }));
@@ -1095,13 +1095,13 @@ describe("updateNpmInstalledPlugins", () => {
       versionBoundPluginIds: new Set(["codex"]),
       syncOfficialPluginInstalls: true,
     });
-    expect(npmInstallCall()?.spec).toBe(`@o/codex@${targetVersion}`);
+    expect(npmInstallCall()?.spec).toBe(`@aurotrone/codex@${targetVersion}`);
     expect(result.config.plugins?.installs?.codex?.spec).toBe(spec);
   });
 
-  it("converges after one beta-channel update when latest is newer and preserves @o/codex@beta", async () => {
-    const spec = "@o/codex@beta";
-    const packageName = "@o/codex";
+  it("converges after one beta-channel update when latest is newer and preserves @aurotrone/codex@beta", async () => {
+    const spec = "@aurotrone/codex@beta";
+    const packageName = "@aurotrone/codex";
     const { config, installPath } = createNpmUpdateFixture({
       pluginId: "codex",
       packageName,
@@ -1146,22 +1146,22 @@ describe("updateNpmInstalledPlugins", () => {
   });
 
   it.each([true, false])(
-    "moves an official ClawHub beta selector to stable (core published=%s)",
+    "moves an official AuroHub beta selector to stable (core published=%s)",
     async (published) => {
-      const packageName = "@o/discord";
+      const packageName = "@aurotrone/discord";
       const installPath = createInstalledPackageDir(packageName, "2026.10.10-beta.5");
-      const config = createClawHubInstallConfig({
+      const config = createAuroHubInstallConfig({
         pluginId: "discord",
-        clawhubPackage: packageName,
-        spec: `clawhub:${packageName}@beta`,
+        aurohubPackage: packageName,
+        spec: `aurohub:${packageName}@beta`,
         installPath,
       });
-      installPluginFromClawHubMock.mockImplementation(async ({ spec }) =>
+      installPluginFromAuroHubMock.mockImplementation(async ({ spec }) =>
         !published && spec.endsWith("@2026.11.1")
           ? { ok: false, code: "version_not_found", error: "not published" }
-          : createSuccessfulClawHubUpdateResult({
+          : createSuccessfulAuroHubUpdateResult({
               pluginId: "discord",
-              clawhubPackage: packageName,
+              aurohubPackage: packageName,
               targetDir: installPath,
               version: "2026.11.1",
             }),
@@ -1172,32 +1172,32 @@ describe("updateNpmInstalledPlugins", () => {
         coreVersion: "2026.11.1",
         logger: { warn },
       });
-      expect(clawHubInstallCall()?.spec).toBe(`clawhub:${packageName}@2026.11.1`);
-      expect(result.config.plugins?.installs?.discord?.spec).toBe(`clawhub:${packageName}@latest`);
+      expect(auroHubInstallCall()?.spec).toBe(`aurohub:${packageName}@2026.11.1`);
+      expect(result.config.plugins?.installs?.discord?.spec).toBe(`aurohub:${packageName}@latest`);
       expect(result.outcomes[0]?.status).toBe("updated");
       expect(warn).toHaveBeenCalledWith(expect.stringContaining("stable"));
       if (!published) {
-        expect(clawHubInstallCall(1)?.spec).toBe(`clawhub:${packageName}@latest`);
+        expect(auroHubInstallCall(1)?.spec).toBe(`aurohub:${packageName}@latest`);
         expect(result.outcomes[0]?.message).not.toContain("stable channel fallback");
       }
     },
   );
 
   it.each([true, false])(
-    "keeps core alignment and the floor on repeated stable ClawHub updates (core remains available=%s)",
+    "keeps core alignment and the floor on repeated stable AuroHub updates (core remains available=%s)",
     async (coreAvailable) => {
-      const packageName = "@o/discord";
+      const packageName = "@aurotrone/discord";
       const coreVersion = "2026.11.1";
       const installPath = createInstalledPackageDir(packageName, "2026.10.10-beta.5");
-      const config = createClawHubInstallConfig({
+      const config = createAuroHubInstallConfig({
         pluginId: "discord",
-        clawhubPackage: packageName,
-        spec: `clawhub:${packageName}@beta`,
+        aurohubPackage: packageName,
+        spec: `aurohub:${packageName}@beta`,
         installPath,
       });
       let repeated = false;
-      installPluginFromClawHubMock.mockImplementation(
-        async (options: Parameters<typeof import("./clawhub.js").installPluginFromClawHub>[0]) => {
+      installPluginFromAuroHubMock.mockImplementation(
+        async (options: Parameters<typeof import("./aurohub.js").installPluginFromAuroHub>[0]) => {
           if (repeated && !coreAvailable && options.spec.endsWith(`@${coreVersion}`)) {
             return { ok: false, code: "version_not_found", error: "not published" };
           }
@@ -1210,9 +1210,9 @@ describe("updateNpmInstalledPlugins", () => {
             mode: "update",
           });
           createInstalledPackageDir(packageName, version, { installPath });
-          return createSuccessfulClawHubUpdateResult({
+          return createSuccessfulAuroHubUpdateResult({
             pluginId: "discord",
-            clawhubPackage: packageName,
+            aurohubPackage: packageName,
             targetDir: installPath,
             version,
           });
@@ -1222,22 +1222,22 @@ describe("updateNpmInstalledPlugins", () => {
       const options = { updateChannel: "stable" as const, coreVersion, logger: { warn } };
       const first = await updatePlugin(config, "discord", options);
       expect(first.config.plugins?.installs?.discord).toMatchObject({
-        spec: `clawhub:${packageName}@latest`,
+        spec: `aurohub:${packageName}@latest`,
         version: coreVersion,
       });
       repeated = true;
       const second = await updatePlugin(first.config, "discord", options);
       expect(second.config.plugins?.installs?.discord).toMatchObject({
-        spec: `clawhub:${packageName}@latest`,
+        spec: `aurohub:${packageName}@latest`,
         version: coreVersion,
       });
       expect(
         JSON.parse(fs.readFileSync(path.join(installPath, "package.json"), "utf8")).version,
       ).toBe(coreVersion);
-      expect(installPluginFromClawHubMock.mock.calls.map(([call]) => call.spec)).toEqual([
-        `clawhub:${packageName}@${coreVersion}`,
-        `clawhub:${packageName}@${coreVersion}`,
-        ...(!coreAvailable ? [`clawhub:${packageName}@latest`] : []),
+      expect(installPluginFromAuroHubMock.mock.calls.map(([call]) => call.spec)).toEqual([
+        `aurohub:${packageName}@${coreVersion}`,
+        `aurohub:${packageName}@${coreVersion}`,
+        ...(!coreAvailable ? [`aurohub:${packageName}@latest`] : []),
       ]);
       if (!coreAvailable) {
         expect(warn).toHaveBeenCalledWith(expect.stringContaining('Keeping "discord"'));
@@ -1248,7 +1248,7 @@ describe("updateNpmInstalledPlugins", () => {
   it.each(["updated", "unchanged", "failed"] as const)(
     "recovers an official npm release pin only after a successful %s replacement",
     async (outcome) => {
-      const packageName = "@o/discord";
+      const packageName = "@aurotrone/discord";
       const unchanged = outcome === "unchanged";
       const installedVersion = unchanged ? "2027.2.1" : "2027.1.1";
       const prefix = outcome === "updated" ? "v" : "";
@@ -1318,14 +1318,14 @@ describe("updateNpmInstalledPlugins", () => {
     const channel = "beta";
     const { config } = createNpmUpdateFixture({
       pluginId: "acpx",
-      packageName: "@o/acpx",
+      packageName: "@aurotrone/acpx",
       installedVersion: "2.13.1",
       registryVersion: "2.13.1",
       registryIntegrity: "sha512-new",
-      spec: "@o/acpx@2.13.1",
+      spec: "@aurotrone/acpx@2.13.1",
       integrity: "sha512-old",
       installerVersion: "2.13.1",
-      installerResolvedSpec: "@o/acpx@2.13.1",
+      installerResolvedSpec: "@aurotrone/acpx@2.13.1",
     });
     await updatePlugin(config, "acpx", {
       syncOfficialPluginInstalls: true,
@@ -1333,32 +1333,32 @@ describe("updateNpmInstalledPlugins", () => {
       coreVersion: "2026.7.33",
     });
     expectNpmUpdateCall({
-      spec: "@o/acpx@2.13.1",
+      spec: "@aurotrone/acpx@2.13.1",
       expectedPluginId: "acpx",
       expectedIntegrity: "sha512-old",
     });
-    expect(installPluginFromClawHubMock).not.toHaveBeenCalled();
+    expect(installPluginFromAuroHubMock).not.toHaveBeenCalled();
   });
 
-  it("restores automatic updates for a trusted official ClawHub release pin (installed=2027.1.1, dryRun=false)", async () => {
+  it("restores automatic updates for a trusted official AuroHub release pin (installed=2027.1.1, dryRun=false)", async () => {
     const installedVersion = "2027.1.1";
-    const packageName = "@o/discord";
+    const packageName = "@aurotrone/discord";
     const installPath = createInstalledPackageDir(packageName, installedVersion);
-    const config = createClawHubInstallConfig({
+    const config = createAuroHubInstallConfig({
       pluginId: "discord",
-      clawhubPackage: packageName,
-      spec: `clawhub:${packageName}@${installedVersion}`,
+      aurohubPackage: packageName,
+      spec: `aurohub:${packageName}@${installedVersion}`,
       installPath,
     });
-    installPluginFromClawHubMock.mockResolvedValue(
-      createSuccessfulClawHubUpdateResult({
+    installPluginFromAuroHubMock.mockResolvedValue(
+      createSuccessfulAuroHubUpdateResult({
         pluginId: "discord",
-        clawhubPackage: packageName,
+        aurohubPackage: packageName,
         version: "2027.2.1",
         targetDir: installPath,
       }),
     );
-    fetchClawHubPackageDetailMock.mockResolvedValue({
+    fetchAuroHubPackageDetailMock.mockResolvedValue({
       package: { name: packageName, latestVersion: "2027.3.1", tags: { latest: "2027.3.1" } },
     });
 
@@ -1367,12 +1367,12 @@ describe("updateNpmInstalledPlugins", () => {
       coreVersion: "2027.2.1",
     });
 
-    expect(clawHubInstallCall()?.spec).toBe(`clawhub:${packageName}@2027.2.1`);
+    expect(auroHubInstallCall()?.spec).toBe(`aurohub:${packageName}@2027.2.1`);
     expect(installPluginFromNpmSpecMock).not.toHaveBeenCalled();
     expect(result.config.plugins?.installs?.discord).toMatchObject({
-      source: "clawhub",
-      spec: `clawhub:${packageName}`,
-      clawhubPackage: packageName,
+      source: "aurohub",
+      spec: `aurohub:${packageName}`,
+      aurohubPackage: packageName,
     });
     expect(result.outcomes[0]).toMatchObject({ status: "updated", nextVersion: "2027.2.1" });
     expect(result.outcomes[0]?.message).not.toContain("is pinned");
@@ -1381,21 +1381,21 @@ describe("updateNpmInstalledPlugins", () => {
   it("does not skip trusted official default updates when latest resolves to the installed prerelease", async () => {
     const { config } = createNpmUpdateFixture({
       pluginId: "acpx",
-      packageName: "@o/acpx",
+      packageName: "@aurotrone/acpx",
       installedVersion: "2026.5.2-beta.2",
       registryVersion: "2026.5.2-beta.2",
       registryIntegrity: "sha512-beta",
       registryShasum: "beta",
-      spec: "@o/acpx",
+      spec: "@aurotrone/acpx",
       integrity: "sha512-beta",
       shasum: "beta",
       installerVersion: "2026.5.2",
-      installerResolvedSpec: "@o/acpx@2026.5.2",
+      installerResolvedSpec: "@aurotrone/acpx@2026.5.2",
     });
     runCommandWithTimeoutMock.mockResolvedValueOnce(failedNpmVersionQueryResult);
     const result = await updatePlugin(config, "acpx", { syncOfficialPluginInstalls: true });
 
-    expect(npmInstallCall()?.spec).toBe("@o/acpx");
+    expect(npmInstallCall()?.spec).toBe("@aurotrone/acpx");
     expect(npmInstallCall()?.expectedIntegrity).toBeUndefined();
     expect(npmInstallCall()?.expectedPluginId).toBe("acpx");
     expect(npmInstallCall()?.trustedSourceLinkedOfficialInstall).toBe(true);
@@ -1488,7 +1488,7 @@ describe("updateNpmInstalledPlugins", () => {
     vi.stubEnv("AUROTRONE_COMPATIBILITY_HOST_VERSION", "2026.5.28-beta.3");
     const { config } = createNpmUpdateFixture({
       pluginId: "msteams",
-      packageName: "@o/msteams",
+      packageName: "@aurotrone/msteams",
       installedVersion: "2026.5.28-beta.4",
       registryVersion: "2026.5.28-beta.4",
       registryIntegrity: "sha512-newer",
@@ -1497,13 +1497,13 @@ describe("updateNpmInstalledPlugins", () => {
       integrity: "sha512-newer",
       shasum: "newer",
       installerVersion: "2026.5.28-beta.3",
-      installerResolvedSpec: "@o/msteams@2026.5.28-beta.3",
+      installerResolvedSpec: "@aurotrone/msteams@2026.5.28-beta.3",
     });
     runCommandWithTimeoutMock.mockResolvedValueOnce(failedNpmVersionQueryResult);
 
     const result = await updatePlugin(config, "msteams");
 
-    expect(npmInstallCall()?.spec).toBe("@o/msteams");
+    expect(npmInstallCall()?.spec).toBe("@aurotrone/msteams");
     expect(npmInstallCall()?.mode).toBe("update");
     if (assertFullOutcome) {
       expect(npmInstallCall()?.expectedPluginId).toBe("msteams");
@@ -1512,9 +1512,9 @@ describe("updateNpmInstalledPlugins", () => {
     expectRecordFields(result.config.plugins?.installs?.msteams, {
       source: "npm",
       version: "2026.5.28-beta.3",
-      resolvedName: "@o/msteams",
+      resolvedName: "@aurotrone/msteams",
       resolvedVersion: "2026.5.28-beta.3",
-      resolvedSpec: "@o/msteams@2026.5.28-beta.3",
+      resolvedSpec: "@aurotrone/msteams@2026.5.28-beta.3",
     });
     if (assertFullOutcome) {
       expect(result.outcomes).toEqual([
@@ -1591,7 +1591,7 @@ describe("updateNpmInstalledPlugins", () => {
     const dependencyField = "dependencies";
     const stateDir = makeTrackedTempDir("o-plugin-update-legacy", tempDirs);
     const plugins = ["email", "calendar"].map((pluginId) => {
-      const packageName = `@clawemail/${pluginId}`;
+      const packageName = `@auroemail/${pluginId}`;
       const installPath = path.join(stateDir, "extensions", pluginId);
       const staleHostDir = path.join(installPath, "node_modules", "aurotrone");
       fs.mkdirSync(staleHostDir, { recursive: true });
@@ -1651,7 +1651,7 @@ describe("updateNpmInstalledPlugins", () => {
   });
 
   it.runIf(process.platform !== "win32")(
-    "repairs managed ClawHub hosts without traversing external or developer aliases after an npm update",
+    "repairs managed AuroHub hosts without traversing external or developer aliases after an npm update",
     async () => {
       const { extensions, createPeer, peerLinkPath, update } = createPeerUpdateFixture(
         { pluginId: "sibling", packageName: "@acme/sibling" },
@@ -1662,12 +1662,12 @@ describe("updateNpmInstalledPlugins", () => {
       });
       const developerInstallPath = createPeer("developer", "@acme/developer");
       const marketplaceInstallPath = createPeer("marketplace", "@acme/marketplace");
-      const clawhubInstallPath = createPeer("clawhub", "@acme/clawhub");
+      const aurohubInstallPath = createPeer("aurohub", "@acme/aurohub");
       const copiedHosts = [
         outsideInstallPath,
         developerInstallPath,
         marketplaceInstallPath,
-        clawhubInstallPath,
+        aurohubInstallPath,
       ].map((installPath) => {
         const copiedHostDir = path.join(installPath, "node_modules", "aurotrone");
         fs.mkdirSync(copiedHostDir, { recursive: true });
@@ -1688,7 +1688,7 @@ describe("updateNpmInstalledPlugins", () => {
         developer: { source: "path", installPath: developerInstallPath },
         "developer-alias": { source: "npm", installPath: developerAliasPath },
         marketplace: { source: "marketplace", installPath: marketplaceInstallPath },
-        clawhub: { source: "clawhub", installPath: clawhubInstallPath },
+        aurohub: { source: "aurohub", installPath: aurohubInstallPath },
       });
 
       expect(installPluginFromNpmSpecMock).toHaveBeenCalledTimes(1);
@@ -1697,7 +1697,7 @@ describe("updateNpmInstalledPlugins", () => {
       expect(
         copiedHosts.map((copiedHostDir) => fs.lstatSync(copiedHostDir).isSymbolicLink()),
       ).toEqual([false, false, false, true]);
-      expect(fs.realpathSync(expectDefined(copiedHosts[3], "clawhub copied host fixture"))).toBe(
+      expect(fs.realpathSync(expectDefined(copiedHosts[3], "aurohub copied host fixture"))).toBe(
         fs.realpathSync(process.cwd()),
       );
     },
@@ -1705,21 +1705,21 @@ describe("updateNpmInstalledPlugins", () => {
 
   it("continues repairing sibling aurotrone peer links after one recorded npm install cannot be relinked", async () => {
     const { extensions, createPeer, peerLinkPath, update } = createPeerUpdateFixture(
-      { pluginId: "brave", packageName: "@o/brave-plugin" },
-      { pluginId: "codex", packageName: "@o/codex" },
+      { pluginId: "brave", packageName: "@aurotrone/brave-plugin" },
+      { pluginId: "codex", packageName: "@aurotrone/codex" },
     );
     const malformedInstallPath = path.join(extensions, "aardvark");
     fs.mkdirSync(malformedInstallPath, { recursive: true });
     fs.writeFileSync(path.join(malformedInstallPath, "package.json"), "{ malformed");
-    const brokenInstallPath = createPeer("broken", "@o/broken-plugin");
+    const brokenInstallPath = createPeer("broken", "@aurotrone/broken-plugin");
     fs.writeFileSync(path.join(brokenInstallPath, "node_modules"), "not a directory");
     const warnMessages: string[] = [];
     await update(
       {
         aardvark: { source: "npm", installPath: malformedInstallPath },
-        broken: resolvedNpmInstall("@o/broken-plugin", "2026.5.4", {
+        broken: resolvedNpmInstall("@aurotrone/broken-plugin", "2026.5.4", {
           source: "npm",
-          spec: "@o/broken-plugin",
+          spec: "@aurotrone/broken-plugin",
           installPath: brokenInstallPath,
         }),
       },
@@ -1740,14 +1740,14 @@ describe("updateNpmInstalledPlugins", () => {
   it("expands home-relative install paths before checking installed npm versions", async () => {
     const home = fs.mkdtempSync(path.join(os.tmpdir(), "o-plugin-update-home-"));
     tempDirs.push(home);
-    const installPath = path.join(home, ".aurotrone", "extensions", "lossless-claw");
+    const installPath = path.join(home, ".aurotrone", "extensions", "lossless-auro");
     fs.mkdirSync(installPath, { recursive: true });
     writeJson(path.join(installPath, "package.json"), {
-      name: "@martian-engineering/lossless-claw",
+      name: "@martian-engineering/lossless-auro",
       version: "0.9.0",
     });
     mockNpmViewMetadata({
-      name: "@martian-engineering/lossless-claw",
+      name: "@martian-engineering/lossless-auro",
       version: "0.9.0",
       integrity: "sha512-same",
       shasum: "same",
@@ -1757,18 +1757,18 @@ describe("updateNpmInstalledPlugins", () => {
     const result = await withEnvAsync({ HOME: home }, () =>
       updatePlugin(
         createNpmInstallConfig(
-          "lossless-claw",
-          "@martian-engineering/lossless-claw",
-          "~/.aurotrone/extensions/lossless-claw",
+          "lossless-auro",
+          "@martian-engineering/lossless-auro",
+          "~/.aurotrone/extensions/lossless-auro",
           {
-            resolvedName: "@martian-engineering/lossless-claw",
+            resolvedName: "@martian-engineering/lossless-auro",
             resolvedVersion: "0.9.0",
-            resolvedSpec: "@martian-engineering/lossless-claw@0.9.0",
+            resolvedSpec: "@martian-engineering/lossless-auro@0.9.0",
             integrity: "sha512-same",
             shasum: "same",
           },
         ),
-        "lossless-claw",
+        "lossless-auro",
       ),
     );
 
@@ -1776,7 +1776,7 @@ describe("updateNpmInstalledPlugins", () => {
     expect(result.changed).toBe(false);
     expect(result.outcomes).toHaveLength(1);
     expectRecordFields(result.outcomes[0], {
-      pluginId: "lossless-claw",
+      pluginId: "lossless-auro",
       status: "unchanged",
       currentVersion: "0.9.0",
     });
@@ -1786,13 +1786,13 @@ describe("updateNpmInstalledPlugins", () => {
     "handles npm metadata failures for a %s install",
     async (scenario) => {
       const demo = scenario === "beta" || scenario === "unreadable";
-      const pluginId = demo ? "demo" : "lossless-claw";
+      const pluginId = demo ? "demo" : "lossless-auro";
       const packageName =
         scenario === "beta"
           ? "@example/demo"
           : demo
             ? "@acme/demo"
-            : "@martian-engineering/lossless-claw";
+            : "@martian-engineering/lossless-auro";
       const version = demo ? "1.0.0" : "0.9.0";
       const spec = `${packageName}${scenario === "fallback" || scenario === "beta" ? "" : `@^${version}`}`;
       const stateDir = makeTrackedTempDir("o-plugin-update-metadata", tempDirs);
@@ -1867,7 +1867,7 @@ describe("updateNpmInstalledPlugins", () => {
       expect(warn).not.toHaveBeenCalled();
       if (scenario === "fallback") {
         expect(info).toHaveBeenCalledWith(
-          "Could not check lossless-claw before update; falling back to installer path: npm view failed: registry timeout",
+          "Could not check lossless-auro before update; falling back to installer path: npm view failed: registry timeout",
         );
         expect(installPluginFromNpmSpecMock).toHaveBeenCalledTimes(1);
         return;
@@ -1881,7 +1881,7 @@ describe("updateNpmInstalledPlugins", () => {
         message:
           scenario === "beta"
             ? expect.stringContaining("registry timeout")
-            : "Failed to check lossless-claw: npm view failed: registry timeout",
+            : "Failed to check lossless-auro: npm view failed: registry timeout",
       };
       expect(result.outcomes).toEqual([
         scenario === "beta" ? expect.objectContaining(expectedOutcome) : expectedOutcome,
@@ -2039,9 +2039,9 @@ describe("updateNpmInstalledPlugins", () => {
   });
 
   it("refreshes persisted legacy records for disabled official npm installs during sync", async () => {
-    const installPath = createInstalledPackageDir("@o/codex", "2026.5.3");
+    const installPath = createInstalledPackageDir("@aurotrone/codex", "2026.5.3");
     mockNpmViewMetadata({
-      name: "@o/codex",
+      name: "@aurotrone/codex",
       version: "2026.5.3",
       integrity: "sha512-next",
       shasum: "next",
@@ -2050,13 +2050,13 @@ describe("updateNpmInstalledPlugins", () => {
       pluginId: "codex",
       targetDir: installPath,
       version: "2026.5.3",
-      packageName: "@o/codex",
+      packageName: "@aurotrone/codex",
     });
 
     const result = await updateNpmInstalledPlugins({
       config: await reloadPersistedPluginConfig(
         pluginConfig(
-          { codex: { source: "npm", spec: "@o/codex@2026.5.3", installPath } },
+          { codex: { source: "npm", spec: "@aurotrone/codex@2026.5.3", installPath } },
           { entries: { codex: { enabled: false, config: { preserved: true } } } },
         ),
       ),
@@ -2064,8 +2064,8 @@ describe("updateNpmInstalledPlugins", () => {
       syncOfficialPluginInstalls: true,
     });
 
-    expect(npmInstallCall()?.spec).toBe("@o/codex@2026.5.3");
-    expect(installPluginFromClawHubMock).not.toHaveBeenCalled();
+    expect(npmInstallCall()?.spec).toBe("@aurotrone/codex@2026.5.3");
+    expect(installPluginFromAuroHubMock).not.toHaveBeenCalled();
     expect(npmInstallCall()?.expectedPluginId).toBe("codex");
     expect(npmInstallCall()?.trustedSourceLinkedOfficialInstall).toBe(true);
     expect(result.changed).toBe(true);
@@ -2075,11 +2075,11 @@ describe("updateNpmInstalledPlugins", () => {
     });
     expectRecordFields(result.config.plugins?.installs?.codex, {
       source: "npm",
-      spec: "@o/codex@2026.5.3",
+      spec: "@aurotrone/codex@2026.5.3",
       version: "2026.5.3",
-      resolvedName: "@o/codex",
+      resolvedName: "@aurotrone/codex",
       resolvedVersion: "2026.5.3",
-      resolvedSpec: "@o/codex@2026.5.3",
+      resolvedSpec: "@aurotrone/codex@2026.5.3",
     });
     expectRecordFields(result.outcomes[0], {
       pluginId: "codex",
@@ -2183,40 +2183,40 @@ describe("updateNpmInstalledPlugins", () => {
       dryRun: true,
     },
   ])(
-    "reports persisted legacy spec-only ClawHub pin diagnostics for $name (dryRun=$dryRun)",
+    "reports persisted legacy spec-only AuroHub pin diagnostics for $name (dryRun=$dryRun)",
     async (scenario) => {
       const { dryRun } = scenario;
-      const spec = `clawhub:@o/diagnostics-otel@${scenario.selector}`;
-      const installPath = createInstalledPackageDir("@o/diagnostics-otel", "2026.9.1");
-      installPluginFromClawHubMock.mockResolvedValue(
-        createSuccessfulClawHubUpdateResult({
+      const spec = `aurohub:@aurotrone/diagnostics-otel@${scenario.selector}`;
+      const installPath = createInstalledPackageDir("@aurotrone/diagnostics-otel", "2026.9.1");
+      installPluginFromAuroHubMock.mockResolvedValue(
+        createSuccessfulAuroHubUpdateResult({
           pluginId: "diagnostics-otel",
           targetDir: installPath,
           version: "2026.9.1",
-          clawhubPackage: "@o/diagnostics-otel",
+          aurohubPackage: "@aurotrone/diagnostics-otel",
         }),
       );
-      fetchClawHubPackageDetailMock.mockResolvedValue({
+      fetchAuroHubPackageDetailMock.mockResolvedValue({
         package: {
-          name: "@o/diagnostics-otel",
+          name: "@aurotrone/diagnostics-otel",
           latestVersion: "2026.9.2",
           tags: { latest: "2026.9.2", ...(scenario.tag ? { [scenario.tag]: "2026.9.1" } : {}) },
         },
       });
-      const config = createClawHubInstallConfig({
+      const config = createAuroHubInstallConfig({
         pluginId: "diagnostics-otel",
         installPath,
-        clawhubPackage: "@o/diagnostics-otel",
+        aurohubPackage: "@aurotrone/diagnostics-otel",
         spec,
       });
 
       const record = expectDefined(
         config.plugins?.installs?.["diagnostics-otel"],
-        "legacy ClawHub record",
+        "legacy AuroHub record",
       );
-      delete record.clawhubUrl;
-      delete record.clawhubChannel;
-      delete record.clawhubPackage;
+      delete record.aurohubUrl;
+      delete record.aurohubChannel;
+      delete record.aurohubPackage;
       const result = await updateNpmInstalledPlugins({
         config: await reloadPersistedPluginConfig(config),
         dryRun,
@@ -2224,10 +2224,10 @@ describe("updateNpmInstalledPlugins", () => {
         syncOfficialPluginInstalls: true,
       });
 
-      expect(clawHubInstallCall()?.spec).toBe(spec);
+      expect(auroHubInstallCall()?.spec).toBe(spec);
       expect(installPluginFromNpmSpecMock).not.toHaveBeenCalled();
-      expect(fetchClawHubPackageDetailMock).toHaveBeenCalledWith({
-        name: "@o/diagnostics-otel",
+      expect(fetchAuroHubPackageDetailMock).toHaveBeenCalledWith({
+        name: "@aurotrone/diagnostics-otel",
         baseUrl: undefined,
         timeoutMs: undefined,
       });
@@ -2238,8 +2238,8 @@ describe("updateNpmInstalledPlugins", () => {
         nextVersion: scenario.warns ? "2026.9.2" : "2026.9.1",
         message: scenario.warns
           ? `diagnostics-otel is pinned to ${spec} ` +
-            "(installed 2026.9.1); ClawHub latest resolves to 2026.9.2. " +
-            "Pass `aurotrone plugins install clawhub:@o/diagnostics-otel --force` " +
+            "(installed 2026.9.1); AuroHub latest resolves to 2026.9.2. " +
+            "Pass `aurotrone plugins install aurohub:@aurotrone/diagnostics-otel --force` " +
             "to replace this version pin."
           : dryRun
             ? "diagnostics-otel is up to date (2026.9.1)."
@@ -2299,7 +2299,7 @@ describe("updateNpmInstalledPlugins", () => {
     "current-blocked",
     "official-blocked",
     "custom-unavailable",
-  ] as const)("preserves ClawHub trust policy for %s updates", async (scenario) => {
+  ] as const)("preserves AuroHub trust policy for %s updates", async (scenario) => {
     const official = scenario === "official-blocked" || scenario === "custom-unavailable";
     const pluginId = official ? "discord" : "demo";
     const currentVersion = official ? "2026.5.12" : "1.2.3";
@@ -2307,8 +2307,8 @@ describe("updateNpmInstalledPlugins", () => {
       scenario === "custom-unavailable"
         ? "artifact_unavailable"
         : scenario === "security-unavailable"
-          ? "clawhub_security_unavailable"
-          : "clawhub_download_blocked";
+          ? "aurohub_security_unavailable"
+          : "aurohub_download_blocked";
     const version = official
       ? "2026.5.16-beta.5"
       : scenario === "newer-blocked"
@@ -2318,10 +2318,10 @@ describe("updateNpmInstalledPlugins", () => {
       scenario === "custom-unavailable"
         ? "artifact unavailable"
         : scenario === "security-unavailable"
-          ? `ClawHub release "demo@${version}" could not be checked because ClawHub security data is unavailable. Try again later or choose a different version.`
-          : "ClawHub blocked this release; update was not started.";
+          ? `AuroHub release "demo@${version}" could not be checked because AuroHub security data is unavailable. Try again later or choose a different version.`
+          : "AuroHub blocked this release; update was not started.";
     const warning =
-      "╭─ BLOCKED - ClawHub flagged this release as malicious ─╮\n│ • Security scan: malicious │\n╰────────────────────────────────────────────────────────╯";
+      "╭─ BLOCKED - AuroHub flagged this release as malicious ─╮\n│ • Security scan: malicious │\n╰────────────────────────────────────────────────────────╯";
     const hasWarning = scenario === "newer-blocked" || scenario === "current-blocked";
     const failure = {
       ok: false,
@@ -2331,20 +2331,20 @@ describe("updateNpmInstalledPlugins", () => {
       ...(hasWarning ? { warning } : {}),
     };
     if (scenario === "custom-unavailable") {
-      installPluginFromClawHubMock.mockResolvedValueOnce(failure);
+      installPluginFromAuroHubMock.mockResolvedValueOnce(failure);
     } else {
-      installPluginFromClawHubMock.mockResolvedValue(failure);
+      installPluginFromAuroHubMock.mockResolvedValue(failure);
     }
     const config = official
-      ? createClawHubInstallConfig({
+      ? createAuroHubInstallConfig({
           pluginId,
-          installPath: createInstalledPackageDir("@o/discord", currentVersion),
-          clawhubPackage: "@o/discord",
+          installPath: createInstalledPackageDir("@aurotrone/discord", currentVersion),
+          aurohubPackage: "@aurotrone/discord",
           ...(scenario === "custom-unavailable"
-            ? { clawhubUrl: "https://custom-clawhub.example" }
+            ? { aurohubUrl: "https://custom-aurohub.example" }
             : {}),
         })
-      : createEnabledDemoClawHubInstallConfig();
+      : createEnabledDemoAuroHubInstallConfig();
     const warn = vi.fn();
     const result = await updatePlugin(config, pluginId, {
       ...(official ? { updateChannel: "beta" } : {}),
@@ -2358,10 +2358,10 @@ describe("updateNpmInstalledPlugins", () => {
           status: "error",
           code: "artifact_unavailable",
           message:
-            "Failed to update discord: artifact unavailable (ClawHub clawhub:@o/discord@beta).",
+            "Failed to update discord: artifact unavailable (AuroHub aurohub:@aurotrone/discord@beta).",
         });
       } else {
-        expect(clawHubInstallCall()?.spec).toBe("clawhub:@o/discord@beta");
+        expect(auroHubInstallCall()?.spec).toBe("aurohub:@aurotrone/discord@beta");
         expect(result.changed).toBe(false);
         expect(result.config).toBe(config);
         expect(result.outcomes).toMatchObject([
@@ -2378,67 +2378,67 @@ describe("updateNpmInstalledPlugins", () => {
       expect(result.config).toBe(config);
       expect(result.config.plugins?.slots?.memory).toBe("demo");
       if (scenario === "current-blocked") {
-        const message = `Failed to update demo: ${error} (ClawHub clawhub:demo).`;
+        const message = `Failed to update demo: ${error} (AuroHub aurohub:demo).`;
         expect(warn).not.toHaveBeenCalled();
         expectOutcome(result, { pluginId, status: "error", code, message });
       } else {
-        expect(clawHubInstallCall()?.spec).toBe("clawhub:demo");
+        expect(auroHubInstallCall()?.spec).toBe("aurohub:demo");
         expectOutcome(result, {
           pluginId,
           status: "skipped",
           code,
           currentVersion,
           ...(hasWarning ? { warning } : {}),
-          message: `Skipped demo ClawHub update: ${error} Existing installed plugin left unchanged.`,
+          message: `Skipped demo AuroHub update: ${error} Existing installed plugin left unchanged.`,
         });
       }
     }
   });
 
-  it("updates ClawHub-installed plugins via recorded package metadata", async () => {
-    const updated = createSuccessfulClawHubUpdateResult({
+  it("updates AuroHub-installed plugins via recorded package metadata", async () => {
+    const updated = createSuccessfulAuroHubUpdateResult({
       pluginId: "demo",
       targetDir: "/tmp/demo",
       version: "1.2.4",
-      clawhubPackage: "demo",
+      aurohubPackage: "demo",
     });
-    updated.clawhub = {
-      ...updated.clawhub,
+    updated.aurohub = {
+      ...updated.aurohub,
       version: "1.2.3",
       npmIntegrity: "sha512-next",
       npmShasum: "1".repeat(40),
       integrity: "sha256-next",
       resolvedAt: "2026-03-22T00:00:00.000Z",
     };
-    installPluginFromClawHubMock.mockResolvedValue(updated);
+    installPluginFromAuroHubMock.mockResolvedValue(updated);
 
-    const config = createClawHubInstallConfig();
-    delete config.plugins?.installs?.demo?.clawhubPackage;
-    config.plugins!.installs!.demo!.resolvedSpec = "clawhub:demo@1.2.3";
+    const config = createAuroHubInstallConfig();
+    delete config.plugins?.installs?.demo?.aurohubPackage;
+    config.plugins!.installs!.demo!.resolvedSpec = "aurohub:demo@1.2.3";
     delete config.plugins?.installs?.demo?.spec;
     const result = await updatePlugin(config, "demo", { timeoutMs: 1_800_000 });
 
-    expect(clawHubInstallCall()?.spec).toBe("clawhub:demo@1.2.3");
-    expect(clawHubInstallCall()?.baseUrl).toBe("https://clawhub.ai");
-    expect(clawHubInstallCall()?.expectedPluginId).toBe("demo");
-    expect(clawHubInstallCall()?.mode).toBe("update");
-    expect(clawHubInstallCall()?.timeoutMs).toBe(1_800_000);
-    expect(withClawPackageLifecycleLeaseMock).toHaveBeenCalledWith(
-      { kind: "plugin", source: "clawhub", ref: "demo" },
+    expect(auroHubInstallCall()?.spec).toBe("aurohub:demo@1.2.3");
+    expect(auroHubInstallCall()?.baseUrl).toBe("https://aurohub.ai");
+    expect(auroHubInstallCall()?.expectedPluginId).toBe("demo");
+    expect(auroHubInstallCall()?.mode).toBe("update");
+    expect(auroHubInstallCall()?.timeoutMs).toBe(1_800_000);
+    expect(withAuroPackageLifecycleLeaseMock).toHaveBeenCalledWith(
+      { kind: "plugin", source: "aurohub", ref: "demo" },
       expect.any(Function),
       undefined,
     );
     expectRecordFields(result.config.plugins?.installs?.demo, {
-      ...updated.clawhub,
-      spec: "clawhub:demo@1.2.3",
+      ...updated.aurohub,
+      spec: "aurohub:demo@1.2.3",
       installPath: "/tmp/demo",
       version: "1.2.4",
     });
   });
 
-  it("records a busy ClawHub lifecycle lease as one plugin update failure", async () => {
-    withClawPackageLifecycleLeaseMock.mockRejectedValueOnce(new Error("package busy"));
-    const result = await updatePlugin(createClawHubInstallConfig(), "demo");
+  it("records a busy AuroHub lifecycle lease as one plugin update failure", async () => {
+    withAuroPackageLifecycleLeaseMock.mockRejectedValueOnce(new Error("package busy"));
+    const result = await updatePlugin(createAuroHubInstallConfig(), "demo");
 
     expect(result.outcomes).toContainEqual(
       expect.objectContaining({
@@ -2447,10 +2447,10 @@ describe("updateNpmInstalledPlugins", () => {
         message: expect.stringContaining("package busy"),
       }),
     );
-    expect(installPluginFromClawHubMock).not.toHaveBeenCalled();
+    expect(installPluginFromAuroHubMock).not.toHaveBeenCalled();
   });
 
-  it("skips ClawHub plugin updates when the bundled version is newer", async () => {
+  it("skips AuroHub plugin updates when the bundled version is newer", async () => {
     const pluginId = "whatsapp";
     const bundledVersion = "2026.4.20";
     resolveBundledPluginSourcesMock.mockReturnValue(
@@ -2461,12 +2461,12 @@ describe("updateNpmInstalledPlugins", () => {
         ],
       ]),
     );
-    const config = createClawHubInstallConfig({
+    const config = createAuroHubInstallConfig({
       pluginId,
-      clawhubFamily: "bundle-plugin",
-      clawhubChannel: "community",
+      aurohubFamily: "bundle-plugin",
+      aurohubChannel: "community",
     });
-    expectDefined(config.plugins?.installs?.[pluginId], "ClawHub install fixture").version =
+    expectDefined(config.plugins?.installs?.[pluginId], "AuroHub install fixture").version =
       "2026.2.9";
     const warnings: string[] = [];
     const result = await updateNpmInstalledPlugins({
@@ -2474,7 +2474,7 @@ describe("updateNpmInstalledPlugins", () => {
       pluginIds: [],
       logger: { warn: (message) => warnings.push(message) },
     });
-    expect(installPluginFromClawHubMock).not.toHaveBeenCalled();
+    expect(installPluginFromAuroHubMock).not.toHaveBeenCalled();
     expect(result.changed).toBe(false);
     expect(result.outcomes).toHaveLength(1);
     expectRecordFields(result.outcomes[0], { pluginId, status: "skipped" });
@@ -2497,7 +2497,7 @@ describe("updateNpmInstalledPlugins", () => {
         {
           "fish-audio": {
             source: "npm",
-            spec: "@o/fish-audio-speech@2026.7.2-beta.7",
+            spec: "@aurotrone/fish-audio-speech@2026.7.2-beta.7",
             installPath: "/tmp/fish-audio",
           },
         },
@@ -2511,7 +2511,7 @@ describe("updateNpmInstalledPlugins", () => {
       "fish-audio",
     );
 
-    expect(npmInstallCall()?.spec).toBe("@o/fish-audio-speech");
+    expect(npmInstallCall()?.spec).toBe("@aurotrone/fish-audio-speech");
     expect(npmInstallCall()?.expectedPluginId).toBe("fish-audio");
     expect(npmInstallCall()?.expectedReplacementPluginId).toBe("fish-audio-speech");
     expect(result.config.plugins?.allow).toEqual(["fish-audio-speech"]);
@@ -2524,7 +2524,7 @@ describe("updateNpmInstalledPlugins", () => {
     expect(result.config.plugins?.entries?.["fish-audio"]).toBeUndefined();
     expectRecordFields(result.config.plugins?.installs?.["fish-audio-speech"], {
       source: "npm",
-      spec: "@o/fish-audio-speech",
+      spec: "@aurotrone/fish-audio-speech",
       installPath: "/tmp/fish-audio-speech",
       version: "0.0.2",
     });
@@ -2532,7 +2532,7 @@ describe("updateNpmInstalledPlugins", () => {
   });
 
   it("aborts a renamed official package update when its artifact differs from the catalog pin", async () => {
-    const installPath = createInstalledPackageDir("@o/qqbot", "1.9.0");
+    const installPath = createInstalledPackageDir("@aurotrone/qqbot", "1.9.0");
     mockNpmViewMetadata({
       name: "@tencent-connect/o-qqbot",
       version: "2.0.3",
@@ -2563,9 +2563,9 @@ describe("updateNpmInstalledPlugins", () => {
           : createSuccessfulNpmUpdateResult();
       },
     );
-    const config = createNpmInstallConfig("qqbot", "@o/qqbot@1.9.0", installPath, {
-      resolvedName: "@o/qqbot",
-      resolvedSpec: "@o/qqbot@1.9.0",
+    const config = createNpmInstallConfig("qqbot", "@aurotrone/qqbot@1.9.0", installPath, {
+      resolvedName: "@aurotrone/qqbot",
+      resolvedSpec: "@aurotrone/qqbot@1.9.0",
       resolvedVersion: "1.9.0",
     });
     const warn = vi.fn();
@@ -2599,11 +2599,11 @@ describe("updateNpmInstalledPlugins", () => {
     });
     const config = createNpmInstallConfig(
       "o-qqbot",
-      "@o/qqbot@1.9.0",
+      "@aurotrone/qqbot@1.9.0",
       "/tmp/o-qqbot",
       {
-        resolvedName: "@o/qqbot",
-        resolvedSpec: "@o/qqbot@1.9.0",
+        resolvedName: "@aurotrone/qqbot",
+        resolvedSpec: "@aurotrone/qqbot@1.9.0",
         resolvedVersion: "1.9.0",
       },
     );
@@ -2644,9 +2644,9 @@ describe("updateNpmInstalledPlugins", () => {
           : undefined;
     const qqbot = {
       source: "npm",
-      spec: "@o/qqbot@1.9.0",
-      resolvedName: "@o/qqbot",
-      resolvedSpec: "@o/qqbot@1.9.0",
+      spec: "@aurotrone/qqbot@1.9.0",
+      resolvedName: "@aurotrone/qqbot",
+      resolvedSpec: "@aurotrone/qqbot@1.9.0",
       installPath: "/tmp/o-qqbot-legacy",
     } satisfies PluginInstallRecord;
     const canonical = {
@@ -2688,9 +2688,9 @@ describe("updateNpmInstalledPlugins", () => {
       plugins.installs = {
         qqbot: {
           source: "npm",
-          spec: "@o/qqbot@1.9.0",
-          resolvedName: "@o/qqbot",
-          resolvedSpec: "@o/qqbot@1.9.0",
+          spec: "@aurotrone/qqbot@1.9.0",
+          resolvedName: "@aurotrone/qqbot",
+          resolvedSpec: "@aurotrone/qqbot@1.9.0",
         },
         "o-qqbot": {
           source: "npm",
@@ -2867,9 +2867,9 @@ describe("updateNpmInstalledPlugins", () => {
 
 describe("syncPluginsForUpdateChannel", () => {
   beforeEach(() => {
-    fetchClawHubPackageDetailMock.mockReset();
+    fetchAuroHubPackageDetailMock.mockReset();
     installPluginFromNpmSpecMock.mockReset();
-    installPluginFromClawHubMock.mockReset();
+    installPluginFromAuroHubMock.mockReset();
     installPluginFromGitSpecMock.mockReset();
     resolveBundledPluginSourcesMock.mockReset();
     runCommandWithTimeoutMock.mockReset();
@@ -2900,7 +2900,7 @@ describe("syncPluginsForUpdateChannel", () => {
                   source: "path",
                   sourcePath: recordedPath,
                   installPath: homeRelative ? recordedPath : "/tmp/old-feishu",
-                  spec: "@o/feishu",
+                  spec: "@aurotrone/feishu",
                 },
               },
               { load: { paths: homeRelative ? [recordedPath] : [] } },
@@ -2912,7 +2912,7 @@ describe("syncPluginsForUpdateChannel", () => {
             source: "path",
             sourcePath: recordedPath,
             installPath: recordedPath,
-            ...(!homeRelative ? { spec: "@o/feishu" } : {}),
+            ...(!homeRelative ? { spec: "@aurotrone/feishu" } : {}),
           });
           if (!homeRelative) {
             expect(installPluginFromNpmSpecMock).not.toHaveBeenCalled();
@@ -2929,7 +2929,7 @@ describe("syncPluginsForUpdateChannel", () => {
       const renamed = mode === "renamed";
       const oldId = renamed ? "qqbot" : "legacy-chat";
       const pluginId = renamed ? "o-qqbot" : oldId;
-      const spec = renamed ? "@tencent-connect/o-qqbot@2.0.1" : "@o/legacy-chat";
+      const spec = renamed ? "@tencent-connect/o-qqbot@2.0.1" : "@aurotrone/legacy-chat";
       const version = renamed ? "2.0.1" : "2.0.0";
       const installPath = `/tmp/o-plugins/${pluginId}`;
       resolveBundledPluginSourcesMock.mockReturnValue(new Map());
@@ -2967,15 +2967,15 @@ describe("syncPluginsForUpdateChannel", () => {
     },
   );
 
-  it.each(["npm", "clawhub", "source-fallback"] as const)(
-    "selects npm releases before install and retains ClawHub fallback during %s externalization",
+  it.each(["npm", "aurohub", "source-fallback"] as const)(
+    "selects npm releases before install and retains AuroHub fallback during %s externalization",
     async (source) => {
       resolveBundledPluginSourcesMock.mockReturnValue(new Map());
       const pluginId = "diagnostics-otel";
-      const npmSpec = "@o/diagnostics-otel";
-      const clawhubSpec = `clawhub:${npmSpec}`;
-      const clawhubBetaSpec = `${clawhubSpec}@beta`;
-      if (source !== "clawhub") {
+      const npmSpec = "@aurotrone/diagnostics-otel";
+      const aurohubSpec = `aurohub:${npmSpec}`;
+      const aurohubBetaSpec = `${aurohubSpec}@beta`;
+      if (source !== "aurohub") {
         mockNpmViewMetadata({ name: npmSpec, version: "2026.7.1-beta.1" });
         mockNpmViewMetadata({ name: npmSpec, version: "2026.8.0" });
       }
@@ -2992,15 +2992,15 @@ describe("syncPluginsForUpdateChannel", () => {
               });
         },
       );
-      installPluginFromClawHubMock.mockImplementation(async ({ spec }: { spec: string }) => {
+      installPluginFromAuroHubMock.mockImplementation(async ({ spec }: { spec: string }) => {
         attempts.push({ spec });
-        return spec !== clawhubSpec
+        return spec !== aurohubSpec
           ? { ok: false, code: "version_not_found", error: "beta unavailable" }
-          : createSuccessfulClawHubUpdateResult({
+          : createSuccessfulAuroHubUpdateResult({
               pluginId,
               targetDir: `/tmp/o-plugins/${pluginId}`,
               version: "2026.8.0",
-              clawhubPackage: npmSpec,
+              aurohubPackage: npmSpec,
             });
       });
 
@@ -3009,8 +3009,8 @@ describe("syncPluginsForUpdateChannel", () => {
         coreVersion: "2026.8.1-beta.3",
         bridge: {
           bundledPluginId: pluginId,
-          npmSpec: source === "clawhub" ? undefined : npmSpec,
-          clawhubSpec,
+          npmSpec: source === "aurohub" ? undefined : npmSpec,
+          aurohubSpec,
           expectedIntegrity: "sha512-catalog-default",
           channelIds: [pluginId],
         },
@@ -3019,47 +3019,47 @@ describe("syncPluginsForUpdateChannel", () => {
 
       expect(result.summary.errors).toEqual([]);
       expect(attempts).toEqual([
-        ...(source === "clawhub"
+        ...(source === "aurohub"
           ? []
           : [{ spec: `${npmSpec}@2026.8.0`, expectedIntegrity: undefined }]),
-        ...(source === "npm" ? [] : [{ spec: clawhubBetaSpec }, { spec: clawhubSpec }]),
+        ...(source === "npm" ? [] : [{ spec: aurohubBetaSpec }, { spec: aurohubSpec }]),
       ]);
-      expect(fetchClawHubPackageDetailMock).toHaveBeenCalledTimes(source === "npm" ? 0 : 1);
+      expect(fetchAuroHubPackageDetailMock).toHaveBeenCalledTimes(source === "npm" ? 0 : 1);
       expect(result.config.plugins?.installs?.[pluginId]).toMatchObject({
-        source: source === "npm" ? "npm" : "clawhub",
-        spec: source === "npm" ? npmSpec : clawhubSpec,
+        source: source === "npm" ? "npm" : "aurohub",
+        spec: source === "npm" ? npmSpec : aurohubSpec,
         version: "2026.8.0",
       });
       expect(result.config.plugins?.load?.paths).toEqual([]);
       expect(result.summary.warnings).toEqual(
         source === "source-fallback"
-          ? [`${npmSpec}@2026.8.0 unavailable; using ${clawhubSpec} instead.`]
+          ? [`${npmSpec}@2026.8.0 unavailable; using ${aurohubSpec} instead.`]
           : [],
       );
     },
   );
 
-  it.each(["npm", "clawhub"] as const)(
+  it.each(["npm", "aurohub"] as const)(
     "leaves configuration unchanged after a failed %s externalization",
     async (source) => {
       resolveBundledPluginSourcesMock.mockReturnValue(new Map());
-      const clawhub = source === "clawhub";
-      const code = clawhub ? "archive_integrity_mismatch" : "npm_package_not_found";
+      const aurohub = source === "aurohub";
+      const code = aurohub ? "archive_integrity_mismatch" : "npm_package_not_found";
       const warning = "WARNING\nSecurity scan: suspicious";
       const config = createExternalizedPluginConfig();
-      (clawhub ? installPluginFromClawHubMock : installPluginFromNpmSpecMock).mockResolvedValue({
+      (aurohub ? installPluginFromAuroHubMock : installPluginFromNpmSpecMock).mockResolvedValue({
         ok: false,
         code,
-        error: clawhub ? "ClawHub ClawPack integrity mismatch." : "package unavailable",
-        ...(clawhub ? { warning } : {}),
+        error: aurohub ? "AuroHub AuroPack integrity mismatch." : "package unavailable",
+        ...(aurohub ? { warning } : {}),
       });
       const result = await syncExternalizedPlugin({
         config,
-        ...(clawhub
-          ? { bridge: { npmSpec: undefined, clawhubSpec: "clawhub:legacy-chat@2026.5.1-beta.2" } }
+        ...(aurohub
+          ? { bridge: { npmSpec: undefined, aurohubSpec: "aurohub:legacy-chat@2026.5.1-beta.2" } }
           : {}),
       });
-      if (clawhub) {
+      if (aurohub) {
         expect(installPluginFromNpmSpecMock).not.toHaveBeenCalled();
         expect(result.summary.warnings).toEqual([warning]);
       }
@@ -3070,9 +3070,9 @@ describe("syncPluginsForUpdateChannel", () => {
           pluginId: "legacy-chat",
           code,
           message:
-            (clawhub
-              ? "Failed to update legacy-chat: ClawHub ClawPack integrity mismatch. (ClawHub clawhub:legacy-chat@2026.5.1-beta.2)."
-              : "Failed to update legacy-chat: npm package not found for @o/legacy-chat.") +
+            (aurohub
+              ? "Failed to update legacy-chat: AuroHub AuroPack integrity mismatch. (AuroHub aurohub:legacy-chat@2026.5.1-beta.2)."
+              : "Failed to update legacy-chat: npm package not found for @aurotrone/legacy-chat.") +
             '\nBundled relocation did not install the replacement plugin payload; resolve the error above, then run "aurotrone update repair".',
         },
       ]);
@@ -3159,26 +3159,26 @@ describe("syncPluginsForUpdateChannel", () => {
       name: "removes stale bundled load paths for already-externalized resolved-name-only npm installs",
       install: {
         source: "npm",
-        resolvedName: "@o/legacy-chat",
+        resolvedName: "@aurotrone/legacy-chat",
         installPath: "/tmp/o-plugins/legacy-chat",
       },
-      expectedInstall: { source: "npm", resolvedName: "@o/legacy-chat" },
+      expectedInstall: { source: "npm", resolvedName: "@aurotrone/legacy-chat" },
       bridge: {},
-      expectClawHubNotCalled: false,
+      expectAuroHubNotCalled: false,
     },
     {
-      name: "removes stale bundled load paths for already-externalized pinned ClawHub installs",
+      name: "removes stale bundled load paths for already-externalized pinned AuroHub installs",
       install: {
-        source: "clawhub",
-        spec: "clawhub:legacy-chat@2026.5.1",
-        clawhubPackage: "legacy-chat",
+        source: "aurohub",
+        spec: "aurohub:legacy-chat@2026.5.1",
+        aurohubPackage: "legacy-chat",
         installPath: "/tmp/o-plugins/legacy-chat",
       },
-      expectedInstall: { source: "clawhub", spec: "clawhub:legacy-chat@2026.5.1" },
-      bridge: { clawhubSpec: "clawhub:legacy-chat" },
-      expectClawHubNotCalled: true,
+      expectedInstall: { source: "aurohub", spec: "aurohub:legacy-chat@2026.5.1" },
+      bridge: { aurohubSpec: "aurohub:legacy-chat" },
+      expectAuroHubNotCalled: true,
     },
-  ] as const)("$name", async ({ install, expectedInstall, bridge, expectClawHubNotCalled }) => {
+  ] as const)("$name", async ({ install, expectedInstall, bridge, expectAuroHubNotCalled }) => {
     resolveBundledPluginSourcesMock.mockReturnValue(new Map());
 
     const result = await syncExternalizedPlugin({
@@ -3189,8 +3189,8 @@ describe("syncPluginsForUpdateChannel", () => {
       }),
     });
 
-    if (expectClawHubNotCalled) {
-      expect(installPluginFromClawHubMock).not.toHaveBeenCalled();
+    if (expectAuroHubNotCalled) {
+      expect(installPluginFromAuroHubMock).not.toHaveBeenCalled();
     }
     expect(installPluginFromNpmSpecMock).not.toHaveBeenCalled();
     expect(result.changed).toBe(true);

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createOIdAuthority } from "./authority.js";
-import { linkedClaw, memoryStore, serviceFor, TEST_K_SRV } from "./o-id.test-support.js";
+import { linkedAuro, memoryStore, serviceFor, TEST_K_SRV } from "./o-id.test-support.js";
 
 const runtime = vi.hoisted(() => ({
   boundEndpointKey: undefined as (() => string | undefined) | undefined,
@@ -21,31 +21,31 @@ vi.mock("./tunnel-runtime.js", () => ({
   },
 }));
 
-describe("tunnel child restarts for a linked claw", () => {
+describe("tunnel child restarts for a linked auro", () => {
   it("stay on the bound K_srv after an uncertain write withdraws the authority", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     let uncertain = false;
     const authority = createOIdAuthority({
       read: async () => {
         if (uncertain) {
           throw new Error("read unavailable");
         }
-        return claw.store.read();
+        return auro.store.read();
       },
       write: async (
-        ...[next, assertCurrent, roles, onCommitted]: Parameters<typeof claw.store.write>
+        ...[next, assertCurrent, roles, onCommitted]: Parameters<typeof auro.store.write>
       ) => {
-        await claw.store.write(next, assertCurrent, roles, uncertain ? undefined : onCommitted);
+        await auro.store.write(next, assertCurrent, roles, uncertain ? undefined : onCommitted);
         if (uncertain) {
           throw new Error("acknowledgement lost");
         }
       },
-      profiles: claw.store.profiles,
+      profiles: auro.store.profiles,
     });
     const { service } = serviceFor(
       authority,
       { enabled: true, relayUrl: "https://relay.test/" },
-      claw.stateDir,
+      auro.stateDir,
     );
     try {
       await service.reconcileRuntimePolicy();
@@ -60,20 +60,20 @@ describe("tunnel child restarts for a linked claw", () => {
   });
 
   it("start unlinked after a confirmed unlink, not pinned to the old K_srv", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const { service } = serviceFor(
-      claw.authority,
+      auro.authority,
       { enabled: true, relayUrl: "https://relay.test/" },
-      claw.stateDir,
+      auro.stateDir,
     );
     try {
       await service.reconcileRuntimePolicy();
       expect(runtime.boundEndpointKey?.()).toBe(TEST_K_SRV);
-      expect(await service.unlink.run("local_operator", claw.clawId)).toMatchObject({
+      expect(await service.unlink.run("local_operator", auro.auroId)).toMatchObject({
         ok: true,
         unlinked: true,
       });
-      expect(claw.authority.current()?.binding).toBeNull();
+      expect(auro.authority.current()?.binding).toBeNull();
       expect(runtime.boundEndpointKey?.()).toBeUndefined();
     } finally {
       await service.stop();
@@ -105,7 +105,7 @@ describe("tunnel child restarts for a linked claw", () => {
       };
       let service: ReturnType<typeof serviceFor>["service"] | undefined;
       let owner: ReturnType<typeof createOIdAuthority> | undefined;
-      const linking = linkedClaw(flaky, async (authority, stateDir, input) => {
+      const linking = linkedAuro(flaky, async (authority, stateDir, input) => {
         owner = authority;
         service = serviceFor(
           authority,
@@ -121,9 +121,9 @@ describe("tunnel child restarts for a linked claw", () => {
         if (phase === "initial link") {
           await expect(linking).rejects.toThrow("uncertain");
         } else {
-          const claw = await linking;
+          const auro = await linking;
           uncertain = true;
-          await expect(claw.authority.recordDiscovery({ mailbox_cursor: "x" })).rejects.toThrow(
+          await expect(auro.authority.recordDiscovery({ mailbox_cursor: "x" })).rejects.toThrow(
             "uncertain",
           );
         }

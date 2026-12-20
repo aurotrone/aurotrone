@@ -108,7 +108,7 @@ const TELEGRAM = { channelId: "telegram", accountId: "default", senderId: "42" }
 
 const cfg = {
   gateway: {
-    publicOrigin: "https://claw.example",
+    publicOrigin: "https://auro.example",
     roles: {
       default: "member",
       definitions: {
@@ -237,10 +237,10 @@ describe("channel notification destination", () => {
       skipQueue: true,
       payloads: [
         {
-          text: "Agent finished\nAn agent completed its response.\nhttps://claw.example/chat/research/thread%2E1",
+          text: "Agent finished\nAn agent completed its response.\nhttps://auro.example/chat/research/thread%2E1",
           presentation: {
             title: "Agent finished",
-            titleUrl: "https://claw.example/chat/research/thread%2E1",
+            titleUrl: "https://auro.example/chat/research/thread%2E1",
             blocks: [{ type: "text", text: "An agent completed its response." }],
           },
           presentationTextMode: "fallback",
@@ -275,7 +275,7 @@ describe("channel notification destination", () => {
       const summary = createDeferred<string>();
       const questionConfig: OConfig = {
         gateway: {
-          publicOrigin: "https://claw.example",
+          publicOrigin: "https://auro.example",
           roles: {
             definitions: {
               member: {
@@ -317,7 +317,7 @@ describe("channel notification destination", () => {
                 payloads: [
                   expect.objectContaining({
                     text: expect.stringContaining(
-                      `Pick a drink.\nhttps://claw.example/ask/${question.id}`,
+                      `Pick a drink.\nhttps://auro.example/ask/${question.id}`,
                     ),
                   }),
                 ],
@@ -421,7 +421,7 @@ describe("channel notification destination", () => {
   it("fails closed without a named role that grants the scopes", async () => {
     link("alice", SLACK);
     enable("alice", [[SLACK, { enabled: true, categories: agentFinishedOn }]]);
-    const unenforced = { gateway: { publicOrigin: "https://claw.example" } } as OConfig;
+    const unenforced = { gateway: { publicOrigin: "https://auro.example" } } as OConfig;
 
     await deliver(finishedIntent(), { getRuntimeConfig: () => unenforced });
     await deliver(finishedIntent({ requiredScopes: ["operator.admin"] }));
@@ -625,15 +625,15 @@ describe("channel notification destination", () => {
 
       const [byAgent, bySession, generic] = mocks.send.mock.calls.map(([call]) => call.payloads[0]);
       expect(byAgent.text).toBe(
-        "Caius\nFinished its response.\nhttps://claw.example/chat/research/thread%2E1",
+        "Caius\nFinished its response.\nhttps://auro.example/chat/research/thread%2E1",
       );
       expect(bySession.presentation).toEqual({
         title: "Fix login",
-        titleUrl: "https://claw.example/chat/research/thread%2E1",
+        titleUrl: "https://auro.example/chat/research/thread%2E1",
         blocks: [{ type: "text", text: "Finished its response." }],
       });
       expect(generic.text).toBe(
-        "Agent finished\nAn agent completed its response.\nhttps://claw.example/chat/research/thread%2E1",
+        "Agent finished\nAn agent completed its response.\nhttps://auro.example/chat/research/thread%2E1",
       );
     });
 
@@ -654,9 +654,9 @@ describe("channel notification destination", () => {
       );
       expect(byChannel).toEqual({
         slack:
-          "research\nFixed the login redirect. Nothing is needed from you.\nhttps://claw.example/chat/research/thread%2E1",
+          "research\nFixed the login redirect. Nothing is needed from you.\nhttps://auro.example/chat/research/thread%2E1",
         telegram:
-          "Agent finished\nAn agent completed its response.\nhttps://claw.example/chat/research/thread%2E1",
+          "Agent finished\nAn agent completed its response.\nhttps://auro.example/chat/research/thread%2E1",
       });
     });
 
@@ -683,7 +683,7 @@ describe("channel notification destination", () => {
 
       expect(readSummary).toHaveBeenCalledTimes(1);
       expect(mocks.send.mock.calls[0]![0].payloads[0].text).toBe(
-        "research\nFinished its response.\nhttps://claw.example/chat/research/thread%2E1",
+        "research\nFinished its response.\nhttps://auro.example/chat/research/thread%2E1",
       );
     });
 
@@ -723,7 +723,7 @@ describe("channel notification destination", () => {
 
       expect(await destination.handleApprovalRequested(record(), "exec")).toBe(true);
       expect(mocks.send.mock.calls[0]![0].payloads[0].text).toBe(
-        "Approval requested\nReview this request in O.\nhttps://claw.example/approve/approval-1",
+        "Approval requested\nReview this request in O.\nhttps://auro.example/approve/approval-1",
       );
     });
 
@@ -869,7 +869,7 @@ describe("channel notification destination", () => {
       enable("bob", [[TELEGRAM, { enabled: true }]]);
     });
 
-    it("alerts only the claw owner's person, with private copy and the approval link", async () => {
+    it("alerts only the auro owner's person, with private copy and the approval link", async () => {
       await deliver(ownerIntent());
 
       expect(mocks.send).toHaveBeenCalledOnce();
@@ -877,7 +877,7 @@ describe("channel notification destination", () => {
         channel: "slack",
         payloads: [
           {
-            text: "Browser sign-in waiting for approval\nO ID needs your approval.\nhttps://claw.example/?oId=approve-browser",
+            text: "Browser sign-in waiting for approval\nO ID needs your approval.\nhttps://auro.example/?oId=approve-browser",
           },
         ],
       });
@@ -899,7 +899,7 @@ describe("channel notification destination", () => {
         item: browserRequest,
         title: "Aurotrone ID: Review browser sign-in requests",
         body: "Josh (josh@example.test) is asking to sign in from Safari on iOS.",
-        url: "https://claw.example/?oId=approve-browser",
+        url: "https://auro.example/?oId=approve-browser",
       },
       {
         item: {
@@ -910,13 +910,13 @@ describe("channel notification destination", () => {
         },
         title: "Aurotrone ID: Review join requests in Remote access",
         body: "Fixture Rowan (fixture.rowan@example.test) is asking to join.",
-        url: "https://claw.example/access",
+        url: "https://auro.example/access",
       },
       {
         item: { kind: "node-join", id: "node:synthetic:1", name: "Fixture Ash Node" },
         title: "Aurotrone ID: Review join requests in Remote access",
         body: "Fixture Ash Node is asking to join as a node.",
-        url: "https://claw.example/access",
+        url: "https://auro.example/access",
       },
     ] as const)(
       "labels identified $item.kind copy with its review queue",
@@ -937,7 +937,7 @@ describe("channel notification destination", () => {
     it.each([
       ["keys_missing", "Remote access is off: a key file is missing."],
       ["key_mismatch", "Remote access is off: a key file doesn't match."],
-      ["binding_superseded", "Newer keys are in use for this claw."],
+      ["binding_superseded", "Newer keys are in use for this auro."],
     ] as const)(
       "points %s recovery to the local account menu without changing private copy",
       async (reason, cause) => {
@@ -947,12 +947,12 @@ describe("channel notification destination", () => {
           senderId: "@owner:example.test",
         };
         link("alice", matrix);
-        const titleUrl = "https://claw.example/?oId=move-keys";
+        const titleUrl = "https://auro.example/?oId=move-keys";
         for (const detailLevel of ["private", "identified", "detailed"]) {
           enable("alice", [[matrix, { enabled: true, detailLevel }]]);
           mocks.send.mockClear();
 
-          await deliver(ownerIntent({ kind: "keys", id: `keys:claw:${reason}`, reason }));
+          await deliver(ownerIntent({ kind: "keys", id: `keys:auro:${reason}`, reason }));
 
           const title =
             detailLevel === "private" ? "Aurotrone ID remote access needs attention" : "Aurotrone ID";
@@ -994,7 +994,7 @@ describe("channel notification destination", () => {
     it("sends account security alerts by default and honours the category switch", async () => {
       const recoveryUse = {
         kind: "recovery-use",
-        id: "recovery:claw:3:iroh:peer",
+        id: "recovery:auro:3:iroh:peer",
         accountId: "member",
         peerKey: "iroh:peer",
         memberName: "Josh",
@@ -1004,7 +1004,7 @@ describe("channel notification destination", () => {
 
       await deliver(ownerIntent(recoveryUse));
       expect(mocks.send.mock.calls[0]![0].payloads[0].text).toBe(
-        "Aurotrone ID\nJosh used a recovery kit to add Firefox on Linux.\nhttps://claw.example/access?member=member&device=iroh%3Apeer",
+        "Aurotrone ID\nJosh used a recovery kit to add Firefox on Linux.\nhttps://auro.example/access?member=member&device=iroh%3Apeer",
       );
 
       mocks.send.mockClear();

@@ -1,5 +1,5 @@
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { ModelRef } from "../../agents/model-ref-shared.js";
 import { hasBillableUsage, hasNonzeroUsage, type NormalizedUsage } from "../../agents/usage.js";
 import type { SessionEntryUsageUpdate } from "../../config/sessions/session-entry-usage.js";

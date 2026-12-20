@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { HostedOutboundMediaChunkRecord } from "o/plugin-sdk/outbound-media";
 import type { PluginRuntime } from "o/plugin-sdk/plugin-runtime";
 import type {

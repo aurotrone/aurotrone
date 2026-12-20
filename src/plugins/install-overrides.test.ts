@@ -17,7 +17,7 @@ describe("plugin install overrides", () => {
   it("requires an explicit allow flag", () => {
     expect(
       resolve("codex", {
-        [PLUGIN_INSTALL_OVERRIDES_ENV]: JSON.stringify({ codex: "npm:@o/codex@1.0.0" }),
+        [PLUGIN_INSTALL_OVERRIDES_ENV]: JSON.stringify({ codex: "npm:@aurotrone/codex@1.0.0" }),
       }),
     ).toBeNull();
   });
@@ -27,11 +27,11 @@ describe("plugin install overrides", () => {
       resolve("codex", {
         [ALLOW_PLUGIN_INSTALL_OVERRIDES_ENV]: "1",
         [PLUGIN_INSTALL_OVERRIDES_ENV]: JSON.stringify({
-          codex: "npm:@o/codex@2026.5.8",
+          codex: "npm:@aurotrone/codex@2026.5.8",
           "demo-plugin": "npm-pack:./demo.tgz",
         }),
       }),
-    ).toEqual({ kind: "npm", spec: "@o/codex@2026.5.8" });
+    ).toEqual({ kind: "npm", spec: "@aurotrone/codex@2026.5.8" });
   });
 
   it("resolves npm-pack paths to absolute archive paths", () => {

@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { build } from "esbuild";
 import { afterEach, expect, it } from "vitest";
 import { resolveOCompileCacheDirectory } from "../../node-compile-cache.mjs";

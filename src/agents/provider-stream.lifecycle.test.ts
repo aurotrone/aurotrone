@@ -1,4 +1,4 @@
-import { createApiRegistry, createLlmRuntime } from "@o/ai";
+import { createApiRegistry, createLlmRuntime } from "@aurotrone/ai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { bindModelLlmRuntime } from "../llm/model-runtime-binding.js";
 import { createAssistantMessageEventStream } from "../llm/utils/event-stream.js";

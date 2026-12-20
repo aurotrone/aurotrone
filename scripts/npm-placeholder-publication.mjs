@@ -95,7 +95,7 @@ function placeholderPackageJson(packageName) {
     license: "MIT",
     repository: {
       type: "git",
-      url: "git+https://github.com/o/o.git",
+      url: "git+https://github.com/aurotrone/aurotrone.git",
     },
     publishConfig: {
       access: "public",

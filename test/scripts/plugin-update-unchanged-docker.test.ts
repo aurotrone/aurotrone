@@ -133,10 +133,10 @@ it.each([false, true])(
     closeOStateDatabaseByPath(database.path);
     const liveIndex = loadInstalledPluginIndex({ config, env, stateDir });
     expect(
-      createInstalledPluginOwnershipResolver(liveIndex, env).resolvePackage("lossless-claw"),
+      createInstalledPluginOwnershipResolver(liveIndex, env).resolvePackage("lossless-auro"),
     ).toMatchObject({
       ok: true,
-      value: { installOwner: "lossless-claw", pluginIds: ["lossless-claw"] },
+      value: { installOwner: "lossless-auro", pluginIds: ["lossless-auro"] },
     });
   },
 );
@@ -150,8 +150,8 @@ it.each([
   ],
   [
     "detects downloads before the tail",
-    "Downloading @example/lossless-claw",
-    "lossless-claw is up to date (0.9.0).",
+    "Downloading @example/lossless-auro",
+    "lossless-auro is up to date (0.9.0).",
     "Unexpected npm download/reinstall path",
   ],
 ])("assert-output %s", (_name, prefix, suffix, error) => {

@@ -68,8 +68,8 @@ const MACHINE_CREDIT_EMAILS = new Set([
   "175728472+copilot@users.noreply.github.com",
   "198982749+copilot@users.noreply.github.com",
   "223556219+copilot@users.noreply.github.com",
-  "309084314+roboclaw-bot@users.noreply.github.com",
-  "services+roboclaw@o.org",
+  "309084314+roboauro-bot@users.noreply.github.com",
+  "services+roboauro@o.org",
 ]);
 const GITHUB_APP_BOT_EMAIL = /^(?:\d+\+)?[^@\s]*\[bot\]@users\.noreply\.github\.com$/;
 const LOCAL_CREDIT_EMAIL =

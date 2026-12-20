@@ -2,11 +2,11 @@ import {
   calculateUsageCost,
   normalizeResolvedPricing,
   type ModelCostConfig,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import { hasRecordedUsageCost, type NormalizedUsage } from "../agents/usage.js";
 import type { UsageCacheStatus } from "../infra/session-cost-usage.types.js";
 
-export type { ModelCostConfig } from "@o/llm-core";
+export type { ModelCostConfig } from "@aurotrone/llm-core";
 
 export function formatUsd(value?: number): string | undefined {
   if (value === undefined || !Number.isFinite(value)) {

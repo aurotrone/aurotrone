@@ -2,7 +2,7 @@ import { it } from "vitest";
 import * as S from "../index.js";
 import { check, copies, schemaValidation } from "./protocol-validation.test-support.js";
 
-const gitUrl = "https://github.com/o/o.git";
+const gitUrl = "https://github.com/aurotrone/aurotrone.git";
 const project = {
   id: "aurotrone",
   displayName: "Aurotrone",
@@ -51,7 +51,7 @@ it("accepts remote search results", () => {
         name: "aurotrone",
         fullName: "o/o",
         cloneUrl: gitUrl,
-        webUrl: "https://github.com/o/o",
+        webUrl: "https://github.com/aurotrone/aurotrone",
         private: false,
       },
     ],

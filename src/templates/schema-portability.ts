@@ -18,11 +18,11 @@ const WINDOWS_INVALID_PATH_CHARS = /[<>:"|?*]/;
 const WINDOWS_RESERVED_PATH_SEGMENT = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/i;
 const BASE64_PAYLOAD_PATTERN = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
 
-export function isCanonicalClawHubPackageName(value: string): boolean {
+export function isCanonicalAuroHubPackageName(value: string): boolean {
   return PACKAGE_NAME_PATTERN.test(value);
 }
 
-export function clawHubTemplateRef(packageName: string, ownerHandle: string | undefined): string {
+export function auroHubTemplateRef(packageName: string, ownerHandle: string | undefined): string {
   return packageName.startsWith("@") || !ownerHandle
     ? packageName
     : `@${ownerHandle}/${packageName}`;

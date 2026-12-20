@@ -1,5 +1,5 @@
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { emitTrustedDiagnosticEvent } from "../infra/diagnostic-events.js";
 import { getChildLogger } from "../logging/logger.js";
 import { readParsedField } from "../utils/string-readers.js";

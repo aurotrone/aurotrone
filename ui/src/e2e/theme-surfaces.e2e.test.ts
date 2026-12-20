@@ -130,8 +130,8 @@ suite.define(() => {
   );
 
   it.each([
-    ["claw", "light"],
-    ["claw", "dark"],
+    ["auro", "light"],
+    ["auro", "dark"],
     ["absolutely", "light"],
     ["absolutely", "dark"],
   ] as const)(
@@ -188,7 +188,7 @@ suite.define(() => {
       });
       await page.goto(`${suite.server.baseUrl}chat`);
       await page.getByText(assistantText, { exact: true }).waitFor();
-      const resolved = theme === "claw" ? mode : `${theme}${mode === "light" ? "-light" : ""}`;
+      const resolved = theme === "auro" ? mode : `${theme}${mode === "light" ? "-light" : ""}`;
       await expect.poll(() => page.locator("html").getAttribute("data-theme")).toBe(resolved);
       await page
         .locator(".agent-chat__input textarea")

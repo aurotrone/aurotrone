@@ -35,7 +35,7 @@ function installArgs(id: string, source: boolean) {
   return [
     "plugins",
     "install",
-    ...(source ? [`npm:@o/${id}@${version}`, "--pin"] : [id]),
+    ...(source ? [`npm:@aurotrone/${id}@${version}`, "--pin"] : [id]),
     "--accept-capabilities",
   ];
 }
@@ -88,7 +88,7 @@ if (args.includes("--help")) {
 } else if (args[0] === "plugins") {
   if (!current) fail("legacy package must retain automatic setup");
   if (!args.includes("--accept-capabilities")) fail("capability consent missing");
-  if (args[2] === "codex" || args[2].startsWith("npm:@o/codex@")) {
+  if (args[2] === "codex" || args[2].startsWith("npm:@aurotrone/codex@")) {
     if (events.some((event) => event[0] === "onboard")) fail("runtime installed after onboard");
   } else {
     if (!events.some((event) => event[0] === "onboard")) fail("channel installed before onboard");
@@ -174,7 +174,7 @@ o_e2e_stop_process() {
 }
 `;
   const registryEnv = scenario.registry
-    ? registryFixture(root, ["@o/codex", "@o/discord", "@o/slack"], version)
+    ? registryFixture(root, ["@aurotrone/codex", "@aurotrone/discord", "@aurotrone/slack"], version)
         .env
     : {};
   const result = spawnSync("bash", ["-s"], {

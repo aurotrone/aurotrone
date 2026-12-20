@@ -10,7 +10,7 @@ Install the plugin from npm. Its signed and notarized native helpers are release
 separately from `o/o-facetime`:
 
 ```bash
-aurotrone plugins install @o/facetime
+aurotrone plugins install @aurotrone/facetime
 brew install o/tap/o-facetime
 aurotrone gateway restart
 ```

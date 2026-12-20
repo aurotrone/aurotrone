@@ -1,5 +1,5 @@
 import path from "node:path";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { parseNodeOptionsEnvVar } from "../../node-runtime-env.mjs";
 import { resolveNodeStartupTlsEnvironment } from "../bootstrap/node-startup-env.js";
 import {

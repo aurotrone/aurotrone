@@ -1,4 +1,4 @@
-import { flattenMarkdownToPlainText } from "@o/normalization-core/markdown-plain-text";
+import { flattenMarkdownToPlainText } from "@aurotrone/normalization-core/markdown-plain-text";
 import { createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import type { CronReviewOffer } from "../../../../src/cron/review/review.js";
 import { cronRunEntryMatchesLink } from "../../../../src/cron/run-link.js";

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { ContentBlock } from "@modelcontextprotocol/client";
 import { ContentBlockSchema } from "@modelcontextprotocol/core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ImageContent } from "../llm/types.js";
 import { notifyListeners } from "../shared/listeners.js";
 import type { SessionMcpRuntime } from "./agent-bundle-mcp-types.js";

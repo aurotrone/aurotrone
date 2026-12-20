@@ -1,4 +1,4 @@
-import type { ClawdbotConfig, RuntimeEnv } from "../runtime-api.js";
+import type { AurotroneConfig, RuntimeEnv } from "../runtime-api.js";
 import { handleFeishuCommentEvent } from "./comment-handler.js";
 import {
   buildFeishuFlushIngressLifecycle,
@@ -10,7 +10,7 @@ import { botOpenIds } from "./monitor.state.js";
 import { createSequentialQueue } from "./sequential-queue.js";
 
 export function createFeishuDriveCommentNoticeHandler(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   accountId: string;
   runtime?: RuntimeEnv;
   fireAndForget?: boolean;

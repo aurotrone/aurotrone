@@ -1,7 +1,7 @@
 import {
   asOptionalRecord,
   isRecord as hasRecord,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import {
   listAgentEntries,
   listAgentEntriesWithSource,

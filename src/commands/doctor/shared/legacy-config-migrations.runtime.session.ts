@@ -1,4 +1,4 @@
-import { normalizeStringifiedOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeStringifiedOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { parseDurationMs } from "../../../cli/parse-duration.js";
 import { getRecord, type LegacyConfigMigrationSpec } from "../../../config/legacy.shared.js";
 import { deleteRetiredPath, moveLegacyConfigKey } from "./legacy-config-record-shared.js";

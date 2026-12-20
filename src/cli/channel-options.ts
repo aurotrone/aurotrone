@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { readCliStartupMetadata } from "./startup-metadata.js";
 
 export function resolveCliChannelOptions(): string[] {

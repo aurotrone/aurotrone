@@ -367,12 +367,12 @@ final class OSnapshotUITests: XCTestCase {
         let run = app.descendants(matching: .any)["chat-assistant-run"].firstMatch
         let named = run.exists ? run : reply
         let avatar = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label == %@", "Molty avatar")).firstMatch
+            .matching(NSPredicate(format: "label == %@", "Auro avatar")).firstMatch
         if UIDevice.current.userInterfaceIdiom == .phone {
             XCTAssertFalse(avatar.exists, "A compact width shows no avatar beside a reply")
         }
         // The reply names the assistant exactly where no avatar does.
-        XCTAssertEqual(named.label, avatar.exists ? "" : "Molty")
+        XCTAssertEqual(named.label, avatar.exists ? "" : "Auro")
     }
 
     private func assertProtectedQuestionKeepsFocus() {
@@ -706,7 +706,7 @@ final class OSnapshotUITests: XCTestCase {
         let agentSelector = try XCTUnwrap(self.app?.buttons["RootTabs.Sidebar.AgentSelector"])
         XCTAssertTrue(agentSelector.waitForExistence(timeout: 5))
         XCTAssertGreaterThanOrEqual(agentSelector.frame.height, 44)
-        XCTAssertEqual(agentSelector.value as? String, "Molty")
+        XCTAssertEqual(agentSelector.value as? String, "Auro")
 
         let newChat = try XCTUnwrap(self.app?.buttons["New Chat"])
         XCTAssertTrue(newChat.exists)
@@ -724,7 +724,7 @@ final class OSnapshotUITests: XCTestCase {
 
         agentSelector.tap()
 
-        XCTAssertTrue(self.app?.buttons["Molty"].waitForExistence(timeout: 5) == true)
+        XCTAssertTrue(self.app?.buttons["Auro"].waitForExistence(timeout: 5) == true)
         XCTAssertTrue(self.app?.buttons["Research"].waitForExistence(timeout: 5) == true)
         XCTAssertTrue(self.app?.buttons["Automation"].exists == true)
         self.attachScreenshot(named: "sidebar-agent-selector-open")
@@ -732,7 +732,7 @@ final class OSnapshotUITests: XCTestCase {
         self.app?.buttons["Research"].tap()
         XCTAssertEqual(agentSelector.value as? String, "Research")
         agentSelector.tap()
-        XCTAssertTrue(self.app?.buttons["Molty"].waitForExistence(timeout: 5) == true)
+        XCTAssertTrue(self.app?.buttons["Auro"].waitForExistence(timeout: 5) == true)
         XCTAssertTrue(self.app?.buttons["Research"].exists == true)
         XCTAssertTrue(self.app?.buttons["Automation"].exists == true)
     }

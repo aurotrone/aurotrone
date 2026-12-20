@@ -35,7 +35,7 @@ extension OIDV2Channel {
             guard let original = proof["request"], listed.encoded == original.encoded, code == join.code,
                   case let .object(fields) = original,
                   fields["bindingDigest"] == .string(self.route.bindingDigest),
-                  fields["clawId"]?.encoded == JSON.string(self.context.clawID).encoded,
+                  fields["auroId"]?.encoded == JSON.string(self.context.auroID).encoded,
                   fields["generation"]?.encoded == JSON.string(self.context.generation).encoded
             else {
                 throw OIDNodeEnrollmentError.notAdmitted

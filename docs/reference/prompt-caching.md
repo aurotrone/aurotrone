@@ -335,7 +335,7 @@ AUROTRONE_LIVE_TEST=1 AUROTRONE_LIVE_CACHE_TEST=1 pnpm test:live:cache
 pnpm test:docker:live-cli-backend:claude:cache
 ```
 
-The first runs the combined live cache gate (repeated prefixes, tool, image, and MCP-style turns, and an Anthropic no-cache control); set `AUROTRONE_VITEST_RUNTIME=bun` to run provider calls on Bun. The second checks Claude Code session reuse. See [Prompt-cache regression coverage](https://github.com/o/o/blob/main/contributing/help/testing/suites.md#prompt-cache-regression-coverage).
+The first runs the combined live cache gate (repeated prefixes, tool, image, and MCP-style turns, and an Anthropic no-cache control); set `AUROTRONE_VITEST_RUNTIME=bun` to run provider calls on Bun. The second checks Claude Code session reuse. See [Prompt-cache regression coverage](https://github.com/aurotrone/aurotrone/blob/main/contributing/help/testing/suites.md#prompt-cache-regression-coverage).
 
 ### Anthropic live expectations
 

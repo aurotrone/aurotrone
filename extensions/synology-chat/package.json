@@ -1,14 +1,14 @@
 {
-  "name": "@o/synology-chat",
+  "name": "@aurotrone/synology-chat",
   "version": "2026.12.15",
   "description": "Synology Chat channel plugin for Aurotrone channels and direct messages.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
@@ -87,8 +87,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/synology-chat",
-      "npmSpec": "@o/synology-chat",
+      "aurohubSpec": "aurohub:@aurotrone/synology-chat",
+      "npmSpec": "@aurotrone/synology-chat",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.4.10"
     },
@@ -99,7 +99,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },

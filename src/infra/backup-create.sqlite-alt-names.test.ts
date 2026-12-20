@@ -1,7 +1,7 @@
 import { unlinkSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import * as tar from "tar/raw";
 import { describe, expect, it } from "vitest";
 import { backupRestoreCommand } from "../commands/backup-restore.js";

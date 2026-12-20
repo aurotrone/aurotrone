@@ -1,4 +1,4 @@
-import { renderMermaidSvg, type MermaidTheme } from "@o/mermaid-renderer";
+import { renderMermaidSvg, type MermaidTheme } from "@aurotrone/mermaid-renderer";
 import { expect } from "vitest";
 
 export const theme: MermaidTheme = {

@@ -45,7 +45,7 @@ export const AGENT_HARNESS_COMPAT_RECORDS = [
     status: "active",
     owner: "agent-runtime",
     replacement:
-      "Register transforms with api.registerAgentToolResultMiddleware and contracts.agentToolResultMiddleware. Retain the standalone runner and its types until supported published Codex packages no longer import it; @o/codex@2026.10.4 still calls the default empty runner.",
+      "Register transforms with api.registerAgentToolResultMiddleware and contracts.agentToolResultMiddleware. Retain the standalone runner and its types until supported published Codex packages no longer import it; @aurotrone/codex@2026.10.4 still calls the default empty runner.",
     docsPath: "/plugins/sdk-migration/removed-surfaces#codex-app-server-extension-factories",
     surfaces: [
       "o/plugin-sdk/agent-harness.createCodexAppServerToolResultExtensionRunner",

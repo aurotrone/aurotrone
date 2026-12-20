@@ -15,7 +15,7 @@ import { themeBrandingProjection } from "../../../lib/reactive/theme-branding.ts
 import type { ChatSubagentWait, HandoffSessionLinks } from "../chat-subagent-wait.ts";
 import { ChatRetryStatus } from "./chat-retry-status.tsx";
 import { outputTokensLabel, WorkingBrandGlyph } from "./chat-working-indicator-branding.tsx";
-import { selectWorkingClawSurprise } from "./chat-working-indicator-surprise.ts";
+import { selectWorkingAuroSurprise } from "./chat-working-indicator-surprise.ts";
 
 registerEnglishCatalog(registerChatSessionEnglish);
 registerEnglishCatalog(registerChatToolLabelsEnglish);
@@ -40,13 +40,13 @@ type ChatWorkingIndicatorOptions = {
 
 type WorkingProps = { part: ReadingIndicator; options: ChatWorkingIndicatorOptions };
 
-const CONTINUED_CLAW_WINDOW_MS = 400;
-let clawRetiredAt = Number.NEGATIVE_INFINITY;
+const CONTINUED_AURO_WINDOW_MS = 400;
+let auroRetiredAt = Number.NEGATIVE_INFINITY;
 
 function WorkingStatus(props: WorkingProps & { branding: ThemeBranding }) {
-  const continued = performance.now() - clawRetiredAt < CONTINUED_CLAW_WINDOW_MS;
+  const continued = performance.now() - auroRetiredAt < CONTINUED_AURO_WINDOW_MS;
   onSettled(() => () => {
-    clawRetiredAt = performance.now();
+    auroRetiredAt = performance.now();
   });
   const waitingApproval = () => props.options.waitingApproval === true;
   const waitingSubagents = () => Boolean(props.options.waitingSubagents);
@@ -57,7 +57,7 @@ function WorkingStatus(props: WorkingProps & { branding: ThemeBranding }) {
     (props.options.mascot !== undefined
       ? props.options.mascot === "none"
         ? "dots"
-        : "claw"
+        : "auro"
       : props.branding.workingIndicator);
   const runningSubagents = () => props.options.runningSubagents ?? 0;
   const runningLabel = () =>
@@ -95,8 +95,8 @@ function WorkingStatus(props: WorkingProps & { branding: ThemeBranding }) {
               "chat-reading-indicator--neutral": indicator() === "dots",
               "chat-reading-indicator--brand": indicator() === "brand",
             },
-            indicator() === "claw"
-              ? selectWorkingClawSurprise(props.part.key, { eligible: working() })
+            indicator() === "auro"
+              ? selectWorkingAuroSurprise(props.part.key, { eligible: working() })
               : "",
           ]}
           aria-hidden="true"
@@ -104,8 +104,8 @@ function WorkingStatus(props: WorkingProps & { branding: ThemeBranding }) {
           <Show
             when={indicator() === "dots"}
             fallback={
-              <Show when={indicator() === "brand"} fallback={<Icon name="workingClaw" />}>
-                <WorkingBrandGlyph branding={props.branding} claw="lobster" />
+              <Show when={indicator() === "brand"} fallback={<Icon name="workingAuro" />}>
+                <WorkingBrandGlyph branding={props.branding} auro="lobster" />
               </Show>
             }
           >

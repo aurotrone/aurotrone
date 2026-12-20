@@ -33,7 +33,7 @@ struct AboutSettings: View {
                 Link(destination: URL(string: "https://docs.o.ai")!) {
                     Label("Docs", systemImage: "book")
                 }
-                Link(destination: URL(string: "https://github.com/o/o")!) {
+                Link(destination: URL(string: "https://github.com/aurotrone/aurotrone")!) {
                     Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                 }
                 Link(destination: URL(string: "https://o.ai/discord?from=o-app-macos-about")!) {

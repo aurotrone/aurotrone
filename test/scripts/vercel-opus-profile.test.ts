@@ -1,7 +1,7 @@
 import path from "node:path";
-import { createAiTransportHost, runWithAiTransportHost } from "@o/ai";
-import { createBoundaryAwareStreamFnForModel } from "@o/ai/transports";
-import { expectDefined } from "@o/normalization-core";
+import { createAiTransportHost, runWithAiTransportHost } from "@aurotrone/ai";
+import { createBoundaryAwareStreamFnForModel } from "@aurotrone/ai/transports";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import { resolveAgentReasoningOption } from "../../packages/agent-core/src/reasoning.js";
 import {

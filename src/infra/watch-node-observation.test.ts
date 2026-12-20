@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import * as observation from "@o/fs-safe/watch";
+import * as observation from "@aurotrone/fs-safe/watch";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createSourceObserver } from "../../scripts/watch-node-observation.mts";
 import {
@@ -12,9 +12,9 @@ import {
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createDeferredCore } from "../shared/deferred.js";
 
-vi.mock("@o/fs-safe/watch", async () => {
+vi.mock("@aurotrone/fs-safe/watch", async () => {
   const { createRequire } = await import("node:module");
-  return { ...createRequire(import.meta.url)("@o/fs-safe/watch") };
+  return { ...createRequire(import.meta.url)("@aurotrone/fs-safe/watch") };
 });
 const temp = useAutoCleanupTempDirTracker(afterEach);
 const observers: Array<ReturnType<typeof createSourceObserver>> = [];

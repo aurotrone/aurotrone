@@ -615,7 +615,7 @@ export function printDaemonStatus(status: DaemonStatus, opts: { json: boolean; d
     );
     if (opts.deep) {
       for (const entry of drift.drifts) {
-        const sourceLabel = entry.source === "clawhub" ? "clawhub" : "npm";
+        const sourceLabel = entry.source === "aurohub" ? "aurohub" : "npm";
         const target =
           entry.targetResolution?.status === "resolved" ? entry.targetResolution : undefined;
         const resolvedTarget = target

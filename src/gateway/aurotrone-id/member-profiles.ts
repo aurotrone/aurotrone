@@ -8,7 +8,7 @@ import {
   resolveOperatorRoleSelection,
   roleChangeLosesAccess,
 } from "../operator-role-policy.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import type { PreparedMemberRole } from "./member-profile-role-contract.js";
 
 type MemberProfileDisplay = {
@@ -191,12 +191,12 @@ export function createCanonicalMemberProfiles(
 export const canonicalMemberProfiles = createCanonicalMemberProfiles();
 
 export async function retainMemberProfiles(
-  previous: StoredClaw | undefined,
-  next: StoredClaw,
+  previous: StoredAuro | undefined,
+  next: StoredAuro,
   profiles: OIdMemberProfiles,
   memberRolesEnabled: () => boolean,
   requestedRoles: ReadonlyMap<string, string> = new Map(),
-): Promise<{ record: StoredClaw; roles: PreparedMemberRole[]; assertCurrent: () => void }> {
+): Promise<{ record: StoredAuro; roles: PreparedMemberRole[]; assertCurrent: () => void }> {
   const roles: PreparedMemberRole[] = [];
   const publication = runtimeConfigPublication.current;
   const rolesCurrent = () =>
@@ -207,7 +207,7 @@ export async function retainMemberProfiles(
       throw new Error("Aurotrone ID member role import changed; retry the role assignment.");
     }
   };
-  const membersOf = (record: StoredClaw | undefined): AuthorityState["members"] =>
+  const membersOf = (record: StoredAuro | undefined): AuthorityState["members"] =>
     record?.authority?.members ??
     Object.fromEntries(
       (record?.client_trust?.subjects ?? []).flatMap((s) =>
@@ -224,7 +224,7 @@ export async function retainMemberProfiles(
   const members = membersOf(next);
   const before = membersOf(previous);
   const accountIds = Object.keys(members);
-  const approval = (record: StoredClaw | undefined, id: string) =>
+  const approval = (record: StoredAuro | undefined, id: string) =>
     record?.member_approved_at && Object.hasOwn(record.member_approved_at, id)
       ? record.member_approved_at[id]
       : undefined;

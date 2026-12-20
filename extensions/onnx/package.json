@@ -1,10 +1,10 @@
 {
-  "name": "@o/onnx",
+  "name": "@aurotrone/onnx",
   "version": "2026.12.15",
   "description": "Local ONNX decision models for Aurotrone",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -15,15 +15,15 @@
     "onnxruntime-node": "1.31.1"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/onnx",
-      "npmSpec": "@o/onnx",
+      "aurohubSpec": "aurohub:@aurotrone/onnx",
+      "npmSpec": "@aurotrone/onnx",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.6"
     },
@@ -45,7 +45,7 @@
     },
     "release": {
       "bundleRuntimeDependencies": false,
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

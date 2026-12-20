@@ -1,4 +1,4 @@
-import { createIdentityFromStatus } from "@o/acp-core/runtime/session-identity";
+import { createIdentityFromStatus } from "@aurotrone/acp-core/runtime/session-identity";
 import { expect, it } from "vitest";
 import { awaitGateBeforeSettlement, createDeferred } from "../../../test/helpers/promise.js";
 import { observeHostDataSql } from "../../../test/helpers/sqlite-statement-execution-counter.js";

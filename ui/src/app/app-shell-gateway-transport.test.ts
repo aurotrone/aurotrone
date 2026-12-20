@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { GatewayProtocolClient } from "@o/gateway-client/browser";
+import { GatewayProtocolClient } from "@aurotrone/gateway-client/browser";
 import { afterEach, expect, it, vi } from "vitest";
 import { gatewayRequestError } from "../test-helpers/gateway-errors.test-support.ts";
 import {

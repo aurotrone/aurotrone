@@ -33,7 +33,7 @@ const requestNotice = (record: object) => ({
 const approval = {
   id: 11,
   user: approver,
-  html_url: "https://github.com/o/o/pull/7#issuecomment-11",
+  html_url: "https://github.com/aurotrone/aurotrone/pull/7#issuecomment-11",
   body: "/allow-security-sensitive-change",
   created_at: "2026-01-01T00:01:00Z",
   updated_at: "2026-01-01T00:01:00Z",

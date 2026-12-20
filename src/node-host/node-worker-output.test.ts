@@ -8,11 +8,11 @@ describe("sanitizeNodeWorkerDiagnostic", () => {
   it("masks credential-shaped assignments in persisted worker diagnostics", () => {
     expect(
       sanitizeNodeWorkerDiagnostic(
-        "launch failed: token = clawsweeper-ordinary-value-127697",
+        "launch failed: token = aurosweeper-ordinary-value-127697",
         "failed",
         String,
       ),
-    ).toBe("launch failed: token = clawsw…7697");
+    ).toBe("launch failed: token = aurosw…7697");
   });
 });
 

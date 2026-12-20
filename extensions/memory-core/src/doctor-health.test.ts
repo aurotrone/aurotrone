@@ -164,7 +164,7 @@ describe("managed local embedding setup health check", () => {
           path: "agents.entries.local.memory.search.provider",
           requirement: "memory-embedding-provider-plugin",
           message: expect.stringMatching(/official llama.cpp provider plugin.*llama-server/s),
-          fixHint: expect.stringContaining("aurotrone plugins install @o/llama-cpp-provider"),
+          fixHint: expect.stringContaining("aurotrone plugins install @aurotrone/llama-cpp-provider"),
         }),
       ]);
       expect(snapshot.mock.calls.map(([databasePath]) => databasePath)).toEqual([

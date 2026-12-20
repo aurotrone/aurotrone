@@ -1,5 +1,5 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import {
   normalizeToolProviderPolicyKey,
   resolveProviderToolPolicy,

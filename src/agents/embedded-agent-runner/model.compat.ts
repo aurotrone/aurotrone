@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { ModelDataMediaInputConfig as ModelMediaInputConfig } from "../../../packages/llm-core/src/model-data.js";
 import type { ModelCompatConfig } from "../../config/zod-schema.model-compat.js";
 import { isVllmQwenThinkingCompat } from "../model-compat-catalog.js";

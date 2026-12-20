@@ -66,7 +66,7 @@ describe("snapshot inventory", () => {
             enabled: false,
             entries: {
               "voice-call": { enabled: false, config: { store: external } },
-              "@o/voice-call": { config: { store: "~/retained-calls" } },
+              "@aurotrone/voice-call": { config: { store: "~/retained-calls" } },
             },
           },
         },

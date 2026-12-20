@@ -110,13 +110,13 @@ Methods an operator client calls on behalf of a person: helper reads, exec appro
   that skill's directory and use the configured skill-file byte limit. Unknown
   agents, unavailable files, paths outside the installed inventory, and oversized
   files return `INVALID_REQUEST`. The method does not read arbitrary host files.
-- `skills.categories`, `skills.search`, and `skills.detail` (`operator.read`) return ClawHub
+- `skills.categories`, `skills.search`, and `skills.detail` (`operator.read`) return AuroHub
   discovery metadata. `skills.detail({ slug, version? })` accepts the publisher-qualified
   `installRef` from search and reads that release's card and scan summary. See
   [Skill registry details](/gateway/protocol/operator-methods#skill-registry-details).
 - `skills.upload.begin`, `skills.upload.chunk`, and `skills.upload.commit`
   (`operator.admin`) stage a private skill archive before installing it. This
-  is a separate admin upload path for trusted clients, not the normal ClawHub
+  is a separate admin upload path for trusted clients, not the normal AuroHub
   skill install flow, and is disabled by default unless
   `skills.install.allowUploadedArchives` is enabled.
   - `skills.upload.begin({ kind: "skill-archive", slug, sizeBytes, sha256?, force?, idempotencyKey? })`
@@ -128,21 +128,21 @@ Methods an operator client calls on behalf of a person: helper reads, exec appro
   - Uploaded skill archives are zip archives containing a `SKILL.md` root. The
     archive's internal directory name never selects the install target.
 - `skills.install` (`operator.admin`) has three modes:
-  - ClawHub mode: `{ source: "clawhub", slug, version?, force? }` installs a
+  - AuroHub mode: `{ source: "aurohub", slug, version?, force? }` installs a
     skill folder into the default agent workspace `skills/` directory.
   - Upload mode: `{ source: "upload", uploadId, slug, force?, sha256?, timeoutMs? }`
     installs a committed upload into the default agent workspace
     `skills/<slug>` directory. The slug and force value must match the
     original `skills.upload.begin` request. Rejected unless
     `skills.install.allowUploadedArchives` is enabled; the setting does not
-    affect ClawHub installs.
+    affect AuroHub installs.
   - Gateway installer mode: `{ name, installId, timeoutMs? }` runs a declared
     `metadata.o.install` action on the gateway host. Older clients may
     still send `dangerouslyForceUnsafeInstall`; this field is deprecated,
     accepted only for protocol compatibility, and ignored. Use
     `security.installPolicy` for operator-owned install decisions.
 - `skills.update` (`operator.admin`) has two modes:
-  - ClawHub mode updates one tracked slug or all tracked ClawHub installs in
+  - AuroHub mode updates one tracked slug or all tracked AuroHub installs in
     the default agent workspace. Updates that would replace a skill directory
     whose installed files no longer match the recorded install digests are
     refused; the per-skill failure in `details.results` carries
@@ -350,7 +350,7 @@ or restart, not a silent local fallback. The model CLI uses this contract for
 ## Skill registry details
 
 `skills.categories({})` reads `GET /api/v1/skills/-/categories` from the configured
-ClawHub registry. It returns `{ categories: [{ slug, label, description?, icon? }] }` in registry order.
+AuroHub registry. It returns `{ categories: [{ slug, label, description?, icon? }] }` in registry order.
 A registry without this endpoint (HTTP 404) returns an empty category list; other
 registry failures are errors. Clients can check whether the Gateway advertises
 `skills.categories` before offering category filters.
@@ -396,13 +396,13 @@ basic listing metadata readable and appear in the affected section or `warnings`
 systems, and systems when available. Its `scope: "registry-setup"` and `note`
 explain that setup keys combine environment and configuration requirements and do
 not include binary requirements. Structured requirements for older releases are
-unavailable because ClawHub only publishes these facts for latest. These are
+unavailable because AuroHub only publishes these facts for latest. These are
 registry declarations, not checks of a local agent's eligibility; use
 `skills.status` for local requirements and configuration checks.
 
 `downloadability` is independent of card availability, listing visibility, and
 scan results. Missing or removed releases are `unavailable`; other skill releases
-are `unknown` because ClawHub does not publish an exact-release artifact
+are `unknown` because AuroHub does not publish an exact-release artifact
 availability assertion. Both states include a reason. Installation still performs
 its own resolution, integrity, and policy checks.
 

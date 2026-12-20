@@ -55,7 +55,7 @@ describe("Template Add CLI state ownership", () => {
 
   beforeEach(async () => {
     root = path.dirname(process.env.AUROTRONE_STATE_DIR!);
-    source = path.join(root, "CLAW.md");
+    source = path.join(root, "AURO.md");
     output.length = 0;
     applied = [];
     entries = [
@@ -113,7 +113,7 @@ describe("Template Add CLI state ownership", () => {
     Object.assign(fixture.config.gateway, { controlUi: { experimental: { templates: true } } });
     await fs.writeFile(
       path.join(root, "package.json"),
-      JSON.stringify({ name: "@proof/demo", version: "1.0.0", aurotrone: { template: "CLAW.md" } }),
+      JSON.stringify({ name: "@proof/demo", version: "1.0.0", aurotrone: { template: "AURO.md" } }),
     );
     Object.assign(fixture.handlers, templatesAddHandlers);
     const before = await snapshotTree(root);
@@ -192,7 +192,7 @@ describe("Template Add CLI state ownership", () => {
     expect(output).toEqual([expect.objectContaining({ blockers: [] })]);
   });
 
-  it("adds a ClawHub Template through the running owner without local mutation", async () => {
+  it("adds a AuroHub Template through the running owner without local mutation", async () => {
     plan.target.agentId = "demo-2";
     result.agentId = "demo-2";
     await fixture.startOwner();
@@ -213,7 +213,7 @@ describe("Template Add CLI state ownership", () => {
     expect(await snapshotTree(root)).toEqual(before);
   });
 
-  it("adds an unscoped ClawHub Template by its publisher-qualified reference", async () => {
+  it("adds an unscoped AuroHub Template by its publisher-qualified reference", async () => {
     entries = [
       { packageName: "demo", ownerHandle: "mallory", latestVersion: "9.9.9" },
       { packageName: "@acme/demo", latestVersion: "1.2.3" },
@@ -412,7 +412,7 @@ describe("Template Add CLI state ownership", () => {
       ];
       plan.skillReviews = [
         {
-          source: "clawhub",
+          source: "aurohub",
           ref: "@acme/proof",
           version: "1.0.0",
           integrity: "sha256:" + "b".repeat(64),
@@ -438,7 +438,7 @@ describe("Template Add CLI state ownership", () => {
         runTemplatesAddCommand("@acme/demo", {
           json: kind !== "declined-sibling",
           acceptCapabilities: kind === "both" || kind === "capabilities-only",
-          acknowledgeClawhubRisk:
+          acknowledgeAurohubRisk:
             kind === "both" || kind === "risk-only" || kind === "declined-sibling",
         });
       if (kind === "declined-sibling") {
@@ -463,7 +463,7 @@ describe("Template Add CLI state ownership", () => {
             source: { packageName: "@acme/demo", version: "1.2.3" },
             agentId: "demo",
             planIntegrity: "reviewed-plan",
-            acknowledgeClawHubRisk: true,
+            acknowledgeAuroHubRisk: true,
             acknowledgeCapabilities: [
               {
                 actionId: "plugin:proof",
@@ -477,7 +477,7 @@ describe("Template Add CLI state ownership", () => {
             acknowledgeSkillWarnings: [
               {
                 actionId: "skill:proof",
-                source: "clawhub",
+                source: "aurohub",
                 ref: "@acme/proof",
                 reviewToken: "exact-skill-review",
                 acknowledgeRiskWarning: true,
@@ -503,7 +503,7 @@ describe("Template Add CLI state ownership", () => {
               code:
                 kind === "risk-only"
                   ? "plugin_capability_consent_required"
-                  : "clawhub_risk_acknowledgement_required",
+                  : "aurohub_risk_acknowledgement_required",
             }),
           }),
         ]);

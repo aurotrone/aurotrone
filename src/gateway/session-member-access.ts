@@ -1,4 +1,4 @@
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import type {
   SessionMemberPermissionLevel,
   SessionSharingRole,

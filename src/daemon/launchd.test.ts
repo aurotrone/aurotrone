@@ -3,7 +3,7 @@ import "./launchd-fs.mocks.test-support.js";
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import nodePath from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_VITEST_TEST_TIMEOUT_MS } from "../../test/vitest/vitest.timeouts.js";
 import {

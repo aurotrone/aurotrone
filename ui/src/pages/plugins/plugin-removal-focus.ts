@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import type { ApplicationContext, ApplicationGatewaySnapshot } from "../../app/context.ts";
 import type { PluginInstallActionHandle } from "./install-action.tsx";
 import type { PluginRowMessage } from "./plugin-row-message.tsx";

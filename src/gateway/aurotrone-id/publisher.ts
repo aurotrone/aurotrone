@@ -4,12 +4,12 @@ import {
   signStatement,
   snapshotBody,
   verifyBindingForPin,
-  type ClawDescriptor,
+  type AuroDescriptor,
   type IrohEndpointKey,
   type Ed25519PublicKey,
   type StatementSigner,
 } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import { DiscoveryRequestError, type DiscoveryClient } from "./discovery-client.js";
 import { canonicalMemberProfiles, type OIdMemberProfiles } from "./member-profiles.js";
 
@@ -73,7 +73,7 @@ function failure(error: unknown): Extract<PublishOutcome, { state: "failed" }> {
 
 async function supersededBy(
   error: unknown,
-  record: StoredClaw,
+  record: StoredAuro,
   now: number,
 ): Promise<Extract<PublishOutcome, { state: "failed" }> | undefined> {
   if (
@@ -92,7 +92,7 @@ async function supersededBy(
     ? await verifyBindingForPin(
         { root_pub, binding: parsed.statement },
         {
-          claw_id: record.claw_id,
+          auro_id: record.auro_id,
           root_fp: await fingerprint(root_pub),
           binding_seq: ours.binding_seq,
         },
@@ -103,7 +103,7 @@ async function supersededBy(
     return {
       state: "failed",
       code: "discovery_integrity",
-      message: `Discovery refused this claw's binding (${error.code}) but the binding it publishes does not verify under the claw's root${checked ? ` (${checked.code})` : ""}`,
+      message: `Discovery refused this auro's binding (${error.code}) but the binding it publishes does not verify under the auro's root${checked ? ` (${checked.code})` : ""}`,
       retryable: false,
     };
   }
@@ -114,7 +114,7 @@ async function supersededBy(
   return {
     state: "failed",
     code: "binding_superseded",
-    message: `Discovery lists newer keys for this claw (binding ${theirs.binding_seq}) that this computer doesn't have`,
+    message: `Discovery lists newer keys for this auro (binding ${theirs.binding_seq}) that this computer doesn't have`,
     retryable: false,
     superseded: {
       bindingSeq: ours.binding_seq,
@@ -126,16 +126,16 @@ async function supersededBy(
 }
 
 function buildDescriptor(
-  record: StoredClaw,
+  record: StoredAuro,
   relayUrl: string,
   now: number,
-): ClawDescriptor | undefined {
+): AuroDescriptor | undefined {
   if (!record.authority || !record.binding) {
     return undefined;
   }
   return {
     v: 1,
-    claw_id: record.claw_id,
+    auro_id: record.auro_id,
     transport: "iroh",
     relay_url: relayUrl,
     root_pub: record.authority.anchor.root_pub,
@@ -144,8 +144,8 @@ function buildDescriptor(
   };
 }
 
-export async function publishClaw(params: {
-  record: StoredClaw;
+export async function publishAuro(params: {
+  record: StoredAuro;
   readMemberProfiles?: OIdMemberProfiles["read"];
   relayUrl: string;
   client: DiscoveryClient;
@@ -159,7 +159,7 @@ export async function publishClaw(params: {
     return {
       state: "failed",
       code: "not_linked",
-      message: "this claw is not linked",
+      message: "this auro is not linked",
       retryable: false,
     };
   }
@@ -183,7 +183,7 @@ export async function publishClaw(params: {
       if (!params.enrollmentCode) {
         return { state: "needs_enrollment_code" };
       }
-      ownerAccountId = (await params.client.registerClaw(params.enrollmentCode, descriptor))
+      ownerAccountId = (await params.client.registerAuro(params.enrollmentCode, descriptor))
         .owner_account_id;
     } else if (rebindPending) {
       if (!params.enrollmentCode) {
@@ -209,7 +209,7 @@ export async function publishClaw(params: {
     }
   }
   try {
-    await params.client.publishSnapshot(descriptor.claw_id, snapshot);
+    await params.client.publishSnapshot(descriptor.auro_id, snapshot);
   } catch (error) {
     const failed = descriptorFailure ?? failure(error);
     if (failed.code === "stale_snapshot" && params.record.discovery.publish_pending) {

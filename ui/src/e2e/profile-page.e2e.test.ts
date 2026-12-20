@@ -123,7 +123,7 @@ suite.define(() => {
         {
           "oId.status": {
             status: { state: "on" },
-            link: { linked: true, hostname: "studio-test.claws.example.test" },
+            link: { linked: true, hostname: "studio-test.auros.example.test" },
             channel: "tunnel",
             accountSignIn: null,
             remoteAccessSetup: null,

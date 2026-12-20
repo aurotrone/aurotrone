@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { validateConnectParams, type ConnectParams } from "@o/gateway-protocol";
-import { expectDefined } from "@o/normalization-core";
+import { validateConnectParams, type ConnectParams } from "@aurotrone/gateway-protocol";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { Locator } from "playwright";
 import { expect, inject, it } from "vitest";
 import type { GatewayServer } from "../../../src/gateway/server-public.ts";

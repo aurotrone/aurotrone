@@ -2,7 +2,7 @@ import type { Stats } from "node:fs";
 import fs from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { hasErrnoCode, ignoreMissingPath } from "../infra/errno.js";
 import { walkDirectory } from "../infra/fs-safe.js";
 import { removeTemporaryArtifacts } from "../infra/temp-artifact-cleanup.js";

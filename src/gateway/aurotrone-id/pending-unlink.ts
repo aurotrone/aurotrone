@@ -2,7 +2,7 @@ import type {
   SignedStatement,
   StatementSigner,
 } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import { createDiscoveryClient, DiscoveryRequestError } from "./discovery-client.js";
 import { PUBLICATION_RETRY_INITIAL_MS, PUBLICATION_RETRY_MAX_MS } from "./publication-retry.js";
 
@@ -14,9 +14,9 @@ export type UnlinkSendOutcome =
   | { kind: "retry" };
 
 export type PendingUnlinkParams = {
-  current: () => StoredClaw | undefined;
+  current: () => StoredAuro | undefined;
   settle: (
-    statement: SignedStatement<"ClawUnlink">,
+    statement: SignedStatement<"AuroUnlink">,
     outcome: Exclude<UnlinkSendOutcome, { kind: "retry" }>,
   ) => Promise<void>;
   signer: () => Promise<StatementSigner>;
@@ -81,10 +81,10 @@ export function createPendingUnlinkSender(params: PendingUnlinkParams) {
     }
   };
 
-  type Pending = NonNullable<StoredClaw["pending_unlinks"]>[number];
+  type Pending = NonNullable<StoredAuro["pending_unlinks"]>[number];
 
   const sendOne = async (pending: Pending, signal: AbortSignal): Promise<boolean> => {
-    const label = `${pending.hostname} (claw ${pending.statement.body.claw_id})`;
+    const label = `${pending.hostname} (auro ${pending.statement.body.auro_id})`;
     let outcome: UnlinkSendOutcome;
     try {
       await createDiscoveryClient({
@@ -92,7 +92,7 @@ export function createPendingUnlinkSender(params: PendingUnlinkParams) {
         signer: await params.signer(),
         signal,
         ...(params.fetchImpl ? { fetchImpl: params.fetchImpl } : {}),
-      }).unlinkClaw(pending.statement);
+      }).unlinkAuro(pending.statement);
       outcome = { kind: "confirmed" };
     } catch (error) {
       if (signal.aborted) {
@@ -175,7 +175,7 @@ export function createPendingUnlinkSender(params: PendingUnlinkParams) {
 
   return {
     start: resume,
-    async flush(statement: SignedStatement<"ClawUnlink">): Promise<void> {
+    async flush(statement: SignedStatement<"AuroUnlink">): Promise<void> {
       const pending = params
         .current()
         ?.pending_unlinks?.find((entry) => entry.statement.sig === statement.sig);

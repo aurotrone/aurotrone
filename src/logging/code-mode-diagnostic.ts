@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import {
   diagnosticErrorCategory,
   diagnosticErrorFailureKind,

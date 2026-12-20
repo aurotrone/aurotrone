@@ -18,7 +18,7 @@
     "v": 1,
     "type": "NodeRedemption",
     "body": {
-      "claw_id": "0123456789abcdef0123456789abcdef",
+      "auro_id": "0123456789abcdef0123456789abcdef",
       "invite_id": "ffeeddccbbaa99887766554433221100",
       "peer_key": "iroh:26967efd78f039ced804eb5f0e9294fd8663367b20dc61681b631c58f3b046c4",
       "description": {
@@ -41,7 +41,7 @@
   "response": {
     "descriptor": {
       "v": 1,
-      "claw_id": "0123456789abcdef0123456789abcdef",
+      "auro_id": "0123456789abcdef0123456789abcdef",
       "transport": "iroh",
       "relay_url": "https://relay.example.test/",
       "root_pub": "ed25519:449f954c3e538eb4c96e4c18a6d7eca2b58e3c521b31aa00d6244b26ccc07012",
@@ -49,7 +49,7 @@
         "v": 1,
         "type": "ServerBinding",
         "body": {
-          "claw_id": "0123456789abcdef0123456789abcdef",
+          "auro_id": "0123456789abcdef0123456789abcdef",
           "hostname": "studio-k7x2q.crabd.me",
           "k_srv": "iroh:7022dac097a512a354b1314190f937d577a2ae458c8d3fae3b2df5f23bed59a4",
           "k_gw": "ed25519:3e1af81872e639cce0e29facf80c4a1f987b1e081669cff6eff90268d37d9ab6",
@@ -67,7 +67,7 @@
       "v": 1,
       "type": "MembershipSnapshot",
       "body": {
-        "claw_id": "0123456789abcdef0123456789abcdef",
+        "auro_id": "0123456789abcdef0123456789abcdef",
         "seq": 2,
         "binding_seq": 1,
         "owner_devices": [
@@ -127,7 +127,7 @@
   "reset_response": {
     "descriptor": {
       "v": 1,
-      "claw_id": "0123456789abcdef0123456789abcdef",
+      "auro_id": "0123456789abcdef0123456789abcdef",
       "transport": "iroh",
       "relay_url": "https://relay.example.test/",
       "root_pub": "ed25519:02447e03f7b33984b1cdb296a64e536e14f593416057cc82661899d67972ef0a",
@@ -135,7 +135,7 @@
         "v": 1,
         "type": "ServerBinding",
         "body": {
-          "claw_id": "0123456789abcdef0123456789abcdef",
+          "auro_id": "0123456789abcdef0123456789abcdef",
           "hostname": "studio-k7x2q.crabd.me",
           "k_srv": "iroh:16085815b3fd60a7142b61f014f04f0ead101fab6edd6cc51c742ae37e7036cb",
           "k_gw": "ed25519:3e1af81872e639cce0e29facf80c4a1f987b1e081669cff6eff90268d37d9ab6",
@@ -154,7 +154,7 @@
           "v": 1,
           "type": "ServerBinding",
           "body": {
-            "claw_id": "0123456789abcdef0123456789abcdef",
+            "auro_id": "0123456789abcdef0123456789abcdef",
             "hostname": "studio-k7x2q.crabd.me",
             "k_srv": "iroh:16085815b3fd60a7142b61f014f04f0ead101fab6edd6cc51c742ae37e7036cb",
             "k_gw": "ed25519:3e1af81872e639cce0e29facf80c4a1f987b1e081669cff6eff90268d37d9ab6",
@@ -170,7 +170,7 @@
           "v": 1,
           "type": "RootReset",
           "body": {
-            "claw_id": "0123456789abcdef0123456789abcdef",
+            "auro_id": "0123456789abcdef0123456789abcdef",
             "new_root_pub": "ed25519:02447e03f7b33984b1cdb296a64e536e14f593416057cc82661899d67972ef0a",
             "binding_seq": 3,
             "issued_at": 1793314800
@@ -185,7 +185,7 @@
       "v": 1,
       "type": "MembershipSnapshot",
       "body": {
-        "claw_id": "0123456789abcdef0123456789abcdef",
+        "auro_id": "0123456789abcdef0123456789abcdef",
         "seq": 3,
         "binding_seq": 3,
         "owner_devices": [],

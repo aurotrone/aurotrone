@@ -161,7 +161,7 @@ try {
   // Keep transport bookkeeping out of the payload's source-status checks.
   fs.mkdirSync(path.join(gitDir, "info"), { recursive: true });
   fs.appendFileSync(path.join(gitDir, "info", "exclude"), "\n/" + path.basename(temporary) + "/\n");
-  git(["remote", "add", "origin", "https://github.com/o/o.git"]);
+  git(["remote", "add", "origin", "https://github.com/aurotrone/aurotrone.git"]);
   const preparedGit = path.join(cwd, ".git");
   const preparedEnv = { ...env, GIT_DIR: preparedGit,
     GIT_INDEX_FILE: path.join(preparedGit, "index") };

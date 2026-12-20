@@ -1,4 +1,4 @@
-import { createRouter } from "@o/uirouter";
+import { createRouter } from "@aurotrone/uirouter";
 import type {
   PageDefinition,
   RouteLocation,
@@ -6,7 +6,7 @@ import type {
   RouteNotFound,
   Router,
   RouterHistory,
-} from "@o/uirouter";
+} from "@aurotrone/uirouter";
 import type { JSX } from "@solidjs/web";
 import {
   agentRouteFromPath,
@@ -73,7 +73,7 @@ import { page as skillWorkshopPage } from "./pages/skill-workshop/route.ts";
 import { canonicalSkillsRouteLocation } from "./pages/skills/route-location.ts";
 import { pages as skillsPages } from "./pages/skills/route.ts";
 import { page as systemsPage } from "./pages/systems/route.ts";
-import { page as clawsPage } from "./pages/templates/route.ts";
+import { page as aurosPage } from "./pages/templates/route.ts";
 import { page as terminalPage } from "./pages/terminal/route.tsx";
 import { page as usagePage } from "./pages/usage/route.tsx";
 import { resolveWorkboardRouteLocation } from "./pages/workboard/route-location.ts";
@@ -104,7 +104,7 @@ const APP_ROUTE_TREE = [
   dashboardsPage,
   appsPage,
   portalsPage,
-  clawsPage,
+  aurosPage,
   agentsPage,
   approvalsPage,
   rolesPage,

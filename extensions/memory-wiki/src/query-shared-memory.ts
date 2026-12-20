@@ -1,5 +1,5 @@
 import path from "node:path";
-import { filterMemorySearchHitsBySessionVisibility } from "@o/memory-core/session-search-visibility-api.js";
+import { filterMemorySearchHitsBySessionVisibility } from "@aurotrone/memory-core/session-search-visibility-api.js";
 import {
   getActiveMemorySearchManager,
   type MemoryCallerContext,

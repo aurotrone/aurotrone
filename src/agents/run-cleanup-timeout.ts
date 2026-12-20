@@ -2,9 +2,9 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import {
   parseStrictPositiveInteger,
   resolveOptionalIntegerOption,
-} from "@o/normalization-core/number-coercion";
-import { truncateWithMarker } from "@o/normalization-core/utf16-slice";
-import { raceWithTimeout } from "@o/retry";
+} from "@aurotrone/normalization-core/number-coercion";
+import { truncateWithMarker } from "@aurotrone/normalization-core/utf16-slice";
+import { raceWithTimeout } from "@aurotrone/retry";
 import { beginCleanupStep, finishCleanupStep } from "../infra/agent-cleanup-metrics.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { trackAsyncWork } from "../shared/async-work-scope.js";

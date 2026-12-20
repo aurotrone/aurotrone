@@ -1,5 +1,5 @@
-import { asOptionalRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asOptionalRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   createAccountCronScheduledToolPolicy,
   normalizeCronScheduledToolPolicy,

@@ -1,6 +1,6 @@
-import { providerToolResultObserver } from "@o/ai/internal/shared";
-import type { AssistantMessage, ToolResultMessage } from "@o/llm-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { providerToolResultObserver } from "@aurotrone/ai/internal/shared";
+import type { AssistantMessage, ToolResultMessage } from "@aurotrone/llm-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   getInternalToolResultContentSource,
   type ObservedToolResultContentSource,

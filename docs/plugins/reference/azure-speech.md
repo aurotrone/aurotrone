@@ -14,7 +14,7 @@ Azure AI Speech text-to-speech (MP3, native Ogg/Opus voice notes, PCM telephony)
 
 ## Distribution
 
-- Package: `@o/azure-speech`
+- Package: `@aurotrone/azure-speech`
 - Install route: included in Aurotrone
 
 ## Surface

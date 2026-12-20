@@ -1,4 +1,4 @@
-import { parseStrictNonNegativeInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
 
 const DEFAULT_FALLBACK_SKIP_TTL_MS = 0;
 const FALLBACK_SKIP_TTL_ENV = "AUROTRONE_FALLBACK_SKIP_TTL_MS";

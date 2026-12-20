@@ -61,7 +61,7 @@ const providerRuntimeWarnMock = vi.fn();
 let runtime: typeof import("./provider-runtime.js");
 let owners: Awaited<ReturnType<typeof loadProviderRuntimeTestOwners>>;
 let resolveProviderRuntimePlugin: typeof import("./provider-hook-runtime.js").resolveProviderRuntimePlugin;
-let getAiTransportHost: typeof import("@o/ai").getAiTransportHost;
+let getAiTransportHost: typeof import("@aurotrone/ai").getAiTransportHost;
 let attachModelProviderRuntimePluginHandle: typeof import("./provider-hook-runtime.js").attachModelProviderRuntimePluginHandle;
 let resolveProviderPluginsForHooks: typeof import("./provider-hook-runtime.js").resolveProviderPluginsForHooks;
 let resolveLoadedProviderPluginsForHooks: typeof import("./provider-hook-runtime.js").resolveLoadedProviderPluginsForHooks;
@@ -258,7 +258,7 @@ describe("provider-runtime", () => {
       resolveProviderRuntimePlugin,
     } = owners.hooks);
     await import("../agents/ai-transport-runtime-host.js");
-    ({ getAiTransportHost } = await import("@o/ai"));
+    ({ getAiTransportHost } = await import("@aurotrone/ai"));
     ({ createEmptyPluginRegistry } = await import("./registry-empty.js"));
     ({ resetPluginRuntimeStateForTest, setActivePluginRegistry } = await import("./runtime.js"));
   });

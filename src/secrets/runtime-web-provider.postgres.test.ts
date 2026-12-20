@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { getEnvironmentData } from "node:worker_threads";
-import * as fsSafe from "@o/fs-safe/advanced";
+import * as fsSafe from "@aurotrone/fs-safe/advanced";
 import { expect, it, vi } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import {
@@ -23,8 +23,8 @@ import { closeStateDatabaseForTest } from "../test-utils/database-cleanup.js";
 import { withOTestState } from "../test-utils/o-test-state.js";
 import { prepareSecretsRuntimeSnapshot } from "./runtime.js";
 
-vi.mock("@o/fs-safe/advanced", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/advanced")>()),
+vi.mock("@aurotrone/fs-safe/advanced", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/advanced")>()),
 }));
 
 async function checkWebProvider(database: OConfig["database"], publishReceipt: boolean) {

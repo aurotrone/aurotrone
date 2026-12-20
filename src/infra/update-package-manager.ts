@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { filterStringRecord } from "@o/normalization-core/record-coerce";
+import { filterStringRecord } from "@aurotrone/normalization-core/record-coerce";
 import { detectPackageManager } from "./detect-package-manager.js";
 import { readPackageManagerSpec } from "./package-json.js";
 import { applyPathPrepend } from "./path-prepend.js";

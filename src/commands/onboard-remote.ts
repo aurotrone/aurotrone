@@ -1,4 +1,4 @@
-import { parseStrictNonNegativeInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
 import {
   gatewayCredentialScope,
   gatewayOriginScope,

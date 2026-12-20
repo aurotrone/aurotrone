@@ -27,7 +27,7 @@ Changes affect new allocations only. Registered worktrees retain their original 
 
 ## `repositoryBranchPrefix`
 
-Sets the prefix for new remote repository session branches, including forks. The default is `aurotrone`; branches use `<prefix>/<workspace GUID>`. For example, `repositoryBranchPrefix: "clawson"` creates `clawson/<workspace GUID>`.
+Sets the prefix for new remote repository session branches, including forks. The default is `aurotrone`; branches use `<prefix>/<workspace GUID>`. For example, `repositoryBranchPrefix: "auroson"` creates `auroson/<workspace GUID>`.
 
 The prefix must be one ASCII component of 1–64 characters: start with a letter or digit, then use letters, digits, underscores, or hyphens. Changing it leaves existing saved branches unchanged. This root setting does not change local worktree branch names.
 

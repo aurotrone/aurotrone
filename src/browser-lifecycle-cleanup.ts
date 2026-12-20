@@ -1,4 +1,4 @@
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { SessionEntryCurrentPreparation } from "./config/sessions/session-entry-current.types.js";
 import type { OConfig } from "./config/types.o.js";
 import { runBestEffortCleanup } from "./infra/non-fatal-cleanup.js";

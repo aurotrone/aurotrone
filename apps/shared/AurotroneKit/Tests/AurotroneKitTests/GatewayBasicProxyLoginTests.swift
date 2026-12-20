@@ -5,20 +5,20 @@ import Testing
 struct GatewayBasicProxyLoginTests {
     @Test func `login authorizes only its confirmed HTTPS mount`() throws {
         let login = try GatewayBasicProxyLogin(
-            url: #require(URL(string: "wss://Gateway.Example:8443/claw")),
+            url: #require(URL(string: "wss://Gateway.Example:8443/auro")),
             username: "alice", password: "synthetic:password")
         let headers = try login.headers(
-            for: #require(URL(string: "https://gateway.example:8443/claw/media?id=1")),
+            for: #require(URL(string: "https://gateway.example:8443/auro/media?id=1")),
             customHeaders: ["X-Deployment": "fixture"])
         #expect(headers == [
             "X-Deployment": "fixture",
             "Authorization": "Basic YWxpY2U6c3ludGhldGljOnBhc3N3b3Jk",
         ])
         for target in [
-            "http://gateway.example:8443/claw", "https://other.example:8443/claw",
-            "https://gateway.example/claw", "https://gateway.example:8443/claw-other",
-            "https://gateway.example:8443/claw/%2e%2e/private",
-            "https://user@gateway.example:8443/claw",
+            "http://gateway.example:8443/auro", "https://other.example:8443/auro",
+            "https://gateway.example/auro", "https://gateway.example:8443/auro-other",
+            "https://gateway.example:8443/auro/%2e%2e/private",
+            "https://user@gateway.example:8443/auro",
         ] {
             #expect(throws: GatewayProxyLoginError.invalidDestination) {
                 try login.headers(for: #require(URL(string: target)), customHeaders: [:])
@@ -34,7 +34,7 @@ struct GatewayBasicProxyLoginTests {
     }
 
     @Test func `proxy status distinguishes credentials from retryable outage`() throws {
-        let url = try #require(URL(string: "https://gateway.example/claw"))
+        let url = try #require(URL(string: "https://gateway.example/auro"))
         func response(_ status: Int, challenge: String? = nil) throws -> HTTPURLResponse {
             try #require(HTTPURLResponse(
                 url: url, statusCode: status, httpVersion: nil,

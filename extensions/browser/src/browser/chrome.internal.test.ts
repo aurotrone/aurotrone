@@ -15,8 +15,8 @@ import { stubBrowserExecutableAndPrefs } from "./chrome.internal.test-support.js
 const spawnMock = vi.hoisted(() => vi.fn());
 const execFileSyncMock = vi.hoisted(() => vi.fn());
 
-vi.mock("@o/proc-safe/identity", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/proc-safe/identity")>();
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/proc-safe/identity")>();
   return { ...actual, readProcessIdentity: vi.fn(actual.readProcessIdentity) };
 });
 

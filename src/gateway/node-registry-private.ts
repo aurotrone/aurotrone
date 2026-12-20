@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { runWithSessionSourceScope } from "../config/sessions/session-source-authority.js";
 import { racePromiseWithAbortSignal } from "../infra/abort-signal.js";
 import {

@@ -123,7 +123,7 @@ struct OIDOwnerResetTests {
             await #expect(throws: OIDNodeEnrollmentError.rootMismatch) {
                 try await store.prepareEnrollment(.init(
                     hostname: fixture.oldLink.hostname,
-                    clawID: fixture.oldLink.clawID,
+                    auroID: fixture.oldLink.auroID,
                     rootFingerprint: newRoot,
                     discoveryOrigin: fixture.origin,
                     response: bytes,
@@ -133,7 +133,7 @@ struct OIDOwnerResetTests {
         }
         // A key learned from a different/higher binding may not be replaced by an older signer.
         let newerPin = OIDNodeTrustState(
-            clawID: previous.state.clawID,
+            auroID: previous.state.auroID,
             rootFingerprint: previous.state.rootFingerprint,
             bindingSequence: 4,
             snapshotSequence: previous.state.snapshotSequence,

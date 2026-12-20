@@ -1,5 +1,5 @@
-import type { TalkCatalogResult } from "@o/gateway-protocol";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import type { TalkCatalogResult } from "@aurotrone/gateway-protocol";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, Show } from "solid-js";
 import { GatewayRequestError } from "../../../api/gateway-connect-errors.ts";
 import { formatUiError } from "../../../lib/format-error.ts";

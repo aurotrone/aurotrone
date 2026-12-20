@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import type { SessionMcpRuntime } from "../agents/agent-bundle-mcp-types.js";
 import type { OConfig } from "../config/types.o.js";

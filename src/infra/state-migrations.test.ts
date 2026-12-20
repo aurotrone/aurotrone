@@ -2363,7 +2363,7 @@ describe("state migrations", () => {
   it("runs plugin doctor migrations against the canonical state dir after state-dir repair", async () => {
     await reloadStateDirFixtureGraph();
     const root = await createTempDir();
-    const legacyStateDir = path.join(root, ".clawdbot");
+    const legacyStateDir = path.join(root, ".aurotrone");
     const canonicalStateDir = path.join(root, ".aurotrone");
     await fs.mkdir(legacyStateDir, { recursive: true });
     await fs.writeFile(path.join(legacyStateDir, "legacy.txt"), "legacy", "utf8");

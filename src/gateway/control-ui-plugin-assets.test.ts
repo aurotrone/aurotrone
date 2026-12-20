@@ -1063,7 +1063,7 @@ it("keeps native plugin assets and grants on the requesting dashboard mount", as
       const principal = {
         kind: "owner",
         peerKey: "test-peer",
-        authority: { v: 2, clawId: "studio", generation: "current", grantId: "test" },
+        authority: { v: 2, auroId: "studio", generation: "current", grantId: "test" },
       } as const;
       const server = createTestGatewayServer({
         resolvedAuth: AUTH_TOKEN,

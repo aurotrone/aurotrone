@@ -5,26 +5,26 @@ import OKit
 /// and whether signing in again fixes it. Display data only; the device store owns the state.
 enum MacOIDConnectionIssue: Equatable {
     /// The sign-in ended: signed out at Aurotrone ID, its refresh token revoked, or never renewed.
-    case signInEnded(claw: String)
+    case signInEnded(auro: String)
     /// Renewal failed for now; it retries on the next check without asking the person.
-    case renewalUnavailable(claw: String)
-    /// This Mac has no saved verification for the claw.
-    case trustUnavailable(claw: String)
+    case renewalUnavailable(auro: String)
+    /// This Mac has no saved verification for the auro.
+    case trustUnavailable(auro: String)
 
-    init?(_ error: Error, claw: String) {
+    init?(_ error: Error, auro: String) {
         switch error {
-        case OIDDeviceRouteError.signInRequired: self = .signInEnded(claw: claw)
-        case OIDDeviceRouteError.renewalUnavailable: self = .renewalUnavailable(claw: claw)
-        case OIDDeviceRouteError.trustUnavailable: self = .trustUnavailable(claw: claw)
+        case OIDDeviceRouteError.signInRequired: self = .signInEnded(auro: auro)
+        case OIDDeviceRouteError.renewalUnavailable: self = .renewalUnavailable(auro: auro)
+        case OIDDeviceRouteError.trustUnavailable: self = .trustUnavailable(auro: auro)
         default: return nil
         }
     }
 
-    /// The issue for this Mac's Aurotrone ID claw, if `error` is one.
+    /// The issue for this Mac's Aurotrone ID auro, if `error` is one.
     @MainActor
     static func current(_ error: Error) -> Self? {
         guard error is OIDDeviceRouteError else { return nil }
-        return Self(error, claw: MacOIDDeviceStore.shared.load()?.hostname ?? String(localized: "your claw"))
+        return Self(error, auro: MacOIDDeviceStore.shared.load()?.hostname ?? String(localized: "your auro"))
     }
 
     var offersSignIn: Bool {
@@ -42,23 +42,23 @@ enum MacOIDConnectionIssue: Equatable {
 
     var message: String {
         switch self {
-        case let .signInEnded(claw):
+        case let .signInEnded(auro):
             String(
                 format: String(localized: "Your Aurotrone ID sign-in has ended. Sign in again to reconnect to %@."),
-                claw)
-        case let .renewalUnavailable(claw):
+                auro)
+        case let .renewalUnavailable(auro):
             String(
                 format: String(localized: """
                 Aurotrone can’t renew your Aurotrone ID sign-in right now. It keeps trying and reconnects to %@ \
                 when Aurotrone ID is reachable.
                 """),
-                claw)
-        case let .trustUnavailable(claw):
+                auro)
+        case let .trustUnavailable(auro):
             String(
                 format: String(localized: """
                 This Mac’s saved connection to %@ is incomplete. Open Connection settings to set it up again.
                 """),
-                claw)
+                auro)
         }
     }
 
@@ -68,10 +68,10 @@ enum MacOIDConnectionIssue: Equatable {
         switch error {
         case MacOIDSignInError.cancelled, is CancellationError:
             nil
-        case let MacOIDSignInAgainError.differentAccount(claw):
+        case let MacOIDSignInAgainError.differentAccount(auro):
             String(
                 format: String(localized: "Sign in with the Aurotrone ID account this Mac joined %@ with."),
-                claw)
+                auro)
         default:
             String(localized: "Sign-in didn’t finish. Check your connection, then try again.")
         }

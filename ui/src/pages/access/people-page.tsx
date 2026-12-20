@@ -338,7 +338,7 @@ export function PeoplePage(props: { host: AccessHost; params?: AccessParams }) {
       <header class="ocid-access__header">
         <h1 class="plugin-page-title">Remote access</h1>
         <p class="ocid-access__hint">
-          Who can reach this claw from other devices through Aurotrone ID. Devices paired with this
+          Who can reach this auro from other devices through Aurotrone ID. Devices paired with this
           Gateway are in Settings → Devices.
         </p>
       </header>
@@ -358,7 +358,7 @@ export function PeoplePage(props: { host: AccessHost; params?: AccessParams }) {
               when={current().link.linked}
               fallback={
                 <p class="ocid-access__empty">
-                  Turn on remote access before inviting people. On the computer that runs this claw,
+                  Turn on remote access before inviting people. On the computer that runs this auro,
                   open the account menu and choose Turn on remote access.
                 </p>
               }
@@ -517,7 +517,7 @@ export function PeoplePage(props: { host: AccessHost; params?: AccessParams }) {
           <Show
             keyed
             when={JSON.stringify([
-              inventory().clawId,
+              inventory().auroId,
               inventory().generation,
               inventory().role,
               inventory().accountId,

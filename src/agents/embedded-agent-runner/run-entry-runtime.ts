@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { raceWithTimeout } from "@o/retry";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { raceWithTimeout } from "@aurotrone/retry";
 import type { ThinkingCatalogEntry, ThinkLevel } from "../../auto-reply/thinking.shared.js";
 import type { SessionEntry } from "../../config/sessions/types.js";
 import type { OConfig } from "../../config/types.o.js";

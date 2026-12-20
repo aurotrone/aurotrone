@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isWindowsDrivePath } from "@o/fs-safe/archive";
+import { isWindowsDrivePath } from "@aurotrone/fs-safe/archive";
 import { relativePathEscapesRoot } from "../infra/path-guards.js";
 import {
   literalAtPathCandidate,

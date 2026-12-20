@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { err as resultError, ok, type Result } from "@o/normalization-core/result";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err as resultError, ok, type Result } from "@aurotrone/normalization-core/result";
 import type { OConfig } from "../../config/types.o.js";
 import { resolveChannelAccountKey } from "../../routing/account-lookup.js";
 import {

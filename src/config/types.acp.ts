@@ -1,4 +1,4 @@
-import type { AcpSessionUpdateTag } from "@o/acp-core/runtime/types";
+import type { AcpSessionUpdateTag } from "@aurotrone/acp-core/runtime/types";
 import type { z } from "zod";
 import type { OSchemaShape } from "./zod-schema.root-shape.js";
 

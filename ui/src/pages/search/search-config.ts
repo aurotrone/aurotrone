@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { WebSearchStatusResult } from "../../../../packages/gateway-protocol/src/schema/web-search.ts";
 import type { ModelCatalogEntry } from "../../api/types.ts";
 import { configSettingId, isConfigSettingWithin } from "../../lib/config-setting-id.ts";

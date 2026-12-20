@@ -17,7 +17,7 @@ export type TemplatesDevOptions = { agentId?: string; workspace?: string; json?:
 export type TemplatesAddOptions = TemplatesDevOptions & {
   dryRun?: boolean;
   acceptCapabilities?: boolean;
-  acknowledgeClawhubRisk?: boolean;
+  acknowledgeAurohubRisk?: boolean;
 };
 export type TemplatesReleaseOptions = { yes?: boolean };
 
@@ -82,7 +82,7 @@ export function registerTemplatesCli(program: Command) {
   templates
     .command("inspect")
     .description("Validate a Template package or local development manifest")
-    .argument("<source>", "Path to a canonical Template package directory or CLAW.md")
+    .argument("<source>", "Path to a canonical Template package directory or AURO.md")
     .option("--json", "Print JSON", false)
     .action(async (source: string, opts: TemplatesInspectOptions) => {
       const { runTemplatesInspectCommand } = await import("./templates-cli.runtime.js");
@@ -92,10 +92,10 @@ export function registerTemplatesCli(program: Command) {
   templates
     .command("add")
     .description("Add a new agent and its requirements from a Template")
-    .argument("<source>", "ClawHub Template (@publisher/slug), local package directory, or CLAW.md")
+    .argument("<source>", "AuroHub Template (@publisher/slug), local package directory, or AURO.md")
     .option("--dry-run", "Preview all actions without mutating state", false)
     .option("--accept-capabilities", "Accept required plugin capabilities", false)
-    .option("--acknowledge-clawhub-risk", "Acknowledge ClawHub trust warnings", false)
+    .option("--acknowledge-aurohub-risk", "Acknowledge AuroHub trust warnings", false)
     .option("--agent-id <id>", "Override the requested id with an unused local agent id")
     .option("--workspace <path>", "Override the derived new workspace path")
     .option("--json", "Print JSON", false)

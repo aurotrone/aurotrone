@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import * as profileSelection from "../../agents/model-profile-selection.js";
 import { replaceSessionEntrySync } from "../../config/sessions/session-accessor.js";

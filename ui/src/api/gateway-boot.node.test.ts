@@ -1,5 +1,5 @@
 /** @vitest-environment node */
-import { PROTOCOL_VERSION } from "@o/gateway-client/browser";
+import { PROTOCOL_VERSION } from "@aurotrone/gateway-client/browser";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
   gatewayErrorFrame,

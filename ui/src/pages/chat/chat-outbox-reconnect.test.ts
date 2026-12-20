@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { GatewayPayloadLimitError } from "@o/gateway-client/browser";
+import { GatewayPayloadLimitError } from "@aurotrone/gateway-client/browser";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { awaitGateBeforeSettlement, createDeferred } from "../../../../test/helpers/promise.js";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";

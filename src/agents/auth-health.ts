@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../config/types.o.js";
 import type { ProviderPlugin } from "../plugins/provider-plugin.types.js";
 import {

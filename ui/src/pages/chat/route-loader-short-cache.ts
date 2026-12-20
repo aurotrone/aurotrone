@@ -1,5 +1,5 @@
-import { controlUiSessionSlug, SESSION_UUID_SUFFIX_RE } from "@o/session-url-contract";
-import type { RouteLocation } from "@o/uirouter";
+import { controlUiSessionSlug, SESSION_UUID_SUFFIX_RE } from "@aurotrone/session-url-contract";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import type { GatewaySessionRow } from "../../api/types.ts";
 import type { SessionPathTarget } from "../../app-session-route-paths.ts";
 import {

@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import { buildManifestModelProviderConfig } from "../../plugin-sdk/provider-catalog-shared.js";

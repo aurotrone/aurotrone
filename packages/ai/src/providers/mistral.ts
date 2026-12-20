@@ -9,8 +9,8 @@ import type {
 } from "@mistralai/mistralai/models/components";
 import { ReasoningEffort$inboundSchema } from "@mistralai/mistralai/models/components/reasoningeffort.js";
 import { Chat } from "@mistralai/mistralai/sdk/chat";
-import { omitNullRequestHeaders } from "@o/llm-core";
-import { appendAssistantThinking } from "@o/llm-core/event-stream";
+import { omitNullRequestHeaders } from "@aurotrone/llm-core";
+import { appendAssistantThinking } from "@aurotrone/llm-core/event-stream";
 import { getAiTransportHost } from "../host.js";
 import { isImageWithMediaPayload } from "../media-payload.js";
 import { calculateCost, clampThinkingLevel } from "../model-utils.js";

@@ -109,7 +109,7 @@ function containedFixture(
   const entry = Object.values(fixture.declarations).flat()[0]!;
   fs.appendFileSync(
     path.join(root, entry),
-    '\nexport { inferredOrigin } from "@o/llm-core";\n',
+    '\nexport { inferredOrigin } from "@aurotrone/llm-core";\n',
   );
   return { ...fixture, ancestorInput, localInput: `${local}/index.d.ts` };
 }

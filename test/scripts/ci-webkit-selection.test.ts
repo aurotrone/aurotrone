@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import { runCiManifestFixture } from "./ci-workflow-manifest.test-support.ts";
 import { evaluateWorkflowExpression, readCiWorkflow } from "./ci-workflow.test-support.ts";

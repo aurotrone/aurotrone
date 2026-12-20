@@ -1,5 +1,5 @@
-import { ensureSystemPromptCacheBoundary } from "@o/ai/internal/shared";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { ensureSystemPromptCacheBoundary } from "@aurotrone/ai/internal/shared";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { filterHeartbeatTranscriptArtifacts } from "../../../auto-reply/heartbeat-filter.js";
 import { getRuntimeConfig } from "../../../config/config.js";
 import { createRuntimeConfigReader } from "../../../config/runtime-snapshot.js";

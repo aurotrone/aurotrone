@@ -1,14 +1,14 @@
 import process from "node:process";
 import type { Readable } from "node:stream";
-import { expectDefined } from "@o/normalization-core";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import {
   asPositiveFiniteNumber,
   clampPositiveTimerTimeoutMs,
   resolveOptionalIntegerOption,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+} from "@aurotrone/normalization-core/number-coercion";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { hasErrnoCode, isErrno } from "../infra/errno.js";
 import {
   decodeWindowsOutputBuffer,

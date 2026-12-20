@@ -96,7 +96,7 @@ function installCommandRuntime(
     channel: {
       text: { hasControlCommand },
       commands: { shouldHandleTextCommands: vi.fn(() => true) },
-      mentions: { buildMentionRegexes: vi.fn(() => [/@o/i]), ...mentions },
+      mentions: { buildMentionRegexes: vi.fn(() => [/@aurotrone/i]), ...mentions },
     },
   });
   setNextcloudTalkRuntime(runtime);
@@ -325,7 +325,7 @@ describe("nextcloud-talk inbound behavior", () => {
   it("does not count a quoted mention as addressing the current message", async () => {
     mocks.roomKind.mockResolvedValue("group");
     const core = installCommandRuntime((body) => body?.startsWith("/") ?? false, {
-      matchesMentionPatterns: (body) => /@o/i.test(body),
+      matchesMentionPatterns: (body) => /@aurotrone/i.test(body),
     });
     installPairingController(vi.fn(async () => []));
     const message = {

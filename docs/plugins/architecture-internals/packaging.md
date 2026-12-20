@@ -140,7 +140,7 @@ Example:
 
 ```json
 {
-  "name": "@o/nextcloud-talk",
+  "name": "@aurotrone/nextcloud-talk",
   "aurotrone": {
     "extensions": ["./index.ts"],
     "channel": {
@@ -154,7 +154,7 @@ Example:
       "aliases": ["nc-talk", "nc"]
     },
     "install": {
-      "npmSpec": "@o/nextcloud-talk",
+      "npmSpec": "@aurotrone/nextcloud-talk",
       "localPath": "<bundled-plugin-local-path>",
       "defaultChoice": "npm"
     }
@@ -210,7 +210,7 @@ An entry in the bundled official catalog can advertise an install route while
 remaining part of the default core package. Its `o.build.bundledDist: true`
 keeps that distribution ownership explicit; Cloudflare R2 uses this for selected
 standalone builds that omit it. Publication eligibility still comes from the
-source package, so the catalog marker does not defer npm or ClawHub releases.
+source package, so the catalog marker does not defer npm or AuroHub releases.
 An explicit build declaration on the loaded package takes precedence.
 
 Official external npm entries should prefer an exact `npmSpec` plus

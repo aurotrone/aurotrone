@@ -5,7 +5,7 @@ Official Aurotrone memory embedding provider plugin for Voyage AI.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/voyage-provider
+aurotrone plugins install @aurotrone/voyage-provider
 aurotrone gateway restart
 ```
 

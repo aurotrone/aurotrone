@@ -469,7 +469,7 @@ describe("runCli exit behavior", () => {
       label: "loaded agent tool",
       command: "lcm_recent",
       config: {},
-      toolOwner: { toolName: "lcm_recent", pluginId: "lossless-claw", availability: "loaded" },
+      toolOwner: { toolName: "lcm_recent", pluginId: "lossless-auro", availability: "loaded" },
       expectedText: "is an agent tool available",
     },
     {

@@ -1,4 +1,4 @@
-import type { Context, PreparedSystemPrompt } from "@o/llm-core";
+import type { Context, PreparedSystemPrompt } from "@aurotrone/llm-core";
 import { normalizeStructuredPromptSection } from "./prompt-cache-stability.js";
 import { sanitizeSurrogates } from "./sanitize-unicode.js";
 

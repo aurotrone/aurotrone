@@ -1052,7 +1052,7 @@ it("posts the final below a human message received while the preview was sealing
 it.each([false, true])("preserves custom authorship with native streaming %s", async (native) => {
   mockedNativeStreaming = native;
   const relayIdentity = {
-    username: "Nik Team Claw",
+    username: "Nik Team Auro",
     ...(native ? {} : { iconEmoji: ":robot_face:" }),
   };
   const draftStream = useDraftStream();

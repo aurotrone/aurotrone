@@ -1,6 +1,6 @@
 import http, { type IncomingMessage } from "node:http";
 import https from "node:https";
-import { readByteStreamWithLimit } from "@o/media-core/read-byte-stream-with-limit";
+import { readByteStreamWithLimit } from "@aurotrone/media-core/read-byte-stream-with-limit";
 import type { ClientOptions } from "ws";
 import { normalizeTlsFingerprint } from "../../packages/gateway-client/src/client-address-utils.js";
 import { applyGatewayWebSocketTlsPin } from "../../packages/gateway-client/src/websocket-transport.js";

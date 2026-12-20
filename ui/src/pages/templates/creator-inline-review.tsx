@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, For, onSettled, Show } from "solid-js";
 import { isTemplatesDraftsReadParams } from "../../../../packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.js";
 import type { ApplicationContext } from "../../app/context.ts";

@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core/expect";
-import { ok } from "@o/normalization-core/result";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { ok } from "@aurotrone/normalization-core/result";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { createTestCheckpoint } from "../agents/entered-gate.test-support.js";

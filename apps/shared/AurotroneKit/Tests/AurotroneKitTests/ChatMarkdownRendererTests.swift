@@ -384,39 +384,39 @@ struct ChatMarkdownRendererTests {
     }
 
     @Test @MainActor func `GitHub items render their full reference and open the URL as written`() {
-        #expect(self.render("Landed https://github.com/o/o/pull/198221/files today.") == RenderedProse(
+        #expect(self.render("Landed https://github.com/aurotrone/aurotrone/pull/198221/files today.") == RenderedProse(
             text: "Landed o/o#198221 today.",
             chips: [RenderedChip(
                 kind: .pullRequest,
                 label: "o/o#198221",
-                link: "https://github.com/o/o/pull/198221/files")]))
-        #expect(self.render("The fix ([#198221](https://github.com/o/o/pull/198221)) is live.").text
+                link: "https://github.com/aurotrone/aurotrone/pull/198221/files")]))
+        #expect(self.render("The fix ([#198221](https://github.com/aurotrone/aurotrone/pull/198221)) is live.").text
             == "The fix (o/o#198221) is live.")
-        #expect(self.render("Tracked in o/o#12, and `https://github.com/o/o/issues/9`.")
+        #expect(self.render("Tracked in o/o#12, and `https://github.com/aurotrone/aurotrone/issues/9`.")
             == RenderedProse(
                 text: "Tracked in o/o#12, and o/o#9.",
                 chips: [
                     RenderedChip(
                         kind: .issue,
                         label: "o/o#12",
-                        link: "https://github.com/o/o/issues/12"),
+                        link: "https://github.com/aurotrone/aurotrone/issues/12"),
                     RenderedChip(
                         kind: .issue,
                         label: "o/o#9",
-                        link: "https://github.com/o/o/issues/9"),
+                        link: "https://github.com/aurotrone/aurotrone/issues/9"),
                 ]))
         #expect(self.render("See o/o PR #34.").chips == [
             RenderedChip(
                 kind: .pullRequest,
                 label: "o/o#34",
-                link: "https://github.com/o/o/pull/34"),
+                link: "https://github.com/aurotrone/aurotrone/pull/34"),
         ])
     }
 
     @Test @MainActor func `GitHub non-item URLs, unqualified numbers and headings stay plain`() {
         for source in [
-            "Read https://github.com/o/o/blob/main/README.md first.",
-            "[the repo](https://github.com/o/o/pull/12) and #12 and issue #45",
+            "Read https://github.com/aurotrone/aurotrone/blob/main/README.md first.",
+            "[the repo](https://github.com/aurotrone/aurotrone/pull/12) and #12 and issue #45",
             "Item 4 of #1234 at v1.2#3 and step#5",
             "# Fixes o/o#12",
         ] {

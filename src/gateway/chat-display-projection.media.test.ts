@@ -1,5 +1,5 @@
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as markdown from "../../packages/markdown-core/src/markdown-code-regions.js";
 import { createNoisyPngBuffer } from "../../test/helpers/image-fixtures.js";

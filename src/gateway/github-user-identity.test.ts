@@ -366,7 +366,7 @@ describe("authenticated GitHub identity sync", () => {
       const initialFetch = vi
         .spyOn(globalThis, "fetch")
         .mockResolvedValueOnce(githubResponse(accessIdentity()))
-        .mockResolvedValueOnce(githubResponse({ id: 58493, login: "steipete" }));
+        .mockResolvedValueOnce(githubResponse({ id: 58493, login: "aarav" }));
       const first = await cloudflareSync({})?.();
       expect(initialFetch.mock.calls[0]?.[1]?.redirect).toBe("manual");
       clock.mockReturnValue(1_800_000_000_000 + 15 * 60_000);
@@ -376,7 +376,7 @@ describe("authenticated GitHub identity sync", () => {
 
       await expect(cloudflareSync({})?.()).rejects.toThrow();
       expect(getUserProfileListItem(first!.profileId).githubIdentity).toMatchObject({
-        login: "steipete",
+        login: "aarav",
       });
     });
   });
@@ -398,7 +398,7 @@ describe("authenticated GitHub identity sync", () => {
       await withOTestState({ scenario: "minimal" }, async () => {
         if (seedCache !== false) {
           syncGitHubIdentity({
-            identity: { accountId: 58493, login: "steipete" },
+            identity: { accountId: 58493, login: "aarav" },
             authenticationAlias: { kind: "email", email: "ada@example.com" },
           });
         }
@@ -431,7 +431,7 @@ describe("authenticated GitHub identity sync", () => {
         .spyOn(globalThis, "fetch")
         .mockRejectedValueOnce(new Error(`network rejected ${assertion}`))
         .mockResolvedValueOnce(githubResponse(accessIdentity()))
-        .mockResolvedValueOnce(githubResponse({ id: 58493, login: "steipete" }));
+        .mockResolvedValueOnce(githubResponse({ id: 58493, login: "aarav" }));
       const sync = cloudflareSync({ assertion });
 
       const error = await sync?.().catch((failure: unknown) => failure);

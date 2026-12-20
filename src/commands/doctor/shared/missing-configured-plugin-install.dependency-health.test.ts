@@ -1,7 +1,7 @@
 import "./missing-configured-plugin-install.suite.test-support.js";
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { PLUGIN_CAPABILITY_CONSENT_REQUIRED } from "../../../../packages/gateway-protocol/src/capability-consent-error-details.js";
 import type { OConfig } from "../../../config/types.js";
@@ -291,7 +291,7 @@ it.each<[string, boolean?]>([
     ...(multiple ? ["dependency-b", "dependency-c"] : []),
   ];
   const fixtures = pluginIds.map((id) => {
-    const packageName = id === "codex" ? "@o/codex" : id;
+    const packageName = id === "codex" ? "@aurotrone/codex" : id;
     const version = id === "codex" ? "2026.9.1-beta.1" : "1.0.0";
     const fixture = createDependencyInstall(
       path.join(parent, id, "node_modules", packageName),

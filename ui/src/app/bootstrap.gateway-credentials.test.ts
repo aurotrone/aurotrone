@@ -2,7 +2,7 @@
 /* @vitest-environment-options {"url":"https://gateway.example/"} */
 
 import { webcrypto } from "node:crypto";
-import type { ConnectParams } from "@o/gateway-client/browser";
+import type { ConnectParams } from "@aurotrone/gateway-client/browser";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ConnectErrorDetailCodes } from "../../../packages/gateway-protocol/src/connect-error-details.js";
 import {

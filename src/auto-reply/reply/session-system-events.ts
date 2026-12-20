@@ -1,7 +1,7 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveUserTimezone } from "../../agents/date-time.js";
 import type { OConfig } from "../../config/types.o.js";
 import { buildChannelSummary } from "../../infra/channel-summary.js";

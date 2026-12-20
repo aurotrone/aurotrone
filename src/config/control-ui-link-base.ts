@@ -1,7 +1,7 @@
 import {
   buildControlUiSessionPath,
   normalizeControlUiBasePath,
-} from "@o/session-url-contract";
+} from "@aurotrone/session-url-contract";
 import { isIncognitoSessionKey } from "../shared/incognito-session-key.js";
 import { resolveGatewayPublicOrigin } from "./gateway-public-origin.js";
 import { resolveSessionPublicShare } from "./sessions/session-public-share.js";

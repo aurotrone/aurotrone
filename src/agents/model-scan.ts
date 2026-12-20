@@ -1,20 +1,20 @@
-import { createLlmRuntime, type LlmRuntime } from "@o/ai";
-import { getEnvApiKey } from "@o/ai/internal/env-api-keys";
-import type { OpenAICompletionsOptions } from "@o/ai/internal/openai";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { createLlmRuntime, type LlmRuntime } from "@aurotrone/ai";
+import { getEnvApiKey } from "@aurotrone/ai/internal/env-api-keys";
+import type { OpenAICompletionsOptions } from "@aurotrone/ai/internal/openai";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import {
   asDateTimestampMs,
   asFiniteNumber,
   asPositiveSafeInteger,
   resolveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import pMap from "p-map";
 import { Type } from "typebox";
 import { formatErrorMessage } from "../infra/errors.js";

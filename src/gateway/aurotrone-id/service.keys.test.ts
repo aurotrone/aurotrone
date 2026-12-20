@@ -6,10 +6,10 @@ import {
   formatIrohEndpointKey,
   randomBytes,
 } from "../../../packages/o-id-protocol/src/index.js";
-import { resolveOIdLinkOrigin } from "./claw-origin.js";
-import { linkedClaw, serviceFor } from "./o-id.test-support.js";
+import { resolveOIdLinkOrigin } from "./auro-origin.js";
+import { linkedAuro, serviceFor } from "./o-id.test-support.js";
 
-// o-aab: a linked claw's binding names K_gw. Without that key the Gateway keeps
+// o-aab: a linked auro's binding names K_gw. Without that key the Gateway keeps
 
 const config = {
   enabled: true,
@@ -32,17 +32,17 @@ async function startWithoutBoundKey(prepare?: (stateDir: string) => void) {
   cleanups.push(() => fs.rmSync(stateDir, { recursive: true, force: true }));
   prepare?.(stateDir);
   const fetch = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("no network in tests"));
-  const claw = await linkedClaw();
-  await claw.authority.recordDiscovery({ owner_account_id: "acct-owner" });
-  const { service } = serviceFor(claw.authority, config, stateDir);
+  const auro = await linkedAuro();
+  await auro.authority.recordDiscovery({ owner_account_id: "acct-owner" });
+  const { service } = serviceFor(auro.authority, config, stateDir);
   cleanups.push(() => service.stop());
   await service.reconcileRuntimePolicy();
-  return { claw, service, stateDir, fetch };
+  return { auro, service, stateDir, fetch };
 }
 
 describe("Aurotrone ID with the bound Gateway key unavailable", () => {
   it("stays off with keys_missing, creates no key and contacts nothing", async () => {
-    const { claw, service, stateDir, fetch } = await startWithoutBoundKey();
+    const { auro, service, stateDir, fetch } = await startWithoutBoundKey();
     expect(service.status()).toEqual({
       state: "keys_refused",
       key: "gateway",
@@ -55,7 +55,7 @@ describe("Aurotrone ID with the bound Gateway key unavailable", () => {
     const member = formatIrohEndpointKey(randomBytes(32));
     const added = await service.submitStatement(
       "local_operator",
-      await claw.sign({
+      await auro.sign({
         op: "add",
         account_id: "m",
         role: "viewer",
@@ -64,7 +64,7 @@ describe("Aurotrone ID with the bound Gateway key unavailable", () => {
       }),
     );
     expect(added).toMatchObject({ ok: true });
-    await vi.waitFor(() => expect(claw.authority.current()?.discovery.publish_pending).toBe(true));
+    await vi.waitFor(() => expect(auro.authority.current()?.discovery.publish_pending).toBe(true));
     expect(fetch).not.toHaveBeenCalled();
   });
 

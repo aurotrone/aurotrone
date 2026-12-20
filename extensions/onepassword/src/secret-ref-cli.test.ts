@@ -34,7 +34,7 @@ beforeEach(async () => {
   tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "o-onepassword-cli-"));
   tokenFile = path.join(tempDir, "token");
   vi.stubEnv("PATH", "");
-  vi.stubEnv("CLAW_1PASSWORD_OP", undefined);
+  vi.stubEnv("AURO_1PASSWORD_OP", undefined);
   vi.mocked(resolveTrustedOnePasswordCli).mockReset();
   auditStore = new MemoryKeyedStore<AuditRow>();
   vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
@@ -133,7 +133,7 @@ it.skipIf(process.platform === "win32")(
 it.each(["ready", "untrusted", "not-found"] as const)(
   "reports %s prerequisites without exposing tokens",
   async (state) => {
-    vi.stubEnv("CLAW_1PASSWORD_OP", state === "not-found" ? undefined : "/trusted/op");
+    vi.stubEnv("AURO_1PASSWORD_OP", state === "not-found" ? undefined : "/trusted/op");
     vi.stubEnv("PATH", "/bin");
     const ready = state === "ready";
     const op = vi.mocked(resolveTrustedOnePasswordCli);

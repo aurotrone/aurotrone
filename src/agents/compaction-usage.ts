@@ -1,4 +1,4 @@
-import { parseDateFirstTimestampMs } from "@o/normalization-core/number-coercion";
+import { parseDateFirstTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import type { AgentMessage } from "./runtime/index.js";
 import { makeZeroUsageSnapshot } from "./usage.js";
 

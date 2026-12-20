@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import type { AssistantMessage } from "@o/llm-core";
+import type { AssistantMessage } from "@aurotrone/llm-core";
 import type { AgentToolCall } from "./types.js";
 
 export type AgentToolPendingInput = {

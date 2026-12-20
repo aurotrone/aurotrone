@@ -1,12 +1,12 @@
 import { getEventListeners } from "node:events";
-import type { LlmRuntime } from "@o/ai";
+import type { LlmRuntime } from "@aurotrone/ai";
 import {
   defaultLlmRuntime,
   notifyLlmRequestActivity,
   onLlmRequestActivity,
-} from "@o/ai/internal/runtime";
-import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@o/ai/internal/shared";
-import * as providerTransportStream from "@o/ai/transports";
+} from "@aurotrone/ai/internal/runtime";
+import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@aurotrone/ai/internal/shared";
+import * as providerTransportStream from "@aurotrone/ai/transports";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { createAssistantMessageEventStream } from "o/plugin-sdk/llm";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -42,7 +42,7 @@ vi.mock("../../llm/stream.js", async (importOriginal) => {
   return { ...actual, streamSimple: streamMocks.streamSimple };
 });
 
-vi.mock("@o/ai/transports", async (importOriginal) => {
+vi.mock("@aurotrone/ai/transports", async (importOriginal) => {
   const actual = await importOriginal<typeof providerTransportStream>();
   return {
     ...actual,

@@ -7,7 +7,7 @@ import {
   type IrohEndpointKey,
   type MemberRecord,
 } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import { listInviteViews } from "./invites-view.js";
 import type { OIdMemberProfiles } from "./member-profiles.js";
 import { listNodeInviteViews } from "./node-invites.js";
@@ -27,7 +27,7 @@ export function listAdmitted(state: AuthorityState, now: number): IrohEndpointKe
 }
 
 export function listBoundMemberTokens(
-  current: StoredClaw | undefined,
+  current: StoredAuro | undefined,
   peerKeys: readonly string[],
 ) {
   return (current?.token_bindings ?? [])
@@ -39,7 +39,7 @@ export function listBoundMemberTokens(
     }));
 }
 
-export function listOrphanedMemberTokens(current: StoredClaw | undefined) {
+export function listOrphanedMemberTokens(current: StoredAuro | undefined) {
   const members = new Set<string>(current?.authority ? memberKeys(current.authority) : []);
   return (current?.token_bindings ?? [])
     .filter((binding) => !members.has(binding.peer_key))
@@ -76,7 +76,7 @@ export async function describeMemberDevices(member: MemberRecord) {
 }
 
 export async function readMemberView(
-  current: StoredClaw | undefined,
+  current: StoredAuro | undefined,
   principal: OIdTunnelPrincipal | undefined,
   readProfiles: OIdMemberProfiles["read"],
 ) {
@@ -86,7 +86,7 @@ export async function readMemberView(
   const member = current.authority.members[principal.accountId]!;
   const devices = await describeMemberDevices(member);
   return {
-    claw_id: current.claw_id,
+    auro_id: current.auro_id,
     seq: current.authority.seq,
     binding_seq: current.binding!.body.binding_seq,
     account_id: principal.accountId,
@@ -103,7 +103,7 @@ export async function readMemberView(
 }
 
 export async function readOwnerView(
-  current: StoredClaw | undefined,
+  current: StoredAuro | undefined,
   peerKey: string,
   readProfiles: OIdMemberProfiles["read"],
 ) {
@@ -135,7 +135,7 @@ export async function readOwnerView(
     ),
   ]);
   return {
-    claw_id: state.claw_id,
+    auro_id: state.auro_id,
     seq: state.seq,
     root_pub: state.anchor.root_pub,
     binding: current.binding,

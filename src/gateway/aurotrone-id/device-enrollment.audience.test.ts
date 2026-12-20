@@ -6,7 +6,7 @@ import {
   type ClientRecoveryRequest,
 } from "../../../packages/o-id-protocol/src/index.js";
 import { createCeremonyRelay, type EnrollRelay } from "./ceremony-relay.js";
-import { emptyRecord } from "./claw-store.js";
+import { emptyRecord } from "./auro-store.js";
 import { prepareClientRecovery } from "./client-recovery.js";
 import type { ClientTrust, Subject } from "./client-trust.js";
 import { createDeviceEnrollment } from "./device-enrollment.js";
@@ -20,7 +20,7 @@ const signal = new AbortController().signal;
 const guard = () => {};
 
 function fixture() {
-  const binding = { clawId: "claw", generation: "g", bindingDigest: binary(), rootPin: binary() };
+  const binding = { auroId: "auro", generation: "g", bindingDigest: binary(), rootPin: binary() };
   const scopeDigest = binary();
   const subject = (accountId: string, role: "owner" | "member"): Subject => ({
     registration: {
@@ -68,7 +68,7 @@ function fixture() {
   const complete = vi.fn(async () => true);
   const relay: EnrollRelay = {
     listEnrollments: async () => items,
-    postChallenge: async (_claw, _holder, id, request) => {
+    postChallenge: async (_auro, _holder, id, request) => {
       items.find((item) => item.requestId === id)!.operationId = request.operationId;
     },
     readProof: claim,
@@ -118,7 +118,7 @@ function fixture() {
       notify: guard,
     });
   const attention = () =>
-    listOwnerAttention({ ...emptyRecord(binding.clawId), client_trust: trust }, Date.now() / 1000);
+    listOwnerAttention({ ...emptyRecord(binding.auroId), client_trust: trust }, Date.now() / 1000);
   const approvals = createMembershipApprovals(() => trust);
   const prepare = (
     actor: Parameters<typeof approvals.prepare>[0],
@@ -165,7 +165,7 @@ it("isolates self and owner decisions through listing, signature preparation, de
   expect(await api.approve(askOwner.operationId, askOwner.code, guard, signal, bob)).toBe(false);
   expect(f.claim).not.toHaveBeenCalled();
   expect(await api.approve(self.operationId, self.code, guard, signal, alice)).toBe(true);
-  expect(f.claim).toHaveBeenCalledWith("claw", "holder", "alice", signal, self.operationId);
+  expect(f.claim).toHaveBeenCalledWith("auro", "holder", "alice", signal, self.operationId);
   expect(await api.approve(askOwner.operationId, askOwner.code, guard, signal, owner)).toBe(true);
   expect(f.complete).toHaveBeenCalledTimes(2);
 });
@@ -191,11 +191,11 @@ it("claims only an exact approval and retains the read-only kit path", async () 
     requests.push(new Request(url, options));
     return Response.json({});
   });
-  expect(await relay.readProof("claw", "holder", "id", signal, "op")).toBeNull();
+  expect(await relay.readProof("auro", "holder", "id", signal, "op")).toBeNull();
   expect(requests[0]!.method).toBe("POST");
   expect(requests[0]!.url).toMatch(/\/enroll-requests\/id\/claim$/);
   expect(await requests[0]!.json()).toEqual({ operationId: "op" });
-  expect(await relay.readProof("claw", "holder", "id", signal)).toBeNull();
+  expect(await relay.readProof("auro", "holder", "id", signal)).toBeNull();
   expect(requests[1]!.method).toBe("GET");
 });
 
@@ -211,7 +211,7 @@ it("does not interpret a malformed relay list as an applicant cancellation", asy
   };
   let response: unknown = [item];
   const relay = createCeremonyRelay("https://discovery.test", async () => Response.json(response));
-  const list = () => relay.listEnrollments("claw", "holder", signal);
+  const list = () => relay.listEnrollments("auro", "holder", signal);
   expect(await list()).toEqual([item]);
   for (response of [{}, [item, { ...item, askOwner: "true" }], [{ ...item, operationId: "" }]]) {
     await expect(list()).rejects.toThrow("Invalid enrollment list");

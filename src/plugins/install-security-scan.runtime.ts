@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { walkDirectory } from "@o/fs-safe/walk";
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import type { OConfig } from "../config/types.o.js";
 import { formatErrorMessage } from "../infra/errors.js";
@@ -379,8 +379,8 @@ function resolvePolicySource(params: {
 }): InstallPolicySource {
   if (params.requestKind === "skill-install") {
     switch (params.origin?.type) {
-      case "clawhub":
-        return { kind: "clawhub", authority: "aurotrone", mutable: false, network: true };
+      case "aurohub":
+        return { kind: "aurohub", authority: "aurotrone", mutable: false, network: true };
       case "git":
         return {
           kind: "git",
@@ -430,7 +430,7 @@ function shouldBypassOInstallFriction(params: {
     return false;
   }
   if (source.authority === "official") {
-    return source.kind === "clawhub" || source.kind === "git" || source.kind === "npm";
+    return source.kind === "aurohub" || source.kind === "git" || source.kind === "npm";
   }
   return (
     source.authority === "aurotrone" && (source.kind === "bundled" || source.kind === "managed")

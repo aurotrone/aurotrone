@@ -1,4 +1,4 @@
-import type { TalkDictationRecoveryResult } from "@o/gateway-protocol";
+import type { TalkDictationRecoveryResult } from "@aurotrone/gateway-protocol";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 
 type ReadyDictation = { recordingId: string; text: string };

@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { validateCronListParams } from "../../../packages/gateway-protocol/src/index.js";
 import { resolveCronDeliveryPreviews } from "../../cron/delivery-preview.js";
 import { resolveCronJobSessionBindings } from "../../cron/job-session-bindings.js";

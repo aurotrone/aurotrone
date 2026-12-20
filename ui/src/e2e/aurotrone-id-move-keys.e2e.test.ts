@@ -35,7 +35,7 @@ async function authorityFixture() {
     kit: await encodeKit(secret),
     response: {
       code: "SYNTHETIC-LINK-CODE",
-      claw_id: "c".repeat(32),
+      auro_id: "c".repeat(32),
       hostname,
       root_pub: formatEd25519PublicKey(root.publicKey),
       k_srv: iroh(),
@@ -86,7 +86,7 @@ async function openMenu(
         services: {
           issuerUrl: "https://issuer.example.test",
           clientId: "control-ui",
-          loaderDomain: "claws.example.test",
+          loaderDomain: "auros.example.test",
         },
       },
     },
@@ -136,7 +136,7 @@ suite.define(() => {
         name: "binding-superseded",
         status: { state: "on", tunnel: { state: "running", relayOnline: false } },
         publication: { state: "failed", code: "binding_superseded", message: "x" },
-        text: "Newer keys are in use for this claw",
+        text: "Newer keys are in use for this auro",
         action: "Move to new keys",
       },
       {

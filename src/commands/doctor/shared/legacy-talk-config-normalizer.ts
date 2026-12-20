@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import { findNormalizedProviderKey } from "@o/model-catalog-core/provider-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { findNormalizedProviderKey } from "@aurotrone/model-catalog-core/provider-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getRecord, type LegacyConfigMigrationSpec } from "../../../config/legacy.shared.js";
 import { normalizeTalkRealtimeConfig, normalizeTalkSection } from "../../../config/talk.js";
 import type { OConfig } from "../../../config/types.js";

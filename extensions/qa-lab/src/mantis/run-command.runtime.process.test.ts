@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { setImmediate } from "node:timers/promises";
-import { hasNodeErrorCode } from "@o/fs-safe/path";
+import { hasNodeErrorCode } from "@aurotrone/fs-safe/path";
 import { useAutoCleanupTempDirTracker } from "o/plugin-sdk/test-env";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { removeMantisWorktree } from "./run-cleanup.runtime.js";

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createSync } from "tar";
 import { afterAll, afterEach, expect, it } from "vitest";
 import { parse } from "yaml";

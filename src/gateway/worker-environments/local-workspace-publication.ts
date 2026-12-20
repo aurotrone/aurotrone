@@ -1,6 +1,6 @@
 import { serialize } from "node:v8";
 import { deflateRawSync } from "node:zlib";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveZstdCodec } from "../../infra/zstd-codec.js";
 import {
   localWorkspaceDigestBytes,

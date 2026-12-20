@@ -4,8 +4,8 @@ import type { ThemeDescriptor } from "./theme.js";
 export const BUILTIN_THEMES: readonly ThemeDescriptor[] = /* @__PURE__ */ (
   [
     {
-      id: "claw",
-      name: "Claw",
+      id: "auro",
+      name: "Auro",
       description:
         "Signature coral red and teal on charcoal or pale surfaces, with Instrument Sans throughout. A balanced everyday workspace.",
     },

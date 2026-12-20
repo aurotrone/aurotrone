@@ -54,23 +54,23 @@ describe("renderPluginConsentDialog", () => {
   it.each([
     {
       source: {
-        kind: "clawhub",
-        packageName: "@o/calendar-plus",
+        kind: "aurohub",
+        packageName: "@aurotrone/calendar-plus",
         integrity: "sha256-0123456789abcdefghijklmnop",
         integrityKind: "ssri",
       },
-      meta: "Global · ClawHub · @o/calendar-plus",
+      meta: "Global · AuroHub · @aurotrone/calendar-plus",
       provenance: ["Integrity: sha256-0123456789abc…"],
     },
     {
       source: {
         kind: "git",
         spec: "https://***:***@example.com/calendar.git?token=***#main",
-        packageName: "@o/calendar-plus",
+        packageName: "@aurotrone/calendar-plus",
         integrity: "0123456789abcdef0123456789abcdef01234567",
         integrityKind: "git-commit",
       },
-      meta: "Global · Git · @o/calendar-plus",
+      meta: "Global · Git · @aurotrone/calendar-plus",
       provenance: [
         "https://***:***@example.com/calendar.git?token=***#main",
         "Commit: 0123456789abcdef0123…",
@@ -141,7 +141,7 @@ describe("renderPluginConsentDialog", () => {
           normalizedText(span),
         ),
       ).toEqual(provenance);
-      expect(text.split("@o/calendar-plus")).toHaveLength(2);
+      expect(text.split("@aurotrone/calendar-plus")).toHaveLength(2);
       for (const value of [
         "Review required",
         "Requests an elevated permission",
@@ -287,7 +287,7 @@ it("tries the author image after a broken package image, then retains initials u
   const onIconError = vi.fn();
   const view = mountSolid(() => (
     <PluginArtTile
-      slug="lossless-claw"
+      slug="lossless-auro"
       name="Lossless Context Management"
       iconUrl={url()}
       authorIconUrl="blob:author"

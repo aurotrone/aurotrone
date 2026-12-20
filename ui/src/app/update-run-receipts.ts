@@ -1,4 +1,4 @@
-import { isStringArray } from "@o/normalization-core/record-coerce";
+import { isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import { getSafeLocalStorage } from "../local-storage.ts";
 
 const ACKNOWLEDGED_KEY = "aurotrone:control-ui:update-acknowledged:v1";

@@ -42,7 +42,7 @@ const header = "x-test-node-peer";
 type ListedNodePrincipal = {
   kind: "node";
   peerKey: string;
-  authority: { clawId: string; rootPub: string; listedSeq: number };
+  authority: { auroId: string; rootPub: string; listedSeq: number };
 };
 const peers = new Map<string, ListedNodePrincipal>();
 const description = {
@@ -58,7 +58,7 @@ function nodePeer() {
   peers.set(peerKey, {
     kind: "node",
     peerKey,
-    authority: { clawId: "test-claw", rootPub: "test-root", listedSeq: nextPeer },
+    authority: { auroId: "test-auro", rootPub: "test-root", listedSeq: nextPeer },
   });
   return peerKey;
 }

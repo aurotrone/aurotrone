@@ -1,9 +1,9 @@
 import syncFs from "node:fs";
 import path from "node:path";
 import { isMainThread } from "node:worker_threads";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { isRootFileMissingFailure, openRootFile } from "../infra/boundary-file-read.js";
 import { hasErrnoCode } from "../infra/errno.js";
 import { runFsSafeFilesystemTask } from "../infra/fs-safe-filesystem-worker.js";

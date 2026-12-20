@@ -1,9 +1,9 @@
 import type { OConfig } from "../config/types.o.js";
-import type { ClawHubTrustErrorCode } from "../infra/clawhub-install-trust.js";
+import type { AuroHubTrustErrorCode } from "../infra/aurohub-install-trust.js";
 import { isPackageVersionDowngrade } from "../infra/package-update-utils.js";
 import type { UpdateChannel } from "../infra/update-channels.js";
-import { CLAWHUB_INSTALL_ERROR_CODE, isUnavailableClawHubTarget } from "./clawhub-error-codes.js";
-import type { installPluginFromClawHub } from "./clawhub.js";
+import { AUROHUB_INSTALL_ERROR_CODE, isUnavailableAuroHubTarget } from "./aurohub-error-codes.js";
+import type { installPluginFromAuroHub } from "./aurohub.js";
 import type { installPluginFromGitSpec } from "./git-install.js";
 import { installWithChannelFallback, installWithSourceFallback } from "./install-channel-specs.js";
 import type { InstallSafetyOverrides } from "./install-security-scan.types.js";
@@ -16,7 +16,7 @@ import type { installPluginFromNpmSpec } from "./install.js";
 import type { installPluginFromMarketplace } from "./marketplace.js";
 import {
   resolveExactNpmSpecVersion,
-  resolveNewerExactPinnedClawHubDefaultLine,
+  resolveNewerExactPinnedAuroHubDefaultLine,
   resolveNewerExactPinnedNpmDefaultLine,
   type PluginUpdateIntegrityDriftParams,
   type PluginUpdateLogger,
@@ -37,7 +37,7 @@ export function formatNewerExactPinnedNpmDefaultLineMessage(params: {
   );
 }
 
-function formatNewerExactPinnedClawHubDefaultLineMessage(params: {
+function formatNewerExactPinnedAuroHubDefaultLineMessage(params: {
   pluginId: string;
   recordedSpec: string;
   currentVersion: string;
@@ -46,8 +46,8 @@ function formatNewerExactPinnedClawHubDefaultLineMessage(params: {
   const selector = params.newer.registryLine === "beta" ? "@beta" : "";
   return (
     `${params.pluginId} is pinned to ${params.recordedSpec} (installed ${params.currentVersion}); ` +
-    `ClawHub ${params.newer.registryLine} resolves to ${params.newer.version}. ` +
-    `Pass \`aurotrone plugins install clawhub:${params.newer.packageName}${selector} --force\` to replace this version pin.`
+    `AuroHub ${params.newer.registryLine} resolves to ${params.newer.version}. ` +
+    `Pass \`aurotrone plugins install aurohub:${params.newer.packageName}${selector} --force\` to replace this version pin.`
   );
 }
 
@@ -63,26 +63,26 @@ export function formatNpmInstallFailure(params: {
   return `Failed to ${params.phase} ${params.pluginId}: ${params.result.error}`;
 }
 
-export function formatClawHubInstallFailure(params: {
+export function formatAuroHubInstallFailure(params: {
   pluginId: string;
   spec: string;
   phase: "check" | "update";
   error: string;
 }): string {
-  return `Failed to ${params.phase} ${params.pluginId}: ${params.error} (ClawHub ${params.spec}).`;
+  return `Failed to ${params.phase} ${params.pluginId}: ${params.error} (AuroHub ${params.spec}).`;
 }
 
-export function resolveClawHubTrustSkipCode(params: {
+export function resolveAuroHubTrustSkipCode(params: {
   result: { ok: false; code?: string; version?: string };
   currentVersion: string | undefined;
-}): ClawHubTrustErrorCode | undefined {
+}): AuroHubTrustErrorCode | undefined {
   const { result, currentVersion } = params;
   if (!currentVersion) {
     return undefined;
   }
   if (
-    result.code === CLAWHUB_INSTALL_ERROR_CODE.CLAWHUB_SECURITY_UNAVAILABLE ||
-    (result.code === CLAWHUB_INSTALL_ERROR_CODE.CLAWHUB_DOWNLOAD_BLOCKED &&
+    result.code === AUROHUB_INSTALL_ERROR_CODE.AUROHUB_SECURITY_UNAVAILABLE ||
+    (result.code === AUROHUB_INSTALL_ERROR_CODE.AUROHUB_DOWNLOAD_BLOCKED &&
       result.version &&
       result.version !== currentVersion)
   ) {
@@ -91,11 +91,11 @@ export function resolveClawHubTrustSkipCode(params: {
   return undefined;
 }
 
-export function buildClawHubTrustSkippedOutcome(params: {
+export function buildAuroHubTrustSkippedOutcome(params: {
   pluginId: string;
   phase: "check" | "update";
   error: string;
-  code: ClawHubTrustErrorCode;
+  code: AuroHubTrustErrorCode;
   warning?: string;
   currentVersion?: string;
 }): PluginUpdateOutcome {
@@ -105,21 +105,21 @@ export function buildClawHubTrustSkippedOutcome(params: {
     code: params.code,
     ...(params.currentVersion ? { currentVersion: params.currentVersion } : {}),
     ...(params.warning ? { warning: params.warning } : {}),
-    message: `Skipped ${params.pluginId} ClawHub ${params.phase}: ${params.error} Existing installed plugin left unchanged.`,
+    message: `Skipped ${params.pluginId} AuroHub ${params.phase}: ${params.error} Existing installed plugin left unchanged.`,
   };
 }
 
-export function isClawHubTrustSkippedOutcome(outcome: { status: string; code?: string }): boolean {
+export function isAuroHubTrustSkippedOutcome(outcome: { status: string; code?: string }): boolean {
   return (
     outcome.status === "skipped" &&
-    (outcome.code === CLAWHUB_INSTALL_ERROR_CODE.CLAWHUB_DOWNLOAD_BLOCKED ||
-      outcome.code === CLAWHUB_INSTALL_ERROR_CODE.CLAWHUB_SECURITY_UNAVAILABLE)
+    (outcome.code === AUROHUB_INSTALL_ERROR_CODE.AUROHUB_DOWNLOAD_BLOCKED ||
+      outcome.code === AUROHUB_INSTALL_ERROR_CODE.AUROHUB_SECURITY_UNAVAILABLE)
   );
 }
 
 type PluginUpdateInstallResult =
   | Awaited<ReturnType<typeof installPluginFromNpmSpec>>
-  | Awaited<ReturnType<typeof installPluginFromClawHub>>
+  | Awaited<ReturnType<typeof installPluginFromAuroHub>>
   | Awaited<ReturnType<typeof installPluginFromGitSpec>>
   | Awaited<ReturnType<typeof installPluginFromMarketplace>>;
 
@@ -127,8 +127,8 @@ export type NpmPluginUpdateSuccess = Extract<
   Awaited<ReturnType<typeof installPluginFromNpmSpec>>,
   { ok: true }
 >;
-export type ClawHubPluginUpdateSuccess = Extract<
-  Awaited<ReturnType<typeof installPluginFromClawHub>>,
+export type AuroHubPluginUpdateSuccess = Extract<
+  Awaited<ReturnType<typeof installPluginFromAuroHub>>,
   { ok: true }
 >;
 export type GitPluginUpdateSuccess = Extract<
@@ -142,7 +142,7 @@ export type MarketplacePluginUpdateSuccess = Extract<
 type PluginUpdateSuccess = Extract<PluginUpdateInstallResult, { ok: true }>;
 
 type PluginUpdateAttemptState = {
-  activeClawHubInstallSpec?: string;
+  activeAuroHubInstallSpec?: string;
   npmFallbackSpec?: string;
   sourceFallbackSuffix: string;
 };
@@ -159,7 +159,7 @@ type PluginUpdateVersionOutcomeParams = {
   currentVersion?: string;
   nextVersion?: string;
   sourceFallbackSuffix: string;
-  checkNewerExactPinnedClawHubDefaultLine?: boolean;
+  checkNewerExactPinnedAuroHubDefaultLine?: boolean;
   updateChannel?: UpdateChannel;
   timeoutMs?: number;
 };
@@ -205,21 +205,21 @@ export async function buildPluginUpdateVersionOutcome(
           timeoutMs: params.timeoutMs,
         })
       : undefined;
-  const newerExactPinnedClawHubDefaultLine =
+  const newerExactPinnedAuroHubDefaultLine =
     unchanged &&
-    params.record.source === "clawhub" &&
-    params.checkNewerExactPinnedClawHubDefaultLine
-      ? await resolveNewerExactPinnedClawHubDefaultLine({
+    params.record.source === "aurohub" &&
+    params.checkNewerExactPinnedAuroHubDefaultLine
+      ? await resolveNewerExactPinnedAuroHubDefaultLine({
           currentVersion: params.currentVersion,
           recordedSpec: params.record.spec,
-          probeClawHubVersion: params.nextVersion,
-          baseUrl: params.record.clawhubUrl,
+          probeAuroHubVersion: params.nextVersion,
+          baseUrl: params.record.aurohubUrl,
           updateChannel: params.updateChannel,
           timeoutMs: params.timeoutMs,
         })
       : undefined;
 
-  const newer = newerExactPinnedDefaultLine ?? newerExactPinnedClawHubDefaultLine;
+  const newer = newerExactPinnedDefaultLine ?? newerExactPinnedAuroHubDefaultLine;
   let message: string;
   if (!unchanged) {
     const downgrade = isPackageVersionDowngrade(params.currentVersion, params.nextVersion);
@@ -233,7 +233,7 @@ export async function buildPluginUpdateVersionOutcome(
   } else if (newer && params.record.spec) {
     const formatPinned = newerExactPinnedDefaultLine
       ? formatNewerExactPinnedNpmDefaultLineMessage
-      : formatNewerExactPinnedClawHubDefaultLineMessage;
+      : formatNewerExactPinnedAuroHubDefaultLineMessage;
     message = formatPinned({
       pluginId: params.pluginId,
       recordedSpec: params.record.spec,
@@ -269,8 +269,8 @@ export async function runPluginUpdateAttempt(params: {
   onPluginArtifactAccept?: PluginInstallArtifactConsentHandler;
   onBeforePluginArtifactCommit?: PluginInstallArtifactConsentHandler;
   expectedIntegrity?: string;
-  retainInstalled?: Parameters<typeof installPluginFromClawHub>[0]["retainInstalled"];
-  clawhubFallbackSpec?: string;
+  retainInstalled?: Parameters<typeof installPluginFromAuroHub>[0]["retainInstalled"];
+  aurohubFallbackSpec?: string;
   officialNpmFallback?: { installSpec: string; recordSpec: string; expectedIntegrity?: string };
   trustedSourceLinkedOfficialInstall: boolean;
   expectedReplacementPluginId?: string;
@@ -295,7 +295,7 @@ export async function runPluginUpdateAttempt(params: {
   if (params.record.source === "npm" && !params.dryRun) {
     params.onNpmInstall();
   }
-  let activeClawHubInstallSpec: string | undefined;
+  let activeAuroHubInstallSpec: string | undefined;
   let result: PluginUpdateInstallResult;
   if (params.record.source === "npm") {
     const { installPluginFromNpmSpec } = await import("./install.js");
@@ -325,21 +325,21 @@ export async function runPluginUpdateAttempt(params: {
         return false;
       },
     });
-  } else if (params.record.source === "clawhub") {
-    const { installPluginFromClawHub } = await import("./clawhub.js");
+  } else if (params.record.source === "aurohub") {
+    const { installPluginFromAuroHub } = await import("./aurohub.js");
     result = await installWithChannelFallback({
-      installSpec: params.effectiveSpec ?? `clawhub:${params.record.clawhubPackage!}`,
-      fallbackSpec: params.clawhubFallbackSpec,
+      installSpec: params.effectiveSpec ?? `aurohub:${params.record.aurohubPackage!}`,
+      fallbackSpec: params.aurohubFallbackSpec,
       install: (spec) => {
-        activeClawHubInstallSpec = spec;
-        return installPluginFromClawHub({
+        activeAuroHubInstallSpec = spec;
+        return installPluginFromAuroHub({
           spec,
-          baseUrl: params.record.clawhubUrl,
+          baseUrl: params.record.aurohubUrl,
           retainInstalled: params.retainInstalled,
           ...commonInstallOptions,
         });
       },
-      isRetryable: (attempt) => !attempt.ok && isUnavailableClawHubTarget(attempt),
+      isRetryable: (attempt) => !attempt.ok && isUnavailableAuroHubTarget(attempt),
     });
   } else if (params.record.source === "git") {
     const { installPluginFromGitSpec } = await import("./git-install.js");
@@ -359,21 +359,21 @@ export async function runPluginUpdateAttempt(params: {
   const attempt: PluginUpdateAttemptResult = {
     kind: "result",
     result,
-    activeClawHubInstallSpec,
+    activeAuroHubInstallSpec,
     sourceFallbackSuffix: "",
   };
   const fallback = params.officialNpmFallback;
-  if (params.record.source !== "clawhub" || !fallback || !activeClawHubInstallSpec) {
+  if (params.record.source !== "aurohub" || !fallback || !activeAuroHubInstallSpec) {
     return attempt;
   }
   let sourceFallbackSuffix = "";
   const selected = await installWithSourceFallback<PluginUpdateAttemptResult>({
     sources: [
-      { source: "clawhub", spec: activeClawHubInstallSpec },
+      { source: "aurohub", spec: activeAuroHubInstallSpec },
       { source: "npm", spec: fallback.installSpec },
     ],
     install: async (source) => {
-      if (source.source === "clawhub") {
+      if (source.source === "aurohub") {
         return attempt;
       }
       const npmAttempt = await runPluginUpdateAttempt(

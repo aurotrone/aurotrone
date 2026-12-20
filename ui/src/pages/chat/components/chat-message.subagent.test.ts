@@ -58,7 +58,7 @@ it.each([
     }
     expect(container.querySelector(".chat-group.user .chat-sender-name")).toBeNull();
     expect(container.querySelector(".chat-group.assistant .chat-sender-name")?.textContent).toBe(
-      "Molty",
+      "Auro",
     );
     expect(container.textContent).toContain("Workspace inspected");
     transcript.dispose();
@@ -85,7 +85,7 @@ it("hides avatars and the unknown sender label before a subagent row loads", asy
   expect(container.querySelector(".chat-avatar, .chat-author-avatar")).toBeNull();
   expect(userGroup?.querySelector(".chat-sender-name")).toBeNull();
   expect(container.querySelector(".chat-group.assistant .chat-sender-name")?.textContent).toBe(
-    "Molty",
+    "Auro",
   );
   transcript.dispose();
 });

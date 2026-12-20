@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import { setImmediate } from "node:timers/promises";
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import type {
   AssistantMessage,
   AssistantMessageEvent,
@@ -9,7 +9,7 @@ import type {
   Message,
   Model,
   ToolCall,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import type { ResponseCreateParamsStreaming } from "openai/resources/responses/responses.js";
 import { Type } from "typebox";
 import { describe, expect, it, onTestFinished, vi } from "vitest";

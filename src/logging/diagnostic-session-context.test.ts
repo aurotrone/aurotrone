@@ -102,7 +102,7 @@ describe("diagnostic session context", () => {
   it("logs cron provenance without an active session", async () => {
     expect(
       await captureSessionLog({
-        sessionKey: "agent:clawblocker:cron:unlisted-job:run:unlisted-run",
+        sessionKey: "agent:auroblocker:cron:unlisted-job:run:unlisted-run",
       }),
     ).toBe("cronJobId=unlisted-job cronRunId=unlisted-run");
   });
@@ -118,9 +118,9 @@ describe("diagnostic session context", () => {
         }),
       ],
     });
-    const sessionKey = "agent:clawblocker:cron:job-123:run:run-456";
+    const sessionKey = "agent:auroblocker:cron:job-123:run:run-456";
     await seedSessionTranscript(
-      "clawblocker",
+      "auroblocker",
       "run-456",
       sessionKey,
       "There are 40\ncached mentions ready.",
@@ -132,7 +132,7 @@ describe("diagnostic session context", () => {
     expect(message).toContain(`cronJob="${"a".repeat(136)}..."`);
     expect(message).not.toContain("cached mentions");
     expect(message).not.toContain("lastAssistant=");
-    expect(await assistantText("clawblocker", "run-456", sessionKey)).toBe(
+    expect(await assistantText("auroblocker", "run-456", sessionKey)).toBe(
       "There are 40\ncached mentions ready.",
     );
   });

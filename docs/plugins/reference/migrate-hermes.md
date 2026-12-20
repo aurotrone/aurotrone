@@ -14,7 +14,7 @@ Imports Hermes configuration, memories, skills, and supported credentials into O
 
 ## Distribution
 
-- Package: `@o/migrate-hermes`
+- Package: `@aurotrone/migrate-hermes`
 - Install route: included in Aurotrone
 
 ## Surface

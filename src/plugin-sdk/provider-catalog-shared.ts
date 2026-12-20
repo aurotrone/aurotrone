@@ -1,11 +1,11 @@
-import { findNormalizedProviderKey } from "@o/model-catalog-core/provider-id";
+import { findNormalizedProviderKey } from "@aurotrone/model-catalog-core/provider-id";
 import { normalizeConfiguredProviderCatalogModelId } from "../agents/model-selection-normalize.js";
 import { resolveProviderRequestCapabilities } from "../agents/provider-attribution.js";
 import type { ModelDefinitionConfig } from "../config/types.models.js";
 import type { OConfig } from "../config/types.o.js";
 import type { ModelProviderConfig } from "./provider-model-shared.js";
 
-export { normalizeOpenRouterModelReasoning } from "@o/model-catalog-core/model-catalog-normalize";
+export { normalizeOpenRouterModelReasoning } from "@aurotrone/model-catalog-core/model-catalog-normalize";
 
 export type {
   ProviderCatalogContext,

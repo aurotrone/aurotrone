@@ -14,8 +14,8 @@ Aurotrone Brave Search provider plugin for web search.
 
 ## Distribution
 
-- Package: `@o/brave-plugin`
-- Install route: npm or ClawHub: `@o/brave-plugin`
+- Package: `@aurotrone/brave-plugin`
+- Install route: npm or AuroHub: `@aurotrone/brave-plugin`
 
 ## Surface
 

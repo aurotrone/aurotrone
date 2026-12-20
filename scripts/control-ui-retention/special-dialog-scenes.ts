@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import { expect } from "vitest";
 import { controlUiE2eBuiltModuleRequest } from "../../ui/src/e2e/control-ui-built-module.test-support.ts";
@@ -24,10 +24,10 @@ const privateText = "Synthetic private draft for retention measurement.";
 export const specialDialogScenes: Scene[] = [
   {
     route: "skills",
-    path: "/skills?clawhub=%40fixture%2Fguide",
+    path: "/skills?aurohub=%40fixture%2Fguide",
     ready: "o-skills-page",
-    id: "dialog-clawhub-skill-detail",
-    label: "ClawHub skill details",
+    id: "dialog-aurohub-skill-detail",
+    label: "AuroHub skill details",
     scenario: {
       featureMethods: [...baseScenario.featureMethods!, "skills.status", "skills.detail"],
       methodResponses: {

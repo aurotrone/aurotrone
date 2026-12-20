@@ -13,17 +13,17 @@ Aurotrone uses `pnpm-lock.yaml` as its committed product dependency review bound
 
 Aurotrone does not commit npm-format locks for product packages or publish them in package tarballs. [npm 12 removed shrinkwrap support](https://github.com/npm/cli/releases/tag/v12.0.0), including the `npm shrinkwrap` command and loading `npm-shrinkwrap.json` from package roots or dependency tarballs.
 
-The trusted ClawHub and Vercel release toolchains are separate exceptions: `.github/release/clawhub-cli/package-lock.json` and `.github/release/vercel-cli/package-lock.json` are committed npm project locks used by release automation. Neither is shipped in an Aurotrone package.
+The trusted AuroHub and Vercel release toolchains are separate exceptions: `.github/release/aurohub-cli/package-lock.json` and `.github/release/vercel-cli/package-lock.json` are committed npm project locks used by release automation. Neither is shipped in an Aurotrone package.
 
 These projects do not inherit root pnpm overrides. The Vercel project uses approved, version-scoped npm overrides for vulnerable upstream pins; remove each override when its owning dependency accepts a fixed version. Lock audits cover resolved package identities, not code already bundled into upstream CLI artifacts.
 
-Both release-tool locks still pin tar 7.5.22, and `pnpm deps:vuln:gate` keeps recording the December 2026 tar advisories (CVE-2026-140252 and the related symlink, PAX, and NUL advisories) against them. Forcing tar 8.0.5 breaks the pinned Vercel CLI: `@mapbox/node-pre-gyp`, `@vercel/fun`, and `@vercel/container` use the version 7 streaming parser and the removed `sync: true` extract option. Neither lock ships in an Aurotrone package, but downstream scans of the release-tool locks still fail with those advisories until the pinned Vercel CLI and ClawHub CLI move to versions built on tar 8.
+Both release-tool locks still pin tar 7.5.22, and `pnpm deps:vuln:gate` keeps recording the December 2026 tar advisories (CVE-2026-140252 and the related symlink, PAX, and NUL advisories) against them. Forcing tar 8.0.5 breaks the pinned Vercel CLI: `@mapbox/node-pre-gyp`, `@vercel/fun`, and `@vercel/container` use the version 7 streaming parser and the removed `sync: true` extract option. Neither lock ships in an Aurotrone package, but downstream scans of the release-tool locks still fail with those advisories until the pinned Vercel CLI and AuroHub CLI move to versions built on tar 8.
 
 ## Check dependency advisories
 
 Ordinary pull-request, push, and scheduled CI do not run the production dependency audit. The `security-fast` job runs it only for `workflow_dispatch` IDs beginning with `full-release-validation-` or `release-native-android-`. These release checks and the optional production audit pre-commit hook print audit findings and turn every audit failure into a warning with exit code 0, including unavailable or invalid advisory data. Dependency advisories never block CI, local commits, or release verification.
 
-The separate daily [Dependency Audit workflow](https://github.com/o/o/blob/main/contributing/ci/scheduled-workflows.md#dependency-audit) remains strict: findings, unavailable advisories, or invalid data can leave it red as a triage signal, but it is not a required PR check. Investigate that signal and follow up with a dependency bump on `main`. These zero-install checks query npm bulk advisory data for the product production graph, not upstream repository advisories. A passing result is limited to that source and graph; it does not establish that dependencies are unaffected by all known vulnerabilities.
+The separate daily [Dependency Audit workflow](https://github.com/aurotrone/aurotrone/blob/main/contributing/ci/scheduled-workflows.md#dependency-audit) remains strict: findings, unavailable advisories, or invalid data can leave it red as a triage signal, but it is not a required PR check. Investigate that signal and follow up with a dependency bump on `main`. These zero-install checks query npm bulk advisory data for the product production graph, not upstream repository advisories. A passing result is limited to that source and graph; it does not establish that dependencies are unaffected by all known vulnerabilities.
 
 `pnpm deps:vuln:gate`, used by release dependency evidence, audits the target's product pnpm lock plus each release-tool lock whose package is present in that target. It checks npm advisory data and adds published security advisories from verified public GitHub repositories. Repository mappings come from the manifests for exact locked npm package versions, not a package's latest manifest. The gate verifies that each repository is public before requesting advisories with the explicit `state=published` filter. It does not scan private repositories or unpublished advisories.
 
@@ -82,7 +82,7 @@ pnpm deps:npm-lock:check:changed
 ## Inspect a plugin tarball
 
 ```bash
-npm pack @o/discord@<version> --json --pack-destination /tmp/o-plugin-pack
+npm pack @aurotrone/discord@<version> --json --pack-destination /tmp/o-plugin-pack
 tar -tf /tmp/o-plugin-pack/o-discord-<version>.tgz | grep '^package/node_modules/'
 tar -tf /tmp/o-plugin-pack/o-discord-<version>.tgz | grep -E '^package/(npm-shrinkwrap|package-lock)\.json$' && exit 1 || true
 ```
@@ -91,4 +91,4 @@ The `node_modules` entries prove that the plugin carries its bundled runtime pay
 
 ## Related
 
-- [Release performance sweep](https://github.com/o/o/blob/main/contributing/reference/release-performance-sweep.md) - the May 2026 package-size, dependency, and shrinkwrap audit this policy came out of
+- [Release performance sweep](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/release-performance-sweep.md) - the May 2026 package-size, dependency, and shrinkwrap audit this policy came out of

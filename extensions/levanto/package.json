@@ -1,22 +1,22 @@
 {
-  "name": "@o/levanto",
+  "name": "@aurotrone/levanto",
   "version": "2026.12.15",
   "description": "Aurotrone Levanto Sage native decision provider",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/levanto",
-      "npmSpec": "@o/levanto",
+      "aurohubSpec": "aurohub:@aurotrone/levanto",
+      "npmSpec": "@aurotrone/levanto",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.6"
     },
@@ -28,7 +28,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

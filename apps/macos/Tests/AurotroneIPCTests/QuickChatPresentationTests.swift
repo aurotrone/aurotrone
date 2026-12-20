@@ -72,9 +72,9 @@ struct QuickChatPresentationTests {
             agentsProvider: {
                 AgentsListResult(
                     defaultid: "main", mainkey: "main", scope: AnyCodable("per-agent"),
-                    agents: [AgentSummary(id: "main", name: "Claw")])
+                    agents: [AgentSummary(id: "main", name: "Auro")])
             },
-            agentIdentityProvider: { _ in .init(id: "main", name: "Claw", emoji: "🦞") },
+            agentIdentityProvider: { _ in .init(id: "main", name: "Auro", emoji: "🦞") },
             sendProvider: { _, _, _, _, key, _ in
                 await transport.accept(key: key)
                 return "ok"
@@ -420,7 +420,7 @@ private actor QuickChatPresentationTransport: OChatTransport {
     }
 
     func loadAgents(onUpdate: @escaping OChatAgentCatalogUpdate) async throws {
-        await onUpdate(.init(defaultId: "main", agents: [.init(id: "main", name: "Claw", emoji: "🦞")]))
+        await onUpdate(.init(defaultId: "main", agents: [.init(id: "main", name: "Auro", emoji: "🦞")]))
     }
 
     func listSessions(

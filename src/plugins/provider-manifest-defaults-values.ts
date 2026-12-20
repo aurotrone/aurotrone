@@ -1,4 +1,4 @@
-import type { ModelCatalogModel } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelCatalogModel } from "@aurotrone/model-catalog-core/model-catalog-types";
 
 export function projectModelProfileDefaultValue(
   model: ModelCatalogModel,

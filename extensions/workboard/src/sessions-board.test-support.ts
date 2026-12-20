@@ -1,4 +1,4 @@
-import type { WorkboardSessionFacts, WorkboardSessionsColumn } from "@o/workboard-contract";
+import type { WorkboardSessionFacts, WorkboardSessionsColumn } from "@aurotrone/workboard-contract";
 
 export const BOARD_ID = "sessions";
 export const NOW = 10_000_000;

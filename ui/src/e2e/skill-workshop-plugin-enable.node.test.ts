@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GatewayPendingRequests } from "../../../packages/gateway-client/src/pending-request.js";
 import {
@@ -11,8 +11,8 @@ import { createTestGatewayClient } from "../test-helpers/gateway-client.ts";
 import { disableWorkshopWhenIdle } from "./skill-workshop-plugin-enable.test-support.ts";
 
 const { delay } = vi.hoisted(() => ({ delay: vi.fn<(ms: number) => Promise<void>>() }));
-vi.mock("@o/retry", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/retry")>()),
+vi.mock("@aurotrone/retry", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/retry")>()),
   sleepWithAbort: delay,
 }));
 

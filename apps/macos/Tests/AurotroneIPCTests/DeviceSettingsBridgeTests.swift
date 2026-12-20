@@ -65,7 +65,7 @@ struct DeviceSettingsBridgeTests {
             ("app.appearance", "dark", .set(.appearance, .string("dark"))),
             ("app.iconStyle", "paper", .set(.iconStyle, .string("paper"))),
             ("app.iconStyle", "heritage", .set(.iconStyle, .string("heritage"))),
-            ("app.iconStyle", "clawmark", .set(.iconStyle, .string("clawmark"))),
+            ("app.iconStyle", "auromark", .set(.iconStyle, .string("auromark"))),
             ("app.iconStyle", "origami", .set(.iconStyle, .string("origami"))),
             ("app.iconStyle", "pincer", .set(.iconStyle, .string("pincer"))),
             ("app.iconStyle", "openC", .set(.iconStyle, .string("openC"))),

@@ -1,7 +1,7 @@
 import module from "node:module";
 import path from "node:path";
 import process from "node:process";
-import { formatErrorStackWithMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorStackWithMessage } from "@aurotrone/normalization-core/error-coercion";
 import { resolveOCliInvocation, resolveOCliRespawn } from "../cli-invocation.mjs";
 import {
   enableOCompileCache as enableInstallCompileCache,

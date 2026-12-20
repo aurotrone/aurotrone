@@ -1,9 +1,9 @@
-import { isOpenAIResponsesApi } from "@o/ai/internal/openai-responses-payload-policy";
+import { isOpenAIResponsesApi } from "@aurotrone/ai/internal/openai-responses-payload-policy";
 import {
   sanitizeInlineImageBase64,
   sanitizeInlineImageDataUrlForStorage,
-} from "@o/media-core/inline-image-data-url";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+} from "@aurotrone/media-core/inline-image-data-url";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { cloneTranscriptEnvelope } from "../config/sessions/transcript-json.js";
 import type { AgentMessage } from "./runtime/index.js";
 

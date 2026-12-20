@@ -1,4 +1,4 @@
-import type { Context } from "@o/llm-core";
+import type { Context } from "@aurotrone/llm-core";
 import type { Model } from "o/plugin-sdk/llm";
 import { describe, expect, it, vi } from "vitest";
 import { freezeJsonSnapshot } from "../shared/immutable-data.js";

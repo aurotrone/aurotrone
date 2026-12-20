@@ -1,7 +1,7 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { MANIFEST_KEY } from "../compat/legacy-names.js";
 import { resolveConfigDir } from "../utils.js";
 import type { OPackageManifest } from "./manifest.js";

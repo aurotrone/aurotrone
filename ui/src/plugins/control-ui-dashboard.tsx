@@ -1,4 +1,4 @@
-import type { BoardGetParams } from "@o/gateway-protocol";
+import type { BoardGetParams } from "@aurotrone/gateway-protocol";
 import {
   Errored,
   Loading,

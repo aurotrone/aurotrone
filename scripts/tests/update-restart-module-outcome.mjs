@@ -283,7 +283,7 @@ async function fixture({
     "../../infra/update-recovery",
     "../daemon-cli/restart-health.types",
     "../../daemon/service-inspection-error",
-    "../../plugins/clawhub-error-codes",
+    "../../plugins/aurohub-error-codes",
     "../../plugins/install-types",
     "../../logging/diagnostic-support-redaction",
     "../../logging/diagnostic-support-causes",

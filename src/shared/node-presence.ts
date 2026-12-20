@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { NODE_PRESENCE_ALIVE_REASONS } from "../../packages/gateway-protocol/src/node-presence.js";
 import type { NodePresenceAliveReason } from "../../packages/gateway-protocol/src/schema/nodes.js";
 

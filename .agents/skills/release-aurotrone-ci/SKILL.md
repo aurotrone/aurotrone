@@ -167,9 +167,9 @@ Read [Publish children](references/publication.md#publish-children).
 
 Read [Approval receipts](references/publication.md#approval-receipts).
 
-#### ClawHub recovery
+#### AuroHub recovery
 
-Read [ClawHub recovery](references/publication.md#clawhub-recovery).
+Read [AuroHub recovery](references/publication.md#aurohub-recovery).
 
 #### Stale children
 

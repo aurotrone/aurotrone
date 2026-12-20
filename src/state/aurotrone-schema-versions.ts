@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export const AGENT_ACTIVE_EVENT_FACTS_SCHEMA_VERSION = 41;
 export const AGENT_TOOL_USAGE_SCHEMA_VERSION = 42;

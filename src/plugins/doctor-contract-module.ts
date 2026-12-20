@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { z } from "zod";
 import type { ChannelIngressQueue } from "../channels/message/ingress-queue.js";
 import type {

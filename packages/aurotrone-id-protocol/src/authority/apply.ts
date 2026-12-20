@@ -139,8 +139,8 @@ async function applyMembershipChange(
   context: WriteContext,
 ): Promise<AuthorityResult> {
   const body = change.body;
-  if (body.claw_id !== state.claw_id) {
-    return refuse(state, "wrong_claw", "change is for another claw");
+  if (body.auro_id !== state.auro_id) {
+    return refuse(state, "wrong_auro", "change is for another auro");
   }
   if (body.seq !== state.seq + 1) {
     return refuse(state, "seq_conflict", `expected seq ${state.seq + 1}`);
@@ -315,14 +315,14 @@ function addMember(
   }
   const existing = ownMember(state.members, target.account_id);
   if (!existing && Object.keys(state.members).length >= MAX_MEMBERS) {
-    return refuse(state, "limit_reached", `a claw has at most ${MAX_MEMBERS} members`);
+    return refuse(state, "limit_reached", `a auro has at most ${MAX_MEMBERS} members`);
   }
   const peerKeys = [...new Set([...(existing?.peer_keys ?? []), ...target.peer_keys])];
   if (peerKeys.length > MAX_MEMBER_PEER_KEYS) {
     return refuse(
       state,
       "limit_reached",
-      `a member has at most ${MAX_MEMBER_PEER_KEYS} devices at a claw`,
+      `a member has at most ${MAX_MEMBER_PEER_KEYS} devices at a auro`,
     );
   }
   const lastSeen = { ...existing?.last_seen };
@@ -494,7 +494,7 @@ async function addOwnerDevice(
     return refuse(
       state,
       "limit_reached",
-      `a claw has at most ${MAX_OWNER_DEVICES} owner devices; remove one to add another`,
+      `a auro has at most ${MAX_OWNER_DEVICES} owner devices; remove one to add another`,
     );
   }
   const record: OwnerDeviceRecord = {
@@ -552,8 +552,8 @@ export async function registerInvite(
     return refuse(state, verified.code, verified.detail);
   }
   const cap = parsed.statement.body;
-  if (cap.claw_id !== state.claw_id) {
-    return refuse(state, "wrong_claw", "invite is for another claw");
+  if (cap.auro_id !== state.auro_id) {
+    return refuse(state, "wrong_auro", "invite is for another auro");
   }
   if ((await inviteSecretHash(proofKey)) !== cap.secret_hash) {
     return refuse(state, "bad_proof", "proof key does not match secret_hash");
@@ -570,7 +570,7 @@ export async function registerInvite(
     return refuse(
       state,
       "limit_reached",
-      `a claw keeps at most ${MAX_INVITES} invites; wait for one to expire`,
+      `a auro keeps at most ${MAX_INVITES} invites; wait for one to expire`,
     );
   }
   const createdBy: OwnerApprover =

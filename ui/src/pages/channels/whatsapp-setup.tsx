@@ -1,5 +1,5 @@
-import { formatInternationalPhoneNumber } from "@o/normalization-core/phone-presentation";
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { formatInternationalPhoneNumber } from "@aurotrone/normalization-core/phone-presentation";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, createSignal, For, Match, onSettled, Show, Switch } from "solid-js";
 import type { ChannelsPairingRequest } from "../../api/types.ts";
 import { Icon } from "../../components/solid/icon.tsx";

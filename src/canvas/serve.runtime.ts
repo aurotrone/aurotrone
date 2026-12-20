@@ -1,7 +1,7 @@
 import { isUtf8 } from "node:buffer";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
-import { detectMime } from "@o/media-core/mime";
+import { detectMime } from "@aurotrone/media-core/mime";
 import { buildBoardWidgetContentSecurityPolicy } from "../gateway/board-sandbox.js";
 import { FsSafeError, root as fsRoot } from "../infra/fs-safe.js";
 import {

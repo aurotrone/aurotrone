@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { formatConfigPatchPath } from "../../../../src/config/patch-replace-paths.js";
 import { copyWithPathPatch } from "../config-form-utils.ts";
 

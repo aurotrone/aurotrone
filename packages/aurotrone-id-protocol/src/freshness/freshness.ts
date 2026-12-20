@@ -16,7 +16,7 @@ export function isOlderSnapshot(a: SnapshotOrder, b: SnapshotOrder): boolean {
 }
 
 export type FreshnessState = {
-  claw_id: string;
+  auro_id: string;
   snapshot: { seq: number; issued_at: number; binding_seq: number; k_gw?: Ed25519PublicKey } | null;
 };
 
@@ -52,12 +52,12 @@ export async function assessFreshness(
   ctx: FreshnessContext,
 ): Promise<FreshnessAssessment> {
   const { binding, now } = ctx;
-  const base = ctx.stored?.claw_id === binding.claw_id ? ctx.stored : null;
+  const base = ctx.stored?.auro_id === binding.auro_id ? ctx.stored : null;
   const served = evidence.snapshot !== null && evidence.snapshot !== undefined;
   const snapshot = served ? await verifiedSnapshot(evidence.snapshot, binding) : null;
   if (snapshot && snapshot.binding_seq > binding.binding_seq) {
     return {
-      state: base ?? { claw_id: binding.claw_id, snapshot: null },
+      state: base ?? { auro_id: binding.auro_id, snapshot: null },
       verdict: {
         ok: false,
         code: "snapshot_ahead",
@@ -68,7 +68,7 @@ export async function assessFreshness(
   const storable =
     snapshot && snapshot.issued_at <= now + SNAPSHOT_CLOCK_SKEW_SECONDS ? snapshot : null;
   const state = mergeFreshnessState(base, {
-    claw_id: binding.claw_id,
+    auro_id: binding.auro_id,
     snapshot: storable
       ? {
           seq: storable.seq,
@@ -162,13 +162,13 @@ export function mergeFreshnessState(
   current: FreshnessState | null | undefined,
   candidate: FreshnessState,
 ): FreshnessState {
-  const before = current?.claw_id === candidate.claw_id ? current.snapshot : null;
+  const before = current?.auro_id === candidate.auro_id ? current.snapshot : null;
   const next = candidate.snapshot;
   if (!before) {
     return candidate;
   }
   if (!next) {
-    return { claw_id: candidate.claw_id, snapshot: before };
+    return { auro_id: candidate.auro_id, snapshot: before };
   }
   const sameKey = (before.k_gw ?? next.k_gw) === next.k_gw;
   const newest = sameKey
@@ -180,7 +180,7 @@ export function mergeFreshnessState(
       : before;
   const k_gw = sameKey ? (next.k_gw ?? before.k_gw) : newest.k_gw;
   return {
-    claw_id: candidate.claw_id,
+    auro_id: candidate.auro_id,
     snapshot: {
       seq: newest.seq,
       issued_at: newest.issued_at,

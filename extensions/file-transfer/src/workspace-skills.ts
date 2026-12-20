@@ -22,7 +22,7 @@ type SkillsAccess = Required<
     | "installSkillDependencies"
     | "applySkillRoot"
     | "recordSkillSourceInstall"
-    | "clawHubSkills"
+    | "auroHubSkills"
   >
 >;
 
@@ -123,7 +123,7 @@ export function createNodeWorkspaceSkills(options: NodeWorkspaceWorkerOptions): 
       active,
     );
     const value = JSON.parse(text);
-    if (!operation.startsWith("clawhub")) {
+    if (!operation.startsWith("aurohub")) {
       return value;
     }
     const envelope = asOptionalRecord(value);
@@ -133,7 +133,7 @@ export function createNodeWorkspaceSkills(options: NodeWorkspaceWorkerOptions): 
     if (!envelope || !("result" in envelope)) {
       throw new Error("Invalid Skill tracking response");
     }
-    // SAFETY: The same-version workspace.skills worker serializes the selected native ClawHub result; the envelope is checked above.
+    // SAFETY: The same-version workspace.skills worker serializes the selected native AuroHub result; the envelope is checked above.
     return envelope.result as T;
   }
   async function read<T>(operation: string, request: unknown, signal?: AbortSignal): Promise<T> {
@@ -204,18 +204,18 @@ export function createNodeWorkspaceSkills(options: NodeWorkspaceWorkerOptions): 
       );
     },
     recordSkillSourceInstall: (params) => tracking("recordSource", params),
-    clawHubSkills: {
-      resolveClawHubSkillVerificationTarget: (params) => tracking("clawhubVerifyTarget", params),
-      preflightSkillOwnerState: (params) => tracking("clawhubPreflight", params),
-      resolveRequestedUpdateSlug: (params) => tracking("clawhubUpdateSlug", params),
-      resolveTrackedUpdateTarget: (params) => tracking("clawhubUpdateTarget", params),
-      readClawHubSkillsLockfile: (workspaceDir) => tracking("clawhubReadLock", { workspaceDir }),
-      recordClawHubSkillInstall: (params) => tracking("clawhubRecordInstall", params),
-      assertClawHubSkillInstallState: (params) => tracking("clawhubCheckInstall", params),
-      readInstalledClawHubSkillFiles: (params) => call("clawhubReadFiles", params),
-      planClawHubSkillUninstall: (params) => tracking("clawhubPlanRemoval", params),
-      guardTrackedSkillLocalState: (params) => tracking("clawhubUpdateGuard", params),
-      applyClawHubSkillUninstall: (plan, callbacks) =>
+    auroHubSkills: {
+      resolveAuroHubSkillVerificationTarget: (params) => tracking("aurohubVerifyTarget", params),
+      preflightSkillOwnerState: (params) => tracking("aurohubPreflight", params),
+      resolveRequestedUpdateSlug: (params) => tracking("aurohubUpdateSlug", params),
+      resolveTrackedUpdateTarget: (params) => tracking("aurohubUpdateTarget", params),
+      readAuroHubSkillsLockfile: (workspaceDir) => tracking("aurohubReadLock", { workspaceDir }),
+      recordAuroHubSkillInstall: (params) => tracking("aurohubRecordInstall", params),
+      assertAuroHubSkillInstallState: (params) => tracking("aurohubCheckInstall", params),
+      readInstalledAuroHubSkillFiles: (params) => call("aurohubReadFiles", params),
+      planAuroHubSkillUninstall: (params) => tracking("aurohubPlanRemoval", params),
+      guardTrackedSkillLocalState: (params) => tracking("aurohubUpdateGuard", params),
+      applyAuroHubSkillUninstall: (plan, callbacks) =>
         interactive(
           "removeSkill",
           { plan, reportChange: Boolean(callbacks.onCommittedChange) },

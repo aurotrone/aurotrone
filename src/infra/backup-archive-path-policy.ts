@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isWindowsDrivePath } from "@o/fs-safe/archive";
+import { isWindowsDrivePath } from "@aurotrone/fs-safe/archive";
 
 export function normalizeWindowsNamespaceAlias(sourcePath: string): string {
   const slashed = sourcePath.replaceAll("\\", "/");

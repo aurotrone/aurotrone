@@ -1,5 +1,5 @@
-import { isPathInside } from "@o/fs-safe/path";
-import { inspectPathPermissions, safeStat } from "@o/fs-safe/permissions";
+import { isPathInside } from "@aurotrone/fs-safe/path";
+import { inspectPathPermissions, safeStat } from "@aurotrone/fs-safe/permissions";
 import { FsSafeError } from "../infra/fs-safe.js";
 import { resolveUserPath } from "../infra/home-dir.js";
 

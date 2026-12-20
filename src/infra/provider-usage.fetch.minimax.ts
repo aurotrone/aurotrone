@@ -1,5 +1,5 @@
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { isRecord } from "../utils.js";
 import { readParsedField, readTrimmedStringAlias } from "../utils/string-readers.js";
 import {

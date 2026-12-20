@@ -27,7 +27,7 @@ function makePackage(projectRoot = makeNpmDir(), name = "retained-plugin") {
 
 const mark = (packageDir: string, reason = "test-retired-generation", pluginId = "codex") =>
   markRetention({ packageDir, pluginId, reason });
-const generation = (npmDir: string, generationKey: string, packageName = "@o/codex") =>
+const generation = (npmDir: string, generationKey: string, packageName = "@aurotrone/codex") =>
   resolvePluginNpmGenerationProjectDir({ npmDir, packageName, generationKey });
 
 it.each(["stat", "mkdir"] as const)(
@@ -114,7 +114,7 @@ it.each(["ordinary", "generation", "legacy"] as const)(
   "cleans retired %s installs but preserves active installs",
   async (layout) => {
     const npmDir = makeNpmDir();
-    const packageName = "@o/codex";
+    const packageName = "@aurotrone/codex";
     const oldProjectRoot =
       layout === "legacy"
         ? npmDir
@@ -168,8 +168,8 @@ it.each(["noncanonical", "symlink"])("rejects cleanup through %s project roots",
   const projectRoot =
     layout === "noncanonical"
       ? path.join(npmDir, "projects", "noncanonical-sibling")
-      : resolvePluginNpmProjectDir({ npmDir, packageName: "@o/codex" });
-  const packageDir = makePackage(projectRoot, "@o/codex");
+      : resolvePluginNpmProjectDir({ npmDir, packageName: "@aurotrone/codex" });
+  const packageDir = makePackage(projectRoot, "@aurotrone/codex");
   const siblingFile = path.join(projectRoot, "must-remain.txt");
   fs.writeFileSync(siblingFile, "preserve me", "utf8");
   await mark(packageDir);
@@ -181,8 +181,8 @@ it.each(["noncanonical", "symlink"])("rejects cleanup through %s project roots",
 it.each(["project", "legacy"] as const)("preserves %s keep-files installs", async (layout) => {
   const npmDir = makeNpmDir();
   const projectRoot =
-    layout === "legacy" ? npmDir : generation(npmDir, "kept-plugin-v1", "@o/kept-plugin");
-  const packageDir = makePackage(projectRoot, "@o/kept-plugin");
+    layout === "legacy" ? npmDir : generation(npmDir, "kept-plugin-v1", "@aurotrone/kept-plugin");
+  const packageDir = makePackage(projectRoot, "@aurotrone/kept-plugin");
   await mark(packageDir, RETAINED_MANAGED_NPM_KEEP_FILES_REASON, "kept-plugin");
 
   await expect(cleanupGenerations({ npmDir })).resolves.toBe(0);

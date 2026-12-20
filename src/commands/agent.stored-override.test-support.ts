@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { runEmbeddedAgent } from "../agents/embedded-agent.js";
 import { modelDefinition, providerEntry } from "../agents/model-auth.fixtures.test-support.js";
@@ -259,7 +259,7 @@ export function registerAgentStoredOverrideTests({
         [sessionKey]: { sessionId: "replace-mode-override", ...userPick },
       });
       const cfg = mockConfig(home, store, {
-        model: { primary: "clawrouter/anthropic/claude-opus-5-5" },
+        model: { primary: "aurorouter/anthropic/claude-opus-5-5" },
       });
       cfg.models = {
         mode: "replace",
@@ -267,7 +267,7 @@ export function registerAgentStoredOverrideTests({
           anthropic: providerEntry("http://127.0.0.1:1", {
             models: [modelDefinition("claude-opus-5-5")],
           }),
-          clawrouter: providerEntry("http://127.0.0.1:1", {
+          aurorouter: providerEntry("http://127.0.0.1:1", {
             models: [modelDefinition("anthropic/claude-opus-5-5")],
           }),
         },
@@ -296,10 +296,10 @@ export function registerAgentStoredOverrideTests({
         [sessionKey]: { sessionId: "inherit-child", parentSessionKey: parentKey },
       });
       mockConfig(home, store, {
-        model: { primary: "clawrouter/anthropic/claude-opus-5-5" },
+        model: { primary: "aurorouter/anthropic/claude-opus-5-5" },
       });
       mockModelCatalogOnce([
-        { provider: "clawrouter", id: "anthropic/claude-opus-5-5", name: "Opus" },
+        { provider: "aurorouter", id: "anthropic/claude-opus-5-5", name: "Opus" },
         { provider: "anthropic", id: "claude-opus-5-5", name: "Opus" },
       ]);
 
@@ -318,7 +318,7 @@ export function registerAgentStoredOverrideTests({
   it.each([
     {
       name: "keeps a cataloged direct pick",
-      wrapper: "clawrouter",
+      wrapper: "aurorouter",
       cataloged: true,
       provider: "anthropic",
       model: "claude-opus-5-5",

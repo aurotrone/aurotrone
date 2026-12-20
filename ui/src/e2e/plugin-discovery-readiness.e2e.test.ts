@@ -20,7 +20,7 @@ const suite = createControlUiE2eSuite({
   startServerBeforeBrowser: true,
 });
 const remoteError =
-  "ClawHub is unavailable: service unavailable. Installed plugins remain available.";
+  "AuroHub is unavailable: service unavailable. Installed plugins remain available.";
 suite.define(() => {
   it("does not call a failed remote search empty and retains partial local matches", async () => {
     await suite.withPage(

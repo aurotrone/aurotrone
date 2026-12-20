@@ -12,7 +12,7 @@ export const PluginHookGrantSchema = closedObject({
 export const PluginInspectSourceSchema = closedObject({
   kind: stringLiteralUnion([
     "bundled",
-    "clawhub",
+    "aurohub",
     "npm",
     "git",
     "path",

@@ -22,8 +22,8 @@ Archived sessions are not listed.
 
 ## Before you begin
 
-- Install the official `@o/codex` plugin on the Gateway, from the macOS app
-  or with `aurotrone plugins install @o/codex`.
+- Install the official `@aurotrone/codex` plugin on the Gateway, from the macOS app
+  or with `aurotrone plugins install @aurotrone/codex`.
 - Install and sign in to Codex Desktop or the Codex CLI on each computer whose
   sessions you want to list.
 - Pair remote computers as Aurotrone nodes. Each computer must opt in locally.
@@ -348,7 +348,7 @@ For every supervision config field, see
 
 ## Troubleshooting
 
-**No sessions appear:** check that `@o/codex` is installed, the plugin and
+**No sessions appear:** check that `@aurotrone/codex` is installed, the plugin and
 native conversation discovery are enabled, the plugin allowlist permits `codex`,
 and the sessions are not archived. Refresh the catalog. Restart a node if its
 capabilities did not update.
@@ -374,6 +374,6 @@ Codex home, and retry. The thread may still exist.
 - [Codex harness](/plugins/codex-harness)
 - [Codex plugin config fields](/plugins/codex-harness/config-fields)
 - [Codex runtime behavior](/plugins/codex-harness/runtime-behavior)
-- [Codex supervision architecture](https://github.com/o/o/blob/main/contributing/specs/codex-supervision.md)
+- [Codex supervision architecture](https://github.com/aurotrone/aurotrone/blob/main/contributing/specs/codex-supervision.md)
 - [Nodes](/nodes)
 - [Gateway security](/gateway/security)

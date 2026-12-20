@@ -24,11 +24,11 @@ const mocks = vi.hoisted(() => ({
   spawn: vi.fn(),
   probe: vi.fn(),
   darwinCommand: vi.fn(),
-  identity: vi.fn<typeof import("@o/proc-safe/identity").readProcessIdentity>(() => null),
+  identity: vi.fn<typeof import("@aurotrone/proc-safe/identity").readProcessIdentity>(() => null),
 }));
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
-vi.mock("@o/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/identity")>()),
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/identity")>()),
   readProcessIdentity: mocks.identity,
 }));
 vi.mock("node:child_process", async (importOriginal) => ({

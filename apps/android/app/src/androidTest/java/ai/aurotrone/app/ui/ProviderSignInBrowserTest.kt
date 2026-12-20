@@ -2,7 +2,7 @@ package ai.o.app.ui
 
 import ai.o.app.ProviderAuthController
 import ai.o.app.gateway.GatewaySession
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Intent
 import android.content.IntentFilter
 import android.view.inspector.WindowInspector
@@ -71,7 +71,7 @@ class ProviderSignInBrowserTest {
     ActivityScenario.launch(ComponentActivity::class.java).use { scenario ->
       scenario.onActivity { activity ->
         val controller = ProviderAuthController(activity.lifecycleScope, lease, "fixture", Json) {}
-        activity.setContent { ClawDesignTheme { ProviderSignInDialog(controller) {} } }
+        activity.setContent { AuroDesignTheme { ProviderSignInDialog(controller) {} } }
       }
       checkNotNull(device.wait(Until.findObject(By.text("Browser sign-in")), 5000)).click()
       val open = By.text("Open sign-in page")

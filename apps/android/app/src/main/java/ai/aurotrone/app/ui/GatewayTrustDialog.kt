@@ -5,7 +5,7 @@ import ai.o.app.R
 import ai.o.app.gateway.formatGatewayAuthority
 import ai.o.app.gateway.normalizeGatewayTlsFingerprintInput
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -66,7 +66,7 @@ internal fun GatewayTrustDialog(
 
   FoldAwarePrompt(
     onDismissRequest = onDecline,
-    containerColor = ClawTheme.colors.surfaceRaised,
+    containerColor = AuroTheme.colors.surfaceRaised,
     title = stringResource(R.string.trust_this_gateway),
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -74,15 +74,15 @@ internal fun GatewayTrustDialog(
           text =
             formatGatewayAuthority(prompt.endpoint.host, prompt.endpoint.port) +
               prompt.endpoint.contextPath,
-          style = ClawTheme.type.body,
-          color = ClawTheme.colors.text,
+          style = AuroTheme.type.body,
+          color = AuroTheme.colors.text,
         )
-        Text(message, style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+        Text(message, style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
         if (prompt.systemTrustAvailable) {
           Text(
             nativeString("This gateway now presents a certificate trusted by this device."),
-            style = ClawTheme.type.body,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.body,
+            color = AuroTheme.colors.textMuted,
           )
         }
         if (manualEntry) {

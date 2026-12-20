@@ -1,4 +1,4 @@
-import type { RouteLoaderOptions } from "@o/uirouter";
+import type { RouteLoaderOptions } from "@aurotrone/uirouter";
 // @vitest-environment node
 import { assert, expect, it, vi } from "vitest";
 import { SIDEBAR_SESSION_ROSTER_LIMIT } from "../../../../src/shared/session-list-limits.ts";

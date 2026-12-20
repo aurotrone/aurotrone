@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const extensionsUrl = "https://github.com/o/o/blob/main/extensions/";
+const extensionsUrl = "https://github.com/aurotrone/aurotrone/blob/main/extensions/";
 export function renderPluginNpmArtworkNotice(
   repoRoot: string,
   pluginDir: string,

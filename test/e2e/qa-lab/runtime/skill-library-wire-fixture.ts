@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import {
   isGatewayEventFrame,
   isGatewayResponseFrame,
   type EventFrame,
-} from "@o/gateway-protocol/frame-guards";
+} from "@aurotrone/gateway-protocol/frame-guards";
 import type { RawData } from "ws";
 import { WebSocket } from "../../../../packages/gateway-client/src/websocket.test-support.js";
 import type { HelloOk, ResponseFrame } from "../../../../packages/gateway-protocol/src/index.js";

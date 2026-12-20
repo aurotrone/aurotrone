@@ -8,10 +8,10 @@ import { buildWorld, signChange, worldKey, WORLD_NOW } from "./testing/world.js"
 
 const tunnel = { channel: "tunnel" as const, now: WORLD_NOW };
 
-describe("ClawSweeper review regressions", () => {
+describe("AuroSweeper review regressions", () => {
   it("answers a noncanonical base64url request signature with unauthorized, not a throw", async () => {
     const world = await buildWorld();
-    const parts = { method: "GET", path: "/v1/claws", body: new Uint8Array() };
+    const parts = { method: "GET", path: "/v1/auros", body: new Uint8Array() };
     const header = await signDiscoveryRequest({ ...parts, ts: WORLD_NOW }, world.device1.signer);
     const noncanonical = header.replace(/sig=[A-Za-z0-9_-]{86}$/, `sig=${"A".repeat(85)}B`);
     await expect(verifyDiscoveryRequest(parts, noncanonical, WORLD_NOW)).resolves.toMatchObject({
@@ -50,7 +50,7 @@ describe("ClawSweeper review regressions", () => {
     const revocation = await signStatement(
       "Revocation",
       {
-        claw_id: world.state.claw_id,
+        auro_id: world.state.auro_id,
         seq: world.state.seq,
         target_fp: await fingerprint(world.device2.pub),
         target_kind: "owner_device",

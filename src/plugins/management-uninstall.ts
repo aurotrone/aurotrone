@@ -1,6 +1,6 @@
-import { expectDefined } from "@o/normalization-core/expect";
-import { ok, err, type Result } from "@o/normalization-core/result";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { ok, err, type Result } from "@aurotrone/normalization-core/result";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import {
   assertConfigWriteAllowedInCurrentMode,
@@ -12,9 +12,9 @@ import { transformConfigFileWithRetry } from "../config/mutate.js";
 import type { OConfig } from "../config/types.o.js";
 import { composeConfigWriteAssertions } from "../config/write-authority.js";
 import { withConfigWriteLock } from "../config/write-lock.js";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import { pathMayExistSync } from "../infra/path-existence.js";
-import { withClawPackageLifecycleLease } from "../state/claw-package-lifecycle-lease.js";
+import { withAuroPackageLifecycleLease } from "../state/auro-package-lifecycle-lease.js";
 import { shortenHomePath } from "../utils.js";
 import {
   selectInstallMutationWriteOptions,
@@ -536,14 +536,14 @@ export async function uninstallPluginWithPolicy(
       };
       const record = prepared.installRecords[prepared.pluginId];
       const packageName =
-        record?.source === "clawhub"
-          ? (record.clawhubPackage ?? parseClawHubPluginSpec(record.spec ?? "")?.name)
+        record?.source === "aurohub"
+          ? (record.aurohubPackage ?? parseAuroHubPluginSpec(record.spec ?? "")?.name)
           : undefined;
       if (params.templateManaged || !packageName || (!cli && !params.applyRuntime)) {
         return await uninstall();
       }
-      return await withClawPackageLifecycleLease(
-        { kind: "plugin", source: "clawhub", ref: packageName },
+      return await withAuroPackageLifecycleLease(
+        { kind: "plugin", source: "aurohub", ref: packageName },
         uninstall,
         cli ? undefined : { env },
       );

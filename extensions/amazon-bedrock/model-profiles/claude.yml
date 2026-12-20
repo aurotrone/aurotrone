@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: amazon-bedrock-claude-cache
   sources:
-    - uri: https://github.com/o/o/blob/28093c2ab78246e82ffa5c3c2423e07d158fc16b/extensions/amazon-bedrock/bedrock-options.ts#L13-L27
+    - uri: https://github.com/aurotrone/aurotrone/blob/28093c2ab78246e82ffa5c3c2423e07d158fc16b/extensions/amazon-bedrock/bedrock-options.ts#L13-L27
       revision: 28093c2ab78246e82ffa5c3c2423e07d158fc16b
 extends: o/base
 appliesTo:

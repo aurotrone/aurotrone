@@ -1,5 +1,5 @@
-import { readSessionMessageIdentity } from "@o/gateway-client/browser";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { readSessionMessageIdentity } from "@aurotrone/gateway-client/browser";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export function readChatThreadMessageIdentity(message: unknown) {
   const record = asNullableRecord(message);

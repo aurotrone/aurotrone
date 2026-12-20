@@ -3,7 +3,7 @@ summary: "Optional Docker-based setup and onboarding for Aurotrone"
 read_when:
   - You want a containerized Gateway instead of local installs
   - You are validating the Docker flow
-  - You are migrating from ClawDock shell helpers
+  - You are migrating from AuroDock shell helpers
 title: "Docker"
 ---
 
@@ -37,7 +37,7 @@ Hosting mutually untrusted users? Run a separate Gateway for each trust boundary
     ./scripts/docker/setup.sh
     ```
 
-    Pre-built images are published first to the [GitHub Container Registry](https://github.com/o/o/pkgs/container/o). GHCR is the primary registry for release automation, pinned deployments, and provenance checks. The same release publishes a Docker Hub mirror at `o/o`:
+    Pre-built images are published first to the [GitHub Container Registry](https://github.com/aurotrone/aurotrone/pkgs/container/o). GHCR is the primary registry for release automation, pinned deployments, and provenance checks. The same release publishes a Docker Hub mirror at `o/o`:
 
     ```bash
     export AUROTRONE_IMAGE="o/o:latest"
@@ -491,7 +491,7 @@ packaged root in `/app/dist/extensions/<id>`, and includes the selected plugin
 runtime in the image. Source checkouts also compile first-party plugins
 published separately with
 `o.build.bundledDist: false`; that marker still preserves the plugin's
-external npm or ClawHub ownership and does not change either artifact contract.
+external npm or AuroHub ownership and does not change either artifact contract.
 Unknown, invalid, or ambiguous ids fail the image build. If a selected plugin
 declares `requiresPlugins`, include each required plugin that the image does
 not already bundle. For example, use
@@ -525,7 +525,7 @@ core, shared packages, and required or selected plugins. Staging a plugin manife
 does not select that plugin for the runtime image.
 
 For example, these commands build separate, multi-architecture standalone
-FakeCo Gateway images for ClickClack, Slack, and Microsoft Teams. ClawRouter is
+FakeCo Gateway images for ClickClack, Slack, and Microsoft Teams. AuroRouter is
 already part of the root Aurotrone runtime, so the ClickClack image selects only
 `clickclack`. The explicit empty browser argument keeps the default image free
 of Chromium:
@@ -587,9 +587,9 @@ export OTEL_SERVICE_NAME="o-gateway"
 ./scripts/docker/setup.sh
 ```
 
-Official prebuilt images already bundle `diagnostics-otel`; install `@o/diagnostics-otel` yourself only if you removed it. To enable export, allow and enable the `diagnostics-otel` plugin in config, then set `diagnostics.otel.enabled=true` (see the full example in [OpenTelemetry export](/gateway/opentelemetry)). Collector auth headers go through `diagnostics.otel.headers`, not Docker environment variables.
+Official prebuilt images already bundle `diagnostics-otel`; install `@aurotrone/diagnostics-otel` yourself only if you removed it. To enable export, allow and enable the `diagnostics-otel` plugin in config, then set `diagnostics.otel.enabled=true` (see the full example in [OpenTelemetry export](/gateway/opentelemetry)). Collector auth headers go through `diagnostics.otel.headers`, not Docker environment variables.
 
-Prometheus metrics reuse the already-published Gateway port. Install `@o/diagnostics-prometheus`, enable the `diagnostics-prometheus` plugin, then scrape:
+Prometheus metrics reuse the already-published Gateway port. Install `@aurotrone/diagnostics-prometheus`, enable the `diagnostics-prometheus` plugin, then scrape:
 
 ```text
 http://<gateway-host>:18789/api/diagnostics/prometheus
@@ -644,7 +644,7 @@ docker compose exec o-gateway sh -lc 'node dist/index.js gateway health --token 
 - <a id="claude-cli-backend-in-docker" />[Claude CLI backend in Docker](/install/docker/networking-and-storage#claude-cli-backend-in-docker)
 - <a id="bonjour-%2F-mdns" /><a id="bonjour-/-mdns" />[Bonjour / mDNS](/install/docker/networking-and-storage#bonjour-%2F-mdns)
 - <a id="storage-and-persistence" />[Storage and persistence](/install/docker/networking-and-storage#storage-and-persistence)
-- <a id="clawdock-migration" />[ClawDock migration](/install/docker/compose-operations#clawdock-migration)
+- <a id="aurodock-migration" />[AuroDock migration](/install/docker/compose-operations#aurodock-migration)
   - <a id="enable-agent-sandbox-for-docker-gateway" />[Enable agent sandbox for Docker gateway](/install/docker/compose-operations#enable-agent-sandbox-for-docker-gateway)
   - <a id="automation-ci-non-interactive" />[Automation / CI (non-interactive)](/install/docker/compose-operations#automation-ci-non-interactive)
   - <a id="shared-network-security-note" />[Shared-network security note](/install/docker/compose-operations#shared-network-security-note)

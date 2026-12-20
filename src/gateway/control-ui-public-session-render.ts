@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import MarkdownIt from "markdown-it";
 import { stripInternalMetadataForDisplay } from "../auto-reply/reply/display-text-sanitize.js";
 import { LOCALE_MATCH_RULES, SUPPORTED_LOCALES, RTL_LOCALES } from "../shared/control-ui-locale.js";

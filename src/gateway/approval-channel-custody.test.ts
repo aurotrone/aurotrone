@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { beforeEach, expect, it, vi } from "vitest";
 import type * as CommandOwnerFacts from "../auto-reply/command-owner-facts.js";
 import { memorySessionActorOwners } from "../config/sessions/session-actor-memory-owner.js";

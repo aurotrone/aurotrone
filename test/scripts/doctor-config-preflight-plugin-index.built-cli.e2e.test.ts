@@ -34,7 +34,7 @@ it("starts with current metadata and refreshes the stale persisted index after r
   const pluginId = "legacy-doctor-index";
   const pluginDir = writeManagedNpmPlugin({
     stateDir: instance.stateDir,
-    packageName: "@o/legacy-doctor-index",
+    packageName: "@aurotrone/legacy-doctor-index",
     pluginId,
     version: "1.0.0",
   });

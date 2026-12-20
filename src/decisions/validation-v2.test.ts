@@ -1,7 +1,7 @@
 import type {
   DecisionAnswerCapabilities,
   ModelDecisionCapabilities,
-} from "@o/model-catalog-core/model-catalog-types";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
 import { describe, expect, it, vi } from "vitest";
 import { normalizeCapabilities } from "./catalog.test-support.js";
 import { DecisionContractError } from "./contract-error.js";

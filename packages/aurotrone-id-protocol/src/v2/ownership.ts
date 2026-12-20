@@ -11,7 +11,7 @@ import {
   type ClientRecoveryContext,
 } from "./recovery-kit.js";
 
-type OwnerIdentity = Pick<ClientRecoveryContext, "accountId" | "clawId" | "generation">;
+type OwnerIdentity = Pick<ClientRecoveryContext, "accountId" | "auroId" | "generation">;
 export type OwnerContext = OwnerIdentity & { role: "owner"; rootPin: string };
 export type OwnershipChallenge = OwnerContext & {
   ownerKeyId: string;

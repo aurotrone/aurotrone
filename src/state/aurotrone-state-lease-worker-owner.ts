@@ -2,10 +2,10 @@ import { isDeepStrictEqual } from "node:util";
 import {
   collectNestedErrorCandidates,
   extractErrorCode,
-} from "@o/normalization-core/error-coercion";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import type { Result } from "@o/normalization-core/result";
+} from "@aurotrone/normalization-core/error-coercion";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { createSqliteLifecycleAggregateError } from "../infra/sqlite-lifecycle-errors.js";
 import { SqliteWorkerError } from "../infra/sqlite-worker-contract.js";
 import type { DatabasePathIdentity } from "../infra/sqlite-worker-identity.js";

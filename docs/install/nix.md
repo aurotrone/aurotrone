@@ -88,10 +88,10 @@ your Nix package does not enable Nix mode, set `update.checkOnStart = false` in
 your declarative Aurotrone config or `AUROTRONE_NO_AUTO_UPDATE=1` in the service
 environment to stop the same requests.
 
-ClawHub reporting is separate. For `nix-o`, set
-`programs.o.environment.CLAWHUB_DISABLE_TELEMETRY = "1";` in Home Manager
-and apply it with `home-manager switch`. Set `CLAWHUB_DISABLE_TELEMETRY=1` in the
-environment of any standalone CLI you use with ClawHub, too. See
+AuroHub reporting is separate. For `nix-o`, set
+`programs.o.environment.AUROHUB_DISABLE_TELEMETRY = "1";` in Home Manager
+and apply it with `home-manager switch`. Set `AUROHUB_DISABLE_TELEMETRY=1` in the
+environment of any standalone CLI you use with AuroHub, too. See
 [Telemetry controls](/gateway/telemetry#telemetry-controls) for what each switch disables.
 
 ### Config and state paths

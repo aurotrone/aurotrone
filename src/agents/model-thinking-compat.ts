@@ -1,4 +1,4 @@
-import { ownsThinkingProfile } from "@o/model-catalog-core/model-catalog-types";
+import { ownsThinkingProfile } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { ThinkingCatalogEntry } from "../auto-reply/thinking.shared.js";
 import type { ModelCompatConfig } from "../config/zod-schema.model-compat.js";
 import type { Model } from "../llm/types.js";

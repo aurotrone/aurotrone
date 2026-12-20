@@ -1,5 +1,5 @@
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionsPatchResult } from "../../../packages/gateway-protocol/src/index.js";
 import {
   SESSIONS_PATCH_MANY_MAX_TARGETS,

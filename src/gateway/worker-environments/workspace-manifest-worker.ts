@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
 import { captureWorkspaceFilesystemEvidence } from "../../agents/workspace-state-guard.js";
 import type { WorktreeWorkerAuthority } from "../../agents/worktrees/types.js";
 import {

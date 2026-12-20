@@ -1,23 +1,23 @@
 import { closeSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { isIP } from "node:net";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import pLimit from "p-limit";
 import { startsWithSvgRootElement } from "../../packages/gateway-protocol/src/svg-image.js";
 import type { OConfig } from "../config/types.o.js";
 import { openRootFile, readFileDescriptorBounded } from "../infra/boundary-file-read.js";
 import {
-  fetchClawHubJson,
-  readClawHubStringField,
-  resolveClawHubImageUrl,
-} from "../infra/clawhub-client.js";
+  fetchAuroHubJson,
+  readAuroHubStringField,
+  resolveAuroHubImageUrl,
+} from "../infra/aurohub-client.js";
 import { LruCache } from "../infra/lru-cache.js";
 import { normalizeHostname } from "../infra/net/hostname.js";
 import { isBlockedHostnameOrIp } from "../infra/net/ssrf.js";
 import { readRemoteMediaBuffer } from "../media/fetch.js";
 import { readImageMetadataFromHeader } from "../media/image-header-metadata.js";
 import { createImageProcessor, MAX_IMAGE_INPUT_PIXELS } from "../media/image-ops.js";
-import { resolveClawHubCatalogIconUrl } from "../plugins/catalog-icon-registry.js";
+import { resolveAuroHubCatalogIconUrl } from "../plugins/catalog-icon-registry.js";
 import {
   resolveManagedPluginIconSources,
   resolveManagedPluginActivityIconSource,
@@ -289,7 +289,7 @@ async function loadPluginIcon(
       }
     } else {
       try {
-        const value = await fetchClawHubJson<unknown>({
+        const value = await fetchAuroHubJson<unknown>({
           ...source,
           skipAuth: true,
           timeoutMs: PLUGIN_ICON_REQUEST_TIMEOUT_MS,
@@ -297,19 +297,19 @@ async function loadPluginIcon(
           retryTransientReads: false,
         });
         if (!isRecord(value) || !isRecord(value.package)) {
-          throw new Error("Malformed ClawHub plugin icon response: expected a package object.");
+          throw new Error("Malformed AuroHub plugin icon response: expected a package object.");
         }
         if (value.package.name !== source.packageName) {
-          throw new Error("ClawHub plugin icon response changed the requested package identity.");
+          throw new Error("AuroHub plugin icon response changed the requested package identity.");
         }
         const owner = value.owner;
         if (owner != null && !isRecord(owner)) {
-          throw new Error("Malformed ClawHub plugin icon response: expected an owner object.");
+          throw new Error("Malformed AuroHub plugin icon response: expected an owner object.");
         }
-        const packageIcon = readClawHubStringField(value.package, "icon", "plugin icon");
-        const image = owner ? readClawHubStringField(owner, "image", "plugin owner") : undefined;
+        const packageIcon = readAuroHubStringField(value.package, "icon", "plugin icon");
+        const image = owner ? readAuroHubStringField(owner, "image", "plugin owner") : undefined;
         const urls = [packageIcon, image].flatMap((url) =>
-          url ? [resolveClawHubImageUrl(url, source.baseUrl) ?? url] : [],
+          url ? [resolveAuroHubImageUrl(url, source.baseUrl) ?? url] : [],
         );
         for (const iconUrl of urls) {
           const icon = await loadCatalogIcon({ iconUrl });
@@ -401,7 +401,7 @@ export async function handlePluginIconHttpRequest(
     ? (resolveManagedSetupCatalogIconUrl({
         config: opts.config,
         iconUrl: catalogIconUrl,
-      }) ?? resolveClawHubCatalogIconUrl(catalogIconUrl))
+      }) ?? resolveAuroHubCatalogIconUrl(catalogIconUrl))
     : faviconHostname
       ? `https://${faviconHostname}/favicon.ico`
       : undefined;

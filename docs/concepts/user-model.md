@@ -358,7 +358,7 @@ Personal connections are not isolated from administrators or code with full acce
 With an authenticated profile, theme, theme mode, and accent color follow you across devices. They override gateway-wide `ui.prefs`.
 
 - Accent precedence: the profile's `ui.accent`, `ui.prefs.accent`, `ui.seamColor`, then the theme default. Selecting a theme stores `ui.accent: "theme"` and clears profile font overrides.
-- Plugin themes use namespaced IDs such as `space-pack/xenovessel`. An unavailable one renders as Claw while the selection is kept.
+- Plugin themes use namespaced IDs such as `space-pack/xenovessel`. An unavailable one renders as Aurotrone while the selection is kept.
 - Legacy tweakcn imports stay in the browser that imported them. Language and chat preferences use gateway configuration.
 
 ## Personal navigation preferences

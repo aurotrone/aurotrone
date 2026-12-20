@@ -1,4 +1,4 @@
-import { applyProviderPayloadHook, buildOpenAICompletionsParams } from "@o/ai/transports";
+import { applyProviderPayloadHook, buildOpenAICompletionsParams } from "@aurotrone/ai/transports";
 import { assert, beforeAll, describe, expect, it } from "vitest";
 import { loadBundledProviderPlugin } from "../../test/helpers/media-generation/bundled-provider-builders.js";
 import {

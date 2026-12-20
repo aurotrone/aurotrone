@@ -1,4 +1,4 @@
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   getQaBusState,

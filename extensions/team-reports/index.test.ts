@@ -128,7 +128,7 @@ afterEach(() => vi.restoreAllMocks());
 
 it.each([
   ["extensions/team-reports", "ts", "aurotrone"],
-  ["dist", "js", "@o/team-reports"],
+  ["dist", "js", "@aurotrone/team-reports"],
   ["dist/extensions/team-reports", "js", "aurotrone"],
 ] as const)("locates the %s runtime worker", async (root, extension, packageName) => {
   const fixtureRoot = tempDirs.make("team-reports-worker-layout-");

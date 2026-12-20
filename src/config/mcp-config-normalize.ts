@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import {
   readNonBlankString,
   normalizeLowercaseStringOrEmpty as normalizeMcpString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { isRecord } from "../utils.js";
 import type { ConfigValidationIssue, OConfig } from "./types.js";
 

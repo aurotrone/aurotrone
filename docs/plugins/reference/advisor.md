@@ -14,7 +14,7 @@ Reviews ongoing agent work on the session's own model and offers one short corre
 
 ## Distribution
 
-- Package: `@o/advisor`
+- Package: `@aurotrone/advisor`
 - Install route: included in Aurotrone
 
 ## Surface

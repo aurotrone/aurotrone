@@ -16,7 +16,7 @@ import {
 import { createRuntime } from "./state.test-support.js";
 import { ReefRelayError, ReefTransportClient } from "./transport.js";
 
-function createPrompter(handle = "molty", complete: boolean | "oauth" = false, accepted = false) {
+function createPrompter(handle = "auro", complete: boolean | "oauth" = false, accepted = false) {
   const textAnswers = ["https://reefwire.ai", "owner@example.com", "setup-session", handle];
   if (complete) {
     textAnswers.push(
@@ -83,10 +83,10 @@ async function oauthFixture(accepted = false) {
   const runtime = installRuntime();
   await generateAndStoreKeys(runtime);
   vi.spyOn(ReefTransportClient.prototype, "createHandle").mockResolvedValue({
-    handle: "molty",
+    handle: "auro",
     key_epoch: 1,
   });
-  return { runtime, prompter: createPrompter("molty", "oauth", accepted) };
+  return { runtime, prompter: createPrompter("auro", "oauth", accepted) };
 }
 
 it("rejects a different handle before reusing the stored identity keys", async () => {
@@ -247,7 +247,7 @@ it.each([
   await expect(configure()).rejects.toThrow(probe === "invalid_signature" ? probe : claim.message);
   const binding = await loadReefIdentityBinding(runtime);
   if (bound) {
-    expect(binding).toEqual({ handle: "molty", relayUrl: "https://reefwire.ai" });
+    expect(binding).toEqual({ handle: "auro", relayUrl: "https://reefwire.ai" });
   } else {
     expect(binding).toBeUndefined();
   }
@@ -260,9 +260,9 @@ it("declares its persistence boundary before writing keys or creating the handle
   });
   vi.spyOn(ReefTransportClient.prototype, "createHandle").mockImplementation(async () => {
     expect(beforePersistentEffect).toHaveBeenCalledTimes(1);
-    return { handle: "molty", key_epoch: 1 };
+    return { handle: "auro", key_epoch: 1 };
   });
-  const prompter = createPrompter("molty", true);
+  const prompter = createPrompter("auro", true);
 
   await reefSetupWizard.configureInteractive({
     cfg: {},

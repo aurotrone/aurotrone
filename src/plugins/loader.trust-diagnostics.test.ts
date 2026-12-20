@@ -7,7 +7,7 @@ import {
   setRuntimeConfigSnapshot,
 } from "../config/runtime-snapshot.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
-import { normalizeClawHubSha256Integrity } from "../infra/clawhub-integrity.js";
+import { normalizeAuroHubSha256Integrity } from "../infra/aurohub-integrity.js";
 import { resetPluginStateStoreForTests } from "../plugin-state/plugin-state-store.js";
 import { drainGlobalSingletonLifecycleState } from "../shared/global-singleton.js";
 import { closeOStateDatabaseAsync } from "../state/o-state-db.js";
@@ -29,8 +29,8 @@ import { disposePluginRegistryInstances } from "./runtime.js";
 import { buildPluginInspectReport, buildPluginSnapshotReport } from "./status.js";
 
 const defaultPluginId = "diagnostics-otel";
-const defaultPackageName = `@o/${defaultPluginId}`;
-const agentMailIntegrity = normalizeClawHubSha256Integrity(
+const defaultPackageName = `@aurotrone/${defaultPluginId}`;
+const agentMailIntegrity = normalizeAuroHubSha256Integrity(
   "sha256:155221cec38673a39bc27629f9f6ec87567ce4e37b7fa619ec4b1f7ca3d28730",
 );
 if (!agentMailIntegrity) {
@@ -134,8 +134,8 @@ describe("recorded plugin trust diagnostics", () => {
       trusted: true,
     },
     {
-      name: "legacy ClawHub spec",
-      override: { source: "clawhub", spec: `clawhub:${defaultPackageName}@2026.8.2` },
+      name: "legacy AuroHub spec",
+      override: { source: "aurohub", spec: `aurohub:${defaultPackageName}@2026.8.2` },
       reason: "provenance-missing",
       trusted: false,
       repair: true,
@@ -165,39 +165,39 @@ describe("recorded plugin trust diagnostics", () => {
       trusted: false,
     },
     {
-      name: "official AgentMail ClawHub install",
+      name: "official AgentMail AuroHub install",
       pluginId: "agentmail",
       packageName: "@agentmail/agentmail",
       version: "0.2.1",
       override: {
-        source: "clawhub",
-        spec: "clawhub:@agentmail/agentmail@0.2.1",
-        clawhubPackage: "@agentmail/agentmail",
-        clawhubUrl: "https://clawhub.ai",
-        clawhubChannel: "official",
+        source: "aurohub",
+        spec: "aurohub:@agentmail/agentmail@0.2.1",
+        aurohubPackage: "@agentmail/agentmail",
+        aurohubUrl: "https://aurohub.ai",
+        aurohubChannel: "official",
       },
       reason: "trusted-official",
       trusted: true,
     },
     {
-      name: "legacy AgentMail ClawHub install",
+      name: "legacy AgentMail AuroHub install",
       pluginId: "agentmail",
       packageName: "@agentmail/agentmail",
       version: "0.2.1",
-      override: { source: "clawhub", spec: "clawhub:@agentmail/agentmail@0.2.1" },
+      override: { source: "aurohub", spec: "aurohub:@agentmail/agentmail@0.2.1" },
       reason: "provenance-missing",
       trusted: false,
       repair: true,
       repairTrusted: false,
     },
     {
-      name: "legacy AgentMail ClawHub install with matching integrity",
+      name: "legacy AgentMail AuroHub install with matching integrity",
       pluginId: "agentmail",
       packageName: "@agentmail/agentmail",
       version: "0.2.1",
       override: {
-        source: "clawhub",
-        spec: "clawhub:@agentmail/agentmail@0.2.1",
+        source: "aurohub",
+        spec: "aurohub:@agentmail/agentmail@0.2.1",
         integrity: agentMailIntegrity,
       },
       reason: "provenance-missing",

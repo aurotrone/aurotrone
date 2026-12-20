@@ -122,7 +122,7 @@ plugin_registry_pid=""
 formerly_bundled_doctor_pid=""
 candidate_selector_registry=0
 missing_plugin_registry_pid=""
-clawhub_fixture_pid=""
+aurohub_fixture_pid=""
 mock_openai_pid=""
 native_assignment_pid=""
 native_assignment_tarball=""
@@ -530,7 +530,7 @@ cleanup() {
   stop_gateway
   o_e2e_stop_process "${plugin_registry_pid:-}"
   o_e2e_stop_process "${missing_plugin_registry_pid:-}"
-  o_e2e_stop_process "${clawhub_fixture_pid:-}"
+  o_e2e_stop_process "${aurohub_fixture_pid:-}"
   o_e2e_stop_process "${mock_openai_pid:-}"
   o_e2e_stop_process "${native_assignment_pid:-}"
   o_e2e_stop_process "${restart_mock_pid:-}"
@@ -712,53 +712,53 @@ wait_for_fixture_port() {
   return 1
 }
 
-configure_clawhub_fixture() {
-  unset AUROTRONE_CLAWHUB_URL CLAWHUB_URL
+configure_aurohub_fixture() {
+  unset AUROTRONE_AUROHUB_URL AUROHUB_URL
   [ -z "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ] && return 0
   local stage="${1:-candidate}" manifest="$AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR/prepublish-plugin-registry.json"
-  local fixture_root="$ARTIFACT_ROOT/clawhub-fixture" port_file log_file port=0 published_manifest=""
+  local fixture_root="$ARTIFACT_ROOT/aurohub-fixture" port_file log_file port=0 published_manifest=""
   port_file="$fixture_root/port"
   log_file="$fixture_root/$stage-server.log"
-  if [ -n "$clawhub_fixture_pid" ]; then
+  if [ -n "$aurohub_fixture_pid" ]; then
 
     port="$(cat "$port_file")"
     node --input-type=module - "http://127.0.0.1:$port" "$fixture_root/requests-baseline.json" <<'NODE'
 import fs from "node:fs";
 const response = await fetch(new URL("/__fixture__/requests", process.argv[2]));
-if (!response.ok) throw new Error(`ClawHub fixture ledger HTTP ${response.status}`);
+if (!response.ok) throw new Error(`AuroHub fixture ledger HTTP ${response.status}`);
 fs.writeFileSync(process.argv[3], `${JSON.stringify(await response.json(), null, 2)}\n`);
 NODE
-    o_e2e_stop_process "$clawhub_fixture_pid"
+    o_e2e_stop_process "$aurohub_fixture_pid"
   fi
   if [ "$stage" = "baseline" ]; then
     [ -n "$baseline_plugin_tarball" ] || return 0
-    manifest="$(dirname "$baseline_plugin_tarball")/clawhub-baseline.json"
+    manifest="$(dirname "$baseline_plugin_tarball")/aurohub-baseline.json"
     node --input-type=module - "$baseline_plugin_tarball" "$baseline_plugin_version" "$manifest" <<'NODE'
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 const [archive, version, manifest] = process.argv.slice(2);
 fs.writeFileSync(manifest, `${JSON.stringify({ packages: [{
-  name: "@o/discord", version, tarball: path.basename(archive),
+  name: "@aurotrone/discord", version, tarball: path.basename(archive),
   sha256: createHash("sha256").update(fs.readFileSync(archive)).digest("hex"),
 }] }, null, 2)}\n`);
 NODE
   elif [ -n "$baseline_plugin_tarball" ]; then
-    published_manifest="$(dirname "$baseline_plugin_tarball")/clawhub-baseline.json"
+    published_manifest="$(dirname "$baseline_plugin_tarball")/aurohub-baseline.json"
   fi
   mkdir -p "$fixture_root" && rm -f "$port_file"
-  node "${AUROTRONE_UPGRADE_SURVIVOR_CLAWHUB_FIXTURE_SERVER:-scripts/e2e/lib/clawhub-fixture-server.cjs}" \
+  node "${AUROTRONE_UPGRADE_SURVIVOR_AUROHUB_FIXTURE_SERVER:-scripts/e2e/lib/aurohub-fixture-server.cjs}" \
     prepublish-artifacts "$port_file" \
     "$manifest" "$port" "$published_manifest" >"$log_file" 2>&1 &
-  clawhub_fixture_pid="$!"
-  wait_for_fixture_port "$clawhub_fixture_pid" "$port_file" "$log_file" "ClawHub fixture"
-  export AUROTRONE_CLAWHUB_URL="http://127.0.0.1:$(cat "$port_file")"
+  aurohub_fixture_pid="$!"
+  wait_for_fixture_port "$aurohub_fixture_pid" "$port_file" "$log_file" "AuroHub fixture"
+  export AUROTRONE_AUROHUB_URL="http://127.0.0.1:$(cat "$port_file")"
 }
 
 assert_prepublish_fixture_idle() {
   [ -n "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ] || return 0
-  node "${AUROTRONE_UPGRADE_SURVIVOR_CLAWHUB_FIXTURE_SERVER:-scripts/e2e/lib/clawhub-fixture-server.cjs}" \
-    assert-no-requests "$AUROTRONE_CLAWHUB_URL"
+  node "${AUROTRONE_UPGRADE_SURVIVOR_AUROHUB_FIXTURE_SERVER:-scripts/e2e/lib/aurohub-fixture-server.cjs}" \
+    assert-no-requests "$AUROTRONE_AUROHUB_URL"
 }
 
 prepublish_capability_consent_supported=""
@@ -788,7 +788,7 @@ assert_prepublish_plugin_install() {
   fi
   local index
   for ((index = 0; index < ${#published_plugin_registry_args[@]}; index += 3)); do
-    if [ "${published_plugin_registry_args[index]}" = "@o/$plugin_id" ] &&
+    if [ "${published_plugin_registry_args[index]}" = "@aurotrone/$plugin_id" ] &&
       [ "${published_plugin_registry_args[index + 1]}" = "$expected_version" ]; then
       published_companion_tarball="${published_plugin_registry_args[index + 2]}"
     fi
@@ -796,7 +796,7 @@ assert_prepublish_plugin_install() {
 
 
   node scripts/e2e/lib/upgrade-survivor/assertions.mjs \
-    assert-npm-plugin-install "$plugin_id" "@o/$plugin_id" "$expected_version" \
+    assert-npm-plugin-install "$plugin_id" "@aurotrone/$plugin_id" "$expected_version" \
     "$prepublish_capability_consent_supported" "${pending_args[@]}" "$published_companion_tarball" \
     "$candidate_version" || return "$?"
   [ "$SCENARIO" = "legacy-operator-state" ] && return 0
@@ -825,7 +825,7 @@ process.stdout.write(release.correctionNumber === undefined ? release.version : 
 NODE
       )"
       local lookup_status=0
-      o_e2e_maybe_timeout "$COMMAND_TIMEOUT" npm view "@o/$baseline_plugin@$baseline_plugin_version" version \
+      o_e2e_maybe_timeout "$COMMAND_TIMEOUT" npm view "@aurotrone/$baseline_plugin@$baseline_plugin_version" version \
         --registry=https://registry.npmjs.org --json >"$fixture_root/baseline/availability.json" \
         2>"$fixture_root/baseline/availability.err" || lookup_status=$?
       baseline_companion_availability="$(node --input-type=module - \
@@ -836,11 +836,11 @@ const [file, status, plugin, version, scenario, receipt] = process.argv.slice(2)
 const result = JSON.parse(fs.readFileSync(file, "utf8"));
 const unavailable = status !== "0" && result?.error?.code === "E404" && scenario === "legacy-operator-state";
 if (!unavailable && (status !== "0" || result !== version)) {
-  throw new Error(`Could not verify published companion @o/${plugin}@${version} (npm exit ${status})`);
+  throw new Error(`Could not verify published companion @aurotrone/${plugin}@${version} (npm exit ${status})`);
 }
 const availability = unavailable ? "unavailable" : "available";
 fs.writeFileSync(receipt, `${JSON.stringify({
-  package: `@o/${plugin}`, version, availability,
+  package: `@aurotrone/${plugin}`, version, availability,
   reason: unavailable ? "Exact companion version is not published on npm (E404)." : null,
 }, null, 2)}\n`);
 process.stdout.write(availability);
@@ -848,14 +848,14 @@ NODE
       )" || return "$?"
       local baseline_tarball
       if [ "$baseline_companion_availability" = "available" ]; then
-        baseline_tarball="$(npm pack "@o/$baseline_plugin@$baseline_plugin_version" \
+        baseline_tarball="$(npm pack "@aurotrone/$baseline_plugin@$baseline_plugin_version" \
           --registry=https://registry.npmjs.org --pack-destination "$fixture_root/baseline" --silent)"
         baseline_plugin_tarball="$fixture_root/baseline/$baseline_tarball"
       fi
       if [ "$native_assignment_enabled" = "1" ]; then
 
 
-        native_assignment_tarball="$fixture_root/baseline/$(npm pack "@o/codex@$baseline_plugin_version" \
+        native_assignment_tarball="$fixture_root/baseline/$(npm pack "@aurotrone/codex@$baseline_plugin_version" \
           --registry=https://registry.npmjs.org --pack-destination "$fixture_root/baseline" --ignore-scripts --silent)"
       fi
       registry_dist_tags="latest=$baseline_plugin_version,beta=$baseline_plugin_version,alpha=$baseline_plugin_version"
@@ -864,10 +864,10 @@ NODE
     fi
 
     if [ -n "$baseline_plugin_tarball" ]; then
-      registry_args+=("@o/$baseline_plugin" "$baseline_plugin_version" "$baseline_plugin_tarball")
+      registry_args+=("@aurotrone/$baseline_plugin" "$baseline_plugin_version" "$baseline_plugin_tarball")
     fi
     if [ -n "$native_assignment_tarball" ]; then
-      registry_args+=("@o/codex" "$baseline_plugin_version" "$native_assignment_tarball")
+      registry_args+=("@aurotrone/codex" "$baseline_plugin_version" "$native_assignment_tarball")
     fi
     registry_args+=("aurotrone" "$candidate_version" "$CANDIDATE_SPEC")
   elif [ "$stage" = "candidate" ] && extended_stable_selector_update "$candidate_version"; then
@@ -884,7 +884,7 @@ NODE
     FIXTURE_PACKAGE_DIR="$package_dir" FIXTURE_PACKAGE_VERSION="$candidate_version" \
       node scripts/e2e/lib/fixture.mjs brave-plugin
     tar -czf "$tarball" -C "$fixture_root" package
-    registry_args+=("@o/brave-plugin" "$candidate_version" "$tarball")
+    registry_args+=("@aurotrone/brave-plugin" "$candidate_version" "$tarball")
   fi
 
   if [ "${#registry_args[@]}" -eq 0 ]; then
@@ -928,7 +928,7 @@ NODE
     ${registry_args[@]+"${registry_args[@]}"} || return "$?"
   candidate_selector_registry="$selector_registry"
   if [ "$SCENARIO" = "legacy-operator-state" ]; then
-    configure_clawhub_fixture "$stage"
+    configure_aurohub_fixture "$stage"
   fi
 }
 
@@ -1112,14 +1112,14 @@ apply_baseline_config_recipe() {
 install_companion_plugins() {
   local plugin="${1:-discord}" tag="latest"
   if [ "$baseline_companion_availability" = "unavailable" ]; then
-    echo "Skipping baseline companion @o/$plugin@$baseline_plugin_version: exact version is not published on npm (E404); see baseline-companion.json."
+    echo "Skipping baseline companion @aurotrone/$plugin@$baseline_plugin_version: exact version is not published on npm (E404); see baseline-companion.json."
     return 0
   fi
   if [[ "$baseline_plugin_version" =~ -(alpha|beta)\.[1-9][0-9]*$ ]]; then
     tag="${BASH_REMATCH[1]}"
   fi
   o_e2e_fixture_plugin_command aurotrone -- \
-    plugins install "@o/$plugin@$tag" --force
+    plugins install "@aurotrone/$plugin@$tag" --force
   node scripts/e2e/lib/upgrade-survivor/assertions.mjs assert-baseline-plugin "$baseline_plugin_version" "$plugin" "$tag"
 }
 
@@ -1136,7 +1136,7 @@ prepare_native_assignment_proof() {
 }
 
 start_native_assignment_fixture() {
-  o_e2e_fixture_plugin_command aurotrone -- plugins install @o/codex@latest --force
+  o_e2e_fixture_plugin_command aurotrone -- plugins install @aurotrone/codex@latest --force
   node scripts/e2e/lib/upgrade-survivor/assertions.mjs assert-baseline-plugin "$baseline_version" codex latest
   rm -f "$ARTIFACT_ROOT/native-assignment-ready.json" "$ARTIFACT_ROOT/native-assignment-messages.jsonl"
   node scripts/e2e/lib/upgrade-survivor/native-assignment-app-server.mjs \
@@ -1485,7 +1485,7 @@ write_update_restart_service_env() {
   local dotenv_path="$AUROTRONE_STATE_DIR/.env"
   local tmp_path="$dotenv_path.tmp.$$"
   if [ -f "$dotenv_path" ]; then
-    grep -Ev '^(GATEWAY_AUTH_TOKEN_REF|AUROTRONE_CLAWHUB_URL|AUROTRONE_UPGRADE_SURVIVOR_API_KEY)=' "$dotenv_path" >"$tmp_path" || true
+    grep -Ev '^(GATEWAY_AUTH_TOKEN_REF|AUROTRONE_AUROHUB_URL|AUROTRONE_UPGRADE_SURVIVOR_API_KEY)=' "$dotenv_path" >"$tmp_path" || true
   else
     : >"$tmp_path"
   fi
@@ -1494,8 +1494,8 @@ write_update_restart_service_env() {
   if [ "$SCENARIO" = "legacy-operator-state" ]; then
     printf 'AUROTRONE_UPGRADE_SURVIVOR_API_KEY=%s\n' "$AUROTRONE_UPGRADE_SURVIVOR_API_KEY" >>"$tmp_path"
   fi
-  if [ -n "${AUROTRONE_CLAWHUB_URL:-}" ]; then
-    printf 'AUROTRONE_CLAWHUB_URL=%s\n' "$AUROTRONE_CLAWHUB_URL" >>"$tmp_path"
+  if [ -n "${AUROTRONE_AUROHUB_URL:-}" ]; then
+    printf 'AUROTRONE_AUROHUB_URL=%s\n' "$AUROTRONE_AUROHUB_URL" >>"$tmp_path"
   fi
   chmod 600 "$tmp_path"
   mv "$tmp_path" "$dotenv_path"
@@ -1525,7 +1525,7 @@ prepare_update_restart_probe() {
     check_gateway_status || probe_status=$?
   fi
   if [ "$probe_status" -eq 0 ]; then
-    if [ -n "${AUROTRONE_CLAWHUB_URL:-}" ]; then
+    if [ -n "${AUROTRONE_AUROHUB_URL:-}" ]; then
       assert_prepublish_fixture_idle || probe_status=$?
     fi
   fi
@@ -1703,7 +1703,7 @@ activate_pending_update() {
 
 
 
-  if [ -n "${AUROTRONE_CLAWHUB_URL:-}" ]; then
+  if [ -n "${AUROTRONE_AUROHUB_URL:-}" ]; then
     local maintenance_status=0
     await_resident_plugin_maintenance first-hop "$receipt" "${cli[@]}" || maintenance_status=$?
     [ "$SCENARIO" != base ] || [ "$maintenance_status" -eq 0 ] || return "$maintenance_status"
@@ -2187,9 +2187,9 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, "prepublish-plugin-r
 const names = new Set(Object.values(readPluginInstallRecords())
   .filter((record) => record.source === "npm")
   .map((record) => record.resolvedName));
-names.add("@o/codex");
-const entries = manifest.packages.filter((item) => names.has(item.name) && item.name.startsWith("@o/") && item.version === version);
-if (!entries.some((entry) => entry.name === "@o/codex")) {
+names.add("@aurotrone/codex");
+const entries = manifest.packages.filter((item) => names.has(item.name) && item.name.startsWith("@aurotrone/") && item.version === version);
+if (!entries.some((entry) => entry.name === "@aurotrone/codex")) {
   throw new Error("Sealed candidate registry is missing its matching Codex runtime");
 }
 for (const entry of entries) {
@@ -2202,7 +2202,7 @@ for (const entry of entries) {
 NODE
   )" || return "$?"
   while IFS=$'\t' read -r package_name plugin_source; do
-    plugin_id="${package_name#@o/}"
+    plugin_id="${package_name#@aurotrone/}"
     plugin_phase="prepare-restart-plugin-$plugin_id"
     [ "$plugin_id" != codex ] || plugin_phase=prepare-restart-runtime
     phase "$plugin_phase" o_e2e_maybe_timeout "$COMMAND_TIMEOUT" \
@@ -2370,7 +2370,7 @@ repair_fixture_plugin_consent() {
     assert_survival || return "$?"
   fi
   repair_update_restart_auth || return "$?"
-  if [ -n "${AUROTRONE_CLAWHUB_URL:-}" ]; then
+  if [ -n "${AUROTRONE_AUROHUB_URL:-}" ]; then
     if [ "$UPDATE_RESTART_MODE" = "auto-auth" ] && [ "$SCENARIO" != "legacy-operator-state" ]; then
       phase assert-prepublish-recovery-requests \
         assert_prepublish_plugin_install 0 "$restart_fixture_version" "$restart_plugin_fixture_dir" || return "$?"
@@ -3112,9 +3112,9 @@ if [ "$SCENARIO" = "missing-configured-plugin-migration" ]; then
 fi
 if companion_survivor_scenario || [ "$SCENARIO" = "legacy-operator-state" ]; then
 
-  unset AUROTRONE_CLAWHUB_URL CLAWHUB_URL
+  unset AUROTRONE_AUROHUB_URL AUROHUB_URL
 else
-  phase configure-clawhub-fixture configure_clawhub_fixture
+  phase configure-aurohub-fixture configure_aurohub_fixture
 fi
 phase prepare-update-restart-probe prepare_update_restart_probe
 phase bootstrap-mobile-pairing bootstrap_mobile_pairing
@@ -3251,7 +3251,7 @@ if [ "$SCENARIO" = "legacy-operator-state" ]; then
     phase await-legacy-plugin-maintenance await_resident_plugin_maintenance legacy "$UPDATE_JSON" aurotrone
   fi
   phase assert-formerly-bundled-plugin node scripts/e2e/lib/upgrade-survivor/assertions.mjs \
-    assert-npm-plugin-install duckduckgo @o/duckduckgo-plugin "$candidate_version" 1
+    assert-npm-plugin-install duckduckgo @aurotrone/duckduckgo-plugin "$candidate_version" 1
   phase assert-formerly-bundled-plugin-config node scripts/e2e/lib/upgrade-survivor/assertions.mjs \
     assert-legacy-operator-external-plugin "$candidate_version"
   phase assert-candidate-schemas assert_schema_outcome
@@ -3285,7 +3285,7 @@ phase mobile-pairing-candidate-restart verify_mobile_pairing_once \
 if [ "$SCENARIO" = "recovery-cleanup" ]; then
   phase assert-recovery-migration node scripts/e2e/lib/upgrade-survivor/recovery-cleanup.mjs migrated
 fi
-if [ -n "${AUROTRONE_CLAWHUB_URL:-}" ]; then
+if [ -n "${AUROTRONE_AUROHUB_URL:-}" ]; then
   run_plugin_fixture_phase assert-prepublish-requests assert_prepublish_plugin_install 1
 fi
 phase root-managed-vps-cli-usable assert_root_managed_vps_cli_usable

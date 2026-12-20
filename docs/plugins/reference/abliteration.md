@@ -14,8 +14,8 @@ Aurotrone Abliteration provider plugin.
 
 ## Distribution
 
-- Package: `@o/abliteration-provider`
-- Install route: npm or ClawHub: `@o/abliteration-provider`
+- Package: `@aurotrone/abliteration-provider`
+- Install route: npm or AuroHub: `@aurotrone/abliteration-provider`
 
 ## Surface
 

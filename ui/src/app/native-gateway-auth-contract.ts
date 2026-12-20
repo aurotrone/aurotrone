@@ -1,4 +1,4 @@
-import type { ConnectParams } from "@o/gateway-client/browser";
+import type { ConnectParams } from "@aurotrone/gateway-client/browser";
 
 export type NativeGatewayAuthorization = {
   client: ConnectParams["client"];

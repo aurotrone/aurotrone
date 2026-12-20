@@ -1,4 +1,4 @@
-import { sameFileIdentity } from "@o/fs-safe/advanced";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
 import { describe, expect, it } from "vitest";
 
 type FileIdentityStat = Parameters<typeof sameFileIdentity>[0];

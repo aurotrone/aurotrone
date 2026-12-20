@@ -1,4 +1,4 @@
-import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@o/llm-core/types";
+import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@aurotrone/llm-core/types";
 import { assert, describe, expect, it, vi } from "vitest";
 import { wrapPluginSystemContextSection } from "../../../../src/agents/hook-system-context-boundary.js";
 import {

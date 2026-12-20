@@ -14,8 +14,8 @@ Adds OpenCode model provider support to O.
 
 ## Distribution
 
-- Package: `@o/opencode-provider`
-- Install route: npm or ClawHub: `@o/opencode-provider`
+- Package: `@aurotrone/opencode-provider`
+- Install route: npm or AuroHub: `@aurotrone/opencode-provider`
 
 ## Surface
 

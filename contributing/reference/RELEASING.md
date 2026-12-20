@@ -21,7 +21,7 @@ to switch. Maintainer procedures are linked at the end.
 | Dev             | Moving `main` head.                                                           |
 
 Extended-stable includes Gateway, official npm plugins, and Docker—not native
-apps or ClawHub. It leaves regular stable unchanged; GitHub does not mark it
+apps or AuroHub. It leaves regular stable unchanged; GitHub does not mark it
 Latest. Maintain only the trailing completed month relative to `main`'s version;
 when main advances a month, the previous line and older `.33+` lines retire.
 The newly retired line stays eligible through the 14th (UTC) of main's month so a
@@ -123,17 +123,17 @@ reviewer. Unreadable approval status is **unknown**, not none, and monitoring
 continues. Anonymous rate-limit fallback applies only to public evidence, not
 caller-specific approval reads.
 
-### Resume activation while ClawHub recovery is independent
+### Resume activation while AuroHub recovery is independent
 
-For already-published core, recovery accepts `defer_clawhub=true`,
+For already-published core, recovery accepts `defer_aurohub=true`,
 `aurotrone_npm_resume_run_id=<original-successful-run>` only with direct
 `publish_aurotrone_npm=true` and no
 `prepared_plugins`. It authenticates original registry bytes/provenance, retains
 npm/source/artifact/approval/finalization gates, and neither republishes core
-nor plans/dispatches ClawHub work.
+nor plans/dispatches AuroHub work.
 
-Normal ClawHub publication remains default. Deferral records `clawHubDeferred`
-in the authenticated dispatch receipt and incomplete ClawHub proof. GitHub,
+Normal AuroHub publication remains default. Deferral records `auroHubDeferred`
+in the authenticated dispatch receipt and incomplete AuroHub proof. GitHub,
 Docker, and platform activation may continue; full release remains incomplete
 until independent recovery verifies original artifacts. No repacking/replacement.
 
@@ -142,7 +142,7 @@ until independent recovery verifies original artifacts. No repacking/replacement
 Only original all-package core beta publication with prepared qualification may
 supply operator-reviewed `corePluginDeferrals` in `prepared_plugins` JSON—not
 stable or selected-package publication. An array-only object preserves normal
-publication; retain existing `npm`/`clawhub` descriptors unchanged when present.
+publication; retain existing `npm`/`aurohub` descriptors unchanged when present.
 Each entry supplies `packageName`, `version`, `sourceSha`, `reason`, and original
 Actions job URL `evidence`. Allowed reasons: `npm-eneedauth` or
 `npm-trusted-publisher-exchange-http-404` (verified token-exchange failure,
@@ -171,7 +171,7 @@ the failed closeout job**. If its linked preflight is waiting for environment
 approval, resolve that run first. Closeout does not publish versions, create
 placeholders, change npm trust, or automate npm login/2FA. A successful exchange
 proves current authentication only, not a subsequent publish or permanent trust
-activation. Native app and ClawHub publication remain independent.
+activation. Native app and AuroHub publication remain independent.
 
 ### Watch publication
 
@@ -188,7 +188,7 @@ pnpm release:watch --run <publish-parent-run-id>
 ```
 
 `release:stable --watch` authenticates retained orchestrator state; `release:watch`
-derives protected tooling tag/SHA from the parent. Both correlate npm/ClawHub
+derives protected tooling tag/SHA from the parent. Both correlate npm/AuroHub
 children by exact parent run, attempt, and tooling identity. They stop for pending
 parent/child approvals or failed runs/jobs (including `continue-on-error` Windows
 notification); otherwise wait for tree success. GitHub reads only: no approval,
@@ -303,10 +303,10 @@ them read back with exact bytes and selectors. The run summary lists the rest,
 and postpublish verification still requires every published plugin before the
 release completes.
 
-ClawHub starts at its existing dispatch point, then runs independently;
+AuroHub starts at its existing dispatch point, then runs independently;
 its planning/authorization/dispatch/publication/verification/recovery never block
 core npm, GitHub finalization, main closeout, or retrospective PR. Keep pending/
-failed ClawHub work visible with owner/follow-up; core success does not complete it.
+failed AuroHub work visible with owner/follow-up; core success does not complete it.
 
 Native signing/publication may finish separately from npm, Docker, and GitHub.
 Check platform assets/announcements: a published Gateway, pending app build,

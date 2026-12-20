@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { SqliteSchemaCatalog } from "./sqlite-schema-catalog-types.js";
 import { normalizeSchemaSql } from "./sqlite-schema-sql.js";
 

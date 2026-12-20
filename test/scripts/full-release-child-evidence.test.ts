@@ -26,7 +26,7 @@ function fixture(role = "normalCi") {
     run_attempt: 1,
     status: conclusion === null ? "in_progress" : "completed",
     conclusion,
-    html_url: `https://github.com/o/o/actions/runs/101/job/${id}`,
+    html_url: `https://github.com/aurotrone/aurotrone/actions/runs/101/job/${id}`,
   });
   const jobs = [job(1, "resolve target"), job(2, "node tests"), job(3, PUBLISHER, null)];
   return {
@@ -261,7 +261,7 @@ describe("full release child evidence producer", () => {
         id: 5,
         run_attempt: 2,
         conclusion: "success",
-        html_url: "https://github.com/o/o/actions/runs/101/job/5",
+        html_url: "https://github.com/aurotrone/aurotrone/actions/runs/101/job/5",
       },
       { ...data.jobs.at(-1)!, id: 6, run_attempt: 2 },
       { ...data.jobs.at(-1)!, id: 7, run_attempt: 2 },
@@ -281,7 +281,7 @@ describe("full release child evidence producer", () => {
         name: "node tests",
         acceptedRunAttempt: 2,
         conclusion: "success",
-        url: "https://github.com/o/o/actions/runs/101/job/5",
+        url: "https://github.com/aurotrone/aurotrone/actions/runs/101/job/5",
       },
       { name: "o/ci-gate", acceptedRunAttempt: 2, conclusion: "failure" },
       { name: "resolve target", acceptedRunAttempt: 1, conclusion: "success" },

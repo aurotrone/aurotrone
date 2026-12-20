@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { asPositiveInteger } from "@o/normalization-core/number-coercion";
-import { racePromiseWithAbortSignal } from "@o/retry";
+import { asPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { racePromiseWithAbortSignal } from "@aurotrone/retry";
 import { codeModeGcAttribution } from "../logging/code-mode-diagnostic.js";
 import { clampNumber } from "../utils.js";
 import { createCodeModeCatalogProjection } from "./code-mode-catalog.js";

@@ -1,5 +1,5 @@
 /** @jsxImportSource @solidjs/web */
-import type { WorkboardRunAttempt, WorkboardProof } from "@o/workboard-contract";
+import type { WorkboardRunAttempt, WorkboardProof } from "@aurotrone/workboard-contract";
 import { For, Show, createMemo } from "solid-js";
 import { icons } from "../../components/icons.tsx";
 import { t } from "../../i18n/index.ts";

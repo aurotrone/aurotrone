@@ -1,4 +1,4 @@
-import { asNullableRecord as asObjectRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../../config/types.o.js";
 import { DEFAULT_ACCOUNT_ID } from "../../routing/session-key.js";
 import type { WizardPrompter } from "../../wizard/prompts.js";

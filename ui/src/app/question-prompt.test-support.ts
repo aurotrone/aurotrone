@@ -1,8 +1,8 @@
 import {
   DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS,
   type GatewayProtocolRequestOptions,
-} from "@o/gateway-client/browser";
-import type { QuestionAnswers, QuestionResolveResult } from "@o/gateway-protocol";
+} from "@aurotrone/gateway-client/browser";
+import type { QuestionAnswers, QuestionResolveResult } from "@aurotrone/gateway-protocol";
 import { afterEach, expect, vi } from "vitest";
 import { GatewayRequestError } from "../api/gateway-connect-errors.ts";
 import {

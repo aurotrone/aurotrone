@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { resolveSystemBin } from "../infra/resolve-system-bin.js";
 import { runExec, type RunExecOptions } from "../process/exec.js";
 import {

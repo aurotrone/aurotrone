@@ -14,8 +14,8 @@ Adds DeepSeek model provider support to O.
 
 ## Distribution
 
-- Package: `@o/deepseek-provider`
-- Install route: npm or ClawHub: `@o/deepseek-provider`
+- Package: `@aurotrone/deepseek-provider`
+- Install route: npm or AuroHub: `@aurotrone/deepseek-provider`
 
 ## Surface
 

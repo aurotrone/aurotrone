@@ -4,7 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { resolveOStateSqlitePath } from "../state/o-state-db.paths.js";
 import { readRestartSentinelRowSync } from "./restart-sentinel-store.js";
 
-const storeModulePath = createRequire(import.meta.url).resolve("@o/fs-safe/store");
+const storeModulePath = createRequire(import.meta.url).resolve("@aurotrone/fs-safe/store");
 
 export function managedServiceStateUpdateScript(statePath: string, update: string): string {
   return `await require(${JSON.stringify(storeModulePath)}).jsonStore({

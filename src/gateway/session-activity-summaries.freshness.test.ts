@@ -1,4 +1,4 @@
-import { STREAM_ERROR_FALLBACK_TEXT } from "@o/ai/internal/shared";
+import { STREAM_ERROR_FALLBACK_TEXT } from "@aurotrone/ai/internal/shared";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import * as utilityCompletion from "../agents/utility-completion.js";
 import { INTERNAL_WAKE_TRANSCRIPT_PROMPTS } from "../auto-reply/heartbeat.js";

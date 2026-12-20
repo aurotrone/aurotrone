@@ -1,5 +1,5 @@
-import type { HistoryUsage } from "@o/llm-core";
-import { sliceUtf16Safe, truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import type { HistoryUsage } from "@aurotrone/llm-core";
+import { sliceUtf16Safe, truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { AgentMessage } from "../../types.js";
 import {
   buildSessionContext,

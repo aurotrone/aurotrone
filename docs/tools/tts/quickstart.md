@@ -66,7 +66,7 @@ Run `aurotrone infer tts providers` to see providers on this host.
 | `azure`         | [azure-speech](/plugins/reference/azure-speech)           | Included in Aurotrone                                                    |
 | `azure-speech`  | [azure-speech](/plugins/reference/azure-speech)           | Included in Aurotrone                                                    |
 | `bytedance`     | [volcengine](/plugins/reference/volcengine)               | [Install separately](/plugins/reference/volcengine#distribution)        |
-| `clawrouter`    | [clawrouter](/plugins/reference/clawrouter)               | Included in Aurotrone                                                    |
+| `aurorouter`    | [aurorouter](/plugins/reference/aurorouter)               | Included in Aurotrone                                                    |
 | `cli`           | [tts-local-cli](/plugins/reference/tts-local-cli)         | Included in Aurotrone                                                    |
 | `deepinfra`     | [deepinfra](/plugins/reference/deepinfra)                 | [Install separately](/plugins/reference/deepinfra#distribution)         |
 | `doubao`        | [volcengine](/plugins/reference/volcengine)               | [Install separately](/plugins/reference/volcengine#distribution)        |

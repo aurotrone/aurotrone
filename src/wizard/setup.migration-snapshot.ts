@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import { createReadStream } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isNotFoundPathError } from "@o/fs-safe/path";
+import { isNotFoundPathError } from "@aurotrone/fs-safe/path";
 import type { OConfig } from "../config/types.o.js";
 import { FILE_LOCK_TIMEOUT_ERROR_CODE, withFileLock } from "../infra/file-lock.js";
 import { pathExists } from "../infra/fs-safe.js";

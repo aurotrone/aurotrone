@@ -17,7 +17,7 @@ The `moonshot` plugin does not ship with Aurotrone; install it first.
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/moonshot-provider
+    aurotrone plugins install @aurotrone/moonshot-provider
     ```
 
     Installation applies to a running Gateway automatically; otherwise it takes effect

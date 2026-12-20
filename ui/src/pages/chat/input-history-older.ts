@@ -1,5 +1,5 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { sleepWithAbort } from "@o/retry";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sleepWithAbort } from "@aurotrone/retry";
 import { CHAT_MESSAGE_MAX_CHARS } from "../../../../packages/gateway-protocol/src/schema/chat-history-constants.js";
 import type { ApplicationGateway } from "../../app/gateway.ts";
 import { t } from "../../i18n/index.ts";

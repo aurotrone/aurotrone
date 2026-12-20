@@ -1,4 +1,4 @@
-import type { WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 
 type WorkboardCardLookupResult =
   | { card: WorkboardCard; error?: undefined; reason?: undefined }

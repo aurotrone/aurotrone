@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { collectDurableServiceEnvVars } from "../config/state-dir-dotenv.js";
 import type { OConfig } from "../config/types.o.js";
 import { hasConfiguredSecretInput } from "../config/types.secrets.js";

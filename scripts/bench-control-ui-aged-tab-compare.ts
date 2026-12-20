@@ -4,7 +4,7 @@ import { readFile, unlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { firefox, webkit, type Browser, type BrowserContext, type Page } from "playwright";
 import { expect } from "playwright/test";
 import { normalizeControlUiBuildInfo } from "../ui/src/build-info-normalizers.ts";
@@ -58,7 +58,7 @@ const { values } = parseArgs({
 if (!values["base-bundle"] || !values["head-bundle"]) {
   throw new Error("Provide --base-bundle and --head-bundle");
 }
-if (!path.resolve(values.output).startsWith("/Volumes/Clawstudio-Storage/")) {
+if (!path.resolve(values.output).startsWith("/Volumes/Aurostudio-Storage/")) {
   throw new Error("Output must be on the external SSD");
 }
 const output = createControlUiE2eArtifactDir("three-arm", values.output);

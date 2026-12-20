@@ -261,7 +261,7 @@ describe("runtime.llm.complete", () => {
     const runtimeContext = resolveContextEngineCapabilities({
       config: cfg,
       sessionKey: "agent:main:session:abc",
-      contextEnginePluginId: "lossless-claw",
+      contextEnginePluginId: "lossless-auro",
       purpose: "context-engine.compaction",
     });
 
@@ -411,12 +411,12 @@ describe("runtime.llm.complete", () => {
 
   it("matches allowlist entries for provider-qualified model ids without doubling the provider prefix", async () => {
     const runtimeContext = resolveContextEngineCapabilities({
-      config: configWithPluginPolicy("lossless-claw", {
+      config: configWithPluginPolicy("lossless-auro", {
         allowModelOverride: true,
         allowedModels: ["openrouter/gpt-5.4-mini"],
       }),
       sessionKey: "agent:main:session:abc",
-      contextEnginePluginId: "lossless-claw",
+      contextEnginePluginId: "lossless-auro",
       purpose: "context-engine.compaction",
     });
 
@@ -445,12 +445,12 @@ describe("runtime.llm.complete", () => {
 
   it("keeps context-engine attribution and host-derived policy inside plugin runtime scope", async () => {
     const runtimeContext = resolveContextEngineCapabilities({
-      config: configWithPluginPolicy("lossless-claw", {
+      config: configWithPluginPolicy("lossless-auro", {
         allowModelOverride: true,
         allowedModels: ["openai/gpt-5.4-mini"],
       }),
       sessionKey: "agent:main:session:abc",
-      contextEnginePluginId: "lossless-claw",
+      contextEnginePluginId: "lossless-auro",
       purpose: "context-engine.compaction",
     });
 

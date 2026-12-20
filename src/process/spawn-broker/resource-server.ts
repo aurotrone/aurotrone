@@ -2,7 +2,7 @@ import { EventEmitter } from "node:events";
 import { chmod, mkdir, rm } from "node:fs/promises";
 import { createServer } from "node:net";
 import { serialize } from "node:v8";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { throwCollectedErrors, throwSettledAggregate } from "../../infra/error-graph-internal.js";
 import { encodeNativeWorkerFailure } from "../../infra/worker-native-error.js";
 import type {

@@ -1,20 +1,20 @@
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 
 export function createEndpointKeyPin() {
   let key: string | undefined;
-  let clawId: string | undefined;
+  let auroId: string | undefined;
   return {
     retain(endpointKey: string, id: string | undefined) {
       key = endpointKey;
-      clawId = id;
+      auroId = id;
     },
-    read(record: StoredClaw | undefined): string | undefined {
+    read(record: StoredAuro | undefined): string | undefined {
       if (record?.binding) {
         key = record.binding.body.k_srv;
-        clawId = record.claw_id;
-      } else if (record && clawId && record.claw_id !== clawId) {
+        auroId = record.auro_id;
+      } else if (record && auroId && record.auro_id !== auroId) {
         key = undefined;
-        clawId = undefined;
+        auroId = undefined;
       }
       return key;
     },

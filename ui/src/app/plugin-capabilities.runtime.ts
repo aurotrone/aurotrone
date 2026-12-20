@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { PluginsUiDescriptorsResult } from "../../../packages/gateway-protocol/src/schema/plugins.js";
 import type { GatewayBrowserClient, GatewayEventFrame } from "../api/gateway.ts";
 import { canCallGatewayMethod } from "../lib/gateway-methods.ts";

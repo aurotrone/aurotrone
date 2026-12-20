@@ -1,7 +1,7 @@
 import {
   normalizeOptionalString,
   normalizeStringifiedOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { ErrorCodes, errorShape } from "../../packages/gateway-protocol/src/schema/error-codes.js";
 import { GENERATED_BUNDLED_CHANNEL_REGISTRATION } from "../channels/bundled-channel-registration.generated.js";
 import { listChatChannels } from "../channels/chat-meta.js";

@@ -7,7 +7,7 @@ import { readSessionEntryReadOnlyInWorker } from "../config/sessions/session-ent
 import type { OConfig } from "../config/types.o.js";
 import { root as fsSafeRoot } from "../infra/fs-safe.js";
 import { mapNestedStrings } from "../shared/map-nested-strings.js";
-import type { ClawHubCoordinate } from "./clawhub-source.js";
+import type { AuroHubCoordinate } from "./aurohub-source.js";
 import { digestTemplateBytes, digestTemplateValue } from "./digest.js";
 import { readTemplateManifestFile } from "./reader.js";
 import { MAX_MANAGED_FILE_BYTES } from "./source-limits.js";
@@ -137,7 +137,7 @@ export async function readTemplateMainSession(
 export async function isRetainedTemplateInitialization(
   config: OConfig,
   agentId: string,
-  source: ClawHubCoordinate,
+  source: AuroHubCoordinate,
   assertCurrent: () => void,
 ): Promise<boolean> {
   const pending = await readTemplateMainSession(config, agentId, assertCurrent);
@@ -151,7 +151,7 @@ export async function readRetainedTemplateInitialization(
   config: OConfig,
   agentId: string,
   workspace: string,
-  source: ClawHubCoordinate,
+  source: AuroHubCoordinate,
   assertCurrent: () => void,
 ) {
   const sessionKey = resolveAgentMainSessionKey({ cfg: config, agentId });

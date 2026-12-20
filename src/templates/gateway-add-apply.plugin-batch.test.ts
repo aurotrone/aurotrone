@@ -11,7 +11,7 @@ import { closeOStateDatabaseAsync } from "../state/o-state-db.js";
 import * as leaseAcquisition from "../state/o-state-lease-acquisition.js";
 import { withEnvAsync } from "../test-utils/env.js";
 import type { StatelessTemplateAddOptions } from "./add-stateless.js";
-import type { ClawHubTemplateTrust } from "./clawhub-source.js";
+import type { AuroHubTemplateTrust } from "./aurohub-source.js";
 import { applyTemplateAddForGateway } from "./gateway-add-apply.js";
 import type { TemplateAddPlan, TemplateReadResult } from "./types.js";
 
@@ -25,7 +25,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 // mock-isolation: The batch test supplies a fixed Template source instead of fetching one.
-vi.mock("./clawhub-source.js", () => ({ withResolvedClawHubSource: mocks.resolve }));
+vi.mock("./aurohub-source.js", () => ({ withResolvedAuroHubSource: mocks.resolve }));
 // mock-isolation: Planning outputs are fixed so this suite can exercise batch application only.
 vi.mock("./gateway-add-plan.js", () => ({
   buildGatewayTemplateAddPlan: mocks.build,
@@ -55,11 +55,11 @@ const persisted = { source: { packageRoot: "/tmp/template-cache" } } as Extract<
   TemplateReadResult,
   { ok: true }
 >;
-const trust: ClawHubTemplateTrust = {
+const trust: AuroHubTemplateTrust = {
   riskAcknowledgementRequired: false,
   trustRecord: {
-    clawhubTrustDisposition: "clean",
-    clawhubTrustCheckedAt: "2026-10-02T00:00:00.000Z",
+    aurohubTrustDisposition: "clean",
+    aurohubTrustCheckedAt: "2026-10-02T00:00:00.000Z",
   },
 };
 const plan = {
@@ -70,7 +70,7 @@ const plan = {
       kind: "package",
       details: {
         kind: "plugin",
-        source: "clawhub",
+        source: "aurohub",
         ref: "@fixture/plugin",
         version: "1",
         integrity: `sha256:${"a".repeat(64)}`,
@@ -100,7 +100,7 @@ beforeEach(() => {
     async (input: {
       run: (
         artifact: typeof source,
-        trust: ClawHubTemplateTrust,
+        trust: AuroHubTemplateTrust,
         persistSource: () => Promise<typeof persisted>,
       ) => Promise<unknown>;
     }) => ({ value: await input.run(source, trust, async () => persisted) }),
@@ -183,7 +183,7 @@ describe("Gateway Template Add activation policy", () => {
       );
       try {
         const result = await applyTemplateAddForGateway({
-          source: { packageName: "@o/workflow-operator", version: "1.0.0" },
+          source: { packageName: "@aurotrone/workflow-operator", version: "1.0.0" },
           planIntegrity: projection.planIntegrity,
           getPlanningContext: async () => ({ config, sourceMcpServers: {} }),
           policyConfig: { configPath: env.AUROTRONE_CONFIG_PATH, env },
@@ -227,7 +227,7 @@ describe("Gateway Template Add activation policy", () => {
       );
       await expect(
         applyTemplateAddForGateway({
-          source: { packageName: "@o/workflow-operator", version: "1.0.0" },
+          source: { packageName: "@aurotrone/workflow-operator", version: "1.0.0" },
           planIntegrity: projection.planIntegrity,
           getPlanningContext: async () => ({ config, sourceMcpServers: {} }),
           policyConfig: { configPath: env.AUROTRONE_CONFIG_PATH, env },

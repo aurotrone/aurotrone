@@ -1,10 +1,10 @@
 {
-  "name": "@o/tlon",
+  "name": "@aurotrone/tlon",
   "version": "2026.12.15",
   "description": "Aurotrone Tlon/Urbit channel plugin for chat workflows.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -15,7 +15,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "peerDependencies": {
@@ -115,8 +115,8 @@
       }
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/tlon",
-      "npmSpec": "@o/tlon",
+      "aurohubSpec": "aurohub:@aurotrone/tlon",
+      "npmSpec": "@aurotrone/tlon",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.4.10"
     },
@@ -128,7 +128,7 @@
     },
     "release": {
       "bundleRuntimeDependencies": false,
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

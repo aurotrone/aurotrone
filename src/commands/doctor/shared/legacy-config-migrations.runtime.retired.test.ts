@@ -478,7 +478,7 @@ it.each<[string, Record<string, unknown>, Record<string, unknown>, string?]>([
 it("moves a Lossless compaction provider to the context-engine slot before retiring it", () => {
   const raw = config({
     "agents.defaults.compaction": {
-      provider: "lossless-claw",
+      provider: "lossless-auro",
       model: "openai/gpt-5.4-mini",
       keepRecentTokens: 8_000,
     },
@@ -487,8 +487,8 @@ it("moves a Lossless compaction provider to the context-engine slot before retir
   expect(applyAll(raw).raw).toEqual(
     config({
       "agents.defaults.compaction": { keepRecentTokens: 8_000 },
-      "plugins.slots.contextEngine": "lossless-claw",
-      "plugins.entries.lossless-claw": {
+      "plugins.slots.contextEngine": "lossless-auro",
+      "plugins.entries.lossless-auro": {
         enabled: true,
         config: { summaryModel: "openai/gpt-5.4-mini" },
         llm: { allowModelOverride: true, allowedModels: ["openai/gpt-5.4-mini"] },
@@ -499,32 +499,32 @@ it("moves a Lossless compaction provider to the context-engine slot before retir
 
 it("keeps an explicitly disabled Lossless plugin disabled when retiring its compaction provider", () => {
   const raw = config({
-    "agents.defaults.compaction": { provider: "lossless-claw", keepRecentTokens: 8_000 },
-    "plugins.entries.lossless-claw": { enabled: false },
+    "agents.defaults.compaction": { provider: "lossless-auro", keepRecentTokens: 8_000 },
+    "plugins.entries.lossless-auro": { enabled: false },
   });
   const { raw: migrated, changes } = applyAll(raw);
   expect(migrated).toEqual(
     config({
       "agents.defaults.compaction": { keepRecentTokens: 8_000 },
-      "plugins.entries.lossless-claw": { enabled: false },
+      "plugins.entries.lossless-auro": { enabled: false },
     }),
   );
   expect(changes).toContain(
-    "Left plugins.entries.lossless-claw disabled; the legacy Lossless compaction provider was not applied.",
+    "Left plugins.entries.lossless-auro disabled; the legacy Lossless compaction provider was not applied.",
   );
 });
 
 it("keeps an explicit Lossless model override denial when retiring its compaction model", () => {
   const raw = config({
-    "agents.defaults.compaction": { provider: "lossless-claw", model: "openai/gpt-5.4-mini" },
-    "plugins.entries.lossless-claw": { llm: { allowModelOverride: false } },
+    "agents.defaults.compaction": { provider: "lossless-auro", model: "openai/gpt-5.4-mini" },
+    "plugins.entries.lossless-auro": { llm: { allowModelOverride: false } },
   });
   const { raw: migrated, changes } = applyAll(raw);
   expect(migrated).toEqual(
     config({
       "agents.defaults.compaction": {},
-      "plugins.slots.contextEngine": "lossless-claw",
-      "plugins.entries.lossless-claw": {
+      "plugins.slots.contextEngine": "lossless-auro",
+      "plugins.entries.lossless-auro": {
         enabled: true,
         config: {},
         llm: { allowModelOverride: false },
@@ -532,6 +532,6 @@ it("keeps an explicit Lossless model override denial when retiring its compactio
     }),
   );
   expect(changes).toContain(
-    'Left plugins.entries.lossless-claw.llm.allowModelOverride false; the legacy Lossless compaction model "openai/gpt-5.4-mini" was not applied.',
+    'Left plugins.entries.lossless-auro.llm.allowModelOverride false; the legacy Lossless compaction model "openai/gpt-5.4-mini" was not applied.',
   );
 });

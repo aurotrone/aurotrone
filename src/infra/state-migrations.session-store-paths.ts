@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
-import { isWithinDir, safeStatSync } from "@o/fs-safe/path";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
+import { isWithinDir, safeStatSync } from "@aurotrone/fs-safe/path";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { resolveStateDir } from "../config/paths.js";
 import { resolveAgentsDirFromSessionStorePath } from "../config/sessions/paths.js";
 import {

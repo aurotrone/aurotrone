@@ -4,7 +4,7 @@ import { parseStrictNonNegativeInteger } from "o/plugin-sdk/number-runtime";
 import { logVerbose } from "o/plugin-sdk/runtime-env";
 import { normalizeLowercaseStringOrEmpty } from "o/plugin-sdk/string-coerce-runtime";
 import { convertMarkdownTables } from "o/plugin-sdk/text-chunking";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { resolveFeishuRuntimeAccount } from "./accounts.js";
 import { assertFeishuApiSuccess } from "./api-response.js";
 import { resolveFeishuSenderName } from "./bot-sender-name.js";
@@ -212,7 +212,7 @@ function parseFeishuMessageItem(
 }
 
 export async function getMessageFeishu(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   messageId: string;
   accountId?: string;
 }): Promise<FeishuMessageInfo | null> {
@@ -272,7 +272,7 @@ type FeishuThreadMessageInfo = Pick<
 >;
 
 export async function listFeishuThreadMessages(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   threadId: string;
   currentMessageId?: string;
   rootMessageId?: string;
@@ -351,7 +351,7 @@ export async function listFeishuThreadMessages(params: {
 }
 
 type SendFeishuMessageParams = {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   to: string;
   text: string;
   /** @internal */
@@ -407,7 +407,7 @@ export async function sendCardFeishu(params: SendFeishuCardParams): Promise<Feis
 }
 
 export async function editMessageFeishu(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   messageId: string;
   text?: string;
   card?: Record<string, unknown>;

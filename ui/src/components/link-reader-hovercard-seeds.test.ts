@@ -10,7 +10,7 @@ import { LinkReaderHovercardProvider } from "./link-reader-hovercard.ts";
 
 const TAG = `test-github-seeded-hovercard-${crypto.randomUUID()}`;
 customElements.define(TAG, class extends LinkReaderHovercardProvider {});
-const PR_HREF = "https://github.com/o/o/pull/99815";
+const PR_HREF = "https://github.com/aurotrone/aurotrone/pull/99815";
 const seed: ControlUiLinkReaderPreview = {
   url: PR_HREF,
   subtitle: "o/o #99815",
@@ -252,7 +252,7 @@ describe("GitHub hovercards with authorized session details", () => {
     expect(hovercard()?.querySelectorAll(".link-reader-hovercard__metric")).toHaveLength(0);
     leave(anchor);
     await vi.advanceTimersByTimeAsync(120);
-    anchor.href = "https://github.com/o/o/pull/99816";
+    anchor.href = "https://github.com/aurotrone/aurotrone/pull/99816";
     await hover(anchor);
     expect(client.request).toHaveBeenCalledTimes(2);
     expect(hovercard()).toBeNull();

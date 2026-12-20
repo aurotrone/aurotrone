@@ -1,5 +1,5 @@
-import type { SessionProjectionRun } from "@o/gateway-client/browser";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+import type { SessionProjectionRun } from "@aurotrone/gateway-client/browser";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { extractText } from "../../lib/chat/message-extract.ts";
 import { isHiddenAssistantStreamText } from "../../lib/chat/message-visibility.ts";
 import type { ChatHistoryResult } from "./chat-history-snapshot.ts";

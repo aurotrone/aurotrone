@@ -14,8 +14,8 @@ Lobster workflow tool plugin for typed pipelines and resumable approvals.
 
 ## Distribution
 
-- Package: `@o/lobster`
-- Install route: npm or ClawHub: `@o/lobster`
+- Package: `@aurotrone/lobster-plugin`
+- Install route: npm or AuroHub: `@aurotrone/lobster-plugin`
 
 ## Surface
 

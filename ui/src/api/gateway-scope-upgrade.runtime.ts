@@ -1,5 +1,5 @@
-import type { GatewayProtocolRequestOptions } from "@o/gateway-client/browser";
-import { GatewayScopeUpgrade } from "@o/gateway-client/scope-upgrade";
+import type { GatewayProtocolRequestOptions } from "@aurotrone/gateway-client/browser";
+import { GatewayScopeUpgrade } from "@aurotrone/gateway-client/scope-upgrade";
 import {
   clearDeviceAuthToken,
   loadDeviceAuthToken,

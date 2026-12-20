@@ -328,7 +328,7 @@ describe("setDefaultAgent", () => {
 describe("agent creation", () => {
   it("reports a failed creation and removes only its pending row", async () => {
     const message = "Provider rejected credentials";
-    const roster = { defaultId: "main", agents: [{ id: "main", name: "Molty" }] };
+    const roster = { defaultId: "main", agents: [{ id: "main", name: "Auro" }] };
     const request = vi
       .fn<TestRequest>()
       .mockResolvedValueOnce(roster)
@@ -350,7 +350,7 @@ describe("agent creation", () => {
   it("shows a pending agent immediately and publishes the verified receipt without another roster read", async () => {
     const creation = deferred<unknown>();
     const roster = makeBootRoster({
-      agents: [{ id: "main", name: "Molty" }],
+      agents: [{ id: "main", name: "Auro" }],
     });
     const request = vi
       .fn<TestRequest>()
@@ -415,7 +415,7 @@ describe("agent creation", () => {
   it("recovers a disconnected creation receipt without dispatching another attempt", async () => {
     const creation = deferred<unknown>();
     const creationStarted = deferred();
-    const roster = { defaultId: "main", agents: [{ id: "main", name: "Molty" }] };
+    const roster = { defaultId: "main", agents: [{ id: "main", name: "Auro" }] };
     const request = vi
       .fn<TestRequest>()
       .mockResolvedValueOnce(roster)

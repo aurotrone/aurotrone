@@ -77,9 +77,9 @@ complete_prepare_push "$2" "$3" "$4" "$4" "$2"
     "config",
     "--add",
     `url.${f.repo}.insteadOf`,
-    "https://github.com/o/o.git",
+    "https://github.com/aurotrone/aurotrone.git",
   );
-  f.git(f.repo, "remote", "set-url", "origin", "https://github.com/o/o.git");
+  f.git(f.repo, "remote", "set-url", "origin", "https://github.com/aurotrone/aurotrone.git");
   f.git(f.repo, "fetch", "-q", "origin", "main");
   const review = f.prepGit("hash-object", "--no-filters", f.local("correction-review.json"));
   const values = {
@@ -311,8 +311,8 @@ function reviewSuccessor(
   selector: "--ready-review" | "--incoming-review",
 ) {
   const current = f.git(f.repo, "rev-parse", "HEAD");
-  f.git(f.repo, "config", `url.${f.repo}.insteadOf`, "https://github.com/o/o.git");
-  f.git(f.repo, "remote", "set-url", "origin", "https://github.com/o/o.git");
+  f.git(f.repo, "config", `url.${f.repo}.insteadOf`, "https://github.com/aurotrone/aurotrone.git");
+  f.git(f.repo, "remote", "set-url", "origin", "https://github.com/aurotrone/aurotrone.git");
   f.git(f.repo, "fetch", "-q", "origin", "main");
   const review = f.prepGit("hash-object", "--no-filters", f.local("review.json"));
   const args = [

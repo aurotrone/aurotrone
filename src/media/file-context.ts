@@ -1,5 +1,5 @@
-import { sanitizeUntrustedFileName } from "@o/fs-safe/advanced";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { sanitizeUntrustedFileName } from "@aurotrone/fs-safe/advanced";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { escapeXml } from "../shared/xml.js";
 
 export function renderFileContextBlock(params: {

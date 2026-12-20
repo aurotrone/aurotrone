@@ -1,4 +1,4 @@
-import type { LogsTailResult } from "@o/gateway-protocol";
+import type { LogsTailResult } from "@aurotrone/gateway-protocol";
 import type { Page } from "playwright";
 import { pathForRoute } from "../../ui/src/app-route-paths.ts";
 import type { MockGatewayControls } from "../../ui/src/test-helpers/control-ui-e2e-contract.ts";

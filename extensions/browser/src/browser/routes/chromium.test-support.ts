@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { Page } from "playwright-core";
 import { afterEach } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../../test-support.js";

@@ -1,9 +1,9 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { writeTextAtomic } from "@o/fs-safe/atomic";
-import { hasNodeErrorCode } from "@o/fs-safe/path";
-import { sha256HexPrefixCore } from "@o/normalization-core/node-crypto";
+import { writeTextAtomic } from "@aurotrone/fs-safe/atomic";
+import { hasNodeErrorCode } from "@aurotrone/fs-safe/path";
+import { sha256HexPrefixCore } from "@aurotrone/normalization-core/node-crypto";
 import { resolveAgentConfig } from "../agents/agent-scope-config.js";
 import { resolveAgentWorkspaceDir, resolveDefaultAgentId } from "../agents/agent-scope.js";
 import { cloneConfigWithResolutionFacts } from "../config/resolution-facts.js";

@@ -1,22 +1,22 @@
 {
-  "name": "@o/baseten-provider",
+  "name": "@aurotrone/baseten-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Baseten provider plugin.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/baseten-provider",
-      "npmSpec": "@o/baseten-provider",
+      "aurohubSpec": "aurohub:@aurotrone/baseten-provider",
+      "npmSpec": "@aurotrone/baseten-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.7.2"
     },
@@ -28,7 +28,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

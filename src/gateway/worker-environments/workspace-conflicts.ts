@@ -1,4 +1,4 @@
-import { asOptionalRecord as readRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export type WorkerWorkspaceResultConflict = {
   paths: string[];

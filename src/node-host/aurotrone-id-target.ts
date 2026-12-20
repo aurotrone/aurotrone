@@ -1,13 +1,13 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   clampFreshnessState,
-  isClawId,
+  isAuroId,
   isEd25519PublicKey,
   isKeyFingerprint,
   isNodeDiscoveryOrigin,
   parseStatement,
   type BindingEvidence,
-  type ClawPin,
+  type AuroPin,
   type FreshnessState,
   sameGeneration,
 } from "../../packages/o-id-protocol/src/index.js";
@@ -16,7 +16,7 @@ import { parseNodeV2Target, type NodeV2Target } from "./o-id-v2-target.js";
 export type NodeV1Target = {
   v?: never;
   hostname: string;
-  pin: ClawPin & { claw_id: string };
+  pin: AuroPin & { auro_id: string };
   evidence: BindingEvidence;
   relayUrl: string;
   discoveryUrl: string;
@@ -55,7 +55,7 @@ export function parseSavedNodeHostOIdTarget(value: unknown): SavedNodeHostOIdTar
     typeof value.hostname !== "string" ||
     !value.hostname ||
     !isRecord(value.pin) ||
-    !isClawId(value.pin.claw_id) ||
+    !isAuroId(value.pin.auro_id) ||
     !isKeyFingerprint(value.pin.root_fp) ||
     typeof value.pin.binding_seq !== "number" ||
     !Number.isSafeInteger(value.pin.binding_seq) ||
@@ -75,12 +75,12 @@ export function parseSavedNodeHostOIdTarget(value: unknown): SavedNodeHostOIdTar
   let freshness: FreshnessState | undefined;
   if (value.freshness !== undefined) {
     const stored = value.freshness;
-    if (!isRecord(stored) || stored.claw_id !== value.pin.claw_id) {
+    if (!isRecord(stored) || stored.auro_id !== value.pin.auro_id) {
       throw new Error("invalid Aurotrone ID node freshness state");
     }
     const marker = stored.snapshot;
     if (marker === null) {
-      freshness = { claw_id: stored.claw_id, snapshot: null };
+      freshness = { auro_id: stored.auro_id, snapshot: null };
     } else {
       if (
         !isRecord(marker) ||
@@ -92,7 +92,7 @@ export function parseSavedNodeHostOIdTarget(value: unknown): SavedNodeHostOIdTar
         throw new Error("invalid Aurotrone ID node freshness state");
       }
       freshness = {
-        claw_id: stored.claw_id,
+        auro_id: stored.auro_id,
         snapshot: {
           seq: marker.seq,
           issued_at: marker.issued_at,
@@ -109,7 +109,7 @@ export function parseSavedNodeHostOIdTarget(value: unknown): SavedNodeHostOIdTar
   if (
     !binding.ok ||
     binding.statement.body.binding_seq !== value.pin.binding_seq ||
-    binding.statement.body.claw_id !== value.pin.claw_id ||
+    binding.statement.body.auro_id !== value.pin.auro_id ||
     binding.statement.body.hostname !== value.hostname ||
     (value.pin.k_gw !== undefined && binding.statement.body.k_gw !== value.pin.k_gw)
   ) {
@@ -118,7 +118,7 @@ export function parseSavedNodeHostOIdTarget(value: unknown): SavedNodeHostOIdTar
   return {
     hostname: value.hostname,
     pin: {
-      claw_id: value.pin.claw_id,
+      auro_id: value.pin.auro_id,
       root_fp: value.pin.root_fp,
       binding_seq: value.pin.binding_seq,
       ...(value.pin.k_gw !== undefined ? { k_gw: value.pin.k_gw } : {}),
@@ -164,7 +164,7 @@ export function sameNodeHostOIdIdentity(
       a.v === 2 &&
       b.v === 2 &&
       a.hostname === b.hostname &&
-      a.clawId === b.clawId &&
+      a.auroId === b.auroId &&
       sameGeneration(a, b) &&
       a.bindingDigest === b.bindingDigest &&
       a.inviteId === b.inviteId &&
@@ -176,7 +176,7 @@ export function sameNodeHostOIdIdentity(
     );
   }
   return (
-    a.hostname === b.hostname && a.pin.claw_id === b.pin.claw_id && a.pin.root_fp === b.pin.root_fp
+    a.hostname === b.hostname && a.pin.auro_id === b.pin.auro_id && a.pin.root_fp === b.pin.root_fp
   );
 }
 

@@ -1,4 +1,4 @@
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { SessionStoreMigrationRequiredError } from "./migration-required.js";
 import type { SessionEntry } from "./types.js";
 

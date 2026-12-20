@@ -13,7 +13,7 @@ import {
 
 const start: SasStart = {
   request_id: "0f".repeat(16),
-  claw_id: "c1".repeat(16),
+  auro_id: "c1".repeat(16),
   device_pub: `ed25519:${"11".repeat(32)}`,
   peer_key: `iroh:${"22".repeat(32)}`,
   label: "new phone",

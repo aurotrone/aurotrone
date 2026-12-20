@@ -136,15 +136,15 @@ it("keeps numeric shortcuts functional without visible keycaps", async () => {
 it("finds only the routed Opus when searching by provider and partial model name", async () => {
   const { params, update, open } = mountPicker();
   const id = "anthropic/claude-opus-5";
-  const routed = `clawrouter/${id}`;
+  const routed = `aurorouter/${id}`;
   params.modelOptions = [
-    modelOption("clawrouter", id, { label: "Claude Opus" }),
+    modelOption("aurorouter", id, { label: "Claude Opus" }),
     modelOption("anthropic", "claude-opus-5", { label: "Claude Opus" }),
-    modelOption("clawrouter", "google/gemini", { label: "Gemini" }),
+    modelOption("aurorouter", "google/gemini", { label: "Gemini" }),
   ];
   update();
   await open();
-  await page.getByRole("combobox", { name: "Search models" }).fill("clawrouter opu");
+  await page.getByRole("combobox", { name: "Search models" }).fill("aurorouter opu");
   expect(
     Array.from(
       container.querySelectorAll<HTMLElement>("[data-chat-model-option]"),
@@ -159,7 +159,7 @@ it("centers provider icons with their model labels in search results", async () 
   const { params, update, open, picker } = mountPicker();
   params.modelOptions = [
     modelOption("openai", "sol", { label: "Example Sol" }),
-    modelOption("clawrouter", "astra", { label: "Example Astra" }),
+    modelOption("aurorouter", "astra", { label: "Example Astra" }),
   ];
   params.selectedModelValue = "openai/sol";
   update();
@@ -167,7 +167,7 @@ it("centers provider icons with their model labels in search results", async () 
   await page.getByRole("combobox", { name: "Search models" }).fill("Example");
   const pickerSurface = picker.querySelector<HTMLElement>(".chat-picker-overlay")!;
   await Promise.all(pickerSurface.getAnimations().map((animation) => animation.finished));
-  for (const value of ["openai/sol", "clawrouter/astra"]) {
+  for (const value of ["openai/sol", "aurorouter/astra"]) {
     const row = option(value);
     const icon = row.querySelector<HTMLElement>(".provider-brand-icon")!.getBoundingClientRect();
     const label = row.querySelector<HTMLElement>(".chat-controls__model-option-name")!;

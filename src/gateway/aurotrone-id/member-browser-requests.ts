@@ -1,19 +1,19 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   isMemberBrowserRequestPayload,
   MEMBER_BROWSER_REQUEST_TTL_SECONDS,
   type MailboxMessage,
 } from "../../../packages/o-id-protocol/src/index.js";
 import type { AuthorityAccepted, AuthorityRefusal } from "./authority-result.js";
-import type { MemberBrowserRequestState, StoredClaw } from "./claw-store.js";
+import type { MemberBrowserRequestState, StoredAuro } from "./auro-store.js";
 
 const REQUESTS_PER_WINDOW = 3;
 
 export function retainBrowserRequests(
-  record: StoredClaw,
+  record: StoredAuro,
   now: number,
-  previous?: StoredClaw,
-): StoredClaw {
+  previous?: StoredAuro,
+): StoredAuro {
   const requests = record.member_browser_requests;
   if (!requests) {
     return record;
@@ -54,17 +54,17 @@ export function retainBrowserRequests(
 }
 
 function applyMemberBrowserRequest(
-  current: StoredClaw | undefined,
+  current: StoredAuro | undefined,
   message: MailboxMessage,
   now: number,
-): StoredClaw | AuthorityRefusal {
+): StoredAuro | AuthorityRefusal {
   const payload = message.payload;
   const refuse = (code: string, detail: string): AuthorityRefusal => ({ ok: false, code, detail });
   if (!isMemberBrowserRequestPayload(payload) || message.to !== "gateway") {
     return refuse("malformed", "invalid member browser request");
   }
-  if (!current?.authority || message.claw_id !== current.claw_id) {
-    return refuse("wrong_claw", "member browser request is not for this claw");
+  if (!current?.authority || message.auro_id !== current.auro_id) {
+    return refuse("wrong_auro", "member browser request is not for this auro");
   }
   const accountId = payload.member_account_id;
   if (
@@ -155,8 +155,8 @@ function applyMemberBrowserRequest(
 
 export function createBrowserRequestHandler(owner: {
   serialize: <T>(work: () => Promise<T>) => Promise<T>;
-  load: () => Promise<StoredClaw | undefined>;
-  commit: (record: StoredClaw) => Promise<void>;
+  load: () => Promise<StoredAuro | undefined>;
+  commit: (record: StoredAuro) => Promise<void>;
 }) {
   return (message: MailboxMessage): Promise<AuthorityAccepted | AuthorityRefusal> =>
     owner.serialize(async () => {
@@ -173,7 +173,7 @@ export function createBrowserRequestHandler(owner: {
 }
 
 export function listMemberBrowserRequests(
-  record: StoredClaw | undefined,
+  record: StoredAuro | undefined,
   members: Array<{ accountId: string; displayName: string | null; email: string | null }>,
   now: number,
 ) {

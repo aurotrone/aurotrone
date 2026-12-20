@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import JSON5 from "json5";
 import { afterEach, expect, it, vi } from "vitest";
 import {

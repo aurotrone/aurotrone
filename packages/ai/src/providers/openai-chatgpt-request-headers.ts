@@ -1,5 +1,5 @@
 import type * as NodeOs from "node:os";
-import { omitNullRequestHeaders, type ModelRequestHeaders } from "@o/llm-core";
+import { omitNullRequestHeaders, type ModelRequestHeaders } from "@aurotrone/llm-core";
 import { mergeTransportHeaders } from "../transports/transport-stream-shared.js";
 
 function loadNodeOs(): typeof NodeOs | null {

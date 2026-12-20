@@ -1,4 +1,4 @@
-import type { SessionAcpMeta } from "@o/acp-core/types";
+import type { SessionAcpMeta } from "@aurotrone/acp-core/types";
 import { expect, it } from "vitest";
 import { resolveAgentRuntimeLabel } from "./agent-runtime-label.js";
 

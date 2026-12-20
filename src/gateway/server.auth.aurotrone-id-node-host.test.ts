@@ -4,7 +4,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { Duplex } from "node:stream";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { parseUnixGatewayUrl } from "../../packages/gateway-client/src/unix-target.js";
 import { WebSocketServer, type WebSocket } from "../../packages/gateway-client/src/websocket.js";
@@ -207,7 +207,7 @@ describe.skipIf(!hasBinding)("native Aurotrone ID node transport", () => {
     const snapshot = await signStatement(
       "MembershipSnapshot",
       {
-        claw_id: binding.body.claw_id,
+        auro_id: binding.body.auro_id,
         seq: 1,
         binding_seq: binding.body.binding_seq,
         owner_devices: [],
@@ -238,14 +238,14 @@ describe.skipIf(!hasBinding)("native Aurotrone ID node transport", () => {
               throw new Error("invalid node Discovery signature");
             }
             expect(signature.keyid).toBe(formatEd25519PublicKey(nodeSigner.publicKey));
-            expect(req.url).toBe(`/v1/claws/${binding.body.claw_id}/node/descriptor`);
+            expect(req.url).toBe(`/v1/auros/${binding.body.auro_id}/node/descriptor`);
             expect(req.headers.authorization).toBeUndefined();
             res.setHeader("content-type", "application/json");
             res.end(
               JSON.stringify({
                 descriptor: {
                   v: 1,
-                  claw_id: binding.body.claw_id,
+                  auro_id: binding.body.auro_id,
                   transport: "iroh",
                   relay_url: "http://127.0.0.1:9/",
                   root_pub: world.rootPub,
@@ -266,7 +266,7 @@ describe.skipIf(!hasBinding)("native Aurotrone ID node transport", () => {
       relayUrl: "http://127.0.0.1:9/",
       discoveryUrl: `http://127.0.0.1:${discovery.claim.port}`,
       pin: {
-        claw_id: binding.body.claw_id,
+        auro_id: binding.body.auro_id,
         root_fp: await fingerprint(world.rootPub),
         binding_seq: 1,
       },

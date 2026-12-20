@@ -1,5 +1,5 @@
 import net from "node:net";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { mockIpv4OnlyLocalhostLookup } from "../../test/helpers/loopback-dns.js";
 import { NODE_WORKER_PORTAL_STREAM_COMMAND } from "../infra/node-commands.js";

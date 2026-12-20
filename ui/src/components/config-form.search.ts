@@ -1,6 +1,6 @@
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { indexFirstByKey } from "../../../src/shared/dedupe-by-key.ts";
 import { foldSearchCase } from "../../../src/shared/search-case.js";
 import type { ConfigUiHints } from "../api/types.ts";

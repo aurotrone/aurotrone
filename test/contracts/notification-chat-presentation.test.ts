@@ -7,7 +7,7 @@ import { renderPresentationForDelivery } from "../../src/channels/plugins/outbou
 import type { OConfig } from "../../src/config/types.o.js";
 import { buildNotificationChatPayload } from "../../src/gateway/notification-presentation.js";
 
-const URL = "https://claw.example/chat/research/thread%2E1";
+const URL = "https://auro.example/chat/research/thread%2E1";
 const payload = buildNotificationChatPayload({
   copy: {
     title: "Fix login redirect",
@@ -85,14 +85,14 @@ describe("notification chat payload across channels", () => {
   it("encodes link delimiters in title URLs for Slack and Discord", async () => {
     const tricky = buildNotificationChatPayload({
       copy: { title: "Notice", body: "Body." },
-      url: "https://claw.example/a|b>c",
+      url: "https://auro.example/a|b>c",
     });
     const slack = JSON.stringify((await deliverThroughSlack(tricky)).channelData?.slack);
-    expect(slack).toContain("*<https://claw.example/a%7Cb%3Ec|Notice>*");
+    expect(slack).toContain("*<https://auro.example/a%7Cb%3Ec|Notice>*");
     const discord = JSON.stringify(
       (await deliverThrough(discordPlugin.outbound, tricky)).channelData,
     );
-    expect(discord).toContain("**[Notice](<https://claw.example/a|b%3Ec>)**");
+    expect(discord).toContain("**[Notice](<https://auro.example/a|b%3Ec>)**");
   });
 
   it("renders Telegram text with a bold linked title and no buttons", async () => {

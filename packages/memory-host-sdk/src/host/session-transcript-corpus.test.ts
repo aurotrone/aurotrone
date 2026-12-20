@@ -4,7 +4,7 @@ import path from "node:path";
 import { StatementSync } from "node:sqlite";
 import { deserialize } from "node:v8";
 import { Worker } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   clearRuntimeConfigSnapshot,
   setRuntimeConfigSnapshot,

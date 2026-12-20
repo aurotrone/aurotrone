@@ -1,4 +1,4 @@
-import { isWorkerIdleForPressure } from "@o/worker-runtime";
+import { isWorkerIdleForPressure } from "@aurotrone/worker-runtime";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import type { SpawnBrokerHost } from "../process/spawn-broker/host.js";
 import { runInDetachedAsyncContext } from "../shared/detached-async-context.js";

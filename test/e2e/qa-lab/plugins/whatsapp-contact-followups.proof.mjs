@@ -62,7 +62,7 @@ const hook = registerHooks({
     };
   },
 });
-const { startWhatsAppServer } = await import("@o/crabline");
+const { startWhatsAppServer } = await import("@aurotrone/crabline");
 hook.deregister();
 assert(installed);
 const selfJid = "15550000000@s.whatsapp.net";

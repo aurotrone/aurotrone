@@ -4,7 +4,7 @@ import type { Runtime } from "node:inspector";
 import { Session } from "node:inspector/promises";
 import { performance } from "node:perf_hooks";
 import { workerData, type MessagePort } from "node:worker_threads";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import type { StallProfileSnapshot } from "./diagnostic-stall-profile.js";
 
 // SAFETY: createStallKernelRecorder is the sole launcher and owns this transferred payload.

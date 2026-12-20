@@ -1,6 +1,6 @@
-import { stableStringify } from "@o/normalization-core";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { formatCommandErrorForUser } from "../../process/command-error.js";
 import {
   CONTEXT_OVERFLOW_ERROR_MESSAGE,

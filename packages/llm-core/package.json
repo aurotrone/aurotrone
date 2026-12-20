@@ -1,5 +1,5 @@
 {
-  "name": "@o/llm-core",
+  "name": "@aurotrone/llm-core",
   "version": "0.0.0-private",
   "private": true,
   "files": [
@@ -41,7 +41,7 @@
     }
   },
   "dependencies": {
-    "@o/normalization-core": "workspace:*",
+    "@aurotrone/normalization-core": "workspace:*",
     "typebox": "1.4.5"
   }
 }

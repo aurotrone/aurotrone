@@ -9,7 +9,7 @@ export function normalizeTranscriptForMatch(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
 }
 
-export const AUROTRONE_LIVE_TRANSCRIPT_MARKER_RE = /open(?:claw|cl|flaw|clar|core)/;
+export const AUROTRONE_LIVE_TRANSCRIPT_MARKER_RE = /open(?:auro|cl|flaw|clar|core)/;
 
 export function expectOLiveTranscriptMarker(value: string): void {
   expect(normalizeTranscriptForMatch(value)).toMatch(AUROTRONE_LIVE_TRANSCRIPT_MARKER_RE);

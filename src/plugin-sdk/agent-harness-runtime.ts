@@ -513,7 +513,7 @@ export async function detectAndLoadAgentHarnessPromptImages(params: {
   ] = await Promise.all([
     import("../agents/image-sanitization.js"),
     import("../agents/embedded-agent-runner/run/images.js"),
-    import("@o/media-core/constants"),
+    import("@aurotrone/media-core/constants"),
     import("../media/session-media-local-roots.js"),
   ]);
 

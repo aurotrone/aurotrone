@@ -1,5 +1,5 @@
-import type { SessionTreeEntry } from "@o/agent-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { SessionTreeEntry } from "@aurotrone/agent-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { BACKGROUND_RESULT_PLACEMENT_CUSTOM_TYPE } from "../../../packages/agent-core/src/harness/session/background-result-placement.js";
 import {
   isSyntheticMissingToolResult,

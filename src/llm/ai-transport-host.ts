@@ -1,5 +1,5 @@
-import { configureAiTransportHost, getDefaultAiTransportHost } from "@o/ai";
-import { configureProviderErrorRedactor } from "@o/ai/diagnostics";
+import { configureAiTransportHost, getDefaultAiTransportHost } from "@aurotrone/ai";
+import { configureProviderErrorRedactor } from "@aurotrone/ai/diagnostics";
 import { isLocalGenerationModel } from "../agents/model-provider-local.js";
 import { getModelProviderLocalService } from "../agents/provider-local-service.js";
 import { getModelProviderRequestTransport } from "../agents/provider-request-config.js";

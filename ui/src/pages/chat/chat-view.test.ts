@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createComponent, createSignal } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
@@ -2169,7 +2169,7 @@ describe("chat attachment picker", () => {
     );
 
     const withComment = renderChatView({
-      assistantName: "Roboclaw",
+      assistantName: "Roboauro",
       attachments: [
         {
           id: "comment",
@@ -2186,7 +2186,7 @@ describe("chat attachment picker", () => {
       ],
     });
     expect(withComment.querySelector("textarea")?.getAttribute("placeholder")).toBe(
-      t("chat.composer.placeholder", { name: "Roboclaw" }),
+      t("chat.composer.placeholder", { name: "Roboauro" }),
     );
   });
 

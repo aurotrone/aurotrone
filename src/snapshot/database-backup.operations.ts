@@ -1,7 +1,7 @@
 import fs, { type FileHandle } from "node:fs/promises";
 import path from "node:path";
-import { withTempWorkspace } from "@o/fs-safe/temp";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { withTempWorkspace } from "@aurotrone/fs-safe/temp";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Client } from "pg";
 import type { OConfig } from "../config/types.o.js";
 import { getScopedDatabaseEngineSelection } from "../infra/database-engine/context.js";

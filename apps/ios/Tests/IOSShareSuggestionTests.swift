@@ -49,17 +49,17 @@ final class IOSShareSuggestionTests: XCTestCase {
     func testShareRecentSessionsKeepNamedConversationsNewestFirst() throws {
         let json = #"""
         [
-          {"key":"agent:molty:ios-old","label":"Lisbon trip","updatedAt":10},
-          {"key":"agent:molty:main","updatedAt":30},
-          {"key":"agent:molty:subagent:worker","label":"Worker","updatedAt":40},
-          {"key":"agent:molty:ios-unnamed","updatedAt":35},
-          {"key":"agent:molty:dashboard:child","label":"Child research","parentSessionKey":"agent:molty:ios-new","updatedAt":50},
-          {"key":"agent:molty:ios-spawned","label":"Spawned helper","spawnedBy":"agent:molty:main","updatedAt":45},
-          {"key":"agent:molty:ios-new","label":"Balcony garden","updatedAt":20}
+          {"key":"agent:auro:ios-old","label":"Lisbon trip","updatedAt":10},
+          {"key":"agent:auro:main","updatedAt":30},
+          {"key":"agent:auro:subagent:worker","label":"Worker","updatedAt":40},
+          {"key":"agent:auro:ios-unnamed","updatedAt":35},
+          {"key":"agent:auro:dashboard:child","label":"Child research","parentSessionKey":"agent:auro:ios-new","updatedAt":50},
+          {"key":"agent:auro:ios-spawned","label":"Spawned helper","spawnedBy":"agent:auro:main","updatedAt":45},
+          {"key":"agent:auro:ios-new","label":"Balcony garden","updatedAt":20}
         ]
         """#
         let entries = try JSONDecoder().decode([OChatSessionEntry].self, from: Data(json.utf8))
-        let sessions = NodeAppModel.shareRecentSessions(from: entries, mainSessionKey: "main", agentID: "molty")
+        let sessions = NodeAppModel.shareRecentSessions(from: entries, mainSessionKey: "main", agentID: "auro")
         XCTAssertEqual(sessions.map(\.title), ["Main chat", "Balcony garden", "Lisbon trip"])
         // Home keeps the relay's key form so the sheet shows it once.
         XCTAssertEqual(sessions.first?.sessionKey, "main")
@@ -69,12 +69,12 @@ final class IOSShareSuggestionTests: XCTestCase {
     func testShareRecentSessionsOfferConversationsTitledOnlyByTheGateway() throws {
         let json = #"""
         [
-          {"key":"agent:molty:ios-derived","derivedTitle":"Plan the Lisbon trip","updatedAt":20},
-          {"key":"agent:molty:ios-untitled","updatedAt":30}
+          {"key":"agent:auro:ios-derived","derivedTitle":"Plan the Lisbon trip","updatedAt":20},
+          {"key":"agent:auro:ios-untitled","updatedAt":30}
         ]
         """#
         let entries = try JSONDecoder().decode([OChatSessionEntry].self, from: Data(json.utf8))
-        let sessions = NodeAppModel.shareRecentSessions(from: entries, mainSessionKey: "main", agentID: "molty")
+        let sessions = NodeAppModel.shareRecentSessions(from: entries, mainSessionKey: "main", agentID: "auro")
         XCTAssertEqual(sessions.map(\.title), ["Plan the Lisbon trip"])
     }
 
@@ -87,22 +87,22 @@ final class IOSShareSuggestionTests: XCTestCase {
             }
             let data = Data("[\(json.joined(separator: ","))]".utf8)
             let entries = try JSONDecoder().decode([OChatSessionEntry].self, from: data)
-            return NodeAppModel.shareRecentSessions(from: entries, mainSessionKey: "main", agentID: "molty")
+            return NodeAppModel.shareRecentSessions(from: entries, mainSessionKey: "main", agentID: "auro")
         }
         func destinations(_ sessions: [ShareRecentSession]) -> ShareRecentDestinations {
             ShareRecentDestinations(
                 gatewayStableID: "gw",
                 homeSessionKey: "main",
-                agentID: "molty",
-                agentName: "Molty",
+                agentID: "auro",
+                agentName: "Auro",
                 agentAvatar: nil,
                 sessions: sessions)
         }
-        let garden = (key: "agent:molty:ios-2", label: "Balcony garden", archived: false, updatedAt: 5)
-        let before = try rows([("agent:molty:ios-1", "Lisbon trip", false, 10), garden])
-        let renamed = try rows([("agent:molty:ios-1", "Porto trip", false, 10), garden])
-        let archived = try rows([("agent:molty:ios-1", "Lisbon trip", true, 10), garden])
-        let replied = try rows([("agent:molty:ios-1", "Lisbon trip", false, 99), garden])
+        let garden = (key: "agent:auro:ios-2", label: "Balcony garden", archived: false, updatedAt: 5)
+        let before = try rows([("agent:auro:ios-1", "Lisbon trip", false, 10), garden])
+        let renamed = try rows([("agent:auro:ios-1", "Porto trip", false, 10), garden])
+        let archived = try rows([("agent:auro:ios-1", "Lisbon trip", true, 10), garden])
+        let replied = try rows([("agent:auro:ios-1", "Lisbon trip", false, 99), garden])
 
         XCTAssertEqual(renamed.map(\.title), ["Porto trip", "Balcony garden"])
         XCTAssertEqual(archived.map(\.title), ["Balcony garden"])
@@ -120,10 +120,10 @@ final class IOSShareSuggestionTests: XCTestCase {
         store.save(ShareRecentDestinations(
             gatewayStableID: "gw",
             homeSessionKey: "main",
-            agentID: "molty",
-            agentName: "Molty",
+            agentID: "auro",
+            agentName: "Auro",
             agentAvatar: nil,
-            sessions: [ShareRecentSession(sessionKey: "agent:molty:ios-1", title: "Lisbon trip", updatedAtMs: 1)]))
+            sessions: [ShareRecentSession(sessionKey: "agent:auro:ios-1", title: "Lisbon trip", updatedAtMs: 1)]))
         let appModel = NodeAppModel()
         appModel.shareDestinationStore = store
 

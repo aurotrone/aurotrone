@@ -114,7 +114,7 @@ describe("Slack relay source", () => {
           type: "hello",
           gateway_id: "pash",
           slack_identity: {
-            username: "Nik Team Claw",
+            username: "Nik Team Auro",
             icon_url: "https://example.com/nik.png",
           },
         }),
@@ -160,7 +160,7 @@ describe("Slack relay source", () => {
       message: expect.objectContaining({ channel: "C1", text: "hello" }),
     });
     expect(identities).toContainEqual({
-      username: "Nik Team Claw",
+      username: "Nik Team Auro",
       iconUrl: "https://example.com/nik.png",
     });
     expect(statuses).toContainEqual({ relayRoute: { kind: "channel_default", key: "T1:C1" } });

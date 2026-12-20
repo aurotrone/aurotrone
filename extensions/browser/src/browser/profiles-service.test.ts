@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { BrowserProfileConfig, OConfig } from "o/plugin-sdk/config-contracts";
 import { readRuntimeConfig as getRuntimeConfig } from "o/plugin-sdk/runtime-config-snapshot";
 import { withServer } from "o/plugin-sdk/test-env";

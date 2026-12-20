@@ -1,4 +1,4 @@
-import { parseStrictInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictInteger } from "@aurotrone/normalization-core/number-coercion";
 import { InvalidArgumentError, Option, type Command } from "commander";
 import { captureQueryPresetSchema } from "../proxy-capture/cli-contract.js";
 import type { CaptureQueryPreset } from "../proxy-capture/types.js";

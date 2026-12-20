@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { replaceFileAtomicSync } from "@o/fs-safe/atomic";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { replaceFileAtomicSync } from "@aurotrone/fs-safe/atomic";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveSqliteTranscriptArchiveDirectory } from "../config/sessions/session-accessor.sqlite-scope.js";
 import { assertAgentDatabaseMaintenanceAuthority } from "../state/o-agent-db-maintenance-authority.js";
 import type { DB as OAgentKyselyDatabase } from "../state/o-agent-db.generated.js";

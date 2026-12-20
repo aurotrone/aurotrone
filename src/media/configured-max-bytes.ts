@@ -1,5 +1,5 @@
-import { maxBytesForKind, type MediaKind } from "@o/media-core/constants";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { maxBytesForKind, type MediaKind } from "@aurotrone/media-core/constants";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getLoadedChannelPluginForRead } from "../channels/plugins/registry-loaded.js";
 import { createRuntimeConfigReader } from "../config/runtime-snapshot.js";
 import type { OConfig } from "../config/types.o.js";

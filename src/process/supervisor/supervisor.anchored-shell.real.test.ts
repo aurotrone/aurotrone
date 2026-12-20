@@ -83,7 +83,7 @@ async function createDescendantScope(
   );
   const testSupportPath =
     process.platform === "win32"
-      ? createRequire(import.meta.url).resolve("@o/proc-safe/test-support")
+      ? createRequire(import.meta.url).resolve("@aurotrone/proc-safe/test-support")
       : undefined;
   await writeFile(
     rootPath,
@@ -212,7 +212,7 @@ describe("supervisor anchored shell real process ownership", () => {
     "keeps anchored Windows commands console-free",
     async () => {
       const testSupportPath = createRequire(import.meta.url).resolve(
-        "@o/proc-safe/test-support",
+        "@aurotrone/proc-safe/test-support",
       );
       const result = await runAnchoredScript(`
         const { hasConsoleWindow } = require(${JSON.stringify(testSupportPath)});

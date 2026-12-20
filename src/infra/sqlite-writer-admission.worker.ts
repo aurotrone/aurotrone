@@ -1,5 +1,5 @@
 import { MessagePort, workerData } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readAgentDatabaseExecutionAuthority } from "../state/o-agent-execution-authority.js";
 import {
   readProfileAuthority,

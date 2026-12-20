@@ -1,4 +1,4 @@
-import { getFsSafeNativeConfig, type FsSafeNativeMode } from "@o/fs-safe/config";
+import { getFsSafeNativeConfig, type FsSafeNativeMode } from "@aurotrone/fs-safe/config";
 import { hasErrnoCode } from "../infra/errno.js";
 import { runFsSafeFilesystemTask } from "../infra/fs-safe-filesystem-worker.js";
 import { FsSafeError } from "../infra/fs-safe.js";

@@ -4,13 +4,13 @@ import type {
 } from "../../../packages/gateway-protocol/src/schema/plugins.js";
 import type { OConfig } from "../../config/types.o.js";
 import {
-  fetchClawHubPluginCatalog,
-  fetchClawHubPluginDetail,
-} from "../../infra/clawhub-plugin-catalog.js";
+  fetchAuroHubPluginCatalog,
+  fetchAuroHubPluginDetail,
+} from "../../infra/aurohub-plugin-catalog.js";
 import { pluginCatalogId } from "../../plugins/catalog-discovery.js";
 import {
-  registerClawHubCatalogIconUrls,
-  resolveClawHubCatalogIconUrl,
+  registerAuroHubCatalogIconUrls,
+  resolveAuroHubCatalogIconUrl,
 } from "../../plugins/catalog-icon-registry.js";
 import { resolvePluginControlPlaneWorkspace } from "../../plugins/control-plane-workspace.js";
 import { getProcessGatewayPluginMetadataSnapshot } from "../../plugins/current-plugin-metadata-state.js";
@@ -49,7 +49,7 @@ export async function readArchivedApp(
 
   const deadline = AbortSignal.timeout(5_000);
   const signal = requestSignal ? AbortSignal.any([requestSignal, deadline]) : deadline;
-  const catalog = await fetchClawHubPluginCatalog({
+  const catalog = await fetchAuroHubPluginCatalog({
     signal,
     query: slug,
     intent: "official",
@@ -63,7 +63,7 @@ export async function readArchivedApp(
   if (!connection || !connector) {
     return { installed: false };
   }
-  const detail = await fetchClawHubPluginDetail({
+  const detail = await fetchAuroHubPluginDetail({
     packageName: connector.packageName,
     signal,
   }).catch(() => undefined);
@@ -71,15 +71,15 @@ export async function readArchivedApp(
     return { installed: false };
   }
   const { app } = connection;
-  registerClawHubCatalogIconUrls([app.iconUrl, detail.iconUrl]);
-  const iconUrl = app.iconUrl && resolveClawHubCatalogIconUrl(app.iconUrl);
-  const pluginIconUrl = detail.iconUrl && resolveClawHubCatalogIconUrl(detail.iconUrl);
+  registerAuroHubCatalogIconUrls([app.iconUrl, detail.iconUrl]);
+  const iconUrl = app.iconUrl && resolveAuroHubCatalogIconUrl(app.iconUrl);
+  const pluginIconUrl = detail.iconUrl && resolveAuroHubCatalogIconUrl(detail.iconUrl);
   return {
     installed: false,
     pluginName: connector.name,
     ...(showReinstallTarget &&
       detail.downloadability.status !== "unavailable" && {
-        catalogId: pluginCatalogId({ id: pluginId, clawhubPackage: detail.packageName }),
+        catalogId: pluginCatalogId({ id: pluginId, aurohubPackage: detail.packageName }),
         packageName: detail.packageName,
       }),
     ...(iconUrl ? { iconUrl } : {}),

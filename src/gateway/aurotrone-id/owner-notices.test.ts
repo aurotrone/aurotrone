@@ -6,7 +6,7 @@ import {
 import { createDiscoveryClient } from "./discovery-client.js";
 import { sendOwnerNotices } from "./owner-notices.js";
 
-const CLAW_ID = "c1".repeat(16);
+const AURO_ID = "c1".repeat(16);
 
 describe("Aurotrone ID owner notices", () => {
   it("mails one K_gw-signed notice to the owner devices per notify_owners event", async () => {
@@ -27,12 +27,12 @@ describe("Aurotrone ID owner notices", () => {
         { type: "notify_owners", event: "redemption_pending", ref: "ab".repeat(16) },
         { type: "notify_owners", event: "member_device_added", ref: "fp:xyz" },
       ],
-      target: async () => ({ clawId: CLAW_ID, client }),
+      target: async () => ({ auroId: AURO_ID, client }),
       log,
     });
     expect(requests.map((request) => request.url)).toEqual([
-      `https://discovery.example.test/v1/claws/${CLAW_ID}/mailbox`,
-      `https://discovery.example.test/v1/claws/${CLAW_ID}/mailbox`,
+      `https://discovery.example.test/v1/auros/${AURO_ID}/mailbox`,
+      `https://discovery.example.test/v1/auros/${AURO_ID}/mailbox`,
     ]);
     const [first] = requests;
     const headers = first!.init.headers as Record<string, string>;
@@ -61,7 +61,7 @@ describe("Aurotrone ID owner notices", () => {
     };
     await sendOwnerNotices({
       events,
-      target: async () => ({ clawId: CLAW_ID, client: failing }),
+      target: async () => ({ auroId: AURO_ID, client: failing }),
       log,
     });
     expect(log.warn).toHaveBeenCalledWith(expect.stringContaining("down"));

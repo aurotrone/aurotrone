@@ -3,7 +3,7 @@ import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { EOL } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { beforeAll, expect, vi } from "vitest";
 import { parse } from "yaml";
 import { createCommandTest, type CommandFixture } from "../helpers/command-fixture.js";
@@ -1312,7 +1312,7 @@ posixIt(
     expect(report.publication?.generatedA).toBe("desired-a");
     expectReport(report, { authHeaderPresent: false }, { fetches: 1 });
     expect(report.githubSummary).toBe(
-      "Generated pull request: https://github.com/o/o/pull/1\n",
+      "Generated pull request: https://github.com/aurotrone/aurotrone/pull/1\n",
     );
     expect(report.output).toContain("retrying once under the same lease");
   },

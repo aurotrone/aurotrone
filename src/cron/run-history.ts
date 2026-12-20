@@ -1,8 +1,8 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { uniqueValues } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { uniqueValues } from "@aurotrone/normalization-core/string-normalization";
 import { normalizeAgentId } from "../routing/session-key.js";
 import {
   compareCronRunRecordsNewestFirst,

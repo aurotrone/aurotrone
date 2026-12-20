@@ -1,4 +1,4 @@
-import { trySafeFileURLToPath } from "@o/fs-safe/advanced";
+import { trySafeFileURLToPath } from "@aurotrone/fs-safe/advanced";
 import {
   isImageMediaFact,
   normalizeMediaFacts,

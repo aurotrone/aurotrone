@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import path from "node:path";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { readDatabasePathIdentitySync } from "../infra/sqlite-worker-identity.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import type { AgentDeletionCleanupWorkerAuthority } from "./agent-deletion-cleanup.types.js";

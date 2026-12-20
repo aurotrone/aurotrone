@@ -9,7 +9,7 @@ import { PerformanceObserver } from "node:perf_hooks";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 import { captureRuntimeConfigWithSource } from "../../src/config/runtime-config-capture-state.js";
 import type { OConfig } from "../../src/config/types.o.js";
 import { createEmptyPluginRegistry } from "../../src/plugins/registry-empty.js";

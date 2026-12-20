@@ -1,15 +1,15 @@
 import path from "node:path";
-import { tempWorkspace } from "@o/fs-safe/temp";
-import { coerceErrorMessage } from "@o/normalization-core";
+import { tempWorkspace } from "@aurotrone/fs-safe/temp";
+import { coerceErrorMessage } from "@aurotrone/normalization-core";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginAcceptedDeclaredSurface } from "../config/types.plugins.js";
 import { resolvePathViaExistingAncestorSync } from "../infra/boundary-path.js";
-import { normalizeClawHubSha256Integrity } from "../infra/clawhub-integrity.js";
+import { normalizeAuroHubSha256Integrity } from "../infra/aurohub-integrity.js";
 import { isPathInside } from "../infra/path-guards.js";
 import { resolvePreferredOTmpDir } from "../infra/tmp-o-dir.js";
 import { inspectPluginCapabilityArtifact } from "../plugins/capability-artifact.js";
 import { buildPluginCapabilitySummary } from "../plugins/capability-summary.js";
-import { installPluginFromClawHub } from "../plugins/clawhub.js";
+import { installPluginFromAuroHub } from "../plugins/aurohub.js";
 import {
   normalizePluginId,
   normalizePluginsConfig,
@@ -71,7 +71,7 @@ export function inspectTemplatePluginCapabilities(
 }
 
 export type TemplatePluginProbeDeps = {
-  probePlugin?: typeof installPluginFromClawHub;
+  probePlugin?: typeof installPluginFromAuroHub;
   inspectPluginCapabilities?: typeof inspectTemplatePluginCapabilities;
   env?: NodeJS.ProcessEnv;
   config?: OConfig;
@@ -129,7 +129,7 @@ export async function probeTemplatePluginArtifact(
   isolateFromLiveExtensions: boolean,
   deps: TemplatePluginProbeDeps,
 ): Promise<
-  Awaited<ReturnType<typeof installPluginFromClawHub>> & {
+  Awaited<ReturnType<typeof installPluginFromAuroHub>> & {
     declaredCapabilities?: PluginAcceptedDeclaredSurface;
     capabilityGrants?: ReturnType<typeof buildPluginCapabilitySummary>["grants"];
     capabilityGrantsByPluginId?: ReturnType<
@@ -137,14 +137,14 @@ export async function probeTemplatePluginArtifact(
     >["grantsByPluginId"];
   }
 > {
-  const probePlugin = deps.probePlugin ?? installPluginFromClawHub;
+  const probePlugin = deps.probePlugin ?? installPluginFromAuroHub;
   const inspect = deps.inspectPluginCapabilities ?? inspectTemplatePluginCapabilities;
   let inspected: ReturnType<typeof inspectTemplatePluginCapabilities> | undefined;
   let inspectionError: unknown;
   const request = {
-    spec: `clawhub:${pkg.ref}@${pkg.version}`,
+    spec: `aurohub:${pkg.ref}@${pkg.version}`,
     dryRun: true,
-    requireClawHubTrust: true,
+    requireAuroHubTrust: true,
     config: deps.config,
     onPluginArtifactInspect: async (artifact: {
       pluginId: string;
@@ -170,7 +170,7 @@ export async function probeTemplatePluginArtifact(
         prefix: "o-template-plugin-probe-",
       })
     : undefined;
-  let probe: Awaited<ReturnType<typeof installPluginFromClawHub>>;
+  let probe: Awaited<ReturnType<typeof installPluginFromAuroHub>>;
   try {
     probe = await probePlugin(workspace ? { ...request, extensionsDir: workspace.dir } : request);
   } finally {
@@ -204,7 +204,7 @@ export async function preflightTemplatePluginPackage(
   } = {},
 ): Promise<TemplatePackagePreflightResult> {
   const result = await (options.deps?.preflightPlugin ?? preflightPluginInstall)({
-    clawhubPackage: pkg.ref,
+    aurohubPackage: pkg.ref,
     expectedVersion: pkg.version,
   });
   const probe = await probeTemplatePluginArtifact(
@@ -234,8 +234,8 @@ export async function preflightTemplatePluginPackage(
       message: `Plugin ${pkg.ref}@${pkg.version} uses unsupported Template extension format agent.`,
     };
   }
-  const integrity = probe.clawhub.integrity
-    ? normalizeClawHubSha256Integrity(probe.clawhub.integrity)
+  const integrity = probe.aurohub.integrity
+    ? normalizeAuroHubSha256Integrity(probe.aurohub.integrity)
     : null;
   if (!integrity) {
     return {
@@ -320,7 +320,7 @@ export async function preflightTemplatePluginPackage(
     result.action === "reuse" &&
     (result.installedId !== probe.pluginId ||
       !result.installedIntegrity ||
-      normalizeClawHubSha256Integrity(result.installedIntegrity) !== integrity)
+      normalizeAuroHubSha256Integrity(result.installedIntegrity) !== integrity)
   ) {
     return {
       ok: false,

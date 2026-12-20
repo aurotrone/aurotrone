@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import type { SecureFileReadResult } from "@o/fs-safe/secure-file";
+import type { SecureFileReadResult } from "@aurotrone/fs-safe/secure-file";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mockProcessPlatform } from "../test-utils/vitest-spies.js";
 
@@ -9,14 +9,14 @@ const permissions = vi.hoisted(() => ({
   inspect: vi.fn(),
   read: vi.fn<() => Promise<SecureFileReadResult>>(),
 }));
-vi.mock("@o/fs-safe/permissions", () => ({ inspectPathPermissions: permissions.inspect }));
+vi.mock("@aurotrone/fs-safe/permissions", () => ({ inspectPathPermissions: permissions.inspect }));
 vi.mock("../infra/fs-safe.js", () => ({ readSecureFile: permissions.read }));
 
 import { readGitHubExecToken } from "./github-exec-credential.js";
 import { writeManagedGitHubProfileFiles } from "./github-tool-profile-files.js";
 
-vi.mock("@o/fs-safe/root", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/root")>();
+vi.mock("@aurotrone/fs-safe/root", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/root")>();
   return {
     ...actual,
     root: async (directory: string) => ({

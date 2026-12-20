@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Selectable } from "kysely";
 import type { DB as OStateDatabase } from "../state/o-state-db.generated.js";
 import type {

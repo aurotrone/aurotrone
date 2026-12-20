@@ -1,4 +1,4 @@
-import type { UsersSelfResult } from "@o/gateway-protocol";
+import type { UsersSelfResult } from "@aurotrone/gateway-protocol";
 import type {
   WorkboardBoardSummary,
   WorkboardSessionsBoard,
@@ -6,7 +6,7 @@ import type {
   WorkboardSessionsBoardRead,
   WorkboardSessionsBoardRevision,
   WorkboardSessionsBoardView,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import type { ControlUiHost, ControlUiSession } from "o/plugin-sdk/control-ui";
 import { isWorkboardReadRefused } from "../../api/gateway.ts";
 import { t } from "../../i18n/index.ts";

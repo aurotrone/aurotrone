@@ -42,7 +42,7 @@ override the default.
 Remote connections and Gateways you manage yourself skip runtime installation.
 If the app cannot read who owns the service, installation stops: check the
 LaunchAgent and retry. For unbundled DEBUG builds, see
-[macOS development setup](https://github.com/o/o/blob/main/contributing/platforms/mac/dev-setup.md).
+[macOS development setup](https://github.com/aurotrone/aurotrone/blob/main/contributing/platforms/mac/dev-setup.md).
 
 ### Set up Chrome
 
@@ -212,7 +212,7 @@ completes.
 
 Package the rebuild with the release identity. A default debug package has
 separate permissions, preferences, and saved Gateways. See
-[Replace an installed release app](https://github.com/o/o/blob/main/contributing/platforms/mac/dev-setup.md#replace-an-installed-release-app).
+[Replace an installed release app](https://github.com/aurotrone/aurotrone/blob/main/contributing/platforms/mac/dev-setup.md#replace-an-installed-release-app).
 
 ### Existing app-managed Node services
 

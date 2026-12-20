@@ -2,7 +2,7 @@ import { once } from "node:events";
 import fs from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import * as setupAccess from "../agents/auth-profiles/setup-access.js";
@@ -70,7 +70,7 @@ async function runGroqSetup(selectModel: false | undefined, drift: boolean) {
       });
       for (const [file, content] of Object.entries({
         "package.json": JSON.stringify({
-          name: "@o/groq-provider",
+          name: "@aurotrone/groq-provider",
           version: "2026.9.4",
           type: "module",
           aurotrone: { extensions: ["./index.ts"], compat: { pluginApi: ">=2026.9.4" } },

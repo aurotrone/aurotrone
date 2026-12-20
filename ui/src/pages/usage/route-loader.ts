@@ -1,4 +1,4 @@
-import type { RouteLoaderOptions } from "@o/uirouter";
+import type { RouteLoaderOptions } from "@aurotrone/uirouter";
 import type { ApplicationContext } from "../../app/context.ts";
 import { hasOperatorReadAccess } from "../../app/operator-access.ts";
 import { formatUiError } from "../../lib/format-error.ts";

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it, vi } from "vitest";
 import { applyMergePatch } from "../../../../src/config/merge-patch.js";
 import { GatewayPageBinding } from "../../lib/gateway-page-binding.ts";

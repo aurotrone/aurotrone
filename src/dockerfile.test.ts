@@ -129,7 +129,7 @@ describe("Dockerfile", () => {
         join(example, "package.json"),
         JSON.stringify({
           name: "shared-consumer",
-          dependencies: { "@o/onnx": "workspace:*" },
+          dependencies: { "@aurotrone/onnx": "workspace:*" },
         }),
       );
       const build = stages.get("build");

@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Qwen Cloud.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/qwen-provider
+aurotrone plugins install @aurotrone/qwen-provider
 aurotrone gateway restart
 ```
 

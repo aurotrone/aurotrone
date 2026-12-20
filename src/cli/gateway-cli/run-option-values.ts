@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord } from "@o/normalization-core";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core";
 import { reportLauncherUsageError } from "../../update/launcher-usage-error.js";
 import type { GatewayRunOpts } from "./run-options.js";
 

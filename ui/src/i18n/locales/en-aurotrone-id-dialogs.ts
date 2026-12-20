@@ -21,7 +21,7 @@ const enOIdDialogs = {
     resetImpact:
       "All Aurotrone ID devices, including yours, will lose access. Memberships, recovery kits, invites, pending approvals, nodes and Aurotrone ID sessions will no longer be valid.",
     resetWork:
-      "Scheduled work that relies on those permissions will stop. Your claw keeps its address, data and local access.",
+      "Scheduled work that relies on those permissions will stop. Your auro keeps its address, data and local access.",
     resetMembers: "Members",
     resetOwnerDevices: "Owner devices",
     resetMemberDevices: "Member devices",
@@ -82,12 +82,12 @@ const enOIdDialogs = {
     approvalCompare:
       "Compare the verification number on both screens. Approve only a device you are setting up, and only if the numbers match. Never read the number to anyone.",
     approvalRunsTools:
-      "{device} will also be able to run tools for {claw}: {surface}. Its own permissions still apply.",
+      "{device} will also be able to run tools for {auro}: {surface}. Its own permissions still apply.",
     approvalNoTools: "no commands yet",
-    approveNewDeviceFor: "Approve a new device for {claw}",
-    yourClaw: "your claw",
+    approveNewDeviceFor: "Approve a new device for {auro}",
+    yourAuro: "your auro",
     runsTools: "Runs tools",
-    revokeNode: "Its node goes too: {device} stops running tools for your claw.",
+    revokeNode: "Its node goes too: {device} stops running tools for your auro.",
     approvalDeny: "They do not match",
     approvalMemberRequest: "They are asking to add a browser to their access.",
     approvalMemberApprove: "Approve browser",
@@ -105,7 +105,7 @@ const enOIdDialogs = {
     approvalEmpty:
       "No new devices are waiting for approval. Start “Approve from another device” on the new device.",
     approvalRequiresKey: "Use your recovery kit or another approved owner device",
-    yourDevicesBody: "Browsers and Macs that can manage this claw as you.",
+    yourDevicesBody: "Browsers and Macs that can manage this auro as you.",
     deviceLocal: "On this computer",
     deviceRemote: "Remote access",
     approvedByKit: "Approved with the recovery kit",
@@ -140,12 +140,12 @@ const enOIdDialogs = {
     welcomePhotoTooLarge: "That image is still too large after resizing. Choose a simpler image.",
     welcomeDone: "People here see you as {name}. You can change this in Profile.",
     dialogTitle: "Turn on remote access",
-    dialogDescription: "Open this claw from your other devices.",
+    dialogDescription: "Open this auro from your other devices.",
     enrollmentCode: "Link code",
-    enrollmentCodeHint: "Paste the code from the Add a claw page.",
+    enrollmentCodeHint: "Paste the code from the Add a auro page.",
     getLinkCode: "Get a link code",
-    clawName: "Claw name",
-    clawNameHint:
+    auroName: "Auro name",
+    auroNameHint:
       "Use lowercase letters, numbers, and single hyphens. Start with a letter and end with a letter or number.",
     nameAvailable: "Available: https://{host}",
     nameTaken: "https://{host} is taken. Choose another name.",
@@ -153,12 +153,12 @@ const enOIdDialogs = {
     ownerKeyTitle: "Protect your access",
     kitTitle: "Save your recovery kit",
     kitBody:
-      "Save this kit somewhere safe. You need it to recover this claw if you lose your devices. It appears only once.",
+      "Save this kit somewhere safe. You need it to recover this auro if you lose your devices. It appears only once.",
     kitOwnerFingerprint: "Recovery kit ID",
-    kitClaw: "First claw",
+    kitAuro: "First auro",
     kitCreated: "Created",
     kitWarning:
-      "Anyone with this kit can control the claws it protects. Never share it or read it to anyone.",
+      "Anyone with this kit can control the auros it protects. Never share it or read it to anyone.",
     downloadKit: "Download as text file",
     printKit: "Print or save as PDF",
     kitAccount: "Account",
@@ -169,7 +169,7 @@ const enOIdDialogs = {
     kitPasswordManagerHint: "Your password manager can save this kit.",
     kitOtherPasswordManagers: "Other ways to save your kit are below.",
     kitOnePasswordNotes:
-      "Claw address: {url}\nRecovery kit ID: {id}\nTo restore access, choose Set up this browser on the Claws site, then use your recovery kit. Paste the saved password as the recovery code.",
+      "Auro address: {url}\nRecovery kit ID: {id}\nTo restore access, choose Set up this browser on the Auros site, then use your recovery kit. Paste the saved password as the recovery code.",
     kitActionUnavailable:
       "Couldn’t save the recovery kit that way. Choose another option, such as Download as text file.",
     kitSaved: "I've saved my recovery kit somewhere safe",
@@ -183,18 +183,18 @@ const enOIdDialogs = {
       "Aurotrone hasn’t confirmed that remote access is connected. This dialog will keep checking while it’s open.",
     stepProfileNotLinked: "Your Aurotrone ID isn't linked to your profile yet.",
     stepProfileLinkSteps:
-      "Your Aurotrone ID isn’t linked to your profile. Automatic linking requires a verified Aurotrone ID email that matches your current sign-in. Ask a Claw owner to open Remote access in an approved browser. Under Invite someone, have them enter your Aurotrone ID email and select your profile under Existing person on this claw. Have them set Role to your current role and choose Create invite link. If prompted, have them choose Confirm administrator invite. Ask the owner to send you the invite link privately. Open the link and sign in with this Aurotrone ID. Ask the Claw owner to choose Approve under People.",
+      "Your Aurotrone ID isn’t linked to your profile. Automatic linking requires a verified Aurotrone ID email that matches your current sign-in. Ask a Auro owner to open Remote access in an approved browser. Under Invite someone, have them enter your Aurotrone ID email and select your profile under Existing person on this auro. Have them set Role to your current role and choose Create invite link. If prompted, have them choose Confirm administrator invite. Ask the owner to send you the invite link privately. Open the link and sign in with this Aurotrone ID. Ask the Auro owner to choose Approve under People.",
     profileLinkSignIn:
       "Aurotrone can’t use your previous sign-in to link this profile. Choose Link your profile to sign in again.",
     linkProfile: "Link your profile",
-    doneBody: "Your claw address is https://{host}. Keep your recovery kit safe.",
+    doneBody: "Your auro address is https://{host}. Keep your recovery kit safe.",
     publicationPending: "Setup is still in progress.",
     doneNeedsLinkCode:
-      "A link code is needed to finish setup. Ask the person who manages this claw to complete registration.",
+      "A link code is needed to finish setup. Ask the person who manages this auro to complete registration.",
     done: "Done",
-    setupRetrying: "This claw will keep trying to finish remote access setup.",
+    setupRetrying: "This auro will keep trying to finish remote access setup.",
     publicationStopped:
-      "Aurotrone couldn’t publish this Claw’s address. Check the remote access settings on the computer running O.",
+      "Aurotrone couldn’t publish this Auro’s address. Check the remote access settings on the computer running O.",
     securityDetails: "Security details",
     moveKeysBody:
       "This computer gets new keys for {host}. Signed-in devices, people, nodes and invites stay. Connected devices disconnect for a moment and reconnect by themselves.",
@@ -209,14 +209,14 @@ const enOIdDialogs = {
     moveKeysBinding: "Binding",
     moveKeysMove: "Move to new keys",
     moveKeysWrongKit:
-      "This recovery kit is for another claw (owner key {fp}). Use the kit made for {host}.",
+      "This recovery kit is for another auro (owner key {fp}). Use the kit made for {host}.",
     moveKeysUnverifiable:
-      "The keys Aurotrone ID lists for this claw don't match your recovery kit, so nothing was signed. Ask Aurotrone ID support for help.",
+      "The keys Aurotrone ID lists for this auro don't match your recovery kit, so nothing was signed. Ask Aurotrone ID support for help.",
     moveKeysUnavailable:
-      "Aurotrone couldn’t verify the keys for this Claw. Select Check to try again.",
+      "Aurotrone couldn’t verify the keys for this Auro. Select Check to try again.",
     moveKeysBadKit:
       "Aurotrone couldn’t read that recovery code. Paste the full code from your recovery kit and select Check.",
-    moveKeysDone: "This claw now uses new keys.",
+    moveKeysDone: "This auro now uses new keys.",
     moveKeysFollowUpFailed:
       "Aurotrone couldn’t restart remote access with the new keys. Run {command} on the computer running O. Don’t move to new keys again.",
     unlinkTitle: "Unlink {host} from Aurotrone ID?",
@@ -231,16 +231,16 @@ const enOIdDialogs = {
     unlinkNameRetired:
       "The name “{name}” can never be used again, by any account, including yours.",
     unlinkLocalStays:
-      "Conversations and everything else on this computer stay. You can link it again later as a new claw.",
+      "Conversations and everything else on this computer stay. You can link it again later as a new auro.",
     unlinkConfirm: "Unlink",
     unlinkDone: "{host} is unlinked from Aurotrone ID.",
-    unlinkLocalOnly: "Aurotrone ID never registered this claw, so it had no address to retire.",
+    unlinkLocalOnly: "Aurotrone ID never registered this auro, so it had no address to retire.",
     unlinkPending:
       "Aurotrone ID hasn’t confirmed the unlink. This computer retries automatically while Aurotrone ID is enabled.",
     unlinkRefused:
       "Aurotrone ID refused to retire the address. It may still be listed, but this computer no longer accepts connections through it.",
     unlinkFollowUpFailed:
-      "The claw is unlinked. Restart the Gateway to finish closing remote sessions.",
+      "The auro is unlinked. Restart the Gateway to finish closing remote sessions.",
     regenExpiry: "End this device's owner access after (days)",
     regenExpiryHint: "Leave empty for no expiry.",
     deviceSignInTitle: "Sign in with Aurotrone ID",

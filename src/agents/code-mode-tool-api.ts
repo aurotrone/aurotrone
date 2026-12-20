@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import type { JsonSchemaValue } from "../plugins/schema-validator.js";
 import type { CodeModeApiVirtualFile } from "./code-mode-mcp-api.js";
 import { readToolOutputSchemaVariants } from "./schema/tool-output-schema.js";

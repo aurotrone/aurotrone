@@ -31,10 +31,10 @@ struct OnboardingOIDRenderTests {
         let approval = URL(string: "https://fixture.example.test/access")
         let cases: [(String, OnboardingOIDStep)] = [
             ("id-node-invitation", .nodeInvitation),
-            ("id-node-connecting", .nodeConnection(claw: "studio-fixture", connected: false)),
-            ("id-node-connected", .nodeConnection(claw: "studio-fixture", connected: true)),
+            ("id-node-connecting", .nodeConnection(auro: "studio-fixture", connected: false)),
+            ("id-node-connected", .nodeConnection(auro: "studio-fixture", connected: true)),
             ("id-sign-in", .signIn),
-            ("id-claws", .claws(account: "owner@example.test", claws: [
+            ("id-auros", .auros(account: "owner@example.test", auros: [
                 .init(id: "studio", name: "studio-fixture", relationship: "Owner", online: true),
                 .init(id: "team", name: "team-fixture", relationship: "Operator", online: true),
                 .init(id: "laptop", name: "laptop-fixture", relationship: "Owner", online: false),
@@ -43,16 +43,16 @@ struct OnboardingOIDRenderTests {
             (
                 "id-add-mac",
                 .addMac(
-                    claw: "studio-fixture",
+                    auro: "studio-fixture",
                     device: "Example Mac",
                     capabilities: """
                     Run commands, share the screen, use the camera and show notifications, \
                     subject to your permissions.
                     """)),
             ("id-compare-code", .compareCode(
-                claw: "studio-fixture", device: "Example Mac", code: "482 913", approvalURL: approval)),
-            ("id-chat-approval", .chatAccess(claw: "studio-fixture", approvalURL: approval)),
-            ("id-connected", .connected(claw: "studio-fixture")),
+                auro: "studio-fixture", device: "Example Mac", code: "482 913", approvalURL: approval)),
+            ("id-chat-approval", .chatAccess(auro: "studio-fixture", approvalURL: approval)),
+            ("id-connected", .connected(auro: "studio-fixture")),
             ("id-reachable", .reachable(hostname: "studio-fixture")),
         ]
         let dependencies = [
@@ -60,7 +60,7 @@ struct OnboardingOIDRenderTests {
             "id-node-connecting": "real native node handshake",
             "id-node-connected": "real native node handshake and invocation",
             "id-sign-in": "native account callback",
-            "id-claws": "native account callback and authenticated claw-list wiring",
+            "id-auros": "native account callback and authenticated auro-list wiring",
             "id-recovery-kit": "owner signer/kit custody",
             "id-add-mac": "#194201/#196445 enrollment wiring",
             "id-compare-code": "#194201/#196445 enrollment wiring",

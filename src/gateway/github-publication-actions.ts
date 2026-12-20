@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type {
   SessionGitHubActionParams,
   SessionGitHubActionResult,
@@ -523,7 +523,7 @@ export async function performSessionGitHubAction(options: Options): Promise<void
   };
   let commandResult: string;
   let reviewCommentUrl: string | undefined;
-  const reviewCommand = "@clawsweeper re-review";
+  const reviewCommand = "@aurosweeper re-review";
   try {
     const result = await runPublicationCommand(
       githubPublicationApiArgs(
@@ -610,7 +610,7 @@ export async function performSessionGitHubAction(options: Options): Promise<void
           status: "posted",
           url: reviewCommentUrl,
           message:
-            "ClawSweeper re-review request posted; review acceptance and completion are not confirmed.",
+            "AuroSweeper re-review request posted; review acceptance and completion are not confirmed.",
         },
       });
     }

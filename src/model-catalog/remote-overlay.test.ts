@@ -1,6 +1,6 @@
 import { once } from "node:events";
 import { Worker } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ZodError } from "zod";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
@@ -102,7 +102,7 @@ describe("remote model catalog overlay", () => {
     expect(createModelPickerRecommendationRank(disabledConfig)(current)).toBeUndefined();
   });
 
-  it("carries hosted recommendations to matching ClawRouter model IDs", async () => {
+  it("carries hosted recommendations to matching AuroRouter model IDs", async () => {
     stageBundle({
       schemaVersion: 2,
       generatedAt: 200,
@@ -125,8 +125,8 @@ describe("remote model catalog overlay", () => {
     await prepareStartup();
     const rank = createModelPickerRecommendationRank({});
     expect(rank({ provider: "anthropic", id: "claude-opus-5-5" })).toBe(0);
-    expect(rank({ provider: "clawrouter", id: "anthropic/claude-opus-5-5" })).toBe(0);
-    expect(rank({ provider: "clawrouter", id: "openai/gpt-5.5" })).toBeUndefined();
+    expect(rank({ provider: "aurorouter", id: "anthropic/claude-opus-5-5" })).toBe(0);
+    expect(rank({ provider: "aurorouter", id: "openai/gpt-5.5" })).toBeUndefined();
     expect(rank({ provider: "other", id: "anthropic/claude-opus-5-5" })).toBeUndefined();
   });
 

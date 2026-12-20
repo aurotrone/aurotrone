@@ -1,4 +1,4 @@
-import type { AcpRuntimeEvent, AcpRuntimeTurnResult } from "@o/acp-core/runtime/types";
+import type { AcpRuntimeEvent, AcpRuntimeTurnResult } from "@aurotrone/acp-core/runtime/types";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import {

@@ -4,7 +4,7 @@ import path from "node:path";
 import {
   normalizeStringEntries,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { isGatewayServiceEnv } from "../daemon/constants.js";
 import { macosAppCliDispatch } from "../daemon/macos-app-cli.js";
 import { appCliSearchDirs, pendingCliExclusions } from "../daemon/service-path-policy.js";

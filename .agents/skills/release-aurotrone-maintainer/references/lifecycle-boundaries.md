@@ -85,7 +85,7 @@ each repair PR with a reason; confirm its fix is on `main` and, when it is relea
 tooling, on the release branch when the selected Q=C route requires it. Also
 remove the release's temporary worktrees,
 abandoned local cut branches, and stale `scripts/pr` worktrees. Then write the
-[retrospective](../references/retrospective.md) and open its `aurotrone/tideclaw`
+[retrospective](../references/retrospective.md) and open its `aurotrone/tideauro`
 PR with the issue-ledger update; keep a findings notes file from the start of the
 release so it can be written from evidence.
 
@@ -97,13 +97,13 @@ than repeating the full release.
 
 Required publication proofs and enforced environment approvals remain required.
 A passing sibling cannot replace missing required evidence. Successfully publish
-selected npm plugins before core npm. ClawHub publication starts at its existing
+selected npm plugins before core npm. AuroHub publication starts at its existing
 dispatch point but runs independently from then on: planning, authorization,
 dispatch, publication, verification, and recovery never gate core npm, GitHub
 release finalization, main closeout, or the retrospective PR. Retain a separate
-owner, run/attempt, status, and follow-up for pending or failed ClawHub work; do
+owner, run/attempt, status, and follow-up for pending or failed AuroHub work; do
 not report it as complete. macOS, Windows, Linux, and Android native publication
-also runs in parallel and never gates npm/ClawHub, GitHub release finalization,
+also runs in parallel and never gates npm/AuroHub, GitHub release finalization,
 or main closeout.
 Selected Windows Node, Linux/Windows/macOS Gateway, and native-app CI failures
 block release validation. Platform publishers retain their own artifact

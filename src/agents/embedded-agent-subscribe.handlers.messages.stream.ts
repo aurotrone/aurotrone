@@ -1,10 +1,10 @@
-import { OPENAI_RESPONSES_APIS } from "@o/ai/internal/openai-responses-payload-policy";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { OPENAI_RESPONSES_APIS } from "@aurotrone/ai/internal/openai-responses-payload-policy";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import {
   asOptionalObjectRecord,
   asOptionalRecord as asRecord,
-} from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { parseReplyDirectives } from "../auto-reply/reply/reply-directives.js";
 import {
   createStreamingDirectiveAccumulator,

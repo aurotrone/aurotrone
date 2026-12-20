@@ -2,18 +2,18 @@ import {
   DISCOVERY_ENDPOINTS,
   DISCOVERY_SIGNATURE_HEADER,
   signDiscoveryRequest,
-  type CheckClawNameResponse,
-  type ClawDescriptor,
+  type CheckAuroNameResponse,
+  type AuroDescriptor,
   type DiscoveryEndpoint,
   type KeyFingerprint,
   type MailboxPayload,
   type ReceiveMailResponse,
-  type RegisterClawResponse,
+  type RegisterAuroResponse,
   type GetRegistrationResponse,
   type SendMailResponse,
   type SignedStatement,
   type StatementSigner,
-  type UnlinkClawResponse,
+  type UnlinkAuroResponse,
 } from "../../../packages/o-id-protocol/src/index.js";
 
 export class DiscoveryRequestError extends Error {
@@ -89,50 +89,50 @@ export function createDiscoveryClient(params: {
   };
 
   return {
-    checkClawName: (code: string, name: string) =>
-      call<CheckClawNameResponse>("checkClawName", {}, { code, name }),
-    registerClaw: (code: string, descriptor: ClawDescriptor) =>
-      call<RegisterClawResponse>("registerClaw", {}, { code, descriptor }),
-    getRegistration: (clawId: string) =>
-      call<GetRegistrationResponse>("getRegistration", { claw_id: clawId }),
+    checkAuroName: (code: string, name: string) =>
+      call<CheckAuroNameResponse>("checkAuroName", {}, { code, name }),
+    registerAuro: (code: string, descriptor: AuroDescriptor) =>
+      call<RegisterAuroResponse>("registerAuro", {}, { code, descriptor }),
+    getRegistration: (auroId: string) =>
+      call<GetRegistrationResponse>("getRegistration", { auro_id: auroId }),
     publishDescriptor: (
-      descriptor: ClawDescriptor,
+      descriptor: AuroDescriptor,
       rebind?: { snapshot: SignedStatement<"MembershipSnapshot">; code: string },
     ) =>
       call<void>(
         "publishDescriptor",
-        { claw_id: descriptor.claw_id },
+        { auro_id: descriptor.auro_id },
         rebind ? { descriptor, ...rebind } : { descriptor },
       ),
-    getPublishedDescriptor: (clawId: string, code: string) =>
-      call<{ descriptor: unknown }>("getPublishedDescriptor", { claw_id: clawId }, { code }),
-    publishSnapshot: (clawId: string, snapshot: SignedStatement<"MembershipSnapshot">) =>
-      call<void>("publishSnapshot", { claw_id: clawId }, { snapshot }),
+    getPublishedDescriptor: (auroId: string, code: string) =>
+      call<{ descriptor: unknown }>("getPublishedDescriptor", { auro_id: auroId }, { code }),
+    publishSnapshot: (auroId: string, snapshot: SignedStatement<"MembershipSnapshot">) =>
+      call<void>("publishSnapshot", { auro_id: auroId }, { snapshot }),
     receiveMail: (
-      clawId: string,
+      auroId: string,
       cursor: string | null,
       waitSeconds: number,
       signal?: AbortSignal,
     ) =>
       call<ReceiveMailResponse>(
         "receiveMail",
-        { claw_id: clawId },
+        { auro_id: auroId },
         undefined,
         `?${new URLSearchParams({ ...(cursor ? { after: cursor } : {}), wait: String(waitSeconds) })}`,
         signal,
         waitSeconds * 1000 + REQUEST_DEADLINE_MS,
       ),
-    ackMail: (clawId: string, cursor: string) =>
-      call<void>("ackMail", { claw_id: clawId }, { cursor }),
-    unlinkClaw: (unlink: SignedStatement<"ClawUnlink">) =>
-      call<UnlinkClawResponse>("unlinkClaw", { claw_id: unlink.body.claw_id }, { unlink }),
-    sendOwnerNotice: (clawId: string, payload: Extract<MailboxPayload, { kind: "notice" }>) =>
-      call<SendMailResponse>("sendMail", { claw_id: clawId }, { to: "owners", payload }),
+    ackMail: (auroId: string, cursor: string) =>
+      call<void>("ackMail", { auro_id: auroId }, { cursor }),
+    unlinkAuro: (unlink: SignedStatement<"AuroUnlink">) =>
+      call<UnlinkAuroResponse>("unlinkAuro", { auro_id: unlink.body.auro_id }, { unlink }),
+    sendOwnerNotice: (auroId: string, payload: Extract<MailboxPayload, { kind: "notice" }>) =>
+      call<SendMailResponse>("sendMail", { auro_id: auroId }, { to: "owners", payload }),
     sendDeviceNotice: (
-      clawId: string,
+      auroId: string,
       deviceFp: KeyFingerprint,
       payload: Extract<MailboxPayload, { kind: "notice" }>,
-    ) => call<SendMailResponse>("sendMail", { claw_id: clawId }, { to: deviceFp, payload }),
+    ) => call<SendMailResponse>("sendMail", { auro_id: auroId }, { to: deviceFp, payload }),
   };
 }
 

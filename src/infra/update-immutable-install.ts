@@ -42,7 +42,7 @@ const PUBLIC_ACTIVATION_FAILURES = new Set([
   "rollback-verification-pending",
   "verification-pending",
 ]);
-const SOURCE = "https://github.com/o/o.git";
+const SOURCE = "https://github.com/aurotrone/aurotrone.git";
 
 function inspectEntry(file: string, allowNotDirectory = false) {
   return fs.lstat(file).catch((error: unknown) => {

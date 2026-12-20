@@ -1,4 +1,4 @@
-import { normalizeCsvOrLooseStringList } from "@o/normalization-core/string-normalization";
+import { normalizeCsvOrLooseStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { SystemAgentToolOptions } from "../agents/tools/system-agent-tool.js";
 import { resolveOPackageRootSync } from "../infra/o-root.js";
 import { resolvePackageRuntimeProcessEntrypointUrl } from "../infra/runtime-process-package-url.js";

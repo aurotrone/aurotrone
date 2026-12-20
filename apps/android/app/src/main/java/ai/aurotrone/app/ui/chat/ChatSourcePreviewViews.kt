@@ -3,7 +3,7 @@ package ai.o.app.ui.chat
 import ai.o.app.gateway.GatewayLoadedImage
 import ai.o.app.gateway.GatewaySourcePreviewConfig
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
@@ -58,31 +58,31 @@ internal fun ChatSourcePreviews(
   val selected = sources.firstOrNull { it.url == selectedUrl }
   val uriHandler = LocalUriHandler.current
   Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-    Text(nativeString("Sources"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+    Text(nativeString("Sources"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
     Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       sources.forEach { source ->
         Surface(
           onClick = { selectedUrl = source.url.takeUnless { selectedUrl == it } },
           shape = RoundedCornerShape(10.dp),
-          color = ClawTheme.colors.surfaceRaised,
-          border = BorderStroke(1.dp, if (selectedUrl == source.url) ClawTheme.colors.textMuted else ClawTheme.colors.border),
+          color = AuroTheme.colors.surfaceRaised,
+          border = BorderStroke(1.dp, if (selectedUrl == source.url) AuroTheme.colors.textMuted else AuroTheme.colors.border),
           modifier =
             Modifier
               .width(184.dp)
               .semantics { this.selected = selectedUrl == source.url },
         ) {
           Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(source.title, style = ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold), color = ClawTheme.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(source.title, style = AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold), color = AuroTheme.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
               ChatSourceFavicon(source.domain, config, loadFavicon)
-              Text(source.domain, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+              Text(source.domain, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
           }
         }
       }
     }
     if (selected != null) {
-      Surface(shape = RoundedCornerShape(10.dp), color = ClawTheme.colors.surfaceRaised, border = BorderStroke(1.dp, ClawTheme.colors.border)) {
+      Surface(shape = RoundedCornerShape(10.dp), color = AuroTheme.colors.surfaceRaised, border = BorderStroke(1.dp, AuroTheme.colors.border)) {
         Column(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
           Text(
             text =
@@ -93,10 +93,10 @@ internal fun ChatSourcePreviews(
               } else {
                 nativeString("Search snippet")
               },
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
-          selected.excerpt?.let { Text(it, style = ClawTheme.type.body, color = ClawTheme.colors.text) }
+          selected.excerpt?.let { Text(it, style = AuroTheme.type.body, color = AuroTheme.colors.text) }
           TextButton(onClick = { uriHandler.openUri(selected.url) }, modifier = Modifier.align(Alignment.End)) {
             Text(nativeString("Open source"))
             Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, modifier = Modifier.padding(start = 6.dp).size(16.dp))
@@ -141,7 +141,7 @@ private fun ChatSourceFavicon(
     if (state is AsyncImagePainter.State.Success) {
       Image(painter, contentDescription = null, modifier = Modifier.size(16.dp), contentScale = ContentScale.Fit)
     } else {
-      Icon(Icons.Outlined.Language, contentDescription = null, tint = ClawTheme.colors.textMuted, modifier = Modifier.size(16.dp))
+      Icon(Icons.Outlined.Language, contentDescription = null, tint = AuroTheme.colors.textMuted, modifier = Modifier.size(16.dp))
     }
   }
 }

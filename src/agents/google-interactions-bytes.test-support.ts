@@ -1,5 +1,5 @@
-import type { Model } from "@o/ai/types";
-import { expectDefined } from "@o/normalization-core/expect";
+import type { Model } from "@aurotrone/ai/types";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { createCompactionSummaryMessage } from "../../packages/agent-core/src/harness/messages.js";
 import { createAssistantOutput } from "../../packages/ai/src/transports/assistant-output.js";
 import {

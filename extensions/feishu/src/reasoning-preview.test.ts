@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { resolveFeishuReasoningPreviewEnabled } from "./reasoning-preview.js";
 
 const { getSessionEntryAsyncMock } = vi.hoisted(() => ({
@@ -75,7 +75,7 @@ describe("resolveFeishuReasoningPreviewEnabled", () => {
       return entries[sessionKey as keyof typeof entries];
     });
 
-    const cfg: ClawdbotConfig = {
+    const cfg: AurotroneConfig = {
       agents: {
         defaults: { reasoningDefault: "stream" },
         entries: { Ops: { reasoningDefault: "off" } },

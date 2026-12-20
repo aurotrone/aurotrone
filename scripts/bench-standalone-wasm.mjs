@@ -34,7 +34,7 @@ const rootPackage = (name, plugin) =>
   packageRoot(name, plugin ? path.join(repo, "extensions", plugin) : repo);
 const opus = rootPackage("libopus-wasm", "discord");
 const photon = packageRoot("@silvia-odwyer/photon-node", rootPackage("rastermill"));
-const pdf = rootPackage("clawpdf", "document-extract");
+const pdf = rootPackage("@aurotrone/pdf", "document-extract");
 const tree = rootPackage("web-tree-sitter");
 const bash = rootPackage("tree-sitter-bash");
 const quickjs = rootPackage("quickjs-wasi", "code-mode-quickjs");
@@ -42,7 +42,7 @@ const matrix = packageRoot(
   "@matrix-org/matrix-sdk-crypto-wasm",
   rootPackage("matrix-js-sdk", "matrix"),
 );
-const tar = rootPackage("@o/fs-safe");
+const tar = rootPackage("@aurotrone/fs-safe");
 
 function diskLoader(filename, name) {
   let source = fs.readFileSync(filename, "utf8");

@@ -2,7 +2,7 @@ import "./subagent-spawn-model.mocks.shared.js";
 
 // oxfmt-ignore
 import { installSpawnAuthorityFixture } from "./subagent-spawn.authority.test-support.js";
-import type { AcpRuntime } from "@o/acp-core/runtime/types";
+import type { AcpRuntime } from "@aurotrone/acp-core/runtime/types";
 import { expect, it, vi } from "vitest";
 import {
   getAcpSessionManager,

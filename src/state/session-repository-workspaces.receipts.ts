@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { requireRepositoryWorkspaceDiskAuthority } from "./session-repository-workspaces.authority.js";
 import type { SessionRepositoryWorkspaceRecord } from "./session-repository-workspaces.types.js";
 import { createStateDomainPublication } from "./state-domain-publication.js";

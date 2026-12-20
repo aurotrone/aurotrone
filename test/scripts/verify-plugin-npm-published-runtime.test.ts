@@ -29,9 +29,9 @@ const runtimeExtension = { extensions: ["./index.ts"], runtimeExtensions: ["./di
 
 it("parses help and package specs before npm calls", () => {
   expect(parseArgs(["--help"])).toEqual({ help: true, spec: "" });
-  expect(parseArgs(["--", "@o/discord@1"])).toEqual({
+  expect(parseArgs(["--", "@aurotrone/discord@1"])).toEqual({
     help: false,
-    spec: "@o/discord@1",
+    spec: "@aurotrone/discord@1",
   });
 });
 

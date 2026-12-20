@@ -164,7 +164,7 @@ Current behavior:
 - PDFs are parsed for text first. If little text is found, the first pages are rasterized into images and passed to the model, and the injected file block uses the placeholder `[PDF content rendered to images]`.
 - When page, text, or image limits make extraction partial, the injected file block starts with a bounded `[Partial document: ...]` marker before the file text.
 
-PDF parsing is provided by the bundled `document-extract` plugin, which uses `clawpdf` and its packaged PDFium WebAssembly runtime for text extraction and page rendering.
+PDF parsing is provided by the bundled `document-extract` plugin, which uses `@aurotrone/pdf` and its packaged PDFium WebAssembly runtime for text extraction and page rendering.
 
 URL fetch defaults:
 

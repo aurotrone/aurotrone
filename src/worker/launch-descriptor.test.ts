@@ -140,7 +140,7 @@ describe("worker launch descriptor", () => {
       identity,
       {
         ...identity,
-        remoteUrl: "https://github.com/o/o.git",
+        remoteUrl: "https://github.com/aurotrone/aurotrone.git",
         gitAuthor: { name: "Worker Bot", email: "worker@example.test" },
       },
     ]) {
@@ -192,11 +192,11 @@ describe("worker launch descriptor", () => {
         ...["..", "~", "^", ":", "?", "*", "[", "\\", "@{"].map((part) => `branch${part}name`),
       ].map((branch) => withBinding({ branch })),
       ...[
-        "http://github.com/o/o.git",
+        "http://github.com/aurotrone/aurotrone.git",
         "https://example.com/o/o.git",
         "git@github.com:o/o.git",
-        "https://github.com/o/o.git?token=x",
-        "https://github.com/o/o.git\n",
+        "https://github.com/aurotrone/aurotrone.git?token=x",
+        "https://github.com/aurotrone/aurotrone.git\n",
       ].map((remoteUrl) => withBinding({ remoteUrl })),
       withBinding({ gitAuthor: { unexpected: true } }),
       withBinding({ remoteUrl: undefined }),

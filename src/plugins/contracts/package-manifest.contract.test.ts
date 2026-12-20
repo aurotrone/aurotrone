@@ -118,7 +118,7 @@ it("bundles LanceDB JavaScript while installing matching native bindings per pla
 describe("plugin package authoring metadata", () => {
   it("exposes the declared discovery and release entrypoints", () => {
     const manifest: PackageManifest = {
-      name: "@o/example",
+      name: "@aurotrone/example",
       version: "1.2.3",
       aurotrone: {
         extensions: ["./src/index.ts"],
@@ -134,7 +134,7 @@ describe("plugin package authoring metadata", () => {
           minGatewayVersion: "2026.8.1",
         },
         install: {
-          npmSpec: "@o/example",
+          npmSpec: "@aurotrone/example",
           minHostVersion: "2026.8.1",
         },
       },

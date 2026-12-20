@@ -1,6 +1,6 @@
 import { performance } from "node:perf_hooks";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AdmittedRunOperatorAuthority } from "../../agents/admitted-run-context.js";
 import { isFailoverError } from "../../agents/failover/error.js";
 import { IsolatedCompletionError } from "../../agents/isolated-completion-error.js";

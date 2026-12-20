@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionSharingIdentity } from "../../packages/gateway-protocol/src/index.js";
 import {
   controlUiSessionSlug,

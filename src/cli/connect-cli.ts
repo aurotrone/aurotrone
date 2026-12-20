@@ -1,8 +1,8 @@
 import { isUtf8 } from "node:buffer";
 import fs from "node:fs/promises";
-import { readRegularFile } from "@o/fs-safe/advanced";
-import { normalizeMimeType } from "@o/media-core/mime";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { readRegularFile } from "@aurotrone/fs-safe/advanced";
+import { normalizeMimeType } from "@aurotrone/media-core/mime";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import type { Command } from "commander";
 import {
   buildCloudflareAccessHeaders,

@@ -1566,7 +1566,7 @@ function selectionFixture(
     jobs.push({ id: Number(id), name });
     logs.set(
       Number(id),
-      "Dispatched full-release-artifacts.yml: https://github.com/o/o/actions/runs/" +
+      "Dispatched full-release-artifacts.yml: https://github.com/aurotrone/aurotrone/actions/runs/" +
         id +
         " (attempt 1)",
     );
@@ -1590,7 +1590,7 @@ function selectionFixture(
   jobs.push({ id: 1001, name: "Prepare exact plugin npm artifacts" });
   logs.set(
     1001,
-    "Dispatched plugin-npm-release.yml: https://github.com/o/o/actions/runs/1001 (attempt 1)",
+    "Dispatched plugin-npm-release.yml: https://github.com/aurotrone/aurotrone/actions/runs/1001 (attempt 1)",
   );
   const candidateRun = {
     ...f.parent,

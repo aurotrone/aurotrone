@@ -1,4 +1,4 @@
-import { notFound, type RouteLocation } from "@o/uirouter";
+import { notFound, type RouteLocation } from "@aurotrone/uirouter";
 import {
   INTERNAL_TEMPLATES_PATH_PARAM,
   restoreBridgedRouteLocation,

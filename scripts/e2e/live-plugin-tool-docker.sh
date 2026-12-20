@@ -100,7 +100,7 @@ fi
 
 MODEL_REF="${AUROTRONE_LIVE_PLUGIN_TOOL_MODEL:?missing AUROTRONE_LIVE_PLUGIN_TOOL_MODEL}"
 PLUGIN_ID="e2e-slug-tool"
-PLUGIN_NAME="@o/e2e-slug-tool"
+PLUGIN_NAME="@aurotrone/e2e-slug-tool"
 PLUGIN_VERSION="0.0.0-e2e.1"
 TOOL_NAME="e2e_slug_probe"
 SEED="Aurotrone E2E Plugin Tool $(date +%s)-$RANDOM"

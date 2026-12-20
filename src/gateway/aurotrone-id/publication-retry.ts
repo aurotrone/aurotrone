@@ -1,12 +1,12 @@
 import { SNAPSHOT_REPUBLISH_SECONDS } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import type { PublishOutcome } from "./publisher.js";
 
 export const PUBLICATION_RETRY_INITIAL_MS = 2_000;
 export const PUBLICATION_RETRY_MAX_MS = 5 * 60_000;
 export const PUBLICATION_REFRESH_MS = SNAPSHOT_REPUBLISH_SECONDS * 1000 - 5 * 60_000;
 
-export function publicationPending(record: StoredClaw | undefined): boolean {
+export function publicationPending(record: StoredAuro | undefined): boolean {
   if (record?.client_trust?.delivery) {
     return Boolean(record.client_trust.delivery.pending);
   }
@@ -24,7 +24,7 @@ type RetryLogger = { info: (message: string) => void; warn: (message: string) =>
 
 export type PublicationRetryParams = {
   publish: () => Promise<PublishOutcome | undefined>;
-  current: () => StoredClaw | undefined;
+  current: () => StoredAuro | undefined;
   setPending: (pending: boolean) => Promise<void>;
   log: RetryLogger;
   initialDelayMs?: number;

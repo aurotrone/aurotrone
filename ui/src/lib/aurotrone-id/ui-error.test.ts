@@ -23,26 +23,26 @@ describe("Aurotrone ID display errors", () => {
     [
       "not_owner",
       "devices",
-      "only an owner device of this claw sees people",
-      "Use a browser that’s approved to manage access to this Claw.",
+      "only an owner device of this auro sees people",
+      "Use a browser that’s approved to manage access to this Auro.",
     ],
     [
       "already_linked",
       undefined,
       "internal diagnostic",
-      "This Claw is already linked to Aurotrone ID. Close this dialog and check remote access in the account menu.",
+      "This Auro is already linked to Aurotrone ID. Close this dialog and check remote access in the account menu.",
     ],
     [
       "not_prepared",
       "setup",
       "prepare the link first",
-      "Aurotrone hasn’t prepared this Claw for remote access. Close this dialog and start setup again.",
+      "Aurotrone hasn’t prepared this Auro for remote access. Close this dialog and start setup again.",
     ],
     [
       "wrong_domain",
       "setup",
-      "Discovery offered claw-fixture.other.example.test",
-      "Aurotrone ID returned an address that doesn’t match this Claw’s setup. Ask the person who manages this Claw to check it.",
+      "Discovery offered auro-fixture.other.example.test",
+      "Aurotrone ID returned an address that doesn’t match this Auro’s setup. Ask the person who manages this Auro to check it.",
     ],
     [
       "seq_conflict",
@@ -87,9 +87,9 @@ describe("Aurotrone ID display errors", () => {
   });
 
   it("reports a missing link without steering the operator to another action", () => {
-    const diagnostic = "this claw is not linked";
+    const diagnostic = "this auro is not linked";
     const expected = {
-      message: "Aurotrone couldn’t find a remote-access link for this Claw.",
+      message: "Aurotrone couldn’t find a remote-access link for this Auro.",
       detail: diagnostic,
     };
     expect(AurotroneIdUiError(refusal("not_linked", diagnostic), "setup")).toEqual(expected);
@@ -102,13 +102,13 @@ describe("Aurotrone ID display errors", () => {
   describe("when the local link changes", () => {
     const publication = {
       state: "failed",
-      code: "claw_changed",
-      message: "this claw was unlinked, so its registration was not sent",
+      code: "auro_changed",
+      message: "this auro was unlinked, so its registration was not sent",
       retryable: false,
     };
 
     it("keeps stale Unlink recovery tied to the Unlink action", () => {
-      const error = refusal("claw_changed", "this claw changed since the warning: check it again");
+      const error = refusal("auro_changed", "this auro changed since the warning: check it again");
       expect(AurotroneIdUiError(error, "unlink").message).toContain(
         "Select Cancel, then reopen Unlink from Aurotrone ID",
       );
@@ -119,7 +119,7 @@ describe("Aurotrone ID display errors", () => {
       ["manual publication", publication, "linkCode"],
     ] as const)("explains the refusal during %s", (_surface, error, context) => {
       expect(AurotroneIdUiError(error, context)).toEqual({
-        message: "Aurotrone stopped this action because the Claw’s remote-access link changed.",
+        message: "Aurotrone stopped this action because the Auro’s remote-access link changed.",
         detail: error.message,
       });
     });
@@ -181,7 +181,7 @@ describe("Aurotrone ID display errors", () => {
         "x".repeat(3000),
     });
     expect(result.message).toBe(
-      "Aurotrone couldn’t match this Claw to its registration in Aurotrone ID. Ask the person who manages this Claw to check its setup.",
+      "Aurotrone couldn’t match this Auro to its registration in Aurotrone ID. Ask the person who manages this Auro to check its setup.",
     );
     expect(result.detail).not.toMatch(/private-token|private-code|private-fragment|OCK1A/);
     expect(result.detail.length).toBeLessThanOrEqual(2000);

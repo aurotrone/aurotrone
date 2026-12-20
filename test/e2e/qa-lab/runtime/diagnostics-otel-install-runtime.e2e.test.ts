@@ -30,7 +30,7 @@ import { runQaGatewayFixture, stopQaGatewayFixture } from "../../../helpers/qa-g
 import { startLocalOtlpReceiver } from "./otel-test-support.js";
 
 const execFileAsync = promisify(execFile);
-const PACKAGE_NAME = "@o/diagnostics-otel";
+const PACKAGE_NAME = "@aurotrone/diagnostics-otel";
 
 type MutableConfig = {
   diagnostics?: unknown;

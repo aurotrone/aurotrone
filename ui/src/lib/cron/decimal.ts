@@ -1,7 +1,7 @@
 import {
   MAX_DATE_TIMESTAMP_MS,
   parseStrictFiniteNumber,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { toNumber } from "../format.ts";
 
 const CRON_POSITIVE_DECIMAL_RE = /^(?:\d+(?:\.\d*)?|\.\d+)$/u;

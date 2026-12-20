@@ -5,7 +5,7 @@ import type {
   WorkboardCard,
   WorkboardEvent,
   WorkboardStatus,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import type { Locator, Page } from "playwright";
 import { expect } from "vitest";
 import { createControlUiE2eArtifactDir } from "../../test-helpers/control-ui-e2e-artifacts.ts";

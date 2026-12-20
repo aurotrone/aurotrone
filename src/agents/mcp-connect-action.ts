@@ -1,4 +1,4 @@
-import { asOptionalRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export type McpConnectAction = {
   serverName: string;

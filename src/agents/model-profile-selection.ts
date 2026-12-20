@@ -1,4 +1,4 @@
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import { AgentProfilesError } from "agentprofiles";
 import type { OConfig } from "../config/types.o.js";
 import { resolveSessionPinnedHarnessId } from "../sessions/agent-harness-session-key.js";

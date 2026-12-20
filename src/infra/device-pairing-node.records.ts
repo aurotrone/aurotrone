@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { normalizeArrayBackedTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeArrayBackedTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { NodeHostStats } from "../shared/node-host-stats.js";
 import type { NodePairingPendingSnapshot } from "./device-pairing-admission.types.js";
 import { resolveNodePairingGeneration } from "./device-pairing-identity.js";

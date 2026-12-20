@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import type {
   GatewaySuspendHandoffResult,
   GatewaySuspendPrepareResult,

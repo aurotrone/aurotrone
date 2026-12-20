@@ -1,5 +1,5 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { err, ok } from "@o/normalization-core/result";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, ok } from "@aurotrone/normalization-core/result";
 import { executeSqliteQueryTakeFirstSync, getNodeSqliteKysely } from "../../infra/kysely-sync.js";
 import { runSqliteReadSnapshotSync } from "../../infra/sqlite-transaction.js";
 import {

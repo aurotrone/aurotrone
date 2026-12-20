@@ -23,9 +23,9 @@ import {
   listenProvider,
   writeToolCall,
 } from "./gateway-provider-fixture.test-support.js";
-import { readStoredClaw, writeStoredClaw } from "./o-id/claw-store.js";
+import { readStoredAuro, writeStoredAuro } from "./o-id/auro-store.js";
 import { MEMBER_ROLE_PRESETS } from "./o-id/member-role-presets.test-support.js";
-import { linkedClaw } from "./o-id/o-id.test-support.js";
+import { linkedAuro } from "./o-id/o-id.test-support.js";
 import { setOIdOwnerAccountResolver } from "./o-id/owner-account.js";
 import { startGatewayServerCore } from "./server-start.js";
 import { observeOIdPeers } from "./server.aurotrone-id-peers.test-support.js";
@@ -225,12 +225,12 @@ async function runScenario(cutOff: CutOff, signal: AbortSignal) {
         },
       },
     });
-    const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
-    peers.set(ownerDeviceOrigin, claw.w1);
+    const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
+    peers.set(ownerDeviceOrigin, auro.w1);
     for (const person of Object.values(people)) {
       expect(
-        await claw.authority.submit(
-          await claw.sign({
+        await auro.authority.submit(
+          await auro.sign({
             op: "add",
             account_id: person.account,
             role: "member-label",
@@ -241,7 +241,7 @@ async function runScenario(cutOff: CutOff, signal: AbortSignal) {
         ),
       ).toMatchObject({ ok: true });
     }
-    await claw.authority.bindToken("seed", "operator", peers.get(people.member.origin)!);
+    await auro.authority.bindToken("seed", "operator", peers.get(people.member.origin)!);
     server = await startGatewayServerCore(port, { bind: "loopback", controlUiEnabled: false });
     await expect
       .poll(() => getRuntimeConfig().gateway?.roles?.definitions.operator)
@@ -373,12 +373,12 @@ async function runScenario(cutOff: CutOff, signal: AbortSignal) {
       const statement = await signStatement(
         "MembershipChange",
         {
-          claw_id: claw.clawId,
+          auro_id: auro.auroId,
           seq: link.seq + 1,
           target: { op: "remove", account_id: people.member.account },
           issued_at: Math.floor(Date.now() / 1000),
         },
-        claw.device,
+        auro.device,
       );
       report.cut = await settle(
         owner.request("oId.authority", { action: "submit", statement }),
@@ -489,7 +489,7 @@ it.for<CutOff>([
     "owner-sets-null": { connected: false, error: expect.stringMatching(/Gateway access/) },
     "o-id-remove": {
       connected: false,
-      error: expect.stringMatching(/no longer has access to this claw/),
+      error: expect.stringMatching(/no longer has access to this auro/),
     },
   }[cutOff];
   expect(report.reconnect).toEqual(reconnect);

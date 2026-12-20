@@ -1,6 +1,6 @@
 import path from "node:path";
 import { isMainThread } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import {
   isSessionEntryDataSql,

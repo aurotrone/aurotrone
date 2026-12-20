@@ -7,7 +7,7 @@ import path from "node:path";
 import type { Duplex } from "node:stream";
 import tls from "node:tls";
 import { fileURLToPath, format as formatUrl } from "node:url";
-import { walkDirectorySync } from "@o/fs-safe/walk";
+import { walkDirectorySync } from "@aurotrone/fs-safe/walk";
 import { normalizeLowercaseStringOrEmpty } from "o/plugin-sdk/string-coerce-runtime";
 import { writeError } from "./bus-server.js";
 

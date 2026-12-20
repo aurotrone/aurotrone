@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import type {
   SetupInferenceActivationRejection,
   SetupInferenceFailureStatus,

@@ -89,10 +89,10 @@ describe("resolveFailureDisplayNames", () => {
 
   it("names a routed model with its router, once", () => {
     const cfg: OConfig = {};
-    publishBundledSnapshot(cfg, ["clawrouter", "venice"]);
+    publishBundledSnapshot(cfg, ["aurorouter", "venice"]);
 
     for (const [pluginId, router] of [
-      ["clawrouter", "ClawRouter"],
+      ["aurorouter", "AuroRouter"],
       ["venice", "Venice"],
     ] as const) {
       const routed = namedBundledModel(pluginId);

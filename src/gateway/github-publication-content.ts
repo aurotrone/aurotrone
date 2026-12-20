@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { prepareGitCoauthorAttribution } from "../agents/git-coauthor-attribution.js";
 import { appendPrAttribution, preparePrAttribution } from "../agents/pr-attribution.js";
 import { resolveControlUiPublicSessionUrl } from "../config/control-ui-link-base.js";

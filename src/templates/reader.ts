@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { realpath, stat } from "node:fs/promises";
 import { basename, dirname, isAbsolute, relative, resolve, sep } from "node:path";
-import { assertNoSymlinkParents, readFileHandleBounded } from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { assertNoSymlinkParents, readFileHandleBounded } from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { MAX_WORKSPACE_BOOTSTRAP_FILE_BYTES } from "../agents/workspace-bootstrap-read.js";
 import { CRON_JOB_SCRATCH_MAX_BYTES } from "../cron/scratch-contract.js";
 import { FsSafeError, root as fsSafeRoot, type OpenResult } from "../infra/fs-safe.js";
@@ -15,7 +15,7 @@ import { templateDependencyInventory } from "./dependency-inventory.js";
 import { digestTemplateBytes } from "./digest.js";
 import { TEMPLATE_BOOTSTRAP_FILE_NAMES } from "./manifest-contract.js";
 import {
-  isCanonicalClawHubPackageName,
+  isCanonicalAuroHubPackageName,
   isExactSemVer,
   isSafeTemplateRelativePath,
 } from "./schema-portability.js";
@@ -50,7 +50,7 @@ type ResolvedTemplateSource = Omit<
   packageJsonRaw?: Buffer;
 };
 
-const TEMPLATE_MARKDOWN_FILENAME = "CLAW.md";
+const TEMPLATE_MARKDOWN_FILENAME = "AURO.md";
 const MAX_TEMPLATE_PACKAGE_JSON_BYTES = 256 * 1024;
 
 async function readBoundedFile(path: string, maxBytes: number): Promise<Buffer> {
@@ -99,13 +99,13 @@ function parsePackageJson(value: unknown): PackageJson | undefined {
   if (!isRecord(aurotrone)) {
     return undefined;
   }
-  if (Object.hasOwn(aurotrone, "claw")) {
+  if (Object.hasOwn(aurotrone, "auro")) {
     return undefined;
   }
   const template = o.template;
   if (
     typeof record.name !== "string" ||
-    !isCanonicalClawHubPackageName(record.name) ||
+    !isCanonicalAuroHubPackageName(record.name) ||
     typeof record.version !== "string" ||
     !isExactSemVer(record.version) ||
     typeof template !== "string" ||
@@ -210,7 +210,7 @@ async function resolvePackageSource(
   if (!packageJson) {
     return fileFailure(
       "invalid_package_metadata",
-      "package.json must declare a valid name, version, and o.template naming a safe package-relative CLAW.md without the obsolete o.claw field.",
+      "package.json must declare a valid name, version, and o.template naming a safe package-relative AURO.md without the obsolete o.auro field.",
     );
   }
   const declaredManifestPath = resolve(packageRootReal, packageJson.o.template);
@@ -266,7 +266,7 @@ async function resolveSource(
   if (basename(inputPath) !== TEMPLATE_MARKDOWN_FILENAME) {
     return fileFailure(
       "unsupported_manifest_format",
-      "Template manifests must be named CLAW.md and contain YAML frontmatter; JSON manifests are not supported.",
+      "Template manifests must be named AURO.md and contain YAML frontmatter; JSON manifests are not supported.",
     );
   }
   const manifestPath = await realpath(inputPath);
@@ -321,7 +321,7 @@ export async function readTemplateManifestFile(
   if (hasMarkdownBody && templateManifestWorkspaceConflictsWithPath(parsed.manifest, "SOUL.md")) {
     return fileFailure(
       "template_body_soul_conflict",
-      "CLAW.md body content and an explicit SOUL.md workspace declaration cannot both be present.",
+      "AURO.md body content and an explicit SOUL.md workspace declaration cannot both be present.",
       "$.workspace",
     );
   }
@@ -329,7 +329,7 @@ export async function readTemplateManifestFile(
   if (await packageFiles.exists("profiles")) {
     return fileFailure(
       "retired_template_configuration",
-      "Move supported settings from profiles into CLAW.md agent, and plugin references into plugins; remove the profiles directory and keep schemaVersion: 1.",
+      "Move supported settings from profiles into AURO.md agent, and plugin references into plugins; remove the profiles directory and keep schemaVersion: 1.",
       "$.profiles",
     );
   }

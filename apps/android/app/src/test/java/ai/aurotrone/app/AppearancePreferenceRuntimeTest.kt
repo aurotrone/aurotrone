@@ -200,15 +200,15 @@ class AppearancePreferenceRuntimeTest {
         val firstWriteStarted = CompletableDeferred<Unit>()
         val releaseFirstWrite = CompletableDeferred<Unit>()
         respond = { request ->
-          if (request.method == "users.prefs.set" && request.entry("ui.theme") == "claw") {
+          if (request.method == "users.prefs.set" && request.entry("ui.theme") == "auro") {
             firstWriteStarted.complete(Unit)
             releaseFirstWrite.await()
           }
           null
         }
         try {
-          prefs.setAppearanceThemeFamily(AppearanceThemeFamily.Claw, pendingSync = true, pendingScope = profile)
-          val first = async { runtime.setProfileAppearancePreference("ui.theme", "claw") }
+          prefs.setAppearanceThemeFamily(AppearanceThemeFamily.Auro, pendingSync = true, pendingScope = profile)
+          val first = async { runtime.setProfileAppearancePreference("ui.theme", "auro") }
           withTimeout(2_000) { firstWriteStarted.await() }
           prefs.setAppearanceThemeFamily(AppearanceThemeFamily.Dash, pendingSync = true, pendingScope = profile)
           val second = async { runtime.setProfileAppearancePreference("ui.theme", "dash") }
@@ -216,7 +216,7 @@ class AppearancePreferenceRuntimeTest {
 
           assertTrue(withTimeout(2_000) { first.await() })
           assertTrue(withTimeout(2_000) { second.await() })
-          assertEquals(listOf("claw", "dash"), writes.map { it.entry("ui.theme") })
+          assertEquals(listOf("auro", "dash"), writes.map { it.entry("ui.theme") })
           assertEquals(AppearanceThemeFamily.Dash, prefs.appearanceThemeFamily.value)
           assertTrue(prefs.pendingAppearancePreferenceEntries(profile).isEmpty())
         } finally {
@@ -231,10 +231,10 @@ class AppearancePreferenceRuntimeTest {
       withAppearanceGateway {
         val pendingScope = profileScope("profile-b")
         prefs.setAppearanceThemeFamily(AppearanceThemeFamily.Dash, pendingSync = true, pendingScope = pendingScope)
-        setProfilePreferences("profile-a", """{"ui.theme":"claw","ui.themeMode":"light"}""")
+        setProfilePreferences("profile-a", """{"ui.theme":"auro","ui.themeMode":"light"}""")
         connect(scopes = listOf("operator.read"))
 
-        assertEquals(AppearanceThemeFamily.Claw, prefs.appearanceThemeFamily.value)
+        assertEquals(AppearanceThemeFamily.Auro, prefs.appearanceThemeFamily.value)
         assertEquals(AppearanceThemeMode.Light, prefs.appearanceThemeMode.value)
         assertEquals(mapOf("ui.theme" to "dash"), prefs.pendingAppearancePreferenceEntries(pendingScope))
         assertTrue(writes.isEmpty())
@@ -273,7 +273,7 @@ class AppearancePreferenceRuntimeTest {
 
         connect(profileId = "profile-b")
         assertTrue(writes.isEmpty())
-        assertEquals(AppearanceThemeFamily.Claw, prefs.appearanceThemeFamily.value)
+        assertEquals(AppearanceThemeFamily.Auro, prefs.appearanceThemeFamily.value)
         assertEquals(mapOf("ui.theme" to "dash"), prefs.pendingAppearancePreferenceEntries(profileA))
 
         connect(profileId = "profile-a")
@@ -800,7 +800,7 @@ class AppearancePreferenceRuntimeTest {
               if (preferenceReads.incrementAndGet() == 1) {
                 """{"status":"ok","entries":{"ui.theme":"dash","ui.themeMode":"dark"}}"""
               } else {
-                """{"status":"ok","entries":{"ui.theme":"claw","ui.themeMode":"light"}}"""
+                """{"status":"ok","entries":{"ui.theme":"auro","ui.themeMode":"light"}}"""
               }
             }
 
@@ -880,7 +880,7 @@ class AppearancePreferenceRuntimeTest {
           releaseWrite.complete(Unit)
 
           assertTrue(withTimeout(2_000) { write.await() })
-          assertEquals(AppearanceThemeFamily.Claw, prefs.appearanceThemeFamily.value)
+          assertEquals(AppearanceThemeFamily.Auro, prefs.appearanceThemeFamily.value)
           assertEquals(mapOf("ui.theme" to "dash"), prefs.pendingAppearancePreferenceEntries(profileA))
         } finally {
           releaseWrite.complete(Unit)

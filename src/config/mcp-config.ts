@@ -1,4 +1,4 @@
-import { expectDefined, stableStringify } from "@o/normalization-core";
+import { expectDefined, stableStringify } from "@aurotrone/normalization-core";
 import { isRecord } from "../utils.js";
 import { readSourceConfigSnapshot, readSourceConfigSnapshotForWrite } from "./io.js";
 import { canonicalizeConfiguredMcpServer } from "./mcp-config-normalize.js";

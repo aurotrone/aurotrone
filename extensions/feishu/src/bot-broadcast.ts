@@ -1,6 +1,6 @@
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import type { ChannelReplayClaimHandle } from "o/plugin-sdk/persistent-dedupe";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { claimUnprocessedFeishuMessage } from "./dedup.js";
 import type { FeishuIngressLifecycle } from "./feishu-ingress.js";
 
@@ -324,7 +324,7 @@ export async function claimFeishuBroadcastAgentMessage(params: {
   return undefined;
 }
 
-export function resolveBroadcastAgents(cfg: ClawdbotConfig, peerId: string): string[] | null {
+export function resolveBroadcastAgents(cfg: AurotroneConfig, peerId: string): string[] | null {
   const agents = cfg.broadcast?.[peerId];
   return Array.isArray(agents) && agents.length > 0 ? agents : null;
 }

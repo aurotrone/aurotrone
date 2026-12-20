@@ -1,4 +1,4 @@
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { resolveFeishuRuntimeAccount } from "./accounts.js";
 import { resolveFeishuGroupConfig } from "./policy.js";
 import { getFeishuRuntime } from "./runtime.js";
@@ -11,7 +11,7 @@ import {
 } from "./types.js";
 
 export async function prepareFeishuThreadRoot(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   account: ResolvedFeishuAccount;
   ctx: FeishuMessageContext;
   botOpenId?: string;
@@ -47,7 +47,7 @@ export async function prepareFeishuThreadRoot(params: {
   ) {
     const rootMessage = await getRootMessageInfo();
     // SAFETY: The account resolver reads the host-validated snapshot without mutating it.
-    const currentCfg = getFeishuRuntime().config.current() as ClawdbotConfig;
+    const currentCfg = getFeishuRuntime().config.current() as AurotroneConfig;
     const currentAccount = resolveFeishuRuntimeAccount({
       cfg: currentCfg,
       accountId: account.accountId,

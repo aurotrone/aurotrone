@@ -48,7 +48,7 @@ vi.mock("../infra/github-issue.js", () => ({
     ...input,
     browserFallback: {
       status: "available",
-      url: "https://github.com/o/o/issues/new?title=run-1",
+      url: "https://github.com/aurotrone/aurotrone/issues/new?title=run-1",
     },
     marker: `o-report:${"a".repeat(64)}`,
   }),
@@ -146,7 +146,7 @@ function recovery(body = "sanitized body") {
 }
 
 const fallbackUrl =
-  "https://github.com/o/o/issues/new?title=run-1&body=private-report-text";
+  "https://github.com/aurotrone/aurotrone/issues/new?title=run-1&body=private-report-text";
 
 function expectClaimReleased() {
   expect(mocks.clearSessionSqliteMigrationGithubIssueClaim).toHaveBeenCalledWith(
@@ -386,7 +386,7 @@ describe("doctorCommand", () => {
     mocks.runDoctorSessionSqlite.mockResolvedValueOnce(report);
     mocks.submitGithubIssue.mockResolvedValueOnce({
       status: "created",
-      url: "https://github.com/o/o/issues/123",
+      url: "https://github.com/aurotrone/aurotrone/issues/123",
     });
     const runtime = createDoctorRuntime();
 
@@ -397,13 +397,13 @@ describe("doctorCommand", () => {
       body: supportIssue.body,
       browserFallback: {
         status: "available",
-        url: "https://github.com/o/o/issues/new?title=run-1",
+        url: "https://github.com/aurotrone/aurotrone/issues/new?title=run-1",
       },
       marker: `o-report:${"a".repeat(64)}`,
       title: supportIssue.title,
     });
     expect(runtime.log).toHaveBeenCalledWith(
-      "session-sqlite recover: created GitHub issue https://github.com/o/o/issues/123",
+      "session-sqlite recover: created GitHub issue https://github.com/aurotrone/aurotrone/issues/123",
     );
     expect(mocks.clearSessionSqliteMigrationGithubIssueClaim).not.toHaveBeenCalled();
   });

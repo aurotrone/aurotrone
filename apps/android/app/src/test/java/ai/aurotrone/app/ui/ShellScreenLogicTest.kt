@@ -15,7 +15,7 @@ import ai.o.app.gatewayConnectionDisplay
 import ai.o.app.i18n.resolveNativeText
 import ai.o.app.i18n.verbatimText
 import ai.o.app.normalizeOperatorScopes
-import ai.o.app.ui.design.ClawStatus
+import ai.o.app.ui.design.AuroStatus
 import androidx.compose.runtime.saveable.SaverScope
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -317,9 +317,9 @@ class ShellScreenLogicTest {
 
   @Test
   fun overviewHeaderStateReflectsGatewayConnectionAndAttention() {
-    assertEquals(OverviewHeaderState("Offline", ClawStatus.Neutral), overviewHeaderState(isConnected = false, hasAttention = true))
-    assertEquals(OverviewHeaderState("Needs attention", ClawStatus.Warning), overviewHeaderState(isConnected = true, hasAttention = true))
-    assertEquals(OverviewHeaderState("Online", ClawStatus.Success), overviewHeaderState(isConnected = true, hasAttention = false))
+    assertEquals(OverviewHeaderState("Offline", AuroStatus.Neutral), overviewHeaderState(isConnected = false, hasAttention = true))
+    assertEquals(OverviewHeaderState("Needs attention", AuroStatus.Warning), overviewHeaderState(isConnected = true, hasAttention = true))
+    assertEquals(OverviewHeaderState("Online", AuroStatus.Success), overviewHeaderState(isConnected = true, hasAttention = false))
   }
 
   @Test
@@ -371,7 +371,7 @@ class ShellScreenLogicTest {
     assertEquals("Review highlighted items", cards.single { it.title == "Gateway" }.subtitle)
     assertNull(cards.single { it.title == "Nodes" }.value)
     assertEquals("Review node access", cards.single { it.title == "Nodes" }.subtitle)
-    assertEquals(ClawStatus.Warning, cards.single { it.title == "Nodes" }.status)
+    assertEquals(AuroStatus.Warning, cards.single { it.title == "Nodes" }.status)
     assertEquals("2", cards.single { it.title == "Approvals" }.value)
     assertEquals("4", cards.single { it.title == "Threads" }.value)
     assertEquals("Browse", cards.single { it.title == "Files" }.value)
@@ -584,7 +584,7 @@ class ShellScreenLogicTest {
     val gateway = cards.single { it.title == "Gateway" }
     assertEquals("Online", gateway.value)
     assertEquals("No highlighted items", gateway.subtitle)
-    assertEquals(ClawStatus.Success, gateway.status)
+    assertEquals(AuroStatus.Success, gateway.status)
   }
 
   @Test

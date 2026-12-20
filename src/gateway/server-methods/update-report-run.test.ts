@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GATEWAY_OWNER_PROFILE_ID } from "../../../packages/gateway-protocol/src/schema/users.js";
 import { createDeferred } from "../../../test/helpers/promise.js";
@@ -82,7 +82,7 @@ vi.mock("../server-update-sentinel.js", async (importOriginal) => ({
 
 const { updateReportHandler } = await import("./update-report.js");
 const runId = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
-const issueUrl = "https://github.com/o/o/issues/123";
+const issueUrl = "https://github.com/aurotrone/aurotrone/issues/123";
 let home: TempHomeEnv;
 
 type ClientAuthority = Pick<
@@ -705,7 +705,7 @@ describe("Report action from the authoritative update ledger", () => {
     const respond = await submit(previewDigest, authority);
     expectPartialReply(respond, {
       status: "fallback",
-      fallbackUrl: expect.stringContaining("github.com/o/o/issues/new"),
+      fallbackUrl: expect.stringContaining("github.com/aurotrone/aurotrone/issues/new"),
     });
     await expectNoReport();
   });

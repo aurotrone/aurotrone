@@ -33,9 +33,9 @@ function parseRequestIds(input) {
 }
 
 async function resolveOpCommand() {
-  const command = process.env.CLAW_1PASSWORD_OP?.trim();
+  const command = process.env.AURO_1PASSWORD_OP?.trim();
   if (command && !path.isAbsolute(command)) {
-    throw new Error(`CLAW_1PASSWORD_OP must be an absolute path: ${command}`);
+    throw new Error(`AURO_1PASSWORD_OP must be an absolute path: ${command}`);
   }
   const resolved = await resolveTrustedOnePasswordCli({
     ...(command ? { configuredPath: command } : {}),
@@ -45,12 +45,12 @@ async function resolveOpCommand() {
     return resolved;
   }
   throw new Error(
-    "1Password CLI was not found. Install the official CLI or set CLAW_1PASSWORD_OP to its absolute path.",
+    "1Password CLI was not found. Install the official CLI or set AURO_1PASSWORD_OP to its absolute path.",
   );
 }
 
 function opMissingMessage(command) {
-  return `1Password CLI "${command}" is not installed or cannot be executed. Install the official 1Password CLI v2, and set CLAW_1PASSWORD_OP to its absolute path.`;
+  return `1Password CLI "${command}" is not installed or cannot be executed. Install the official 1Password CLI v2, and set AURO_1PASSWORD_OP to its absolute path.`;
 }
 
 function resolveOsHome() {
@@ -98,7 +98,7 @@ function resolveStateDir() {
     return path.join(home, `.aurotrone-${profile}`);
   }
   const current = path.join(home, ".aurotrone");
-  const legacy = path.join(home, ".clawdbot");
+  const legacy = path.join(home, ".aurotrone");
   return fsSync.existsSync(current) || !fsSync.existsSync(legacy) ? current : legacy;
 }
 

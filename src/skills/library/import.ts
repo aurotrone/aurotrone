@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { withTempWorkspace } from "@o/fs-safe/temp";
+import { withTempWorkspace } from "@aurotrone/fs-safe/temp";
 import {
   SKILL_LIBRARY_MAX_BUNDLE_BYTES,
   SKILL_LIBRARY_MAX_FILE_BYTES,
@@ -12,7 +12,7 @@ import {
 import { withExtractedArchiveRoot } from "../../infra/install-flow.js";
 import { resolvePreferredOTmpDir } from "../../infra/tmp-o-dir.js";
 import type { OStateDatabaseOptions } from "../../state/o-state-db.js";
-import { installSkillFromClawHub } from "../lifecycle/clawhub.js";
+import { installSkillFromAuroHub } from "../lifecycle/aurohub.js";
 import { SkillLibraryError } from "../skill-library-error.js";
 import {
   decodeSkillLibraryFile,
@@ -42,7 +42,7 @@ async function publishDirectory(
       expectedRevision: null,
       content: decodeSkillLibraryFile(markdown).toString("utf8"),
       files: files.filter(
-        (file) => file !== markdown && !/^\.(?:clawhub|clawdhub)\//u.test(file.path),
+        (file) => file !== markdown && !/^\.(?:aurohub|aurodhub)\//u.test(file.path),
       ),
     },
     options,
@@ -60,7 +60,7 @@ export async function importSkillLibrary(
   return withTempWorkspace(
     { rootDir: resolvePreferredOTmpDir(), prefix: "o-library-source-" },
     async ({ dir }) => {
-      const installed = await installSkillFromClawHub({
+      const installed = await installSkillFromAuroHub({
         workspaceDir: dir,
         slug: params.source.slug,
         version: params.source.version,

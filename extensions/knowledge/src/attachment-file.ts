@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { closeSync, fstatSync, type Stats } from "node:fs";
 import path from "node:path";
-import { readFileWindowFullySync } from "@o/fs-safe/advanced";
+import { readFileWindowFullySync } from "@aurotrone/fs-safe/advanced";
 import type { FeatureInvocationContext } from "o/plugin-sdk/feature-plugin";
 import { Check } from "typebox/value";
 import { attachmentWorkspace } from "./access.js";

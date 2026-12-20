@@ -14,7 +14,7 @@ function refuse(opts: GatewayRequestHandlerOptions, code: string, detail: string
   );
 }
 
-/** Full reset of remote trust. Only the computer running this claw can start or follow one. */
+/** Full reset of remote trust. Only the computer running this auro can start or follow one. */
 export async function handleOIdReset(opts: GatewayRequestHandlerOptions): Promise<void> {
   const service = opts.context.oIdService;
   if (!isOIdEnabled(opts.context.getRuntimeConfig().gateway?.oId) || !service) {
@@ -22,7 +22,7 @@ export async function handleOIdReset(opts: GatewayRequestHandlerOptions): Promis
     return;
   }
   if (resolveOIdClientChannel(opts.client) !== "local_operator") {
-    refuse(opts, "not_local", "Reset remote access only works on the computer running this claw");
+    refuse(opts, "not_local", "Reset remote access only works on the computer running this auro");
     return;
   }
   const authority = readGatewayRequestMutationAuthority(opts);

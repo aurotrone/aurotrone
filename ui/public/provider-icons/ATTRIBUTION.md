@@ -5,11 +5,11 @@ from `Sources/CodexBar/Resources/ProviderIcon-*.svg` in CodexBar commit
 `215efbd39ad58acb4b0cd637c407d63e6183bc8d`:
 
 - Source commit:
-  https://github.com/steipete/CodexBar/commit/215efbd39ad58acb4b0cd637c407d63e6183bc8d
+  https://github.com/aurotrone/CodexBar/commit/215efbd39ad58acb4b0cd637c407d63e6183bc8d
 - Source directory:
-  https://github.com/steipete/CodexBar/tree/215efbd39ad58acb4b0cd637c407d63e6183bc8d/Sources/CodexBar/Resources
+  https://github.com/aurotrone/CodexBar/tree/215efbd39ad58acb4b0cd637c407d63e6183bc8d/Sources/CodexBar/Resources
 - Upstream license:
-  https://github.com/steipete/CodexBar/blob/215efbd39ad58acb4b0cd637c407d63e6183bc8d/LICENSE
+  https://github.com/aurotrone/CodexBar/blob/215efbd39ad58acb4b0cd637c407d63e6183bc8d/LICENSE
 
 Aurotrone removes XML declarations, external DTD declarations, and generator
 metadata before serving the files as public assets. The SVG geometry and visual

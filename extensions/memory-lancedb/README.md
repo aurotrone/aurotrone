@@ -1,4 +1,4 @@
-# @o/memory-lancedb
+# @aurotrone/memory-lancedb
 
 Official LanceDB-backed long-term memory plugin for O.
 
@@ -7,7 +7,7 @@ This plugin adds persistent memory tools backed by LanceDB, vector search, auto-
 ## Install
 
 ```bash
-aurotrone plugins install @o/memory-lancedb
+aurotrone plugins install @aurotrone/memory-lancedb
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -30,7 +30,7 @@ Use the memory plugin docs for embedding provider setup, storage paths, indexing
 ## Package
 
 - Plugin id: `memory-lancedb`
-- Package: `@o/memory-lancedb`
+- Package: `@aurotrone/memory-lancedb`
 - Enforced minimum Aurotrone host (`o.install.minHostVersion`): `>=2026.5.31`
 - Enforced plugin API compatibility (`o.compat.pluginApi`): `>=2026.9.3`
 

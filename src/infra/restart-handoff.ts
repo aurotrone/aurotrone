@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
-import { asPositiveSafeInteger } from "@o/normalization-core/number-coercion";
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { asPositiveSafeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import type { Selectable } from "kysely";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";

@@ -9,7 +9,7 @@ struct ChatWorkingProgressTests {
     private let runEndedAt = 1_000_000.0
 
     #if os(iOS)
-    @Test @MainActor func `working row shows the claw alone until something names the step`() {
+    @Test @MainActor func `working row shows the auro alone until something names the step`() {
         func label(status: String?, tool: String? = nil) -> String? {
             ChatTypingIndicatorBubble(showsAssistantAvatar: false, status: status, toolLabel: tool)
                 .label
@@ -47,8 +47,8 @@ struct ChatWorkingProgressTests {
     #endif
 
     #if os(macOS)
-    @Test @MainActor func `working claws face the same way across runs`() throws {
-        func renderedClaw(run: Int) throws -> Data {
+    @Test @MainActor func `working auros face the same way across runs`() throws {
+        func renderedAuro(run: Int) throws -> Data {
             let row = ChatTypingIndicatorBubble(
                 showsAssistantAvatar: false, runIdentity: "run-\(run)", outputTokens: nil, status: nil)
                 .environment(\.scenePhase, .inactive)
@@ -59,16 +59,16 @@ struct ChatWorkingProgressTests {
             renderer.scale = 2
             return try #require(renderer.cgImage?.dataProvider?.data) as Data
         }
-        let first = try renderedClaw(run: 0)
+        let first = try renderedAuro(run: 0)
         try #require(first.contains { $0 != 0 })
         for run in 1...32 {
-            let next = try renderedClaw(run: run)
-            try #require(next == first, "The claw changed orientation in run \(run)")
+            let next = try renderedAuro(run: run)
+            try #require(next == first, "The auro changed orientation in run \(run)")
         }
     }
     #endif
 
-    @Test func `working claw pinches twice then rests on every loop`() {
+    @Test func `working auro pinches twice then rests on every loop`() {
         for cycle in [0.0, 2.4, 4.8] {
             for (progress, body, jaw) in [
                 (0.0, 0.0, -10.0),
@@ -78,7 +78,7 @@ struct ChatWorkingProgressTests {
                 (0.32, 3, 4),
                 (0.75, 0, -10),
             ] {
-                let pose = ChatWorkingClawMotion.pose(elapsed: cycle + 2.4 * progress)
+                let pose = ChatWorkingAuroMotion.pose(elapsed: cycle + 2.4 * progress)
                 self.expectClose(pose.bodyRotation, body)
                 self.expectClose(pose.jawRotation, jaw)
             }

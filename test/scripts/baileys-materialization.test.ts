@@ -83,7 +83,7 @@ it("materializes patched Baileys with its own long edge and refreshes final dist
   fs.mkdirSync(path.join(plugin, "node_modules"), { recursive: true });
   write("extensions/whatsapp/index.ts", "export {};\n");
   json("extensions/whatsapp/package.json", {
-    name: "@o/whatsapp",
+    name: "@aurotrone/whatsapp",
     type: "module",
     dependencies: { baileys: "7.0.0-rc14" },
     aurotrone: {

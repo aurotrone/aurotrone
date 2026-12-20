@@ -313,7 +313,7 @@ describe("AgentHarness lifecycle runner", () => {
     });
 
     await expect(runAgentHarnessLifecycleAttempt(harness, params)).rejects.toThrow(
-      'Context engine "lossless-claw" cannot run operation "agent-run" on agent harness "custom".',
+      'Context engine "lossless-auro" cannot run operation "agent-run" on agent harness "custom".',
     );
     expect(runAttempt).not.toHaveBeenCalled();
   });

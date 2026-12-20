@@ -1,4 +1,4 @@
-import { setCurrentManifestModelIdNormalizationPolicies } from "@o/model-catalog-core/provider-model-id-normalization";
+import { setCurrentManifestModelIdNormalizationPolicies } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
 import type { OConfig } from "../config/types.o.js";
 import {
   adoptProcessPluginCache,

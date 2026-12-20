@@ -1,5 +1,5 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { ApplyPatchSummary } from "./apply-patch.js";
 import { readToolResultDetails } from "./tool-result-error.js";
 

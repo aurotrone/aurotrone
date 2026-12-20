@@ -51,7 +51,7 @@ export function formatGatewayCandidateUrl(gateway: NodeHostGatewayConfig): strin
     if (!gateway.oId) {
       throw new Error("Aurotrone ID node target is missing");
     }
-    return `o-id://${gateway.oId.v === 2 ? encodeURIComponent(gateway.oId.clawId) : gateway.oId.pin.claw_id}`;
+    return `o-id://${gateway.oId.v === 2 ? encodeURIComponent(gateway.oId.auroId) : gateway.oId.pin.auro_id}`;
   }
   const host = gateway.host ?? "127.0.0.1";
   const urlHost =

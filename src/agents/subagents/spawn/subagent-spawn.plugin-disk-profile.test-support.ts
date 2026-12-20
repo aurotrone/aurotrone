@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { installPrivateUpdateHandoffStore } from "../../../../test/helpers/private-update-handoff-store.js";
 import { handlePluginCommand } from "../../../auto-reply/reply/commands-plugin.js";

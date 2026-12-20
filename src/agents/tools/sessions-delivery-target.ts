@@ -1,4 +1,4 @@
-import { normalizeOptionalStringifiedId } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalStringifiedId } from "@aurotrone/normalization-core/string-coerce";
 import { getChannelPlugin, normalizeChannelId } from "../../channels/plugins/index.js";
 import {
   parseSessionDeliveryRoute,

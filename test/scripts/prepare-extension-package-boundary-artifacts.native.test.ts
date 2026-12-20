@@ -122,7 +122,7 @@ function createPreparationFixture(mode: "package-boundary" | "all", signal: Abor
     "packages/normalization-core/package.json",
   ]);
   write("scripts/lib/plugin-sdk-entrypoints.json", '["core"]');
-  for (const name of ["tsx", "@o/fs-safe", "@o/proc-safe"]) {
+  for (const name of ["tsx", "@aurotrone/fs-safe", "@aurotrone/proc-safe"]) {
     const target = path.join(root, "node_modules", name);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.symlinkSync(path.resolve("node_modules", name), target);
@@ -211,8 +211,8 @@ function writeSelectedConsumer(f: ReturnType<typeof createPreparationFixture>) {
         ...moduleOptions,
         paths: {
           "o/plugin-sdk/*": ["./src/plugin-sdk/*.ts"],
-          "@o/memory-core/api.js": ["./extensions/memory-core/api.ts"],
-          "@o/qa-channel/api.js": ["./extensions/qa-channel/api.ts"],
+          "@aurotrone/memory-core/api.js": ["./extensions/memory-core/api.ts"],
+          "@aurotrone/qa-channel/api.js": ["./extensions/qa-channel/api.ts"],
         },
       },
     },
@@ -223,7 +223,7 @@ function writeSelectedConsumer(f: ReturnType<typeof createPreparationFixture>) {
           "o/plugin-sdk/*": [`../${sdkOutput}/src/plugin-sdk/*.d.ts`],
           ...Object.fromEntries(
             ["memory-core", "qa-channel"].map((id) => [
-              `@o/${id}/api.js`,
+              `@aurotrone/${id}/api.js`,
               [`../${boundaryRoot}/plugins/${id}/api.d.ts`],
             ]),
           ),
@@ -231,7 +231,7 @@ function writeSelectedConsumer(f: ReturnType<typeof createPreparationFixture>) {
       },
     },
     "extensions/chosen/package.json": {
-      name: "@o/chosen",
+      name: "@aurotrone/chosen",
       type: "module",
       aurotrone: { extensions: ["./index.ts"] },
     },
@@ -305,7 +305,7 @@ describe("native declaration preparation", () => {
       writeSelectedConsumer(f);
       f.files({
         "extensions/discord/package.json": {
-          name: "@o/discord",
+          name: "@aurotrone/discord",
           type: "module",
           aurotrone: { extensions: ["./index.ts"] },
         },
@@ -330,9 +330,9 @@ describe("native declaration preparation", () => {
         "src/plugin-sdk/extra.ts": "export const extra = 7;",
         "scripts/lib/plugin-sdk-entrypoints.json": ["core", "extra"],
         "extensions/discord/readiness.test-support.ts":
-          'export type { ChannelValue } from "@o/qa-channel/api.js";',
+          'export type { ChannelValue } from "@aurotrone/qa-channel/api.js";',
         "extensions/qa-channel/api.ts":
-          'export type { MemoryValue as ChannelValue } from "@o/memory-core/api.js";',
+          'export type { MemoryValue as ChannelValue } from "@aurotrone/memory-core/api.js";',
         "extensions/memory-core/api.ts":
           'export type MemoryValue = typeof import("o/plugin-sdk/extra").extra;',
       });
@@ -362,11 +362,11 @@ describe("native declaration preparation", () => {
         f.files({
           "src/plugin-sdk/unused.ts": "export const unused = 7;",
           "scripts/lib/plugin-sdk-entrypoints.json": ["core", "unused"],
-          [sdkCore]: 'export type { MemoryValue } from "@o/memory-core/api.js";',
+          [sdkCore]: 'export type { MemoryValue } from "@aurotrone/memory-core/api.js";',
           [chosenHelper]: 'export type { MemoryValue } from "o/plugin-sdk/core";',
           [chosenEntry]: 'export type { MemoryValue } from "./excluded/helper.js";',
           "extensions/memory-core/api.ts":
-            'import type { ChannelValue } from "@o/qa-channel/api.js"; export type MemoryValue = { channel: ChannelValue };',
+            'import type { ChannelValue } from "@aurotrone/qa-channel/api.js"; export type MemoryValue = { channel: ChannelValue };',
           "extensions/qa-channel/api.ts": "export type ChannelValue = { text: string };",
         });
         for (const id of ["memory-core", "qa-channel"]) {

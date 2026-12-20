@@ -1,5 +1,5 @@
 import path from "node:path";
-import { gatewayOriginScope } from "@o/gateway-client/browser";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
 import { expect, it } from "vitest";
 import {
   controlUiBundledGatewayUrl,

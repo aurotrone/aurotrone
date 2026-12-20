@@ -15,13 +15,13 @@ struct OnboardingOIDTests {
 
     @Test func `node approval stays separate from chat and a failed chat step preserves node approval`() async {
         let service = FixtureService()
-        service.next = .chatAccess(claw: "fixture-claw", approvalURL: nil)
+        service.next = .chatAccess(auro: "fixture-auro", approvalURL: nil)
         let model = OnboardingOIDModel(service: service)
         await model.begin(.connect)?.value
-        #expect(model.step == .chatAccess(claw: "fixture-claw", approvalURL: nil))
+        #expect(model.step == .chatAccess(auro: "fixture-auro", approvalURL: nil))
         service.fail = true
         await model.perform(.requestChat)?.value
-        #expect(model.step == .chatAccess(claw: "fixture-claw", approvalURL: nil))
+        #expect(model.step == .chatAccess(auro: "fixture-auro", approvalURL: nil))
         #expect(model.error != nil)
         #expect(model.error?.contains("fixture-private-response") == false)
         #expect(!model.busy)
@@ -30,8 +30,8 @@ struct OnboardingOIDTests {
     @Test(arguments: [false, true])
     func `member can withdraw once while waiting for the code or approval`(hasCode: Bool) async {
         let service = FixtureService()
-        service.next = hasCode ? .compareV2(claw: "team", code: "ABCD-2345", approver: .clawOwner) :
-            .requestV2(claw: "team", member: true)
+        service.next = hasCode ? .compareV2(auro: "team", code: "ABCD-2345", approver: .auroOwner) :
+            .requestV2(auro: "team", member: true)
         let model = OnboardingOIDModel(service: service)
         await model.begin(.connect)?.value
         service.suspend = true
@@ -42,9 +42,9 @@ struct OnboardingOIDTests {
         #expect(service.withdrawals == 1)
         #expect(model.busy && model.approvalProgress == .withdrawing)
         #expect(model.step == service.next)
-        service.pending?.resume(returning: .requestV2(claw: "team", member: true))
+        service.pending?.resume(returning: .requestV2(auro: "team", member: true))
         await confirmation?.value
-        #expect(model.step == .requestV2(claw: "team", member: true))
+        #expect(model.step == .requestV2(auro: "team", member: true))
         #expect(!model.busy && model.approvalProgress == nil)
     }
 
@@ -55,7 +55,7 @@ struct OnboardingOIDTests {
         let task = model.begin(.connect)
         await service.waitUntilStarted()
         model.cancel()
-        service.pending?.resume(returning: .connected(claw: "fixture-claw"))
+        service.pending?.resume(returning: .connected(auro: "fixture-auro"))
         await task?.value
         #expect(model.step == .signIn)
         #expect(!model.busy)

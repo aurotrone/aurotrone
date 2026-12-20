@@ -7,7 +7,7 @@ import {
   signStatement,
   type IrohEndpointKey,
 } from "../../../packages/o-id-protocol/src/index.js";
-import { linkedClaw, nowSeconds, TEST_K_SRV } from "./o-id.test-support.js";
+import { linkedAuro, nowSeconds, TEST_K_SRV } from "./o-id.test-support.js";
 import type { RebindPreparation } from "./rebind-operations.js";
 
 async function staged() {
@@ -24,33 +24,33 @@ async function signPrepared(prep: RebindPreparation, signer: Parameters<typeof s
 
 describe("re-bind at the authority", () => {
   it("prepares the next binding_seq for the staged keys and commits nothing", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const keys = await staged();
-    const before = claw.authority.current();
-    const prep = await claw.authority.prepareRebind(keys);
+    const before = auro.authority.current();
+    const prep = await auro.authority.prepareRebind(keys);
     expect(prep).toMatchObject({
-      claw_id: claw.clawId,
-      hostname: claw.prep.hostname,
+      auro_id: auro.auroId,
+      hostname: auro.prep.hostname,
       k_srv: keys.kSrv,
       k_gw: keys.kGw,
       binding_seq: 2,
-      current: { k_srv: TEST_K_SRV, k_gw: claw.prep.k_gw, binding_seq: 1 },
+      current: { k_srv: TEST_K_SRV, k_gw: auro.prep.k_gw, binding_seq: 1 },
     });
-    expect(claw.authority.current()).toBe(before);
+    expect(auro.authority.current()).toBe(before);
   });
 
   it("stores an R-signed binding for the staged keys and keeps everyone", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const keys = await staged();
-    const people = claw.authority.current()!.authority;
-    const prep = (await claw.authority.prepareRebind(keys)) as RebindPreparation;
-    const result = await claw.authority.commitRebind(
-      await signPrepared(prep, claw.root),
+    const people = auro.authority.current()!.authority;
+    const prep = (await auro.authority.prepareRebind(keys)) as RebindPreparation;
+    const result = await auro.authority.commitRebind(
+      await signPrepared(prep, auro.root),
       "local_operator",
       keys,
     );
     expect(result).toMatchObject({ ok: true, bindingSeq: 2 });
-    const record = claw.authority.current()!;
+    const record = auro.authority.current()!;
     expect(record.binding?.body).toMatchObject({
       binding_seq: 2,
       k_srv: keys.kSrv,
@@ -65,63 +65,63 @@ describe("re-bind at the authority", () => {
     ["for other keys", "target_mismatch"],
     ["replacing one key only", "target_mismatch"],
   ] as const)("refuses a commit %s (%s)", async (variant, code) => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const keys = await staged();
-    const prep = (await claw.authority.prepareRebind(keys)) as RebindPreparation;
+    const prep = (await auro.authority.prepareRebind(keys)) as RebindPreparation;
     const signed = await signPrepared(
       prep,
-      variant === "signed by an owner device" ? claw.device : claw.root,
+      variant === "signed by an owner device" ? auro.device : auro.root,
     );
     const expected =
       variant === "for other keys"
         ? await staged()
         : variant === "replacing one key only"
-          ? { ...keys, kGw: claw.prep.k_gw }
+          ? { ...keys, kGw: auro.prep.k_gw }
           : keys;
-    const before = claw.authority.current();
-    const result = await claw.authority.commitRebind(
+    const before = auro.authority.current();
+    const result = await auro.authority.commitRebind(
       signed,
       variant === "over the tunnel" ? "tunnel" : "local_operator",
       expected,
     );
     expect(result).toMatchObject({ ok: false, code });
-    expect(claw.authority.current()).toBe(before);
+    expect(auro.authority.current()).toBe(before);
   });
 
   it("refuses a second commit of the same binding once it is stored", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const keys = await staged();
-    const prep = (await claw.authority.prepareRebind(keys)) as RebindPreparation;
-    const signed = await signPrepared(prep, claw.root);
-    expect(await claw.authority.commitRebind(signed, "local_operator", keys)).toMatchObject({
+    const prep = (await auro.authority.prepareRebind(keys)) as RebindPreparation;
+    const signed = await signPrepared(prep, auro.root);
+    expect(await auro.authority.commitRebind(signed, "local_operator", keys)).toMatchObject({
       ok: true,
     });
-    expect(await claw.authority.commitRebind(signed, "local_operator", keys)).toMatchObject({
+    expect(await auro.authority.commitRebind(signed, "local_operator", keys)).toMatchObject({
       ok: false,
       code: "target_mismatch",
     });
   });
 
   it("accepts a binding_seq above the next one (a restored machine) and refuses one at the stored seq", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const keys = await staged();
-    const prep = (await claw.authority.prepareRebind(keys)) as RebindPreparation;
-    const atStored = await signPrepared({ ...prep, binding_seq: 1 }, claw.root);
-    expect(await claw.authority.commitRebind(atStored, "local_operator", keys)).toMatchObject({
+    const prep = (await auro.authority.prepareRebind(keys)) as RebindPreparation;
+    const atStored = await signPrepared({ ...prep, binding_seq: 1 }, auro.root);
+    expect(await auro.authority.commitRebind(atStored, "local_operator", keys)).toMatchObject({
       ok: false,
       code: "rollback",
     });
-    const ahead = await signPrepared({ ...prep, binding_seq: 8 }, claw.root);
-    expect(await claw.authority.commitRebind(ahead, "local_operator", keys)).toMatchObject({
+    const ahead = await signPrepared({ ...prep, binding_seq: 8 }, auro.root);
+    expect(await auro.authority.commitRebind(ahead, "local_operator", keys)).toMatchObject({
       ok: true,
       bindingSeq: 8,
     });
   });
 
   it("refuses a prepare that keeps a bound key", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     expect(
-      await claw.authority.prepareRebind({ kSrv: TEST_K_SRV, kGw: (await staged()).kGw }),
+      await auro.authority.prepareRebind({ kSrv: TEST_K_SRV, kGw: (await staged()).kGw }),
     ).toMatchObject({ ok: false, code: "target_mismatch" });
   });
 });

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { parseProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import { parseProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import { Type } from "typebox";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { publicPluginSdkSubpaths } from "../../scripts/lib/plugin-sdk-entries.mjs";
@@ -739,7 +739,7 @@ describe("plugin authoring commands", () => {
     expect(log).toHaveBeenCalledWith(`Created ${projectDir}`);
   });
 
-  it("scaffolds a provider plugin project with ClawHub validation and release metadata", async () => {
+  it("scaffolds a provider plugin project with AuroHub validation and release metadata", async () => {
     const projectDir = path.join(tempDirs.make("o-provider-init-"), "plugin-init-test");
 
     await runPluginsInitCommand("@acme/plugin-init-test", {
@@ -754,11 +754,11 @@ describe("plugin authoring commands", () => {
       scripts: {
         build: "tsc -p tsconfig.json",
         test: "vitest run --config ./vitest.config.ts",
-        validate: "npm run build && clawhub package validate . --out .clawhub-validation",
+        validate: "npm run build && aurohub package validate . --out .aurohub-validation",
       },
       peerDependencies: { aurotrone: `>=${VERSION}` },
       devDependencies: {
-        clawhub: "latest",
+        aurohub: "latest",
         aurotrone: "latest",
         typescript: "7.0.2",
         vitest: "^3.2.0",
@@ -766,13 +766,13 @@ describe("plugin authoring commands", () => {
       aurotrone: {
         extensions: ["./dist/index.js"],
         install: {
-          clawhubSpec: "clawhub:@acme/o-plugin-plugin-init-test",
-          defaultChoice: "clawhub",
+          aurohubSpec: "aurohub:@acme/o-plugin-plugin-init-test",
+          defaultChoice: "aurohub",
           minHostVersion: `>=${VERSION}`,
         },
         compat: { pluginApi: `>=${VERSION}` },
         build: { oVersion: VERSION },
-        release: { publishToClawHub: true },
+        release: { publishToAuroHub: true },
       },
     });
     expect(packageManifest.scripts).not.toHaveProperty("plugin:build");
@@ -805,16 +805,16 @@ describe("plugin authoring commands", () => {
     expect(readText(projectDir, "vitest.config.ts")).toContain('include: ["src/**/*.test.ts"]');
     const readme = readText(projectDir, "README.md");
     expect(readme).toContain("npm run validate");
-    expect(readme).toContain("npm exec clawhub -- login");
-    expect(readme).toContain("npm exec clawhub -- package publish .");
-    expect(readme).toContain("npm exec clawhub -- package trusted-publisher set");
+    expect(readme).toContain("npm exec aurohub -- login");
+    expect(readme).toContain("npm exec aurohub -- package publish .");
+    expect(readme).toContain("npm exec aurohub -- package trusted-publisher set");
 
-    const workflow = readText(projectDir, ".github/workflows/clawhub-publish.yml");
+    const workflow = readText(projectDir, ".github/workflows/aurohub-publish.yml");
     expect(workflow).not.toContain("release:");
     expect(workflow).not.toContain("secrets: inherit");
     expect(workflow).toContain("workflow_dispatch:");
     expect(workflow).toContain(
-      "o/clawhub/.github/workflows/package-publish.yml@9d49df109d4ad3dc8a6ecf05d26b39f46d294721",
+      "o/aurohub/.github/workflows/package-publish.yml@9d49df109d4ad3dc8a6ecf05d26b39f46d294721",
     );
   });
 

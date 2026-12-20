@@ -8,7 +8,7 @@ import ai.o.app.SecurePrefs
 import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import ai.o.app.voice.audioInputDeviceKey
 import android.content.Context
 import android.media.AudioDeviceInfo
@@ -165,7 +165,7 @@ class AudioInputSelectionTest {
     val model = MainViewModel(app, prefs, SavedStateHandle())
     models.put("voice", model)
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         SettingsDetailScreen(viewModel = model, route = SettingsRoute.Voice, onBack = {})
       }
     }

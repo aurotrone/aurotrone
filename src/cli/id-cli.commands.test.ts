@@ -19,7 +19,7 @@ vi.mock(import("./gateway-rpc.js"), async (importOriginal) => ({
   ...(await importOriginal()),
   callGatewayFromCli: vi.fn(),
 }));
-vi.mock(import("@o/media-core/read-byte-stream-with-limit"), async (importOriginal) => ({
+vi.mock(import("@aurotrone/media-core/read-byte-stream-with-limit"), async (importOriginal) => ({
   ...(await importOriginal()),
   readByteStreamWithLimit: () => Promise.resolve(Buffer.from(kitText)),
 }));
@@ -40,8 +40,8 @@ beforeAll(async () => {
   const root = await deriveRootSigner(secret);
   secret.fill(0);
   preparation = {
-    claw_id: "c".repeat(32),
-    hostname: "studio-k7x2q.claws.example.test",
+    auro_id: "c".repeat(32),
+    hostname: "studio-k7x2q.auros.example.test",
     root_pub: formatEd25519PublicKey(root.publicKey),
     k_srv: formatIrohEndpointKey(new Uint8Array(32).fill(2)),
     k_gw: formatEd25519PublicKey(new Uint8Array(32).fill(3)),

@@ -17,10 +17,10 @@ This is an unofficial integration and may result in account suspension or ban. U
 Zalo Personal is an official external plugin, not bundled in core. Install it before use:
 
 ```bash
-aurotrone plugins install @o/zalouser
+aurotrone plugins install @aurotrone/zalouser
 ```
 
-- Pin a version: `aurotrone plugins install @o/zalouser@<version>`
+- Pin a version: `aurotrone plugins install @aurotrone/zalouser@<version>`
 - From a source checkout: `aurotrone plugins install ./path/to/local/zalouser-plugin`
 - Details: [Plugins](/tools/plugin)
 

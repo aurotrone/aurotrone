@@ -62,7 +62,7 @@ it.each(["deferred-doctor", "doctor"] as const)(
             );
           fs.mkdirSync(pluginRoot, { recursive: true });
           write("package.json", {
-            name: `@o/${pluginId}`,
+            name: `@aurotrone/${pluginId}`,
             version,
             type: "commonjs",
             aurotrone: {
@@ -121,7 +121,7 @@ module.exports = { stateMigrations: [{
                     pluginId,
                     {
                       source: "npm" as const,
-                      spec: `@o/${pluginId}@${version}`,
+                      spec: `@aurotrone/${pluginId}@${version}`,
                       version,
                       installPath: externalPath(pluginId),
                     },

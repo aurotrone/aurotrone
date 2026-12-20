@@ -1,5 +1,5 @@
 import path from "node:path";
-import { safeParseJson } from "@o/normalization-core";
+import { safeParseJson } from "@aurotrone/normalization-core";
 import { cloneEnvWithPlatformSemantics } from "../../config/config-env-vars.js";
 import { resolveStateDir } from "../../config/paths.js";
 import { sha256HexPrefixCore } from "../../infra/crypto-digest.js";

@@ -5,7 +5,7 @@ import ai.o.app.gateway.GatewayLoadedMedia
 import ai.o.app.gateway.GatewayMediaKind
 import ai.o.app.gateway.GatewayPreparingPlaybackInterceptor
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import android.content.Context
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -489,8 +489,8 @@ private fun MediaPlaybackPresentation.AudioPlayerSurface(
 ) {
   Surface(
     shape = RoundedCornerShape(10.dp),
-    color = ClawTheme.colors.surfacePressed.copy(alpha = 0.72f),
-    border = BorderStroke(1.dp, ClawTheme.colors.border.copy(alpha = 0.6f)),
+    color = AuroTheme.colors.surfacePressed.copy(alpha = 0.72f),
+    border = BorderStroke(1.dp, AuroTheme.colors.border.copy(alpha = 0.6f)),
   ) {
     Column(
       modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
@@ -504,10 +504,10 @@ private fun MediaPlaybackPresentation.AudioPlayerSurface(
           onClick = onToggle,
           enabled = !playbackBlocked && !loading,
           shape = CircleShape,
-          color = ClawTheme.colors.primary,
-          contentColor = ClawTheme.colors.primaryText,
+          color = AuroTheme.colors.primary,
+          contentColor = AuroTheme.colors.primaryText,
         ) {
-          Box(modifier = Modifier.size(ClawTheme.spacing.touchTarget), contentAlignment = Alignment.Center) {
+          Box(modifier = Modifier.size(AuroTheme.spacing.touchTarget), contentAlignment = Alignment.Center) {
             if (loading) {
               CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
             } else {
@@ -519,12 +519,12 @@ private fun MediaPlaybackPresentation.AudioPlayerSurface(
             }
           }
         }
-        Icon(Icons.Default.Mic, contentDescription = null, modifier = Modifier.size(16.dp), tint = ClawTheme.colors.textMuted)
+        Icon(Icons.Default.Mic, contentDescription = null, modifier = Modifier.size(16.dp), tint = AuroTheme.colors.textMuted)
         Column(modifier = Modifier.weight(1f)) {
           Text(
             text = content.fileName?.takeIf { it.isNotBlank() && !isGeneratedVoiceNoteName(it) } ?: nativeString("Voice note"),
-            style = ClawTheme.type.body,
-            color = ClawTheme.colors.text,
+            style = AuroTheme.type.body,
+            color = AuroTheme.colors.text,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
           )
@@ -539,8 +539,8 @@ private fun MediaPlaybackPresentation.AudioPlayerSurface(
         enabled = seekEnabled && durationMs > 0L && error == null && !playbackBlocked,
       )
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(formatVoiceNoteDuration(positionMs), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
-        Text(formatVoiceNoteDuration(durationMs), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+        Text(formatVoiceNoteDuration(positionMs), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
+        Text(formatVoiceNoteDuration(durationMs), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
       }
     }
   }
@@ -561,7 +561,7 @@ private fun MediaPlaybackPresentation.VideoPlayerSurface(player: ExoPlayer?) {
         Modifier
           .fillMaxWidth()
           .aspectRatio(ratio.coerceIn(0.5f, 2.4f))
-          .background(ClawTheme.colors.surfacePressed, RoundedCornerShape(10.dp)),
+          .background(AuroTheme.colors.surfacePressed, RoundedCornerShape(10.dp)),
       contentAlignment = Alignment.Center,
     ) {
       if (player != null) {
@@ -577,7 +577,7 @@ private fun MediaPlaybackPresentation.VideoPlayerSurface(player: ExoPlayer?) {
           modifier = Modifier.matchParentSize(),
         )
       } else {
-        Icon(Icons.Default.Videocam, contentDescription = null, modifier = Modifier.size(36.dp), tint = ClawTheme.colors.textMuted)
+        Icon(Icons.Default.Videocam, contentDescription = null, modifier = Modifier.size(36.dp), tint = AuroTheme.colors.textMuted)
       }
       Box(
         modifier = Modifier.matchParentSize().clickable(enabled = !playbackBlocked && !loading, onClick = onToggle),
@@ -586,7 +586,7 @@ private fun MediaPlaybackPresentation.VideoPlayerSurface(player: ExoPlayer?) {
         if (loading) {
           CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 2.dp)
         } else if (!isPlaying) {
-          Surface(shape = CircleShape, color = ClawTheme.colors.primary, contentColor = ClawTheme.colors.primaryText) {
+          Surface(shape = CircleShape, color = AuroTheme.colors.primary, contentColor = AuroTheme.colors.primaryText) {
             Icon(Icons.Default.PlayArrow, contentDescription = nativeString("Play video"), modifier = Modifier.padding(10.dp).size(24.dp))
           }
         }
@@ -594,8 +594,8 @@ private fun MediaPlaybackPresentation.VideoPlayerSurface(player: ExoPlayer?) {
     }
     Text(
       text = content.fileName?.takeIf(String::isNotBlank) ?: nativeString("Video"),
-      style = ClawTheme.type.caption,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.caption,
+      color = AuroTheme.colors.textMuted,
     )
     MediaPlaybackStatus()
   }
@@ -610,7 +610,7 @@ private fun MediaPlaybackPresentation.MediaPlaybackStatus() {
       playbackBlocked -> nativeString("Paused for voice playback")
       else -> null
     }
-  status?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted) }
+  status?.let { Text(it, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted) }
 }
 
 @OptIn(UnstableApi::class)
@@ -720,14 +720,14 @@ internal fun ChatMediaAttachmentLabel(content: ChatMessageContent) {
       imageVector = if (isAudio) Icons.Default.Mic else Icons.Default.Videocam,
       contentDescription = null,
       modifier = Modifier.size(16.dp),
-      tint = ClawTheme.colors.textMuted,
+      tint = AuroTheme.colors.textMuted,
     )
     Text(
       text =
         content.fileName?.takeIf { it.isNotBlank() && !(isAudio && isGeneratedVoiceNoteName(it)) }
           ?: if (isAudio) nativeString("Voice note") else nativeString("Video"),
-      style = ClawTheme.type.body,
-      color = ClawTheme.colors.text,
+      style = AuroTheme.type.body,
+      color = AuroTheme.colors.text,
       maxLines = 1,
       overflow = TextOverflow.Ellipsis,
       modifier = Modifier.weight(1f),
@@ -735,8 +735,8 @@ internal fun ChatMediaAttachmentLabel(content: ChatMessageContent) {
     content.durationMs?.let { duration ->
       Text(
         text = formatVoiceNoteDuration(duration),
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
       )
     }
   }

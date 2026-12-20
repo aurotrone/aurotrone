@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import type { OwnedWorkerTask } from "@o/worker-runtime";
+import type { OwnedWorkerTask } from "@aurotrone/worker-runtime";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import * as sqliteCapabilities from "../infra/bun-sqlite-library.js";

@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ModelDecisionCapabilities } from "@o/model-catalog-core/model-catalog-types";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { ModelDecisionCapabilities } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { setRuntimeConfigSnapshot } from "../config/config.js";
@@ -965,16 +965,16 @@ it.each([
   },
 );
 
-it("preserves Levanto reasoning omission and ClawRouter's adapter-owned wire ID", async () => {
+it("preserves Levanto reasoning omission and AuroRouter's adapter-owned wire ID", async () => {
   const root = roots.make("decision-profiles-");
   fs.mkdirSync(path.join(root, "bundled"));
   const cfg = harness.decisionConfig(root, "levanto/levanto-sage", {
     load: {
-      paths: ["levanto", "clawrouter"].map((id) =>
+      paths: ["levanto", "aurorouter"].map((id) =>
         fileURLToPath(new URL(`../../extensions/${id}`, import.meta.url)),
       ),
     },
-    entries: { levanto: { enabled: true }, clawrouter: { enabled: true } },
+    entries: { levanto: { enabled: true }, aurorouter: { enabled: true } },
   });
   const routerModel = "openai/gpt-6-luna";
   cfg.agents = {
@@ -983,16 +983,16 @@ it("preserves Levanto reasoning omission and ClawRouter's adapter-owned wire ID"
       main: { modelProfile: "o/base" },
       sage: {},
       automatic: { modelProfile: "auto" },
-      router: { decisionModel: `clawrouter/${routerModel}`, modelProfile: "auto" },
+      router: { decisionModel: `aurorouter/${routerModel}`, modelProfile: "auto" },
     },
   };
   const env = harness.decisionEnv(root, {
     AUROTRONE_COMPATIBILITY_HOST_VERSION: VERSION,
     LEVANTO_API_KEY: "synthetic-levanto-key",
-    CLAWROUTER_API_KEY: "synthetic-router-key",
+    AUROROUTER_API_KEY: "synthetic-router-key",
   });
   const sage = "https://sage.levanto.ai/decide";
-  const router = "https://clawrouter.o.ai/v1";
+  const router = "https://aurorouter.o.ai/v1";
   const requests: { url: string; body: unknown }[] = [];
   vi.stubGlobal(
     "fetch",
@@ -1076,14 +1076,14 @@ it("preserves Levanto reasoning omission and ClawRouter's adapter-owned wire ID"
     resolve.mockImplementation(
       harness.decisionProfiles(
         { reasoning: "on" },
-        { provider: "clawrouter", modelId: routerModel, wireModelId: routerModel },
+        { provider: "aurorouter", modelId: routerModel, wireModelId: routerModel },
       ),
     );
     await expect(run("router")).resolves.toMatchObject({ status: "ok" });
     expect(resolve.mock.lastCall?.[0]).toStrictEqual({
       task: "decision",
       runtime: "embedded",
-      providerId: "clawrouter",
+      providerId: "aurorouter",
       canonicalModelId: routerModel,
     });
     expect(resolve.mock.results.at(-1)?.value).toMatchObject({

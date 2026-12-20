@@ -2,7 +2,7 @@ import {
   clampThinkingLevel,
   getSupportedThinkingLevels,
   modelsAreEqual,
-} from "@o/ai/internal/runtime";
+} from "@aurotrone/ai/internal/runtime";
 import { sameSessionTranscriptTargetBinding } from "../../config/sessions/transcript-target-binding.js";
 import type { SessionMetadataCommit } from "../../config/sessions/transcript-write-context-store.js";
 import {

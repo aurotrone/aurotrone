@@ -1,9 +1,9 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { isDeepStrictEqual } from "node:util";
-import { expectDefined } from "@o/normalization-core";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
-import { sliceUtf16Safe, truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
+import { sliceUtf16Safe, truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { formatCliCommand } from "../../cli/command-format.js";
 import {
   canonicalizeMainSessionAlias,

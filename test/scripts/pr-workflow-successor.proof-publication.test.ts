@@ -41,8 +41,8 @@ function proofFixture(successor = false, baseline = false, resolvedBlocker = fal
     f.git(f.repo, "add", "workflow-version");
     f.git(f.repo, "commit", "-qm", "fix: proof publication fixture");
     current = f.git(f.repo, "rev-parse", "HEAD");
-    f.git(f.repo, "config", `url.${f.repo}.insteadOf`, "https://github.com/o/o.git");
-    f.git(f.repo, "remote", "set-url", "origin", "https://github.com/o/o.git");
+    f.git(f.repo, "config", `url.${f.repo}.insteadOf`, "https://github.com/aurotrone/aurotrone.git");
+    f.git(f.repo, "remote", "set-url", "origin", "https://github.com/aurotrone/aurotrone.git");
     f.git(f.repo, "fetch", "-q", "origin", "main");
   }
   f.git(

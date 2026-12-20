@@ -1,4 +1,4 @@
-import type { WorkboardBoardSummary, WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardBoardSummary, WorkboardCard } from "@aurotrone/workboard-contract";
 import type { Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import {

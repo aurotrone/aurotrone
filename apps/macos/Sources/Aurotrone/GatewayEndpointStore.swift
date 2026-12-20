@@ -560,7 +560,7 @@ actor GatewayEndpointStore {
                     guard await self.sourceIsCurrent(source, generation: generation) else { return }
                     self.setState(.unavailable(
                         mode: .remote,
-                        reason: "This Mac can’t reach its claw over Aurotrone ID yet. Check that the claw is online " +
+                        reason: "This Mac can’t reach its auro over Aurotrone ID yet. Check that the auro is online " +
                             "and that this Mac is still allowed on its Access page."))
                 }
                 return
@@ -813,7 +813,7 @@ actor GatewayEndpointStore {
         }
     }
 
-    /// A direct URL naming this Mac's Aurotrone ID claw is served by its operator tunnel; the
+    /// A direct URL naming this Mac's Aurotrone ID auro is served by its operator tunnel; the
     /// route generation is the endpoint's authority, so a replaced tunnel reconnects chat.
     private func publishDirectEndpoint(
         source: SourceSnapshot,
@@ -846,7 +846,7 @@ actor GatewayEndpointStore {
         // SourceSnapshot owns route credentials and identity. Publish every ready
         // path through one derivation so local, direct, and tunnel routes cannot drift.
         // The Aurotrone ID tunnel key is the credential; configured shared secrets belong
-        // to whatever Gateway they were saved for and never travel to the claw.
+        // to whatever Gateway they were saved for and never travel to the auro.
         let credentials = try? self.remoteCredentials?.get()
         let token = AurotroneIDTransport == nil ? source.token ?? credentials?.token : nil
         let password = AurotroneIDTransport == nil ? source.password ?? credentials?.password : nil
@@ -1284,7 +1284,7 @@ extension GatewayEndpointStore {
         remoteBasePath: String? = nil,
         authToken: String? = nil) throws -> URL
     {
-        // The Aurotrone ID claw hostname is a browser-loader site; this Mac reaches its Control UI
+        // The Aurotrone ID auro hostname is a browser-loader site; this Mac reaches its Control UI
         // through the operator tunnel's cookie-gated loopback proxy instead.
         let gatewayURL = MacOIDOperatorRoute.dashboardRoute(for: config.url).map {
             URL(string: "ws://\($0.url.host ?? "127.0.0.1"):\($0.url.port ?? 0)/") ?? config.url

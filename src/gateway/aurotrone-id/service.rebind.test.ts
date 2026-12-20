@@ -8,7 +8,7 @@ import {
   type IrohEndpointKey,
 } from "../../../packages/o-id-protocol/src/index.js";
 import { stageGatewayKey } from "./gateway-key.js";
-import { TEST_K_SRV, linkedClaw, memoryStore, serviceFor } from "./o-id.test-support.js";
+import { TEST_K_SRV, linkedAuro, memoryStore, serviceFor } from "./o-id.test-support.js";
 import { publicationPending } from "./publication-retry.js";
 import { createServiceGatewayKey } from "./service-gateway-key.js";
 import { createServiceRebind } from "./service-rebind.js";
@@ -25,22 +25,22 @@ const config = {
 };
 
 describe("re-bind before the registration receipt is settled", () => {
-  it("is refused while Discovery cannot say whether it registered this claw", async () => {
-    const claw = await linkedClaw();
+  it("is refused while Discovery cannot say whether it registered this auro", async () => {
+    const auro = await linkedAuro();
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("", { status: 503 }));
-    const { service } = serviceFor(claw.authority, config);
+    const { service } = serviceFor(auro.authority, config);
     expect(await service.rebind("prepare", "local_operator")).toMatchObject({
       ok: false,
       code: "registration_unsettled",
     });
-    expect(fs.readdirSync(path.join(claw.stateDir, "o-id"))).toEqual(["gateway.key"]);
+    expect(fs.readdirSync(path.join(auro.stateDir, "o-id"))).toEqual(["gateway.key"]);
   });
 
   it("is refused when the Gateway key Discovery would know is gone", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const fetch = vi.spyOn(globalThis, "fetch");
-    fs.rmSync(path.join(claw.stateDir, "o-id", "gateway.key"));
-    const { service } = serviceFor(claw.authority, config);
+    fs.rmSync(path.join(auro.stateDir, "o-id", "gateway.key"));
+    const { service } = serviceFor(auro.authority, config);
     expect(await service.rebind("commit", "local_operator", {})).toMatchObject({
       ok: false,
       code: "registration_unsettled",
@@ -49,8 +49,8 @@ describe("re-bind before the registration receipt is settled", () => {
   });
 
   it("is refused over the tunnel before anything else", async () => {
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority, config);
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority, config);
     for (const action of ["prepare", "commit", "cancel"] as const) {
       expect(await service.rebind(action, "tunnel")).toMatchObject({
         ok: false,
@@ -67,10 +67,10 @@ describe("re-bind lifetime", () => {
     ["stop", "commit"],
     ["disable", "commit"],
   ] as const)("refuses staging and queued work after %s during %s", async (end, action) => {
-    const claw = await linkedClaw();
-    await claw.authority.recordDiscovery({ owner_account_id: "owner" });
+    const auro = await linkedAuro();
+    await auro.authority.recordDiscovery({ owner_account_id: "owner" });
     const liveConfig = { ...config };
-    const { service } = serviceFor(claw.authority, liveConfig);
+    const { service } = serviceFor(auro.authority, liveConfig);
     const nextEndpoint = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
     let staged!: () => void;
     let release!: (key: typeof TEST_K_SRV) => void;
@@ -88,12 +88,12 @@ describe("re-bind lifetime", () => {
       binding: await signStatement(
         "ServerBinding",
         {
-          ...claw.authority.current()!.binding!.body,
-          k_gw: await stageGatewayKey(claw.stateDir),
+          ...auro.authority.current()!.binding!.body,
+          k_gw: await stageGatewayKey(auro.stateDir),
           k_srv: nextEndpoint,
           binding_seq: 2,
         },
-        claw.root,
+        auro.root,
       ),
     };
     const pending = service.rebind(action, "local_operator", input);
@@ -109,24 +109,24 @@ describe("re-bind lifetime", () => {
       expect(result).toMatchObject({ ok: false, code: "rebind_cancelled" });
     }
     expect(stage).toHaveBeenCalledTimes(1);
-    expect(claw.authority.current()?.binding?.body.binding_seq).toBe(1);
+    expect(auro.authority.current()?.binding?.body.binding_seq).toBe(1);
   });
   it("does not persist a binding when Labs is disabled during signature verification", async () => {
-    const claw = await linkedClaw();
-    await claw.authority.recordDiscovery({ owner_account_id: "owner" });
+    const auro = await linkedAuro();
+    await auro.authority.recordDiscovery({ owner_account_id: "owner" });
     const liveConfig = { ...config };
-    const { service } = serviceFor(claw.authority, liveConfig);
+    const { service } = serviceFor(auro.authority, liveConfig);
     const nextEndpoint = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
     vi.spyOn(tunnelRuntime, "stageEndpointKey").mockResolvedValue(nextEndpoint);
     const binding = await signStatement(
       "ServerBinding",
       {
-        ...claw.authority.current()!.binding!.body,
-        k_gw: await stageGatewayKey(claw.stateDir),
+        ...auro.authority.current()!.binding!.body,
+        k_gw: await stageGatewayKey(auro.stateDir),
         k_srv: nextEndpoint,
         binding_seq: 2,
       },
-      claw.root,
+      auro.root,
     );
     const verify = crypto.subtle.verify.bind(crypto.subtle);
     vi.spyOn(crypto.subtle, "verify").mockImplementation(async (...args) => {
@@ -138,8 +138,8 @@ describe("re-bind lifetime", () => {
       ok: false,
       code: "rebind_cancelled",
     });
-    expect(claw.authority.current()?.binding?.body.binding_seq).toBe(1);
-    expect(claw.authority.current()?.discovery.publish_pending).not.toBe(true);
+    expect(auro.authority.current()?.binding?.body.binding_seq).toBe(1);
+    expect(auro.authority.current()?.discovery.publish_pending).not.toBe(true);
   });
 });
 
@@ -148,20 +148,20 @@ describe("re-bind committed settlement", () => {
     "preserves the actual move outcome when %s fails",
     async (failure) => {
       const store = memoryStore();
-      const claw = await linkedClaw(store);
-      await claw.authority.recordDiscovery({ owner_account_id: "owner", published_binding_seq: 1 });
+      const auro = await linkedAuro(store);
+      await auro.authority.recordDiscovery({ owner_account_id: "owner", published_binding_seq: 1 });
       const before = await store.read();
       const nextEndpoint = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
       vi.spyOn(tunnelRuntime, "stageEndpointKey").mockResolvedValue(nextEndpoint);
       const binding = await signStatement(
         "ServerBinding",
         {
-          ...claw.authority.current()!.binding!.body,
-          k_gw: await stageGatewayKey(claw.stateDir),
+          ...auro.authority.current()!.binding!.body,
+          k_gw: await stageGatewayKey(auro.stateDir),
           k_srv: nextEndpoint,
           binding_seq: 2,
         },
-        claw.root,
+        auro.root,
       );
       const write = store.write;
       let writes = 0;
@@ -178,7 +178,7 @@ describe("re-bind committed settlement", () => {
         }
         return { state: "off" as const };
       });
-      const deps = { getStateDir: () => claw.stateDir, getAuthority: async () => claw.authority };
+      const deps = { getStateDir: () => auro.stateDir, getAuthority: async () => auro.authority };
       const owner = createServiceRebind({
         ...deps,
         getConfig: () => config,
@@ -216,8 +216,8 @@ describe("re-bind committed settlement", () => {
 });
 
 it("reports a committed move when the real service records a tunnel startup failure", async () => {
-  const claw = await linkedClaw();
-  await claw.authority.recordDiscovery({ owner_account_id: "owner", published_binding_seq: 1 });
+  const auro = await linkedAuro();
+  await auro.authority.recordDiscovery({ owner_account_id: "owner", published_binding_seq: 1 });
   const nextEndpoint = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
   vi.spyOn(tunnelRuntime, "stageEndpointKey").mockResolvedValue(nextEndpoint);
   const start = vi
@@ -226,14 +226,14 @@ it("reports a committed move when the real service records a tunnel startup fail
   const binding = await signStatement(
     "ServerBinding",
     {
-      ...claw.authority.current()!.binding!.body,
-      k_gw: await stageGatewayKey(claw.stateDir),
+      ...auro.authority.current()!.binding!.body,
+      k_gw: await stageGatewayKey(auro.stateDir),
       k_srv: nextEndpoint,
       binding_seq: 2,
     },
-    claw.root,
+    auro.root,
   );
-  const { service } = serviceFor(claw.authority, config);
+  const { service } = serviceFor(auro.authority, config);
   try {
     await expect(service.rebind("commit", "local_operator", { binding })).resolves.toMatchObject({
       ok: true,
@@ -245,8 +245,8 @@ it("reports a committed move when the real service records a tunnel startup fail
     });
     expect(start).toHaveBeenCalledOnce();
     expect(service.status()).toEqual({ state: "failed", reason: "tunnel startup failed" });
-    expect((await claw.store.read())?.binding).toEqual(binding);
-    expect(publicationPending(await claw.store.read())).toBe(true);
+    expect((await auro.store.read())?.binding).toEqual(binding);
+    expect(publicationPending(await auro.store.read())).toBe(true);
   } finally {
     await service.stop();
   }

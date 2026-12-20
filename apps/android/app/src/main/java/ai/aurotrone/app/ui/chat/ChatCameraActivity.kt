@@ -4,8 +4,8 @@ import ai.o.app.chat.OUTBOX_MAX_VIDEO_COMMAND_ATTACHMENT_BYTES
 import ai.o.app.i18n.nativeString
 import ai.o.app.node.CameraCaptureManager
 import ai.o.app.ui.OTheme
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -125,7 +125,7 @@ class ChatCameraActivity : ComponentActivity() {
     WindowCompat.setDecorFitsSystemWindows(window, false)
     setContent {
       OTheme {
-        ClawDesignTheme {
+        AuroDesignTheme {
           CameraScreen()
         }
       }
@@ -331,7 +331,7 @@ class ChatCameraActivity : ComponentActivity() {
         IconButton(onClick = ::cancelCapture) {
           Icon(Icons.Default.Close, nativeString("Close"), tint = Color.White)
         }
-        Text(nativeString("Camera"), color = Color.White, style = ClawTheme.type.title)
+        Text(nativeString("Camera"), color = Color.White, style = AuroTheme.type.title)
         IconButton(
           enabled = canSwitchCamera && !busy,
           onClick = {
@@ -360,7 +360,7 @@ class ChatCameraActivity : ComponentActivity() {
         verticalArrangement = Arrangement.spacedBy(12.dp),
       ) {
         error?.let { message ->
-          Text(message, color = ClawTheme.colors.warning)
+          Text(message, color = AuroTheme.colors.warning)
           if (!ready && provider != null) TextButton(onClick = ::bindCamera) { Text(nativeString("Try again")) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -377,7 +377,7 @@ class ChatCameraActivity : ComponentActivity() {
           }
         }
         IconButton(
-          modifier = Modifier.size(72.dp).background(if (mode == Mode.Video) ClawTheme.colors.accent else Color.White, CircleShape),
+          modifier = Modifier.size(72.dp).background(if (mode == Mode.Video) AuroTheme.colors.accent else Color.White, CircleShape),
           enabled = ready && (!busy || (recording != null && !stoppingVideo)),
           onClick = {
             if (recording != null) {

@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { gateAgentToolExecution } from "../../agents/agent-tool-availability.js";
 import * as agentTools from "../../agents/agent-tools.async.js";

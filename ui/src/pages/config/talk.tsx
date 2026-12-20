@@ -1,5 +1,5 @@
-import type { TalkCatalogResult } from "@o/gateway-protocol";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import type { TalkCatalogResult } from "@aurotrone/gateway-protocol";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, Errored, Loading, Show } from "solid-js";
 import type {

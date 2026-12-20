@@ -1,5 +1,5 @@
 import path from "node:path";
-import { replaceFileAtomicSync } from "@o/fs-safe/atomic";
+import { replaceFileAtomicSync } from "@aurotrone/fs-safe/atomic";
 import { createConfigIO } from "../config/config.js";
 import { resolveStateDir } from "../config/paths.js";
 import { stateRootDirectoryMode } from "../infra/private-dir-mode.js";

@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeSortedUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeSortedUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { Check } from "typebox/value";
 import { z } from "zod";
 import {

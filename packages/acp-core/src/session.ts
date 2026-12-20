@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 import type { AcpSession } from "./types.js";
 
 export type AcpSessionStore = {

@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { isPostgresSqlConnection } from "../infra/sql-connection.js";
 import {
   SqliteCoordinatorError,

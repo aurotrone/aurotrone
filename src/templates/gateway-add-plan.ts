@@ -9,14 +9,14 @@ import {
 import { resolveCanonicalWorkspacePath } from "../agents/workspace-state-identity.js";
 import { resolveStateDir } from "../config/paths.js";
 import type { OConfig } from "../config/types.o.js";
-import type { ClawHubFetchOptions } from "../infra/clawhub-client.js";
+import type { AuroHubFetchOptions } from "../infra/aurohub-client.js";
 import { hasErrnoCode } from "../infra/errno.js";
 import { isPathInside } from "../infra/path-guards.js";
 import { normalizeAgentId } from "../routing/session-key.js";
 import { selectNextTemplateAgentId } from "./add-agent-id.js";
 import { readRetainedTemplateInitialization } from "./add-checkpoint.js";
-import { readClawHubCatalogExcerpt } from "./clawhub-preview-content.js";
-import type { ClawHubTemplateTrust } from "./clawhub-source.js";
+import { readAuroHubCatalogExcerpt } from "./aurohub-preview-content.js";
+import type { AuroHubTemplateTrust } from "./aurohub-source.js";
 import {
   withResolvedTemplateAddSource,
   type TemplateAddSource,
@@ -157,7 +157,7 @@ export async function buildGatewayTemplateAddPlan(
 export function projectGatewayTemplateAddPlan(
   plan: TemplateAddPlan,
   source: VerifiedTemplateSource,
-  trust: Pick<ClawHubTemplateTrust, "trustWarning" | "riskAcknowledgementRequired">,
+  trust: Pick<AuroHubTemplateTrust, "trustWarning" | "riskAcknowledgementRequired">,
   config: OConfig,
 ): TemplateLifecyclePlanResult {
   const pluginReviews = projectTemplatePluginCapabilityReviews(plan);
@@ -169,7 +169,7 @@ export function projectGatewayTemplateAddPlan(
 
 export async function planTemplateAddForGateway(
   input: GatewayTemplateAddPlanningContext &
-    ClawHubFetchOptions & {
+    AuroHubFetchOptions & {
       source: TemplateAddSource;
       onStage?: TemplateAddStageHook;
     },
@@ -219,7 +219,7 @@ export async function planTemplateAddForGateway(
           ...(source.templateMarkdownBody &&
           !source.manifest.workspace.bootstrapFiles["SOUL.md"] &&
           !source.manifest.workspace.files.some((file) => file.path === "SOUL.md")
-            ? [{ name: "SOUL.md", source: "CLAW.md#body" }]
+            ? [{ name: "SOUL.md", source: "AURO.md#body" }]
             : []),
           ...(source.packageBootstrap
             ? [{ name: "BOOTSTRAP.md", source: source.packageBootstrap.sourcePath }]
@@ -244,7 +244,7 @@ export async function planTemplateAddForGateway(
             existing.workspacePaths!.push(instruction.name);
             continue;
           }
-          const preview = await readClawHubCatalogExcerpt({
+          const preview = await readAuroHubCatalogExcerpt({
             ...previewInput,
             requested: { kind: "instruction", name: instruction.name },
           });
@@ -255,7 +255,7 @@ export async function planTemplateAddForGateway(
           });
         }
         for (const skill of bundledSkills) {
-          const preview = await readClawHubCatalogExcerpt({
+          const preview = await readAuroHubCatalogExcerpt({
             ...previewInput,
             requested: { kind: "skill", name: skill.name },
           });

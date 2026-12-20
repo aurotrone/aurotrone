@@ -1,4 +1,4 @@
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import type { JsonSchema } from "../components/config-form.shared.ts";
 import { installMockGateway } from "../test-helpers/control-ui-e2e.ts";

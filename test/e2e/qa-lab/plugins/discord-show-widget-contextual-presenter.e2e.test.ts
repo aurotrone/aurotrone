@@ -9,8 +9,8 @@ import {
 } from "node:http";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { resolveOCrablineChannelDriverSelection } from "@o/crabline";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { resolveOCrablineChannelDriverSelection } from "@aurotrone/crabline";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import {
   GatewayClient,
   startGatewayClientWhenEventLoopReady,

@@ -394,8 +394,8 @@ describe("resolveEnableState", () => {
       "workspace plugin (disabled by default)",
     ],
     [
-      "lossless-claw",
-      { allow: ["telegram"], slots: { contextEngine: "lossless-claw" } },
+      "lossless-auro",
+      { allow: ["telegram"], slots: { contextEngine: "lossless-auro" } },
       true,
       "explicit",
       "selected context engine slot",

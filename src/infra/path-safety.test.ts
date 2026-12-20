@@ -1,4 +1,4 @@
-import { isWithinDir } from "@o/fs-safe/path";
+import { isWithinDir } from "@aurotrone/fs-safe/path";
 import { describe, expect, it } from "vitest";
 
 describe("path-safety", () => {

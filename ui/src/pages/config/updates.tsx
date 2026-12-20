@@ -1,4 +1,4 @@
-import { asNullableRecord as asConfigRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asConfigRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   action,
   createMemo,

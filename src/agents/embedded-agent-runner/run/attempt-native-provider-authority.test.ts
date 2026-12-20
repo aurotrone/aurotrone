@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import path from "node:path";
-import { defaultLlmRuntime } from "@o/ai/internal/runtime";
+import { defaultLlmRuntime } from "@aurotrone/ai/internal/runtime";
 import type { OPluginDefinition } from "o/plugin-sdk/plugin-entry";
 import { registerSingleProviderPlugin } from "o/plugin-sdk/plugin-test-runtime";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

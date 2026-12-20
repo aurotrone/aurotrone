@@ -1,6 +1,6 @@
 import path from "node:path";
-import { resolvePathPrefixSync } from "@o/fs-safe/advanced";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { resolvePathPrefixSync } from "@aurotrone/fs-safe/advanced";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentEntries, resolveEffectiveAgentDir } from "../agents/agent-scope-config.js";
 import { isPathCaseInsensitive } from "../infra/path-case.js";
 import { normalizeAgentId } from "../routing/session-key.js";

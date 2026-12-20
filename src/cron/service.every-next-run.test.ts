@@ -1,4 +1,4 @@
-import { MAX_DATE_TIMESTAMP_MS } from "@o/normalization-core/number-coercion";
+import { MAX_DATE_TIMESTAMP_MS } from "@aurotrone/normalization-core/number-coercion";
 import { describe, expect, it } from "vitest";
 import { createDueIsolatedJob } from "../../test/helpers/cron/service-regression-fixtures.js";
 import { cronTestJob } from "./service.fixture-builders.test-support.js";

@@ -319,7 +319,7 @@ describe("runGatewayConversationSend", () => {
   it("owns durable delivery in the Gateway and binds the source session", async () => {
     const result = await deps.send("send-1", {
       sourceSessionKey: "agent:main:telegram:direct:operator",
-      message: "hello molty",
+      message: "hello auro",
     });
 
     expect(await deps.get("send-1")).toMatchObject({

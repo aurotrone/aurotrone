@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { hasErrnoCode } from "./errno.js";
 
-type IdentityModule = typeof import("@o/proc-safe/identity");
+type IdentityModule = typeof import("@aurotrone/proc-safe/identity");
 
 function packageMetadata(
   root: string,
@@ -69,8 +69,8 @@ export function stageManagedHandoffNativeRuntime(directory: string): string[] {
   }
 
   const require = createRequire(import.meta.url);
-  const sourceRoot = path.dirname(require.resolve("@o/proc-safe/package.json"));
-  const entry = require.resolve("@o/proc-safe/identity");
+  const sourceRoot = path.dirname(require.resolve("@aurotrone/proc-safe/package.json"));
+  const entry = require.resolve("@aurotrone/proc-safe/identity");
   if (entry !== path.join(sourceRoot, "dist", "identity.js") || fs.realpathSync(entry) !== entry) {
     throw new Error("Managed handoff identity entry has an unexpected package path");
   }
@@ -82,8 +82,8 @@ export function stageManagedHandoffNativeRuntime(directory: string): string[] {
   }
   const sourceRequire = createRequire(entry);
   const platformName = windows
-    ? `@o/proc-safe-win32-${process.arch}-msvc`
-    : `@o/proc-safe-freebsd-${process.arch}`;
+    ? `@aurotrone/proc-safe-win32-${process.arch}-msvc`
+    : `@aurotrone/proc-safe-freebsd-${process.arch}`;
   let nativeFile: string;
   try {
     nativeFile = sourceRequire.resolve(platformName);
@@ -100,7 +100,7 @@ export function stageManagedHandoffNativeRuntime(directory: string): string[] {
   ) {
     throw new Error("Managed handoff native runtime has an unexpected package path");
   }
-  const metadata = packageMetadata(sourceRoot, "@o/proc-safe");
+  const metadata = packageMetadata(sourceRoot, "@aurotrone/proc-safe");
   const nativeMetadata = packageMetadata(nativeRoot, platformName);
   if (metadata.optionalDependencies?.[platformName] !== nativeMetadata.version) {
     throw new Error("Managed handoff native runtime version does not match its package");

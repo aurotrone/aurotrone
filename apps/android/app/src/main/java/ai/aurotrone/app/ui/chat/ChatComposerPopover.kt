@@ -3,7 +3,7 @@ package ai.o.app.ui.chat
 import ai.o.app.ui.AppDialog
 import ai.o.app.ui.FoldAwareSheetState
 import ai.o.app.ui.OverlayWindowGeometry
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.dismissOnOutsideTap
 import ai.o.app.ui.foldAwareSheet
 import ai.o.app.ui.rememberOverlayWindowGeometry
@@ -141,9 +141,9 @@ internal fun ChatComposerPopover(
                     }
                   },
               shape = shape,
-              color = ClawTheme.colors.surfaceRaised,
-              contentColor = ClawTheme.colors.text,
-              border = BorderStroke(1.dp, ClawTheme.colors.border),
+              color = AuroTheme.colors.surfaceRaised,
+              contentColor = AuroTheme.colors.text,
+              border = BorderStroke(1.dp, AuroTheme.colors.border),
               shadowElevation = 12.dp,
             ) {
               content(::admitAction)

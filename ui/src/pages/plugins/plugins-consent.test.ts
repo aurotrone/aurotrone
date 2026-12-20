@@ -113,7 +113,7 @@ const available = createPlugin({
 });
 const installed = { ...available, installed: true, enabled: true, state: "error" as const };
 const installRequest: PluginInstallRequest = {
-  source: "clawhub",
+  source: "aurohub",
   packageName: "community-calendar",
 };
 const rowKey = "plugin:calendar-runtime";
@@ -246,7 +246,7 @@ it("blocks repeat install when saved-state reads fail, then reconciles aliases",
     },
   );
   const installCalls = () => request.mock.calls.filter(([method]) => method === "plugins.install");
-  const alias = "clawhub:community-calendar";
+  const alias = "aurohub:community-calendar";
   await consent.install(installRequest, alias);
   expect(message(rowKey)?.text).toContain("Plugin startup failed");
   expect(message(rowKey)?.text).toContain("Config refresh unavailable");
@@ -288,7 +288,7 @@ it("reports an update-suspended install as blocked without sending it", async ()
     reason: "suspended",
     error: "Configuration writes are temporarily suspended.",
   });
-  const identity = "clawhub:community-calendar";
+  const identity = "aurohub:community-calendar";
   await consent.install(installRequest, identity);
   expect(request.mock.calls.some(([method]) => method === "plugins.install")).toBe(false);
   expect(message(identity)).toEqual({

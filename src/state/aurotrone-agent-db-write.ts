@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import { resolveStateDir } from "../config/state-dir.js";
 import { assertExistingDatabaseIdentity } from "../infra/sqlite-worker-identity.js";

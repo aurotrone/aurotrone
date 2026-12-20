@@ -1,4 +1,4 @@
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
 import { resolveOrdinaryRealpathInWorker } from "../../infra/exec-realpath-worker.js";
 import { canAccess } from "../../infra/path-existence.js";
 import { resolveSessionFilePathCoreSteps } from "./paths.js";

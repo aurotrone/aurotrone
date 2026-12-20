@@ -11,7 +11,7 @@ export type {
   PluginRuntime,
   ReplyPayload,
 } from "o/plugin-sdk/core";
-export type { OConfig as ClawdbotConfig } from "o/plugin-sdk/core";
+export type { OConfig as AurotroneConfig } from "o/plugin-sdk/core";
 export type RuntimeEnv = {
   log: (...args: unknown[]) => void;
   error: (...args: unknown[]) => void;

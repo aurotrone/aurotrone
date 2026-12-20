@@ -45,7 +45,7 @@ async function fixture(fork = false, linked = true, maintainer = false, sameBran
   const pr = {
     body: "",
     number: 7,
-    html_url: "https://github.com/o/o/pull/7",
+    html_url: "https://github.com/aurotrone/aurotrone/pull/7",
     user: { id: 101, login: "contributor" },
     state: "open",
     draft: true,
@@ -291,7 +291,7 @@ describe("shared publication to a prepared original PR", () => {
       const f = await fixture(true, true, false, true);
       await f.unbind();
       await useRealSessionReads();
-      await f.local.git("remote", "add", "origin", "https://github.com/o/o.git");
+      await f.local.git("remote", "add", "origin", "https://github.com/aurotrone/aurotrone.git");
       const before = await readPublicationWorktreeState(f.local);
       const branch = await f.local.git("symbolic-ref", "HEAD");
       const origin = await f.local.git("remote", "get-url", "origin");
@@ -422,7 +422,7 @@ describe("shared publication to a prepared original PR", () => {
     "verifies the original requester before named publisher-PR binding: %s",
     async (scenario) => {
       const f = await fixture(true);
-      f.pr.user = { id: 42, login: "roboclaw-bot" };
+      f.pr.user = { id: 42, login: "roboauro-bot" };
       const published = await f.publish("original");
       f.expectPublished(published);
       await f.local.git("reset", "--hard", f.pr.head.sha);
@@ -437,7 +437,7 @@ describe("shared publication to a prepared original PR", () => {
           : `<!-- o-publication:${scenario === "forged" ? "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa" : published.requestId} -->`;
       if (scenario === "wrong URL") {
         f.pr.number = 8;
-        f.pr.html_url = "https://github.com/o/o/pull/8";
+        f.pr.html_url = "https://github.com/aurotrone/aurotrone/pull/8";
       }
       await f.unbind();
       await useRealSessionReads();
@@ -461,7 +461,7 @@ describe("shared publication to a prepared original PR", () => {
 
   it("lets a linked coauthor continue a publisher-authored PR from another session", async () => {
     const f = await fixture();
-    f.pr.user = { id: 42, login: "roboclaw-bot" };
+    f.pr.user = { id: 42, login: "roboauro-bot" };
     const result = await f.publish("coauthor-continuation");
     expect(result, JSON.stringify(result)).toMatchObject({
       status: "published",
@@ -582,7 +582,7 @@ describe("shared publication to a prepared original PR", () => {
     "does not grant guest authorship from a maintainer's imported-PR update receipt (same branch=%s)",
     async (sameBranch) => {
       const f = await fixture(false, false, true, sameBranch);
-      f.pr.user = { id: 42, login: "roboclaw-bot" };
+      f.pr.user = { id: 42, login: "roboauro-bot" };
       const { inspectOwnGitHubPullRequest } = await import("./github-publication-inspect.js");
       await expect(
         inspectOwnGitHubPullRequest({

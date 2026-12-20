@@ -7,7 +7,7 @@ import {
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { createRuntimeConfigReader } from "o/plugin-sdk/runtime-config-snapshot";
 import { isRecord, readStringValue as readString } from "o/plugin-sdk/string-coerce-runtime";
-import type { ClawdbotConfig, HistoryEntry, PluginRuntime, RuntimeEnv } from "../runtime-api.js";
+import type { AurotroneConfig, HistoryEntry, PluginRuntime, RuntimeEnv } from "../runtime-api.js";
 import type { handleFeishuMessage } from "./bot.js";
 import {
   claimUnprocessedFeishuMessage,
@@ -29,7 +29,7 @@ import { createSequentialQueue } from "./sequential-queue.js";
 import { normalizeFeishuEventChatType } from "./types.js";
 
 type FeishuMessageReceiveHandlerContext = {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   channelRuntime: PluginRuntime["channel"];
   accountId: string;
   runtime?: RuntimeEnv;

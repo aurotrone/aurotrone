@@ -1,4 +1,4 @@
-import { normalizeStringifiedOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeStringifiedOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveCommandConversationResolution } from "../../channels/conversation-resolution.js";
 import { getLoadedChannelPluginForRead } from "../../channels/plugins/registry-loaded.js";
 import type { OConfig } from "../../config/types.o.js";

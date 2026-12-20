@@ -1,4 +1,4 @@
-import type { WindowsAccessControlEntry } from "@o/fs-safe/permissions";
+import type { WindowsAccessControlEntry } from "@aurotrone/fs-safe/permissions";
 
 export function createWindowsAllowEntry(
   sid: string,

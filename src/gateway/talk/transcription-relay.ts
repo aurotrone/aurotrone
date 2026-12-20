@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { parseFiniteNumber as readFiniteNumber } from "@o/normalization-core/number-coercion";
+import { parseFiniteNumber as readFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { TalkDictationRecoveryResult } from "../../../packages/gateway-protocol/src/index.js";
 import { formatErrorMessage as formatError } from "../../infra/errors.js";
 import type { RealtimeTranscriptionProviderPlugin } from "../../plugins/types.js";

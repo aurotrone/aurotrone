@@ -14,7 +14,7 @@ Adds text-to-speech provider support.
 
 ## Distribution
 
-- Package: `@o/tts-local-cli`
+- Package: `@aurotrone/tts-local-cli`
 - Install route: included in Aurotrone
 
 ## Surface

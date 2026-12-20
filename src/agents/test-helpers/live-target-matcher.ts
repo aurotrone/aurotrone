@@ -1,9 +1,9 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeGooglePreviewModelId } from "@o/model-catalog-core/provider-model-id-normalize";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeGooglePreviewModelId } from "@aurotrone/model-catalog-core/provider-model-id-normalize";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../../config/types.o.js";
 import { liveProvidersShareOwningPlugin } from "../live-provider-owner.js";
 

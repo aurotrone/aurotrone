@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ConfigFileSnapshot, ConfigValidationIssue } from "./types.o.js";
 
 const PLUGIN_ENTRY_PATH_PREFIX = "plugins.entries.";

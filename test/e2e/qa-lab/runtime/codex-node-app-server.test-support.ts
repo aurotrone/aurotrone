@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { listMockCodexModelInfos } from "../../../../extensions/qa-lab/api.js";
 import { fixtureReceiptClientSource } from "../../../helpers/fixture-receipts.js";
 import {

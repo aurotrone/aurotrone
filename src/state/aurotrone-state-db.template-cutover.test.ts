@@ -37,7 +37,7 @@ const dirs = useAutoCleanupTempDirTracker((cleanup) =>
     cleanup();
   }),
 );
-const setting = '{"theme":"claw","opaque":"claw-introduced","enabled":true}';
+const setting = '{"theme":"auro","opaque":"auro-introduced","enabled":true}';
 
 function ordinaryRows(db: EngineConnection, provenance: boolean) {
   return {
@@ -72,7 +72,7 @@ function fixture(provenance = true, refusePublication = false) {
     INSERT INTO config_machine_state VALUES ('state.schema.contentVersion', '35', 100);
     INSERT INTO agent_databases VALUES ('ordinary', 'agents/ordinary/agent/agent.sqlite', 38, 100, 0);
     INSERT INTO user_profiles (id, display_name, role, created_at, updated_at)
-      VALUES ('ordinary-profile', 'Claw Team', 'admin', 100, 100);`);
+      VALUES ('ordinary-profile', 'Auro Team', 'admin', 100, 100);`);
   db.prepare("INSERT INTO config_machine_state VALUES ('ordinary.setting', ?, 100)").run(setting);
   if (provenance) {
     db.exec(`INSERT INTO agent_provenance(rowid, agent_id, created_via, creator_agent_id, created_at_ms)
@@ -98,7 +98,7 @@ function expectCanonical(db: EngineConnection) {
   expect(
     db
       .prepare(
-        "SELECT name FROM sqlite_schema WHERE type IN ('table', 'view') AND name GLOB 'claw_*'",
+        "SELECT name FROM sqlite_schema WHERE type IN ('table', 'view') AND name GLOB 'auro_*'",
       )
       .all(),
   ).toEqual([]);
@@ -158,7 +158,7 @@ it("adds credential fixture tables without downgrading an already current Templa
   expect(
     db.prepare("SELECT schema_version FROM schema_meta WHERE meta_key = 'primary'").get(),
   ).toEqual({ schema_version: 36 });
-  expect(db.prepare("SELECT name FROM sqlite_schema WHERE name GLOB 'claw_*'").all()).toEqual([]);
+  expect(db.prepare("SELECT name FROM sqlite_schema WHERE name GLOB 'auro_*'").all()).toEqual([]);
 });
 
 it("rolls back the complete cutover when version publication is refused", async () => {
@@ -170,7 +170,7 @@ it("rolls back the complete cutover when version publication is refused", async 
   using db = new DatabaseSync(f.pathname, { readOnly: true });
   expect(db.prepare("PRAGMA user_version").get()?.user_version).toBe(35);
   expect(
-    db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name GLOB 'claw_*'").all(),
+    db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name GLOB 'auro_*'").all(),
   ).toHaveLength(5);
   expect(db.prepare("SELECT name FROM sqlite_schema WHERE name GLOB 'template_*'").all()).toEqual(
     [],
@@ -180,33 +180,33 @@ it("rolls back the complete cutover when version publication is refused", async 
 
 it("migrates structured installed records without rewriting user strings or opaque JSON", async () => {
   const f = fixture();
-  const opaque = '{"name":"claw","origin":"claw-introduced","path":"claw_installs"}';
+  const opaque = '{"name":"auro","origin":"auro-introduced","path":"auro_installs"}';
   {
     using predecessor = new DatabaseSync(f.pathname);
-    predecessor.exec(`INSERT INTO claw_installs VALUES (
-      'starter', 'o.clawInstallRecord.v3', 'package', '@fixture/claw', '0.1.1',
-      '/claw/source', '/claw/source/CLAW.md', 'artifact', 'sha256:claw', 123, 1,
-      'sha256:claw-plan', '/claw/workspace', 'sha256:config', '["claw"]', NULL, NULL,
+    predecessor.exec(`INSERT INTO auro_installs VALUES (
+      'starter', 'o.auroInstallRecord.v3', 'package', '@fixture/auro', '0.1.1',
+      '/auro/source', '/auro/source/AURO.md', 'artifact', 'sha256:auro', 123, 1,
+      'sha256:auro-plan', '/auro/workspace', 'sha256:config', '["auro"]', NULL, NULL,
       'complete', 100, 200);
-      INSERT INTO claw_workspace_files VALUES (
-        'starter', 'claw.txt', 'o.clawWorkspaceFileRecord.v1', '/claw/workspace',
-        'claw.txt', 'sha256:claw', 'complete', 100, 200);
-      INSERT INTO claw_package_refs VALUES (
-        'starter', 'skill', 'clawhub', '@fixture/claw', '0.1.1', 'sha256:claw',
-        'o.clawPackageRef.v1', '@fixture/claw', 'complete', 'managed',
-        'claw-introduced', 0, NULL, NULL, NULL, NULL, NULL, NULL, 100, 200);
-      INSERT INTO claw_mcp_server_refs VALUES (
-        'starter', 'claw', 'o.clawMcpServerRef.v1', 'sha256:claw', 'managed',
-        'claw-introduced', 0, 'complete', NULL, 100, 200);
-      INSERT INTO agent_provenance VALUES ('starter', 'claw', NULL, 100);`);
+      INSERT INTO auro_workspace_files VALUES (
+        'starter', 'auro.txt', 'o.auroWorkspaceFileRecord.v1', '/auro/workspace',
+        'auro.txt', 'sha256:auro', 'complete', 100, 200);
+      INSERT INTO auro_package_refs VALUES (
+        'starter', 'skill', 'aurohub', '@fixture/auro', '0.1.1', 'sha256:auro',
+        'o.auroPackageRef.v1', '@fixture/auro', 'complete', 'managed',
+        'auro-introduced', 0, NULL, NULL, NULL, NULL, NULL, NULL, 100, 200);
+      INSERT INTO auro_mcp_server_refs VALUES (
+        'starter', 'auro', 'o.auroMcpServerRef.v1', 'sha256:auro', 'managed',
+        'auro-introduced', 0, 'complete', NULL, 100, 200);
+      INSERT INTO agent_provenance VALUES ('starter', 'auro', NULL, 100);`);
     predecessor
-      .prepare("INSERT INTO claw_cron_refs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .prepare("INSERT INTO auro_cron_refs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
       .run(
         "starter",
-        "claw",
-        "o.clawCronRef.v1",
-        "claw-key",
-        "claw-job",
+        "auro",
+        "o.auroCronRef.v1",
+        "auro-key",
+        "auro-job",
         "complete",
         opaque,
         null,
@@ -223,11 +223,11 @@ it("migrates structured installed records without rewriting user strings or opaq
       )
       .get(),
   ).toEqual({
-    template_name: "@fixture/claw",
+    template_name: "@fixture/auro",
     template_version: "0.1.1",
     schema_version: "o.templateInstallRecord.v3",
-    package_root: "/claw/source",
-    agent_owned_paths_json: '["claw"]',
+    package_root: "/auro/source",
+    agent_owned_paths_json: '["auro"]',
   });
   expect(
     db
@@ -238,17 +238,17 @@ it("migrates structured installed records without rewriting user strings or opaq
   ).toEqual({
     schema_version: "o.templatePackageRef.v1",
     origin: "template-introduced",
-    package_integrity: "sha256:claw",
-    template_name: "@fixture/claw",
+    package_integrity: "sha256:auro",
+    template_name: "@fixture/auro",
   });
   expect(
     db.prepare("SELECT schema_version, target_path FROM template_workspace_files").get(),
-  ).toEqual({ schema_version: "o.templateWorkspaceFileRecord.v1", target_path: "claw.txt" });
+  ).toEqual({ schema_version: "o.templateWorkspaceFileRecord.v1", target_path: "auro.txt" });
   expect(
     db.prepare("SELECT schema_version, name, origin FROM template_mcp_server_refs").get(),
   ).toEqual({
     schema_version: "o.templateMcpServerRef.v1",
-    name: "claw",
+    name: "auro",
     origin: "template-introduced",
   });
   expect(db.prepare("SELECT schema_version, job_json FROM template_cron_refs").get()).toEqual({
@@ -310,23 +310,23 @@ it("restores only predecessor-owned definitions while retaining local CHECKs, in
       (rowid, agent_id, package_kind, package_source, package_ref, package_version,
        package_integrity, schema_version, template_name, package_status, relationship,
        origin, independent_owner, installed_at_ms, updated_at_ms)
-      VALUES (71, 'fixture', 'skill', 'clawhub', '@fixture/package', '0.1.1',
+      VALUES (71, 'fixture', 'skill', 'aurohub', '@fixture/package', '0.1.1',
         'sha256:retained', 'o.templatePackageRef.v1', 'literal template_name',
         'complete', 'managed', 'template-introduced', 0, 100, 100);`);
   restorePreTemplateStateIdentifiersForTest(db);
   expect(
-    db.prepare("SELECT rowid, claw_name, origin, local_label FROM claw_package_refs").get(),
+    db.prepare("SELECT rowid, auro_name, origin, local_label FROM auro_package_refs").get(),
   ).toEqual({
     rowid: 71,
-    claw_name: "literal template_name",
-    origin: "claw-introduced",
+    auro_name: "literal template_name",
+    origin: "auro-introduced",
     local_label: "template",
   });
   expect(
     db.prepare("SELECT sql FROM sqlite_schema WHERE name = 'fixture_local_label'").get()?.sql,
   ).toContain("local_label = 'template'");
   expect(db.prepare("SELECT * FROM fixture_local_effects").all()).toEqual([]);
-  db.exec("UPDATE claw_package_refs SET package_status = 'retained'");
+  db.exec("UPDATE auro_package_refs SET package_status = 'retained'");
   expect(db.prepare("SELECT * FROM fixture_local_effects").all()).toEqual([
     { value: "template-introduced" },
   ]);

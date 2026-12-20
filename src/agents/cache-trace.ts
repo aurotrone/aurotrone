@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import path from "node:path";
-import { sanitizeSurrogates } from "@o/ai/internal/shared";
-import { stableStringify } from "@o/normalization-core";
+import { sanitizeSurrogates } from "@aurotrone/ai/internal/shared";
+import { stableStringify } from "@aurotrone/normalization-core";
 import { resolveStateDir } from "../config/paths.js";
 import type { OConfig } from "../config/types.o.js";
 import { isIncognitoSessionKey } from "../shared/incognito-session-key.js";

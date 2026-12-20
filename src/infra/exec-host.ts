@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { addTimerTimeoutGraceMs } from "@o/normalization-core/number-coercion";
+import { addTimerTimeoutGraceMs } from "@aurotrone/normalization-core/number-coercion";
 import type { NodePermissionDetails } from "../../packages/gateway-protocol/src/node-permissions.js";
 import type { ExecApprovalPolicySnapshot } from "./exec-approvals.js";
 import { EXEC_HOST_RESPONSE_GRACE_MS } from "./exec-host-timeout.js";

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@o/ai/internal/shared";
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@aurotrone/ai/internal/shared";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 import { describe, expect, it } from "vitest";
 import { setPluginToolMeta } from "../plugins/tool-metadata.js";
 import { formatSkillsForPromptCore } from "../skills/loading/skill-contract.js";

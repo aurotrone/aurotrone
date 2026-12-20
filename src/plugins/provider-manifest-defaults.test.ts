@@ -1,5 +1,5 @@
-import type { ModelCatalog } from "@o/model-catalog-core/model-catalog-types";
-import { expectDefined } from "@o/normalization-core";
+import type { ModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import { overlayCatalogMetadata } from "../agents/model-catalog-metadata.js";
 import type { ModelCatalogEntry } from "../agents/model-catalog.types.js";

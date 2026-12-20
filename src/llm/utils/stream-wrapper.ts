@@ -1,4 +1,4 @@
-import type { StreamFn } from "@o/llm-core";
+import type { StreamFn } from "@aurotrone/llm-core";
 
 export function mapAssistantMessageStream(
   stream: ReturnType<StreamFn>,

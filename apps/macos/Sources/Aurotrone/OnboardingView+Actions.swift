@@ -121,7 +121,7 @@ extension OnboardingView {
         // the agent chat, a utility-only model opens Aurotrone help, and a verified
         // pre-existing setup reopens the normal dashboard. Optional setup (channels,
         // memory import, permissions) stays available from Settings.
-        let handoff: OnboardingDashboardHandoff = if primaryIsJoinedClaw {
+        let handoff: OnboardingDashboardHandoff = if primaryIsJoinedAuro {
             .dashboard
         } else if case let .connected(handoff) = aiSetup.phase {
             handoff

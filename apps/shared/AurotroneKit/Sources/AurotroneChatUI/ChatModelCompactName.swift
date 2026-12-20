@@ -24,7 +24,7 @@ enum ChatModelCompactName {
     }
 
     private static func compact(_ full: String, modelID: String, maker: String?) -> String {
-        // A router's id names the maker: "clawrouter/anthropic/claude-opus-5-5" is Anthropic's model.
+        // A router's id names the maker: "aurorouter/anthropic/claude-opus-5-5" is Anthropic's model.
         let segments = modelID.lowercased().split(separator: "/").map(String.init)
         guard let maker,
               let family = self.makerFamilies[maker.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()]

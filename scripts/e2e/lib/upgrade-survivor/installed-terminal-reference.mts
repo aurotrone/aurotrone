@@ -23,9 +23,9 @@ import { readWorkerCellPackageIdentity } from "./worker-cell-package.mjs";
 
 const currentRoots = [
   "@clack/prompts",
-  "@o/fs-safe",
-  "@o/proc-safe",
-  "@o/proxyline",
+  "@aurotrone/fs-safe",
+  "@aurotrone/proc-safe",
+  "@aurotrone/proxyline",
   "chalk",
   "commander",
   "dotenv",
@@ -44,7 +44,7 @@ const currentRoots = [
   "ws",
   "yaml",
 ];
-const historicalRoots = ["@o/fs-safe", "chalk", "json5", "koffi"];
+const historicalRoots = ["@aurotrone/fs-safe", "chalk", "json5", "koffi"];
 const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 
 function prepareInstalledTerminalDependencyReference(role: "current" | "historical") {
@@ -92,7 +92,7 @@ function prepareInstalledTerminalDependencyReference(role: "current" | "historic
   const overrides = readNpmLockOverrides(selected, source);
   const normalized = packageJsonForNpmLock(selected, overrides);
   const requiredPackages = {
-    "@o/fs-safe-linux-x64-gnu": role === "current" ? "0.27.1" : "0.26.0",
+    "@aurotrone/fs-safe-linux-x64-gnu": role === "current" ? "0.27.1" : "0.26.0",
   };
   const reference = {
     policy: {

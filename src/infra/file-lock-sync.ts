@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import pathModule from "node:path";
 import { threadId } from "node:worker_threads";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getFileLockProcessStartTime, isPidAlive } from "../shared/pid-alive.js";
 import { hasErrnoCode, ignoreMissingPath } from "./errno.js";
 import { acquireFileLockSync } from "./file-lock-manager.js";

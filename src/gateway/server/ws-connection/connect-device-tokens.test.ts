@@ -79,7 +79,7 @@ it("does not issue a reusable token for a node admitted through a v2 channel", a
         oId: {
           kind: "node",
           peerKey,
-          authority: { v: 2, clawId: "example", generation: "g1", grantId: "n1" },
+          authority: { v: 2, auroId: "example", generation: "g1", grantId: "n1" },
         },
       },
       authPolicy: captureGatewayAuthPolicy({}, { role: "node", authMethod: "trusted-proxy" }),

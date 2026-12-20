@@ -1,4 +1,4 @@
-import { parseAgentSessionKeyParts } from "@o/session-url-contract";
+import { parseAgentSessionKeyParts } from "@aurotrone/session-url-contract";
 import {
   Errored,
   Loading,

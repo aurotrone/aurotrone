@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveAdvertisedLanHostCore } from "../infra/advertised-lan-host.js";
 import {
   pickBestEffortPrimaryLanIPv4,

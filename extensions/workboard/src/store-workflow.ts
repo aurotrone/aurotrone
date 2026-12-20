@@ -6,7 +6,7 @@ import type {
   WorkboardClaim,
   WorkboardMetadata,
   WorkboardRunAttempt,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import {
   isFutureDateTimestampMs,
   resolveOptionalIntegerOption,

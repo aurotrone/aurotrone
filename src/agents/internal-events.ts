@@ -1,5 +1,5 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateWithMarker } from "@o/normalization-core/utf16-slice";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateWithMarker } from "@aurotrone/normalization-core/utf16-slice";
 import { labelRuntimeContextText } from "../llm/types.js";
 import {
   annotateInterSessionPromptText,

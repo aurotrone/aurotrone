@@ -453,24 +453,24 @@ describe("modelsStatusCommand auth overview", () => {
   it.each([
     {
       name: "expands nested wildcard matches",
-      primary: "clawrouter/anthropic/claude-haiku-4-5",
+      primary: "aurorouter/anthropic/claude-haiku-4-5",
       catalog: [
-        "clawrouter/anthropic/claude-haiku-4-5",
-        "clawrouter/google/gemini-3.5-flash",
+        "aurorouter/anthropic/claude-haiku-4-5",
+        "aurorouter/google/gemini-3.5-flash",
         "openai/gpt-5.6-sol",
       ],
-      allowed: ["clawrouter/anthropic/claude-haiku-4-5"],
+      allowed: ["aurorouter/anthropic/claude-haiku-4-5"],
     },
     {
       name: "preserves restrictive wildcards without a catalog match",
       primary: "openai/gpt-5.6-sol",
       catalog: ["openai/gpt-5.6-sol"],
-      allowed: ["clawrouter/anthropic/*"],
+      allowed: ["aurorouter/anthropic/*"],
     },
   ])("$name", async ({ primary, catalog, allowed }) => {
     configureStatus({
       primary,
-      modelPolicyAllow: ["clawrouter/anthropic/*"],
+      modelPolicyAllow: ["aurorouter/anthropic/*"],
       catalog: catalog.map((ref) => {
         const slash = ref.indexOf("/");
         return { provider: ref.slice(0, slash), id: ref.slice(slash + 1), name: ref };

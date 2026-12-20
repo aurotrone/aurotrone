@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
-import { createApiRegistry, createLlmRuntime } from "@o/ai";
-import type { AssistantMessage, Context, SimpleStreamOptions } from "@o/llm-core";
+import { createApiRegistry, createLlmRuntime } from "@aurotrone/ai";
+import type { AssistantMessage, Context, SimpleStreamOptions } from "@aurotrone/llm-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { runNodeScript } from "../../test/helpers/run-node-script.js";
 import * as providerHttp from "../agents/provider-transport-dispatcher-pool.js";

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { googlechatPlugin } from "../extensions/googlechat/api.js";
 import { ircPlugin } from "../extensions/irc/api.js";

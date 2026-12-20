@@ -1,4 +1,4 @@
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { beforeEach, expect, it, vi } from "vitest";
 import { pluginCliGatewayNodesRuntime as nodes } from "./cli-gateway-nodes-runtime.js";
 import { withPluginRuntimePluginScope } from "./runtime/gateway-request-scope.js";

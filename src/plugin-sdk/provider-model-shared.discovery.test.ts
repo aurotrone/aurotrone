@@ -252,7 +252,7 @@ describe.each(["vllm", "sglang"])("%s shared catalog discovery", (id) => {
       await import("../agents/test-helpers/agent-message-fixtures.js");
     const { createColdCheckpointRequest } =
       await import("../agents/sessions/compaction/checkpoint.js");
-    const { createAssistantMessageEventStream } = await import("@o/llm-core");
+    const { createAssistantMessageEventStream } = await import("@aurotrone/llm-core");
     for (const row of catalog.provider.models.slice(0, 2)) {
       const model = {
         ...row,

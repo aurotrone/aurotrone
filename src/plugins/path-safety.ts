@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isPathInside as isPathInsideLexical } from "@o/fs-safe/path";
+import { isPathInside as isPathInsideLexical } from "@aurotrone/fs-safe/path";
 import { openRootFileSync } from "../infra/boundary-file-read.js";
 import { FsSafeError } from "../infra/fs-safe.js";
 import { normalizeWindowsPathPreservingCase } from "../infra/path-guards.js";
 
-export { formatPosixMode } from "@o/fs-safe/advanced";
-export { safeRealpathSync, safeStatSync } from "@o/fs-safe/path";
+export { formatPosixMode } from "@aurotrone/fs-safe/advanced";
+export { safeRealpathSync, safeStatSync } from "@aurotrone/fs-safe/path";
 
 export type PhysicalPathInsideRoot = {
   rootPath: string;

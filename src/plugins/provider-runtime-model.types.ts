@@ -1,4 +1,4 @@
-import type { ModelCatalogContextWindowOption } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelCatalogContextWindowOption } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { ModelDataMediaInputConfig as ModelMediaInputConfig } from "../../packages/llm-core/src/model-data.js";
 import type { ModelCompatConfig } from "../config/zod-schema.model-compat.js";
 import type { Model, OpenAIResponsesCompat } from "../llm/types.js";

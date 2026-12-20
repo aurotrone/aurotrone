@@ -1,6 +1,6 @@
-import { stableStringify } from "@o/normalization-core";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../../config/types.o.js";
 import type { AnyAgentTool } from "../agent-tools.types.js";
 import type { CodeModeExecBudget } from "../code-mode-config.types.js";

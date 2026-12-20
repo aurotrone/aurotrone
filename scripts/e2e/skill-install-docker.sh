@@ -19,7 +19,7 @@ AUROTRONE_TEST_STATE_SCRIPT_B64="$(docker_e2e_test_state_shell_b64 skill-install
 docker_e2e_package_mount_args "$PACKAGE_TGZ"
 docker_e2e_build_or_reuse "$IMAGE_NAME" skill-install "$ROOT_DIR/scripts/e2e/Dockerfile" "$ROOT_DIR" "bare"
 
-echo "Running live ClawHub skill install Docker E2E..."
+echo "Running live AuroHub skill install Docker E2E..."
 run_logged_print \
   skill-install-run \
   docker_e2e_run_with_harness \
@@ -30,4 +30,4 @@ run_logged_print \
   -e "AUROTRONE_SKILL_INSTALL_E2E_PREFERRED_SLUG=${AUROTRONE_SKILL_INSTALL_E2E_PREFERRED_SLUG:-}" \
   "${DOCKER_E2E_PACKAGE_ARGS[@]}" \
   "$IMAGE_NAME" \
-  bash scripts/e2e/lib/skills/clawhub-install-proof.sh
+  bash scripts/e2e/lib/skills/aurohub-install-proof.sh

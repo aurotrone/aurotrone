@@ -6,7 +6,7 @@ it("accepts the sibling sandbox and waits for its authenticated bootstrap and pr
   const origin = "https://sbx--5hc3teeyegqctvmnit76geymerpsvbtq.crabd.xyz";
   const parent = "https://studio-k7x2q.crabd.xyz";
   const url = resolveSandboxHostUrl(
-    "/mcp-app-sandbox?claw=studio-k7x2q&cspv=1",
+    "/mcp-app-sandbox?auro=studio-k7x2q&cspv=1",
     18790,
     origin,
     parent,

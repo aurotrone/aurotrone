@@ -345,13 +345,13 @@ export default defineBundledChannelSetupEntry({ plugin: { specifier: "./runtime.
 
   it("stages the canonical startup helper asset once for each owning config", async () => {
     const { sourceRoot, runtimeRoot, write } = fixture();
-    write("node_modules/@o/fs-safe/package.json", '{"optionalDependencies":{}}');
+    write("node_modules/@aurotrone/fs-safe/package.json", '{"optionalDependencies":{}}');
     const filename = write(
-      "node_modules/@o/fs-safe/dist/native.js",
+      "node_modules/@aurotrone/fs-safe/dist/native.js",
       'const manifest = require("../package.json");',
     );
     const executable = write(
-      "node_modules/@o/fs-safe/dist/windows-security-helper.exe",
+      "node_modules/@aurotrone/fs-safe/dist/windows-security-helper.exe",
       "synthetic helper",
     );
     const inputs: string[] = [];

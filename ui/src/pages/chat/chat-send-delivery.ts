@@ -1,4 +1,4 @@
-import { racePromiseWithAbortSignal } from "@o/retry";
+import { racePromiseWithAbortSignal } from "@aurotrone/retry";
 import { loadStreamingMarkdown } from "../../components/markdown-live-loader.ts";
 import { t } from "../../i18n/index.ts";
 import type { ChatQueueItem } from "../../lib/chat/chat-types.ts";

@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { readAdmittedRunOperatorAuthority } from "../../agents/admitted-run-context.js";
 import { createOCodingToolsAsync } from "../../agents/agent-tools.js";
@@ -465,7 +465,7 @@ it.each([
     .mockResolvedValue({ result: publication, confirmation: null });
   vi.spyOn(publicationIdentity, "prepareCurrentGitHubPublicationIdentity").mockResolvedValue({
     source: "agent-override",
-    account: { accountId: 42, login: "roboclaw-bot", avatarUrl: null },
+    account: { accountId: 42, login: "roboauro-bot", avatarUrl: null },
     env: {},
   });
   vi.spyOn(publicationIdentity, "matchesCurrentGitHubPublicationIdentity").mockReturnValue(true);

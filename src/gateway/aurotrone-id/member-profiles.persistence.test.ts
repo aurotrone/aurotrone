@@ -50,26 +50,26 @@ import { oIdHandlers } from "../server-methods/o-id.js";
 import type { GatewayRequestHandlerOptions } from "../server-methods/types.js";
 import { usersHandlers } from "../server-methods/users.js";
 import { createOIdAuthority } from "./authority.js";
-import { clawStoreRows, readStoredClaw, writeStoredClaw } from "./claw-store.js";
-import { fullClaw } from "./claw-store.test-support.js";
+import { auroStoreRows, readStoredAuro, writeStoredAuro } from "./auro-store.js";
+import { fullAuro } from "./auro-store.test-support.js";
 import { createDiscoveryClient } from "./discovery-client.js";
 import { MEMBER_ROLE_PRESETS } from "./member-role-presets.test-support.js";
 import {
-  linkedClaw,
-  type LinkedClaw,
+  linkedAuro,
+  type LinkedAuro,
   ownerInvite,
   redemptionMail,
   serviceFor,
 } from "./o-id.test-support.js";
-import { publishClaw } from "./publisher.js";
+import { publishAuro } from "./publisher.js";
 
 const it = stateTest("o-id-member-profile-persistence");
 
 type Invite = Awaited<ReturnType<typeof ownerInvite>>;
 
-function bobMail(claw: LinkedClaw, { inviteId, proofKey }: Invite) {
+function bobMail(auro: LinkedAuro, { inviteId, proofKey }: Invite) {
   return redemptionMail({
-    clawId: claw.clawId,
+    auroId: auro.auroId,
     inviteId,
     proofKey,
     accountId: "acct-bob",
@@ -124,19 +124,19 @@ function directMember(accountId: string, role: string): MembershipTarget {
 }
 
 function signCurrent(
-  claw: LinkedClaw,
-  authority: LinkedClaw["authority"],
+  auro: LinkedAuro,
+  authority: LinkedAuro["authority"],
   target: MembershipTarget,
 ) {
   return signStatement(
     "MembershipChange",
     {
-      claw_id: claw.clawId,
+      auro_id: auro.auroId,
       seq: authority.current()!.authority!.seq + 1,
       target,
       issued_at: Math.floor(Date.now() / 1000),
     },
-    claw.device,
+    auro.device,
   );
 }
 
@@ -144,32 +144,32 @@ it("retains approved member display in canonical profiles after invite sweep and
   state,
 }) => {
   state.applyEnv();
-  const store = { read: readStoredClaw, write: writeStoredClaw };
-  const claw = await linkedClaw(store);
-  const { service } = serviceFor(claw.authority);
-  const invite = await ownerInvite(claw, { email: "bob@example.test", expiresIn: 60 });
+  const store = { read: readStoredAuro, write: writeStoredAuro };
+  const auro = await linkedAuro(store);
+  const { service } = serviceFor(auro.authority);
+  const invite = await ownerInvite(auro, { email: "bob@example.test", expiresIn: 60 });
   expect(
-    await claw.authority.registerInvite({ cap: invite.cap, proofKey: invite.proofKey }, "tunnel"),
+    await auro.authority.registerInvite({ cap: invite.cap, proofKey: invite.proofKey }, "tunnel"),
   ).toMatchObject({ ok: true });
-  const mail = await bobMail(claw, invite);
+  const mail = await bobMail(auro, invite);
   expect(
-    await claw.authority.redeem(
+    await auro.authority.redeem(
       mail.message.payload.kind === "invite_redemption" ? mail.message.payload.redemption : null,
       mail.message.from,
     ),
   ).toMatchObject({ ok: true });
   const approvedAt = Math.floor(Date.now() / 1000);
   expect(
-    await claw.authority.submit(await claw.sign(bobOperator(mail, invite.inviteId)), "tunnel"),
+    await auro.authority.submit(await auro.sign(bobOperator(mail, invite.inviteId)), "tunnel"),
   ).toMatchObject({ ok: true });
   try {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(Date.now() + 361_000);
-    const next = await ownerInvite(claw, { email: "carol@example.test" });
+    const next = await ownerInvite(auro, { email: "carol@example.test" });
     expect(
-      await claw.authority.registerInvite({ cap: next.cap, proofKey: next.proofKey }, "tunnel"),
+      await auro.authority.registerInvite({ cap: next.cap, proofKey: next.proofKey }, "tunnel"),
     ).toMatchObject({ ok: true });
-    expect(claw.authority.current()?.invite_reports?.[invite.inviteId]).toBeUndefined();
+    expect(auro.authority.current()?.invite_reports?.[invite.inviteId]).toBeUndefined();
     expect((await service.linkStatus()).members).toMatchObject([
       { accountId: "acct-bob", email: "bob@example.test", displayName: "Bob", approvedAt },
     ]);
@@ -189,7 +189,7 @@ it("migrates prior approved reports into OCID profiles before dropping their sou
   state,
 }) => {
   state.applyEnv();
-  const record = fullClaw();
+  const record = fullAuro();
   const member = Object.values(record.authority!.members)[0]!;
   record.authority!.members = { "acct-existing": member };
   record.authority!.invites = {};
@@ -208,7 +208,7 @@ it("migrates prior approved reports into OCID profiles before dropping their sou
   delete record.member_browser_requests;
   const legacy = createCorePluginStateKeyedStore<unknown>({
     ownerId: "core:o-id",
-    namespace: "claw",
+    namespace: "auro",
     retention: "retained",
   });
   await legacy.register("current", record);
@@ -220,28 +220,28 @@ it("migrates prior approved reports into OCID profiles before dropping their sou
   expect(authority.current()?.member_approved_at).toEqual({ "acct-existing": 1234 });
   expect(authority.current()?.invite_reports).toEqual({});
   await closeOStateDatabaseAsync();
-  expect((await readStoredClaw())?.member_approved_at).toEqual({ "acct-existing": 1234 });
+  expect((await readStoredAuro())?.member_approved_at).toEqual({ "acct-existing": 1234 });
 });
 
 it("keeps canonical email and assigns a new approval time on direct member re-add", async ({
   state,
 }) => {
   state.applyEnv();
-  const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
-  const invite = await ownerInvite(claw, { email: "bob@example.test" });
-  await claw.authority.registerInvite({ cap: invite.cap, proofKey: invite.proofKey }, "tunnel");
-  const mail = await bobMail(claw, invite);
-  await claw.authority.redeem(
+  const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
+  const invite = await ownerInvite(auro, { email: "bob@example.test" });
+  await auro.authority.registerInvite({ cap: invite.cap, proofKey: invite.proofKey }, "tunnel");
+  const mail = await bobMail(auro, invite);
+  await auro.authority.redeem(
     mail.message.payload.kind === "invite_redemption" ? mail.message.payload.redemption : null,
     mail.message.from,
   );
   expect(
-    await claw.authority.submit(await claw.sign(bobOperator(mail, invite.inviteId)), "tunnel"),
+    await auro.authority.submit(await auro.sign(bobOperator(mail, invite.inviteId)), "tunnel"),
   ).toMatchObject({ ok: true });
-  const { service } = serviceFor(claw.authority);
+  const { service } = serviceFor(auro.authority);
   expect(
-    await claw.authority.submit(
-      await claw.sign({ op: "remove", account_id: "acct-bob" }),
+    await auro.authority.submit(
+      await auro.sign({ op: "remove", account_id: "acct-bob" }),
       "tunnel",
     ),
   ).toMatchObject({ ok: true });
@@ -250,12 +250,12 @@ it("keeps canonical email and assigns a new approval time on direct member re-ad
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(Date.now() + 60_000);
     expect(
-      await claw.authority.submit(await claw.sign(bobOperator(mail, null)), "tunnel"),
+      await auro.authority.submit(await auro.sign(bobOperator(mail, null)), "tunnel"),
     ).toMatchObject({ ok: true });
-    expect(claw.authority.current()?.member_approved_at?.["acct-bob"]).toBe(
+    expect(auro.authority.current()?.member_approved_at?.["acct-bob"]).toBe(
       Math.floor(Date.now() / 1000),
     );
-    expect(await claw.authority.memberProfiles(["acct-bob"])).toMatchObject({
+    expect(await auro.authority.memberProfiles(["acct-bob"])).toMatchObject({
       "acct-bob": { email: "bob@example.test", displayName: "Bob" },
     });
   } finally {
@@ -270,9 +270,9 @@ it("registers only eligible local profiles through RPC, retains selection across
   const person = await ensureCanonicalUserProfileForEmail("existing@example.test");
   await setCanonicalUserProfileDisplayName(person.id, "Existing Person");
   const owner = await ensureCanonicalGatewayOwnerProfile("Owner");
-  const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
-  const { service } = serviceFor(claw.authority);
-  const invite = await ownerInvite(claw, { email: "bob@example.test", expiresIn: 60 });
+  const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
+  const { service } = serviceFor(auro.authority);
+  const invite = await ownerInvite(auro, { email: "bob@example.test", expiresIn: 60 });
   const register = (existingProfileId: unknown) =>
     registerInviteRpc(service, invite, { existingProfileId });
   try {
@@ -283,7 +283,7 @@ it("registers only eligible local profiles through RPC, retains selection across
     for (const id of [owner.id, "missing-profile"]) {
       expect((await register(id))?.[2]).toMatchObject({ details: { code: "profile_unavailable" } });
     }
-    expect(claw.authority.current()?.authority?.invites).toEqual({});
+    expect(auro.authority.current()?.authority?.invites).toEqual({});
     expect((await register(person.id))?.[0]).toBe(true);
     expect((await register(owner.id))?.[2]).toMatchObject({ details: { code: "invite_used" } });
   } finally {
@@ -293,7 +293,7 @@ it("registers only eligible local profiles through RPC, retains selection across
   const restored = createOIdAuthority();
   await restored.load();
   const { service: restarted } = serviceFor(restored);
-  const mail = await bobMail(claw, invite);
+  const mail = await bobMail(auro, invite);
   try {
     expect((await restarted.linkStatus()).invites?.[0]?.existingProfile).toEqual({
       id: person.id,
@@ -304,7 +304,7 @@ it("registers only eligible local profiles through RPC, retains selection across
     );
     expect(await readOIdLinkedProfile("acct-bob")).toBeNull();
     expect(await restored.resolvePeer(mail.peerKey)).toBeUndefined();
-    const approval = await claw.sign(bobOperator(mail, invite.inviteId));
+    const approval = await auro.sign(bobOperator(mail, invite.inviteId));
     expect(
       await restored.submit({ ...approval, sig: bytesToBase64url(new Uint8Array(64)) }, "tunnel"),
     ).toMatchObject({
@@ -332,7 +332,7 @@ it("registers only eligible local profiles through RPC, retains selection across
     });
     const signer = await generateEd25519Signer();
     expect(
-      await publishClaw({
+      await publishAuro({
         record: restored.current()!,
         relayUrl: "https://relay.example.test",
         client: createDiscoveryClient({
@@ -349,7 +349,7 @@ it("registers only eligible local profiles through RPC, retains selection across
     expect(requests.join("\n")).not.toContain("Existing Person");
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(Date.now() + 361_000);
-    const next = await ownerInvite(claw, { email: "next@example.test" });
+    const next = await ownerInvite(auro, { email: "next@example.test" });
     expect(
       await restored.registerInvite({ cap: next.cap, proofKey: next.proofKey }, "tunnel"),
     ).toMatchObject({ ok: true });
@@ -369,17 +369,17 @@ for (const change of ["merged", "deleted", "taken", "account-linked", "same-acco
     state.applyEnv();
     const person = await ensureCanonicalUserProfileForEmail("existing@example.test");
     const other = await ensureCanonicalUserProfileForEmail("other@example.test");
-    const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
-    const invite = await ownerInvite(claw, { email: "bob@example.test" });
+    const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
+    const invite = await ownerInvite(auro, { email: "bob@example.test" });
     expect(
-      await claw.authority.registerInvite(
+      await auro.authority.registerInvite(
         { cap: invite.cap, proofKey: invite.proofKey, existingProfileId: person.id },
         "tunnel",
       ),
     ).toMatchObject({ ok: true });
-    const mail = await bobMail(claw, invite);
+    const mail = await bobMail(auro, invite);
     expect(
-      await claw.authority.redeem(mail.message.payload.redemption, mail.message.from),
+      await auro.authority.redeem(mail.message.payload.redemption, mail.message.from),
     ).toMatchObject({ ok: true });
     if (change === "merged") {
       await mergeCanonicalUserProfiles(person.id, other.id);
@@ -397,13 +397,13 @@ for (const change of ["merged", "deleted", "taken", "account-linked", "same-acco
         email: null,
       });
     }
-    expect(await claw.authority.resolvePeer(mail.peerKey)).toBeUndefined();
+    expect(await auro.authority.resolvePeer(mail.peerKey)).toBeUndefined();
     expect(
-      await claw.authority.submit(await claw.sign(bobOperator(mail, invite.inviteId)), "tunnel"),
+      await auro.authority.submit(await auro.sign(bobOperator(mail, invite.inviteId)), "tunnel"),
     ).toMatchObject({ ok: true });
-    expect(await claw.authority.resolvePeer(mail.peerKey)).toMatchObject({ kind: "member" });
+    expect(await auro.authority.resolvePeer(mail.peerKey)).toMatchObject({ kind: "member" });
     const linked = await readOIdLinkedProfile("acct-bob");
-    const outcome = claw.authority.current()?.invite_reports?.[invite.inviteId]?.existingProfile;
+    const outcome = auro.authority.current()?.invite_reports?.[invite.inviteId]?.existingProfile;
     if (change === "same-account") {
       expect(linked?.profileId).toBe(person.id);
       expect(outcome?.fallbackReason).toBeUndefined();
@@ -423,7 +423,7 @@ for (const change of ["merged", "deleted", "taken", "account-linked", "same-acco
       }
     }
     await closeOStateDatabaseAsync();
-    expect((await readStoredClaw())?.invite_reports?.[invite.inviteId]?.existingProfile).toEqual(
+    expect((await readStoredAuro())?.invite_reports?.[invite.inviteId]?.existingProfile).toEqual(
       outcome,
     );
   });
@@ -433,12 +433,12 @@ it("creates a role-holding placeholder for an email invite, reuses it, and links
   state,
 }) => {
   state.applyEnv();
-  const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
-  const { service } = serviceFor(claw.authority);
+  const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
+  const { service } = serviceFor(auro.authority);
   const register = (invite: Invite, placeholder: unknown) =>
     registerInviteRpc(service, invite, { placeholder });
-  const first = await ownerInvite(claw, { email: "bob@example.test" });
-  const second = await ownerInvite(claw, { email: "bob@example.test" });
+  const first = await ownerInvite(auro, { email: "bob@example.test" });
+  const second = await ownerInvite(auro, { email: "bob@example.test" });
   try {
     expect((await register(first, "yes"))?.[0]).toBe(false);
     const created = await register(first, true);
@@ -474,18 +474,18 @@ it("creates a role-holding placeholder for an email invite, reuses it, and links
         senderId: "100000000000000001",
       }),
     ).rejects.toThrow(/invited/);
-    expect(claw.authority.current()?.invite_reports?.[first.inviteId]?.existingProfile).toEqual({
+    expect(auro.authority.current()?.invite_reports?.[first.inviteId]?.existingProfile).toEqual({
       id: profileId,
       displayName: "bob@example.test",
       placeholder: true,
     });
-    const mail = await bobMail(claw, first);
+    const mail = await bobMail(auro, first);
     expect(
-      await claw.authority.redeem(mail.message.payload.redemption, mail.message.from),
+      await auro.authority.redeem(mail.message.payload.redemption, mail.message.from),
     ).toMatchObject({ ok: true });
     expect(await readOIdLinkedProfile("acct-bob")).toBeNull();
     expect(
-      await claw.authority.submit(await claw.sign(bobOperator(mail, first.inviteId)), "tunnel"),
+      await auro.authority.submit(await auro.sign(bobOperator(mail, first.inviteId)), "tunnel"),
     ).toMatchObject({ ok: true });
     expect(await readOIdLinkedProfile("acct-bob")).toMatchObject({ profileId });
   } finally {
@@ -503,8 +503,8 @@ it("folds an invite placeholder into its existing holder and settles reduced acc
   try {
     const holder = await ensureCanonicalUserProfileForOIdIdentity({ accountId: "acct-bob" });
     await setCanonicalUserProfileRole(holder.id, "viewer");
-    const store = { read: readStoredClaw, write: writeStoredClaw };
-    const claw = await linkedClaw(store);
+    const store = { read: readStoredAuro, write: writeStoredAuro };
+    const auro = await linkedAuro(store);
     const stopped: string[] = [];
     const authority = createOIdAuthority(
       store,
@@ -516,14 +516,14 @@ it("folds an invite placeholder into its existing holder and settles reduced acc
       },
     );
     await authority.load();
-    const invite = await ownerInvite(claw, { email: "bob@example.test", role: "viewer" });
+    const invite = await ownerInvite(auro, { email: "bob@example.test", role: "viewer" });
     const registered = await authority.registerInvite(
       { cap: invite.cap, proofKey: invite.proofKey, placeholder: true },
       "tunnel",
     );
     const profileId = registered.ok ? registered.profileId : undefined;
     expect(profileId).toEqual(expect.any(String));
-    const mail = await bobMail(claw, invite);
+    const mail = await bobMail(auro, invite);
     expect(
       await authority.redeem(mail.message.payload.redemption, mail.message.from),
     ).toMatchObject({
@@ -538,7 +538,7 @@ it("folds an invite placeholder into its existing holder and settles reduced acc
     });
     expect(
       await authority.submit(
-        await signCurrent(claw, authority, {
+        await signCurrent(auro, authority, {
           op: "add",
           account_id: "acct-bob",
           role: "viewer",
@@ -566,40 +566,40 @@ it("folds an invite placeholder into its existing holder and settles reduced acc
 
 it("deletes a placeholder once its last invite is denied or swept", async ({ state }) => {
   state.applyEnv();
-  const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
+  const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
   const register = async (invite: Invite) => {
-    const result = await claw.authority.registerInvite(
+    const result = await auro.authority.registerInvite(
       { cap: invite.cap, proofKey: invite.proofKey, placeholder: true },
       "tunnel",
     );
     return result.ok ? result.profileId! : "";
   };
-  const denied = await ownerInvite(claw, { email: "dana@example.test" });
+  const denied = await ownerInvite(auro, { email: "dana@example.test" });
   const deniedProfile = await register(denied);
   const mail = await redemptionMail({
-    clawId: claw.clawId,
+    auroId: auro.auroId,
     inviteId: denied.inviteId,
     proofKey: denied.proofKey,
     accountId: "acct-dana",
     email: "dana@example.test",
   });
-  await claw.authority.redeem(mail.message.payload.redemption, mail.message.from);
+  await auro.authority.redeem(mail.message.payload.redemption, mail.message.from);
   expect(await prepareUserProfileRoleAuthority(deniedProfile)).toBeDefined();
   expect(
-    await claw.authority.submit(
-      await claw.sign({ op: "deny_invite", invite_id: denied.inviteId }),
+    await auro.authority.submit(
+      await auro.sign({ op: "deny_invite", invite_id: denied.inviteId }),
       "tunnel",
     ),
   ).toMatchObject({ ok: true });
   expect(await prepareUserProfileRoleAuthority(deniedProfile)).toBeUndefined();
 
-  const lapsed = await ownerInvite(claw, { email: "eve@example.test", expiresIn: 60 });
+  const lapsed = await ownerInvite(auro, { email: "eve@example.test", expiresIn: 60 });
   const lapsedProfile = await register(lapsed);
   try {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(Date.now() + 361_000);
     expect(await prepareUserProfileRoleAuthority(lapsedProfile)).toBeDefined();
-    await register(await ownerInvite(claw, { email: "next@example.test" }));
+    await register(await ownerInvite(auro, { email: "next@example.test" }));
     expect(await prepareUserProfileRoleAuthority(lapsedProfile)).toBeUndefined();
   } finally {
     vi.useRealTimers();
@@ -611,10 +611,10 @@ it("cleans up a swept placeholder when a committed membership's Stop fails", asy
   const previous = getRuntimeConfigSnapshot();
   setRuntimeConfigSnapshot({ gateway: { roles: { definitions: MEMBER_ROLE_PRESETS } } });
   try {
-    const store = { read: readStoredClaw, write: writeStoredClaw };
-    const claw = await linkedClaw(store);
-    const lapsed = await ownerInvite(claw, { email: "expired@example.test", expiresIn: 60 });
-    const registered = await claw.authority.registerInvite(
+    const store = { read: readStoredAuro, write: writeStoredAuro };
+    const auro = await linkedAuro(store);
+    const lapsed = await ownerInvite(auro, { email: "expired@example.test", expiresIn: 60 });
+    const registered = await auro.authority.registerInvite(
       { cap: lapsed.cap, proofKey: lapsed.proofKey, placeholder: true },
       "tunnel",
     );
@@ -636,10 +636,10 @@ it("cleans up a swept placeholder when a committed membership's Stop fails", asy
     await authority.load();
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(Date.now() + 361_000);
-    const statement = await signCurrent(claw, authority, directMember(accountId, "viewer"));
+    const statement = await signCurrent(auro, authority, directMember(accountId, "viewer"));
     await expect(authority.submit(statement, "local_operator")).rejects.toThrow("Stop unavailable");
     expect(stopped).toEqual([holder.id]);
-    expect((await readStoredClaw())?.authority?.members[accountId]?.role).toBe("viewer");
+    expect((await readStoredAuro())?.authority?.members[accountId]?.role).toBe("viewer");
     expect(await prepareUserProfileRoleAuthority(placeholderId!)).toBeUndefined();
     expect((await prepareUserProfileRoleAuthority(holder.id))?.role).toBe("viewer");
   } finally {
@@ -669,12 +669,12 @@ it("never binds an unlinked profile to an account that reports its email", async
     email,
   });
   await staysUnlinked("acct-linked");
-  const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
-  const invite = await ownerInvite(claw, { email });
-  await claw.authority.registerInvite({ cap: invite.cap, proofKey: invite.proofKey }, "tunnel");
-  const { clawId } = claw;
-  const mail = await redemptionMail({ clawId, ...invite, accountId: "ocid-other", email });
-  await claw.authority.redeem(mail.message.payload.redemption, mail.message.from);
+  const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
+  const invite = await ownerInvite(auro, { email });
+  await auro.authority.registerInvite({ cap: invite.cap, proofKey: invite.proofKey }, "tunnel");
+  const { auroId } = auro;
+  const mail = await redemptionMail({ auroId, ...invite, accountId: "ocid-other", email });
+  await auro.authority.redeem(mail.message.payload.redemption, mail.message.from);
   const add = {
     op: "add" as const,
     account_id: "ocid-other",
@@ -682,8 +682,8 @@ it("never binds an unlinked profile to an account that reports its email", async
     peer_keys: [mail.peerKey],
     invite_id: invite.inviteId,
   };
-  expect(await claw.authority.submit(await claw.sign(add), "tunnel")).toMatchObject({ ok: true });
-  expect(await claw.authority.resolvePeer(mail.peerKey)).toMatchObject({ kind: "member" });
+  expect(await auro.authority.submit(await auro.sign(add), "tunnel")).toMatchObject({ ok: true });
+  expect(await auro.authority.resolvePeer(mail.peerKey)).toMatchObject({ kind: "member" });
   await ensureCanonicalUserProfileForOIdIdentity({ accountId: "ocid-other" });
   await closeOStateDatabaseAsync();
   await staysUnlinked("ocid-other");
@@ -693,7 +693,7 @@ it("imports legacy member roles once, preserves assignments, and does not undo s
   state,
 }) => {
   state.applyEnv();
-  const record = fullClaw();
+  const record = fullAuro();
   const member = Object.values(record.authority!.members)[0]!;
   record.authority!.members = {
     legacy: { ...member, role: "operator" },
@@ -704,7 +704,7 @@ it("imports legacy member roles once, preserves assignments, and does not undo s
   record.member_approved_at = { legacy: 1, assigned: 1 };
   const explicit = await ensureCanonicalUserProfileForOIdIdentity({ accountId: "assigned" });
   await setCanonicalUserProfileRole(explicit.id, "guest");
-  await writeStoredClaw(record);
+  await writeStoredAuro(record);
   const owner = createOIdAuthority();
   await owner.load();
   const linked = await readOIdLinkedProfile("legacy");
@@ -725,7 +725,7 @@ it("does not overwrite an intervening assignment during legacy migration", async
     accountId: "migration-race",
   });
   const profileWrites = await import("../../state/user-profile-writes.js");
-  const record = fullClaw();
+  const record = fullAuro();
   record.authority!.members = {
     "migration-race": { ...Object.values(record.authority!.members)[0]!, role: "administrator" },
   };
@@ -733,7 +733,7 @@ it("does not overwrite an intervening assignment during legacy migration", async
   record.invite_reports = {};
   record.member_approved_at = { "migration-race": 1 };
   delete record.member_profile_roles;
-  await writeStoredClaw(record);
+  await writeStoredAuro(record);
   const commit = profileWrites.setCanonicalUserProfileRolesWithCoreState;
   using write = vi
     .spyOn(profileWrites, "setCanonicalUserProfileRolesWithCoreState")
@@ -753,28 +753,28 @@ it("assigns a new invitation's role when an existing member approves another dev
   state,
 }) => {
   state.applyEnv();
-  const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
+  const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
   const profile = await ensureCanonicalUserProfileForOIdIdentity({
     accountId: "repeat-member",
   });
   for (const role of ["operator", "viewer"] as const) {
-    const invite = await ownerInvite(claw, { email: "repeat@example.test", role, expiresIn: 60 });
+    const invite = await ownerInvite(auro, { email: "repeat@example.test", role, expiresIn: 60 });
     expect(
-      await claw.authority.registerInvite({ cap: invite.cap, proofKey: invite.proofKey }, "tunnel"),
+      await auro.authority.registerInvite({ cap: invite.cap, proofKey: invite.proofKey }, "tunnel"),
     ).toMatchObject({ ok: true });
     const mail = await redemptionMail({
-      clawId: claw.clawId,
+      auroId: auro.auroId,
       inviteId: invite.inviteId,
       proofKey: invite.proofKey,
       accountId: "repeat-member",
       email: "repeat@example.test",
     });
     expect(
-      await claw.authority.redeem(mail.message.payload.redemption, mail.message.from),
+      await auro.authority.redeem(mail.message.payload.redemption, mail.message.from),
     ).toMatchObject({ ok: true });
     expect(
-      await claw.authority.submit(
-        await claw.sign({
+      await auro.authority.submit(
+        await auro.sign({
           op: "add",
           account_id: "repeat-member",
           role,
@@ -808,8 +808,8 @@ it("settles named-person work after a signed member role reduction", async ({ st
     },
   });
   try {
-    const store = { read: readStoredClaw, write: writeStoredClaw };
-    const claw = await linkedClaw(store);
+    const store = { read: readStoredAuro, write: writeStoredAuro };
+    const auro = await linkedAuro(store);
     const stopped: string[] = [];
     const authority = createOIdAuthority(
       store,
@@ -822,7 +822,7 @@ it("settles named-person work after a signed member role reduction", async ({ st
     );
     await authority.load();
     const submit = async (target: MembershipTarget) => {
-      const statement = await signCurrent(claw, authority, target);
+      const statement = await signCurrent(auro, authority, target);
       expect(await authority.submit(statement, "local_operator")).toMatchObject({ ok: true });
     };
     for (const account_id of ["selected", "unrelated"]) {
@@ -846,14 +846,14 @@ it("settles first-membership reductions even when the existing role name is unch
   state.applyEnv();
   const previous = getRuntimeConfigSnapshot();
   setRuntimeConfigSnapshot({ gateway: { roles: { definitions: MEMBER_ROLE_PRESETS } } });
-  const store = { read: readStoredClaw, write: writeStoredClaw };
-  const claw = await linkedClaw(store);
+  const store = { read: readStoredAuro, write: writeStoredAuro };
+  const auro = await linkedAuro(store);
   const stopped: string[] = [];
   const authority = createOIdAuthority(
     store,
     () => true,
     async (id) => {
-      expect((await readStoredClaw())?.authority?.members).toBeDefined();
+      expect((await readStoredAuro())?.authority?.members).toBeDefined();
       stopped.push(id);
     },
   );
@@ -880,7 +880,7 @@ it("settles first-membership reductions even when the existing role name is unch
         await linkCanonicalOIdUserProfile({ profileId: profile.id, accountId, email: null }),
       ).toMatchObject({ ok: true });
       approvingAccount = accountId;
-      const statement = await signCurrent(claw, authority, directMember(accountId, assignedRole));
+      const statement = await signCurrent(auro, authority, directMember(accountId, assignedRole));
       expect(await authority.submit(statement, "local_operator")).toMatchObject({ ok: true });
       expect((await prepareUserProfileRoleAuthority(profile.id))?.role).toBe(assignedRole);
       expect(stopped.includes(profile.id)).toBe(shouldStop);
@@ -894,7 +894,7 @@ it("settles first-membership reductions even when the existing role name is unch
     approvingAccount = "second-reader-account";
     expect(
       await authority.submit(
-        await signCurrent(claw, authority, directMember(approvingAccount, "viewer")),
+        await signCurrent(auro, authority, directMember(approvingAccount, "viewer")),
         "local_operator",
       ),
     ).toMatchObject({ ok: true });
@@ -918,26 +918,26 @@ it("settles a first-membership reduction after durable store publication is lost
   let nativeCommits = 0;
   const roleCommits: UserProfileRoleChange[] = [];
   let reconciledPostimage = false;
-  let expectedPostimage: Parameters<typeof writeStoredClaw>[0] | undefined;
+  let expectedPostimage: Parameters<typeof writeStoredAuro>[0] | undefined;
   let authority: ReturnType<typeof createOIdAuthority> | undefined;
   let releaseInvalidations: (() => void) | undefined;
   const store = {
     read: async () => {
-      const stored = await readStoredClaw();
+      const stored = await readStoredAuro();
       if (expectedPostimage) {
-        expect(stored && clawStoreRows(stored)).toEqual(clawStoreRows(expectedPostimage));
+        expect(stored && auroStoreRows(stored)).toEqual(auroStoreRows(expectedPostimage));
         reconciledPostimage = true;
       }
       return stored;
     },
     write: async (
-      ...[record, assertCurrent, roles = [], onCommitted]: Parameters<typeof writeStoredClaw>
+      ...[record, assertCurrent, roles = [], onCommitted]: Parameters<typeof writeStoredAuro>
     ) => {
       if (!armed) {
-        return writeStoredClaw(record, assertCurrent, roles, onCommitted);
+        return writeStoredAuro(record, assertCurrent, roles, onCommitted);
       }
       expect(record.authority?.members[accountId]?.role).toBe("viewer");
-      await writeStoredClaw(
+      await writeStoredAuro(
         record,
         assertCurrent,
         roles.map((role) => ({
@@ -958,7 +958,7 @@ it("settles a first-membership reduction after durable store publication is lost
     },
   };
   try {
-    const claw = await linkedClaw(store);
+    const auro = await linkedAuro(store);
     const profile = await ensureCanonicalUserProfileForEmail(`${accountId}@example.test`);
     await setCanonicalUserProfileRole(profile.id, "viewer");
     expect(
@@ -990,7 +990,7 @@ it("settles a first-membership reduction after durable store publication is lost
         invalidated.push(change.profileId);
       }
     });
-    const statement = await signCurrent(claw, authority, directMember(accountId, "viewer"));
+    const statement = await signCurrent(auro, authority, directMember(accountId, "viewer"));
     armed = true;
     expect(await authority.submit(statement, "local_operator")).toMatchObject({
       ok: true,
@@ -1003,7 +1003,7 @@ it("settles a first-membership reduction after durable store publication is lost
     expect(reconciledPostimage).toBe(true);
     expect(invalidated).toEqual([profile.id]);
     expect(stopped).toEqual([profile.id]);
-    expect((await readStoredClaw())?.authority?.members[accountId]?.role).toBe("viewer");
+    expect((await readStoredAuro())?.authority?.members[accountId]?.role).toBe("viewer");
     armed = false;
     expectedPostimage = undefined;
     await closeOStateDatabaseByPathAsync(databasePath);
@@ -1030,9 +1030,9 @@ it("commits signed roles and membership together across rejection, restart, and 
   state.applyEnv();
   const previous = getRuntimeConfigSnapshot();
   setRuntimeConfigSnapshot({ gateway: { roles: { definitions: MEMBER_ROLE_PRESETS } } });
-  const store = { read: readStoredClaw, write: writeStoredClaw };
+  const store = { read: readStoredAuro, write: writeStoredAuro };
   const stopped: string[] = [];
-  const claw = await linkedClaw(store);
+  const auro = await linkedAuro(store);
   let authority = createOIdAuthority(
     store,
     () => true,
@@ -1040,24 +1040,24 @@ it("commits signed roles and membership together across rejection, restart, and 
       stopped.push(id);
     },
   );
-  let service = serviceFor(authority, { enabled: true }, claw.stateDir).service;
+  let service = serviceFor(authority, { enabled: true }, auro.stateDir).service;
   const peer = formatIrohEndpointKey(new Uint8Array(32).fill(42));
   const sign = async (target: MembershipTarget) =>
     signStatement(
       "MembershipChange",
       {
-        claw_id: claw.clawId,
+        auro_id: auro.auroId,
         seq: (await authority.load())!.authority!.seq + 1,
         target,
         issued_at: Math.floor(Date.now() / 1000),
       },
-      claw.device,
+      auro.device,
     );
   const roles = async () => {
     const linked = await readOIdLinkedProfile("member");
     return {
       profile: (await prepareUserProfileRoleAuthority(linked!.profileId))?.role,
-      stored: (await readStoredClaw())?.authority?.members.member?.role,
+      stored: (await readStoredAuro())?.authority?.members.member?.role,
       resident: authority.current()?.authority?.members.member?.role,
     };
   };
@@ -1081,14 +1081,14 @@ it("commits signed roles and membership together across rejection, restart, and 
     ] as const) {
       const statement = await sign({ op: "set_role", account_id: "member", role: after });
       runOStateWriteTransaction(({ db }) =>
-        db.exec(`CREATE TRIGGER refuse_claw_members BEFORE INSERT ON plugin_state_entries
+        db.exec(`CREATE TRIGGER refuse_auro_members BEFORE INSERT ON plugin_state_entries
         WHEN NEW.plugin_id = 'core:o-id' AND NEW.entry_key = 'members'
-        BEGIN SELECT RAISE(ABORT, 'claw partition write refused'); END;`),
+        BEGIN SELECT RAISE(ABORT, 'auro partition write refused'); END;`),
       );
       try {
         await expect(service.submitStatement("tunnel", statement)).rejects.toThrow();
       } finally {
-        runOStateWriteTransaction(({ db }) => db.exec("DROP TRIGGER refuse_claw_members"));
+        runOStateWriteTransaction(({ db }) => db.exec("DROP TRIGGER refuse_auro_members"));
       }
       expect(await roles()).toEqual({ profile: before, stored: before, resident: before });
       expect(stopped).toHaveLength(before === "operator" ? 0 : 1);
@@ -1104,7 +1104,7 @@ it("commits signed roles and membership together across rejection, restart, and 
       await authority.load();
       await authority.initializeMemberProfileRoles();
       expect(await roles()).toEqual({ profile: before, stored: before, resident: before });
-      service = serviceFor(authority, { enabled: true }, claw.stateDir).service;
+      service = serviceFor(authority, { enabled: true }, auro.stateDir).service;
       const dispatch = sqliteWorkerOwnerProbe.command(stateWriter, async (command, args, scope) => {
         const result = await scope.execute(command, args);
         if (command.type === "userProfiles.setOIdRolesAndReplaceCoreState") {

@@ -366,7 +366,7 @@ posixIt(
       "--file",
       config,
       "url." + pathToFileURL(origin).href + ".insteadOf",
-      "https://github.com/o/o.git",
+      "https://github.com/aurotrone/aurotrone.git",
     );
     const workflow = parse(readFileSync(".github/workflows/linux-app-release.yml", "utf8")) as {
       jobs: { validate_release: { steps: { name: string; run?: string }[] } };

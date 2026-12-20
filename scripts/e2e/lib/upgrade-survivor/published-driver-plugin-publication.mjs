@@ -30,8 +30,8 @@ assert.equal(accountHome, "/home/appuser", "Expected the disposable E2E account"
 const cellDeadline = Number(process.env.CELL_DEADLINE_EPOCH_SECONDS) * 1000;
 assert(Number.isSafeInteger(cellDeadline) && cellDeadline > 0, "Expected the cell deadline");
 
-const plugins = ["@o/zalo", "@o/voice-call"];
-const corruptPlugin = "@o/voice-call";
+const plugins = ["@aurotrone/zalo", "@aurotrone/voice-call"];
+const corruptPlugin = "@aurotrone/voice-call";
 const candidate = fs.realpathSync(candidateArg);
 const artifacts = path.resolve(artifactsArg);
 fs.mkdirSync(artifacts, { recursive: true });

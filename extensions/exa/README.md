@@ -5,7 +5,7 @@ Official Aurotrone plugin for Exa.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/exa-plugin
+aurotrone plugins install @aurotrone/exa-plugin
 aurotrone gateway restart
 ```
 

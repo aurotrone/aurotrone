@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { EmbeddingProviderAdapter } from "o/plugin-sdk/embedding-providers";
 import type { MediaUnderstandingProvider } from "o/plugin-sdk/media-understanding";
 import type { ProviderPlugin } from "o/plugin-sdk/plugin-entry";

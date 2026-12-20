@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root } from "@o/fs-safe/root";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { root } from "@aurotrone/fs-safe/root";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { resolvePreferredOTmpDir } from "../../infra/tmp-o-dir.js";
 import type { Skill } from "../../skills/loading/skill-contract.js";
 import { ensureWritableSkillDirectories } from "../../skills/loading/skill-directory-modes.js";

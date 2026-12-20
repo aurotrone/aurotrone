@@ -5,7 +5,7 @@ Official Aurotrone plugin for Tavily.
 ## Install
 
 ```sh
-aurotrone plugins install @o/tavily-plugin
+aurotrone plugins install @aurotrone/tavily-plugin
 ```
 
 ## Docs

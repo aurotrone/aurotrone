@@ -1,5 +1,5 @@
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asNullableObjectRecord } from "@o/normalization-core/record-coerce";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asNullableObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isTranscriptOnlyOAssistantMessage } from "./transcript-only-o-assistant.js";
 
 export type PromptCacheUsage = {

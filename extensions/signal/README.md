@@ -5,7 +5,7 @@ Official Aurotrone channel plugin for Signal.
 ## Install
 
 ```sh
-aurotrone plugins install @o/signal
+aurotrone plugins install @aurotrone/signal
 ```
 
 ## Docs

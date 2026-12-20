@@ -20,11 +20,11 @@ afterEach(() => vi.restoreAllMocks());
 it("rejects retired profiles with a migration diagnostic", async () => {
   const root = tempDirs.make("o-templates-inspect-profile-");
   await mkdir(join(root, "profiles"));
-  await writeFile(join(root, "CLAW.md"), "---\nschemaVersion: 1\nagent: { id: worker }\n---\n");
+  await writeFile(join(root, "AURO.md"), "---\nschemaVersion: 1\nagent: { id: worker }\n---\n");
   const values: unknown[] = [];
   vi.spyOn(defaultRuntime, "writeJson").mockImplementation((value) => values.push(value));
   const exit = vi.spyOn(defaultRuntime, "exit").mockImplementation(() => {});
-  await runTemplatesInspectCommand(join(root, "CLAW.md"), { json: true });
+  await runTemplatesInspectCommand(join(root, "AURO.md"), { json: true });
   expect(values[0]).toMatchObject({
     valid: false,
     diagnostics: [expect.objectContaining({ code: "retired_template_configuration" })],
@@ -40,7 +40,7 @@ it.each(["agent", "diagnostic"] as const)(
     const marker = "TEMPLATE_MARKER";
     const injected = `Agent\u001b]0;INJECTED_TITLE\u0007${marker}`;
     await writeFile(
-      join(root, "CLAW.md"),
+      join(root, "AURO.md"),
       `---\n${JSON.stringify({
         schemaVersion: 1,
         agent: { id: "demo-agent", ...(kind === "agent" ? { name: injected } : {}) },
@@ -50,7 +50,7 @@ it.each(["agent", "diagnostic"] as const)(
     const log = vi.spyOn(defaultRuntime, "log").mockImplementation(() => {});
     const error = vi.spyOn(defaultRuntime, "error").mockImplementation(() => {});
     vi.spyOn(defaultRuntime, "exit").mockImplementation(() => {});
-    await runTemplatesInspectCommand(join(root, "CLAW.md"), {});
+    await runTemplatesInspectCommand(join(root, "AURO.md"), {});
     const output =
       kind === "agent"
         ? log.mock.calls.map(([line]) => String(line)).find((line) => line.startsWith("Agent: "))

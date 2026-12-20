@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { SpeechProviderPlugin } from "../plugins/types.js";
 import {
   TALK_TEST_PROVIDER_ID,

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GatewayOIdConfig } from "../../config/types.gateway.js";
-import { linkedClaw } from "./o-id.test-support.js";
+import { linkedAuro } from "./o-id.test-support.js";
 import { createOIdService } from "./service.js";
 
 afterEach(() => {
@@ -9,8 +9,8 @@ afterEach(() => {
 
 describe("Aurotrone ID lifecycle with a stalled Discovery", () => {
   it("turns off while a publication request never finishes, and cancels it", async () => {
-    const claw = await linkedClaw();
-    await claw.authority.recordDiscovery({
+    const auro = await linkedAuro();
+    await auro.authority.recordDiscovery({
       owner_account_id: "acct-owner",
       published_binding_seq: 1,
     });
@@ -32,10 +32,10 @@ describe("Aurotrone ID lifecycle with a stalled Discovery", () => {
     };
     const service = createOIdService({
       getConfig: () => config,
-      getStateDir: () => claw.stateDir,
+      getStateDir: () => auro.stateDir,
       getGatewayServer: () => undefined,
       log: { info: vi.fn(), warn: vi.fn() },
-      createAuthority: async () => claw.authority,
+      createAuthority: async () => auro.authority,
     });
     service.bindEffects(async () => ({
       captureConnections: () => [],

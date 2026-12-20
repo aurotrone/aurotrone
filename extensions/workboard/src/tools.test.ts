@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
-import { expectDefined } from "@o/normalization-core";
-import type { WorkboardSessionsBoardSpec } from "@o/workboard-contract";
+import { expectDefined } from "@aurotrone/normalization-core";
+import type { WorkboardSessionsBoardSpec } from "@aurotrone/workboard-contract";
 import { isToolResultError } from "o/plugin-sdk/agent-harness-runtime";
 import { createTestPluginApi } from "o/plugin-sdk/plugin-test-api";
 import { createSessionVisibilityChecker } from "o/plugin-sdk/session-visibility";

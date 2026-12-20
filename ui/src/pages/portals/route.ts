@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { defineSolidPage } from "../../app-route-types.tsx";
 
 export const page = defineSolidPage<"portals", unknown, string>(

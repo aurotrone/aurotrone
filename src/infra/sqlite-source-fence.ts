@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import { isMainThread } from "node:worker_threads";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import { getPostgresPhysicalFacts } from "./database-engine/physical-facts.js";
 import { tryReservePostgresTransactionSync } from "./postgres-sync/transaction.js";

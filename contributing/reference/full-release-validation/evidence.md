@@ -96,7 +96,7 @@ parent-backed npm uses its parent receipt; direct human npm recovery keeps its o
 | Path         | Required evidence and completion                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Prepared npm | Authenticate complete original manifest before selecting entries. Exclude published packages only after exact registry-byte verification. Before core publication, after plugin child completion, verify complete original npm roster; missing/mismatched packages block.                                                                                                                                                                                                                                                                            |
-| ClawHub      | Use original authenticated recovery seal/transaction roster, not replacement prepared manifest. Parent names original run/attempt and dispatches existing recovery workflow. Sealed payload binds original child, selected plugins, current parent, FRV run. Keep environment/credential; verify current parent authorization before every request and exact public bytes. Subsets claim no excluded completion; full-scope parent waits for entire original roster before core. Manual recovery without parent inputs retains full-roster behavior. |
+| AuroHub      | Use original authenticated recovery seal/transaction roster, not replacement prepared manifest. Parent names original run/attempt and dispatches existing recovery workflow. Sealed payload binds original child, selected plugins, current parent, FRV run. Keep environment/credential; verify current parent authorization before every request and exact public bytes. Subsets claim no excluded completion; full-scope parent waits for entire original roster before core. Manual recovery without parent inputs retains full-roster behavior. |
 
 Recovery records validated successor attempt in its existing result artifact before
 waiting; parent-requested recovery also updates postpublish attempt roster. Timeout or
@@ -111,7 +111,7 @@ Do not invent successful preparation, prior publication, or historical authoriza
 Fresh authoritative registry checks must find every selected package absent; pending,
 failed, unknown, or ambiguous states stop for original-attempt reconciliation. Never
 repack. Parent keeps child active through authorization/exact public readback even with
-optional ClawHub waiting/core publication disabled. Core waits for verified batch.
+optional AuroHub waiting/core publication disabled. Core waits for verified batch.
 Ordinary releases retain authorization after core startup; both use the same transaction
 authorization owner.
 
@@ -135,7 +135,7 @@ before emitting matrix/evidence handoff:
   52,736. This is not a promise of completions per hour. Resume smaller batches
   after observed reset with fresh publication authorization; bytes
   and per-package receipts stay unchanged.
-- Allowance is observation, not global reservation. Other workflows, parent/ClawHub,
+- Allowance is observation, not global reservation. Other workflows, parent/AuroHub,
   action-internal requests, and manual retries share quota; coordinate separately.
   Headroom does not enforce their budgets. Later exhaustion requires original-attempt
   reconciliation, never blind republication.

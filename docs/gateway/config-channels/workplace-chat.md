@@ -172,10 +172,10 @@ title: "Configuration — workplace chat channels"
 Mattermost installs as a separate plugin, the same way Discord, Slack, and WhatsApp do:
 
 ```bash
-aurotrone plugins install @o/mattermost
+aurotrone plugins install @aurotrone/mattermost
 ```
 
-Check [npmjs.com/package/@o/mattermost](https://www.npmjs.com/package/@o/mattermost) for the current dist-tags before pinning a version.
+Check [npmjs.com/package/@aurotrone/mattermost](https://www.npmjs.com/package/@aurotrone/mattermost) for the current dist-tags before pinning a version.
 
 ```json5
 {

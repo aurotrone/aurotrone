@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Baseten Model APIs, with DeepSeek V4.1 Fl
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/baseten-provider
+aurotrone plugins install @aurotrone/baseten-provider
 aurotrone gateway restart
 ```
 

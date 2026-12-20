@@ -11,16 +11,16 @@ if (!portFile) {
 function buildMetadata(req) {
   const host = req.headers.host ?? "127.0.0.1";
   return {
-    name: "@example/lossless-claw",
+    name: "@example/lossless-auro",
     "dist-tags": { latest: "0.9.0" },
     versions: {
       "0.9.0": {
-        name: "@example/lossless-claw",
+        name: "@example/lossless-auro",
         version: "0.9.0",
         dist: {
           integrity: "sha512-same",
           shasum: "same",
-          tarball: `http://${host}/@example/lossless-claw/-/lossless-claw-0.9.0.tgz`,
+          tarball: `http://${host}/@example/lossless-auro/-/lossless-auro-0.9.0.tgz`,
         },
       },
     },
@@ -28,7 +28,7 @@ function buildMetadata(req) {
 }
 
 const server = http.createServer((req, res) => {
-  if (req.url === "/@example%2flossless-claw" || req.url === "/@example%2Flossless-claw") {
+  if (req.url === "/@example%2flossless-auro" || req.url === "/@example%2Flossless-auro") {
     res.writeHead(200, { "content-type": "application/json" });
     res.end(JSON.stringify(buildMetadata(req)));
     return;

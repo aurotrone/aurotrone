@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import type { SkillStatusReport } from "../../api/types.ts";
@@ -9,14 +9,14 @@ import { gatewayHelloForMethods } from "../../test-helpers/gateway-methods.ts";
 import { waitForFast } from "../../test-helpers/wait-for.ts";
 import { configSnapshot } from "../config/config-snapshot.test-support.ts";
 import { createRuntimeConfigCapability } from "../config/runtime-config-capability.ts";
-import { searchClawHub } from "./clawhub-search.ts";
+import { searchAuroHub } from "./aurohub-search.ts";
 import { createDeferredRequestQueue, type TestRequest } from "./index.test-support.ts";
 import {
-  installFromClawHub,
+  installFromAuroHub,
   installSkill,
   loadSkills,
   loadSkillCard,
-  loadClawHubDetail,
+  loadAuroHubDetail,
   refreshSkills,
   reconcileSkillsAgentId,
   saveSkillApiKey,
@@ -31,7 +31,7 @@ let state: SkillsState;
 let request: ReturnType<typeof vi.fn<TestRequest>>;
 beforeEach(() => {
   request = vi.fn<TestRequest>();
-  state = createProps({ report: null, clawhubResults: [] }).state;
+  state = createProps({ report: null, aurohubResults: [] }).state;
   state.skillsAgentId = "main";
   state.client = { request } as unknown as SkillsState["client"];
   state.runtimeConfig = {
@@ -82,10 +82,10 @@ async function attachRuntimeConfig(subject: SkillsState) {
 function linkedSkill(slug = "agentreceipt", ownerHandle?: string, installedVersion = "1.2.3") {
   return createSkill({
     skillKey: ownerHandle ? `${ownerHandle}-${slug}` : slug,
-    clawhub: {
+    aurohub: {
       status: "linked",
       valid: true,
-      registry: "https://clawhub.ai",
+      registry: "https://aurohub.ai",
       slug,
       ownerHandle,
       installedVersion,
@@ -99,7 +99,7 @@ function linkedSkill(slug = "agentreceipt", ownerHandle?: string, installedVersi
 function verdict(ownerHandle?: string, passed = true) {
   const slug = ownerHandle ? "weather" : "agentreceipt";
   return {
-    registry: "https://clawhub.ai",
+    registry: "https://aurohub.ai",
     ok: passed,
     decision: passed ? "pass" : "fail",
     requestedSlug: slug,
@@ -139,7 +139,7 @@ describe("loadSkills", () => {
         kind === "inventory"
           ? state.skillsRead?.completion
           : kind === "verdicts"
-            ? state.clawhubVerdictsRead?.completion
+            ? state.aurohubVerdictsRead?.completion
             : state.skillCardReads.agentreceipt?.completion;
       let settled = false;
       void expectDefined(completion, "admitted skill read").then(() => {
@@ -158,7 +158,7 @@ describe("loadSkills", () => {
       );
       await task;
       expect(state.skillsReport).toBeNull();
-      expect(state.clawhubVerdicts).toEqual({});
+      expect(state.aurohubVerdicts).toEqual({});
       expect(state.skillCardContents).toEqual({});
     },
   );
@@ -187,14 +187,14 @@ describe("loadSkills", () => {
       ["skills.securityVerdicts", { agentId: "research" }],
     ]);
     const keys = [
-      "https://clawhub.ai\0\0agentreceipt\u00001.2.3",
-      "https://clawhub.ai\0alice\0weather\u00001.2.3",
-      "https://clawhub.ai\0bob\0weather\u00001.2.3",
+      "https://aurohub.ai\0\0agentreceipt\u00001.2.3",
+      "https://aurohub.ai\0alice\0weather\u00001.2.3",
+      "https://aurohub.ai\0bob\0weather\u00001.2.3",
     ];
-    expect(Object.keys(state.clawhubVerdicts)).toEqual(keys);
-    expect(Object.values(state.clawhubVerdicts)).toEqual(items);
+    expect(Object.keys(state.aurohubVerdicts)).toEqual(keys);
+    expect(Object.values(state.aurohubVerdicts)).toEqual(items);
     expect(state.skillsReport?.workspaceDir).toBe("/tmp/research");
-    expect(state.clawhubVerdictsError).toBeNull();
+    expect(state.aurohubVerdictsError).toBeNull();
   });
 
   it("rejects an older report after returning to the same agent", async () => {
@@ -309,7 +309,7 @@ describe("loadSkillCard", () => {
 
 it("requests the discovery feed when the query is empty", async () => {
   request.mockResolvedValue({ results: [] });
-  await expect(searchClawHub(state.client!, { query: "   " })).resolves.toEqual({ results: [] });
+  await expect(searchAuroHub(state.client!, { query: "   " })).resolves.toEqual({ results: [] });
   expect(request).toHaveBeenCalledWith(
     "skills.search",
     { query: undefined, limit: 20 },
@@ -319,23 +319,23 @@ it("requests the discovery feed when the query is empty", async () => {
 
 it("ignores stale detail responses after slug changes", async () => {
   const queue = createDeferredRequestQueue(request);
-  const firstPending = loadClawHubDetail(state, "github");
-  const secondPending = loadClawHubDetail(state, "gitlab");
+  const firstPending = loadAuroHubDetail(state, "github");
+  const secondPending = loadAuroHubDetail(state, "gitlab");
   queue.resolveNext({
     skill: { slug: "github", displayName: "GitHub", createdAt: 1, updatedAt: 2 },
   });
   await firstPending;
-  expect(state.clawhubDetail).toBeNull();
+  expect(state.aurohubDetail).toBeNull();
   queue.resolveNext({
     skill: { slug: "gitlab", displayName: "GitLab", createdAt: 3, updatedAt: 4 },
   });
   await secondPending;
-  expect(state.clawhubDetail?.skill?.slug).toBe("gitlab");
+  expect(state.aurohubDetail?.skill?.slug).toBe("gitlab");
 });
 
 it("ignores a same-client detail response from an older connection epoch", async () => {
   const queue = createDeferredRequestQueue(request);
-  const pending = loadClawHubDetail(state, "github");
+  const pending = loadAuroHubDetail(state, "github");
   state.connected = false;
   state.skillsAgentRevision++;
   state.connected = true;
@@ -343,7 +343,7 @@ it("ignores a same-client detail response from an older connection epoch", async
     skill: { slug: "stale", displayName: "Stale", createdAt: 1, updatedAt: 2 },
   });
   await pending;
-  expect(state.clawhubDetail).toBeNull();
+  expect(state.aurohubDetail).toBeNull();
 });
 
 describe("skill mutations", () => {
@@ -487,10 +487,10 @@ describe("skill mutations", () => {
       const first =
         firstMethod === "skills.update"
           ? updateSkillEnabled(state, "github", true)
-          : installFromClawHub(state, "github");
+          : installFromAuroHub(state, "github");
       await waitForFast(() => expect(request).toHaveBeenCalledTimes(1));
       if (firstMethod === "skills.update") {
-        await installFromClawHub(state, "calendar");
+        await installFromAuroHub(state, "calendar");
       } else {
         await updateSkillEnabled(state, "calendar", true);
       }
@@ -508,7 +508,7 @@ describe("skill mutations", () => {
     state.skillsLoading = true;
     state.skillEdits.github = "submitted-value";
     await updateSkillEnabled(state, "github", true);
-    await installFromClawHub(state, "github");
+    await installFromAuroHub(state, "github");
     updateSkillEdit(state, "github", "late-value");
     expect(request).not.toHaveBeenCalled();
     expect(state.skillEdits.github).toBe("submitted-value");
@@ -585,30 +585,30 @@ describe("skill mutations", () => {
     },
   );
 
-  it("shows ClawHub trust warnings returned by successful skill installs", async () => {
-    const warning = "REVIEW RECOMMENDED - ClawHub has not completed a fresh clean check";
+  it("shows AuroHub trust warnings returned by successful skill installs", async () => {
+    const warning = "REVIEW RECOMMENDED - AuroHub has not completed a fresh clean check";
     request
       .mockResolvedValueOnce({ message: "Installed github@1.2.3", warning })
       .mockResolvedValue({});
-    await installFromClawHub(state, "github");
-    expect(state.clawhubInstallMessage).toEqual({
+    await installFromAuroHub(state, "github");
+    expect(state.aurohubInstallMessage).toEqual({
       ref: "github",
       kind: "success",
       text: `Installed github@1.2.3\n\n${warning}`,
     });
   });
 
-  it("shows a ClawHub trust error without an acknowledgement retry", async () => {
-    const message = "ClawHub requires acknowledgement before installing.";
+  it("shows a AuroHub trust error without an acknowledgement retry", async () => {
+    const message = "AuroHub requires acknowledgement before installing.";
     const details = {
-      clawhubTrustCode: "clawhub_risk_acknowledgement_required",
+      aurohubTrustCode: "aurohub_risk_acknowledgement_required",
       version: "1.2.3",
-      warning: "REVIEW REQUIRED - ClawHub found suspicious behavior.",
+      warning: "REVIEW REQUIRED - AuroHub found suspicious behavior.",
     };
     request.mockRejectedValue(Object.assign(new Error(message), { details }));
-    await installFromClawHub(state, "github");
+    await installFromAuroHub(state, "github");
     expect(request).toHaveBeenCalledOnce();
-    expect(state.clawhubInstallMessage).toEqual({
+    expect(state.aurohubInstallMessage).toEqual({
       ref: "github",
       kind: "error",
       text: `${message}\n\n${details.warning}`,
@@ -617,7 +617,7 @@ describe("skill mutations", () => {
 
   it.each([
     ["legacy", { name: "GitHub", installId: "install-123", dangerouslyForceUnsafeInstall: false }],
-    ["clawhub", { source: "clawhub", slug: "github" }],
+    ["aurohub", { source: "aurohub", slug: "github" }],
   ] as const)("refreshes the new scope during %s install", async (kind, params) => {
     const queue = createDeferredRequestQueue(request);
     state.skillsAgentId = "alpha";
@@ -625,7 +625,7 @@ describe("skill mutations", () => {
     const pending =
       kind === "legacy"
         ? installSkill(state, "github", "GitHub", "install-123")
-        : installFromClawHub(state, "github");
+        : installFromAuroHub(state, "github");
     await Promise.resolve();
     setSkillsAgentId(state, "beta");
     queue.resolveNext({ message: "Installed" });
@@ -638,7 +638,7 @@ describe("skill mutations", () => {
     expect(state.skillsAgentId).toBe("beta");
     expect(state.skillsReport?.workspaceDir).toBe("/tmp/beta-after-install");
     expect(state.skillMessages).toEqual({});
-    expect(state.clawhubInstallMessage).toBeNull();
+    expect(state.aurohubInstallMessage).toBeNull();
     expect(state.skillOperation).toBeNull();
   });
 });
@@ -646,7 +646,7 @@ describe("skill mutations", () => {
 it("retires presentation before selecting the roster default after the selected agent is deleted", () => {
   state.skillsAgentId = "deleted";
   state.skillsReport = statusReport("/tmp/deleted");
-  state.skillOperation = { kind: "clawhub", ref: "calendar" };
+  state.skillOperation = { kind: "aurohub", ref: "calendar" };
   const beforeRetarget = vi.fn(() => {
     expect(state.skillsAgentId).toBe("deleted");
     expect(state.skillsAgentRevision).toBe(0);
@@ -660,5 +660,5 @@ it("retires presentation before selecting the roster default after the selected 
   expect(state.skillsAgentId).toBe("main");
   expect(state.skillsAgentRevision).toBe(1);
   expect(state.skillsReport).toBeNull();
-  expect(state.skillOperation).toEqual({ kind: "clawhub", ref: "calendar" });
+  expect(state.skillOperation).toEqual({ kind: "aurohub", ref: "calendar" });
 });

@@ -6,7 +6,7 @@ video generation.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/byteplus-provider
+aurotrone plugins install @aurotrone/byteplus-provider
 aurotrone gateway restart
 ```
 

@@ -23,7 +23,7 @@ separate Fish Audio license. Hosted API use follows Fish Audio's service terms.
 Install the `fish-audio-speech` plugin:
 
 ```bash
-aurotrone plugins install @o/fish-audio-speech
+aurotrone plugins install @aurotrone/fish-audio-speech
 ```
 
 The plugin id is `fish-audio-speech`. The provider and TTS configuration id

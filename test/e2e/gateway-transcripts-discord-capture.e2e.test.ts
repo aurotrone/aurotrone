@@ -5,7 +5,7 @@ import { createServer, type ServerResponse } from "node:http";
 import { createConnection, createServer as createIpcServer, Socket } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, inject, it, vi } from "vitest";
 import type { TranscriptsGetResult } from "../../packages/gateway-protocol/src/schema/transcripts.js";
 import type { OConfig } from "../../src/config/types.o.js";

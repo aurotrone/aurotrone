@@ -14,8 +14,8 @@ Aurotrone Matrix channel plugin for rooms and direct messages.
 
 ## Distribution
 
-- Package: `@o/matrix`
-- Install route: npm or ClawHub: `@o/matrix`
+- Package: `@aurotrone/matrix`
+- Install route: npm or AuroHub: `@aurotrone/matrix`
 
 ## Surface
 

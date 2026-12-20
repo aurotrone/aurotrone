@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { safeParseJson } from "@o/normalization-core";
+import { safeParseJson } from "@aurotrone/normalization-core";
 import {
   cronRunLogEntryToDetail,
   cronRunStorageStatus,

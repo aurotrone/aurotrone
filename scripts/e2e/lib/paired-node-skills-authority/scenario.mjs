@@ -178,8 +178,8 @@ try {
               allowWritePaths: [
                 remote + "/skills",
                 remote + "/skills/**",
-                remote + "/.clawhub/**",
-                remote + "/.clawdhub/**",
+                remote + "/.aurohub/**",
+                remote + "/.aurodhub/**",
                 remote + "/.aurotrone/skill-installs/**",
               ],
               followSymlinks: false,
@@ -252,7 +252,7 @@ try {
     );
   const metadata = () =>
     Object.fromEntries(
-      [".clawhub/lock.json", ".clawdhub/lock.json"].map((p) => [
+      [".aurohub/lock.json", ".aurodhub/lock.json"].map((p) => [
         p,
         fs.existsSync(path.join(remote, p))
           ? fs.readFileSync(path.join(remote, p)).toString("base64")

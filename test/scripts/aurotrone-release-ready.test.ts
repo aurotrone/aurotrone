@@ -14,7 +14,7 @@ import { runInNewContext } from "node:vm";
 import JSZip from "jszip";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { preparedClawHubArtifactName } from "../../scripts/clawhub-prepared-artifact.mjs";
+import { preparedAuroHubArtifactName } from "../../scripts/aurohub-prepared-artifact.mjs";
 import { buildFullReleaseCandidateRequest } from "../../scripts/full-release-candidate-contract.mjs";
 import {
   createPublicationAdmission,
@@ -64,7 +64,7 @@ function inputs(overrides: Record<string, unknown> = {}) {
   };
 }
 
-function descriptor(target: "npm" | "clawhub") {
+function descriptor(target: "npm" | "aurohub") {
   const value = {
     repository: REPOSITORY,
     runId: target === "npm" ? 300 : 400,
@@ -91,7 +91,7 @@ function readyRelease() {
     sourceSha: SOURCE_SHA,
     tooling: { ...TOOLING },
     inputs: validateReleaseButtonInputs(inputs()),
-    plugins: { npm: descriptor("npm"), clawhub: descriptor("clawhub") },
+    plugins: { npm: descriptor("npm"), aurohub: descriptor("aurohub") },
   };
 }
 
@@ -172,7 +172,7 @@ describe("release readiness contract", () => {
     );
   });
 
-  it("keeps P tooling and ClawHub identities when the authenticated npm producer is Q", () => {
+  it("keeps P tooling and AuroHub identities when the authenticated npm producer is Q", () => {
     const value = readyRelease();
     value.plugins.npm.workflowSha = SOURCE_SHA;
     value.plugins.npm.workflowHeadBranch = `release-ci/${SOURCE_SHA.slice(0, 12)}-1`;
@@ -187,14 +187,14 @@ describe("release readiness contract", () => {
         npmWorkflowSha: SOURCE_SHA,
       }),
     ).toBe(value);
-    value.plugins.clawhub.workflowSha = SOURCE_SHA;
+    value.plugins.aurohub.workflowSha = SOURCE_SHA;
     expect(() =>
       validateReadyRelease(value, {
         sourceSha: SOURCE_SHA,
         tooling: TOOLING,
         npmWorkflowSha: SOURCE_SHA,
       }),
-    ).toThrow("Prepared clawhub producer");
+    ).toThrow("Prepared aurohub producer");
   });
 
   it("binds core postpublish evidence to the exact failed publisher", () => {
@@ -275,7 +275,7 @@ describe("release readiness contract", () => {
     ["source SHA", (value) => void (value.sourceSha = "d".repeat(40))],
     ["tooling SHA", (value) => void (value.tooling.sha = "d".repeat(40))],
     ["tooling ref", (value) => void (value.tooling.fullRef = "refs/heads/main")],
-    ["npm-only handoff", (value) => Reflect.deleteProperty(value.plugins, "clawhub")],
+    ["npm-only handoff", (value) => Reflect.deleteProperty(value.plugins, "aurohub")],
     ["extra registry", (value) => Object.assign(value.plugins, { other: descriptor("npm") })],
     [
       "missing normalized inputs",
@@ -283,8 +283,8 @@ describe("release readiness contract", () => {
     ],
     ["channel drift", (value) => void (value.inputs.npm_dist_tag = "latest")],
     ["npm producer", (value) => void (value.plugins.npm.workflowSha = "d".repeat(40))],
-    ["ClawHub producer", (value) => void (value.plugins.clawhub.workflowHeadBranch = "main")],
-    ["swapped registry", (value) => void (value.plugins.npm = descriptor("clawhub"))],
+    ["AuroHub producer", (value) => void (value.plugins.aurohub.workflowHeadBranch = "main")],
+    ["swapped registry", (value) => void (value.plugins.npm = descriptor("aurohub"))],
   ] satisfies Array<[string, (value: ReturnType<typeof readyRelease>) => unknown]>)(
     "rejects %s drift in a readiness receipt",
     (_label, mutate) => {
@@ -368,18 +368,18 @@ function bridgeFixture(releaseRunAttempt = 1, conclusion = "success") {
     }
   `,
   );
-  for (const target of ["npm", "clawhub"] as const) {
+  for (const target of ["npm", "aurohub"] as const) {
     const packages = ["one", "two", "three"].map((id, index) => ({
       extensionId: id,
       packageDir: `extensions/${id}`,
-      packageName: `@o/${id}`,
+      packageName: `@aurotrone/${id}`,
       version: "2026.9.2-beta.1",
       publishTag: "beta",
       artifactId: 800 + index,
     }));
     const moduleName =
-      target === "npm" ? "plugin-npm-prepared-release" : "clawhub-prepared-artifact";
-    const prefix = target === "npm" ? "Npm" : "ClawHub";
+      target === "npm" ? "plugin-npm-prepared-release" : "aurohub-prepared-artifact";
+    const prefix = target === "npm" ? "Npm" : "AuroHub";
     writeFixtureFile(
       scripts,
       `${moduleName}.mjs`,
@@ -406,19 +406,19 @@ function bridgeFixture(releaseRunAttempt = 1, conclusion = "success") {
         return { packages: ${JSON.stringify(packages)}, npmDistTag: 'default' };
       }
       ${
-        target === "clawhub"
+        target === "aurohub"
           ? `
-      export async function resolvePreparedClawHubMatrix(options) {
-        const manifest = await downloadPreparedClawHubRelease(options);
-        if (process.env.FIXTURE_MISSING_CLAWHUB_PUBLISHER === 'true') {
-          throw new Error('fixture ClawHub trusted publisher missing');
+      export async function resolvePreparedAuroHubMatrix(options) {
+        const manifest = await downloadPreparedAuroHubRelease(options);
+        if (process.env.FIXTURE_MISSING_AUROHUB_PUBLISHER === 'true') {
+          throw new Error('fixture AuroHub trusted publisher missing');
         }
         return manifest.packages.map(entry => ({ ...entry, alreadyPublished: false, prepared: entry }));
       }
       `
           : ""
       }
-      export async function ${target === "npm" ? "consumePreparedNpmPackage" : "restorePreparedClawHubPackage"}(options) {
+      export async function ${target === "npm" ? "consumePreparedNpmPackage" : "restorePreparedAuroHubPackage"}(options) {
         return preparedPackage('${target}', options.package ?? options.entry);
       }
     `,
@@ -450,10 +450,10 @@ function bridgeFixture(releaseRunAttempt = 1, conclusion = "success") {
   mockReadiness(scripts);
   writeFixtureFile(
     scripts,
-    "clawhub-postpublish.mjs",
+    "aurohub-postpublish.mjs",
     `
-    export async function verifyClawHubPostpublish() {
-      throw new Error('release button must not await detached ClawHub postpublish verification');
+    export async function verifyAuroHubPostpublish() {
+      throw new Error('release button must not await detached AuroHub postpublish verification');
     }
   `,
   );
@@ -573,14 +573,14 @@ describe("release readiness executable handoff", () => {
   it.each([
     { lane: "core", failure: "none" } as const,
     ...(["none", "manifest", "transfer", "publisher"] as const).map((failure) => ({
-      lane: "clawhub" as const,
+      lane: "aurohub" as const,
       failure,
     })),
     { lane: "core", failure: "missing-descriptor" } as const,
   ])(
-    "verifies only the $lane publication lane before dispatch (ClawHub failure=$failure)",
+    "verifies only the $lane publication lane before dispatch (AuroHub failure=$failure)",
     ({ lane, failure }) => {
-      const fail = lane === "clawhub" && failure !== "none";
+      const fail = lane === "aurohub" && failure !== "none";
       const fixture = bridgeFixture();
       writeFixtureFile(
         fixture.scripts,
@@ -607,23 +607,23 @@ describe("release readiness executable handoff", () => {
         o_npm_expected_workflow_ref="$CHILD_WORKFLOW_REF"
         o_npm_expected_workflow_sha="$PARENT_WORKFLOW_SHA"
       }
-      resolve_clawhub_release_plan() { clawhub_plan_path="$CLAWHUB_PLAN_PATH"; }
-      append_clawhub_dispatch_args() { clawhub_dispatch_args=(-f "plugins=fixture"); }
+      resolve_aurohub_release_plan() { aurohub_plan_path="$AUROHUB_PLAN_PATH"; }
+      append_aurohub_dispatch_args() { aurohub_dispatch_args=(-f "plugins=fixture"); }
       dispatch_workflow() { node "$GITHUB_WORKSPACE/.release-harness/scripts/fixture-dispatch.mjs" "$@"; }
       dispatch_workflow_at_ref() { shift 2; dispatch_workflow "$@"; }
       sweep_superseded_children() { :; }
-      require_clawhub_dispatch_available() { :; }
+      require_aurohub_dispatch_available() { :; }
     `,
       );
       const plan = writeFixtureFile(
         fixture.root,
-        "clawhub-plan.json",
+        "aurohub-plan.json",
         JSON.stringify({
           bootstrapWorkflowSha: TOOLING_SHA,
           bootstrap: { ref: TOOLING.ref, shouldDispatch: false },
           normal: {
             ref: TOOLING.ref,
-            workflow: "plugin-clawhub-release.yml",
+            workflow: "plugin-aurohub-release.yml",
             shouldDispatch: true,
           },
         }),
@@ -648,11 +648,11 @@ describe("release readiness executable handoff", () => {
         PARENT_WORKFLOW_FULL_REF: TOOLING.fullRef,
         RELEASE_TAG: "v2026.9.2-beta.1",
         PUBLISH_AUROTRONE_NPM: lane === "core" ? "true" : "false",
-        CLAWHUB_PLAN_PATH: plan,
-        CLAWHUB_ONLY: lane === "clawhub" ? "true" : "false",
-        FIXTURE_FAILED_MANIFEST: failure === "manifest" ? "clawhub" : "",
-        FIXTURE_FAILED_PACKAGE: failure === "transfer" ? "clawhub:extensions/three" : "",
-        FIXTURE_MISSING_CLAWHUB_PUBLISHER: failure === "publisher" ? "true" : "",
+        AUROHUB_PLAN_PATH: plan,
+        AUROHUB_ONLY: lane === "aurohub" ? "true" : "false",
+        FIXTURE_FAILED_MANIFEST: failure === "manifest" ? "aurohub" : "",
+        FIXTURE_FAILED_PACKAGE: failure === "transfer" ? "aurohub:extensions/three" : "",
+        FIXTURE_MISSING_AUROHUB_PUBLISHER: failure === "publisher" ? "true" : "",
       };
       const workflow = releaseWorkflow("publish");
       const jobs = Object.values(workflow.jobs) as Array<{
@@ -679,7 +679,7 @@ describe("release readiness executable handoff", () => {
           expect(fail, result.stderr).toBe(true);
           expect(result.stderr).toContain(
             failure === "publisher"
-              ? "fixture ClawHub trusted publisher missing"
+              ? "fixture AuroHub trusted publisher missing"
               : failure === "manifest"
                 ? "fixture manifest unavailable"
                 : "fixture transfer unavailable",
@@ -692,7 +692,7 @@ describe("release readiness executable handoff", () => {
       }
       expect(failed).toBe(fail);
       const events = fixture.trace();
-      const target = lane === "core" ? "npm" : "clawhub";
+      const target = lane === "core" ? "npm" : "aurohub";
       expect(events.filter((entry) => entry.event === "manifest")).toEqual([
         {
           event: "manifest",
@@ -815,7 +815,7 @@ function finalizationFixture(overrides: Record<string, unknown> = {}) {
       isLatest: false,
       releaseId: 101,
       writes: 0,
-      lostClawHubDispatchResponse: false,
+      lostAuroHubDispatchResponse: false,
       preparationProducer: {},
       ...overrides,
     }),
@@ -860,7 +860,7 @@ function finalizationFixture(overrides: Record<string, unknown> = {}) {
       console.log(JSON.stringify({ ref: '${TOOLING.fullRef}', object: { type: 'commit', sha: state.toolingSha } }));
     } else if (args[0] === 'api' && method === 'GET' &&
       endpoint === 'git/ref/heads/' + process.env.GITHUB_REF_NAME &&
-      process.env.GITHUB_REF_NAME.startsWith('tideclaw/alpha/')) {
+      process.env.GITHUB_REF_NAME.startsWith('tideauro/alpha/')) {
       console.log(JSON.stringify({ ref: process.env.GITHUB_REF,
         object: { type: 'commit', sha: state.toolingSha } }));
     } else if (args[0] === 'api' && method === 'GET' &&
@@ -922,20 +922,20 @@ function finalizationFixture(overrides: Record<string, unknown> = {}) {
       console.log(JSON.stringify({ workflow_run_id: 800, html_url: 'https://github.com/${REPOSITORY}/actions/runs/800' }));
     } else if (args[0] === 'run' && args[1] === 'view' && args.includes('800')) {
       console.log(JSON.stringify({ headSha: '${TOOLING_SHA}', url: 'https://github.com/${REPOSITORY}/actions/runs/800' }));
-    } else if (args[0] === 'api' && ['npm', 'clawhub'].some(target => args[1] === 'repos/${REPOSITORY}/actions/workflows/plugin-' + target + '-release.yml/dispatches')) {
-      const target = args[1].includes('plugin-npm-') ? 'npm' : 'clawhub';
+    } else if (args[0] === 'api' && ['npm', 'aurohub'].some(target => args[1] === 'repos/${REPOSITORY}/actions/workflows/plugin-' + target + '-release.yml/dispatches')) {
+      const target = args[1].includes('plugin-npm-') ? 'npm' : 'aurohub';
       const receipt = join(process.env.RUNNER_TEMP, 'release-ready/request.json');
       appendFileSync(process.env.FIXTURE_TRACE, JSON.stringify({ event: 'preparation-dispatch', target,
         request: existsSync(receipt) ? JSON.parse(readFileSync(receipt, 'utf8')) : null }) + '\\n');
-      if (target === 'clawhub' && state.lostClawHubDispatchResponse) {
-        console.error('fixture: ClawHub dispatch response lost after acceptance');
+      if (target === 'aurohub' && state.lostAuroHubDispatchResponse) {
+        console.error('fixture: AuroHub dispatch response lost after acceptance');
         process.exit(1);
       }
       console.log(JSON.stringify({ workflow_run_id: target === 'npm' ? 300 : 400 }));
     } else if (args[0] === 'api' && ['300', '400'].some(id => args[1] === 'repos/${REPOSITORY}/actions/runs/' + id)) {
       const id = Number(args[1].split('/').at(-1));
       console.log(JSON.stringify({ id, run_attempt: 1, repository: { full_name: '${REPOSITORY}' },
-        path: '.github/workflows/plugin-' + (id === 300 ? 'npm' : 'clawhub') + '-release.yml',
+        path: '.github/workflows/plugin-' + (id === 300 ? 'npm' : 'aurohub') + '-release.yml',
         event: 'workflow_dispatch', head_sha: '${TOOLING_SHA}', head_branch: '${TOOLING.ref}',
         status: 'completed', conclusion: 'success', ...state.preparationProducer }));
     } else if (args[0] === 'api' && ['300', '400'].some(id => args[1] === 'repos/${REPOSITORY}/actions/runs/' + id + '/artifacts?per_page=100&page=1')) {
@@ -1066,7 +1066,7 @@ function preparationRequest() {
     tooling: TOOLING,
     inputs: validateReleaseButtonInputs(inputs()),
     npmArtifact: descriptor("npm"),
-    clawhubRunId: 400,
+    aurohubRunId: 400,
   };
 }
 
@@ -1199,11 +1199,11 @@ async function preparationEvidence(
           },
         ]
       : [],
-    clawhub: [],
+    aurohub: [],
     pendingAuthority: [],
     plans: {
       npm: { all: [], candidates: [], skippedPublished: [], warnings: [] },
-      clawhub: {
+      aurohub: {
         all: [],
         candidates: [],
         skippedPublished: [],
@@ -1556,7 +1556,7 @@ async function preparationFixture(
   overrides: Record<string, unknown> = {},
   inputOverrides: Record<string, unknown> = {},
 ) {
-  const preparationArtifacts = (["npm", "clawhub"] as const).map((target) => {
+  const preparationArtifacts = (["npm", "aurohub"] as const).map((target) => {
     const {
       artifactId,
       artifactDigest,
@@ -1566,7 +1566,7 @@ async function preparationFixture(
     } = descriptor(target);
     return {
       id: artifactId,
-      name: (target === "npm" ? preparedNpmArtifactName : preparedClawHubArtifactName)(
+      name: (target === "npm" ? preparedNpmArtifactName : preparedAuroHubArtifactName)(
         SOURCE_SHA,
         producer,
       ),
@@ -2000,7 +2000,7 @@ describe("release preparation recovery", () => {
     expect(fixture.prepare().status).toBe(1);
     expect(JSON.parse(readFileSync(fixture.requestPath, "utf8"))).toMatchObject({
       npmArtifact: descriptor("npm"),
-      clawhubRunId: 400,
+      aurohubRunId: 400,
     });
     expect(fixture.trace().filter((entry) => entry.args?.includes("POST"))).toHaveLength(1);
   });
@@ -2012,7 +2012,7 @@ describe("release preparation recovery", () => {
       const step = workflow.jobs.seal.steps.find((entry: { id?: string }) => entry.id === "seal");
       const result = runWorkflowStep(fixture, step.run, {
         PREPARATION_REQUEST: JSON.stringify(preparationRequest()),
-        FIXTURE_MISSING_CLAWHUB_PUBLISHER: String(missingPublisher),
+        FIXTURE_MISSING_AUROHUB_PUBLISHER: String(missingPublisher),
       });
       expect(result.status, result.stderr).toBe(missingPublisher ? 1 : 0);
       expect(
@@ -2020,9 +2020,9 @@ describe("release preparation recovery", () => {
           .trace()
           .filter((entry) => entry.event === "manifest")
           .map((entry) => entry.target),
-      ).toEqual(["npm", "clawhub"]);
+      ).toEqual(["npm", "aurohub"]);
       if (missingPublisher) {
-        expect(result.stderr).toContain("fixture ClawHub trusted publisher missing");
+        expect(result.stderr).toContain("fixture AuroHub trusted publisher missing");
         expect(fixture.trace().filter((entry) => entry.event.startsWith("transfer-"))).toEqual([]);
       } else {
         expect(fixture.trace().filter((entry) => entry.event === "transfer-verified")).toHaveLength(
@@ -2038,13 +2038,13 @@ describe("release preparation recovery", () => {
   );
 
   it("retains acknowledged preparation when the second dispatch response is lost", async () => {
-    const fixture = await preparationFixture({ lostClawHubDispatchResponse: true });
+    const fixture = await preparationFixture({ lostAuroHubDispatchResponse: true });
     const result = fixture.prepare();
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain("ClawHub dispatch response lost after acceptance");
-    const request = { ...preparationRequest(), clawhubRunId: null };
+    expect(result.stderr).toContain("AuroHub dispatch response lost after acceptance");
+    const request = { ...preparationRequest(), aurohubRunId: null };
     expect(fixture.trace().filter((entry) => entry.event === "preparation-dispatch")).toEqual([
-      { event: "preparation-dispatch", target: "clawhub", request },
+      { event: "preparation-dispatch", target: "aurohub", request },
     ]);
     expect(JSON.parse(readFileSync(fixture.requestPath, "utf8"))).toEqual(request);
     expect(existsSync(fixture.env.GITHUB_OUTPUT)).toBe(false);
@@ -2072,11 +2072,11 @@ describe("release preparation recovery", () => {
     ["tooling", { tooling: { ...TOOLING, sha: "c".repeat(40) } }],
     ["frozen inputs", { inputs: validateReleaseButtonInputs(inputs({ preflight_run_id: "999" })) }],
     ["unnormalized inputs", { inputs: inputs() }],
-    ["unconfirmed child", { clawhubRunId: null }],
+    ["unconfirmed child", { aurohubRunId: null }],
     ["changed npm artifact", { npmArtifact: { ...descriptor("npm"), artifactId: 0 } }],
-    ["string child ID", { clawhubRunId: "400" }],
-    ["zero child ID", { clawhubRunId: 0 }],
-    ["unsafe child ID", { clawhubRunId: Number.MAX_SAFE_INTEGER + 1 }],
+    ["string child ID", { aurohubRunId: "400" }],
+    ["zero child ID", { aurohubRunId: 0 }],
+    ["unsafe child ID", { aurohubRunId: Number.MAX_SAFE_INTEGER + 1 }],
   ] satisfies Array<[string, Record<string, unknown>]>)(
     "rejects recovery with %s before producing a handoff",
     async (_label, overrides) => {
@@ -2335,7 +2335,7 @@ process.exitCode = 1;
     expect(fixture.state()).toMatchObject({ writes: 0, isDraft: true });
   });
 
-  it("activates a sealed failed parent without awaiting detached ClawHub verification", () => {
+  it("activates a sealed failed parent without awaiting detached AuroHub verification", () => {
     const fixture = finalizationFixture({ parentConclusion: "failure" });
     const result = fixture.run("button", "v2026.9.2", "beta");
     expect(result.status, result.stderr).toBe(0);

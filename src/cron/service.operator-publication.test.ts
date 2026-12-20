@@ -2,8 +2,8 @@
 import { accessor, agentResult, createFixture } from "./service.pr-automation.test-support.js";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import { commandResult } from "../agents/github-identity.test-support.js";
 import { managedWorktrees } from "../agents/worktrees/service.js";

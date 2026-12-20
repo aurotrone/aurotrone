@@ -29,7 +29,7 @@ if (registryValue) {
     if (
       requestUrl.origin !== "https://registry.npmjs.org" ||
       !(
-        decodedPath.startsWith("/@o/") ||
+        decodedPath.startsWith("/@aurotrone/") ||
         (redirectCore && (decodedPath === "/o" || decodedPath.startsWith("/o/")))
       )
     ) {

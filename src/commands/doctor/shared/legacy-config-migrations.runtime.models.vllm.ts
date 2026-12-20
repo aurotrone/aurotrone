@@ -1,5 +1,5 @@
-import { listModelRefsFromConfigValue } from "@o/model-catalog-core/configured-model-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { listModelRefsFromConfigValue } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import { splitTrailingAuthProfile } from "../../../agents/model-ref-profile.js";
 import { ensureRecord, getRecord, type LegacyConfigRule } from "../../../config/legacy.shared.js";
 import { isModelThinkingFormat } from "../../../config/types.models.js";

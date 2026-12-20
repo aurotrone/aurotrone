@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, test } from "vitest";
 import { createDeferred, withinTest } from "../../test/helpers/promise.js";
 import { killSubagentRunAdmin } from "../agents/subagents/registry/subagent-control.js";

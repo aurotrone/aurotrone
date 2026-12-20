@@ -1,7 +1,7 @@
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { ChannelModelByChannelConfig } from "../config/types.channels.js";
 import type { OConfig } from "../config/types.o.js";
 import {

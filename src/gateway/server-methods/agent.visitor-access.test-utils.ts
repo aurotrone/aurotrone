@@ -1,4 +1,4 @@
-import { expectDefined, isRecord } from "@o/normalization-core";
+import { expectDefined, isRecord } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import type { ToolsInvokeResult } from "../../../packages/gateway-protocol/src/index.js";

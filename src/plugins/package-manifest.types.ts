@@ -42,10 +42,10 @@ export type PluginPackageChannelCliOption = ChannelSetupMetadata["fields"][numbe
 };
 
 export type PluginPackageInstall = {
-  clawhubSpec?: string;
+  aurohubSpec?: string;
   npmSpec?: string;
   localPath?: string;
-  defaultChoice?: "clawhub" | "npm" | "local";
+  defaultChoice?: "aurohub" | "npm" | "local";
   minHostVersion?: string;
   expectedIntegrity?: string;
   allowInvalidConfigRecovery?: boolean;

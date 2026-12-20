@@ -278,13 +278,13 @@ suite.define(() => {
   it("selects the exact qualified model before another provider's favorited local ID", async () => {
     await suite.withPage({ viewport: { width: 1280, height: 900 } }, async ({ page }) => {
       const direct = "openai/gpt-5.5";
-      const routed = "clawrouter/openai/gpt-5.5";
+      const routed = "aurorouter/openai/gpt-5.5";
       const gateway = await installMockGateway(page, {
         agentModel: "openai/current",
         models: [
           { provider: "openai", id: "current", name: "Current" },
           { provider: "openai", id: "gpt-5.5", name: "GPT-5.5" },
-          { provider: "clawrouter", id: direct, name: "GPT-5.5" },
+          { provider: "aurorouter", id: direct, name: "GPT-5.5" },
         ],
         presenceUsers: [{ id: "synthetic-operator", self: true }],
         featureMethods: [...defaultControlUiFeatureMethods, "users.prefs.get", "users.prefs.set"],

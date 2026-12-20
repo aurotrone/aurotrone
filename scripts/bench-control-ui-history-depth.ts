@@ -218,7 +218,7 @@ function seedTranscript(count: number, label: string, baseTime: number) {
       content: [
         {
           type: "text",
-          text: `### ${topic} findings (${label} ${turn + 1})\n\nThe [${file}](https://github.com/o/o/blob/main/src/${file}.ts) owner keeps ${topic} consistent.\n\n| Check | Result |\n| --- | --- |\n| Types | ok |\n| Tests | ${turn % 50} passed |\n\n\`\`\`ts\nexport function check${turn}(input: string) {\n  return input.trim().length > ${turn % 10};\n}\n\`\`\`\n\nNext I would review the callers.`,
+          text: `### ${topic} findings (${label} ${turn + 1})\n\nThe [${file}](https://github.com/aurotrone/aurotrone/blob/main/src/${file}.ts) owner keeps ${topic} consistent.\n\n| Check | Result |\n| --- | --- |\n| Types | ok |\n| Tests | ${turn % 50} passed |\n\n\`\`\`ts\nexport function check${turn}(input: string) {\n  return input.trim().length > ${turn % 10};\n}\n\`\`\`\n\nNext I would review the callers.`,
         },
       ],
     });

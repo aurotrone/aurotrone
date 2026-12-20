@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { WithDistArtifactOwnership } from "../../../scripts/lib/runtime-artifact-contract.js";
 import { loadSourceRuntimePreparation } from "../../../scripts/lib/source-update-artifact-preflight.mts";
 import { throwSqliteLifecycleErrors } from "../../infra/sqlite-lifecycle-errors.js";

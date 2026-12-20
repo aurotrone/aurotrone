@@ -14,8 +14,8 @@ import {
   type JSONRPCMessage,
   isInitializeRequest,
 } from "@modelcontextprotocol/client";
-import { isSensitiveUrlQueryParamName } from "@o/net-policy/redact-sensitive-url";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { isSensitiveUrlQueryParamName } from "@aurotrone/net-policy/redact-sensitive-url";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { sleepWithAbort } from "../infra/backoff.js";
 import { materializeErrorStack } from "../infra/error-graph-internal.js";
 import { runInDetachedGuardedFetchContext } from "../infra/net/fetch-request-authority.js";

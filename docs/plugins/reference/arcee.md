@@ -14,8 +14,8 @@ Adds Arcee model provider support to O.
 
 ## Distribution
 
-- Package: `@o/arcee-provider`
-- Install route: npm or ClawHub: `@o/arcee-provider`
+- Package: `@aurotrone/arcee-provider`
+- Install route: npm or AuroHub: `@aurotrone/arcee-provider`
 
 ## Surface
 

@@ -129,7 +129,7 @@ operating programs live in `AGENTS.md`, so they also apply in spawned sessions
 that do not load `SOUL.md` or `IDENTITY.md`.
 
 The bundled roles are [Template sources](/cli/templates), sharing the portable
-`CLAW.md` format for identity, the `SOUL.md` body, and declared workspace
+`AUROTRONE.md` format for identity, the `SOUL.md` body, and declared workspace
 files. `agents add --role <role>` loads one of these sources. With the
 Templates surface enabled, the equivalent source path from a source
 checkout is `aurotrone templates add docs/reference/templates/roles/<role>`; follow

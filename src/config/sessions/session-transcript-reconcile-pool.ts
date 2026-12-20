@@ -1,7 +1,7 @@
 import { addAbortListener } from "node:events";
 import { MessageChannel } from "node:worker_threads";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
-import type { Result } from "@o/normalization-core/result";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { racePromiseWithAbortSignal } from "../../infra/abort-signal.js";
 import { runtimeProcessEntrypoints } from "../../infra/runtime-process-entrypoints.js";
 import { resolveRuntimeWorkerUrl } from "../../infra/runtime-worker-url.js";

@@ -1,5 +1,5 @@
-import { asPositiveInteger } from "@o/normalization-core/number-coercion";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { asPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeAgentModelRefForConfig } from "../config/model-input.js";
 import type { OConfig } from "../config/types.o.js";
 import type { CodeModeConfig as AuthoredCodeModeConfig } from "../config/types.tools.js";

@@ -8,7 +8,7 @@ import type {
   AcpRuntimeSessionMode,
   AcpRuntimeStatus,
   AcpRuntimeTurnAttachment,
-} from "@o/acp-core/runtime/types";
+} from "@aurotrone/acp-core/runtime/types";
 import type {
   SessionAcpIdentity,
   AcpSessionRuntimeOptions,

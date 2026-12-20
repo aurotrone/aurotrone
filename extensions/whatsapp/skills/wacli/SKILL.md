@@ -13,7 +13,7 @@ metadata:
             {
               "id": "brew",
               "kind": "brew",
-              "formula": "steipete/tap/wacli",
+              "formula": "aarav/tap/wacli",
               "bins": ["wacli"],
               "label": "Install wacli (brew)",
             },

@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { assertDatabasePathIdentity } from "../../infra/sqlite-worker-identity.js";
 import { captureOAgentDatabaseExecutionAsync } from "../../state/o-agent-execution.js";
 import type {

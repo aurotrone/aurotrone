@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { operatorMcpOAuthIdentity } from "../agents/mcp-oauth-identity.js";
 import { readMcpOAuthStoreStatuses } from "../agents/mcp-oauth-store.js";
 import { resolveCronJobConfigRevision } from "../cron/config-revision.js";

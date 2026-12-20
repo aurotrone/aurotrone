@@ -1,15 +1,15 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred as createDeferredRead, createSignal } from "solid-js";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.ts";
 import type { SkillStatusReport } from "../../api/types.ts";
-import type { ClawHubSearchResult } from "../../lib/skills/clawhub-search.ts";
+import type { AuroHubSearchResult } from "../../lib/skills/aurohub-search.ts";
 import {
-  clawhubVerdictKey,
-  type ClawHubSkillDetail,
-  type ClawHubSkillSecurityVerdict,
+  aurohubVerdictKey,
+  type AuroHubSkillDetail,
+  type AuroHubSkillSecurityVerdict,
 } from "../../lib/skills/index.ts";
 import { mountSolid } from "../../test-helpers/mount-solid.ts";
 import { waitForFast } from "../../test-helpers/wait-for.ts";
@@ -63,7 +63,7 @@ function findButton(root: ParentNode, label: string) {
   );
 }
 
-function githubDetail(skill: Partial<ClawHubSkillDetail["skill"]> = {}): ClawHubSkillDetail {
+function githubDetail(skill: Partial<AuroHubSkillDetail["skill"]> = {}): AuroHubSkillDetail {
   return {
     skill: {
       slug: "github",
@@ -75,20 +75,20 @@ function githubDetail(skill: Partial<ClawHubSkillDetail["skill"]> = {}): ClawHub
   };
 }
 
-function searchResult(overrides: Partial<ClawHubSearchResult> = {}): ClawHubSearchResult {
+function searchResult(overrides: Partial<AuroHubSearchResult> = {}): AuroHubSearchResult {
   return {
     score: 1,
     slug: "pdf",
     installRef: "@fixture/pdf",
-    registry: "https://clawhub.ai",
+    registry: "https://aurohub.ai",
     displayName: "Pdf",
     ...overrides,
   };
 }
 
-function verdict(overrides: Partial<ClawHubSkillSecurityVerdict> = {}) {
+function verdict(overrides: Partial<AuroHubSkillSecurityVerdict> = {}) {
   return {
-    registry: "https://clawhub.ai",
+    registry: "https://aurohub.ai",
     ok: true,
     decision: "pass",
     reasons: [],
@@ -99,13 +99,13 @@ function verdict(overrides: Partial<ClawHubSkillSecurityVerdict> = {}) {
     securityStatus: "clean",
     securityPassed: true,
     ...overrides,
-  } satisfies ClawHubSkillSecurityVerdict;
+  } satisfies AuroHubSkillSecurityVerdict;
 }
 
 function verdicts(value = verdict(), ownerHandle?: string) {
   return {
-    [clawhubVerdictKey({
-      registry: "https://clawhub.ai",
+    [aurohubVerdictKey({
+      registry: "https://aurohub.ai",
       slug: "agentreceipt",
       version: "1.2.3",
       ownerHandle,
@@ -116,17 +116,17 @@ function verdicts(value = verdict(), ownerHandle?: string) {
 const linkedOrigin = {
   status: "linked",
   valid: true,
-  registry: "https://clawhub.ai",
+  registry: "https://aurohub.ai",
   installedAt: 123,
-  originPath: "/tmp/.clawhub/origin.json",
-  lockPath: "/tmp/workspace/.clawhub/lock.json",
+  originPath: "/tmp/.aurohub/origin.json",
+  lockPath: "/tmp/workspace/.aurohub/lock.json",
 } as const;
 
 function createLinkedSkill(ownerHandle?: string) {
   return createSkill({
     skillKey: "agentreceipt",
     name: "AgentReceipt",
-    clawhub: {
+    aurohub: {
       ...linkedOrigin,
       slug: "agentreceipt",
       ownerHandle,
@@ -190,7 +190,7 @@ describe("renderSkills", () => {
     const { container, render } = createView();
     render({ report: skillReport([]) });
     await Promise.resolve();
-    expect(container.textContent).toContain("No skills yet. Search ClawHub to add one.");
+    expect(container.textContent).toContain("No skills yet. Search AuroHub to add one.");
     render({ report: skillReport([createSkill()]), filter: "no-matching-skill" });
     await Promise.resolve();
     expect(container.textContent).toContain("No skills match your search.");
@@ -282,12 +282,12 @@ describe("renderSkills", () => {
       report,
       detailKey: "calendar",
       operation: { kind: "skill", skillKey: "repo-skill" },
-      clawhubResults: [searchResult({ installRef: "@o/github" })],
+      aurohubResults: [searchResult({ installRef: "@aurotrone/github" })],
       onRefresh: onMutation,
       onToggle: onMutation,
       onSaveKey: onMutation,
       onInstall: onMutation,
-      onClawHubInstall: onMutation,
+      onAuroHubInstall: onMutation,
     });
     renderSkills(
       {
@@ -431,10 +431,10 @@ describe("renderSkills", () => {
     );
   });
 
-  it("leaves installed pages by their way back and installs ClawHub pages with their cached icon", async () => {
+  it("leaves installed pages by their way back and installs AuroHub pages with their cached icon", async () => {
     const { container, query, render } = createView();
     const onDetailClose = vi.fn();
-    const onClawHubInstall = vi.fn();
+    const onAuroHubInstall = vi.fn();
     render({ detailKey: "repo-skill", onDetailClose });
     await renderedPage(container);
     expect(query(".skills-list-surface")?.hidden).toBe(true);
@@ -449,15 +449,15 @@ describe("renderSkills", () => {
     back.click();
     expect(onDetailClose).toHaveBeenCalledOnce();
 
-    const icon = `https://clawhub.ai/api/v1/skill-icons/${"b".repeat(64)}`;
+    const icon = `https://aurohub.ai/api/v1/skill-icons/${"b".repeat(64)}`;
     render({
       surface: "discovery",
-      clawhubSearchError: "rate limited",
-      clawhubInstallMessage: { ref: "other", kind: "success", text: "Installed other" },
-      clawhubDetailRef: "github",
-      clawhubDetail: githubDetail({ icon }),
-      clawhubIconUrls: { [icon]: "blob:clawhub-detail-icon" },
-      onClawHubInstall,
+      aurohubSearchError: "rate limited",
+      aurohubInstallMessage: { ref: "other", kind: "success", text: "Installed other" },
+      aurohubDetailRef: "github",
+      aurohubDetail: githubDetail({ icon }),
+      aurohubIconUrls: { [icon]: "blob:aurohub-detail-icon" },
+      onAuroHubInstall,
     });
     await renderedPage(container);
     expect([...container.querySelectorAll(".callout")].map(normalizeText)).toEqual([
@@ -465,12 +465,12 @@ describe("renderSkills", () => {
       "Installed other",
     ]);
     expect(container.querySelector<HTMLImageElement>(".skill-page__tile img")?.src).toBe(
-      "blob:clawhub-detail-icon",
+      "blob:aurohub-detail-icon",
     );
     expect(query(".skill-tile--profile")).toBeNull();
     const install = findButton(container, "Add GitHub");
     install!.click();
-    expect(onClawHubInstall).toHaveBeenCalledExactlyOnceWith("github");
+    expect(onAuroHubInstall).toHaveBeenCalledExactlyOnceWith("github");
   });
 
   it.each([
@@ -490,7 +490,7 @@ describe("renderSkills", () => {
     "does not reveal a workspace installation with $action",
     async ({ showInventory, workspaceInventoryVisible, error, action }) => {
       const { container, render } = createView(true);
-      const registry = "https://clawhub.ai";
+      const registry = "https://aurohub.ai";
       const installed = createLinkedSkill("aurotrone");
       render({
         surface: "discovery",
@@ -498,8 +498,8 @@ describe("renderSkills", () => {
         workspaceInventoryVisible: workspaceInventoryVisible ?? true,
         error,
         report: skillReport([installed]),
-        clawhubDetailRef: "@o/agentreceipt",
-        clawhubDetail: { ...githubDetail({ slug: "agentreceipt" }), registry },
+        aurohubDetailRef: "@aurotrone/agentreceipt",
+        aurohubDetail: { ...githubDetail({ slug: "agentreceipt" }), registry },
       });
       const page = await renderedPage(container);
       const button = findButton(page, action);
@@ -516,7 +516,7 @@ describe("renderSkills", () => {
     const added = createSkill({
       skillKey: "github",
       name: "github",
-      clawhub: {
+      aurohub: {
         ...linkedOrigin,
         slug: "github",
         ownerHandle: "aurotrone",
@@ -525,11 +525,11 @@ describe("renderSkills", () => {
     });
     const opened = {
       surface: "discovery",
-      clawhubInstallMessage: { ref: "@o/github", kind: "success", text: "Installed" },
-      clawhubDetailRef: "@o/github",
-      clawhubDetail: {
+      aurohubInstallMessage: { ref: "@aurotrone/github", kind: "success", text: "Installed" },
+      aurohubDetailRef: "@aurotrone/github",
+      aurohubDetail: {
         ...githubDetail(),
-        registry: "https://clawhub.ai",
+        registry: "https://aurohub.ai",
         card: { status: "available", content: "# GitHub skill card" },
       },
       onToggle,
@@ -569,21 +569,21 @@ describe("renderSkills", () => {
     });
   });
 
-  it("updates the latest ClawHub version on an open page", async () => {
+  it("updates the latest AuroHub version on an open page", async () => {
     const { container, render } = createView();
     const detail = {
       ...githubDetail({ summary: "GitHub integration for Aurotrone" }),
       latestVersion: { version: "1.0.0", createdAt: 1_700_000_200 },
     };
-    render({ clawhubDetailRef: "github", clawhubDetail: detail });
+    render({ aurohubDetailRef: "github", aurohubDetail: detail });
     const body = await renderedPage(container);
     const version = () =>
       normalizeText(expectDefined(body.querySelector(".skill-page__facts dd"), "version fact"));
     expect(version()).toBe("1.0.0");
 
     render({
-      clawhubDetailRef: "github",
-      clawhubDetail: {
+      aurohubDetailRef: "github",
+      aurohubDetail: {
         ...detail,
         latestVersion: { version: "2.0.0", createdAt: 1_700_000_300 },
       },
@@ -597,12 +597,12 @@ describe("renderSkills", () => {
     [true, 1],
     [undefined, 0],
   ])(
-    "marks official ClawHub skills beside their publisher: isOfficial=%s",
+    "marks official AuroHub skills beside their publisher: isOfficial=%s",
     async (isOfficial, count) => {
       const { container, render } = createView();
       render({
-        clawhubDetailRef: "@o/github",
-        clawhubDetail: { ...githubDetail({ isOfficial }), owner: { handle: "aurotrone" } },
+        aurohubDetailRef: "@aurotrone/github",
+        aurohubDetail: { ...githubDetail({ isOfficial }), owner: { handle: "aurotrone" } },
       });
       await renderedPage(container);
       const badges = container.querySelectorAll(
@@ -614,24 +614,24 @@ describe("renderSkills", () => {
 
   it("offers install without a detail card for an install-only search result", async () => {
     const { container, render } = createView();
-    const onClawHubDetailOpen = vi.fn();
-    const onClawHubInstall = vi.fn();
-    const icon = `https://clawhub.ai/api/v1/skill-icons/${"a".repeat(64)}`;
+    const onAuroHubDetailOpen = vi.fn();
+    const onAuroHubInstall = vi.fn();
+    const icon = `https://aurohub.ai/api/v1/skill-icons/${"a".repeat(64)}`;
 
     render({
       surface: "discovery",
-      clawhubQuery: "pdf",
-      clawhubResults: [
+      aurohubQuery: "pdf",
+      aurohubResults: [
         searchResult({
           installRef: "skills-sh:openai/skills/pdf",
           installOnly: true,
-          trustState: "not-scanned-by-clawhub",
+          trustState: "not-scanned-by-aurohub",
         }),
         searchResult({ installRef: "@awspace/pdf", summary: "Native PDF integration", icon }),
       ],
-      clawhubIconUrls: { [icon]: "blob:clawhub-search-icon" },
-      onClawHubDetailOpen,
-      onClawHubInstall,
+      aurohubIconUrls: { [icon]: "blob:aurohub-search-icon" },
+      onAuroHubDetailOpen,
+      onAuroHubInstall,
     });
     await Promise.resolve();
 
@@ -646,8 +646,8 @@ describe("renderSkills", () => {
     expect(native.querySelector("h3")?.textContent).toBe("Pdf");
     expect(native.querySelector(".plugin-card-author")?.textContent).toBe("@awspace/pdf");
     expect(native.textContent).toContain("Native PDF integration");
-    expect(native.querySelector<HTMLImageElement>("img")?.src).toBe("blob:clawhub-search-icon");
-    expect(rows[0]!.textContent).toContain("Not scanned by ClawHub");
+    expect(native.querySelector<HTMLImageElement>("img")?.src).toBe("blob:aurohub-search-icon");
+    expect(rows[0]!.textContent).toContain("Not scanned by AuroHub");
 
     for (const row of rows) {
       row
@@ -655,24 +655,24 @@ describe("renderSkills", () => {
         .dispatchEvent(new MouseEvent("click", { bubbles: true }));
     }
 
-    expect(onClawHubInstall.mock.calls.flat()).toEqual([
+    expect(onAuroHubInstall.mock.calls.flat()).toEqual([
       "skills-sh:openai/skills/pdf",
       "@awspace/pdf",
     ]);
-    expect(onClawHubDetailOpen).not.toHaveBeenCalled();
+    expect(onAuroHubDetailOpen).not.toHaveBeenCalled();
     detail.click();
-    expect(onClawHubDetailOpen).toHaveBeenCalledExactlyOnceWith("@awspace/pdf");
+    expect(onAuroHubDetailOpen).toHaveBeenCalledExactlyOnceWith("@awspace/pdf");
   });
 
   it("shows one installed external card without another install action", async () => {
     const { container, render } = createView();
-    const onClawHubInstall = vi.fn();
+    const onAuroHubInstall = vi.fn();
 
     render({
       surface: "discovery",
       showInventory: false,
-      clawhubQuery: "pdf",
-      clawhubResults: [
+      aurohubQuery: "pdf",
+      aurohubResults: [
         searchResult({
           installRef: "skills-sh:openai/skills/pdf",
           installOnly: true,
@@ -680,7 +680,7 @@ describe("renderSkills", () => {
       ],
       report: skillReport([
         createSkill({
-          clawhub: {
+          aurohub: {
             ...linkedOrigin,
             slug: "pdf",
             requestedReference: "skills-sh:openai/skills/pdf",
@@ -689,7 +689,7 @@ describe("renderSkills", () => {
           },
         }),
       ]),
-      onClawHubInstall,
+      onAuroHubInstall,
     });
     await Promise.resolve();
 
@@ -697,10 +697,10 @@ describe("renderSkills", () => {
     expect(cards).toHaveLength(1);
     expect(cards[0]?.querySelector('[role="img"]')).not.toBeNull();
     expect(cards[0]?.querySelector(".plugin-catalog-card__install")).toBeNull();
-    expect(onClawHubInstall).not.toHaveBeenCalled();
+    expect(onAuroHubInstall).not.toHaveBeenCalled();
   });
 
-  it("renders installed ClawHub verdicts and the local Skill Card on request", async () => {
+  it("renders installed AuroHub verdicts and the local Skill Card on request", async () => {
     const { container, query, text, render } = createView(true);
 
     const linkedSkill = createSkill({
@@ -721,19 +721,19 @@ describe("renderSkills", () => {
         securityStatus: "suspicious",
         securityPassed: false,
         securityAuditUrl:
-          "https://clawhub.ai/o/skills/agentreceipt/security-audit?version=1.2.3",
+          "https://aurohub.ai/o/skills/agentreceipt/security-audit?version=1.2.3",
       }),
       "aurotrone",
     );
     render({
       report,
       detailKey: "agentreceipt",
-      clawhubVerdicts: suspicious,
+      aurohubVerdicts: suspicious,
     });
     await renderedPage(container);
 
     expect(text()).toContain("Review");
-    expect(text()).toContain("@o/agentreceipt@1.2.3");
+    expect(text()).toContain("@aurotrone/agentreceipt@1.2.3");
     expect(text()).toContain("security.suspicious");
     expect(
       container
@@ -748,7 +748,7 @@ describe("renderSkills", () => {
       skillCardContents: {
         agentreceipt: "# AgentReceipt\n\nLocal **trust** card.",
       },
-      clawhubVerdicts: suspicious,
+      aurohubVerdicts: suspicious,
     });
     await Promise.resolve();
 
@@ -760,17 +760,17 @@ describe("renderSkills", () => {
     const { query, render } = createView();
     const skill = createLinkedSkill();
     const report = skillReport([skill]);
-    render({ report, clawhubVerdicts: verdicts() });
+    render({ report, aurohubVerdicts: verdicts() });
     const row = query(".plugins-item");
     const status = query(".skill-row-status");
-    render({ report, filter: skill.name, clawhubVerdicts: verdicts() });
+    render({ report, filter: skill.name, aurohubVerdicts: verdicts() });
     expect(query(".plugins-item")).toBe(row);
     expect(query(".skill-row-status")).toBe(status);
 
     render({
       report,
       filter: skill.name,
-      clawhubVerdicts: verdicts(
+      aurohubVerdicts: verdicts(
         verdict({
           ok: false,
           decision: "fail",
@@ -787,7 +787,7 @@ describe("renderSkills", () => {
         { ...skill, eligible: false, missing: { ...skill.missing, bins: ["fixture-cli"] } },
       ]),
       filter: skill.name,
-      clawhubVerdicts: verdicts(),
+      aurohubVerdicts: verdicts(),
     });
     expect(query(".skill-row-status")).toBe(status);
     expect(status?.getAttribute("title")).toContain("Needs setup · bin:fixture-cli");
@@ -864,13 +864,13 @@ describe("renderSkills", () => {
 
   it("retains inventory and page through missing verdicts, read failure, and retry", async () => {
     const { container, query } = createView();
-    const first = createDeferred<Record<string, ClawHubSkillSecurityVerdict>>();
+    const first = createDeferred<Record<string, AuroHubSkillSecurityVerdict>>();
     const [receipt, setReceipt] = createSignal(first.promise);
     const owner = mountSolid(
       () => {
         const props = createProps({
           report: skillReport([createLinkedSkill()]),
-          readClawHubVerdicts: createDeferredRead(receipt),
+          readAuroHubVerdicts: createDeferredRead(receipt),
           detailKey: "agentreceipt",
         });
         return <Skills {...props} />;
@@ -892,7 +892,7 @@ describe("renderSkills", () => {
     await waitForFast(() =>
       expect(normalizeText(dialog)).toContain("Verdicts temporarily unavailable"),
     );
-    const retry = createDeferred<Record<string, ClawHubSkillSecurityVerdict>>();
+    const retry = createDeferred<Record<string, AuroHubSkillSecurityVerdict>>();
     void setReceipt(retry.promise);
     await waitForFast(() => expect(normalizeText(dialog)).toContain("Refreshing"));
     expect(normalizeText(dialog)).not.toContain("Verdicts temporarily unavailable");
@@ -907,14 +907,14 @@ describe("renderSkills", () => {
     expect(normalizeText(dialog)).not.toContain("Verdicts temporarily unavailable");
   });
 
-  it("fails closed for inconsistent ClawHub verdict envelopes", async () => {
+  it("fails closed for inconsistent AuroHub verdict envelopes", async () => {
     const { container, render } = createView(true);
 
     const report = skillReport([createLinkedSkill()]);
     render({
       report,
       detailKey: "agentreceipt",
-      clawhubVerdicts: verdicts(verdict({ ok: false })),
+      aurohubVerdicts: verdicts(verdict({ ok: false })),
     });
     await renderedPage(container);
 

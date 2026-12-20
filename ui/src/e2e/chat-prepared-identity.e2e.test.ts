@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { ModelsSnapshotEvent } from "@o/gateway-protocol";
-import { GATEWAY_SERVER_CAPS } from "@o/gateway-protocol/frame-guards";
+import type { ModelsSnapshotEvent } from "@aurotrone/gateway-protocol";
+import { GATEWAY_SERVER_CAPS } from "@aurotrone/gateway-protocol/frame-guards";
 import { expect, it } from "vitest";
 import { getControlUiContextHandle } from "../test-helpers/control-ui-e2e-context.ts";
 import { installMockGateway } from "../test-helpers/control-ui-e2e.ts";

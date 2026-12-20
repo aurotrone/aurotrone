@@ -46,8 +46,8 @@ describe("operation grammar", () => {
     ["doctor fix", "doctor-fix", {}],
     ["plugins list", "plugin-list", {}],
     ["plugins search calendar sync", "plugin-search", { query: "calendar sync" }],
-    ["install npm plugin @o/discord", "plugin-install", { spec: "npm:@o/discord" }],
-    ["plugin install clawhub:o-demo", "plugin-install", { spec: "clawhub:o-demo" }],
+    ["install npm plugin @aurotrone/discord", "plugin-install", { spec: "npm:@aurotrone/discord" }],
+    ["plugin install aurohub:o-demo", "plugin-install", { spec: "aurohub:o-demo" }],
     ["plugin install @composio/composio", "plugin-install", { spec: "@composio/composio" }],
     ["plugin install npm:@example/plugin", "plugin-install", { spec: "npm:@example/plugin" }],
     [

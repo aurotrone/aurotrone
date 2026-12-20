@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import { root, type Root } from "@o/fs-safe";
-import { configureFsSafeNative } from "@o/fs-safe/config";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { root, type Root } from "@aurotrone/fs-safe";
+import { configureFsSafeNative } from "@aurotrone/fs-safe/config";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import * as durability from "./directory-durability.js";
@@ -24,8 +24,8 @@ const sourceIdentityFixture = vi.hoisted(() => ({
   ino: 0n,
 }));
 
-vi.mock("@o/fs-safe/advanced", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/advanced")>();
+vi.mock("@aurotrone/fs-safe/advanced", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/advanced")>();
   return {
     ...actual,
     readRegularFileSync: (params: Parameters<typeof actual.readRegularFileSync>[0]) => {

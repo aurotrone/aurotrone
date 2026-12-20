@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { toErrorObject, toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toErrorObject, toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import type WebSocket from "ws";
 import { RetrySupervisor } from "../../packages/retry/src/index.js";
 import { sleepWithAbort } from "../infra/backoff.js";

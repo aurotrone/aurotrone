@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { canonicalizePersistedUserMessageMedia } from "../../media/media-facts.js";
 import type { TranscriptEvent } from "./session-accessor.types.js";
 

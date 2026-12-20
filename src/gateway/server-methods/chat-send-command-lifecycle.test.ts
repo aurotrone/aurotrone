@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { recoverTerminalReply } from "../../../packages/gateway-client/src/run-recovery-text.js";
 import type { dispatchInboundMessage } from "../../auto-reply/dispatch.js";

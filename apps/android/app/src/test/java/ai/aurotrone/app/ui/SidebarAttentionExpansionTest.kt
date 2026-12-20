@@ -2,8 +2,8 @@ package ai.o.app.ui
 
 import ai.o.app.i18n.NativeStringResources
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.view.KeyEvent
 import android.view.WindowManager
 import android.view.inspector.WindowInspector
@@ -145,12 +145,12 @@ class SidebarAttentionExpansionTest {
     composeRule.setContent {
       inputModeManager = LocalInputModeManager.current
       focusManager = LocalFocusManager.current
-      ClawDesignTheme {
+      AuroDesignTheme {
         Column(Modifier.width(280.dp)) {
           SidebarCollapsibleHeader(
             label = "Recent",
             expanded = false,
-            palette = sidebarPalette(ClawTheme.colors),
+            palette = sidebarPalette(AuroTheme.colors),
             onClick = onClick,
             attention = attention.value,
           )

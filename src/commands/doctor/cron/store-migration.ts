@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { asNullableRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   asFiniteNumber,
   timestampMsToIsoString,

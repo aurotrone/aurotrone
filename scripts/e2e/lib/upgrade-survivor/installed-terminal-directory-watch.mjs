@@ -209,7 +209,7 @@ function runtime(root) {
       "Directory watch module scope changed",
     );
   }
-  const resolved = createRequire(path.join(root, host)).resolve("@o/fs-safe/json");
+  const resolved = createRequire(path.join(root, host)).resolve("@aurotrone/fs-safe/json");
   const dependencyRoot = fs.realpathSync(path.resolve(path.dirname(resolved), ".."));
   assert.equal(resolved, path.join(dependencyRoot, "dist/json.js"));
   assert(

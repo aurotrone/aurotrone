@@ -20,7 +20,7 @@ vi.mock("o/plugin-sdk/realtime-bootstrap-context", async (importOriginal) => {
   };
 });
 
-const identity = { name: "Claw Voice", emoji: ":claw:", theme: "bright" };
+const identity = { name: "Auro Voice", emoji: ":auro:", theme: "bright" };
 
 function buildInstructions(
   workspace: string,
@@ -57,7 +57,7 @@ describe("buildRealtimeVoiceInstructions", () => {
     await mkdir(workspace);
     await writeFile(path.join(parentDir, "OUTSIDE.md"), "OUTSIDE_CONTEXT");
     await writeFile(path.join(workspace, "SOUL.md"), "Stay quick, direct, and warm.\n");
-    await writeFile(path.join(workspace, "IDENTITY.md"), "Name: Claw Voice\nVibe: snappy\n");
+    await writeFile(path.join(workspace, "IDENTITY.md"), "Name: Auro Voice\nVibe: snappy\n");
     await writeFile(path.join(workspace, "VOICE.md"), "Custom voice preferences.");
     const instructions = await buildInstructions(
       workspace,
@@ -69,7 +69,7 @@ describe("buildRealtimeVoiceInstructions", () => {
     );
     expect(instructions).toContain("Consult behavior:");
     expect(instructions).toContain("o_agent_consult");
-    expect(instructions).toContain("- Name: Claw Voice");
+    expect(instructions).toContain("- Name: Auro Voice");
     expect(instructions).toContain("- Theme: bright");
     expect(instructions).toContain("### SOUL.md\nStay quick, direct, and warm.");
     expect(instructions).toContain("### IDENTITY.md");

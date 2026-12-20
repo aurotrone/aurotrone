@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { asSafeIntegerInRange } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString as optionalNonEmptyString } from "@o/normalization-core/string-coerce";
+import { asSafeIntegerInRange } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString as optionalNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import {
   managedImageRecordFromRow,
   managedImageRecordsEqual,

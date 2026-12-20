@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { markDiagnosticRunProgress } from "../logging/diagnostic-run-activity.js";
 import { emitSessionLifecycleEvent } from "../sessions/session-lifecycle-events.js";
 import type { GatewayNodeWorkerBundleInstallObservation } from "./worker-environments/node-worker-bundle-installer.js";

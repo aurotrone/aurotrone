@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { execa } from "execa";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import {

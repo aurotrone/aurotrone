@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { resolveOCrablineChannelDriverSelection } from "@o/crabline";
+import { resolveOCrablineChannelDriverSelection } from "@aurotrone/crabline";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { msteamsQaCliRegistration } from "../../extensions/msteams/src/qa/cli.js";
 import { createQaBusState } from "../../extensions/qa-lab/src/bus-state.js";

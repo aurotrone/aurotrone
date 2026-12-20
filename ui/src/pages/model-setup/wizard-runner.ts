@@ -1,5 +1,5 @@
-import { isHttpUrl } from "@o/net-policy/url-protocol";
-import { raceWithTimeout } from "@o/retry";
+import { isHttpUrl } from "@aurotrone/net-policy/url-protocol";
+import { raceWithTimeout } from "@aurotrone/retry";
 import type {
   WizardStartResult,
   WizardStatusResult,

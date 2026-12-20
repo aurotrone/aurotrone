@@ -14,7 +14,7 @@ Adds agent-callable tools.
 
 ## Distribution
 
-- Package: `@o/memory-core`
+- Package: `@aurotrone/memory-core`
 - Install route: included in Aurotrone
 
 ## Surface

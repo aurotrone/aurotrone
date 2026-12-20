@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { resolveAgentEntry } from "../agents/agent-scope-config.js";
 import type { OConfig } from "../config/types.o.js";
 import { asBoolean } from "../utils/boolean.js";

@@ -271,7 +271,7 @@ describe("candidate-owned publish consumer chain", () => {
     const version = "2099.1.1-beta.1";
     const changedPaths = promotion
       ? ["package.json", "extensions/discord/package.json", "docs/plugins/plugin-inventory.md"]
-      : [`CHANGELOG/${version.split("-")[0]}.md`, `CHANGELOG/records/${version.split("-")[0]}.md`];
+      : [`CHANGELOG/${version.split("-")[0]}.md`, `CHANGELOG.md${version.split("-")[0]}.md`];
     const root = candidatePublicationFixture({
       candidateVersion: version,
       preflightFirst: scenario.includes("preflight-first root"),
@@ -514,8 +514,8 @@ describe("candidate-owned publish consumer chain", () => {
           status: "ahead",
           merge_base_commit: { sha: root.q },
           files: [
-            { filename: "CHANGELOG/2026.8.28.md", status: "modified" },
-            { filename: "CHANGELOG/records/2026.8.28.md", status: "modified" },
+            { filename: "CHANGELOG.md", status: "modified" },
+            { filename: "CHANGELOG.md2026.8.28.md", status: "modified" },
           ],
         }),
         compareCommitLineage: (base: string, head: string) => {
@@ -770,7 +770,7 @@ describe("candidate-owned publish consumer chain", () => {
           return JSON.stringify({
             entries: [
               {
-                name: "@o/discord",
+                name: "@aurotrone/discord",
                 source: "official",
                 version,
                 aurotrone: {
@@ -786,7 +786,7 @@ describe("candidate-owned publish consumer chain", () => {
         return path.endsWith(".md")
           ? `Plugin inventory: ${version}`
           : JSON.stringify({
-              name: path === "package.json" ? "aurotrone" : "@o/discord",
+              name: path === "package.json" ? "aurotrone" : "@aurotrone/discord",
               version,
               ...(path.startsWith("extensions/")
                 ? {

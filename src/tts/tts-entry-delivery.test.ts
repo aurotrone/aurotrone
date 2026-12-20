@@ -1,8 +1,8 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { detectMime } from "@o/media-core/mime";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { detectMime } from "@aurotrone/media-core/mime";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { testApi } from "o/plugin-sdk/tts-runtime";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTtsTool } from "../agents/tools/tts-tool.js";

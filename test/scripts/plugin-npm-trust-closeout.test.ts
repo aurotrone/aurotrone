@@ -78,9 +78,9 @@ function fixture() {
     jobs: {
       total_count: 3,
       jobs: [
-        job(1, "@o/new", true),
-        job(2, "@o/existing", false),
-        job(3, "@o/new", true),
+        job(1, "@aurotrone/new", true),
+        job(2, "@aurotrone/existing", false),
+        job(3, "@aurotrone/new", true),
       ],
     },
   };
@@ -108,7 +108,7 @@ it("keeps required beta.1 trust closeout downstream of public activation on both
 });
 
 it("retains successful bootstraps across attempts, excluding ordinary OIDC publishes", () => {
-  expect(planPluginNpmTrustCloseout(fixture())).toEqual(["@o/new"]);
+  expect(planPluginNpmTrustCloseout(fixture())).toEqual(["@aurotrone/new"]);
   const input = fixture();
   input.dispatch.npmRunId = null;
   expect(planPluginNpmTrustCloseout(input)).toEqual([]);
@@ -206,7 +206,7 @@ it.each(["success", "failure"])(
     const plan = spawnSync("bash", ["-c", planScript], { env, encoding: "utf8" });
     expect(plan.status, plan.stderr).toBe(0);
     const plugins = readFileSync(env.GITHUB_OUTPUT, "utf8").trim().slice("plugins=".length);
-    expect(plugins).toBe("@o/new");
+    expect(plugins).toBe("@aurotrone/new");
     const verify = spawnSync("bash", ["-c", verifyScript], {
       env: { ...env, PLUGINS: plugins },
       encoding: "utf8",
@@ -229,7 +229,7 @@ it.each(["success", "failure"])(
       inputs: {
         publish_scope: "selected",
         ref: sourceSha,
-        plugins: "@o/new",
+        plugins: "@aurotrone/new",
         preflight_only: "true",
         trusted_publisher_preflight: "true",
       },

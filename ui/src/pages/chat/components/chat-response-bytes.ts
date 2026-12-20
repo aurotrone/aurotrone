@@ -1,4 +1,4 @@
-import { consumeResponseBytes } from "@o/normalization-core";
+import { consumeResponseBytes } from "@aurotrone/normalization-core";
 
 export async function readResponseBytesWithinLimit(
   response: Response,

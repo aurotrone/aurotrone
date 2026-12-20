@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { AGENT_ARGV_REGISTRY } from "acpx/agent-registry";
+import { AGENT_ARGV_REGISTRY } from "@aurotrone/acpx-cli/agent-registry";
 import { afterEach, expect, it, vi } from "vitest";
 import { isOBridgeCommand, withNpmPackagePrefix } from "./command-line.js";
 

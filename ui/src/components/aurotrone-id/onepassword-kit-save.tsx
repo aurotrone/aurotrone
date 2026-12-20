@@ -2,7 +2,7 @@ import { createSignal, onSettled } from "solid-js";
 import type { RecoveryKitDetails } from "../../lib/o-id/kit-export.ts";
 import { mountOnePasswordKit } from "../../lib/o-id/onepassword-save.ts";
 import { t } from "../../lib/reactive/i18n.ts";
-import { clawNameFromHostname } from "./claw-name.ts";
+import { auroNameFromHostname } from "./auro-name.ts";
 
 export function OnePasswordKitSave(props: {
   details: RecoveryKitDetails;
@@ -11,7 +11,7 @@ export function OnePasswordKitSave(props: {
   const [enabled, setEnabled] = createSignal(false);
   let host!: HTMLDivElement;
   onSettled(() => {
-    const name = clawNameFromHostname(props.details.hostname);
+    const name = auroNameFromHostname(props.details.hostname);
     const url = `https://${props.details.hostname}`;
     return mountOnePasswordKit(
       host,

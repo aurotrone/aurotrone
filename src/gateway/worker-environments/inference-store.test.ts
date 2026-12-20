@@ -7,8 +7,8 @@ import { DatabaseSync } from "node:sqlite";
 import { types } from "node:util";
 import { deserialize } from "node:v8";
 import { MessagePort, Worker } from "node:worker_threads";
-import { stableStringify } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type WorkerInferenceStartParams,

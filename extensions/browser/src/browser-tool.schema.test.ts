@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { projectRuntimeToolInputSchema } from "o/plugin-sdk/agent-harness-runtime";
 import { normalizeOpenAIToolSchemas } from "o/plugin-sdk/provider-tools";
 import { Value } from "typebox/value";

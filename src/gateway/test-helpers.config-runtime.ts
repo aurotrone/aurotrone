@@ -1,7 +1,7 @@
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import { vi } from "vitest";
 import { applyImplicitAgentRosterDefaults } from "../config/implicit-agent-roster.js";
 import type { ConfigWriteOptions } from "../config/io.js";

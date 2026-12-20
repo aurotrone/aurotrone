@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
-import type { AcpRuntimeSessionMode } from "@o/acp-core/runtime/types";
-import type { Result } from "@o/normalization-core/result";
+import type { AcpRuntimeSessionMode } from "@aurotrone/acp-core/runtime/types";
+import type { Result } from "@aurotrone/normalization-core/result";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { toAcpRuntimeErrorText, type AcpRuntimeErrorCode } from "../../../acp/runtime/errors.js";
 import { supportsAutomaticThreadBindingSpawn } from "../../../channels/thread-bindings-policy.js";
 import type { AcpSessionRuntimeOptions } from "../../../config/sessions/types.js";

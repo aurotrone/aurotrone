@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { gatewayOriginScope } from "../../packages/gateway-client/src/gateway-origin-scope.js";
 import { startGatewayClientWhenEventLoopReady } from "../../packages/gateway-client/src/readiness.js";
 import {

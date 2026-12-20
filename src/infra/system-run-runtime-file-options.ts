@@ -1,7 +1,7 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeNullableString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { parseInlineOptionToken } from "./inline-option-token.js";
 import {
   BUN_UNBINDABLE_APPROVAL_OPTIONS,

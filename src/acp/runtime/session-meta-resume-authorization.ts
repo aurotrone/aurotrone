@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../../config/types.o.js";
 import { sessionChanges } from "../../sessions/session-row-changes.js";
 import { readAcpResumeSessionOwner } from "./session-meta-resume.js";

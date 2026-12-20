@@ -13,7 +13,7 @@ const native = vi.hoisted(() => ({
   ownerReads: 0,
 }));
 
-vi.mock("@o/proc-safe/systemd", () => ({
+vi.mock("@aurotrone/proc-safe/systemd", () => ({
   SystemdBus: {
     connectBroker: async () => ({
       close: async () => {

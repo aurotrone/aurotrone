@@ -24,7 +24,7 @@ export function sentResult(messageId = "reef-outbound-1") {
 
 export const sentTurnResult = (messageId?: string) => ({
   ...sentResult(messageId),
-  deliveredText: "hello molty",
+  deliveredText: "hello auro",
 });
 
 export function reassignedConfig(config: OConfig): OConfig {

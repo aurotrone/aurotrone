@@ -31,7 +31,7 @@ import {
 } from "./telegram-run-scope.mjs";
 const CHILD_ENV_DENIED_PREFIXES = [
   "BWS_",
-  "CLAWSWEEPER_",
+  "AUROSWEEPER_",
   "CRABFLEET_",
   "GH_",
   "GITHUB_",

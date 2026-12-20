@@ -1,8 +1,8 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import path from "node:path";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { shouldIncludeChannelSetupFeatureForConfig } from "../channels/plugins/bundled-setup-policy.js";
 import { resolveChannelAccountBindingRepairInput } from "../commands/doctor/shared/legacy-config-binding-repair-input.js";
 import { HISTORICAL_WEBHOOK_CHANNELS } from "../commands/doctor/shared/legacy-webhook-pins.js";

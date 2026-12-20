@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { loadPublishedGatewayReplyDispatchRuntime } from "../agents/prepared-model-runtime.js";
 import { copyConversationBindingRouteFacts } from "../channels/conversation-binding-route-facts.js";
 import { DEFAULT_RESET_TRIGGERS } from "../config/sessions/types.js";

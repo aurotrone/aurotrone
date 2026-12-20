@@ -24,7 +24,7 @@ import Testing
         #expect(ShareToAgentDeepLink.buildURL(from: SharedContentPayload(title: nil, url: nil, text: nil)) == nil)
     }
 
-    @Test func `app group identifier uses canonical open claw group`() {
+    @Test func `app group identifier uses canonical open auro group`() {
         #expect(OAppGroup.canonicalIdentifier == "group.ai.ofoundation.app.shared")
     }
 

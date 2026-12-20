@@ -27,7 +27,7 @@ describe("Discovery client cancellation", () => {
       fetchImpl,
       signal: lifecycle.signal,
     });
-    const pending = client.getRegistration("claw");
+    const pending = client.getRegistration("auro");
     try {
       const signal = await requestStarted.promise;
       lifecycle.abort(new Error("stopped"));
@@ -52,7 +52,7 @@ describe("Discovery client errors", () => {
           { status: 409 },
         )) as typeof fetch,
     });
-    await expect(client.getRegistration("claw")).rejects.toMatchObject({
+    await expect(client.getRegistration("auro")).rejects.toMatchObject({
       status: 409,
       code: "stale_binding",
       binding,

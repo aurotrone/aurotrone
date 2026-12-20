@@ -1,5 +1,5 @@
 import "../../test/dom.setup.ts";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import { loadWorkboard } from "../../lib/workboard/loading.ts";
 import { resetWorkboardConnectionState } from "../../lib/workboard/runtime.ts";

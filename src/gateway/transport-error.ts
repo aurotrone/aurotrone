@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { extractErrorCodeOrErrno } from "../infra/error-graph-internal.js";
 import { projectGatewayUrlForDiagnostics } from "./connection-details.js";
 import type { GatewayConnectionDetails } from "./connection-details.js";

@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { preparePhysicalSessionStorePath } from "../../../config/sessions/session-store-path.js";
 import type { OConfig } from "../../../config/types.o.js";
 import { parseAgentSessionKey } from "../../../routing/session-key.js";

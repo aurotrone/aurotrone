@@ -95,7 +95,7 @@ function mockSnapshot(overrides: Partial<ConfigFileSnapshot> = {}) {
 
 describe("loadConfigForInstall", () => {
   const discordNpmRequest = {
-    rawSpec: "@o/discord",
+    rawSpec: "@aurotrone/discord",
     installKind: "plugin",
     bundledPluginId: "discord",
     allowInvalidConfigRecovery: true,
@@ -224,7 +224,7 @@ describe("loadConfigForInstall", () => {
     });
   });
 
-  it.each(["FILE:@o/discord"])(
+  it.each(["FILE:@aurotrone/discord"])(
     "does not treat %s as an official plugin recovery request",
     (rawSpec) => {
       const request = resolvePluginInstallRequestContext({ rawSpec });
@@ -237,7 +237,7 @@ describe("loadConfigForInstall", () => {
     },
   );
 
-  it.each(["npm:@o/discord@2026.5.22"])(
+  it.each(["npm:@aurotrone/discord@2026.5.22"])(
     "allows versioned official reinstall recovery for %s",
     async (rawSpec) => {
       const snapshotCfg = {
@@ -407,7 +407,7 @@ describe("loadConfigForInstall", () => {
     });
 
     const request = resolvePluginInstallRequestContext({
-      rawSpec: "npm:@o/discord",
+      rawSpec: "npm:@aurotrone/discord",
     });
     if (!request.ok) {
       throw new Error(request.error);
@@ -420,7 +420,7 @@ describe("loadConfigForInstall", () => {
 
   it("allows Brave official plugin reinstall recovery from source-only runtime shadows", async () => {
     const snapshotCfg = {
-      plugins: { installs: { brave: { source: "clawhub", installPath: "/bad/brave" } } },
+      plugins: { installs: { brave: { source: "aurohub", installPath: "/bad/brave" } } },
     } as unknown as OConfig;
     mockSnapshot({
       parsed: { plugins: { installs: { brave: {} } } },

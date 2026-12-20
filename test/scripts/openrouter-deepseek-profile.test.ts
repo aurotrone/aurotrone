@@ -1,7 +1,7 @@
-import { createAiTransportHost, runWithAiTransportHost } from "@o/ai";
-import { clampThinkingLevel } from "@o/ai/internal/runtime";
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
-import { expectDefined } from "@o/normalization-core";
+import { createAiTransportHost, runWithAiTransportHost } from "@aurotrone/ai";
+import { clampThinkingLevel } from "@aurotrone/ai/internal/runtime";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeAll, expect, it } from "vitest";
 import { applyExtraParamsToAgent } from "../../src/agents/embedded-agent-runner/extra-params.js";
 import {

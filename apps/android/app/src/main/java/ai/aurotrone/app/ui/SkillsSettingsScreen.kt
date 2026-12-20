@@ -1,28 +1,28 @@
 package ai.o.app.ui
 
-import ai.o.app.CLAWHUB_SKILL_GATEWAY_UNAVAILABLE
-import ai.o.app.GatewayClawHubInstallReview
-import ai.o.app.GatewayClawHubSkillSearchState
-import ai.o.app.GatewayClawHubSkillSummary
+import ai.o.app.AUROHUB_SKILL_GATEWAY_UNAVAILABLE
+import ai.o.app.GatewayAuroHubInstallReview
+import ai.o.app.GatewayAuroHubSkillSearchState
+import ai.o.app.GatewayAuroHubSkillSummary
 import ai.o.app.GatewaySkillSummary
 import ai.o.app.MainViewModel
 import ai.o.app.i18n.NativeText
 import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.resolveNativeTextResource
-import ai.o.app.isClawHubSkillInstalled
-import ai.o.app.isClawHubSkillOperationActive
-import ai.o.app.ui.design.ClawIconButton
-import ai.o.app.ui.design.ClawListItem
-import ai.o.app.ui.design.ClawListPanel
-import ai.o.app.ui.design.ClawPanel
-import ai.o.app.ui.design.ClawPill
-import ai.o.app.ui.design.ClawSecondaryButton
-import ai.o.app.ui.design.ClawSegmentedControl
-import ai.o.app.ui.design.ClawStatus
-import ai.o.app.ui.design.ClawStatusPill
-import ai.o.app.ui.design.ClawTextBadge
-import ai.o.app.ui.design.ClawTextField
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.isAuroHubSkillInstalled
+import ai.o.app.isAuroHubSkillOperationActive
+import ai.o.app.ui.design.AuroIconButton
+import ai.o.app.ui.design.AuroListItem
+import ai.o.app.ui.design.AuroListPanel
+import ai.o.app.ui.design.AuroPanel
+import ai.o.app.ui.design.AuroPill
+import ai.o.app.ui.design.AuroSecondaryButton
+import ai.o.app.ui.design.AuroSegmentedControl
+import ai.o.app.ui.design.AuroStatus
+import ai.o.app.ui.design.AuroStatusPill
+import ai.o.app.ui.design.AuroTextBadge
+import ai.o.app.ui.design.AuroTextField
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.badgeInitials
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -83,8 +83,8 @@ internal fun SkillsSettingsScreen(
   val skillsState by viewModel.skillsState.collectAsState()
   val activeGatewayStableId by viewModel.activeGatewayStableId.collectAsState()
   val skillMutationKeys by viewModel.skillMutationKeys.collectAsState()
-  val clawHubState by viewModel.clawHubSkillSearchState.collectAsState()
-  val clawHubMethodsAvailable by viewModel.clawHubSkillMethodsAvailable.collectAsState()
+  val auroHubState by viewModel.auroHubSkillSearchState.collectAsState()
+  val auroHubMethodsAvailable by viewModel.auroHubSkillMethodsAvailable.collectAsState()
   val isConnected by viewModel.isConnected.collectAsState()
   val operatorAdminScopeAvailable by viewModel.operatorAdminScopeAvailable.collectAsState()
   val canManageSkills = isConnected && operatorAdminScopeAvailable
@@ -93,7 +93,7 @@ internal fun SkillsSettingsScreen(
   var selectedTabName by rememberSaveable { mutableStateOf(SkillsTab.Installed.name) }
   var installedSearch by rememberSaveable { mutableStateOf("") }
   var installedFilterName by rememberSaveable { mutableStateOf(InstalledSkillFilter.All.name) }
-  var clawHubQuery by rememberSaveable { mutableStateOf("") }
+  var auroHubQuery by rememberSaveable { mutableStateOf("") }
   val selectedTab = SkillsTab.entries.firstOrNull { it.name == selectedTabName } ?: SkillsTab.Installed
   val installedFilter =
     InstalledSkillFilter.entries.firstOrNull { it.name == installedFilterName }
@@ -121,14 +121,14 @@ internal fun SkillsSettingsScreen(
   }
 
   SettingsDetailFrame(
-    subtitle = nativeString("Manage installed skills and add trusted releases from ClawHub."),
+    subtitle = nativeString("Manage installed skills and add trusted releases from AuroHub."),
     route = SettingsRoute.Skills,
     onBack = onBack,
   ) {
     SettingsRefreshControls(isConnected, skillsState.refreshing, skillsState.errorText, viewModel::refreshSkills)
     val installedTabLabel = nativeString("Installed")
     val browseTabLabel = nativeString("Browse")
-    ClawSegmentedControl(
+    AuroSegmentedControl(
       options = listOf(installedTabLabel, browseTabLabel),
       selected = if (selectedTab == SkillsTab.Installed) installedTabLabel else browseTabLabel,
       onSelect = { selected ->
@@ -140,7 +140,7 @@ internal fun SkillsSettingsScreen(
     if (isConnected && !operatorAdminScopeAvailable) {
       SettingsMessagePanel(
         text = nativeString("Skill changes require operator.admin. Reconnect with an admin-capable gateway token."),
-        color = ClawTheme.colors.warning,
+        color = AuroTheme.colors.warning,
       )
     }
     when (selectedTab) {
@@ -163,29 +163,29 @@ internal fun SkillsSettingsScreen(
       }
 
       SkillsTab.Browse -> {
-        ClawHubSkillSearchPanel(
-          state = clawHubState,
+        AuroHubSkillSearchPanel(
+          state = auroHubState,
           installedSkills = skills,
-          query = clawHubQuery,
+          query = auroHubQuery,
           isConnected = isConnected,
-          methodsAvailable = clawHubMethodsAvailable,
+          methodsAvailable = auroHubMethodsAvailable,
           canManageSkills = canManageSkills,
-          onQueryChange = { clawHubQuery = it },
-          onSearch = { viewModel.searchClawHubSkills(clawHubQuery) },
-          onReviewInstall = viewModel::reviewClawHubSkillInstall,
-          onClearMessage = viewModel::clearClawHubSkillMessage,
+          onQueryChange = { auroHubQuery = it },
+          onSearch = { viewModel.searchAuroHubSkills(auroHubQuery) },
+          onReviewInstall = viewModel::reviewAuroHubSkillInstall,
+          onClearMessage = viewModel::clearAuroHubSkillMessage,
         )
       }
     }
   }
-  clawHubState.installReview?.let { review ->
-    ClawHubInstallReviewDialog(
+  auroHubState.installReview?.let { review ->
+    AuroHubInstallReviewDialog(
       review = review,
-      canInstall = canManageSkills && clawHubMethodsAvailable && review.slug !in clawHubState.installingSlugs,
-      onDismiss = viewModel::dismissClawHubSkillInstallReview,
+      canInstall = canManageSkills && auroHubMethodsAvailable && review.slug !in auroHubState.installingSlugs,
+      onDismiss = viewModel::dismissAuroHubSkillInstallReview,
       onInstall = {
-        viewModel.dismissClawHubSkillInstallReview()
-        viewModel.installClawHubSkill(review.slug, version = review.version)
+        viewModel.dismissAuroHubSkillInstallReview()
+        viewModel.installAuroHubSkill(review.slug, version = review.version)
       },
     )
   }
@@ -211,7 +211,7 @@ private fun SkillDetailSettingsScreen(
     onBack = onBack,
   ) {
     errorText?.let { error ->
-      SettingsMessagePanel(text = error.resolveNativeTextResource(), color = ClawTheme.colors.warning)
+      SettingsMessagePanel(text = error.resolveNativeTextResource(), color = AuroTheme.colors.warning)
     }
     skill?.let { summary ->
       SettingsMetricPanel(
@@ -244,22 +244,22 @@ private data class SkillReadinessSegment(
 private fun SkillsOverviewPanel(skills: List<GatewaySkillSummary>) {
   val segments =
     listOf(
-      SkillReadinessSegment(nativeString("Ready"), skills.count(::skillReady), ClawTheme.colors.success),
-      SkillReadinessSegment(nativeString("Needs Setup"), skills.count(::skillNeedsSetup), ClawTheme.colors.warning),
-      SkillReadinessSegment(nativeString("Off"), skills.count { it.disabled }, ClawTheme.colors.textSubtle),
+      SkillReadinessSegment(nativeString("Ready"), skills.count(::skillReady), AuroTheme.colors.success),
+      SkillReadinessSegment(nativeString("Needs Setup"), skills.count(::skillNeedsSetup), AuroTheme.colors.warning),
+      SkillReadinessSegment(nativeString("Off"), skills.count { it.disabled }, AuroTheme.colors.textSubtle),
     )
-  ClawPanel(contentPadding = PaddingValues(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+  AuroPanel(contentPadding = PaddingValues(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
     Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-      Text(text = skills.size.toString(), style = ClawTheme.type.display, color = ClawTheme.colors.text)
-      Text(text = nativeString("Installed"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+      Text(text = skills.size.toString(), style = AuroTheme.type.display, color = AuroTheme.colors.text)
+      Text(text = nativeString("Installed"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
     }
     Row(
       modifier =
         Modifier
           .fillMaxWidth()
           .height(6.dp)
-          .clip(RoundedCornerShape(ClawTheme.radii.pill))
-          .background(ClawTheme.colors.surfacePressed),
+          .clip(RoundedCornerShape(AuroTheme.radii.pill))
+          .background(AuroTheme.colors.surfacePressed),
     ) {
       segments.forEach { segment ->
         if (segment.count > 0) {
@@ -272,9 +272,9 @@ private fun SkillsOverviewPanel(skills: List<GatewaySkillSummary>) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(segment.color))
-            Text(text = segment.label, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1)
+            Text(text = segment.label, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1)
           }
-          Text(text = segment.count.toString(), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+          Text(text = segment.count.toString(), style = AuroTheme.type.section, color = AuroTheme.colors.text)
         }
       }
     }
@@ -294,14 +294,14 @@ private fun InstalledSkillsPane(
   onSkillClick: (GatewaySkillSummary) -> Unit,
   onSkillEnabledChange: (String, Boolean) -> Unit,
 ) {
-  ClawPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-    ClawTextField(value = query, onValueChange = onQueryChange, placeholder = nativeString("Search installed skills"))
+  AuroPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    AuroTextField(value = query, onValueChange = onQueryChange, placeholder = nativeString("Search installed skills"))
     Row(
       modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
       horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
       InstalledSkillFilter.entries.forEach { option ->
-        ClawPill(
+        AuroPill(
           text = installedSkillFilterLabel(option),
           selected = option == filter,
           onClick = { onFilterChange(option) },
@@ -322,7 +322,7 @@ private fun InstalledSkillsPane(
     }
 
     else -> {
-      ClawListPanel(items = visibleSkills) { skill ->
+      AuroListPanel(items = visibleSkills) { skill ->
         SkillListRow(
           skill = skill,
           canManageSkills = canManageSkills,
@@ -342,18 +342,18 @@ private fun SkillSwitchPanel(
   isMutating: Boolean,
   onSkillEnabledChange: (String, Boolean) -> Unit,
 ) {
-  ClawPanel {
+  AuroPanel {
     Row(
       modifier = Modifier.fillMaxWidth(),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(text = nativeString("Gateway switch"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+        Text(text = nativeString("Gateway switch"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
         Text(
           text = if (skill.disabled) nativeString("Disabled for all agents.") else nativeString("Enabled for eligible agents."),
-          style = ClawTheme.type.body,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.body,
+          color = AuroTheme.colors.textMuted,
         )
       }
       Switch(
@@ -401,14 +401,14 @@ private fun SkillListRow(
   onClick: () -> Unit,
   onSkillEnabledChange: (String, Boolean) -> Unit,
 ) {
-  ClawListItem(
+  AuroListItem(
     title = skill.name,
     subtitle = skillSubtitle(skill),
     modifier = Modifier.clickable(onClickLabel = nativeString("Open skill detail"), onClick = onClick),
-    leading = { ClawTextBadge(text = skill.emoji ?: badgeInitials(skill.name, fallback = "S")) },
+    leading = { AuroTextBadge(text = skill.emoji ?: badgeInitials(skill.name, fallback = "S")) },
     trailing = {
       Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        ClawStatusPill(text = skillStatusText(skill), status = skillStatus(skill))
+        AuroStatusPill(text = skillStatusText(skill), status = skillStatus(skill))
         Switch(
           checked = !skill.disabled,
           onCheckedChange = { onSkillEnabledChange(skill.skillKey, it) },
@@ -421,8 +421,8 @@ private fun SkillListRow(
 }
 
 @Composable
-private fun ClawHubSkillSearchPanel(
-  state: GatewayClawHubSkillSearchState,
+private fun AuroHubSkillSearchPanel(
+  state: GatewayAuroHubSkillSearchState,
   installedSkills: List<GatewaySkillSummary>,
   query: String,
   isConnected: Boolean,
@@ -430,21 +430,21 @@ private fun ClawHubSkillSearchPanel(
   canManageSkills: Boolean,
   onQueryChange: (String) -> Unit,
   onSearch: () -> Unit,
-  onReviewInstall: (GatewayClawHubSkillSummary) -> Unit,
+  onReviewInstall: (GatewayAuroHubSkillSummary) -> Unit,
   onClearMessage: () -> Unit,
 ) {
-  ClawPanel(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-    Text(text = nativeString("Find on ClawHub"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+  AuroPanel(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Text(text = nativeString("Find on AuroHub"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
     Text(
       text = nativeString("Search registry metadata. The Gateway verifies trust again before any download."),
-      style = ClawTheme.type.body,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.body,
+      color = AuroTheme.colors.textMuted,
     )
     if (isConnected && !methodsAvailable) {
       Text(
-        text = nativeString(CLAWHUB_SKILL_GATEWAY_UNAVAILABLE),
-        style = ClawTheme.type.body,
-        color = ClawTheme.colors.warning,
+        text = nativeString(AUROHUB_SKILL_GATEWAY_UNAVAILABLE),
+        style = AuroTheme.type.body,
+        color = AuroTheme.colors.warning,
       )
     }
     Row(
@@ -452,13 +452,13 @@ private fun ClawHubSkillSearchPanel(
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-      ClawTextField(
+      AuroTextField(
         value = query,
         onValueChange = onQueryChange,
-        placeholder = nativeString("Search ClawHub"),
+        placeholder = nativeString("Search AuroHub"),
         modifier = Modifier.weight(1f),
       )
-      ClawIconButton(
+      AuroIconButton(
         icon = Icons.Default.Search,
         contentDescription = if (state.searching) nativeString("Searching") else nativeString("Search"),
         onClick = onSearch,
@@ -467,30 +467,30 @@ private fun ClawHubSkillSearchPanel(
     }
   }
   if (state.errorText != null || state.messageText != null) {
-    ClawHubNoticeCard(
+    AuroHubNoticeCard(
       errorText = state.errorText,
       messageText = state.messageText,
       onDismiss = onClearMessage,
     )
   }
   if (state.results.isNotEmpty()) {
-    ClawListPanel(items = state.results) { skill ->
-      val installed = isClawHubSkillInstalled(installedSkills, skill)
+    AuroListPanel(items = state.results) { skill ->
+      val installed = isAuroHubSkillInstalled(installedSkills, skill)
       val subtitleParts =
         listOfNotNull(
           skill.summary,
           skill.reference,
           skill.version?.let { nativeString("Version \$it", it) },
           // An install-only row never opens a review dialog, so the warning has to show here.
-          nativeString("Not scanned by ClawHub").takeIf { skill.isUnscannedSource },
+          nativeString("Not scanned by AuroHub").takeIf { skill.isUnscannedSource },
         )
-      ClawListItem(
+      AuroListItem(
         title = skill.displayName,
         subtitle = subtitleParts.joinToString(" · "),
-        leading = { ClawTextBadge(text = badgeInitials(skill.displayName, fallback = "S")) },
+        leading = { AuroTextBadge(text = badgeInitials(skill.displayName, fallback = "S")) },
         trailing = {
           val reviewing = state.reviewingSlug == skill.reference
-          val installing = isClawHubSkillOperationActive(state.installingSlugs, skill.reference)
+          val installing = isAuroHubSkillOperationActive(state.installingSlugs, skill.reference)
           val canActOnResult =
             isConnected &&
               methodsAvailable &&
@@ -498,7 +498,7 @@ private fun ClawHubSkillSearchPanel(
               !reviewing &&
               !installing &&
               (skill.canReadDetails || canManageSkills)
-          ClawSecondaryButton(
+          AuroSecondaryButton(
             text =
               when {
                 installed -> nativeString("Installed")
@@ -524,7 +524,7 @@ private fun ClawHubSkillSearchPanel(
 }
 
 @Composable
-private fun ClawHubNoticeCard(
+private fun AuroHubNoticeCard(
   errorText: String?,
   messageText: String?,
   onDismiss: () -> Unit,
@@ -534,13 +534,13 @@ private fun ClawHubNoticeCard(
   val summary = rawText.substringBefore("\n\n").trim()
   val details = rawText.substringAfter("\n\n", missingDelimiterValue = "").trim().takeIf(String::isNotBlank)
   var detailsExpanded by rememberSaveable(rawText) { mutableStateOf(false) }
-  val accent = if (isError) ClawTheme.colors.danger else ClawTheme.colors.success
-  val background = if (isError) ClawTheme.colors.dangerSoft else ClawTheme.colors.successSoft
+  val accent = if (isError) AuroTheme.colors.danger else AuroTheme.colors.success
+  val background = if (isError) AuroTheme.colors.dangerSoft else AuroTheme.colors.successSoft
   val title = if (isError) nativeString("Blocked") else nativeString("Installed")
 
   Surface(
     modifier = Modifier.fillMaxWidth(),
-    shape = RoundedCornerShape(ClawTheme.radii.panel),
+    shape = RoundedCornerShape(AuroTheme.radii.panel),
     color = background,
     border = BorderStroke(1.dp, accent.copy(alpha = 0.45f)),
   ) {
@@ -551,32 +551,32 @@ private fun ClawHubNoticeCard(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
         Box(modifier = Modifier.size(8.dp).clip(CircleShape).background(accent))
-        Text(text = title, style = ClawTheme.type.section, color = ClawTheme.colors.text, modifier = Modifier.weight(1f))
+        Text(text = title, style = AuroTheme.type.section, color = AuroTheme.colors.text, modifier = Modifier.weight(1f))
       }
-      Text(text = summary, style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+      Text(text = summary, style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
       if (detailsExpanded && details != null) {
         Surface(
           modifier = Modifier.fillMaxWidth(),
-          shape = RoundedCornerShape(ClawTheme.radii.control),
-          color = ClawTheme.colors.surface.copy(alpha = 0.72f),
+          shape = RoundedCornerShape(AuroTheme.radii.control),
+          color = AuroTheme.colors.surface.copy(alpha = 0.72f),
         ) {
           Text(
             text = details,
             modifier = Modifier.padding(10.dp),
-            style = ClawTheme.type.mono,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.mono,
+            color = AuroTheme.colors.textMuted,
           )
         }
       }
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (details != null && !detailsExpanded) {
-          ClawSecondaryButton(
+          AuroSecondaryButton(
             text = nativeString("Review"),
             onClick = { detailsExpanded = true },
             modifier = Modifier.weight(1f),
           )
         }
-        ClawSecondaryButton(
+        AuroSecondaryButton(
           text = nativeString("Dismiss"),
           onClick = onDismiss,
           modifier = Modifier.weight(1f),
@@ -587,30 +587,30 @@ private fun ClawHubNoticeCard(
 }
 
 @Composable
-private fun ClawHubInstallReviewDialog(
-  review: GatewayClawHubInstallReview,
+private fun AuroHubInstallReviewDialog(
+  review: GatewayAuroHubInstallReview,
   canInstall: Boolean,
   onDismiss: () -> Unit,
   onInstall: () -> Unit,
 ) {
   AppConfirmationDialog(
-    title = nativeString("Review ClawHub skill"),
+    title = nativeString("Review AuroHub skill"),
     confirmLabel = nativeString("Verify and install"),
     onConfirm = onInstall,
     onDismiss = onDismiss,
     confirmEnabled = canInstall,
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = review.displayName, style = ClawTheme.type.section, color = ClawTheme.colors.text)
+        Text(text = review.displayName, style = AuroTheme.type.section, color = AuroTheme.colors.text)
         review.summary?.let {
-          Text(text = it, style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+          Text(text = it, style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
         }
         ReviewLine(label = nativeString("Version"), value = review.version)
         ReviewLine(label = nativeString("Publisher"), value = review.author)
         Text(
-          text = nativeString("The Gateway verifies this exact release with ClawHub before download. Review findings appear in the install result. Blocked releases or unavailable security verification prevent installation."),
-          style = ClawTheme.type.body,
-          color = ClawTheme.colors.textMuted,
+          text = nativeString("The Gateway verifies this exact release with AuroHub before download. Review findings appear in the install result. Blocked releases or unavailable security verification prevent installation."),
+          style = AuroTheme.type.body,
+          color = AuroTheme.colors.textMuted,
         )
       }
     },
@@ -623,8 +623,8 @@ private fun ReviewLine(
   value: String,
 ) {
   Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-    Text(text = label, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
-    Text(text = value, style = ClawTheme.type.body, color = ClawTheme.colors.text)
+    Text(text = label, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
+    Text(text = value, style = AuroTheme.type.body, color = AuroTheme.colors.text)
   }
 }
 
@@ -677,11 +677,11 @@ private fun skillStatusText(skill: GatewaySkillSummary): String =
     else -> nativeString("Ready")
   }
 
-private fun skillStatus(skill: GatewaySkillSummary): ClawStatus =
+private fun skillStatus(skill: GatewaySkillSummary): AuroStatus =
   when {
-    skill.disabled -> ClawStatus.Neutral
-    skillNeedsSetup(skill) -> ClawStatus.Warning
-    else -> ClawStatus.Success
+    skill.disabled -> AuroStatus.Neutral
+    skillNeedsSetup(skill) -> AuroStatus.Warning
+    else -> AuroStatus.Success
   }
 
 private fun skillSubtitle(skill: GatewaySkillSummary): String {

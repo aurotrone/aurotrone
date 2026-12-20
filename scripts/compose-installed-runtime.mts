@@ -6,7 +6,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { root as openRoot } from "@o/fs-safe/root";
+import { root as openRoot } from "@aurotrone/fs-safe/root";
 import * as tar from "tar/raw";
 import { collectNodeBootstrapDependencies } from "../src/gateway/worker-environments/node-bootstrap-dependencies.js";
 import { verifyInstalledRuntimeImageInputs } from "./lib/installed-runtime-image-inputs.mjs";

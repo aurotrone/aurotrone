@@ -1,4 +1,4 @@
-import { normalizeUniqueSingleOrTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueSingleOrTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { mergeDevicePairingRoles } from "./device-pairing-roles.js";
 import {
   loadDevicePairingStoreState,

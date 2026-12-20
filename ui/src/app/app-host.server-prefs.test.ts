@@ -78,12 +78,12 @@ describe("Aurotrone shell locale preferences", () => {
     expect(recordServerSelection).toHaveBeenLastCalledWith("custom", "ws://theme.test");
 
     state.configSnapshot = {
-      config: { ui: { prefs: { theme: "claw" } } },
-      hash: "theme-claw",
+      config: { ui: { prefs: { theme: "auro" } } },
+      hash: "theme-auro",
     };
     await shell.shellGateway.reconcileServerUiPrefs(runtimeConfig);
-    expect(recordServerSelection).toHaveBeenLastCalledWith("claw", "ws://theme.test");
-    expect(loadSettings().theme).toBe("claw");
+    expect(recordServerSelection).toHaveBeenLastCalledWith("auro", "ws://theme.test");
+    expect(loadSettings().theme).toBe("auro");
   });
 });
 

@@ -1,11 +1,11 @@
-import { mediaKindFromMime } from "@o/media-core/constants";
+import { mediaKindFromMime } from "@aurotrone/media-core/constants";
 import {
   asFiniteNumber,
   asNonNegativeFiniteNumber,
-} from "@o/normalization-core/number-coercion";
-import { asOptionalRecord, readStringField } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { parseAgentSessionKeyParts } from "@o/session-url-contract";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { parseAgentSessionKeyParts } from "@aurotrone/session-url-contract";
 import { stripInboundMetadata } from "../../../../src/auto-reply/reply/strip-inbound-meta.js";
 import { stripUserEnvelopeForDisplay } from "../../../../src/auto-reply/reply/user-envelope-display.js";
 import {
@@ -21,7 +21,7 @@ import {
 } from "../../../../src/chat/tool-content.js";
 import { projectChatWorkContextForDisplay } from "../../../../src/chat/work-context.js";
 import { splitMediaOutput } from "../../../../src/media/parse-output.js";
-import { readClawHubRecommendation } from "../../../../src/shared/clawhub-recommendations.js";
+import { readAuroHubRecommendation } from "../../../../src/shared/aurohub-recommendations.js";
 import { readPluginInlineViewBlock } from "../../../../src/shared/plugin-inline-view.js";
 import { readTemplatePluginInstallNotice } from "../../../../src/shared/template-install-notice.js";
 import { readWidgetInputPreview } from "../../../../src/shared/widget-input-preview.js";
@@ -556,8 +556,8 @@ export function normalizeMessage(message: unknown): NormalizedMessage {
         const receipt = isAssistantMessage ? readTemplatePluginInstallNotice(item) : undefined;
         return receipt ? [receipt] : [];
       }
-      if (type === "clawhub") {
-        const recommendation = isAssistantMessage ? readClawHubRecommendation(item) : null;
+      if (type === "aurohub") {
+        const recommendation = isAssistantMessage ? readAuroHubRecommendation(item) : null;
         return recommendation ? [recommendation] : [];
       }
       const text = readStringField(item, "text");

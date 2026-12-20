@@ -2,7 +2,7 @@ import {
   asSafeIntegerInRange,
   MAX_DATE_TIMESTAMP_MS,
   parseStrictNonNegativeInteger,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { resolveDefaultCronStaggerMs } from "../../scripts/lib/cron-stagger.mjs";
 import type { CronSchedule } from "./types.js";
 

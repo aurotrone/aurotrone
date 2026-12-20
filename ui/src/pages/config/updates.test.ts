@@ -960,7 +960,7 @@ describe("renderUpdates", () => {
               status === "fallback"
                 ? {
                     status,
-                    fallbackUrl: "https://github.com/o/o/issues/new?title=update",
+                    fallbackUrl: "https://github.com/aurotrone/aurotrone/issues/new?title=update",
                     message: "gh is not authenticated",
                   }
                 : { status, message: "GitHub issue submission may have completed." },

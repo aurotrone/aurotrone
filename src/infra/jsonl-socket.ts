@@ -1,8 +1,8 @@
 import { addAbortListener } from "node:events";
 import net from "node:net";
 import { clearTimeout as clearNodeTimeout, setTimeout as setNodeTimeout } from "node:timers";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 
 const JSONL_SOCKET_MAX_LINE_BYTES = 16 * 1024 * 1024;
 

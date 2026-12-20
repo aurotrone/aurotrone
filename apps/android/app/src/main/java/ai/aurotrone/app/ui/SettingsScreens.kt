@@ -52,22 +52,22 @@ import ai.o.app.photoReadPermissionsForRequest
 import ai.o.app.reconcileRestoredAction
 import ai.o.app.setAppLanguage
 import ai.o.app.ui.chat.isOnDeviceDictationAvailable
-import ai.o.app.ui.design.ClawAgentAvatar
-import ai.o.app.ui.design.ClawIconBadge
-import ai.o.app.ui.design.ClawListItem
-import ai.o.app.ui.design.ClawListPanel
-import ai.o.app.ui.design.ClawPanel
-import ai.o.app.ui.design.ClawPlainIconButton
-import ai.o.app.ui.design.ClawPrimaryButton
-import ai.o.app.ui.design.ClawScaffold
-import ai.o.app.ui.design.ClawSecondaryButton
-import ai.o.app.ui.design.ClawSegmentedControl
-import ai.o.app.ui.design.ClawSeparatedColumn
-import ai.o.app.ui.design.ClawStatus
-import ai.o.app.ui.design.ClawStatusPill
-import ai.o.app.ui.design.ClawTextBadge
-import ai.o.app.ui.design.ClawTextField
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroAgentAvatar
+import ai.o.app.ui.design.AuroIconBadge
+import ai.o.app.ui.design.AuroListItem
+import ai.o.app.ui.design.AuroListPanel
+import ai.o.app.ui.design.AuroPanel
+import ai.o.app.ui.design.AuroPlainIconButton
+import ai.o.app.ui.design.AuroPrimaryButton
+import ai.o.app.ui.design.AuroScaffold
+import ai.o.app.ui.design.AuroSecondaryButton
+import ai.o.app.ui.design.AuroSegmentedControl
+import ai.o.app.ui.design.AuroSeparatedColumn
+import ai.o.app.ui.design.AuroStatus
+import ai.o.app.ui.design.AuroStatusPill
+import ai.o.app.ui.design.AuroTextBadge
+import ai.o.app.ui.design.AuroTextField
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.OMascot
 import ai.o.app.ui.design.TalkWaveform
 import ai.o.app.ui.design.TalkWaveformPhase
@@ -242,7 +242,7 @@ private fun UsageSettingsScreen(
           ),
       )
       if (usageSummary.providers.isNotEmpty()) {
-        ClawListPanel(items = usageSummary.providers) { provider ->
+        AuroListPanel(items = usageSummary.providers) { provider ->
           UsageProviderListRow(provider = provider)
         }
       } else if (usageState.errorText == null) {
@@ -287,7 +287,7 @@ private fun CronJobsSettingsScreen(
     route = SettingsRoute.CronJobs,
     onBack = onBack,
     trailingAction = {
-      ClawPlainIconButton(
+      AuroPlainIconButton(
         icon = Icons.Default.Refresh,
         contentDescription = if (cronRefreshing) nativeString("Refreshing") else nativeString("Refresh"),
         onClick = viewModel::refreshCronJobs,
@@ -303,14 +303,14 @@ private fun CronJobsSettingsScreen(
           SettingsMetric(nativeString("Next Wake"), formatCronWake(cronStatus.nextWakeAtMs)),
         ),
     )
-    ClawTextField(
+    AuroTextField(
       value = query,
       onValueChange = { query = it },
       placeholder = nativeString("Search automations"),
       label = nativeString("Search"),
       enabled = isConnected,
     )
-    ClawSegmentedControl(
+    AuroSegmentedControl(
       options = CronJobsListFilter.entries,
       selected = filter,
       onSelect = { filterName = it.name },
@@ -320,11 +320,11 @@ private fun CronJobsSettingsScreen(
     )
     Text(
       text = nativeString("Open an automation to inspect its configuration and run history. Admin-scoped connections can also run, edit, enable, disable, or delete it."),
-      style = ClawTheme.type.caption,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.caption,
+      color = AuroTheme.colors.textMuted,
     )
     cronErrorText?.let { errorText ->
-      SettingsMessagePanel(text = errorText, color = ClawTheme.colors.warning)
+      SettingsMessagePanel(text = errorText, color = AuroTheme.colors.warning)
     }
     when {
       !isConnected -> {
@@ -343,7 +343,7 @@ private fun CronJobsSettingsScreen(
       }
 
       else -> {
-        ClawListPanel(items = visibleJobs) { job ->
+        AuroListPanel(items = visibleJobs) { job ->
           CronJobListRow(job = job, onClick = { selectedJobId = job.id })
         }
       }
@@ -353,12 +353,12 @@ private fun CronJobsSettingsScreen(
 
 @Composable
 private fun CronSummaryStrip(rows: List<SettingsMetric>) {
-  ClawPanel {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xs)) {
+  AuroPanel {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xs)) {
       rows.forEach { row ->
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-          Text(text = row.title, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1)
-          Text(text = row.value, style = ClawTheme.type.label, color = ClawTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          Text(text = row.title, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1)
+          Text(text = row.value, style = AuroTheme.type.label, color = AuroTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
       }
     }
@@ -462,7 +462,7 @@ private fun CronJobDetailSettingsScreen(
     route = SettingsRoute.CronJobs,
     onBack = ::leaveDetail,
   ) {
-    ClawSecondaryButton(
+    AuroSecondaryButton(
       text = if (loading) nativeString("Refreshing") else nativeString("Refresh"),
       onClick = { viewModel.loadCronJobDetail(jobId) },
       enabled =
@@ -482,7 +482,7 @@ private fun CronJobDetailSettingsScreen(
       }
 
       errorText != null -> {
-        SettingsMessagePanel(text = errorText.resolveNativeTextResource(), color = ClawTheme.colors.warning)
+        SettingsMessagePanel(text = errorText.resolveNativeTextResource(), color = AuroTheme.colors.warning)
       }
 
       current == null -> {
@@ -554,7 +554,7 @@ private fun AgentsSettingsScreen(
       }
 
       else -> {
-        ClawListPanel(items = agents) { agent ->
+        AuroListPanel(items = agents) { agent ->
           AgentListRow(agent = agent, isDefault = agent.id == defaultAgentId)
         }
       }
@@ -585,14 +585,14 @@ private fun ApprovalsSettingsScreen(
           SettingsMetric(nativeString("Active Runs"), pendingRunCount.toString()),
         ),
     )
-    ClawSecondaryButton(
+    AuroSecondaryButton(
       text = if (inbox.refreshing) nativeString("Refreshing") else nativeString("Refresh"),
       onClick = viewModel::refreshExecApprovals,
       enabled = isConnected && !inbox.refreshing,
       modifier = Modifier.fillMaxWidth(),
     )
     inbox.errorText?.let { errorText ->
-      SettingsMessagePanel(text = gatewayExecApprovalTextForDisplay(errorText), color = ClawTheme.colors.warning)
+      SettingsMessagePanel(text = gatewayExecApprovalTextForDisplay(errorText), color = AuroTheme.colors.warning)
     }
     // The inbox publishes terminal notices with their cards retired in the same snapshot.
     // Keep the banner independent of remaining cards until the user dismisses it.
@@ -610,16 +610,16 @@ private fun ApprovalsSettingsScreen(
         text = nativeString("Approval requests will appear here while this phone is connected."),
       )
     } else {
-      Column(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
+      Column(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
         inbox.approvals.forEach { approval ->
           ExecApprovalCard(approval = approval, onResolve = viewModel::resolveExecApproval)
         }
       }
     }
     if (pendingToolCalls.isNotEmpty()) {
-      Text(text = nativeString("Thread activity"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
-      Text(text = nativeString("Chat tool calls waiting in the active thread remain visible here."), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
-      ClawListPanel(items = pendingToolCalls) { toolCall ->
+      Text(text = nativeString("Thread activity"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
+      Text(text = nativeString("Chat tool calls waiting in the active thread remain visible here."), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
+      AuroListPanel(items = pendingToolCalls) { toolCall ->
         ApprovalListRow(toolCall = toolCall)
       }
     }
@@ -635,9 +635,9 @@ private fun ProfileSettingsScreen(
   var draft by remember(displayName) { mutableStateOf(displayName.ifBlank { "Aurotrone" }) }
 
   SettingsDetailFrame(subtitle = nativeString("How this phone appears to O."), route = SettingsRoute.Profile, onBack = onBack) {
-    ClawPanel(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-      ClawTextField(value = draft, onValueChange = { draft = it }, placeholder = nativeString("Device name"))
-      ClawPrimaryButton(text = nativeString("Save Profile"), onClick = { viewModel.setDisplayName(draft) }, enabled = draft.isNotBlank())
+    AuroPanel(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+      AuroTextField(value = draft, onValueChange = { draft = it }, placeholder = nativeString("Device name"))
+      AuroPrimaryButton(text = nativeString("Save Profile"), onClick = { viewModel.setDisplayName(draft) }, enabled = draft.isNotBlank())
     }
   }
 }
@@ -696,8 +696,8 @@ private fun VoiceSettingsScreen(
   }
 
   SettingsDetailFrame(subtitle = nativeString("Configure wake words, talk, and playback."), route = SettingsRoute.Voice, onBack = onBack) {
-    Column(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-      Text(text = nativeString("Voice Wake"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+    Column(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+      Text(text = nativeString("Voice Wake"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
       SettingsTogglePanel(
         rows =
           listOf(
@@ -725,12 +725,12 @@ private fun VoiceSettingsScreen(
         statusText = voiceWakeStatusText,
         ready = voiceWakeIsListening,
       )
-      ClawPanel(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-        Text(text = nativeString("Wake words"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+      AuroPanel(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+        Text(text = nativeString("Wake words"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
         Text(
           text = nativeString("Add one wake word or phrase per field. Then say one before your command."),
-          style = ClawTheme.type.body,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.body,
+          color = AuroTheme.colors.textMuted,
         )
         wakeWordDrafts.forEachIndexed { index, value ->
           Row(
@@ -738,7 +738,7 @@ private fun VoiceSettingsScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
           ) {
-            ClawTextField(
+            AuroTextField(
               value = value,
               onValueChange = { updated ->
                 wakeWordDrafts = wakeWordDrafts.toMutableList().also { it[index] = updated }
@@ -748,7 +748,7 @@ private fun VoiceSettingsScreen(
               modifier = Modifier.weight(1f),
             )
             if (voiceWakeAvailable && !voiceWakeWordsSaving && wakeWordDrafts.size > 1) {
-              ClawPlainIconButton(
+              AuroPlainIconButton(
                 icon = Icons.Default.Delete,
                 contentDescription = nativeString("Remove wake phrase"),
                 onClick = {
@@ -758,26 +758,26 @@ private fun VoiceSettingsScreen(
             }
           }
         }
-        ClawSecondaryButton(
+        AuroSecondaryButton(
           text = nativeString("Add wake phrase"),
           onClick = { wakeWordDrafts = wakeWordDrafts + "" },
           enabled = voiceWakeAvailable && !voiceWakeWordsSaving && wakeWordDrafts.size < VoiceWakePreferences.maxWords,
           icon = Icons.Default.Add,
           modifier = Modifier.fillMaxWidth(),
         )
-        ClawSecondaryButton(
+        AuroSecondaryButton(
           text = if (voiceWakeWordsSaving) nativeString("Saving…") else nativeString("Save wake words"),
           onClick = { viewModel.setVoiceWakeWords(wakeWordDrafts) },
           enabled = voiceWakeAvailable && isConnected && !voiceWakeWordsSaving && wakeWordDrafts.any(String::isNotBlank),
           modifier = Modifier.fillMaxWidth(),
         )
         (voiceWakeWordsNoticeText ?: if (!isConnected) nativeString("Connect to a Gateway to save wake words") else null)?.let { notice ->
-          Text(text = notice, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+          Text(text = notice, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
         }
       }
-      Text(text = nativeString("Talk Provider Setup"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+      Text(text = nativeString("Talk Provider Setup"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
       VoiceSetupReadinessRow(title = nativeString("Realtime Talk"), state = talkSetupReadiness.realtimeTalk, icon = Icons.Default.GraphicEq)
-      Text(text = nativeString("Status chimes"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+      Text(text = nativeString("Status chimes"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
       SettingsTogglePanel(
         rows =
           TalkChime.entries.map { cue ->
@@ -798,7 +798,7 @@ private fun VoiceSettingsScreen(
             )
           },
       )
-      Text(text = nativeString("Microphone"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+      Text(text = nativeString("Microphone"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
       VoiceSetupActionRow(
         title = nativeString("Dictation"),
         subtitle =
@@ -817,8 +817,8 @@ private fun VoiceSettingsScreen(
         preferencePending = audioInputDevicePending,
         onSelect = viewModel::setPreferredAudioInputDevice,
       )
-      Text(text = nativeString("Audio Test"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
-      Text(text = nativeString("Check that Aurotrone can speak clearly on this phone."), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+      Text(text = nativeString("Audio Test"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
+      Text(text = nativeString("Check that Aurotrone can speak clearly on this phone."), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
       SettingsWaveformPanel(active = speakerEnabled, onClick = ::playVoiceSetupTone)
       VoiceSetupActionRow(
         title = if (speakerEnabled) nativeString("Mute speaker") else nativeString("Enable speaker"),
@@ -828,7 +828,7 @@ private fun VoiceSettingsScreen(
         ready = speakerEnabled,
         onClick = { viewModel.setSpeakerEnabled(!speakerEnabled) },
       )
-      ClawPrimaryButton(text = nativeString("Done"), onClick = onBack, modifier = Modifier.fillMaxWidth(), icon = Icons.Default.GraphicEq)
+      AuroPrimaryButton(text = nativeString("Done"), onClick = onBack, modifier = Modifier.fillMaxWidth(), icon = Icons.Default.GraphicEq)
     }
   }
 }
@@ -843,7 +843,7 @@ private fun AudioInputDevicePanel(
   val preferredAvailable = devices.any { it.key == preferredDeviceKey }
   val unavailablePreferredDevice =
     preferredDeviceKey?.takeUnless { preferredAvailable }?.let(::audioInputDeviceOptionFromKey)
-  ClawPanel(
+  AuroPanel(
     modifier = Modifier.selectableGroup(),
     verticalArrangement = Arrangement.spacedBy(4.dp),
   ) {
@@ -860,7 +860,7 @@ private fun AudioInputDevicePanel(
       onClick = { onSelect(null) },
     )
     unavailablePreferredDevice?.let { device ->
-      HorizontalDivider(color = ClawTheme.colors.border)
+      HorizontalDivider(color = AuroTheme.colors.border)
       AudioInputDeviceRow(
         title = device.productName.ifBlank { nativeString("Preferred microphone") },
         subtitle = nativeString("Unavailable"),
@@ -870,7 +870,7 @@ private fun AudioInputDevicePanel(
       )
     }
     devices.forEach { device ->
-      HorizontalDivider(color = ClawTheme.colors.border)
+      HorizontalDivider(color = AuroTheme.colors.border)
       val typeLabel = audioInputDeviceTypeLabel(device.type)
       AudioInputDeviceRow(
         title = device.productName.ifBlank { typeLabel },
@@ -891,7 +891,7 @@ private fun AudioInputDeviceRow(
   pending: Boolean,
   onClick: (() -> Unit)?,
 ) {
-  ClawListItem(
+  AuroListItem(
     title = title,
     subtitle = subtitle,
     metadata = nativeString("Next session").takeIf { pending },
@@ -902,7 +902,7 @@ private fun AudioInputDeviceRow(
         role = Role.RadioButton,
         onClick = onClick ?: {},
       ),
-    leading = { ClawIconBadge(Icons.Default.Mic) },
+    leading = { AuroIconBadge(Icons.Default.Mic) },
     trailing = if (selected) ({ Box(Modifier.clearAndSetSemantics {}) { SettingsSelectionCheck() } }) else null,
   )
 }
@@ -955,35 +955,35 @@ private fun VoiceSetupActionRow(
     onClick = onClick ?: {},
     enabled = onClick != null,
     modifier = rowModifier,
-    shape = RoundedCornerShape(ClawTheme.radii.panel),
-    color = ClawTheme.colors.surface,
-    contentColor = ClawTheme.colors.text,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    shape = RoundedCornerShape(AuroTheme.radii.panel),
+    color = AuroTheme.colors.surface,
+    contentColor = AuroTheme.colors.text,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
-    ClawListItem(
+    AuroListItem(
       title = title,
       subtitle = subtitle,
-      modifier = Modifier.padding(horizontal = ClawTheme.spacing.xs),
+      modifier = Modifier.padding(horizontal = AuroTheme.spacing.xs),
       leading = {
-        ClawIconBadge(
+        AuroIconBadge(
           icon = icon,
-          size = ClawTheme.spacing.iconSlot,
-          iconSize = ClawTheme.spacing.icon,
-          color = ClawTheme.colors.canvas,
-          borderColor = ClawTheme.colors.borderStrong,
+          size = AuroTheme.spacing.iconSlot,
+          iconSize = AuroTheme.spacing.icon,
+          color = AuroTheme.colors.canvas,
+          borderColor = AuroTheme.colors.borderStrong,
         )
       },
       trailing = {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
           Box(
             modifier =
               Modifier
                 .size(6.dp)
-                .background(if (ready) ClawTheme.colors.success else ClawTheme.colors.textSubtle, CircleShape),
+                .background(if (ready) AuroTheme.colors.success else AuroTheme.colors.textSubtle, CircleShape),
           )
-          Text(text = statusText, style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+          Text(text = statusText, style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
           if (onClick != null) {
-            Icon(imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, modifier = Modifier.size(16.dp), tint = ClawTheme.colors.textMuted)
+            Icon(imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, modifier = Modifier.size(16.dp), tint = AuroTheme.colors.textMuted)
           }
         }
       },
@@ -999,17 +999,17 @@ private fun SettingsWaveformPanel(
   Surface(
     onClick = onClick,
     modifier = Modifier.fillMaxWidth().height(64.dp),
-    shape = RoundedCornerShape(ClawTheme.radii.panel),
-    color = ClawTheme.colors.surface,
-    contentColor = ClawTheme.colors.text,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    shape = RoundedCornerShape(AuroTheme.radii.panel),
+    color = AuroTheme.colors.surface,
+    contentColor = AuroTheme.colors.text,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     Row(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = ClawTheme.spacing.sm),
+      modifier = Modifier.fillMaxWidth().padding(horizontal = AuroTheme.spacing.sm),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+      horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
     ) {
-      Icon(imageVector = Icons.Default.PlayArrow, contentDescription = nativeString("Play audio"), modifier = Modifier.size(ClawTheme.spacing.icon), tint = ClawTheme.colors.text)
+      Icon(imageVector = Icons.Default.PlayArrow, contentDescription = nativeString("Play audio"), modifier = Modifier.size(AuroTheme.spacing.icon), tint = AuroTheme.colors.text)
       // Thinking is the preview phase: no capture runs on this screen, so the
       // synthetic swell demonstrates the animation without touching the mic.
       TalkWaveform(
@@ -1122,7 +1122,7 @@ private fun NotificationSettingsScreen(
         ),
     )
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      ClawSecondaryButton(
+      AuroSecondaryButton(
         text = if (listenerEnabled) nativeString("Check Access") else nativeString("Open System Access"),
         onClick = {
           openNotificationListenerSettings(context)
@@ -1130,9 +1130,9 @@ private fun NotificationSettingsScreen(
         modifier = Modifier.weight(1f),
       )
     }
-    ClawPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-      Text(text = nativeString("Forwarding Mode"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
-      ClawSegmentedControl(
+    AuroPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Text(text = nativeString("Forwarding Mode"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
+      AuroSegmentedControl(
         options = listOf(NotificationPackageFilterMode.Blocklist, NotificationPackageFilterMode.Allowlist),
         selected = mode,
         onSelect = viewModel::setNotificationForwardingMode,
@@ -1178,12 +1178,12 @@ private fun NotificationDestinationPanel(
   val mainThread = nativeString("Main thread")
   val selectedTitle =
     selectedKey?.let { key -> sessions.firstOrNull { it.key == key }?.let { sessionPresentationTitle(it) { mainThread } } ?: key }
-  ClawPanel(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-    Text(text = nativeString("Send Alerts To"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
-    Text(text = selectedTitle ?: mainThread, style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+  AuroPanel(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+    Text(text = nativeString("Send Alerts To"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
+    Text(text = selectedTitle ?: mainThread, style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
       Box(modifier = Modifier.weight(1f)) {
-        ClawSecondaryButton(
+        AuroSecondaryButton(
           text = nativeString("Choose Thread"),
           onClick = { expanded = true },
           modifier = Modifier.fillMaxWidth(),
@@ -1202,7 +1202,7 @@ private fun NotificationDestinationPanel(
         )
       }
       if (selectedKey != null) {
-        ClawSecondaryButton(text = nativeString("Use Main Thread"), onClick = { onSelectedKeyChange(null) }, modifier = Modifier.weight(1f))
+        AuroSecondaryButton(text = nativeString("Use Main Thread"), onClick = { onSelectedKeyChange(null) }, modifier = Modifier.weight(1f))
       }
     }
   }
@@ -1222,20 +1222,20 @@ private fun NotificationPackagePickerPanel(
   onPackageSelectionChange: (String, Boolean) -> Unit,
 ) {
   val visibleApps = apps.take(NOTIFICATION_PICKER_RESULT_LIMIT)
-  ClawPanel(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-    Text(text = nativeString("App Filter"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+  AuroPanel(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+    Text(text = nativeString("App Filter"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
     Text(
       text = notificationPackageSelectionSummary(mode = mode, selectedCount = selectedPackages.size),
-      style = ClawTheme.type.body,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.body,
+      color = AuroTheme.colors.textMuted,
     )
-    ClawSecondaryButton(
+    AuroSecondaryButton(
       text = if (expanded) nativeString("Close App Picker") else nativeString("Open App Picker"),
       onClick = { onExpandedChange(!expanded) },
       modifier = Modifier.fillMaxWidth(),
     )
     if (expanded) {
-      ClawTextField(value = search, onValueChange = onSearchChange, placeholder = nativeString("Search apps"))
+      AuroTextField(value = search, onValueChange = onSearchChange, placeholder = nativeString("Search apps"))
       SettingsToggleListRow(
         SettingsToggleRow(
           title = nativeString("Show System Apps"),
@@ -1246,9 +1246,9 @@ private fun NotificationPackagePickerPanel(
         ),
       )
       if (visibleApps.isEmpty()) {
-        Text(text = nativeString("No matching apps."), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+        Text(text = nativeString("No matching apps."), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
       } else {
-        ClawSeparatedColumn(items = visibleApps) { app ->
+        AuroSeparatedColumn(items = visibleApps) { app ->
           NotificationPackageAppRow(
             app = app,
             selected = selectedPackages.contains(app.packageName),
@@ -1258,8 +1258,8 @@ private fun NotificationPackagePickerPanel(
         if (apps.size > visibleApps.size) {
           Text(
             text = nativeString("Showing \${visibleApps.size} of \${apps.size}. Refine search for more.", visibleApps.size, apps.size),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
         }
       }
@@ -1277,25 +1277,25 @@ private fun NotificationPackageAppRow(
     modifier =
       Modifier
         .fillMaxWidth()
-        .heightIn(min = ClawTheme.spacing.row)
+        .heightIn(min = AuroTheme.spacing.row)
         .toggleable(value = selected, role = Role.Switch, onValueChange = onSelectedChange)
         .padding(vertical = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+    horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
   ) {
-    ClawTextBadge(text = notificationAppBadge(app.label), modifier = Modifier.clearAndSetSemantics {})
+    AuroTextBadge(text = notificationAppBadge(app.label), modifier = Modifier.clearAndSetSemantics {})
     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
       Text(
         text = app.label,
-        style = ClawTheme.type.body,
-        color = ClawTheme.colors.text,
+        style = AuroTheme.type.body,
+        color = AuroTheme.colors.text,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
       Text(
         text = app.packageName,
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
@@ -1519,9 +1519,9 @@ private fun PhoneCapabilitiesScreen(
     if (SensitiveFeatureConfig.accessibilityControlEnabled) {
       FlavorPhoneCapabilitiesSettings(viewModel)
     }
-    ClawPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-      Text(text = nativeString("Location"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
-      ClawSegmentedControl(
+    AuroPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Text(text = nativeString("Location"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
+      AuroSegmentedControl(
         options = locationModeOptions(backgroundLocationAvailable),
         selected = locationMode,
         onSelect = ::setLocationAccess,
@@ -1530,8 +1530,8 @@ private fun PhoneCapabilitiesScreen(
       if (backgroundLocationAvailable) {
         Text(
           text = nativeString("Always allows requested location checks while Aurotrone is in the background; Android shows this in the persistent node notification."),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
         )
       }
     }
@@ -1595,7 +1595,7 @@ private fun InstalledAppsDisclosureDialog(
     dismissLabel = nativeString("Not Now"),
     onConfirm = onAgree,
     text = {
-      Column(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
+      Column(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
         Text(
           nativeString("Aurotrone collects and sends the names, package IDs, and status of apps visible on this phone when your paired Aurotrone Gateway asks for them. This lets your assistant answer questions and take actions using installed apps."),
         )
@@ -1723,8 +1723,8 @@ private fun GatewaySettingsScreen(
       text = {
         Text(
           gatewaySettingsSetupResetConfirmationText(),
-          style = ClawTheme.type.body,
-          color = ClawTheme.colors.text,
+          style = AuroTheme.type.body,
+          color = AuroTheme.colors.text,
         )
       },
       actions = {
@@ -1740,7 +1740,7 @@ private fun GatewaySettingsScreen(
           Text(nativeString("Replace setup"))
         }
       },
-      containerColor = ClawTheme.colors.surface,
+      containerColor = AuroTheme.colors.surface,
     )
   }
 
@@ -1753,8 +1753,8 @@ private fun GatewaySettingsScreen(
       title = nativeString("Rename gateway"),
       text = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-          Text(entry.address, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
-          ClawTextField(
+          Text(entry.address, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
+          AuroTextField(
             value = name,
             onValueChange = {
               name = it
@@ -1767,11 +1767,11 @@ private fun GatewaySettingsScreen(
           )
           Text(
             nativeString("Only on this phone. Leave empty to use the default name."),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
           if (failed) {
-            Text(nativeString("Could not save the name. Try again."), color = ClawTheme.colors.danger)
+            Text(nativeString("Could not save the name. Try again."), color = AuroTheme.colors.danger)
           }
         }
       },
@@ -1788,7 +1788,7 @@ private fun GatewaySettingsScreen(
           },
         ) { Text(nativeString("Save")) }
       },
-      containerColor = ClawTheme.colors.surface,
+      containerColor = AuroTheme.colors.surface,
     )
   }
 
@@ -1817,7 +1817,7 @@ private fun GatewaySettingsScreen(
           Text(nativeString("Forget"))
         }
       },
-      containerColor = ClawTheme.colors.surface,
+      containerColor = AuroTheme.colors.surface,
     )
   }
 
@@ -1857,7 +1857,7 @@ private fun GatewaySettingsScreen(
     route = SettingsRoute.Gateway,
     onBack = onBack,
     trailingAction = {
-      ClawPlainIconButton(
+      AuroPlainIconButton(
         icon = Icons.Default.QrCode2,
         contentDescription = nativeString("Scan QR"),
         onClick = viewModel::openGatewayAddition,
@@ -1874,7 +1874,7 @@ private fun GatewaySettingsScreen(
     )
     // First-run hero: no paired gateways yet, so pairing is the primary action.
     if (gatewayShowsScanHero(pairedGateways.size)) {
-      ClawPrimaryButton(
+      AuroPrimaryButton(
         text = nativeString("Scan QR to Pair"),
         onClick = viewModel::openGatewayAddition,
         modifier = Modifier.fillMaxWidth(),
@@ -1891,8 +1891,8 @@ private fun GatewaySettingsScreen(
     gatewayConnectionDisplay.problem?.takeIf { it.isNetworkFailure }?.let { problem ->
       Text(
         text = recoveryGatewayAuthDetail(problem),
-        style = ClawTheme.type.body,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.body,
+        color = AuroTheme.colors.textMuted,
       )
       gatewayNetworkRecoveryHelpUrl(problem)?.let { url ->
         TextButton(onClick = { uriHandler.openUri(url) }) {
@@ -1905,22 +1905,22 @@ private fun GatewaySettingsScreen(
       horizontalArrangement = Arrangement.spacedBy(8.dp),
       verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-      ClawPrimaryButton(text = nativeString("Reconnect"), onClick = viewModel::refreshGatewayConnection, modifier = Modifier.weight(1f))
-      ClawSecondaryButton(text = nativeString("Disconnect"), onClick = viewModel::disconnect, modifier = Modifier.weight(1f))
+      AuroPrimaryButton(text = nativeString("Reconnect"), onClick = viewModel::refreshGatewayConnection, modifier = Modifier.weight(1f))
+      AuroSecondaryButton(text = nativeString("Disconnect"), onClick = viewModel::disconnect, modifier = Modifier.weight(1f))
     }
-    ClawPanel(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-      Text(text = nativeString("Gateways"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+    AuroPanel(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      Text(text = nativeString("Gateways"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
       if (pairedGateways.isEmpty()) {
-        Text(text = nativeString("No paired gateways."), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+        Text(text = nativeString("No paired gateways."), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
       } else {
         pairedGateways.forEachIndexed { index, entry ->
-          if (index > 0) HorizontalDivider(color = ClawTheme.colors.border)
-          ClawListItem(
+          if (index > 0) HorizontalDivider(color = AuroTheme.colors.border)
+          AuroListItem(
             title = entry.displayName,
             subtitle = entry.address,
             maxLines = 2,
             leading = {
-              ClawIconBadge(if (entry.stableId == activeGatewayStableId) Icons.Default.Check else Icons.Default.Cloud)
+              AuroIconBadge(if (entry.stableId == activeGatewayStableId) Icons.Default.Check else Icons.Default.Cloud)
             },
             trailing = {
               Switch(
@@ -1941,8 +1941,8 @@ private fun GatewaySettingsScreen(
           )
           Text(
             if (viewModel.hasGatewayProxyCredentials(entry.stableId)) nativeString("Proxy authentication: HTTP Basic") else nativeString("Proxy authentication: None"),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
           FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             TextButton(onClick = {
@@ -1956,7 +1956,7 @@ private fun GatewaySettingsScreen(
       }
     }
     if (!gatewayShowsScanHero(pairedGateways.size)) {
-      ClawSecondaryButton(
+      AuroSecondaryButton(
         text = nativeString("Add Gateway"),
         onClick = viewModel::openGatewayAddition,
         modifier = Modifier.fillMaxWidth(),
@@ -1965,8 +1965,8 @@ private fun GatewaySettingsScreen(
     }
     Text(
       text = nativeString("Scan or paste a setup code to add another gateway."),
-      style = ClawTheme.type.body,
-      color = ClawTheme.colors.textMuted,
+      style = AuroTheme.type.body,
+      color = AuroTheme.colors.textMuted,
     )
     SettingsDisclosureButton(text = nativeString("Discovered"), expanded = showDiscovery, onClick = { showDiscovery = !showDiscovery })
     if (showDiscovery) {
@@ -1974,21 +1974,21 @@ private fun GatewaySettingsScreen(
         val discovery = viewModel.startGatewayDiscovery()
         onDispose { discovery.cancel() }
       }
-      ClawPanel(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
+      AuroPanel(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
         if (discoveredGateways.isEmpty()) {
           Text(
             text = nativeString("No gateways found yet. Use manual setup if discovery is blocked."),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
         } else {
           discoveredGateways.forEachIndexed { index, endpoint ->
-            if (index > 0) HorizontalDivider(color = ClawTheme.colors.border)
-            ClawListItem(
+            if (index > 0) HorizontalDivider(color = AuroTheme.colors.border)
+            AuroListItem(
               title = pairedGateways.firstOrNull { it.stableId == endpoint.stableId }?.displayName ?: endpoint.name,
               subtitle = gatewayDiscoveredRowSubtitle(endpoint),
               maxLines = 2,
-              leading = { ClawIconBadge(Icons.Default.Cloud) },
+              leading = { AuroIconBadge(Icons.Default.Cloud) },
               trailing = {
                 TextButton(onClick = { viewModel.connect(endpoint) }) {
                   Text(nativeString("Connect"))
@@ -2020,7 +2020,7 @@ private fun GatewaySettingsScreen(
             SettingsMetric(nativeString("Instance ID"), instanceId, copyable = true),
           ),
       )
-      ClawSecondaryButton(
+      AuroSecondaryButton(
         text = nativeString("Diagnose"),
         onClick = {
           copyGatewayDiagnosticsReport(
@@ -2037,9 +2037,9 @@ private fun GatewaySettingsScreen(
     if (showManual) {
       // Adding an already saved gateway intentionally retains its credentials.
       // Manage Gateway keeps the explicit, confirmed setup-replacement path here.
-      ClawPanel(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-        Text(text = nativeString("Replace setup"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
-        ClawTextField(
+      AuroPanel(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+        Text(text = nativeString("Replace setup"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
+        AuroTextField(
           value = setupCode,
           onValueChange = {
             setupCode = it
@@ -2050,23 +2050,23 @@ private fun GatewaySettingsScreen(
           secret = true,
         )
         setupValidationText?.let {
-          Text(text = it, style = ClawTheme.type.caption, color = ClawTheme.colors.warning)
+          Text(text = it, style = AuroTheme.type.caption, color = AuroTheme.colors.warning)
         }
-        ClawSecondaryButton(text = nativeString("Connect"), onClick = { connectGateway(useSetupCode = true) }, modifier = Modifier.fillMaxWidth(), icon = SettingsRoute.Gateway.icon)
+        AuroSecondaryButton(text = nativeString("Connect"), onClick = { connectGateway(useSetupCode = true) }, modifier = Modifier.fillMaxWidth(), icon = SettingsRoute.Gateway.icon)
         TextButton(onClick = { showSetupCodeHelp = !showSetupCodeHelp }) {
           Text(nativeString("Where do I get a setup code?"))
         }
         if (showSetupCodeHelp) {
           Text(
             text = nativeString("Android can scan or paste an existing setup code, but this gateway does not expose setup-code generation to the app yet. Generate the QR/code on the gateway host with aurotrone qr, then scan it here or paste the setup code below."),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
         }
       }
-      ClawPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      AuroPanel(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          ClawTextField(
+          AuroTextField(
             value = hostInput,
             onValueChange = {
               hostInput = it
@@ -2076,7 +2076,7 @@ private fun GatewaySettingsScreen(
             label = nativeString("Host"),
             modifier = Modifier.weight(1f),
           )
-          ClawTextField(
+          AuroTextField(
             value = portInput,
             onValueChange = {
               portInput = it
@@ -2087,8 +2087,8 @@ private fun GatewaySettingsScreen(
             modifier = Modifier.weight(0.62f),
           )
         }
-        Text(text = nativeString("Connection security"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
-        ClawSegmentedControl(
+        Text(text = nativeString("Connection security"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
+        AuroSegmentedControl(
           options = listOf(false, true),
           selected = transport.effectiveTls,
           onSelect = { tlsInput = it },
@@ -2098,12 +2098,12 @@ private fun GatewaySettingsScreen(
         transport.helperText?.let { helperText ->
           Text(
             text = helperText,
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          ClawTextField(
+          AuroTextField(
             value = tokenInput,
             onValueChange = {
               tokenInput = it
@@ -2114,7 +2114,7 @@ private fun GatewaySettingsScreen(
             modifier = Modifier.weight(1f),
             secret = true,
           )
-          ClawTextField(
+          AuroTextField(
             value = bootstrapTokenInput,
             onValueChange = {
               bootstrapTokenInput = it
@@ -2126,7 +2126,7 @@ private fun GatewaySettingsScreen(
             secret = true,
           )
         }
-        ClawTextField(
+        AuroTextField(
           value = passwordInput,
           onValueChange = {
             passwordInput = it
@@ -2137,9 +2137,9 @@ private fun GatewaySettingsScreen(
           secret = true,
         )
         manualValidationText?.let {
-          Text(text = it, style = ClawTheme.type.caption, color = ClawTheme.colors.warning)
+          Text(text = it, style = AuroTheme.type.caption, color = AuroTheme.colors.warning)
         }
-        ClawPrimaryButton(
+        AuroPrimaryButton(
           text = nativeString("Save & Connect"),
           onClick = { connectGateway(useSetupCode = false) },
           modifier = Modifier.fillMaxWidth(),
@@ -2157,11 +2157,11 @@ private fun SettingsDisclosureButton(
 ) {
   TextButton(onClick = onClick, modifier = Modifier.semantics { stateDescription = if (expanded) nativeString("Expanded") else nativeString("Collapsed") }) {
     Text(text)
-    Spacer(modifier = Modifier.size(ClawTheme.spacing.xxs))
+    Spacer(modifier = Modifier.size(AuroTheme.spacing.xxs))
     Icon(
       imageVector = if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
       contentDescription = null,
-      modifier = Modifier.size(ClawTheme.spacing.icon),
+      modifier = Modifier.size(AuroTheme.spacing.icon),
     )
   }
 }
@@ -2195,12 +2195,12 @@ private fun AppearanceSettingsScreen(
   val systemLanguageTag = currentSystemLanguageTag(context)
 
   SettingsDetailFrame(subtitle = nativeString("Theme and translated Android text."), route = SettingsRoute.Appearance, onBack = onBack) {
-    ClawPanel(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-      Text(text = nativeString("Theme family"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+    AuroPanel(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+      Text(text = nativeString("Theme family"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
       AppearanceThemeFamily.entries.chunked(2).forEach { rowFamilies ->
         Row(
           modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+          horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
         ) {
           rowFamilies.forEach { family ->
             AppearanceThemeFamilyCard(
@@ -2215,11 +2215,11 @@ private fun AppearanceSettingsScreen(
       }
       Text(
         text = nativeString("Color mode"),
-        style = ClawTheme.type.section,
-        color = ClawTheme.colors.text,
-        modifier = Modifier.padding(top = ClawTheme.spacing.xxs),
+        style = AuroTheme.type.section,
+        color = AuroTheme.colors.text,
+        modifier = Modifier.padding(top = AuroTheme.spacing.xxs),
       )
-      ClawSegmentedControl(
+      AuroSegmentedControl(
         options = AppearanceThemeMode.entries,
         selected = themeMode,
         onSelect = viewModel::setAppearanceThemeMode,
@@ -2227,14 +2227,14 @@ private fun AppearanceSettingsScreen(
       )
       Text(
         text = nativeString("Accent color"),
-        style = ClawTheme.type.section,
-        color = ClawTheme.colors.text,
-        modifier = Modifier.padding(top = ClawTheme.spacing.xxs),
+        style = AuroTheme.type.section,
+        color = AuroTheme.colors.text,
+        modifier = Modifier.padding(top = AuroTheme.spacing.xxs),
       )
       FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
-        verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+        horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
+        verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
       ) {
         (listOf<Long?>(null) + appearanceAccentPalette).forEach { candidate ->
           AppearanceAccentSwatch(
@@ -2246,10 +2246,10 @@ private fun AppearanceSettingsScreen(
         }
       }
     }
-    ClawPanel(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-      Text(text = nativeString("Text size"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
-      Text(text = nativeString("Default: 100%. Only on this device."), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
-      ClawSegmentedControl(
+    AuroPanel(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+      Text(text = nativeString("Text size"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
+      Text(text = nativeString("Default: 100%. Only on this device."), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
+      AuroSegmentedControl(
         options = AppearanceTextScale.entries,
         selected = textScale,
         onSelect = viewModel::setAppearanceTextScale,
@@ -2257,13 +2257,13 @@ private fun AppearanceSettingsScreen(
         optionLabel = { "${it.percent}%" },
       )
     }
-    ClawPanel(
+    AuroPanel(
       modifier = Modifier.selectableGroup(),
       verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-      Text(text = nativeString("App language"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+      Text(text = nativeString("App language"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
       AppLanguage.entries.forEachIndexed { index, language ->
-        if (index > 0) HorizontalDivider(color = ClawTheme.colors.border)
+        if (index > 0) HorizontalDivider(color = AuroTheme.colors.border)
         AppLanguageRow(
           language = language,
           selected = language == appLanguage,
@@ -2285,17 +2285,17 @@ private fun AppearanceThemeFamilyCard(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val shape = RoundedCornerShape(ClawTheme.radii.control)
+  val shape = RoundedCornerShape(AuroTheme.radii.control)
   Column(
     modifier =
       modifier
         .heightIn(min = 72.dp)
         .clip(shape)
-        .background(if (selected) ClawTheme.colors.surfacePressed else ClawTheme.colors.surface)
-        .border(1.dp, if (selected) ClawTheme.colors.primary else ClawTheme.colors.borderStrong, shape)
+        .background(if (selected) AuroTheme.colors.surfacePressed else AuroTheme.colors.surface)
+        .border(1.dp, if (selected) AuroTheme.colors.primary else AuroTheme.colors.borderStrong, shape)
         .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-        .padding(ClawTheme.spacing.xs),
-    verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+        .padding(AuroTheme.spacing.xs),
+    verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
   ) {
     Row(
       modifier = Modifier.clearAndSetSemantics {},
@@ -2312,7 +2312,7 @@ private fun AppearanceThemeFamilyCard(
                 .size(13.dp)
                 .clip(CircleShape)
                 .background(Color(color))
-                .border(1.dp, ClawTheme.colors.borderStrong, CircleShape),
+                .border(1.dp, AuroTheme.colors.borderStrong, CircleShape),
           )
         }
       }
@@ -2320,7 +2320,7 @@ private fun AppearanceThemeFamilyCard(
         SettingsSelectionCheck()
       }
     }
-    Text(text = family.displayLabel, style = ClawTheme.type.label, color = ClawTheme.colors.text)
+    Text(text = family.displayLabel, style = AuroTheme.type.label, color = AuroTheme.colors.text)
   }
 }
 
@@ -2353,14 +2353,14 @@ private fun AppearanceAccentSwatch(
           .size(34.dp)
           .clip(CircleShape)
           .background(Color(previewArgb))
-          .border(if (selected) 3.dp else 1.dp, if (selected) ClawTheme.colors.text else ClawTheme.colors.borderStrong, CircleShape),
+          .border(if (selected) 3.dp else 1.dp, if (selected) AuroTheme.colors.text else AuroTheme.colors.borderStrong, CircleShape),
       contentAlignment = Alignment.Center,
     ) {
       if (selected) {
         Icon(
           imageVector = Icons.Default.Check,
           contentDescription = null,
-          tint = ClawTheme.colors.canvas,
+          tint = AuroTheme.colors.canvas,
           modifier = Modifier.size(18.dp),
         )
       }
@@ -2375,11 +2375,11 @@ private fun AppLanguageRow(
   systemLanguageTag: String,
   onClick: () -> Unit,
 ) {
-  ClawListItem(
+  AuroListItem(
     title = appLanguageTitle(language),
     modifier = Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
     subtitle = appLanguageRowSubtitle(language = language, systemLanguageTag = systemLanguageTag),
-    leading = { ClawIconBadge(Icons.Default.Language) },
+    leading = { AuroIconBadge(Icons.Default.Language) },
     trailing =
       if (selected) {
         { Box(Modifier.clearAndSetSemantics {}) { SettingsSelectionCheck() } }
@@ -2395,7 +2395,7 @@ private fun SettingsSelectionCheck() {
     imageVector = Icons.Default.Check,
     contentDescription = nativeString("Selected"),
     modifier = Modifier.size(18.dp),
-    tint = ClawTheme.colors.primary,
+    tint = AuroTheme.colors.primary,
   )
 }
 
@@ -2448,12 +2448,12 @@ private fun AboutSettingsScreen(
           SettingsMetric(nativeString("Gateway"), currentGatewayVersion ?: nativeString("Not connected")),
         ),
     )
-    ClawPanel(contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)) {
+    AuroPanel(contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp)) {
       Column {
         AboutStatusRow(title = nativeString("Gateway"), value = serverName?.takeIf { it.isNotBlank() } ?: nativeString("Home Gateway"), healthy = isConnected)
-        HorizontalDivider(color = ClawTheme.colors.border, thickness = 1.dp)
+        HorizontalDivider(color = AuroTheme.colors.border, thickness = 1.dp)
         AboutStatusRow(title = nativeString("Runtime"), value = currentGatewayVersion ?: nativeString("Waiting"), healthy = currentGatewayVersion != null)
-        HorizontalDivider(color = ClawTheme.colors.border, thickness = 1.dp)
+        HorizontalDivider(color = AuroTheme.colors.border, thickness = 1.dp)
         AboutStatusRow(
           title = nativeString("Update"),
           value = latestVersion?.let { nativeString("v\$it available", it) } ?: nativeString("Up to date"),
@@ -2465,8 +2465,8 @@ private fun AboutSettingsScreen(
     AboutLinksPanel()
     Text(
       text = nativeString("© 2026 Aurotrone Foundation — MIT License."),
-      style = ClawTheme.type.caption,
-      color = ClawTheme.colors.textSubtle,
+      style = AuroTheme.type.caption,
+      color = AuroTheme.colors.textSubtle,
       modifier = Modifier.fillMaxWidth(),
       textAlign = TextAlign.Center,
     )
@@ -2475,16 +2475,16 @@ private fun AboutSettingsScreen(
 
 @Composable
 private fun AboutHeroPanel() {
-  ClawPanel {
+  AuroPanel {
     Column(
       modifier = Modifier.fillMaxWidth(),
       horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+      verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
     ) {
       OMascot(contentDescription = nativeString("Aurotrone logo"), modifier = Modifier.size(96.dp))
       Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(text = nativeString("Aurotrone"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
-        Text(text = nativeString("Personal AI on your devices"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+        Text(text = nativeString("Aurotrone"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
+        Text(text = nativeString("Personal AI on your devices"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
       }
     }
   }
@@ -2502,15 +2502,15 @@ private val aboutLinks =
     AboutLink("Support", "community.o.ai", "https://community.o.ai/"),
     AboutLink("Website", "o.ai", "https://o.ai"),
     AboutLink("Docs", "docs.o.ai", "https://docs.o.ai"),
-    AboutLink("GitHub", "github.com/o/o", "https://github.com/o/o"),
-    AboutLink("Discord", "discord.gg/clawd", "https://o.ai/discord?from=o-app-android-about"),
+    AboutLink("GitHub", "github.com/aurotrone/aurotrone", "https://github.com/aurotrone/aurotrone"),
+    AboutLink("Discord", "discord.gg/aurod", "https://o.ai/discord?from=o-app-android-about"),
   )
 
 @Composable
 private fun AboutLinksPanel() {
   val uriHandler = LocalUriHandler.current
-  ClawListPanel(items = aboutLinks) { link ->
-    ClawListItem(
+  AuroListPanel(items = aboutLinks) { link ->
+    AuroListItem(
       title = aboutLinkTitle(link.title),
       subtitle = link.subtitle,
       onClick = { uriHandler.openUri(link.url) },
@@ -2518,7 +2518,7 @@ private fun AboutLinksPanel() {
         Icon(
           imageVector = Icons.AutoMirrored.Filled.OpenInNew,
           contentDescription = null,
-          tint = ClawTheme.colors.textSubtle,
+          tint = AuroTheme.colors.textSubtle,
           modifier = Modifier.size(16.dp),
         )
       },
@@ -2552,17 +2552,17 @@ private fun LicensesSettingsScreen(onBack: () -> Unit) {
     val selected = selectedLicense
     if (selected == null) {
       if (licenses.isEmpty()) {
-        ClawPanel {
-          Text(text = nativeString("No license notices are packaged in this build."), style = ClawTheme.type.body, color = ClawTheme.colors.textMuted)
+        AuroPanel {
+          Text(text = nativeString("No license notices are packaged in this build."), style = AuroTheme.type.body, color = AuroTheme.colors.textMuted)
         }
       } else {
-        ClawListPanel(items = licenses) { license ->
+        AuroListPanel(items = licenses) { license ->
           LicenseListRow(license = license, onClick = { selectedLicense = license })
         }
       }
     } else {
-      ClawPanel {
-        Text(text = selected.text, style = ClawTheme.type.caption.copy(fontFamily = FontFamily.Monospace), color = ClawTheme.colors.textMuted)
+      AuroPanel {
+        Text(text = selected.text, style = AuroTheme.type.caption.copy(fontFamily = FontFamily.Monospace), color = AuroTheme.colors.textMuted)
       }
     }
   }
@@ -2573,7 +2573,7 @@ private fun LicenseListRow(
   license: AndroidLicenseNotice,
   onClick: () -> Unit,
 ) {
-  ClawListItem(
+  AuroListItem(
     title = license.title,
     onClick = onClick,
     trailing = {
@@ -2581,7 +2581,7 @@ private fun LicenseListRow(
         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
         contentDescription = nativeString("Open \${license.title}", license.title),
         modifier = Modifier.size(20.dp),
-        tint = ClawTheme.colors.text,
+        tint = AuroTheme.colors.text,
       )
     },
   )
@@ -2619,13 +2619,13 @@ private fun AboutStatusRow(
   Row(
     modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),
     verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+    horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
   ) {
     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-      Text(text = title, style = ClawTheme.type.body, color = ClawTheme.colors.text, maxLines = 1)
-      Text(text = value, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Text(text = title, style = AuroTheme.type.body, color = AuroTheme.colors.text, maxLines = 1)
+      Text(text = value, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
-    ClawStatusPill(text = if (healthy) "OK" else nativeString("Check"), status = if (healthy) ClawStatus.Success else ClawStatus.Warning)
+    AuroStatusPill(text = if (healthy) "OK" else nativeString("Check"), status = if (healthy) AuroStatus.Success else AuroStatus.Warning)
   }
 }
 
@@ -2640,13 +2640,13 @@ private fun aboutUpdateText(latestVersion: String?): String =
 internal fun SettingsMessagePanel(
   text: String,
   title: String? = null,
-  color: Color = ClawTheme.colors.textMuted,
+  color: Color = AuroTheme.colors.textMuted,
   spacing: Dp = 3.dp,
-  titleStyle: TextStyle = ClawTheme.type.section,
-  textStyle: TextStyle = ClawTheme.type.body,
+  titleStyle: TextStyle = AuroTheme.type.section,
+  textStyle: TextStyle = AuroTheme.type.body,
 ) {
-  ClawPanel(verticalArrangement = Arrangement.spacedBy(spacing)) {
-    title?.let { Text(text = it, style = titleStyle, color = ClawTheme.colors.text) }
+  AuroPanel(verticalArrangement = Arrangement.spacedBy(spacing)) {
+    title?.let { Text(text = it, style = titleStyle, color = AuroTheme.colors.text) }
     Text(text = text, style = textStyle, color = color)
   }
 }
@@ -2687,14 +2687,14 @@ internal fun SettingsRefreshControls(
   onRefresh: () -> Unit,
   label: String = nativeString("Refresh"),
 ) {
-  ClawSecondaryButton(
+  AuroSecondaryButton(
     text = if (refreshing) nativeString("Refreshing") else label,
     onClick = onRefresh,
     enabled = connected && !refreshing,
     modifier = Modifier.fillMaxWidth(),
   )
   errorText?.let { error ->
-    SettingsMessagePanel(text = error.resolveNativeTextResource(), color = ClawTheme.colors.warning)
+    SettingsMessagePanel(text = error.resolveNativeTextResource(), color = AuroTheme.colors.warning)
   }
 }
 
@@ -2731,41 +2731,41 @@ internal fun SettingsDetailFrame(
   trailingAction: (@Composable () -> Unit)? = null,
   content: @Composable () -> Unit,
 ) {
-  ClawScaffold(
+  AuroScaffold(
     contentPadding =
       PaddingValues(
-        start = ClawTheme.spacing.sm,
-        top = ClawTheme.spacing.xxs,
-        end = ClawTheme.spacing.sm,
-        bottom = ClawTheme.spacing.xxxs,
+        start = AuroTheme.spacing.sm,
+        top = AuroTheme.spacing.xxs,
+        end = AuroTheme.spacing.sm,
+        bottom = AuroTheme.spacing.xxxs,
       ),
   ) {
-    LazyColumn(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xs), contentPadding = PaddingValues(bottom = ClawTheme.spacing.xxxs)) {
+    LazyColumn(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xs), contentPadding = PaddingValues(bottom = AuroTheme.spacing.xxxs)) {
       item {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-          ClawPlainIconButton(
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+          AuroPlainIconButton(
             icon = Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = nativeString("Back"),
             onClick = onBack,
           )
-          Text(text = title, style = ClawTheme.type.display, color = ClawTheme.colors.text, modifier = Modifier.weight(1f))
+          Text(text = title, style = AuroTheme.type.display, color = AuroTheme.colors.text, modifier = Modifier.weight(1f))
           trailingAction?.invoke()
-          ClawIconBadge(route.icon, size = 30.dp, iconSize = 15.dp, color = ClawTheme.colors.surfaceRaised)
+          AuroIconBadge(route.icon, size = 30.dp, iconSize = 15.dp, color = AuroTheme.colors.surfaceRaised)
         }
       }
       if (subtitle.isNotBlank()) {
         item {
           Text(
             text = subtitle,
-            style = ClawTheme.type.body,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.body,
+            color = AuroTheme.colors.textMuted,
             modifier = Modifier.fillMaxWidth(),
             textAlign = subtitleTextAlign,
           )
         }
       }
       item {
-        Column(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xs)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xs)) {
           content()
         }
       }
@@ -2794,51 +2794,51 @@ private fun ExecApprovalCard(
   onResolve: (String, String) -> Unit,
 ) {
   val resolving = approval.resolvingDecision != null
-  ClawPanel {
-    Column(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-      Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
+  AuroPanel {
+    Column(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+      Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-          Text(text = approval.title ?: nativeString("Command approval"), style = ClawTheme.type.section, color = ClawTheme.colors.text)
+          Text(text = approval.title ?: nativeString("Command approval"), style = AuroTheme.type.section, color = AuroTheme.colors.text)
           approval.commandPreview?.let { preview ->
             if (approval.kind == GatewayApprovalKind.Plugin) {
-              Text(text = preview, style = ClawTheme.type.caption, fontFamily = FontFamily.Monospace, color = ClawTheme.colors.textMuted, maxLines = 6, overflow = TextOverflow.Ellipsis)
+              Text(text = preview, style = AuroTheme.type.caption, fontFamily = FontFamily.Monospace, color = AuroTheme.colors.textMuted, maxLines = 6, overflow = TextOverflow.Ellipsis)
             } else {
-              Text(text = preview, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+              Text(text = preview, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
           }
         }
-        ClawStatusPill(text = if (resolving) nativeString("Sending") else nativeString("Review"), status = if (resolving) ClawStatus.Warning else ClawStatus.Success)
+        AuroStatusPill(text = if (resolving) nativeString("Sending") else nativeString("Review"), status = if (resolving) AuroStatus.Warning else AuroStatus.Success)
       }
       if (approval.kind == GatewayApprovalKind.Exec) {
         ExecApprovalCommandReview(approval.commandText.resolveNativeTextResource())
       } else {
-        Text(approval.commandText.resolveNativeTextResource(), style = ClawTheme.type.body, color = ClawTheme.colors.text)
+        Text(approval.commandText.resolveNativeTextResource(), style = AuroTheme.type.body, color = AuroTheme.colors.text)
       }
       approval.scope?.let { scope ->
-        Text(text = scope.summary.resolveNativeTextResource(), style = ClawTheme.type.body, color = ClawTheme.colors.text)
+        Text(text = scope.summary.resolveNativeTextResource(), style = AuroTheme.type.body, color = AuroTheme.colors.text)
         scope.command?.takeIf { approval.kind == GatewayApprovalKind.Plugin }?.let { command ->
           ExecApprovalCommandReview(command)
         }
       }
-      approval.externalResolutionLabel?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted) }
+      approval.externalResolutionLabel?.let { Text(it, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted) }
       approval.warningText?.let { warningText ->
-        Text(text = warningText, style = ClawTheme.type.body, color = ClawTheme.colors.warning)
+        Text(text = warningText, style = AuroTheme.type.body, color = AuroTheme.colors.warning)
       }
-      Text(text = execApprovalMetadata(approval), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+      Text(text = execApprovalMetadata(approval), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
       approval.errorText?.let { errorText ->
-        Text(text = gatewayExecApprovalTextForDisplay(errorText), style = ClawTheme.type.caption, color = ClawTheme.colors.warning)
+        Text(text = gatewayExecApprovalTextForDisplay(errorText), style = AuroTheme.type.caption, color = AuroTheme.colors.warning)
       }
       Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         execApprovalActions(approval.allowedDecisions.filterNot { it in approval.externalResolutionDecisions }).forEach { action ->
           if (action.decision == "allow-once") {
-            ClawPrimaryButton(
+            AuroPrimaryButton(
               text = action.label,
               onClick = { onResolve(approval.id, action.decision) },
               enabled = !resolving,
               modifier = Modifier.fillMaxWidth(),
             )
           } else {
-            ClawSecondaryButton(
+            AuroSecondaryButton(
               text = action.label,
               onClick = { onResolve(approval.id, action.decision) },
               enabled = !resolving,
@@ -2856,15 +2856,15 @@ private fun ExecApprovalCommandReview(commandText: String) {
   Surface(
     modifier = Modifier.fillMaxWidth(),
     shape = RoundedCornerShape(8.dp),
-    color = ClawTheme.colors.surfacePressed,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    color = AuroTheme.colors.surfacePressed,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     SelectionContainer {
       Text(
         text = commandText,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-        style = ClawTheme.type.body.copy(fontFamily = FontFamily.Monospace),
-        color = ClawTheme.colors.text,
+        style = AuroTheme.type.body.copy(fontFamily = FontFamily.Monospace),
+        color = AuroTheme.colors.text,
       )
     }
   }
@@ -2890,25 +2890,25 @@ private fun ExecApprovalNotice(
   notice: GatewayExecApprovalNotice,
   onDismiss: () -> Unit,
 ) {
-  ClawPanel {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
+  AuroPanel {
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(
           text = gatewayExecApprovalTextForDisplay(notice.message),
-          style = ClawTheme.type.body,
-          color = if (notice.warning) ClawTheme.colors.warning else ClawTheme.colors.success,
+          style = AuroTheme.type.body,
+          color = if (notice.warning) AuroTheme.colors.warning else AuroTheme.colors.success,
         )
         // The retired card is gone by the time this renders; keep the id association
         // so the outcome stays attributable while other approval cards remain visible.
         Text(
           text = nativeString("Approval \${notice.approvalId}", notice.approvalId),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
       }
-      ClawPlainIconButton(icon = Icons.Default.Close, contentDescription = nativeString("Dismiss approval notice"), onClick = onDismiss)
+      AuroPlainIconButton(icon = Icons.Default.Close, contentDescription = nativeString("Dismiss approval notice"), onClick = onDismiss)
     }
   }
 }
@@ -2916,11 +2916,11 @@ private fun ExecApprovalNotice(
 @Composable
 private fun ApprovalListRow(toolCall: ChatPendingToolCall) {
   val hasIssue = toolCall.isError == true
-  ClawListItem(
+  AuroListItem(
     title = approvalActionName(toolCall.name),
     subtitle = approvalSubtitle(toolCall, hasIssue),
-    leading = { ClawIconBadge(icon = SettingsRoute.Approvals.icon) },
-    trailing = { ClawStatusPill(text = if (hasIssue) nativeString("Issue") else nativeString("Review"), status = ClawStatus.Warning) },
+    leading = { AuroIconBadge(icon = SettingsRoute.Approvals.icon) },
+    trailing = { AuroStatusPill(text = if (hasIssue) nativeString("Issue") else nativeString("Review"), status = AuroStatus.Warning) },
   )
 }
 
@@ -2932,11 +2932,11 @@ internal fun usageRefreshVisible(
 @Composable
 private fun UsageProviderListRow(provider: GatewayUsageProviderSummary) {
   val hasIssue = provider.error != null
-  ClawListItem(
+  AuroListItem(
     title = provider.displayName,
     subtitle = usageProviderSubtitle(provider),
-    leading = { ClawTextBadge(text = provider.displayName.uppercaseFirstGraphemeOrNull() ?: "U") },
-    trailing = { ClawStatusPill(text = if (hasIssue) nativeString("Issue") else "OK", status = if (hasIssue) ClawStatus.Warning else ClawStatus.Success) },
+    leading = { AuroTextBadge(text = provider.displayName.uppercaseFirstGraphemeOrNull() ?: "U") },
+    trailing = { AuroStatusPill(text = if (hasIssue) nativeString("Issue") else "OK", status = if (hasIssue) AuroStatus.Warning else AuroStatus.Success) },
   )
 }
 
@@ -2945,15 +2945,15 @@ private fun CronJobListRow(
   job: GatewayCronJobSummary,
   onClick: () -> Unit,
 ) {
-  ClawListItem(
+  AuroListItem(
     title = job.name,
     subtitle = cronJobSubtitle(job),
     modifier = Modifier.clickable(onClickLabel = nativeString("Open automation detail"), onClick = onClick),
-    leading = { ClawIconBadge(icon = SettingsRoute.CronJobs.icon) },
+    leading = { AuroIconBadge(icon = SettingsRoute.CronJobs.icon) },
     trailing = {
       Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        ClawStatusPill(text = cronJobStatusText(job.enabled, job.lastRunStatus), status = cronJobStatus(job))
-        Icon(imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, modifier = Modifier.size(17.dp), tint = ClawTheme.colors.textSubtle)
+        AuroStatusPill(text = cronJobStatusText(job.enabled, job.lastRunStatus), status = cronJobStatus(job))
+        Icon(imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, modifier = Modifier.size(17.dp), tint = AuroTheme.colors.textSubtle)
       }
     },
   )
@@ -3011,32 +3011,32 @@ internal fun cronJobDeliveryStatusText(status: String?): String = status?.let(::
 @Composable
 private fun CronJobFieldsPanel(rows: List<SettingsMetric>) {
   val context = LocalContext.current
-  ClawPanel(contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp)) {
-    ClawSeparatedColumn(items = rows) { row ->
+  AuroPanel(contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp)) {
+    AuroSeparatedColumn(items = rows) { row ->
       val rowModifier =
         Modifier
           .fillMaxWidth()
           .heightIn(min = 46.dp)
           .copySettingsMetric(row, context)
           .padding(vertical = 6.dp)
-      Row(modifier = rowModifier, horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs), verticalAlignment = Alignment.Top) {
-        Text(text = row.title, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, modifier = Modifier.weight(0.42f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+      Row(modifier = rowModifier, horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs), verticalAlignment = Alignment.Top) {
+        Text(text = row.title, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, modifier = Modifier.weight(0.42f), maxLines = 2, overflow = TextOverflow.Ellipsis)
         Column(modifier = Modifier.weight(0.58f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
           Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
               text = row.value,
-              style = ClawTheme.type.caption,
-              color = ClawTheme.colors.text,
+              style = AuroTheme.type.caption,
+              color = AuroTheme.colors.text,
               modifier = Modifier.weight(1f),
               maxLines = 3,
               overflow = TextOverflow.Ellipsis,
             )
             if (row.copyable) {
-              Icon(imageVector = Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp), tint = ClawTheme.colors.text)
+              Icon(imageVector = Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp), tint = AuroTheme.colors.text)
             }
           }
           if (row.copyable) {
-            Text(text = nativeString("Tap to copy"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+            Text(text = nativeString("Tap to copy"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
           }
         }
       }
@@ -3062,12 +3062,12 @@ private fun CronJobTextPanel(
   text: String,
   warning: Boolean = false,
 ) {
-  ClawPanel(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-    Text(text = title, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+  AuroPanel(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Text(text = title, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
     Text(
       text = text,
-      style = ClawTheme.type.body,
-      color = if (warning) ClawTheme.colors.warning else ClawTheme.colors.text,
+      style = AuroTheme.type.body,
+      color = if (warning) AuroTheme.colors.warning else AuroTheme.colors.text,
     )
   }
 }
@@ -3077,15 +3077,15 @@ private fun AgentListRow(
   agent: GatewayAgentSummary,
   isDefault: Boolean,
 ) {
-  ClawListItem(
+  AuroListItem(
     title = agent.name?.takeIf { it.isNotBlank() } ?: agent.id,
     subtitle = if (isDefault) nativeString("Default assistant") else nativeString("Ready"),
     leading = {
-      ClawAgentAvatar(source = agentAvatarSource(agent), size = 30.dp) {
-        ClawTextBadge(text = agentBadge(agent))
+      AuroAgentAvatar(source = agentAvatarSource(agent), size = 30.dp) {
+        AuroTextBadge(text = agentBadge(agent))
       }
     },
-    trailing = { ClawStatusPill(text = if (isDefault) nativeString("Default") else nativeString("Ready"), status = ClawStatus.Success) },
+    trailing = { AuroStatusPill(text = if (isDefault) nativeString("Default") else nativeString("Ready"), status = AuroStatus.Success) },
   )
 }
 
@@ -3279,12 +3279,12 @@ private fun cronJobStatusText(
   }
 }
 
-private fun cronJobStatus(job: GatewayCronJobSummary): ClawStatus {
-  if (!job.enabled) return ClawStatus.Neutral
+private fun cronJobStatus(job: GatewayCronJobSummary): AuroStatus {
+  if (!job.enabled) return AuroStatus.Neutral
   return when (job.lastRunStatus?.lowercase()) {
-    "error" -> ClawStatus.Danger
-    "skipped" -> ClawStatus.Warning
-    else -> ClawStatus.Success
+    "error" -> AuroStatus.Danger
+    "skipped" -> AuroStatus.Warning
+    else -> AuroStatus.Success
   }
 }
 
@@ -3369,7 +3369,7 @@ internal fun formatCronTimestamp(timeMs: Long?): String {
 
 @Composable
 internal fun SettingsTogglePanel(rows: List<SettingsToggleRow>) {
-  ClawListPanel(items = rows, contentPadding = PaddingValues(0.dp)) { row ->
+  AuroListPanel(items = rows, contentPadding = PaddingValues(0.dp)) { row ->
     SettingsToggleListRow(row)
   }
 }
@@ -3384,12 +3384,12 @@ private fun SettingsToggleListRow(row: SettingsToggleRow) {
         .toggleable(value = row.checked, enabled = row.enabled, role = Role.Switch, onValueChange = row.onCheckedChange)
         .padding(horizontal = 10.dp, vertical = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
+    horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
   ) {
-    Icon(imageVector = row.icon, contentDescription = null, modifier = Modifier.size(19.dp), tint = ClawTheme.colors.text)
+    Icon(imageVector = row.icon, contentDescription = null, modifier = Modifier.size(19.dp), tint = AuroTheme.colors.text)
     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-      Text(text = row.title, style = ClawTheme.type.body, color = ClawTheme.colors.text, maxLines = 1)
-      Text(text = row.subtitle, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+      Text(text = row.title, style = AuroTheme.type.body, color = AuroTheme.colors.text, maxLines = 1)
+      Text(text = row.subtitle, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
     Switch(checked = row.checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize(), enabled = row.enabled)
   }
@@ -3399,8 +3399,8 @@ private fun SettingsToggleListRow(row: SettingsToggleRow) {
 @Composable
 internal fun SettingsMetricPanel(rows: List<SettingsMetric>) {
   val context = LocalContext.current
-  ClawListPanel(items = rows) { row ->
-    ClawListItem(
+  AuroListPanel(items = rows) { row ->
+    AuroListItem(
       title = row.title,
       subtitle = row.value,
       metadata = nativeString("Tap to copy").takeIf { row.copyable },
@@ -3408,7 +3408,7 @@ internal fun SettingsMetricPanel(rows: List<SettingsMetric>) {
       trailing =
         if (row.copyable) {
           {
-            Icon(imageVector = Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp), tint = ClawTheme.colors.text)
+            Icon(imageVector = Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp), tint = AuroTheme.colors.text)
           }
         } else {
           null

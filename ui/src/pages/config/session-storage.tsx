@@ -1,9 +1,9 @@
 import {
   DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS,
   isGatewayProtocolResponseError,
-} from "@o/gateway-client/browser";
-import type { SessionsStorageStatusResult } from "@o/gateway-protocol";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client/browser";
+import type { SessionsStorageStatusResult } from "@aurotrone/gateway-protocol";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { JSX } from "@solidjs/web";
 import {
   Errored,

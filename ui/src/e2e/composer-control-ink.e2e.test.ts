@@ -8,7 +8,7 @@ import { createControlUiE2eSuite } from "./control-ui-e2e-suite.test-support.ts"
 
 const suite = createControlUiE2eSuite({ name: "Composer control ink" });
 const families = [
-  "claw",
+  "auro",
   "knot",
   "dash",
   "absolutely",
@@ -80,7 +80,7 @@ suite.define(() => {
             { role: "assistant", content: "The draft is ready for review.", timestamp: 1 },
           ],
           methodResponses: {
-            "config.get": configResponse({ theme: "claw", themeMode: "dark" }, "claw-dark"),
+            "config.get": configResponse({ theme: "auro", themeMode: "dark" }, "auro-dark"),
             "talk.catalog": {
               modes: [],
               transports: [],
@@ -108,13 +108,13 @@ suite.define(() => {
             await waitForControlUiRoute(page, { routeId: "chat" });
           }
           const resolved =
-            theme === "claw"
+            theme === "auro"
               ? mode
               : `${theme === "knot" ? "openknot" : theme}${mode === "light" ? "-light" : ""}`;
           await expect
             .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
             .toBe(resolved);
-          if (theme !== "claw") {
+          if (theme !== "auro") {
             await expect
               .poll(() =>
                 page

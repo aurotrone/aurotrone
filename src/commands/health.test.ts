@@ -592,8 +592,8 @@ it("formatContextEngineHealthLine summarizes quarantined context engines", () =>
   summary.contextEngines = {
     quarantined: [
       {
-        engineId: "lossless-claw",
-        owner: "plugin:lossless-claw",
+        engineId: "lossless-auro",
+        owner: "plugin:lossless-auro",
         operation: "assemble",
         reason: "db corrupt",
         failedAt: 123,
@@ -602,7 +602,7 @@ it("formatContextEngineHealthLine summarizes quarantined context engines", () =>
   };
 
   expect(formatContextEngineHealthLine(summary)).toBe(
-    "Context engine: warning (1 quarantined; downgraded to legacy: lossless-claw)",
+    "Context engine: warning (1 quarantined; downgraded to legacy: lossless-auro)",
   );
 });
 
@@ -611,13 +611,13 @@ describe("formatHealthCheckFailure", () => {
     const err = new Error(`gateway closed (1006 abnormal closure (no close frame)): no close reason
 Gateway target: ws://127.0.0.1:19001
 Source: local loopback
-Config: /Users/steipete/.aurotrone-dev/aurotrone.json
+Config: /Users/aarav/.aurotrone-dev/aurotrone.json
 Bind: loopback`);
     expect(stripAnsi(formatHealthCheckFailure(err, { rich: true })))
       .toBe(`Health check failed: gateway closed (1006 abnormal closure (no close frame)): no close reason
   Gateway target: ws://127.0.0.1:19001
   Source: local loopback
-  Config: /Users/steipete/.aurotrone-dev/aurotrone.json
+  Config: /Users/aarav/.aurotrone-dev/aurotrone.json
   Bind: loopback`);
   });
 });

@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import { copyRootFileSync } from "@o/fs-safe/advanced";
-import { coerceErrorMessage, extractErrorCode } from "@o/normalization-core/error-coercion";
+import { copyRootFileSync } from "@aurotrone/fs-safe/advanced";
+import { coerceErrorMessage, extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import {
   createRetainedOperation,
   mapRetainedOperation,
   type RetainedOperation,
-} from "@o/worker-runtime/lifecycle";
+} from "@aurotrone/worker-runtime/lifecycle";
 import { registerSignalExitFinalizer } from "../cli/signal-exit-barrier.js";
 import { getChildLogger } from "../logging/logger.js";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";

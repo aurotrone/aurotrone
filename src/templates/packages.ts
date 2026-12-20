@@ -1,22 +1,22 @@
-import { coerceErrorMessage, stableStringify } from "@o/normalization-core";
+import { coerceErrorMessage, stableStringify } from "@aurotrone/normalization-core";
 import { createPluginInstallLogger } from "../cli/plugins-command-helpers.js";
 import { readConfigFileSnapshotForWrite } from "../config/config.js";
-import { normalizeClawHubSha256Integrity } from "../infra/clawhub-integrity.js";
+import { normalizeAuroHubSha256Integrity } from "../infra/aurohub-integrity.js";
 import { hasSqliteWorkerOutcomeUnknown } from "../infra/sqlite-worker-contract.js";
 import { computeDeclaredSurfaceHash } from "../plugins/declared-surface-hash.js";
 import { installManagedPlugin } from "../plugins/management-mutations.js";
 import { uninstallPluginWithPolicy } from "../plugins/management-uninstall.js";
 import {
   preflightPluginInstall,
-  resolveInstalledClawHubPlugin,
+  resolveInstalledAuroHubPlugin,
 } from "../plugins/plugin-install-preflight.js";
 import { defaultRuntime } from "../runtime.js";
 import type { TemplatePluginInstallNotice } from "../shared/template-install-notice.js";
-import { installSkillFromClawHub, preflightSkillFromClawHub } from "../skills/lifecycle/clawhub.js";
+import { installSkillFromAuroHub, preflightSkillFromAuroHub } from "../skills/lifecycle/aurohub.js";
 import {
-  acquireClawPackageLifecycleLease,
-  type ClawPackageLifecycleLease,
-} from "../state/claw-package-lifecycle-lease.js";
+  acquireAuroPackageLifecycleLease,
+  type AuroPackageLifecycleLease,
+} from "../state/auro-package-lifecycle-lease.js";
 import { readTemplatePackageRefsForAdd } from "./add-state-write.js";
 import {
   BundledTemplatePluginInstallError,
@@ -111,17 +111,17 @@ export async function rollbackStatelessTemplatePackages(
   const errors = await rollbackBundledTemplatePlugins(packages, options);
   const runtime = options.runtime ?? defaultRuntime;
   for (const pkg of packages.toReversed()) {
-    if (pkg.source !== "clawhub" || pkg.kind !== "plugin" || pkg.origin !== "template-introduced") {
+    if (pkg.source !== "aurohub" || pkg.kind !== "plugin" || pkg.origin !== "template-introduced") {
       continue;
     }
     const stamp = statelessPluginInstallStamps.get(pkg);
     if (!stamp) {
       continue;
     }
-    let lease: ClawPackageLifecycleLease | null = null;
+    let lease: AuroPackageLifecycleLease | null = null;
     try {
-      const acquired = await acquireClawPackageLifecycleLease(
-        { kind: "plugin", source: "clawhub", ref: pkg.ref },
+      const acquired = await acquireAuroPackageLifecycleLease(
+        { kind: "plugin", source: "aurohub", ref: pkg.ref },
         { env: options.env, path: options.path, required: true },
       );
       if (!acquired) {
@@ -131,7 +131,7 @@ export async function rollbackStatelessTemplatePackages(
       const owners = await readTemplatePackageRefsForAdd({
         ...options,
         kind: "plugin",
-        source: "clawhub",
+        source: "aurohub",
         ref: pkg.ref,
         version: pkg.version,
         integrity: pkg.integrity,
@@ -139,15 +139,15 @@ export async function rollbackStatelessTemplatePackages(
       if (owners.some((owner) => owner.status === "pending" || owner.status === "complete")) {
         continue;
       }
-      const installed = await resolveInstalledClawHubPlugin({ clawhubPackage: pkg.ref });
+      const installed = await resolveInstalledAuroHubPlugin({ aurohubPackage: pkg.ref });
       if (
         installed.status !== "found" ||
         installed.pluginId !== stamp.pluginId ||
         installed.record.installedAt !== stamp.installedAt ||
         installed.installedVersion !== pkg.version ||
         !installed.record.integrity ||
-        normalizeClawHubSha256Integrity(installed.record.integrity) !==
-          normalizeClawHubSha256Integrity(pkg.integrity)
+        normalizeAuroHubSha256Integrity(installed.record.integrity) !==
+          normalizeAuroHubSha256Integrity(pkg.integrity)
       ) {
         continue;
       }
@@ -205,7 +205,7 @@ async function installTemplatePackagesUnlocked(
   const installedPackages: TemplatePackageReceipt[] = [];
 
   for (const action of plan.actions.filter((candidate) => candidate.kind === "package")) {
-    let packageLease: ClawPackageLifecycleLease | null = null;
+    let packageLease: AuroPackageLifecycleLease | null = null;
     let pluginNotice: TemplatePluginInstallNotice | undefined;
     let pluginCompleted = false;
     try {
@@ -272,7 +272,7 @@ async function installTemplatePackagesUnlocked(
         pkg.kind === "skill"
           ? { kind: pkg.kind, source: pkg.source, ref: pkg.ref, workspace: plan.agent.workspace }
           : { kind: pkg.kind, source: pkg.source, ref: pkg.ref };
-      const acquired = await acquireClawPackageLifecycleLease(leaseArtifact, {
+      const acquired = await acquireAuroPackageLifecycleLease(leaseArtifact, {
         env: options.env,
         path: options.path,
         required: true,
@@ -295,7 +295,7 @@ async function installTemplatePackagesUnlocked(
         assertForwardCurrent();
       };
       if (pkg.kind === "skill") {
-        const preflight = await preflightSkillFromClawHub({
+        const preflight = await preflightSkillFromAuroHub({
           workspaceDir: plan.agent.workspace,
           slug: pkg.ref,
           version: pkg.version,
@@ -309,8 +309,8 @@ async function installTemplatePackagesUnlocked(
           preflight.action !== pkg.ownerAction ||
           preflight.warning !== pkg.riskWarning ||
           !preflight.integrity ||
-          normalizeClawHubSha256Integrity(preflight.integrity) !==
-            normalizeClawHubSha256Integrity(pkg.integrity)
+          normalizeAuroHubSha256Integrity(preflight.integrity) !==
+            normalizeAuroHubSha256Integrity(pkg.integrity)
         ) {
           throw new TemplatePackageInstallError(
             "package_owner_state_changed",
@@ -354,7 +354,7 @@ async function installTemplatePackagesUnlocked(
         });
         installedPackages.push(packageRef);
         await prepareEffect();
-        const installed = await installSkillFromClawHub({
+        const installed = await installSkillFromAuroHub({
           workspaceDir: plan.agent.workspace,
           slug: pkg.ref,
           version: pkg.version,
@@ -385,7 +385,7 @@ async function installTemplatePackagesUnlocked(
       }
 
       const preflight = await preflightPluginInstall({
-        clawhubPackage: pkg.ref,
+        aurohubPackage: pkg.ref,
         expectedVersion: pkg.version,
       });
       assertCurrent();
@@ -430,8 +430,8 @@ async function installTemplatePackagesUnlocked(
         if (
           preflight.installedId !== pkg.installId ||
           !preflight.installedIntegrity ||
-          normalizeClawHubSha256Integrity(preflight.installedIntegrity) !==
-            normalizeClawHubSha256Integrity(pkg.integrity)
+          normalizeAuroHubSha256Integrity(preflight.installedIntegrity) !==
+            normalizeAuroHubSha256Integrity(pkg.integrity)
         ) {
           throw new TemplatePackageInstallError(
             "package_owner_state_changed",
@@ -472,15 +472,15 @@ async function installTemplatePackagesUnlocked(
       assertForwardCurrent();
       const installedPlugin = await installPlugin({
         request: {
-          source: "clawhub",
+          source: "aurohub",
           packageName: pkg.ref,
           version: pkg.version,
           mode: "install",
           expectedIntegrity: pkg.integrity,
           expectedPluginId: probe.pluginId,
         },
-        env: options.clawHubBaseUrl
-          ? { ...options.env, AUROTRONE_CLAWHUB_URL: options.clawHubBaseUrl }
+        env: options.auroHubBaseUrl
+          ? { ...options.env, AUROTRONE_AUROHUB_URL: options.auroHubBaseUrl }
           : options.env,
         beforePersistentApply: assertForwardCurrent,
         onBeforePluginArtifactCommit: async (artifact) => {
@@ -531,14 +531,14 @@ async function installTemplatePackagesUnlocked(
         templateManaged: true,
         deferRuntime: options.runtimeBatch?.install(),
       });
-      const installed = await resolveInstalledClawHubPlugin({ clawhubPackage: pkg.ref });
+      const installed = await resolveInstalledAuroHubPlugin({ aurohubPackage: pkg.ref });
       if (
         installed.status === "found" &&
         installed.pluginId === probe.pluginId &&
         installed.installedVersion === pkg.version &&
         installed.record.integrity &&
-        normalizeClawHubSha256Integrity(installed.record.integrity) ===
-          normalizeClawHubSha256Integrity(pkg.integrity) &&
+        normalizeAuroHubSha256Integrity(installed.record.integrity) ===
+          normalizeAuroHubSha256Integrity(pkg.integrity) &&
         installed.record.installedAt
       ) {
         statelessPluginInstallStamps.set(packageRef, {

@@ -204,6 +204,6 @@ these docs contain the same notes in flat Markdown. Earlier releases retain
 their original changelogs. Complete contribution records remain available
 separately where recorded.
 
-- [GitHub releases](https://github.com/o/o/releases)
-- [Changelog index](https://github.com/o/o/blob/main/CHANGELOG.md)
-- [Contribution records](https://github.com/o/o/tree/main/CHANGELOG/records)
+- [GitHub releases](https://github.com/aurotrone/aurotrone/releases)
+- [Changelog index](https://github.com/aurotrone/aurotrone/blob/main/CHANGELOG.md)
+- [Contribution records](https://github.com/aurotrone/aurotrone/tree/main/CHANGELOG.md)

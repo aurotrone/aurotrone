@@ -3,7 +3,7 @@ import {
   type ErrorShape,
   type GatewayProtocolSocket,
   type GatewayProtocolSocketHandlers,
-} from "@o/gateway-client/browser";
+} from "@aurotrone/gateway-client/browser";
 import { hasEmbedderTransport } from "../app/remote-ingress.ts";
 import { gatewayWebSocketTransportUrl, uiDevGatewayResourceUrl } from "../dev-gateway.ts";
 import { t } from "../i18n/index.ts";

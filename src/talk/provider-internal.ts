@@ -1,4 +1,4 @@
-import type { TalkCatalogResult } from "@o/gateway-protocol";
+import type { TalkCatalogResult } from "@aurotrone/gateway-protocol";
 import type { OConfig } from "../config/types.o.js";
 import type {
   RealtimeVoicePublicClientHints,

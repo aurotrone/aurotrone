@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { GatewayProtocolRequestTimeoutError } from "@o/gateway-client/browser";
-import { expectDefined } from "@o/normalization-core/expect";
+import { GatewayProtocolRequestTimeoutError } from "@aurotrone/gateway-client/browser";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { i18n } from "../../i18n/index.ts";
@@ -408,7 +408,7 @@ describe("reply submission", () => {
       target: {
         messageId: "id:transcript-abc",
         text: "quoted body",
-        senderLabel: "Molty",
+        senderLabel: "Auro",
         sourceMessageId: "transcript-abc",
       },
       text: "continue",

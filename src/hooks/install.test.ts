@@ -41,7 +41,7 @@ const makeTempDir = () => tempDirs.make("o-hook-install-");
 
 const fixturesDir = path.resolve(process.cwd(), "test", "fixtures", "hooks-install");
 const zipHooksBuffer = await createZipHookPackBuffer({
-  packageName: "@o/zip-hooks",
+  packageName: "@aurotrone/zip-hooks",
   hookName: "zip-hook",
   hookDescription: "Zip hook",
   heading: "Zip Hook",
@@ -93,7 +93,7 @@ function writeHookPackManifest(params: {
   extensions?: string[];
 }) {
   writeJson(params.pkgDir, {
-    name: params.packageName ?? "@o/test-hooks",
+    name: params.packageName ?? "@aurotrone/test-hooks",
     version: "0.0.1",
     aurotrone: { hooks: params.hooks, extensions: params.extensions },
     dependencies: params.dependencies,
@@ -229,7 +229,7 @@ describe("installHooksFromPath", () => {
     ],
   ])("returns a stable code for %j", async (aurotrone, error, code) => {
     const { pkgDir, install } = pathFixture();
-    writeJson(pkgDir, { name: "@o/test-hooks", aurotrone });
+    writeJson(pkgDir, { name: "@aurotrone/test-hooks", aurotrone });
     expect(await install()).toEqual({ ok: false, error, code });
   });
 
@@ -252,7 +252,7 @@ describe("installHooksFromPath", () => {
   });
 
   it("preserves the declared Aurotrone dependency during update", async () => {
-    const { hooksDir, install } = makePackage("@o/test-hooks", { aurotrone: ">=2026.4.5" });
+    const { hooksDir, install } = makePackage("@aurotrone/test-hooks", { aurotrone: ">=2026.4.5" });
     fs.mkdirSync(path.join(hooksDir, "test-hooks"), { recursive: true });
     runCommand.mockImplementation(async (_argv, optionsOrTimeout) => {
       const cwd = typeof optionsOrTimeout === "number" ? undefined : optionsOrTimeout.cwd;
@@ -319,7 +319,7 @@ describe("installHooksFromPath", () => {
   it.each(["extensions", "bundle marker"])(
     "classifies packages with %s as plugin-capable",
     async (kind) => {
-      const { pkgDir, hooksDir, install } = makePackage("@o/test-hooks");
+      const { pkgDir, hooksDir, install } = makePackage("@aurotrone/test-hooks");
       if (kind === "extensions") {
         writeHookPackManifest({
           pkgDir,

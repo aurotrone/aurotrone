@@ -94,7 +94,7 @@ excludes scenarios whose provider or model contract requires the mock lane.
 The WhatsApp QA driver observes structured live events (`text`, `media`,
 `location`, `reaction`, and `poll`) and can actively send media, polls,
 contacts, locations, and stickers. QA Lab imports that driver through the
-`@o/whatsapp/api.js` package surface instead of reaching into private
+`@aurotrone/whatsapp/api.js` package surface instead of reaching into private
 WhatsApp runtime files. For group observations, `fromJid` is the group JID
 while `participantJid` and `fromPhoneE164` identify the participant sender.
 Message content is redacted by default. Direct Gateway poll, upload-file,
@@ -223,6 +223,6 @@ Slack channel id like `Cxxxxxxxxxx`. See
 and scope provisioning.
 
 Operational env vars and the Convex broker endpoint contract live in
-[Testing → Shared Telegram credentials via Convex](https://github.com/o/o/blob/main/contributing/help/testing/qa-runners.md#shared-telegram-credentials-via-convex-v1)
+[Testing → Shared Telegram credentials via Convex](https://github.com/aurotrone/aurotrone/blob/main/contributing/help/testing/qa-runners.md#shared-telegram-credentials-via-convex-v1)
 (the section name predates the multi-channel pool; the lease semantics are
 shared across kinds).

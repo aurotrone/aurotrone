@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for StepFun.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/stepfun-provider
+aurotrone plugins install @aurotrone/stepfun-provider
 aurotrone gateway restart
 ```
 

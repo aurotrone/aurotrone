@@ -1,8 +1,8 @@
 import {
   normalizeSystemAgentPluginReference,
   type SystemAgentPluginReference,
-} from "@o/gateway-protocol/system-agent-context";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/gateway-protocol/system-agent-context";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { retryControlUiImport } from "../../app/stale-chunk-reload.ts";
 import { CUSTODIAN_PANEL_TOGGLE_EVENT } from "../../components/panel-toggle-contract.ts";
 import { t } from "../../i18n/index.ts";

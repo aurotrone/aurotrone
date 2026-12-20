@@ -1,4 +1,4 @@
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
 import { beforeAll, describe, expect, it } from "vitest";
 import { resolveInitialThinkLevel } from "../../src/agents/embedded-agent-runner/run/runtime-resolution.js";
 import { prepareCandidateModelProfile } from "../../src/agents/model-profile-selection.js";

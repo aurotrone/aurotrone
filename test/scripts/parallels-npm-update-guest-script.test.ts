@@ -260,18 +260,18 @@ await new NpmUpdateSmoke(options)["guestMacos"]("echo update", 30_000, {
 fi
 if [[ "$args" == *" /usr/bin/dscl . -list /Users NFSHomeDirectory"* ]]; then
   printf '%s\\n' '_daemon /var/root'
-  printf '%s\\n' 'clawuser /Volumes/Macintosh HD/Users/clawuser'
+  printf '%s\\n' 'aurouser /Volumes/Macintosh HD/Users/aurouser'
   exit 0
 fi`,
-      expected: "clawuser",
+      expected: "aurouser",
     },
     {
       field: "home",
-      script: `if [[ "$args" == *" /usr/bin/dscl . -read /Users/clawuser NFSHomeDirectory"* ]]; then
-  printf '%s\\n' 'NFSHomeDirectory: /Volumes/Macintosh HD/Users/clawuser'
+      script: `if [[ "$args" == *" /usr/bin/dscl . -read /Users/aurouser NFSHomeDirectory"* ]]; then
+  printf '%s\\n' 'NFSHomeDirectory: /Volumes/Macintosh HD/Users/aurouser'
   exit 0
 fi`,
-      expected: "/Volumes/Macintosh HD/Users/clawuser",
+      expected: "/Volumes/Macintosh HD/Users/aurouser",
     },
   ] as const)(
     "resolves macOS desktop $field on spaced mounted volumes",
@@ -299,7 +299,7 @@ exit 7
           const actual =
             field === "user"
               ? smoke["resolveMacosDesktopUser"]()
-              : smoke["resolveMacosDesktopHome"]("clawuser");
+              : smoke["resolveMacosDesktopHome"]("aurouser");
           expect(actual).toBe(expected);
         },
       );

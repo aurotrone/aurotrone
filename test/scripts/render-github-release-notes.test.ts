@@ -111,10 +111,10 @@ describe("GitHub release-note rendering", () => {
     expect(splitBody).not.toContain("Uncommitted drift");
     expect(legacyBody).toContain(`/blob/${tag}/CHANGELOG.md#complete-contribution-record`);
     expect(splitBody).toContain(
-      `/blob/${tag}/CHANGELOG/records/${version}.md#complete-contribution-record`,
+      `/blob/${tag}/CHANGELOG.md${version}.md#complete-contribution-record`,
     );
     expect(splitBody).toBe(
-      legacyBody.replace("/CHANGELOG.md#", `/CHANGELOG/records/${version}.md#`),
+      legacyBody.replace("/CHANGELOG.md#", `/CHANGELOG.md${version}.md#`),
     );
   });
 
@@ -215,7 +215,7 @@ describe("GitHub release-note rendering", () => {
     expect(rendered.body).toMatch(/^This is a gateway-only `extended-stable` release/);
     expect(rendered.body).toContain("end of August 2026");
     expect(rendered.body).toContain(
-      "[2026.9.5](https://github.com/o/o/releases#release-v2026.9.5)\n\n## 2026.8.35",
+      "[2026.9.5](https://github.com/aurotrone/aurotrone/releases#release-v2026.9.5)\n\n## 2026.8.35",
     );
     expect(() => renderNotes(changelog, options)).toThrow(
       "regular stable version must be a string",

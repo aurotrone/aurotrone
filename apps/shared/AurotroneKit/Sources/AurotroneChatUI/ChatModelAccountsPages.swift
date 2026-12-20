@@ -180,8 +180,8 @@ struct ChatModelAccountPage: View {
             ToolbarItem(placement: .principal) {
                 HStack(spacing: 8) {
                     ChatProviderMark(providerID: self.accountID)
-                        // Compensate for the extra inset in the ClawRouter artwork without moving the title.
-                            .scaleEffect(self.accountID == "clawrouter" ? 1.06 : 1)
+                        // Compensate for the extra inset in the AuroRouter artwork without moving the title.
+                            .scaleEffect(self.accountID == "aurorouter" ? 1.06 : 1)
                     Text(verbatim: self.title).font(OChatTypography.settingsBody.weight(.semibold))
                 }
                 .accessibilityAddTraits(.isHeader)

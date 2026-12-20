@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
-import type { AssistantMessage } from "@o/ai";
+import type { AssistantMessage } from "@aurotrone/ai";
 import { execa } from "execa";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -49,8 +49,8 @@ const tsxArgs = ["--import", "./scripts/tsx.mjs"];
 const runNode = (args: string[], env?: NodeJS.ProcessEnv) =>
   execa(testNodeExecPath, [...tsxArgs, ...args], { ...childOptions, env });
 const runI18n = (command: string) => runNode(["scripts/control-ui-i18n.ts", ...command.split(" ")]);
-vi.mock("@o/ai", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/ai")>();
+vi.mock("@aurotrone/ai", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/ai")>();
   return {
     ...actual,
     createLlmRuntime: () => ({ ...actual.createLlmRuntime(), completeSimple: llm.completeSimple }),

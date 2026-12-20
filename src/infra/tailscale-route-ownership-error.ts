@@ -1,7 +1,7 @@
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asNullableObjectRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asNullableObjectRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 
 const TAILSCALE_ROUTE_OWNERSHIP_CONFLICT_CODE = "TAILSCALE_ROUTE_OWNERSHIP_CONFLICT";
 

@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import {
   getDatabaseEngineSelection,
   withDatabaseEngineSelection,

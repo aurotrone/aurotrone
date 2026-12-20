@@ -3,7 +3,7 @@ import type {
   TemplatesDraftsPublishResult,
   TemplatesDraftsReviewResult,
   TemplatesDraftsSignInResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { createChangeListeners } from "../../../../src/shared/listeners.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { ApplicationContext } from "../../app/context.ts";
@@ -22,8 +22,8 @@ export interface TemplateCreator {
   publicationIssue: "failed" | "unconfirmed" | null;
   error: string | null;
   readonly signIn: TemplateSignInPresentation | null;
-  startClawHubSignIn(): void;
-  cancelClawHubSignIn(): void;
+  startAuroHubSignIn(): void;
+  cancelAuroHubSignIn(): void;
   readonly hasActiveDraft: boolean;
   readonly subscribe: (listener: () => void) => () => void;
   readonly sessionKey: string | undefined;

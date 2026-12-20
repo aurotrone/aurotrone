@@ -10,7 +10,7 @@ import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.drainWithMainLooper
 import ai.o.app.gateway.GatewayRegistryEntry
 import ai.o.app.gateway.GatewayRegistryEntryKind
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.graphics.Bitmap
 import android.provider.Settings
@@ -93,7 +93,7 @@ class SessionsScreenDeletionTest {
       Settings.Global.putFloat(app.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
       composeRule.setContent {
         if (mounted.value) {
-          ClawDesignTheme(dark = false) {
+          AuroDesignTheme(dark = false) {
             SessionsScreen(model, showSidebarButton = false, onOpenSidebar = {}, onOpenChat = {})
           }
         }

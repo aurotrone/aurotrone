@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, expect, it, vi } from "vitest";
 import {
   closeHttpServer,

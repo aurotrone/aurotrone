@@ -5,7 +5,7 @@ External Aurotrone plugin that registers a `copilot` agent harness backed by `@m
 ## Install
 
 ```bash
-aurotrone plugins install @o/copilot
+aurotrone plugins install @aurotrone/copilot
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -23,7 +23,7 @@ questions, replay, and the supported-surface contract.
 ## Package
 
 - Plugin id: `copilot`
-- Package: `@o/copilot`
+- Package: `@aurotrone/copilot`
 - Minimum Aurotrone host: `2026.5.28`
 
 ## Transcript journal benchmark

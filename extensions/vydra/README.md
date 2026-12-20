@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Vydra image, video, and speech generation
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/vydra-provider
+aurotrone plugins install @aurotrone/vydra-provider
 aurotrone gateway restart
 ```
 

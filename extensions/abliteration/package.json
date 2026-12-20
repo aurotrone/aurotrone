@@ -1,22 +1,22 @@
 {
-  "name": "@o/abliteration-provider",
+  "name": "@aurotrone/abliteration-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Abliteration provider plugin.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/abliteration-provider",
-      "npmSpec": "@o/abliteration-provider",
+      "aurohubSpec": "aurohub:@aurotrone/abliteration-provider",
+      "npmSpec": "@aurotrone/abliteration-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.10.6"
     },
@@ -28,7 +28,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { coerceErrorMessage, toErrorObject } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage, toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import type { GatewayClient } from "o/plugin-sdk/gateway-runtime";
 import {
   createQaBusState,

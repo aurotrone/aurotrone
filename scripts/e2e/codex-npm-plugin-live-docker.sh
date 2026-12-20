@@ -127,7 +127,7 @@ configure_codex_plugin_registry_candidate() {
   CODEX_PLUGIN_REGISTRY_PACKAGE="$(
     node -e '
 const pkg = JSON.parse(process.argv[1]);
-if (pkg.name !== "@o/codex") {
+if (pkg.name !== "@aurotrone/codex") {
   throw new Error(`unexpected Codex package name: ${String(pkg.name)}`);
 }
 process.stdout.write(pkg.name);

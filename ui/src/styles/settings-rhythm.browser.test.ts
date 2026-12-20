@@ -22,7 +22,7 @@ const markup = `<div class="shell shell--settings">
       <button type="button" class="oc-icon-button oc-icon-button--32 settings-sidebar__back" aria-label="Back to app">${svg}</button>
       <h1 class="settings-sidebar__title">Settings</h1>
       <div class="settings-sidebar__agent settings-sidebar__agent--header"><o-agent-select class="agent-select">
-        <button type="button" class="agent-select__trigger"><span class="agent-select__avatar"></span><span class="agent-select__label">Molty</span><span class="agent-select__chevron">${svg}</span></button>
+        <button type="button" class="agent-select__trigger"><span class="agent-select__avatar"></span><span class="agent-select__label">Auro</span><span class="agent-select__chevron">${svg}</span></button>
       </o-agent-select></div>
     </header>
     <div class="settings-sidebar__search" role="search">

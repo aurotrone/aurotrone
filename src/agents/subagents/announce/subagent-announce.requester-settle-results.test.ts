@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it } from "vitest";
 import { completionReader, visibleCompletion } from "./subagent-announce-fixtures.test-support.js";
 import {

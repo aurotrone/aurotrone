@@ -390,8 +390,8 @@ export function inspectDatabaseWorkerBoundaries(
       paths: {
         "o/plugin-sdk": ["./src/plugin-sdk/index.ts"],
         "o/plugin-sdk/*": ["./src/plugin-sdk/*.ts"],
-        "@o/plugin-sdk": ["./src/plugin-sdk/index.ts"],
-        "@o/plugin-sdk/*": ["./src/plugin-sdk/*.ts"],
+        "@aurotrone/plugin-sdk": ["./src/plugin-sdk/index.ts"],
+        "@aurotrone/plugin-sdk/*": ["./src/plugin-sdk/*.ts"],
       },
     },
     files: [...sourceTexts.keys(), globals],

@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { AcpRuntime, AcpRuntimeEvent } from "@o/acp-core/runtime/types";
+import type { AcpRuntime, AcpRuntimeEvent } from "@aurotrone/acp-core/runtime/types";
 import { expect, it, vi } from "vitest";
 import { getAcpSessionManager } from "../acp/control-plane/manager.js";
 import { registerAcpRuntimeBackend, unregisterAcpRuntimeBackend } from "../acp/runtime/registry.js";

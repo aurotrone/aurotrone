@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AdmittedRunOperatorAuthority } from "../../agents/admitted-run-context.js";
 import { isRuntimeToolAllowed } from "../../agents/tool-policy-match.js";
 import type { OConfig } from "../../config/types.o.js";

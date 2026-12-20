@@ -1,12 +1,12 @@
 import { createServer } from "node:http";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Value } from "typebox/value";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SkillsDetailResultSchema } from "../../../packages/gateway-protocol/src/schema/skill-detail.js";
 import { SkillsSearchResultSchema } from "../../../packages/gateway-protocol/src/schema/skills-search.js";
 import { respondJson } from "../../../test/helpers/gateway-integration-fixtures.js";
 import { createTestCheckpoint } from "../../agents/entered-gate.test-support.js";
-import { resolveClawHubCatalogIconUrl } from "../../plugins/catalog-icon-registry.js";
+import { resolveAuroHubCatalogIconUrl } from "../../plugins/catalog-icon-registry.js";
 import { unstubGlobalsAndEnvs } from "../../test-utils/mock-cleanup.js";
 import { reserveTestPortListener } from "../../test-utils/port-claims.js";
 
@@ -31,8 +31,8 @@ const { callGatewayHandler } = await import("./skills.test-helpers.js");
 const SLUG = "imap-smtp-email";
 const PUBLISHERS = ["gzlicanyi", "wangchenyu8"] as const;
 const SEARCH_ICON_URL = `https://registry.example/api/v1/skill-icons/${"a".repeat(64)}`;
-const DETAIL_ICON_URL = `https://clawhub.ai/api/v1/skill-icons/${"b".repeat(64)}`;
-const OWNER_IMAGE_URL = `https://clawhub.ai/api/v1/skill-icons/${"c".repeat(64)}`;
+const DETAIL_ICON_URL = `https://aurohub.ai/api/v1/skill-icons/${"b".repeat(64)}`;
+const OWNER_IMAGE_URL = `https://aurohub.ai/api/v1/skill-icons/${"c".repeat(64)}`;
 
 function searchPayload() {
   return {
@@ -46,8 +46,8 @@ function searchPayload() {
         summary: `Email skill by ${ownerHandle}`,
         icon: SEARCH_ICON_URL,
         version: "1.0.0",
-        source: "clawhub",
-        install: { kind: "clawhub", reference: `${ownerHandle}/${SLUG}` },
+        source: "aurohub",
+        install: { kind: "aurohub", reference: `${ownerHandle}/${SLUG}` },
       })),
       {
         score: 6100,
@@ -67,7 +67,7 @@ let requestedUrls: string[] = [];
 let malformedScan = false;
 let wrongIdentity: "slug" | "owner" | "version" | undefined;
 
-function fakeClawHub(input: string): Response {
+function fakeAuroHub(input: string): Response {
   const url = new URL(input);
   requestedUrls.push(input);
   if (url.pathname === "/api/v1/search") {
@@ -122,7 +122,7 @@ function fakeClawHub(input: string): Response {
       metadata: { setup: [{ key: "EMAIL_TOKEN", required: true }], os: ["linux"] },
     });
   }
-  throw new Error(`unexpected ClawHub request: ${input}`);
+  throw new Error(`unexpected AuroHub request: ${input}`);
 }
 
 const callSkillsHandler = (method: string, params: Record<string, unknown>) =>
@@ -137,7 +137,7 @@ it("preserves ranked identities and their optional categories from the trending 
   const item = { slug: SLUG, displayName: "Email" };
   const items = [
     { ...item, source: "skills-sh", install: { kind: "skills-sh", reference: external } },
-    { ...item, source: "clawhub", publisher: { handle: "acme" }, categories },
+    { ...item, source: "aurohub", publisher: { handle: "acme" }, categories },
   ];
   const fixture = await reserveTestPortListener({
     offsets: [0],
@@ -156,8 +156,8 @@ it("preserves ranked identities and their optional categories from the trending 
     }
   });
   const registry = `http://127.0.0.1:${fixture.claim.port}`;
-  vi.stubEnv("AUROTRONE_CLAWHUB_URL", registry);
-  vi.stubEnv("CLAWHUB_TOKEN", "synthetic-fixture-token");
+  vi.stubEnv("AUROTRONE_AUROHUB_URL", registry);
+  vi.stubEnv("AUROHUB_TOKEN", "synthetic-fixture-token");
   const { ok, response, error } = await callSkillsHandler("skills.search", {});
   expect(error).toBeUndefined();
   expect(ok).toBe(true);
@@ -171,7 +171,7 @@ it("preserves ranked identities and their optional categories from the trending 
         score: 0,
         installRef: external,
         installOnly: true,
-        trustState: "not-scanned-by-clawhub",
+        trustState: "not-scanned-by-aurohub",
       },
       { ...item, registry, score: 0, ownerHandle: "acme", installRef: `@acme/${SLUG}`, categories },
     ],
@@ -179,14 +179,14 @@ it("preserves ranked identities and their optional categories from the trending 
   expect(Value.Check(SkillsSearchResultSchema, response)).toBe(true);
 });
 
-describe("ClawHub publisher identity across skills.search and skills.detail", () => {
+describe("AuroHub publisher identity across skills.search and skills.detail", () => {
   beforeEach(() => {
     requestedUrls = [];
     malformedScan = false;
     wrongIdentity = undefined;
     vi.stubGlobal(
       "fetch",
-      vi.fn(async (input: string | URL) => fakeClawHub(input instanceof URL ? input.href : input)),
+      vi.fn(async (input: string | URL) => fakeAuroHub(input instanceof URL ? input.href : input)),
     );
   });
 
@@ -194,8 +194,8 @@ describe("ClawHub publisher identity across skills.search and skills.detail", ()
 
   it("preserves publisher and registry identity from https://registry.example", async () => {
     const registry = "https://registry.example";
-    vi.stubEnv("AUROTRONE_CLAWHUB_URL", "https://registry.example/");
-    vi.stubEnv("CLAWHUB_URL", undefined);
+    vi.stubEnv("AUROTRONE_AUROHUB_URL", "https://registry.example/");
+    vi.stubEnv("AUROHUB_URL", undefined);
     const { ok, response } = await callSkillsHandler("skills.search", { query: SLUG, limit: 10 });
 
     expect(ok).toBe(true);
@@ -208,7 +208,7 @@ describe("ClawHub publisher identity across skills.search and skills.detail", ()
     expect(
       new URL(expectDefined(requestedUrls[0], "search request")).searchParams.get("limit"),
     ).toBe("10");
-    expect(resolveClawHubCatalogIconUrl(SEARCH_ICON_URL)).toBe(SEARCH_ICON_URL);
+    expect(resolveAuroHubCatalogIconUrl(SEARCH_ICON_URL)).toBe(SEARCH_ICON_URL);
     expect(new URL(expectDefined(requestedUrls[0], "search request")).origin).toBe(registry);
     expect(results.map((r) => r.registry)).toEqual([registry, registry, registry]);
     expect(results.map((r) => r.installRef)).toEqual([
@@ -228,7 +228,7 @@ describe("ClawHub publisher identity across skills.search and skills.detail", ()
     };
     const cursor = "page:+/=";
     const reads: URL[] = [];
-    vi.stubEnv("AUROTRONE_CLAWHUB_URL", "https://registry.example");
+    vi.stubEnv("AUROTRONE_AUROHUB_URL", "https://registry.example");
     vi.mocked(globalThis.fetch).mockImplementation(async (input) => {
       const url = new URL(input instanceof Request ? input.url : input);
       reads.push(url);
@@ -293,7 +293,7 @@ describe("ClawHub publisher identity across skills.search and skills.detail", ()
     ]);
   });
 
-  it("rejects a cursor for text search before contacting ClawHub", async () => {
+  it("rejects a cursor for text search before contacting AuroHub", async () => {
     const { ok, error } = await callSkillsHandler("skills.search", {
       query: "email",
       cursor: "page",
@@ -304,7 +304,7 @@ describe("ClawHub publisher identity across skills.search and skills.detail", ()
   });
 
   it("reports taxonomy access errors instead of claiming there are no categories", async () => {
-    vi.stubEnv("AUROTRONE_CLAWHUB_URL", "https://registry.example");
+    vi.stubEnv("AUROTRONE_AUROHUB_URL", "https://registry.example");
     vi.mocked(globalThis.fetch).mockResolvedValue(new Response("Access denied", { status: 403 }));
     const { ok, error } = await callSkillsHandler("skills.categories", {});
     expect(ok).toBe(false);
@@ -320,11 +320,11 @@ describe("ClawHub publisher identity across skills.search and skills.detail", ()
     expect(error).toBeUndefined();
     expect(ok).toBe(true);
     expect(Value.Check(SkillsDetailResultSchema, response)).toBe(true);
-    expect(resolveClawHubCatalogIconUrl(DETAIL_ICON_URL)).toBe(DETAIL_ICON_URL);
-    expect(resolveClawHubCatalogIconUrl(OWNER_IMAGE_URL)).toBe(OWNER_IMAGE_URL);
+    expect(resolveAuroHubCatalogIconUrl(DETAIL_ICON_URL)).toBe(DETAIL_ICON_URL);
+    expect(resolveAuroHubCatalogIconUrl(OWNER_IMAGE_URL)).toBe(OWNER_IMAGE_URL);
     expect(response).toMatchObject({
-      registry: "https://clawhub.ai",
-      source: "clawhub",
+      registry: "https://aurohub.ai",
+      source: "aurohub",
       installRef: `@wangchenyu8/${SLUG}`,
       latestVersion: { version: "2.0.0" },
       selectedRelease: { version: "1.0.0", changelog: "Selected release notes" },
@@ -418,7 +418,7 @@ describe("ClawHub publisher identity across skills.search and skills.detail", ()
     expect(requestedUrls.some((url) => url.includes("/api/v1/skills/"))).toBe(false);
   });
 
-  it("returns error when ClawHub is unreachable", async () => {
+  it("returns error when AuroHub is unreachable", async () => {
     vi.useFakeTimers();
     const fetchStarted = createTestCheckpoint();
     vi.stubGlobal(

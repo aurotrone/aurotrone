@@ -1,5 +1,5 @@
-import { supportsOpenAITemperature } from "@o/ai/internal/openai";
-import { adjustMaxTokensForThinking } from "@o/ai/internal/shared";
+import { supportsOpenAITemperature } from "@aurotrone/ai/internal/openai";
+import { adjustMaxTokensForThinking } from "@aurotrone/ai/internal/shared";
 import type { ThinkLevel } from "../auto-reply/thinking.js";
 import type { Model } from "../llm/types.js";
 import { assertProviderAuthAuthority } from "../plugins/provider-auth-authority.js";

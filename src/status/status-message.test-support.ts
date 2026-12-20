@@ -1,4 +1,4 @@
-import type { ProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import { buildStatusMessageParts as renderStatusMessageParts } from "./status-message.js";
 
 type StatusArgs = Parameters<typeof renderStatusMessageParts>[0];

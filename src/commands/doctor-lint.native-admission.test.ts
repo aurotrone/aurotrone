@@ -135,7 +135,7 @@ export default {
           },
         };
         const installRecords: Record<string, PluginInstallRecord> = {
-          [pluginId]: { source: "clawhub", installPath: packageDir },
+          [pluginId]: { source: "aurohub", installPath: packageDir },
         };
         await state.writeConfig(config);
         await seedInstalledPluginIndex(installRecords, { config, env: state.env });

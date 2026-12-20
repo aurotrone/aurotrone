@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { realpathSync } from "node:fs";
-import { sleepWithAbort } from "@o/retry";
+import { sleepWithAbort } from "@aurotrone/retry";
 import { hasErrnoCode } from "../infra/errno.js";
 import { getProcessInstanceStartTime, isPidDefinitelyDead } from "../shared/pid-alive.js";
 import { readDarwinProcessCommand } from "./supervisor/darwin-process-command.js";

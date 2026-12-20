@@ -280,7 +280,7 @@ The published JSON Schema's `oneOf` frame order is a separate contract: `req`, `
 
 Generated JSON Schema is a build artifact, not committed to the repo. During the package rollout, the current beta schema is available at:
 
-- [`protocol.schema.json`](https://unpkg.com/@o/gateway-protocol@beta/protocol.schema.json)
+- [`protocol.schema.json`](https://unpkg.com/@aurotrone/gateway-protocol@beta/protocol.schema.json)
 
 ## When you change schemas
 

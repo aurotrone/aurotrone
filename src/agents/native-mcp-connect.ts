@@ -2,7 +2,7 @@ import { SdkError, SdkErrorCode, type Transport } from "@modelcontextprotocol/cl
 import {
   collectErrorGraphCandidates,
   readErrorCauses,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import { OStreamableHTTPClientTransport } from "./mcp-http-transport.js";
 import { OStdioClientTransport } from "./mcp-stdio-transport.js";
 

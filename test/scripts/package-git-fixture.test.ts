@@ -51,7 +51,7 @@ describe("package git fixture", () => {
     prepare(root);
     const packageJson = readJson(root);
     expect(packageJson.scripts).toEqual({ lint: "node lint.mjs", aurotrone: "node o.mjs" });
-    expect(packageJson.dependencies).not.toHaveProperty("@o/ai");
+    expect(packageJson.dependencies).not.toHaveProperty("@aurotrone/ai");
     const npm = resolveNpmRunner({
       npmArgs: "install --omit=dev --offline --ignore-scripts --no-fund --no-audit".split(" "),
     });
@@ -73,24 +73,24 @@ describe("package git fixture", () => {
     const root = tempDirs.make("o-package-git-fixture-");
     write(root, ".gitignore", "dist/\n");
     write(root, "package.json", {
-      dependencies: { "@o/ai": "2026.6.11", chalk: "5.6.2" },
-      bundleDependencies: ["@o/ai", "chalk"],
+      dependencies: { "@aurotrone/ai": "2026.6.11", chalk: "5.6.2" },
+      bundleDependencies: ["@aurotrone/ai", "chalk"],
       scripts: { ...sourceScripts, build: "node build.mjs" },
     });
     const aiPackage = {
-      name: "@o/ai",
+      name: "@aurotrone/ai",
       version: "2026.6.11",
       type: "module",
       main: "./dist/index.mjs",
       exports: { ".": "./dist/index.mjs" },
     };
-    write(root, "node_modules/@o/ai/package.json", {
+    write(root, "node_modules/@aurotrone/ai/package.json", {
       ...aiPackage,
-      devDependencies: { "@o/normalization-core": "0.0.0-private" },
+      devDependencies: { "@aurotrone/normalization-core": "0.0.0-private" },
     });
     prepare(root);
     const packageJson = readJson(root);
-    expect(packageJson.dependencies["@o/ai"]).toBe("file:.o-fixture/packages/ai");
+    expect(packageJson.dependencies["@aurotrone/ai"]).toBe("file:.o-fixture/packages/ai");
     expect(packageJson.bundleDependencies).toEqual(["chalk"]);
     expect(packageJson.scripts).toEqual({ build: "node build.mjs", aurotrone: "node o.mjs" });
     const relocatedAiPackage = readJson(root, ".o-fixture/packages/ai/package.json");

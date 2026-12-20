@@ -1,4 +1,4 @@
-import { sha256HexPrefixCore } from "@o/normalization-core/node-crypto";
+import { sha256HexPrefixCore } from "@aurotrone/normalization-core/node-crypto";
 import { resolveMutableAgentEntry } from "../agents/agent-scope-config.js";
 import type { PreparedLocalAgentAvatarFile } from "../agents/identity-avatar-file.js";
 import type { OConfig } from "../config/types.o.js";

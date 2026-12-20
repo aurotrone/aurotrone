@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { StatementSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core/expect";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { observeSqliteReadSql } from "../../../../test/helpers/sqlite-statement-execution-counter.js";
 import { useAutoCleanupTempDirTracker } from "../../../../test/helpers/temp-dir.js";

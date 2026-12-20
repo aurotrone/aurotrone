@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
 import type { IncomingMessage } from "node:http";
 import https from "node:https";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { assert, expect, vi } from "vitest";
 import {
   fingerprint,
@@ -37,7 +37,7 @@ import { resolveGatewayAuthForConfig } from "./auth-resolve.js";
 import type { GatewayClientOptions } from "./client.js";
 import { markGatewayIngressTransport } from "./ingress-attribution.js";
 import { setDeviceTokenBindingOwner } from "./o-id/device-token-binding.js";
-import { linkedClaw, nowSeconds } from "./o-id/o-id.test-support.js";
+import { linkedAuro, nowSeconds } from "./o-id/o-id.test-support.js";
 import {
   setOIdMemberAccountLookup,
   setOIdTunnelPrincipalLookup,
@@ -62,13 +62,13 @@ import { getGatewayControlUiIngressHost } from "./remote-control-ui-ingress-host
 import { createGatewayControlUiIngressFactory } from "./remote-control-ui-ingress.js";
 
 export async function prepareAdmissionOcidPeer(c: AdmissionCase) {
-  c.claw = await linkedClaw();
-  c.peerKey = c.claw.w1;
+  c.auro = await linkedAuro();
+  c.peerKey = c.auro.w1;
   if (c.row.credential !== "ocid-owner") {
     c.peerKey = formatIrohEndpointKey(randomBytes(32));
     expect(
-      await c.claw.authority.submit(
-        await c.claw.sign({
+      await c.auro.authority.submit(
+        await c.auro.sign({
           op: "add",
           account_id: c.id,
           role: "operator",
@@ -84,7 +84,7 @@ export async function prepareAdmissionOcidPeer(c: AdmissionCase) {
       c.scenario === "live-ocid-grant" ? "ocid-grant" : "operator",
     );
   }
-  const authority = c.claw.authority;
+  const authority = c.auro.authority;
   setDeviceTokenBindingOwner({
     lookup: (id, role) => authority.tokenBinding(id, role),
     record: (id, role, key) => authority.bindToken(id, role, key),
@@ -635,32 +635,32 @@ export async function revokeAdmissionSource(fixture: AdmissionFixture, c: Admiss
       return;
     case "ocid-owner":
     case "ocid-member": {
-      assert(c.claw);
-      const state = await c.claw.authority.load();
+      assert(c.auro);
+      const state = await c.auro.authority.load();
       assert(state?.authority);
       expect(
-        await c.claw.authority.submit(
+        await c.auro.authority.submit(
           c.row.credential === "ocid-owner"
             ? await signStatement(
                 "Revocation",
                 {
-                  claw_id: c.claw.clawId,
+                  auro_id: c.auro.auroId,
                   seq: state.authority.seq,
-                  target_fp: await fingerprint(c.claw.cert.body.device_pub),
+                  target_fp: await fingerprint(c.auro.cert.body.device_pub),
                   target_kind: "owner_device",
                   reason: "lost",
                   root_epoch: ROOT_EPOCH,
                   issued_at: nowSeconds(),
                 },
-                c.claw.root,
+                c.auro.root,
               )
-            : await c.claw.sign({ op: "remove", account_id: c.id }),
+            : await c.auro.sign({ op: "remove", account_id: c.id }),
           "tunnel",
         ),
       ).toMatchObject({ ok: true });
       assert(c.peerKey);
-      expect(c.claw.authority.currentPeer(c.peerKey)).toBeUndefined();
-      setOIdTunnelPrincipalLookup(c.claw.authority.currentPeer.bind(c.claw.authority));
+      expect(c.auro.authority.currentPeer(c.peerKey)).toBeUndefined();
+      setOIdTunnelPrincipalLookup(c.auro.authority.currentPeer.bind(c.auro.authority));
       return;
     }
     case "principal":

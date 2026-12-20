@@ -1,6 +1,6 @@
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { calculateUsageCost } from "@o/llm-core";
-import { expectDefined } from "@o/normalization-core";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { calculateUsageCost } from "@aurotrone/llm-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { useProviderCatalogMetadata } from "o/plugin-sdk/plugin-test-runtime";
 import { resolveProviderEndpoint } from "o/plugin-sdk/provider-model-shared";

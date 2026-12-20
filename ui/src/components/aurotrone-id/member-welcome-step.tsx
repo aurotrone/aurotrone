@@ -13,7 +13,7 @@ import { showToast } from "../../lib/toast.ts";
 import { uploadsEnabled } from "../../lib/uploads.ts";
 import { processProfileAvatar, ProfileAvatarError } from "../../pages/profile/avatar-processing.ts";
 import { userProfileAvatarUrl } from "../../pages/profile/profile-avatar-url.ts";
-import { clawNameFromHostname } from "./claw-name.ts";
+import { auroNameFromHostname } from "./auro-name.ts";
 
 registerEnglishCatalog(registerOIdDialogsEnglish);
 
@@ -94,7 +94,7 @@ export function MemberWelcomeStep(props: {
             <p>
               {props.due.welcome.hostname
                 ? t("oId.welcomeTitle", {
-                    name: clawNameFromHostname(props.due.welcome.hostname),
+                    name: auroNameFromHostname(props.due.welcome.hostname),
                   })
                 : t("oId.welcomeTitlePlain")}
               <Show when={props.due.welcome.inviter}>

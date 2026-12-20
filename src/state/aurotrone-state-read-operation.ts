@@ -1,6 +1,6 @@
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import type { RetainedOperation } from "@o/worker-runtime/lifecycle";
+import type { RetainedOperation } from "@aurotrone/worker-runtime/lifecycle";
 import { requireNativeDatabaseFile } from "../infra/database-engine/physical-facts.js";
 import {
   getStateDatabaseSchemaLease,

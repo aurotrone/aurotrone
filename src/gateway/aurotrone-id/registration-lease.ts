@@ -3,7 +3,7 @@ import type { RecoveryAuthority } from "./client-recovery.js";
 import type { ExclusiveRegistration } from "./exclusive-registration.js";
 
 type Binding = RecoveryAuthority["binding"];
-type LeasePin = { clawId: string; bindingDigest: string };
+type LeasePin = { auroId: string; bindingDigest: string };
 export type LeaseSigner = {
   /** The pinned binding this run may lease, or null until setup has settled. */
   pin(): LeasePin | null;
@@ -18,8 +18,8 @@ type LeaseAnswer =
   | { status: "refused" }
   | { status: "released" };
 type LeaseTransport = {
-  challenge(clawId: string, signal: AbortSignal): Promise<string>;
-  lease(clawId: string, statement: string, signal: AbortSignal): Promise<LeaseAnswer>;
+  challenge(auroId: string, signal: AbortSignal): Promise<string>;
+  lease(auroId: string, statement: string, signal: AbortSignal): Promise<LeaseAnswer>;
 };
 export type RegistrationLeaseState =
   /**
@@ -27,7 +27,7 @@ export type RegistrationLeaseState =
    * holds the registration; `unreachable` after a request fails or a held lease lapses without an answer.
    */
   | { state: "stopped" | "checking" | "held_elsewhere" | "unreachable" | "stale" }
-  | { state: "unlinked"; clawId: string }
+  | { state: "unlinked"; auroId: string }
   | { state: "held"; holder: string; remainingMs: number };
 
 /** The run's registration plus change notification and release on shutdown. */
@@ -157,7 +157,7 @@ export function createRegistrationLease(params: {
       AbortSignal.timeout(Math.max(1, Math.floor(Math.min(requestTimeoutMs, deadline - now())))),
     ]);
     const sentAt = now();
-    const challenge = await params.transport.challenge(pin.clawId, signal);
+    const challenge = await params.transport.challenge(pin.auroId, signal);
     const statement = await params.signer.sign({
       op,
       audience: params.audience,
@@ -167,15 +167,15 @@ export function createRegistrationLease(params: {
     if (statement === null || signal.aborted) {
       return null;
     }
-    return { sentAt, answer: await params.transport.lease(pin.clawId, statement, signal) };
+    return { sentAt, answer: await params.transport.lease(pin.auroId, statement, signal) };
   }
 
-  function retire(clawId: string) {
+  function retire(auroId: string) {
     clearTimeout(expiry);
     held = null;
     stale = false;
     waiting = "checking";
-    retired = clawId;
+    retired = auroId;
     notify();
     schedule(params.retryMs, acquire);
   }
@@ -186,7 +186,7 @@ export function createRegistrationLease(params: {
     }
     const pin = params.signer.pin();
     if (retired) {
-      if (retired !== pin?.clawId) {
+      if (retired !== pin?.auroId) {
         retired = undefined;
       }
       notify();
@@ -201,7 +201,7 @@ export function createRegistrationLease(params: {
         return;
       }
       if (result?.answer.status === "unlinked") {
-        retire(pin.clawId);
+        retire(pin.auroId);
         return;
       }
       if (result?.answer.status === "refused") {
@@ -247,7 +247,7 @@ export function createRegistrationLease(params: {
       return;
     }
     const pin = params.signer.pin();
-    if (!pin || pin.clawId !== current.clawId || pin.bindingDigest !== current.bindingDigest) {
+    if (!pin || pin.auroId !== current.auroId || pin.bindingDigest !== current.bindingDigest) {
       lose("checking");
       return;
     }
@@ -257,7 +257,7 @@ export function createRegistrationLease(params: {
         return;
       }
       if (result?.answer.status === "unlinked") {
-        retire(pin.clawId);
+        retire(pin.auroId);
         return;
       }
       if (result?.answer.status === "refused") {
@@ -284,7 +284,7 @@ export function createRegistrationLease(params: {
     const abort = new AbortController();
     const guard = setTimeout(() => abort.abort(), Math.max(0, deadline - now()));
     try {
-      const challenge = await params.transport.challenge(pin.clawId, abort.signal);
+      const challenge = await params.transport.challenge(pin.auroId, abort.signal);
       const statement = await params.signer.sign({
         op: "release",
         audience: params.audience,
@@ -292,7 +292,7 @@ export function createRegistrationLease(params: {
         holder,
       });
       if (statement !== null) {
-        await params.transport.lease(pin.clawId, statement, abort.signal);
+        await params.transport.lease(pin.auroId, statement, abort.signal);
       }
     } catch (error) {
       params.onError?.(error);
@@ -312,7 +312,7 @@ export function createRegistrationLease(params: {
       const current = live();
       if (
         !current ||
-        current.clawId !== binding.clawId ||
+        current.auroId !== binding.auroId ||
         current.bindingDigest !== binding.bindingDigest
       ) {
         return null;
@@ -320,7 +320,7 @@ export function createRegistrationLease(params: {
       return {
         run,
         instance: current.instance,
-        clawId: current.clawId,
+        auroId: current.auroId,
         bindingDigest: current.bindingDigest,
       };
     },
@@ -357,7 +357,7 @@ export function createRegistrationLease(params: {
     },
     status() {
       if (started && retired) {
-        return { state: "unlinked", clawId: retired };
+        return { state: "unlinked", auroId: retired };
       }
       const current = live();
       if (current) {
@@ -378,11 +378,11 @@ export function createLeaseTransport(
   baseUrl: string,
   fetchImpl: typeof fetch = fetch,
 ): LeaseTransport {
-  const url = (clawId: string, path: string) =>
-    new URL(`/v2/claws/${encodeURIComponent(clawId)}/${path}`, baseUrl).href;
+  const url = (auroId: string, path: string) =>
+    new URL(`/v2/auros/${encodeURIComponent(auroId)}/${path}`, baseUrl).href;
   return {
-    async challenge(clawId, signal) {
-      const response = await fetchImpl(url(clawId, "lease-challenge"), { method: "POST", signal });
+    async challenge(auroId, signal) {
+      const response = await fetchImpl(url(auroId, "lease-challenge"), { method: "POST", signal });
       if (response.status !== 201) {
         throw new Error(`Discovery lease challenge failed: ${response.status}`);
       }
@@ -397,8 +397,8 @@ export function createLeaseTransport(
       }
       return body.challenge;
     },
-    async lease(clawId, statement, signal) {
-      const response = await fetchImpl(url(clawId, "lease"), {
+    async lease(auroId, statement, signal) {
+      const response = await fetchImpl(url(auroId, "lease"), {
         method: "POST",
         redirect: "error",
         headers: { "content-type": "application/json" },
@@ -412,8 +412,8 @@ export function createLeaseTransport(
           typeof result === "object" &&
           "status" in result &&
           result.status === "unlinked" &&
-          "clawId" in result &&
-          result.clawId === clawId
+          "auroId" in result &&
+          result.auroId === auroId
         ) {
           return { status: "unlinked" };
         }

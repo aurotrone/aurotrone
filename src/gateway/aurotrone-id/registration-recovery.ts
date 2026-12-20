@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { parseClawDescriptor } from "../../../packages/o-id-protocol/src/index.js";
+import { parseAuroDescriptor } from "../../../packages/o-id-protocol/src/index.js";
 import type { OIdAuthority } from "./authority.js";
 import { DiscoveryRequestError, type DiscoveryClient } from "./discovery-client.js";
 import { isRetryableDiscoveryError, type PublishOutcome } from "./publisher.js";
@@ -16,22 +16,22 @@ export async function reconcileRegistration(
     return undefined;
   }
   try {
-    const receipt = await client.getRegistration(record.claw_id);
-    const parsed = parseClawDescriptor(receipt?.descriptor);
+    const receipt = await client.getRegistration(record.auro_id);
+    const parsed = parseAuroDescriptor(receipt?.descriptor);
     if (
       !receipt ||
-      receipt.claw_id !== record.claw_id ||
+      receipt.auro_id !== record.auro_id ||
       typeof receipt.owner_account_id !== "string" ||
       !receipt.owner_account_id.trim() ||
       !parsed.ok ||
-      parsed.descriptor.claw_id !== record.claw_id ||
+      parsed.descriptor.auro_id !== record.auro_id ||
       parsed.descriptor.root_pub !== record.authority.anchor.root_pub ||
       !isDeepStrictEqual(parsed.descriptor.binding, record.binding)
     ) {
       return {
         state: "failed",
         code: "registration_mismatch",
-        message: "Discovery registration does not match this claw's committed root and binding.",
+        message: "Discovery registration does not match this auro's committed root and binding.",
         retryable: false,
       };
     }
@@ -49,12 +49,12 @@ export async function reconcileRegistration(
       error.status === 404 &&
       error.code === "not_found"
     ) {
-      return !registering || (await authority.registrationSending(record.claw_id))
+      return !registering || (await authority.registrationSending(record.auro_id))
         ? undefined
         : {
             state: "failed",
-            code: "claw_changed",
-            message: "this claw was unlinked, so its registration was not sent",
+            code: "auro_changed",
+            message: "this auro was unlinked, so its registration was not sent",
             retryable: false,
           };
     }

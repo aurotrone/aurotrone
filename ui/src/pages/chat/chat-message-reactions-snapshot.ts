@@ -1,4 +1,4 @@
-import type { MessageReactionSummary } from "@o/gateway-protocol";
+import type { MessageReactionSummary } from "@aurotrone/gateway-protocol";
 import { readChatThreadMessageIdentity } from "../../lib/chat/history-message-identity.ts";
 
 export function projectChatMessageReactions(

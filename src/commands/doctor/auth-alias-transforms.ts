@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { parseLegacyCredentialEntry } from "../../agents/auth-profiles/legacy-flat-credential.js";
 import { OPENAI_PROVIDER_ID } from "../../agents/openai-routing.js";
 import { resolveLegacyRuntimeModelProviderAlias } from "./shared/legacy-runtime-model-providers.js";

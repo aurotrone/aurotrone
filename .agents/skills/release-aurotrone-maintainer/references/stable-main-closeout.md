@@ -18,10 +18,10 @@ The recovery run/attempt and published manifest remain unchanged; a matching
 display name alone never qualifies recovery. Closeout cannot grant a waiver to a failed FRV. Historical candidate-side
 skip-waiver receipt replay and repair remain unsupported. Completion requires both the closeout manifest and its matching checksum. If only the checksum is missing,
 replay an eligible strict-evidence closeout to regenerate identical bytes; do not manufacture
-new evidence. Invalid or mismatched required assets remain blocking. ClawHub
+new evidence. Invalid or mismatched required assets remain blocking. AuroHub
 publication and verification are independent: do not wait for them to open or
 complete the main closeout or retrospective PR. Record pending or failed
-ClawHub work and its owner/run/attempt as a separate follow-up.
+AuroHub work and its owner/run/attempt as a separate follow-up.
 
 1. Start from fresh latest `main`. Use a same-repository PR targeting `main`,
    with branch `release/<version>-main-closeout` and exact title
@@ -42,7 +42,7 @@ ClawHub work and its owner/run/attempt as a separate follow-up.
    nested bundle directory. Reproduce them with `pnpm build` before pushing.
 3. Resolve the shipped section through `scripts/lib/release-changelog.mjs`
    so historical tags and current split artifacts use the same reader. Make
-   `CHANGELOG/YYYY.M.PATCH.md` and its matching contribution record on `main`
+   `CHANGELOG.md` and its matching contribution record on `main`
    match the notes shipped from the tagged release, and refresh the root index.
    For the already-shipped `v2026.12.2` recovery (#211596 and #211650), use the
    actual published notes, not the stale notes in the immutable tag. If `main` already has
@@ -140,14 +140,14 @@ ClawHub work and its owner/run/attempt as a separate follow-up.
    appcast at its own closeout; the withdrawn record is never rewritten.
 9. Finish with the [release retrospective](retrospective.md): once core publication,
    platform assets, and this closeout are terminal, write the report and open
-   its `aurotrone/tideclaw` PR with the shared issue-ledger update. The stable
+   its `aurotrone/tideauro` PR with the shared issue-ledger update. The stable
    release is not done until that PR is open and its ledger check passes.
 
 ## Audit without per-commit fetches
 
 Pin main and release SHAs, then explicitly fetch missing audit blobs in batches of
 at most 1,024 through the existing source-acquisition owner
-([RRI691](https://github.com/aurotrone/tideclaw/blob/main/release/retrospectives/2026.11.1.md#L875-L882)).
+([RRI691](https://github.com/aurotrone/tideauro/blob/main/release/retrospectives/2026.11.1.md#L875-L882)).
 Semantically compare release changes—including intermediate changes and merge
 resolutions—against pinned main with `git --no-lazy-fetch`; report missing content
 as an incomplete audit.

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { OConfig } from "../config/types.o.js";
-import { setOIdLinkOriginResolver } from "./o-id/claw-origin.js";
+import { setOIdLinkOriginResolver } from "./o-id/auro-origin.js";
 import { resolveUpdateNoticeDetails } from "./update-run-notice-links.js";
 
 afterEach(() => setOIdLinkOriginResolver(undefined));
@@ -26,9 +26,9 @@ describe("update notice links", () => {
           .detailsUrl,
       ).toBeUndefined();
     }
-    setOIdLinkOriginResolver(() => "https://studio.claws.example");
+    setOIdLinkOriginResolver(() => "https://studio.auros.example");
     expect(resolveUpdateNoticeDetails(cfg, "channel").detailsUrl).toBe(
-      "https://studio.claws.example/operator/settings/updates",
+      "https://studio.auros.example/operator/settings/updates",
     );
     const disabled = { gateway: { controlUi: { enabled: false } } };
     expect(resolveUpdateNoticeDetails(disabled, "internal").detailsUrl).toBeUndefined();

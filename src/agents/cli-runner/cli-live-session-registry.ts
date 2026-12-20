@@ -1,4 +1,4 @@
-import { racePromiseWithAbortSignal } from "@o/retry";
+import { racePromiseWithAbortSignal } from "@aurotrone/retry";
 import { sha256Hex } from "../../infra/crypto-digest.js";
 import { readHostFreeMemoryBytes } from "../../infra/host-memory.js";
 import type {

@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve as resolvePath } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizePublicationIntent,
   type PublicationSelection,
@@ -299,8 +299,8 @@ export function parseArgs(argv: string[]) {
   if (
     options.tag.includes("-alpha.") ||
     options.npmDistTag === "alpha" ||
-    options.workflowRef.includes("tideclaw/alpha/") ||
-    options.publishWorkflowRef.includes("tideclaw/alpha/")
+    options.workflowRef.includes("tideauro/alpha/") ||
+    options.publishWorkflowRef.includes("tideauro/alpha/")
   ) {
     throw new Error("Alpha releases are retired; use a beta prerelease instead.");
   }
@@ -1539,7 +1539,7 @@ export function buildPrepareCommand(
   if (
     options.tag.includes("-alpha.") ||
     options.npmDistTag === "alpha" ||
-    workflowRef.includes("tideclaw/alpha/")
+    workflowRef.includes("tideauro/alpha/")
   ) {
     throw new Error("Alpha releases are retired; use a beta prerelease instead.");
   }
@@ -2343,7 +2343,7 @@ async function main() {
     throw new Error("Full Release Validation publication admission is missing.");
   }
   const pluginNpmPlan = publicationAdmission.observations.plans.npm;
-  const pluginClawHubPlan = publicationAdmission.observations.plans.clawhub;
+  const pluginAuroHubPlan = publicationAdmission.observations.plans.aurohub;
   const readinessFailures = evaluateReleasePublishGates({
     manifest: fullValidationEvidence.evidence.current.manifest,
     authenticatedEvidence: fullValidationEvidence.evidence,
@@ -2520,7 +2520,7 @@ async function main() {
     parallelsRegistryPackageArtifacts: revalidatedRegistryArtifacts,
     npmTelegram,
     pluginNpmPlan,
-    pluginClawHubPlan,
+    pluginAuroHubPlan,
     publishPreflight,
     publishCommand,
     prepareCommand,
@@ -2569,7 +2569,7 @@ async function main() {
       `- intended publication route: ${options.publicationRoute}`,
       "- FRV registry observations are authenticated retained admission evidence, not publication authority. Pending owner actions and final publisher checks remain required.",
       ...formatPluginPlanSummary("plugin npm plan", pluginNpmPlan),
-      ...formatPluginPlanSummary("ClawHub plan", pluginClawHubPlan),
+      ...formatPluginPlanSummary("AuroHub plan", pluginAuroHubPlan),
       `- Parallels: ${parallels.status}${parallels.reason ? ` (${parallels.reason})` : ""}`,
       `- NPM Telegram E2E: ${npmTelegram.status}${
         npmTelegram.runId ? ` ${npmTelegram.runId} ${npmTelegram.url}` : ""

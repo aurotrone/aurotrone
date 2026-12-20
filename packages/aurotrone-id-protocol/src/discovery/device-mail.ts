@@ -1,4 +1,4 @@
-import { isClawId } from "../keys.js";
+import { isAuroId } from "../keys.js";
 import type { SignedStatement } from "../statements/types.js";
 
 export type DeviceMailOperation = "bind" | "receive" | "send" | "ack";
@@ -16,14 +16,14 @@ export type DeviceMailRequest = {
   certificate: SignedStatement<"OwnerDeviceCert">;
 };
 
-export function deviceMailRoute(operation: DeviceMailOperation, clawId: string, after: string) {
-  if (!isClawId(clawId)) {
-    throw new Error("invalid claw id");
+export function deviceMailRoute(operation: DeviceMailOperation, auroId: string, after: string) {
+  if (!isAuroId(auroId)) {
+    throw new Error("invalid auro id");
   }
   if (!/^(0|[1-9][0-9]{0,14})$/.test(after)) {
     throw new Error("invalid mailbox cursor");
   }
-  const mail = `/v1/claws/${clawId}/mailbox`;
+  const mail = `/v1/auros/${auroId}/mailbox`;
   switch (operation) {
     case "bind":
       return { method: "POST", path: "/v1/devices" };

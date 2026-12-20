@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { migrateCronMemberSourceRoleStandingGrantReferences } from "../../gateway/operator-approval-standing-grants.worker.js";
 import { operatorStandingGrantPublication } from "../../gateway/operator-approval-store.publication.js";
 import { executeSqliteQuerySync, getNodeSqliteKysely } from "../../infra/kysely-sync.js";

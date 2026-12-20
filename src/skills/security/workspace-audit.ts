@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { withTimeout } from "@o/fs-safe/advanced";
-import { isNotFoundPathError } from "@o/fs-safe/path";
-import { walkDirectory } from "@o/fs-safe/walk";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
+import { isNotFoundPathError } from "@aurotrone/fs-safe/path";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
 import {
   listAgentWorkspaceDirs,
   listExplicitAgentWorkspaceDirs,

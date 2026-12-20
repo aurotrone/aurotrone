@@ -1,11 +1,11 @@
 {
-  "name": "@o/huggingface-provider",
+  "name": "@aurotrone/huggingface-provider",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone Hugging Face inference and Hub tools plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

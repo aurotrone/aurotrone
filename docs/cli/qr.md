@@ -10,7 +10,7 @@ title: "QR"
 
 Generate a mobile pairing QR and setup code from your current Gateway configuration.
 
-The legacy [`aurotrone clawbot qr`](/cli/clawbot) alias accepts every flag below.
+The legacy [`aurotrone aurobot qr`](/cli/aurobot) alias accepts every flag below.
 
 ```bash
 aurotrone qr

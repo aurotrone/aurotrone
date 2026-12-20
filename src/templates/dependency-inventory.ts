@@ -13,7 +13,7 @@ export function templateDependencyInventory(
         )?.name;
         return { kind, source: "bundled", path: entry.path, ...(name ? { name } : {}) };
       }
-      return { kind, source: "clawhub", ref: entry.ref, version: entry.version };
+      return { kind, source: "aurohub", ref: entry.ref, version: entry.version };
     }),
   );
 }

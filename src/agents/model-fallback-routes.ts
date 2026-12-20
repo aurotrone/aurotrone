@@ -1,5 +1,5 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import { resolveAgentModelFallbackValues } from "../config/model-input.js";
 import type { OConfig } from "../config/types.o.js";

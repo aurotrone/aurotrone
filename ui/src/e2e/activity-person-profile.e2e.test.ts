@@ -41,7 +41,7 @@ const rowAgents = {
   changelog: "lumen",
   labels: "scout",
   escalations: "relay",
-  reconnect: "molty",
+  reconnect: "auro",
   badges: "lumen",
 } as const;
 const agentFaces = [
@@ -49,7 +49,7 @@ const agentFaces = [
   { id: "lumen", name: "Lumen", emoji: "🎨" },
   { id: "scout", name: "Scout", emoji: "🔍" },
   { id: "relay", name: "Relay", emoji: "📌" },
-  { id: "molty", name: "Molty", emoji: "🦞" },
+  { id: "auro", name: "Auro", emoji: "🦞" },
 ];
 
 function isoDay(timestamp: number) {
@@ -205,7 +205,7 @@ function fixture(now: number) {
     repo: "aurotrone",
     branch,
     title,
-    url: `https://github.com/o/o/pull/${number}`,
+    url: `https://github.com/aurotrone/aurotrone/pull/${number}`,
     state,
     additions,
     deletions,
@@ -231,7 +231,7 @@ function fixture(now: number) {
           pullRequest(4807, "docs/changelog", "Design systems changelog", "open", 64, 19),
         ],
       },
-      "agent:molty:reconnect": {
+      "agent:auro:reconnect": {
         ...ready,
         pullRequests: [
           pullRequest(

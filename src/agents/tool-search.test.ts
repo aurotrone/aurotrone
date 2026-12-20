@@ -1,6 +1,6 @@
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
-import { validateToolArguments } from "@o/ai/validation";
-import { expectDefined } from "@o/normalization-core";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
+import { validateToolArguments } from "@aurotrone/ai/validation";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Type } from "typebox";
 import { Value } from "typebox/value";
 import { afterEach, describe, expect, it, vi } from "vitest";

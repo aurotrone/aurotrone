@@ -1,1 +1,1 @@
-export * from "@o/llm-core";
+export * from "@aurotrone/llm-core";

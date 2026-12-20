@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { buildBackupScheduleJob } from "../../cron/backup-command.js";
 import type { CronJob } from "../../cron/types.js";

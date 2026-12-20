@@ -319,7 +319,7 @@ api.on("run_stopped", (event) => {
 includes optional before/after artifacts with content and tree hashes, plus
 declared and source versions when available.
 
-`source` names the writer: `workshop`, `clawhub`, `source-install`, `upload`, or
+`source` names the writer: `workshop`, `aurohub`, `source-install`, `upload`, or
 `plugin`. A `plugin` event comes from a plugin that changed its own skills root
 through [skill authoring](/plugins/sdk-entrypoints#skill-authoring); the host sets
 `pluginId` to that plugin's id.

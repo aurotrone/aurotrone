@@ -16,16 +16,16 @@ class GatewayDnsTxtTest {
   fun readsAdvertisedUtf8ValuesWithoutDnsPresentationEscapes() {
     val response = Message()
     response.addRecord(
-      txtRecord(listOf("displayName=Claw \\123 \"Café\" 🦞", "gatewayTls=true", "gatewayPort=18789", "lanHost=claw.local")),
+      txtRecord(listOf("displayName=Auro \\123 \"Café\" 🦞", "gatewayTls=true", "gatewayPort=18789", "lanHost=auro.local")),
       Section.ADDITIONAL,
     )
     val records = Message(response.toWire()).getSection(Section.ADDITIONAL).map { it as TXTRecord }
 
     val name = gatewayDnsTxtValue(records, "displayName")
-    assertEquals("Claw \\123 \"Café\" 🦞", name)
+    assertEquals("Auro \\123 \"Café\" 🦞", name)
     assertEquals("true", gatewayDnsTxtValue(records, "gatewayTls"))
     assertEquals("18789", gatewayDnsTxtValue(records, "gatewayPort"))
-    assertEquals("claw.local", gatewayDnsTxtValue(records, "lanHost"))
+    assertEquals("auro.local", gatewayDnsTxtValue(records, "lanHost"))
     assertNull(gatewayDnsTxtValue(records, "tailnetDns"))
   }
 

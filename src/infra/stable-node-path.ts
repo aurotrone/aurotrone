@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { stableHomebrewNodePathCandidates } from "@o/normalization-core/stable-node-path";
+import { stableHomebrewNodePathCandidates } from "@aurotrone/normalization-core/stable-node-path";
 import { pathExists } from "./fs-safe.js";
 
 export async function resolveStableNodePath(nodePath: string): Promise<string> {

@@ -14,7 +14,7 @@ and config; StepFun-specific values are below.
 | Property        | Value                                                                                                          |
 | --------------- | -------------------------------------------------------------------------------------------------------------- |
 | Provider ids    | `stepfun` (models.dev alias `stepfun-ai`), `stepfun-plan` (Step Plan, models.dev alias `stepfun-ai-step-plan`) |
-| Package         | `@o/stepfun-provider`                                                                                   |
+| Package         | `@aurotrone/stepfun-provider`                                                                                   |
 | Auth env var    | `STEPFUN_API_KEY` (both providers)                                                                             |
 | Direct CLI flag | `--stepfun-api-key <key>`                                                                                      |
 | API             | OpenAI-compatible (`openai-completions`)                                                                       |

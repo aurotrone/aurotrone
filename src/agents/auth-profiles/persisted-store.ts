@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { coerceSecretRef, isLegacySecretRefWithoutProvider } from "../../config/types.secrets.js";
 import { AUTH_STORE_VERSION, authProfilesLog } from "./constants.js";
 import { normalizeRawCredentialEntry } from "./persisted-credential.js";

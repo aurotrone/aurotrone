@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
-import { MODEL_PRICING_SOURCES } from "@o/model-catalog-core/model-catalog-pricing";
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import type { ModelCatalogCost } from "@o/model-catalog-core/model-catalog-types";
+import { MODEL_PRICING_SOURCES } from "@aurotrone/model-catalog-core/model-catalog-pricing";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import type { ModelCatalogCost } from "@aurotrone/model-catalog-core/model-catalog-types";
 import { normalizeProviderId } from "../agents/model-ref-shared.js";
 import { createStaticProviderModelIdNormalizer } from "../agents/model-selection-normalize.js";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";

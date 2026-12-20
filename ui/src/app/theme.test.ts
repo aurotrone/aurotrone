@@ -6,7 +6,7 @@ import { parseThemeSelection, resolveTheme, type ThemeName } from "./theme.ts";
 
 describe("resolveTheme", () => {
   it.each([
-    ["claw", "dark", "light"],
+    ["auro", "dark", "light"],
     ["knot", "openknot", "openknot-light"],
     ["dash", "dash", "dash-light"],
   ] satisfies [ThemeName, string, string][])(
@@ -27,7 +27,7 @@ describe("resolveTheme", () => {
 describe("parseThemeSelection", () => {
   it("falls back to defaults for unknown stored values", () => {
     expect(parseThemeSelection("fieldmanual", "invalid-mode")).toEqual({
-      theme: "claw",
+      theme: "auro",
       mode: "system",
     });
     expect(parseThemeSelection("dash", "light")).toEqual({
@@ -38,7 +38,7 @@ describe("parseThemeSelection", () => {
 });
 
 it.each([
-  ["claw", "dark", "light"],
+  ["auro", "dark", "light"],
   ["knot", "openknot", "openknot-light"],
   ["dash", "dash", "dash-light"],
   ["absolutely", "absolutely", "absolutely-light"],
@@ -74,7 +74,7 @@ it.each([
         ...root.querySelectorAll<HTMLLinkElement>('link[id^="o-theme-palette-"]'),
       ];
       expect(palettes.map((link) => new URL(link.href).pathname)).toEqual(
-        theme === "claw" ? [] : [`/themes/${theme}.css`],
+        theme === "auro" ? [] : [`/themes/${theme}.css`],
       );
     } finally {
       page.window.close();

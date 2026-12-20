@@ -1,5 +1,5 @@
-import { timestampMsToIsoString } from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { timestampMsToIsoString } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { foldSearchCase } from "../../../../src/shared/search-case.js";
 import { extractQueryTerms, formatUsageQueryToken } from "../../../../src/shared/usage-query.js";
 import type { SessionsUsageOverview } from "../../../../src/shared/usage-types.js";

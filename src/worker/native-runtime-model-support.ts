@@ -1,5 +1,5 @@
-import { createApiRegistry } from "@o/ai";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
+import { createApiRegistry } from "@aurotrone/ai";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
 
 const registry = createApiRegistry();
 registerBuiltInApiProviders(registry);

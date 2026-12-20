@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import { isPidDefinitelyDead } from "../shared/pid-alive.js";
 
 const BORN_AFTER_RESERVATION_MS = 15_000;

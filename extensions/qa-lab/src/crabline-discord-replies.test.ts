@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import path from "node:path";
-import { startOCrablineAdapter } from "@o/crabline";
+import { startOCrablineAdapter } from "@aurotrone/crabline";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { isRecord } from "o/plugin-sdk/string-coerce-runtime";
 import { withTempDir } from "o/plugin-sdk/test-env";

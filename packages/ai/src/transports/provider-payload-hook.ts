@@ -1,4 +1,4 @@
-import type { Model } from "@o/llm-core";
+import type { Model } from "@aurotrone/llm-core";
 import type { StreamOptions } from "../types.js";
 import { awaitProviderLifecycleCallback } from "./transport-stream-shared.js";
 

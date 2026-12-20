@@ -18,7 +18,7 @@ Tavily returns structured results optimized for LLM consumption, with configurab
 | Property  | Value                                                                                         |
 | --------- | --------------------------------------------------------------------------------------------- |
 | Plugin id | `tavily`                                                                                      |
-| Package   | `@o/tavily-plugin`                                                                     |
+| Package   | `@aurotrone/tavily-plugin`                                                                     |
 | Auth      | `TAVILY_API_KEY` env var or config `apiKey`                                                   |
 | Base URL  | `https://api.tavily.com` (default); `TAVILY_BASE_URL` env var or config `baseUrl` to override |
 | Timeouts  | 30s search, 60s extract (default)                                                             |
@@ -29,7 +29,7 @@ Tavily returns structured results optimized for LLM consumption, with configurab
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/tavily-plugin
+    aurotrone plugins install @aurotrone/tavily-plugin
     ```
   </Step>
   <Step title="Get an API key">

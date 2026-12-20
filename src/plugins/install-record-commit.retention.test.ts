@@ -23,7 +23,7 @@ import {
 import { writeManagedNpmPlugin } from "./test-helpers/managed-npm-plugin.js";
 
 function managedPlugin(stateDir: string, pluginId: string) {
-  const packageName = `@o/${pluginId}`;
+  const packageName = `@aurotrone/${pluginId}`;
   const installPath = writeManagedNpmPlugin({ stateDir, packageName, pluginId, version: "1.0.0" });
   const record: PluginInstallRecord = { source: "npm", spec: `${packageName}@1.0.0`, installPath };
   return { installPath, records: { [pluginId]: record } };

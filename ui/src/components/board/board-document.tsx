@@ -1,4 +1,4 @@
-import type { BoardGetParams, BoardSnapshot } from "@o/gateway-protocol";
+import type { BoardGetParams, BoardSnapshot } from "@aurotrone/gateway-protocol";
 import { createMemo, onSettled, Show } from "solid-js";
 import { BOARD_WIDGET_PUT_CANVAS_DOC } from "../../../../packages/gateway-protocol/src/server-capabilities.js";
 import type { ApplicationGatewaySnapshot } from "../../app/context.ts";

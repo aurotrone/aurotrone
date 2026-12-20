@@ -1,5 +1,5 @@
 import { ChildProcess } from "node:child_process";
-import type { ChildExit, ChildWaitState } from "@o/proc-safe/reaper";
+import type { ChildExit, ChildWaitState } from "@aurotrone/proc-safe/reaper";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createCommandTerminationController } from "./exec-termination.js";
 import { scheduleAdoptedChildZombieReapAfterExit } from "./scoped-child-reaper.js";
@@ -27,8 +27,8 @@ vi.mock("node:fs/promises", async (importOriginal) => {
     default: { ...actual, readdir: proc.entries, readFile },
   };
 });
-vi.mock("@o/proc-safe/reaper", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/reaper")>()),
+vi.mock("@aurotrone/proc-safe/reaper", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/reaper")>()),
   isSupported: proc.supported,
   inspectChildWaitState: proc.inspect,
   reapChild: proc.wait,

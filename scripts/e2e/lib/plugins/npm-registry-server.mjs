@@ -74,7 +74,7 @@ function readPackageManifest(tarballPath, packageName) {
       ? packageJson
       : {};
   } catch {
-    return packageName === "@o/demo-plugin-npm"
+    return packageName === "@aurotrone/demo-plugin-npm"
       ? { dependencies: { "is-number": "7.0.0" } }
       : {};
   }

@@ -56,8 +56,8 @@ export type AuthorizedBetaFocusedPolicy = {
   inventory: {
     npmCount: number;
     npmNamesSha256: string;
-    clawHubCount: number;
-    clawHubNamesSha256: string;
+    auroHubCount: number;
+    auroHubNamesSha256: string;
     trustedPublisherCount: number;
     trustedPublisherNamesSha256: string;
     bootstrapCount: number;
@@ -731,18 +731,18 @@ async function collectInventory(policy: AuthorizedBetaFocusedPolicy, candidateRo
   const npmNames = plan.inventory.packages
     .filter((entry) => entry.targets.includes("npm"))
     .map((entry) => entry.name);
-  const clawHubNames = plan.inventory.packages
-    .filter((entry) => entry.targets.includes("clawhub"))
+  const auroHubNames = plan.inventory.packages
+    .filter((entry) => entry.targets.includes("aurohub"))
     .map((entry) => entry.name);
   const packageInventory = {
     eligibilityPlanDigest,
     npmCount: npmNames.length,
     npmNamesSha256: digestAuthorizedPackageNames(npmNames),
-    clawHubCount: clawHubNames.length,
-    clawHubNamesSha256: digestAuthorizedPackageNames(clawHubNames),
+    auroHubCount: auroHubNames.length,
+    auroHubNamesSha256: digestAuthorizedPackageNames(auroHubNames),
   };
-  const { collectPluginClawHubReleasePlan } = await import("./lib/plugin-clawhub-release.ts");
-  const trustPlan = await collectPluginClawHubReleasePlan({
+  const { collectPluginAuroHubReleasePlan } = await import("./lib/plugin-aurohub-release.ts");
+  const trustPlan = await collectPluginAuroHubReleasePlan({
     rootDir: candidateRoot,
     selectionMode: "all-publishable",
   });

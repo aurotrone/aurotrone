@@ -1,4 +1,4 @@
-import type { EnvironmentsListResult, ToolsInvokeResult } from "@o/gateway-protocol";
+import type { EnvironmentsListResult, ToolsInvokeResult } from "@aurotrone/gateway-protocol";
 import type { ControlUiHost } from "o/plugin-sdk/control-ui";
 import {
   extractCandidateProviders,

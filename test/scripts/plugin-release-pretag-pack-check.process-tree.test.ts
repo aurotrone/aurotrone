@@ -129,7 +129,7 @@ for (const [stage, timeoutMs, testTimeout] of [
   ["runtime build", 100, 30_000],
   ["orphan", 5_000, 15_000],
   ["npm", 2_000, 15_000],
-  ["ClawHub", 2_000, 15_000],
+  ["AuroHub", 2_000, 15_000],
 ] as const) {
   posixIt(
     `joins the process tree after ${stage} failure`,
@@ -139,13 +139,13 @@ for (const [stage, timeoutMs, testTimeout] of [
         const { repoDir, writeScript, stallSource } = proof;
         if (stage === "orphan") {
           writeScript("plugin-npm-publish.sh", "#!/bin/bash\nexit 0\n");
-        } else if (stage === "npm" || stage === "ClawHub") {
+        } else if (stage === "npm" || stage === "AuroHub") {
           writePublishablePluginFixture(repoDir, { version: "2026.8.26", publishTo: "both" });
           writeScript("stall.mts", stallSource);
           writeScript("check-plugin-npm-runtime-builds.mts", "process.exit(0);\n");
           const stall = "#!/bin/bash\nexec node --import tsx scripts/stall.mts\n";
           writeScript("plugin-npm-publish.sh", stage === "npm" ? stall : "#!/bin/bash\nexit 0\n");
-          writeScript("plugin-clawhub-publish.sh", stall);
+          writeScript("plugin-aurohub-publish.sh", stall);
         }
         let command = Promise.resolve();
         const startedAt = Date.now();
@@ -174,8 +174,8 @@ for (const [stage, timeoutMs, testTimeout] of [
               : {
                   code: "ETIMEDOUT",
                   message: build
-                    ? "plugin runtime build for @o/demo-plugin timed out after 100ms: node --import tsx scripts/check-plugin-npm-runtime-builds.mts --package extensions/demo-plugin"
-                    : expect.stringContaining(`${stage} pack for @o/demo-plugin timed out`),
+                    ? "plugin runtime build for @aurotrone/demo-plugin timed out after 100ms: node --import tsx scripts/check-plugin-npm-runtime-builds.mts --package extensions/demo-plugin"
+                    : expect.stringContaining(`${stage} pack for @aurotrone/demo-plugin timed out`),
                 };
           await expect(withinTest(releaseAndWait(), signal)).rejects.toMatchObject(expected);
           if (build) {
@@ -271,13 +271,13 @@ posixIt(
     const recordPath = join(repoDir, "stages.jsonl");
     const stageCode = `import { appendFileSync } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
-appendFileSync(${JSON.stringify(recordPath)}, JSON.stringify({ args: process.argv.slice(2), prebuilt: process.env.AUROTRONE_PLUGIN_NPM_RUNTIME_BUILD, outputDir: process.env.AUROTRONE_CLAWHUB_PACK_OUTPUT_DIR }) + "\\n");
+appendFileSync(${JSON.stringify(recordPath)}, JSON.stringify({ args: process.argv.slice(2), prebuilt: process.env.AUROTRONE_PLUGIN_NPM_RUNTIME_BUILD, outputDir: process.env.AUROTRONE_AUROHUB_PACK_OUTPUT_DIR }) + "\\n");
 // Six 350ms stages exceed one 2s budget while each remains comfortably within it.
 await delay(350);
 `;
     writeScript("check-plugin-npm-runtime-builds.mts", stageCode);
     writeScript("pack.mts", stageCode);
-    for (const name of ["plugin-npm-publish.sh", "plugin-clawhub-publish.sh"]) {
+    for (const name of ["plugin-npm-publish.sh", "plugin-aurohub-publish.sh"]) {
       writeScript(name, '#!/bin/bash\nexec node --import tsx scripts/pack.mts "$@"\n');
     }
     const started = Date.now();
@@ -295,8 +295,8 @@ await delay(350);
     for (const index of [1, 2, 4, 5]) {
       expect(records[index]?.prebuilt).toBe("0");
     }
-    expect(records[2]?.outputDir).toContain("clawhub-0");
-    expect(records[5]?.outputDir).toContain("clawhub-1");
+    expect(records[2]?.outputDir).toContain("aurohub-0");
+    expect(records[5]?.outputDir).toContain("aurohub-1");
     for (const index of [2, 5]) {
       expect(existsSync(records[index]!.outputDir!)).toBe(false);
     }

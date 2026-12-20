@@ -31,7 +31,7 @@ const observed = vi.hoisted(() => ({
 }));
 
 vi.mock("../../infra/worker-task-capacity.js", async (importOriginal) => {
-  const { createWorkerComputeCapacity } = await import("@o/worker-runtime");
+  const { createWorkerComputeCapacity } = await import("@aurotrone/worker-runtime");
   const capacity = createWorkerComputeCapacity(1);
   return {
     ...(await importOriginal<typeof import("../../infra/worker-task-capacity.js")>()),

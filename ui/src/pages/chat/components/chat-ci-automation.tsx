@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { For, Show, type Element } from "solid-js";
 import type { CronJob } from "../../../api/types.ts";
 import { Checkbox } from "../../../components/solid/checkbox.tsx";

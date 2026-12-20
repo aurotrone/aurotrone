@@ -1,5 +1,5 @@
-import type { Model, ProviderReplayState } from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { Model, ProviderReplayState } from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { shortHash } from "../utils/hash.js";
 import type { OpenAIResponsesReasoningReplayMetadata } from "./openai-responses-contracts.js";
 

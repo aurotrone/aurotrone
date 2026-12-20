@@ -11,7 +11,7 @@ import { htmlFragment, toStreamingMarkdownParts } from "./markdown.test-support.
 import { toSanitizedMarkdownHtml } from "./markdown.ts";
 import { SessionLinkTitler } from "./session-link-titling.ts";
 
-const repoUrl = "https://github.com/o/o";
+const repoUrl = "https://github.com/aurotrone/aurotrone";
 const pullUrl = `${repoUrl}/pull/3434`;
 const directoryUrl = `${repoUrl}/tree/main/.agents/skills/test-audit`;
 const itemLabel = "o/o#3434";
@@ -153,7 +153,7 @@ describe("toSanitizedMarkdownHtml links", () => {
   });
 
   describe("session links", () => {
-    const sessionKey = "agent:roboclaw:dashboard:2b3c4d5e-2222-4333-8444-555566667777";
+    const sessionKey = "agent:roboauro:dashboard:2b3c4d5e-2222-4333-8444-555566667777";
 
     it("linkifies keys in streamed inline code", () => {
       const input = `Open \`${sessionKey}\``;
@@ -175,12 +175,12 @@ describe("toSanitizedMarkdownHtml links", () => {
     });
 
     it.each([
-      ["absolute href", `[Open session](${location.origin}/chat/roboclaw/3c4d5e6f)`],
-      ["literal with a file extension", "[Open session](/chat/roboclaw/3c4d5e6f.md)"],
+      ["absolute href", `[Open session](${location.origin}/chat/roboauro/3c4d5e6f)`],
+      ["literal with a file extension", "[Open session](/chat/roboauro/3c4d5e6f.md)"],
     ])("decorates host-local session URLs in %s", (_kind, input) => {
       const fragment = render(input, { sessionLinks: true, fileLinks: true });
       const link = fragment.querySelector<HTMLAnchorElement>("a.markdown-session-link");
-      expect(link?.getAttribute("href")).toContain("/chat/roboclaw/3c4d5e6f");
+      expect(link?.getAttribute("href")).toContain("/chat/roboauro/3c4d5e6f");
       expect(link?.hasAttribute("target")).toBe(false);
       expect(link?.hasAttribute("data-file-path")).toBe(false);
       expect(link?.hasAttribute("data-session-key")).toBe(false);
@@ -238,7 +238,7 @@ describe("toSanitizedMarkdownHtml links", () => {
       [pullUrl, itemLabel, "pull"],
       [`${repoUrl}/issues/3435`, "o/o#3435", "issue"],
       [repoUrl, "o/o"],
-      [`${repoUrl}/actions/runs/123`, "github.com/o/o/actions/runs/123"],
+      [`${repoUrl}/actions/runs/123`, "github.com/aurotrone/aurotrone/actions/runs/123"],
       [`[Audit skill](${directoryUrl})`, "Audit skill"],
       [`[the fix](${pullUrl})`, "the fix"],
       [
@@ -274,7 +274,7 @@ describe("toSanitizedMarkdownHtml links", () => {
     it.each([
       ["https://github.com/blader/humanizer/blob/main/SKILL.md", "SKILL.md"],
       [
-        "https://github.com/o/o/tree/main/skills/test%20audit/?tab=readme#examples",
+        "https://github.com/aurotrone/aurotrone/tree/main/skills/test%20audit/?tab=readme#examples",
         "o/o/…/test audit",
       ],
     ])("preserves the destination when shortening %s", (href, label) => {
@@ -591,21 +591,21 @@ describe("session navigation", () => {
   it("navigates through the canonical chat session route", () => {
     const navigate = vi.fn();
     navigateMarkdownSession(makeContext(undefined, navigate), {
-      sessionKey: "agent:roboclaw:dashboard:2b3c4d5e-2222-4333-8444-555566667777",
-      agentId: "roboclaw",
+      sessionKey: "agent:roboauro:dashboard:2b3c4d5e-2222-4333-8444-555566667777",
+      agentId: "roboauro",
     });
     expect(navigate).toHaveBeenCalledWith("chat", {
-      pathname: "/chat/roboclaw/dashboard/2b3c4d5e-2222-4333-8444-555566667777",
+      pathname: "/chat/roboauro/dashboard/2b3c4d5e-2222-4333-8444-555566667777",
       search: "?__oSessionFacePreference=1",
     });
   });
   it("keeps the mounted public dashboard route, query and fragment from an older link", () => {
     const options = { basePath: "/control", publicOrigin: "https://chat.example" };
     const href =
-      "https://chat.example/control/chat?session=agent%3Aroboclaw%3Athread%3Aresearch&face=dashboard&view=full#latest";
+      "https://chat.example/control/chat?session=agent%3Aroboauro%3Athread%3Aresearch&face=dashboard&view=full#latest";
     const path = parseLocalMarkdownSessionUrl(href, options);
     expect(path?.url.href).toBe(
-      "https://chat.example/control/dashboard/roboclaw/thread/research?view=full#latest",
+      "https://chat.example/control/dashboard/roboauro/thread/research?view=full#latest",
     );
     expect(
       parseLocalMarkdownSessionUrl(href.replace("chat.example", "other.example"), options),
@@ -636,7 +636,7 @@ describe("session navigation", () => {
     const provider = document.createElement("o-session-progress-hovercard-provider");
     Object.assign(provider, { context });
     const anchor = document.createElement(tag);
-    const href = "https://chat.example.test/control/chat/roboclaw/3c4d5e6f?view=full#latest";
+    const href = "https://chat.example.test/control/chat/roboauro/3c4d5e6f?view=full#latest";
     anchor.setAttribute(tag === "a" ? "href" : "data-session-href", href);
     provider.append(anchor);
     const resolve = vi.fn((event: Event) => {
@@ -655,7 +655,7 @@ describe("session navigation", () => {
     anchor.dispatchEvent(event);
     expect(resolve).toHaveReturnedWith({
       namespace: "chat",
-      pathname: "/control/chat/roboclaw/3c4d5e6f",
+      pathname: "/control/chat/roboauro/3c4d5e6f",
       search: "?view=full",
       hash: "#latest",
     });

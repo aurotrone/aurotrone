@@ -7,7 +7,7 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { gatewayOriginScope } from "@o/gateway-client/browser";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
 import { chromium, type JSHandle, type Page } from "playwright";
 import { acquireGatewayE2ePortBlock } from "../src/gateway/test-helpers.listener.ts";
 import { createRedactingStreamWriter } from "../src/logging/redacting-stream.ts";

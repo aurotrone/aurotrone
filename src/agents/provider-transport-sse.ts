@@ -1,4 +1,4 @@
-import type { ModelFetchOptions } from "@o/ai";
+import type { ModelFetchOptions } from "@aurotrone/ai";
 
 const SSE_SYNTHESIZE_JSON_MAX_BYTES = 16 * 1024 * 1024;
 

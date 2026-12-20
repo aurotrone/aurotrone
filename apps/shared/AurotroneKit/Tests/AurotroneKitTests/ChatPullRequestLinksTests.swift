@@ -20,10 +20,10 @@ struct ChatPullRequestLinksTests {
     @Test func pullRequestLinksResolveToTheSheetID() {
         let expected = ChatPullRequestLink(
             id: "o/o#210798",
-            url: URL(string: "https://github.com/o/o/pull/210798")!)
-        #expect(self.resolve("https://github.com/o/o/pull/210798") == expected)
-        #expect(self.resolve("https://www.github.com/o/o/pull/210798/files") == expected)
-        #expect(self.resolve("http://github.com/o/o/pull/210798/checks") == expected)
+            url: URL(string: "https://github.com/aurotrone/aurotrone/pull/210798")!)
+        #expect(self.resolve("https://github.com/aurotrone/aurotrone/pull/210798") == expected)
+        #expect(self.resolve("https://www.github.com/aurotrone/aurotrone/pull/210798/files") == expected)
+        #expect(self.resolve("http://github.com/aurotrone/aurotrone/pull/210798/checks") == expected)
     }
 
     @Test func linkedPullRequestsKeepTheirPillID() {
@@ -34,16 +34,16 @@ struct ChatPullRequestLinksTests {
     }
 
     @Test func otherLinksStayLinks() {
-        #expect(self.resolve("https://github.com/o/o/issues/12") == nil)
-        #expect(self.resolve("https://github.com/o/o/commit/16e59b96f8cd") == nil)
-        #expect(self.resolve("https://github.com/o/o") == nil)
+        #expect(self.resolve("https://github.com/aurotrone/aurotrone/issues/12") == nil)
+        #expect(self.resolve("https://github.com/aurotrone/aurotrone/commit/16e59b96f8cd") == nil)
+        #expect(self.resolve("https://github.com/aurotrone/aurotrone") == nil)
         #expect(self.resolve("https://example.com/o/o/pull/12") == nil)
         #expect(self.resolve("o-file:?path=README.md") == nil)
     }
 
     @Test func unlinkedPullRequestFromSheetID() throws {
         let pr = try #require(ChatActivityPullRequest.unlinked(id: "o/o#210798"))
-        #expect(pr.url == "https://github.com/o/o/pull/210798")
+        #expect(pr.url == "https://github.com/aurotrone/aurotrone/pull/210798")
         #expect([pr.owner, pr.repo] == ["aurotrone", "aurotrone"])
         #expect(pr.number == 210_798)
         #expect(pr.details == nil)
@@ -57,7 +57,7 @@ struct ChatPullRequestLinksTests {
         // The overview section leaves checks for a later read, as the Gateway's GitHub reader does.
         let overview = Data("""
         {"url":"https://github.com/lisbon-trip/booking-notes/pull/4207","title":"Add the ferry times",
-         "author":"molty","badge":{"label":"Draft","tone":"neutral"},"filesTotal":3,
+         "author":"auro","badge":{"label":"Draft","tone":"neutral"},"filesTotal":3,
          "deferredSections":["checks","files","discussion"],
          "metadata":[{"label":"Additions","value":"+86"},{"label":"Deletions","value":"−17"},
                      {"label":"Branch","value":"trip/ferries → main"}]}
@@ -81,7 +81,7 @@ struct ChatPullRequestLinksTests {
         #expect(details.additions == 86)
         #expect(details.deletions == 17)
         #expect(details.changedFiles == 3)
-        #expect(details.author?.login == "molty")
+        #expect(details.author?.login == "auro")
         #expect(details.checks == .init(state: "failing", passed: 1, failed: 1, skipped: 1, running: 1))
         #expect(pr.liveChecks(status: "ready") == details.checks)
         // Checks for another URL never land on this PR.

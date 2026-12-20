@@ -1,7 +1,7 @@
 import fs from "node:fs";
-import { createApiRegistry, createNodeLlmRuntime, type Model } from "@o/ai";
-import { clampThinkingLevel } from "@o/ai/internal/runtime";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
+import { createApiRegistry, createNodeLlmRuntime, type Model } from "@aurotrone/ai";
+import { clampThinkingLevel } from "@aurotrone/ai/internal/runtime";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
 import { parseAgentProfileV2Yaml } from "agentprofiles";
 import { assert, beforeAll, describe, expect, it, vi } from "vitest";
 import { resolveInitialThinkLevel } from "../../src/agents/embedded-agent-runner/run/runtime-resolution.js";

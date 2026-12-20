@@ -1,6 +1,6 @@
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
-import { expectDefined } from "@o/normalization-core";
-import { CHARS_PER_TOKEN_ESTIMATE } from "@o/normalization-core/cjk-chars";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { CHARS_PER_TOKEN_ESTIMATE } from "@aurotrone/normalization-core/cjk-chars";
 import { normalizeThinkLevel } from "../auto-reply/thinking.js";
 import { resolveCollapsedSessionAuthPinSource } from "../config/sessions/auth-profile-override-provenance.js";
 import { resolveCurrentSessionPrimaryConversation } from "../config/sessions/conversation-registry.js";

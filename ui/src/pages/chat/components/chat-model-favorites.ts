@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createDeferred, createMemo, createSignal, onSettled, refresh } from "solid-js";
 import { invalidateUserPreferences, saveUserPreferences } from "../../../app/user-prefs-cache.ts";
 import { loadUserPreferences } from "../../../app/user-prefs-request.ts";

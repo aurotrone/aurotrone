@@ -166,7 +166,7 @@ describe("authenticated publication eligibility", () => {
     const f = candidatePublicationFixture();
     const options = publicationOptions(f);
     const authenticated = await authenticateFullReleaseValidationEvidence(options, f.client);
-    for (const plugins of [["@o/uncovered"], ["aurotrone"], []]) {
+    for (const plugins of [["@aurotrone/uncovered"], ["aurotrone"], []]) {
       expect(() =>
         authenticated.forPublication({
           ...options,
@@ -203,7 +203,7 @@ describe("authenticated publication eligibility", () => {
     for (const changed of [
       { ...operation, route: "prepared" },
       { ...operation, npmDistTag: "latest" },
-      { ...operation, plugins: ["@o/unknown"] },
+      { ...operation, plugins: ["@aurotrone/unknown"] },
     ]) {
       expect(() =>
         authenticated.forPublication({ ...pluginOptions, expectedPublicationOperation: changed }),

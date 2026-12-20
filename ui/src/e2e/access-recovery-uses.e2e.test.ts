@@ -40,9 +40,9 @@ suite.define(() => {
         await page.addInitScript(createControlUiMockSameOriginGatewayScript());
         const link = {
           linked: true,
-          clawId: "12".repeat(16),
+          auroId: "12".repeat(16),
           rootPub: "ed25519:root",
-          hostname: "synthetic.claw.example",
+          hostname: "synthetic.auro.example",
           seq: 8,
           ownerDevices: [],
           members: [
@@ -93,7 +93,7 @@ suite.define(() => {
               channel: "local_operator",
               link: {
                 linked: true,
-                clawId: link.clawId,
+                auroId: link.auroId,
                 hostname: link.hostname,
                 rootPub: link.rootPub,
               },
@@ -126,7 +126,7 @@ suite.define(() => {
         await page.goto(`${suite.server.baseUrl}access`);
         const surface = page.locator(".ocid-access");
         await surface.waitFor();
-        const devicePub = await page.evaluate(async (clawId) => {
+        const devicePub = await page.evaluate(async (auroId) => {
           const pair = await crypto.subtle.generateKey("Ed25519", false, ["sign", "verify"]);
           const raw = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey));
           await new Promise<void>((resolve, reject) => {
@@ -140,7 +140,7 @@ suite.define(() => {
             open.addEventListener("success", () => {
               const db = open.result;
               const tx = db.transaction("owner-devices", "readwrite");
-              tx.objectStore("owner-devices").put(pair, clawId);
+              tx.objectStore("owner-devices").put(pair, auroId);
               tx.addEventListener("complete", () => {
                 db.close();
                 resolve();
@@ -154,7 +154,7 @@ suite.define(() => {
           return (
             "ed25519:" + Array.from(raw, (value) => value.toString(16).padStart(2, "0")).join("")
           );
-        }, link.clawId);
+        }, link.auroId);
         const ownerLink = {
           ...link,
           ownerDevices: [
@@ -332,7 +332,7 @@ suite.define(() => {
                 messages: [
                   {
                     message_id: recovery ? "recovery-notice" : "ordinary-notice",
-                    claw_id: link.clawId,
+                    auro_id: link.auroId,
                     to: "owners",
                     from: { device_fp: "fp:gateway", account_id: "gateway" },
                     received_at: use.usedAt,

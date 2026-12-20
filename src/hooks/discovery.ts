@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import { formatErrorStackWithMessage } from "@o/normalization-core/error-coercion";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { formatErrorStackWithMessage } from "@aurotrone/normalization-core/error-coercion";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { parseFrontmatterBlockResult } from "../../packages/markdown-core/src/frontmatter.js";
 import { MANIFEST_KEY } from "../compat/legacy-names.js";
 import { openRootFileSync, readFileDescriptorBoundedSync } from "../infra/boundary-file-read.js";

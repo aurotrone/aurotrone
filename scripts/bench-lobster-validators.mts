@@ -1,14 +1,14 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 const packageRoot = process.argv[2]
   ? path.resolve(process.argv[2])
   : path.resolve(
       path.dirname(
         createRequire(new URL("../extensions/lobster/package.json", import.meta.url)).resolve(
-          "@clawdbot/lobster/core",
+          "@aurotrone/lobster/core",
         ),
       ),
       "../../..",

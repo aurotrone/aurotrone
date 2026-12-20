@@ -1,17 +1,17 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { setOIdClawOriginResolver } from "../o-id/claw-origin.js";
+import { setOIdAuroOriginResolver } from "../o-id/auro-origin.js";
 import { makeClient } from "../server-broadcast.test-helpers.js";
 import { respondSessionFilePreview } from "./sessions-file-preview.js";
 import type { GatewayRequestHandlerOptions } from "./types.js";
 
-afterEach(() => setOIdClawOriginResolver(undefined));
+afterEach(() => setOIdAuroOriginResolver(undefined));
 
 const policy =
   "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const html = `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="${policy}"><script defer src="app.js"></script></head><body>Preview</body></html>`;
 
 async function preview(tunnel: boolean, managedTailscaleServe = false) {
-  setOIdClawOriginResolver(() => "https://fsn1-r7pd5.crabd.xyz");
+  setOIdAuroOriginResolver(() => "https://fsn1-r7pd5.crabd.xyz");
   const { client } = makeClient("preview", "operator", ["operator.read"]);
   client.connId = "preview-conn";
   client.connectionSignal = new AbortController().signal;
@@ -45,7 +45,7 @@ async function preview(tunnel: boolean, managedTailscaleServe = false) {
   return { result: respond.mock.calls[0]?.[1], onGrantCreated };
 }
 
-it("refuses relative-resource previews on claw-loader sandboxes without creating a grant", async () => {
+it("refuses relative-resource previews on auro-loader sandboxes without creating a grant", async () => {
   const { result, onGrantCreated } = await preview(true);
   expect(result).toEqual({ status: "unsupported", html, omitted: 0 });
   expect(onGrantCreated).not.toHaveBeenCalled();

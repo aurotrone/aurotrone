@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { For, Show, createMemo } from "solid-js";
 import type { ControlUiBuildInfo } from "../../build-info.ts";
 import { LobsterSvg } from "../../components/lobster-pet-artwork.tsx";
@@ -35,8 +35,8 @@ type AboutBuild = {
 type AboutProps = {
   buildInfo: ControlUiBuildInfo;
   gateway: AboutBuild;
-  clawdWaving: boolean;
-  onPokeClawd: () => void;
+  aurodWaving: boolean;
+  onPokeAurod: () => void;
 };
 
 const SHORT_COMMIT_LENGTH = 7;
@@ -60,7 +60,7 @@ const ABOUT_LINKS: readonly AboutLink[] = [
   },
   { href: "https://o.ai", kind: "icon", name: "globe", labelKey: "aboutPage.linkWebsite" },
   {
-    href: "https://github.com/o/o",
+    href: "https://github.com/aurotrone/aurotrone",
     kind: "brand",
     name: "github",
     labelKey: "aboutPage.linkGitHub",
@@ -181,17 +181,17 @@ export function AboutView(props: AboutProps) {
   return (
     <SettingsPage>
       <section class="about-identity">
-        {branding.read().brandIcon !== "claw" ? (
+        {branding.read().brandIcon !== "auro" ? (
           <span class="about-identity__mark" aria-hidden="true">
             <ThemeBrandIcon branding={branding.read()} aria-hidden="true" />
           </span>
         ) : (
           <button
             type="button"
-            class={["about-identity__clawd", { "about-identity__clawd--wave": props.clawdWaving }]}
+            class={["about-identity__aurod", { "about-identity__aurod--wave": props.aurodWaving }]}
             style={lobsterLookStyle(look)}
             aria-label={t("aboutPage.waveHello")}
-            onClick={() => props.onPokeClawd()}
+            onClick={() => props.onPokeAurod()}
           >
             <LobsterSvg look={look} />
           </button>

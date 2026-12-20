@@ -1,4 +1,4 @@
-import { resolveSafeTimeoutDelayMs } from "@o/gateway-client/browser";
+import { resolveSafeTimeoutDelayMs } from "@aurotrone/gateway-client/browser";
 
 const DEFAULT_GATEWAY_TICK_INTERVAL_MS = 30_000;
 const MIN_GATEWAY_TICK_WATCH_INTERVAL_MS = 1_000;

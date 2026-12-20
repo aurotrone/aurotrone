@@ -20,7 +20,7 @@ vi.mock(import("./link-reader-hovercard.ts"), async (original) => {
 });
 
 const tag = "o-link-reader-hovercard-provider";
-const href = "https://github.com/o/o/issues/99815";
+const href = "https://github.com/aurotrone/aurotrone/issues/99815";
 const response = {
   url: href,
   comments: 2,
@@ -143,7 +143,7 @@ it("reserves supported GitHub titles through cold loading, failures, recovery an
 
     for (const [url, inside] of [
       ["https://example.com/item", true],
-      ["https://github.com/o/o", true],
+      ["https://github.com/aurotrone/aurotrone", true],
       [href, false],
     ] as const) {
       const control = document.createElement("a");

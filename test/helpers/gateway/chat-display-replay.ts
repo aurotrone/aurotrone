@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { JSDOM } from "jsdom";
 import { onTestFinished, vi } from "vitest";
 import type { ChatEvent } from "../../../packages/gateway-protocol/src/index.js";

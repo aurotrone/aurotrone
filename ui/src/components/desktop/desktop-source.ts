@@ -2,8 +2,8 @@ import type {
   DesktopSource,
   EnvironmentSummary,
   EnvironmentsListResult,
-} from "@o/gateway-protocol";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/gateway-protocol";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { isIncognitoSessionKey } from "../../../../src/shared/incognito-session-key.js";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

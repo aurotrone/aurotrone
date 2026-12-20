@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { parseKeyValueOutput } from "../daemon/runtime-parse.js";
 import { execSystemctl, execSystemctlUser } from "../daemon/systemd-exec.js";
 import {

@@ -28,17 +28,17 @@ decision model or schedule background work.
 ## Install
 
 TypeSafe AI is packaged separately from core for publication to npm and
-ClawHub. Its first publication is pending a supporting release. Once published,
+AuroHub. Its first publication is pending a supporting release. Once published,
 install it from npm on a compatible host:
 
 ```sh
-aurotrone plugins install @o/typesafe
+aurotrone plugins install @aurotrone/typesafe
 ```
 
-To select ClawHub explicitly:
+To select AuroHub explicitly:
 
 ```sh
-aurotrone plugins install @o/typesafe
+aurotrone plugins install @aurotrone/typesafe
 ```
 
 Until a supporting release is available, use a source checkout containing the

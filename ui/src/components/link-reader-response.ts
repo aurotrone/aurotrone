@@ -1,4 +1,4 @@
-import { parseCanonicalIpAddress } from "@o/net-policy/ip";
+import { parseCanonicalIpAddress } from "@aurotrone/net-policy/ip";
 import type { ControlUiLinkReaderPreview } from "../../../src/shared/control-ui-link-reader.js";
 import type { GatewayBrowserClient } from "../api/gateway.ts";
 import {

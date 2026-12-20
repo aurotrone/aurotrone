@@ -12,7 +12,7 @@ import {
 
 const suite = createSessionManagementE2eSuite();
 const sessionKey = "agent:main:dashboard:1a2b3c4d-1111-4222-8333-444455556666";
-const title = "Recognizable halftone claw QR for public conversations";
+const title = "Recognizable halftone auro QR for public conversations";
 const owner = { type: "human", id: "owner", label: "Owner" };
 
 async function openPublishedSession(page: Page) {
@@ -47,9 +47,9 @@ async function openPublishedSession(page: Page) {
   await page.goto(controlUiSessionUrl(suite.server.baseUrl, sessionKey));
 }
 
-async function expectClaw(page: Page, surface: Locator, url: string, name: string) {
+async function expectAuro(page: Page, surface: Locator, url: string, name: string) {
   const image = surface.getByRole("img", {
-    name: "Claw QR code for the public link",
+    name: "Auro QR code for the public link",
     exact: true,
   });
   await image.waitFor();
@@ -58,7 +58,7 @@ async function expectClaw(page: Page, surface: Locator, url: string, name: strin
       await element.decode();
     }
   });
-  expect(await surface.getByRole("button", { name: "Use claw QR" }).count()).toBe(0);
+  expect(await surface.getByRole("button", { name: "Use auro QR" }).count()).toBe(0);
   expect(await surface.locator("a[download]").count()).toBe(0);
   const frame = await takeControlUiScreenshotFrame(page, surface, [image], {
     elements: [image],
@@ -88,11 +88,11 @@ suite.define(() => {
             .toBe(true);
           const url = panel.locator(".chat-pane__sharing-url-text");
           await expect.poll(() => url.textContent()).toMatch(/^http:\/\/.+\/chat\//u);
-          await expectClaw(
+          await expectAuro(
             page,
             panel,
             (await url.textContent())!,
-            `round-claw-desktop-${colorScheme}`,
+            `round-auro-desktop-${colorScheme}`,
           );
         },
       );
@@ -120,11 +120,11 @@ suite.define(() => {
             .locator('[data-mobile-page="sharing"]');
           const url = sharing.locator(".chat-sharing-mobile__url");
           await expect.poll(() => url.textContent()).toMatch(/^http:\/\/.+\/chat\//u);
-          await expectClaw(
+          await expectAuro(
             page,
             sharing,
             (await url.textContent())!,
-            `round-claw-mobile-${colorScheme}`,
+            `round-auro-mobile-${colorScheme}`,
           );
         },
       );

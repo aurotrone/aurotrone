@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isGatewayUploadRequest } from "./upload-policy.js";
 
 export function isToolUploadRequest(toolName: string, args: unknown): boolean {

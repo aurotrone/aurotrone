@@ -1,4 +1,4 @@
-import { streamSimpleOpenAIResponses } from "@o/ai/internal/openai";
+import { streamSimpleOpenAIResponses } from "@aurotrone/ai/internal/openai";
 import {
   createAssistantMessageEventStream,
   streamSimple,

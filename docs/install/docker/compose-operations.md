@@ -1,22 +1,22 @@
 ---
 summary: "Day-to-day Compose commands, operational accordions, and image maintenance"
 read_when:
-  - You removed ClawDock and need the plain Compose commands
+  - You removed AuroDock and need the plain Compose commands
   - You hit EACCES, DNS, or rebuild problems
   - You want to know how the published images are refreshed
 title: "Docker Compose operations and image maintenance"
 sidebarTitle: "Compose operations"
 ---
 
-The Compose command table that replaced ClawDock, the operational accordions, and how published images are refreshed. Part of the [Docker](/install/docker) guide.
+The Compose command table that replaced AuroDock, the operational accordions, and how published images are refreshed. Part of the [Docker](/install/docker) guide.
 
-## ClawDock migration
+## AuroDock migration
 
-ClawDock has been removed. Use Docker Compose directly for day-to-day operations.
+AuroDock has been removed. Use Docker Compose directly for day-to-day operations.
 Existing copies downloaded with `curl` are not automatically uninstalled. Remove
-the `source ~/.clawdock/clawdock-helpers.sh` line from your shell startup file
+the `source ~/.aurodock/aurodock-helpers.sh` line from your shell startup file
 (`~/.zshrc` or `~/.bashrc`), then start a new shell. If you sourced a checkout copy
-from `scripts/clawdock/` or the older `scripts/shell-helpers/` path, remove that
+from `scripts/aurodock/` or the older `scripts/shell-helpers/` path, remove that
 source line instead. Keep your Aurotrone state, credentials, workspace, project
 `.env`, and volumes.
 

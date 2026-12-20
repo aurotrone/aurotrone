@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Chutes.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/chutes-provider
+aurotrone plugins install @aurotrone/chutes-provider
 aurotrone gateway restart
 ```
 

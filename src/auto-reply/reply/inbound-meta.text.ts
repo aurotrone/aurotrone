@@ -1,9 +1,9 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   sliceUtf16Safe,
   truncateUtf16Safe,
   truncateWithMarker,
-} from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/utf16-slice";
 import {
   MAX_CONTEXT_JSON_STRING_CHARS,
   neutralizeMarkdownFences,

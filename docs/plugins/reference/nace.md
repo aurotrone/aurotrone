@@ -14,8 +14,8 @@ Adds Nace model provider support to O.
 
 ## Distribution
 
-- Package: `@o/nace`
-- Install route: npm or ClawHub: `@o/nace`
+- Package: `@aurotrone/nace`
+- Install route: npm or AuroHub: `@aurotrone/nace`
 
 ## Surface
 

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { stripVTControlCharacters } from "node:util";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { onTestFinished, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
@@ -267,14 +267,14 @@ describe("plugins cli inspect", () => {
       const pluginId = "o-mem0/core";
       const records: Record<string, PluginInstallRecord> = {
         "o-mem0": {
-          source: "clawhub",
+          source: "aurohub",
           installPath: "/plugins/o-mem0",
-          clawhubPackage: "o-mem0",
+          aurohubPackage: "o-mem0",
           artifactKind: "npm-pack",
-          npmIntegrity: "sha512-clawpack",
-          clawpackSha256: "a".repeat(64),
-          clawpackSpecVersion: 1,
-          clawpackSize: 4096,
+          npmIntegrity: "sha512-auropack",
+          auropackSha256: "a".repeat(64),
+          auropackSpecVersion: 1,
+          auropackSize: 4096,
         },
       };
       setInstalledPluginIndexInstallRecords(records);
@@ -312,12 +312,12 @@ describe("plugins cli inspect", () => {
       expect(output).toContain("allowConversationAccess: true");
       expect(output).toContain("Services:\nmem0-background");
       expect(output).toContain("Gateway discovery:\nmem0-discovery\nmem0-discovery-secondary");
-      expect(output).toContain("ClawHub package: o-mem0");
+      expect(output).toContain("AuroHub package: o-mem0");
       expect(output).toContain("Artifact kind: npm-pack");
-      expect(output).toContain("Npm integrity: sha512-clawpack");
-      expect(output).toContain(`ClawPack sha256: ${"a".repeat(64)}`);
-      expect(output).toContain("ClawPack spec: 1");
-      expect(output).toContain("ClawPack size: 4096 bytes");
+      expect(output).toContain("Npm integrity: sha512-auropack");
+      expect(output).toContain(`AuroPack sha256: ${"a".repeat(64)}`);
+      expect(output).toContain("AuroPack spec: 1");
+      expect(output).toContain("AuroPack size: 4096 bytes");
       expect(output).toContain("remote");
       expect(output).toContain("broken (unsupported transport)");
       expect(output).not.toContain("remote (unsupported transport)");

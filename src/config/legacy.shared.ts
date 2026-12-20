@@ -1,9 +1,9 @@
-import { asNullableRecord as getRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as getRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isSafeExecutableValue } from "../infra/exec-safety.js";
 import { readObjectPath } from "../shared/dot-path.js";
 import type { LegacyConfigIssue } from "./types.js";
 
-export { ensureRecord } from "@o/normalization-core/record-coerce";
+export { ensureRecord } from "@aurotrone/normalization-core/record-coerce";
 export { getRecord };
 export type LegacyConfigRule = {
   path: string[];

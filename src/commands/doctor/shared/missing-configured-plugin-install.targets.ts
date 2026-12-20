@@ -1,7 +1,7 @@
 import { formatCliCommand } from "../../../cli/command-format.js";
 import type { OConfig } from "../../../config/types.o.js";
 import type { PluginInstallRecord } from "../../../config/types.plugins.js";
-import { parseClawHubPluginSpec } from "../../../infra/clawhub-spec.js";
+import { parseAuroHubPluginSpec } from "../../../infra/aurohub-spec.js";
 import {
   parseRegistryNpmSpec,
   resolveOReleaseCohortVersion,
@@ -134,7 +134,7 @@ export function resolveRecordedInstallCandidate(params: {
   if (!record && params.candidate.trustedSourceLinkedOfficialInstall) {
     const packageName = parseRegistryNpmSpec(params.candidate.npmSpec ?? "")?.name;
     const officialReleasePackage =
-      packageName?.startsWith("@o/") &&
+      packageName?.startsWith("@aurotrone/") &&
       listOfficialExternalPluginCatalogEntries().some(
         (entry) =>
           entry.source === "official" &&
@@ -148,10 +148,10 @@ export function resolveRecordedInstallCandidate(params: {
     }
   }
   const recordedSource =
-    record?.source === "npm" || record?.source === "clawhub" ? record.source : undefined;
-  const parseSpec = recordedSource === "npm" ? parseRegistryNpmSpec : parseClawHubPluginSpec;
+    record?.source === "npm" || record?.source === "aurohub" ? record.source : undefined;
+  const parseSpec = recordedSource === "npm" ? parseRegistryNpmSpec : parseAuroHubPluginSpec;
   const candidateSpec =
-    recordedSource === "npm" ? params.candidate.npmSpec : params.candidate.clawhubSpec;
+    recordedSource === "npm" ? params.candidate.npmSpec : params.candidate.aurohubSpec;
   const staleRuntimeRepair = params.repairReason === "stale-version-bound-runtime";
   const declaredSource = recordedSource
     ? resolvePluginInstallSources(params.candidate, recordedSource)[0]
@@ -164,8 +164,8 @@ export function resolveRecordedInstallCandidate(params: {
         ...params.candidate,
         defaultChoice: recordedSource,
         ...(recordedSource === "npm"
-          ? { npmSpec: recordedSpec, clawhubSpec: undefined }
-          : { clawhubSpec: recordedSpec, npmSpec: undefined }),
+          ? { npmSpec: recordedSpec, aurohubSpec: undefined }
+          : { aurohubSpec: recordedSpec, npmSpec: undefined }),
         expectedIntegrity: staleRuntimeRepair
           ? declaredSource?.expectedIntegrity
           : expectedIntegrityForUpdate(record.spec, record.integrity),

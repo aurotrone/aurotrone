@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { TelegramPostingRestriction } from "../../channels/telegram-posting-restrictions.types.js";
 import { resolveForkConversationScope } from "../../sessions/session-conversation-scope.js";
 import type {

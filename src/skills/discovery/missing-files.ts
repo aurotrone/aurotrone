@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isPathInside, safeRealpathSync, safeStatSync } from "@o/fs-safe/path";
+import { isPathInside, safeRealpathSync, safeStatSync } from "@aurotrone/fs-safe/path";
 import { findMarkdownFileReferences } from "../../../packages/markdown-core/src/file-references.js";
 import { describeRootFileOpenFailure, openRootFileSync } from "../../infra/boundary-file-read.js";
 import { resolvePathViaExistingAncestorSync } from "../../infra/boundary-path.js";

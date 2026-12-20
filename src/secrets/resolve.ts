@@ -1,6 +1,6 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { isRedactedSecretValue } from "../config/redact-sentinel.js";
 import type { OConfig } from "../config/types.o.js";
 import type { SecretProviderConfig, SecretRef, SecretRefSource } from "../config/types.secrets.js";

@@ -1,6 +1,6 @@
 import { link, lstat, mkdir, mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { tempWorkspace } from "@o/fs-safe/temp";
+import { tempWorkspace } from "@aurotrone/fs-safe/temp";
 import * as tar from "tar/raw";
 import { MAX_WORKSPACE_BOOTSTRAP_FILE_BYTES } from "../agents/workspace-bootstrap-read.js";
 import { root as fsSafeRoot } from "../infra/fs-safe.js";
@@ -30,7 +30,7 @@ async function readSelectedProjectFile(
   return sourceRoot.read(path, {
     hardlinks: "reject",
     maxBytes,
-    symlinks: path === "CLAW.md" ? "follow-within-root" : "reject",
+    symlinks: path === "AURO.md" ? "follow-within-root" : "reject",
   });
 }
 
@@ -75,7 +75,7 @@ export async function extractBuiltTemplateArtifact(
 export async function buildTemplateProject(
   projectPath: string,
   outputPath: string,
-  destination: "local" | "clawhub" = "local",
+  destination: "local" | "aurohub" = "local",
 ) {
   const project = await validateTemplateProject(projectPath);
   if (!project.ok) {
@@ -114,9 +114,9 @@ export async function buildTemplateProject(
     const staging = await fsSafeRoot(stagingRoot, { mkdir: false, mode: 0o644, durable: false });
     const files = new Map<string, { bytes: Buffer | string; mode?: number }>();
     files.set("package.json", { bytes: `${JSON.stringify(project.packageJson, null, 2)}\n` });
-    const { buffer: templateMarkdown } = await readSelectedProjectFile(project.root, "CLAW.md");
-    assertValidatedBytes("CLAW.md", templateMarkdown, project.template.snapshot.manifest);
-    files.set("CLAW.md", { bytes: templateMarkdown });
+    const { buffer: templateMarkdown } = await readSelectedProjectFile(project.root, "AURO.md");
+    assertValidatedBytes("AURO.md", templateMarkdown, project.template.snapshot.manifest);
+    files.set("AURO.md", { bytes: templateMarkdown });
     if (project.license) {
       const { buffer: license } = await readSelectedProjectFile(project.root, "LICENSE");
       assertValidatedBytes("LICENSE", license, project.license);
@@ -139,7 +139,7 @@ export async function buildTemplateProject(
       assertValidatedBytes(source.sourcePath, bytes, source);
       files.set(source.sourcePath, {
         bytes,
-        mode: destination === "clawhub" && (sourceStat.mode & 0o111) !== 0 ? 0o755 : 0o644,
+        mode: destination === "aurohub" && (sourceStat.mode & 0o111) !== 0 ? 0o755 : 0o644,
       });
     }
 
@@ -170,7 +170,7 @@ export async function buildTemplateProject(
       const file = files.get(fileName)!;
       await staging.create(fileName, file.bytes, { mode: file.mode ?? 0o644 });
     }
-    if (destination === "clawhub") {
+    if (destination === "aurohub") {
       const { scripts, removed } = await separatePublicTemplateScripts(
         stagingRoot,
         project.template,

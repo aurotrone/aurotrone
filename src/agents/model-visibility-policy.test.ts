@@ -11,14 +11,14 @@ function createPolicy(cfg: OConfig, agentId?: string) {
     catalog: [
       { provider: "anthropic", id: "claude-sonnet-4-6", name: "Claude Sonnet" },
       {
-        provider: "clawrouter",
+        provider: "aurorouter",
         id: "anthropic/claude-haiku-4-5",
-        name: "Claude Haiku via ClawRouter",
+        name: "Claude Haiku via AuroRouter",
       },
       {
-        provider: "clawrouter",
+        provider: "aurorouter",
         id: "google/gemini-3.5-flash",
-        name: "Gemini Flash via ClawRouter",
+        name: "Gemini Flash via AuroRouter",
       },
       { provider: "external", id: "sensitive", name: "Sensitive external model" },
       { provider: "openai", id: "gpt-5.5", name: "GPT 5.5" },

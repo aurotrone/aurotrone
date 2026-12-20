@@ -136,9 +136,9 @@ function admittedOutput(reviewBase: string) {
 describe.skipIf(process.platform === "win32")("Docs Agent gate", () => {
   const git = (root: string, ...args: string[]) =>
     execFileSync("git", ["-C", root, ...args], { encoding: "utf8" });
-  const mirror = "CHANGELOG/2026.9.4.md";
+  const mirror = "CHANGELOG.md";
   const page = "docs/releases/2026.9.4.md";
-  const record = "CHANGELOG/records/2026.9.4.md";
+  const record = "CHANGELOG.md2026.9.4.md";
   const source = "src/example.js";
   const planted = "node_modules/.bin/pnpm";
   function checkoutMain() {
@@ -147,7 +147,7 @@ describe.skipIf(process.platform === "win32")("Docs Agent gate", () => {
     write(".gitignore", "node_modules/\n");
     write(source, "export const value = 1;\n");
     fs.symlinkSync(resolve("scripts"), join(root, "scripts"), "dir");
-    write("CHANGELOG/2026.8.1.md", "## 2026.8.1\n\nHistorical notes.\n");
+    write("CHANGELOG.md", "## 2026.8.1\n\nHistorical notes.\n");
     write(record, "## 2026.9.4\n\nFrozen contribution record.\n");
     write(page, "# Release notes\n\nApproved source prose.\n");
     write("README.md", "# Fixture\n");
@@ -202,7 +202,7 @@ describe.skipIf(process.platform === "win32")("Docs Agent gate", () => {
     (change) => {
       const { root, write, regenerate } = checkoutMain();
       if (change === "initial") {
-        fs.appendFileSync(join(root, "CHANGELOG/2026.8.1.md"), "Changed history.\n");
+        fs.appendFileSync(join(root, "CHANGELOG.md"), "Changed history.\n");
       } else if (change === "record") {
         fs.appendFileSync(join(root, record), "Changed accounting.\n");
       } else if (change === "independent edit") {

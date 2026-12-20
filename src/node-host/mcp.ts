@@ -1,10 +1,10 @@
 import { isDeepStrictEqual } from "node:util";
 import { Client, SdkErrorCode, type Tool } from "@modelcontextprotocol/client";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { clampPositiveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { clampPositiveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import pLimit from "p-limit";
 import type { NodePluginToolDescriptor } from "../../packages/gateway-protocol/src/schema/nodes.js";
 import { assignSafeServerNames } from "../agents/agent-bundle-mcp-names.js";

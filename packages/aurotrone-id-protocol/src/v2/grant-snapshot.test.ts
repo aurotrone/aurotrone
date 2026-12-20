@@ -4,7 +4,7 @@ import { bytesToBase64url, prepareGrantSnapshot } from "../index.js";
 
 const field = (value: number, size = 32) => bytesToBase64url(new Uint8Array(size).fill(value));
 const context = {
-  clawId: "claw",
+  auroId: "auro",
   generation: "g1",
   accountId: "owner",
   role: "owner",

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { RouteLocation, RouterHistory } from "@o/uirouter";
+import type { RouteLocation, RouterHistory } from "@aurotrone/uirouter";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferredCore } from "../../../src/shared/deferred.js";
 import { createApplicationRouter, startApplicationRouter } from "../app-routes.ts";
@@ -153,7 +153,7 @@ describe("session route reconnect recovery", () => {
       completed(result);
       return result;
     });
-    const location = { pathname: "/chat/roboclaw/cached-12345678", search: "", hash: "" };
+    const location = { pathname: "/chat/roboauro/cached-12345678", search: "", hash: "" };
     const startup = startApplicationRouter(
       router,
       { location: () => location, push: () => {}, replace: () => {}, listen: () => () => {} },

@@ -1,6 +1,6 @@
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { resolveProviderModelCatalogId } from "../plugins/provider-model-routes.js";
 import { normalizeOptionalAgentRuntimeId } from "./agent-runtime-id.js";

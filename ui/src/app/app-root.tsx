@@ -1,5 +1,5 @@
 import "../lib/toast-host.tsx";
-import type { ControlUiFocusTarget } from "@o/session-url-contract";
+import type { ControlUiFocusTarget } from "@aurotrone/session-url-contract";
 import { render, type JSX as SolidJSX } from "@solidjs/web";
 import {
   Errored,

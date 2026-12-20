@@ -1,5 +1,5 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import * as talk from "../config/talk.js";
 import type { OConfig } from "../config/types.o.js";
 import { resolveVoiceModelRefs } from "../tts/voice-models.js";

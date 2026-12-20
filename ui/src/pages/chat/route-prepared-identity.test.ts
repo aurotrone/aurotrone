@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { ModelsSnapshotEvent, SessionsResolveResult } from "@o/gateway-protocol";
+import type { ModelsSnapshotEvent, SessionsResolveResult } from "@aurotrone/gateway-protocol";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { gatewayHelloForMethods } from "../../test-helpers/gateway-methods.ts";
@@ -10,21 +10,21 @@ import {
   sessionRouteListResult,
 } from "./route-resolution.test-support.ts";
 
-const location = { pathname: "/chat/roboclaw/original-title-12345678", search: "", hash: "" };
-const target = { agentId: "roboclaw", shortId: "12345678", slugHint: "original-title" };
+const location = { pathname: "/chat/roboauro/original-title-12345678", search: "", hash: "" };
+const target = { agentId: "roboauro", shortId: "12345678", slugHint: "original-title" };
 const publication: ModelsSnapshotEvent = {
   target,
-  scope: { agentId: "roboclaw", sessionKey: sessionRouteKey },
+  scope: { agentId: "roboauro", sessionKey: sessionRouteKey },
   catalog: { models: [] },
 };
 const resolved: SessionsResolveResult = {
   ok: true,
   key: sessionRouteKey,
-  agentId: "roboclaw",
+  agentId: "roboauro",
   displayName: "Current title",
 };
-const otherKey = "agent:roboclaw:thread:12345678-1111-4111-8111-111111111111";
-const otherPrefix = "agent:roboclaw:thread:87654321-90ab-cdef-1234-567890abcdef";
+const otherKey = "agent:roboauro:thread:12345678-1111-4111-8111-111111111111";
+const otherPrefix = "agent:roboauro:thread:87654321-90ab-cdef-1234-567890abcdef";
 
 function session(data: Awaited<ReturnType<typeof loadChatRoute>>) {
   if (!("kind" in data) || data.kind !== "session") {
@@ -135,7 +135,7 @@ describe("prepared short-route identity", () => {
       const data = session(await pending);
       h.reply.resolve(resolved);
       const canonical = data.canonicalLocation ?? (await data.canonicalLocationReady);
-      expect(canonical?.pathname).toBe("/chat/roboclaw/current-title-12345678");
+      expect(canonical?.pathname).toBe("/chat/roboauro/current-title-12345678");
       await h.expectCanonical(canonical, 1);
     },
   );
@@ -182,8 +182,8 @@ describe("prepared short-route identity", () => {
   it.each([
     ["different target", { target: { ...target, slugHint: "other" } }],
     ["different agent", { scope: { ...publication.scope, agentId: "other" } }],
-    ["different prefix", { scope: { agentId: "roboclaw", sessionKey: otherPrefix } }],
-    ["agent-only catalog", { scope: { agentId: "roboclaw" } }],
+    ["different prefix", { scope: { agentId: "roboauro", sessionKey: otherPrefix } }],
+    ["agent-only catalog", { scope: { agentId: "roboauro" } }],
   ] satisfies Array<[string, Partial<ModelsSnapshotEvent>]>)(
     "keeps the ordinary resolver for %s",
     async (_name, event) => {
@@ -199,7 +199,7 @@ describe("prepared short-route identity", () => {
 
   it.each([
     ["missing-session", { ok: false }],
-    ["ambiguous", { ok: false, candidates: [{ key: sessionRouteKey, agentId: "roboclaw" }] }],
+    ["ambiguous", { ok: false, candidates: [{ key: sessionRouteKey, agentId: "roboauro" }] }],
   ] satisfies Array<[string, SessionsResolveResult]>)(
     "preserves the normal %s result when no prepared identity arrives",
     async (kind, reply) => {

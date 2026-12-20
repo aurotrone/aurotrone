@@ -13,7 +13,7 @@ describe("plugin install record maps", () => {
       demo: {
         source: "npm",
         spec: " demo@1.0.0 ",
-        clawhubTrustReasons: [" keep ", ""],
+        aurohubTrustReasons: [" keep ", ""],
         futureMetadata: { retained: true },
       },
     });
@@ -22,7 +22,7 @@ describe("plugin install record maps", () => {
       demo: {
         source: "npm",
         spec: "demo@1.0.0",
-        clawhubTrustReasons: ["keep"],
+        aurohubTrustReasons: ["keep"],
         futureMetadata: { retained: true },
       },
     });

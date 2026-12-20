@@ -14,7 +14,7 @@ Deepgram audio transcription with Nova and Flux models, plus realtime speech rec
 
 ## Distribution
 
-- Package: `@o/deepgram-provider`
+- Package: `@aurotrone/deepgram-provider`
 - Install route: included in Aurotrone
 
 ## Surface

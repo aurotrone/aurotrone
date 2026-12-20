@@ -1,5 +1,5 @@
 import path from "node:path";
-import { WorkerTaskError } from "@o/worker-runtime";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import { ContextPreparationTimeoutError } from "../../agents/failover/local-preparation-error.js";
 import { ensureSqliteLibrarySelected } from "../../infra/bun-sqlite-library.js";
 import { getDatabaseEngineSelection } from "../../infra/database-engine/context.js";

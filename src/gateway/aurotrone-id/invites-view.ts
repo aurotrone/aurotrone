@@ -6,7 +6,7 @@ import {
   type MemberRole,
 } from "../../../packages/o-id-protocol/src/index.js";
 import type { AuthorityRefusal } from "./authority-result.js";
-import type { InviteReport, StoredClaw } from "./claw-store.js";
+import type { InviteReport, StoredAuro } from "./auro-store.js";
 import { isPendingExpired } from "./invite-expiry.js";
 
 export function decodeInviteProfile(
@@ -99,7 +99,7 @@ function describeInvite(
   };
 }
 
-export function listInviteViews(record: StoredClaw | undefined, now: number): InviteView[] {
+export function listInviteViews(record: StoredAuro | undefined, now: number): InviteView[] {
   const state = record?.authority;
   if (!state) {
     return [];

@@ -1,7 +1,7 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
-import { parseAgentSessionKey } from "@o/session-url-contract/session-key-normalization";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
+import { parseAgentSessionKey } from "@aurotrone/session-url-contract/session-key-normalization";
 import type { SessionNarrationEvent } from "../../packages/gateway-protocol/src/schema/sessions.js";
 import { stripInternalRuntimeContext } from "../agents/internal-runtime-context.js";
 import { extractAssistantPhaseText } from "../shared/chat-message-content.js";

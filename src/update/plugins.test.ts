@@ -230,15 +230,15 @@ it("converges plugins after a ready Gateway has migrated the deferred serving st
   );
 });
 
-it("closes the ClawHub request and releases the lease on CLI interruption", async ({ signal }) => {
+it("closes the AuroHub request and releases the lease on CLI interruption", async ({ signal }) => {
   await withOTestState(
     {
       label: "interrupted-plugin-maintenance",
       applyEnv: false,
       env: {
         AUROTRONE_DISABLE_BUNDLED_PLUGINS: "1",
-        CLAWHUB_TOKEN: undefined,
-        CLAWHUB_AUTH_TOKEN: undefined,
+        AUROHUB_TOKEN: undefined,
+        AUROHUB_AUTH_TOKEN: undefined,
         no_proxy: "127.0.0.1",
       },
     },
@@ -277,18 +277,18 @@ it("closes the ClawHub request and releases the lease on CLI interruption", asyn
       const invocation = new CliPluginInvocationResources();
       const interrupted = new DOMException("CLI stopping (SIGTERM)", "AbortError");
       try {
-        const clawhubUrl = `http://127.0.0.1:${registry.claim.port}`;
-        state.envVars.AUROTRONE_CLAWHUB_URL = clawhubUrl;
-        state.envVars.CLAWHUB_CONFIG_PATH = state.path("unused-clawhub-config.json");
+        const aurohubUrl = `http://127.0.0.1:${registry.claim.port}`;
+        state.envVars.AUROTRONE_AUROHUB_URL = aurohubUrl;
+        state.envVars.AUROHUB_CONFIG_PATH = state.path("unused-aurohub-config.json");
         state.applyEnv();
         await seedInstalledPluginIndex(
           {
             [pluginId]: {
-              source: "clawhub",
-              spec: `clawhub:${pluginId}`,
-              clawhubPackage: pluginId,
-              clawhubFamily: "code-plugin",
-              clawhubUrl,
+              source: "aurohub",
+              spec: `aurohub:${pluginId}`,
+              aurohubPackage: pluginId,
+              aurohubFamily: "code-plugin",
+              aurohubUrl,
               installPath,
               version: "1.0.0",
             },
@@ -301,7 +301,7 @@ it("closes the ClawHub request and releases the lease on CLI interruption", asyn
           maintainPlugins({ channel: "stable", timeoutMs: 120_000, acceptCapabilities: false }),
         );
         const request = await withinTest(Promise.race([arrived.promise, maintenance]), signal);
-        expect(request, "Expected the installed plugin's ClawHub metadata request").toBe(
+        expect(request, "Expected the installed plugin's AuroHub metadata request").toBe(
           "GET /api/v1/packages/maintenance-fixture",
         );
         await expect(tryLease()).rejects.toMatchObject({ outcome: { kind: "held" } });
@@ -311,7 +311,7 @@ it("closes the ClawHub request and releases the lease on CLI interruption", asyn
         const deadline = AbortSignal.any([signal, AbortSignal.timeout(5_000)]);
         await expect(
           withinTest(closed.promise, deadline),
-          "CLI interruption must close the held ClawHub metadata socket before the fixture replies",
+          "CLI interruption must close the held AuroHub metadata socket before the fixture replies",
         ).resolves.toBeUndefined();
         await expect(withinTest(maintenance, deadline)).rejects.toBe(interrupted);
         await expect(tryLease()).resolves.toBeUndefined();

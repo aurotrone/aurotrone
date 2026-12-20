@@ -22,7 +22,7 @@ This is the plugin's identity artwork for catalogs, settings, channel setup, and
 installation cards. Tool previews may also use branding for installed third-party
 plugins. The Gateway's optional `hasToolBrandIcon` field in `plugins.list` is true only
 when an icon source is available, the plugin is not bundled, and its recorded
-registry identity resolves to a known ClawHub publisher other than O.
+registry identity resolves to a known AuroHub publisher other than O.
 Package names and npm scopes do not establish the publisher. Missing, pending,
 or unavailable publisher metadata leaves branding ineligible; publisher facts
 are prepared and cached with the managed plugin catalog, not fetched per tool.
@@ -275,7 +275,7 @@ Each theme may declare `icons` and `hats`, maps of artwork IDs to relative `.svg
 and `critters`, a map of artwork IDs to objects containing `source` and optional
 `title` and `crossMs`. Each map allows at most 8 entries. Artwork IDs must match
 `^[a-z0-9][a-z0-9_-]{0,31}$`; duplicates and collisions with the corresponding
-built-in brand icon (`claw`, `mark`), hat, or critter catalog are manifest errors. `title` is untranslated
+built-in brand icon (`assistant`, `mark`), hat, or critter catalog are manifest errors. `title` is untranslated
 hover text of at most 60 printable characters. `crossMs` is an integer from
 5000 through 90000, defaulting to 12000 milliseconds.
 
@@ -325,10 +325,10 @@ diagnostic; other plugin capabilities remain available.
 
 The source JSON also accepts optional presentation fields. They belong in the definition referenced by `themes[].source`, alongside `name`, `description`, and the palettes:
 
-- `mascot`: `"claw"` (the default) or `"none"`; `"none"` defaults to neutral branding and hides the resident lobster and visiting lobster strangers. Ordinary critters can still cross the composer ledge when Lobster visits is enabled, and the toggle stays unchanged.
+- `mascot`: `"assistant"` (the default) or `"none"`; `"none"` defaults to neutral branding and hides the resident lobster and visiting lobster strangers. Ordinary critters can still cross the composer ledge when Lobster visits is enabled, and the toggle stays unchanged.
 - `brandName`: a trimmed display name of 1–80 printable characters; defaults to “O.”
-- `brandIcon`: `"claw"`, `"mark"`, or an ID from this theme's declared `icons` map. Omission follows `mascot`: claw for `"claw"`, mark for `"none"`. An ID declared only as a hat or critter is not a brand icon.
-- `workingIndicator`: `"claw"`, `"dots"`, `"brand"` (the selected brand icon), or `"none"`. Omission uses claw for the claw mascot and dots otherwise; it does not change long-wait phrases.
+- `brandIcon`: `"assistant"`, `"mark"`, or an ID from this theme's declared `icons` map. Omission follows `mascot`: assistant for `"assistant"`, mark for `"none"`. An ID declared only as a hat or critter is not a brand icon.
+- `workingIndicator`: `"assistant"`, `"dots"`, `"brand"` (the selected brand icon), or `"none"`. Omission uses assistant for the assistant mascot and dots otherwise; it does not change long-wait phrases.
 - `lobsterdex` and `communityLinks`: booleans controlling their respective navigation entries; each defaults to `true` independently of the mascot. These are presentation choices, not deletion or authorization controls.
 - `workingPhrases`: up to 24 literal, untranslated long-wait status phrases. Each phrase is trimmed, must contain 1–24 characters, and cannot contain control characters or duplicate another trimmed phrase. Omit it to keep the default vocabulary; use `[]` to hide long-wait phrases.
 - `critters`: up to 8 unique IDs from the built-in `"penguin"` and `"fedora"` catalog or this theme's declared `critters` map, adding occasional visitors to ordinary composer ledge traffic while Lobster visits is enabled. Omit it or use `[]` for no theme-supplied critters. Unknown IDs and duplicates are rejected.

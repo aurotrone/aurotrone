@@ -5,12 +5,12 @@ use tauri::Url;
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub(crate) enum DeepLinkRoute {
     Dashboard,
-    Review(ClawHubReview),
+    Review(AuroHubReview),
     FocusOnly,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) struct ClawHubReview {
+pub(crate) struct AuroHubReview {
     kind: ReviewKind,
     name: String,
 }
@@ -22,7 +22,7 @@ enum ReviewKind {
     Template,
 }
 
-impl ClawHubReview {
+impl AuroHubReview {
     pub(crate) fn dashboard_url(&self, base: &Url) -> Url {
         // Validation leaves only encodeURIComponent-safe bytes plus @ and /.
         let encoded = self.name.replace('@', "%40").replace('/', "%2F");
@@ -34,7 +34,7 @@ impl ClawHubReview {
                 ),
                 None,
             ),
-            ReviewKind::Skill => ("skills".to_string(), Some(format!("clawhub={encoded}"))),
+            ReviewKind::Skill => ("skills".to_string(), Some(format!("aurohub={encoded}"))),
             ReviewKind::Template => (format!("templates/packages/{encoded}"), None),
         };
         let mut url = base.clone();
@@ -79,7 +79,7 @@ pub(crate) fn route(url: &Url, scheme: &str) -> DeepLinkRoute {
     if key != "name" || query.next().is_some() || !valid_package_name(&name) {
         return DeepLinkRoute::FocusOnly;
     }
-    DeepLinkRoute::Review(ClawHubReview {
+    DeepLinkRoute::Review(AuroHubReview {
         kind,
         name: name.into_owned(),
     })
@@ -123,7 +123,7 @@ mod tests {
                 Url::parse(&format!("aurotrone://{family}/install?name=example-tool")).unwrap();
             assert_eq!(
                 route(&url, "aurotrone"),
-                DeepLinkRoute::Review(ClawHubReview {
+                DeepLinkRoute::Review(AuroHubReview {
                     kind,
                     name: "example-tool".into(),
                 })
@@ -137,7 +137,7 @@ mod tests {
             Url::parse("https://gateway.example/control/?old=1#token=trusted-fixture").unwrap();
         for (family, suffix) in [
             ("plugins", "plugins/ch_QG93bmVyL3Rvb2w"),
-            ("skills", "skills?clawhub=%40owner%2Ftool"),
+            ("skills", "skills?aurohub=%40owner%2Ftool"),
             ("templates", "templates/packages/%40owner%2Ftool"),
         ] {
             let url =
@@ -253,11 +253,11 @@ mod tests {
         for (base, expected) in [
             (
                 "http://127.0.0.1:18789/#token=fixture",
-                "http://127.0.0.1:18789/skills?clawhub=tool_1.2-3#token=fixture",
+                "http://127.0.0.1:18789/skills?aurohub=tool_1.2-3#token=fixture",
             ),
             (
                 "https://gateway.example/control",
-                "https://gateway.example/control/skills?clawhub=tool_1.2-3",
+                "https://gateway.example/control/skills?aurohub=tool_1.2-3",
             ),
         ] {
             assert_eq!(

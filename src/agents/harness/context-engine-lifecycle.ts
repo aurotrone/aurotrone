@@ -1,4 +1,4 @@
-import { prependSystemPromptAdditionAfterCacheBoundary } from "@o/ai/internal/shared";
+import { prependSystemPromptAdditionAfterCacheBoundary } from "@aurotrone/ai/internal/shared";
 import type { OConfig } from "../../config/config.js";
 import { readActiveTranscriptEntryAnchorAsync } from "../../config/sessions/session-transcript-anchor-read.js";
 import { runWithSessionTranscriptReadFence } from "../../config/sessions/session-transcript-read-fence.js";

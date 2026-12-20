@@ -1,4 +1,4 @@
-import { lowercasePreservingWhitespace } from "@o/normalization-core/string-coerce";
+import { lowercasePreservingWhitespace } from "@aurotrone/normalization-core/string-coerce";
 import type { ModelProviderAuthMode } from "../../config/types.js";
 
 const OPENAI_BASE_URL = "https://api.openai.com/v1";

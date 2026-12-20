@@ -1,5 +1,5 @@
-import { findNormalizedProviderValue } from "@o/model-catalog-core/provider-id";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+import { findNormalizedProviderValue } from "@aurotrone/model-catalog-core/provider-id";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { OConfig } from "../../config/types.o.js";
 import type { Api, Model } from "../../llm/types.js";
 import { getCurrentPluginMetadataSnapshot } from "../../plugins/current-plugin-metadata-snapshot.js";

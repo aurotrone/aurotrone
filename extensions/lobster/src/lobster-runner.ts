@@ -185,7 +185,7 @@ async function detectWorkflowFile(candidate: string, cwd: string) {
 async function loadEmbeddedToolRuntimeFromPackage(): Promise<EmbeddedToolRuntime> {
   const { getRuntimeExecutionProfile } = await import("o/plugin-sdk/runtime-profile");
   const profile = getRuntimeExecutionProfile();
-  const coreSpecifier = ["@clawdbot", "lobster", "core"].join("/");
+  const coreSpecifier = ["@aurotrone", "lobster", "core"].join("/");
   const runtime = (await import(coreSpecifier)) as EmbeddedToolPackage;
   if (profile !== "embedded-aot") {
     return runtime;

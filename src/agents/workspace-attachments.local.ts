@@ -1,6 +1,6 @@
 import path from "node:path";
-import { readFileWindowFully } from "@o/fs-safe/advanced";
-import { classifyAttachmentBytes } from "@o/media-core/attachment-classify";
+import { readFileWindowFully } from "@aurotrone/fs-safe/advanced";
+import { classifyAttachmentBytes } from "@aurotrone/media-core/attachment-classify";
 import type { OConfig } from "../config/types.o.js";
 import { openLocalFileSafely } from "../infra/fs-safe.js";
 import { isPathInside } from "../infra/path-guards.js";

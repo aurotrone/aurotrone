@@ -1,4 +1,4 @@
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import type { Updateable } from "kysely";
 import { resolveExecApprovalsFromFileInternal } from "../infra/exec-approvals-resolver.js";
 import {

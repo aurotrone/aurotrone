@@ -1,4 +1,4 @@
-import type { EnvironmentSummary } from "@o/gateway-protocol";
+import type { EnvironmentSummary } from "@aurotrone/gateway-protocol";
 import { registerSystemsEnglish } from "../../i18n/locales/en-systems.ts";
 import type { RuntimeConfigCapability } from "../../lib/config/runtime-config-capability.ts";
 import { formatUiError } from "../../lib/format-error.ts";

@@ -1,4 +1,4 @@
-import { parseDateFirstTimestampMs } from "@o/normalization-core/number-coercion";
+import { parseDateFirstTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import type { AssistantHistoryMessage } from "../../../llm/types.js";
 import type { AgentMessage } from "../../runtime/index.js";
 import { hasNonzeroUsage, normalizeUsage, type NormalizedUsage } from "../../usage.js";

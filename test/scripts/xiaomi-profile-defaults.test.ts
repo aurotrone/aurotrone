@@ -1,5 +1,5 @@
-import { applyProviderPayloadHook, buildOpenAICompletionsParams } from "@o/ai/transports";
-import { expectDefined } from "@o/normalization-core";
+import { applyProviderPayloadHook, buildOpenAICompletionsParams } from "@aurotrone/ai/transports";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { assert, expect, it } from "vitest";
 import { configuredModelCatalogEntry } from "../../src/agents/model-catalog-entry.js";
 import { prepareCandidateModelProfile } from "../../src/agents/model-profile-selection.js";

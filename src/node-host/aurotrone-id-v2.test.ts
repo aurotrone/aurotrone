@@ -16,7 +16,7 @@ import {
   nativeMlDsa87,
   nativeRecoveryMlDsa87,
   nodeScopeDigest,
-  prepareClawBinding,
+  prepareAuroBinding,
   randomBytes,
   signDiscoveryRoute,
   verifyDiscoveryRoute,
@@ -40,7 +40,7 @@ vi.mock("../gateway/o-id/tunnel-child/addon.js", () => ({
   loadIrohBinding: () => ({ bind: native.bind }),
 }));
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
-const { binding, bindingDigest } = await prepareClawBinding({
+const { binding, bindingDigest } = await prepareAuroBinding({
   ...vector.request,
   kind: "setup",
   initial: { ...vector.request.initial, role: "owner" },
@@ -59,7 +59,7 @@ const requestId = randomUUID();
 const secret = bytesToBase64url(randomBytes(32));
 const fragment = new URLSearchParams({
   v: "2",
-  clawId: binding.clawId,
+  auroId: binding.auroId,
   generation: binding.generation,
   bindingDigest,
   inviteId: randomUUID(),
@@ -78,7 +78,7 @@ async function route(previous: DiscoveryRouteCheckpoint | null = null) {
   return { current: { binding, bindingDigest, route: verified.checkpoint }, routeText, serverKey };
 }
 const initial = await route();
-let claw = initial;
+let auro = initial;
 const accepted = { ok: true, scopeDigest, grantId };
 let result: unknown;
 let submitted: JoinProof;
@@ -101,7 +101,7 @@ beforeAll(async () => {
           }
           const body = Buffer.concat(chunks).toString();
           const url = req.url!;
-          const prefix = `/v2/claws/${binding.clawId}`;
+          const prefix = `/v2/auros/${binding.auroId}`;
           requests.push(`${req.method} ${url}`);
           if (
             req.headers.authorization ||
@@ -124,7 +124,7 @@ beforeAll(async () => {
               url,
             )
           ) {
-            res.end(JSON.stringify({ result, claw: result === accepted ? claw : undefined }));
+            res.end(JSON.stringify({ result, auro: result === accepted ? auro : undefined }));
           } else {
             throw new Error("Unexpected Discovery path");
           }
@@ -144,7 +144,7 @@ afterAll(async () => {
 beforeEach(() => {
   stateDir = tempDirs.make("node-v2-");
   result = accepted;
-  claw = initial;
+  auro = initial;
   requests.length = 0;
   logs.length = 0;
   errors.length = 0;
@@ -197,7 +197,7 @@ test("enrolls a dedicated hybrid identity without account, kit or endpoint signi
   expect(restored.keys).toEqual(submitted.request.keys);
   await expect(
     restored.sign({
-      clawId: binding.clawId,
+      auroId: binding.auroId,
       generation: binding.generation,
       role: "owner",
       purpose: "channel",
@@ -239,15 +239,15 @@ test("refuses denial, wrong scope, binding, route key, signature, fork, rollback
     { ...initial, current: { ...initial.current, binding: { ...binding, generation: "reset" } } },
     fork,
   ]) {
-    await expect(verifyNodeV2Route({ result, claw: bad }, target)).rejects.toThrow("route");
+    await expect(verifyNodeV2Route({ result, auro: bad }, target)).rejects.toThrow("route");
   }
   await expect(
-    verifyNodeV2Route({ result: { ...accepted, grantId: "rejoined" }, claw }, target),
+    verifyNodeV2Route({ result: { ...accepted, grantId: "rejoined" }, auro }, target),
   ).rejects.toThrow("route");
   await expect(
-    verifyNodeV2Route({ result, claw }, { ...target, route: next.current.route }),
+    verifyNodeV2Route({ result, auro }, { ...target, route: next.current.route }),
   ).rejects.toThrow("route");
-  await expect(verifyNodeV2Route({ result, claw: next }, target)).resolves.toMatchObject({
+  await expect(verifyNodeV2Route({ result, auro: next }, target)).resolves.toMatchObject({
     grantId,
     route: { serverKey: next.serverKey },
   });
@@ -262,7 +262,7 @@ function gateway(mode: "good" | "receipt" | "role") {
   const proxy = vi.fn();
   const connect = vi.fn<Endpoint["connect"]>(async () => {
     const bindingBytes = randomBytes(32);
-    const current = claw;
+    const current = auro;
     const closed = Promise.withResolvers<Awaited<ReturnType<Connection["closed"]>>>();
     let first = true;
     const conn: Connection = {
@@ -388,22 +388,22 @@ unixTest.each(["good", "receipt", "role"] as const)(
     expect(await dial()).toBe(mode === "good" ? 204 : 502);
     expect(proxy).toHaveBeenCalledTimes(mode === "good" ? 1 : 0);
     expect(connect).toHaveBeenCalledWith(
-      claw.serverKey.slice(5),
+      auro.serverKey.slice(5),
       Buffer.from(BROWSER_CHANNEL_ALPN),
       expect.anything(),
     );
     if (mode !== "good") {
       return;
     }
-    claw = await route(initial.current.route);
+    auro = await route(initial.current.route);
     expect(await dial()).toBe(204);
-    expect(saved.route).toEqual(claw.current.route);
+    expect(saved.route).toEqual(auro.current.route);
     expect(connect).toHaveBeenLastCalledWith(
-      claw.serverKey.slice(5),
+      auro.serverKey.slice(5),
       Buffer.from(BROWSER_CHANNEL_ALPN),
       expect.anything(),
     );
-    claw = initial;
+    auro = initial;
     expect(await dial()).toBe(502);
     result = { ok: false };
     expect(await dial()).toBe(502);

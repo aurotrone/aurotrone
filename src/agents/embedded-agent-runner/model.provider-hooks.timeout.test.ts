@@ -1,5 +1,5 @@
 import { createServer, type Server } from "node:http";
-import { withFirstStreamEventTimeout } from "@o/ai/internal/runtime";
+import { withFirstStreamEventTimeout } from "@aurotrone/ai/internal/runtime";
 import { beforeEach, describe, expect, it } from "vitest";
 import { withTestTimeout } from "../../../test/helpers/promise.js";
 import type { OConfig } from "../../config/types.o.js";

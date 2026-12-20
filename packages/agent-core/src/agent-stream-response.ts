@@ -1,18 +1,18 @@
-import { isResponsesOutputLimitToolCallError } from "@o/ai/diagnostics";
-import { prepareSystemPrompt } from "@o/ai/internal/shared";
-import { createEmptyTransportUsage } from "@o/ai/transports";
+import { isResponsesOutputLimitToolCallError } from "@aurotrone/ai/diagnostics";
+import { prepareSystemPrompt } from "@aurotrone/ai/internal/shared";
+import { createEmptyTransportUsage } from "@aurotrone/ai/transports";
 import {
   appendTextDeltaToAssistantMessage,
   DEGENERATE_OUTPUT_ERROR_CODE,
   PROVIDER_FAILURE_WITH_OUTPUT_ERROR_CODE,
   REPETITIVE_OUTPUT_ERROR_CODE,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import type {
   AssistantMessage,
   AssistantMessageEvent,
   Context,
   ToolResultMessage,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import { AssistantRepetitionGuard } from "./assistant-repetition-guard.js";
 import { REPETITIVE_OUTPUT_ERROR_MESSAGE } from "./errors.js";
 import { uuidv7 } from "./harness/session/uuid.js";

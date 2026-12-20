@@ -3,12 +3,12 @@ import path from "node:path";
 import {
   parseRemoteModelCatalogBundle,
   parseRemoteModelCatalogBundleV2,
-} from "@o/model-catalog-core";
+} from "@aurotrone/model-catalog-core";
 import {
   LITELLM_PRICING_URL,
   MODELS_DEV_CATALOG_URL,
   OPENROUTER_MODELS_URL,
-} from "@o/model-catalog-core/model-catalog-pricing";
+} from "@aurotrone/model-catalog-core/model-catalog-pricing";
 import { afterEach, expect, it, vi } from "vitest";
 import { runPublishModelCatalog } from "../../scripts/publish-model-catalog.mts";
 import { loadPluginManifest } from "../../src/plugins/manifest.js";

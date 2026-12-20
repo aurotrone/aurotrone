@@ -22,12 +22,12 @@ it.each([null, { suspended: 2, retained: 0 }])(
       return Response.json({ requestId: "request", code: "ABCD2345" }, { status: 201 });
     });
     await relay.createReset(
-      "claw",
+      "auro",
       "holder",
       {
         gatewayKeyId: "gateway",
         expiresAtMs: 1000,
-        impact: { hostname: "claw.example.test", ...counts },
+        impact: { hostname: "auro.example.test", ...counts },
       },
       new AbortController().signal,
     );

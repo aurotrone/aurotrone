@@ -1,4 +1,4 @@
-import type { ProviderRefusalReview } from "@o/llm-core/diagnostics";
+import type { ProviderRefusalReview } from "@aurotrone/llm-core/diagnostics";
 
 export type SessionProviderReview = {
   id: string;

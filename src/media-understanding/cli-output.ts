@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { extractBalancedJsonFragments } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { extractBalancedJsonFragments } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { ignoreMissingPath } from "../infra/errno.js";
 
 function extractGeminiResponse(raw: string): string | null {

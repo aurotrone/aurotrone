@@ -14,7 +14,7 @@ and config; Baseten-specific values are below.
 | Property        | Value                                                                     |
 | --------------- | ------------------------------------------------------------------------- |
 | Provider id     | `baseten`                                                                 |
-| Package         | `@o/baseten-provider`                                              |
+| Package         | `@aurotrone/baseten-provider`                                              |
 | Auth env var    | `BASETEN_API_KEY` ([get a key](https://app.baseten.co/settings/api_keys)) |
 | Onboarding flag | `--auth-choice baseten-api-key`                                           |
 | Direct CLI flag | `--baseten-api-key <key>`                                                 |

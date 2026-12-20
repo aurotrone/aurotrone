@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { EnvironmentSummary, SystemInfoResult } from "@o/gateway-protocol";
+import type { EnvironmentSummary, SystemInfoResult } from "@aurotrone/gateway-protocol";
 import { fireEvent, getQueriesForElement } from "@solidjs/testing-library";
 import { flush } from "solid-js";
 import { describe, expect, it, vi } from "vitest";

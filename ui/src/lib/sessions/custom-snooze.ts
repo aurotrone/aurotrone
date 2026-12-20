@@ -1,4 +1,4 @@
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
 import { getSafeLocalStorage } from "../../local-storage.ts";
 import { formatDateTimeMs } from "../format.ts";
 

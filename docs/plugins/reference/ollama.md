@@ -14,7 +14,7 @@ Adds Ollama, Ollama Cloud model provider support to O.
 
 ## Distribution
 
-- Package: `@o/ollama-provider`
+- Package: `@aurotrone/ollama-provider`
 - Install route: included in Aurotrone
 
 ## Surface

@@ -5,15 +5,15 @@ import type {
   TextContent as TextBlock,
   ThinkingContent as ThinkingBlock,
   ToolCall,
-} from "@o/llm-core";
-import { appendAssistantThinking } from "@o/llm-core/event-stream";
+} from "@aurotrone/llm-core";
+import { appendAssistantThinking } from "@aurotrone/llm-core/event-stream";
 import {
   asNonNegativeFiniteNumber,
   asNonNegativeInteger,
   asPositiveFiniteNumber,
-} from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { readNonEmptyStringPreservingWhitespace } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonEmptyStringPreservingWhitespace } from "@aurotrone/normalization-core/string-coerce";
 import type { ChatCompletion, ChatCompletionChunk } from "openai/resources/chat/completions.js";
 import { getAiTransportHost } from "../host.js";
 import type { OpenAICompletionsOptions } from "../provider-options.js";

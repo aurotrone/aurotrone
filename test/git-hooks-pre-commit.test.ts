@@ -69,7 +69,7 @@ afterEach(() => cleanupTempDirs(tempDirs));
 
 describe("git-hooks/pre-commit (integration)", () => {
   it("preserves force-added ignored skill files without running the changed-scope check", () => {
-    const name = ".agents/skills/discord-clawd/SKILL.md";
+    const name = ".agents/skills/discord-aurod/SKILL.md";
     const dir = createContentGuardFixture(tempDirs);
     const fakeBinDir = path.join(dir, "bin");
     write(dir, "secret.txt", "do-not-stage\n");
@@ -80,7 +80,7 @@ describe("git-hooks/pre-commit (integration)", () => {
       "pnpm",
       "#!/bin/sh\necho 'pnpm should not run from pre-commit' >&2\nexit 99\n",
     );
-    stage(dir, ".gitignore", ".agents/skills/discord-clawd/\n");
+    stage(dir, ".gitignore", ".agents/skills/discord-aurod/\n");
     stage(dir, name, "hello\n");
     run(dir, "bash", ["git-hooks/pre-commit"], {
       PATH: `${fakeBinDir}:${process.env.PATH ?? ""}`,

@@ -45,7 +45,7 @@ const suite = createControlUiE2eSuite({
               sections: [],
               featured: [
                 {
-                  name: "@o/research-briefing",
+                  name: "@aurotrone/research-briefing",
                   displayName: "Research Briefing",
                   updatedAt: 2,
                   family: "template",
@@ -115,7 +115,7 @@ const suite = createControlUiE2eSuite({
         env: {
           AUROTRONE_TEST_MINIMAL_GATEWAY: undefined,
           VITEST: undefined,
-          AUROTRONE_CLAWHUB_URL: `http://127.0.0.1:${catalog.claim.port}`,
+          AUROTRONE_AUROHUB_URL: `http://127.0.0.1:${catalog.claim.port}`,
         },
         config: {
           ...modelConfig,

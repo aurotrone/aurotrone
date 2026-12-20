@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { PluginsInspectResult } from "../../packages/gateway-protocol/src/schema/plugins.js";
 import { mergeConfiguredBundleMcpServers } from "../agents/bundle-mcp-config.js";
 import { partitionMcpServersByConnectionScope } from "../agents/mcp-connection-resolver.js";

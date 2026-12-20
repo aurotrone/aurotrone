@@ -1,4 +1,4 @@
-import type { Context, Model } from "@o/llm-core";
+import type { Context, Model } from "@aurotrone/llm-core";
 import { expect, it, onTestFinished } from "vitest";
 import { PROVIDER_STATE_SCOPE } from "../provider-types.js";
 import { claimConversationProviderState } from "../session-resources.js";

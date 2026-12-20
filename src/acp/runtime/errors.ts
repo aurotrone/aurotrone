@@ -1,11 +1,11 @@
-import { ACPX_STALE_HANDLE, configureAcpErrorRedactor } from "@o/acp-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { ACPX_STALE_HANDLE, configureAcpErrorRedactor } from "@aurotrone/acp-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { redactToolPayloadText } from "../../logging/redact.js";
 
 configureAcpErrorRedactor(redactToolPayloadText);
 
-export * from "@o/acp-core/runtime/errors";
-export * from "@o/acp-core/runtime/error-text";
+export * from "@aurotrone/acp-core/runtime/errors";
+export * from "@aurotrone/acp-core/runtime/error-text";
 
 export function hasRuntimeDetailCode(error: unknown, code: string): boolean {
   let current = error;

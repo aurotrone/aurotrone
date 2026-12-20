@@ -1,4 +1,4 @@
-import type { Context, Model } from "@o/llm-core";
+import type { Context, Model } from "@aurotrone/llm-core";
 import type { ResponseCreateParamsStreaming } from "openai/resources/responses/responses.js";
 import { describe, expect, it } from "vitest";
 import { applyCommonResponsesParams } from "../providers/openai-responses-shared.js";

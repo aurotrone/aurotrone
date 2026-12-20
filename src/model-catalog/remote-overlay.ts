@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { ModelCatalogProvider } from "@o/model-catalog-core/model-catalog-types";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import type { ModelCatalogProvider } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { OConfig } from "../config/types.o.js";
 import { compareOVersions } from "../config/version.js";
 import { AsyncContext } from "../shared/async-context.js";

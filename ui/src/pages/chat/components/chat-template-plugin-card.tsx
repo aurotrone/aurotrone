@@ -5,7 +5,7 @@ import { pathForPluginCatalogEntry } from "../../../app-route-paths.ts";
 import { Icon } from "../../../components/solid/icon.tsx";
 import { useApplication } from "../../../lib/reactive/context.ts";
 import { t } from "../../../lib/reactive/i18n.ts";
-import "../../../styles/chat/clawhub-card.css";
+import "../../../styles/chat/aurohub-card.css";
 
 export function ChatTemplatePluginCards(props: { notices: TemplatePluginInstallNotice[] }) {
   const notices = createMemo(() => [
@@ -24,10 +24,10 @@ function ChatTemplatePluginCard(props: { notice: TemplatePluginInstallNotice }) 
     pluginCatalogIdFromRouteSuffix(props.notice.packageName.replace(/^@/, "")) ??
     props.notice.pluginId;
   return (
-    <o-chat-clawhub-card data-template-plugin-id={props.notice.pluginId}>
-      <div class="card row clawhub-wrap chat-clawhub-card">
+    <o-chat-aurohub-card data-template-plugin-id={props.notice.pluginId}>
+      <div class="card row aurohub-wrap chat-aurohub-card">
         <button
-          class="row chat-clawhub-card__listing"
+          class="row chat-aurohub-card__listing"
           type="button"
           onClick={() =>
             context.navigate("plugins", {
@@ -35,11 +35,11 @@ function ChatTemplatePluginCard(props: { notice: TemplatePluginInstallNotice }) 
             })
           }
         >
-          <span class="chat-clawhub-card__icon muted" aria-hidden="true">
+          <span class="chat-aurohub-card__icon muted" aria-hidden="true">
             <Icon name="plug" />
           </span>
-          <span class="stack chat-clawhub-card__identity">
-            <span class="card-title row clawhub-wrap chat-clawhub-card__name">
+          <span class="stack chat-aurohub-card__identity">
+            <span class="card-title row aurohub-wrap chat-aurohub-card__name">
               <span>{props.notice.displayName}</span>
               <Show when={props.notice.official === true}>
                 <span
@@ -58,11 +58,11 @@ function ChatTemplatePluginCard(props: { notice: TemplatePluginInstallNotice }) 
             </Show>
           </span>
         </button>
-        <div class="row clawhub-wrap chat-clawhub-card__actions">
+        <div class="row aurohub-wrap chat-aurohub-card__actions">
           <span
             class={[
               "chip",
-              "chat-clawhub-card__installed",
+              "chat-aurohub-card__installed",
               {
                 "chip-ok": props.notice.status === "installed",
                 "chip-danger": props.notice.status === "error",
@@ -81,6 +81,6 @@ function ChatTemplatePluginCard(props: { notice: TemplatePluginInstallNotice }) 
           </span>
         </div>
       </div>
-    </o-chat-clawhub-card>
+    </o-chat-aurohub-card>
   );
 }

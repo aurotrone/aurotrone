@@ -1,6 +1,6 @@
 import path from "node:path";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString as normalizeString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString as normalizeString } from "@aurotrone/normalization-core/string-coerce";
 import { tryReadJson } from "./json-files.js";
 
 export function isPackageDependencyName(name: string): boolean {

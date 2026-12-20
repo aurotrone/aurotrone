@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import type { DesktopObserveResult } from "@o/gateway-protocol";
+import type { DesktopObserveResult } from "@aurotrone/gateway-protocol";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";
 import { createStorageMock } from "../../test-helpers/storage.ts";

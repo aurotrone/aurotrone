@@ -8,7 +8,7 @@ import {
   SYSTEM_PROMPT_CACHE_BOUNDARY,
   SYSTEM_PROMPT_RELOCATABLE_BOUNDARY,
   SYSTEM_PROMPT_RELOCATABLE_BOUNDARY_END,
-} from "@o/ai/internal/shared";
+} from "@aurotrone/ai/internal/shared";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import type { AssistantMessage, AssistantMessageEvent, Context } from "o/plugin-sdk/llm";
 import { onLlmRequestActivity } from "o/plugin-sdk/provider-stream-shared";

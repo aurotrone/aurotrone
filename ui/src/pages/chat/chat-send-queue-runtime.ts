@@ -1,7 +1,7 @@
 import {
   GatewayPayloadLimitError,
   GatewayProtocolRequestTimeoutError,
-} from "@o/gateway-client/browser";
+} from "@aurotrone/gateway-client/browser";
 import {
   isGatewayRestartUnavailableError,
   isGatewaySuspendUnavailableError,

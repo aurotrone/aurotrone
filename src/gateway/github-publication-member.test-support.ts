@@ -31,7 +31,7 @@ export async function configurePublicationMember<
     peerKey: `iroh:${"ab".repeat(32)}`,
     accountId: "publication-member",
     role: "operator",
-    authority: { clawId: "publication-claw", rootPub: "publication-root", listedSeq: 1 },
+    authority: { auroId: "publication-auro", rootPub: "publication-root", listedSeq: 1 },
   };
   let current: OIdTunnelPrincipal | undefined = principal;
   setOIdTunnelPrincipalLookup(() => current);
@@ -73,7 +73,7 @@ export function memberRetryMismatchCases() {
     peerKey: `iroh:${"ab".repeat(32)}`,
     accountId: "publication-member",
     role: "operator",
-    authority: { clawId: "publication-claw", rootPub: "publication-root", listedSeq: 1 },
+    authority: { auroId: "publication-auro", rootPub: "publication-root", listedSeq: 1 },
   };
   const origin = {
     agentId: "main",
@@ -137,7 +137,7 @@ export function memberRetryMismatchCases() {
     ["another member peer", { ...principal, peerKey: `iroh:${"cd".repeat(32)}` }],
     ["another member account", { ...principal, accountId: "other" }],
     ["another member role", { ...principal, role: "viewer" }],
-    ["another claw", { ...principal, authority: { ...principal.authority, clawId: "other" } }],
+    ["another auro", { ...principal, authority: { ...principal.authority, auroId: "other" } }],
     ["another root", { ...principal, authority: { ...principal.authority, rootPub: "other" } }],
     ["another listing", { ...principal, authority: { ...principal.authority, listedSeq: 2 } }],
   ] as const) {

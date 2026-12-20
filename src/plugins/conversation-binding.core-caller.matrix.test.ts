@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeAll, describe, expect, it, onTestFinished, vi } from "vitest";
 import { bindThreadForSubagentSpawn } from "../agents/subagents/spawn/subagent-spawn-thread-binding.js";
 import { testing as sessionBindingTesting } from "../infra/outbound/session-binding-service.js";

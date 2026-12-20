@@ -1,5 +1,5 @@
-import { findNormalizedProviderValue } from "@o/model-catalog-core/provider-id";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { findNormalizedProviderValue } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../../config/types.o.js";
 import { withActivatedPluginIds } from "../../plugins/activation-context.js";
 import { resolveManifestActivationPluginIds } from "../../plugins/activation-planner.js";

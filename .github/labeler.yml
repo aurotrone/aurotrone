@@ -341,10 +341,10 @@
       - any-glob-to-any-file:
           - "extensions/zalo/**"
           - "docs/channels/zalo.md"
-"channel: zaloclawbot":
+"channel: zaloaurobot":
   - changed-files:
       - any-glob-to-any-file:
-          - "docs/channels/zaloclawbot.md"
+          - "docs/channels/zaloaurobot.md"
 "channel: zalouser":
   - changed-files:
       - any-glob-to-any-file:
@@ -595,11 +595,11 @@
       - any-glob-to-any-file:
           - "extensions/baseten/**"
           - "docs/providers/baseten.md"
-"extensions: clawrouter":
+"extensions: aurorouter":
   - changed-files:
       - any-glob-to-any-file:
-          - "extensions/clawrouter/**"
-          - "docs/providers/clawrouter.md"
+          - "extensions/aurorouter/**"
+          - "docs/providers/aurorouter.md"
 "extensions: clickclack":
   - changed-files:
       - any-glob-to-any-file:

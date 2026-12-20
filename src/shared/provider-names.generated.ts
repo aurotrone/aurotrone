@@ -16,7 +16,7 @@ export default {
   cerebras: "Cerebras",
   chutes: "Chutes",
   "claude-cli": "Claude CLI",
-  clawrouter: "ClawRouter",
+  aurorouter: "AuroRouter",
   "cloudflare-ai-gateway": "Cloudflare AI Gateway",
   codex: "Codex",
   cohere: "Cohere",

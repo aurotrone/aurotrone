@@ -1,4 +1,4 @@
-import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@o/ai/internal/shared";
+import { SYSTEM_PROMPT_CACHE_BOUNDARY } from "@aurotrone/ai/internal/shared";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import type { Model } from "o/plugin-sdk/llm";
 import { afterEach, vi } from "vitest";

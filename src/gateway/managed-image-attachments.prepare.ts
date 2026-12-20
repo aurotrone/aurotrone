@@ -1,7 +1,7 @@
 import path from "node:path";
-import { sanitizeUntrustedFileName } from "@o/fs-safe/advanced";
-import { mimeTypeFromFilePath } from "@o/media-core/mime";
-import { hasHttpUrlPrefix } from "@o/net-policy/url-protocol";
+import { sanitizeUntrustedFileName } from "@aurotrone/fs-safe/advanced";
+import { mimeTypeFromFilePath } from "@aurotrone/media-core/mime";
+import { hasHttpUrlPrefix } from "@aurotrone/net-policy/url-protocol";
 import {
   getReplyPayloadMetadata,
   type ReplyMediaAttachment,

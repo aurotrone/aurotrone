@@ -1,4 +1,4 @@
-import { parseBoolean } from "@o/normalization-core/boolean-coercion";
+import { parseBoolean } from "@aurotrone/normalization-core/boolean-coercion";
 import { describe, expect, it } from "vitest";
 
 describe("normalization-core/boolean-coercion", () => {

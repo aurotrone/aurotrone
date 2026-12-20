@@ -21,7 +21,7 @@ const WARN =
 const ASSIGNED_WARN =
   "This assigned pull request has been automatically marked as stale after being open for 27 days.\nPlease add updates or it will be closed.";
 export const closeMessage =
-  "Closing due to inactivity.\nIf you believe this PR should be revived, post in #clawtributors on Discord to talk to a maintainer.\nThat channel is the escape hatch for high-quality PRs that get auto-closed.\n";
+  "Closing due to inactivity.\nIf you believe this PR should be revived, post in #aurotributors on Discord to talk to a maintainer.\nThat channel is the escape hatch for high-quality PRs that get auto-closed.\n";
 export function policyFor(item) {
   const bug = !item.head && labelsOf(item).includes("bug");
   return {

@@ -1,14 +1,14 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import type { OutputRuntimeEnv } from "../../runtime.js";
 
-const mocks = vi.hoisted(() => ({ fetchClawHubPromotions: vi.fn() }));
+const mocks = vi.hoisted(() => ({ fetchAuroHubPromotions: vi.fn() }));
 
-vi.mock("../../infra/clawhub-promotions.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../infra/clawhub-promotions.js")>()),
-  fetchClawHubPromotions: mocks.fetchClawHubPromotions,
+vi.mock("../../infra/aurohub-promotions.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../infra/aurohub-promotions.js")>()),
+  fetchAuroHubPromotions: mocks.fetchAuroHubPromotions,
 }));
 
-const { ClawHubRequestError } = await import("../../infra/clawhub-client.js");
+const { AuroHubRequestError } = await import("../../infra/aurohub-client.js");
 const { promosListCommand } = await import("./list.js");
 
 const runtime = {
@@ -19,7 +19,7 @@ const runtime = {
   writeJson: vi.fn(),
 } satisfies OutputRuntimeEnv;
 const lines = () => runtime.log.mock.calls.map((args) => args.map(String).join(" "));
-const unavailable = new ClawHubRequestError({ path: "/api/v1/promotions", status: 404, body: "" });
+const unavailable = new AuroHubRequestError({ path: "/api/v1/promotions", status: 404, body: "" });
 
 const promotion = {
   slug: "spring-models",
@@ -35,12 +35,12 @@ const promotion = {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.fetchClawHubPromotions.mockResolvedValue([promotion]);
+  mocks.fetchAuroHubPromotions.mockResolvedValue([promotion]);
 });
 
 it.each([false, true])("returns promotions as JSON (unavailable: %s)", async (isUnavailable) => {
   if (isUnavailable) {
-    mocks.fetchClawHubPromotions.mockRejectedValue(unavailable);
+    mocks.fetchAuroHubPromotions.mockRejectedValue(unavailable);
   }
   await promosListCommand({ json: true }, runtime);
   expect(lines()).toEqual([]);
@@ -54,7 +54,7 @@ it.each([
   { remainingMs: 60 * 60 * 1_000, label: "ends today" },
   { remainingMs: 25 * 60 * 60 * 1_000, label: "1 day left" },
 ])("reports $label", async ({ remainingMs, label }) => {
-  mocks.fetchClawHubPromotions.mockResolvedValue([
+  mocks.fetchAuroHubPromotions.mockResolvedValue([
     { ...promotion, endsAt: Date.now() + remainingMs },
   ]);
   await promosListCommand({}, runtime);
@@ -62,15 +62,15 @@ it.each([
 });
 
 it("prints an empty-state line when nothing is live", async () => {
-  mocks.fetchClawHubPromotions.mockResolvedValue([]);
+  mocks.fetchAuroHubPromotions.mockResolvedValue([]);
   await promosListCommand({}, runtime);
   expect(lines()).toEqual(["No active promotions right now."]);
 });
 
 it("reports a friendly unavailable state when the promotions route is not deployed", async () => {
-  mocks.fetchClawHubPromotions.mockRejectedValue(unavailable);
+  mocks.fetchAuroHubPromotions.mockRejectedValue(unavailable);
   await promosListCommand({}, runtime);
-  expect(lines()).toEqual(["Promotions are not available from ClawHub yet."]);
+  expect(lines()).toEqual(["Promotions are not available from AuroHub yet."]);
 });
 
 it("strips terminal control sequences from remote promotion text", async () => {

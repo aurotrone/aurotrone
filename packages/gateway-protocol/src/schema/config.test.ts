@@ -111,7 +111,7 @@ describe("update protocol schemas", () => {
     accepts(UpdateReportResultSchema, {
       status: "created",
       message: "Local receipt persistence failed; do not submit again.",
-      url: "https://github.com/o/o/issues/123",
+      url: "https://github.com/aurotrone/aurotrone/issues/123",
     });
     accepts(UpdateReportResultSchema, {
       status: "pending",

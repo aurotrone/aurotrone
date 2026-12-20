@@ -1,8 +1,8 @@
 import {
   buildControlUiCatalogSharePath,
   isControlUiCatalogShareId,
-} from "@o/session-url-contract/share-build";
-import type { RouteLocation } from "@o/uirouter";
+} from "@aurotrone/session-url-contract/share-build";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import type {
   SessionsCatalogListResult,
   SessionsCatalogResolveResult,

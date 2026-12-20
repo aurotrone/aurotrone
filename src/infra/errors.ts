@@ -2,7 +2,7 @@ import {
   extractErrorCode,
   formatErrorMessage as formatSharedErrorMessage,
   formatErrorStackWithMessage,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import { redactSensitiveText } from "../logging/redact.js";
 export {
   collectErrorGraphCandidates,
@@ -10,7 +10,7 @@ export {
   formatErrorStackWithMessage,
   readErrorCauses,
   readErrorName,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 export { hasErrnoCode, isErrno, isMissingPathError } from "./errno.js";
 
 export function readErrorCause(error: unknown): unknown {
@@ -29,7 +29,7 @@ export function formatErrorMessageWithCode(err: unknown): string {
   return formatSharedErrorMessage(err, { includeCode: true, redact: redactSensitiveText });
 }
 
-export { toErrorObject } from "@o/normalization-core/error-coercion";
+export { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 
 export function formatUncaughtError(err: unknown): string {
   if (extractErrorCode(err) === "INVALID_CONFIG") {

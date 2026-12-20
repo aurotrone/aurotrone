@@ -75,10 +75,10 @@ export const reefPlugin: ChannelPlugin<ReefAccount, unknown, unknown, 2> = {
     id: "reef",
     label: "Reef",
     selectionLabel: "Reef",
-    detailLabel: "Reef guarded claw channel",
+    detailLabel: "Reef guarded auro channel",
     docsPath: "/channels/reef",
     docsLabel: "reef",
-    blurb: "Guarded end-to-end encrypted claw messaging.",
+    blurb: "Guarded end-to-end encrypted auro messaging.",
     systemImage: "message.badge",
   },
   capabilities: {

@@ -1,15 +1,15 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { Command } from "commander";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { theme } from "../../packages/terminal-core/src/theme.js";
 import { listAgentIds } from "../agents/agent-scope.js";
 import { captureRuntimeConfigAsyncReader, readBestEffortConfig } from "../config/config.js";
-import { CLAWHUB_TRUST_ERROR_CODE } from "../infra/clawhub-install-trust.js";
+import { AUROHUB_TRUST_ERROR_CODE } from "../infra/aurohub-install-trust.js";
 import {
-  CLAWHUB_SKILLS_SH_REF_PREFIX,
-  fetchClawHubSkillCard,
-  type ClawHubSkillVerificationResponse,
-} from "../infra/clawhub-skills.js";
+  AUROHUB_SKILLS_SH_REF_PREFIX,
+  fetchAuroHubSkillCard,
+  type AuroHubSkillVerificationResponse,
+} from "../infra/aurohub-skills.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { normalizeAgentIdSelectorStrict } from "../routing/session-key.js";
 import { defaultRuntime, ExitError } from "../runtime.js";
@@ -17,18 +17,18 @@ import { getAsyncWorkSignal } from "../shared/async-work-scope.js";
 import { resolveSkillStatusEntry } from "../skills/discovery/skill-index.js";
 import type { SkillStatusReport } from "../skills/discovery/status.types.js";
 import {
-  installSkillFromClawHub,
-  readTrackedClawHubSkillSlugs,
-  resolveClawHubSkillVerificationTarget,
-  updateSkillsFromClawHub,
-  verifySkillWithClawHub,
-} from "../skills/lifecycle/clawhub.js";
+  installSkillFromAuroHub,
+  readTrackedAuroHubSkillSlugs,
+  resolveAuroHubSkillVerificationTarget,
+  updateSkillsFromAuroHub,
+  verifySkillWithAuroHub,
+} from "../skills/lifecycle/aurohub.js";
 import {
   installSkillFromSource,
   isSkillSourceInstallSpec,
 } from "../skills/lifecycle/source-install.js";
 import { CONFIG_DIR } from "../utils.js";
-import { resolveClawHubInstallConfirmation } from "./clawhub-install-confirmation.js";
+import { resolveAuroHubInstallConfirmation } from "./aurohub-install-confirmation.js";
 import { resolveOptionFromCommand, runCommandWithRuntime } from "./cli-utils.js";
 import { formatCliJsonFailure } from "./failure-output.js";
 import { canFallbackToImplicitLocalGateway } from "./gateway-rpc.js";
@@ -54,9 +54,9 @@ const skillInstallLogger = {
     defaultRuntime.log(message.includes("╭─") ? message : theme.warn(message)),
 };
 
-function isClawHubSkillBlockedCliFailure(result: { code?: string; warning?: string }): boolean {
+function isAuroHubSkillBlockedCliFailure(result: { code?: string; warning?: string }): boolean {
   return (
-    result.code === CLAWHUB_TRUST_ERROR_CODE.CLAWHUB_DOWNLOAD_BLOCKED &&
+    result.code === AUROHUB_TRUST_ERROR_CODE.AUROHUB_DOWNLOAD_BLOCKED &&
     typeof result.warning === "string" &&
     result.warning.trim().length > 0
   );
@@ -153,7 +153,7 @@ async function runSkillsAction(
   });
 }
 
-async function resolveClawHubTargetWorkspace(
+async function resolveAuroHubTargetWorkspace(
   command: Command,
   opts: { global?: boolean },
   reportError: (message: string) => void = defaultRuntime.error,
@@ -172,16 +172,16 @@ async function resolveClawHubTargetWorkspace(
   return resolveSkillsWorkspace({ agentId });
 }
 
-function shouldFailSkillVerification(result: ClawHubSkillVerificationResponse): boolean {
+function shouldFailSkillVerification(result: AuroHubSkillVerificationResponse): boolean {
   const envelope = result as { ok: unknown; decision: unknown };
   return envelope.ok !== true || envelope.decision !== "pass";
 }
 
 function readVerifiedSkillCardUrl(
-  result: ClawHubSkillVerificationResponse,
+  result: AuroHubSkillVerificationResponse,
 ): { ok: true; url: string } | { ok: false; error: string } {
   if (!result.card || typeof result.card !== "object" || Array.isArray(result.card)) {
-    return { ok: false, error: "ClawHub verification response did not include a Skill Card URL." };
+    return { ok: false, error: "AuroHub verification response did not include a Skill Card URL." };
   }
   const card = result.card as { available?: unknown; url?: unknown };
   if (card.available === false) {
@@ -189,7 +189,7 @@ function readVerifiedSkillCardUrl(
   }
   const url = normalizeOptionalString(card.url);
   if (!url) {
-    return { ok: false, error: "ClawHub verification response did not include a Skill Card URL." };
+    return { ok: false, error: "AuroHub verification response did not include a Skill Card URL." };
   }
   return { ok: true, url };
 }
@@ -220,16 +220,16 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
 
   skills
     .command("install")
-    .description("Install a skill from ClawHub, git, or a local directory")
+    .description("Install a skill from AuroHub, git, or a local directory")
     .argument(
       "<skill-ref>",
-      "ClawHub skill ref (@owner/slug or skills-sh:owner/repo/slug), git:<repo>, or local skill directory",
+      "AuroHub skill ref (@owner/slug or skills-sh:owner/repo/slug), git:<repo>, or local skill directory",
     )
     .option("--version <version>", "Install a specific version")
     .option("--force", "Overwrite an existing workspace skill", false)
     .option(
       "--force-install",
-      "Install a pending GitHub-backed skill before ClawHub scan completes",
+      "Install a pending GitHub-backed skill before AuroHub scan completes",
       false,
     )
     .option(
@@ -259,7 +259,7 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
         command: Command,
       ) => {
         try {
-          const target = await resolveClawHubTargetWorkspace(command, opts);
+          const target = await resolveAuroHubTargetWorkspace(command, opts);
           if (!target) {
             return;
           }
@@ -270,13 +270,13 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
             return;
           }
           if (isSkillSourceInstallSpec(slug)) {
-            const clawHubOnlyOption = [
+            const auroHubOnlyOption = [
               opts.version && "--version",
               opts.forceInstall && "--force-install",
             ].find(Boolean);
-            if (clawHubOnlyOption) {
+            if (auroHubOnlyOption) {
               defaultRuntime.error(
-                `${clawHubOnlyOption} is only supported for ClawHub skill installs.`,
+                `${auroHubOnlyOption} is only supported for AuroHub skill installs.`,
               );
               defaultRuntime.exit(1);
               return;
@@ -305,12 +305,12 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
             defaultRuntime.exit(1);
             return;
           }
-          if (slug.trim().startsWith(CLAWHUB_SKILLS_SH_REF_PREFIX) && opts.version) {
+          if (slug.trim().startsWith(AUROHUB_SKILLS_SH_REF_PREFIX) && opts.version) {
             defaultRuntime.error("--version is not supported for skills-sh references.");
             defaultRuntime.exit(1);
             return;
           }
-          const result = await installSkillFromClawHub({
+          const result = await installSkillFromAuroHub({
             workspaceDir,
             slug,
             version: opts.version,
@@ -320,11 +320,11 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
               acknowledgeInstallPolicyWarning: opts.acknowledgeInstallPolicyWarning,
             }),
             ...(opts.forceInstall ? { forceInstall: true } : {}),
-            confirmInstall: resolveClawHubInstallConfirmation(),
+            confirmInstall: resolveAuroHubInstallConfirmation(),
             logger: skillInstallLogger,
           });
           if (!result.ok) {
-            if (!isClawHubSkillBlockedCliFailure(result)) {
+            if (!isAuroHubSkillBlockedCliFailure(result)) {
               defaultRuntime.error(result.error);
             }
             defaultRuntime.exit(1);
@@ -344,13 +344,13 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
 
   skills
     .command("update")
-    .description("Update ClawHub-installed skills in the active or shared managed directory")
-    .argument("[skill-ref]", "Single ClawHub skill ref (@owner/slug)")
-    .option("--all", "Update all tracked ClawHub skills", false)
+    .description("Update AuroHub-installed skills in the active or shared managed directory")
+    .argument("[skill-ref]", "Single AuroHub skill ref (@owner/slug)")
+    .option("--all", "Update all tracked AuroHub skills", false)
     .option("--force", "Replace installed skills even when they have local changes", false)
     .option(
       "--force-install",
-      "Install a pending GitHub-backed skill before ClawHub scan completes",
+      "Install a pending GitHub-backed skill before AuroHub scan completes",
       false,
     )
     .option(
@@ -384,16 +384,16 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
             defaultRuntime.exit(1);
             return;
           }
-          const target = await resolveClawHubTargetWorkspace(command, opts);
+          const target = await resolveAuroHubTargetWorkspace(command, opts);
           if (!target) {
             return;
           }
-          const tracked = await readTrackedClawHubSkillSlugs(target.workspaceDir);
+          const tracked = await readTrackedAuroHubSkillSlugs(target.workspaceDir);
           if (opts.all && tracked.length === 0) {
-            defaultRuntime.log("No tracked ClawHub skills to update.");
+            defaultRuntime.log("No tracked AuroHub skills to update.");
             return;
           }
-          const results = await updateSkillsFromClawHub({
+          const results = await updateSkillsFromAuroHub({
             workspaceDir: target.workspaceDir,
             slug,
             ...(opts.force ? { force: true } : {}),
@@ -414,7 +414,7 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
               failed = true;
               if (result.code === "force_required") {
                 defaultRuntime.error(`${result.error} Re-run with --force to update it anyway.`);
-              } else if (!isClawHubSkillBlockedCliFailure(result)) {
+              } else if (!isAuroHubSkillBlockedCliFailure(result)) {
                 defaultRuntime.error(result.error);
               }
               continue;
@@ -442,8 +442,8 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
 
   skills
     .command("verify")
-    .description("Verify a ClawHub skill with ClawHub")
-    .argument("<skill-ref>", "ClawHub skill ref (@owner/slug)")
+    .description("Verify a AuroHub skill with AuroHub")
+    .argument("<skill-ref>", "AuroHub skill ref (@owner/slug)")
     .option("--version <version>", "Verify a specific version")
     .option("--tag <tag>", "Verify a dist tag")
     .option("--card", "Print the generated Skill Card Markdown", false)
@@ -478,11 +478,11 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
             ? (message: string) => defaultRuntime.writeJson(formatCliJsonFailure(message))
             : defaultRuntime.error;
         try {
-          const workspace = await resolveClawHubTargetWorkspace(command, opts, reportError);
+          const workspace = await resolveAuroHubTargetWorkspace(command, opts, reportError);
           if (!workspace || signal?.aborted) {
             return;
           }
-          const target = await resolveClawHubSkillVerificationTarget({
+          const target = await resolveAuroHubSkillVerificationTarget({
             workspaceDir: workspace.workspaceDir,
             slug,
             version: opts.version,
@@ -495,7 +495,7 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
             reportError(target.error);
             exitCode = 1;
           } else {
-            const result = await verifySkillWithClawHub({
+            const result = await verifySkillWithAuroHub({
               slug: target.slug,
               ...(target.ownerHandle ? { ownerHandle: target.ownerHandle } : {}),
               ...(target.requestedReference
@@ -519,7 +519,7 @@ export async function registerSkillsCli(program: Command, argv: readonly string[
                 reportError(cardUrl.error);
                 exitCode = 1;
               } else {
-                const card = await fetchClawHubSkillCard({
+                const card = await fetchAuroHubSkillCard({
                   url: cardUrl.url,
                   baseUrl: target.baseUrl,
                   signal,

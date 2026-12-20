@@ -6,7 +6,7 @@ import ai.o.app.GatewayCronJobDetail
 import ai.o.app.GatewayCronRunHistoryState
 import ai.o.app.i18n.NativeStringResources
 import ai.o.app.parseGatewayCronJobDetail
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -122,7 +122,7 @@ class CronDeletionIdentityTest {
   ) {
     composeRule.setContent {
       val job = selected.value
-      ClawDesignTheme {
+      AuroDesignTheme {
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
           CronJobManagementPanel(
             job = job,

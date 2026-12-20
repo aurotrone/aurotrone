@@ -84,7 +84,7 @@ function expectPending(f: Fixture, requestId: string) {
 }
 const published = {
   status: "published",
-  publisher: { accountId: 42, login: "roboclaw-bot" },
+  publisher: { accountId: 42, login: "roboauro-bot" },
 } as const;
 
 describe("shared GitHub publication requester authority", () => {

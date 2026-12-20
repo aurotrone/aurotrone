@@ -14,8 +14,8 @@ Adds Qwen, Qwen Cloud, Model Studio, DashScope, Qwen Token Plan, Bailian Token P
 
 ## Distribution
 
-- Package: `@o/qwen-provider`
-- Install route: npm or ClawHub: `@o/qwen-provider`
+- Package: `@aurotrone/qwen-provider`
+- Install route: npm or AuroHub: `@aurotrone/qwen-provider`
 
 ## Surface
 

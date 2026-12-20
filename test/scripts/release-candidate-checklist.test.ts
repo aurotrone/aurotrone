@@ -17,8 +17,8 @@ import { basename, dirname, join, resolve as resolvePath } from "node:path";
 import { pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { runInNewContext } from "node:vm";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { normalizePublicationIntent } from "../../scripts/full-release-publication-contract.mjs";
 import { stripLeadingPackageManagerSeparator } from "../../scripts/lib/arg-utils.mts";
@@ -128,7 +128,7 @@ const windowsAssets = [
   { name: "OCompanion-Setup-x64.exe", digest: `sha256:${"a".repeat(64)}` },
   { name: "OCompanion-Setup-arm64.exe", digest: `sha256:${"b".repeat(64)}` },
 ];
-const windowsReleaseUrl = "https://github.com/o/o-windows-node/releases/tag/v0.6.3";
+const windowsReleaseUrl = "https://github.com/aurotrone/aurotrone-windows-node/releases/tag/v0.6.3";
 
 function windowsReleaseResponse(override: Record<string, unknown> = {}) {
   return jsonResponse({
@@ -143,7 +143,7 @@ function windowsReleaseResponse(override: Record<string, unknown> = {}) {
 
 function coreTarball(name: string) {
   return {
-    packageName: `@o/${name}`,
+    packageName: `@aurotrone/${name}`,
     packageVersion: "2026.7.1-beta.3",
     tarballName: `o-${name}-2026.7.1-beta.3.tgz`,
     tarballSha256: `${name}-sha`,
@@ -309,7 +309,7 @@ return Response.json({id, run_attempt: 1, repository: {full_name: "o/o"},
   name: id === 111 ? "Full Release Validation" : id === 222 ? "Full Release Artifacts" : "Aurotrone NPM Release",
   path: id === 111 ? ".github/workflows/full-release-validation.yml" : id === 222 ? ".github/workflows/full-release-artifacts.yml" : ".github/workflows/o-npm-release.yml",
   head_branch: id === 555 ? "untrusted" : "main", head_sha: ${JSON.stringify(sha)}, event: "workflow_dispatch",
-  status: "completed", conclusion: "success", html_url: "https://github.com/o/o/actions/runs/" + id});
+  status: "completed", conclusion: "success", html_url: "https://github.com/aurotrone/aurotrone/actions/runs/" + id});
 };`,
       );
       const outputDir = join(root, "evidence");
@@ -544,7 +544,7 @@ return Response.json({id, run_attempt: 1, repository: {full_name: "o/o"},
     ],
     [["--plugin-publish-scope", "selected"], "--plugin-publish-scope selected requires --plugins"],
     [
-      ["--plugin-publish-scope", "selected", "--plugins", "@o/diffs"],
+      ["--plugin-publish-scope", "selected", "--plugins", "@aurotrone/diffs"],
       "release candidates publish Aurotrone with --plugin-publish-scope all-publishable",
     ],
   ])("rejects invalid candidate options %j: %s", (flags, message) => {
@@ -612,7 +612,7 @@ return Response.json({id, run_attempt: 1, repository: {full_name: "o/o"},
     );
     splitChangelog({ rootDir: root });
     writeFileSync(
-      join(root, "CHANGELOG/2026.7.1.md"),
+      join(root, "CHANGELOG.md"),
       "## 2026.7.1\n\n<!-- o-docs-mirror-v1 {} -->\n\nPublished reader prose without accounting rows.\n",
     );
     git("add", ".");
@@ -892,8 +892,8 @@ return Response.json({id, run_attempt: 1, repository: {full_name: "o/o"},
         publicationAdmission: {
           observations: {
             plans: {
-              npm: { all: [{ packageName: "@o/example", version: "2026.9.1" }] },
-              clawhub: { all: [] },
+              npm: { all: [{ packageName: "@aurotrone/example", version: "2026.9.1" }] },
+              aurohub: { all: [] },
             },
           },
         },
@@ -1085,7 +1085,7 @@ return Response.json({id, run_attempt: 1, repository: {full_name: "o/o"},
                 path: ".github/workflows/full-release-validation.yml",
                 head_branch: "release-ci/fixture-123",
                 head_sha: targetSha,
-                html_url: "https://github.com/o/o/actions/runs/222",
+                html_url: "https://github.com/aurotrone/aurotrone/actions/runs/222",
               },
               artifact: { name: "npm-preflight" },
             };
@@ -1275,7 +1275,7 @@ return Response.json({id, run_attempt: 1, repository: {full_name: "o/o"},
       expect(markdown).toContain(tag);
       const output = log.mock.calls.map(([line]) => line).join("\n");
       if (tagPublished) {
-        const compareUrl = `https://github.com/o/o/compare/${recordedTarget}...${targetSha}`;
+        const compareUrl = `https://github.com/aurotrone/aurotrone/compare/${recordedTarget}...${targetSha}`;
         expect(evidence.releaseNotesProvenance.candidateRange).toMatchObject({
           candidate: targetSha,
           commitCount: 1,
@@ -1992,13 +1992,13 @@ return Response.json({id, run_attempt: 1, repository: {full_name: "o/o"},
       rmSync(sourceDir, { force: true, recursive: true });
       return createHash("sha256").update(readFileSync(tarballPath)).digest("hex");
     };
-    const tarballSha256 = pack("@o/codex");
+    const tarballSha256 = pack("@aurotrone/codex");
     const manifestPath = join(artifactDir, "plugin-publication-manifest.json");
     const manifest = {
       schema: "o.plugin-publication-artifact/v1",
       schemaVersion: 1,
       targetSha: "candidate-sha",
-      package: { name: "@o/codex", version: "2026.7.1-beta.3" },
+      package: { name: "@aurotrone/codex", version: "2026.7.1-beta.3" },
       artifact: {
         name: "plugin-npm-package-codex",
         tarball: tarballName,
@@ -2014,12 +2014,12 @@ return Response.json({id, run_attempt: 1, repository: {full_name: "o/o"},
       });
     expect(validate()).toMatchObject({
       artifactName: "plugin-npm-package-codex",
-      packageName: "@o/codex",
+      packageName: "@aurotrone/codex",
       packageVersion: "2026.7.1-beta.3",
       tarballPath,
       tarballSha256,
     });
-    const mismatchedSha256 = pack("@o/matrix");
+    const mismatchedSha256 = pack("@aurotrone/matrix");
     writeFileSync(
       manifestPath,
       `${JSON.stringify({
@@ -2201,7 +2201,7 @@ return Response.json({id, run_attempt: 1, repository: {full_name: "o/o"},
     const waitForSuccessfulRun = vi.fn(async () => ({
       run: {
         headSha: scenario.returnedSha ?? qualificationSha,
-        url: "https://github.com/o/o/actions/runs/333",
+        url: "https://github.com/aurotrone/aurotrone/actions/runs/333",
       },
     }));
     const completion = runInNewContext(

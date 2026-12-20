@@ -2,13 +2,13 @@ import { randomUUID } from "node:crypto";
 import https from "node:https";
 import type { LookupFunction } from "node:net";
 import path from "node:path";
-import { expectDefined, normalizeOptionalString } from "@o/normalization-core";
+import { expectDefined, normalizeOptionalString } from "@aurotrone/normalization-core";
 import {
   extractErrorCode,
   formatErrorMessage,
   readErrorName,
-} from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveStateDir } from "../config/paths.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { createLazyRuntimeModule } from "../shared/lazy-runtime.js";

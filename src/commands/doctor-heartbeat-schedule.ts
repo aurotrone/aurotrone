@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveStateDir } from "../config/state-dir.js";
 import {
   loadDeviceIdentityIfPresentAsync,

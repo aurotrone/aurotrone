@@ -394,7 +394,7 @@ describe("sidebar rail pin menu", () => {
     sidebar.onToggleSidebar = () => (sidebar.navigationCollapsed = !sidebar.navigationCollapsed);
     await sidebar.updateComplete;
     const agent = sidebar.querySelector<HTMLButtonElement>(
-      '.sidebar-rail button[aria-label="Molty · Switch agent"]',
+      '.sidebar-rail button[aria-label="Auro · Switch agent"]',
     )!;
     const sessions = sidebar.querySelector<HTMLButtonElement>(
       '.sidebar-rail button[aria-label="Sessions"]',

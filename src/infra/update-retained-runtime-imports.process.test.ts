@@ -27,7 +27,7 @@ beforeAll(async () => {
       platform: "node",
       format: "esm",
       target: "node22",
-      external: ["@o/fs-safe", "@o/fs-safe/*", "@resvg/resvg-js"],
+      external: ["@aurotrone/fs-safe", "@aurotrone/fs-safe/*", "@resvg/resvg-js"],
       plugins: [
         {
           name: schemas.name,
@@ -45,19 +45,19 @@ beforeAll(async () => {
       logLevel: "silent",
     });
   }
-  const manifest = fileURLToPath(import.meta.resolve("@o/fs-safe/package.json"));
+  const manifest = fileURLToPath(import.meta.resolve("@aurotrone/fs-safe/package.json"));
   const require = createRequire(manifest);
   const copy = (source: string, name: string) =>
     fs.cp(path.dirname(source), path.join(runtime, "node_modules", name), {
       recursive: true,
       dereference: true,
     });
-  await copy(manifest, "@o/fs-safe");
+  await copy(manifest, "@aurotrone/fs-safe");
   const metadata = JSON.parse(await fs.readFile(manifest, "utf8")) as {
     optionalDependencies: Record<string, string>;
   };
   for (const name of Object.keys(metadata.optionalDependencies)) {
-    if (!name.startsWith("@o/fs-safe-")) {
+    if (!name.startsWith("@aurotrone/fs-safe-")) {
       continue;
     }
     let native: string;

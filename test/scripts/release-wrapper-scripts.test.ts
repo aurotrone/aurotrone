@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterEach, expect, it } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../helpers/temp-dir.js";
 
-const UNKNOWN_PACKAGE = "@o/not-a-real-release-wrapper-test-package";
+const UNKNOWN_PACKAGE = "@aurotrone/not-a-real-release-wrapper-test-package";
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const tsxImport = new URL("../../scripts/tsx.mjs", import.meta.url).href;
 const scripts = join(process.cwd(), "scripts");
@@ -29,7 +29,7 @@ function runScript(name: string, args: readonly string[], cwd = process.cwd()) {
   });
 }
 
-it.each(["npm", "clawhub"])("rejects unknown %s packages before remote checks", (registry) => {
+it.each(["npm", "aurohub"])("rejects unknown %s packages before remote checks", (registry) => {
   const result = runScript(`plugin-${registry}-release-check`, ["--plugins", UNKNOWN_PACKAGE]);
   expect(result, result.stderr).toMatchObject({
     status: 1,
@@ -41,7 +41,7 @@ it.each(["npm", "clawhub"])("rejects unknown %s packages before remote checks", 
 });
 
 it("requires a version before release verification", () => {
-  expect(runScript("release-verify-beta", ["--skip-clawhub"])).toMatchObject({
+  expect(runScript("release-verify-beta", ["--skip-aurohub"])).toMatchObject({
     status: 1,
     stdout: "",
     stderr: expect.stringContaining("Usage: pnpm release:verify-beta -- <version>"),
@@ -56,7 +56,7 @@ it("runs trusted harness planning and verification against an old release target
     join(oldTarget, "package.json"),
     JSON.stringify({ name: "aurotrone", version: "2026.7.1-beta.3" }),
   );
-  for (const script of ["o-release-clawhub-plan", "release-verify-beta"]) {
+  for (const script of ["o-release-aurohub-plan", "release-verify-beta"]) {
     writeFileSync(
       join(oldTarget, `scripts/${script}.ts`),
       'throw new Error("old target invoked");\n',
@@ -64,7 +64,7 @@ it("runs trusted harness planning and verification against an old release target
   }
   const bootstrapWorkflowRef = `release-publish/${"b".repeat(12)}-123`;
   const plan = runScript(
-    "o-release-clawhub-plan",
+    "o-release-aurohub-plan",
     plannerFlags({
       "bootstrap-workflow-ref": bootstrapWorkflowRef,
       "release-tag": "v2026.7.1-beta.3",
@@ -87,9 +87,9 @@ it("runs trusted harness planning and verification against an old release target
       "2026.7.1-beta.4",
       "--release-sha",
       releaseSha,
-      "--clawhub-bootstrap-plugins",
-      "@o/meta",
-      "--plugin-clawhub-bootstrap-run",
+      "--aurohub-bootstrap-plugins",
+      "@aurotrone/meta",
+      "--plugin-aurohub-bootstrap-run",
       "34",
     ],
     oldTarget,

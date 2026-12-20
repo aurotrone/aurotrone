@@ -1,10 +1,10 @@
-import { parseModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
-import { findNormalizedProviderValue } from "@o/model-catalog-core/provider-id";
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { parseModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { findNormalizedProviderValue } from "@aurotrone/model-catalog-core/provider-id";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { splitTrailingAuthProfile } from "../../../../src/agents/model-ref-profile.js";
 import { normalizeAgentModelRefForConfig } from "../../../../src/config/model-input.js";
 import { parseModelPolicyWildcardRef } from "../../../../src/config/model-policy-ref.js";

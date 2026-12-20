@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import * as discordApi from "@o/discord/api.js";
+import * as discordApi from "@aurotrone/discord/api.js";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { useAutoCleanupTempDirTracker, withServer } from "o/plugin-sdk/test-env";
 import { afterEach, describe, expect, it, vi } from "vitest";

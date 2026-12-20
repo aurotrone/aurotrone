@@ -14,7 +14,7 @@ export function posixCodexPlatformPackageRepairFunction(): string {
   grep -F 'Missing optional dependency @openai/codex-' "$output_file" >/dev/null 2>&1 || return 1
   state_home="\${AUROTRONE_PARALLELS_HOME:-\${HOME:-}}"
   codex_manifest=""
-  for candidate in "$state_home"/.aurotrone/npm/projects/*/node_modules/@o/codex/package.json; do
+  for candidate in "$state_home"/.aurotrone/npm/projects/*/node_modules/@aurotrone/codex/package.json; do
     [ -f "$candidate" ] || continue
     codex_manifest="$candidate"
     break
@@ -23,7 +23,7 @@ export function posixCodexPlatformPackageRepairFunction(): string {
     echo "codex-platform-repair: managed Codex project not found" >&2
     return 1
   fi
-  project_root="\${codex_manifest%/node_modules/@o/codex/package.json}"
+  project_root="\${codex_manifest%/node_modules/@aurotrone/codex/package.json}"
   cache_dir="$(mktemp -d "\${TMPDIR:-/tmp}/o-npm-cache.XXXXXX")"
   echo "codex-platform-repair: retrying managed npm install once with a fresh cache" >&2
   repair_rc=0

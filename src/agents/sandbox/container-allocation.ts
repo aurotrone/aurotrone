@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { withContainerEnvFile } from "../../infra/container-env-file.js";
 import { markOExecEnv } from "../../infra/o-exec-env.js";
 import { createSubsystemLogger } from "../../logging/subsystem.js";

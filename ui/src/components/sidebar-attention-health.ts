@@ -35,7 +35,7 @@ function buildOIdKeyAttention(
     requiresAction: true,
     dismissal: null,
     signature: JSON.stringify([
-      status.link.clawId,
+      status.link.auroId,
       refused ? status.status.reason : "binding_superseded",
     ]),
     label: t(
@@ -75,10 +75,10 @@ function buildOIdStandbyAttention(
     icon: "alertTriangle",
     requiresAction: true,
     dismissal: null,
-    signature: JSON.stringify([status.link.clawId, reason]),
+    signature: JSON.stringify([status.link.auroId, reason]),
     label: t(`oId.${label}`),
     detail: t(`oId.${label}Detail`, {
-      hostname: status.status.hostname ?? status.link.hostname ?? t("oId.thisClaw"),
+      hostname: status.status.hostname ?? status.link.hostname ?? t("oId.thisAuro"),
     }),
     action: { kind: "AurotroneIdStandby" },
   };
@@ -145,10 +145,10 @@ function joinRequestAttention(
 }
 
 function recoveryUseAttention(
-  clawId: string | undefined,
+  auroId: string | undefined,
   use: NonNullable<OIdPeopleLink["recoveryUses"]>[number],
 ): SidebarAttentionItem {
-  const signature = JSON.stringify([clawId, use.seq]);
+  const signature = JSON.stringify([auroId, use.seq]);
   return {
     type: "attention",
     category: "system",
@@ -276,7 +276,7 @@ async function readOIdAttention(
               dismissal: null,
               signature: JSON.stringify([
                 "enrollment",
-                status.link.clawId,
+                status.link.auroId,
                 enrollment.role,
                 enrollment.expiresAtMs,
               ]),
@@ -334,7 +334,7 @@ async function readOIdAttention(
       ...(inventory?.role === "owner"
         ? (inventory.recoveryUses ?? [])
         : (link?.recoveryUses ?? [])
-      ).map((use) => recoveryUseAttention(status.link.clawId, use)),
+      ).map((use) => recoveryUseAttention(status.link.auroId, use)),
     ],
     nextChangeAt: (nowMs) => {
       const pending = [

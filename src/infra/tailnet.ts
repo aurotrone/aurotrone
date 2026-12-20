@@ -1,5 +1,5 @@
 import os from "node:os";
-import { isIpInCidr } from "@o/net-policy/ip";
+import { isIpInCidr } from "@aurotrone/net-policy/ip";
 import { pickMatchingExternalInterfaceAddress } from "./network-interfaces.js";
 
 const TAILNET_IPV4_CIDR = "100.64.0.0/10";

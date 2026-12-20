@@ -1,5 +1,5 @@
-import { err, ok, type Result } from "@o/normalization-core/result";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { escapeRegExp } from "../shared/regexp.js";
 import { execFileUtf8, type ExecResult } from "./exec-file.js";
 import {

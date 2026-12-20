@@ -1,4 +1,4 @@
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginManifestRecord } from "../plugins/manifest-registry.js";

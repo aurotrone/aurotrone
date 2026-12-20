@@ -30,7 +30,7 @@ async function expectRejected(args: string[], error: string) {
     withPluginLifecycleLeaseMock,
     fixture.readConfigFileSnapshotForWriteMock,
     fixture.promptYesNoMock,
-    fixture.installPluginFromClawHubMock,
+    fixture.installPluginFromAuroHubMock,
     fixture.installPluginFromGitSpecMock,
     fixture.installPluginFromMarketplaceMock,
     fixture.installPluginFromNpmPackArchiveMock,
@@ -66,7 +66,7 @@ describe("plugin install mutation-free preflight", () => {
       fs.mkdirSync(path.join(root, raw), { recursive: true });
       withUserPathBaseDirectory(root, () => {
         expect(resolvePluginInstallSourcePlan({ raw, mode: "install" })).toMatchObject({
-          request: { source: "clawhub", packageName, version },
+          request: { source: "aurohub", packageName, version },
         });
         expect(resolvePluginInstallSourcePlan({ raw: `./${raw}`, mode: "install" })).toMatchObject({
           request: { source: "local", path: path.join(root, raw) },
@@ -76,7 +76,7 @@ describe("plugin install mutation-free preflight", () => {
   );
 
   it.each(["@scope/demo~local", "@scope/demo@beta/subdir"])(
-    "keeps an existing path that is not a scoped ClawHub locator: %s",
+    "keeps an existing path that is not a scoped AuroHub locator: %s",
     (raw) => {
       const root = tempDirs.make("plugin-scoped-install-");
       const localPath = path.join(root, raw);
@@ -206,8 +206,8 @@ describe("plugin install mutation-free preflight", () => {
   );
 
   it.each([
-    ...[" clawhub:demo@ ", "demo@", "@composio/composio@", "unknown:demo"].map(
-      (raw): [string[], string] => [[raw], `Unsupported ClawHub plugin spec: ${raw}`],
+    ...[" aurohub:demo@ ", "demo@", "@composio/composio@", "unknown:demo"].map(
+      (raw): [string[], string] => [[raw], `Unsupported AuroHub plugin spec: ${raw}`],
     ),
     [["\t"], "Plugin install source must not be empty."],
     [["demo", "--marketplace", ""], "--marketplace requires a non-empty source."],
@@ -227,7 +227,7 @@ describe("plugin install mutation-free preflight", () => {
     ],
     [["git:github.com/acme/demo", "--link"], "--link is not supported with git: installs."],
     [["git:github.com/acme/demo", "--pin"], "--pin is not supported with git: installs."],
-    [["clawhub:demo", "--pin"], "--pin is only supported with npm registry installs."],
+    [["aurohub:demo", "--pin"], "--pin is only supported with npm registry installs."],
     [
       ["npm-pack:/tmp/o-plugin-preflight-test.tgz", "--pin"],
       "--pin is only supported with npm registry installs.",

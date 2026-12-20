@@ -9,7 +9,7 @@ import type { FirstRunMeasure } from "./control-ui-first-run-flow.ts";
 const nativePages = [
   { pluginId: "workboard", pageId: "workboard", ready: '.workboard-refresh[aria-busy="false"]' },
   { pluginId: "x", pageId: "replies", ready: ".x-replies__header button:not(:disabled)" },
-  { pluginId: "clawrouter", pageId: "pool", ready: '.clawrouter-pool[aria-busy="false"]' },
+  { pluginId: "aurorouter", pageId: "pool", ready: '.aurorouter-pool[aria-busy="false"]' },
   {
     pluginId: "knowledge",
     pageId: "overview",

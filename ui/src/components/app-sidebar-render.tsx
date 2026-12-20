@@ -303,7 +303,7 @@ function renderSidebarWorkspaceHeader(host: AppSidebarRenderHost): SolidJSX.Elem
           <span class="sidebar-workspace-header__mark" aria-hidden="true">
             <GatewayIdentityPlaceholder kind="agent" />
           </span>
-        ) : branding().brandIcon !== "claw" ? (
+        ) : branding().brandIcon !== "auro" ? (
           <span
             class="sidebar-workspace-header__mark sidebar-workspace-header__mark--neutral"
             aria-hidden="true"

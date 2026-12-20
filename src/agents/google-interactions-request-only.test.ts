@@ -1,5 +1,5 @@
-import type { Model } from "@o/ai/types";
-import { expectDefined } from "@o/normalization-core/expect";
+import type { Model } from "@aurotrone/ai/types";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { describe, expect, it } from "vitest";
 import { buildGoogleInteractionsParams } from "../../packages/ai/src/providers/google-interactions-request.js";
 import { transformMessages } from "../../packages/ai/src/transcript-transform.js";

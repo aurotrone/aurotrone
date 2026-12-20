@@ -2,7 +2,7 @@ import {
   WORKBOARD_STATUSES,
   type WorkboardCard,
   type WorkboardCardCursor,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import type { Command } from "commander";
 import { runWithLocalStateOwner } from "o/plugin-sdk/cli-state-owner";
 import {

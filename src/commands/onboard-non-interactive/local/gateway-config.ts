@@ -1,5 +1,5 @@
-import { validateDottedDecimalIPv4Input } from "@o/net-policy/ipv4";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { validateDottedDecimalIPv4Input } from "@aurotrone/net-policy/ipv4";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { formatCliCommand } from "../../../cli/command-format.js";
 import type { OConfig } from "../../../config/types.o.js";
 import { resolveSecretInputRef } from "../../../config/types.secrets.js";

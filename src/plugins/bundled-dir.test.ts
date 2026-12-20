@@ -53,7 +53,7 @@ function createORoot(
 
 function seedBundledPluginTree(rootDir: string, relativeDir: string, pluginId = "discord") {
   const pluginDir = path.join(rootDir, relativeDir, pluginId);
-  writeJsonFile(path.join(pluginDir, "package.json"), { name: `@o/${pluginId}` });
+  writeJsonFile(path.join(pluginDir, "package.json"), { name: `@aurotrone/${pluginId}` });
   writeJsonFile(path.join(pluginDir, "o.plugin.json"), { id: pluginId });
 }
 

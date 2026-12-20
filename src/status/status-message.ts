@@ -1,10 +1,10 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import {
   type FastMode,
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   findDecisionReason,
   summarizeDecisionReason,

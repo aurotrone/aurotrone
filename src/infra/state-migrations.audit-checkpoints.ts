@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { statRegularFileSync } from "@o/fs-safe/advanced";
-import { sha256FileSync } from "@o/fs-safe/durability";
+import { statRegularFileSync } from "@aurotrone/fs-safe/advanced";
+import { sha256FileSync } from "@aurotrone/fs-safe/durability";
 import { createSqliteAuditRecordStore } from "./sqlite-audit-record-store.js";
 import type {
   LegacyAuditLogSource,

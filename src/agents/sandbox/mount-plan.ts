@@ -1,6 +1,6 @@
 import path from "node:path";
-import { decodeMountInfoPath } from "@o/normalization-core/mountinfo-path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { decodeMountInfoPath } from "@aurotrone/normalization-core/mountinfo-path";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isAbortError } from "../../infra/abort-signal.js";
 import { isPathInside } from "../../infra/path-guards.js";
 import { splitSandboxBindSpec } from "./bind-spec.js";

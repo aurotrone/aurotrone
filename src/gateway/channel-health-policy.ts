@@ -1,7 +1,7 @@
 import {
   asFiniteNumber,
   resolveNonNegativeIntegerOption,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import type { ChannelAccountSnapshot, ChannelId } from "../channels/plugins/types.public.js";
 import type { OConfig } from "../config/types.o.js";
 import { normalizeOptionalAccountId } from "../routing/account-id.js";

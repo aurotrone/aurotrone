@@ -37,8 +37,8 @@ Your `package.json` needs an `aurotrone` field that tells the plugin system what
     }
     ```
   </Tab>
-  <Tab title="Provider plugin / ClawHub baseline">
-    ```json o-clawhub-package.json
+  <Tab title="Provider plugin / AuroHub baseline">
+    ```json o-aurohub-package.json
     {
       "name": "@myorg/o-my-plugin",
       "version": "1.0.0",
@@ -66,7 +66,7 @@ Your `package.json` needs an `aurotrone` field that tells the plugin system what
 </Tabs>
 
 <Note>
-Publishing externally on ClawHub requires `compat` and `build`. Shared publish snippets live in `docs/snippets/plugin-publish/`.
+Publishing externally on AuroHub requires `compat` and `build`. Shared publish snippets live in `docs/snippets/plugin-publish/`.
 </Note>
 
 ### `aurotrone` fields
@@ -81,7 +81,7 @@ Publishing externally on ClawHub requires `compat` and `build`. Shared publish s
 | `channel`           | `object`   | [Channel catalog metadata](/plugins/sdk-setup#o-channel).                                                                 |
 | `install`           | `object`   | [Install hints](/plugins/sdk-setup#o-install).                                                                            |
 | `startup`           | `object`   | Startup behavior flags.                                                                                                          |
-| `compat`            | `object`   | Supported `pluginApi` version range. Required for external ClawHub publishes.                                                    |
+| `compat`            | `object`   | Supported `pluginApi` version range. Required for external AuroHub publishes.                                                    |
 
 Provider ids (`providers: string[]`) belong in `o.plugin.json`, not here. See [Plugin manifest](/plugins/manifest).
 
@@ -200,10 +200,10 @@ This is package metadata, not manifest metadata.
 
 | Field                        | Type                                | What it means                                                                                                                                                                                          |
 | ---------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `clawhubSpec`                | `string`                            | Primary ClawHub spec for install, update, and onboarding; preferred when present.                                                                                                                      |
+| `aurohubSpec`                | `string`                            | Primary AuroHub spec for install, update, and onboarding; preferred when present.                                                                                                                      |
 | `npmSpec`                    | `string`                            | npm spec for fallback flows. Choices from npm require trusted catalog metadata with a registry `npmSpec`.                                                                                              |
 | `localPath`                  | `string`                            | Local development or bundled install path.                                                                                                                                                             |
-| `defaultChoice`              | `"clawhub"` \| `"npm"` \| `"local"` | Preferred source when several are available.                                                                                                                                                           |
+| `defaultChoice`              | `"aurohub"` \| `"npm"` \| `"local"` | Preferred source when several are available.                                                                                                                                                           |
 | `minHostVersion`             | `string`                            | Minimum Aurotrone version, `>=x.y.z` or `>=x.y.z-prerelease`. Older hosts skip external plugins; invalid strings are rejected.                                                                          |
 | `expectedIntegrity`          | `string`                            | Expected npm dist integrity, usually `sha512-...`, enforced on install and update. Pair it with an exact version in `npmSpec`.                                                                         |
 | `allowInvalidConfigRecovery` | `boolean`                           | Bundled plugins only. Lets reinstall repair a missing bundled plugin path or a stale `channels.<id>` entry for the same plugin. Other broken config still stops and points to `aurotrone doctor --fix`. |
@@ -223,7 +223,7 @@ Pinned npm install:
 }
 ```
 
-Interactive onboarding uses these hints to offer ClawHub, npm, or local install for plugins that expose provider auth choices or channel metadata before runtime loads. Keep "what to show" in `o.plugin.json` and "how to install it" in `package.json`.
+Interactive onboarding uses these hints to offer AuroHub, npm, or local install for plugins that expose provider auth choices or channel metadata before runtime loads. Keep "what to show" in `o.plugin.json` and "how to install it" in `package.json`.
 
 ### Setup-time gateway methods
 
@@ -444,15 +444,15 @@ Shared helpers:
 
 ## Publishing and installing
 
-Publish external plugins to [ClawHub](/clawhub), then install:
+Publish external plugins to [AuroHub](/aurohub), then install:
 
 ```bash
-aurotrone plugins install @myorg/o-my-plugin            # ClawHub by default
-aurotrone plugins install clawhub:@myorg/o-my-plugin    # ClawHub only
+aurotrone plugins install @myorg/o-my-plugin            # AuroHub by default
+aurotrone plugins install aurohub:@myorg/o-my-plugin    # AuroHub only
 aurotrone plugins install npm:@myorg/o-my-plugin        # npm directly
 ```
 
-Only bare plugin ids without a version or tag can select a bundled copy or official catalog entry. Use `clawhub:`, `npm:`, `git:`, or `npm-pack:` to select the source explicitly; see [Manage plugins](/plugins/manage-plugins). Place in-repo plugins under the bundled plugin workspace tree; the build discovers them.
+Only bare plugin ids without a version or tag can select a bundled copy or official catalog entry. Use `aurohub:`, `npm:`, `git:`, or `npm-pack:` to select the source explicitly; see [Manage plugins](/plugins/manage-plugins). Place in-repo plugins under the bundled plugin workspace tree; the build discovers them.
 
 <Info>
 npm-sourced installs go into a per-plugin project under `~/.aurotrone/npm/projects` with lifecycle scripts disabled (`--ignore-scripts`). Keep dependency trees pure JS/TS and avoid packages that require `postinstall` builds.
@@ -462,16 +462,16 @@ npm-sourced installs go into a per-plugin project under `~/.aurotrone/npm/projec
 Gateway startup does not install or repair plugin dependencies; the install flows do. Local plugins must already have their dependencies installed. Declare runtime dependencies in the plugin package that owns them.
 </Note>
 
-### ClawHub publishing
+### AuroHub publishing
 
 Use the package-specific command for plugins:
 
 ```bash
-clawhub package publish your-org/your-plugin --dry-run
-clawhub package publish your-org/your-plugin
+aurohub package publish your-org/your-plugin --dry-run
+aurohub package publish your-org/your-plugin
 ```
 
-`clawhub skill publish <path>` publishes a skill folder, not a plugin package. See [Publishing on ClawHub](/clawhub/publishing).
+`aurohub skill publish <path>` publishes a skill folder, not a plugin package. See [Publishing on AuroHub](/aurohub/publishing).
 
 ## Related
 

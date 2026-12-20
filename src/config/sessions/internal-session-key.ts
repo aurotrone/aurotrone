@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { normalizeAgentId } from "../../routing/session-key.js";
 
 export const INTERNAL_SESSION_EFFECTS_SEGMENT = "internal-session-effects";

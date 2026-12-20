@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { createPluginStateKeyedStoreV2ForTests } from "o/plugin-sdk/plugin-state-test-runtime";
 import { registerTestPlugin } from "o/plugin-sdk/plugin-test-contracts";
 import { expect, onTestFinished, test, vi } from "vitest";

@@ -1,4 +1,4 @@
-import { sha256Hex, sha256StableValue } from "@o/normalization-core/node-crypto";
+import { sha256Hex, sha256StableValue } from "@aurotrone/normalization-core/node-crypto";
 
 export function digestTemplateValue(value: unknown): string {
   return `sha256:${sha256StableValue(value).digest}`;

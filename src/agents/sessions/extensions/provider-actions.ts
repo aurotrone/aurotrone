@@ -1,4 +1,4 @@
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import type { ModelRegistry } from "../model-registry.js";
 import type { ExtensionError, ExtensionRuntime, ProviderConfig } from "./types.js";
 

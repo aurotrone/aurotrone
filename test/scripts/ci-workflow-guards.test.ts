@@ -19,7 +19,7 @@ import { devNull, tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { runInNewContext } from "node:vm";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { minimatch } from "minimatch";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { isAlias, isScalar, parse, parseDocument, visit } from "yaml";
@@ -148,7 +148,7 @@ function runCiReleaseRefValidation(options: {
 set -euo pipefail
 if [[ "$1" == "-C" ]]; then shift 2; fi
 if [[ "$*" == "remote get-url origin" ]]; then
-  printf '%s\\n' 'https://github.com/o/o.git'
+  printf '%s\\n' 'https://github.com/aurotrone/aurotrone.git'
 else
   echo 'fatal: could not read Username for https://github.com: terminal prompts disabled' >&2
   exit 128
@@ -838,31 +838,31 @@ AFTER_CD
     ]);
   });
 
-  it("keeps ClawSweeper dispatch events aligned with receiver workflows", () => {
-    const workflowPath = ".github/workflows/clawsweeper-dispatch.yml";
+  it("keeps AuroSweeper dispatch events aligned with receiver workflows", () => {
+    const workflowPath = ".github/workflows/aurosweeper-dispatch.yml";
     const workflow = readWorkflow(workflowPath);
     const steps = workflow.jobs.dispatch.steps as WorkflowStep[];
     const receiverDispatchSteps = steps.filter((step) =>
-      step.run?.includes("repos/o/clawsweeper/dispatches"),
+      step.run?.includes("repos/o/aurosweeper/dispatches"),
     );
     const eventTypes = receiverDispatchSteps.map((step) => {
       const matches = [...(step.run ?? "").matchAll(/\bevent_type\s*:\s*"([^"]+)"/gu)];
       expect(matches, step.name).toHaveLength(1);
-      return expectDefined(matches[0]?.[1], step.name ?? "ClawSweeper dispatch event");
+      return expectDefined(matches[0]?.[1], step.name ?? "AuroSweeper dispatch event");
     });
 
     expect(eventTypes.toSorted()).toEqual([
-      "clawsweeper_comment",
-      "clawsweeper_item",
+      "aurosweeper_comment",
+      "aurosweeper_item",
       "github_activity",
     ]);
     expect(workflow.on.push.branches).toEqual(["main"]);
 
     const activityRun = expectDefined(
-      requiredWorkflowStep(steps, "Dispatch GitHub activity to ClawSweeper").run,
-      "ClawSweeper GitHub activity dispatch",
+      requiredWorkflowStep(steps, "Dispatch GitHub activity to AuroSweeper").run,
+      "AuroSweeper GitHub activity dispatch",
     );
-    const exactReviewStep = requiredWorkflowStep(steps, "Dispatch exact ClawSweeper review");
+    const exactReviewStep = requiredWorkflowStep(steps, "Dispatch exact AuroSweeper review");
     expect(exactReviewStep.env?.TARGET_BRANCH).toBe(
       "${{ github.event.repository.default_branch }}",
     );
@@ -870,7 +870,7 @@ AFTER_CD
       return;
     }
 
-    const root = tempDirs.make("clawsweeper-dispatch-");
+    const root = tempDirs.make("aurosweeper-dispatch-");
     symlinkSync(process.execPath, path.join(root, "node"));
     symlinkSync(
       execFileSync("/bin/bash", ["-c", "command -v jq"], { encoding: "utf8" }).trim(),
@@ -878,7 +878,7 @@ AFTER_CD
     );
     writeFileSync(
       path.join(root, "github-api-backoff.sh"),
-      'gh_api_with_retry() { [[ "$*" == "repos/o/clawsweeper/dispatches --method POST --input -" ]] || exit 1; jq -c . >> payload.json; }',
+      'gh_api_with_retry() { [[ "$*" == "repos/o/aurosweeper/dispatches --method POST --input -" ]] || exit 1; jq -c . >> payload.json; }',
     );
     function dispatch(run: string, event: object, env: Record<string, string>): unknown {
       writeFileSync(path.join(root, "payload.json"), "");
@@ -934,7 +934,7 @@ AFTER_CD
       },
     );
     expect(review).toMatchObject({
-      event_type: "clawsweeper_item",
+      event_type: "aurosweeper_item",
       client_payload: {
         target_branch: "trunk",
         ingress_route: "target_dispatcher",
@@ -950,8 +950,8 @@ AFTER_CD
     ["path", "see src/example.ts", "", "write", false, false, false, false],
     ["untracked", "try /help", "", "write", false, false, false, false],
     ["autoclose", "/autoclose", "", "write", false, true, true, true],
-    ["sweeper close", "/clawsweeper autoclose", "", "write", false, true, true, true],
-    ["sweeper merge", "/clawsweeper automerge", "", "write", false, true, true, true],
+    ["sweeper close", "/aurosweeper autoclose", "", "write", false, true, true, true],
+    ["sweeper merge", "/aurosweeper automerge", "", "write", false, true, true, true],
     ["merge", "/merge", "", "write", false, true, true, true],
     ["land", "/land", "", "write", false, true, true, true],
     ["landpr", "/landpr", "", "write", false, true, true, true],
@@ -959,7 +959,7 @@ AFTER_CD
     ["custom no match", "ordinary text", "ship", "write", false, true, false, false],
     ["prefix only", "/landscape", "", "write", false, true, false, false],
     ["issue autoclose", "/autoclose", "", "write", true, true, true, true],
-    ["issue sweeper close", "/clawsweeper autoclose", "", "write", true, true, true, true],
+    ["issue sweeper close", "/aurosweeper autoclose", "", "write", true, true, true, true],
     ["issue merge", "/merge", "", "write", true, true, false, false],
   ] as const)(
     "preserves reaction admission and actions for %s",
@@ -1033,7 +1033,7 @@ AFTER_CD
       "Lock closed issues after 48h",
       "Inactivity alone will not close",
     ]);
-    const dispatch = readWorkflow(".github/workflows/clawsweeper-dispatch.yml");
+    const dispatch = readWorkflow(".github/workflows/aurosweeper-dispatch.yml");
     expectIncludes(String(dispatch.jobs.dispatch.if), [
       "github.event.label.name == 'stale'",
       "contains(github.event.issue.labels.*.name, 'bug')",
@@ -1631,7 +1631,7 @@ process.exit(Number(process.env.TEST_EXIT ?? 0));
       existingAutoMergeMethod: "SQUASH",
       existingPr: true,
       mode: "preflight",
-      repository: "o/clawgrit-reports",
+      repository: "o/aurogrit-reports",
     });
 
     expect(result.branchHead).toBe(result.initialBranch);
@@ -1719,15 +1719,15 @@ process.exit(Number(process.env.TEST_EXIT ?? 0));
   it.skipIf(process.platform === "win32").each<PublicationCase>([
     {
       name: "publishes and merges in the selected destination repository",
-      options: { repository: "o/clawgrit-reports", autoMerge: true },
+      options: { repository: "o/aurogrit-reports", autoMerge: true },
       expected: { branchExists: true, generatedA: "desired-a" },
       contains: [
         [
           "mergeCalls",
-          "pr merge https://github.com/o/clawgrit-reports/pull/1 --repo o/clawgrit-reports",
+          "pr merge https://github.com/o/aurogrit-reports/pull/1 --repo o/aurogrit-reports",
         ],
         ["mergeCalls", "--auto --squash --match-head-commit"],
-        ["summary", "Generated pull request: https://github.com/o/clawgrit-reports/pull/1"],
+        ["summary", "Generated pull request: https://github.com/o/aurogrit-reports/pull/1"],
       ],
     },
     {
@@ -1735,7 +1735,7 @@ process.exit(Number(process.env.TEST_EXIT ?? 0));
       options: { autoMerge: true },
       expected: { branchExists: true },
       contains: [
-        ["mergeCalls", "pr merge https://github.com/o/o/pull/1"],
+        ["mergeCalls", "pr merge https://github.com/aurotrone/aurotrone/pull/1"],
         ["mergeCalls", "--auto --squash --match-head-commit"],
         ["summary", "Requested squash merge for exact generated head"],
       ],
@@ -5159,7 +5159,7 @@ server.listen(0, "127.0.0.1", () => {
       const workflow = readFileSync(workflowPath, "utf8");
       const fetchTimeouts = workflow.match(
         new RegExp(
-          `timeout --signal=TERM[^\\n]* ${timeoutSeconds} git(?: -C "(?:\\$workdir|\\$GITHUB_WORKSPACE|clawhub-source)")?`,
+          `timeout --signal=TERM[^\\n]* ${timeoutSeconds} git(?: -C "(?:\\$workdir|\\$GITHUB_WORKSPACE|aurohub-source)")?`,
           "g",
         ),
       );
@@ -5915,8 +5915,8 @@ ${buildScript}`,
       expect(result.stdout).toBe(prepareFails ? "" : "ready");
       const commands = readFileSync(calls, "utf8").trim().split("\n");
       expect(commands[0]).toContain("install --frozen-lockfile --prefer-offline --optional");
-      expect(commands[0]).toContain("--filter @o/mermaid-renderer...");
-      expect(commands[0]).toContain("--filter @o/gateway-protocol...");
+      expect(commands[0]).toContain("--filter @aurotrone/mermaid-renderer...");
+      expect(commands[0]).toContain("--filter @aurotrone/gateway-protocol...");
       expect(commands[0]?.includes("--filter o...")).toBe(preparesCli);
       expect(commands).toHaveLength(1);
       if (preparesCli && revisionMatches) {
@@ -9074,7 +9074,7 @@ it("isolates release credentials and verifies trusted AppImage and signing tools
   );
   expect(publicationToken.with).toMatchObject({
     "client-id": "Iv23liOECG0slfuhz093",
-    "private-key": "${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}",
+    "private-key": "${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}",
     owner: "aurotrone",
     repositories: "aurotrone",
     "permission-actions": "read",

@@ -1,4 +1,4 @@
-import { safeParseJson } from "@o/normalization-core";
+import { safeParseJson } from "@aurotrone/normalization-core";
 import type { Selectable } from "kysely";
 import { classifyUpdateOutcome } from "../shared/update-outcome-classification.js";
 import type { DB as OStateKyselyDatabase } from "../state/o-state-db.generated.js";

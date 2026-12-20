@@ -1,7 +1,7 @@
 import { lstat, mkdir } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { assertNoSymlinkParents } from "@o/fs-safe/advanced";
-import { tempWorkspace } from "@o/fs-safe/temp";
+import { assertNoSymlinkParents } from "@aurotrone/fs-safe/advanced";
+import { tempWorkspace } from "@aurotrone/fs-safe/temp";
 import * as tar from "tar/raw";
 import { hasErrnoCode } from "../infra/errno.js";
 import {

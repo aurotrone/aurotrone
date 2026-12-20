@@ -24,7 +24,7 @@ vi.mock("./device-key.ts", () => ({
     return () => {};
   },
 }));
-// mock-isolation: this browser holds the owner key for whichever claw the Gateway reports.
+// mock-isolation: this browser holds the owner key for whichever auro the Gateway reports.
 vi.mock("./owner-devices.ts", () => ({ thisOwnerDevice: async () => true }));
 // mock-isolation: the reader's mailbox protocol is covered by owner-approval.test.ts.
 vi.mock("./owner-approval.ts", () => ({
@@ -35,14 +35,14 @@ vi.mock("./owner-approval.ts", () => ({
   },
 }));
 
-let status: { channel: string; owner: boolean; clawId: string };
+let status: { channel: string; owner: boolean; auroId: string };
 const fakeClient = (gatewayUrl = "ws://127.0.0.1:18789") =>
   ({
     gatewayUrl,
     request: async (method: string) =>
       method === "oId.status"
         ? { channel: status.channel, owner: status.owner, link: { linked: true } }
-        : { link: { linked: true, clawId: status.clawId } },
+        : { link: { linked: true, auroId: status.auroId } },
   }) as unknown as GatewayBrowserClient;
 function fakeGateway(client: GatewayBrowserClient) {
   const listeners = new Set<() => void>();
@@ -64,7 +64,7 @@ function fakeGateway(client: GatewayBrowserClient) {
 
 let dispose = () => {};
 beforeEach(() => {
-  status = { channel: "local_operator", owner: true, clawId: "12".repeat(16) };
+  status = { channel: "local_operator", owner: true, auroId: "12".repeat(16) };
   held.account = { sub: "owner", idToken: "test-account-token" };
   held.accountListeners.length = 0;
   held.keyListeners.length = 0;
@@ -99,7 +99,7 @@ describe("owner approval reader lifetime", () => {
   it.each([
     ["no longer an owner", () => (status.owner = false), false],
     ["no longer local", () => (status.channel = "remote_owner"), false],
-    ["relinked to another claw", () => (status.clawId = "34".repeat(16)), false],
+    ["relinked to another auro", () => (status.auroId = "34".repeat(16)), false],
     ["a replacement that is no longer an owner", () => (status.owner = false), true],
   ])("tears the reader down when the reconnected client is %s", async (_case, change, replace) => {
     const { set, client, first } = await bound();

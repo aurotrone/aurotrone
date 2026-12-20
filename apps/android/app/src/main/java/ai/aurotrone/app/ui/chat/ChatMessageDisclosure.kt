@@ -7,7 +7,7 @@ import ai.o.app.chat.ChatFullMessageUnavailable
 import ai.o.app.chat.ChatMessage
 import ai.o.app.chat.ChatMessageContent
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -137,7 +137,7 @@ internal fun ChatMessageDisclosure(
                 nativeString("Loading full message…")
               }
             },
-            style = ClawTheme.type.caption,
+            style = AuroTheme.type.caption,
           )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -161,13 +161,13 @@ internal fun ChatMessageDisclosureButton(
   Surface(
     onClick = onClick,
     shape = RoundedCornerShape(8.dp),
-    color = ClawTheme.colors.surfaceRaised.copy(alpha = 0.72f),
-    contentColor = ClawTheme.colors.textMuted,
-    border = BorderStroke(1.dp, ClawTheme.colors.border.copy(alpha = 0.6f)),
+    color = AuroTheme.colors.surfaceRaised.copy(alpha = 0.72f),
+    contentColor = AuroTheme.colors.textMuted,
+    border = BorderStroke(1.dp, AuroTheme.colors.border.copy(alpha = 0.6f)),
   ) {
     Text(
       text = label,
-      style = ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
+      style = AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold),
       modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
     )
   }

@@ -1,7 +1,7 @@
 import {
   identityHasStableSessionId,
   resolveSessionIdentityFromMeta,
-} from "@o/acp-core/runtime/session-identity";
+} from "@aurotrone/acp-core/runtime/session-identity";
 import type { SessionEntry } from "../../config/sessions/types.js";
 import { toAcpRuntimeError } from "../runtime/errors.js";
 import { matchesAcpSessionControlBinding } from "../runtime/session-control-owner.js";

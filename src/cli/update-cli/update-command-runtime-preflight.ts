@@ -1,7 +1,7 @@
 import path from "node:path";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
-import { err as resultError, ok, type Result } from "@o/normalization-core/result";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { err as resultError, ok, type Result } from "@aurotrone/normalization-core/result";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { validRange, valid } from "semver";
 import { nodeRuntimePathEntries } from "../../../node-runtime-env.mjs";
 import { detectCurrentSqliteCapabilities, nodeRuntimeFailure } from "../../../node-sqlite.mjs";

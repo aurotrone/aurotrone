@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { prepareFilesystemRestrictedLaunch } from "@o/proc-safe/filesystem-launch";
+import { prepareFilesystemRestrictedLaunch } from "@aurotrone/proc-safe/filesystem-launch";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import * as oRoot from "../infra/o-root.js";

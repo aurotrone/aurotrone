@@ -89,7 +89,7 @@ async function capture(stateDir: string, workspace: string, output: string, seed
         branch: `session/${id}`,
         baseRef: "origin/main",
         ownerKind: "session",
-        ownerId: `agent:roboclaw:session:${index}`,
+        ownerId: `agent:roboauro:session:${index}`,
         createdAt: now,
         lastActiveAt: now,
       },

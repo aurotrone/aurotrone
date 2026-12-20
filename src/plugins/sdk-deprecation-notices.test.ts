@@ -51,7 +51,7 @@ it("keeps the earliest announced retirement visible alongside undated APIs", () 
 it("uses registry metadata only for deprecated subpaths and does not invent an undated deadline", () => {
   recordPluginSdkDeprecatedImport("notice-subpaths", "o/plugin-sdk/session-store-runtime");
   expect(buildPluginSdkDeprecationNotices("notice-subpaths")).toEqual([]);
-  recordPluginSdkDeprecatedImport("notice-subpaths", "@o/plugin-sdk/tool-plugin.js");
+  recordPluginSdkDeprecatedImport("notice-subpaths", "@aurotrone/plugin-sdk/tool-plugin.js");
   recordPluginSdkDeprecatedImport("notice-subpaths", "o/plugin-sdk/tool-plugin");
   expect(buildPluginSdkDeprecationNotices("notice-subpaths")).toEqual([
     {

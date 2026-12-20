@@ -1,4 +1,4 @@
-import type { Api, Model } from "@o/llm-core";
+import type { Api, Model } from "@aurotrone/llm-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { configureAiTransportHost, getAiTransportHost } from "../host.js";
 import { makeProviderModel } from "../providers/provider-model.test-support.js";

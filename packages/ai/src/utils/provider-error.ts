@@ -1,6 +1,6 @@
-import { asOptionalRecord, stableStringify } from "@o/normalization-core";
-import { normalizeStringifiedOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asOptionalRecord, stableStringify } from "@aurotrone/normalization-core";
+import { normalizeStringifiedOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { resolveProviderErrorRetrySeconds } from "../internal/retry-after.js";
 import { projectDiagnosticValue, redactDiagnosticText } from "./credential-redaction.js";
 

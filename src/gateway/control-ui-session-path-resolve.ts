@@ -1,4 +1,4 @@
-import type { ControlUiSessionPathTarget } from "@o/session-url-contract/parse";
+import type { ControlUiSessionPathTarget } from "@aurotrone/session-url-contract/parse";
 import type { SessionsResolveParams } from "../../packages/gateway-protocol/src/index.js";
 import { resolveAgentMainSessionKey } from "../config/sessions/main-session.js";
 import { isIncognitoSessionKey } from "../routing/session-key.js";

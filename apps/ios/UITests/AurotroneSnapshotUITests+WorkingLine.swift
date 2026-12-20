@@ -28,7 +28,7 @@ extension OSnapshotUITests {
 
         let answer = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Hi. I got")).firstMatch
         XCTAssertTrue(answer.waitForExistence(timeout: 20))
-        // Under answer text the claw says Working, on screen and to VoiceOver, only on the working line.
+        // Under answer text the auro says Working, on screen and to VoiceOver, only on the working line.
         expectation(for: NSPredicate(format: "label == %@", "Working"), evaluatedWith: line)
         waitForExpectations(timeout: 12)
         let working = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Working"))

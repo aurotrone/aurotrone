@@ -6,7 +6,7 @@ import {
   startFeishuServer,
   type ServerRequestEvent,
   type StartedFeishuServer,
-} from "@o/crabline";
+} from "@aurotrone/crabline";
 import { expect, it } from "vitest";
 import {
   createQaGatewayChild,

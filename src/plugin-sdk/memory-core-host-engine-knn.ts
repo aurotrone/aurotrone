@@ -1,4 +1,4 @@
-export { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+export { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 export { extractKeywords } from "../../packages/memory-host-sdk/src/host/query-expansion.js";
 export { loadSqliteVecExtension } from "../infra/database-engine/sqlite-vec.js";
 export { ensureSqliteLibrarySelected } from "../infra/bun-sqlite-library.js";

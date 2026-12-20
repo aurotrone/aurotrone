@@ -1,5 +1,5 @@
 import { constants as zlibConstants, deflateRawSync } from "node:zlib";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { composeTranscriptDisplay } from "../chat/transcript-display-position.js";
 import { readLegacyCompactionMetrics } from "../config/sessions/legacy-compaction-history.js";
 import type {

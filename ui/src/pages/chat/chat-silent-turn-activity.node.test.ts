@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import { projectChatDisplayMessagesWithState } from "../../../../src/gateway/chat-display-projection.ts";
 import { MemoryCliSessionHistoryIndex } from "../../../../src/gateway/cli-session-history-index-memory.ts";

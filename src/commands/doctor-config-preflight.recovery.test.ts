@@ -53,7 +53,7 @@ it.for(["valid-truncation", "invalid-live-config"] as const)(
       const pluginRoot = path.join(home, ".aurotrone", "extensions", "codex");
       writeArtifacts(pluginRoot, {
         "package.json": {
-          name: "@o/codex",
+          name: "@aurotrone/codex",
           version: "2026.11.12",
           type: "module",
           aurotrone: { extensions: ["./index.mjs"] },
@@ -104,8 +104,8 @@ it.for(["valid-truncation", "invalid-live-config"] as const)(
       await seedInstalledPluginIndex({
         codex: {
           source: "npm",
-          spec: "@o/codex@2026.11.12",
-          resolvedName: "@o/codex",
+          spec: "@aurotrone/codex@2026.11.12",
+          resolvedName: "@aurotrone/codex",
           resolvedVersion: "2026.11.12",
           installPath: pluginRoot,
         },
@@ -504,11 +504,11 @@ it.for([
   "renames legacy config only without a relocation control (%s), then stays unchanged",
   async (selector, { configPath: target, home }) => {
     const stateDir = path.dirname(target);
-    const source = path.join(stateDir, "clawdbot.json");
+    const source = path.join(stateDir, "aurotrone.json");
     await fs.writeFile(source, "{}\n");
     const original = await fs.stat(source, { bigint: true });
     if (selector === "both-roots") {
-      await fs.mkdir(path.join(home, ".clawdbot"));
+      await fs.mkdir(path.join(home, ".aurotrone"));
     }
     await withEnvAsync(
       {

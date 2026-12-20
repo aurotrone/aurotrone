@@ -1,4 +1,4 @@
-import type { PdfDocument, PdfEngine, PdfPage, RenderOptions } from "clawpdf";
+import type { PdfDocument, PdfEngine, PdfPage, RenderOptions } from "@aurotrone/pdf";
 import type {
   DocumentExtractedImage,
   DocumentExtractionRequest,
@@ -15,11 +15,11 @@ let pdfEnginePromise: Promise<PdfEngine> | null = null;
 
 async function loadPdfEngine(): Promise<PdfEngine> {
   if (!pdfEnginePromise) {
-    pdfEnginePromise = import("clawpdf")
+    pdfEnginePromise = import("@aurotrone/pdf")
       .then(({ createEngine }) => createEngine())
       .catch((err: unknown) => {
         pdfEnginePromise = null;
-        throw new Error("Dependency clawpdf is required for PDF extraction", {
+        throw new Error("Dependency @aurotrone/pdf is required for PDF extraction", {
           cause: err,
         });
       });
@@ -137,7 +137,7 @@ export async function extractPdfContent(
     }
 
     try {
-      const { encodePng, PdfError } = await import("clawpdf");
+      const { encodePng, PdfError } = await import("@aurotrone/pdf");
       if (!Number.isFinite(request.maxPixels)) {
         throw new PdfError("budget", "maxPixels must be a finite positive number");
       }

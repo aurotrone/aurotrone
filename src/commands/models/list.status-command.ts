@@ -1,10 +1,10 @@
 import path from "node:path";
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import {
   parseStrictFiniteNumber,
   parseStrictPositiveInteger,
-} from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { terminalText } from "../../../packages/terminal-core/src/safe-text.js";
 import { colorize, theme } from "../../../packages/terminal-core/src/theme.js";
 import {

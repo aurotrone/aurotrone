@@ -1,15 +1,15 @@
 import { realpathSync, statSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { readFileHandleBounded } from "@o/fs-safe/advanced";
+import { readFileHandleBounded } from "@aurotrone/fs-safe/advanced";
 import {
   classifyAttachmentBytes,
   type AttachmentClassification,
-} from "@o/media-core/attachment-classify";
+} from "@aurotrone/media-core/attachment-classify";
 import {
   isInboundPathAllowed,
   mergeInboundPathRoots,
-} from "@o/media-core/inbound-path-policy";
+} from "@aurotrone/media-core/inbound-path-policy";
 import { MediaUnderstandingSkipError } from "../../packages/media-understanding-common/src/errors.js";
 import { resolveStateDir } from "../config/paths.js";
 import { logVerbose, shouldLogVerbose } from "../globals.js";

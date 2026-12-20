@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: meta-muse-wonder-1-0
   sources:
-    - uri: https://github.com/o/o/blob/a11f8e530e6cbf9b17fcc9ab27cc8cfcee8f17ed/extensions/meta/index.ts#L19
+    - uri: https://github.com/aurotrone/aurotrone/blob/a11f8e530e6cbf9b17fcc9ab27cc8cfcee8f17ed/extensions/meta/index.ts#L19
       revision: a11f8e530e6cbf9b17fcc9ab27cc8cfcee8f17ed
 extends: o/base
 appliesTo:

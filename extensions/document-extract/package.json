@@ -1,14 +1,14 @@
 {
-  "name": "@o/document-extract-plugin",
+  "name": "@aurotrone/document-extract-plugin",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone local document extraction plugin",
   "type": "module",
   "dependencies": {
-    "clawpdf": "0.3.4"
+    "@aurotrone/pdf": "0.3.4"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "build": {

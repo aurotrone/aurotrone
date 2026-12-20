@@ -1,8 +1,8 @@
-import { asOptionalRecord as asMutableRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as asMutableRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeFastMode,
   normalizeOptionalLowercaseString as normalizeString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import {
   isAgentRuntimeModelParam,
   resolveModelExtraParamSources,

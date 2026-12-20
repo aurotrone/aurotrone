@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { requestDiscord } from "@o/discord/api.js";
+import { requestDiscord } from "@aurotrone/discord/api.js";
 import { assertLiveScenarioReply as assertDiscordScenarioReply } from "../shared/live-scenario-reply.js";
 import {
   type DiscordQaScenarioImplementation,

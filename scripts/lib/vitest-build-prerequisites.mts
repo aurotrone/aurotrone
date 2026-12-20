@@ -163,7 +163,7 @@ const runtimeConsumers: readonly {
     dir: "src/agents",
   })),
   {
-    file: "src/agents/clawrouter-catalog-discovery.e2e.test.ts",
+    file: "src/agents/aurorouter-catalog-discovery.e2e.test.ts",
     configs: ["test/vitest/vitest.e2e.config.ts"],
     mode: "runtime",
     dir: "src/agents",

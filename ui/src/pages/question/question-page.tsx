@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, createSignal, Errored, Loading, onSettled, Show } from "solid-js";
 import "../../styles/approval.css";
 import "../../styles/chat/question-card.css";

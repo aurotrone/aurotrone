@@ -5,26 +5,26 @@ public enum OIDDeviceRouteError: LocalizedError, Sendable, Equatable {
     case signInRequired
     /// The saved sign-in could not be renewed right now; a later check retries it.
     case renewalUnavailable
-    /// This device has no saved verification for the claw.
+    /// This device has no saved verification for the auro.
     case trustUnavailable
 
     public var errorDescription: String? {
         switch self {
         case .signInRequired:
-            "Your Aurotrone ID sign-in has ended. Sign in again to reconnect to your claw."
+            "Your Aurotrone ID sign-in has ended. Sign in again to reconnect to your auro."
         case .renewalUnavailable:
             "Aurotrone ID can't be reached right now. Aurotrone keeps trying and reconnects when it can."
         case .trustUnavailable:
-            "This device's saved connection to your claw is incomplete. Set up the connection again."
+            "This device's saved connection to your auro is incomplete. Set up the connection again."
         }
     }
 }
 
 public enum OIDDeviceRoute {
-    /// A Discovery session with this many seconds or fewer left is not used to re-read the claw.
+    /// A Discovery session with this many seconds or fewer left is not used to re-read the auro.
     public static let minimumSessionLifetime: Int64 = 60
 
-    /// Verifies the claw for this device. A node signs the descriptor read itself; otherwise
+    /// Verifies the auro for this device. A node signs the descriptor read itself; otherwise
     /// `session` is asked for the person's Discovery session, which it may renew first. It throws
     /// when the session can't be had right now; nil means the sign-in ended.
     public static func refresh(
@@ -44,7 +44,7 @@ public enum OIDDeviceRoute {
         }
         var response: Data?
         if let node {
-            let path = "/v1/claws/\(previous.clawID)/node/descriptor"
+            let path = "/v1/auros/\(previous.auroID)/node/descriptor"
             if let url = URL(string: path, relativeTo: discoveryOrigin)?.absoluteURL {
                 var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
                 request.httpMethod = "GET"
@@ -62,7 +62,7 @@ public enum OIDDeviceRoute {
             else { throw OIDDeviceRouteError.signInRequired }
             do {
                 response = try await OIDDiscoveryAccount(origin: discoveryOrigin, http: http, now: now)
-                    .descriptorAndSnapshot(session, clawID: previous.clawID)
+                    .descriptorAndSnapshot(session, auroID: previous.auroID)
             } catch OIDNodeEnrollmentError.discoveryRejected(404) where admission == .member {
                 throw OIDNodeEnrollmentError.notAdmitted
             }
@@ -71,7 +71,7 @@ public enum OIDDeviceRoute {
         let assessment = try OIDNodeTrust.assessDevice(
             response: response!,
             hostname: hostname,
-            pin: (previous.clawID, previous.rootFingerprint),
+            pin: (previous.auroID, previous.rootFingerprint),
             discoveryOrigin: discoveryOrigin,
             listed: (peer.peerKey, admission),
             previous: previous,

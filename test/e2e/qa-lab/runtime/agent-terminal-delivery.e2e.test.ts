@@ -1,7 +1,7 @@
 import { createServer, type ServerResponse } from "node:http";
 import { text as readBody } from "node:stream/consumers";
 import { setTimeout as delay } from "node:timers/promises";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { GatewayClient } from "o/plugin-sdk/gateway-runtime";
 import { expect, it } from "vitest";
 import {

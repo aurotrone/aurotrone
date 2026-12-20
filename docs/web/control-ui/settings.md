@@ -217,7 +217,7 @@ Built-in themes:
 
 | Theme      | Character                                                                                 |
 | ---------- | ----------------------------------------------------------------------------------------- |
-| Claw       | Default. Instrument Sans.                                                                 |
+| Aurotrone       | Default. Instrument Sans.                                                                 |
 | Knot       | Geist.                                                                                    |
 | Dash       | DM Sans with Fraunces chat prose.                                                         |
 | Absolutely | Space Grotesk with Lora chat prose.                                                       |
@@ -231,7 +231,7 @@ Built-in themes:
 
 Plugin themes, personal themes, and one browser-local tweakcn import appear alongside them. You can also ask the agent to list, choose, or design a theme with the [`theme` tool](/tools/theme#create-and-apply-a-personal-theme). Personal themes save to your profile; tweakcn imports stay in the browser.
 
-To import from tweakcn, open the [tweakcn editor](https://tweakcn.com/editor/theme), choose **Share**, and paste the link into Appearance. Theme URLs, raw IDs, and names such as `amethyst-haze` also work. Clearing an active import switches back to Claw.
+To import from tweakcn, open the [tweakcn editor](https://tweakcn.com/editor/theme), choose **Share**, and paste the link into Appearance. Theme URLs, raw IDs, and names such as `amethyst-haze` also work. Clearing an active import switches back to Aurotrone.
 
 Selecting a different theme resets font and accent overrides to that theme's defaults. Reloading, syncing, or switching light/dark mode keeps your customizations. A theme with one color mode uses it even when the preference is System.
 
@@ -285,7 +285,7 @@ Only sources with an installed plugin appear; the plugin must be enabled for dis
 
 Routes are relative to the Control UI base path (for example `/o/settings/plugins`).
 
-A plugin overview shows its description, publisher, skills, tools, MCP servers, README, and release metadata. Select a skill to read its `SKILL.md`, or an MCP server to see its endpoint, transport, authentication, and permissions. Security audits link to ClawHub.
+A plugin overview shows its description, publisher, skills, tools, MCP servers, README, and release metadata. Select a skill to read its `SKILL.md`, or an MCP server to see its endpoint, transport, authentication, and permissions. Security audits link to AuroHub.
 
 | Plugin state        | Actions                                                    |
 | ------------------- | ---------------------------------------------------------- |
@@ -296,13 +296,13 @@ A plugin overview shows its description, publisher, skills, tools, MCP servers, 
 
 - **Install** accepts the plugin's declared capabilities without changing your hook and model permissions. Install-policy warnings still need acknowledgment. Ready plugins become enabled; missing required configuration keeps them disabled.
 - **Settings** opens plugin configuration and **Permissions**. Existing `#configuration` links still work.
-- Catalog shelves follow ClawHub's curated order, then official, then community plugins by downloads. Search queries [ClawHub](https://clawhub.ai/plugins). **Needs setup** means installed but missing configuration.
+- Catalog shelves follow AuroHub's curated order, then official, then community plugins by downloads. Search queries [AuroHub](https://aurohub.ai/plugins). **Needs setup** means installed but missing configuration.
 - Install, enable, disable, and remove apply without a Gateway restart. See [Apply changes and inspect](/plugins/manage-plugins#apply-changes-and-inspect).
 - Plugins with OAuth-backed MCP servers show **Sign in** under **Accounts** until an administrator signs in. `aurotrone mcp login <name>` covers only servers under `mcp.servers`.
 
 Reading the catalog and searching need `operator.read`. Installing, enabling, disabling, removing, and changing MCP servers need `operator.admin`.
 
-**Skills** shows skill status, toggles, API key entry, and ClawHub skill search for the selected agent. **Skill workshop** lists learned skills with **Undo**; **Learn from past conversations** starts a session that reviews history.
+**Skills** shows skill status, toggles, API key entry, and AuroHub skill search for the selected agent. **Skill workshop** lists learned skills with **Undo**; **Learn from past conversations** starts a session that reviews history.
 
 ### Plugin credentials
 
@@ -324,7 +324,7 @@ In the Mac app, **This Mac → Check for Updates…** updates the app; the signe
 
 ## Apps and extensions
 
-**Apps** (`/apps`, also **Get the apps** in the agent menu) links every companion: the [iOS](/platforms/ios) and [Android](/platforms/android) apps with their Apple Watch and Wear OS companions, the [macOS](/platforms/macos), [Windows](/platforms/windows), and [Linux](/platforms/linux) desktop apps, the [Chrome extension](/tools/chrome-extension), the Plugins hub with [ClawHub](https://clawhub.ai), Discord, and docs. Plugin apps appear in the sidebar **Pages** view instead.
+**Apps** (`/apps`, also **Get the apps** in the agent menu) links every companion: the [iOS](/platforms/ios) and [Android](/platforms/android) apps with their Apple Watch and Wear OS companions, the [macOS](/platforms/macos), [Windows](/platforms/windows), and [Linux](/platforms/linux) desktop apps, the [Chrome extension](/tools/chrome-extension), the Plugins hub with [AuroHub](https://aurohub.ai), Discord, and docs. Plugin apps appear in the sidebar **Pages** view instead.
 
 ## Settings
 
@@ -419,7 +419,7 @@ On iOS the group is **This iPhone** or **This iPad**, with appearance, notificat
 
 ## Templates
 
-**Customize → Templates** browses official Template packages from ClawHub. Review the files and capabilities, then **Add** creates an ordinary agent from that release and opens its chat. Delete it like any agent; shared plugins and MCP servers stay installed. See [Templates](/cli/templates).
+**Customize → Templates** browses official Template packages from AuroHub. Review the files and capabilities, then **Add** creates an ordinary agent from that release and opens its chat. Delete it like any agent; shared plugins and MCP servers stay installed. See [Templates](/cli/templates).
 
 `gateway.controlUi.experimental.templates: false` hides discovery and blocks new adds. Remove it or set `true` to restore.
 

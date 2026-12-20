@@ -25,7 +25,7 @@ describe("composeTerminalIntroBanner", () => {
     const banner = composeTerminalIntroBanner();
 
     expect(banner).toBe(
-      `\r\n\x1b[33mWelcome to the Claw.\x1b[0m\r\n\r\n\x1b[91m${EXPECTED_ART.join("\r\n")}\r\n\r\n\x1b[0m`,
+      `\r\n\x1b[33mWelcome to the Auro.\x1b[0m\r\n\r\n\x1b[91m${EXPECTED_ART.join("\r\n")}\r\n\r\n\x1b[0m`,
     );
   });
 });

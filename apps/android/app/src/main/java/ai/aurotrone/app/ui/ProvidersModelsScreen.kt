@@ -8,11 +8,11 @@ import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.nativeText
 import ai.o.app.i18n.resolveNativeText
 import ai.o.app.providerDisplayName
-import ai.o.app.ui.design.ClawEmptyState
-import ai.o.app.ui.design.ClawPanel
-import ai.o.app.ui.design.ClawScaffold
-import ai.o.app.ui.design.ClawSecondaryButton
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroEmptyState
+import ai.o.app.ui.design.AuroPanel
+import ai.o.app.ui.design.AuroScaffold
+import ai.o.app.ui.design.AuroSecondaryButton
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.badgeInitials
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -60,22 +60,22 @@ internal fun ProvidersModelsScreen(
 
   SettingsRefreshOnConnect(isConnected) { viewModel.refreshProviderModels() }
 
-  ClawScaffold(
+  AuroScaffold(
     contentPadding =
       PaddingValues(
-        start = ClawTheme.spacing.sm,
-        top = ClawTheme.spacing.xxs,
-        end = ClawTheme.spacing.sm,
-        bottom = ClawTheme.spacing.xxxs,
+        start = AuroTheme.spacing.sm,
+        top = AuroTheme.spacing.xxs,
+        end = AuroTheme.spacing.sm,
+        bottom = AuroTheme.spacing.xxxs,
       ),
   ) {
     LazyColumn(
       modifier = Modifier.fillMaxSize(),
-      verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs),
-      contentPadding = PaddingValues(bottom = ClawTheme.spacing.xxxs),
+      verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs),
+      contentPadding = PaddingValues(bottom = AuroTheme.spacing.xxxs),
     ) {
       item {
-        Column(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
           Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -83,23 +83,23 @@ internal fun ProvidersModelsScreen(
           ) {
             Surface(
               onClick = onBack,
-              modifier = Modifier.size(ClawTheme.spacing.touchTarget),
+              modifier = Modifier.size(AuroTheme.spacing.touchTarget),
               shape = CircleShape,
               color = Color.Transparent,
-              contentColor = ClawTheme.colors.text,
-              border = BorderStroke(1.dp, ClawTheme.colors.borderStrong),
+              contentColor = AuroTheme.colors.text,
+              border = BorderStroke(1.dp, AuroTheme.colors.borderStrong),
             ) {
               Box(contentAlignment = Alignment.Center) {
                 Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = nativeString("Back"), modifier = Modifier.size(17.dp))
               }
             }
           }
-          Column(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxxs)) {
-            Text(text = nativeString("Providers & Models"), style = ClawTheme.type.display, color = ClawTheme.colors.text)
+          Column(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxxs)) {
+            Text(text = nativeString("Providers & Models"), style = AuroTheme.type.display, color = AuroTheme.colors.text)
             Text(
               text = nativeString("Review provider readiness\nand configured models."),
-              style = ClawTheme.type.caption,
-              color = ClawTheme.colors.textMuted,
+              style = AuroTheme.type.caption,
+              color = AuroTheme.colors.textMuted,
             )
           }
         }
@@ -121,7 +121,7 @@ internal fun ProvidersModelsScreen(
 
       if (!isConnected && providerRows.isEmpty()) {
         item {
-          ClawEmptyState(title = nativeString("Gateway offline"), body = nativeString("Connect your Gateway to load provider readiness."))
+          AuroEmptyState(title = nativeString("Gateway offline"), body = nativeString("Connect your Gateway to load provider readiness."))
         }
       } else {
         providerListItems(rows = providerRows, refreshing = refreshing)
@@ -248,7 +248,7 @@ private fun LazyListScope.providerListItems(
       count = row.models.size,
       key = { index -> "model:${row.id}:$index:${row.models[index].id}" },
     ) { index ->
-      Box(modifier = Modifier.padding(horizontal = ClawTheme.spacing.xs)) {
+      Box(modifier = Modifier.padding(horizontal = AuroTheme.spacing.xs)) {
         ProviderModelRow(model = row.models[index])
       }
     }
@@ -266,19 +266,19 @@ private fun ProviderOverviewPanel(
   val readyCount = providerRows.count { it.ready }
   val needsSetupCount = providerRows.count { it.availability == ProviderAvailability.Unavailable }
   val unknownCount = providerRows.count { it.availability == ProviderAvailability.Unknown }
-  ClawPanel(contentPadding = PaddingValues(horizontal = ClawTheme.spacing.xs, vertical = ClawTheme.spacing.xs)) {
-    Column(verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xs)) {
-      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
+  AuroPanel(contentPadding = PaddingValues(horizontal = AuroTheme.spacing.xs, vertical = AuroTheme.spacing.xs)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xs)) {
+      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
         ProviderMetricTile(label = nativeString("Ready"), value = readyCount.toString(), modifier = Modifier.weight(1f))
         ProviderMetricTile(label = nativeString("Needs"), value = needsSetupCount.toString(), modifier = Modifier.weight(1f))
         ProviderMetricTile(label = nativeString("Unknown"), value = unknownCount.toString(), modifier = Modifier.weight(1f))
       }
       Text(
         text = if (isConnected) configuredModelsOverviewText(modelCount) else nativeString("Connect your Gateway to view provider readiness."),
-        style = ClawTheme.type.body,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.body,
+        color = AuroTheme.colors.textMuted,
       )
-      ClawSecondaryButton(text = if (refreshing) nativeString("Refreshing") else nativeString("Refresh"), onClick = onRefresh, enabled = isConnected && !refreshing, modifier = Modifier.fillMaxWidth())
+      AuroSecondaryButton(text = if (refreshing) nativeString("Refreshing") else nativeString("Refresh"), onClick = onRefresh, enabled = isConnected && !refreshing, modifier = Modifier.fillMaxWidth())
     }
   }
 }
@@ -291,26 +291,26 @@ private fun ProviderMetricTile(
 ) {
   Surface(
     modifier = modifier,
-    shape = RoundedCornerShape(ClawTheme.radii.panel),
-    color = ClawTheme.colors.surface,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
-    contentColor = ClawTheme.colors.text,
+    shape = RoundedCornerShape(AuroTheme.radii.panel),
+    color = AuroTheme.colors.surface,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
+    contentColor = AuroTheme.colors.text,
   ) {
-    Column(modifier = Modifier.padding(horizontal = ClawTheme.spacing.xxs, vertical = ClawTheme.spacing.xxs), verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxxs)) {
-      Text(text = value, style = ClawTheme.type.title, color = ClawTheme.colors.text, maxLines = 1)
-      Text(text = label, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1)
+    Column(modifier = Modifier.padding(horizontal = AuroTheme.spacing.xxs, vertical = AuroTheme.spacing.xxs), verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxxs)) {
+      Text(text = value, style = AuroTheme.type.title, color = AuroTheme.colors.text, maxLines = 1)
+      Text(text = label, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1)
     }
   }
 }
 
 @Composable
 private fun ProviderListRow(row: ProviderRow) {
-  ClawPanel(contentPadding = PaddingValues(horizontal = ClawTheme.spacing.xs, vertical = ClawTheme.spacing.xxs)) {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xs)) {
+  AuroPanel(contentPadding = PaddingValues(horizontal = AuroTheme.spacing.xs, vertical = AuroTheme.spacing.xxs)) {
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xs)) {
       ProviderBadge(text = row.name)
-      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxxs)) {
-        Text(text = row.name, style = ClawTheme.type.body, color = ClawTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(text = configuredModelsCountText(row.modelCount), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1)
+      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxxs)) {
+        Text(text = row.name, style = AuroTheme.type.body, color = AuroTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = configuredModelsCountText(row.modelCount), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1)
       }
       AvailabilityPill(availability = row.availability, label = row.status)
     }
@@ -333,18 +333,18 @@ internal fun configuredModelsCountText(count: Int): String =
 
 @Composable
 private fun ProviderModelRow(model: GatewayModelSummary) {
-  Surface(shape = RoundedCornerShape(ClawTheme.radii.row), color = ClawTheme.colors.surface, border = BorderStroke(1.dp, ClawTheme.colors.border)) {
-    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = ClawTheme.spacing.xxs, vertical = ClawTheme.spacing.xxs), verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs)) {
-      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxs), verticalAlignment = Alignment.Top) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxxs)) {
-          Text(text = model.name, style = ClawTheme.type.body, color = ClawTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-          Text(text = model.id, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+  Surface(shape = RoundedCornerShape(AuroTheme.radii.row), color = AuroTheme.colors.surface, border = BorderStroke(1.dp, AuroTheme.colors.border)) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = AuroTheme.spacing.xxs, vertical = AuroTheme.spacing.xxs), verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs)) {
+      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxs), verticalAlignment = Alignment.Top) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxxs)) {
+          Text(text = model.name, style = AuroTheme.type.body, color = AuroTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+          Text(text = model.id, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         val availability = model.available.toProviderAvailability()
         AvailabilityPill(availability = availability, label = availability.modelLabel.resolveNativeText())
       }
       modelCapabilities(model).takeIf { it.isNotEmpty() }?.let { capabilities ->
-        Text(text = capabilities, style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(text = capabilities, style = AuroTheme.type.caption, color = AuroTheme.colors.textSubtle, maxLines = 2, overflow = TextOverflow.Ellipsis)
       }
     }
   }
@@ -355,18 +355,18 @@ private fun AvailabilityPill(
   availability: ProviderAvailability,
   label: String,
 ) {
-  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ClawTheme.spacing.xxxs)) {
+  Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AuroTheme.spacing.xxxs)) {
     Box(modifier = Modifier.size(4.5.dp).clip(CircleShape).background(availability.color()))
-    Text(text = label, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1)
+    Text(text = label, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1)
   }
 }
 
 @Composable
 private fun ProviderAvailability.color(): Color =
   when (this) {
-    ProviderAvailability.Available -> ClawTheme.colors.success
-    ProviderAvailability.Unavailable -> ClawTheme.colors.warning
-    ProviderAvailability.Unknown -> ClawTheme.colors.textSubtle
+    ProviderAvailability.Available -> AuroTheme.colors.success
+    ProviderAvailability.Unavailable -> AuroTheme.colors.warning
+    ProviderAvailability.Unknown -> AuroTheme.colors.textSubtle
   }
 
 private fun Boolean?.toProviderAvailability(): ProviderAvailability =
@@ -390,9 +390,9 @@ private fun formatContextTokens(tokens: Long): String = if (tokens >= 1_000) "${
 
 @Composable
 private fun ProviderBadge(text: String) {
-  Surface(modifier = Modifier.size(30.dp), shape = RoundedCornerShape(ClawTheme.radii.row), color = ClawTheme.colors.surfacePressed, border = BorderStroke(1.dp, ClawTheme.colors.border)) {
+  Surface(modifier = Modifier.size(30.dp), shape = RoundedCornerShape(AuroTheme.radii.row), color = AuroTheme.colors.surfacePressed, border = BorderStroke(1.dp, AuroTheme.colors.border)) {
     Box(contentAlignment = Alignment.Center) {
-      Text(text = badgeInitials(text, fallback = "AI"), style = ClawTheme.type.label, color = ClawTheme.colors.text, textAlign = TextAlign.Center)
+      Text(text = badgeInitials(text, fallback = "AI"), style = AuroTheme.type.label, color = AuroTheme.colors.text, textAlign = TextAlign.Center)
     }
   }
 }

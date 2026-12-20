@@ -1,4 +1,4 @@
-import type { Context, Model } from "@o/llm-core";
+import type { Context, Model } from "@aurotrone/llm-core";
 import { expect, it } from "vitest";
 import { streamOpenAIResponses } from "../providers/openai-responses.js";
 import { createOpenAIResponsesTransportStreamFn } from "./openai-responses-client.js";

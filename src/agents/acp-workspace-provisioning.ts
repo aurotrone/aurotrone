@@ -1,4 +1,4 @@
-import { resolveAcpSessionCwd } from "@o/acp-core/runtime/session-identifiers";
+import { resolveAcpSessionCwd } from "@aurotrone/acp-core/runtime/session-identifiers";
 import type { SessionAcpMeta } from "../config/sessions/types.js";
 import type { OConfig } from "../config/types.js";
 import {

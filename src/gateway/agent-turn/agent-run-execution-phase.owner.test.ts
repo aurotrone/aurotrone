@@ -1,5 +1,5 @@
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
-import { expectDefined } from "@o/normalization-core/expect";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { awaitGateBeforeSettlement, createDeferred } from "../../../test/helpers/promise.js";
 import { createOperationalRunInstanceRef } from "../../agents/admitted-run-context.js";

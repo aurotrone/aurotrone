@@ -60,7 +60,7 @@ describe("manifest command aliases", () => {
     const registry = {
       plugins: [
         {
-          id: "lossless-claw",
+          id: "lossless-auro",
           contracts: { tools: ["lcm_recent", "lcm_search"] },
         },
         {
@@ -72,11 +72,11 @@ describe("manifest command aliases", () => {
 
     expect(resolveManifestToolOwnerInRegistry({ toolName: "lcm_recent", registry })).toEqual({
       toolName: "lcm_recent",
-      pluginId: "lossless-claw",
+      pluginId: "lossless-auro",
     });
     expect(resolveManifestToolOwnerInRegistry({ toolName: "LCM_Recent", registry })).toEqual({
       toolName: "lcm_recent",
-      pluginId: "lossless-claw",
+      pluginId: "lossless-auro",
     });
     expect(
       resolveManifestToolOwnerInRegistry({ toolName: "missing_tool", registry }),

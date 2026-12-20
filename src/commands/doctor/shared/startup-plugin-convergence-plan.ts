@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { listAgentEntries } from "../../../agents/agent-scope.js";
 import type { OConfig } from "../../../config/types.o.js";
 import type { PluginInstallRecord } from "../../../config/types.plugins.js";

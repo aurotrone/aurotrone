@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { z } from "zod";
 import type { JsonSchemaValidationError } from "../plugins/schema-validator.js";
 import { unsupportedSecretRefSurfacePolicy } from "../secrets/unsupported-surface-policy.js";

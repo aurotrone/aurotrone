@@ -249,7 +249,7 @@ apply_baseline_config_recipe() {
   printf '{"acceptedIntents":[]}\\n' > "$CONFIG_COVERAGE_JSON"
 }
 resolve_candidate_version() { candidate_version=2026.8.2; }
-configure_clawhub_fixture() { :; }
+configure_aurohub_fixture() { :; }
 configure_plugin_registry() { :; }
 prepare_restart_inference() { :; }
 prepare_restart_plugin_release_selectors() { :; }

@@ -17,7 +17,7 @@ function describeImpact(impact: ResetImpact) {
   return [
     `Reset remote access for ${sanitizeTerminalText(impact.hostname ?? "unknown")}?`,
     "All Aurotrone ID devices, including yours, lose access. Memberships, recovery kits, invites, pending approvals, nodes and ID sessions become invalid.",
-    "Scheduled work that relies on these permissions stops. The claw keeps its address, data and local access.",
+    "Scheduled work that relies on these permissions stops. The auro keeps its address, data and local access.",
     `Members: ${impact.members ?? "unknown"} · Owner devices: ${impact.ownerDevices ?? "unknown"} · Member devices: ${impact.memberDevices ?? "unknown"}`,
     `Nodes: ${impact.nodes ?? "unknown"} · Open invites: ${impact.openInvites ?? "unknown"} · Pending approvals: ${impact.pendingApprovals ?? "unknown"}`,
     `Scheduled work: ${impact.scheduledWork?.suspended ?? "unknown"} suspended, ${impact.scheduledWork?.retained ?? "unknown"} retained`,
@@ -89,7 +89,7 @@ export async function runReset(opts: ResetOpts) {
     const host = preview.impact.hostname;
     if (!opts.yes) {
       if (!host) {
-        throwExpectedCliError("The hostname is unknown. Check this claw before using --yes.");
+        throwExpectedCliError("The hostname is unknown. Check this auro before using --yes.");
       }
       if ((await promptText(`Type ${sanitizeTerminalText(host)} to continue: `)).trim() !== host) {
         write({ state: "cancelled" }, "Hostname did not match. No reset started.");

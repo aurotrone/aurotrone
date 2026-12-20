@@ -1,25 +1,25 @@
 {
-  "name": "@o/typesafe",
+  "name": "@aurotrone/typesafe",
   "version": "2026.12.15",
   "description": "Aurotrone TypeSafe typed decision provider",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
     "typebox": "1.4.5"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/typesafe",
-      "npmSpec": "@o/typesafe",
+      "aurohubSpec": "aurohub:@aurotrone/typesafe",
+      "npmSpec": "@aurotrone/typesafe",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.6"
     },
@@ -31,7 +31,7 @@
       "oVersion": "2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

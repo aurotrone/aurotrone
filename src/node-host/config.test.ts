@@ -51,7 +51,7 @@ async function idTarget(bindingSeq = 1, snapshotSeq = bindingSeq): Promise<NodeV
   return {
     hostname: world.binding.body.hostname,
     pin: {
-      claw_id: world.binding.body.claw_id,
+      auro_id: world.binding.body.auro_id,
       root_fp: await fingerprint(world.rootPub),
       binding_seq: bindingSeq,
       k_gw: world.gateway.pub,
@@ -71,7 +71,7 @@ async function idTarget(bindingSeq = 1, snapshotSeq = bindingSeq): Promise<NodeV
     relayUrl: "https://relay.example/",
     discoveryUrl: "https://discovery.example",
     freshness: {
-      claw_id: world.binding.body.claw_id,
+      auro_id: world.binding.body.auro_id,
       snapshot: {
         seq: snapshotSeq,
         issued_at: WORLD_NOW,
@@ -180,7 +180,7 @@ describe("node-host SQLite config", () => {
     const initial = {
       v: 2 as const,
       hostname: "node.example",
-      clawId: "node:fixture",
+      auroId: "node:fixture",
       generation: "g2",
       bindingDigest,
       inviteId: "fbcf4bfb-3a7f-46b8-b817-22218c9f69bf",
@@ -275,7 +275,7 @@ describe("node-host SQLite config", () => {
     const staleBinding = {
       ...advanced,
       freshness: {
-        claw_id: advanced.pin.claw_id,
+        auro_id: advanced.pin.auro_id,
         snapshot: { seq: 4, issued_at: WORLD_NOW, binding_seq: 3, k_gw: advanced.pin.k_gw! },
       },
     };
@@ -293,13 +293,13 @@ describe("node-host SQLite config", () => {
     const { env, configure, load } = makeTestEnv();
     const initial = await idTarget(2, 5);
     initial.freshness = {
-      claw_id: initial.pin.claw_id,
+      auro_id: initial.pin.auro_id,
       snapshot: { seq: 5, issued_at: WORLD_NOW, binding_seq: 4, k_gw: initial.pin.k_gw! },
     };
     const config = await configure({ gateway: { kind: "o-id", oId: initial } });
     const candidate = await idTarget(3, 6);
     candidate.freshness = {
-      claw_id: candidate.pin.claw_id,
+      auro_id: candidate.pin.auro_id,
       snapshot: { seq: 6, issued_at: WORLD_NOW, binding_seq: 1, k_gw: initial.pin.k_gw! },
     };
     await expect(

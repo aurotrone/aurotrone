@@ -1,6 +1,6 @@
 import * as fs from "node:fs/promises";
 import path from "node:path";
-import { FILE_TYPE_SNIFF_MAX_BYTES } from "@o/media-core/mime";
+import { FILE_TYPE_SNIFF_MAX_BYTES } from "@aurotrone/media-core/mime";
 import { registerTestPlugin } from "o/plugin-sdk/plugin-test-contracts";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { createSilentPluginLogger } from "../../../test/helpers/mock-logger.js";

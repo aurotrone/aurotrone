@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { fingerprintConfigSnapshotAuthoredConfigReadOnlySync } from "../config/config-journal-snapshot.js";
 import { hashConfigRaw, parseConfigJson5 } from "../config/io.read-helpers.js";
 import {

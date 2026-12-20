@@ -1,4 +1,4 @@
-import { buildOpenAIClientHeaders } from "@o/ai/transports";
+import { buildOpenAIClientHeaders } from "@aurotrone/ai/transports";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { createAssistantMessageEventStream } from "o/plugin-sdk/llm";
 import type { ProviderWrapStreamFnContext } from "o/plugin-sdk/plugin-entry";

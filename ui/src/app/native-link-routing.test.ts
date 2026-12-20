@@ -16,7 +16,7 @@ import { createApplicationOverlays } from "./overlays.ts";
 import { updateRunHarness } from "./update-run.test-support.ts";
 
 const NATIVE_UPDATE_DECLINED_EVENT = "aurotrone:native-update-declined";
-const githubUrl = "https://github.com/o/o/issues/102691";
+const githubUrl = "https://github.com/aurotrone/aurotrone/issues/102691";
 const reportUrl = "https://example.com/report";
 const previewTitle = "Open links in a sidebar browser";
 const menuTag = "o-native-link-menu";

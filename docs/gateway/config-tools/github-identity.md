@@ -442,7 +442,7 @@ changes the draft state without publishing more source or merging the PR. It
 accepts no child or arbitrary PR selector. After an uncertain response, read with
 `edit` before retrying; an already-ready PR returns its observed state.
 
-To request another ClawSweeper review, use `github_publish` with
+To request another AuroSweeper review, use `github_publish` with
 `action: "request_review"`. Read the PR with `edit` first, then pass its observed
 `headCommit` as `expectedHeadCommit` and any publication `requestId`. To select an
 explicitly identified PR, supply the same `pullRequestUrl` on both calls and omit
@@ -451,11 +451,11 @@ publisher-PR contribution or maintainer authority and repository access. This wo
 binding a workspace, or publishing from the conversation; an explicit URL takes
 precedence over its existing PR.
 
-The Gateway posts exactly `@clawsweeper re-review`; comment text, review focus,
+The Gateway posts exactly `@aurosweeper re-review`; comment text, review focus,
 other commands, child sessions, and source ref selectors are not accepted.
 
 The result confirms only that the comment was posted and includes its URL.
-ClawSweeper decides whether to accept the request and complete the review. Use
+AuroSweeper decides whether to accept the request and complete the review. Use
 `github_read` to inspect feedback. A lost or invalid write response is uncertain:
 read existing PR comments before making another request, since the comment may
 already exist. The Gateway never retries the comment POST automatically. Closed

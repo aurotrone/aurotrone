@@ -1,6 +1,6 @@
 import { createServer } from "node:net";
 import path from "node:path";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { splitTrailingAuthProfile } from "../agents/model-ref-profile.js";
 import {
   createModelProviderRouteOverrideResolver,

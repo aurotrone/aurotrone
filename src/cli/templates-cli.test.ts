@@ -212,7 +212,7 @@ describe("templates cli", () => {
     expect(await add(["--dry-run", "--json"], registry.name)).toMatchObject({
       riskAcknowledgementRequired: true,
     });
-    expect(await add(["--acknowledge-clawhub-risk", "--json"], registry.name)).toMatchObject({
+    expect(await add(["--acknowledge-aurohub-risk", "--json"], registry.name)).toMatchObject({
       status: "complete",
     });
     mocks.applyTemplateAddPlanStateless.mockClear();
@@ -222,7 +222,7 @@ describe("templates cli", () => {
       vi.unstubAllEnvs();
     });
     const blocked = await registryFixture("dependency");
-    expect(await add(["--acknowledge-clawhub-risk", "--json"], registry.name)).toMatchObject({
+    expect(await add(["--acknowledge-aurohub-risk", "--json"], registry.name)).toMatchObject({
       summary: { blockedActions: 1 },
       blockers: expect.arrayContaining([
         expect.objectContaining({ code: "package_install_unavailable" }),
@@ -242,12 +242,12 @@ describe("templates cli", () => {
         error: {
           code:
             failure === "digest"
-              ? "clawhub_artifact_integrity_mismatch"
+              ? "aurohub_artifact_integrity_mismatch"
               : failure === "version"
-                ? "clawhub_version_unavailable"
+                ? "aurohub_version_unavailable"
                 : failure === "trust"
-                  ? "clawhub_risk_acknowledgement_required"
-                  : "clawhub_identity_mismatch",
+                  ? "aurohub_risk_acknowledgement_required"
+                  : "aurohub_identity_mismatch",
         },
       });
       expect(mocks.applyTemplateAddPlanStateless).not.toHaveBeenCalled();
@@ -399,12 +399,12 @@ describe("templates cli", () => {
 
     await add(["--json"], root);
     expect(output()).toMatchObject({
-      error: { code: "clawhub_risk_acknowledgement_required" },
+      error: { code: "aurohub_risk_acknowledgement_required" },
       warnings: [expect.objectContaining({ warning })],
     });
     expect(mocks.applyTemplateAddPlanStateless).not.toHaveBeenCalled();
 
-    await add(["--acknowledge-clawhub-risk", "--json"], root);
+    await add(["--acknowledge-aurohub-risk", "--json"], root);
     expect(mocks.applyTemplateAddPlanStateless).toHaveBeenCalledOnce();
     const consent = mocks.applyTemplateAddPlanStateless.mock.calls[0]?.[1]?.skillConsent;
     const reviewed = { ref: "@acme/demo-skill", version: "1.0.0", integrity, riskWarning: warning };
@@ -482,7 +482,7 @@ async function registryFixture(
   failure?: "family" | "name" | "digest" | "version" | "trust" | "dependency" | "manifest",
 ) {
   const { root } = await cliTestHelpers.writePackageFixture(tempDirs);
-  const manifestPath = join(root, "CLAW.md");
+  const manifestPath = join(root, "AURO.md");
   const manifest = JSON.parse((await readFile(manifestPath, "utf8")).split("---")[1]!);
   if (failure === "dependency") {
     await mkdir(join(root, "template-scripts"));

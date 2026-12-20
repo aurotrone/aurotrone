@@ -15,13 +15,13 @@ export {
   DEFAULT_PREAUTH_HANDSHAKE_TIMEOUT_MS,
   resolveSafeTimeoutDelayMs,
 } from "./timeouts.js";
-export * from "@o/gateway-protocol/client-info";
-export * from "@o/gateway-protocol/connect-error-details";
-export * from "@o/gateway-protocol/gateway-error-details";
-export * from "@o/gateway-protocol/session-row-deltas";
-export * from "@o/gateway-protocol/startup-unavailable";
-export * from "@o/gateway-protocol/version";
-export { GATEWAY_SERVER_CAPS } from "@o/gateway-protocol/frame-guards";
+export * from "@aurotrone/gateway-protocol/client-info";
+export * from "@aurotrone/gateway-protocol/connect-error-details";
+export * from "@aurotrone/gateway-protocol/gateway-error-details";
+export * from "@aurotrone/gateway-protocol/session-row-deltas";
+export * from "@aurotrone/gateway-protocol/startup-unavailable";
+export * from "@aurotrone/gateway-protocol/version";
+export { GATEWAY_SERVER_CAPS } from "@aurotrone/gateway-protocol/frame-guards";
 export type {
   ChannelsStatusResult,
   ConnectParams,
@@ -29,4 +29,4 @@ export type {
   EventFrame,
   HelloOk,
   QuestionRecord,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";

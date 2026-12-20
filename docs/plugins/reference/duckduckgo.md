@@ -14,8 +14,8 @@ Adds web search provider support.
 
 ## Distribution
 
-- Package: `@o/duckduckgo-plugin`
-- Install route: npm or ClawHub: `@o/duckduckgo-plugin`
+- Package: `@aurotrone/duckduckgo-plugin`
+- Install route: npm or AuroHub: `@aurotrone/duckduckgo-plugin`
 
 ## Surface
 

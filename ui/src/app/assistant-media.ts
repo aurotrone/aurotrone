@@ -1,4 +1,4 @@
-import { normalizeRouteBasePath } from "@o/uirouter";
+import { normalizeRouteBasePath } from "@aurotrone/uirouter";
 
 export type AssistantMediaContext = {
   sessionKey?: string;

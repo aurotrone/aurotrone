@@ -844,7 +844,7 @@ describe("security review ownership", () => {
       "scripts/lib/bounded-response.mjs",
       "scripts/lib/pnpm-lockfile-documents.mjs",
       "scripts/lib/release-version.mjs",
-    ].map((path) => ({ path, owners: ["@o/o-secops"] })),
+    ].map((path) => ({ path, owners: ["@aurotrone/o-secops"] })),
     ...[
       "src/gateway/auth.ts",
       "src/secrets/store/secret-store.ts",
@@ -859,7 +859,7 @@ describe("security review ownership", () => {
       "scripts/o-npm-publish.sh",
       "scripts/o-npm-release-check.ts",
       "scripts/release-check.ts",
-    ].map((path) => ({ path, owners: ["@o/release-managers-o"] })),
+    ].map((path) => ({ path, owners: ["@aurotrone/release-managers-o"] })),
   ])("keeps the designated review authority for $path", ({ path, owners }) => {
     expect(ownersFor(path)).toEqual(owners);
   });

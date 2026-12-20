@@ -60,7 +60,7 @@ internal val toolIconVectors: Map<String, ImageVector> by lazy {
     "braces" to Icons.Default.DataObject,
     "brain" to Icons.Default.Psychology,
     "calendarClock" to Icons.Default.PendingActions,
-    "claw" to Icons.Default.Pets,
+    "auro" to Icons.Default.Pets,
     "clock" to Icons.Default.Schedule,
     "edit" to Icons.Default.BorderColor,
     "fileCode" to Icons.Default.IntegrationInstructions,

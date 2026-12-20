@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { formatErrorStackWithMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorStackWithMessage } from "@aurotrone/normalization-core/error-coercion";
 import type { ExecProcessFailureKind } from "../agents/bash-tools.exec-output.js";
 import type { EmbeddedAgentExecutionPhaseInfo } from "../agents/embedded-agent-runner/execution-phase.js";
 import type { OConfig } from "../config/types.o.js";

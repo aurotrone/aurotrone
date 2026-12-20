@@ -41,7 +41,7 @@ internal object WearScreenshotFixture {
         listOf(
           WearAgent(
             id = "main",
-            name = "Molty",
+            name = "Auro",
             emoji = "M",
             selected = true,
           ),

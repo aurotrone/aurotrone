@@ -2,9 +2,9 @@ import {
   normalizeIpAddress,
   parseCanonicalIpAddress,
   type ParsedIpAddress,
-} from "@o/net-policy/ip";
+} from "@aurotrone/net-policy/ip";
 
-export { normalizeLowercaseStringOrEmpty as normalizeGatewayErrorText } from "@o/normalization-core/string-coerce";
+export { normalizeLowercaseStringOrEmpty as normalizeGatewayErrorText } from "@aurotrone/normalization-core/string-coerce";
 
 export function isGatewayClientStoppedError(err: unknown): boolean {
   const message = err instanceof Error ? err.message : String(err);

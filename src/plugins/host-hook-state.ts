@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionEntry } from "../config/sessions.js";
 import { readResolvedSessionEntryInWorker } from "../config/sessions/session-accessor.entry.js";
 import { updateResolvedSessionEntry } from "../config/sessions/session-accessor.js";

@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import http from "node:http";
 import { text as readBody } from "node:stream/consumers";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { sendDurableMessageBatch } from "o/plugin-sdk/channel-outbound";
 import {
   createTestRegistry,

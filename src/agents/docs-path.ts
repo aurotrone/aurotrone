@@ -7,7 +7,7 @@ import { resolveSandboxReferencePath } from "./sandbox/fs-bridge.js";
 import type { SandboxContext } from "./sandbox/types.js";
 
 export const AUROTRONE_DOCS_URL = "https://docs.o.ai";
-export const AUROTRONE_SOURCE_URL = "https://github.com/o/o";
+export const AUROTRONE_SOURCE_URL = "https://github.com/aurotrone/aurotrone";
 
 type ResolveOReferencePathParams = {
   workspaceDir?: string;

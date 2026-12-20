@@ -28,7 +28,7 @@ Aurotrone ships with a built-in `legacy` engine and uses it by default. Install 
     <Tabs>
       <Tab title="From npm">
         ```bash
-        aurotrone plugins install @martian-engineering/lossless-claw
+        aurotrone plugins install @martian-engineering/lossless-assistant
         ```
       </Tab>
       <Tab title="From a local path">
@@ -45,10 +45,10 @@ Aurotrone ships with a built-in `legacy` engine and uses it by default. Install 
     {
       plugins: {
         slots: {
-          contextEngine: "lossless-claw", // must match the plugin's registered engine id
+          contextEngine: "lossless-assistant", // must match the plugin's registered engine id
         },
         entries: {
-          "lossless-claw": {
+          "lossless-assistant": {
             enabled: true,
             // Plugin-specific config goes here (see the plugin's docs)
           },

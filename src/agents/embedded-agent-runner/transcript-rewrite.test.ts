@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AgentMessage } from "o/plugin-sdk/agent-core";
 import { SessionManager } from "o/plugin-sdk/agent-sessions";
 import { afterEach, describe, expect, it } from "vitest";

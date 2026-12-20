@@ -79,7 +79,7 @@ Gateway's explicit WebSocket address (for example, `ws://127.0.0.1:58636` for a
 loopback-only listener), and its matching authentication. Use the same isolated
 state and profile for the app and CLI; do not put credentials in the command line.
 
-## ClawHub catalog links (macOS)
+## AuroHub catalog links (macOS)
 
 The app accepts the same identity-only contract for all three catalog families:
 
@@ -91,7 +91,7 @@ aurotrone://templates/install?name=%40maker%2Ftravel-planner
 
 Encode the exact package name or publisher-qualified skill reference with
 `URLSearchParams`. Links open the matching review in the selected Gateway:
-plugin catalog details, the ClawHub skill review, or the published Template
+plugin catalog details, the AuroHub skill review, or the published Template
 detail page. Skill installation retains the existing agent selection. Templates
 retain the existing Labs prerequisite and Add review/consent flow; links do not
 enable Labs or create an agent.
@@ -111,7 +111,7 @@ Run the full app suite only in disposable macOS CI or a VM without operator
 credentials or a live Gateway. A test filter or temporary `HOME` is not enough:
 preferences and Keychain use system services, and AppKit/WebKit tests can open
 windows and helper processes. Local subsets need a verified OS sandbox as well
-as test-owned resources. See [native test safety](https://github.com/o/o/blob/main/contributing/platforms/mac/dev-setup.md#run-native-tests-safely).
+as test-owned resources. See [native test safety](https://github.com/aurotrone/aurotrone/blob/main/contributing/platforms/mac/dev-setup.md#run-native-tests-safely).
 
 The `macos-swift` CI job builds tests once, then runs them through
 `scripts/test-macos-native.mts`. The full suite retains default-profile behavior;
@@ -148,7 +148,7 @@ browser-Gateway completions.
 
 Native Aurotrone ID enrollment is not implemented in this build. The production
 `OnboardingOIDService` reports that limitation; it cannot report a linked
-claw or an approved device. The native views support injected service results
+assistant or an approved device. The native views support injected service results
 for design/testing. Recovery-kit saving, account sign-in, and native node/operator
 transports still need their credential-owning implementations. Node approval and
 chat approval are separate stages: the six-digit node code does not grant chat

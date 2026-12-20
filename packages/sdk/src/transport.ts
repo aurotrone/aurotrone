@@ -2,8 +2,8 @@ import {
   GatewayClient,
   type GatewayClientOptions,
   type RecoveryRequest,
-} from "@o/gateway-client";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { EventHub } from "./event-hub.js";
 import type {
   ConnectableOTransport,

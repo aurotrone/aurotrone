@@ -85,7 +85,7 @@ it.each(["missing value", "unconfigured provider"])(
     const keyRef =
       failure === "missing value"
         ? envRef("MISSING")
-        : { source: "file" as const, provider: "clawrouter_key", id: "value" };
+        : { source: "file" as const, provider: "aurorouter_key", id: "value" };
     const snapshot = await prepare(
       {
         [id]: { type: "api_key", provider: "openai", keyRef },

@@ -1,6 +1,6 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { runAgentHarnessBeforeMessageWriteHook } from "../../agents/harness/hook-helpers.js";
 import { isMemoryScribeSelection } from "../../agents/knowledge-scribe-scope.js";
 import { captureRequesterOrigin } from "../../agents/requester-origin.js";

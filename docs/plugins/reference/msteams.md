@@ -14,8 +14,8 @@ Aurotrone Microsoft Teams channel plugin for bot conversations.
 
 ## Distribution
 
-- Package: `@o/msteams`
-- Install route: npm or ClawHub: `@o/msteams`
+- Package: `@aurotrone/msteams`
+- Install route: npm or AuroHub: `@aurotrone/msteams`
 
 ## Surface
 

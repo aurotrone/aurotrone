@@ -1,6 +1,6 @@
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asRecord } from "@o/normalization-core/record-coerce";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { Type } from "typebox";
 import { findCapabilityProviderById } from "../../../packages/media-generation-core/src/capability-model-ref.js";
 import { normalizeMediaProviderId } from "../../../packages/media-understanding-common/src/provider-id.js";

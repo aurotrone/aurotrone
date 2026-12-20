@@ -1,5 +1,5 @@
-import { readAssistantStreamSegmentIdentity } from "@o/gateway-client/browser";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { readAssistantStreamSegmentIdentity } from "@aurotrone/gateway-client/browser";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { isCompleteAgentPreamble } from "../../../../src/agents/agent-activity-presentation.js";
 import { stripInlineDirectiveTagsForDelivery } from "../../../../src/utils/directive-tags.js";
 import { reconcileChatRunStartup } from "./chat-run-startup.ts";

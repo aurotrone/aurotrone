@@ -1,4 +1,4 @@
-import type * as Llm from "@o/llm-core";
+import type * as Llm from "@aurotrone/llm-core";
 import {
   PROVIDER_STATE_SCOPE,
   PROVIDER_STATE_SOURCE,

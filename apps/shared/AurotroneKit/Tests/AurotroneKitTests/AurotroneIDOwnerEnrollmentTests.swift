@@ -63,7 +63,7 @@ struct OIDOwnerEnrollmentTests {
             }
         }
 
-        var claw: OIDDiscoveryClaw {
+        var auro: OIDDiscoveryAuro {
             .init(
                 id: "0123456789abcdef0123456789abcdef", hostname: "studio-k7x2q.crabd.me", relationship: "owner",
                 role: nil, online: true)
@@ -88,7 +88,7 @@ struct OIDOwnerEnrollmentTests {
     @Test func `SAS start commitment code and handoff match the TypeScript vectors`() throws {
         let vectors = try Vectors()
         let start = try OIDOwnerEnrollmentClient.sasStart(
-            requestID: vectors.text("sas", "start", "request_id"), clawID: vectors.claw.id, keys: vectors.keys,
+            requestID: vectors.text("sas", "start", "request_id"), auroID: vectors.auro.id, keys: vectors.keys,
             label: "Example Mac", node: vectors.description)
         #expect(try start.encoded == vectors.value(["sas", "start"]).encoded)
         let attempt = try OIDSASNewDevice(
@@ -132,11 +132,11 @@ struct OIDOwnerEnrollmentTests {
         ]), signer: root)
         try Self.expectSameStatement(cert, expectedCert, type: "OwnerDeviceCert")
         let change = try OIDOwnerEnrollmentClient.addOwnerDevice(
-            clawID: vectors.claw.id, seq: 8, cert: expectedCert, nodeKey: keys.node, label: "Example Mac",
+            auroID: vectors.auro.id, seq: 8, cert: expectedCert, nodeKey: keys.node, label: "Example Mac",
             node: vectors.description, issuedAt: vectors.now)
         #expect(try change.encoded == vectors.value(["kit_enrollment", "change", "body"]).encoded)
         let revocation = try OIDOwnerDeviceActions.revocation(
-            clawID: vectors.claw.id, seq: 9, device: keys.device, issuedAt: vectors.now)
+            auroID: vectors.auro.id, seq: 9, device: keys.device, issuedAt: vectors.now)
         try Self.expectSameStatement(revocation, vectors.value(["revocation"]), type: "Revocation")
         // The TypeScript proof verifies over the bytes this port signs, and so does this port's.
         let ts = try vectors.value(["peer_key_proof", "ts"]).number()
@@ -156,13 +156,13 @@ struct OIDOwnerEnrollmentTests {
             for: input))
     }
 
-    @Test func `handoff must name this claw and this device`() throws {
+    @Test func `handoff must name this auro and this device`() throws {
         let vectors = try Vectors()
         let keys = try vectors.keys
         let response = try #require(vectors.node["response"])
         let descriptor = try #require(response.fields(["descriptor", "snapshot"])["descriptor"])
         let binding = try #require(descriptor.fields([
-            "v", "claw_id", "transport", "relay_url", "root_pub", "binding", "published_at",
+            "v", "auro_id", "transport", "relay_url", "root_pub", "binding", "published_at",
         ])["binding"])
         let cert = try OIDStatement.sign(
             "OwnerDeviceCert",
@@ -171,31 +171,31 @@ struct OIDOwnerEnrollmentTests {
         let handoff = try OIDCanonicalJSON.object([
             "root_pub": .string(vectors.text("kit", "root_pub")), "binding": binding, "cert": cert,
         ])
-        #expect(try OIDOwnerEnrollmentClient.verifyHandoff(handoff, claw: vectors.claw, keys: keys) ==
+        #expect(try OIDOwnerEnrollmentClient.verifyHandoff(handoff, auro: vectors.auro, keys: keys) ==
             vectors.text("kit", "root_fp"))
-        let elsewhere = OIDDiscoveryClaw(
-            id: vectors.claw.id, hostname: "other-k7x2q.crabd.me", relationship: "owner", role: nil, online: true)
+        let elsewhere = OIDDiscoveryAuro(
+            id: vectors.auro.id, hostname: "other-k7x2q.crabd.me", relationship: "owner", role: nil, online: true)
         #expect(throws: OIDOwnerEnrollmentError.handoffInvalid) {
-            try OIDOwnerEnrollmentClient.verifyHandoff(handoff, claw: elsewhere, keys: keys)
+            try OIDOwnerEnrollmentClient.verifyHandoff(handoff, auro: elsewhere, keys: keys)
         }
         let stranger = OIDOwnerDeviceKeys(device: keys.peer, peer: keys.device, node: nil)
         #expect(throws: OIDOwnerEnrollmentError.handoffInvalid) {
-            try OIDOwnerEnrollmentClient.verifyHandoff(handoff, claw: vectors.claw, keys: stranger)
+            try OIDOwnerEnrollmentClient.verifyHandoff(handoff, auro: vectors.auro, keys: stranger)
         }
         // A member's devices add each other without a certificate; each kind refuses the other's handoff.
-        let member = OIDDiscoveryClaw(
-            id: vectors.claw.id, hostname: vectors.claw.hostname, relationship: "member", role: "operator",
+        let member = OIDDiscoveryAuro(
+            id: vectors.auro.id, hostname: vectors.auro.hostname, relationship: "member", role: "operator",
             online: true)
         let memberHandoff = try OIDCanonicalJSON.object([
             "root_pub": .string(vectors.text("kit", "root_pub")), "binding": binding, "cert": .null,
         ])
-        #expect(try OIDOwnerEnrollmentClient.verifyHandoff(memberHandoff, claw: member, keys: keys) ==
+        #expect(try OIDOwnerEnrollmentClient.verifyHandoff(memberHandoff, auro: member, keys: keys) ==
             vectors.text("kit", "root_fp"))
         #expect(throws: OIDOwnerEnrollmentError.handoffInvalid) {
-            try OIDOwnerEnrollmentClient.verifyHandoff(handoff, claw: member, keys: keys)
+            try OIDOwnerEnrollmentClient.verifyHandoff(handoff, auro: member, keys: keys)
         }
         #expect(throws: OIDOwnerEnrollmentError.handoffInvalid) {
-            try OIDOwnerEnrollmentClient.verifyHandoff(memberHandoff, claw: vectors.claw, keys: keys)
+            try OIDOwnerEnrollmentClient.verifyHandoff(memberHandoff, auro: vectors.auro, keys: keys)
         }
     }
 
@@ -210,7 +210,7 @@ struct OIDOwnerEnrollmentTests {
             nodeStore: nodeStore, http: discovery, now: { (try? vectors.now) ?? 0 }, sleep: { _ in })
         await discovery.onRootStatement { change, discovery in
             let seq = try change.fields(["v", "type", "body", "signer", "alg", "sig"])["body"]!
-                .fields(["claw_id", "seq", "target", "issued_at"])["seq"]!.number()
+                .fields(["auro_id", "seq", "target", "issued_at"])["seq"]!.number()
             if seq == 3 {
                 // The Gateway was at 3 already: it refuses, republishes and tells this device.
                 try await discovery.publish(seq: 3, listed: false)
@@ -227,7 +227,7 @@ struct OIDOwnerEnrollmentTests {
             }
         }
         let enrolled = try await client.approveWithRecoveryKit(
-            vectors.text("kit", "text"), session: Self.session, claw: vectors.claw, keys: keys, label: "Example Mac",
+            vectors.text("kit", "text"), session: Self.session, auro: vectors.auro, keys: keys, label: "Example Mac",
             node: vectors.description)
         #expect(try enrolled.rootFingerprint == vectors.text("kit", "root_fp"))
         let changes = await discovery.rootStatements
@@ -236,7 +236,7 @@ struct OIDOwnerEnrollmentTests {
         for (change, seq) in zip(changes, [Int64(3), 4]) {
             let body = try change.fields(["v", "type", "body", "signer", "alg", "sig"])
             #expect(body["signer"] == .string(root.signingKey))
-            let fields = try #require(body["body"]).fields(["claw_id", "seq", "target", "issued_at"])
+            let fields = try #require(body["body"]).fields(["auro_id", "seq", "target", "issued_at"])
             #expect(fields["seq"] == .integer(seq))
             let target = try #require(fields["target"]).fields(["op", "cert", "node"])
             #expect(try target["node"]!.fields(["peer_key", "label", "description"])["peer_key"] ==
@@ -258,14 +258,14 @@ struct OIDOwnerEnrollmentTests {
             nodeStore: nil, http: discovery, now: { clock.withLock { $0 } })
         await #expect(throws: OIDOwnerEnrollmentError.expired) {
             try await client.approveWithRecoveryKit(
-                vectors.text("kit", "text"), session: Self.session, claw: vectors.claw,
+                vectors.text("kit", "text"), session: Self.session, auro: vectors.auro,
                 keys: vectors.keys, label: "Example Mac", node: nil)
         }
         #expect(await discovery.bound.count == 1)
         #expect(await discovery.rootStatements.isEmpty)
     }
 
-    @Test func `a kit for another claw signs nothing`() async throws {
+    @Test func `a kit for another auro signs nothing`() async throws {
         let vectors = try Vectors()
         let discovery = try Discovery(vectors: vectors)
         let deviceStore = TrustStore()
@@ -274,12 +274,12 @@ struct OIDOwnerEnrollmentTests {
             nodeStore: nil, http: discovery, now: { (try? vectors.now) ?? 0 }, sleep: { _ in })
         await #expect(throws: OIDOwnerEnrollmentError.wrongKit) {
             try await client.approveWithRecoveryKit(
-                Self.kitText(Data(repeating: 7, count: 16)), session: Self.session, claw: vectors.claw,
+                Self.kitText(Data(repeating: 7, count: 16)), session: Self.session, auro: vectors.auro,
                 keys: vectors.keys, label: "Example Mac", node: nil)
         }
         await #expect(throws: OIDOwnerEnrollmentError.kitInvalid) {
             try await client.approveWithRecoveryKit(
-                "OCK1-NOT-A-KIT", session: Self.session, claw: vectors.claw, keys: vectors.keys,
+                "OCK1-NOT-A-KIT", session: Self.session, auro: vectors.auro, keys: vectors.keys,
                 label: "Example Mac", node: nil)
         }
         #expect(await discovery.rootStatements.isEmpty)
@@ -307,7 +307,7 @@ struct OIDOwnerEnrollmentTests {
         // Undecided for the first polls, while the sealed handoff is already waiting.
         let answers = Answers(pending: 3, then: matches)
         let attempt = { try await client.approveFromDevice(
-            session: Self.session, claw: vectors.claw, keys: keys, label: "Example Mac",
+            session: Self.session, auro: vectors.auro, keys: keys, label: "Example Mac",
             node: vectors.description, onCode: { await codes.append($0) }, confirmed: { await answers.next() }) }
         if matches {
             let enrolled = try await attempt()
@@ -334,14 +334,14 @@ struct OIDOwnerEnrollmentTests {
         let client = try OIDOwnerEnrollmentClient(
             discoveryOrigin: #require(URL(string: "https://discovery.example")), deviceStore: deviceStore,
             nodeStore: nil, http: discovery, now: { (try? vectors.now) ?? 0 }, sleep: { _ in })
-        let claw = OIDDiscoveryClaw(
-            id: vectors.claw.id, hostname: vectors.claw.hostname, relationship: "member", role: "operator",
+        let auro = OIDDiscoveryAuro(
+            id: vectors.auro.id, hostname: vectors.auro.hostname, relationship: "member", role: "operator",
             online: true)
         let approver = try OIDNodeIdentity(seed: Data(repeating: 8, count: 32))
         await discovery.onEnrollment(Self.approve(
             vectors: vectors, approver: approver, cert: .null, memberRole: "operator"))
         let enrolled = try await client.approveFromDevice(
-            session: Self.session, claw: claw, keys: keys, label: "Example Mac", node: nil,
+            session: Self.session, auro: auro, keys: keys, label: "Example Mac", node: nil,
             onCode: { _ in }, confirmed: { true })
         #expect(try enrolled.rootFingerprint == vectors.text("kit", "root_fp"))
         #expect(enrolled.memberRole == "operator")
@@ -392,7 +392,7 @@ struct OIDOwnerEnrollmentTests {
                 let binding = try vectors.node["response"]!.fields(["descriptor", "snapshot"])["descriptor"]!
                     .fields([
                         "v",
-                        "claw_id",
+                        "auro_id",
                         "transport",
                         "relay_url",
                         "root_pub",
@@ -427,7 +427,7 @@ struct OIDOwnerEnrollmentTests {
         }
         await #expect(throws: OIDOwnerEnrollmentError.denied) {
             try await client.approveFromDevice(
-                session: Self.session, claw: vectors.claw, keys: vectors.keys, label: "Example Mac", node: nil,
+                session: Self.session, auro: vectors.auro, keys: vectors.keys, label: "Example Mac", node: nil,
                 onCode: { _ in }, confirmed: { nil })
         }
         #expect(await deviceStore.saved == nil)
@@ -549,7 +549,7 @@ struct OIDOwnerEnrollmentTests {
         }
     }
 
-    /// A scripted Discovery: the fixture claw's descriptor, a snapshot it re-signs with the fixture
+    /// A scripted Discovery: the fixture auro's descriptor, a snapshot it re-signs with the fixture
     /// K_gw, device mail, and hooks that play the Gateway and the approving device.
     private actor Discovery: OIDNodeEnrollmentHTTP {
         typealias RootHook = @Sendable (OIDCanonicalJSON, Discovery) async throws -> Void

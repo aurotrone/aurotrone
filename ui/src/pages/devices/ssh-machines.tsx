@@ -1,5 +1,5 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { createMemo, createSignal, createUniqueId, Show } from "solid-js";
 import type { GatewayNodesConfig } from "../../../../src/config/types.gateway.ts";
 import { formatHostForUrl } from "../../../../src/infra/net/hostname.ts";

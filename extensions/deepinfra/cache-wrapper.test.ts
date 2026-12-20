@@ -1,4 +1,4 @@
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import {
   createAssistantMessageEventStream,

@@ -1,4 +1,4 @@
-# @o/memory-wiki
+# @aurotrone/memory-wiki
 
 Persistent wiki compiler and Obsidian-friendly knowledge vault for **Aurotrone**.
 

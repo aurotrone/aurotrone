@@ -2,8 +2,8 @@ import type { BigIntStats, Stats } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { isPathInside } from "@o/fs-safe/path";
-import { resolveDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { isPathInside } from "@aurotrone/fs-safe/path";
+import { resolveDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import {
   sealBackupResourceInventory,
   describeCapturedBackupSqliteSnapshots,

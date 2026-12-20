@@ -5,9 +5,9 @@ import {
   normalizeAgentRunTimeoutPhase,
   normalizeProviderStarted,
   type AgentRunTimeoutPhase,
-} from "@o/normalization-core/agent-run-terminal-outcome";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/agent-run-terminal-outcome";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { STOPPED_RUN_TOOL_RESULT_TEXT } from "../../packages/agent-core/src/harness/session/tool-result-pairing.js";
 import { createAbortError } from "../infra/abort-signal.js";
 import { hasLifecycleErrorCode as hasAgentRunAbortCode } from "../infra/agent-lifecycle-error.js";
@@ -25,7 +25,7 @@ export {
   AGENT_RUN_RESTART_ABORT_STOP_REASON,
   AGENT_RUN_SUPERSEDED_STOP_REASON,
   isAbortedAgentStopReason,
-} from "@o/normalization-core/agent-run-terminal-outcome";
+} from "@aurotrone/normalization-core/agent-run-terminal-outcome";
 export const AGENT_RUN_RESTART_ABORT_ERROR = "agent run aborted for restart" as const;
 export const AGENT_RUN_SUPERSEDED_ERROR = "agent run superseded by a newer session writer" as const;
 

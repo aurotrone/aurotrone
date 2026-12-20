@@ -118,7 +118,7 @@ in; Aurotrone does not submit it.
 
 For setup help, use [official support](https://community.o.ai/). For
 security concerns, use
-[private security reporting](https://github.com/o/o/security/policy).
+[private security reporting](https://github.com/aurotrone/aurotrone/security/policy).
 
 ## Related
 

@@ -1,4 +1,4 @@
-import { uniqueValues } from "@o/normalization-core/string-normalization";
+import { uniqueValues } from "@aurotrone/normalization-core/string-normalization";
 import { resolveSpawnThreadBindingPlacement } from "../../channels/conversation-resolution.js";
 import { warnPluginSdkDeprecation } from "../../plugins/sdk-deprecation.js";
 import { resolveGlobalMap } from "../../shared/global-singleton.js";

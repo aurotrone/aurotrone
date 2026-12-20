@@ -73,7 +73,7 @@ Built-in acpx harness aliases (from the pinned `acpx` dependency):
 | `qoder`       | [Qoder CLI](https://docs.qoder.com/cli/acp)                                                                                |
 | `qwen`        | [Qwen Code](https://github.com/QwenLM/qwen-code)                                                                           |
 | `trae`        | [Trae CLI](https://docs.trae.cn/cli)                                                                                       |
-| `zeroclaw`    | ZeroClaw (`zeroclaw acp`)                                                                                                  |
+| `zeroauro`    | ZeroAuro (`zeroauro acp`)                                                                                                  |
 
 `factory-droid` and `factorydroid` also resolve to the built-in `droid` adapter.
 
@@ -521,11 +521,11 @@ ACPX event-stream files stay in place. Set `mode: "warn"` to keep every record.
 
 ## Plugin setup for acpx backend
 
-Packaged installs use the official `@o/acpx` runtime plugin for ACP.
+Packaged installs use the official `@aurotrone/acpx` runtime plugin for ACP.
 Install and enable it before using ACP harness sessions:
 
 ```bash
-aurotrone plugins install @o/acpx
+aurotrone plugins install @aurotrone/acpx
 aurotrone config set plugins.entries.acpx.enabled true
 ```
 
@@ -541,7 +541,7 @@ If you disabled `acpx`, denied it via `plugins.allow` / `plugins.deny`, or want
 to switch back to the packaged plugin, use the explicit package path:
 
 ```bash
-aurotrone plugins install @o/acpx
+aurotrone plugins install @aurotrone/acpx
 aurotrone config set plugins.entries.acpx.enabled true
 ```
 

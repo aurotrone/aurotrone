@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { readDirectoryIdentity } from "@o/fs-safe/advanced";
+import { readDirectoryIdentity } from "@aurotrone/fs-safe/advanced";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { unstubEnvsAndRestoreMocks } from "../test-utils/mock-cleanup.js";

@@ -81,7 +81,7 @@ function runSetupChannels(
 
 function createMSTeamsCatalogEntry(): ChannelPluginCatalogEntry {
   return makeCatalogEntry("external-chat", "External Chat", {
-    pluginId: "@o/external-chat-plugin",
+    pluginId: "@aurotrone/external-chat-plugin",
     meta: makeMeta("external-chat", "External Chat", {
       blurb: "external chat channel",
     }),
@@ -90,7 +90,7 @@ function createMSTeamsCatalogEntry(): ChannelPluginCatalogEntry {
 
 function createMSTeamsPluginRegistryEntry(params?: { includeSetupWizard?: boolean }) {
   return {
-    pluginId: "@o/external-chat-plugin",
+    pluginId: "@aurotrone/external-chat-plugin",
     source: "test",
     plugin: {
       id: "external-chat",
@@ -460,7 +460,7 @@ describe("setupChannels", () => {
         },
         plugins: {
           entries: {
-            "@o/external-chat-plugin": { enabled: true },
+            "@aurotrone/external-chat-plugin": { enabled: true },
           },
         },
       } as OConfig,
@@ -470,7 +470,7 @@ describe("setupChannels", () => {
     expect(loadChannelSetupPluginRegistrySnapshotForChannel).toHaveBeenCalledWith(
       expect.objectContaining({
         channel: "external-chat",
-        pluginId: "@o/external-chat-plugin",
+        pluginId: "@aurotrone/external-chat-plugin",
       }),
     );
     expect(multiselect).not.toHaveBeenCalled();

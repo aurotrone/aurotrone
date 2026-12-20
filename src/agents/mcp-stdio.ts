@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { redactSensitiveArgv } from "../config/redact-argv.js";
 import { toMcpEnvRecord } from "./mcp-config-shared.js";
 

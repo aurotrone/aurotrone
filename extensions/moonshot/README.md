@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Moonshot.
 ## Install
 
 ```sh
-aurotrone plugins install @o/moonshot-provider
+aurotrone plugins install @aurotrone/moonshot-provider
 ```
 
 ## Docs

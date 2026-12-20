@@ -10,7 +10,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { validateWorkloadDefinition } from "../../scripts/lib/node-cache-workload-inputs.mts";
@@ -999,9 +999,9 @@ describe("Aurotrone performance workflow", () => {
       (step) => step.name === "Download QA Lab artifacts",
     );
     const prepareIndex = publishSteps.findIndex(
-      (step) => step.name === "Prepare clawgrit report commit",
+      (step) => step.name === "Prepare aurogrit report commit",
     );
-    const pushIndex = publishSteps.findIndex((step) => step.name === "Publish to clawgrit reports");
+    const pushIndex = publishSteps.findIndex((step) => step.name === "Publish to aurogrit reports");
 
     expect(publisher?.needs).toEqual(["resolve_target", "qa_lab", "source_performance"]);
     expect(publisher?.if).toBe(
@@ -1021,7 +1021,7 @@ describe("Aurotrone performance workflow", () => {
         (step) => step.name === "Run Aurotrone source performance probes",
       ),
     ).toBe(true);
-    expect(JSON.stringify(qa_labSteps)).not.toContain("CLAWSWEEPER_APP_PRIVATE_KEY");
+    expect(JSON.stringify(qa_labSteps)).not.toContain("AUROSWEEPER_APP_PRIVATE_KEY");
     expect(artifactIndex).toBeGreaterThanOrEqual(0);
     expect(downloadIndex).toBeGreaterThan(artifactIndex);
     expect(prepareIndex).toBeGreaterThan(downloadIndex);
@@ -1056,21 +1056,21 @@ describe("Aurotrone performance workflow", () => {
 
   it("queues all report publishers targeting the same branch across lanes and runs", () => {
     expect(readWorkflow().jobs?.publish?.concurrency).toEqual({
-      group: "o-performance-publish-clawgrit-reports-main",
+      group: "o-performance-publish-aurogrit-reports-main",
       "cancel-in-progress": false,
       queue: "max",
     });
   });
 
   it("publishes reports through repository-scoped pull requests", () => {
-    const publish = findStep("Publish to clawgrit reports", "publish");
+    const publish = findStep("Publish to aurogrit reports", "publish");
     expect(publish.uses).toBe("./.github/actions/publish-generated-pr");
     expect(publish.with).toMatchObject({
-      repository: "clawgrit-reports",
+      repository: "aurogrit-reports",
       "contents-client-id": "Iv23liOECG0slfuhz093",
-      "contents-private-key": "${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}",
+      "contents-private-key": "${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}",
       "pull-request-client-id": "Iv23liOECG0slfuhz093",
-      "pull-request-private-key": "${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}",
+      "pull-request-private-key": "${{ secrets.AUROSWEEPER_APP_PRIVATE_KEY }}",
       "working-directory": "${{ steps.prepare.outputs.reports_root }}",
       "base-branch": "main",
       "head-branch":
@@ -1088,15 +1088,15 @@ describe("Aurotrone performance workflow", () => {
     const steps = [
       findStep("Resolve QA Lab artifact", "publish"),
       findStep("Download QA Lab artifacts", "publish"),
-      findStep("Prepare clawgrit report commit", "publish"),
-      findStep("Publish to clawgrit reports", "publish"),
+      findStep("Prepare aurogrit report commit", "publish"),
+      findStep("Publish to aurogrit reports", "publish"),
     ];
 
     for (const step of steps) {
       expect(step["continue-on-error"]).toBe(continuation);
     }
     for (const step of steps.filter(
-      (candidate) => candidate.run && candidate.name !== "Publish to clawgrit reports",
+      (candidate) => candidate.run && candidate.name !== "Publish to aurogrit reports",
     )) {
       expect(step.run).toContain(
         'annotation="$([[ "$REPORT_PUBLISH_REQUIRED" == "true" ]] && printf error || printf warning)"',
@@ -1110,23 +1110,23 @@ describe("Aurotrone performance workflow", () => {
     const artifact = findStep("Resolve QA Lab artifact", "publish");
     const paths = findStep("Create isolated publisher paths", "publish");
     const download = findStep("Download QA Lab artifacts", "publish");
-    const prepare = findStep("Prepare clawgrit report commit", "publish");
-    const publish = findStep("Publish to clawgrit reports", "publish");
+    const prepare = findStep("Prepare aurogrit report commit", "publish");
+    const publish = findStep("Publish to aurogrit reports", "publish");
 
-    expect(JSON.stringify(qa_labJob)).not.toContain("CLAWSWEEPER_APP_PRIVATE_KEY");
+    expect(JSON.stringify(qa_labJob)).not.toContain("AUROSWEEPER_APP_PRIVATE_KEY");
     expect(artifact.env?.GH_TOKEN).toBe("${{ github.token }}");
     expect(artifact.run).toContain("gh api --paginate");
-    expect(paths.run).toContain('mktemp -d "${RUNNER_TEMP}/clawgrit-input.XXXXXX"');
-    expect(paths.run).toContain('mktemp -d "${RUNNER_TEMP}/clawgrit-reports.XXXXXX"');
+    expect(paths.run).toContain('mktemp -d "${RUNNER_TEMP}/aurogrit-input.XXXXXX"');
+    expect(paths.run).toContain('mktemp -d "${RUNNER_TEMP}/aurogrit-reports.XXXXXX"');
     expect(download.uses).toBe(
       "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
     );
     expect(download.with?.["artifact-ids"]).toBe("${{ steps.artifact.outputs.ids }}");
     expect(download.with?.name).toBeUndefined();
     expect(download.with?.path).toBe("${{ steps.paths.outputs.input_root }}");
-    expect(JSON.stringify(artifact.env ?? {})).not.toContain("clawgrit_app_token.outputs.token");
-    expect(JSON.stringify(download.env ?? {})).not.toContain("clawgrit_app_token.outputs.token");
-    expect(JSON.stringify(prepare.env ?? {})).not.toContain("clawgrit_app_token.outputs.token");
+    expect(JSON.stringify(artifact.env ?? {})).not.toContain("aurogrit_app_token.outputs.token");
+    expect(JSON.stringify(download.env ?? {})).not.toContain("aurogrit_app_token.outputs.token");
+    expect(JSON.stringify(prepare.env ?? {})).not.toContain("aurogrit_app_token.outputs.token");
     expect(prepare.env?.TESTED_SHA).toBe("${{ needs.resolve_target.outputs.tested_sha }}");
     expect(prepare.env?.PRODUCER_ATTEMPT).toBe("${{ steps.artifact.outputs.producer_attempt }}");
     expect(prepare.env?.SOURCE_PRODUCER_ATTEMPT).toBe(
@@ -1144,7 +1144,7 @@ describe("Aurotrone performance workflow", () => {
     expect(prepare.run).toContain("contains a symlink or special file");
     expect(prepare.run).toContain("config core.hooksPath /dev/null");
     expect(prepare.run).toContain(
-      'remote add origin "https://github.com/o/clawgrit-reports.git"',
+      'remote add origin "https://github.com/o/aurogrit-reports.git"',
     );
     expect(publish.if).toContain("steps.prepare.outputs.already_published != 'true'");
     expect(readFileSync(WORKFLOW, "utf8")).not.toContain("https://x-access-token:");

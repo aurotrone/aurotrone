@@ -8,7 +8,7 @@ import { asOptionalRecord, readNonBlankString } from "o/plugin-sdk/string-coerce
 import { resolveVoiceCallStorePath } from "./src/store-path.js";
 import { stateMigrations as retiredStateMigrations } from "./state-retention-api.js";
 
-const VOICE_CALL_IDS = ["voice-call", "@o/voice-call"];
+const VOICE_CALL_IDS = ["voice-call", "@aurotrone/voice-call"];
 const SPEAKER_ALIASES = ["voice", "voiceId", "voiceName"] as const;
 const SPEAKER_KEYS = [...SPEAKER_ALIASES, "speakerVoice", "speakerVoiceId"];
 

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, onTestFinished, vi } from "vitest";
 import type { OConfig } from "../../config/types.o.js";
 import * as defaults from "../../media-understanding/defaults.js";

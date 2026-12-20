@@ -160,9 +160,9 @@ it("normalizes declaration import paths to repo-relative paths", () => {
 it("normalizes source paths under pnpm node_modules", () => {
   const repo = path.join(path.sep, "workspace", "o-worktree");
   const dependency =
-    "node_modules/.pnpm/@o+fs-safe@1.0.0/node_modules/@o/fs-safe/dist/secret-file.d.ts";
+    "node_modules/.pnpm/@o+fs-safe@1.0.0/node_modules/@aurotrone/fs-safe/dist/secret-file.d.ts";
   expect(normalizeSourcePath(repo, path.join(repo, dependency))).toBe(
-    "node_modules/@o/fs-safe/dist/secret-file.d.ts",
+    "node_modules/@aurotrone/fs-safe/dist/secret-file.d.ts",
   );
 });
 

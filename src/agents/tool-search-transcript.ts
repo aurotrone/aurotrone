@@ -1,5 +1,5 @@
 import { isProxy } from "node:util/types";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { copyInternalToolResultState } from "../../packages/agent-core/src/internal-hooks.js";
 import { markOwnedTranscriptPayload } from "../shared/transcript-payload-ownership.js";
 import { transferMcpCodeModeGuestResult } from "./mcp-content.js";

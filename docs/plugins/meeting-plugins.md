@@ -16,10 +16,10 @@ These plugins participate in meetings. They are separate from messaging channels
 
 | Platform        | Plugin                                      | Accepted meeting links                                                                                      | Installation                                         | Participation paths                                      | Platform-specific capabilities                                                                                |
 | --------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Google Meet     | [`google-meet`](/plugins/google-meet)       | `meet.google.com/...`                                                                                       | Install from npm or ClawHub; installation enables it | Local Chrome, Chrome on a paired node, or Twilio dial-in | Can create meetings through the Meet API or a signed-in browser; can read supported Meet artifacts with OAuth |
-| Microsoft Teams | [`teams-meetings`](/plugins/teams-meetings) | Work links under `teams.microsoft.com/l/meetup-join/...` and consumer links under `teams.live.com/meet/...` | Install from npm or ClawHub; installation enables it | Local Chrome or Chrome on a paired node                  | Guest join for work and consumer meetings                                                                     |
-| Slack huddles   | [`slack-huddles`](/plugins/slack-huddles)   | Slack `/huddle/<TEAM>/<CHANNEL>` or `/huddle/<CHANNEL>` links, or a channel id                              | Install from npm or ClawHub; enable explicitly       | Local Chrome or Chrome on a paired node                  | Joins active huddles as a dedicated signed-in Slack user                                                      |
-| Zoom            | [`zoom-meetings`](/plugins/zoom-meetings)   | `zoom.us/j/...` and account subdomains such as `example.zoom.us/j/...`                                      | Install from npm or ClawHub; installation enables it | Local Chrome or Chrome on a paired node                  | Guest join through the Zoom Web App                                                                           |
+| Google Meet     | [`google-meet`](/plugins/google-meet)       | `meet.google.com/...`                                                                                       | Install from npm or AuroHub; installation enables it | Local Chrome, Chrome on a paired node, or Twilio dial-in | Can create meetings through the Meet API or a signed-in browser; can read supported Meet artifacts with OAuth |
+| Microsoft Teams | [`teams-meetings`](/plugins/teams-meetings) | Work links under `teams.microsoft.com/l/meetup-join/...` and consumer links under `teams.live.com/meet/...` | Install from npm or AuroHub; installation enables it | Local Chrome or Chrome on a paired node                  | Guest join for work and consumer meetings                                                                     |
+| Slack huddles   | [`slack-huddles`](/plugins/slack-huddles)   | Slack `/huddle/<TEAM>/<CHANNEL>` or `/huddle/<CHANNEL>` links, or a channel id                              | Install from npm or AuroHub; enable explicitly       | Local Chrome or Chrome on a paired node                  | Joins active huddles as a dedicated signed-in Slack user                                                      |
+| Zoom            | [`zoom-meetings`](/plugins/zoom-meetings)   | `zoom.us/j/...` and account subdomains such as `example.zoom.us/j/...`                                      | Install from npm or AuroHub; installation enables it | Local Chrome or Chrome on a paired node                  | Guest join through the Zoom Web App                                                                           |
 
 Choose Google Meet when you need meeting creation, Google API artifacts, or a Twilio phone path. Choose Teams or Zoom for direct browser guest participation on those platforms. The Teams and Zoom plugins do not create meetings, dial in, call the vendor API, or capture audio/video recordings.
 
@@ -204,11 +204,11 @@ by default after installation. Slack huddles requires explicit enablement after
 setting up its dedicated user account:
 
 ```bash
-aurotrone plugins install @o/google-meet
-aurotrone plugins install @o/teams-meetings
-aurotrone plugins install @o/slack-huddles
+aurotrone plugins install @aurotrone/google-meet
+aurotrone plugins install @aurotrone/teams-meetings
+aurotrone plugins install @aurotrone/slack-huddles
 aurotrone plugins enable slack-huddles
-aurotrone plugins install @o/zoom-meetings
+aurotrone plugins install @aurotrone/zoom-meetings
 ```
 
 Disable any meeting plugin you do not use:

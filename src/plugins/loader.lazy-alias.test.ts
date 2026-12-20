@@ -149,7 +149,7 @@ describe("native plugin alias preparation", () => {
     fs.symlinkSync(f.entry, parent);
     installResolver(f);
     const requirePlugin = createRequire(parent);
-    const specifier = "@o/plugin-sdk/used";
+    const specifier = "@aurotrone/plugin-sdk/used";
     expect(requirePlugin.resolve(specifier)).toBe(f.used);
     fs.unlinkSync(parent);
     fs.symlinkSync(outside.entry, parent);
@@ -235,11 +235,11 @@ describe("native plugin alias preparation", () => {
   it("loads a workspace alias without reading unrelated SDK artifacts", () => {
     const f = fixture();
     f.write("dist/retry/index.js", 'export const value = "family";');
-    f.json("extensions/fixture-owner/package.json", { name: "@o/fixture-owner" });
+    f.json("extensions/fixture-owner/package.json", { name: "@aurotrone/fixture-owner" });
     f.write("extensions/fixture-owner/diagnostic-api.ts", 'export const value = "source";');
     const entry = f.write(
       "dist/extensions/demo/family.cjs",
-      'module.exports = require("@o/retry");',
+      'module.exports = require("@aurotrone/retry");',
     );
     const read = vi.spyOn(fs, "readFileSync");
     const load = f.loader();
@@ -254,9 +254,9 @@ describe("native plugin alias preparation", () => {
     const read = vi.spyOn(fs, "readFileSync");
     const metadata = f.metadata();
     expect(metadata.load("node:path")).toHaveProperty("join");
-    expect(() => metadata.load("@o/plugin-sdk-other/used")).toThrow();
-    expect(() => metadata.load("@o/not-a-workspace/used")).toThrow();
-    expect(() => createRequire(outside.entry).resolve("@o/plugin-sdk/used")).toThrow();
+    expect(() => metadata.load("@aurotrone/plugin-sdk-other/used")).toThrow();
+    expect(() => metadata.load("@aurotrone/not-a-workspace/used")).toThrow();
+    expect(() => createRequire(outside.entry).resolve("@aurotrone/plugin-sdk/used")).toThrow();
     for (const relative of ["./plain.js", "./plugin-sdk/unused.js"]) {
       const target = writeFile(
         path.join(path.dirname(f.entry), relative),
@@ -307,11 +307,11 @@ describe("native plugin alias preparation", () => {
     f.privateSdk("qa-runtime");
     const metadata = f.metadata();
     vi.stubEnv("AUROTRONE_ENABLE_PRIVATE_QA_CLI", "1");
-    expect(() => metadata.load("@o/plugin-sdk/qa-runtime")).toThrow();
-    await expect(metadata.loadEsm("@o/plugin-sdk/qa-runtime")).rejects.toThrow();
+    expect(() => metadata.load("@aurotrone/plugin-sdk/qa-runtime")).toThrow();
+    await expect(metadata.loadEsm("@aurotrone/plugin-sdk/qa-runtime")).rejects.toThrow();
     installOPluginSdkNativeResolver({ pluginModulePath: f.entry, devSourceRoot: f.root });
-    expect(metadata.load("@o/plugin-sdk/qa-runtime")).toMatchObject({ privateValue: true });
-    await expect(metadata.loadEsm("@o/plugin-sdk/qa-runtime")).resolves.toMatchObject({
+    expect(metadata.load("@aurotrone/plugin-sdk/qa-runtime")).toMatchObject({ privateValue: true });
+    await expect(metadata.loadEsm("@aurotrone/plugin-sdk/qa-runtime")).resolves.toMatchObject({
       privateValue: true,
     });
   });
@@ -322,17 +322,17 @@ describe("native plugin alias preparation", () => {
     const external = f.write("external/index.cjs", "module.exports = {};");
     f.json("external/package.json", { name: "external-fixture" });
     installOPluginSdkNativeResolver({ pluginModulePath: f.entry, devSourceRoot: f.root });
-    expect(createRequire(f.entry)("@o/plugin-sdk/demoted-helper")).toMatchObject({
+    expect(createRequire(f.entry)("@aurotrone/plugin-sdk/demoted-helper")).toMatchObject({
       privateValue: true,
     });
     installOPluginSdkNativeResolver({ pluginModulePath: external, devSourceRoot: f.root });
-    expect(() => createRequire(external).resolve("@o/plugin-sdk/demoted-helper")).toThrow();
+    expect(() => createRequire(external).resolve("@aurotrone/plugin-sdk/demoted-helper")).toThrow();
   });
 
   it("captures private owner denial before a package rename", () => {
     const f = fixture();
     vi.stubEnv("AUROTRONE_ENABLE_PRIVATE_QA_CLI", "0");
-    const packageName = "@o/llama-cpp-provider";
+    const packageName = "@aurotrone/llama-cpp-provider";
     const packageRoot = path.join(f.root, "node_modules", packageName);
     const manifest = writeJson(packageRoot, "package.json", { name: "external-fixture" });
     const entry = writeFile(path.join(packageRoot, "index.cjs"), "module.exports = {};");
@@ -340,7 +340,7 @@ describe("native plugin alias preparation", () => {
     installOPluginSdkNativeResolver({ pluginModulePath: entry, devSourceRoot: f.root });
     fs.writeFileSync(manifest, JSON.stringify({ name: packageName }));
     const resolve = () =>
-      createRequire(entry).resolve("@o/plugin-sdk/ssrf-runtime-internal");
+      createRequire(entry).resolve("@aurotrone/plugin-sdk/ssrf-runtime-internal");
     expect(resolve).toThrow();
   });
 
@@ -352,7 +352,7 @@ describe("native plugin alias preparation", () => {
     fs.writeFileSync(a.used, 'export { value } from "./missing.js";');
     const entry = a.write(
       "extensions/demo/transform.ts",
-      'import { value } from "@o/plugin-sdk/used"; export const marker: string = value;',
+      'import { value } from "@aurotrone/plugin-sdk/used"; export const marker: string = value;',
     );
     const read = vi.spyOn(fs, "readFileSync");
     const loader = getCachedPluginModuleLoader({
@@ -390,7 +390,7 @@ describe("native plugin alias preparation", () => {
       api.registerCli(({ program }) => program.command("late").action(async () => {
         const results = await Promise.allSettled([
           Promise.resolve().then(() => require("o/plugin-sdk/used")),
-          import("@o/plugin-sdk/unused.js"),
+          import("@aurotrone/plugin-sdk/unused.js"),
         ]);
         require("node:fs").writeFileSync(${JSON.stringify(observed)}, JSON.stringify(results.map(result =>
           result.status === "fulfilled" ? result.value.value : { error: result.reason.code, message: result.reason.message }

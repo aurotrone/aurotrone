@@ -48,7 +48,7 @@ import { createWorkerSessionPlacementStore } from "./worker-environments/placeme
 import { seedAttachedPlacementEnvironment } from "./worker-environments/placement-test-fixtures.js";
 
 const mocks = githubPublicationTestMocks();
-const PULL_URL = "https://github.com/o/o/pull/125200";
+const PULL_URL = "https://github.com/aurotrone/aurotrone/pull/125200";
 const POST_PULL =
   "gh api --hostname github.com --method POST repos/o/o/pulls --input -";
 const SHOW_HEAD = "git show -s --no-show-signature --format=%H%n%T%n%P%n%B HEAD";
@@ -118,7 +118,7 @@ async function loadSessionRuntime() {
 }
 
 const publishedResult = (requestId: string) => ({
-  publisher: { source: "system-configured", accountId: 42, login: "roboclaw-bot" },
+  publisher: { source: "system-configured", accountId: 42, login: "roboauro-bot" },
   requestId,
   status: "published",
   url: PULL_URL,
@@ -180,10 +180,10 @@ describe("Gateway GitHub publication", () => {
 
     const first = await coordinator.requestForSessionV2({ ...request, requester });
     expect(first).toEqual(publishedResult(expect.any(String)));
-    expect(commands.some((argv) => argv.includes("https://github.com/o/o.git"))).toBe(
+    expect(commands.some((argv) => argv.includes("https://github.com/aurotrone/aurotrone.git"))).toBe(
       true,
     );
-    expect(commands.some((argv) => argv.some((arg) => arg.includes("roboclaw-token")))).toBe(false);
+    expect(commands.some((argv) => argv.some((arg) => arg.includes("roboauro-token")))).toBe(false);
     for (const argv of commandMatchesAny("read-tree", "add", "reset")) {
       expect(argv).toContain("core.fsmonitor=false");
     }
@@ -232,17 +232,17 @@ describe("Gateway GitHub publication", () => {
     "reuses the open pull request for the %s branch",
     async (scenario) => {
       const fork = scenario === "fork head";
-      const resultUrl = "https://github.com/o/o/pull/125201";
+      const resultUrl = "https://github.com/aurotrone/aurotrone/pull/125201";
       if (fork) {
         mocks.resolveRepository.mockResolvedValue({
           ...repository,
-          originUrl: "git@github.com:roboclaw-bot/o.git",
+          originUrl: "git@github.com:roboauro-bot/o.git",
         });
       }
       overrideCommands((command) => {
         if (
           fork &&
-          command.startsWith("gh api --hostname github.com repos/roboclaw-bot/o --jq")
+          command.startsWith("gh api --hostname github.com repos/roboauro-bot/o --jq")
         ) {
           return commandResult(
             '{"fork":true,"default_branch":"main","parent":{"name":"aurotrone","default_branch":"main","owner":{"login":"aurotrone"}}}\n',
@@ -260,7 +260,7 @@ describe("Gateway GitHub publication", () => {
         url: resultUrl,
       });
       expect(commandMatchesAny("POST")).toEqual([]);
-      const owner = fork ? "roboclaw-bot" : "aurotrone";
+      const owner = fork ? "roboauro-bot" : "aurotrone";
       expect(
         commands.some((argv) =>
           argv.some(
@@ -423,7 +423,7 @@ describe("Gateway GitHub publication", () => {
       const message =
         "Resume the publication\n\nCo-authored-by: alice <7+alice@users.noreply.github.com>\n" +
         (phase === "empty marker"
-          ? "Signed-off-by: roboclaw-bot <42+roboclaw-bot@users.noreply.github.com>\n"
+          ? "Signed-off-by: roboauro-bot <42+roboauro-bot@users.noreply.github.com>\n"
           : "") +
         `O-Publication: ${requestId}\n`;
       overrideCommands((command, argv) => {

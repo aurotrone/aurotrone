@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { createOpenAIResponsesTransportStreamFn } from "@o/ai/transports";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { createOpenAIResponsesTransportStreamFn } from "@aurotrone/ai/transports";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { createAssistantMessageEventStream } from "o/plugin-sdk/llm";
 import { afterEach, expect, it, vi } from "vitest";

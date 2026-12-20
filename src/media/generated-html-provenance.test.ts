@@ -1,7 +1,7 @@
 import fs, { lstat as mediaLstat, realpath as mediaRealpath } from "node:fs/promises";
 import path from "node:path";
 import { deserialize } from "node:v8";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   awaitGateBeforeSettlement as awaitGate,

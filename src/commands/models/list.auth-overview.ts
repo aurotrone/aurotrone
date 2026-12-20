@@ -1,8 +1,8 @@
-import { normalizeProviderIdForAuth } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderIdForAuth } from "@aurotrone/model-catalog-core/provider-id";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { colorize, theme } from "../../../packages/terminal-core/src/theme.js";
 import {
   formatOAuthSignInDeadline,

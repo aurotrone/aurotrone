@@ -2,7 +2,7 @@ import type {
   TranscriptSessionSummary,
   TranscriptsGetResult,
   TranscriptsStatusResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 
 export const meetingEntry = {
   selector: "2026-08-27/design-review",

@@ -2,9 +2,9 @@ import fs from "node:fs/promises";
 import {
   resolveAcpSessionCwd,
   resolveAcpThreadSessionDetailLines,
-} from "@o/acp-core/runtime/session-identifiers";
-import type { AcpRuntimeSessionMode } from "@o/acp-core/runtime/types";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/acp-core/runtime/session-identifiers";
+import type { AcpRuntimeSessionMode } from "@aurotrone/acp-core/runtime/types";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { getAcpSessionManager } from "../../../acp/control-plane/manager.js";
 import type { AcpInitializeSessionInput } from "../../../acp/control-plane/manager.types.js";
 import { formatThinkingLevels } from "../../../auto-reply/thinking.js";

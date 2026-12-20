@@ -17,7 +17,7 @@ vi.mock("node:child_process", async (original) => ({
   ...(await original<typeof import("node:child_process")>()),
   spawn: native.spawn,
 }));
-vi.mock("@o/proc-safe/windows-job", () => ({
+vi.mock("@aurotrone/proc-safe/windows-job", () => ({
   isSupported: () => native.bindingAvailable,
   WindowsJob: {
     create: () => {

@@ -2,8 +2,8 @@ import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core";
-import * as processIdentity from "@o/proc-safe/identity";
+import { expectDefined } from "@aurotrone/normalization-core";
+import * as processIdentity from "@aurotrone/proc-safe/identity";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { installPrivateUpdateHandoffWorker } from "../../../test/helpers/private-update-handoff-store.js";
 import * as serviceMembership from "../../daemon/service-process-membership.js";
@@ -31,8 +31,8 @@ import { completeUpdateCommandRun } from "./update-command-run.js";
 
 const UPDATE_HANDOFF_IN_PROGRESS_EXIT_CODE = 75;
 
-vi.mock("@o/proc-safe/identity", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/identity")>()),
+vi.mock("@aurotrone/proc-safe/identity", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/identity")>()),
 }));
 
 const tempDirs = createTrackedTempDirs();

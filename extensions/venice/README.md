@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Venice.
 ## Install
 
 ```sh
-aurotrone plugins install @o/venice-provider
+aurotrone plugins install @aurotrone/venice-provider
 ```
 
 ## Docs

@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveAuthProfileOrder } from "../agents/auth-profiles/order.js";
 import { loadAuthProfileStoreWithoutExternalProfilesAsync } from "../agents/auth-profiles/store-runtime.js";
 import { readCodexCliActiveApiKey } from "../agents/cli-credentials.js";
@@ -40,7 +40,7 @@ const acceptAutomaticCodexCapabilities: PluginCapabilityConsentHandler = async (
     source?.kind !== "npm" ||
     !isTrustedOfficialPluginInstallRecord({
       pluginId: "codex",
-      packageName: "@o/codex",
+      packageName: "@aurotrone/codex",
       record: {
         source: "npm",
         spec: source.spec,

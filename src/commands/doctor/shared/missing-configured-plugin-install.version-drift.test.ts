@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, expect, it, vi } from "vitest";
 import type { OConfig } from "../../../config/types.js";
 import type { PluginInstallRecord } from "../../../config/types.plugins.js";
@@ -65,8 +65,8 @@ const oldVersion = "2026.9.3";
 const coreVersion = "2026.9.5";
 const packageRuntime = { extensions: ["./index.js"] };
 const defaultPackages: Record<string, string> = {
-  discord: "@o/discord",
-  exa: "@o/exa-plugin",
+  discord: "@aurotrone/discord",
+  exa: "@aurotrone/exa-plugin",
   community: "@example/community",
 };
 const registryUnavailable = {
@@ -177,7 +177,7 @@ it.each([true, false])(
   "converges the app-owned post-core cohort or reports pending repair (available=%s)",
   async (available) => {
     const { cfg, env, records } = createDriftedInstalls({
-      packages: { discord: "@o/discord" },
+      packages: { discord: "@aurotrone/discord" },
     });
     if (!available) {
       mocks.resolveNpmSpecMetadata.mockResolvedValue(registryUnavailable);
@@ -216,14 +216,14 @@ it.each([true, false])(
 );
 
 it.each([
-  ["codex", "@o/codex", coreVersion, oldVersion, coreVersion, "stable", true],
-  ["codex", "@o/codex@next", coreVersion, "2026.9.6", "2026.9.6", "extended-stable", true],
-  ["codex", "@o/codex@latest", "2026.9.5-1", "2026.9.5-2", coreVersion, "stable", true],
-  ["discord", "@o/discord@2026.9.6", coreVersion, "2026.9.6", "2026.9.6", "stable", false],
+  ["codex", "@aurotrone/codex", coreVersion, oldVersion, coreVersion, "stable", true],
+  ["codex", "@aurotrone/codex@next", coreVersion, "2026.9.6", "2026.9.6", "extended-stable", true],
+  ["codex", "@aurotrone/codex@latest", "2026.9.5-1", "2026.9.5-2", coreVersion, "stable", true],
+  ["discord", "@aurotrone/discord@2026.9.6", coreVersion, "2026.9.6", "2026.9.6", "stable", false],
 ] as const)(
   "preserves %s selector %s at host %s (installed=%s, target=%s, channel=%s, incomplete=%s)",
   async (pluginId, spec, hostVersion, installedVersion, expectedVersion, channel, incomplete) => {
-    const packageName = `@o/${pluginId}`;
+    const packageName = `@aurotrone/${pluginId}`;
     const { cfg, records, repair } = createDriftedInstalls({
       hostVersion,
       installedVersion,
@@ -259,7 +259,7 @@ it.each([false, true])(
     const { records, repair, driftIds } = createDriftedInstalls({ hostVersion });
     if (unavailable) {
       mocks.resolveNpmSpecMetadata.mockImplementation(async ({ spec }: { spec: string }) =>
-        spec.startsWith("@o/discord")
+        spec.startsWith("@aurotrone/discord")
           ? registryUnavailable
           : { ok: true, metadata: npmTarget(spec) },
       );
@@ -275,7 +275,7 @@ it.each([false, true])(
     if (unavailable) {
       expect(result.records.discord).toEqual(records.discord);
       expect(result.warnings.join("\n")).toContain("ECONNREFUSED registry unreachable");
-      expect(result.warnings.join("\n")).toContain("@o/discord@2026.9.5");
+      expect(result.warnings.join("\n")).toContain("@aurotrone/discord@2026.9.5");
       expect(onWarning).toHaveBeenCalledWith(
         expect.objectContaining({ message: expect.stringContaining("ECONNREFUSED") }),
       );
@@ -284,8 +284,8 @@ it.each([false, true])(
       expect(result.warnings).toEqual([]);
     }
     expect(mocks.installPluginFromNpmSpec.mock.calls.map(([request]) => request.spec)).toEqual([
-      ...(unavailable ? [] : [`@o/discord@${hostVersion}`]),
-      `@o/exa-plugin@${hostVersion}`,
+      ...(unavailable ? [] : [`@aurotrone/discord@${hostVersion}`]),
+      `@aurotrone/exa-plugin@${hostVersion}`,
     ]);
     expect(driftIds(result.records, hostVersion)).toEqual(unavailable ? ["discord"] : []);
   },
@@ -293,7 +293,7 @@ it.each([false, true])(
 
 it.each(["core swap", "legacy id"])("retains installs for %s", async (reason) => {
   const { env, records, repair } = createDriftedInstalls(
-    reason === "legacy id" ? { packages: { "fish-audio": "@o/fish-audio-speech" } } : {},
+    reason === "legacy id" ? { packages: { "fish-audio": "@aurotrone/fish-audio-speech" } } : {},
   );
 
   if (reason === "core swap") {
@@ -307,7 +307,7 @@ it.each(["core swap", "legacy id"])("retains installs for %s", async (reason) =>
   expect(result.records).toEqual(records);
   expect(result.warnings).toEqual(
     reason === "legacy id"
-      ? [expect.stringContaining("aurotrone plugins update @o/fish-audio-speech@2026.9.5")]
+      ? [expect.stringContaining("aurotrone plugins update @aurotrone/fish-audio-speech@2026.9.5")]
       : [],
   );
   expect(mocks.installPluginFromNpmSpec).not.toHaveBeenCalled();

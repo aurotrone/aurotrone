@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { createRouter, definePage } from "@o/uirouter";
+import { createRouter, definePage } from "@aurotrone/uirouter";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import type { GatewayBrowserClient } from "../api/gateway.ts";
@@ -760,7 +760,7 @@ describe("personal navigation rail", () => {
     const { sidebar, dom } = await fixture({}, TWO_AGENTS);
     const agent = dom.query<HTMLButtonElement>(".sidebar-rail .sidebar-agent-card__main");
     expect(agent).not.toBeNull();
-    expect(agent?.getAttribute("aria-label")).toContain("Molty");
+    expect(agent?.getAttribute("aria-label")).toContain("Auro");
     await openAgentMenu(sidebar);
     expect(
       dom.present(".sidebar-agent-menu", '[data-value="agent:research"]', ".sidebar-brand"),

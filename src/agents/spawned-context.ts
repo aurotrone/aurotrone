@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { ThinkLevel } from "../auto-reply/thinking.shared.js";
 import type { OConfig } from "../config/types.o.js";
 import { normalizeAgentId, parseAgentSessionKey } from "../routing/session-key.js";

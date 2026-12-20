@@ -26,7 +26,7 @@ function requireCompleteCodexSupervisionToolSet(tools: readonly AnyAgentTool[]):
     return;
   }
   throw new Error(
-    `Codex supervision MCP could not load the official @o/codex plugin tools (missing: ${missing.join(", ") || "none"}). Install or update @o/codex, then enable Codex supervision.`,
+    `Codex supervision MCP could not load the official @aurotrone/codex plugin tools (missing: ${missing.join(", ") || "none"}). Install or update @aurotrone/codex, then enable Codex supervision.`,
   );
 }
 

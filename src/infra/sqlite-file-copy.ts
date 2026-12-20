@@ -1,7 +1,7 @@
 import type { BigIntStats } from "node:fs";
 import path from "node:path";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
-import type { RootCopyPublicationReceipt } from "@o/fs-safe/root";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
+import type { RootCopyPublicationReceipt } from "@aurotrone/fs-safe/root";
 import { FsSafeError, root } from "./fs-safe.js";
 
 export async function copySqliteFile(

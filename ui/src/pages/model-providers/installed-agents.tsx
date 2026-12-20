@@ -1,4 +1,4 @@
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createDeferred } from "@solidjs/signals";
 import type { JSX } from "@solidjs/web";
 import {

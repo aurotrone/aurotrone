@@ -266,7 +266,7 @@ export async function startGatewaySidecars(params: {
         const [{ getAcpSessionManager }, { ACP_SESSION_IDENTITY_RENDERER_VERSION }] =
           await Promise.all([
             import("../acp/control-plane/manager.js"),
-            import("@o/acp-core/runtime/session-identifiers"),
+            import("@aurotrone/acp-core/runtime/session-identifiers"),
           ]);
         if (params.shouldCreatePostReadySidecars?.() === false) {
           return;

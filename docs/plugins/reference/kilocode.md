@@ -14,8 +14,8 @@ Adds Kilocode model provider support to O.
 
 ## Distribution
 
-- Package: `@o/kilocode-provider`
-- Install route: npm or ClawHub: `@o/kilocode-provider`
+- Package: `@aurotrone/kilocode-provider`
+- Install route: npm or AuroHub: `@aurotrone/kilocode-provider`
 
 ## Surface
 

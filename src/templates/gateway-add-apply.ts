@@ -16,7 +16,7 @@ import {
 } from "./add-stateless.js";
 import { TemplateAddMutationError } from "./add.js";
 import { assertTemplatesEnabled } from "./availability.js";
-import { prefetchClawHubSource, type PrefetchedClawHubSource } from "./clawhub-source.js";
+import { prefetchAuroHubSource, type PrefetchedAuroHubSource } from "./aurohub-source.js";
 import { digestTemplateValue } from "./digest.js";
 import { createTemplateAgentFromChat, selectChatTemplateAgentId } from "./gateway-add-chat.js";
 import {
@@ -87,13 +87,13 @@ export async function applyTemplateAddForGateway(
         : {}),
     };
   };
-  let prefetched: PrefetchedClawHubSource | undefined;
+  let prefetched: PrefetchedAuroHubSource | undefined;
   try {
     if (input.mode === "chat" && !input.resume && input.prepareAgentChat) {
-      prefetched = prefetchClawHubSource({
+      prefetched = prefetchAuroHubSource({
         coordinate: input.source,
         mode: "apply",
-        ...(input.acknowledgeClawHubRisk ? { acknowledgeClawHubRisk: true } : {}),
+        ...(input.acknowledgeAuroHubRisk ? { acknowledgeAuroHubRisk: true } : {}),
         ...(input.baseUrl ? { baseUrl: input.baseUrl } : {}),
         ...(input.token ? { token: input.token } : {}),
         ...(input.timeoutMs ? { timeoutMs: input.timeoutMs } : {}),
@@ -268,7 +268,7 @@ export async function applyTemplateAddForGateway(
       coordinate: input.source,
       onStage: input.onStage,
       mode: "apply",
-      ...(input.acknowledgeClawHubRisk ? { acknowledgeClawHubRisk: true } : {}),
+      ...(input.acknowledgeAuroHubRisk ? { acknowledgeAuroHubRisk: true } : {}),
       ...(input.baseUrl ? { baseUrl: input.baseUrl } : {}),
       ...(input.token ? { token: input.token } : {}),
       ...(input.timeoutMs ? { timeoutMs: input.timeoutMs } : {}),
@@ -311,7 +311,7 @@ export async function applyTemplateAddForGateway(
             }
             if (initialPlan.blockers.some((blocker) => blocker.code === "skill_preflight_failed")) {
               throw new TemplateGatewayPlanBlockedError(
-                "A required skill is unavailable from ClawHub. The publisher must fix this Template before it can be added.",
+                "A required skill is unavailable from AuroHub. The publisher must fix this Template before it can be added.",
               );
             }
             if (initialProjection.blockers.length > 0 || initialPlan.blockers.length > 0) {

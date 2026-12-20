@@ -57,7 +57,7 @@ function compileFixture(root: string, entry: string[], options: Parameters<typeo
     dts: false,
     clean: false,
     treeshake: false,
-    deps: { neverBundle: ["acorn", "pako", "libdeflate", "@o/fs-safe"] },
+    deps: { neverBundle: ["acorn", "pako", "libdeflate", "@aurotrone/fs-safe"] },
     outExtensions: () => ({ js: ".js" }),
     outputOptions: { entryFileNames: "[name].js", chunkFileNames: "[name].js" },
     logLevel: "silent",
@@ -975,7 +975,7 @@ export default {
           return [name, `link:${owner ? "../" : ""}${vendor}`] as const;
         }),
       );
-    const rootTools = toolLinks("", ["acorn", "tsx", "@o/fs-safe", "pako", "tar", "yaml"]);
+    const rootTools = toolLinks("", ["acorn", "tsx", "@aurotrone/fs-safe", "pako", "tar", "yaml"]);
     const rootManifest = (version: string, dependencies: Record<string, string> = {}) =>
       manifest("package.json", {
         name: "ui-budget-proof",
@@ -1258,13 +1258,13 @@ fs.writeFileSync(path.join(output, "dist/control-ui/index.js"), "native presente
     {},
     async (repo) => {
       const nativeManifest = JSON.parse(
-        fs.readFileSync(repo.at("node_modules/@o/fs-safe/package.json"), "utf8"),
+        fs.readFileSync(repo.at("node_modules/@aurotrone/fs-safe/package.json"), "utf8"),
       ) as { optionalDependencies: Record<string, string> };
       const bytes = Buffer.from("pinned native archive fixture");
       const integrity = `sha512-${createHash("sha512").update(bytes).digest("base64")}`;
       const digest = createHash("sha256").update(integrity).digest("hex");
       const pins = ["darwin-arm64", "darwin-x64"].map((target) => {
-        const name = `@o/fs-safe-${target}`;
+        const name = `@aurotrone/fs-safe-${target}`;
         const version = nativeManifest.optionalDependencies[name];
         if (!version) {
           throw new Error(`Missing native archive pin: ${name}`);
@@ -1354,8 +1354,8 @@ if (JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version
     {},
     async (repo) => {
       const manifest = JSON.parse(fs.readFileSync(repo.at("package.json"), "utf8"));
-      const nativeDependency = manifest.dependencies["@o/fs-safe"];
-      delete manifest.dependencies["@o/fs-safe"];
+      const nativeDependency = manifest.dependencies["@aurotrone/fs-safe"];
+      delete manifest.dependencies["@aurotrone/fs-safe"];
       repo.write("package.json", JSON.stringify(manifest));
       await repo.install();
       const preparation = fs.readFileSync(repo.at("scripts/build-all.mts"), "utf8");
@@ -1364,15 +1364,15 @@ if (JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version
         preparation.replace(
           'const root = path.resolve(import.meta.dirname, "..");',
           `const root = path.resolve(import.meta.dirname, "..");
-if (JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version === "1.0.1" && fs.existsSync(path.join(root, "node_modules/@o/fs-safe/package.json"))) throw new Error("historical native package unexpectedly installed");`,
+if (JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version === "1.0.1" && fs.existsSync(path.join(root, "node_modules/@aurotrone/fs-safe/package.json"))) throw new Error("historical native package unexpectedly installed");`,
         ),
       );
       const base = await repo.commit("historical source without native package");
-      manifest.dependencies["@o/fs-safe"] = nativeDependency;
+      manifest.dependencies["@aurotrone/fs-safe"] = nativeDependency;
       repo.write("package.json", JSON.stringify({ ...manifest, version: "1.0.2" }));
       await repo.install();
       await repo.commit("candidate retains its required native package");
-      expect(fs.existsSync(repo.at("node_modules/@o/fs-safe/package.json"))).toBe(true);
+      expect(fs.existsSync(repo.at("node_modules/@aurotrone/fs-safe/package.json"))).toBe(true);
       const { output } = await repo.runComparison(base, 0);
       expect(output).not.toContain("absolute budgets without a differential comparison");
       expect(repo.readIdentityEvents()).toMatchObject([

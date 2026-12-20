@@ -35,7 +35,7 @@ const REQUIRED_AI_RUNTIME_ENTRIES = [
   { subpath: "internal/runtime", whenExported: false },
   { subpath: "internal/tool-schema", whenExported: true },
 ].map(({ subpath, whenExported }) => ({
-  specifier: subpath ? `@o/ai/${subpath}` : "@o/ai",
+  specifier: subpath ? `@aurotrone/ai/${subpath}` : "@aurotrone/ai",
   entry: `dist/${subpath || "index"}.mjs`,
   whenExported: whenExported ? `./${subpath}` : undefined,
 }));
@@ -172,7 +172,7 @@ export function collectBundledDependencyErrors({
     required.set(PATCHED_CIAO_NAME, patchedRuntime);
   }
   if (requireBundledWorkspaceDeps) {
-    required.set("@o/ai", "it is private to the Aurotrone workspace");
+    required.set("@aurotrone/ai", "it is private to the Aurotrone workspace");
   }
   const names = new Set(bundledDependencies);
   for (const [name, reason] of required) {
@@ -225,7 +225,7 @@ export function collectBundledDependencyErrors({
       errors.push(
         ...collectPatchedMcpErrors(bundled, manifest, dependencies[name], packageJson.version),
       );
-    } else if (name === "@o/ai") {
+    } else if (name === "@aurotrone/ai") {
       errors.push(...collectBundledAiRuntimeErrors(bundled, manifest));
     }
   }

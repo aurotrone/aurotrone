@@ -659,7 +659,7 @@ describe("workspace Skill lifecycle", () => {
   });
 
   it("installs, tracks, updates and removes paired-host Skills", async () => {
-    f.nodePolicy.allowWritePaths.push(`${f.remote}/.clawhub/**`, `${f.remote}/.clawdhub/**`);
+    f.nodePolicy.allowWritePaths.push(`${f.remote}/.aurohub/**`, `${f.remote}/.aurodhub/**`);
     let publicationsBeforeRevocation = 0;
     let current = true;
     f.openDuplex = createTransport(f.api, f.remote, undefined, (bytes) => {
@@ -673,7 +673,7 @@ describe("workspace Skill lifecycle", () => {
     });
     const access = await f.start();
     const apply = access.applySkillRoot!;
-    const tracking = access.clawHubSkills!;
+    const tracking = access.auroHubSkills!;
     const identity = { workspaceDir: f.local, slug };
     const targetDir = remote("skills", slug);
     const skillFile = path.join(targetDir, "SKILL.md");
@@ -712,8 +712,8 @@ describe("workspace Skill lifecycle", () => {
       JSON.parse(await textFile(path.join(targetDir, ".aurotrone/source-origin.json"))),
     ).toMatchObject({ slug });
     const record = async (version: string) => {
-      const files = await tracking.readInstalledClawHubSkillFiles({ skillDir: targetDir });
-      await tracking.recordClawHubSkillInstall({
+      const files = await tracking.readInstalledAuroHubSkillFiles({ skillDir: targetDir });
+      await tracking.recordAuroHubSkillInstall({
         workspaceDir: f.local,
         skillDir: targetDir,
         origin: {
@@ -727,7 +727,7 @@ describe("workspace Skill lifecycle", () => {
       });
     };
     await record("1.0.0");
-    const verify = () => tracking.resolveClawHubSkillVerificationTarget(identity);
+    const verify = () => tracking.resolveAuroHubSkillVerificationTarget(identity);
     f.nodePolicy.denyPaths = [targetDir];
     await expect(verify()).rejects.toThrow("POLICY_DENIED");
     delete f.nodePolicy.denyPaths;
@@ -738,7 +738,7 @@ describe("workspace Skill lifecycle", () => {
     await fs.unlink(targetDir);
     await fs.rename(moved, targetDir);
 
-    expect((await tracking.readClawHubSkillsLockfile(f.local)).skills[slug]?.version).toBe("1.0.0");
+    expect((await tracking.readAuroHubSkillsLockfile(f.local)).skills[slug]?.version).toBe("1.0.0");
     expect(
       (await access.loadSkills!(workspaceSkillRequest(f.local))).entries.some(
         (entry) => entry.skill.name === slug,
@@ -756,7 +756,7 @@ describe("workspace Skill lifecycle", () => {
     const update = {
       ...install,
       mode: "update" as const,
-      expectedClawHubState: guard.plan,
+      expectedAuroHubState: guard.plan,
       beforeInstall: approved,
     };
     expect(
@@ -770,7 +770,7 @@ describe("workspace Skill lifecycle", () => {
     expect(await apply(update)).toMatchObject({ ok: true, mode: "update" });
     await record("2.0.0");
     expect(await textFile(skillFile)).toBe(skill("v2"));
-    const removal = await tracking.planClawHubSkillUninstall({
+    const removal = await tracking.planAuroHubSkillUninstall({
       ...identity,
       expectedVersion: "2.0.0",
     });
@@ -778,7 +778,7 @@ describe("workspace Skill lifecycle", () => {
     const authorize = vi.fn();
     const changed = vi.fn(async () => {});
     expect(
-      await tracking.applyClawHubSkillUninstall(removal.plan, {
+      await tracking.applyAuroHubSkillUninstall(removal.plan, {
         beforePersistentApply: authorize,
         onCommittedChange: changed,
       }),
@@ -788,7 +788,7 @@ describe("workspace Skill lifecycle", () => {
       expect.objectContaining({ workspaceDir: f.local, action: "removed" }),
     );
     await expectMissing(targetDir);
-    expect((await tracking.readClawHubSkillsLockfile(f.local)).skills).toEqual({});
+    expect((await tracking.readAuroHubSkillsLockfile(f.local)).skills).toEqual({});
     expect(await fs.readdir(remote(".aurotrone/skill-installs"))).toEqual([]);
   });
 

@@ -1,5 +1,5 @@
-import { mediaKindFromMime } from "@o/media-core/constants";
-import { detectMime } from "@o/media-core/mime";
+import { mediaKindFromMime } from "@aurotrone/media-core/constants";
+import { detectMime } from "@aurotrone/media-core/mime";
 import { isVoiceMessageCompatibleAudio } from "../../media/audio.js";
 import { createLazyRuntimeMethod } from "../../shared/lazy-runtime.js";
 import type { PluginRuntime } from "./types.js";

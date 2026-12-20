@@ -5,10 +5,10 @@ import { parseJson, positiveInteger } from "./release-stable-workflows.mts";
 
 const PUBLISH_WORKFLOW = ".github/workflows/o-release-publish.yml";
 const PLUGIN_NPM_WORKFLOW = ".github/workflows/plugin-npm-release.yml";
-const BOOTSTRAP_WORKFLOW = ".github/workflows/plugin-clawhub-new.yml";
+const BOOTSTRAP_WORKFLOW = ".github/workflows/plugin-aurohub-new.yml";
 const PUBLICATION_CHILD_WORKFLOWS = [
   PLUGIN_NPM_WORKFLOW,
-  ".github/workflows/plugin-clawhub-release.yml",
+  ".github/workflows/plugin-aurohub-release.yml",
   BOOTSTRAP_WORKFLOW,
   ".github/workflows/o-npm-release.yml",
 ] as const;

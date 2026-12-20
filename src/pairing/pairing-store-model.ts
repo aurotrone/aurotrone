@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { groupPluginRecords as groupRecords } from "../plugins/record-groups.js";
 import { resolvePairingRequestAccountId } from "./pairing-store-keys.js";
 import type { PairingChannel, PairingRequestRecord } from "./pairing-store.types.js";

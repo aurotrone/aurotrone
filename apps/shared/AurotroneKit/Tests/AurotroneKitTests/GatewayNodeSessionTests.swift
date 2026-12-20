@@ -1204,7 +1204,7 @@ struct GatewayNodeSessionTests {
         let session = FakeGatewayWebSocketSession(helloCapabilities: [
             "node-worker-portal-stream-v1", "node-worker-bundle-status-v1",
         ])
-        let url = try testURL("wss://claw.example.invalid/")
+        let url = try testURL("wss://auro.example.invalid/")
         let options = nodeConnectOptions(allowStoredDeviceAuth: false)
         var previousRoute: GatewayNodeSessionRoute?
         for bridge in ["ws+unix:/tmp/test-node-a/gateway.sock:/", "ws+unix:/tmp/test-node-b/gateway.sock:/"] {

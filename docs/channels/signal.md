@@ -6,7 +6,7 @@ read_when:
 title: "Signal"
 ---
 
-Signal is a downloadable channel plugin (`@o/signal`). The gateway talks over HTTP to a `signal-cli` daemon or the [bbernhard/signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-api) container.
+Signal is a downloadable channel plugin (`@aurotrone/signal`). The gateway talks over HTTP to a `signal-cli` daemon or the [bbernhard/signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-api) container.
 
 ## The number model (read this first)
 
@@ -14,10 +14,10 @@ The gateway connects as a **Signal device** for the `signal-cli` account. On **y
 
 ## Quick setup
 
-1. Install the plugin from ClawHub (or use `npm:@o/signal`):
+1. Install the plugin from AuroHub (or use `npm:@aurotrone/signal`):
 
    ```bash
-   aurotrone plugins install @o/signal
+   aurotrone plugins install @aurotrone/signal
    ```
 
 2. Run the guided setup:

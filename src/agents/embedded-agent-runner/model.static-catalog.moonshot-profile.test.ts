@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { createAiTransportHost, getAiTransportHost, runWithAiTransportHost } from "@o/ai";
-import { streamSimpleOpenAICompletions } from "@o/ai/internal/openai";
-import { expectDefined } from "@o/normalization-core";
+import { createAiTransportHost, getAiTransportHost, runWithAiTransportHost } from "@aurotrone/ai";
+import { streamSimpleOpenAICompletions } from "@aurotrone/ai/internal/openai";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../../test/helpers/temp-dir.js";
 import { resolveSupportedThinkingLevel } from "../../auto-reply/thinking.js";

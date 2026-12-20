@@ -2,7 +2,7 @@ import {
   asNonArrayRecord,
   asOptionalRecord,
   isRecord,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 
 export type ConfiguredModelRef = {
   path: string;

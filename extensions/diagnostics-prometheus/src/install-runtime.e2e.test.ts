@@ -16,7 +16,7 @@ import manifest from "../package.json" with { type: "json" };
 import { packagingEntrypoints } from "./install-runtime-entrypoints.test-support.mts";
 
 const execFileAsync = promisify(execFile);
-const packageName = "@o/diagnostics-prometheus";
+const packageName = "@aurotrone/diagnostics-prometheus";
 const pluginId = "diagnostics-prometheus";
 const pluginVersion = manifest.version.trim();
 const repoRoot = path.resolve(import.meta.dirname, "../../..");

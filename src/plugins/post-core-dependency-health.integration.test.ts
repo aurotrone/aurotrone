@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import type http from "node:http";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { closeHttpServer } from "../../test/helpers/gateway-integration-fixtures.js";
 import { preparePostCorePluginConfig } from "../cli/update-cli/update-command-config.js";

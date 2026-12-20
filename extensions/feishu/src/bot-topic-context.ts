@@ -1,10 +1,10 @@
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { resolveGroupMetadata } from "./bot-group-name.js";
 import { getMessageFeishu } from "./send.js";
 import type { FeishuMessageContext, ResolvedFeishuAccount } from "./types.js";
 
 export async function resolveFeishuInboundTopicContext(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   account: ResolvedFeishuAccount;
   ctx: FeishuMessageContext;
   log: (...args: unknown[]) => void;

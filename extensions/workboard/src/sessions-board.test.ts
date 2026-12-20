@@ -6,7 +6,7 @@ import {
   type WorkboardSessionFacts,
   type WorkboardSessionsColumn,
   type WorkboardSessionsBoardSpec,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { createWorkboardSessionsBoardService } from "./sessions-board.js";
 import {

@@ -1,7 +1,7 @@
 import { text as readText } from "node:stream/consumers";
 import { withServer } from "o/plugin-sdk/test-env";
 import { expect, it, vi } from "vitest";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { resolveFeishuMediaList } from "./bot-content.js";
 import { feishuPlugin } from "./channel.js";
 import { FeishuConfigSchema } from "./config-schema.js";
@@ -155,7 +155,7 @@ it("authenticates Feishu reads and sticker sends over the real SDK without expos
         actions: { sticker: true },
         stickerSets: { [appId]: { file_sticker_received: ["赞👍"] } },
       };
-      const config = (resolveSenderNames?: boolean): ClawdbotConfig => ({
+      const config = (resolveSenderNames?: boolean): AurotroneConfig => ({
         channels: {
           feishu: {
             ...FeishuConfigSchema.parse({ ...feishu, resolveSenderNames }),

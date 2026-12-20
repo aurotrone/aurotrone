@@ -1,8 +1,8 @@
 import fsSync from "node:fs";
 import path from "node:path";
 import { isMainThread } from "node:worker_threads";
-import { safeStatSync } from "@o/fs-safe/path";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { safeStatSync } from "@aurotrone/fs-safe/path";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { normalizeComparablePath, readRegularFile, statRegularFile } from "./fs-utils.js";
 import { createSubsystemLogger } from "./o-runtime-io.js";
 import { isCronRunSessionKey } from "./o-runtime-paths.js";

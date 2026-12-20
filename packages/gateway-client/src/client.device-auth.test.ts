@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
-import { PROTOCOL_VERSION } from "@o/gateway-protocol/version";
+import { PROTOCOL_VERSION } from "@aurotrone/gateway-protocol/version";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import type {

@@ -1,4 +1,4 @@
-import { addTimerTimeoutGraceMs } from "@o/normalization-core/number-coercion";
+import { addTimerTimeoutGraceMs } from "@aurotrone/normalization-core/number-coercion";
 import { sleepWithAbort } from "../../infra/backoff.js";
 import {
   NODE_WORKER_SANDBOX_EXEC_COMMAND,

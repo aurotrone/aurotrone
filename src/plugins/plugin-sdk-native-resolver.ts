@@ -2,7 +2,7 @@ import fs from "node:fs";
 import Module from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isPathInside, isPathStrictlyInside } from "../infra/path-guards.js";
 import { escapeRegExp } from "../shared/regexp.js";
 import {
@@ -39,14 +39,14 @@ const moduleWithResolver = Module as ModuleWithResolver;
 const nodeResolveFilenameProperty = "_resolveFilename" as const;
 const INTERNAL_CORE_PACKAGE_ALIASES = [
   {
-    packageName: "@o/markdown-core",
+    packageName: "@aurotrone/markdown-core",
     packageDir: "markdown-core",
     subpaths: WORKSPACE_PACKAGE_ALIAS_ENTRIES.filter(
       (entry) => entry.packageDir === "markdown-core",
     ).map((entry) => [entry.subpath, entry.srcFile] as const),
   },
   {
-    packageName: "@o/ai",
+    packageName: "@aurotrone/ai",
     packageDir: "ai",
     subpaths: [
       ["", "index.ts"],
@@ -72,7 +72,7 @@ const INTERNAL_CORE_PACKAGE_ALIASES = [
     ],
   },
   {
-    packageName: "@o/llm-core",
+    packageName: "@aurotrone/llm-core",
     packageDir: "llm-core",
     subpaths: [
       ["", "index.ts"],
@@ -93,9 +93,9 @@ const INTERNAL_CORE_EXPORTED_PACKAGE_DIRS = [
 const BUN_NATIVE_ALIAS_FILTER = new RegExp(
   `^(?:${[
     "o/plugin-sdk",
-    "@o/plugin-sdk",
+    "@aurotrone/plugin-sdk",
     ...INTERNAL_CORE_PACKAGE_ALIASES.map((entry) => entry.packageName),
-    ...INTERNAL_CORE_EXPORTED_PACKAGE_DIRS.map((packageDir) => `@o/${packageDir}`),
+    ...INTERNAL_CORE_EXPORTED_PACKAGE_DIRS.map((packageDir) => `@aurotrone/${packageDir}`),
   ]
     .map(escapeRegExp)
     .join("|")})(?:/|$)`,
@@ -334,11 +334,11 @@ function listInternalCorePackageNativeAliases(packageRoot: string): Array<{
   const internalCorePackageAliases = [
     ...INTERNAL_CORE_PACKAGE_ALIASES,
     ...INTERNAL_CORE_EXPORTED_PACKAGE_DIRS.map((packageDir) => ({
-      packageName: `@o/${packageDir}`,
+      packageName: `@aurotrone/${packageDir}`,
       packageDir,
       subpaths: listWorkspacePackageExportAliasEntries({
         packageRoot,
-        packageName: `@o/${packageDir}`,
+        packageName: `@aurotrone/${packageDir}`,
         packageDir,
       }).map((entry) => [entry.subpath, entry.srcFile] as const),
     })),

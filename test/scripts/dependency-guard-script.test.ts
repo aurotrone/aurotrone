@@ -109,7 +109,7 @@ const approval = {
   body: "/allow-dependencies-change",
   created_at: "2026-01-01T00:00:01Z",
   updated_at: "2026-01-01T00:00:01Z",
-  html_url: "https://github.com/o/o/pull/7#issuecomment-11",
+  html_url: "https://github.com/aurotrone/aurotrone/pull/7#issuecomment-11",
   user: { id: 2, login: "maintainer", type: "User" },
 };
 const approvalNotice = {

@@ -12,7 +12,7 @@ export type BrowserChannelAdmission = {
   grant: Readonly<
     {
       v: 2;
-      clawId: string;
+      auroId: string;
       generation: string;
       bindingDigest: string;
       grantId: string;
@@ -91,13 +91,13 @@ export function createTunnelChannelOwner(
       if (!isCurrent()) {
         return refuse();
       }
-      const { clawId, generation, grantId } = grant;
+      const { auroId, generation, grantId } = grant;
       const principal: OIdTunnelPrincipal = Object.freeze({
         ...(grant.role === "member"
           ? { kind: "member" as const, accountId: grant.accountId, role: grant.memberRole }
           : { kind: grant.role }),
         peerKey: existing.peerKey,
-        authority: Object.freeze({ v: 2 as const, clawId, generation, grantId }),
+        authority: Object.freeze({ v: 2 as const, auroId, generation, grantId }),
       });
       const current = () => {
         if (channels.get(id) !== existing) {

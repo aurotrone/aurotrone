@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { buildAgentRuntimePlan } from "o/plugin-sdk/agent-harness-runtime";
 import type {
   ProviderRuntimeModel,

@@ -1,7 +1,7 @@
 package ai.o.app.ui.chat
 
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.foundation.layout.Box
@@ -51,9 +51,9 @@ class ChatMermaidBlockTest {
     val source = "flowchart LR\n    A[Gateway] --> B[Worker]\n"
     val markdown = mutableStateOf("```mermaid\n$source")
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         Box(Modifier.width(320.dp)) {
-          ChatMarkdown(markdown.value, textColor = ClawTheme.colors.text, isStreaming = true)
+          ChatMarkdown(markdown.value, textColor = AuroTheme.colors.text, isStreaming = true)
         }
       }
     }

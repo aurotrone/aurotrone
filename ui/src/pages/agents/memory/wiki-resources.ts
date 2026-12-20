@@ -1,4 +1,4 @@
-import { normalizeOptionalString as normalizeTrimmedString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as normalizeTrimmedString } from "@aurotrone/normalization-core/string-coerce";
 import type { GatewayBrowserClient, GatewayHelloOk } from "../../../api/gateway.ts";
 import type { ConfigSnapshot } from "../../../api/types.ts";
 import {

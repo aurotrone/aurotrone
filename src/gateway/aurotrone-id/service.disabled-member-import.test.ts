@@ -10,7 +10,7 @@ import {
   setCanonicalUserProfileRole,
 } from "../../state/user-profile-writes.js";
 import { withOTestState } from "../../test-utils/o-test-state.js";
-import { readStoredClaw, writeStoredClaw } from "./claw-store.js";
+import { readStoredAuro, writeStoredAuro } from "./auro-store.js";
 import {
   checkDeviceTokenPeer,
   setDeviceTokenBindingOwner,
@@ -21,7 +21,7 @@ import {
   legacyMemberSnapshot,
   memberRoleImport,
 } from "./member-source-role-import.test-support.js";
-import { linkedClaw } from "./o-id.test-support.js";
+import { linkedAuro } from "./o-id.test-support.js";
 import { createOIdService } from "./service.js";
 
 it.each(["startup", "profile preparation"])(
@@ -35,12 +35,12 @@ it.each(["startup", "profile preparation"])(
         },
       };
       setRuntimeConfigSnapshot(config);
-      const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
+      const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
       const accountId = memberRoleImport.accountId;
       const peerKey = `iroh:${"a".repeat(64)}` as const;
       expect(
-        await claw.authority.submit(
-          await claw.sign({
+        await auro.authority.submit(
+          await auro.sign({
             op: "add",
             account_id: accountId,
             role: "operator",
@@ -50,12 +50,12 @@ it.each(["startup", "profile preparation"])(
           "tunnel",
         ),
       ).toMatchObject({ ok: true });
-      await claw.authority.bindToken("retained-browser", "operator", peerKey);
+      await auro.authority.bindToken("retained-browser", "operator", peerKey);
       const profile = await ensureCanonicalUserProfileForOIdIdentity({ accountId });
       await setCanonicalUserProfileRole(profile.id, null);
-      const stored = (await readStoredClaw())!;
+      const stored = (await readStoredAuro())!;
       delete stored.member_profile_roles;
-      await writeStoredClaw(stored);
+      await writeStoredAuro(stored);
       const snapshot = { ...legacyMemberSnapshot(), profileId: profile.id };
       const target = {
         agentId: "main",
@@ -121,7 +121,7 @@ it.each(["startup", "profile preparation"])(
         expect
           .soft((await profileAuthority.prepareUserProfileRoleAuthority(profile.id))?.role)
           .toBeNull();
-        expect.soft((await readStoredClaw())?.member_profile_roles).toBeUndefined();
+        expect.soft((await readStoredAuro())?.member_profile_roles).toBeUndefined();
         const entry = await readSessionEntryReadOnlyInWorker(target);
         expect.soft(entry?.operatorSources?.[profile.id]).toEqual(snapshot);
         expect
@@ -138,7 +138,7 @@ it.each(["startup", "profile preparation"])(
         expect((await profileAuthority.prepareUserProfileRoleAuthority(profile.id))?.role).toBe(
           "operator",
         );
-        expect((await readStoredClaw())?.member_profile_roles?.[accountId]).toBe(true);
+        expect((await readStoredAuro())?.member_profile_roles?.[accountId]).toBe(true);
         const migrated = { ...snapshot, assignedRole: "operator" };
         const enabledEntry = await readSessionEntryReadOnlyInWorker(target);
         expect(enabledEntry?.operatorSources?.[profile.id]).toEqual(migrated);

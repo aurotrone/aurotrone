@@ -286,7 +286,7 @@
       "kind": "html-attribute",
       "name": "aria-label",
       "path": "ui/src/pages/access/invite-form.tsx",
-      "text": "Existing person on this claw"
+      "text": "Existing person on this auro"
     },
     {
       "count": 1,
@@ -342,7 +342,7 @@
       "kind": "html-text",
       "name": "text",
       "path": "ui/src/pages/access/invite-form.tsx",
-      "text": "Existing person on this claw"
+      "text": "Existing person on this auro"
     },
     {
       "count": 1,
@@ -559,7 +559,7 @@
       "kind": "html-text",
       "name": "text",
       "path": "ui/src/pages/access/node-dialog.tsx",
-      "text": "Node approved. It can now connect to this claw."
+      "text": "Node approved. It can now connect to this auro."
     },
     {
       "count": 1,
@@ -776,7 +776,7 @@
       "kind": "html-text",
       "name": "text",
       "path": "ui/src/pages/access/node-section.tsx",
-      "text": "stops running tools for this claw. You stay signed in on it, and it can still open this claw. To remove the Mac completely, use Signed-in devices in the account menu."
+      "text": "stops running tools for this auro. You stay signed in on it, and it can still open this auro. To remove the Mac completely, use Signed-in devices in the account menu."
     },
     {
       "count": 1,
@@ -839,14 +839,14 @@
       "kind": "html-text",
       "name": "text",
       "path": "ui/src/pages/access/people-page.tsx",
-      "text": "Turn on remote access before inviting people. On the computer that runs this claw, open the account menu and choose Turn on remote access."
+      "text": "Turn on remote access before inviting people. On the computer that runs this auro, open the account menu and choose Turn on remote access."
     },
     {
       "count": 1,
       "kind": "html-text",
       "name": "text",
       "path": "ui/src/pages/access/people-page.tsx",
-      "text": "Who can reach this claw from other devices through Aurotrone ID. Devices paired with this Gateway are in Settings → Devices."
+      "text": "Who can reach this auro from other devices through Aurotrone ID. Devices paired with this Gateway are in Settings → Devices."
     },
     {
       "count": 1,
@@ -1014,7 +1014,7 @@
       "kind": "html-text",
       "name": "text",
       "path": "ui/src/pages/access/people-sections.tsx",
-      "text": "Who can open this claw. Members can approve their own additional devices. Only you can invite or remove people."
+      "text": "Who can open this auro. Members can approve their own additional devices. Only you can invite or remove people."
     },
     {
       "count": 1,

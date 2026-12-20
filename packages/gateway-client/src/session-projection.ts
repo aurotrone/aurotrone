@@ -1,5 +1,5 @@
-import { asNullableRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString as readNonemptyString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString as readNonemptyString } from "@aurotrone/normalization-core/string-coerce";
 import {
   canRecoverSessionProjectionFinal,
   hasSessionProjectionAcceptedFinal,

@@ -30,7 +30,7 @@ export function assertCodexReleasePackageContract(params) {
   const dependency = pluginPackage.dependencies?.["@openai/codex"];
   if (!/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/u.test(expectedVersion) || dependency !== expectedVersion) {
     throw new Error(
-      `@o/codex must depend on @openai/codex ${expectedVersion}; found ${String(dependency)}`,
+      `@aurotrone/codex must depend on @openai/codex ${expectedVersion}; found ${String(dependency)}`,
     );
   }
   const requiredPlatformPackages = pluginPackage.aurotrone?.install?.requiredPlatformPackages;
@@ -39,7 +39,7 @@ export function assertCodexReleasePackageContract(params) {
     !requiredPlatformPackages.includes(target.alias)
   ) {
     throw new Error(
-      `@o/codex manifest does not require current platform alias ${target.alias}`,
+      `@aurotrone/codex manifest does not require current platform alias ${target.alias}`,
     );
   }
 

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Compile } from "typebox/compile";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -7,7 +7,7 @@ import {
 } from "../../../packages/gateway-protocol/src/schema/plugins.js";
 import { pluginCatalogId } from "../../plugins/catalog-discovery.js";
 import { createRemotePluginCatalogFixture } from "../../plugins/catalog-discovery.test-support.js";
-import { resolveClawHubCatalogIconUrl } from "../../plugins/catalog-icon-registry.js";
+import { resolveAuroHubCatalogIconUrl } from "../../plugins/catalog-icon-registry.js";
 import { emptyInstalledPluginComponents } from "../../plugins/installed-plugin-components.js";
 import { createEmptyPluginRegistry } from "../../plugins/registry-empty.js";
 import {
@@ -38,11 +38,11 @@ vi.mock("../../plugins/catalog-search.js", () => ({
   searchInstallablePluginPackages: (...args: unknown[]) => searchMock(...args),
 }));
 
-vi.mock("../../infra/clawhub-plugin-catalog.js", () => ({
-  fetchClawHubPluginCatalog: (...args: unknown[]) => catalogMocks.browse(...args),
-  fetchClawHubPluginCategories: (...args: unknown[]) => catalogMocks.categories(...args),
-  fetchClawHubPluginOverview: (...args: unknown[]) => catalogMocks.overview(...args),
-  fetchClawHubPluginDetail: (...args: unknown[]) => catalogMocks.detail(...args),
+vi.mock("../../infra/aurohub-plugin-catalog.js", () => ({
+  fetchAuroHubPluginCatalog: (...args: unknown[]) => catalogMocks.browse(...args),
+  fetchAuroHubPluginCategories: (...args: unknown[]) => catalogMocks.categories(...args),
+  fetchAuroHubPluginOverview: (...args: unknown[]) => catalogMocks.overview(...args),
+  fetchAuroHubPluginDetail: (...args: unknown[]) => catalogMocks.detail(...args),
 }));
 
 const { pluginsHandlers } = await import("./plugins.js");
@@ -88,7 +88,7 @@ function uninstalledPlugin(id: string, name: string) {
 }
 
 const remoteUnavailable =
-  "ClawHub is unavailable: service unavailable. Installed plugins remain available.";
+  "AuroHub is unavailable: service unavailable. Installed plugins remain available.";
 function inventory(plugins: unknown[] = [], mutationAllowed = true) {
   const result = { plugins, diagnostics: [], mutationAllowed };
   managementMocks.list.mockResolvedValue(result);
@@ -96,7 +96,7 @@ function inventory(plugins: unknown[] = [], mutationAllowed = true) {
 }
 const memoryBundle = {
   ...uninstalledPlugin("memory-bundle", "Memory Bundle"),
-  packageName: "@o/memory-bundle",
+  packageName: "@aurotrone/memory-bundle",
   origin: "bundled",
 };
 
@@ -123,7 +123,7 @@ describe("plugin management Gateway handlers", () => {
         {
           ...workboard,
           id: "deprecated-sdk-fixture",
-          clawhubPackage: "@o/workboard",
+          aurohubPackage: "@aurotrone/workboard",
         },
         { ...workboard, id: "local-only" },
       ]);
@@ -133,7 +133,7 @@ describe("plugin management Gateway handlers", () => {
         plugins: [
           {
             id: "deprecated-sdk-fixture",
-            clawhubPackage: "@o/workboard",
+            aurohubPackage: "@aurotrone/workboard",
             catalogId: "ch_QG9wZW5jbGF3L3dvcmtib2FyZA",
             runtime: { state: "unloaded" },
             compatibilityNotices: [
@@ -156,8 +156,8 @@ describe("plugin management Gateway handlers", () => {
         ],
       });
       expect(
-        (result.response as { plugins: Array<{ clawhubPackage?: string }> }).plugins[1]
-          ?.clawhubPackage,
+        (result.response as { plugins: Array<{ aurohubPackage?: string }> }).plugins[1]
+          ?.aurohubPackage,
       ).toBeUndefined();
       expect(Compile(PluginsListResultSchema).Check(result.response)).toBe(true);
     } finally {
@@ -196,12 +196,12 @@ describe("plugin management Gateway handlers", () => {
 
   it.each([
     {
-      params: { source: "clawhub", packageName: "community/plugin", version: "1.2.3" },
-      target: { clawhub: { packageName: "community/plugin", version: "1.2.3" } },
+      params: { source: "aurohub", packageName: "community/plugin", version: "1.2.3" },
+      target: { aurohub: { packageName: "community/plugin", version: "1.2.3" } },
     },
     {
       params: { catalogId: "ch_Y29tbXVuaXR5L3BsdWdpbg", version: "1.2.3" },
-      target: { clawhub: { packageName: "community/plugin", version: "1.2.3" } },
+      target: { aurohub: { packageName: "community/plugin", version: "1.2.3" } },
     },
     { params: { catalogId: "local_d29ya2JvYXJk" }, target: { pluginId: "workboard" } },
   ])("routes plugin inspection identity $params to its owner", async ({ params, target }) => {
@@ -213,8 +213,8 @@ describe("plugin management Gateway handlers", () => {
   it.each([
     { catalogId: "ch_not-canonical" },
     { catalogId: "local_d29ya2JvYXJk", version: "1.2.3" },
-    { pluginId: "workboard", source: "clawhub", packageName: "community/plugin" },
-    { source: "clawhub", packageName: "community/plugin", catalogId: "ch_Y29tbXVuaXR5L3BsdWdpbg" },
+    { pluginId: "workboard", source: "aurohub", packageName: "community/plugin" },
+    { source: "aurohub", packageName: "community/plugin", catalogId: "ch_Y29tbXVuaXR5L3BsdWdpbg" },
   ])("rejects invalid or ambiguous plugin inspection identity %j", async (params) => {
     const result = await callHandler("plugins.inspect", params);
 
@@ -222,12 +222,12 @@ describe("plugin management Gateway handlers", () => {
     expect(managementMocks.inspect).not.toHaveBeenCalled();
   });
 
-  it("returns local inspection without waiting for optional ClawHub presentation", async () => {
+  it("returns local inspection without waiting for optional AuroHub presentation", async () => {
     const inspection = {
       ok: true,
       reviewToken: "a".repeat(64),
       plugin: { id: "community-plugin", installed: true },
-      source: { kind: "clawhub", packageName: "community/plugin" },
+      source: { kind: "aurohub", packageName: "community/plugin" },
     } as const;
     managementMocks.inspect.mockResolvedValue(inspection);
     catalogMocks.detail.mockImplementation(() => new Promise(() => {}));
@@ -248,7 +248,7 @@ describe("plugin management Gateway handlers", () => {
       score: 0.91,
       query: { query: "diff", limit: 12 },
       expected: {
-        name: "@o/diffs",
+        name: "@aurotrone/diffs",
         displayName: "Diffs",
         family: "code-plugin",
         channel: "official",
@@ -355,7 +355,7 @@ describe("plugin management Gateway handlers", () => {
         archivedApp: {
           installed: false,
           pluginName: connector.name,
-          catalogId: pluginCatalogId({ id: "bridge", clawhubPackage: connector.packageName }),
+          catalogId: pluginCatalogId({ id: "bridge", aurohubPackage: connector.packageName }),
           packageName: connector.packageName,
           iconUrl: app.iconUrl,
           pluginIconUrl: detail.iconUrl,
@@ -371,8 +371,8 @@ describe("plugin management Gateway handlers", () => {
         signal: expect.any(AbortSignal),
         packageName: connector.packageName,
       });
-      expect(resolveClawHubCatalogIconUrl(app.iconUrl)).toBe(app.iconUrl);
-      expect(resolveClawHubCatalogIconUrl(detail.iconUrl)).toBe(detail.iconUrl);
+      expect(resolveAuroHubCatalogIconUrl(app.iconUrl)).toBe(app.iconUrl);
+      expect(resolveAuroHubCatalogIconUrl(detail.iconUrl)).toBe(detail.iconUrl);
     });
 
     it.each(
@@ -401,7 +401,7 @@ describe("plugin management Gateway handlers", () => {
         });
         catalogMocks.detail.mockResolvedValue({ ...detail, ...override });
         expect(await lookup()).toEqual(absent);
-        expect(resolveClawHubCatalogIconUrl(untrustedIcon)).toBeUndefined();
+        expect(resolveAuroHubCatalogIconUrl(untrustedIcon)).toBeUndefined();
       },
     );
 
@@ -475,7 +475,7 @@ describe("plugin management Gateway handlers", () => {
     });
   });
 
-  it("rejects search cursors before contacting ClawHub", async () => {
+  it("rejects search cursors before contacting AuroHub", async () => {
     const result = await callHandler("plugins.catalog.browse", {
       query: "memory",
       cursor: "browse-only",
@@ -525,7 +525,7 @@ describe("plugin management Gateway handlers", () => {
     await Promise.resolve();
   });
 
-  it("returns canonical ClawHub categories unchanged", async () => {
+  it("returns canonical AuroHub categories unchanged", async () => {
     const categories = [
       {
         slug: "channels",
@@ -579,7 +579,7 @@ describe("plugin management Gateway handlers", () => {
         local: { present: false, action: "unavailable" },
       },
       detail: {
-        origin: "clawhub",
+        origin: "aurohub",
         packageName: "memory-plus",
         topics: ["retrieval"],
         versions: [{ version: "1.0.0" }],
@@ -587,10 +587,10 @@ describe("plugin management Gateway handlers", () => {
     });
   });
 
-  it.each(["packageName", "clawhubPackage"])(
-    "uses only proven ClawHub identity for offline detail: %s",
+  it.each(["packageName", "aurohubPackage"])(
+    "uses only proven AuroHub identity for offline detail: %s",
     async (identityField) => {
-      const matches = identityField === "clawhubPackage";
+      const matches = identityField === "aurohubPackage";
       inventory([{ ...workboard, [identityField]: "memory-plus" }]);
       managementMocks.inspect.mockResolvedValue({
         declared: {
@@ -606,7 +606,7 @@ describe("plugin management Gateway handlers", () => {
           mcpServers: ["workboard"],
         },
       });
-      catalogMocks.detail.mockRejectedValue(new Error("ClawHub offline"));
+      catalogMocks.detail.mockRejectedValue(new Error("AuroHub offline"));
 
       const result = await callHandler("plugins.catalog.get", {
         id: "ch_bWVtb3J5LXBsdXM",
@@ -627,7 +627,7 @@ describe("plugin management Gateway handlers", () => {
             requestedVersion: "2.0.0",
             selectedRelease: null,
             downloadability: { status: "unknown" },
-            remoteError: expect.stringContaining("ClawHub offline"),
+            remoteError: expect.stringContaining("AuroHub offline"),
             registry: expect.any(String),
             contracts: { tools: ["workboard_read"] },
             mcpServers: ["workboard"],
@@ -655,8 +655,8 @@ describe("plugin management Gateway handlers", () => {
     const provider = {
       id: "novita",
       name: "Novita",
-      packageName: "@o/novita",
-      clawhubPackage: "@o/novita",
+      packageName: "@aurotrone/novita",
+      aurohubPackage: "@aurotrone/novita",
       origin: "bundled",
       installed: true,
       enabled: true,
@@ -761,10 +761,10 @@ describe("plugin management Gateway handlers", () => {
       }
       expect(result.response).toMatchObject({
         items: [
-          { catalog: { name: "Memory Bundle", publishedToClawHub: false } },
+          { catalog: { name: "Memory Bundle", publishedToAuroHub: false } },
           ...(intent === "bundled"
             ? []
-            : [{ catalog: { name: "Memory Plus", publishedToClawHub: true } }]),
+            : [{ catalog: { name: "Memory Plus", publishedToAuroHub: true } }]),
         ],
       });
     },
@@ -773,7 +773,7 @@ describe("plugin management Gateway handlers", () => {
   it("resolves and inspects an uninstalled official discovery candidate locally", async () => {
     const localOnly = {
       ...uninstalledPlugin("workboard", "Workboard"),
-      packageName: "@o/workboard",
+      packageName: "@aurotrone/workboard",
       origin: "official" as const,
       categories: ["tools"],
       install: { source: "official" as const, pluginId: "workboard" },
@@ -824,7 +824,7 @@ describe("plugin management Gateway handlers", () => {
         contracts: { tools: ["workboard_read"] },
         channels: ["workboard-chat"],
         providers: ["workboard-models"],
-        packageName: "@o/workboard",
+        packageName: "@aurotrone/workboard",
         mcpServers: [],
         skills: [],
       },
@@ -836,15 +836,15 @@ describe("plugin management Gateway handlers", () => {
 vi.mock("../../plugins/management-skill-read.js", () => ({
   readManagedPluginSkill: readers.installed,
 }));
-// mock-isolation: Catalog reads never contact ClawHub in this RPC fixture.
-vi.mock("../../infra/clawhub-plugin-skills.js", () => ({
-  fetchClawHubPluginSkill: readers.catalog,
+// mock-isolation: Catalog reads never contact AuroHub in this RPC fixture.
+vi.mock("../../infra/aurohub-plugin-skills.js", () => ({
+  fetchAuroHubPluginSkill: readers.catalog,
 }));
 
 describe("plugin skill read Gateway boundary", () => {
   const catalogSkill = {
     source: "catalog",
-    catalogId: pluginCatalogId({ id: "example", clawhubPackage: "@example/plugin" }),
+    catalogId: pluginCatalogId({ id: "example", aurohubPackage: "@example/plugin" }),
     version: "1.0.0",
     skillName: "guide",
   };

@@ -1,7 +1,7 @@
 import type { IncomingHttpHeaders } from "node:http";
 import { json as readJson } from "node:stream/consumers";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { defaultLlmRuntime } from "@o/ai/internal/runtime";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { defaultLlmRuntime } from "@aurotrone/ai/internal/runtime";
 import { expect, it } from "vitest";
 import type { Context } from "../../llm/types.js";
 import { createAssistantMessageEventStream } from "../../llm/utils/event-stream.js";

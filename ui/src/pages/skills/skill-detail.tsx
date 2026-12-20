@@ -29,7 +29,7 @@ import {
   skillApiKeyReplaceable,
   storedSkillApiKeySource,
 } from "../../lib/skills/api-key-source.ts";
-import type { ClawHubSkillSecurityVerdict } from "../../lib/skills/index.ts";
+import type { AuroHubSkillSecurityVerdict } from "../../lib/skills/index.ts";
 import { showToast } from "../../lib/toast.ts";
 import { PluginReadmeWell } from "../plugins/detail-shell.tsx";
 import { MarkdownContent } from "./skill-markdown.tsx";
@@ -98,7 +98,7 @@ function requirementRows(skill: SkillStatusEntry, installBins: readonly string[]
 }
 
 function verdictTone(
-  verdict: ClawHubSkillSecurityVerdict | null,
+  verdict: AuroHubSkillSecurityVerdict | null,
   status: Pick<ReturnType<typeof verdictStatus>, "kind">,
 ): SkillSecurityTone {
   if (status.kind === "ok") {
@@ -129,7 +129,7 @@ export function InstalledSkillPage(props: {
     return (
       (props.skill.source === "o-workspace" ||
         props.skill.source === "agents-skills-project") &&
-      !props.skill.clawhub &&
+      !props.skill.aurohub &&
       Boolean(props.view.state.skillsAgentId) &&
       readSessionMethodAccess(snapshot, { method: "sessions.create", sessionScope: true })
         .allowed &&
@@ -204,9 +204,9 @@ export function InstalledSkillPage(props: {
   });
   const rows = createMemo(() => requirementRows(props.skill, installOption()?.bins ?? []));
   const reasons = createMemo(() => computeSkillReasons(props.skill));
-  const verdict = createMemo(() => verdictForSkill(props.skill, props.view.state.clawhubVerdicts));
+  const verdict = createMemo(() => verdictForSkill(props.skill, props.view.state.aurohubVerdicts));
   const linkedOwner = () => {
-    const link = props.skill.clawhub;
+    const link = props.skill.aurohub;
     return link?.status === "linked" && link.ownerHandle ? `@${link.ownerHandle}` : null;
   };
   const RequirementState = (state: { missing: boolean }) => (
@@ -268,7 +268,7 @@ export function InstalledSkillPage(props: {
           <Show when={!props.view.canUpdate}>
             <p class="skill-page__note">{t("skillsPage.updateRequiresAdmin")}</p>
           </Show>
-          <Show when={props.skill.clawhub?.status === "invalid" ? props.skill.clawhub : null}>
+          <Show when={props.skill.aurohub?.status === "invalid" ? props.skill.aurohub : null}>
             {(link) => (
               <InlineAlert tone="danger">
                 <div class="skill-page__warning-title">{t("skillsPage.invalidLink")}</div>
@@ -466,7 +466,7 @@ export function InstalledSkillPage(props: {
       facts={
         <dl class="plugin-metadata__facts plugin-metadata__facts--rail skill-page__facts">
           <InstalledSecurityFact skill={props.skill} view={props.view} verdict={verdict()} />
-          <Show when={props.skill.clawhub?.status === "linked" ? props.skill.clawhub : null}>
+          <Show when={props.skill.aurohub?.status === "linked" ? props.skill.aurohub : null}>
             {(link) => (
               <div class="skill-page__fact--wide">
                 <dt>{t("skillsPage.package")}</dt>
@@ -508,25 +508,25 @@ export function InstalledSkillPage(props: {
 function InstalledSecurityFact(props: {
   skill: SkillStatusEntry;
   view: SkillsProps;
-  verdict: ClawHubSkillSecurityVerdict | null;
+  verdict: AuroHubSkillSecurityVerdict | null;
 }) {
   const auditHref = createMemo(() =>
     resolveSafeExternalUrl(props.verdict?.securityAuditUrl ?? "", window.location.href),
   );
   const feedback = () => {
-    latest(props.view.readClawHubVerdicts);
-    if (props.view.state.clawhubVerdictsError) {
-      throw new Error(props.view.state.clawhubVerdictsError);
+    latest(props.view.readAuroHubVerdicts);
+    if (props.view.state.aurohubVerdictsError) {
+      throw new Error(props.view.state.aurohubVerdictsError);
     }
     return props.verdict?.reasons?.length
       ? formatUiExternalText(props.verdict.reasons.join(", "))
       : null;
   };
   const status = () => {
-    latest(props.view.readClawHubVerdicts);
-    return props.verdict && isPending(props.view.readClawHubVerdicts)
+    latest(props.view.readAuroHubVerdicts);
+    return props.verdict && isPending(props.view.readAuroHubVerdicts)
       ? ({ label: t("skillsPage.refreshing"), kind: "muted" } as const)
-      : verdictStatus(props.verdict, isPending(props.view.readClawHubVerdicts));
+      : verdictStatus(props.verdict, isPending(props.view.readAuroHubVerdicts));
   };
   const pendingFact = () => (
     <SkillSecurityFact label={verdictStatus(null, true).label} tone="unknown" />
@@ -535,7 +535,7 @@ function InstalledSecurityFact(props: {
     <Errored
       fallback={(error) => (
         <Loading>
-          <Show when={!isPending(props.view.readClawHubVerdicts)}>{formatUiError(error())}</Show>
+          <Show when={!isPending(props.view.readAuroHubVerdicts)}>{formatUiError(error())}</Show>
         </Loading>
       )}
     >
@@ -543,12 +543,12 @@ function InstalledSecurityFact(props: {
     </Errored>
   );
   return (
-    <Show when={props.skill.clawhub?.status === "linked"}>
+    <Show when={props.skill.aurohub?.status === "linked"}>
       <Errored
         fallback={() => (
           <Loading fallback={pendingFact()}>
             <SkillSecurityFact
-              label={verdictStatus(null, isPending(props.view.readClawHubVerdicts)).label}
+              label={verdictStatus(null, isPending(props.view.readAuroHubVerdicts)).label}
               tone="unknown"
               note={note()}
             />

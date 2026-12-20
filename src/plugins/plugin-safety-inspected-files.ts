@@ -1,6 +1,6 @@
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { isPathInside } from "../infra/path-guards.js";
 import { createRuntimePathLookup } from "../infra/update-runtime-path-index.js";
 import { collectBundledPluginPublicSurfaceArtifacts } from "./bundled-plugin-scan.js";

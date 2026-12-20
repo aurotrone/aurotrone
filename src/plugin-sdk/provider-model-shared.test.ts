@@ -127,7 +127,7 @@ describe("buildProviderReplayFamilyHooks", () => {
     const cases = [
       {
         family: "mistral" as const,
-        ctx: { provider: "clawrouter", modelApi: "openai-completions", modelId: "mistral/large" },
+        ctx: { provider: "aurorouter", modelApi: "openai-completions", modelId: "mistral/large" },
         match: { sanitizeToolCallIds: true, toolCallIdMode: "strict9" },
         hasSanitizeReplayHistory: false,
         reasoningMode: undefined,

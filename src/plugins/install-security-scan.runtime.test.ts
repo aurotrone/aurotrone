@@ -98,9 +98,9 @@ function warningLogger() {
 function scanBundle(sourceDir = makeTempDir()) {
   return scanBundleInstallSourceRuntime({
     logger: {},
-    pluginId: "@o/matrix",
+    pluginId: "@aurotrone/matrix",
     sourceDir,
-    source: { kind: "clawhub", authority: "official", mutable: false, network: true },
+    source: { kind: "aurohub", authority: "official", mutable: false, network: true },
   });
 }
 
@@ -181,8 +181,8 @@ describe("install security scan official bypass", () => {
   const scanOfficialNpm = () =>
     preflightPluginNpmInstallPolicyRuntime({
       logger: {},
-      packageName: "@o/matrix",
-      requestedSpecifier: "@o/matrix@latest",
+      packageName: "@aurotrone/matrix",
+      requestedSpecifier: "@aurotrone/matrix@latest",
       source: officialSource,
       sourcePath: "/tmp/o-official-npm",
     });
@@ -223,7 +223,7 @@ describe("install security scan official bypass", () => {
           : scanPackage({
               packageDir,
               extensions: ["index.js"],
-              pluginId: "@o/matrix",
+              pluginId: "@aurotrone/matrix",
               source: officialSource,
               trustedSourceLinkedOfficialInstall: true,
             });

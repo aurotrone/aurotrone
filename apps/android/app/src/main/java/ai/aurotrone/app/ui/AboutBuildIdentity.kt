@@ -1,8 +1,8 @@
 package ai.o.app.ui
 
 import ai.o.app.R
-import ai.o.app.ui.design.ClawPanel
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroPanel
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -149,7 +149,7 @@ internal fun AboutBuildIdentityPanel(
       ),
     )
 
-  ClawPanel(contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
+  AuroPanel(contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
       val wraps = maxWidth < 260.dp || LocalDensity.current.fontScale >= 1.3f
       if (wraps) {
@@ -196,19 +196,19 @@ private fun AboutBuildIdentityCell(
   ) {
     Text(
       text = cell.title,
-      style = ClawTheme.type.caption.copy(fontSize = ClawTheme.type.captionSmall.fontSize, lineHeight = 14.sp),
-      color = ClawTheme.colors.textSubtle,
+      style = AuroTheme.type.caption.copy(fontSize = AuroTheme.type.captionSmall.fontSize, lineHeight = 14.sp),
+      color = AuroTheme.colors.textSubtle,
       textAlign = TextAlign.Center,
     )
     Text(
       text = cell.value,
       style =
-        ClawTheme.type.caption.copy(
-          fontFamily = if (cell.monospace) FontFamily.Monospace else ClawTheme.type.caption.fontFamily,
+        AuroTheme.type.caption.copy(
+          fontFamily = if (cell.monospace) FontFamily.Monospace else AuroTheme.type.caption.fontFamily,
           lineHeight = 17.sp,
-          textDirection = if (cell.forceLeftToRight) TextDirection.Ltr else ClawTheme.type.caption.textDirection,
+          textDirection = if (cell.forceLeftToRight) TextDirection.Ltr else AuroTheme.type.caption.textDirection,
         ),
-      color = ClawTheme.colors.text,
+      color = AuroTheme.colors.text,
       modifier = Modifier.fillMaxWidth(),
       textAlign = TextAlign.Center,
     )

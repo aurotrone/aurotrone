@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { asOptionalRecord as asRecord } from "@o/normalization-core/record-coerce";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { asOptionalRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import { WIDGET_SIZE_CONFIRMATION_HTML } from "../canvas/wrap.js";
 import { LruCache } from "../infra/lru-cache.js";
 import { KEYBOARD_SHORTCUT_MATCHER_SOURCE } from "../shared/keyboard-shortcuts.generated.js";

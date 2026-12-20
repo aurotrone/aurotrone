@@ -43,7 +43,7 @@ it.each([false, true])(
     });
     vi.mocked(submitGithubIssue).mockResolvedValue({
       status: "created",
-      url: "https://github.com/o/o/issues/123",
+      url: "https://github.com/aurotrone/aurotrone/issues/123",
     });
     const runtime = { log: vi.fn(), error: vi.fn() };
 
@@ -60,7 +60,7 @@ it.each([false, true])(
       expect(report?.body).toContain("Reason code: build-failed");
       expect(report?.body).toContain("Failed phase build: exit 1");
       expect(runtime.log).toHaveBeenCalledWith(
-        "Created GitHub issue: https://github.com/o/o/issues/123",
+        "Created GitHub issue: https://github.com/aurotrone/aurotrone/issues/123",
       );
     } else {
       expect(submitGithubIssue).not.toHaveBeenCalled();

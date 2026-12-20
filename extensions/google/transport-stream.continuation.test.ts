@@ -27,7 +27,7 @@ const stopped = {
 const frame = (value: unknown) => `data: ${JSON.stringify(value)}\n\n`;
 const response = (wire = frame(continued)) =>
   new Response(wire, { headers: { "content-type": "text/event-stream" } });
-const model = makeProviderModel("google-generative-ai", "clawrouter", "gemini-3.5-flash", {
+const model = makeProviderModel("google-generative-ai", "aurorouter", "gemini-3.5-flash", {
   baseUrl: "https://router.example/v1/native/google-gemini/v1beta",
 });
 const context = {

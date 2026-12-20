@@ -43,7 +43,7 @@ describe("runCodexAppServerAttempt native context budget", () => {
             threadId: "thread-reported-window",
             cwd: workspaceDir,
             policyFingerprint:
-              '{"schemaVersion":1,"engineId":"lossless-claw","ownsCompaction":true,"projectionMaxChars":24000}',
+              '{"schemaVersion":1,"engineId":"lossless-auro","ownsCompaction":true,"projectionMaxChars":24000}',
             epoch: "epoch-1",
           }),
           model: bindingModel,

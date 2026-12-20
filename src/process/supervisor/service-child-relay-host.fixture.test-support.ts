@@ -1,5 +1,5 @@
 import type { ChildProcess } from "node:child_process";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { vi } from "vitest";
 import { mockProcessPlatform } from "../../test-utils/vitest-spies.js";
 import { firstMockArg } from "./adapters/child.test-support.js";

@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { crc32, deflateSync } from "node:zlib";
 import "./browser-tool.test-support.js";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import type {

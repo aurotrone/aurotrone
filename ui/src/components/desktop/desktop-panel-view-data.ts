@@ -1,4 +1,4 @@
-import type { EnvironmentSummary, WorkerDesktopAppId } from "@o/gateway-protocol";
+import type { EnvironmentSummary, WorkerDesktopAppId } from "@aurotrone/gateway-protocol";
 import type { DockLayout } from "../dock-layout.ts";
 import type { DesktopPanelControls, DesktopPanelInputs } from "./desktop-panel-inputs.ts";
 import type { DesktopPanelState, DesktopSizingMode } from "./desktop-panel-state.ts";

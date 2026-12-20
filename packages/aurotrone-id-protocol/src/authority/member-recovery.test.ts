@@ -156,7 +156,7 @@ describe("member recovery-only device authority", () => {
     const replacement = await signStatement(
       "MembershipChange",
       {
-        claw_id: recovered.state.claw_id,
+        auro_id: recovered.state.auro_id,
         seq: recovered.state.seq + 1,
         issued_at: WORLD_NOW - 2,
         target: { ...f.set, device_pub: nextKit.pub },
@@ -237,7 +237,7 @@ describe("member recovery-only device authority", () => {
       const f = await inviteFixture();
       const kit = await worldKey("invite-collision-kit");
       const parts = {
-        claw_id: f.state.claw_id,
+        auro_id: f.state.auro_id,
         invite_id: f.cap.body.invite_id,
         account_id: f.identity.account_id,
         device_pub: kit.pub,

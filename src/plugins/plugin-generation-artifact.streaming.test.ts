@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import * as fsSafeAdvanced from "@o/fs-safe/advanced";
-import { probeTreeClone, readCloneFileMetadata } from "@o/fs-safe/copy";
-import { FsSafeError } from "@o/fs-safe/errors";
+import * as fsSafeAdvanced from "@aurotrone/fs-safe/advanced";
+import { probeTreeClone, readCloneFileMetadata } from "@aurotrone/fs-safe/copy";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import { afterEach, expect, it, vi } from "vitest";
 import { captureThrown } from "../../test/helpers/capture-thrown.js";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
@@ -17,8 +17,8 @@ import { withPluginGenerationSourceCustody } from "./plugin-generation-source-lo
 import { preparePluginGenerationArtifact } from "./plugin-generation-worker.js";
 import { withPluginSourceCaptureDirectory } from "./plugin-package-metadata-capture.js";
 
-vi.mock("@o/fs-safe/advanced", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe/advanced")>()),
+vi.mock("@aurotrone/fs-safe/advanced", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe/advanced")>()),
 }));
 
 const temp = useAutoCleanupTempDirTracker(afterEach);

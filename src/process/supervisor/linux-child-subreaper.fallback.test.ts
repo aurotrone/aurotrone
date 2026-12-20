@@ -34,7 +34,7 @@ const native = vi.hoisted(() => {
     }),
   };
 });
-vi.mock("@o/proc-safe/reaper", () => ({
+vi.mock("@aurotrone/proc-safe/reaper", () => ({
   becomeChildSubreaper: native.becomeChildSubreaper,
   isChildSubreaper: native.isChildSubreaper,
   inspectChildWaitState: native.inspectChildWaitState,

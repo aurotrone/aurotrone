@@ -1,5 +1,5 @@
 import { type HttpOptions, ResourceScope } from "@google/genai";
-import { omitNullRequestHeaders, type ModelRequestHeaders } from "@o/llm-core";
+import { omitNullRequestHeaders, type ModelRequestHeaders } from "@aurotrone/llm-core";
 import { getAiTransportHost, resolveAiTransportHeaderSentinels } from "../host.js";
 import { buildManagedModelFetch } from "../transports/host-policy.js";
 import { mergeTransportHeaders } from "../transports/transport-stream-shared.js";

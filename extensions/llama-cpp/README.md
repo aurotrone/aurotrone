@@ -1,4 +1,4 @@
-# @o/llama-cpp-provider
+# @aurotrone/llama-cpp-provider
 
 Official llama.cpp provider for managed and external Aurotrone model servers.
 
@@ -11,7 +11,7 @@ the managed choice.
 ## Install
 
 ```bash
-aurotrone plugins install @o/llama-cpp-provider
+aurotrone plugins install @aurotrone/llama-cpp-provider
 ```
 
 Restart the Gateway after installing or updating the plugin. Interactive setup
@@ -58,5 +58,5 @@ the managed server's `/v1/embeddings` endpoint.
 
 - Plugin id: `llama-cpp`
 - Provider id: `llama-cpp`
-- Package: `@o/llama-cpp-provider`
+- Package: `@aurotrone/llama-cpp-provider`
 - Minimum Aurotrone host: `2026.6.2`

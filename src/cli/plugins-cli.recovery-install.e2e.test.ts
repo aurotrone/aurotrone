@@ -13,11 +13,11 @@ import { seedInstalledPluginIndex } from "../plugins/test-helpers/installed-plug
 import { packPlugins, startStaticRegistry } from "../plugins/test-helpers/npm-registry-fixtures.js";
 import { closeOStateDatabaseAsync } from "../state/o-state-db.js";
 import {
-  startClawHubPackageFixture,
-  type ClawHubFixtureOptions,
-} from "./clawhub-package.test-support.js";
+  startAuroHubPackageFixture,
+  type AuroHubFixtureOptions,
+} from "./aurohub-package.test-support.js";
 
-const PACKAGE = "@o/brave-plugin";
+const PACKAGE = "@aurotrone/brave-plugin";
 const VERSION = "1.0.0";
 const PLUGIN = "brave";
 const PAYLOAD = "export default function register() {}\n";
@@ -30,15 +30,15 @@ const tempDirs = useAutoCleanupTempDirTracker((cleanup) =>
   }),
 );
 
-async function startClawHubFixture(
+async function startAuroHubFixture(
   packageDir: string,
-  options: Partial<ClawHubFixtureOptions> = {},
+  options: Partial<AuroHubFixtureOptions> = {},
 ) {
   const files: Record<string, Buffer> = {};
   for (const file of ["package.json", "o.plugin.json", "dist/index.js"]) {
     files[file] = await fs.readFile(path.join(packageDir, file));
   }
-  return startClawHubPackageFixture({
+  return startAuroHubPackageFixture({
     name: PACKAGE,
     id: PLUGIN,
     version: VERSION,
@@ -62,12 +62,12 @@ type Scenario = {
   repeat?: boolean;
   error?: string;
   downloaded?: boolean;
-  options?: Partial<ClawHubFixtureOptions>;
+  options?: Partial<AuroHubFixtureOptions>;
 };
-function remoteScenario(options: Partial<ClawHubFixtureOptions> = {}, error?: string): Scenario {
+function remoteScenario(options: Partial<AuroHubFixtureOptions> = {}, error?: string): Scenario {
   return {
-    spec: `clawhub:${PACKAGE}@${VERSION}`,
-    source: error ? null : "clawhub",
+    spec: `aurohub:${PACKAGE}@${VERSION}`,
+    source: error ? null : "aurohub",
     valid: true,
     options,
     error,
@@ -75,7 +75,7 @@ function remoteScenario(options: Partial<ClawHubFixtureOptions> = {}, error?: st
 }
 const scenarios: Scenario[] = [
   { spec: `${PACKAGE}@${VERSION}`, source: null },
-  { spec: `clawhub:${PACKAGE}@${VERSION}`, source: null },
+  { spec: `aurohub:${PACKAGE}@${VERSION}`, source: null },
   { spec: `npm:${PACKAGE}@${VERSION}`, source: "npm" },
   { spec: PLUGIN, source: "path" },
   { spec: PLUGIN, source: "npm", unbundled: true },
@@ -90,7 +90,7 @@ const scenarios: Scenario[] = [
     "requires Aurotrone >=9999.0.0",
   ),
   {
-    ...remoteScenario({ artifactSha256: "0".repeat(64) }, "ClawHub archive integrity mismatch"),
+    ...remoteScenario({ artifactSha256: "0".repeat(64) }, "AuroHub archive integrity mismatch"),
     downloaded: true,
   },
 ];
@@ -106,7 +106,7 @@ async function verifyInstalls(cases: Scenario[]) {
     const fetch = globalThis.fetch;
     globalThis.fetch = async (input, init) => {
       const url = new URL(input instanceof Request ? input.url : input);
-      if (url.href === "https://clawhub.ai/v1/feeds/plugins") {
+      if (url.href === "https://aurohub.ai/v1/feeds/plugins") {
         appendFileSync(${JSON.stringify(catalogRequestsPath)}, JSON.stringify(url.href) + "\\n");
         throw new Error("Synthetic hosted catalog transport outage");
       }
@@ -155,12 +155,12 @@ async function verifyInstalls(cases: Scenario[]) {
   );
   const npmRequests: string[] = [];
   npmServers[0]!.on("request", (request) => npmRequests.push(`${request.method} ${request.url}`));
-  const clawhubs: Awaited<ReturnType<typeof startClawHubFixture>>[] = [];
+  const aurohubs: Awaited<ReturnType<typeof startAuroHubFixture>>[] = [];
 
   try {
     for (const [index, scenario] of cases.entries()) {
-      const clawhub = await startClawHubFixture(packageDir, scenario.options);
-      clawhubs.push(clawhub);
+      const aurohub = await startAuroHubFixture(packageDir, scenario.options);
+      aurohubs.push(aurohub);
       const stateDir = path.join(root, `state-${index}`);
       const oldPluginPath = path.join(stateDir, "previous-plugin");
       const configPath = path.join(stateDir, "aurotrone.json");
@@ -195,13 +195,13 @@ async function verifyInstalls(cases: Scenario[]) {
         AUROTRONE_STATE_DIR: stateDir,
         AUROTRONE_TEST_RUNTIME_LOG: "1",
         AUROTRONE_CONFIG_PATH: configPath,
-        AUROTRONE_CLAWHUB_URL: clawhub.url,
+        AUROTRONE_AUROHUB_URL: aurohub.url,
         AUROTRONE_BUNDLED_PLUGINS_DIR: bundledDir,
         AUROTRONE_TEST_TRUST_BUNDLED_PLUGINS_DIR: "1",
         AUROTRONE_DISABLE_BUNDLED_PLUGINS: scenario.unbundled || scenario.valid ? "1" : "0",
-        CLAWHUB_TOKEN: "synthetic-fixture-token",
-        CLAWHUB_DISABLE_TELEMETRY: scenario.valid ? "" : "1",
-        CLAWDHUB_DISABLE_TELEMETRY: scenario.valid ? "" : "1",
+        AUROHUB_TOKEN: "synthetic-fixture-token",
+        AUROHUB_DISABLE_TELEMETRY: scenario.valid ? "" : "1",
+        AURODHUB_DISABLE_TELEMETRY: scenario.valid ? "" : "1",
         NPM_CONFIG_REGISTRY: npmUrl,
         npm_config_registry: npmUrl,
         NPM_CONFIG_CACHE: path.join(stateDir, "npm-cache"),
@@ -236,7 +236,7 @@ async function verifyInstalls(cases: Scenario[]) {
       await fs.writeFile(sentinel, "existing payload stays intact\n");
       await fs.writeFile(catalogRequestsPath, "");
       npmRequests.length = 0;
-      clawhub.requests.length = 0;
+      aurohub.requests.length = 0;
       const result = await run(
         "plugins",
         "install",
@@ -253,19 +253,19 @@ async function verifyInstalls(cases: Scenario[]) {
         expect(output).toContain(scenario.error ?? `invalid config for plugin ${PLUGIN}:`);
         expect(npmRequests, scenario.spec).toEqual([]);
         if (!scenario.valid) {
-          expect(clawhub.requests, scenario.spec).toEqual([]);
+          expect(aurohub.requests, scenario.spec).toEqual([]);
         } else {
           const download = `GET /api/v1/packages/${encodeURIComponent(PACKAGE)}/download`;
           if (scenario.downloaded) {
-            expect(clawhub.requests).toContain(download);
+            expect(aurohub.requests).toContain(download);
           } else {
-            expect(clawhub.requests).not.toContain(download);
-            expect(clawhub.requests).not.toContain(
+            expect(aurohub.requests).not.toContain(download);
+            expect(aurohub.requests).not.toContain(
               `GET /api/v1/packages/${encodeURIComponent(PACKAGE)}/versions/${VERSION}/security`,
             );
           }
         }
-        expect(clawhub.telemetry).toEqual([]);
+        expect(aurohub.telemetry).toEqual([]);
         expect(await readText(configPath)).toBe(originalConfig);
         expect(records).toEqual(beforeRecords);
         expect(await fs.readdir(npmRoot)).toEqual(["untouched.txt"]);
@@ -278,7 +278,7 @@ async function verifyInstalls(cases: Scenario[]) {
         continue;
       }
       if (scenario.unbundled) {
-        expect(catalogRequests).toContain('"https://clawhub.ai/v1/feeds/plugins"');
+        expect(catalogRequests).toContain('"https://aurohub.ai/v1/feeds/plugins"');
       }
       expect(result.status, output).toBe(0);
       const persistedConfig = JSON.parse(await readText(configPath)) as OConfig;
@@ -295,44 +295,44 @@ async function verifyInstalls(cases: Scenario[]) {
       expect(await readText(path.join(installPath!, "dist/index.js"))).toBe(PAYLOAD);
       if (scenario.source === "npm") {
         expect(npmRequests.some((request) => request.includes("/-/"))).toBe(true);
-        expect(clawhub.requests).toEqual([]);
-      } else if (scenario.source === "clawhub") {
-        expect(clawhub.requests).toContain(
+        expect(aurohub.requests).toEqual([]);
+      } else if (scenario.source === "aurohub") {
+        expect(aurohub.requests).toContain(
           `GET /api/v1/packages/${encodeURIComponent(PACKAGE)}/download`,
         );
         expect(npmRequests).toEqual([]);
         expect(records?.[PLUGIN]).toMatchObject({
-          source: "clawhub",
-          clawhubPackage: PACKAGE,
+          source: "aurohub",
+          aurohubPackage: PACKAGE,
           version: VERSION,
         });
-        expect(clawhub.requests).toContain(
+        expect(aurohub.requests).toContain(
           `GET /api/v1/packages/${encodeURIComponent(PACKAGE)}/versions/${VERSION}/security`,
         );
         const event = { event: "plugin_install", packageName: PACKAGE, version: VERSION };
-        expect(clawhub.telemetry).toEqual([event]);
+        expect(aurohub.telemetry).toEqual([event]);
         if (scenario.repeat) {
           const repeat = await run(
             "plugins",
             "install",
-            `clawhub:${PACKAGE}@${VERSION}`,
+            `aurohub:${PACKAGE}@${VERSION}`,
             "--force",
             "--accept-capabilities",
           );
           expect(repeat.status, repeat.output).toBe(0);
-          expect(clawhub.telemetry).toEqual([event, event]);
+          expect(aurohub.telemetry).toEqual([event, event]);
         }
       } else {
         expect(npmRequests).toEqual([]);
-        expect(clawhub.requests).toEqual([]);
+        expect(aurohub.requests).toEqual([]);
       }
       const repairedValidation = await run("config", "validate", "--json");
       expect(repairedValidation.status, repairedValidation.output).toBe(0);
       expect(JSON.parse(repairedValidation.stdout)).toMatchObject({ valid: true });
     }
   } finally {
-    for (const clawhub of clawhubs) {
-      await clawhub.close();
+    for (const aurohub of aurohubs) {
+      await aurohub.close();
     }
     for (const server of npmServers) {
       await new Promise<void>((resolve) => {
@@ -346,12 +346,12 @@ it("confines invalid-config recovery to npm catalog and canonical-ID owners thro
   await verifyInstalls(scenarios.slice(0, 5));
 }, 120_000);
 
-it("reports fresh ClawHub installs and repeat updates after persistence", async () => {
+it("reports fresh AuroHub installs and repeat updates after persistence", async () => {
   await verifyInstalls([scenarios[5]!]);
 }, 60_000);
 
 it.each(scenarios.slice(6))(
-  "keeps ClawHub install failure isolated: %j",
+  "keeps AuroHub install failure isolated: %j",
   async (scenario) => {
     await verifyInstalls([scenario]);
   },

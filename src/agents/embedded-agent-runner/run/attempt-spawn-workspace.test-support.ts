@@ -3,9 +3,9 @@ import "./attempt-spawn-workspace.tools-mock.test-support.js";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
-import { findNormalizedProviderValue } from "@o/model-catalog-core/provider-id";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
+import { findNormalizedProviderValue } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { vi } from "vitest";
 import type {
   ContextEngine,

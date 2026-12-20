@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SandboxBackendHandle } from "./backend-handle.types.js";
 
 export type DockerPersistentExecExtinctionProof = Readonly<{ kind: "docker-container-extinction" }>;

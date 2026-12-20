@@ -1,4 +1,4 @@
-import { asNullableRecord as asConfigRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as asConfigRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createEffect, createMemo, createSignal, createStore, onSettled } from "solid-js";
 import { createChangeListeners } from "../../../../src/shared/listeners.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
@@ -521,7 +521,7 @@ export function createConfigPage(
           apply: () =>
             preferences.apply(
               { customTheme: undefined },
-              settings().theme === "custom" ? "claw" : settings().theme,
+              settings().theme === "custom" ? "auro" : settings().theme,
             ),
           message: t("configPage.themeRemoved"),
         });

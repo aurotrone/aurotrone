@@ -1,4 +1,4 @@
-import type { OpenAIResponsesOptions } from "@o/ai/internal/openai";
+import type { OpenAIResponsesOptions } from "@aurotrone/ai/internal/openai";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import type { Model } from "o/plugin-sdk/llm";
 import { expect, it } from "vitest";

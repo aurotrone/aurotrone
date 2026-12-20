@@ -1,12 +1,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { FsSafeError } from "@o/fs-safe";
+import { FsSafeError } from "@aurotrone/fs-safe";
 import {
   tempWorkspace,
   withTempWorkspace,
   type TempWorkspace,
   type TempWorkspaceOptions,
-} from "@o/fs-safe/temp";
+} from "@aurotrone/fs-safe/temp";
 import { isMissingPathError } from "../infra/errno.js";
 import { captureNodeTrustedWritableAncestors } from "../infra/node-filesystem-policy.js";
 import type { OPluginNodeWorkspaceLease } from "../plugins/types.node-host.js";

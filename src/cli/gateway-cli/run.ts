@@ -1,8 +1,8 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { rethrowStartupConfigFailure } from "../../commands/doctor-startup-migration-refusal.js";
 import type {
   GatewayBindMode,
@@ -53,7 +53,7 @@ import { setConsoleSubsystemFilter, setConsoleTimestampPrefix } from "../../logg
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 import { defaultRuntime, ExitError } from "../../runtime.js";
 import { sleep as defaultSleep } from "../../utils/sleep.js";
-import { printClawBanner, type ClawBannerResult } from "../claw-banner.js";
+import { printAuroBanner, type AuroBannerResult } from "../auro-banner.js";
 import { formatCliCommand } from "../command-format.js";
 import { formatInvalidConfigPort, formatInvalidPortOption } from "../error-format.js";
 import { requestExitAfterOneShotOutput } from "../one-shot-exit.js";
@@ -326,8 +326,8 @@ async function runGatewayCommandOnce(opts: GatewayRunOpts, hooks: GatewayRunRunt
     () => import("../../gateway/server.js"),
   );
   const rawServerImport = serverImportMeasurement.result;
-  const bannerDone: Promise<ClawBannerResult> = process.stdout.isTTY
-    ? printClawBanner(defaultRuntime, { settleWhen: rawServerImport })
+  const bannerDone: Promise<AuroBannerResult> = process.stdout.isTTY
+    ? printAuroBanner(defaultRuntime, { settleWhen: rawServerImport })
     : Promise.resolve("static");
   const loadServerModule = async () => {
     try {

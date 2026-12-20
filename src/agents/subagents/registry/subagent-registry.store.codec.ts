@@ -1,5 +1,5 @@
-import { safeParseJson } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJson } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionStateNotice } from "../../../sessions/session-state-events.kernel.js";
 import { normalizeDeliveryContext } from "../../../utils/delivery-context.shared.js";
 import {

@@ -326,9 +326,9 @@ run_apt_with_lock_retry apt-get -o DPkg::Lock::Timeout=30 install -y curl ca-cer
 
   private resetState(): void {
     this.guest.bash(String.raw`set -euo pipefail
-pkill -f '[o]penclaw.*gateway run' >/dev/null 2>&1 || true
-pkill -f '[o]penclaw-gateway' >/dev/null 2>&1 || true
-pkill -f '[o]penclaw.mjs gateway' >/dev/null 2>&1 || true
+pkill -f '[o]penauro.*gateway run' >/dev/null 2>&1 || true
+pkill -f '[o]penauro-gateway' >/dev/null 2>&1 || true
+pkill -f '[o]penauro.mjs gateway' >/dev/null 2>&1 || true
 npm uninstall -g aurotrone >/dev/null 2>&1 || true
 rm -rf /root/.aurotrone /root/.npm/_cacache
 rm -f /tmp/o-parallels-linux-gateway.log`);
@@ -397,7 +397,7 @@ fi`);
 plugin_dir=/root/.aurotrone/test-bad-plugin
 mkdir -p "$plugin_dir"
 cat >"$plugin_dir/package.json" <<'JSON'
-{"name":"@o/test-bad-plugin","version":"1.0.0","aurotrone":{"extensions":["./index.cjs"],"setupEntry":"./setup-entry.cjs"}}
+{"name":"@aurotrone/test-bad-plugin","version":"1.0.0","aurotrone":{"extensions":["./index.cjs"],"setupEntry":"./setup-entry.cjs"}}
 JSON
 cat >"$plugin_dir/o.plugin.json" <<'JSON'
 {"id":"test-bad-plugin","configSchema":{"type":"object","additionalProperties":false,"properties":{}},"channels":["test-bad-plugin"]}

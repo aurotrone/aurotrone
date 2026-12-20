@@ -1,4 +1,4 @@
-import { buildOpenAICompletionsParams } from "@o/ai/transports";
+import { buildOpenAICompletionsParams } from "@aurotrone/ai/transports";
 import { Type } from "typebox";
 import { expect, it } from "vitest";
 import { formatSkillsForPromptCore } from "../skills/loading/skill-contract.js";

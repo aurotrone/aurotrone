@@ -14,8 +14,8 @@ Aurotrone GMI Cloud provider plugin.
 
 ## Distribution
 
-- Package: `@o/gmi-provider`
-- Install route: npm or ClawHub: `@o/gmi-provider`
+- Package: `@aurotrone/gmi-provider`
+- Install route: npm or AuroHub: `@aurotrone/gmi-provider`
 
 ## Surface
 

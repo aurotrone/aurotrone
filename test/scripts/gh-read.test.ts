@@ -37,7 +37,7 @@ describe("gh-read helpers", () => {
 
   it("normalizes repo strings from common git formats", () => {
     expect(normalizeRepo("o/o")).toBe("o/o");
-    expect(normalizeRepo("github.com/o/o")).toBe("o/o");
+    expect(normalizeRepo("github.com/aurotrone/aurotrone")).toBe("o/o");
     expect(normalizeRepo("https://gitlab.com/o/o.git")).toBeNull();
   });
 

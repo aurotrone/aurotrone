@@ -85,7 +85,7 @@ it("hands unverified bootstrap credentials to their owner in the rendered prefli
     {
       extensionId: "fixture",
       packageDir: "extensions/fixture",
-      packageName: "@o/fixture",
+      packageName: "@aurotrone/fixture",
       version,
       channel: "beta",
       publishTag: "beta",
@@ -100,7 +100,7 @@ it("hands unverified bootstrap credentials to their owner in the rendered prefli
       npmDistTag: "beta",
       publishAurotroneNpm: false,
       pluginPublishScope: "selected",
-      plugins: "@o/fixture",
+      plugins: "@aurotrone/fixture",
       fullReleaseValidationRunId: "",
     });
     expect(report.failed).toBe(false);
@@ -247,7 +247,7 @@ it("keeps stable pick advice nonblocking but withholds dispatch for a planned ta
     workflowRef,
     npmDistTag: "latest",
     pluginPublishScope: "selected",
-    plugins: "@o/fixture",
+    plugins: "@aurotrone/fixture",
     publishAurotroneNpm: false,
     fullReleaseValidationRunId: "",
   };

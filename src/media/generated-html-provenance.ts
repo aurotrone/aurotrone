@@ -1,5 +1,5 @@
 import { lstat } from "node:fs/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { logVerbose } from "../globals.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { isNotFoundPathError } from "../infra/path-guards.js";

@@ -27,11 +27,11 @@ const popupStatus = {
   owner: true,
   ownerDeviceCount: 2,
   connection: { kind: "local", accountEmail: "owner@example.test", accountName: "Demo owner" },
-  link: { linked: true, hostname: "demo-claw.example.test" },
+  link: { linked: true, hostname: "demo-auro.example.test" },
   services: {
     issuerUrl: "https://issuer.example.test",
     clientId: "control-ui",
-    loaderDomain: "claws.example.test",
+    loaderDomain: "auros.example.test",
   },
 };
 

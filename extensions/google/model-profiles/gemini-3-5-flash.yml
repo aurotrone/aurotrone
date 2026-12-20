@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: google-gemini-3-5-flash
   sources:
-    - uri: https://github.com/o/o/blob/b41636dcbdb50f6a89639bb2a6432d4baa7691d6/src/auto-reply/thinking.ts
+    - uri: https://github.com/aurotrone/aurotrone/blob/b41636dcbdb50f6a89639bb2a6432d4baa7691d6/src/auto-reply/thinking.ts
       revision: b41636dcbdb50f6a89639bb2a6432d4baa7691d6
 extends: o/base
 appliesTo:

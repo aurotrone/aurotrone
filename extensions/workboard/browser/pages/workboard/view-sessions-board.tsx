@@ -1,6 +1,6 @@
 /** @jsxImportSource @solidjs/web */
 /// <reference lib="es2024.collection" />
-import type { WorkboardBoardSummary, WorkboardSessionFacts } from "@o/workboard-contract";
+import type { WorkboardBoardSummary, WorkboardSessionFacts } from "@aurotrone/workboard-contract";
 import { dynamic, type JSX } from "@solidjs/web";
 import type { ControlUiHost } from "o/plugin-sdk/control-ui";
 import { createMemo, createSignal, createUniqueId, For } from "solid-js";

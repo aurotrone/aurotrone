@@ -40,7 +40,7 @@ keys and network-touching suites, see [Testing live](testing-live.md).
   another installation or profile may use. Startup should not grow hidden
   compatibility migrations for stale plugin state.
 - Plugin installs work from local directories, git repos, npm packages, and the
-  ClawHub registry path.
+  AuroHub registry path.
 - Plugin npm dependencies install in one managed npm project per plugin,
   get scanned before trust, and get removed through `npm uninstall` during
   plugin uninstall so hoisted dependencies do not linger.
@@ -175,9 +175,9 @@ Important lanes:
   dependencies, `file:` package installs, git installs with CLI execution, git
   moving-ref updates, npm registry installs with hoisted transitive
   dependencies, npm update no-ops, malformed npm package metadata rejection,
-  local ClawHub fixture installs and update no-ops, marketplace update behavior,
-  and Claude-bundle enable/inspect. Set `aurotrone_PLUGINS_E2E_CLAWHUB=0` to
-  keep the ClawHub block hermetic/offline.
+  local AuroHub fixture installs and update no-ops, marketplace update behavior,
+  and Claude-bundle enable/inspect. Set `aurotrone_PLUGINS_E2E_AUROHUB=0` to
+  keep the AuroHub block hermetic/offline.
 - `test:docker:plugin-lifecycle-matrix` installs the candidate package in a bare
   container, runs an npm plugin through install, inspect, disable, enable,
   explicit upgrade, explicit downgrade, and uninstall after deleting the plugin
@@ -689,7 +689,7 @@ can fail for the right reason:
 - CLI install/update behavior: Docker lane assertion or fixture.
 - Published-release migration behavior: `published-upgrade-survivor` scenario.
 - Update-owned restart behavior: `update-restart-auth`.
-- Registry/package source behavior: `test:docker:plugins` fixture or ClawHub
+- Registry/package source behavior: `test:docker:plugins` fixture or AuroHub
   fixture server.
 - Dependency layout or cleanup behavior: assert both runtime execution and the
   filesystem boundary. npm dependencies may be hoisted inside the plugin's
@@ -712,10 +712,10 @@ Start with the artifact identity:
   config recipe coverage.
 
 The `legacy-operator-state` survivor installs a matching published companion
-through a moving tag (`latest`, `beta`, or `alpha`). A controlled ClawHub URL
+through a moving tag (`latest`, `beta`, or `alpha`). A controlled AuroHub URL
 first serves the independently fetched published companion archive, then serves
 the sealed candidate plugin manifest and archives at that same URL. The recorded
-ClawHub source survives the upgrade; version, archive digests, integrity, and
+AuroHub source survives the upgrade; version, archive digests, integrity, and
 capability consent remain checked against the selected artifact. If npm confirms that the
 exact companion version was never published, the row records that companion as
 unavailable in `baselineCompanion` and continues the remaining operator-state

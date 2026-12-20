@@ -1,8 +1,8 @@
 import childProcess from "node:child_process";
 import fsSync from "node:fs";
-import { ProcSafeError } from "@o/proc-safe/errors";
-import { readProcessIdentity } from "@o/proc-safe/identity";
-import { listProcesses } from "@o/proc-safe/inspect";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
+import { readProcessIdentity } from "@aurotrone/proc-safe/identity";
+import { listProcesses } from "@aurotrone/proc-safe/inspect";
 import { isErrno } from "../infra/errno.ts";
 import { resolveDiagnosticProcessEnv } from "../infra/process-env.ts";
 import { readWindowsProcessStartTimeSync } from "../infra/windows-process-start.ts";

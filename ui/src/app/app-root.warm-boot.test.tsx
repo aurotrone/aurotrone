@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
-import { gatewayCredentialScope } from "@o/gateway-client/browser";
-import { expectDefined } from "@o/normalization-core";
+import { gatewayCredentialScope } from "@aurotrone/gateway-client/browser";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { JSX } from "@solidjs/web";
 import { createSignal, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";

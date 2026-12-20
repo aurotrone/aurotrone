@@ -1,4 +1,4 @@
-import type { AgentRunTimeoutPhase } from "@o/normalization-core/agent-run-terminal-outcome";
+import type { AgentRunTimeoutPhase } from "@aurotrone/normalization-core/agent-run-terminal-outcome";
 import type { InlineCodeState } from "../../packages/markdown-core/src/code-spans.js";
 import type { FenceScanState } from "../../packages/markdown-core/src/fences.js";
 import type { ReplyMediaAttachment } from "../auto-reply/reply-payload.js";

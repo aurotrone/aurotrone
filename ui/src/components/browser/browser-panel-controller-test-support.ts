@@ -1,4 +1,4 @@
-import type { GatewayClientRequestOptions } from "@o/gateway-client";
+import type { GatewayClientRequestOptions } from "@aurotrone/gateway-client";
 import { afterEach, vi } from "vitest";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";

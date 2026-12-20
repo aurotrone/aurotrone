@@ -6,7 +6,7 @@ import {
   resolveOCrablineChannelDriverSelection,
   type ServerRequestEvent,
   type StartedOCrablineAdapter,
-} from "@o/crabline";
+} from "@aurotrone/crabline";
 import { isRecord } from "o/plugin-sdk/string-coerce-runtime";
 import { expect, it, vi } from "vitest";
 import {
@@ -25,8 +25,8 @@ let retainedResources = false;
 function capturedAdapter() {
   return startedAdapter;
 }
-vi.mock("@o/crabline", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/crabline")>();
+vi.mock("@aurotrone/crabline", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/crabline")>();
   return {
     ...actual,
     startOCrablineAdapter: async (
@@ -127,7 +127,7 @@ async function candidateIdentity() {
     name: string;
     exports: { ".": { import: string; types: string } };
   };
-  expect(pkg.name).toBe("@o/crabline");
+  expect(pkg.name).toBe("@aurotrone/crabline");
   const exports: Record<string, string> = {};
   for (const [kind, relative] of Object.entries(pkg.exports["."])) {
     const file = await fs.realpath(path.resolve(root, relative));

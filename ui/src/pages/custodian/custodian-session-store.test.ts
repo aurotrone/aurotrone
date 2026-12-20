@@ -3,7 +3,7 @@
 import type {
   SystemAgentChatResult as ChatResult,
   SystemAgentChatHistoryResult as History,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildSystemAgentSessionInvalidatedErrorDetails } from "../../../../packages/gateway-protocol/src/system-agent-error-details.ts";
 import { createDeferred as deferred } from "../../../../test/helpers/promise.js";

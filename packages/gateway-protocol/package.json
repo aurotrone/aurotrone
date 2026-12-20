@@ -1,5 +1,5 @@
 {
-  "name": "@o/gateway-protocol",
+  "name": "@aurotrone/gateway-protocol",
   "version": "2026.12.15",
   "description": "Typed schemas and runtime validators for the Aurotrone Gateway WebSocket protocol",
   "keywords": [
@@ -9,15 +9,15 @@
     "typebox",
     "websocket"
   ],
-  "homepage": "https://github.com/o/o#readme",
+  "homepage": "https://github.com/aurotrone/aurotrone#readme",
   "bugs": {
-    "url": "https://github.com/o/o/issues"
+    "url": "https://github.com/aurotrone/aurotrone/issues"
   },
   "license": "MIT",
   "author": "Aurotrone Foundation (https://o.org)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/o/o.git",
+    "url": "git+https://github.com/aurotrone/aurotrone.git",
     "directory": "packages/gateway-protocol"
   },
   "files": [
@@ -101,7 +101,7 @@
     "typebox": "1.4.5"
   },
   "devDependencies": {
-    "@o/normalization-core": "workspace:*",
+    "@aurotrone/normalization-core": "workspace:*",
     "esbuild": "0.28.2"
   },
   "engines": {

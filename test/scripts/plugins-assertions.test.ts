@@ -36,15 +36,15 @@ import { isProcessPresent } from "./run-process.test-support.js";
 const npmArtifact = {
   artifactKind: "npm-pack",
   artifactFormat: "tgz",
-  clawpackSha256: "digest",
-  clawpackSize: 0,
+  auropackSha256: "digest",
+  auropackSize: 0,
   npmIntegrity: "integrity",
   npmShasum: "shasum",
   npmTarballName: "package.tgz",
 };
 const ASSERTIONS_SCRIPT = "scripts/e2e/lib/plugins/assertions.mjs";
-const CLAWHUB_ID = "o-kitchen-sink-fixture";
-const CLAWHUB_SPEC = "clawhub:@o/kitchen-sink";
+const AUROHUB_ID = "o-kitchen-sink-fixture";
+const AUROHUB_SPEC = "aurohub:@aurotrone/kitchen-sink";
 const fixtures = createFixtureLifetime();
 const autoCleanupTempDirs = useAutoCleanupTempDirTracker((cleanup) => {
   afterEach(async () => {
@@ -82,26 +82,26 @@ function pluginHome(prefix: string) {
   };
 }
 
-async function clawhubPreflight(
+async function aurohubPreflight(
   signal: AbortSignal,
   listener: RequestListener,
   env: NodeJS.ProcessEnv,
 ) {
   const { origin } = await useUpstream(listener);
   const result = await runNodeScript(
-    [ASSERTIONS_SCRIPT, "clawhub-preflight"],
+    [ASSERTIONS_SCRIPT, "aurohub-preflight"],
     {
       ...process.env,
-      CLAWHUB_PLUGIN_ID: CLAWHUB_ID,
-      CLAWHUB_PLUGIN_SPEC: CLAWHUB_SPEC,
-      AUROTRONE_CLAWHUB_URL: origin,
+      AUROHUB_PLUGIN_ID: AUROHUB_ID,
+      AUROHUB_PLUGIN_SPEC: AUROHUB_SPEC,
+      AUROTRONE_AUROHUB_URL: origin,
       ...env,
     },
     undefined,
     { signal, executable: process.execPath },
   );
   if (result.error) {
-    throw new Error("ClawHub preflight command failed", { cause: result.error });
+    throw new Error("AuroHub preflight command failed", { cause: result.error });
   }
   return result;
 }
@@ -195,7 +195,7 @@ async function useRegistry(
         ...(preload ? ["--import", pathToFileURL(preload).href] : []),
         path.resolve("scripts/e2e/lib/plugins/npm-registry-server.mjs"),
         portFile,
-        options.packageName ?? "@o/demo-plugin-npm",
+        options.packageName ?? "@aurotrone/demo-plugin-npm",
         options.version ?? "1.0.0",
         tarballPath,
       ],
@@ -630,7 +630,7 @@ fs.renameSync = (source, destination) => {
       const registry = await useRegistry(signal);
       const valid = await assertRegistryRecovers(registry, "/%", 404, "not found");
       expect(JSON.parse(valid.body)).toMatchObject({
-        name: "@o/demo-plugin-npm",
+        name: "@aurotrone/demo-plugin-npm",
         "dist-tags": { latest: "1.0.0" },
       });
     }));
@@ -641,11 +641,11 @@ fs.renameSync = (source, destination) => {
       const { port, diagnostic: stderr } = await useRegistry(signal, {
         archive,
         tarballName: "o-ai-2026.7.34.tgz",
-        packageName: "@o/ai",
+        packageName: "@aurotrone/ai",
         version: "2026.7.34",
       });
       for (const pathname of [
-        "/@o/ai/-/ai-2026.7.34.tgz",
+        "/@aurotrone/ai/-/ai-2026.7.34.tgz",
         "/@o%2Fai/-/ai-2026.7.34.tgz",
         "/@o%2Fai/-/o-ai-2026.7.34.tgz",
       ]) {
@@ -665,7 +665,7 @@ fs.renameSync = (source, destination) => {
       const tarballPath = path.join(archiveDir, "o.tgz");
       mkdirSync(path.resolve(root, archiveDir), { recursive: true });
       mkdirSync(packageDir);
-      const dependencies = { "@o/ai": "2026.7.1-beta.3", zod: "4.3.6" };
+      const dependencies = { "@aurotrone/ai": "2026.7.1-beta.3", zod: "4.3.6" };
       const optionalDependencies = { "sqlite-vec": "0.1.7-alpha.2" };
       writeJson(path.join(packageDir, "package.json"), {
         name: "aurotrone",
@@ -714,7 +714,7 @@ fs.renameSync = (source, destination) => {
     "projects upstream tarballs per request origin (merged=%s)",
     (merged, { signal }) =>
       fixtures.run(async () => {
-        const packageName = merged ? "@o/demo-plugin-npm" : "upstream-package";
+        const packageName = merged ? "@aurotrone/demo-plugin-npm" : "upstream-package";
         const externalTarball = "https://external.invalid/upstream-package.tgz";
         let upstreamRequests = 0;
         const { port } = await useRegistry(signal, {
@@ -911,15 +911,15 @@ fs.renameSync = (source, destination) => {
     { boundary: "valid peer", standaloneHost: false },
     { boundary: "valid peer", standaloneHost: true },
   ])(
-    "checks ClawHub $boundary (standalone host=$standaloneHost)",
+    "checks AuroHub $boundary (standalone host=$standaloneHost)",
     ({ boundary, standaloneHost }) => {
       const escaped = boundary === "managed root";
       const wrongPeerTarget = boundary === "peer host";
-      const { root, state, scratch, env } = pluginHome("o-plugins-clawhub-path-");
+      const { root, state, scratch, env } = pluginHome("o-plugins-aurohub-path-");
       const extensionsRoot = path.join(state, "extensions");
       const installPath = escaped
-        ? `${extensionsRoot}${path.sep}..${path.sep}escaped-clawhub`
-        : path.join(extensionsRoot, CLAWHUB_ID);
+        ? `${extensionsRoot}${path.sep}..${path.sep}escaped-aurohub`
+        : path.join(extensionsRoot, AUROHUB_ID);
       mkdirSync(extensionsRoot, { recursive: true });
       mkdirSync(installPath, { recursive: true });
       const expectedHostRoot = standaloneHost
@@ -929,11 +929,11 @@ fs.renameSync = (source, destination) => {
       const record = {
         artifactFormat: "zip",
         artifactKind: "legacy-zip",
-        clawhubFamily: "code-plugin",
-        clawhubPackage: "@o/kitchen-sink",
+        aurohubFamily: "code-plugin",
+        aurohubPackage: "@aurotrone/kitchen-sink",
         installPath,
-        source: "clawhub",
-        spec: CLAWHUB_SPEC,
+        source: "aurohub",
+        spec: AUROHUB_SPEC,
         ...(!escaped ? npmArtifact : {}),
       };
       if (record.artifactKind === "npm-pack") {
@@ -960,18 +960,18 @@ fs.renameSync = (source, destination) => {
         }
       }
 
-      writeJson(path.join(scratch, "plugins-clawhub-installed.json"), {
-        plugins: [{ id: CLAWHUB_ID, status: "loaded" }],
+      writeJson(path.join(scratch, "plugins-aurohub-installed.json"), {
+        plugins: [{ id: AUROHUB_ID, status: "loaded" }],
       });
-      writeJson(path.join(scratch, "plugins-clawhub-inspect.json"), { plugin: { id: CLAWHUB_ID } });
+      writeJson(path.join(scratch, "plugins-aurohub-inspect.json"), { plugin: { id: AUROHUB_ID } });
       writeJson(path.join(state, "plugins", "installs.json"), {
-        installRecords: { [CLAWHUB_ID]: record },
+        installRecords: { [AUROHUB_ID]: record },
       });
 
-      const result = runAssertion("clawhub-installed", {
+      const result = runAssertion("aurohub-installed", {
         ...env,
-        CLAWHUB_PLUGIN_ID: CLAWHUB_ID,
-        CLAWHUB_PLUGIN_SPEC: CLAWHUB_SPEC,
+        AUROHUB_PLUGIN_ID: AUROHUB_ID,
+        AUROHUB_PLUGIN_SPEC: AUROHUB_SPEC,
         AUROTRONE_E2E_HOST_ROOT: standaloneHost ? expectedHostRoot : "",
       });
 
@@ -981,71 +981,71 @@ fs.renameSync = (source, destination) => {
       }
       expect(result.status).toBe(1);
       if (escaped) {
-        expect(result.stderr).toContain("ClawHub install path resolved outside");
+        expect(result.stderr).toContain("AuroHub install path resolved outside");
       } else {
         const expectedError =
           boundary === "peer symlink"
-            ? `ClawHub aurotrone peer is not a symlink: ${path.join(installPath, "node_modules", "aurotrone")}`
+            ? `AuroHub aurotrone peer is not a symlink: ${path.join(installPath, "node_modules", "aurotrone")}`
             : wrongPeerTarget
-              ? `expected ClawHub aurotrone peer ${realpathSync(path.join(root, "other-host"))} to target ${realpathSync(expectedHostRoot)}`
-              : `ClawHub isolated dependency resolved outside ${installPath}: ${realpathSync(path.join(root, "other-dependency", "package.json"))}`;
+              ? `expected AuroHub aurotrone peer ${realpathSync(path.join(root, "other-host"))} to target ${realpathSync(expectedHostRoot)}`
+              : `AuroHub isolated dependency resolved outside ${installPath}: ${realpathSync(path.join(root, "other-dependency", "package.json"))}`;
         expect(result.stderr.match(/^(?:Error|error): (.*)$/m)?.[1]).toBe(expectedError);
       }
     },
   );
 
   it.for(["2147483648", String(Number.MAX_SAFE_INTEGER)])(
-    "rejects overflowing ClawHub preflight timeout %s before making a request",
+    "rejects overflowing AuroHub preflight timeout %s before making a request",
     (timeoutMs, { signal }) =>
       fixtures.run(async () => {
         let requests = 0;
-        const result = await clawhubPreflight(
+        const result = await aurohubPreflight(
           signal,
           (_request, response) => {
             requests += 1;
             response.end("{}");
           },
-          { AUROTRONE_PLUGINS_E2E_CLAWHUB_PREFLIGHT_TIMEOUT_MS: timeoutMs },
+          { AUROTRONE_PLUGINS_E2E_AUROHUB_PREFLIGHT_TIMEOUT_MS: timeoutMs },
         );
         expect(result.status).not.toBe(0);
         expect(result.stderr).toContain(
-          `invalid AUROTRONE_PLUGINS_E2E_CLAWHUB_PREFLIGHT_TIMEOUT_MS: ${timeoutMs}`,
+          `invalid AUROTRONE_PLUGINS_E2E_AUROHUB_PREFLIGHT_TIMEOUT_MS: ${timeoutMs}`,
         );
         expect(result.stderr).not.toContain("TimeoutOverflowWarning");
         expect(requests).toBe(0);
       }),
   );
 
-  it("accepts the maximum ClawHub preflight timeout for request and response body", ({ signal }) =>
+  it("accepts the maximum AuroHub preflight timeout for request and response body", ({ signal }) =>
     fixtures.run(async () => {
-      const result = await clawhubPreflight(
+      const result = await aurohubPreflight(
         signal,
         (_request, response) => {
           setImmediate(() => {
             response.writeHead(200, { "content-type": "application/json" });
             response.write('{"package":');
             setImmediate(() => {
-              response.end(JSON.stringify({ family: "code-plugin", runtimeId: CLAWHUB_ID }) + "}");
+              response.end(JSON.stringify({ family: "code-plugin", runtimeId: AUROHUB_ID }) + "}");
             });
           });
         },
-        { AUROTRONE_PLUGINS_E2E_CLAWHUB_PREFLIGHT_TIMEOUT_MS: "2147483647" },
+        { AUROTRONE_PLUGINS_E2E_AUROHUB_PREFLIGHT_TIMEOUT_MS: "2147483647" },
       );
       expect(result.status).toBe(0);
       expect(result.stdout).toContain(
-        "Using ClawHub package @o/kitchen-sink (code-plugin).",
+        "Using AuroHub package @aurotrone/kitchen-sink (code-plugin).",
       );
       expect(result.stderr).not.toContain("TimeoutOverflowWarning");
     }));
 
   it.for(["request timeout", "body timeout", "body limit"])(
-    "bounds ClawHub package preflight: %s",
+    "bounds AuroHub package preflight: %s",
     (mode, { signal }) =>
       fixtures.run(async () => {
         const bodyTimeout = mode === "body timeout";
         const bodyLimit = mode === "body limit";
         const timeout = bodyTimeout ? "75" : bodyLimit ? "1000" : "25";
-        const result = await clawhubPreflight(
+        const result = await aurohubPreflight(
           signal,
           (_request, response) => {
             if (bodyLimit) {
@@ -1060,16 +1060,16 @@ fs.renameSync = (source, destination) => {
           {
             NODE_OPTIONS: bodyTimeout
               ? `--import=data:text/javascript,${encodeURIComponent(
-                  "const response = await fetch(process.env.AUROTRONE_CLAWHUB_URL); globalThis.fetch = async () => response;",
+                  "const response = await fetch(process.env.AUROTRONE_AUROHUB_URL); globalThis.fetch = async () => response;",
                 )}`
               : process.env.NODE_OPTIONS,
-            ...(bodyLimit ? { AUROTRONE_PLUGINS_E2E_CLAWHUB_PREFLIGHT_BODY_MAX_BYTES: "16" } : {}),
-            AUROTRONE_PLUGINS_E2E_CLAWHUB_PREFLIGHT_TIMEOUT_MS: timeout,
+            ...(bodyLimit ? { AUROTRONE_PLUGINS_E2E_AUROHUB_PREFLIGHT_BODY_MAX_BYTES: "16" } : {}),
+            AUROTRONE_PLUGINS_E2E_AUROHUB_PREFLIGHT_TIMEOUT_MS: timeout,
           },
         );
 
         expect(result.status).not.toBe(0);
-        const label = `ClawHub package preflight${bodyTimeout || bodyLimit ? " response" : ""} for @o/kitchen-sink`;
+        const label = `AuroHub package preflight${bodyTimeout || bodyLimit ? " response" : ""} for @aurotrone/kitchen-sink`;
         expect(result.stderr).toContain(
           `${label} ${bodyLimit ? "response body exceeded 16 bytes" : `timed out after ${timeout}ms`}`,
         );

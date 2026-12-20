@@ -1,8 +1,8 @@
 import fsSync, { type BigIntStats } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { root as fsSafeRoot } from "@o/fs-safe/root";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { root as fsSafeRoot } from "@aurotrone/fs-safe/root";
 import { ignoreMissingPath, isMissingPathError } from "./errno.js";
 import { retainMutationAuthority } from "./mutation-authority.js";
 

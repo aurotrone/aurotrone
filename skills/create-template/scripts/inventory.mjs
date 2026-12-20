@@ -150,7 +150,7 @@ function exactRelease(version) {
 }
 
 function summarizeSkills(report, workspace) {
-  const skills = { workspace: [], clawhub: [] };
+  const skills = { workspace: [], aurohub: [] };
   for (const skill of report?.skills ?? []) {
     if (
       !skill.eligible ||
@@ -160,9 +160,9 @@ function summarizeSkills(report, workspace) {
     ) {
       continue;
     }
-    const release = skill.clawhub;
+    const release = skill.aurohub;
     if (release?.valid && release.slug && exactRelease(release.installedVersion)) {
-      skills.clawhub.push({
+      skills.aurohub.push({
         name: skill.name,
         ref:
           release.ownerHandle && !release.slug.startsWith("@")
@@ -187,16 +187,16 @@ function summarizeSkills(report, workspace) {
 }
 
 function summarizePlugins(inspections) {
-  const plugins = { clawhub: [], notPortable: 0 };
+  const plugins = { aurohub: [], notPortable: 0 };
   for (const { plugin, install } of inspections ?? []) {
     if (!plugin?.id || !plugin.enabled || plugin.origin === "bundled") {
       continue;
     }
     const version = install?.version ?? install?.resolvedVersion;
-    if (install?.source === "clawhub" && install.clawhubPackage && exactRelease(version)) {
-      plugins.clawhub.push({
+    if (install?.source === "aurohub" && install.aurohubPackage && exactRelease(version)) {
+      plugins.aurohub.push({
         id: plugin.id,
-        ref: install.clawhubPackage,
+        ref: install.aurohubPackage,
         version,
         description: oneLine(plugin.description, 90),
       });
@@ -566,8 +566,8 @@ async function saveAgentDraft(
       ...(identity.identityEmoji ? { identity: { emoji: identity.identityEmoji } } : {}),
     },
     workspace: { bootstrapFiles, files: workspaceFiles },
-    skills: [...bundled, ...skills.clawhub.map(ref)],
-    plugins: plugins.clawhub.map(ref),
+    skills: [...bundled, ...skills.aurohub.map(ref)],
+    plugins: plugins.aurohub.map(ref),
     mcpServers,
     automations,
   };
@@ -637,7 +637,7 @@ if (source) {
     );
   if (!identity) throw new Error("Couldn't match this workspace to the selected agent.");
   if (dependencies.plugins.notPortable) {
-    warnings.push("Skipped plugins without a confirmed ClawHub version.");
+    warnings.push("Skipped plugins without a confirmed AuroHub version.");
   }
   if (!jobs.ok) warnings.push("Automation settings could not be read.");
   if (!connections.ok) warnings.push("Connection settings could not be read.");

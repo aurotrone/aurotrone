@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { prepareWorktreeFilesystemMutation } from "../../agents/worktrees/filesystem-native.js";
 import type { WorktreeWorkerAuthority } from "../../agents/worktrees/types.js";
 import {

@@ -4,7 +4,7 @@ import {
   AcpxRuntime as UpstreamRuntime,
   createFileSessionStore,
   decodeAcpxRuntimeHandleState,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import {
   createPluginStateKeyedStoreForTests,
   resetPluginStateStoreForTests,

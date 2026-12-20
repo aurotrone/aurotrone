@@ -75,7 +75,7 @@ async function runChannelsListJson(channelIds: readonly string[]) {
       ({
         id,
         meta: { label: id },
-        install: { npmSpec: `@o/${id}` },
+        install: { npmSpec: `@aurotrone/${id}` },
       }) as ChannelPluginCatalogEntry,
   );
   testState.config = {

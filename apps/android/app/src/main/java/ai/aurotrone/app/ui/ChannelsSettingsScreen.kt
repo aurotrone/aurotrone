@@ -4,11 +4,11 @@ import ai.o.app.GatewayChannelSummary
 import ai.o.app.GatewayChannelsSummary
 import ai.o.app.GatewaySummaryState
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawListItem
-import ai.o.app.ui.design.ClawListPanel
-import ai.o.app.ui.design.ClawStatus
-import ai.o.app.ui.design.ClawStatusPill
-import ai.o.app.ui.design.ClawTextBadge
+import ai.o.app.ui.design.AuroListItem
+import ai.o.app.ui.design.AuroListPanel
+import ai.o.app.ui.design.AuroStatus
+import ai.o.app.ui.design.AuroStatusPill
+import ai.o.app.ui.design.AuroTextBadge
 import ai.o.app.ui.design.badgeInitials
 import androidx.compose.runtime.Composable
 
@@ -49,7 +49,7 @@ internal fun ChannelsSettingsScreen(
           text = nativeString("Telegram, WhatsApp, email, and other channels appear here after setup."),
         )
       } else {
-        ClawListPanel(items = channels) { channel -> ChannelRow(channel) }
+        AuroListPanel(items = channels) { channel -> ChannelRow(channel) }
       }
     }
   }
@@ -59,18 +59,18 @@ internal fun ChannelsSettingsScreen(
 private fun ChannelRow(channel: GatewayChannelSummary) {
   val (statusText, status) =
     when {
-      channel.error != null -> nativeString("Issue") to ClawStatus.Danger
-      channel.connected -> nativeString("Connected") to ClawStatus.Success
-      channel.running -> nativeString("Running") to ClawStatus.Success
-      channel.linked || channel.configured -> nativeString("Ready") to ClawStatus.Neutral
-      channel.enabled -> nativeString("Setup") to ClawStatus.Warning
-      else -> nativeString("Off") to ClawStatus.Neutral
+      channel.error != null -> nativeString("Issue") to AuroStatus.Danger
+      channel.connected -> nativeString("Connected") to AuroStatus.Success
+      channel.running -> nativeString("Running") to AuroStatus.Success
+      channel.linked || channel.configured -> nativeString("Ready") to AuroStatus.Neutral
+      channel.enabled -> nativeString("Setup") to AuroStatus.Warning
+      else -> nativeString("Off") to AuroStatus.Neutral
     }
-  ClawListItem(
+  AuroListItem(
     title = channel.label,
     subtitle = channelSubtitle(channel),
-    leading = { ClawTextBadge(text = badgeInitials(channel.label, fallback = "C")) },
-    trailing = { ClawStatusPill(text = statusText, status = status) },
+    leading = { AuroTextBadge(text = badgeInitials(channel.label, fallback = "C")) },
+    trailing = { AuroStatusPill(text = statusText, status = status) },
   )
 }
 

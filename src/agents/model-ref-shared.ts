@@ -1,15 +1,15 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type { ManifestModelIdNormalizationSource } from "../plugins/manifest-model-id-normalization.js";
 import { modelKey } from "../shared/model-key.js";
 export {
   findNormalizedProviderKey,
   normalizeProviderId,
   normalizeProviderIdForAuth,
-} from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/provider-id";
 export { modelKey } from "../shared/model-key.js";
 
-export type { ProviderModelRef as ModelRef } from "@o/model-catalog-core/model-catalog-refs";
+export type { ProviderModelRef as ModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 
 export type ModelManifestNormalizationContext = {
   manifestPlugins?: ManifestModelIdNormalizationSource;

@@ -123,7 +123,7 @@ function npmRecord(spec: string, installPath?: string): PluginInstallRecord {
 function managedRecord(stateDir: string, pluginId: string, version: string) {
   return {
     source: "npm" as const,
-    spec: `@o/${pluginId}@${version}.0.0`,
+    spec: `@aurotrone/${pluginId}@${version}.0.0`,
     installPath: createManagedInstallPath(stateDir, `${pluginId}-v${version}`, pluginId),
   };
 }
@@ -169,7 +169,7 @@ function indexWriteOptions(config: OConfig) {
 }
 
 function createRetainedMarkerFixture(stateDir: string, pluginId = "retained-fence") {
-  const packageName = `@o/${pluginId}`;
+  const packageName = `@aurotrone/${pluginId}`;
   const installPath = writeManagedNpmPlugin({
     stateDir,
     packageName,
@@ -436,7 +436,7 @@ describe("commitConfigWithPendingPluginInstalls", () => {
     const next = managedRecord(stateDir, "voice-call", "2");
 
     const exists = vi.spyOn(fs, "existsSync");
-    await commitRecords({ "voice-call": previous }, { "@o/voice-call": next }, stateDir);
+    await commitRecords({ "voice-call": previous }, { "@aurotrone/voice-call": next }, stateDir);
     expect(exists.mock.calls).not.toContainEqual([
       resolveRetainedManagedNpmInstallMarkerPath(previous.installPath),
     ]);
@@ -489,7 +489,7 @@ describe("commitConfigWithPendingPluginInstalls", () => {
           Object.fromEntries(
             installPaths.map((installPath, index) => {
               const pluginId = index === 0 ? "codex" : "voice-call";
-              return [pluginId, npmRecord(`@o/${pluginId}@2.0.0`, installPath)];
+              return [pluginId, npmRecord(`@aurotrone/${pluginId}@2.0.0`, installPath)];
             }),
           ),
         ),
@@ -509,7 +509,7 @@ describe("commitConfigWithPendingPluginInstalls", () => {
     mocks.replaceConfigFile.mockRejectedValueOnce(new Error("config changed"));
 
     await expect(
-      commitRecords({}, { codex: npmRecord("@o/codex@2.0.0", installPath) }),
+      commitRecords({}, { codex: npmRecord("@aurotrone/codex@2.0.0", installPath) }),
     ).rejects.toThrow("config changed");
     expect(hasRetainedManagedNpmInstallMarker(installPath)).toBe(false);
   });

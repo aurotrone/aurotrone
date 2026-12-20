@@ -33,7 +33,7 @@ describeControlUiE2e("Control UI installed plugin catalog", () => {
               ...remoteIconPlugin,
               id: "matrix",
               name: "Matrix",
-              clawhubPackage: "matrix",
+              aurohubPackage: "matrix",
               catalogId: "ch_bWF0cml4",
             },
           ]),
@@ -119,7 +119,7 @@ describeControlUiE2e("Control UI installed plugin catalog", () => {
     await page.getByRole("heading", { level: 1, name: "Calendar Plus" }).waitFor();
   });
 
-  it.each(["@o/workboard", "CAFÉ"])("opens installed %s by keyboard", async (query) => {
+  it.each(["@aurotrone/workboard", "CAFÉ"])("opens installed %s by keyboard", async (query) => {
     const { page } = await setupPluginPage({
       "plugins.list": inventory([
         { ...workboardDisabled, description: "Cafe\u0301 workspace" },

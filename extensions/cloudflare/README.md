@@ -5,7 +5,7 @@ Official Aurotrone plugin for Cloudflare R2 storage locations.
 ## Install
 
 ```sh
-aurotrone plugins install @o/cloudflare
+aurotrone plugins install @aurotrone/cloudflare
 ```
 
 ## Docs

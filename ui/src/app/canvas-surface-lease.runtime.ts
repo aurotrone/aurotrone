@@ -1,8 +1,8 @@
 import {
   GatewayProtocolRequestError,
   resolveSafeTimeoutDelayMs,
-} from "@o/gateway-client/browser";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client/browser";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 const RENEWAL_LEAD_MS = 15_000;
 const MIN_RENEWAL_DELAY_MS = 1_000;

@@ -188,14 +188,14 @@ describe("extension test API consumption", () => {
   it("collects real module edges and literal plugin loaders", () => {
     expect(
       collectReferences(`
-        import { testing } from "@o/example/test-api.js";
+        import { testing } from "@aurotrone/example/test-api.js";
         export { helper } from "../test-api.js";
         type TestApi = typeof import("./test-api.js");
         loadQaRunnerBundledPluginTestApi("matrix");
         loadBundledPluginFacade({ pluginId: "codex", artifactBasename: "test-api.js" });
       `),
     ).toStrictEqual({
-      moduleSpecifiers: ["../test-api.js", "./test-api.js", "@o/example/test-api.js"],
+      moduleSpecifiers: ["../test-api.js", "./test-api.js", "@aurotrone/example/test-api.js"],
       pluginIds: ["codex", "matrix"],
     });
   });

@@ -57,7 +57,7 @@ export function buildPluginDiscoveryMock(): PluginsCatalogBrowseResult {
   return {
     items: [
       entry({
-        packageName: "@o/whatsapp",
+        packageName: "@aurotrone/whatsapp",
         name: "WhatsApp",
         summary: "Aurotrone WhatsApp channel plugin for WhatsApp Web chats.",
         author: "aurotrone",
@@ -68,7 +68,7 @@ export function buildPluginDiscoveryMock(): PluginsCatalogBrowseResult {
         icon: "message-circle",
       }),
       entry({
-        packageName: "@o/matrix",
+        packageName: "@aurotrone/matrix",
         name: "Matrix",
         summary: "Aurotrone Matrix channel plugin for rooms and direct messages.",
         author: "aurotrone",
@@ -78,7 +78,7 @@ export function buildPluginDiscoveryMock(): PluginsCatalogBrowseResult {
         icon: "message-square",
       }),
       entry({
-        packageName: "@o/codex",
+        packageName: "@aurotrone/codex",
         name: "Codex",
         summary: "Aurotrone Codex app-server harness and native session supervision plugin.",
         author: "aurotrone",
@@ -98,7 +98,7 @@ export function buildPluginDiscoveryMock(): PluginsCatalogBrowseResult {
         icon: "shield",
       }),
       entry({
-        packageName: "@o/discord",
+        packageName: "@aurotrone/discord",
         name: "Discord",
         summary: "Aurotrone Discord channel plugin for channels, DMs, commands, and app events.",
         author: "aurotrone",
@@ -110,7 +110,7 @@ export function buildPluginDiscoveryMock(): PluginsCatalogBrowseResult {
         icon: "message-circle",
       }),
       entry({
-        packageName: "@o/telegram",
+        packageName: "@aurotrone/telegram",
         name: "Telegram",
         summary: "Aurotrone Telegram channel plugin for groups and direct messages.",
         author: "aurotrone",
@@ -122,7 +122,7 @@ export function buildPluginDiscoveryMock(): PluginsCatalogBrowseResult {
         icon: "message-circle",
       }),
       entry({
-        packageName: "@o/deepseek-provider",
+        packageName: "@aurotrone/deepseek-provider",
         name: "Aurotrone DeepSeek Provider",
         summary: "Aurotrone DeepSeek provider plugin.",
         author: "aurotrone",
@@ -233,7 +233,7 @@ export function buildPluginCatalogMock(options: PluginCatalogMockOptions = {}) {
     ...(params.packageName
       ? { packageName: params.packageName }
       : params.origin === "bundled"
-        ? { packageName: `@o/${params.id}` }
+        ? { packageName: `@aurotrone/${params.id}` }
         : {}),
     description: params.description,
     version: "1.4.0",
@@ -270,7 +270,7 @@ export function buildPluginCatalogMock(options: PluginCatalogMockOptions = {}) {
       description: "Bridge agents into Discord servers and DMs.",
       category: "channel",
       origin: "global",
-      packageName: "@o/discord",
+      packageName: "@aurotrone/discord",
       installed: true,
       enabled: false,
       hasIcon: true,
@@ -380,8 +380,8 @@ export function buildPluginInspectMock(options: PluginCatalogMockOptions = {}) {
       {
         source: {
           kind: "npm",
-          spec: "@o/discord@1.4.0",
-          packageName: "@o/discord",
+          spec: "@aurotrone/discord@1.4.0",
+          packageName: "@aurotrone/discord",
           integrity: "sha512-Zt8FjB1uT0mMyF5b0z0aH4dKq7wVn0m8rW3o5cQx1JYb1sB4kQ2u5w9c1p6nEo3q",
           integrityKind: "ssri",
         },
@@ -404,7 +404,7 @@ export function buildPluginInspectMock(options: PluginCatalogMockOptions = {}) {
       {
         source: {
           kind: "official-catalog",
-          spec: "clawhub:o/browser@1.4.0",
+          spec: "aurohub:o/browser@1.4.0",
           packageName: "o/browser",
           integrity: "2f7c1a9be03d5c44a8a14a4e9d0d5375f4f3f0f5f7f1b9f2c3d4e5f60718293a",
           integrityKind: "sha256",
@@ -517,7 +517,7 @@ function installPluginLifecycleMock(
         acknowledgeCapabilities?: { reviewToken?: string };
       };
       const plugin =
-        params.source === "clawhub"
+        params.source === "aurohub"
           ? [...plugins.values()].find(
               (entry) => entry.install && `o/${entry.id}` === params.packageName,
             )
@@ -539,7 +539,7 @@ function installPluginLifecycleMock(
         return;
       }
       if (method === "plugins.install") {
-        if ((params.source !== "official" && params.source !== "clawhub") || !plugin.install) {
+        if ((params.source !== "official" && params.source !== "aurohub") || !plugin.install) {
           reject("This mock plugin has no official install action.");
           return;
         }

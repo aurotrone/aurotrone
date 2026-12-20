@@ -1,4 +1,4 @@
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import type { AgentProfileV2PromptSource } from "agentprofiles";
 import type { OConfig } from "../config/types.o.js";
 import { resolvePluginConfigObject } from "../plugins/config-state.js";

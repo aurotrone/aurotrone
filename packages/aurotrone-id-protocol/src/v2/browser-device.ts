@@ -132,7 +132,7 @@ async function verifyBrowserSignatures(
 }
 
 export type BrowserDeviceContext = Readonly<{
-  clawId: string;
+  auroId: string;
   generation: string;
   role: "owner" | "member" | "node";
   purpose: "enroll" | "channel" | "statement";
@@ -157,7 +157,7 @@ export function browserDeviceSigningBytes(
   keys: BrowserDeviceKeys,
   context: BrowserDeviceContext,
 ): Bytes {
-  const { clawId, generation, role, purpose, payload } = context;
+  const { auroId, generation, role, purpose, payload } = context;
   if (
     !validPair(keys) ||
     keys.ed25519.length !== 43 ||
@@ -165,8 +165,8 @@ export function browserDeviceSigningBytes(
     base64urlToBytes(keys.ed25519).length !== 32 ||
     base64urlToBytes(keys.mlDsa87).length !== 2592 ||
     Object.keys(context).length !== 5 ||
-    typeof clawId !== "string" ||
-    !clawId ||
+    typeof auroId !== "string" ||
+    !auroId ||
     typeof generation !== "string" ||
     !generation ||
     (role !== "owner" && role !== "member" && role !== "node") ||
@@ -182,7 +182,7 @@ export function browserDeviceSigningBytes(
         v: 2,
         profile: "Ed25519+ML-DSA-87",
         keys,
-        clawId,
+        auroId,
         generation,
         role,
         purpose,

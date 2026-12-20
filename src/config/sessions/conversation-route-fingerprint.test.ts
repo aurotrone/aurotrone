@@ -5,8 +5,8 @@ const route = {
   accountId: "default",
   channel: "reef",
   kind: "direct" as const,
-  peerId: "molty",
-  target: "user:molty",
+  peerId: "auro",
+  target: "user:auro",
 };
 
 describe("resolveConversationRouteFingerprint", () => {

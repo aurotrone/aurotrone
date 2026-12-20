@@ -1,5 +1,5 @@
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
-import type { CanvasDocumentViewResult } from "@o/gateway-protocol";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
+import type { CanvasDocumentViewResult } from "@aurotrone/gateway-protocol";
 /* @vitest-environment jsdom */
 import { describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.ts";

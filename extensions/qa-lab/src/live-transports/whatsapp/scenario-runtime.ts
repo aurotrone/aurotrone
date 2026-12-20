@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { WhatsAppQaDriverObservedMessage } from "@o/whatsapp/api.js";
+import type { WhatsAppQaDriverObservedMessage } from "@aurotrone/whatsapp/api.js";
 import {
   requestLiveQaApproval,
   resolveLiveQaApprovalDecision,

@@ -1,4 +1,4 @@
-import { defaultLlmRuntime } from "@o/ai/internal/runtime";
+import { defaultLlmRuntime } from "@aurotrone/ai/internal/runtime";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildOpenAIResponsesParams } from "../../../../packages/ai/src/transports/openai-responses-params-internal.js";
 import { bindStreamLlmRuntime } from "../../../llm/model-runtime-binding.js";

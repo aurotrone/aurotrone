@@ -1,9 +1,9 @@
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { findModelInCatalog } from "../agents/model-catalog-lookup.js";
 import type { resolveSelectedAndActiveModel } from "../auto-reply/model-runtime.js";
 import type { ThinkingCatalogEntry } from "../auto-reply/thinking.js";

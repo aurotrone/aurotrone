@@ -52,7 +52,7 @@ describe("PR source acquisition", () => {
             ).toBe(false);
           }
           return await transport(
-            argv.map((arg) => (arg === "https://github.com/o/o.git" ? baseUrl : arg)),
+            argv.map((arg) => (arg === "https://github.com/aurotrone/aurotrone.git" ? baseUrl : arg)),
             options,
           );
         },

@@ -1,7 +1,7 @@
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { getLoadedChannelPluginById } from "../../channels/plugins/registry-loaded.js";
 import type { OConfig } from "../../config/types.o.js";
 

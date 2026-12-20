@@ -12,8 +12,8 @@ its installation; never modify a borrowed/shared `node_modules` directory.
 Identify the root pin and any separate transitive versions:
 
 ```sh
-node -p "require('./package.json').dependencies['@o/fs-safe']"
-pnpm -r why @o/fs-safe
+node -p "require('./package.json').dependencies['@aurotrone/fs-safe']"
+pnpm -r why @aurotrone/fs-safe
 ```
 
 Obtain a reviewed [upstream checkout](https://github.com/o/fs-safe) or known-good local package for each affected
@@ -33,8 +33,8 @@ versions distinct, including copies used by other dependencies.
 
 ```yaml
 overrides:
-  "@o/fs-safe@<version>": file:vendor/fs-safe/<version>/core
-  "@o/fs-safe-<target>@<version>": file:vendor/fs-safe/<version>/<target>
+  "@aurotrone/fs-safe@<version>": file:vendor/fs-safe/<version>/core
+  "@aurotrone/fs-safe-<target>@<version>": file:vendor/fs-safe/<version>/<target>
 ```
 
 Repeat for each affected version and its matching native packages. Leave the

@@ -46,12 +46,12 @@ not add other participants to a call with agent tool access.
 Run these commands on the Gateway Mac:
 
 ```bash
-aurotrone plugins install @o/facetime
+aurotrone plugins install @aurotrone/facetime
 brew install o/tap/o-facetime
 ```
 
 The native companion is maintained in
-[o/o-facetime](https://github.com/o/o-facetime).
+[o/o-facetime](https://github.com/aurotrone/aurotrone-facetime).
 Use its matching signed release. If the package or formula is not available,
 installation cannot continue until it is published.
 

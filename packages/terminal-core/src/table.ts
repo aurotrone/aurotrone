@@ -1,10 +1,10 @@
 import os from "node:os";
-import { lowercasePreservingWhitespace } from "@o/normalization-core";
+import { lowercasePreservingWhitespace } from "@aurotrone/normalization-core";
 import {
   normalizeHomeDirValue,
   resolveEffectiveHomeDir,
-} from "@o/normalization-core/home-dir";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/home-dir";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { iterateAnsiSegments } from "./ansi-sequences.js";
 import { iterateGraphemes, truncateToVisibleWidth, visibleWidth } from "./ansi.js";
 import { sanitizeTerminalText } from "./safe-text.js";

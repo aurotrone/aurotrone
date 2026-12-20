@@ -6,7 +6,7 @@ import type {
 } from "node:child_process";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { runWithMainThreadTask } from "../infra/main-thread-stall.js";
 import { assertAppContainerSpawnSupported } from "../infra/windows-appcontainer-spawn.js";
 import { readLinuxProcessStat } from "../shared/pid-alive.js";

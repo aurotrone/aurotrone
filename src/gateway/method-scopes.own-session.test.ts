@@ -364,7 +364,7 @@ describe("session-scoped method admission", () => {
 
   it.each([
     ["chat.send", { ...ownSession, message: "hello" }, WRITE],
-    ["sessions.create", { projectGitUrl: "https://github.com/o/oorg.git" }, WRITE],
+    ["sessions.create", { projectGitUrl: "https://github.com/aurotrone/aurotroneorg.git" }, WRITE],
     ["question.resolve", {}, QUESTIONS],
   ] as const)("requires the narrow write grant for %s", (method, params, broad) => {
     admission(method, [OWN_WRITE], params).toEqual({ allowed: true, sessionScope: OWN_WRITE });

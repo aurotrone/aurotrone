@@ -23,7 +23,7 @@ import {
   readAssistantDisplayContent,
   retainAssistantModelContent,
 } from "../shared/assistant-display-content.js";
-import { readClawHubRecommendations } from "../shared/clawhub-recommendations.js";
+import { readAuroHubRecommendations } from "../shared/aurohub-recommendations.js";
 import { createKeyedFifoLeaseRegistry } from "../shared/keyed-fifo-lease.js";
 import {
   attachManagedOutgoingMediaToMessage,
@@ -141,7 +141,7 @@ function attachSourceReplyMedia(
 ): void {
   const message = result.message;
   const blocks = readAssistantDisplayContent(message).filter(
-    (block) => block.type !== "text" && block.type !== "clawhub",
+    (block) => block.type !== "text" && block.type !== "aurohub",
   );
   if (blocks.length > 0) {
     acceptCompletion(async () => {
@@ -193,7 +193,7 @@ export async function persistInternalSourceReply(params: {
     let committed = false;
     try {
       const content: Array<Record<string, unknown>> = [
-        ...readClawHubRecommendations(params.payload.channelData),
+        ...readAuroHubRecommendations(params.payload.channelData),
         ...(params.payload.text ? [{ type: "text", text: params.payload.text }] : []),
         ...mediaBlocks,
       ];

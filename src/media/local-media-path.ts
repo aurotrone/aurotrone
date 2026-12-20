@@ -1,6 +1,6 @@
 import path from "node:path";
-import { safeFileURLToPath } from "@o/fs-safe/advanced";
-import { isPassThroughRemoteMediaSource } from "@o/media-core/media-source-url";
+import { safeFileURLToPath } from "@aurotrone/fs-safe/advanced";
+import { isPassThroughRemoteMediaSource } from "@aurotrone/media-core/media-source-url";
 import { resolveUserPath } from "../utils.js";
 
 const DATA_URL_RE = /^data:/i;

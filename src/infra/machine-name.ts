@@ -1,5 +1,5 @@
 import os from "node:os";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import { runExec } from "../process/exec.js";
 
 let cachedPromise: Promise<string> | null = null;

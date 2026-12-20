@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { TemplatesDraftsReviewResult } from "@o/gateway-protocol";
+import type { TemplatesDraftsReviewResult } from "@aurotrone/gateway-protocol";
 import { chromium, type Locator } from "playwright";
 import { expect, inject, it } from "vitest";
 import { createControlUiE2eArtifactDir } from "../test-helpers/control-ui-e2e-artifacts.ts";
@@ -92,7 +92,7 @@ it.skipIf(!available).each([true, false])(
               catalog: { summary: "Connect to GitHub issues, pull requests, and checks." },
             },
             detail: {
-              origin: "clawhub",
+              origin: "aurohub",
               packageName: "@maker/github",
               selectedRelease: { version: "2.0.0" },
             },
@@ -198,8 +198,8 @@ it.skipIf(!available).each([true, false])(
           await card.getByRole("button", { name: "Back to contents", exact: true }).click();
           await card.getByRole("button", { name: "View all", exact: true }).click();
           await card.getByRole("button", { name: "workspace/AGENTS.md", exact: true }).waitFor();
-          await card.getByRole("button", { name: "CLAW.md", exact: true }).click();
-          await card.getByRole("heading", { name: "CLAW.md", exact: true }).waitFor();
+          await card.getByRole("button", { name: "AURO.md", exact: true }).click();
+          await card.getByRole("heading", { name: "AURO.md", exact: true }).waitFor();
           await card.getByRole("button", { name: "Back to contents", exact: true }).click();
           await card.getByRole("button", { name: "Back to contents", exact: true }).click();
         } else {
@@ -440,13 +440,13 @@ it.skipIf(!available)(
         )
         .waitFor();
       await card.getByRole("button", { name: "Back to contents", exact: true }).click();
-      await card.getByRole("button", { name: "CLAW.md", exact: true }).click();
+      await card.getByRole("button", { name: "AURO.md", exact: true }).click();
       await card
         .getByText("Summarize the supplied repository. Read only.", { exact: true })
         .waitFor();
       await card.getByRole("button", { name: "Back to contents", exact: true }).click();
       await card.getByRole("button", { name: "Back to contents", exact: true }).click();
-      expect(await card.getByRole("button", { name: "CLAW.md", exact: true }).count()).toBe(0);
+      expect(await card.getByRole("button", { name: "AURO.md", exact: true }).count()).toBe(0);
       await card.getByRole("button", { name: "Back to Template", exact: true }).click();
       for (const label of ["Skills", "Plugins", "MCP servers", "Automations"]) {
         await card.getByRole("button", { name: new RegExp(label) }).click();

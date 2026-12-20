@@ -79,7 +79,7 @@ export const EXACT_TOOLING_TARGETS = new Map<string, string[]>([
     [packageAcceptance, workflowGuards, "release-workflow-matrix-plan", installDocker],
   ],
   [
-    ".github/workflows/plugin-clawhub-release.yml",
+    ".github/workflows/plugin-aurohub-release.yml",
     [packageAcceptance, "plugin-release-git-lifecycle", workflowGuards],
   ],
   [
@@ -120,7 +120,7 @@ export const EXACT_TOOLING_TARGETS = new Map<string, string[]>([
       "test/o-npm-release-check.test.ts",
       npmPostpublish,
       "test/plugin-npm-release.test.ts",
-      "test/plugin-clawhub-release.test.ts",
+      "test/plugin-aurohub-release.test.ts",
       "android-version",
       "docker-release-policy",
       "docker-release-artifacts",
@@ -146,12 +146,12 @@ export const EXACT_TOOLING_TARGETS = new Map<string, string[]>([
     ["full-release-validation-at-sha", "release-candidate-checklist"],
   ],
   [
-    "scripts/lib/clawhub-bootstrap-artifact.mjs",
-    ["clawhub-bootstrap-artifact", "verify-clawhub-published-artifact"],
+    "scripts/lib/aurohub-bootstrap-artifact.mjs",
+    ["aurohub-bootstrap-artifact", "verify-aurohub-published-artifact"],
   ],
   [
     "scripts/lib/plugin-npm-release.ts",
-    ["test/plugin-npm-release.test.ts", "test/plugin-clawhub-release.test.ts"],
+    ["test/plugin-npm-release.test.ts", "test/plugin-aurohub-release.test.ts"],
   ],
   [
     "scripts/lib/extension-source-classifier.mts",
@@ -408,8 +408,8 @@ export const SEMANTIC_TOOLING_TARGET_PATTERNS: Array<[RegExp, string[]]> = [
     ],
   ],
   [
-    /^\.github\/workflows\/plugin-clawhub-new\.yml$/u,
-    [packageAcceptance, "plugin-clawhub-new-workflow"],
+    /^\.github\/workflows\/plugin-aurohub-new\.yml$/u,
+    [packageAcceptance, "plugin-aurohub-new-workflow"],
   ],
   [
     /^\.github\/workflows\/o-npm-release\.yml$/u,
@@ -418,7 +418,7 @@ export const SEMANTIC_TOOLING_TARGET_PATTERNS: Array<[RegExp, string[]]> = [
   [
     new RegExp(
       [
-        "^\\.github\\/workflows\\/(?:auto-response|clawsweeper-dispatch|labeler|",
+        "^\\.github\\/workflows\\/(?:auto-response|aurosweeper-dispatch|labeler|",
         "real-behavior-proof|stale)\\.yml$",
       ].join(""),
       "u",
@@ -445,7 +445,7 @@ export const SEMANTIC_TOOLING_TARGET_PATTERNS: Array<[RegExp, string[]]> = [
     [workflowEvidence],
   ],
   [
-    /^\.github\/(?:actions\/(?:ensure-base-commit|git-owner|publish-generated-pr|mantis-validate-trusted-ref)\/|workflows\/(?:workflow-sanity|qa-profile-evidence|maturity-scorecard|docs-agent|docs-sync-publish|o-performance|linux-app-release|macos-release|npm-placeholder-bootstrap|plugin-clawhub-release|plugin-npm-release|mantis-(?:discord-(?:smoke|status-reactions|thread-attachment)|slack-desktop-smoke|web-ui-chat-proof))\.yml$)/u,
+    /^\.github\/(?:actions\/(?:ensure-base-commit|git-owner|publish-generated-pr|mantis-validate-trusted-ref)\/|workflows\/(?:workflow-sanity|qa-profile-evidence|maturity-scorecard|docs-agent|docs-sync-publish|o-performance|linux-app-release|macos-release|npm-placeholder-bootstrap|plugin-aurohub-release|plugin-npm-release|mantis-(?:discord-(?:smoke|status-reactions|thread-attachment)|slack-desktop-smoke|web-ui-chat-proof))\.yml$)/u,
     [
       "ci-git-owner",
       "ci-linux-git",
@@ -475,7 +475,7 @@ export const SEMANTIC_TOOLING_TARGET_PATTERNS: Array<[RegExp, string[]]> = [
     /^scripts\/pr-lib\/(?:merge(?:-outcome)?\.sh|merge-(?:legacy|pre-dispatch)-refusal\.mjs)$/u,
     ["pr-merge", "pr-merge-outcome", "pr-merge-pre-dispatch-refusal", "pr-merge-qualified-refusal"],
   ],
-  [/^scripts\/plugin-clawhub-publish\.sh$/u, ["test/plugin-clawhub-release.test.ts"]],
+  [/^scripts\/plugin-aurohub-publish\.sh$/u, ["test/plugin-aurohub-release.test.ts"]],
   [/^scripts\/o-npm-postpublish-verify\.ts$/u, [npmPostpublish]],
   [
     /^scripts\/install\.ps1$/u,
@@ -545,7 +545,7 @@ export const SEMANTIC_TOOLING_TARGET_PATTERNS: Array<[RegExp, string[]]> = [
     ],
   ],
   [/^scripts\/github\/guard-shared\.mjs$/u, ["security-review-script", "security-review-event"]],
-  [/^scripts\/plugin-clawhub-release-check\.ts$/u, ["release-wrapper-scripts"]],
+  [/^scripts\/plugin-aurohub-release-check\.ts$/u, ["release-wrapper-scripts"]],
   [
     /^scripts\/generate-runtime-sidecar-paths-baseline\.ts$/u,
     ["src/plugins/bundled-plugin-metadata.test.ts"],
@@ -682,7 +682,7 @@ export const SEMANTIC_TOOLING_TARGET_PATTERNS: Array<[RegExp, string[]]> = [
       "test/o-npm-release-check.test.ts",
       npmPostpublish,
       "test/plugin-npm-release.test.ts",
-      "test/plugin-clawhub-release.test.ts",
+      "test/plugin-aurohub-release.test.ts",
       "release-upgrade-baseline",
       "android-version",
       "ios-version",
@@ -742,12 +742,12 @@ export const SEMANTIC_TOOLING_TARGET_PATTERNS: Array<[RegExp, string[]]> = [
   [
     new RegExp(
       [
-        "^(?:scripts\\/materialize-clawhub-cli\\.sh|",
-        "\\.github\\/release\\/clawhub-cli\\/package(?:-lock)?\\.json)$",
+        "^(?:scripts\\/materialize-aurohub-cli\\.sh|",
+        "\\.github\\/release\\/aurohub-cli\\/package(?:-lock)?\\.json)$",
       ].join(""),
       "u",
     ),
-    [packageAcceptance, "plugin-clawhub-new-workflow"],
+    [packageAcceptance, "plugin-aurohub-new-workflow"],
   ],
   [
     new RegExp(
@@ -1007,8 +1007,8 @@ export const SEMANTIC_TOOLING_TARGET_PATTERNS: Array<[RegExp, string[]]> = [
   [/^scripts\/e2e\/skill-install-docker\.sh$/u, ["e2e-shell-tempfiles"]],
   [/^scripts\/e2e\/npm-onboard-channel-agent-docker\.sh$/u, [pluginPrerelease]],
   [
-    /^scripts\/e2e\/lib\/clawhub-fixture-server\.cjs$/u,
-    ["clawhub-fixture-server", pluginPrerelease],
+    /^scripts\/e2e\/lib\/aurohub-fixture-server\.cjs$/u,
+    ["aurohub-fixture-server", pluginPrerelease],
   ],
   [
     /^scripts\/e2e\/lib\/codex-media-path\/jsonl-request-tail\.mts$/u,

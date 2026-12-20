@@ -1,9 +1,9 @@
-import { filterStringRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { filterStringRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import type { BundleMcpServerConfig } from "../plugins/bundle-mcp.types.js";
 export {
   filterStringRecord as normalizeMcpStringRecord,
   isRecord,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 
 export function decodeHeaderEnvPlaceholder(
   value: string,

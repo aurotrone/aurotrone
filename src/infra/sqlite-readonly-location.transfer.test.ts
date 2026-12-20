@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import * as fsSafeAdvanced from "@o/fs-safe/advanced";
+import * as fsSafeAdvanced from "@aurotrone/fs-safe/advanced";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { requireNodeSqlite } from "./node-sqlite.js";
@@ -10,7 +10,7 @@ import {
   prepareSqliteReadOnlyLocationSyncInProcess,
 } from "./sqlite-readonly-location.js";
 
-vi.mock("@o/fs-safe/advanced", { spy: true });
+vi.mock("@aurotrone/fs-safe/advanced", { spy: true });
 const directories = useAutoCleanupTempDirTracker(afterEach);
 afterEach(() => vi.restoreAllMocks());
 

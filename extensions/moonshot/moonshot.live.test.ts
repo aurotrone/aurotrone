@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { toErrorObject as toLintErrorObject } from "o/plugin-sdk/error-runtime";
 import {

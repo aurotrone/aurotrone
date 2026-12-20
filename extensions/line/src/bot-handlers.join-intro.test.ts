@@ -1,5 +1,5 @@
 import type { messagingApi, webhook } from "@line/bot-sdk";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { buildChannelInboundEventContext } from "o/plugin-sdk/channel-inbound";
 import { createPluginRuntimeMock } from "o/plugin-sdk/channel-test-helpers";
 import type { OConfig } from "o/plugin-sdk/config-contracts";

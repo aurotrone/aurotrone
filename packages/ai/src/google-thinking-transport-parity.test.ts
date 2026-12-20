@@ -1,4 +1,4 @@
-import type { ProviderStreamOptions } from "@o/llm-core";
+import type { ProviderStreamOptions } from "@aurotrone/llm-core";
 import { afterEach, assert, describe, expect, it, vi } from "vitest";
 import type { ProviderPlugin } from "../../../src/plugin-sdk/provider-model-shared.js";
 import { loadBundledPluginFacade } from "../../../src/test-utils/bundled-plugin-public-surface.js";

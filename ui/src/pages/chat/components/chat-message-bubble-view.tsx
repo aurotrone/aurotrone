@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,
@@ -50,7 +50,7 @@ import {
 import { MessageWorkContext } from "./chat-message-context-view.tsx";
 import {
   AssistantAttachments,
-  ChatClawHubCard,
+  ChatAuroHubCard,
   ChatTemplatePluginCards,
   AutomationCreationCard,
   MessageAttachment,
@@ -257,14 +257,14 @@ export function GroupedMessage(props: {
 function MessageText(props: ContentProps) {
   const OrderedMedia = (media: { item: PositionedMedia }) => (
     <Show
-      when={media.item.type === "clawhub" ? media.item : undefined}
+      when={media.item.type === "aurohub" ? media.item : undefined}
       fallback={
         <Show
           when={media.item.type === "image" ? media.item.image : undefined}
           fallback={
             <AssistantAttachments
               attachments={
-                media.item.type === "image" || media.item.type === "clawhub" ? [] : [media.item]
+                media.item.type === "image" || media.item.type === "aurohub" ? [] : [media.item]
               }
               options={props.state().imageRenderOptions}
               onOpenSidebar={props.onOpenSidebar}
@@ -279,7 +279,7 @@ function MessageText(props: ContentProps) {
       }
     >
       {(card) => (
-        <ChatClawHubCard
+        <ChatAuroHubCard
           recommendation={card()}
           agentId={props.options.agentId}
           sessionKey={props.options.sessionKey}
@@ -449,9 +449,9 @@ function BubbleContents(props: ContentProps) {
           {(plan) => <AutomationCreationCard plan={plan()} />}
         </Show>
         <ChatTemplatePluginCards notices={props.state().templatePluginCards} />
-        <For each={props.state().clawHubCards} keyed={(card) => card.id}>
+        <For each={props.state().auroHubCards} keyed={(card) => card.id}>
           {(card) => (
-            <ChatClawHubCard
+            <ChatAuroHubCard
               recommendation={card()}
               agentId={props.options.agentId}
               sessionKey={props.options.sessionKey}

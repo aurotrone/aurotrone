@@ -17,11 +17,11 @@ title: "Scripts"
 ## Formatting and linting
 
 `pnpm format` writes formatting, `pnpm format:check` checks it, and `pnpm lint`
-runs the lint pipeline. The [local development tool selector](https://github.com/o/o/blob/main/contributing/reference/test/local.md#o-bun-fork)
+runs the lint pipeline. The [local development tool selector](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/test/local.md#o-bun-fork)
 reference explains the pinned Aurotrone Bun fork, installation cache, supported
 platforms, overrides, fallbacks, and CI parity. Use
 `AUROTRONE_FORMAT_TOOL=oxfmt pnpm format` to force oxfmt. The
-[formatter caller inventory](https://github.com/o/o/blob/main/scripts/README.md#formatting-and-lint-selection)
+[formatter caller inventory](https://github.com/aurotrone/aurotrone/blob/main/scripts/README.md#formatting-and-lint-selection)
 lists dedicated formatters that retain oxfmt.
 
 ## Auth monitoring scripts
@@ -69,5 +69,5 @@ Examples:
 
 ## Related
 
-- [Testing](https://github.com/o/o/blob/main/contributing/help/testing.md)
-- [Testing live](https://github.com/o/o/blob/main/contributing/help/testing-live.md)
+- [Testing](https://github.com/aurotrone/aurotrone/blob/main/contributing/help/testing.md)
+- [Testing live](https://github.com/aurotrone/aurotrone/blob/main/contributing/help/testing-live.md)

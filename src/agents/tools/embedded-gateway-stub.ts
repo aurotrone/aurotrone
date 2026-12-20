@@ -1,4 +1,4 @@
-import { normalizeFastMode } from "@o/normalization-core/string-coerce";
+import { normalizeFastMode } from "@aurotrone/normalization-core/string-coerce";
 import type {
   SessionsListParams,
   SessionsResolveParams,

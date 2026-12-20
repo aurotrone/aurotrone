@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { collectConfiguredModelRefs } from "@o/model-catalog-core/configured-model-refs";
+import { collectConfiguredModelRefs } from "@aurotrone/model-catalog-core/configured-model-refs";
 import { resolveChannelConfigActivationFacts } from "../config/channel-config-activation.js";
 import type { OConfig } from "../config/types.o.js";
 import { diffConfigPaths } from "./config-diff.js";

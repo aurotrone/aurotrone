@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import fsSync, { constants, type BigIntStats } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { tryReadJson } from "@o/fs-safe/json";
+import { tryReadJson } from "@aurotrone/fs-safe/json";
 import { ignoreMissingPath } from "./errno.js";
 import { formatErrorMessage } from "./errors.js";
 import {

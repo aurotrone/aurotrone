@@ -368,7 +368,7 @@ describe("createEmbeddingProvider", () => {
 
   it("reports the llama.cpp plugin install command when local is unregistered", async () => {
     await expect(createEmbeddingProvider(createOptions("local"))).rejects.toThrow(
-      "aurotrone plugins install @o/llama-cpp-provider",
+      "aurotrone plugins install @aurotrone/llama-cpp-provider",
     );
   });
 });

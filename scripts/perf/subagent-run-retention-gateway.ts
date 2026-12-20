@@ -6,7 +6,7 @@ import { createServer } from "node:net";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { PROTOCOL_VERSION } from "../../packages/gateway-protocol/src/version.ts";
 import { stopChild } from "../lib/gateway-bench-child.ts";
 import { buildGatewayBenchChildArgs } from "../lib/gateway-bench-runtime.ts";

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isPathInside } from "@o/fs-safe/path";
+import { isPathInside } from "@aurotrone/fs-safe/path";
 import type { SessionEntry } from "../config/sessions/types.js";
 import { isMissingPathError } from "../infra/errno.js";
 import { resolveUserPath } from "../utils.js";

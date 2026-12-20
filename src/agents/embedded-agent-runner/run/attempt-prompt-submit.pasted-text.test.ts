@@ -1,5 +1,5 @@
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, expect, it } from "vitest";
 import type { MsgContext } from "../../../auto-reply/templating.js";
 import { setRuntimeConfigSnapshot } from "../../../config/runtime-snapshot.js";

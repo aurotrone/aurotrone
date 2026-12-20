@@ -1,4 +1,4 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import { InvalidArgumentError } from "commander";
 
 export function collectOption(value: string, previous: string[] = []): string[] {

@@ -197,14 +197,14 @@ public actor OIDNodeNativeTrustStore: OIDNodeTrustStore {
         database: ONativeStateSQLite) throws -> OIDNodeTrustState?
     {
         let query = try database.prepare("""
-        SELECT claw_id, root_fingerprint, binding_sequence, snapshot_sequence, snapshot_issued_at,
+        SELECT auro_id, root_fingerprint, binding_sequence, snapshot_sequence, snapshot_issued_at,
           snapshot_binding_sequence, snapshot_gateway_key, binding_gateway_key
         FROM o_id_node_targets WHERE hostname = ?
         """)
         try query.bindText(hostname, at: 1)
         guard try query.step() == .row else { return nil }
         return try .init(
-            clawID: query.requiredText(at: 0, field: "Claw ID"),
+            auroID: query.requiredText(at: 0, field: "Auro ID"),
             rootFingerprint: query.requiredText(at: 1, field: "root fingerprint"),
             bindingSequence: query.int64(at: 2),
             snapshotSequence: query.int64(at: 3),
@@ -223,7 +223,7 @@ public actor OIDNodeNativeTrustStore: OIDNodeTrustStore {
     {
         let query = try database.prepare("""
         INSERT INTO o_id_node_targets
-          (hostname, claw_id, root_fingerprint, binding_sequence, snapshot_sequence, snapshot_issued_at,
+          (hostname, auro_id, root_fingerprint, binding_sequence, snapshot_sequence, snapshot_issued_at,
            snapshot_binding_sequence, snapshot_gateway_key, binding_gateway_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(hostname) DO UPDATE SET binding_sequence = excluded.binding_sequence,
           snapshot_sequence = excluded.snapshot_sequence, snapshot_issued_at = excluded.snapshot_issued_at,
@@ -232,7 +232,7 @@ public actor OIDNodeNativeTrustStore: OIDNodeTrustStore {
           binding_gateway_key = excluded.binding_gateway_key
         """)
         try query.bindText(hostname, at: 1)
-        try query.bindText(state.clawID, at: 2)
+        try query.bindText(state.auroID, at: 2)
         try query.bindText(state.rootFingerprint, at: 3)
         try query.bindInt64(state.bindingSequence, at: 4)
         try query.bindInt64(state.snapshotSequence, at: 5)

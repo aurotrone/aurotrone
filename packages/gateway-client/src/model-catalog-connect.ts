@@ -1,5 +1,5 @@
-import type { GATEWAY_CLIENT_CAPS } from "@o/gateway-protocol/client-info";
-import type { GATEWAY_SERVER_CAPS, ConnectParams } from "@o/gateway-protocol/frame-guards";
+import type { GATEWAY_CLIENT_CAPS } from "@aurotrone/gateway-protocol/client-info";
+import type { GATEWAY_SERVER_CAPS, ConnectParams } from "@aurotrone/gateway-protocol/frame-guards";
 
 const MODEL_CATALOG_SNAPSHOT: typeof GATEWAY_CLIENT_CAPS.MODEL_CATALOG_SNAPSHOT =
   "model-catalog-snapshot" satisfies typeof GATEWAY_SERVER_CAPS.MODEL_CATALOG_SNAPSHOT;

@@ -108,7 +108,7 @@ async function setup(authenticate = false, channel?: ResolveBrowserChannel) {
 
 function request(socketPath: string, headers: Record<string, string>) {
   return new Promise<{ status: number; body: string }>((resolve, reject) => {
-    const req = http.request({ socketPath, path: "/claw/", headers }, (res) => {
+    const req = http.request({ socketPath, path: "/auro/", headers }, (res) => {
       let body = "";
       res.on("data", (chunk) => (body += chunk));
       res.on("end", () => resolve({ status: res.statusCode ?? 0, body }));
@@ -124,7 +124,7 @@ describe("Aurotrone ID ingress listener", () => {
     let principal = {
       kind: "owner",
       peerKey: PEER_KEY,
-      authority: { v: 2, clawId: "studio", generation: "g1", grantId: "grant" },
+      authority: { v: 2, auroId: "studio", generation: "g1", grantId: "grant" },
     } as const;
     setOIdTunnelPrincipalResolver(async () => ({ kind: "owner", peerKey: PEER_KEY }));
     const { listener, seen } = await setup(true, (id, peer) =>

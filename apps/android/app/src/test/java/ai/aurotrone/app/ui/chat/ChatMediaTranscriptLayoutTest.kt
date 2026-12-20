@@ -12,8 +12,8 @@ import ai.o.app.chat.ChatController
 import ai.o.app.chat.ChatMessage
 import ai.o.app.chat.ChatMessageContent
 import ai.o.app.closeNodeRuntimeTestFixture
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -85,8 +85,8 @@ class ChatMediaTranscriptLayoutTest {
       composeRule.setContent {
         val view = LocalView.current
         SideEffect { root = generateSequence(view) { it.parent as? View }.filterIsInstance<AbstractComposeView>().single() }
-        ClawDesignTheme {
-          Box(Modifier.fillMaxSize().background(ClawTheme.colors.canvas).testTag("full-chat")) {
+        AuroDesignTheme {
+          Box(Modifier.fillMaxSize().background(AuroTheme.colors.canvas).testTag("full-chat")) {
             CompositionLocalProvider(LocalChatImageDecodeDispatcher provides imageDecodeDispatcher) {
               ChatScreen(model, false, true, {}, {}, {}, {})
             }

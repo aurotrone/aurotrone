@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { CloudflareAccessCredentials } from "../../packages/gateway-client/src/cloudflare-access.js";
 import { startGatewayClientWhenEventLoopReady } from "../../packages/gateway-client/src/readiness.js";
 import {
@@ -321,7 +321,7 @@ export async function runNodeHost(opts: NodeHostRunOptions): Promise<{ connected
     if (
       isolatedDesktopWarningShown ||
       process.platform !== "win32" ||
-      process.env.CLAWCTL_GATEWAY_ISOLATION !== "enabled" ||
+      process.env.AUROCTL_GATEWAY_ISOLATION !== "enabled" ||
       !manifest.commands.some(
         (command) => command === "computer.act" || command === "screen.snapshot",
       )
@@ -330,7 +330,7 @@ export async function runNodeHost(opts: NodeHostRunOptions): Promise<{ connected
     }
     isolatedDesktopWarningShown = true;
     writeStderrLine(
-      "node host warning: the Windows MSIX CLI runs computer control and screenshots on an isolated agent desktop, not your signed-in Windows desktop, even when started from your terminal. Windows Hub is the supported interactive Windows desktop node route, but its computer.act support is pending: https://github.com/o/o-windows-node/issues/1871\nThis node will continue with its existing command surface.",
+      "node host warning: the Windows MSIX CLI runs computer control and screenshots on an isolated agent desktop, not your signed-in Windows desktop, even when started from your terminal. Windows Hub is the supported interactive Windows desktop node route, but its computer.act support is pending: https://github.com/aurotrone/aurotrone-windows-node/issues/1871\nThis node will continue with its existing command surface.",
     );
   };
   warnAboutIsolatedDesktop(preparedRuntime.manifest);

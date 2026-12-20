@@ -14,8 +14,8 @@ Adds Cloudflare AI Gateway model provider support to O.
 
 ## Distribution
 
-- Package: `@o/cloudflare-ai-gateway-provider`
-- Install route: npm or ClawHub: `@o/cloudflare-ai-gateway-provider`
+- Package: `@aurotrone/cloudflare-ai-gateway-provider`
+- Install route: npm or AuroHub: `@aurotrone/cloudflare-ai-gateway-provider`
 
 ## Surface
 

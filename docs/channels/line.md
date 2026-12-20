@@ -12,7 +12,7 @@ The official LINE plugin receives LINE Messaging API webhooks on the Gateway. It
 ## Install
 
 ```bash
-aurotrone plugins install @o/line
+aurotrone plugins install @aurotrone/line
 ```
 
 ## Setup

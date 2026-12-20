@@ -14,7 +14,7 @@ Adds OpenCode Go model provider support to O.
 
 ## Distribution
 
-- Package: `@o/opencode-go-provider`
+- Package: `@aurotrone/opencode-go-provider`
 - Install route: included in Aurotrone
 
 ## Surface

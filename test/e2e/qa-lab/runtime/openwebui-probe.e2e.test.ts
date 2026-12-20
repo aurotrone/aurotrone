@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import { createServer, type RequestListener, type Server as HttpServer } from "node:http";
 import path from "node:path";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { expect, it } from "vitest";
 import { respondJson } from "../../../helpers/gateway-integration-fixtures.js";
 import { runNodeScript } from "../../../helpers/run-node-script.js";

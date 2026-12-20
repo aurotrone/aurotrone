@@ -1,5 +1,5 @@
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { projectTranscriptEntryMessage } from "../../gateway/session-transcript-entry-message.js";
 import type {
   SessionTranscriptProjectionSelection,

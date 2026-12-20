@@ -1,18 +1,18 @@
-import { getAiTransportHost, type AiTransformTransportMessages } from "@o/ai";
+import { getAiTransportHost, type AiTransformTransportMessages } from "@aurotrone/ai";
 import {
   prepareModelBoundThinkingReplay,
   withoutAnthropicProgressUpdateSignature,
-} from "@o/ai/internal/anthropic";
-import { OPENAI_RESPONSES_APIS } from "@o/ai/internal/openai-responses-payload-policy";
+} from "@aurotrone/ai/internal/anthropic";
+import { OPENAI_RESPONSES_APIS } from "@aurotrone/ai/internal/openai-responses-payload-policy";
 import {
   boundToolCallArgumentsForReplay,
   FAILED_ASSISTANT_REPLAY_TEXT,
   isReasoningOnlyLengthAssistantTurn,
   projectLegacyRuntimeContextMessage,
   resolveFailedAssistantReplay,
-} from "@o/ai/internal/shared";
-import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@o/llm-core/types";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/ai/internal/shared";
+import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@aurotrone/llm-core/types";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   isSyntheticMissingToolResult,
   isToolUseResultPairingCanonical,

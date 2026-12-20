@@ -1,4 +1,4 @@
-import type { TalkCatalogResult } from "@o/gateway-protocol";
+import type { TalkCatalogResult } from "@aurotrone/gateway-protocol";
 import type { JSX } from "@solidjs/web";
 import { action, createMemo, createOptimistic, createSignal, onSettled } from "solid-js";
 import { GatewayRequestError } from "../../api/gateway-connect-errors.ts";

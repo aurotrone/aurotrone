@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { tryResolveAmbientOwnerAgentId } from "../../agents/agent-scope-config.js";
 import { isDefaultStateDir, resolveStateDir } from "../../config/paths.js";
 import type { OConfig } from "../../config/types.o.js";

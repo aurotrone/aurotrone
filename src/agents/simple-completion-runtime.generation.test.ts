@@ -1,6 +1,6 @@
 import { AsyncLocalStorage as InvocationStore } from "node:async_hooks";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { createApiRegistry } from "@o/ai";
+import { createApiRegistry } from "@aurotrone/ai";
 import { beforeEach, expect, it, vi } from "vitest";
 import type { Model } from "../llm/types.js";
 import { createPluginMetadataSnapshotFixture } from "../plugins/plugin-metadata.test-support.js";

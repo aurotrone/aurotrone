@@ -144,7 +144,7 @@ it("keeps the per-agent floor for a nullable column step and fails the shared-st
     sql: (sql) => addColumn(sql, "cron_jobs", "floor_probe TEXT"),
   });
   expect(message).toContain("raises its floor on every version bump");
-  expect(message).toContain("CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS");
+  expect(message).toContain("AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS");
 });
 
 function baseFloor(family: SchemaFamily): number {

@@ -68,7 +68,7 @@ export const slackHuddlesPlugin = MeetingPlatformAdapter.defineBrowserMeetingPlu
   nodePolicyDeniedCode: "SLACK_HUDDLES_NODE_POLICY_DENIED",
   cli: {
     descriptor: SLACK_HUDDLES_CLI_METADATA.descriptor,
-    joinDescription: "join a Slack huddle as the claw’s Slack user",
+    joinDescription: "join a Slack huddle as the auro’s Slack user",
   },
 });
 

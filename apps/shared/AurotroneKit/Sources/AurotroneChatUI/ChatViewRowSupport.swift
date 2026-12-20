@@ -145,7 +145,7 @@ struct ChatTimelineChange: ViewModifier {
     }
 }
 
-/// The working line leaves with a fade, as it came in. Only when the claw alone goes: a reply that
+/// The working line leaves with a fade, as it came in. Only when the auro alone goes: a reply that
 /// replaces live text in the same pass keeps its unanimated swap.
 struct ChatWorkingLineExit: ViewModifier {
     let working: Bool

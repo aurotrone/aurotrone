@@ -79,7 +79,7 @@ const jsonLines = (entries: readonly unknown[]) =>
   `${entries.map((entry) => JSON.stringify(entry)).join("\n")}\n`;
 const incompleteMigration =
   "Reef durable state migration is incomplete; repair the legacy state files and rerun aurotrone doctor --fix";
-const identityBinding = { handle: "molty", relayUrl: "https://reefwire.ai" };
+const identityBinding = { handle: "auro", relayUrl: "https://reefwire.ai" };
 const pendingIdentity = {
   pending: true,
   identityBindingRequired: true,
@@ -439,7 +439,7 @@ it.each([
     "setup-session.json": JSON.stringify({
       session: "setup-secret",
       ...identityBinding,
-      email: "molty@example.com",
+      email: "auro@example.com",
     }),
     "replay.jsonl": jsonLines([
       replayClaim(replayId, "alice", "a".repeat(64)),

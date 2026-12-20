@@ -16,8 +16,8 @@ import { withDoctorConfigPreflightHome } from "./doctor-config-preflight.test-su
 
 afterEach(() => closeOStateDatabaseForTest());
 
-const clawsMove =
-  "Moved gateway.controlUi.experimental.claws to gateway.controlUi.experimental.templates.";
+const aurosMove =
+  "Moved gateway.controlUi.experimental.auros to gateway.controlUi.experimental.templates.";
 const heartbeatMove =
   "Moved legacy heartbeat settings to Automations after verifying the converted automation data.";
 
@@ -40,7 +40,7 @@ it.each([false, true])(
                 ? { defaults: { heartbeat: { every: "30m", target: "none", prompt: "Check in." } } }
                 : {}),
             },
-            gateway: { mode: "local", controlUi: { experimental: { claws: true } } },
+            gateway: { mode: "local", controlUi: { experimental: { auros: true } } },
             plugins: { enabled: false },
           });
           const admission = await prepareAutomaticHeartbeatRepair({ nonInteractive: true });
@@ -75,7 +75,7 @@ it.each([false, true])(
           });
           const settings = summary.split("\n").filter((line) => line.startsWith("- "));
           expect(settings).toEqual([
-            `- ${clawsMove}`,
+            `- ${aurosMove}`,
             ...(heartbeat ? [`- ${heartbeatMove}`] : []),
           ]);
         },

@@ -9,8 +9,8 @@ import {
   type VerifyOptions,
 } from "./verify.js";
 
-export type ClawPin = {
-  claw_id: string | null;
+export type AuroPin = {
+  auro_id: string | null;
   root_fp: KeyFingerprint;
   binding_seq: number;
   k_gw?: Ed25519PublicKey;
@@ -21,14 +21,14 @@ export type BindingEvidence = RootBinding & {
 };
 
 export type BindingCheck =
-  | { ok: true; binding: ServerBindingBody; anchor: TrustAnchor; pin: ClawPin }
+  | { ok: true; binding: ServerBindingBody; anchor: TrustAnchor; pin: AuroPin }
   | VerifyFailure;
 
 type PinContext = Omit<VerifyOptions, "owners"> & { host: string };
 
 export async function verifyBindingForPin(
   evidence: BindingEvidence,
-  pin: ClawPin,
+  pin: AuroPin,
   context: PinContext,
 ): Promise<BindingCheck> {
   if ((await fingerprint(evidence.root_pub)) === pin.root_fp) {
@@ -53,12 +53,12 @@ export async function verifyBindingForPin(
   if (!checked.ok) {
     return failure("root_mismatch", `root reset: ${checked.code}`);
   }
-  return failure("owner_reset", "the owner reset access to this claw");
+  return failure("owner_reset", "the owner reset access to this auro");
 }
 
 async function verifyUnderPin(
   evidence: RootBinding,
-  pin: ClawPin,
+  pin: AuroPin,
   context: PinContext,
 ): Promise<BindingCheck> {
   const anchor: TrustAnchor = { root_pub: evidence.root_pub };
@@ -67,8 +67,8 @@ async function verifyUnderPin(
     return verified;
   }
   const binding = evidence.binding.body;
-  if (pin.claw_id !== null && binding.claw_id !== pin.claw_id) {
-    return failure("wrong_claw", "binding is for another claw");
+  if (pin.auro_id !== null && binding.auro_id !== pin.auro_id) {
+    return failure("wrong_auro", "binding is for another auro");
   }
   if (binding.hostname !== context.host) {
     return failure("host_mismatch", "binding hostname is not this origin");
@@ -81,7 +81,7 @@ async function verifyUnderPin(
     binding,
     anchor,
     pin: {
-      claw_id: binding.claw_id,
+      auro_id: binding.auro_id,
       root_fp: pin.root_fp,
       binding_seq: binding.binding_seq,
       k_gw: binding.k_gw,

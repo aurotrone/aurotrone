@@ -1,4 +1,4 @@
-import type { TemplateDraftReviewItem } from "@o/gateway-protocol";
+import type { TemplateDraftReviewItem } from "@aurotrone/gateway-protocol";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import { bytesToBase64 } from "../../lib/bytes-base64.ts";
 import type { TemplatePackagePreview } from "./creator-publication.ts";
@@ -48,7 +48,7 @@ export async function readTemplatePackagePreview(
       };
     }>("plugins.catalog.get", { id, version });
     preview =
-      result.detail.origin === "clawhub" &&
+      result.detail.origin === "aurohub" &&
       result.detail.packageName === ref &&
       result.detail.selectedRelease?.version === version &&
       !result.detail.remoteError

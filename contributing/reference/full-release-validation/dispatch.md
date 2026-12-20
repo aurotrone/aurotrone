@@ -72,7 +72,7 @@ pnpm ci:full-release \
   `postpublish-confidence` omit `publication_selection_json`, mark source admission
   not applicable, and collect no registry observations. Coverage is independent.
 - Fresh publish tooling must support registry admission: after source verification,
-  collect/upload bounded public npm/ClawHub observations and bind immutable artifact
+  collect/upload bounded public npm/AuroHub observations and bind immutable artifact
   and admission time before producers start. Required read errors and unsupported
   bootstrap states block; latest-dependency drift is advisory. First-package/trust-repair
   routes leave downstream owner authority unresolved, not granted.

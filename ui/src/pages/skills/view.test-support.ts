@@ -1,5 +1,5 @@
 import type { SkillStatusEntry, SkillStatusReport } from "../../api/types.ts";
-import { pathForClawHubSkill, pathForInstalledSkill } from "../../app-route-paths.ts";
+import { pathForAuroHubSkill, pathForInstalledSkill } from "../../app-route-paths.ts";
 import { createSkillsData } from "./skills-page-state.ts";
 import type { SkillsProps } from "./view-types.ts";
 
@@ -72,25 +72,25 @@ export function createProps(overrides: SkillsTestOverrides = {}): SkillsProps {
     skillOperation: value("operation", null),
     skillEdits: value("edits", {}),
     skillMessages: value("messages", {}),
-    clawhubCategory: value("clawhubCategory", null),
-    clawhubSearchQuery: value("clawhubQuery", ""),
-    clawhubSearchResults: value("clawhubResults", null),
+    aurohubCategory: value("aurohubCategory", null),
+    aurohubSearchQuery: value("aurohubQuery", ""),
+    aurohubSearchResults: value("aurohubResults", null),
     skillCardContentKeys: {},
   };
   return {
-    readClawHubVerdicts: () => state.clawhubVerdicts,
+    readAuroHubVerdicts: () => state.aurohubVerdicts,
     get mutationSkills() {
       return state.skillsReport?.skills ?? [];
     },
     saving: false,
-    readClawHubDetail: () => read(state.clawhubDetail, state.clawhubDetailError),
-    clawhubSearchEpoch: 0,
+    readAuroHubDetail: () => read(state.aurohubDetail, state.aurohubDetailError),
+    aurohubSearchEpoch: 0,
     readCategories: () => ({ categories: [] }),
     onRetryCategories: () => undefined,
     onCategoryChange: () => undefined,
     nextPage: null,
     onLoadMore: () => undefined,
-    readClawHubSearch: () => read(true, value<string | null>("clawhubSearchError", null)),
+    readAuroHubSearch: () => read(true, value<string | null>("aurohubSearchError", null)),
     libraryEntries: [],
     workspaceInventoryVisible: true,
     canUpdate: true,
@@ -107,13 +107,13 @@ export function createProps(overrides: SkillsTestOverrides = {}): SkillsProps {
     onInstall: () => undefined,
     listHref: "/skills",
     installedHref: (key) => pathForInstalledSkill(key, overrides.surface ?? "settings"),
-    clawHubHref: pathForClawHubSkill,
+    auroHubHref: pathForAuroHubSkill,
     onDetailOpen: () => undefined,
     onDetailClose: () => undefined,
     onSkillCardRetry: () => undefined,
-    onClawHubQueryChange: () => undefined,
-    onClawHubDetailOpen: () => undefined,
-    onClawHubInstall: () => undefined,
+    onAuroHubQueryChange: () => undefined,
+    onAuroHubDetailOpen: () => undefined,
+    onAuroHubInstall: () => undefined,
     ...overrides,
     state,
   } as SkillsProps;

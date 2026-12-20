@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { readByteStreamWithLimit } from "@o/media-core/read-byte-stream-with-limit";
+import { readByteStreamWithLimit } from "@aurotrone/media-core/read-byte-stream-with-limit";
 import { hasErrnoCode } from "../../infra/errno.js";
 import { readRequestBodyWithLimit } from "../../infra/http-body.js";
 import { createHttpRequestAbortSignal } from "../../infra/http-request-lifecycle.js";

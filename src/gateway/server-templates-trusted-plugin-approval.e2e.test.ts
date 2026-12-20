@@ -7,8 +7,8 @@ import { withinTest } from "../../test/helpers/promise.js";
 import { runQaGatewayFixture } from "../../test/helpers/qa-gateway-cleanup.js";
 import type { OConfig } from "../config/types.o.js";
 import { getActiveRuntimePluginRegistry } from "../plugins/active-runtime-registry.js";
-import { clawHubSecurityResponse } from "../plugins/clawhub.test-fixtures.js";
-import { createClawHubArchiveFactory } from "../plugins/clawhub.test-support.js";
+import { auroHubSecurityResponse } from "../plugins/aurohub.test-fixtures.js";
+import { createAuroHubArchiveFactory } from "../plugins/aurohub.test-support.js";
 import { readPersistedInstalledPluginIndexInstallRecordsAsync } from "../plugins/installed-plugin-index-records.js";
 import { createDeferredCore } from "../shared/deferred.js";
 import { applyTemplateAddPlanStateless } from "../templates/add-stateless.js";
@@ -26,7 +26,7 @@ import { KERNEL_TEST_ENV } from "./test-helpers.env.js";
 import { acquireGatewayE2ePortBlock, startClaimedGateway } from "./test-helpers.listener.js";
 import { configureManualGatewayBackgroundEnv } from "./test-helpers.manual-gateway-env.js";
 
-const clawhub = vi.hoisted(() => ({
+const aurohub = vi.hoisted(() => ({
   detail: vi.fn(),
   artifact: vi.fn(),
   download: vi.fn(),
@@ -34,23 +34,23 @@ const clawhub = vi.hoisted(() => ({
   officialCatalog: vi.fn(async () => ({ source: "hosted" as const, entries: [] })),
 }));
 
-vi.mock("../infra/clawhub-packages.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: clawhub.detail,
-  fetchClawHubPackageArtifact: clawhub.artifact,
-  fetchClawHubPackageSecurity: clawhub.security,
+vi.mock("../infra/aurohub-packages.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: aurohub.detail,
+  fetchAuroHubPackageArtifact: aurohub.artifact,
+  fetchAuroHubPackageSecurity: aurohub.security,
 }));
-vi.mock("../infra/clawhub-artifacts.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-artifacts.js")>()),
-  downloadClawHubPackageArchive: clawhub.download,
+vi.mock("../infra/aurohub-artifacts.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-artifacts.js")>()),
+  downloadAuroHubPackageArchive: aurohub.download,
 }));
 vi.mock("../plugins/official-external-plugin-catalog.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../plugins/official-external-plugin-catalog.js")>()),
-  loadConfiguredHostedOfficialExternalPluginCatalogEntries: clawhub.officialCatalog,
+  loadConfiguredHostedOfficialExternalPluginCatalogEntries: aurohub.officialCatalog,
 }));
 
-const createClawHubArchive = createClawHubArchiveFactory(afterEach);
-const packageName = "@o/lobster";
+const createAuroHubArchive = createAuroHubArchiveFactory(afterEach);
+const packageName = "@aurotrone/lobster-plugin";
 const version = "1.0.0";
 
 it("lets the installed plugin request review and gates its effect on Allow once or Deny", async ({
@@ -61,8 +61,8 @@ it("lets the installed plugin request review and gates its effect on Allow once 
     label: "template-plugin-approval",
     env: {
       ...KERNEL_TEST_ENV,
-      AUROTRONE_CLAWHUB_URL: undefined,
-      CLAWHUB_URL: undefined,
+      AUROTRONE_AUROHUB_URL: undefined,
+      AUROHUB_URL: undefined,
       AUROTRONE_GATEWAY_URL: undefined,
       AUROTRONE_GATEWAY_TOKEN: undefined,
       AUROTRONE_GATEWAY_PASSWORD: undefined,
@@ -82,7 +82,7 @@ it("lets the installed plugin request review and gates its effect on Allow once 
       agents: { entries: {} },
     };
     await state.writeConfig(config);
-    const manifestPath = path.join(templateDir, "CLAW.md");
+    const manifestPath = path.join(templateDir, "AURO.md");
     await fs.writeFile(
       manifestPath,
       `---\n${JSON.stringify({
@@ -93,7 +93,7 @@ it("lets the installed plugin request review and gates its effect on Allow once 
       })}\n---\n`,
     );
 
-    const archive = await createClawHubArchive({
+    const archive = await createAuroHubArchive({
       "package.json": JSON.stringify({
         name: packageName,
         version,
@@ -135,7 +135,7 @@ it("lets the installed plugin request review and gates its effect on Allow once 
         }), { name: "approval_probe" });
       } };`,
     });
-    clawhub.detail.mockResolvedValue({
+    aurohub.detail.mockResolvedValue({
       package: {
         name: packageName,
         displayName: "Lobster",
@@ -146,11 +146,11 @@ it("lets the installed plugin request review and gates its effect on Allow once 
         latestVersion: version,
       },
     });
-    clawhub.artifact.mockResolvedValue({ version: { version, sha256hash: archive.integrity } });
-    clawhub.security.mockResolvedValue(
-      clawHubSecurityResponse(packageName, version, { moderationState: "approved" }),
+    aurohub.artifact.mockResolvedValue({ version: { version, sha256hash: archive.integrity } });
+    aurohub.security.mockResolvedValue(
+      auroHubSecurityResponse(packageName, version, { moderationState: "approved" }),
     );
-    clawhub.download.mockResolvedValue({ ...archive, cleanup: async () => {} });
+    aurohub.download.mockResolvedValue({ ...archive, cleanup: async () => {} });
 
     configureManualGatewayBackgroundEnv(home);
 
@@ -168,10 +168,10 @@ it("lets the installed plugin request review and gates its effect on Allow once 
     });
     expect(added.status).toBe("complete");
     expect((await readPersistedInstalledPluginIndexInstallRecordsAsync())?.lobster).toMatchObject({
-      source: "clawhub",
-      clawhubPackage: packageName,
-      clawhubUrl: "https://clawhub.ai",
-      clawhubChannel: "official",
+      source: "aurohub",
+      aurohubPackage: packageName,
+      aurohubUrl: "https://aurohub.ai",
+      aurohubChannel: "official",
     });
 
     const claim = await acquireGatewayE2ePortBlock();

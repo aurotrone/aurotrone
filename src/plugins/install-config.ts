@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { asRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { asRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { PluginsInstallParams } from "../../packages/gateway-protocol/src/schema/plugins.js";
 import { readConfigFileSnapshotForWrite } from "../config/config.js";
 import type { ConfigValidationIssue, OConfig } from "../config/types.o.js";

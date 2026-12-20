@@ -38,7 +38,7 @@ const installed = {
 const detail = {
   plugin: calendarDiscoveryPlugin,
   detail: {
-    origin: "clawhub",
+    origin: "aurohub",
     packageName: "calendar-plus",
     topics: [],
     configuration: [],
@@ -171,7 +171,7 @@ describeControlUiE2e("recommended plugin prompts (mock Gateway boundary)", () =>
         message: "Synthetic example lookup unavailable",
       });
       await expect.poll(() => recommendation(page).first().isEnabled()).toBe(true);
-      const notice = page.getByRole("alert").filter({ hasText: "Reopen the example in ClawHub" });
+      const notice = page.getByRole("alert").filter({ hasText: "Reopen the example in AuroHub" });
       await notice.waitFor({ timeout: 2500 });
       expect(new URL(page.url()).searchParams.has("tryPrompt")).toBe(false);
       expect(await gateway.getRequests("plugins.install")).toHaveLength(0);
@@ -340,7 +340,7 @@ describeControlUiE2e("recommended plugin prompts (mock Gateway boundary)", () =>
         expect(
           await page
             .getByRole("alert")
-            .filter({ hasText: "Reopen the example in ClawHub" })
+            .filter({ hasText: "Reopen the example in AuroHub" })
             .count(),
         ).toBe(0);
         if (kind === "legacy") {
@@ -415,7 +415,7 @@ describeControlUiE2e("recommended plugin prompts (mock Gateway boundary)", () =>
       await recommendation(page).first().click();
       await page.getByRole("button", { name: "Install and continue", exact: true }).click();
       expect((await gateway.waitForRequest("plugins.install")).params).toEqual({
-        source: "clawhub",
+        source: "aurohub",
         packageName: "calendar-plus",
       });
       await expect

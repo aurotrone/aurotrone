@@ -1,4 +1,4 @@
-import { createAgentRegistry } from "acpx/agent-registry";
+import { createAgentRegistry } from "@aurotrone/acpx-cli/agent-registry";
 import {
   getAcpRuntimeBackend,
   registerAcpRuntimeBackend,

@@ -1,7 +1,7 @@
 import {
   MAX_TIMER_TIMEOUT_MS,
   parseStrictNonNegativeInteger,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 
 const LOCAL_RUN_SHUTDOWN_GRACE_MS = 120_000;
 

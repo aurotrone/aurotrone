@@ -1,5 +1,5 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveSendableOutboundReplyParts } from "o/plugin-sdk/reply-payload";
 import { markdownToIR } from "../../packages/markdown-core/src/ir.js";
 import { detectToolCallShapedText } from "../../packages/tool-call-repair/src/index.js";

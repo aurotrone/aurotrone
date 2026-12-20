@@ -1,4 +1,4 @@
-import type { WorkerTaskControl } from "@o/worker-runtime/worker";
+import type { WorkerTaskControl } from "@aurotrone/worker-runtime/worker";
 import type { SessionTranscriptHydrationChunk } from "./session-transcript-hydration.types.js";
 
 export const SESSION_TRANSCRIPT_SLICE_BYTES = 64 * 1024;

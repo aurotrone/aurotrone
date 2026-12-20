@@ -1,7 +1,7 @@
 import {
   asOptionalObjectRecord as readObjectRecord,
   asOptionalRecord as readRecord,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import {
   isSilentAssistantTranscriptMessage,
   parseAssistantTextSignature,

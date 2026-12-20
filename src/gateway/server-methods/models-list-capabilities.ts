@@ -1,7 +1,7 @@
 import type {
   ModelCatalogModel,
   ModelDecisionCapabilities,
-} from "@o/model-catalog-core/model-catalog-types";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { ModelsListResult } from "../../../packages/gateway-protocol/src/schema/agents-models-skills.js";
 import { createPreparedModelCatalogProviderNormalizer } from "../../agents/model-catalog-provider-normalizer.js";
 import type { ModelCatalogEntry } from "../../agents/model-catalog.types.js";

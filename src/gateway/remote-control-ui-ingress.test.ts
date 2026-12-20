@@ -32,7 +32,7 @@ afterEach(async () => {
 function fixture() {
   const ws = new WebSocketServer({ noServer: true, maxPayload: MAX_PREAUTH_PAYLOAD_BYTES });
   const host: GatewayControlUiIngressHost = {
-    controlUiBasePath: "/claw",
+    controlUiBasePath: "/auro",
     getResolvedAuth: () => ({
       mode: "token",
       token: "synthetic-ingress-test",
@@ -76,7 +76,7 @@ function fixture() {
   return { host, options, factory, open };
 }
 
-function request(handle: GatewayControlUiIngressV2, pathAndQuery = "/claw/") {
+function request(handle: GatewayControlUiIngressV2, pathAndQuery = "/auro/") {
   return handle.request({
     surface: "control-ui",
     method: "GET",
@@ -88,8 +88,8 @@ function request(handle: GatewayControlUiIngressV2, pathAndQuery = "/claw/") {
 
 describe("remote Control UI handle", () => {
   it.each([
-    ["HEAD", "/claw/control-ui-config.json"],
-    ["POST", "/claw/__o__/assistant-media?meta=1&allow=1"],
+    ["HEAD", "/auro/control-ui-config.json"],
+    ["POST", "/auro/__o__/assistant-media?meta=1&allow=1"],
   ] as const)("preserves the HTTP authorization transport on %s", async (method, pathAndQuery) => {
     const { host, open } = fixture();
     host.handleRequest = async (req, res) => {
@@ -163,14 +163,14 @@ describe("remote Control UI handle", () => {
       handle.request({
         surface: "control-ui",
         method: "GET",
-        pathAndQuery: "/claw/",
+        pathAndQuery: "/auro/",
         headers: [["accept", "\u0100"]],
         signal: new AbortController().signal,
       }),
     ).rejects.toThrow();
     await expect(
       handle.openWebSocket({
-        pathAndQuery: "/claw",
+        pathAndQuery: "/auro",
         origin: options.publicOrigin,
         protocols: ["chat", "chat"],
         signal: new AbortController().signal,
@@ -241,7 +241,7 @@ describe("remote Control UI handle", () => {
     },
   );
 
-  it.each(["//other.test/", "/claw/%2e%2e/api", "/claw/%5capi", "/claw/\\api"])(
+  it.each(["//other.test/", "/auro/%2e%2e/api", "/auro/%5capi", "/auro/\\api"])(
     "rejects ambiguous target %s before dispatch",
     async (path) => {
       const { host, open } = fixture();
@@ -277,7 +277,7 @@ describe("remote Control UI handle", () => {
     const { response } = await handle.request({
       surface: "control-ui",
       method: "GET",
-      pathAndQuery: "/claw/",
+      pathAndQuery: "/auro/",
       signal: new AbortController().signal,
       headers: [
         ["host", "localhost"],
@@ -316,7 +316,7 @@ describe("remote Control UI handle", () => {
     ]) {
       await expect(
         handle.openWebSocket({
-          pathAndQuery: "/claw",
+          pathAndQuery: "/auro",
           origin,
           protocols: [],
           signal: new AbortController().signal,
@@ -341,10 +341,10 @@ describe("remote Control UI handle", () => {
         protocols: [],
         signal: new AbortController().signal,
       });
-    for (const path of ["/claw", "/claw", "/desktop/observe", "/browser/screencast"]) {
+    for (const path of ["/auro", "/auro", "/desktop/observe", "/browser/screencast"]) {
       await connect(path);
     }
-    for (const path of ["/claw", "/desktop/audio"]) {
+    for (const path of ["/auro", "/desktop/audio"]) {
       await expect(connect(path)).rejects.toMatchObject({ code: "limit-exceeded" });
     }
     await expect(connect("/browser/extension")).rejects.toMatchObject({ code: "forbidden" });

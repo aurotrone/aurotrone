@@ -10,7 +10,7 @@ const manualUpdateMessage = "Install the latest system package from the release 
 const manualUpdatePayload = {
   version: "2026.9.10",
   notes: null,
-  releaseUrl: "https://github.com/o/o/releases/latest",
+  releaseUrl: "https://github.com/aurotrone/aurotrone/releases/latest",
 };
 type Payload = Record<string, unknown>;
 const settle = (pending: Promise<unknown>) => pending.then(yieldToDashboard);

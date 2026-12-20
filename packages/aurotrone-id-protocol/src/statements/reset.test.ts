@@ -4,8 +4,8 @@ import {
   checkDescriptorConsistency,
   checkDescriptorRootReset,
   descriptorEvidence,
-  parseClawDescriptor,
-  type ClawDescriptor,
+  parseAuroDescriptor,
+  type AuroDescriptor,
 } from "../discovery/descriptor.js";
 import { fingerprint } from "../keys.js";
 import { buildWorld, WORLD_HOST, WORLD_NOW, worldKey, type WorldKey } from "../testing/world.js";
@@ -20,12 +20,12 @@ async function setup() {
   const newRoot = await worldKey("root-2");
   const newGateway = await worldKey("gateway-2");
   const descriptor = (
-    root_pub: ClawDescriptor["root_pub"],
+    root_pub: AuroDescriptor["root_pub"],
     binding: SignedStatement<"ServerBinding">,
-    reset?: ClawDescriptor["reset"],
-  ): ClawDescriptor => ({
+    reset?: AuroDescriptor["reset"],
+  ): AuroDescriptor => ({
     v: 1,
-    claw_id: world.state.claw_id,
+    auro_id: world.state.auro_id,
     transport: "iroh",
     relay_url: "https://relay.example.test/",
     root_pub,
@@ -38,7 +38,7 @@ async function setup() {
     const statement = await signStatement(
       "RootReset",
       {
-        claw_id: world.state.claw_id,
+        auro_id: world.state.auro_id,
         new_root_pub: newRoot.pub,
         binding_seq: 2,
         issued_at: WORLD_NOW,
@@ -67,7 +67,7 @@ async function setup() {
     });
   };
   const pin = {
-    claw_id: world.state.claw_id,
+    auro_id: world.state.auro_id,
     root_fp: await fingerprint(world.rootPub),
     binding_seq: 1,
     k_gw: world.gateway.pub,
@@ -87,7 +87,7 @@ type Forgery = {
 const FORGERIES: [string, string, (mallory: WorldKey) => Forgery][] = [
   ["reset signed by another key", "wrong_signer", (m) => ({ resetSigner: m.signer })],
   ["reset body changed after K_gw signed it", "bad_signature", () => ({ tamperReset: true })],
-  ["reset for another claw", "wrong_claw", () => ({ reset: { claw_id: "e".repeat(32) } })],
+  ["reset for another auro", "wrong_auro", () => ({ reset: { auro_id: "e".repeat(32) } })],
   [
     "binding_seq does not increase",
     "rollback",
@@ -106,7 +106,7 @@ describe("owner reset", () => {
     const next = await resetDescriptor();
     expect(next.binding.body.k_gw).toBe(newGateway.pub);
     expect(next.binding.body.k_srv).toBe(world.binding.body.k_srv);
-    expect(parseClawDescriptor(next)).toEqual({ ok: true, descriptor: next });
+    expect(parseAuroDescriptor(next)).toEqual({ ok: true, descriptor: next });
     await expect(checkDescriptorConsistency(next, context)).resolves.toMatchObject({ ok: true });
     await expect(checkDescriptorRootReset(stored, next, context)).resolves.toMatchObject({
       ok: true,
@@ -117,9 +117,9 @@ describe("owner reset", () => {
     ).resolves.toStrictEqual({
       ok: false,
       code: "owner_reset",
-      detail: "the owner reset access to this claw",
+      detail: "the owner reset access to this auro",
     });
-    const renewed = { claw_id: null, root_fp: await fingerprint(newRoot.pub), binding_seq: 0 };
+    const renewed = { auro_id: null, root_fp: await fingerprint(newRoot.pub), binding_seq: 0 };
     await expect(
       verifyBindingForPin(descriptorEvidence(next), renewed, context),
     ).resolves.toMatchObject({ ok: true, pin: { binding_seq: 2, k_gw: newGateway.pub } });
@@ -130,7 +130,7 @@ describe("owner reset", () => {
     async (_name, code, forge) => {
       const { world, stored, resetDescriptor, pin } = await setup();
       const next = await resetDescriptor(forge(world.mallory));
-      expect(parseClawDescriptor(next)).toMatchObject({ ok: true });
+      expect(parseAuroDescriptor(next)).toMatchObject({ ok: true });
       await expect(checkDescriptorRootReset(stored, next, context)).resolves.toMatchObject({
         ok: false,
         code,
@@ -152,7 +152,7 @@ describe("owner reset", () => {
     const statement = await signStatement(
       "RootReset",
       {
-        claw_id: world.state.claw_id,
+        auro_id: world.state.auro_id,
         new_root_pub: newRoot.pub,
         binding_seq: 2,
         issued_at: WORLD_NOW,
@@ -164,7 +164,7 @@ describe("owner reset", () => {
       { ...previous.body, k_gw: newGateway.pub, binding_seq: 2 },
       newRoot.signer,
     );
-    const forged: ClawDescriptor = {
+    const forged: AuroDescriptor = {
       ...stored,
       root_pub: newRoot.pub,
       binding,

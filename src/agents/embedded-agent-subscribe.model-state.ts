@@ -1,4 +1,4 @@
-import { isProviderRefusalAssistantError } from "@o/llm-core/diagnostics";
+import { isProviderRefusalAssistantError } from "@aurotrone/llm-core/diagnostics";
 import { applyAssistantDeliveryDirectives } from "../config/sessions/transcript-assistant-delivery.js";
 import {
   bindAgentAssistantSource,

@@ -2,8 +2,8 @@ import crypto from "node:crypto";
 import {
   asDateTimestampMs,
   resolveExpiresAtMsFromDurationMs,
-} from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { createOneTimeTicketStore } from "../../shared/one-time-ticket-store.js";
 
 export const NOVNC_PASSWORD_ENV_KEY = "AUROTRONE_BROWSER_NOVNC_PASSWORD"; // pragma: allowlist secret

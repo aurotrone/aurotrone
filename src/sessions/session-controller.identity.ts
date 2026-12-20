@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { LruCache } from "../infra/lru-cache.js";
 import { diagnosticLogger as diag } from "../logging/diagnostic-runtime.js";
 import { normalizeAgentId } from "../routing/session-key.js";

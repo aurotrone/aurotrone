@@ -1,4 +1,4 @@
-# @o/zalo
+# @aurotrone/zalo
 
 Zalo channel plugin for Aurotrone (Bot API).
 
@@ -11,7 +11,7 @@ aurotrone plugins install ./path/to/local/zalo-plugin
 ## Install (npm)
 
 ```bash
-aurotrone plugins install @o/zalo
+aurotrone plugins install @aurotrone/zalo
 ```
 
 Onboarding: select Zalo and confirm the install prompt to fetch the plugin automatically.

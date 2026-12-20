@@ -2,10 +2,10 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { bindWindowsTaskLauncher } from "./service-child-windows-task-launcher.js";
 
 const native = vi.hoisted(() => ({ open: vi.fn(), bind: vi.fn(), identity: vi.fn() }));
-vi.mock("@o/proc-safe/identity", () => ({
+vi.mock("@aurotrone/proc-safe/identity", () => ({
   readProcessIdentity: native.identity,
 }));
-vi.mock("@o/proc-safe/windows-job", () => ({
+vi.mock("@aurotrone/proc-safe/windows-job", () => ({
   PinnedProcess: { open: native.open },
   bindCurrentProcessLifetimeTo: native.bind,
 }));

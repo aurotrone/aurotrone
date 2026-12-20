@@ -39,7 +39,7 @@ type ColorMode = "dark" | "light";
 
 function themeConfig(family: ThemeName, mode: ColorMode) {
   const config = {
-    ui: { prefs: { theme: family === "claw" ? undefined : family, themeMode: mode } },
+    ui: { prefs: { theme: family === "auro" ? undefined : family, themeMode: mode } },
   };
   const hash = `theme-background-${family}-${mode}`;
   return configSnapshot(config, hash, true);
@@ -64,7 +64,7 @@ suite.define(() => {
       const gateway = await installMockGateway(page, {
         agentModel: "example/demo",
         models: [{ id: "demo", name: "Demo model", provider: "example" }],
-        methodResponses: { "config.get": themeConfig("claw", "dark") },
+        methodResponses: { "config.get": themeConfig("auro", "dark") },
         historyMessages: [
           message("user", "Help me organize a focused afternoon."),
           message(
@@ -111,7 +111,7 @@ suite.define(() => {
         }
         for (const selection of route === "new"
           ? builtinThemes
-          : builtinThemes.filter(({ family }) => family === "claw" || family === "dash")) {
+          : builtinThemes.filter(({ family }) => family === "auro" || family === "dash")) {
           await changeTheme(page, gateway, selection);
           const resolved = resolveTheme(selection.family, selection.mode);
           for (const viewport of ["desktop", "mobile"] as const) {

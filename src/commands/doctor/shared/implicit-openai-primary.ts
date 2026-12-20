@@ -1,5 +1,5 @@
-import { findNormalizedProviderValue } from "@o/model-catalog-core/provider-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { findNormalizedProviderValue } from "@aurotrone/model-catalog-core/provider-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   listAgentIds,
   resolveAgentDir,

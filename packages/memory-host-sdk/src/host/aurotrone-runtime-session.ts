@@ -1,5 +1,5 @@
 import path from "node:path";
-import { isValidAgentId, normalizeAgentId } from "@o/normalization-core/agent-id";
+import { isValidAgentId, normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { cloneEnvWithPlatformSemantics } from "../../../../src/config/config-env-vars.js";
 import { readTranscriptStatsSync as readAccessorTranscriptStatsSync } from "../../../../src/config/sessions/session-accessor.js";
 import type { SessionTranscriptReadScope } from "../../../../src/config/sessions/session-accessor.types.js";

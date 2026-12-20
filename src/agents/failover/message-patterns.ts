@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 type ErrorPattern = RegExp | string;
 
 const MODEL_MEMORY_SIGNATURE_RE =

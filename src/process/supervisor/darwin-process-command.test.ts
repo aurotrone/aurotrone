@@ -1,5 +1,5 @@
 import path from "node:path";
-import { ProcSafeError } from "@o/proc-safe/errors";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const { readCommand, dead, spawn } = vi.hoisted(() => ({
@@ -11,8 +11,8 @@ vi.mock("node:child_process", async (importOriginal) => ({
   ...(await importOriginal<typeof import("node:child_process")>()),
   spawnSync: spawn,
 }));
-vi.mock("@o/proc-safe/inspect", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/inspect")>()),
+vi.mock("@aurotrone/proc-safe/inspect", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/inspect")>()),
   readProcessCommand: readCommand,
 }));
 vi.mock("../../logging/subsystem.js", async (importOriginal) => ({

@@ -29,7 +29,7 @@ const COMMUNITY_CHANNEL_IDS = new Set([
 const REGIONAL_CHANNEL_IDS = new Set([
   "feishu",
   "o-weixin",
-  "o-zaloclawbot",
+  "o-zaloaurobot",
   "qqbot",
   "wecom",
   "yuanbao",

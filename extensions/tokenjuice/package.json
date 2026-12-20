@@ -1,10 +1,10 @@
 {
-  "name": "@o/tokenjuice",
+  "name": "@aurotrone/tokenjuice",
   "version": "2026.12.15",
   "description": "Aurotrone tokenjuice exec output compaction plugin",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -19,7 +19,7 @@
     }
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
     "aurotrone": "workspace:*"
   },
   "aurotrone": {
@@ -27,8 +27,8 @@
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/tokenjuice",
-      "npmSpec": "@o/tokenjuice",
+      "aurohubSpec": "aurohub:@aurotrone/tokenjuice",
+      "npmSpec": "@aurotrone/tokenjuice",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.5.28"
     },
@@ -40,7 +40,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

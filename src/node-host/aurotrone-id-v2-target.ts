@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   isIrohEndpointKey,
   isNodeDiscoveryOrigin,
@@ -8,7 +8,7 @@ import {
 
 export type NodeV2Pin = {
   hostname: string;
-  clawId: string;
+  auroId: string;
   generation: string;
   bindingDigest: string;
   inviteId: string;
@@ -45,12 +45,12 @@ export function isNodeIdField(value: unknown): value is string {
 }
 
 function parsePin(value: Record<string, unknown>): NodeV2Pin {
-  const { hostname, clawId, generation, bindingDigest, inviteId } = value;
+  const { hostname, auroId, generation, bindingDigest, inviteId } = value;
   if (
     typeof hostname !== "string" ||
     hostname.length > 253 ||
     !hostname.split(".").every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) ||
-    !isNodeIdField(clawId) ||
+    !isNodeIdField(auroId) ||
     !isNodeIdField(generation) ||
     !isNodeDigest(bindingDigest) ||
     typeof inviteId !== "string" ||
@@ -58,7 +58,7 @@ function parsePin(value: Record<string, unknown>): NodeV2Pin {
   ) {
     throw new Error("Invalid Aurotrone ID v2 node invitation; copy a fresh link from the owner.");
   }
-  return { hostname, clawId, generation, bindingDigest, inviteId };
+  return { hostname, auroId, generation, bindingDigest, inviteId };
 }
 
 export function parseNodeV2Link(text: string): NodeV2Link {

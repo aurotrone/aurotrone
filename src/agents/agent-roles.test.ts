@@ -10,7 +10,7 @@ describe("bundled agent roles", () => {
     const roles = new Set([preset.coordinator.role, ...preset.specialists.map(({ role }) => role)]);
     expect(roles).toEqual(new Set(listAgentRoles()));
     for (const role of roles) {
-      const source = path.resolve("docs/reference/templates/roles", role, "CLAW.md");
+      const source = path.resolve("docs/reference/templates/roles", role, "AURO.md");
       const read = await readTemplateManifestFile(source);
       expect(read).toMatchObject({ ok: true, manifest: { agent: { id: role } } });
     }

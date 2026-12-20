@@ -1,5 +1,5 @@
 import { isMainThread } from "node:worker_threads";
-import type { AgentMessage, SessionTreeEntry } from "@o/agent-core";
+import type { AgentMessage, SessionTreeEntry } from "@aurotrone/agent-core";
 import { sql, type Compilable, type Expression } from "kysely";
 import {
   iterateSessionContextEntries,

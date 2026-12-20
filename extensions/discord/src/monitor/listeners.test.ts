@@ -47,15 +47,15 @@ const mocks = vi.hoisted(() => ({
   })),
   captureSessionEventTarget: vi.fn(async () => Object.freeze({})),
   resolveAgentRoute: vi.fn(() => ({
-    agentId: "molty",
-    sessionKey: "agent:molty:discord:channel:channel-1",
+    agentId: "auro",
+    sessionKey: "agent:auro:discord:channel:channel-1",
   })),
   canViewDiscordGuildChannel: vi.fn(async () => true),
   hasAnyChannelPermissionDiscord: vi.fn(async () => true),
   readMessagesDiscord: vi.fn(async (): Promise<APIMessage[]> => []),
 }));
 
-const route = { agentId: "molty", sessionKey: "agent:molty:discord:channel:channel-1" };
+const route = { agentId: "auro", sessionKey: "agent:auro:discord:channel:channel-1" };
 
 vi.mock("o/plugin-sdk/channel-join-intro-runtime", async (importOriginal) => ({
   ...(await importOriginal<typeof import("o/plugin-sdk/channel-join-intro-runtime")>()),
@@ -145,7 +145,7 @@ function createPresenceListener({ presenceEvents, ...overrides }: PresenceListen
   const store = overrides.cooldownStore ?? cooldownStore();
   const listener = new DiscordPresenceListener({
     cfg: {},
-    accountId: "molty",
+    accountId: "auro",
     guildEntries: {
       "guild-1": { presenceEvents: { channelId: "channel-1", ...presenceEvents } },
     },
@@ -230,7 +230,7 @@ function livePresencePolicy(users?: string[], channelId = "channel-1"): DiscordL
   return {
     isCurrent: () => true,
     cfg: {},
-    accountId: "molty",
+    accountId: "auro",
     discordConfig: { guilds: guildEntries },
     guildEntries,
     allowFrom: [],
@@ -572,7 +572,7 @@ describe("DiscordPresenceListener", () => {
           ...route,
           expectedTarget: await mocks.captureSessionEventTarget.mock.results.at(-1)?.value,
           createIfMissing: true,
-          deliveryContext: { to: "channel:channel-1", accountId: "molty", channel: "discord" },
+          deliveryContext: { to: "channel:channel-1", accountId: "auro", channel: "discord" },
         }),
       );
     },
@@ -690,7 +690,7 @@ describe("DiscordPresenceListener", () => {
       await Promise.all([event, stopping]);
     }
     expect(stopped).toHaveBeenCalledOnce();
-    expect(await store.lookup("molty:guild-1:user-1")).toBeUndefined();
+    expect(await store.lookup("auro:guild-1:user-1")).toBeUndefined();
     expectWake();
   });
 
@@ -798,7 +798,7 @@ describe("DiscordPresenceListener", () => {
       expect(
         resolveDiscordGroupToolPolicy({
           cfg: { channels: { discord: { guilds } } },
-          accountId: "molty",
+          accountId: "auro",
           groupId: "presence-thread",
           groupSpace: options?.groupSpace,
           groupParentId: options?.groupParentId,
@@ -834,7 +834,7 @@ describe("DiscordPresenceListener", () => {
       activities: [{ id: "activity-1", name: "Chess", type: 0, created_at: 0 }],
     };
     await listener.seedGuildSnapshot(guildSnapshot([snapshotPresence]));
-    expect(getPresence("molty", "user-1")).toEqual(snapshotPresence);
+    expect(getPresence("auro", "user-1")).toEqual(snapshotPresence);
     expect(getPresence("other-account", "user-1")).toBeUndefined();
     expectWake();
   });
@@ -853,10 +853,10 @@ describe("DiscordPresenceListener", () => {
           presence("online", "excluded"),
         ]),
       );
-      expect(getPresence("molty", "user-1")?.status).toBe("offline");
+      expect(getPresence("auro", "user-1")?.status).toBe("offline");
       const event = listener.online();
       const existing = listener.online("already-online");
-      expect(getPresence("molty", "user-1")?.status).toBe("online");
+      expect(getPresence("auro", "user-1")?.status).toBe("online");
       expectWake();
       ready.resolve(policy);
       if (reset) {
@@ -864,8 +864,8 @@ describe("DiscordPresenceListener", () => {
         listener.resetGatewaySession();
       }
       await Promise.all([seed, event, existing]);
-      expect(getPresence("molty", "user-1")?.status).toBe(reset ? undefined : "online");
-      expect(getPresence("molty", "excluded")?.status).toBe(reset ? undefined : "online");
+      expect(getPresence("auro", "user-1")?.status).toBe(reset ? undefined : "online");
+      expect(getPresence("auro", "excluded")?.status).toBe(reset ? undefined : "online");
       expectWake(...(reset ? [] : ["user-1"]));
     },
   );

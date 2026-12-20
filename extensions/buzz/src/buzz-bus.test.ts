@@ -36,7 +36,7 @@ const {
 
 const BUZZ_RICH_MESSAGE_KIND = 40_002;
 const ROOM_TAG = ["h", CHANNEL_ID];
-const REPO_TAG = ["repo", "https://github.com/o/o"];
+const REPO_TAG = ["repo", "https://github.com/aurotrone/aurotrone"];
 
 beforeEach(() => {
   relayMocks.auth.mockResolvedValue("ok");

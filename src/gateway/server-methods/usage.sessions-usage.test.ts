@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { DEFAULT_WORKER_PENDING_BYTES } from "@o/worker-runtime";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { DEFAULT_WORKER_PENDING_BYTES } from "@aurotrone/worker-runtime";
 import { beforeEach, expect, it, vi } from "vitest";
 import { createDeferred, nextEventLoopTurn, withinTest } from "../../../test/helpers/promise.js";
 import { createEnteredGate } from "../../agents/entered-gate.test-support.js";

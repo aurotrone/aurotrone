@@ -19,7 +19,7 @@ jobs:
         (
           vars.MAINTAINER_COMMAND_REACTIONS != '' ||
           contains(github.event.comment.body, '/autoclose') ||
-          contains(github.event.comment.body, '/clawsweeper ') ||
+          contains(github.event.comment.body, '/aurosweeper ') ||
           contains(github.event.comment.body, '/merge') ||
           contains(github.event.comment.body, '/land')
         )
@@ -29,7 +29,7 @@ jobs:
       issues: write
       pull-requests: write
     env:
-      MAINTAINER_COMMAND_REACTIONS: ${{ vars.MAINTAINER_COMMAND_REACTIONS || '/autoclose,/clawsweeper autoclose,/clawsweeper automerge,/merge,/land,/landpr' }}
+      MAINTAINER_COMMAND_REACTIONS: ${{ vars.MAINTAINER_COMMAND_REACTIONS || '/autoclose,/aurosweeper autoclose,/aurosweeper automerge,/merge,/land,/landpr' }}
     steps:
       - name: React to maintainer slash command
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
@@ -55,8 +55,8 @@ jobs:
             const isAutocloseCommand =
               commandLine === "/autoclose" ||
               commandLine.startsWith("/autoclose ") ||
-              commandLine === "/clawsweeper autoclose" ||
-              commandLine.startsWith("/clawsweeper autoclose ");
+              commandLine === "/aurosweeper autoclose" ||
+              commandLine.startsWith("/aurosweeper autoclose ");
             if (!issue.pull_request && !isAutocloseCommand) {
               core.info("Skipping non-autoclose command reaction because the comment is not on a pull request.");
               return;

@@ -14,7 +14,7 @@ Adds Requesty model provider support to O.
 
 ## Distribution
 
-- Package: `@o/requesty-provider`
+- Package: `@aurotrone/requesty-provider`
 - Install route: included in Aurotrone
 
 ## Surface

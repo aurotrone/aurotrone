@@ -7,17 +7,17 @@ const migrate = (raw: unknown) =>
   applyLegacyDoctorMigrations(raw, { sourceConfigBeforeMigrations: raw, pluginContracts: false });
 
 it.each([
-  { claws: true },
-  { claws: false },
-  { claws: true, templates: false },
-  { claws: false, templates: true },
-])("migrates the experimental Claws preference: %j", (preference) => {
+  { auros: true },
+  { auros: false },
+  { auros: true, templates: false },
+  { auros: false, templates: true },
+])("migrates the experimental Auros preference: %j", (preference) => {
   const experimental = { customPlugins: true, chatBubbles: true, ...preference };
   const raw = { gateway: { controlUi: { experimental } } };
   expect(validateConfigObject(raw).ok).toBe(false);
   expect(findLegacyConfigIssues(raw)).toContainEqual(
     expect.objectContaining({
-      path: "gateway.controlUi.experimental.claws",
+      path: "gateway.controlUi.experimental.auros",
       message: expect.stringContaining("gateway.controlUi.experimental.templates"),
     }),
   );
@@ -28,7 +28,7 @@ it.each([
         experimental: {
           customPlugins: true,
           chatBubbles: true,
-          templates: preference.templates ?? preference.claws,
+          templates: preference.templates ?? preference.auros,
         },
       },
     },

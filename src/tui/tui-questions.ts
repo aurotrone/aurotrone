@@ -9,8 +9,8 @@ import {
   type QuestionRecord,
   type QuestionResolveParams,
   type QuestionStatus,
-} from "@o/gateway-protocol";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-protocol";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Value } from "typebox/value";
 import { createTuiRefreshCoalescer } from "./coalesced-refresh.js";
 import { QuestionPrompt } from "./components/question-prompt.js";

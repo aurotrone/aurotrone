@@ -1,7 +1,7 @@
 import {
   isRequestedModelUnsupportedError,
   type AcpxRuntime as BaseAcpxRuntime,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import type { AcpRuntime } from "../runtime-api.js";
 
 type DelegateEnsureInput = Parameters<BaseAcpxRuntime["ensureSession"]>[0];

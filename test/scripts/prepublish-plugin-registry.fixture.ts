@@ -52,7 +52,7 @@ export function registryFixture(
     const extra = options.candidateMetadata
       ? {
           provenance: "candidate",
-          ...(name === "aurotrone" ? { dependencies: { "@o/ai": version } } : {}),
+          ...(name === "aurotrone" ? { dependencies: { "@aurotrone/ai": version } } : {}),
         }
       : {};
     const file = writeTarball(root, join(artifactDir, tarball), name, version, extra);

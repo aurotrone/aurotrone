@@ -1,5 +1,5 @@
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@o/llm-core/types";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@aurotrone/llm-core/types";
 import type { Api, Context } from "o/plugin-sdk/llm";
 import { expect, it } from "vitest";
 import { transformMessages } from "../../packages/ai/src/transcript-transform.js";

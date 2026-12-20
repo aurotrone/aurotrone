@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { collectExcludedPackagedExtensionDirs } from "./lib/packaged-extension-dirs.mts";
 import { packageNameFromSpecifier } from "./lib/plugin-package-dependencies.mts";
 
@@ -24,7 +24,7 @@ const DYNAMIC_CONSTANT_IMPORT_PATTERNS = [
 const ROOT_OWNED_EXTENSION_RUNTIME_DEPENDENCIES = new Map([
   [
     "@opentelemetry/semantic-conventions",
-    "keep at root; the bundled Mistral runtime in @o/ai imports these constants even though only the diagnostics plugin imports them directly in repository source",
+    "keep at root; the bundled Mistral runtime in @aurotrone/ai imports these constants even though only the diagnostics plugin imports them directly in repository source",
   ],
   [
     "@homebridge/ciao",

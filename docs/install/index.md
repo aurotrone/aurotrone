@@ -29,10 +29,10 @@ container memory limit; extra host RAM alone does not raise it.
 Prefer a normal app download over the CLI? Aurotrone ships desktop companions:
 
 - **Windows (recommended)**: the native [Windows Hub](/platforms/windows#recommended-windows-hub) companion app — a signed installer you download and run like any Windows app, with setup, tray status, chat, and node mode:
-  - [OCompanion-Setup-x64.exe](https://github.com/o/o-windows-node/releases/latest/download/OCompanion-Setup-x64.exe)
-  - [OCompanion-Setup-arm64.exe](https://github.com/o/o-windows-node/releases/latest/download/OCompanion-Setup-arm64.exe)
-  - All Hub releases: [Windows Hub releases page](https://github.com/o/o-windows-node/releases/latest)
-- **macOS**: the [macOS menu bar app](/platforms/macos) — download the `O-<version>.dmg` (preferred) or `.zip` asset from [Aurotrone GitHub releases](https://github.com/o/o/releases), then install and launch **O.app**. See the [macOS app page](/platforms/macos) for details, including what to do when the newest release ships no macOS asset.
+  - [OCompanion-Setup-x64.exe](https://github.com/aurotrone/aurotrone-windows-node/releases/latest/download/OCompanion-Setup-x64.exe)
+  - [OCompanion-Setup-arm64.exe](https://github.com/aurotrone/aurotrone-windows-node/releases/latest/download/OCompanion-Setup-arm64.exe)
+  - All Hub releases: [Windows Hub releases page](https://github.com/aurotrone/aurotrone-windows-node/releases/latest)
+- **macOS**: the [macOS menu bar app](/platforms/macos) — download the `O-<version>.dmg` (preferred) or `.zip` asset from [Aurotrone GitHub releases](https://github.com/aurotrone/aurotrone/releases), then install and launch **O.app**. See the [macOS app page](/platforms/macos) for details, including what to do when the newest release ships no macOS asset.
 
 Stable Windows downloads for the cross-platform
 [Tauri desktop app](/platforms/windows#backup-tauri-desktop-app) are **paused**.
@@ -168,7 +168,7 @@ If you already manage Node yourself:
 For contributors or anyone who wants to run from a local checkout:
 
 ```bash
-git clone https://github.com/o/o.git
+git clone https://github.com/aurotrone/aurotrone.git
 cd aurotrone
 corepack enable
 pnpm install && pnpm build && pnpm ui:build

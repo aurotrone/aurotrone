@@ -1389,8 +1389,8 @@ surfaces:
           supported: false
           reason: none
           human_override: false
-  - id: clawhub
-    name: ClawHub
+  - id: aurohub
+    name: AuroHub
     family: core
     level:
       id: alpha

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, expect, it, vi } from "vitest";
 import { runBeforeToolCallHook } from "../agents/agent-tools.before-tool-call.js";
 import { setEmbeddedMode } from "../infra/embedded-mode.js";

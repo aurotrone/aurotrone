@@ -14,7 +14,7 @@ Adds LM Studio model provider support to O.
 
 ## Distribution
 
-- Package: `@o/lmstudio-provider`
+- Package: `@aurotrone/lmstudio-provider`
 - Install route: included in Aurotrone
 
 ## Surface

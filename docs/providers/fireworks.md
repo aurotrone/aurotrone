@@ -15,7 +15,7 @@ and config; Fireworks-specific values are below.
 | Property        | Value                                               |
 | --------------- | --------------------------------------------------- |
 | Provider id     | `fireworks` (alias: `fireworks-ai`)                 |
-| Package         | `@o/fireworks-provider`                      |
+| Package         | `@aurotrone/fireworks-provider`                      |
 | Auth env var    | `FIREWORKS_API_KEY`                                 |
 | Onboarding flag | `--auth-choice fireworks-api-key`                   |
 | Direct CLI flag | `--fireworks-api-key <key>`                         |

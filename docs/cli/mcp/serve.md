@@ -300,7 +300,7 @@ That smoke runs a single container: it seeds conversation state, starts the Gate
 
 This is the fastest way to prove the bridge works without wiring a real Telegram, Discord, or iMessage account into the test run.
 
-For broader testing context, see [Testing](https://github.com/o/o/blob/main/contributing/help/testing.md).
+For broader testing context, see [Testing](https://github.com/aurotrone/aurotrone/blob/main/contributing/help/testing.md).
 
 ### Troubleshooting
 

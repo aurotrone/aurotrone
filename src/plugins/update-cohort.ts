@@ -198,7 +198,7 @@ async function convergePluginReleaseCohortWithLease(
   const updateOutcomes = await updateInstalled({
     skipIds: new Set([
       ...operatorManagedIds,
-      ...sync.summary.switchedToClawHub,
+      ...sync.summary.switchedToAuroHub,
       ...sync.summary.switchedToNpm,
       ...repairedMissingPayloadIds,
       ...Object.values(installOwnerMigrations),

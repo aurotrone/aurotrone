@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { loadTelegramNativePipelineFixture } from "../extensions/telegram/test-api.js";
 import * as prepared from "../src/agents/prepared-model-runtime.js";

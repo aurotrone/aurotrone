@@ -36,7 +36,7 @@ function routeData(sessions: SessionsListResult["sessions"], basePath = ""): Das
     error: null,
     basePath,
     fallbackAgentId: "main",
-    agents: [{ id: "main", name: "Molty" }],
+    agents: [{ id: "main", name: "Auro" }],
     mainKey: "main",
     globalScope: false,
   };
@@ -142,7 +142,7 @@ it.each([
 it("names an agent-authored dashboard by its agent", () => {
   const container = mountGallery();
 
-  expect(container.querySelector(".dashboard-card__author-name")?.textContent).toBe("Molty");
+  expect(container.querySelector(".dashboard-card__author-name")?.textContent).toBe("Auro");
 });
 
 it.each(["", "/o"])("navigates dashboard links with base path %s", (basePath) => {

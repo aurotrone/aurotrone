@@ -10,7 +10,7 @@ for credential precedence and query limits.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/deepseek-provider
+aurotrone plugins install @aurotrone/deepseek-provider
 aurotrone gateway restart
 ```
 

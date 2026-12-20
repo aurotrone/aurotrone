@@ -25,13 +25,13 @@ const activePrLimit = 20;
 const skillCloseLabel = "r: skill";
 
 const thirdPartyExtensionMessage =
-  "Please publish this as a third-party plugin on [ClawHub](https://clawhub.ai) instead of adding it to the core repo. Docs: https://docs.o.ai/tools/plugin and https://docs.o.ai/clawhub";
+  "Please publish this as a third-party plugin on [AuroHub](https://aurohub.ai) instead of adding it to the core repo. Docs: https://docs.o.ai/tools/plugin and https://docs.o.ai/aurohub";
 
 const rules = [
   {
     label: skillCloseLabel,
     message:
-      "Thanks for the contribution! New skills should be published on [ClawHub](https://clawhub.ai) for everyone to use. We’re keeping the core lean on skills, so I’m closing this out.",
+      "Thanks for the contribution! New skills should be published on [AuroHub](https://aurohub.ai) for everyone to use. We’re keeping the core lean on skills, so I’m closing this out.",
   },
   {
     label: "r: support",
@@ -69,7 +69,7 @@ const rules = [
     label: "r: bluebubbles",
     commentTriggers: ["bluebubbles", "blue bubbles"],
     message:
-      "BlueBubbles is deprecated and no longer ships as a bundled Aurotrone channel. Use iMessage via `imsg` instead: https://docs.o.ai/channels/imessage. If this needs to stay BlueBubbles-backed, publish it as a third-party plugin on ClawHub instead of adding it back to core.",
+      "BlueBubbles is deprecated and no longer ships as a bundled Aurotrone channel. Use iMessage via `imsg` instead: https://docs.o.ai/channels/imessage. If this needs to stay BlueBubbles-backed, publish it as a third-party plugin on AuroHub instead of adding it back to core.",
   },
   {
     label: "r: moltbook",
@@ -83,7 +83,7 @@ const rules = [
 const legacySupportRule = {
   label: "r: support",
   message:
-    "Please use [our support server](https://discord.gg/clawd) and ask in #help or #users-helping-users to resolve this, or follow the stuck FAQ at https://docs.o.ai/help/faq-first-run#i-am-stuck-fastest-way-to-get-unstuck.",
+    "Please use [our support server](https://discord.gg/aurod) and ask in #help or #users-helping-users to resolve this, or follow the stuck FAQ at https://docs.o.ai/help/faq-first-run#i-am-stuck-fastest-way-to-get-unstuck.",
 };
 const issueInvalidRule = { stateReason: "not_planned" };
 const issueSpamRule = { stateReason: "not_planned", lock: true, lockReason: "spam" };
@@ -154,7 +154,7 @@ export function hasVerifiedResponseClosure(snapshot, event) {
 export const managedLabelSpecs = {
   [skillCloseLabel]: {
     color: "5319E7",
-    description: "Auto-close: skills should be published on ClawHub, not added to core.",
+    description: "Auto-close: skills should be published on AuroHub, not added to core.",
   },
   "r: support": {
     color: "0E8A16",
@@ -182,11 +182,11 @@ export const managedLabelSpecs = {
   },
   "r: third-party-extension": {
     color: "5319E7",
-    description: "Auto-close: third-party plugins/capabilities belong on ClawHub.",
+    description: "Auto-close: third-party plugins/capabilities belong on AuroHub.",
   },
   "r: bluebubbles": {
     color: "D93F0B",
-    description: "Auto-close: BlueBubbles is deprecated; use iMessage via imsg or ClawHub.",
+    description: "Auto-close: BlueBubbles is deprecated; use iMessage via imsg or AuroHub.",
   },
   "r: moltbook": {
     color: "B60205",
@@ -242,7 +242,7 @@ export const managedLabelSpecs = {
   },
   "triage: external-plugin-candidate": {
     color: "C5DEF5",
-    description: "Candidate: plugin/capability may belong on ClawHub.",
+    description: "Candidate: plugin/capability may belong on AuroHub.",
   },
 };
 
@@ -307,7 +307,7 @@ const candidateActionRules = Object.entries({
   [candidateLabels.riskyInfra]:
     "Closing this PR because it changes infra/CI/release/ops plumbing without maintainer context and validation. These changes can affect many development and release workflows; open an issue/RFC or get owner approval before sending a patch.",
   [candidateLabels.docsDiscoverability]:
-    "Closing this PR because docs discoverability and community-plugin listing changes should go through ClawHub or a maintainer-owned docs plan, not drive-by core churn.",
+    "Closing this PR because docs discoverability and community-plugin listing changes should go through AuroHub or a maintainer-owned docs plan, not drive-by core churn.",
   [candidateLabels.lowSignalDocs]:
     "Closing this PR because the docs-only change is too low-signal for the core repo. Please reopen or resubmit with a concrete Aurotrone docs gap and linked context.",
   [candidateLabels.testOnlyNoBug]:
@@ -319,7 +319,7 @@ const candidateActionRules = Object.entries({
 }).map(([label, message]) => ({ label, message }));
 
 const normalizeLogin = (login) => login.toLowerCase();
-const automationPrHeadPrefixes = ["clawsweeper/", "clownfish/"];
+const automationPrHeadPrefixes = ["aurosweeper/", "clownfish/"];
 
 function isAutomationPullRequest(pullRequest) {
   const headRefName = pullRequest.headRefName ?? pullRequest.head?.ref ?? "";
@@ -554,7 +554,7 @@ export function classifyPullRequestCandidateLabels(pullRequest, files) {
     docsOnly &&
     !linkedReference &&
     (discoverabilityDocs ||
-      /\b(community plugin|plugin listing|discoverability|showcase|clawhub)\b/i.test(text))
+      /\b(community plugin|plugin listing|discoverability|showcase|aurohub)\b/i.test(text))
   ) {
     labelsToAdd.push(candidateLabels.docsDiscoverability);
   }
@@ -590,7 +590,7 @@ export function classifyPullRequestCandidateLabels(pullRequest, files) {
   if (
     !clearDesignContext &&
     (addsPluginManifest ||
-      /\b(third[- ]party|external plugin|community plugin|clawhub)\b/i.test(lowerText))
+      /\b(third[- ]party|external plugin|community plugin|aurohub)\b/i.test(lowerText))
   ) {
     labelsToAdd.push(candidateLabels.externalPluginCandidate);
   }
@@ -806,8 +806,8 @@ async function addMissingLabels(github, context, core, issueNumber, labels, labe
   core.info(`Added candidate labels to #${issueNumber}: ${missingLabels.join(", ")}`);
 }
 
-function isClawSweeperOwnedLabel(label) {
-  return label === "clawsweeper" || label.startsWith("clawsweeper:");
+function isAuroSweeperOwnedLabel(label) {
+  return label === "aurosweeper" || label.startsWith("aurosweeper:");
 }
 
 async function applyPullRequestCandidateLabels(github, context, core, pullRequest, labelSet) {
@@ -854,13 +854,13 @@ function isAutomationActor(context) {
   return isAutomationUser(context.payload.sender, context.actor ?? "");
 }
 
-function isClawSweeperProofSufficientLabelEvent(context) {
+function isAuroSweeperProofSufficientLabelEvent(context) {
   const senderLogin = context.payload.sender?.login ?? context.actor ?? "";
   return (
     context.payload.action === "labeled" &&
     context.payload.label?.name === PROOF_SUFFICIENT_LABEL &&
     isAutomationUser(context.payload.sender, senderLogin) &&
-    /clawsweeper/i.test(senderLogin)
+    /aurosweeper/i.test(senderLogin)
   );
 }
 
@@ -1004,7 +1004,7 @@ async function removeLabels(github, context, issueNumber, labels, labelSet) {
     if (!labelSet.has(label)) {
       continue;
     }
-    if (isClawSweeperOwnedLabel(label)) {
+    if (isAuroSweeperOwnedLabel(label)) {
       continue;
     }
     try {
@@ -1286,9 +1286,9 @@ async function runAdmittedAutoResponse({ github, context, core = console }) {
       return;
     }
 
-    if (isClawSweeperProofSufficientLabelEvent(context)) {
+    if (isAuroSweeperProofSufficientLabelEvent(context)) {
       core.info(
-        `Skipping PR auto-response checks for #${pullRequest.number} because ClawSweeper owns ${PROOF_SUFFICIENT_LABEL}.`,
+        `Skipping PR auto-response checks for #${pullRequest.number} because AuroSweeper owns ${PROOF_SUFFICIENT_LABEL}.`,
       );
       return;
     }

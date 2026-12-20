@@ -8,16 +8,16 @@ const { fsStatus, procStatus, guard, reaperSupported } = vi.hoisted(() => ({
   guard: vi.fn(),
   reaperSupported: vi.fn(),
 }));
-vi.mock("@o/fs-safe", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/fs-safe")>()),
+vi.mock("@aurotrone/fs-safe", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/fs-safe")>()),
   getFsSafeNativeStatus: fsStatus,
 }));
-vi.mock("@o/proc-safe", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe")>()),
+vi.mock("@aurotrone/proc-safe", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe")>()),
   getProcSafeNativeStatus: procStatus,
 }));
-vi.mock("@o/proc-safe/reaper", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/proc-safe/reaper")>()),
+vi.mock("@aurotrone/proc-safe/reaper", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/proc-safe/reaper")>()),
   isSupported: reaperSupported,
 }));
 vi.mock("../infra/windows-appcontainer-spawn.js", async (importOriginal) => ({

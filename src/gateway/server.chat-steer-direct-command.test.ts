@@ -1,6 +1,6 @@
 import path from "node:path";
-import { isGatewayResponseFrame } from "@o/gateway-protocol/frame-guards";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isGatewayResponseFrame } from "@aurotrone/gateway-protocol/frame-guards";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createAssistantMessageEventStream } from "o/plugin-sdk/llm";
 import { expect, it, onTestFinished, vi } from "vitest";
 import type { RawData } from "ws";

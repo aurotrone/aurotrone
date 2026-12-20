@@ -1,4 +1,4 @@
-import { kindFromMime, mimeTypeFromFilePath } from "@o/media-core/mime";
+import { kindFromMime, mimeTypeFromFilePath } from "@aurotrone/media-core/mime";
 import type { HistoryMediaEntry } from "../../auto-reply/reply/history.types.js";
 import { resolveLocalMediaPath } from "../../media/local-media-path.js";
 import {

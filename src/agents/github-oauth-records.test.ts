@@ -68,7 +68,7 @@ const oauthRecord: GitHubOAuthRecord = {
   ...owner,
   profileId,
   accountId: 3803641,
-  login: "roboclaw-bot",
+  login: "roboauro-bot",
   refreshToken: "refresh-token-secret",
   accessExpiresAtMs: now + 8 * 60 * 60_000,
   refreshExpiresAtMs: now + 180 * 24 * 60 * 60_000,

@@ -1,5 +1,5 @@
-import { isHttpUrl } from "@o/net-policy/url-protocol";
-import { isRecord, isStringArray } from "@o/normalization-core/record-coerce";
+import { isHttpUrl } from "@aurotrone/net-policy/url-protocol";
+import { isRecord, isStringArray } from "@aurotrone/normalization-core/record-coerce";
 import type { BrowserInspectedNode } from "../components/browser/browser-client.ts";
 import { formatUiError } from "../lib/format-error.ts";
 import { listen } from "../lib/reactive/listener.ts";

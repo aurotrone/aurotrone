@@ -203,7 +203,7 @@ describe("local checkout publication", () => {
       actual.managedWorktrees.resolveRepositoryIdentity.bind(actual.managedWorktrees),
     );
     mocks.readWorktree.mockImplementation(registry.readLiveRegistryWorktreeByOwner);
-    await source.git("remote", "add", "origin", "https://github.com/o/o.git");
+    await source.git("remote", "add", "origin", "https://github.com/aurotrone/aurotrone.git");
     const manager = await SessionManager.openAsync(
       {
         ...scope,
@@ -380,7 +380,7 @@ describe("local checkout publication", () => {
           "remote",
           "add",
           "origin",
-          "https://github.com/o/o.git",
+          "https://github.com/aurotrone/aurotrone.git",
         );
       }
       projectId = (await registerProjectRegistry({ path: projectRoot })).id;
@@ -811,7 +811,7 @@ describe("local checkout publication", () => {
       "remote",
       "set-url",
       "origin",
-      "https://github.com/o/o.git",
+      "https://github.com/aurotrone/aurotrone.git",
     );
     const edit = createHostWorkspaceEditTool(resumedRoot!, { workspaceOnly: true });
     await edit.execute("next-task", {

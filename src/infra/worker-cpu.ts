@@ -1,9 +1,9 @@
 import "../../worker-heap-flag.mjs";
 import { channel } from "node:diagnostics_channel";
 import { isMainThread, MessagePort, receiveMessageOnPort, Worker } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import type { WorkerRetirementReason } from "@o/worker-runtime";
-import { createRetainedOperation } from "@o/worker-runtime/lifecycle";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { WorkerRetirementReason } from "@aurotrone/worker-runtime";
+import { createRetainedOperation } from "@aurotrone/worker-runtime/lifecycle";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";
 import type { DiagnosticMemoryUsage, WorkerMemorySample } from "./diagnostic-process-types.js";
 import { freezeOwnedDiagnosticSnapshot } from "./diagnostic-value-snapshot.js";
@@ -60,7 +60,7 @@ type WorkerSource = {
   memoryFlush?: ReturnType<typeof createRetainedOperation<void>>;
 };
 
-export type { WorkerRetirementReason } from "@o/worker-runtime";
+export type { WorkerRetirementReason } from "@aurotrone/worker-runtime";
 
 const trackedWorkers = resolveGlobalSingleton(Symbol.for("o.workerCpuSources"), () => {
   process.on("worker", trackWorker);

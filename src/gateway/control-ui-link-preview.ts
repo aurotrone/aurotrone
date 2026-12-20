@@ -1,5 +1,5 @@
 import { isIP } from "node:net";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { Parser } from "htmlparser2";
 import pLimit from "p-limit";
 import { sniffCharset } from "../agents/tools/web-shared.js";

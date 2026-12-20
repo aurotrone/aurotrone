@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
-import { GUEST_FILESYSTEM_CREATE_EXISTS_EXIT_CODE } from "@o/fs-safe/guest";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { GUEST_FILESYSTEM_CREATE_EXISTS_EXIT_CODE } from "@aurotrone/fs-safe/guest";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { readFileDescriptorBounded } from "../../infra/boundary-file-read.js";
 import { parseDirectoryEntries, type DirectoryEntry } from "../../infra/directory-entries.js";
 import { isMissingPathError } from "../../infra/errors.js";

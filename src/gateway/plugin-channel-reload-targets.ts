@@ -1,4 +1,4 @@
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { ChannelId } from "../channels/plugins/index.js";
 
 type ChannelPluginReloadTarget = {

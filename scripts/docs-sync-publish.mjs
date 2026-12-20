@@ -15,12 +15,12 @@ const SOURCE_CONFIG_PATH = path.join(SOURCE_DOCS_DIR, "docs.json");
 const SLUGIFY_PACKAGE = "@sindresorhus/slugify";
 const INTERNAL_DOCS_DIRS = ["internal"];
 const AUTHORING_INSTRUCTION_FILES = ["AGENTS.md", "CLAUDE.md"];
-const DEFAULT_CLAWHUB_SOURCE_REPO = "o/clawhub";
-const CLAWHUB_DOCS_TARGET_DIR = "clawhub";
-export const CLAWHUB_REPO_ENV = "AUROTRONE_DOCS_SYNC_CLAWHUB_REPO";
-const DEFAULT_CLAWHUB_REPO_CANDIDATES = [
-  path.resolve(ROOT, "..", "clawhub-docs-clawhub"),
-  path.resolve(ROOT, "..", "clawhub"),
+const DEFAULT_AUROHUB_SOURCE_REPO = "o/aurohub";
+const AUROHUB_DOCS_TARGET_DIR = "aurohub";
+export const AUROHUB_REPO_ENV = "AUROTRONE_DOCS_SYNC_AUROHUB_REPO";
+const DEFAULT_AUROHUB_REPO_CANDIDATES = [
+  path.resolve(ROOT, "..", "aurohub-docs-aurohub"),
+  path.resolve(ROOT, "..", "aurohub"),
 ];
 const SYNC_SUPPORT_FILES = [
   ...[
@@ -77,19 +77,19 @@ export function parseArgs(argv) {
     target: "",
     sourceRepo: "",
     sourceSha: "",
-    clawhubRepo: process.env[CLAWHUB_REPO_ENV] || "",
-    clawhubSourceRepo:
-      process.env.AUROTRONE_DOCS_SYNC_CLAWHUB_SOURCE_REPO || DEFAULT_CLAWHUB_SOURCE_REPO,
-    clawhubSourceSha: process.env.AUROTRONE_DOCS_SYNC_CLAWHUB_SOURCE_SHA || "",
+    aurohubRepo: process.env[AUROHUB_REPO_ENV] || "",
+    aurohubSourceRepo:
+      process.env.AUROTRONE_DOCS_SYNC_AUROHUB_SOURCE_REPO || DEFAULT_AUROHUB_SOURCE_REPO,
+    aurohubSourceSha: process.env.AUROTRONE_DOCS_SYNC_AUROHUB_SOURCE_SHA || "",
   };
 
   const flags = [
     ["--target", "target"],
     ["--source-repo", "sourceRepo"],
     ["--source-sha", "sourceSha"],
-    ["--clawhub-repo", "clawhubRepo"],
-    ["--clawhub-source-repo", "clawhubSourceRepo"],
-    ["--clawhub-source-sha", "clawhubSourceSha"],
+    ["--aurohub-repo", "aurohubRepo"],
+    ["--aurohub-source-repo", "aurohubSourceRepo"],
+    ["--aurohub-source-sha", "aurohubSourceSha"],
   ];
   parseFlagArgs(
     argv,
@@ -169,12 +169,12 @@ function getGitHeadSha(repoPath) {
   }
 }
 
-export function resolveClawHubRepoPath(value = "", options = {}) {
+export function resolveAuroHubRepoPath(value = "", options = {}) {
   const required = options.required !== false;
   const candidates = [
     value,
-    process.env[CLAWHUB_REPO_ENV] || "",
-    ...DEFAULT_CLAWHUB_REPO_CANDIDATES,
+    process.env[AUROHUB_REPO_ENV] || "",
+    ...DEFAULT_AUROHUB_REPO_CANDIDATES,
   ].filter((candidate) => candidate.trim().length > 0);
 
   for (const candidate of candidates) {
@@ -185,7 +185,7 @@ export function resolveClawHubRepoPath(value = "", options = {}) {
   }
 
   if (required) {
-    throw new Error(`missing ClawHub docs source; pass --clawhub-repo or set ${CLAWHUB_REPO_ENV}`);
+    throw new Error(`missing AuroHub docs source; pass --aurohub-repo or set ${AUROHUB_REPO_ENV}`);
   }
   return "";
 }
@@ -239,7 +239,7 @@ function cloneEnglishLanguageNav(englishNav, locale) {
     language: locale.language,
     tabs: Array.isArray(englishNav.tabs)
       ? englishNav.tabs
-          .filter((tab) => tab?.tab !== "ClawHub")
+          .filter((tab) => tab?.tab !== "AuroHub")
           .map((tab) => prefixLocaleNavTab(tab, locale.dir))
       : englishNav.tabs,
   };
@@ -453,38 +453,38 @@ function pruneAuthoringInstructions(targetDocsDir) {
   }
 }
 
-function shouldExcludeClawHubDocsPath(relativePath) {
+function shouldExcludeAuroHubDocsPath(relativePath) {
   const normalized = normalizeSlashes(relativePath);
   return (
     normalized === "specs" || normalized.startsWith("specs/") || normalized.includes("/specs/")
   );
 }
 
-function toClawHubTargetRelativePath(relativePath) {
+function toAuroHubTargetRelativePath(relativePath) {
   const normalized = normalizeSlashes(relativePath);
   if (normalized === "README.md") {
     return "";
   }
-  if (normalized === "clawhub.md") {
+  if (normalized === "aurohub.md") {
     return "index.md";
   }
   return normalized.replace(/\/README\.md$/iu, "/index.md");
 }
 
-function toClawHubDocsRoute(relativePath) {
-  const targetRelativePath = toClawHubTargetRelativePath(relativePath);
+function toAuroHubDocsRoute(relativePath) {
+  const targetRelativePath = toAuroHubTargetRelativePath(relativePath);
   if (!targetRelativePath) {
     return "";
   }
 
   const normalized = targetRelativePath.replace(/\.mdx?$/iu, "");
   if (normalized === "index") {
-    return `/${CLAWHUB_DOCS_TARGET_DIR}`;
+    return `/${AUROHUB_DOCS_TARGET_DIR}`;
   }
   if (normalized.endsWith("/index")) {
-    return `/${CLAWHUB_DOCS_TARGET_DIR}/${normalized.slice(0, -"/index".length)}`;
+    return `/${AUROHUB_DOCS_TARGET_DIR}/${normalized.slice(0, -"/index".length)}`;
   }
-  return `/${CLAWHUB_DOCS_TARGET_DIR}/${normalized}`;
+  return `/${AUROHUB_DOCS_TARGET_DIR}/${normalized}`;
 }
 
 function splitLinkTarget(value) {
@@ -509,7 +509,7 @@ function splitTargetParts(value) {
   };
 }
 
-function rewriteClawHubMarkdownLinkTarget(rawTarget, relativeSourceDir, source) {
+function rewriteAuroHubMarkdownLinkTarget(rawTarget, relativeSourceDir, source) {
   const { target, suffix } = splitLinkTarget(rawTarget);
   if (/^(?:https?:|mailto:|tel:|data:|#)/iu.test(target) || target.startsWith("/")) {
     return rawTarget;
@@ -545,25 +545,25 @@ function rewriteClawHubMarkdownLinkTarget(rawTarget, relativeSourceDir, source) 
     return rawTarget;
   }
 
-  const route = toClawHubDocsRoute(normalizedRelative);
+  const route = toAuroHubDocsRoute(normalizedRelative);
   return route ? `${route}${rest}${suffix}` : rawTarget;
 }
 
-function rewriteClawHubMarkdownLinks(raw, relativeSourcePath, source) {
+function rewriteAuroHubMarkdownLinks(raw, relativeSourcePath, source) {
   const relativeSourceDir = normalizeSlashes(path.dirname(relativeSourcePath));
   const baseDir = relativeSourceDir === "." ? "" : relativeSourceDir;
   return raw.replace(/(!?\[[^\]]*\]\()([^)]+)(\))/gu, (_match, prefix, target, suffix) => {
-    return `${prefix}${rewriteClawHubMarkdownLinkTarget(target, baseDir, source)}${suffix}`;
+    return `${prefix}${rewriteAuroHubMarkdownLinkTarget(target, baseDir, source)}${suffix}`;
   });
 }
 
-export function syncClawHubDocsTree(targetDocsDir, options = {}) {
-  const repoPath = resolveClawHubRepoPath(options.repoPath || "", {
+export function syncAuroHubDocsTree(targetDocsDir, options = {}) {
+  const repoPath = resolveAuroHubRepoPath(options.repoPath || "", {
     required: options.required !== false,
   });
   if (!repoPath) {
     return {
-      repository: options.sourceRepo || DEFAULT_CLAWHUB_SOURCE_REPO,
+      repository: options.sourceRepo || DEFAULT_AUROHUB_SOURCE_REPO,
       sha: options.sourceSha || "",
       path: "",
       files: 0,
@@ -571,9 +571,9 @@ export function syncClawHubDocsTree(targetDocsDir, options = {}) {
   }
 
   const sourceDocsDir = path.join(repoPath, "docs");
-  const targetDir = path.join(targetDocsDir, CLAWHUB_DOCS_TARGET_DIR);
+  const targetDir = path.join(targetDocsDir, AUROHUB_DOCS_TARGET_DIR);
   const source = {
-    repository: options.sourceRepo || DEFAULT_CLAWHUB_SOURCE_REPO,
+    repository: options.sourceRepo || DEFAULT_AUROHUB_SOURCE_REPO,
     sha: options.sourceSha || getGitHeadSha(repoPath),
   };
 
@@ -583,11 +583,11 @@ export function syncClawHubDocsTree(targetDocsDir, options = {}) {
   let copied = 0;
   for (const sourcePath of walkFiles(sourceDocsDir)) {
     const relativeSourcePath = normalizeSlashes(path.relative(sourceDocsDir, sourcePath));
-    if (shouldExcludeClawHubDocsPath(relativeSourcePath)) {
+    if (shouldExcludeAuroHubDocsPath(relativeSourcePath)) {
       continue;
     }
 
-    const targetRelativePath = toClawHubTargetRelativePath(relativeSourcePath);
+    const targetRelativePath = toAuroHubTargetRelativePath(relativeSourcePath);
     if (!targetRelativePath) {
       continue;
     }
@@ -598,7 +598,7 @@ export function syncClawHubDocsTree(targetDocsDir, options = {}) {
       const raw = fs.readFileSync(sourcePath, "utf8");
       fs.writeFileSync(
         targetPath,
-        rewriteClawHubMarkdownLinks(raw, relativeSourcePath, source),
+        rewriteAuroHubMarkdownLinks(raw, relativeSourcePath, source),
         "utf8",
       );
     } else {
@@ -607,7 +607,7 @@ export function syncClawHubDocsTree(targetDocsDir, options = {}) {
     copied += 1;
   }
 
-  console.log(`Synced ${copied} ClawHub doc asset(s) from ${repoPath}.`);
+  console.log(`Synced ${copied} AuroHub doc asset(s) from ${repoPath}.`);
   return {
     ...source,
     path: repoPath,
@@ -656,14 +656,14 @@ function syncDocsTree(targetRoot, options = {}) {
     }
   }
 
-  const clawhubSource = syncClawHubDocsTree(targetDocsDir, {
-    repoPath: options.clawhubRepo,
-    sourceRepo: options.clawhubSourceRepo,
-    sourceSha: options.clawhubSourceSha,
+  const aurohubSource = syncAuroHubDocsTree(targetDocsDir, {
+    repoPath: options.aurohubRepo,
+    sourceRepo: options.aurohubSourceRepo,
+    sourceSha: options.aurohubSourceSha,
   });
   reportOrphanLocaleDocs(targetDocsDir);
   writeJson(path.join(targetDocsDir, "docs.json"), composeDocsConfig());
-  return { clawhub: clawhubSource };
+  return { aurohub: aurohubSource };
 }
 
 export function writePublishedDocsMap(targetDocsDir) {
@@ -681,10 +681,10 @@ function writeSyncMetadata(targetRoot, args, sources) {
         repository: args.sourceRepo || "",
         sha: args.sourceSha || "",
       },
-      clawhub: {
+      aurohub: {
         repository:
-          sources.clawhub.repository || args.clawhubSourceRepo || DEFAULT_CLAWHUB_SOURCE_REPO,
-        sha: sources.clawhub.sha || args.clawhubSourceSha || "",
+          sources.aurohub.repository || args.aurohubSourceRepo || DEFAULT_AUROHUB_SOURCE_REPO,
+        sha: sources.aurohub.sha || args.aurohubSourceSha || "",
       },
     },
     syncedAt: new Date().toISOString(),
@@ -812,11 +812,11 @@ function main() {
     throw new Error(`target does not exist: ${targetRoot}`);
   }
 
-  const clawhubRepo = resolveClawHubRepoPath(args.clawhubRepo);
+  const aurohubRepo = resolveAuroHubRepoPath(args.aurohubRepo);
   const sources = syncDocsTree(targetRoot, {
-    clawhubRepo,
-    clawhubSourceRepo: args.clawhubSourceRepo,
-    clawhubSourceSha: args.clawhubSourceSha,
+    aurohubRepo,
+    aurohubSourceRepo: args.aurohubSourceRepo,
+    aurohubSourceSha: args.aurohubSourceSha,
   });
   syncSupportFiles(targetRoot);
   writeSyncMetadata(targetRoot, args, sources);

@@ -14,7 +14,7 @@ Adds policy-backed doctor checks for workspace conformance.
 
 ## Distribution
 
-- Package: `@o/policy`
+- Package: `@aurotrone/policy`
 - Install route: included in Aurotrone
 
 ## Surface

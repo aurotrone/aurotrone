@@ -1,4 +1,4 @@
-# @o/onnx
+# @aurotrone/onnx
 
 Official local ONNX decision-model plugin for O. It evaluates Choice,
 Score, and Boolean rubrics with GLiClass, GLiNER2.5, and DeBERTa classifiers in a

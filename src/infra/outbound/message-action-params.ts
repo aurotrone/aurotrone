@@ -1,13 +1,13 @@
-import { basenameFromMediaSource } from "@o/fs-safe/advanced";
-import { canonicalizeBase64, estimateBase64DecodedBytes } from "@o/media-core/base64";
-import { basenameFromAnyPath } from "@o/media-core/file-name";
-import { extensionForMime } from "@o/media-core/mime";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { basenameFromMediaSource } from "@aurotrone/fs-safe/advanced";
+import { canonicalizeBase64, estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
+import { basenameFromAnyPath } from "@aurotrone/media-core/file-name";
+import { extensionForMime } from "@aurotrone/media-core/mime";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { assertMediaNotDataUrl, resolveSandboxedMediaSource } from "../../agents/sandbox-paths.js";
 import { readStringArrayParam, readToolStringParam } from "../../agents/tools/common.js";
 import type { AgentWorkspaceReadiness } from "../../agents/workspace-readiness.js";

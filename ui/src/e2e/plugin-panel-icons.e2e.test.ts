@@ -133,7 +133,7 @@ suite.define(() => {
               "sessions.processes.list",
             ],
             methodResponses: {
-              "config.get": themeConfigResponse("claw", mode),
+              "config.get": themeConfigResponse("auro", mode),
               "plugins.controlUi.list": bundledCatalog,
               "plugins.controlUi.report": { ok: true },
             },
@@ -244,7 +244,7 @@ suite.define(() => {
           "plugins.controlUi.report",
         ],
         methodResponses: {
-          "config.get": themeConfigResponse("claw", "light"),
+          "config.get": themeConfigResponse("auro", "light"),
           "plugins.controlUi.list": {
             revision: "registry",
             diagnostics: [],
@@ -338,7 +338,7 @@ suite.define(() => {
               "plugins.controlUi.report",
             ],
             methodResponses: {
-              "config.get": themeConfigResponse("claw", mode),
+              "config.get": themeConfigResponse("auro", mode),
               "plugins.controlUi.list": catalog("before"),
               "plugins.controlUi.report": { ok: true },
             },

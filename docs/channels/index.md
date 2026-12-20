@@ -11,7 +11,7 @@ Text is supported everywhere; media and reactions vary by channel.
 
 Entries marked "bundled plugin" or "included in core" ship with the core
 install. Channels marked "official plugin" install with one command
-(`aurotrone plugins install @o/<id>`) or on demand during
+(`aurotrone plugins install @aurotrone/<id>`) or on demand during
 `aurotrone onboard` / `aurotrone channels add`. Plugin management applies changes
 to a running Gateway; see [Apply changes and inspect](/plugins/manage-plugins#apply-changes-and-inspect).
 "External plugin" channels are maintained outside the Aurotrone repo.
@@ -69,7 +69,7 @@ Full walkthrough: [Telegram](/channels/telegram). Command reference:
 - [X / Twitter](/channels/x) - X / Twitter mentions, allowlisted public replies, thread context, and event modes (bundled plugin).
 - [Yuanbao](/channels/yuanbao) - Yuanbao bot overview, features, and configuration (external plugin).
 - [Zalo](/channels/zalo) - Zalo bot support status, capabilities, and configuration (official plugin).
-- [Zalo ClawBot](/channels/zaloclawbot) - Zalo ClawBot channel setup through the external o-zaloclawbot plugin (external plugin).
+- [Zalo AuroBot](/channels/zaloaurobot) - Zalo AuroBot channel setup through the external o-zaloaurobot plugin (external plugin).
 - [Zalo personal](/channels/zalouser) - Zalo personal account support via native zca-js (QR login), capabilities, and configuration (official plugin).
 
 <!-- END GENERATED: official channel catalog -->
@@ -140,7 +140,7 @@ carries no message to mention the bot in.
   behavior, and group-session rules apply to MPIM conversations.
 - WhatsApp setup is install-on-demand: onboarding can show the setup flow before
   the plugin package is installed, and the Gateway loads the external
-  ClawHub/npm plugin only when the channel is actually active.
+  AuroHub/npm plugin only when the channel is actually active.
 - Channels that accept bot-authored inbound messages can use shared
   [bot loop protection](/channels/bot-loop-protection) to prevent bot pairs from
   replying to each other indefinitely.

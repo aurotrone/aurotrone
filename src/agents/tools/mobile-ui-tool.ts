@@ -1,8 +1,8 @@
-import { createAsyncLock } from "@o/fs-safe/advanced";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { asSafeIntegerInRange } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { createAsyncLock } from "@aurotrone/fs-safe/advanced";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { asSafeIntegerInRange } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { Type, type Static } from "typebox";
 import {
   type EligibleNodeMessages,

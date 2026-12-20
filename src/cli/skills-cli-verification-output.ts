@@ -1,17 +1,17 @@
 import {
-  CLAWHUB_SKILLS_SH_TRUST_LABEL,
-  type ClawHubSkillVerificationResponse,
-} from "../infra/clawhub-skills.js";
+  AUROHUB_SKILLS_SH_TRUST_LABEL,
+  type AuroHubSkillVerificationResponse,
+} from "../infra/aurohub-skills.js";
 import {
-  readVerifiedClawHubSkillSourceUrl,
-  type resolveClawHubSkillVerificationTarget,
-} from "../skills/lifecycle/clawhub.js";
+  readVerifiedAuroHubSkillSourceUrl,
+  type resolveAuroHubSkillVerificationTarget,
+} from "../skills/lifecycle/aurohub.js";
 
 export function buildSkillVerificationOutput(
-  result: ClawHubSkillVerificationResponse,
-  target: Extract<Awaited<ReturnType<typeof resolveClawHubSkillVerificationTarget>>, { ok: true }>,
+  result: AuroHubSkillVerificationResponse,
+  target: Extract<Awaited<ReturnType<typeof resolveAuroHubSkillVerificationTarget>>, { ok: true }>,
 ): Record<string, unknown> {
-  const verifiedSourceUrl = readVerifiedClawHubSkillSourceUrl(result.provenance);
+  const verifiedSourceUrl = readVerifiedAuroHubSkillSourceUrl(result.provenance);
   return {
     ...result,
     aurotrone: {
@@ -26,7 +26,7 @@ export function buildSkillVerificationOutput(
         ? {
             trust: {
               state: target.trustState,
-              label: CLAWHUB_SKILLS_SH_TRUST_LABEL,
+              label: AUROHUB_SKILLS_SH_TRUST_LABEL,
             },
           }
         : {}),

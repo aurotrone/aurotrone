@@ -1,6 +1,6 @@
 import { performance } from "node:perf_hooks";
 import { isMainThread, threadId } from "node:worker_threads";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { SessionCatalogHost } from "../../../packages/gateway-protocol/src/index.js";
 import {
   areDiagnosticsEnabledForProcess,

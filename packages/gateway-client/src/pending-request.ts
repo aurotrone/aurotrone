@@ -1,12 +1,12 @@
-import type { ResponseFrame } from "@o/gateway-protocol";
-import { MAX_PREAUTH_PAYLOAD_BYTES } from "@o/gateway-protocol/frame-guards";
+import type { ResponseFrame } from "@aurotrone/gateway-protocol";
+import { MAX_PREAUTH_PAYLOAD_BYTES } from "@aurotrone/gateway-protocol/frame-guards";
 import {
   GATEWAY_SUSPEND_IDENTITY_RETRY_AFTER_MS,
   isGatewayRestartUnavailableError,
   isGatewaySuspendUnavailableError,
-} from "@o/gateway-protocol/restart-unavailable";
-import { isRetryableGatewayStartupUnavailableError } from "@o/gateway-protocol/startup-unavailable";
-import { toStringifiedError } from "@o/normalization-core/stringified-error";
+} from "@aurotrone/gateway-protocol/restart-unavailable";
+import { isRetryableGatewayStartupUnavailableError } from "@aurotrone/gateway-protocol/startup-unavailable";
+import { toStringifiedError } from "@aurotrone/normalization-core/stringified-error";
 import type { GatewayProtocolClientOptions } from "./protocol-client-contract.js";
 import {
   GatewayPayloadLimitError,

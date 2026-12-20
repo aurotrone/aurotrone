@@ -154,7 +154,7 @@ private struct ChannelFixture: Sendable {
         else { throw OIDNodeEnrollmentError.malformed }
         let context = OIDClientRecoveryContext(
             role: role,
-            clawID: "test-claw",
+            auroID: "test-auro",
             generation: "g1",
             rootPin: pin,
             accountID: role == .owner ? "test-owner" : (role == .member ? "test-member" : ""))
@@ -170,7 +170,7 @@ private struct ChannelFixture: Sendable {
             binding: .object(binding),
             bindingDigest: digest,
             context: context,
-            hostname: "claw.example.test",
+            hostname: "auro.example.test",
             text: ChannelJSON.object(route).canonical,
             previous: nil)
         self.relay = try #require(URL(string: "https://relay.invalid"))
@@ -313,7 +313,7 @@ private actor ChannelPeer: OIDNodeChannelConnection, OIDNodeStream {
         let exporter = self.fault == .wrongExporter ? Data(repeating: 0, count: 32) : self.exporter
         self.body = ChannelJSON.object([
             "v": .integer(2), "alpn": .string("o/tunnel/2"), "profile": .string("Ed25519+ML-DSA-87"),
-            "clawId": .string("test-claw"), "generation": .string("g1"),
+            "auroId": .string("test-auro"), "generation": .string("g1"),
             "role": .string(self.fixture.channel.context.role.rawValue),
             "bindingDigest": .string(channel.route.bindingDigest), "routeDigest": .string(channel.route.routeDigest),
             "revision": .integer(0), "clientKey": .string(channel.clientKey),
@@ -336,7 +336,7 @@ private actor ChannelPeer: OIDNodeChannelConnection, OIDNodeStream {
         let keys = self.fixture.channel.device.keys
         let statement = ChannelJSON.object([
             "v": .integer(2), "profile": .string("Ed25519+ML-DSA-87"), "keys": keys,
-            "clawId": .string("test-claw"), "generation": .string("g1"),
+            "auroId": .string("test-auro"), "generation": .string("g1"),
             "role": .string(self.fixture.channel.context.role.rawValue),
             "purpose": .string("channel"), "payload": .string(ChannelIdentity.base64URL(self.body)),
         ])

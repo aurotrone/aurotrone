@@ -1,4 +1,4 @@
-import type { Model } from "@o/llm-core";
+import type { Model } from "@aurotrone/llm-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { streamSimpleOpenAIResponses } from "../providers/openai-responses.js";
 import { modelRequestBodyState } from "./model-request-body.js";

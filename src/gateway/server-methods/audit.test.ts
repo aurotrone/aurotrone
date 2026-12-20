@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ExecutionDecisionCursorError } from "../../audit/execution-decision-receipts.js";
 import { auditHandlers } from "./audit.js";

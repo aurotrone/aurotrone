@@ -30,7 +30,7 @@ class SkillManagementTest {
               "blockedByAgentFilter":"true","bundled":1,
               "missing":{"bins":["tool",null],"env":{},"config":[false],"os":[]},
               "install":[null,{}],
-              "clawhub":{"valid":" true ","slug":" registry-skill ","ownerHandle":" publisher ",
+              "aurohub":{"valid":" true ","slug":" registry-skill ","ownerHandle":" publisher ",
                 "installedVersion":" 1.2.3 ","requestedReference":" skills-sh:example/skill "}
             }, {"name":42}]
             """.trimIndent(),
@@ -48,21 +48,21 @@ class SkillManagementTest {
     assertFalse(skill.bundled)
     assertEquals(3, skill.missingCount)
     assertEquals(2, skill.installCount)
-    assertTrue(isClawHubSkillInstalled(skills, "@publisher/registry-skill", "1.2.3"))
-    assertTrue(isClawHubSkillInstalledByReference(skills, "skills-sh:example/skill"))
+    assertTrue(isAuroHubSkillInstalled(skills, "@publisher/registry-skill", "1.2.3"))
+    assertTrue(isAuroHubSkillInstalledByReference(skills, "skills-sh:example/skill"))
   }
 
   @Test
   fun searchResultsKeepOnlyIdentifiedSkills() {
     val results =
-      parseClawHubSearchResults(
+      parseAuroHubSearchResults(
         """{"results":[{"slug":" alpha ","installRef":"@alice/alpha","displayName":"Alpha","summary":"Useful","version":"1.2.3"},{"slug":"missing-name"},{"displayName":"Missing slug"}]}""",
         json,
       )
 
     assertEquals(
       listOf(
-        GatewayClawHubSkillSummary(
+        GatewayAuroHubSkillSummary(
           slug = "alpha",
           installRef = "@alice/alpha",
           installOnly = null,
@@ -79,7 +79,7 @@ class SkillManagementTest {
   @Test
   fun sameSlugResultsKeepSeparatePublisherReferences() {
     val results =
-      parseClawHubSearchResults(
+      parseAuroHubSearchResults(
         """{"results":[{"slug":"email","installRef":"@alice/email","displayName":"Email"},{"slug":"email","installRef":"@bob/email","displayName":"Email"},{"slug":"orphan","displayName":"Orphan"}]}""",
         json,
       )
@@ -90,8 +90,8 @@ class SkillManagementTest {
   @Test
   fun installOnlyResultsKeepTheirSourceAndExposeNoDetailAction() {
     val results =
-      parseClawHubSearchResults(
-        """{"results":[{"slug":"pdf","installRef":"skills-sh:openai/skills/pdf","installOnly":true,"trustState":"not-scanned-by-clawhub","displayName":"Pdf"},{"slug":"pdf","installRef":"@awspace/pdf","displayName":"Pdf"}]}""",
+      parseAuroHubSearchResults(
+        """{"results":[{"slug":"pdf","installRef":"skills-sh:openai/skills/pdf","installOnly":true,"trustState":"not-scanned-by-aurohub","displayName":"Pdf"},{"slug":"pdf","installRef":"@awspace/pdf","displayName":"Pdf"}]}""",
         json,
       )
 
@@ -111,7 +111,7 @@ class SkillManagementTest {
   fun resultsWithoutTheInstallOnlyFlagKeepTheReviewFlow() {
     // A Gateway released before the flag existed omits it from every row.
     val results =
-      parseClawHubSearchResults(
+      parseAuroHubSearchResults(
         """{"results":[{"slug":"email","installRef":"@alice/email","displayName":"Email"}]}""",
         json,
       )
@@ -130,7 +130,7 @@ class SkillManagementTest {
           skillKey = "pdf",
           name = "pdf",
           description = null,
-          source = "clawhub",
+          source = "aurohub",
           emoji = null,
           disabled = false,
           eligible = true,
@@ -139,43 +139,43 @@ class SkillManagementTest {
           bundled = false,
           missingCount = 0,
           installCount = 0,
-          clawHubSlug = "pdf",
-          clawHubValid = true,
-          clawHubRequestedReference = "skills-sh:openai/skills/pdf",
+          auroHubSlug = "pdf",
+          auroHubValid = true,
+          auroHubRequestedReference = "skills-sh:openai/skills/pdf",
         ),
       )
 
     // The canonical slug is "pdf", so matching by the sent reference is the only readback that
     // identifies this install without colliding with a registry skill of the same slug.
-    assertTrue(isClawHubSkillInstalledByReference(installed, "skills-sh:openai/skills/pdf"))
+    assertTrue(isAuroHubSkillInstalledByReference(installed, "skills-sh:openai/skills/pdf"))
     assertTrue(
-      isClawHubSkillInstalled(
+      isAuroHubSkillInstalled(
         installed,
-        GatewayClawHubSkillSummary(
+        GatewayAuroHubSkillSummary(
           slug = "pdf",
           installRef = "skills-sh:openai/skills/pdf",
           installOnly = true,
-          trustState = "not-scanned-by-clawhub",
+          trustState = "not-scanned-by-aurohub",
           displayName = "Pdf",
           summary = null,
           version = null,
         ),
       ),
     )
-    assertFalse(isClawHubSkillInstalledByReference(installed, "skills-sh:other/skills/pdf"))
+    assertFalse(isAuroHubSkillInstalledByReference(installed, "skills-sh:other/skills/pdf"))
   }
 
   @Test
   fun detailBindsExactVersionAndPublisherIdentity() {
     val review =
-      parseClawHubInstallReview(
+      parseAuroHubInstallReview(
         """{"skill":{"displayName":"Alpha Skill","summary":"Reviewed metadata"},"latestVersion":{"version":"2.0.0"},"owner":{"displayName":"Alice","handle":"alice"}}""",
-        GatewayClawHubSkillSummary("alpha", null, null, null, "Alpha", null, null),
+        GatewayAuroHubSkillSummary("alpha", null, null, null, "Alpha", null, null),
         json,
       )
 
     assertEquals(
-      GatewayClawHubInstallReview(
+      GatewayAuroHubInstallReview(
         slug = "@alice/alpha",
         displayName = "Alpha Skill",
         summary = "Reviewed metadata",
@@ -189,9 +189,9 @@ class SkillManagementTest {
   @Test
   fun detailVersionWinsWhenSearchResultIsStale() {
     val review =
-      parseClawHubInstallReview(
+      parseAuroHubInstallReview(
         """{"skill":{"displayName":"Alpha"},"latestVersion":{"version":"2.0.0"},"owner":{"handle":"alice"}}""",
-        GatewayClawHubSkillSummary("alpha", null, null, null, "Alpha", null, "1.9.0"),
+        GatewayAuroHubSkillSummary("alpha", null, null, null, "Alpha", null, "1.9.0"),
         json,
       )
 
@@ -201,9 +201,9 @@ class SkillManagementTest {
   @Test
   fun detailFailsClosedWithoutAnInstallableVersion() {
     val review =
-      parseClawHubInstallReview(
+      parseAuroHubInstallReview(
         """{"skill":{"displayName":"Alpha"},"owner":{"handle":"alice"}}""",
-        GatewayClawHubSkillSummary("alpha", null, null, null, "Alpha", null, null),
+        GatewayAuroHubSkillSummary("alpha", null, null, null, "Alpha", null, null),
         json,
       )
 
@@ -213,11 +213,11 @@ class SkillManagementTest {
   @Test
   fun installParamsKeepRegistryAndTrustPolicyOnGateway() {
     for ((reference, version) in listOf("@alice/alpha" to " 1.2.3 ", "skills-sh:openai/skills/pdf" to null)) {
-      val params = json.parseToJsonElement(clawHubInstallParams(reference, version)).jsonObject
+      val params = json.parseToJsonElement(auroHubInstallParams(reference, version)).jsonObject
       val expectedKeys = setOf("source", "slug", "timeoutMs") + if (version == null) emptySet() else setOf("version")
 
       assertEquals(expectedKeys, params.keys)
-      assertEquals("clawhub", params.getValue("source").jsonPrimitive.content)
+      assertEquals("aurohub", params.getValue("source").jsonPrimitive.content)
       assertEquals(reference, params.getValue("slug").jsonPrimitive.content)
       assertEquals(version?.trim(), params["version"]?.jsonPrimitive?.content)
       assertEquals(120_000, params.getValue("timeoutMs").jsonPrimitive.int)
@@ -228,7 +228,7 @@ class SkillManagementTest {
   fun rejectionKeepsGatewayMessageAndWarning() {
     for (message in listOf("review required", "download blocked", "security verification unavailable")) {
       val rejection =
-        clawHubInstallRejection(
+        auroHubInstallRejection(
           ErrorShape(
             code = "UNAVAILABLE",
             message = message,
@@ -237,14 +237,14 @@ class SkillManagementTest {
                 code = null,
                 canRetryWithDeviceToken = false,
                 recommendedNextStep = null,
-                clawhubWarning = "  ClawHub audit details.\n ",
+                aurohubWarning = "  AuroHub audit details.\n ",
               ),
           ),
         )
 
       assertEquals(message, rejection.message)
-      assertEquals("ClawHub audit details.", rejection.warning)
-      assertEquals("$message\n\nClawHub audit details.", formatClawHubInstallMessage(rejection.message, rejection.warning))
+      assertEquals("AuroHub audit details.", rejection.warning)
+      assertEquals("$message\n\nAuroHub audit details.", formatAuroHubInstallMessage(rejection.message, rejection.warning))
     }
   }
 
@@ -252,7 +252,7 @@ class SkillManagementTest {
   fun rejectionFallsBackForBlankMessagesAndOmitsEmptyWarnings() {
     for (warning in listOf(null, "", " \n ")) {
       val rejection =
-        clawHubInstallRejection(
+        auroHubInstallRejection(
           ErrorShape(
             code = "UNAVAILABLE",
             message = " \n ",
@@ -262,20 +262,20 @@ class SkillManagementTest {
                   code = null,
                   canRetryWithDeviceToken = false,
                   recommendedNextStep = null,
-                  clawhubWarning = it,
+                  aurohubWarning = it,
                 )
               },
           ),
         )
 
-      assertEquals("The Gateway rejected this ClawHub install.", rejection.message)
+      assertEquals("The Gateway rejected this AuroHub install.", rejection.message)
       assertNull(rejection.warning)
-      assertEquals(rejection.message, formatClawHubInstallMessage(rejection.message, rejection.warning))
+      assertEquals(rejection.message, formatAuroHubInstallMessage(rejection.message, rejection.warning))
     }
   }
 
   @Test
-  fun unknownInstallReadbackUsesClawHubProvenanceSlug() {
+  fun unknownInstallReadbackUsesAuroHubProvenanceSlug() {
     val skill =
       GatewaySkillSummary(
         skillKey = "custom-frontmatter-key",
@@ -290,32 +290,32 @@ class SkillManagementTest {
         bundled = false,
         missingCount = 0,
         installCount = 0,
-        clawHubSlug = "registry-slug",
-        clawHubValid = true,
-        clawHubOwnerHandle = "registry-owner",
-        clawHubInstalledVersion = "1.2.3",
+        auroHubSlug = "registry-slug",
+        auroHubValid = true,
+        auroHubOwnerHandle = "registry-owner",
+        auroHubInstalledVersion = "1.2.3",
       )
 
-    assertTrue(isClawHubSkillInstalled(listOf(skill), "registry-slug", "1.2.3"))
-    assertTrue(isClawHubSkillInstalled(listOf(skill), "registry-slug"))
-    assertTrue(isClawHubSkillInstalled(listOf(skill), "@registry-owner/registry-slug", "1.2.3"))
-    assertFalse(isClawHubSkillInstalled(listOf(skill), "@other-owner/registry-slug", "1.2.3"))
-    assertFalse(isClawHubSkillInstalled(listOf(skill), "registry-slug", "1.2.4"))
-    assertFalse(isClawHubSkillInstalled(listOf(skill.copy(clawHubValid = false)), "registry-slug", "1.2.3"))
-    assertFalse(isClawHubSkillInstalled(listOf(skill), "custom-frontmatter-key", "1.2.3"))
+    assertTrue(isAuroHubSkillInstalled(listOf(skill), "registry-slug", "1.2.3"))
+    assertTrue(isAuroHubSkillInstalled(listOf(skill), "registry-slug"))
+    assertTrue(isAuroHubSkillInstalled(listOf(skill), "@registry-owner/registry-slug", "1.2.3"))
+    assertFalse(isAuroHubSkillInstalled(listOf(skill), "@other-owner/registry-slug", "1.2.3"))
+    assertFalse(isAuroHubSkillInstalled(listOf(skill), "registry-slug", "1.2.4"))
+    assertFalse(isAuroHubSkillInstalled(listOf(skill.copy(auroHubValid = false)), "registry-slug", "1.2.3"))
+    assertFalse(isAuroHubSkillInstalled(listOf(skill), "custom-frontmatter-key", "1.2.3"))
   }
 
   @Test
   fun ownerQualifiedInstallStaysActiveForBrowseSlug() {
-    assertTrue(isClawHubSkillOperationActive(setOf("@registry-owner/registry-slug"), "registry-slug"))
+    assertTrue(isAuroHubSkillOperationActive(setOf("@registry-owner/registry-slug"), "registry-slug"))
     assertTrue(
-      isClawHubSkillOperationActive(
+      isAuroHubSkillOperationActive(
         setOf("@registry-owner/registry-slug"),
         "@registry-owner/registry-slug",
       ),
     )
     assertFalse(
-      isClawHubSkillOperationActive(
+      isAuroHubSkillOperationActive(
         setOf("@other-owner/registry-slug"),
         "@registry-owner/registry-slug",
       ),
@@ -323,8 +323,8 @@ class SkillManagementTest {
   }
 
   @Test
-  fun clawHubManagementRequiresEveryAdvertisedMethod() {
-    assertTrue(supportsClawHubSkillManagement(CLAWHUB_SKILL_GATEWAY_METHODS))
-    assertFalse(supportsClawHubSkillManagement(CLAWHUB_SKILL_GATEWAY_METHODS - "skills.detail"))
+  fun auroHubManagementRequiresEveryAdvertisedMethod() {
+    assertTrue(supportsAuroHubSkillManagement(AUROHUB_SKILL_GATEWAY_METHODS))
+    assertFalse(supportsAuroHubSkillManagement(AUROHUB_SKILL_GATEWAY_METHODS - "skills.detail"))
   }
 }

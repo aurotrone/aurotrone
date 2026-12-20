@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { ChannelRouteRef } from "../../plugin-sdk/channel-route.js";
 import {
   deliveryContextFromSession,

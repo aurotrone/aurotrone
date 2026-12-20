@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { expectDefined, safeParseJsonRecord } from "@o/normalization-core";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined, safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect } from "vitest";
 import {
   unwrapToolCallForDisplay,

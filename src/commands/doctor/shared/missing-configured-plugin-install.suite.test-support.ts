@@ -5,7 +5,7 @@ import type { OConfig } from "../../../config/types.js";
 import { resolveRegistryUpdateChannel } from "../../../infra/update-channels.js";
 import type * as DoctorContractRegistry from "../../../plugins/doctor-contract-registry.js";
 import { createPluginDoctorConfigContractsFixture } from "../../../plugins/doctor-contract-registry.test-fixtures.js";
-import { resolveClawHubInstallSpecsForUpdateChannel } from "../../../plugins/install-channel-specs.js";
+import { resolveAuroHubInstallSpecsForUpdateChannel } from "../../../plugins/install-channel-specs.js";
 import { createPluginMetadataSnapshotFixture } from "../../../plugins/plugin-metadata.test-support.js";
 import { resolveOStateSqlitePath } from "../../../state/o-state-db.paths.js";
 import { mockCall } from "../../../test-utils/mock-call-assertions.js";
@@ -26,8 +26,8 @@ export function expectedNpmInstallSpec(spec: string): string {
     : spec;
 }
 
-export async function expectedClawHubInstallSpec(spec: string): Promise<string> {
-  const specs = await resolveClawHubInstallSpecsForUpdateChannel({
+export async function expectedAuroHubInstallSpec(spec: string): Promise<string> {
+  const specs = await resolveAuroHubInstallSpecsForUpdateChannel({
     spec,
     updateChannel: resolveRegistryUpdateChannel({ currentVersion: VERSION }),
   });
@@ -35,7 +35,7 @@ export async function expectedClawHubInstallSpec(spec: string): Promise<string> 
 }
 
 export function expectedCodexInstallSpec(): string {
-  return `@o/codex@${VERSION}`;
+  return `@aurotrone/codex@${VERSION}`;
 }
 
 export function mockNpmRegistryTags(tags: { beta?: string; latest: string }): void {
@@ -111,7 +111,7 @@ const installPathMocks = vi.hoisted(() => ({
 const mocks = vi.hoisted(() => ({
   ...catalogMocks,
   ...installPathMocks,
-  installPluginFromClawHub: vi.fn(),
+  installPluginFromAuroHub: vi.fn(),
   installPluginFromNpmSpec: vi.fn(),
   listChannelPluginCatalogEntries: vi.fn(),
   loadPluginManifestRegistryCore: vi.fn(),
@@ -194,7 +194,7 @@ export function mockBrokenBraveInstall(
   mocks.listOfficialExternalPluginCatalogEntries.mockReturnValue([
     officialWebSearchPluginEntry({
       id: "brave",
-      npmSpec: "@o/brave-plugin",
+      npmSpec: "@aurotrone/brave-plugin",
       envVar: "BRAVE_API_KEY",
       label: "Brave",
       providerLabel: "Brave Search",
@@ -278,16 +278,16 @@ vi.mock("../../../infra/install-source-utils.js", async (importOriginal) => ({
   resolveNpmSpecMetadata: mocks.resolveNpmSpecMetadata,
 }));
 
-// mock-isolation: beta-channel tag selection reads ClawHub; offline keeps the @beta attempt.
-vi.mock("../../../infra/clawhub-packages.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: async () => {
+// mock-isolation: beta-channel tag selection reads AuroHub; offline keeps the @beta attempt.
+vi.mock("../../../infra/aurohub-packages.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: async () => {
     throw new Error("offline");
   },
 }));
-vi.mock("../../../plugins/clawhub.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../../plugins/clawhub.js")>()),
-  installPluginFromClawHub: mocks.installPluginFromClawHub,
+vi.mock("../../../plugins/aurohub.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../../plugins/aurohub.js")>()),
+  installPluginFromAuroHub: mocks.installPluginFromAuroHub,
 }));
 
 vi.mock("../../../plugins/plugin-metadata-snapshot.js", async (importOriginal) => ({
@@ -376,26 +376,26 @@ export function setupPluginInstallSuite() {
           entry.aurotrone?.providers?.flatMap(({ id, aliases = [] }) => [id, ...aliases]),
         ),
     );
-    mocks.installPluginFromClawHub.mockResolvedValue({
+    mocks.installPluginFromAuroHub.mockResolvedValue({
       ok: true,
       pluginId: "matrix",
       targetDir: "/tmp/o-plugins/matrix",
       version: "1.2.3",
-      clawhub: {
-        source: "clawhub",
-        clawhubUrl: "https://clawhub.ai",
-        clawhubPackage: "@o/plugin-matrix",
-        clawhubFamily: "code-plugin",
-        clawhubChannel: "official",
+      aurohub: {
+        source: "aurohub",
+        aurohubUrl: "https://aurohub.ai",
+        aurohubPackage: "@aurotrone/plugin-matrix",
+        aurohubFamily: "code-plugin",
+        aurohubChannel: "official",
         version: "1.2.3",
-        integrity: "sha256-clawhub",
+        integrity: "sha256-aurohub",
         resolvedAt: "2026-05-01T00:00:00.000Z",
       },
     });
     mocks.installPluginFromNpmSpec.mockReset().mockResolvedValue(
       successfulInstall({
         pluginId: "matrix",
-        npmSpec: "@o/plugin-matrix",
+        npmSpec: "@aurotrone/plugin-matrix",
         version: "1.2.3",
         resolution: { integrity: "sha512-test" },
       }),

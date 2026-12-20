@@ -13,9 +13,9 @@ import { createOTestState } from "../test-utils/o-test-state.js";
 import { getFreePort } from "../test-utils/ports.js";
 import { GATEWAY_CLIENT_MODES, GATEWAY_CLIENT_NAMES } from "../utils/message-channel.js";
 import { closeProvider, listenProvider } from "./gateway-provider-fixture.test-support.js";
-import { readStoredClaw, writeStoredClaw } from "./o-id/claw-store.js";
+import { readStoredAuro, writeStoredAuro } from "./o-id/auro-store.js";
 import { MEMBER_ROLE_PRESETS } from "./o-id/member-role-presets.test-support.js";
-import { linkedClaw } from "./o-id/o-id.test-support.js";
+import { linkedAuro } from "./o-id/o-id.test-support.js";
 import { startGatewayServerCore } from "./server-start.js";
 import { observeOIdPeers } from "./server.aurotrone-id-peers.test-support.js";
 import { connectGatewayClient } from "./test-helpers.e2e.js";
@@ -152,11 +152,11 @@ async function runScenario(mode: Mode, signal: AbortSignal) {
         },
       },
     });
-    const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
+    const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
     for (const member of Object.values(members)) {
       expect(
-        await claw.authority.submit(
-          await claw.sign({
+        await auro.authority.submit(
+          await auro.sign({
             op: "add",
             account_id: member.account,
             role: member.role,
@@ -167,7 +167,7 @@ async function runScenario(mode: Mode, signal: AbortSignal) {
         ),
       ).toMatchObject({ ok: true });
     }
-    await claw.authority.bindToken(
+    await auro.authority.bindToken(
       "seed-member-browser",
       "operator",
       peers.get(members.guest.origin)!,

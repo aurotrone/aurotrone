@@ -1,4 +1,4 @@
-import type { Api, AssistantMessage, Model } from "@o/llm-core";
+import type { Api, AssistantMessage, Model } from "@aurotrone/llm-core";
 import { createEmptyTransportUsage } from "./transport-stream-shared.js";
 
 export function createAssistantOutput(

@@ -1,8 +1,8 @@
 import {
   normalizeOptionalString,
   normalizeOptionalStringifiedId,
-} from "@o/normalization-core/string-coerce";
-import { uniqueValues } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { uniqueValues } from "@aurotrone/normalization-core/string-normalization";
 import { stripPlainTextToolCallBlocks } from "../../../packages/tool-call-repair/src/index.js";
 import type { SourceReplyDeliveryMode } from "../../auto-reply/get-reply-options.types.js";
 import type { AgentRuntimeMessageActionContext } from "../../gateway/message-action-turn-capability.js";

@@ -61,12 +61,12 @@ describe("acpx package manifest", () => {
       {
         disposition: "regenerable",
         scope: "state",
-        relativePath: "acpx/codex-home/tmp/arg0",
+        relativePath: "@aurotrone/acpx-cli/codex-home/tmp/arg0",
       },
       {
         disposition: "regenerable",
         scope: "state",
-        relativePath: "acpx/codex-home/.tmp/plugins",
+        relativePath: "@aurotrone/acpx-cli/codex-home/.tmp/plugins",
       },
     ]);
   });

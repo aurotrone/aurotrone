@@ -11,7 +11,7 @@ import type { QaSeedScenarioWithSource } from "./scenario-catalog.js";
 const QA_MATURITY_TAXONOMY_PATH = "taxonomy.yaml";
 const QA_MATURITY_SCORES_PATH = "qa/maturity-scores.yaml";
 const QA_MATURITY_SCORE_KEYS = ["quality", "completeness"] as const;
-const QA_MATURITY_SCORE_LABELS = ["Clawesome", "Stable", "Beta", "Alpha", "Experimental"] as const;
+const QA_MATURITY_SCORE_LABELS = ["Auroesome", "Stable", "Beta", "Alpha", "Experimental"] as const;
 export const QA_MATURITY_SCORE_LABEL_BANDS = [
   [QA_MATURITY_SCORE_LABELS[0], 95, 100],
   [QA_MATURITY_SCORE_LABELS[1], 80, 95],

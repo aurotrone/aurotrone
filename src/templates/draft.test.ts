@@ -29,7 +29,7 @@ async function draftFixture(value: unknown = proposal) {
   return { ...draft, workspaceDir, target, prepare: () => prepareTemplateDraft(target) };
 }
 const manifestText = (draft: { files: Array<{ path: string; content?: string }> }) =>
-  draft.files.find((file) => file.path === "CLAW.md")?.content ?? "";
+  draft.files.find((file) => file.path === "AURO.md")?.content ?? "";
 const expectNoSharedDraft = (workspaceDir: string) =>
   expect(
     readFile(join(workspaceDir, ".aurotrone/template-drafts/current.json"), "utf8"),
@@ -138,7 +138,7 @@ describe("agent-created Template drafts", () => {
     expect(manifestText(published)).not.toContain("notes/index.js");
   });
 
-  it.each(["bundled", "clawhub"] as const)(
+  it.each(["bundled", "aurohub"] as const)(
     "excludes only the selected %s skill when its path matches a registry ref",
     async (source) => {
       const { target, prepare } = await draftFixture({
@@ -167,7 +167,7 @@ describe("agent-created Template drafts", () => {
       expect(
         prepared.items.filter((item) => item.kind === "skill").map((item) => item.included),
       ).toEqual(source === "bundled" ? [false, true] : [true, false]);
-      expect(parseTemplateMarkdown(Buffer.from(manifestText(prepared)), "CLAW.md")).toMatchObject({
+      expect(parseTemplateMarkdown(Buffer.from(manifestText(prepared)), "AURO.md")).toMatchObject({
         ok: true,
         value: {
           skills:
@@ -175,7 +175,7 @@ describe("agent-created Template drafts", () => {
         },
       });
       expect(prepared.files.some((file) => file.path === "research/SKILL.md")).toBe(
-        source === "clawhub",
+        source === "aurohub",
       );
     },
   );
@@ -197,7 +197,7 @@ describe("agent-created Template drafts", () => {
     });
     await using extracted = await extractBuiltTemplateArtifact(prepared.artifact);
     expect(
-      parseTemplateMarkdown(await readFile(join(extracted.packageRoot, "CLAW.md")), "CLAW.md"),
+      parseTemplateMarkdown(await readFile(join(extracted.packageRoot, "AURO.md")), "AURO.md"),
     ).toMatchObject({
       ok: true,
       value: { automations: [enabled === undefined ? { id: "weekly" } : { enabled }] },
@@ -223,7 +223,7 @@ describe("agent-created Template drafts", () => {
     expect(manifestText(prepared)).toContain("id: research-brief\n  name: Engineering Partner");
   });
 
-  it("keeps the CLAW.md agent name and description when the seeded description is untouched", async () => {
+  it("keeps the AURO.md agent name and description when the seeded description is untouched", async () => {
     const manifestName = "macOS Follow-up Brief";
     const manifestDescription = "Compare primary sources into a cited brief.";
     const workspaceDir = tempDirs.make("template-draft-identity-");
@@ -270,16 +270,16 @@ describe("agent-created Template drafts", () => {
       publisher: "maker",
     });
     expect(prepared.name).toBe("@maker/research-brief");
-    expect(prepared.files.map((file) => file.path).toSorted()).toEqual(["CLAW.md", "package.json"]);
+    expect(prepared.files.map((file) => file.path).toSorted()).toEqual(["AURO.md", "package.json"]);
     await using extracted = await extractBuiltTemplateArtifact(prepared.artifact);
-    const manifest = await readFile(join(extracted.packageRoot, "CLAW.md"), "utf8");
+    const manifest = await readFile(join(extracted.packageRoot, "AURO.md"), "utf8");
     expect(manifest).toContain(proposal.scope.authority);
     expect(manifest).not.toMatch(/PRIVATE_|template-drafts/);
     expect(JSON.parse(await readFile(join(extracted.packageRoot, "package.json"), "utf8"))).toEqual(
       {
         name: "@maker/research-brief",
         version: "0.1.0",
-        aurotrone: { template: "CLAW.md" },
+        aurotrone: { template: "AURO.md" },
       },
     );
   });
@@ -359,7 +359,7 @@ describe("agent-created Template draft avatars", () => {
     return fixture;
   }
   const manifestOf = (prepared: { files: Array<{ path: string; content?: string }> }) =>
-    parseTemplateMarkdown(Buffer.from(manifestText(prepared)), "CLAW.md");
+    parseTemplateMarkdown(Buffer.from(manifestText(prepared)), "AURO.md");
 
   const gif = Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64");
   const webp = async (): Promise<Buffer> =>
@@ -384,7 +384,7 @@ describe("agent-created Template draft avatars", () => {
     });
     expect(prepared.items).toEqual([iconItem(path, true)]);
     expect(prepared.files).toEqual([
-      { path: "CLAW.md", content: expect.any(String) },
+      { path: "AURO.md", content: expect.any(String) },
       { path: iconPath, workspacePaths: [avatarPath] },
       { path: "package.json", content: expect.any(String) },
     ]);
@@ -405,7 +405,7 @@ describe("agent-created Template draft avatars", () => {
     expect(plan.actions).toContainEqual(expect.objectContaining(action));
   });
 
-  it("shrinks an image that cannot fit ClawHub's 512 KiB icon limit at full size", async () => {
+  it("shrinks an image that cannot fit AuroHub's 512 KiB icon limit at full size", async () => {
     const side = 640;
     const shake = createHash("shake256", { outputLength: side * side * 4 });
     const pixels = shake.update("noise").digest();
@@ -446,7 +446,7 @@ describe("agent-created Template draft avatars", () => {
     });
 
     expect(prepared.items).toEqual([iconItem("avatars/harbor.png", false)]);
-    expect(prepared.files.map((file) => file.path)).toEqual(["CLAW.md", "package.json"]);
+    expect(prepared.files.map((file) => file.path)).toEqual(["AURO.md", "package.json"]);
     expect(prepared).not.toHaveProperty("iconUrl");
     const manifest = manifestOf(prepared);
     expect(manifest).toMatchObject({ ok: true, value: { workspace: { files: [] } } });

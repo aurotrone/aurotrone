@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import ipaddr from "ipaddr.js";
 
 export type ParsedIpAddress = ipaddr.IPv4 | ipaddr.IPv6;

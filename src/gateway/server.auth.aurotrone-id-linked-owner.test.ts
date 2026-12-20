@@ -203,7 +203,7 @@ test("a channel-bound owner opens the Control UI without a durable paired device
         grant: {
           v: 2,
           role: "owner",
-          clawId: "studio",
+          auroId: "studio",
           generation: "g1",
           grantId: "owner-1",
           scopeDigest: "scope",

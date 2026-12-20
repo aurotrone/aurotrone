@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import {
   ensureAuthProfileStore,
   ensureAuthProfileStoreAsync,
@@ -134,13 +134,13 @@ export function buildOAuthCallbackOriginResolver(
 
 /**
  * @deprecated Use `generateOAuthState` from `o/plugin-sdk/provider-oauth-runtime`.
- * Kept because published ClawHub plugins import it here (4 at 2026-11-21); the state is opaque.
+ * Kept because published AuroHub plugins import it here (4 at 2026-11-21); the state is opaque.
  */
 export { generateOAuthState } from "./provider-oauth-runtime.js";
 
 /**
  * @deprecated Use `parseOAuthAuthorizationInput` from `o/plugin-sdk/provider-oauth-runtime`.
- * Kept because published ClawHub plugins import it here (5 at 2026-11-21). Same rules as the one
+ * Kept because published AuroHub plugins import it here (5 at 2026-11-21). Same rules as the one
  * paste parser, plus the old requirement that a state is present.
  */
 export function parseOAuthCallbackInput(

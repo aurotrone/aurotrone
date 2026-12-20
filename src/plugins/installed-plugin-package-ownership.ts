@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { parseRegistryNpmSpec } from "../infra/npm-registry-spec.js";
 import { isPathInside } from "../infra/path-guards.js";
 import { resolveUserPath } from "../utils.js";
@@ -111,7 +111,7 @@ export function createInstalledPluginOwnershipResolver(
     const packageName =
       record?.resolvedName ??
       (spec ? parseRegistryNpmSpec(spec)?.name : undefined) ??
-      record?.clawhubPackage;
+      record?.aurohubPackage;
     return target.packageName && packageName === target.packageName ? parentId : undefined;
   }
   const updateTargets = new Map(targets);

@@ -13,7 +13,7 @@ const grants = {
   },
 };
 const review: TemplatePluginReview = {
-  source: "clawhub",
+  source: "aurohub",
   actionId: "plugin:@example/sample-runner",
   pluginId: "sample-runner",
   ref: "@example/sample-runner",

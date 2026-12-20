@@ -1,5 +1,5 @@
 import "../test/dom.setup.ts";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createDeferred } from "o/plugin-sdk/concurrency-runtime";
 import type { ControlUiHost } from "o/plugin-sdk/control-ui";
 import { flush } from "solid-js";
@@ -167,10 +167,10 @@ it("names the board and the cards' default agent like the Workboard page", async
   expect(texts(board, ".workboard-widget-board__header strong")).toEqual(["Product Operations"]);
   expect(texts(mini, ".workboard-widget-mini header strong")).toEqual(["Product Operations"]);
 
-  Object.assign(fixture.host.agents, { defaultId: "main", rows: [{ id: "main", name: "Molty" }] });
+  Object.assign(fixture.host.agents, { defaultId: "main", rows: [{ id: "main", name: "Auro" }] });
   fixture.notify();
   const labels = () => new Set(texts(board, ".workboard-card__session-name"));
-  await settle(() => expect(labels()).toEqual(new Set(["Molty"])));
+  await settle(() => expect(labels()).toEqual(new Set(["Auro"])));
 
   Object.assign(fixture.host.agents, {
     defaultId: "editor",

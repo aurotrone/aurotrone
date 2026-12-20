@@ -398,22 +398,22 @@ describe("installSkillFromSource", () => {
     },
   );
 
-  it("removes stale ClawHub lock tracking after source installs", async () => {
+  it("removes stale AuroHub lock tracking after source installs", async () => {
     await writeSkill(sourceDir, { name: "frontmatter-skill" });
-    await fs.mkdir(path.join(workspaceDir, ".clawhub"), { recursive: true });
-    await fs.mkdir(path.join(sourceDir, ".clawhub"), { recursive: true });
+    await fs.mkdir(path.join(workspaceDir, ".aurohub"), { recursive: true });
+    await fs.mkdir(path.join(sourceDir, ".aurohub"), { recursive: true });
     await fs.writeFile(
-      path.join(sourceDir, ".clawhub", "origin.json"),
+      path.join(sourceDir, ".aurohub", "origin.json"),
       JSON.stringify({
         version: 1,
-        registry: "https://clawhub.example",
+        registry: "https://aurohub.example",
         slug: "frontmatter-skill",
         installedVersion: "1.0.0",
         installedAt: 1,
       }),
     );
     await fs.writeFile(
-      path.join(workspaceDir, ".clawhub", "lock.json"),
+      path.join(workspaceDir, ".aurohub", "lock.json"),
       JSON.stringify({
         version: 1,
         skills: { "frontmatter-skill": { version: "1.0.0", installedAt: 1 } },
@@ -422,11 +422,11 @@ describe("installSkillFromSource", () => {
 
     expect(await install()).toMatchObject({ slug: "frontmatter-skill" });
     const lock = JSON.parse(
-      await fs.readFile(path.join(workspaceDir, ".clawhub", "lock.json"), "utf8"),
+      await fs.readFile(path.join(workspaceDir, ".aurohub", "lock.json"), "utf8"),
     ) as { skills: Record<string, unknown> };
     expect(lock.skills["frontmatter-skill"]).toBeUndefined();
     await expect(
-      fs.access(path.join(workspaceDir, "skills", "frontmatter-skill", ".clawhub")),
+      fs.access(path.join(workspaceDir, "skills", "frontmatter-skill", ".aurohub")),
     ).rejects.toThrow();
   });
 

@@ -11,7 +11,7 @@ The Feishu message types Aurotrone can receive and send, sticker support, and th
 
 ## Reading messages and chat information
 
-Official Feishu plugins installed from npm or ClawHub use the same Feishu access
+Official Feishu plugins installed from npm or AuroHub use the same Feishu access
 checks as the bundled plugin for message reads, reaction and pin lists, chat and
 member information, directory lists, and configured sticker searches. Existing
 account, action, and [access controls](/channels/feishu/access-control) still apply.

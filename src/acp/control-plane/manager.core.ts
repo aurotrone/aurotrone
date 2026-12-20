@@ -1,4 +1,4 @@
-import type { AcpRuntime, AcpRuntimeHandle } from "@o/acp-core/runtime/types";
+import type { AcpRuntime, AcpRuntimeHandle } from "@aurotrone/acp-core/runtime/types";
 import { AgentSelectionRequiredError } from "../../agents/agent-scope-config.js";
 import type { OConfig } from "../../config/types.o.js";
 import { logVerbose } from "../../globals.js";

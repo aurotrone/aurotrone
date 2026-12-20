@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { InternalSessionEntry, SessionParticipantToolGrant } from "./types.js";
 
 function isGrant(value: unknown): value is SessionParticipantToolGrant {

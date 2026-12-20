@@ -107,8 +107,8 @@ export async function definePluginReloadProductTest(
     assert.equal(path.resolve(databasePath), databasePath);
     assert.equal(fsSync.realpathSync(path.dirname(databasePath)), path.dirname(databasePath));
     const { resolveSecureTempRoot } = createRequire(import.meta.url)(
-      "@o/fs-safe/secure-temp-root",
-    ) as typeof import("@o/fs-safe/secure-temp-root");
+      "@aurotrone/fs-safe/secure-temp-root",
+    ) as typeof import("@aurotrone/fs-safe/secure-temp-root");
     assert.equal(
       resolveSecureTempRoot({
         preferredDir: "/tmp/o",
@@ -167,7 +167,7 @@ export async function definePluginReloadProductTest(
       assertTestHomeSelection(env, "hermetic");
       if (process.platform === "win32") {
         const [{ isSupported }, { resolveManagedWindowsJobEntrypointUrl }] = await Promise.all([
-          import("@o/proc-safe/windows-job"),
+          import("@aurotrone/proc-safe/windows-job"),
           import("../../scripts/lib/managed-windows-job-entrypoint.mts"),
         ]);
         assert(

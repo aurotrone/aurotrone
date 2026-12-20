@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import { canonicalizeJsonValue } from "../../scripts/lib/canonical-json.mjs";
 import {
@@ -107,7 +107,7 @@ it.each([
     { release_profile: "stable", skip_package_telegram_e2e: "true" },
     "cannot skip Package Telegram E2E",
   ],
-  [{ codex_plugin_spec: "npm:@o/codex@latest" }, "codex_plugin_spec"],
+  [{ codex_plugin_spec: "npm:@aurotrone/codex@latest" }, "codex_plugin_spec"],
 ] as const)("rejects narrowed qualification inputs %j", (inputs, error) => {
   expect(() => fixture(false, { inputs })).toThrow(error);
 });
@@ -347,7 +347,7 @@ it.each(["original", "changed", "extra"])(
     const workload = {
       name: "Historical performance measurement",
       conclusion: "failure",
-      url: "https://github.com/o/o/actions/runs/51/job/1",
+      url: "https://github.com/aurotrone/aurotrone/actions/runs/51/job/1",
     };
     const payload = {
       schema: "o.full-release-child-evidence/v1",

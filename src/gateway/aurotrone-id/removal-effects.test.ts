@@ -127,7 +127,7 @@ describe("removal effects", () => {
       expect.objectContaining({
         reason: "o-id-removed",
         code: 1008,
-        message: "removed from this claw",
+        message: "removed from this auro",
       }),
     );
     expect(mocks.invalidate).toHaveBeenCalledTimes(1);

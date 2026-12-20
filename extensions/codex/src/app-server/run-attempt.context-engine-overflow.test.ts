@@ -35,7 +35,7 @@ import {
 } from "./session-binding.test-helpers.js";
 
 const contextEnginePolicyFingerprint =
-  '{"schemaVersion":1,"engineId":"lossless-claw","ownsCompaction":true,"contextTokenBudget":400000,"projectionMaxChars":1000000}';
+  '{"schemaVersion":1,"engineId":"lossless-auro","ownsCompaction":true,"contextTokenBudget":400000,"projectionMaxChars":1000000}';
 
 function bootstrapBinding(cwd: string) {
   return {
@@ -259,7 +259,7 @@ describe("runCodexAppServerAttempt context-engine overflow recovery", () => {
               threadId: "thread-fresh",
               clientId: harness.client.getInstanceId(),
               contextEngine: {
-                engineId: "lossless-claw",
+                engineId: "lossless-auro",
                 policyFingerprint: contextEnginePolicyFingerprint,
               },
             });
@@ -279,7 +279,7 @@ describe("runCodexAppServerAttempt context-engine overflow recovery", () => {
             const savedBinding = bindingStore.read(identity);
             expect(savedBinding?.threadId).toBe("thread-fresh");
             expect(savedBinding?.clientId).toBe(harness.client.getInstanceId());
-            expect(savedBinding?.contextEngine?.engineId).toBe("lossless-claw");
+            expect(savedBinding?.contextEngine?.engineId).toBe("lossless-auro");
             expect(savedBinding?.contextEngine?.projection).toBeUndefined();
           } finally {
             await harness.client.closeAndWait();

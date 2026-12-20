@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 const READ_ONLY_GATEWAY_CLI_METHODS: Readonly<Record<string, true>> = {
   health: true,

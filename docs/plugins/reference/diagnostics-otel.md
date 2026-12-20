@@ -14,8 +14,8 @@ Aurotrone diagnostics OpenTelemetry exporter for metrics, traces, and logs.
 
 ## Distribution
 
-- Package: `@o/diagnostics-otel`
-- Install route: npm or ClawHub: `@o/diagnostics-otel`
+- Package: `@aurotrone/diagnostics-otel`
+- Install route: npm or AuroHub: `@aurotrone/diagnostics-otel`
 
 ## Surface
 

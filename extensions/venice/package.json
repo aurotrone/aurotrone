@@ -1,18 +1,18 @@
 {
-  "name": "@o/venice-provider",
+  "name": "@aurotrone/venice-provider",
   "version": "2026.12.15",
   "description": "Aurotrone Venice provider plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/venice-provider",
-      "npmSpec": "@o/venice-provider",
+      "aurohubSpec": "aurohub:@aurotrone/venice-provider",
+      "npmSpec": "@aurotrone/venice-provider",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.6.9"
     },
@@ -24,12 +24,12 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   }
 }

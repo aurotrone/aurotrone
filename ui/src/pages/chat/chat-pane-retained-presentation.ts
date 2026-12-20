@@ -1,4 +1,4 @@
-import type { ProgressCard, ProgressCardGetParams } from "@o/gateway-protocol";
+import type { ProgressCard, ProgressCardGetParams } from "@aurotrone/gateway-protocol";
 import { createDeferredCore } from "../../../../src/shared/deferred.ts";
 import { gatewayPresentationScope } from "../../app/gateway-presentation-scope.ts";
 import type { SessionProgressCardRefreshAction } from "../../components/session-progress-card.ts";

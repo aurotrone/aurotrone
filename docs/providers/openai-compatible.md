@@ -18,7 +18,7 @@ model) and its quirks. To add an endpoint that has no plugin, see
 Official external providers ship as npm packages:
 
 ```bash
-aurotrone plugins install @o/<provider>-provider
+aurotrone plugins install @aurotrone/<provider>-provider
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes

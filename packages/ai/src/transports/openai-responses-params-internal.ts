@@ -1,5 +1,5 @@
-import type { Context, Model } from "@o/llm-core";
-import { resolveOpenAIThinkingApi } from "@o/model-catalog-core/model-catalog-types";
+import type { Context, Model } from "@aurotrone/llm-core";
+import { resolveOpenAIThinkingApi } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { ResponseInput, ResponseInputItem } from "openai/resources/responses/responses.js";
 import { getAiTransportHost } from "../host.js";
 import { preparedRequestSuffix } from "../provider-options.js";

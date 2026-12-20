@@ -1,5 +1,5 @@
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { Value } from "typebox/value";
 import type { WorkerProtocolCloseReason } from "../../../packages/gateway-protocol/src/schema/worker-admission.js";
 import {

@@ -28,7 +28,7 @@ it("release-aligns the actual Nextcloud manifest before plugin-first publication
     JSON.stringify({ name: "aurotrone", version: releaseVersion }),
   );
   fs.writeFileSync(packagePath, JSON.stringify(original));
-  expect(syncPluginVersions(root).updated).toContain("@o/nextcloud-talk");
+  expect(syncPluginVersions(root).updated).toContain("@aurotrone/nextcloud-talk");
   const aligned = JSON.parse(fs.readFileSync(packagePath, "utf8"));
   expect(aligned.o.install.minHostVersion).toBe(original.o.install.minHostVersion);
   expect(aligned.o.compat.pluginApi).toBe(`>=${releaseVersion}`);

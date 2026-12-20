@@ -14,8 +14,8 @@ Aurotrone Feishu/Lark channel plugin for chats and workplace tools (community ma
 
 ## Distribution
 
-- Package: `@o/feishu`
-- Install route: npm or ClawHub: `@o/feishu`
+- Package: `@aurotrone/feishu`
+- Install route: npm or AuroHub: `@aurotrone/feishu`
 
 ## Surface
 

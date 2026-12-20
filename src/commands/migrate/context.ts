@@ -1,6 +1,6 @@
 import path from "node:path";
-import { isValidAgentId, normalizeAgentId } from "@o/normalization-core/agent-id";
-import { timestampMsToIsoFileStamp } from "@o/normalization-core/number-coercion";
+import { isValidAgentId, normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { timestampMsToIsoFileStamp } from "@aurotrone/normalization-core/number-coercion";
 import { resolveConfiguredAgentId } from "../../agents/agent-scope-config.js";
 import { loadConfig } from "../../config/config.js";
 import { resolveStateDir } from "../../config/paths.js";

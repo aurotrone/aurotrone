@@ -1,4 +1,4 @@
-import { asNonNegativeInteger } from "@o/normalization-core/number-coercion";
+import { asNonNegativeInteger } from "@aurotrone/normalization-core/number-coercion";
 import { isNonEmptyProtocolString, isProtocolRecord } from "./protocol-value-normalization.js";
 import type { EventFrame, ResponseFrame } from "./schema/frames.js";
 export { GATEWAY_SERVER_CAPS } from "./server-capabilities.js";

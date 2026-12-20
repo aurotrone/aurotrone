@@ -14,8 +14,8 @@ Inworld streaming text-to-speech (MP3, OGG_OPUS, PCM telephony).
 
 ## Distribution
 
-- Package: `@o/inworld-speech`
-- Install route: npm or ClawHub: `@o/inworld-speech`
+- Package: `@aurotrone/inworld-speech`
+- Install route: npm or AuroHub: `@aurotrone/inworld-speech`
 
 ## Surface
 

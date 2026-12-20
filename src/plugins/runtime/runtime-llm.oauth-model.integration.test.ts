@@ -1,4 +1,4 @@
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeProviderModelFixture } from "../../agents/test-helpers/provider-model-fixture.js";
 import type { OConfig } from "../../config/types.o.js";

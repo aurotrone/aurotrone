@@ -1,8 +1,8 @@
 import { isAscii } from "node:buffer";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import { Type } from "typebox";
 import { Value } from "typebox/value";
 import {

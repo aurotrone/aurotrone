@@ -1,11 +1,11 @@
 import "../shared/detached-async-context.js";
 import { MessagePort, type Transferable } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   serveOwnedWorkerTasks as serveRuntimeWorkerTasks,
   type WorkerTaskHandler,
   type SynchronousWorkerTaskHandler,
-} from "@o/worker-runtime/worker";
+} from "@aurotrone/worker-runtime/worker";
 import { scheduleOCompileCacheFlush } from "../../node-compile-cache.mjs";
 import { loggingState } from "../logging/state.js";
 import {
@@ -32,7 +32,7 @@ import { cancelWorkerIdleGc, scheduleWorkerIdleGc } from "./worker-idle-gc.js";
 import { serveWorkerMemorySamples } from "./worker-memory.js";
 import { WORKER_TASK_PORT_MESSAGE, type WorkerTaskContext } from "./worker-task-transport.js";
 
-export type { WorkerTaskChannel } from "@o/worker-runtime/worker";
+export type { WorkerTaskChannel } from "@aurotrone/worker-runtime/worker";
 
 export function serveWorkerTasks<Output, Input = unknown>(
   handler: WorkerTaskHandler<Output, Input> | SynchronousWorkerTaskHandler<Output, Input>,

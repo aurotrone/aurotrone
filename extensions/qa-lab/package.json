@@ -1,17 +1,17 @@
 {
-  "name": "@o/qa-lab",
+  "name": "@aurotrone/qa-lab",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone QA lab plugin with private debugger UI and scenario runner",
   "type": "module",
   "bundleDependencies": [
-    "@o/crabline"
+    "@aurotrone/crabline"
   ],
   "dependencies": {
     "@copilotkit/aimock": "1.48.1",
     "@modelcontextprotocol/client": "2.4.0",
-    "@o/crabline": "0.2.4",
-    "@o/fs-safe": "0.28.2",
+    "@aurotrone/crabline": "0.2.4",
+    "@aurotrone/fs-safe": "0.28.2",
     "json5": "2.2.3",
     "playwright-core": "1.66.0",
     "semver": "7.8.6",
@@ -21,13 +21,13 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@o/crabbox-provider": "workspace:*",
-    "@o/discord": "workspace:*",
-    "@o/matrix": "workspace:*",
-    "@o/mattermost": "workspace:*",
-    "@o/plugin-sdk": "workspace:*",
-    "@o/slack": "workspace:*",
-    "@o/whatsapp": "workspace:*",
+    "@aurotrone/crabbox-provider": "workspace:*",
+    "@aurotrone/discord": "workspace:*",
+    "@aurotrone/matrix": "workspace:*",
+    "@aurotrone/mattermost": "workspace:*",
+    "@aurotrone/plugin-sdk": "workspace:*",
+    "@aurotrone/slack": "workspace:*",
+    "@aurotrone/whatsapp": "workspace:*",
     "aurotrone": "workspace:*",
     "vite": "8.3.7"
   },

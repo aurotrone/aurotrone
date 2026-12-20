@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { MessageChannel, receiveMessageOnPort } from "node:worker_threads";
-import { coerceErrorMessage, toErrorObject } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage, toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { requestCliParentTermination } from "../../cli-parent-lifetime.mjs";
 import { RESPAWN_SIGNAL_FORCE_KILL_GRACE_MS } from "../../gateway-shutdown-budget.mjs";
 import { createDeferredCore } from "../shared/deferred.js";

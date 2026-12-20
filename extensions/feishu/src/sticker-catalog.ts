@@ -1,5 +1,5 @@
 import { readStringParam } from "o/plugin-sdk/param-readers";
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import type { FeishuConfig, ResolvedFeishuAccount } from "./types.js";
 
 type StickerMatch = { fileId: string; keyword: string };
@@ -11,7 +11,7 @@ function fitsStickerSearchResult(stickers: StickerMatch[]): boolean {
 }
 
 export function resolveFeishuStickerSet(
-  cfg: ClawdbotConfig,
+  cfg: AurotroneConfig,
   account: ResolvedFeishuAccount,
 ): StickerSetEntries {
   // SAFETY: Feishu's channel schema validates this plugin-owned config before use.

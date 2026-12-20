@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import type { GitHubCredentialReader } from "../agents/github-credential-reader.js";
 import type { OConfig } from "../config/types.o.js";
 import { getRepositoryIntegration } from "../plugins/repository-integration-runtime.js";

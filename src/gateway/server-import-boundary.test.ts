@@ -91,7 +91,7 @@ describe("gateway startup import boundaries", () => {
       }
       expect(
         modules.flatMap((file) => graph.dependencies(file).map(({ specifier }) => specifier)),
-      ).not.toContain("@o/fs-safe/advanced");
+      ).not.toContain("@aurotrone/fs-safe/advanced");
     },
   );
 

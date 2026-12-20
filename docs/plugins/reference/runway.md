@@ -14,7 +14,7 @@ Adds video generation provider support.
 
 ## Distribution
 
-- Package: `@o/runway-provider`
+- Package: `@aurotrone/runway-provider`
 - Install route: included in Aurotrone
 
 ## Surface

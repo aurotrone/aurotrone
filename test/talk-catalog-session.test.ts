@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it } from "vitest";
 import { openaiMediaUnderstandingProvider } from "../extensions/openai/api.js";
 import { replaceSessionEntrySync } from "../src/config/sessions/session-accessor.js";

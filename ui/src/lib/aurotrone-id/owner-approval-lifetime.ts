@@ -34,7 +34,7 @@ export function bindOwnerApproval(
   onMemberDeviceAdded: (recoveryUse: OIdRecoveryUse | undefined) => void,
 ) {
   let client: GatewayBrowserClient | null = null;
-  let reader: { owner: OwnerApproval; client: GatewayBrowserClient; clawId: string } | null = null;
+  let reader: { owner: OwnerApproval; client: GatewayBrowserClient; auroId: string } | null = null;
   let account = AurotroneIdAccount();
   let generation = 0;
   let disposed = false;
@@ -66,7 +66,7 @@ export function bindOwnerApproval(
         return;
       }
       if (reader) {
-        if (!owned || link?.clawId !== reader.clawId) {
+        if (!owned || link?.auroId !== reader.auroId) {
           retire();
           return;
         }
@@ -76,7 +76,7 @@ export function bindOwnerApproval(
         reader.owner.resume(next);
         return;
       }
-      if (!owned || !link?.clawId) {
+      if (!owned || !link?.auroId) {
         return;
       }
       const owner = createOwnerApproval(
@@ -85,7 +85,7 @@ export function bindOwnerApproval(
         (device) => onKitUsed(reader?.client ?? next, device),
         onMemberDeviceAdded,
       );
-      reader = { owner, client: next, clawId: link.clawId };
+      reader = { owner, client: next, auroId: link.auroId };
       owners.set(next, owner);
       owner.start();
     })().catch(() => {});

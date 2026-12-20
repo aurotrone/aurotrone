@@ -90,7 +90,7 @@ async function stagePackage(root: string, tickFile: string, signal: AbortSignal)
     await fs.writeFile(
       path.join(pluginDir, "package.json"),
       JSON.stringify({
-        name: "@o/" + PLUGIN_ID,
+        name: "@aurotrone/" + PLUGIN_ID,
         version: "1.0.0",
         private: true,
         type: "module",

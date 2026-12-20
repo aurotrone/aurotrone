@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { adjustMaxTokensForThinking } from "@o/ai/internal/shared";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { adjustMaxTokensForThinking } from "@aurotrone/ai/internal/shared";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { z } from "zod";
 import type { OConfig } from "../config/types.o.js";
 import type { ToolsConfig } from "../config/types.tools.js";

@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import {
   captureAsyncWorkTracker,
   getAsyncWorkSignal,

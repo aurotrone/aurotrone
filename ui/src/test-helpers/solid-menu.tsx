@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { render } from "@solidjs/testing-library";
 import { flush } from "solid-js";
 import { assert, expect } from "vitest";

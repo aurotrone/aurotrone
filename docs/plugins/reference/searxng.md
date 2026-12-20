@@ -14,8 +14,8 @@ Adds web search provider support.
 
 ## Distribution
 
-- Package: `@o/searxng-plugin`
-- Install route: npm or ClawHub: `@o/searxng-plugin`
+- Package: `@aurotrone/searxng-plugin`
+- Install route: npm or AuroHub: `@aurotrone/searxng-plugin`
 
 ## Surface
 

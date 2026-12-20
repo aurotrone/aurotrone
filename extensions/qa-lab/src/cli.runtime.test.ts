@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { isCrablineServerChannel, AUROTRONE_CRABLINE_DEFAULT_CHANNEL } from "@o/crabline";
+import { isCrablineServerChannel, AUROTRONE_CRABLINE_DEFAULT_CHANNEL } from "@aurotrone/crabline";
 import { Command } from "commander";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { makeSingleRuntimeParitySummary as runtimeSummary } from "./agentic-parity-report-test-helpers.js";

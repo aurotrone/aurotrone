@@ -1,4 +1,4 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import { sanitizeForLog } from "../../../packages/terminal-core/src/ansi.js";
 import {
   formatThinkingLevels,

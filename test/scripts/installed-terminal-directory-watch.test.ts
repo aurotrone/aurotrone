@@ -48,11 +48,11 @@ function fixture() {
     fs.writeFileSync(path.join(root, relative), entry.source);
   }
   const dependency = path.resolve(
-    path.dirname(require.resolve("@o/fs-safe-captured-0.27.1/json")),
+    path.dirname(require.resolve("@aurotrone/fs-safe/json")),
     "..",
   );
   fs.mkdirSync(path.join(root, "node_modules/@o"), { recursive: true });
-  const dependencyRoot = path.join(root, "node_modules/@o/fs-safe");
+  const dependencyRoot = path.join(root, "node_modules/@aurotrone/fs-safe");
   fs.cpSync(dependency, dependencyRoot, { recursive: true });
   for (const relative of [
     "",
@@ -431,7 +431,7 @@ it.each(["host", "parent", "resolver", "dependency", "scope", "symlink"])(
           ? "dist/infra/directory-watch-parent.worker.js"
           : mode === "resolver"
             ? "dist/runtime-process-url-CL3_jEBq.mjs"
-            : "node_modules/@o/fs-safe/dist/json.js",
+            : "node_modules/@aurotrone/fs-safe/dist/json.js",
     );
     if (mode === "scope") {
       writeJson(path.join(f.root, "dist/infra/package.json"), { type: "module" });

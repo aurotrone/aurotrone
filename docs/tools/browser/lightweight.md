@@ -77,7 +77,7 @@ says `AGPL-3.0-only`, while its
 allows later versions. If your deployment excludes copyleft software, do not select this
 engine. Mirroring, bundling, or modifying it needs your own license review, including AGPL
 section 13 for a modified engine served over a network. See the
-[artifact and dependency review](https://github.com/o/o/blob/main/deploy/lightpanda/README.md).
+[artifact and dependency review](https://github.com/aurotrone/aurotrone/blob/main/deploy/lightpanda/README.md).
 
 ## Alternatives reviewed
 

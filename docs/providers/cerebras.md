@@ -13,7 +13,7 @@ for install, auth, and config; Cerebras-specific values are below.
 | Property        | Value                                                            |
 | --------------- | ---------------------------------------------------------------- |
 | Provider id     | `cerebras`                                                       |
-| Package         | `@o/cerebras-provider`                                    |
+| Package         | `@aurotrone/cerebras-provider`                                    |
 | Auth env var    | `CEREBRAS_API_KEY` ([Cerebras Cloud](https://cloud.cerebras.ai)) |
 | Onboarding flag | `--auth-choice cerebras-api-key`                                 |
 | Direct CLI flag | `--cerebras-api-key <key>`                                       |

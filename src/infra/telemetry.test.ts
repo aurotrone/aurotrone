@@ -477,7 +477,7 @@ describe("anonymous telemetry", () => {
       ["official-plugin"],
     ],
     [
-      { id: "opencode", origin: "workspace", packageName: "@o/opencode-provider" },
+      { id: "opencode", origin: "workspace", packageName: "@aurotrone/opencode-provider" },
       ["opencode"],
     ],
     [{ id: "opencode", origin: "workspace", packageName: "@acme/private" }, []],

@@ -1,4 +1,4 @@
-import { floorPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { floorPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { IMAGE_BLOCK_TOKENS } from "../../../packages/agent-core/src/harness/compaction/compaction-cut-point.js";
 import { parseCompactionDetails } from "../../../packages/agent-core/src/harness/compaction/compaction-details.js";
 import { estimateTokens } from "../../../packages/agent-core/src/harness/compaction/compaction.js";

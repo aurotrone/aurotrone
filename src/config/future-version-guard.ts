@@ -1,5 +1,5 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { VERSION } from "../version.js";
 import type { ConfigFileSnapshot, OConfig } from "./types.js";
 import { shouldWarnOnTouchedVersion } from "./version.js";

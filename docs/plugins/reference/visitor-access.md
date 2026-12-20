@@ -14,7 +14,7 @@ Manage expiring visitor grants through one Cloudflare Access email policy.
 
 ## Distribution
 
-- Package: `@o/visitor-access`
+- Package: `@aurotrone/visitor-access`
 - Install route: source checkout only
 
 ## Surface

@@ -3,7 +3,7 @@ import type {
   RequestPermissionRequest,
   RequestPermissionResponse,
 } from "@agentclientprotocol/sdk";
-import { normalizeOptionalString as readNonEmptyString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as readNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import { formatToolTitle } from "./event-mapper.js";
 
 export type GatewayExecApprovalDecision = "allow-once" | "allow-always" | "deny";

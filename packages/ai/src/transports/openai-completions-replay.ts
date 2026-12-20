@@ -1,4 +1,4 @@
-import type { Model, ToolCall } from "@o/llm-core";
+import type { Model, ToolCall } from "@aurotrone/llm-core";
 import type { ChatCompletionMessageParam } from "openai/resources/chat/completions.js";
 import { isGoogleThinkingLevelModel } from "../internal/google-model-family.js";
 import { isNativeOpenAIEndpoint } from "./openai-completions-compat.js";

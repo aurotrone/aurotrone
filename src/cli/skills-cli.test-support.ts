@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import type { ClawHubSkillVerificationResponse } from "../infra/clawhub-skills.js";
+import type { AuroHubSkillVerificationResponse } from "../infra/aurohub-skills.js";
 import type { SkillStatusEntry } from "../skills/discovery/status.js";
 import { createEmptyInstallChecks } from "./requirements-test-fixtures.js";
 
@@ -33,9 +33,9 @@ export function skill(name: string, overrides: Partial<SkillStatusEntry> = {}): 
   return entry;
 }
 
-export function verification(overrides: Partial<ClawHubSkillVerificationResponse> = {}) {
+export function verification(overrides: Partial<AuroHubSkillVerificationResponse> = {}) {
   return {
-    schema: "clawhub.skill.verify.v1",
+    schema: "aurohub.skill.verify.v1",
     ok: true,
     decision: "pass",
     reasons: [],

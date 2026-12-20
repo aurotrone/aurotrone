@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, For, Show } from "solid-js";
 import { ConfigNode } from "../../components/config-form.node.tsx";
 import {

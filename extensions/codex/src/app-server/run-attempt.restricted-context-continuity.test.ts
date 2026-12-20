@@ -54,7 +54,7 @@ it.each([false, true])(
         threadId: "thread-legacy",
         cwd: workspaceDir,
         policyFingerprint:
-          '{"schemaVersion":1,"engineId":"lossless-claw","ownsCompaction":true,"projectionMaxChars":24000}',
+          '{"schemaVersion":1,"engineId":"lossless-auro","ownsCompaction":true,"projectionMaxChars":24000}',
         epoch: "epoch-1",
       }),
     );

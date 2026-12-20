@@ -239,7 +239,7 @@ for (const method of ["execFileSync", "spawnSync"]) {
     if (args[0] === "diff" && args.includes("--shortstat") && ${JSON.stringify(options.toolingLagComparisonFailure ?? false)}) {
       failure = "fixture tooling comparison failed";
     }
-    const bareFetch = args.includes("https://github.com/o/o.git");
+    const bareFetch = args.includes("https://github.com/aurotrone/aurotrone.git");
     if (bareFetch && ${JSON.stringify(options.bareShaFetchFailure ?? false)}) {
       failure = "fatal: remote error: upload-pack: not our ref " + args.at(-1);
     }
@@ -446,7 +446,7 @@ const runMetadata = (id, state = parentRunStates[0]) => {
     repository: { full_name: "o/o" },
     head_repository: { full_name: "o/o" },
     display_title: "Full Release Validation",
-    html_url: "https://github.com/o/o/actions/runs/" + id,
+    html_url: "https://github.com/aurotrone/aurotrone/actions/runs/" + id,
     ...${JSON.stringify(options.runIdentityOverrides ?? {})},
   };
 };
@@ -473,7 +473,7 @@ if (publicationParents.some(({id}) => id === Number(publicationParentJobs?.[1]))
   }))}));
 } else if (publicationParent && endpoint.endsWith("/logs")) {
   const workflow = publicationStage === 2 ? "plugin-npm-release.yml" : "full-release-artifacts.yml";
-  console.log("Dispatched " + workflow + ": https://github.com/o/o/actions/runs/" + publicationRun + " (attempt 1)");
+  console.log("Dispatched " + workflow + ": https://github.com/aurotrone/aurotrone/actions/runs/" + publicationRun + " (attempt 1)");
 } else if (publicationParent && endpoint.includes("/artifacts?")) {
   const name = publicationStage === 2 ? "plugin-npm-prepared-" + ${JSON.stringify(targetSha)} + "-" + publicationRun + "-1"
     : "full-release-artifact-receipt-" + publicationRun + "-1";
@@ -603,7 +603,7 @@ if (publicationParents.some(({id}) => id === Number(publicationParentJobs?.[1]))
   if (args[0] === "api") {
     console.log("HTTP/2.0 204 No Content\\r\\nContent-Length: 0\\r\\n\\r\\n");
   } else if (${JSON.stringify(options.dispatchReturnsRunUrl ?? true)}) {
-    console.log("https://github.com/o/o/actions/runs/123");
+    console.log("https://github.com/aurotrone/aurotrone/actions/runs/123");
   }
 } else if (args[0] === "api" && endpoint.endsWith("/actions/workflows/full-release-validation.yml")) {
   console.log(JSON.stringify({ id: 17, path: ".github/workflows/full-release-validation.yml" }));

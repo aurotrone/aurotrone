@@ -55,7 +55,7 @@ it("reuses verified Mermaid bytes, rebuilds changed inputs or damaged output, an
       "packages/mermaid-renderer": {
         dependencies: {
           mermaid: { specifier: "12.0.0", version: "12.0.0" },
-          "@o/normalization-core": { version: "link:../normalization-core" },
+          "@aurotrone/normalization-core": { version: "link:../normalization-core" },
         },
         devDependencies: { vite: { version: "8.3.1" } },
       },

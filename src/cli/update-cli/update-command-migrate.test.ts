@@ -268,7 +268,7 @@ it("preserves a recoverable cold-navigation deadline in native update receipts",
   });
 });
 
-it("migrates the Claws preference through candidate Doctor with a rollback original", async () => {
+it("migrates the Auros preference through candidate Doctor with a rollback original", async () => {
   await withOTestState(nativeDoctorState, async (state) => {
     vi.spyOn(doctorUi, "maybeRepairUiProtocolFreshness").mockResolvedValue();
     await state.writeConfig({
@@ -278,7 +278,7 @@ it("migrates the Claws preference through candidate Doctor with a rollback origi
         auth: { mode: "none" },
         controlUi: {
           enabled: false,
-          experimental: { customPlugins: true, chatBubbles: true, claws: true },
+          experimental: { customPlugins: true, chatBubbles: true, auros: true },
         },
       },
     });

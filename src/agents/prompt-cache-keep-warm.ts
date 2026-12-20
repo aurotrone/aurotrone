@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { resolveCompactionThreshold } from "@o/ai/internal/shared";
+import { resolveCompactionThreshold } from "@aurotrone/ai/internal/shared";
 import {
   isPromptCachePrewarmRefusal,
   resolvePromptCachePrewarmRefusal,
-} from "@o/ai/transports";
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
+} from "@aurotrone/ai/transports";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
 import type { CompactionSettings } from "../../packages/agent-core/src/harness/compaction/compaction.js";
 import type { AgentMessage } from "../../packages/agent-core/src/types.js";
 import { filterHeartbeatTranscriptArtifacts } from "../auto-reply/heartbeat-filter.js";

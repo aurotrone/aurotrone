@@ -865,9 +865,9 @@ it("permits the audited telemetry count operation without admitting an unreviewe
 
 it.each([
   [
-    "src/secrets/store/secret-store-clawhub-template.ts",
-    "savePersonalTemplateClawHubToken",
-    "templateClawHub.write",
+    "src/secrets/store/secret-store-aurohub-template.ts",
+    "savePersonalTemplateAuroHubToken",
+    "templateAuroHub.write",
   ],
   [
     "src/agents/auth-profiles/store-update.ts",

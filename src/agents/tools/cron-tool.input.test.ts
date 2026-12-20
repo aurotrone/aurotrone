@@ -1,4 +1,4 @@
-import { validateToolArguments } from "@o/llm-core/validation";
+import { validateToolArguments } from "@aurotrone/llm-core/validation";
 import { expect, it } from "vitest";
 import {
   callGatewayMock,

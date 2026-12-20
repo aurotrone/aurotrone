@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { decodeMountInfoPath } from "@o/normalization-core/mountinfo-path";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { decodeMountInfoPath } from "@aurotrone/normalization-core/mountinfo-path";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { buildLegacyBundledRootPath } from "./bundled-load-path-aliases.js";
 import {
   pluginCacheExistsSync,

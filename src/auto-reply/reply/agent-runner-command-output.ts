@@ -1,6 +1,6 @@
-import { asFiniteNumber as readFiniteNumberValue } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord as readRecordValue } from "@o/normalization-core/record-coerce";
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { asFiniteNumber as readFiniteNumberValue } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord as readRecordValue } from "@aurotrone/normalization-core/record-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import type { EmbeddedAgentEvent } from "../../agents/embedded-agent-subscribe.shared-types.js";
 import { stripOMcpToolPrefix } from "../../agents/tool-display-call.js";
 import { inferToolMetaFromArgsCore, isShellToolDisplayName } from "../../agents/tool-display.js";

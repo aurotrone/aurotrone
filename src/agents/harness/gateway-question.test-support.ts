@@ -1,5 +1,5 @@
 import { once } from "node:events";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { WebSocket, WebSocketServer } from "ws";
 import type * as Protocol from "../../../packages/gateway-protocol/src/index.js";
 import {

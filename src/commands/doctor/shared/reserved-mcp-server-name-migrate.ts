@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../../../config/types.o.js";
 
 const RESERVED_MCP_SERVER_NAME = "__proto__";

@@ -1,6 +1,6 @@
 import { toUSVString } from "node:util";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Selectable } from "kysely";
 import { engineNullSafeEqual } from "../infra/database-engine/scalar.js";
 import {

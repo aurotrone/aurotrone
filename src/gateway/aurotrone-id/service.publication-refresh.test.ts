@@ -14,7 +14,7 @@ import {
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { invalidateOperatorRolePolicy } from "../operator-role-policy.js";
 import { createOIdAuthority } from "./authority.js";
-import { resolveOIdClawOrigin, resolveOIdLinkOrigin } from "./claw-origin.js";
+import { resolveOIdAuroOrigin, resolveOIdLinkOrigin } from "./auro-origin.js";
 import { memoryStore, nowSeconds, TEST_K_SRV } from "./o-id.test-support.js";
 import { PUBLICATION_REFRESH_MS } from "./publication-retry.js";
 import { createOIdService, type OIdService } from "./service.js";
@@ -63,14 +63,14 @@ beforeEach(() => {
     if (url.endsWith("/registration")) {
       return Response.json({ error: { code: "not_found", message: "not found" } }, { status: 404 });
     }
-    const body = url.endsWith("/v1/claw-names")
+    const body = url.endsWith("/v1/auro-names")
       ? {
           name: "studio",
           account_tag: "k7x2q",
-          hostname: "studio-k7x2q.claws.test",
+          hostname: "studio-k7x2q.auros.test",
           available: true,
         }
-      : url.endsWith("/v1/claws")
+      : url.endsWith("/v1/auros")
         ? { owner_account_id: "acct-owner" }
         : {};
     return new Response(JSON.stringify(body), { status: 200 });
@@ -83,7 +83,7 @@ function startService(): OIdService {
   return createOIdService({
     getConfig: () => ({
       enabled,
-      loaderDomain: "claws.test",
+      loaderDomain: "auros.test",
       discoveryUrl: "https://discovery.test",
       relayUrl: "https://relay.test/",
       relayUrls,
@@ -130,7 +130,7 @@ async function commitLink() {
   const owner_device = await signStatement(
     "MembershipChange",
     {
-      claw_id: prep.claw_id,
+      auro_id: prep.auro_id,
       seq: 1,
       target: { op: "add_owner_device", cert },
       issued_at: nowSeconds(),
@@ -189,7 +189,7 @@ describe("service publication refresh scheduling", () => {
     const discovery = vi.mocked(fetch).getMockImplementation()!;
     vi.mocked(fetch).mockImplementation(async (input, init) => {
       const request = new Request(input, init);
-      if (request.url.endsWith("/descriptor") || request.url.endsWith("/v1/claws")) {
+      if (request.url.endsWith("/descriptor") || request.url.endsWith("/v1/auros")) {
         const body: { descriptor: { relay_url: string } } = await request.json();
         descriptors.push(body.descriptor);
       }
@@ -305,10 +305,10 @@ describe("service publication refresh scheduling", () => {
     stop();
   });
 
-  it("serves notification links from the claw origin while its binding is current", async () => {
+  it("serves notification links from the auro origin while its binding is current", async () => {
     expect(resolveOIdLinkOrigin()).toBeUndefined();
     await commitLink();
-    expect(resolveOIdLinkOrigin()).toBe("https://studio-k7x2q.claws.test");
+    expect(resolveOIdLinkOrigin()).toBe("https://studio-k7x2q.auros.test");
 
     const answer = vi.mocked(fetch).getMockImplementation()!;
     vi.mocked(fetch).mockImplementation(async (input, init) =>
@@ -320,7 +320,7 @@ describe("service publication refresh scheduling", () => {
         : answer(input, init),
     );
     await expect(service.publish()).resolves.toMatchObject({ code: "binding_superseded" });
-    expect(resolveOIdClawOrigin()).toBe("https://studio-k7x2q.claws.test");
+    expect(resolveOIdAuroOrigin()).toBe("https://studio-k7x2q.auros.test");
     expect(resolveOIdLinkOrigin()).toBeUndefined();
 
     vi.mocked(fetch).mockRejectedValue(new Error("Discovery unreachable"));
@@ -329,7 +329,7 @@ describe("service publication refresh scheduling", () => {
 
     vi.mocked(fetch).mockImplementation(answer);
     await expect(service.publish()).resolves.toMatchObject({ state: "published" });
-    expect(resolveOIdLinkOrigin()).toBe("https://studio-k7x2q.claws.test");
+    expect(resolveOIdLinkOrigin()).toBe("https://studio-k7x2q.auros.test");
 
     rmSync(path.join(stateDir, "o-id", "gateway.key"));
     await expect(service.publish()).resolves.toMatchObject({ code: "keys_missing" });
@@ -346,12 +346,12 @@ describe("service publication refresh scheduling", () => {
       published_binding_seq: 0,
       published_snapshot_seq: 0,
     });
-    expect(resolveOIdClawOrigin()).toBe("https://studio-k7x2q.claws.test");
+    expect(resolveOIdAuroOrigin()).toBe("https://studio-k7x2q.auros.test");
     expect(resolveOIdLinkOrigin()).toBeUndefined();
 
     const answer = vi.mocked(fetch).getMockImplementation()!;
     vi.mocked(fetch).mockImplementation(async (input, init) =>
-      new Request(input, init).url.endsWith("/v1/claws")
+      new Request(input, init).url.endsWith("/v1/auros")
         ? Response.json({ error: { code: "unavailable", message: "x" } }, { status: 503 })
         : answer(input, init),
     );
@@ -360,7 +360,7 @@ describe("service publication refresh scheduling", () => {
 
     vi.mocked(fetch).mockImplementation(answer);
     await expect(service.publish("FRESH-CODE")).resolves.toMatchObject({ state: "published" });
-    expect(resolveOIdLinkOrigin()).toBe("https://studio-k7x2q.claws.test");
+    expect(resolveOIdLinkOrigin()).toBe("https://studio-k7x2q.auros.test");
   });
 
   it("keeps a code given to publish for its retries after a transient failure", async () => {
@@ -374,7 +374,7 @@ describe("service publication refresh scheduling", () => {
     const codes: unknown[] = [];
     vi.mocked(globalThis.fetch).mockImplementation(async (input, init) => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-      if (url.endsWith("/v1/claws") && init?.method === "POST") {
+      if (url.endsWith("/v1/auros") && init?.method === "POST") {
         codes.push(JSON.parse(new TextDecoder().decode(init.body as Uint8Array)).code);
         if (codes.length === 1) {
           return Response.json({ error: { code: "unavailable", message: "x" } }, { status: 503 });
@@ -405,7 +405,7 @@ describe("service publication refresh scheduling", () => {
       if (url.endsWith("/registration") && ++lookups === 1) {
         return Response.json({ error: { code: "unavailable", message: "x" } }, { status: 503 });
       }
-      if (url.endsWith("/v1/claws") && init?.method === "POST") {
+      if (url.endsWith("/v1/auros") && init?.method === "POST") {
         codes.push(JSON.parse(new TextDecoder().decode(init.body as Uint8Array)).code);
       }
       return await answer(input, init);
@@ -438,7 +438,7 @@ describe("service publication refresh scheduling", () => {
       });
       const descriptor = {
         v: 1,
-        claw_id: committed.claw_id,
+        auro_id: committed.auro_id,
         transport: "iroh",
         relay_url: "https://relay.test/",
         root_pub:
@@ -450,7 +450,7 @@ describe("service publication refresh scheduling", () => {
           scenario === "wrong binding"
             ? {
                 ...committed.binding!,
-                body: { ...committed.binding!.body, hostname: "another.claws.test" },
+                body: { ...committed.binding!.body, hostname: "another.auros.test" },
               }
             : committed.binding,
       };
@@ -469,7 +469,7 @@ describe("service publication refresh scheduling", () => {
             );
           }
           return Response.json({
-            claw_id: committed.claw_id,
+            auro_id: committed.auro_id,
             owner_account_id: "acct-owner",
             descriptor,
           });

@@ -21,7 +21,7 @@ struct OIDV2Target: Sendable {
               let digest = try body["grantDigest"]?.text()
         else { throw OIDNodeEnrollmentError.malformed }
         let grant = try fields["grant"]!.fields(
-            ["clawId", "generation", "accountId", "role", "rootPin", "bindingDigest", "recoveryKey"],
+            ["auroId", "generation", "accountId", "role", "rootPin", "bindingDigest", "recoveryKey"],
             optional: ["grantId", "scopeDigest"])
         guard let role = try OIDClientRecoveryContext.Role(rawValue: grant["role"]!.text()),
               (grant["grantId"] == nil) == (grant["scopeDigest"] == nil),
@@ -31,7 +31,7 @@ struct OIDV2Target: Sendable {
         }
         let context = try OIDClientRecoveryContext(
             role: role,
-            clawID: grant["clawId"]!.text(),
+            auroID: grant["auroId"]!.text(),
             generation: grant["generation"]!.text(),
             rootPin: grant["rootPin"]!.text(),
             accountID: grant["accountId"]!.text())
@@ -85,7 +85,7 @@ struct OIDV2Target: Sendable {
             "scopeDigest": .string(scope), "recoveryKey": .string(self.recoveryKey), "devices": .array([]),
         ])
         let snapshot = JSON.object([
-            "v": .integer(2), "kind": .string("grant-snapshot"), "clawId": .string(self.context.clawID),
+            "v": .integer(2), "kind": .string("grant-snapshot"), "auroId": .string(self.context.auroID),
             "generation": .string(self.context.generation), "rootPin": .string(self.context.rootPin),
             "subjects": .array([subject]), "nodes": .array([]),
         ])

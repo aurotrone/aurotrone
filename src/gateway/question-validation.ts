@@ -1,4 +1,4 @@
-import { hasHttpUrlPrefix } from "@o/net-policy/url-protocol";
+import { hasHttpUrlPrefix } from "@aurotrone/net-policy/url-protocol";
 import type { QuestionRequestParams } from "../../packages/gateway-protocol/src/index.js";
 import {
   isQuestionThumbnail,

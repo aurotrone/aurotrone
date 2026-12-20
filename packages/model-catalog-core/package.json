@@ -1,5 +1,5 @@
 {
-  "name": "@o/model-catalog-core",
+  "name": "@aurotrone/model-catalog-core",
   "version": "0.0.0-private",
   "private": true,
   "files": [
@@ -12,7 +12,7 @@
     "build": "node --import ../../scripts/tsx.mjs ../../scripts/build-workspace-package.mts model-catalog-core"
   },
   "dependencies": {
-    "@o/normalization-core": "workspace:*",
+    "@aurotrone/normalization-core": "workspace:*",
     "zod": "4.6.7"
   },
   "exports": {

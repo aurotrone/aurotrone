@@ -5,8 +5,8 @@ import { resolveControlUiBuildMismatch } from "./control-ui-build-admission.js";
 const bundled = {
   clientId: GATEWAY_CLIENT_IDS.CONTROL_UI,
   gatewayBuildId: "gateway-build",
-  requestHost: "claw.example",
-  requestOrigin: "https://claw.example",
+  requestHost: "auro.example",
+  requestOrigin: "https://auro.example",
 };
 const mismatch = { gatewayBuildId: "gateway-build", clientBuildId: "older-build" };
 
@@ -18,8 +18,8 @@ describe("resolveControlUiBuildMismatch", () => {
       "normalized same host",
       {
         ...bundled,
-        requestHost: "CLAW.EXAMPLE",
-        requestOrigin: "https://claw.example/",
+        requestHost: "AURO.EXAMPLE",
+        requestOrigin: "https://auro.example/",
         clientBuildId: "older-build",
       },
       mismatch,
@@ -28,8 +28,8 @@ describe("resolveControlUiBuildMismatch", () => {
       "matching explicit port",
       {
         ...bundled,
-        requestHost: "claw.example:18789",
-        requestOrigin: "https://claw.example:18789",
+        requestHost: "auro.example:18789",
+        requestOrigin: "https://auro.example:18789",
         clientBuildId: "older-build",
       },
       mismatch,

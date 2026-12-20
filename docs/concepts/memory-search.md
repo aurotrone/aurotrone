@@ -78,8 +78,8 @@ explicitly:
 example `ollama-5080`), as long as that entry sets `api` to `"ollama"` or
 another provider id with a memory embedding adapter. Entries using
 `api: "openai-completions"`, `api: "openai-responses"`, or a `baseUrl` without an
-explicit API use the generic OpenAI-compatible bridge. For ClawRouter, see
-[Text embeddings for memory](/providers/clawrouter#text-embeddings-for-memory)
+explicit API use the generic OpenAI-compatible bridge. For AuroRouter, see
+[Text embeddings for memory](/providers/aurorouter#text-embeddings-for-memory)
 for the `/v1` base URL, explicit router credential binding, and qualified model id.
 
 When `memory.search.provider` is unset or `"auto"`, embeddings go to the OpenAI

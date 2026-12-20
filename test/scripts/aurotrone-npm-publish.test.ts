@@ -172,7 +172,7 @@ describe("aurotrone npm publish wrapper", () => {
     const tempRoot = tempDirs.make("o-npm-publish-");
     const callsPath = makeStagedNpm(tempRoot);
     const packageVersion = JSON.parse(readFileSync("package.json", "utf8")).version as string;
-    const packageName = "@o/gateway-client";
+    const packageName = "@aurotrone/gateway-client";
     const tarball = makePackageTarball(
       tempRoot,
       JSON.stringify({ name: packageName, version: packageVersion }),

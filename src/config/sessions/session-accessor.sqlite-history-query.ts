@@ -1,5 +1,5 @@
 import { channel } from "node:diagnostics_channel";
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
 import type { SessionTranscriptMessageByIdOptions } from "../../gateway/session-transcript-read.types.js";
 import {
   resolveTranscriptStandInThresholdBytes,

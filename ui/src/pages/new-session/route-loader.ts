@@ -1,4 +1,4 @@
-import type { RouteLoadCause } from "@o/uirouter";
+import type { RouteLoadCause } from "@aurotrone/uirouter";
 import type { ApplicationContext } from "../../app/context.ts";
 import { listSelectableAgents } from "../../lib/agents/display.ts";
 import { resolveAgentId, resolveCreateTarget } from "./catalog-target.ts";

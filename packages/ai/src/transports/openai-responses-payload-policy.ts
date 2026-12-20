@@ -1,9 +1,9 @@
-import { resolveModelServiceTierContextTokens } from "@o/model-catalog-core/model-catalog-types";
+import { resolveModelServiceTierContextTokens } from "@aurotrone/model-catalog-core/model-catalog-types";
 import {
   normalizeFastMode,
   normalizeOptionalLowercaseString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { supportsOpenAIReasoningEffort } from "../providers/openai-reasoning-effort.js";
 import { readSerializedModelRequestProperty } from "./model-request-body.js";
 import { OPENAI_RESPONSES_APIS } from "./openai-responses-contracts.js";

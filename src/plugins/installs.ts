@@ -5,7 +5,7 @@ import {
 } from "../config/plugin-install-record-map.js";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import { parseRegistryNpmSpec, type NpmSpecResolution } from "../infra/npm-registry-spec.js";
 import { resolveUserPath } from "../utils.js";
 import { hashStableJson } from "./installed-plugin-index-hash.js";
@@ -39,15 +39,15 @@ export function artifactKey(record: Readonly<Record<string, unknown>> | undefine
       spec = record.resolvedSpec;
     }
   } else if (
-    record.source === "clawhub" &&
-    typeof record.clawhubPackage === "string" &&
-    parseClawHubPluginSpec(`clawhub:${record.clawhubPackage}`)?.name === record.clawhubPackage &&
+    record.source === "aurohub" &&
+    typeof record.aurohubPackage === "string" &&
+    parseAuroHubPluginSpec(`aurohub:${record.aurohubPackage}`)?.name === record.aurohubPackage &&
     typeof record.version === "string" &&
     record.version &&
     (spec === undefined ||
-      (typeof spec === "string" && parseClawHubPluginSpec(spec)?.name === record.clawhubPackage))
+      (typeof spec === "string" && parseAuroHubPluginSpec(spec)?.name === record.aurohubPackage))
   ) {
-    spec = `clawhub:${record.clawhubPackage}`;
+    spec = `aurohub:${record.aurohubPackage}`;
   }
   return hashStableJson({
     ...record,

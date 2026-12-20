@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { root } from "@o/fs-safe";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { root } from "@aurotrone/fs-safe";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { normalizeDeviceAuthRole, normalizeDeviceAuthScopes } from "../shared/device-auth.js";
 import { resolveOStateSqlitePath } from "../state/o-state-db.paths.js";
 import { importClientCredentialLegacy } from "./client-credential-legacy.js";

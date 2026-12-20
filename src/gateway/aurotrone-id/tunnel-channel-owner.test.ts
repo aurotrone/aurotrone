@@ -17,7 +17,7 @@ const hello = () => ({
 const response = { type: "channel-response" as const, id: 1, response: new Uint8Array(4691) };
 const grant = {
   v: 2,
-  clawId: "studio",
+  auroId: "studio",
   generation: "g1",
   bindingDigest: "digest",
   accountId: "alice",
@@ -43,7 +43,7 @@ it("publishes the verified grant only for its live channel and discards it on lo
   expect(channels.resolve(1, clientKey)).toEqual({
     kind: "owner",
     peerKey: clientKey,
-    authority: { v: 2, clawId: "studio", generation: "g1", grantId: "o1" },
+    authority: { v: 2, auroId: "studio", generation: "g1", grantId: "o1" },
   });
   const admitted = channels.resolve(1, clientKey);
   expect(channels.resolve(1, clientKey)).toBe(admitted);

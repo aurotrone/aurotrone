@@ -28,15 +28,15 @@ describe("chat-model-ref helpers", () => {
     ["example", "Opus 5.5", "5.5", "Opus 5.5 · 5.5"],
     ["example", "Opus 5.5 writing", "writing", "Opus 5.5 writing · writing"],
     ["example", "Opus 5.5", "Opus 5.5 (custom)", "Opus 5.5 (custom)"],
-    ["clawrouter", "Opus 5.5 via ClawRouter", "opus", "Opus 5.5"],
-    ["clawrouter", "Example Model via ClawRouter", "Example Model", "Example Model"],
-    ["clawrouter", "Example Model", "Example Model via ClawRouter", "Example Model"],
-    ["clawrouter", "Example Model", "Example Model", "Example Model"],
+    ["aurorouter", "Opus 5.5 via AuroRouter", "opus", "Opus 5.5"],
+    ["aurorouter", "Example Model via AuroRouter", "Example Model", "Example Model"],
+    ["aurorouter", "Example Model", "Example Model via AuroRouter", "Example Model"],
+    ["aurorouter", "Example Model", "Example Model", "Example Model"],
     [
       "example",
-      "Example Model via ClawRouter",
-      "Example Model via ClawRouter",
-      "Example Model via ClawRouter",
+      "Example Model via AuroRouter",
+      "Example Model via AuroRouter",
+      "Example Model via AuroRouter",
     ],
   ])("formats %s catalog name %s with alias %s", (provider, name, alias, label) => {
     const entry = { id: "vendor/example", provider, name, alias };

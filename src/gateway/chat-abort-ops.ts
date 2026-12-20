@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { ChatAbortOps } from "./chat-abort.js";
 import type { GatewayRequestContext } from "./server-methods/types.js";
 import {

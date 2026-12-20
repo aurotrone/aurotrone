@@ -1,4 +1,4 @@
-import { asOptionalRecord as transcriptEventRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord as transcriptEventRecord } from "@aurotrone/normalization-core/record-coerce";
 import { waitForSessionTranscriptProjection } from "../../config/sessions/session-accessor.js";
 import { rewritePreparedTranscriptMessageAtAnchor } from "../../config/sessions/session-message-rewrite.js";
 import { readActiveTranscriptEntryAnchorAsync } from "../../config/sessions/session-transcript-anchor-read.js";

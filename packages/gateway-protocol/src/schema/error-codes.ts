@@ -28,9 +28,9 @@ export {
   type GitHubPublicationSelectionRejectedErrorDetails,
   type SessionWorkspaceRecoveryRequiredErrorDetails,
   type TaskWorktreeSourceRequiredErrorDetails,
-  type ClawHubRiskAcknowledgementRequiredErrorDetails,
+  type AuroHubRiskAcknowledgementRequiredErrorDetails,
   type TemplateReviewRequiredErrorDetails,
-  readClawHubRiskAcknowledgementRequiredError,
+  readAuroHubRiskAcknowledgementRequiredError,
   readTemplateReviewRequiredError,
   readGitHubPublicationSelectionRejectedError,
   readCronJobNotFoundError,
@@ -106,8 +106,8 @@ export const TaskWorktreeSourceRequiredErrorDetailsSchema = closedObject({
   cwd: NonEmptyString,
 });
 
-export const ClawHubRiskAcknowledgementRequiredErrorDetailsSchema = closedObject({
-  code: Type.Literal(GatewayErrorDetailCodes.CLAWHUB_RISK_ACKNOWLEDGEMENT_REQUIRED),
+export const AuroHubRiskAcknowledgementRequiredErrorDetailsSchema = closedObject({
+  code: Type.Literal(GatewayErrorDetailCodes.AUROHUB_RISK_ACKNOWLEDGEMENT_REQUIRED),
   warning: NonEmptyString,
 });
 
@@ -134,7 +134,7 @@ export const GatewayErrorDetailsSchema = Type.Union([
   GitHubPublicationSelectionRejectedErrorDetailsSchema,
   SessionWorkspaceRecoveryRequiredErrorDetailsSchema,
   TaskWorktreeSourceRequiredErrorDetailsSchema,
-  ClawHubRiskAcknowledgementRequiredErrorDetailsSchema,
+  AuroHubRiskAcknowledgementRequiredErrorDetailsSchema,
   TemplateReviewRequiredErrorDetailsSchema,
   PendingInputNotRetiredErrorDetailsSchema,
   closedObject({ code: Type.Literal(GatewayErrorDetailCodes.TASK_HISTORY_PREVIEW_CAPACITY) }),

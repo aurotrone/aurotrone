@@ -18,7 +18,7 @@ import ai.o.app.gateway.QuestionListResult
 import ai.o.app.gateway.QuestionRecord
 import ai.o.app.gateway.QuestionSecretStore
 import ai.o.app.gateway.QuestionSecretStoreExisting
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.os.Looper
 import android.provider.Settings
@@ -160,7 +160,7 @@ class ChatQuestionDraftLayoutTest {
         }
       }
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         InterceptPlatformTextInput(interceptor) {
           ChatQuestionCard(
             prompt = prompt,
@@ -294,7 +294,7 @@ class ChatQuestionDraftLayoutTest {
     viewModelStore.put("chat", viewModel)
     viewModel.enterScreenshotFixtureMode(AndroidScreenshotScene.Chat)
     composeRule.setContent {
-      ClawDesignTheme {
+      AuroDesignTheme {
         Box(Modifier.size(width = 360.dp, height = 800.dp).clipToBounds()) {
           ChatScreen(
             viewModel = viewModel,

@@ -168,7 +168,7 @@ describe("remote Control UI ingress production composition", () => {
     );
     await fs.writeFile(path.join(state.workspaceDir, "favicon.png"), PNG_BYTES);
     const assistantMedia = await state.writeText("media/ingress-chat.txt", "Ingress chat media\n");
-    assistantMediaPath = `/claw/__o__/assistant-media?source=${encodeURIComponent(assistantMedia)}`;
+    assistantMediaPath = `/auro/__o__/assistant-media?source=${encodeURIComponent(assistantMedia)}`;
     config = {
       agents: {
         defaults: { workspace: state.workspaceDir },
@@ -177,7 +177,7 @@ describe("remote Control UI ingress production composition", () => {
       gateway: {
         auth: { mode: "token", token: SHARED_TOKEN },
         publicOrigin: "https://direct.example.test",
-        controlUi: { enabled: true, basePath: "/claw", root },
+        controlUi: { enabled: true, basePath: "/auro", root },
       },
       mcp: { apps: { sandboxOrigin: "https://direct-sandbox.example.test" } },
       skills: { load: { watch: false } },
@@ -193,7 +193,7 @@ describe("remote Control UI ingress production composition", () => {
       imageBase64: PNG_BYTES.toString("base64"),
     });
     assert(background.status === "ok" && background.asset, "Missing fixture background");
-    backgroundPath = `/claw/__o__/users/background/${background.asset.assetId}`;
+    backgroundPath = `/auro/__o__/users/background/${background.asset.assetId}`;
     const channelAvatar = await saveMediaBuffer(PNG_BYTES, "image/png", "inbound");
     await upsertSessionEntryCore(
       { agentId: "main", sessionKey: OWNER_SESSION_KEY },
@@ -269,7 +269,7 @@ describe("remote Control UI ingress production composition", () => {
     http = createGatewayHttpRequestHandler({
       clients,
       controlUiEnabled: true,
-      controlUiBasePath: "/claw",
+      controlUiBasePath: "/auro",
       controlUiRoot: { kind: "resolved", path: root },
       resolvedAuth: auth,
       getResolvedAuth: () => auth,
@@ -293,14 +293,14 @@ describe("remote Control UI ingress production composition", () => {
       preauthConnectionBudget,
       resolvedAuth: auth,
       getResolvedAuth: () => auth,
-      controlUiBasePath: "/claw",
+      controlUiBasePath: "/auro",
     });
     factory = createGatewayControlUiIngressFactory({
       pluginId: "synthetic-bundled-plugin",
       signal: lifetime.signal,
       assertCurrent: () => lifetime.signal.throwIfAborted(),
       host: {
-        controlUiBasePath: "/claw",
+        controlUiBasePath: "/auro",
         resolveGatewayContext: () => requestContext as never,
         getResolvedAuth: () => auth,
         getRuntimeConfig: () => config,
@@ -338,7 +338,7 @@ describe("remote Control UI ingress production composition", () => {
   async function openRemote(handle = ingress): Promise<Peer> {
     assert(handle, "Missing ingress fixture");
     const { socket } = await handle.openWebSocket({
-      pathAndQuery: "/claw",
+      pathAndQuery: "/auro",
       origin: PUBLIC_ORIGIN,
       protocols: [],
       signal: grantLifetime.signal,
@@ -360,7 +360,7 @@ describe("remote Control UI ingress production composition", () => {
   }
 
   async function openDirect(owner = false): Promise<Peer> {
-    const url = `ws://127.0.0.1:${listener.claim.port}/claw`;
+    const url = `ws://127.0.0.1:${listener.claim.port}/auro`;
     const socket = new WebSocket(
       url,
       owner ? {} : { origin: `http://127.0.0.1:${listener.claim.port}` },
@@ -425,10 +425,10 @@ describe("remote Control UI ingress production composition", () => {
   it("serves read-only UI config, images and chat media under the grant without opening general APIs", async () => {
     const iconKey = encodeURIComponent(OWNER_SESSION_KEY);
     const imagePaths = [
-      "/claw/avatar/main",
-      "/claw/api/users/gateway-owner/avatar",
-      `/claw/__o__/workspace-icon/${iconKey}`,
-      `/claw/__o__/channel-avatar/${iconKey}`,
+      "/auro/avatar/main",
+      "/auro/api/users/gateway-owner/avatar",
+      `/auro/__o__/workspace-icon/${iconKey}`,
+      `/auro/__o__/channel-avatar/${iconKey}`,
       backgroundPath,
     ];
     const directOrigin = `http://127.0.0.1:${listener.claim.port}`;
@@ -443,13 +443,13 @@ describe("remote Control UI ingress production composition", () => {
         expect(remoteBytes).toEqual(PNG_BYTES);
       }
     }
-    const configPath = "/claw/control-ui-config.json";
+    const configPath = "/auro/control-ui-config.json";
     const remoteConfig = await readRemote(configPath);
     expect(remoteConfig.status).toBe(200);
     expect(await remoteConfig.json()).toMatchObject({
-      basePath: "/claw",
+      basePath: "/auro",
       assistantAgentId: "main",
-      assistantAvatar: expect.stringContaining("/claw/avatar/main"),
+      assistantAvatar: expect.stringContaining("/auro/avatar/main"),
     });
     const credentialed = await ingress!.request({
       surface: "control-ui",
@@ -483,11 +483,11 @@ describe("remote Control UI ingress production composition", () => {
   });
 
   it("pairs visible devices without issuing credentials and reconnects under the live owner grant", async () => {
-    const document = await readRemote("/claw/");
+    const document = await readRemote("/auro/");
     expect(document.status).toBe(200);
     const body = await document.text();
     expect(body).toContain('data-o-remote-ingress="true"');
-    expect(body).toContain('data-o-control-ui-base-path="/claw"');
+    expect(body).toContain('data-o-control-ui-base-path="/auro"');
     expect(document.headers.get("content-security-policy")).toContain(
       `frame-ancestors ${FRAME_ANCESTORS.join(" ")}`,
     );
@@ -496,7 +496,7 @@ describe("remote Control UI ingress production composition", () => {
       await usePeer(await openRemote(), async (peer) => {
         const hello = await connect(peer, { identity, scopes });
         expectHello(hello, "remote-ingress", SCOPES);
-        expect(hello.payload?.controlUiUrl).toBe(`${PUBLIC_ORIGIN}/claw`);
+        expect(hello.payload?.controlUiUrl).toBe(`${PUBLIC_ORIGIN}/auro`);
         if (scopes?.length === SCOPES.length) {
           await expectReadWriteWithoutAdmin(peer, "credential-free browser");
         }
@@ -750,9 +750,9 @@ describe("remote Control UI ingress production composition", () => {
             404,
           );
         }
-        await expectStatus(readRemote(`/claw/api/users/${person.id}/avatar`, ui), 200);
+        await expectStatus(readRemote(`/auro/api/users/${person.id}/avatar`, ui), 200);
         const iconPath = (owner: { id: string }) =>
-          `/claw/__o__/workspace-icon/${encodeURIComponent(`agent:main:ingress-${owner.id}`)}`;
+          `/auro/__o__/workspace-icon/${encodeURIComponent(`agent:main:ingress-${owner.id}`)}`;
         await expectStatus(readRemote(iconPath(person), ui), 200);
         await expectStatus(readRemote(iconPath(isAdmin ? reader : admin), ui), isAdmin ? 200 : 403);
       } finally {
@@ -809,7 +809,7 @@ describe("remote Control UI ingress production composition", () => {
         viewer: { ...MEMBER_ROLE_PRESETS.viewer, scopes: ["operator.read"] },
       },
     });
-    const { claw, profile, peerKey, accountId, release } = await prepareIngressMember(
+    const { auro, profile, peerKey, accountId, release } = await prepareIngressMember(
       config,
       (next) => configure(next, TOKEN_AUTH),
     );
@@ -817,8 +817,8 @@ describe("remote Control UI ingress production composition", () => {
       for (const role of ["operator", "viewer"] as const) {
         await setIngressRole(profile.id, role);
         expect(
-          await claw.authority.submit(
-            await claw.sign({
+          await auro.authority.submit(
+            await auro.sign({
               op: "add",
               account_id: accountId,
               role,
@@ -828,8 +828,8 @@ describe("remote Control UI ingress production composition", () => {
             "tunnel",
           ),
         ).toMatchObject({ ok: true });
-        setOIdTunnelPrincipalLookup((key) => claw.authority.currentPeer(key));
-        const source = await claw.authority.resolvePeer(peerKey);
+        setOIdTunnelPrincipalLookup((key) => auro.authority.currentPeer(key));
+        const source = await auro.authority.resolvePeer(peerKey);
         assert(source, "Missing signed ID member");
         const principal = captureGatewayIngressPersonPrincipal({
           connect: gatewayConnect(["operator.read"]),
@@ -927,15 +927,15 @@ describe("remote Control UI ingress production composition", () => {
               ).rejects.toThrow("operator.write");
             }
             expect(
-              await claw.authority.submit(
-                await claw.sign({ op: "remove", account_id: accountId }),
+              await auro.authority.submit(
+                await auro.sign({ op: "remove", account_id: accountId }),
                 "tunnel",
               ),
             ).toMatchObject({ ok: true });
-            setOIdTunnelPrincipalLookup((key) => claw.authority.currentPeer(key));
+            setOIdTunnelPrincipalLookup((key) => auro.authority.currentPeer(key));
             await expect(binding.request("voicewake.get", {})).rejects.toThrow();
             await expect(restore()).rejects.toThrow();
-            await expect(readRemote("/claw/control-ui-config.json", ui)).rejects.toThrow();
+            await expect(readRemote("/auro/control-ui-config.json", ui)).rejects.toThrow();
           });
           await expect(
             factory.bindPrincipal({ ...personOptions(profile.id), principal }),
@@ -979,7 +979,7 @@ describe("remote Control UI ingress production composition", () => {
       ]);
       heldMutation = heldMutationBarrier(2);
       heldRead = heldReadBarrier();
-      const pendingHttp = readRemote("/claw/control-ui-config.json?held=1", ui);
+      const pendingHttp = readRemote("/auro/control-ui-config.json?held=1", ui);
       const rejectedHttp = pendingHttp.catch((error: unknown) => error);
       const mutation = {
         profileId: subject.id,
@@ -1013,7 +1013,7 @@ describe("remote Control UI ingress production composition", () => {
       const current = await ensureCanonicalGatewayOwnerProfile("Synthetic owner");
       expect(current.displayName).not.toBe("Must not be published");
       await expect(binding.request("voicewake.get", {})).rejects.toThrow();
-      await expect(readRemote("/claw/control-ui-config.json", ui)).rejects.toThrow();
+      await expect(readRemote("/auro/control-ui-config.json", ui)).rejects.toThrow();
       await expect(openRemote(ui)).rejects.toThrow();
     } finally {
       heldMutation?.release.resolve(undefined);

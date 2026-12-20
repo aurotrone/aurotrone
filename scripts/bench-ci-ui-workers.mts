@@ -14,7 +14,7 @@ import {
 import { runOwnedCommand, withVitestPairDeadline } from "./lib/vitest-pair-benchmark.mts";
 
 const files = [
-  "ui/src/pages/chat/components/chat-clawhub-card.e2e.test.ts",
+  "ui/src/pages/chat/components/chat-aurohub-card.e2e.test.ts",
   "ui/src/e2e/chat-empty-search-return.e2e.test.ts",
   "ui/src/e2e/chat-attributed-identity.e2e.test.ts",
   "ui/src/e2e/people-activity-card.e2e.test.ts",

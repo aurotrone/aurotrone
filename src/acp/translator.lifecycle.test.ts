@@ -1,4 +1,4 @@
-import type { AcpServerOptions } from "@o/acp-core/types";
+import type { AcpServerOptions } from "@aurotrone/acp-core/types";
 import { expect, it, vi } from "vitest";
 import { GatewayClientRequestError, type GatewayClient } from "../gateway/client.js";
 import type { GatewaySessionRow } from "../gateway/session-utils.js";

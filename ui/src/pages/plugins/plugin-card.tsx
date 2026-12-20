@@ -79,7 +79,7 @@ export function renderPluginAuthor(author: string | undefined): JSX.Element | un
   return (
     <a
       class="plugin-card-author plugin-card-author--linked"
-      href={`https://clawhub.ai/${encodeURIComponent(handle)}`}
+      href={`https://aurohub.ai/${encodeURIComponent(handle)}`}
       target="_blank"
       rel="noopener noreferrer"
     >

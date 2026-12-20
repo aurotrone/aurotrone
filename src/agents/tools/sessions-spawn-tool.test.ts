@@ -1111,8 +1111,8 @@ describe("sessions_spawn tool", () => {
     },
     {
       actor: { type: "agent", id: "main" },
-      identity: { name: "Roboclaw" },
-      owner: { type: "agent", id: "main", label: "Roboclaw" },
+      identity: { name: "Roboauro" },
+      owner: { type: "agent", id: "main", label: "Roboauro" },
     },
   ])("reports the stored visible owner $owner", async ({ actor, identity, owner }) => {
     hoisted.prepareModelChoiceMock.mockResolvedValue({

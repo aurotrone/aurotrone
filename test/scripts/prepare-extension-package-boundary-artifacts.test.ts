@@ -5,7 +5,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { createInterface } from "node:readline";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   resolveDistArtifactLockPath,
@@ -151,7 +151,7 @@ function createPreparationCli(workload = "", preparationCheckpoint = "") {
       "run-tsgo.mts",
       "run-tsgo.mjs",
     ],
-    { dependencies: ["tsx", "@o/fs-safe", "@o/proc-safe"] },
+    { dependencies: ["tsx", "@aurotrone/fs-safe", "@aurotrone/proc-safe"] },
   );
   write("src/shared/deferred.ts", fs.readFileSync("src/shared/deferred.ts", "utf8"));
   write("src/infra/directory-walk.ts", fs.readFileSync("src/infra/directory-walk.ts", "utf8"));

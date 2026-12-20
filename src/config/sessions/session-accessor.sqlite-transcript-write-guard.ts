@@ -1,5 +1,5 @@
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OAgentDatabase } from "../../state/o-agent-db.js";
 import type {
   SessionTranscriptWriteScope,

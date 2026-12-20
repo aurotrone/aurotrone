@@ -1,4 +1,4 @@
-import { normalizeUniqueSingleOrTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeUniqueSingleOrTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 
 export function normalizeDevicePairingRole(role: string | undefined): string | null {
   const trimmed = role?.trim();

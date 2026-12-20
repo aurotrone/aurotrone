@@ -1,4 +1,4 @@
-import { normalizeModelCostConfig } from "@o/llm-core";
+import { normalizeModelCostConfig } from "@aurotrone/llm-core";
 import { normalizeOptionalLowercaseString } from "../../packages/normalization-core/src/string-coerce.js";
 import { normalizeModelCompat } from "../plugins/provider-model-compat.js";
 import {
@@ -50,11 +50,11 @@ export function resolveFamilyForwardCompatModel(
   return buildFamilyForwardCompatModel(params, normalizeModelCompat);
 }
 
-export { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+export { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 export {
   normalizeAntigravityPreviewModelId,
   normalizeGooglePreviewModelId,
-} from "@o/model-catalog-core/provider-model-id-normalize";
+} from "@aurotrone/model-catalog-core/provider-model-id-normalize";
 
 type SelfHostedOpenAICompatibleProviderOverrides = Partial<
   Omit<ProviderPlugin, "id" | "label" | "docsPath" | "envVars" | "auth" | "catalog" | "wizard">
@@ -199,13 +199,13 @@ export {
   supportsClaudeNativeMaxEffort,
   supportsClaudeNativeXhighEffort,
   usesClaude5RequestContract,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 export type {
   UnifiedModelCatalogEntry,
   UnifiedModelCatalogKind,
   UnifiedModelCatalogSource,
-} from "@o/model-catalog-core/model-catalog-types";
-export { isCloudModelRef } from "@o/model-catalog-core/model-catalog-refs";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
+export { isCloudModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 export { parseModelRef } from "../agents/model-selection-normalize.js";
 export type { BedrockDiscoveryConfig, ModelDefinitionConfig } from "../config/types.models.js";
 export type { ModelCompatConfig } from "../config/zod-schema.model-compat.js";

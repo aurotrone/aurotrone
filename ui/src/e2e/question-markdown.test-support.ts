@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { Question, QuestionRecord, QuestionResolveResult } from "@o/gateway-protocol";
+import type { Question, QuestionRecord, QuestionResolveResult } from "@aurotrone/gateway-protocol";
 import type { Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import { normalizeAskUserParams } from "../../../src/agents/tools/ask-user-tool-normalization.js";

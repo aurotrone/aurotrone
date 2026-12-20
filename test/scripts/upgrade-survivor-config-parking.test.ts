@@ -259,7 +259,7 @@ exit "$probe_status"
         {
           AUROTRONE_UPGRADE_SURVIVOR_UPDATE_RESTART_MODE: "auto-auth",
           AUROTRONE_UPGRADE_SURVIVOR_SCENARIO: scenario,
-          AUROTRONE_CLAWHUB_URL: "",
+          AUROTRONE_AUROHUB_URL: "",
           AUROTRONE_E2E_REDACTOR_MODULE: redactor,
           PROBE_ACTIVE_STATUS: String(activeStatus),
           PROBE_MUTATION: mutation,
@@ -332,7 +332,7 @@ UPDATE_RESTART_MODE=auto-auth
 update_repair_required=0
 candidate_version=2026.9.3
 baseline_version=2026.9.2
-AUROTRONE_CLAWHUB_URL=fixture
+AUROTRONE_AUROHUB_URL=fixture
 ${noops("stop_update_restart_probe_gateway", "prepare_restart_inference", "prepare_restart_plugin_release_selectors", "install_update_restart_systemctl_shim", "run_update_restart_probe_gateway", "check_gateway_status", "update_candidate", "assert_managed_membership_warning")}
 prepare_restart_fixture() { restart_fixture_package=/tmp/fixture.tgz; restart_fixture_version=2026.9.3; }
 node() { if [ "$#" -ge 2 ] && [ "$2" = assert-restart-serving-turn ]; then return 47; fi; }
@@ -445,8 +445,8 @@ install_companion_plugins
           AUROTRONE_INVOCATION_PATH: invocationPath,
           AUROTRONE_UPGRADE_SURVIVOR_ARTIFACT_ROOT: root,
           AUROTRONE_UPGRADE_SURVIVOR_CONFIG_PARKING_HELPER: SCRIPT_PATH,
-          AUROTRONE_UPGRADE_SURVIVOR_CLAWHUB_FIXTURE_SERVER: "unused",
-          AUROTRONE_CLAWHUB_URL: "http://fixture.invalid",
+          AUROTRONE_UPGRADE_SURVIVOR_AUROHUB_FIXTURE_SERVER: "unused",
+          AUROTRONE_AUROHUB_URL: "http://fixture.invalid",
           AUROTRONE_E2E_LAST_FIXTURE_PLUGIN_CAPABILITY_CONSENT_SUPPORTED: "1",
           PROBE_NODE: process.execPath,
           PROBE_INSPECT_CONFIG: path.join(root, "inspect-config.json"),

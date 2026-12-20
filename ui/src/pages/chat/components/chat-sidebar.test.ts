@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { openEditor } from "../../../lib/editor-links.ts";
 import { createApplicationGateway } from "../../../test-helpers/application-context.ts";
@@ -234,17 +234,17 @@ describe("markdown sidebar", () => {
 
   it("handles markdown preview session links with click", async () => {
     const onOpenSessionLink = vi.fn();
-    const sessionKey = "agent:roboclaw:dashboard:2b3c4d5e-2222-4333-8444-555566667777";
+    const sessionKey = "agent:roboauro:dashboard:2b3c4d5e-2222-4333-8444-555566667777";
     const panel = await mountPanel(
       { kind: "markdown", content: `Open \`${sessionKey}\`` },
       { filePresentation: "mobile", onOpenSessionLink },
     );
 
     const link = panel.querySelector<HTMLAnchorElement>("a.markdown-session-link");
-    link?.setAttribute("href", "/chat/roboclaw/2b3c4d5e");
+    link?.setAttribute("href", "/chat/roboauro/2b3c4d5e");
     activateLink(link, "click");
 
-    expect(onOpenSessionLink).toHaveBeenCalledWith({ sessionKey, agentId: "roboclaw" });
+    expect(onOpenSessionLink).toHaveBeenCalledWith({ sessionKey, agentId: "roboauro" });
   });
 
   it.each(["click", "Enter"] as const)(

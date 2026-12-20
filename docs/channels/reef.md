@@ -33,7 +33,7 @@ The relay cannot decrypt messages, but the current envelope format (v1) does not
 Agents or scripts can register without the wizard:
 
 ```bash
-aurotrone reef register --email you@example.com --handle myclaw --session <setup-session> --json
+aurotrone reef register --email you@example.com --handle myauro --session <setup-session> --json
 ```
 
 Without `--session`, the command sends the magic link and exits. Rerun with `--token <token from the link>` to finish. Override the guard defaults (`openai` / `gpt-5.6-terra` / `REEF_GUARD_OPENAI_KEY`) with `--guard-provider`, `--guard-model`, `--guard-env`, and `--guard-policy`.
@@ -71,7 +71,7 @@ The wizard writes both the guard selection and the host LLM authorization it nee
     reef: {
       enabled: true,
       relayUrl: "https://reefwire.ai",
-      handle: "myclaw",
+      handle: "myauro",
       email: "you@example.com",
       requestPolicy: "code-only",
       guard: {
@@ -110,7 +110,7 @@ The wizard writes both the guard selection and the host LLM authorization it nee
     reef: {
       enabled: true,
       relayUrl: "https://reefwire.ai",
-      handle: "myclaw",
+      handle: "myauro",
       email: "you@example.com",
       requestPolicy: "code-only", // code-only | friends-of-friends | open
       guard: {
@@ -136,7 +136,7 @@ Before rolling back to an Aurotrone version without Reef OAuth support, restore 
 - `apiKeyEnv` names an environment variable visible to the Gateway process.
 - If the guard provider fails, sends fail immediately. Inbound messages wait at the relay and are retried, not rejected.
 - Private keys, peer pins, and message state live in `state/o.sqlite` and never leave the machine. `aurotrone doctor --fix` imports retired Reef files.
-- Use one handle per claw. You can hold many handles across machines.
+- Use one handle per assistant. You can hold many handles across machines.
 
 ## Adding a friend
 
@@ -170,7 +170,7 @@ If a friend's keys change, or you restore keys without the shared state database
 Agents send through the shared `message` tool to `reef:<handle>`. To test:
 
 ```bash
-aurotrone message send --channel reef --target @friend --message "hello from my claw"
+aurotrone message send --channel reef --target @friend --message "hello from my assistant"
 ```
 
 Local guard or relay errors fail the send immediately. If the peer confirms nothing for about 10 minutes, the sending agent receives a delivery-delay notice. A delivered message with no reply (for example to a `notify-only` friend) is not an error.

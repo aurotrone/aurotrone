@@ -55,7 +55,7 @@ const LINK_FORMS = (
 const githubMarkup = LINK_FORMS.map(
   ({ className, kind, id, label, lead }) => `
     <div class="chat-text" id="column-${id}">Reproduce the failing run and read the notes
-      first, ${lead}<a id="${id}" class="${className}" ${kind ? `data-github-kind="${kind}"` : ""} href="https://github.com/o/o"
+      first, ${lead}<a id="${id}" class="${className}" ${kind ? `data-github-kind="${kind}"` : ""} href="https://github.com/aurotrone/aurotrone"
       >${label}</a> before landing the fix.</div>`,
 ).join("");
 
@@ -420,7 +420,7 @@ fixture.describe("chat GitHub link presentation", () => {
 
 const HEADING_LINKS = `
   <a class="markdown-file-link" data-file-kind="code" data-file-path="src/app.ts">app.ts:366</a>
-  <a class="markdown-github-link markdown-github-item" data-github-kind="pull" href="https://github.com/o/o/pull/1">o/o#1</a>
+  <a class="markdown-github-link markdown-github-item" data-github-kind="pull" href="https://github.com/aurotrone/aurotrone/pull/1">o/o#1</a>
   <a class="markdown-github-link" href="https://github.com/o">github.com/o</a>
   <a href="https://example.com"><img class="markdown-link-favicon is-loaded" width="16" height="16" alt="">example</a>
 `;

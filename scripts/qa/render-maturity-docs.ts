@@ -339,9 +339,9 @@ function validateTaxonomyDocsReferences(
   }
 }
 
-const SOURCE_BASE_URL = "https://github.com/o/o/blob/main";
+const SOURCE_BASE_URL = "https://github.com/aurotrone/aurotrone/blob/main";
 const MATURITY_WORKFLOW_URL =
-  "https://github.com/o/o/actions/workflows/maturity-scorecard.yml";
+  "https://github.com/aurotrone/aurotrone/actions/workflows/maturity-scorecard.yml";
 
 function categoryDocsHref(docPaths: readonly string[] | undefined, docsRouteIndex: DocsRouteIndex) {
   for (const docPath of docPaths ?? []) {
@@ -380,7 +380,7 @@ function maturityDisplayLabel(label: RenderScalar): string {
   return String(label ?? "")
     .trim()
     .toLowerCase() === "lovable"
-    ? "Clawesome"
+    ? "Auroesome"
     : String(label ?? "");
 }
 
@@ -1008,7 +1008,7 @@ function renderMaturityScorecard({
     "",
     "## How to read the scores",
     "",
-    "- **Level**: the reviewed maturity level of the surface, from M0 Planned to M5 Clawesome. See [maturity levels](/maturity/taxonomy#maturity-levels).",
+    "- **Level**: the reviewed maturity level of the surface, from M0 Planned to M5 Auroesome. See [maturity levels](/maturity/taxonomy#maturity-levels).",
     "- **Coverage**: the share of coverage IDs with passing QA evidence for the current taxonomy. Unscored means no current-taxonomy evidence exists.",
     "- **Quality** and **Completeness**: human-reviewed scores. The maturity score is their average.",
     "- **LTS**: how many of the surface's categories are LTS-supported.",

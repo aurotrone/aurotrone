@@ -3,20 +3,20 @@ import { runInNewContext } from "node:vm";
 import type {
   AssistantMessageEvent,
   AssistantMessageEventStreamContract,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import { build } from "esbuild";
 import { expect, it } from "vitest";
 import { collect } from "../../../test/helpers/async-iterable.js";
 import { anthropicModel, assistantMessage } from "./provider-transport-parity.test-support.js";
 
 type BrowserHostModule = typeof import("./index.js") &
-  Pick<typeof import("@o/llm-core/event-stream"), "createAssistantMessageEventStream">;
+  Pick<typeof import("@aurotrone/llm-core/event-stream"), "createAssistantMessageEventStream">;
 
 it("keeps the default transport host usable in browser bundles", async () => {
   const result = await build({
     stdin: {
       contents:
-        'export * from "./index.ts"; export { createAssistantMessageEventStream } from "@o/llm-core/event-stream";',
+        'export * from "./index.ts"; export { createAssistantMessageEventStream } from "@aurotrone/llm-core/event-stream";',
       resolveDir: fileURLToPath(new URL(".", import.meta.url)),
       sourcefile: "browser-host-entry.ts",
     },

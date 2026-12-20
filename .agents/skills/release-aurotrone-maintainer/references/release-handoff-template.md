@@ -63,7 +63,7 @@ operator steering. Do not preserve superseded scope.
 - Plugin NPM Release: `<run id / URL or none>`
 - publish parent: `<run id / URL or none>`
 - publish parent dispatch count + failure classes: `<n dispatches; per run: stale child / approval / completion verify / ...>`
-- children approved (ids): `<npm child run ids approved via pending_deployments; ClawHub never manual>`
+- children approved (ids): `<npm child run ids approved via pending_deployments; AuroHub never manual>`
 - beta sync run: `<aurotrone-npm-dist-tags sync_beta_to_stable run id or pending>`
 - Docker release/repair: `<run ids / tag / aliases or none>`
 - GitHub Release: `<public URL / non-Latest readback or none>`
@@ -85,13 +85,13 @@ Keep one row per selected surface, with its exact run/attempt or immutable
 receipt, current state, and next action. Remove unselected rows rather than
 reporting them as passed. Stable/full includes macOS unless explicitly scoped
 out; extended-stable carries non-Latest GitHub Release evidence but does not inherit
-ClawHub or native apps.
+AuroHub or native apps.
 
 | Surface                   | Evidence and state                                                       | Next action or blocker |
 | ------------------------- | ------------------------------------------------------------------------ | ---------------------- |
 | Core and plugin npm       | `<version, selectors, parent/child receipts>`                            | `<action>`             |
 | Docker                    | `<digests, aliases, run/attempt>`                                        | `<action>`             |
-| ClawHub                   | `<child and postpublish verification receipts>`                          | `<action>`             |
+| AuroHub                   | `<child and postpublish verification receipts>`                          | `<action>`             |
 | GitHub Release / Latest   | `<release URL, draft/prerelease/latest readback>`                        | `<action>`             |
 | macOS                     | `<handoff, validation, notarized preflight, promotion run/attempts>`     | `<action>`             |
 | Stable appcast            | `<signed artifact, main commit/PR, public feed readback>`                | `<action>`             |
@@ -100,12 +100,12 @@ ClawHub or native apps.
 | Approved docs publication | `<source PR/merge SHA, ordered sources and digest, verified deployment>` | `<action>`             |
 | Post-docs release body    | `<approved bundle, release ID, fresh body read and verified update>`     | `<action>`             |
 
-A successful publish parent does not complete detached ClawHub verification or
-macOS. ClawHub starts at its existing dispatch point and never blocks core,
+A successful publish parent does not complete detached AuroHub verification or
+macOS. AuroHub starts at its existing dispatch point and never blocks core,
 GitHub finalization, main closeout, or the retrospective PR. Give pending or
-failed ClawHub work an owner and next action, without calling it complete.
+failed AuroHub work an owner and next action, without calling it complete.
 Preserve their exact identities and advance ready independent work while
-another surface waits. Staging is not public ClawHub byte verification; npm
+another surface waits. Staging is not public AuroHub byte verification; npm
 `latest` is not GitHub Latest verification. Use the owning platform/recovery
 reference for commands rather than redispatching the release parent.
 

@@ -13,7 +13,7 @@ extension OSnapshotUITests {
             chip.tap()
             expandModelPickerSheet(in: app)
             pickerSignInRow(in: app).tap()
-            for (id, title) in [("clawrouter", "ClawRouter"), ("claude-cli", "Claude Code"), ("anthropic", "Claude")] {
+            for (id, title) in [("aurorouter", "AuroRouter"), ("claude-cli", "Claude Code"), ("anthropic", "Claude")] {
                 let provider = app.buttons["model-auth-provider-\(id)"]
                 XCTAssertTrue(provider.waitForExistence(timeout: 5))
                 provider.tap()
@@ -25,7 +25,7 @@ extension OSnapshotUITests {
                 XCTAssertTrue(listedModel.exists, app.debugDescription)
                 XCTAssertFalse(app.buttons["Claude Sonnet 4"].exists)
                 attachScreenshot(named: "provider-\(id)-\(appearance)")
-                if id == "clawrouter", appearance == "light" {
+                if id == "aurorouter", appearance == "light" {
                     app.buttons["provider-check-connection"].tap()
                     XCTAssertTrue(app.staticTexts["Provider responded."].waitForExistence(timeout: 5))
                     app.buttons["provider-set-key"].tap()
@@ -139,8 +139,8 @@ extension OSnapshotUITests {
         XCTAssertTrue(menu.exists, "The failed sign-in is still there to remove")
         attachScreenshot(named: "provider-removal-refreshed")
         app.buttons["BackButton"].tap()
-        app.buttons["model-auth-provider-clawrouter"].tap()
-        XCTAssertTrue(app.navigationBars["ClawRouter"].waitForExistence(timeout: 5))
+        app.buttons["model-auth-provider-aurorouter"].tap()
+        XCTAssertTrue(app.navigationBars["AuroRouter"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["Couldn’t confirm removal."].exists)
     }
 

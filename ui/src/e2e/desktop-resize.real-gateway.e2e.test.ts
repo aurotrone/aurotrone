@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { renameSync, writeFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { buildControlUiFocusPath } from "@o/session-url-contract";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { buildControlUiFocusPath } from "@aurotrone/session-url-contract";
 import type { Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import type {

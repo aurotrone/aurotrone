@@ -1,5 +1,5 @@
 /** @jsxImportSource @solidjs/web */
-import type { BoardGetParams } from "@o/gateway-protocol";
+import type { BoardGetParams } from "@aurotrone/gateway-protocol";
 import type { JSX } from "@solidjs/web";
 import { createMemo, For, Show } from "solid-js";
 import { icons } from "../../components/icons.tsx";

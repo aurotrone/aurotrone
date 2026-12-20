@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { resolvePluginProviders } from "o/plugin-sdk/provider-catalog-runtime";
 import { Type } from "typebox";
 import { expect, it, vi } from "vitest";

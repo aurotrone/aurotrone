@@ -7,7 +7,7 @@ describe("legacy provider-shaped config snapshots", () => {
     const raw = {
       talk: {
         voiceAliases: {
-          Clawd: "VoiceAlias1234567890",
+          Aurod: "VoiceAlias1234567890",
           Roger: "CwhRBWXzGAHq8TQ4Fs17",
         },
       },

@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { OConfig } from "../../config/types.o.js";
 import { formatErrorMessage } from "../../infra/errors.js";
 import { createSubsystemLogger } from "../../logging/subsystem.js";

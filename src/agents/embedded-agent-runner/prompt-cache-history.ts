@@ -1,5 +1,5 @@
 import { hash } from "node:crypto";
-import { stableStringify } from "@o/normalization-core";
+import { stableStringify } from "@aurotrone/normalization-core";
 import { sanitizeForLog } from "../../../packages/terminal-core/src/ansi.js";
 import { isOwnedTranscriptPayload } from "../../config/sessions/transcript-json.js";
 import type { Message } from "../../llm/types.js";

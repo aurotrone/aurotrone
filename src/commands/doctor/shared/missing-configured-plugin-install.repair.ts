@@ -1,8 +1,8 @@
 import { lstatSync, realpathSync } from "node:fs";
 import path from "node:path";
-import { assertDirectoryIdentitySync } from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { assertDirectoryIdentitySync } from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { PLUGIN_CAPABILITY_CONSENT_REQUIRED } from "../../../../packages/gateway-protocol/src/capability-consent-error-details.js";
 import { stripAnsi } from "../../../../packages/terminal-core/src/ansi.js";
 import { formatCliCommand } from "../../../cli/command-format.js";
@@ -36,7 +36,7 @@ import {
   hasRetainedManagedNpmInstallMarker,
   markRetainedManagedNpmInstall,
 } from "../../../plugins/managed-npm-retention.js";
-import { resolveTrustedSourceLinkedOfficialClawHubInstall } from "../../../plugins/official-external-install-records.js";
+import { resolveTrustedSourceLinkedOfficialAuroHubInstall } from "../../../plugins/official-external-install-records.js";
 import { VERSION_BOUND_RUNTIME_PLUGIN_IDS } from "../../../plugins/official-runtime-plugins.js";
 import { isPayloadMissing } from "../../../plugins/payload-verification.js";
 import {
@@ -49,7 +49,7 @@ import {
   type PluginMetadataLeaseContext,
 } from "../../../plugins/plugin-lifecycle-lease.js";
 import {
-  isClawHubTrustSkippedOutcome,
+  isAuroHubTrustSkippedOutcome,
   updateNpmInstalledPlugins,
   type PluginUpdateOutcome,
 } from "../../../plugins/update.js";
@@ -62,7 +62,7 @@ import {
 } from "./missing-configured-plugin-install.ids.js";
 import {
   installCandidate,
-  isClawHubReviewNotice,
+  isAuroHubReviewNotice,
 } from "./missing-configured-plugin-install.install.js";
 import {
   forceNpmInstallRecordRepair,
@@ -429,7 +429,7 @@ async function repairMissingPluginInstallsWithLease(
                 VERSION_BOUND_RUNTIME_PLUGIN_IDS.has(pluginId) &&
                 ((record.source === "npm" && Boolean(cohortSpecs[pluginId])) ||
                   Boolean(
-                    resolveTrustedSourceLinkedOfficialClawHubInstall({ pluginId, record }),
+                    resolveTrustedSourceLinkedOfficialAuroHubInstall({ pluginId, record }),
                   )) &&
                 !newerRecordedPluginIds.has(pluginId) &&
                 (installedPluginIdsWithStaleVersionBoundRuntimePackages.has(pluginId) ||
@@ -444,7 +444,7 @@ async function repairMissingPluginInstallsWithLease(
         logger: {
           terminalLinks: false,
           warn: (message) => {
-            if (isClawHubReviewNotice(message)) {
+            if (isAuroHubReviewNotice(message)) {
               notices.push(stripAnsi(message));
               return;
             }
@@ -483,7 +483,7 @@ async function repairMissingPluginInstallsWithLease(
         );
       } else if (
         outcome.status === "error" ||
-        isClawHubTrustSkippedOutcome(outcome) ||
+        isAuroHubTrustSkippedOutcome(outcome) ||
         (outcome.status === "skipped" &&
           installedPluginMissingRequiredDependencies.has(outcome.pluginId))
       ) {
@@ -621,7 +621,7 @@ async function repairMissingPluginInstallsWithLease(
         installed.failedPluginId,
         [
           ...installed.warnings,
-          `Plugin "${candidate.pluginId}" still uses the Aurotrone source-checkout copy at ${sourceCheckoutDir}. Run ${formatCliCommand(`aurotrone plugins install ${candidate.npmSpec ?? candidate.clawhubSpec} --force`, env)} to replace it.`,
+          `Plugin "${candidate.pluginId}" still uses the Aurotrone source-checkout copy at ${sourceCheckoutDir}. Run ${formatCliCommand(`aurotrone plugins install ${candidate.npmSpec ?? candidate.aurohubSpec} --force`, env)} to replace it.`,
         ],
         installed.code,
       );

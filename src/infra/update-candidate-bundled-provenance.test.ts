@@ -25,7 +25,7 @@ async function writePlugin(directory: string, id: string, generation: string) {
   await fs.writeFile(
     path.join(directory, "package.json"),
     JSON.stringify({
-      name: `@o/${id}`,
+      name: `@aurotrone/${id}`,
       version: "2026.9.3",
       type: "module",
       aurotrone: { extensions: ["./index.js"] },
@@ -327,7 +327,7 @@ it.each([false, true])(
         await fs.writeFile(
           path.join(directory, "package.json"),
           JSON.stringify({
-            name: "@o/different-package-name",
+            name: "@aurotrone/different-package-name",
             version: "2026.9.3",
             type: "module",
             aurotrone: { extensions: names.map((name) => `./${name}.js`) },

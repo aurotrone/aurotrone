@@ -944,7 +944,7 @@ describe("workflow cost admission", () => {
     expect(workflow.jobs.resolve.if).toBeUndefined();
     for (const filename of [
       "package.json",
-      "CHANGELOG/2026.9.1.md",
+      "CHANGELOG.md",
       "appcast-arm64.xml",
       "scripts/linux-updater-manifest.mjs",
     ]) {

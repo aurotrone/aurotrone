@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import * as tar from "tar/raw";
 import { expect, it } from "vitest";
 import { reserveTestPortListener } from "../../../src/test-utils/port-claims.js";
@@ -107,16 +107,16 @@ suite.define(() => {
       JSON.stringify({
         name: "@proof/upload-proof",
         version: "0.1.0",
-        aurotrone: { template: "CLAW.md" },
+        aurotrone: { template: "AURO.md" },
       }),
     );
     await writeFile(
-      path.join(source, "CLAW.md"),
+      path.join(source, "AURO.md"),
       "---\nschemaVersion: 1\nagent:\n  id: upload-proof\n  name: Upload Proof\n---\nSynthetic upload proof.\n",
     );
     await writeFile(path.join(source, "SOUL.md"), "Synthetic upload proof instructions.\n");
     const archive = path.join(owner.stateDir, "upload-proof.tgz");
-    await tar.c({ gzip: true, cwd: source, file: archive }, ["package.json", "CLAW.md", "SOUL.md"]);
+    await tar.c({ gzip: true, cwd: source, file: archive }, ["package.json", "AURO.md", "SOUL.md"]);
     let dashboard = await owner.cli(["dashboard", "--json"]);
     await expect
       .poll(

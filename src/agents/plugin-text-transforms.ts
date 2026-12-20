@@ -3,8 +3,8 @@ import {
   getRuntimeContextDataText,
   setRuntimeContextDataRanges,
   type RuntimeContextDataRange,
-} from "@o/llm-core/types";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/llm-core/types";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AssistantMessage, AssistantMessageEvent } from "../llm/types.js";
 import { mapAssistantMessageStream } from "../llm/utils/stream-wrapper.js";
 import type { PluginTextReplacement, PluginTextTransforms } from "../plugins/cli-backend.types.js";

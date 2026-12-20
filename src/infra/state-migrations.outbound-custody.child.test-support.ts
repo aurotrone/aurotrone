@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { beginDoctorMaintenance } from "../commands/doctor-maintenance.js";
 import { migrateDoctorDeliveryQueues } from "../commands/doctor-outbound-delivery.js";
 import { PluginLoadFailureError } from "../plugins/loader-shared.js";

@@ -1,6 +1,6 @@
 import os from "node:os";
 import path from "node:path";
-import { createInMemorySessionStore } from "@o/acp-core/session";
+import { createInMemorySessionStore } from "@aurotrone/acp-core/session";
 import { describe, expect, it, vi } from "vitest";
 import { GatewayClientRequestError, type GatewayClient } from "../gateway/client.js";
 import { withEnvAsync } from "../test-utils/env.js";

@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { streamOpenAICompletions } from "@o/ai/internal/openai";
+import { streamOpenAICompletions } from "@aurotrone/ai/internal/openai";
 import { beforeEach, expect, it, vi } from "vitest";
 import {
   closeHttpServer,

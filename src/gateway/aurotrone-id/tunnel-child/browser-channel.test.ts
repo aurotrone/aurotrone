@@ -13,7 +13,7 @@ import {
   encodeHead,
   nativeMlDsa87,
   nativeRecoveryMlDsa87,
-  prepareClawBinding,
+  prepareAuroBinding,
   randomBytes,
   signDiscoveryRoute,
   verifyDiscoveryRoute,
@@ -150,7 +150,7 @@ async function setup(answer: AnswerBrowserChannel) {
 describe.skipIf(!binding)("browser admission over native loopback", () => {
   it("exposes HTTP only after live dual proof and a signed receipt followed by FIN", async () => {
     const r = vector.request;
-    const plan = await prepareClawBinding({
+    const plan = await prepareAuroBinding({
       ...r,
       kind: "setup",
       initial: { ...r.initial, role: "owner" },

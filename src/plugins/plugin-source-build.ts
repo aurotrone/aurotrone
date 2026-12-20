@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { NodePath } from "@babel/traverse";
 import type { Identifier } from "@babel/types";
-import { stringifyNonErrorCause } from "@o/normalization-core/error-coercion";
+import { stringifyNonErrorCause } from "@aurotrone/normalization-core/error-coercion";
 import { isPathInside } from "../infra/path-guards.js";
 import { createJiti } from "./jiti-factory.js";
 import { useNodeModuleHooks } from "./native-module-require.js";

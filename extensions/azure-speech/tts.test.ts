@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { jsonResponse, withServer } from "o/plugin-sdk/test-env";
 import { installPinnedHostnameTestHooks } from "o/plugin-sdk/test-media-understanding";
 import { withTimeout } from "o/plugin-sdk/text-utility-runtime";

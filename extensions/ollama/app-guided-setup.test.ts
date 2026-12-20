@@ -1,5 +1,5 @@
 import { text } from "node:stream/consumers";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { AuthStorage, ModelRegistry } from "o/plugin-sdk/agent-sessions";
 import type { ProviderAuthContext } from "o/plugin-sdk/plugin-entry";
 import {

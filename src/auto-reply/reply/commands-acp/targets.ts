@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { AcpSessionTarget } from "../../../acp/control-plane/manager.types.js";
 import { resolveAcpSessionTarget } from "../../../acp/control-plane/manager.utils.js";
 import { bindAgentToolGatewayRequest } from "../../../agents/tools/in-process-gateway.js";

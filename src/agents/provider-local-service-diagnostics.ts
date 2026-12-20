@@ -1,9 +1,9 @@
 import type { ChildProcess } from "node:child_process";
-import { LOCAL_SERVICE_ERROR_CODE } from "@o/ai/diagnostics";
+import { LOCAL_SERVICE_ERROR_CODE } from "@aurotrone/ai/diagnostics";
 import {
   collectNestedErrorCandidates,
   extractErrorCodeOrErrno,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import type { ModelProviderLocalServiceConfig } from "../config/types.models.js";
 import { collectRequestHeaderSecretValues } from "../infra/request-header-secrets.js";
 import { isSensitiveFieldKey, redactSensitiveText } from "../logging/redact.js";

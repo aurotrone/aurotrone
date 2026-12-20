@@ -1,4 +1,4 @@
-import type { AgentRunTimeoutPhase } from "@o/normalization-core/agent-run-terminal-outcome";
+import type { AgentRunTimeoutPhase } from "@aurotrone/normalization-core/agent-run-terminal-outcome";
 import type { AgentRunTerminalReplySnapshot } from "./agent-run-terminal-reply.types.js";
 
 export type AgentWaitResult = {

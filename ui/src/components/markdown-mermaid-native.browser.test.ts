@@ -1,4 +1,4 @@
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, assert, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import type { NativeMermaidWindow } from "../../../packages/mermaid-renderer/src/native.ts";
 import peleScriptUrl from "../../../packages/mermaid-renderer/src/pele-script-url.ts";

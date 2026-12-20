@@ -22,15 +22,15 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             /extensions/*/aurotrone.plugin.json
-            /scripts/post-tideclaw-discord-message.sh
+            /scripts/post-tideauro-discord-message.sh
           sparse-checkout-cone-mode: false
 
-      # Tideclaw posts one message per push listing each newly added plugin manifest.
+      # Tideauro posts one message per push listing each newly added plugin manifest.
       # Edits and renames stay silent. A batch too large for one Discord message fails visibly.
       - name: Announce new plugins
         env:
           BEFORE_SHA: ${{ github.event.before }}
-          TOKEN: ${{ secrets.TIDECLAW_DISCORD_BOT_TOKEN }}
+          TOKEN: ${{ secrets.TIDEAURO_DISCORD_BOT_TOKEN }}
           CHANNEL_ID: ${{ vars.DISCORD_MAINTAINERS_CHANNEL_ID }}
         run: |
           set -euo pipefail
@@ -43,5 +43,5 @@ jobs:
             + map("* **\(.name // .id)** (`\(.id)`)" + (if .description then " — " + .description[:200] else "" end)) | join("\n")' "${added[@]}")
           jq -n --arg content "$content" --arg nonce "plugin-${GITHUB_SHA:0:18}" \
             '{content: $content, flags: 4, allowed_mentions: {parse: []}, nonce: $nonce, enforce_nonce: true}' |
-            bash scripts/post-tideclaw-discord-message.sh "$CHANNEL_ID" >/dev/null
+            bash scripts/post-tideauro-discord-message.sh "$CHANNEL_ID" >/dev/null
           echo "Announced ${#added[@]} new plugin(s)."

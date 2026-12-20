@@ -1,5 +1,5 @@
 import { isCancel } from "@clack/core";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { vi } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import {
@@ -489,7 +489,7 @@ vi.mock("./update-cli/update-command-post-plugin-readiness.js", async (importOri
 vi.mock("../utils.js", async (importOriginal) => {
   const [actual, { isRecord: isRecordGuard }] = await Promise.all([
     importOriginal<typeof import("../utils.js")>(),
-    import("@o/normalization-core/record-coerce"),
+    import("@aurotrone/normalization-core/record-coerce"),
   ]);
   return {
     ...actual,
@@ -503,7 +503,7 @@ vi.mock("../utils.js", async (importOriginal) => {
 
 vi.mock("../plugins/official-external-install-records.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../plugins/official-external-install-records.js")>()),
-  resolveTrustedSourceLinkedOfficialClawHubInstall: vi.fn(() => undefined),
+  resolveTrustedSourceLinkedOfficialAuroHubInstall: vi.fn(() => undefined),
   resolveTrustedSourceLinkedOfficialNpmInstall: vi.fn(() => undefined),
 }));
 

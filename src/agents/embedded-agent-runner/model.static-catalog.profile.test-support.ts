@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createAiTransportHost, getAiTransportHost } from "@o/ai";
+import { createAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
 import { afterEach, expect, type Mock, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../../test/helpers/temp-dir.js";
 import type { ModelProviderConfig } from "../../config/types.models.js";

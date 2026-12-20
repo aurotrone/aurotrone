@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString as asNonEmptyString } from "@o/normalization-core/string-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString as asNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import type {
   ArtifactSummary,
   ArtifactsListParams,

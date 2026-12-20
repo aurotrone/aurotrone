@@ -3,21 +3,21 @@ doc-schema-version: 1
 summary: "CLI reference for `aurotrone skills` (search/install/update/verify/list/info/check/lint/library/workshop)"
 read_when:
   - You want to see which skills are available and ready to run
-  - You want to search ClawHub or install skills from ClawHub, Git, or local directories
-  - You need to remove an installed ClawHub skill
-  - You want to verify a ClawHub skill with ClawHub
+  - You want to search AuroHub or install skills from AuroHub, Git, or local directories
+  - You need to remove an installed AuroHub skill
+  - You want to verify a AuroHub skill with AuroHub
   - You want to debug missing binaries/env/config for skills
 title: "Skills CLI"
 ---
 
 # `aurotrone skills`
 
-Inspect local skills, search ClawHub, install skills from ClawHub/Git/local
-directories, verify ClawHub skills, and update ClawHub-tracked installs.
+Inspect local skills, search AuroHub, install skills from AuroHub/Git/local
+directories, verify AuroHub skills, and update AuroHub-tracked installs.
 
 Use [`aurotrone plugins`](/cli/plugins) for plugin packages. The standalone
-[ClawHub CLI](/clawhub/cli) handles [publishing](/clawhub/publishing), registry
-maintenance, and [removing ClawHub skills](/cli/skills#remove-a-clawhub-skill).
+[AuroHub CLI](/aurohub/cli) handles [publishing](/aurohub/publishing), registry
+maintenance, and [removing AuroHub skills](/cli/skills#remove-a-aurohub-skill).
 
 Related:
 
@@ -80,12 +80,12 @@ remains available with unrelated invalid configuration so you can inspect skills
 while repairing it. These commands do not repair or rewrite the configuration;
 installation and other mutations still require valid configuration.
 
-`search`, `update`, and `verify` use ClawHub directly. `install @owner/<slug>`
-installs a native ClawHub skill. `install skills-sh:<owner>/<repo>/<slug>` asks
-ClawHub to resolve an external listing to its exact synchronized GitHub commit;
+`search`, `update`, and `verify` use AuroHub directly. `install @owner/<slug>`
+installs a native AuroHub skill. `install skills-sh:<owner>/<repo>/<slug>` asks
+AuroHub to resolve an external listing to its exact synchronized GitHub commit;
 Aurotrone does not download from skills.sh. These entries are shown as
-**Not scanned by ClawHub**, and that trust state is preserved through updates
-and verification. Claimed or ClawHub-scanned skills use `@owner/<slug>`.
+**Not scanned by AuroHub**, and that trust state is preserved through updates
+and verification. Claimed or AuroHub-scanned skills use `@owner/<slug>`.
 `install git:owner/repo[@ref]` clones an unmanaged Git skill, and `install
 ./path` copies a local skill directory. If the path is a directory symlink, the
 installer copies the target directory rather than installing the link. Use
@@ -114,10 +114,10 @@ default agent.
 Search results add `v` only to numeric version labels, preserving existing prefixes
 and build names. JSON output keeps the registry's original version values.
 
-An unreadable or malformed saved ClawHub sign-in configuration is reported as a
+An unreadable or malformed saved AuroHub sign-in configuration is reported as a
 warning. Requests can continue anonymously; fix that configuration or sign in again.
 
-The saved ClawHub sign-in is sent only to the configured registry origin. `update`
+The saved AuroHub sign-in is sent only to the configured registry origin. `update`
 and `verify` still contact the registry recorded for an installed skill. Requests
 to another registry are anonymous unless you explicitly configure that registry
 for the operation or supply a credential bound to it.
@@ -160,8 +160,8 @@ Gateway.
 Git and local directory installs expect `SKILL.md` at the source root. The
 install slug comes from `SKILL.md` frontmatter `name` when it is valid, then
 the source directory or repository name; use `--as <slug>` to override it.
-`--version` is ClawHub-only. Skill installs do not support npm package specs
-or zip/archive paths, and `aurotrone skills update` updates ClawHub-tracked
+`--version` is AuroHub-only. Skill installs do not support npm package specs
+or zip/archive paths, and `aurotrone skills update` updates AuroHub-tracked
 installs only. When an update reinstalls the same version, the CLI reports
 `Reinstalled` and requests an immediate rescan from the local Gateway, even
 with `skills.load.watch` disabled.
@@ -190,38 +190,38 @@ The same cancellation applies to pending `verify` and `verify --card` reads.
 
 | Flag/behavior                    | Description                                                                                                                                                                                                                                                                                                                       |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `search [query...]`              | Optional query; omit it to browse the ClawHub Trending skills feed.                                                                                                                                                                                                                                                               |
+| `search [query...]`              | Optional query; omit it to browse the AuroHub Trending skills feed.                                                                                                                                                                                                                                                               |
 | `search --limit <n>`             | Caps returned results.                                                                                                                                                                                                                                                                                                            |
 | `install git:owner/repo[@ref]`   | Installs a Git skill. Branch refs may contain slashes, such as `git:owner/repo@feature/foo`.                                                                                                                                                                                                                                      |
 | `install ./path/to/skill`        | Installs a local directory whose root contains `SKILL.md`.                                                                                                                                                                                                                                                                        |
 | `install --as <slug>`            | Overrides the inferred slug for Git and local directory installs.                                                                                                                                                                                                                                                                 |
-| `install --version <version>`    | Applies to native ClawHub skill refs, not `skills-sh:` refs; the mirrored reference already identifies the exact synchronized commit.                                                                                                                                                                                             |
+| `install --version <version>`    | Applies to native AuroHub skill refs, not `skills-sh:` refs; the mirrored reference already identifies the exact synchronized commit.                                                                                                                                                                                             |
 | `install --force`                | Overwrites an existing workspace skill folder for the same slug.                                                                                                                                                                                                                                                                  |
 | `update --force`                 | Replaces a tracked skill even when its installed files no longer match recorded install digests. Without it, updates preserve local changes. Pre-digest installs require one forced update before later updates can be verified. Force those skills individually; `--all --force` also replaces skills with detected local edits. |
-| `install/update --force-install` | Installs a pending GitHub-backed ClawHub skill before ClawHub's scan completes.                                                                                                                                                                                                                                                   |
+| `install/update --force-install` | Installs a pending GitHub-backed AuroHub skill before AuroHub's scan completes.                                                                                                                                                                                                                                                   |
 | `--global`                       | Targets the shared managed skills directory; cannot combine with `--agent <id>`.                                                                                                                                                                                                                                                  |
 | `--agent <id>`                   | Targets one configured agent workspace; overrides current working directory inference.                                                                                                                                                                                                                                            |
 | `update @owner/<slug>`           | Updates a single tracked skill. Add `--global` to target the shared managed skills directory instead of the workspace.                                                                                                                                                                                                            |
-| `update --all`                   | Updates tracked ClawHub installs in the selected workspace, or the shared managed skills directory with `--global`.                                                                                                                                                                                                               |
-| `verify @owner/<slug>`           | Prints ClawHub's `clawhub.skill.verify.v1` JSON envelope by default. `--json` is accepted as the explicit machine-output spelling. Bare slugs are accepted for compatibility when the skill is already installed or unambiguous; owner-qualified refs avoid publisher ambiguity.                                                  |
-| `verify` provenance              | When ClawHub returns server-resolved source provenance, verify JSON also includes a commit-pinned `o.verifiedSourceUrl`. Unavailable or self-declared source URLs stay only in the raw provenance envelope and are not promoted.                                                                                           |
-| `verify` version selector        | `verify` uses `.clawhub/origin.json` for installed ClawHub skills, so it verifies the installed version against the registry it came from. `--version` and `--tag` override the version selector but keep that installed registry when origin metadata exists.                                                                    |
-| `verify --card`                  | Prints the generated Skill Card Markdown instead of JSON. Exits non-zero when ClawHub returns `ok: false` or `decision: "fail"`.                                                                                                                                                                                                  |
-| Skill Card fingerprint           | Installed ClawHub bundles can include a generated `skill-card.md`. Aurotrone treats verification as a ClawHub server decision and does not reject an installed skill just because that generated card changes the bundle fingerprint.                                                                                              |
+| `update --all`                   | Updates tracked AuroHub installs in the selected workspace, or the shared managed skills directory with `--global`.                                                                                                                                                                                                               |
+| `verify @owner/<slug>`           | Prints AuroHub's `aurohub.skill.verify.v1` JSON envelope by default. `--json` is accepted as the explicit machine-output spelling. Bare slugs are accepted for compatibility when the skill is already installed or unambiguous; owner-qualified refs avoid publisher ambiguity.                                                  |
+| `verify` provenance              | When AuroHub returns server-resolved source provenance, verify JSON also includes a commit-pinned `o.verifiedSourceUrl`. Unavailable or self-declared source URLs stay only in the raw provenance envelope and are not promoted.                                                                                           |
+| `verify` version selector        | `verify` uses `.aurohub/origin.json` for installed AuroHub skills, so it verifies the installed version against the registry it came from. `--version` and `--tag` override the version selector but keep that installed registry when origin metadata exists.                                                                    |
+| `verify --card`                  | Prints the generated Skill Card Markdown instead of JSON. Exits non-zero when AuroHub returns `ok: false` or `decision: "fail"`.                                                                                                                                                                                                  |
+| Skill Card fingerprint           | Installed AuroHub bundles can include a generated `skill-card.md`. Aurotrone treats verification as a AuroHub server decision and does not reject an installed skill just because that generated card changes the bundle fingerprint.                                                                                              |
 | `check --agent <id>`             | Checks the selected agent's workspace and reports which ready skills are actually visible to that agent's prompt or command surface.                                                                                                                                                                                              |
 | `workshop --agent <id>`          | Accepted before or after a Workshop leaf command, for example `workshop --agent <id> list` or `workshop list --agent <id>`. If both are provided, the leaf value wins.                                                                                                                                                            |
 | `list`                           | Default action when no subcommand is provided.                                                                                                                                                                                                                                                                                    |
 | `list`/`info`/`check` output     | Rendered output goes to stdout. With `--json`, the machine-readable payload stays on stdout for pipes and scripts.                                                                                                                                                                                                                |
 
 On servers supporting full scanner reports, verification JSON includes `security.scannerReports.aig` (the full upstream SARIF report)
-and `security.scannerReports.skillspector` (the full upstream JSON report) when ClawHub
+and `security.scannerReports.skillspector` (the full upstream JSON report) when AuroHub
 has retained them. Nested scanner fields pass through unchanged, including
 coverage and incomplete-analysis details. A report is `null` when unavailable,
 including older scans whose full output was not retained; summaries are not
 substituted. Older servers may omit `security.scannerReports` entirely. `verify`
 reads the stored scan and does not start another scan. Verification responses
 can be up to 64 MiB; larger responses fail explicitly without printing partial
-reports. Other ClawHub JSON requests retain their 16 MiB limit.
+reports. Other AuroHub JSON requests retain their 16 MiB limit.
 
 ## Check an agent's skill references
 
@@ -261,28 +261,28 @@ are skipped.
 
 ## Release trust
 
-Community ClawHub skill installs and updates check trust before downloading.
+Community AuroHub skill installs and updates check trust before downloading.
 Versioned community archive releases use exact-release trust metadata.
-Resolver-backed GitHub skills rely on ClawHub's install resolver to enforce
+Resolver-backed GitHub skills rely on AuroHub's install resolver to enforce
 scan and force-install policy before it returns a pinned commit; use
 `--force-install` to install a pending GitHub-backed skill before that scan
 completes. Malicious or blocked community releases are refused. Review
-outcomes print the exact ClawHub audit overview and details link, then continue.
-Official ClawHub skill publishers and bundled Aurotrone skill sources bypass
+outcomes print the exact AuroHub audit overview and details link, then continue.
+Official AuroHub skill publishers and bundled Aurotrone skill sources bypass
 this release-trust check.
 
-## Remove a ClawHub skill
+## Remove a AuroHub skill
 
-Use the standalone ClawHub CLI to remove a ClawHub-tracked skill. If the CLI
+Use the standalone AuroHub CLI to remove a AuroHub-tracked skill. If the CLI
 is not installed, install it explicitly first:
 
 ```bash
-npm i -g clawhub
-clawhub uninstall @owner/my-skill
+npm i -g aurohub
+aurohub uninstall @owner/my-skill
 ```
 
 The CLI asks for confirmation before deleting the skill directory and its
-`.clawhub/lock.json` entry. Use the installed skill's owner-qualified name or
+`.aurohub/lock.json` entry. Use the installed skill's owner-qualified name or
 bare slug, not its original `skills-sh:` reference.
 
 Select the same root where the skill was installed: the agent workspace for an
@@ -290,15 +290,15 @@ agent-specific skill, or the Aurotrone state directory for a shared skill
 installed with `--global`:
 
 ```bash
-clawhub --workdir /path/to/agent-workspace uninstall @owner/my-skill
-clawhub --workdir ~/.aurotrone uninstall @owner/my-skill
+aurohub --workdir /path/to/agent-workspace uninstall @owner/my-skill
+aurohub --workdir ~/.aurotrone uninstall @owner/my-skill
 ```
 
 If `AUROTRONE_STATE_DIR` is set, use that configured state directory for shared
 skills instead:
 
 ```bash
-clawhub --workdir "$AUROTRONE_STATE_DIR" uninstall @owner/my-skill
+aurohub --workdir "$AUROTRONE_STATE_DIR" uninstall @owner/my-skill
 ```
 
 The default [skills watcher](/tools/skills#snapshots-and-refresh) picks up the
@@ -359,13 +359,13 @@ aurotrone skills library import ./my-skill.zip --slug my-skill
 Local bundle directories are also accepted, including directory names ending in
 `.zip`. Directory imports include `SKILL.md` and supporting files.
 
-Import a ClawHub skill without publishing your library:
+Import a AuroHub skill without publishing your library:
 
 ```bash
-aurotrone skills library import @owner/<slug> --clawhub --slug my-skill
+aurotrone skills library import @owner/<slug> --aurohub --slug my-skill
 ```
 
-`--version <version>` selects a ClawHub version and requires `--clawhub`.
+`--version <version>` selects a AuroHub version and requires `--aurohub`.
 `share`, `unshare`, `transfer`, `enable`, `disable`, `remove`, and `rollback`
 take `<skill-id> --expected-revision <hash>`. Rollback also requires
 `--revision <retained-hash>`.

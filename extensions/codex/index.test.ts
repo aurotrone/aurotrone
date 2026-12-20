@@ -51,7 +51,7 @@ const runCodexAppServerSideQuestionMock = vi.hoisted(() => vi.fn());
 const explicitAgentConfig = {
   agents: {
     ownership: "explicit",
-    entries: { main: {}, clawblocker: {}, blockdigest: {} },
+    entries: { main: {}, auroblocker: {}, blockdigest: {} },
   },
 } as OConfig;
 

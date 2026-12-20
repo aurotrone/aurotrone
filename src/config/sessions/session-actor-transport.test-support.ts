@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { vi } from "vitest";
 import type { SqliteWorkerCommand } from "../../infra/sqlite-worker-contract.js";
 import {

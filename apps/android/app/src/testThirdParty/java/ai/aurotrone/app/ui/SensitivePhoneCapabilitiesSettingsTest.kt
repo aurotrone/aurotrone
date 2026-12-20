@@ -13,7 +13,7 @@ import ai.o.app.accessibility.AccessibilityDevActivity
 import ai.o.app.accessibility.OAccessibilityService
 import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
@@ -162,7 +162,7 @@ class SensitivePhoneCapabilitiesSettingsTest {
         activity = requireNotNull(LocalActivity.current)
         val scale by model.appearanceTextScale.collectAsState()
         OTheme(textScale = scale) {
-          ClawDesignTheme {
+          AuroDesignTheme {
             FlavorPhoneCapabilitiesSettings(model)
           }
         }

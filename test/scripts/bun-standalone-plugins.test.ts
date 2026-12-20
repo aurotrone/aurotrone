@@ -41,7 +41,7 @@ function fixture() {
       );
       write(
         `${parent}/${dirName}/package.json`,
-        JSON.stringify({ name: `@o/${id}`, aurotrone: { extensions: ["./index.js"] } }),
+        JSON.stringify({ name: `@aurotrone/${id}`, aurotrone: { extensions: ["./index.js"] } }),
       );
       write(`${parent}/${dirName}/index.js`, `export const id = ${JSON.stringify(id)};`);
       write(`${parent}/${dirName}/assets/browser.js`, "browser asset");
@@ -165,7 +165,7 @@ describe("standalone plugin selection", () => {
         (candidate: Parameters<typeof resolveOfficialExternalPluginId>[0]) =>
           resolveOfficialExternalPluginId(candidate) === id,
       );
-      expect(resolveOfficialExternalPluginInstall(entry)?.npmSpec).toBe(`@o/${id}`);
+      expect(resolveOfficialExternalPluginInstall(entry)?.npmSpec).toBe(`@aurotrone/${id}`);
     }
   });
 

@@ -1,7 +1,7 @@
 import { createComponent, createSignal, flush } from "solid-js";
 import { expect, it, vi } from "vitest";
 import { mountSolid } from "../../../test-helpers/mount-solid.ts";
-import { selectWorkingClawSurprise } from "./chat-working-indicator-surprise.ts";
+import { selectWorkingAuroSurprise } from "./chat-working-indicator-surprise.ts";
 import { ChatWorkingIndicator } from "./chat-working-indicator.tsx";
 
 const bubbleSelector = ".chat-bubble.chat-reading-indicator";
@@ -32,19 +32,19 @@ function indicator(key: string, initial: Options = {}) {
 function surpriseKey(): string {
   for (let index = 0; index < 10_000; index++) {
     const key = `probe:${index}`;
-    if (selectWorkingClawSurprise(key)) {
+    if (selectWorkingAuroSurprise(key)) {
       return key;
     }
   }
   throw new Error("no surprising render key");
 }
 
-it("pops in for new work but continues a claw that another one just handed off", () => {
+it("pops in for new work but continues a auro that another one just handed off", () => {
   const now = vi.spyOn(performance, "now").mockReturnValue(10_000);
   const isContinued = (view: ReturnType<typeof indicator>) =>
     view.find(".chat-working-indicator")?.classList.contains("chat-working-indicator--continued");
-  const preview = indicator("handoff", { workingIndicator: "claw" });
-  expect(preview.find(".chat-reading-indicator svg .claw-icon__jaw")).not.toBeNull();
+  const preview = indicator("handoff", { workingIndicator: "auro" });
+  expect(preview.find(".chat-reading-indicator svg .auro-icon__jaw")).not.toBeNull();
   expect(isContinued(preview)).toBe(false);
   preview.unmount();
   now.mockReturnValue(10_200);
@@ -63,10 +63,10 @@ it("keeps status text visible when the working glyph is hidden", () => {
 });
 
 it.each<Options>([
-  { mascot: "claw", workingIndicator: "dots", workingPhrases: ["Building"] },
+  { mascot: "auro", workingIndicator: "dots", workingPhrases: ["Building"] },
   { mascot: "none", workingPhrases: ["Building"] },
   { waitingApproval: true },
-])("suppresses surprising claws for %j", (options) => {
+])("suppresses surprising auros for %j", (options) => {
   const { find } = indicator(surpriseKey(), options);
   const bubble = find(bubbleSelector);
   expect(

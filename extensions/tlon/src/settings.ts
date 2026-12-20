@@ -58,7 +58,7 @@ export type TlonSettingsStore = {
   pendingApprovals?: PendingApproval[];
 };
 
-const SETTINGS_DESK = "moltbot";
+const SETTINGS_DESK = "aurobot";
 const SETTINGS_BUCKET = "tlon";
 
 function parseJsonSetting(value: unknown): unknown {

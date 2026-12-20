@@ -49,7 +49,7 @@ export type AuthenticatedNodePairing = {
       approval: {
         approvedVia: "o-id-node";
         peerKey: string;
-        authority: { v: 2; clawId: string; generation: string; grantId: string };
+        authority: { v: 2; auroId: string; generation: string; grantId: string };
       };
     }
 );

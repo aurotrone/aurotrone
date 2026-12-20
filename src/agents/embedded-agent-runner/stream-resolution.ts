@@ -1,8 +1,8 @@
-import type { LlmRuntime } from "@o/ai";
-import { notifyLlmRequestActivity, onLlmRequestActivity } from "@o/ai/internal/runtime";
-import { createSystemPromptCacheBoundaryStripper } from "@o/ai/internal/shared";
-import { createBoundaryAwareStreamFnForModel, type TransportStream } from "@o/ai/transports";
-import { hasNonEmptyString as hasResolvedRuntimeApiKey } from "@o/normalization-core/string-coerce";
+import type { LlmRuntime } from "@aurotrone/ai";
+import { notifyLlmRequestActivity, onLlmRequestActivity } from "@aurotrone/ai/internal/runtime";
+import { createSystemPromptCacheBoundaryStripper } from "@aurotrone/ai/internal/shared";
+import { createBoundaryAwareStreamFnForModel, type TransportStream } from "@aurotrone/ai/transports";
+import { hasNonEmptyString as hasResolvedRuntimeApiKey } from "@aurotrone/normalization-core/string-coerce";
 import { getStreamLlmRuntime } from "../../llm/model-runtime-binding.js";
 import { admitProviderRateLimitStream } from "../../llm/provider-rate-limit-stream.js";
 import { getProviderRequestAuth } from "../../plugins/provider-auth-authority.js";

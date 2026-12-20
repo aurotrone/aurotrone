@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { isValidBase64 } from "@o/media-core/base64";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { isValidBase64 } from "@aurotrone/media-core/base64";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { AdmittedRunOperatorAuthority } from "../agents/admitted-run-context.js";
 import { resolveAgentWorkspaceDir } from "../agents/agent-scope.js";
 import { resolveAgentHarnessSelectionDecision } from "../agents/harness/selection-decision.js";

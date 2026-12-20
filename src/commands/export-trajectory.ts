@@ -1,8 +1,8 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { pathScope } from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { readNonBlankString, readStringValue } from "@o/normalization-core/string-coerce";
+import { pathScope } from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readNonBlankString, readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import {
   resolveAgentOperationAgentId,
   resolveConfiguredAgentId,

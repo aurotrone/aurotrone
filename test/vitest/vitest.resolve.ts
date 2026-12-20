@@ -48,63 +48,63 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/qa-channel/api.js",
+        find: "@aurotrone/qa-channel/api.js",
         replacement: path.join(repoRoot, "extensions", "qa-channel", "api.ts"),
       },
       {
-        find: "@o/discord/api.js",
+        find: "@aurotrone/discord/api.js",
         replacement: path.join(repoRoot, "extensions", "discord", "api.ts"),
       },
       {
-        find: "@o/matrix/test-api.js",
+        find: "@aurotrone/matrix/test-api.js",
         replacement: path.join(repoRoot, "extensions", "matrix", "test-api.ts"),
       },
       {
-        find: "@o/memory-core/api.js",
+        find: "@aurotrone/memory-core/api.js",
         replacement: path.join(repoRoot, "extensions", "memory-core", "api.ts"),
       },
       {
-        find: "@o/slack/api.js",
+        find: "@aurotrone/slack/api.js",
         replacement: path.join(repoRoot, "extensions", "slack", "api.ts"),
       },
       {
-        find: "@o/slack/test-api.js",
+        find: "@aurotrone/slack/test-api.js",
         replacement: path.join(repoRoot, "extensions", "slack", "test-api.ts"),
       },
       {
-        find: "@o/whatsapp/api.js",
+        find: "@aurotrone/whatsapp/api.js",
         replacement: path.join(repoRoot, "extensions", "whatsapp", "api.ts"),
       },
       {
-        find: "@o/gateway-client/browser",
+        find: "@aurotrone/gateway-client/browser",
         replacement: path.join(repoRoot, "packages", "gateway-client", "src", "browser.ts"),
       },
       {
-        find: "@o/gateway-client/readiness",
+        find: "@aurotrone/gateway-client/readiness",
         replacement: path.join(repoRoot, "packages", "gateway-client", "src", "readiness.ts"),
       },
       {
-        find: "@o/gateway-client/scope-upgrade",
+        find: "@aurotrone/gateway-client/scope-upgrade",
         replacement: path.join(repoRoot, "packages", "gateway-client", "src", "scope-upgrade.ts"),
       },
       {
-        find: "@o/gateway-client/timeouts",
+        find: "@aurotrone/gateway-client/timeouts",
         replacement: path.join(repoRoot, "packages", "gateway-client", "src", "timeouts.ts"),
       },
       {
-        find: "@o/gateway-client/websocket-data",
+        find: "@aurotrone/gateway-client/websocket-data",
         replacement: path.join(repoRoot, "packages", "gateway-client", "src", "websocket-data.ts"),
       },
       {
-        find: "@o/gateway-client",
+        find: "@aurotrone/gateway-client",
         replacement: path.join(repoRoot, "packages", "gateway-client", "src", "index.ts"),
       },
       {
-        find: "@o/gateway-protocol/client-info",
+        find: "@aurotrone/gateway-protocol/client-info",
         replacement: path.join(repoRoot, "packages", "gateway-protocol", "src", "client-info.ts"),
       },
       {
-        find: "@o/gateway-protocol/connect-error-details",
+        find: "@aurotrone/gateway-protocol/connect-error-details",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -114,11 +114,11 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/gateway-protocol/frame-guards",
+        find: "@aurotrone/gateway-protocol/frame-guards",
         replacement: path.join(repoRoot, "packages", "gateway-protocol", "src", "frame-guards.ts"),
       },
       {
-        find: "@o/gateway-protocol/gateway-error-details",
+        find: "@aurotrone/gateway-protocol/gateway-error-details",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -128,7 +128,7 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/gateway-protocol/restart-unavailable",
+        find: "@aurotrone/gateway-protocol/restart-unavailable",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -138,11 +138,11 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/gateway-protocol/schema",
+        find: "@aurotrone/gateway-protocol/schema",
         replacement: path.join(repoRoot, "packages", "gateway-protocol", "src", "schema.ts"),
       },
       {
-        find: "@o/gateway-protocol/session-row-deltas",
+        find: "@aurotrone/gateway-protocol/session-row-deltas",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -152,7 +152,7 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/gateway-protocol/startup-unavailable",
+        find: "@aurotrone/gateway-protocol/startup-unavailable",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -162,7 +162,7 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/gateway-protocol/system-agent-context",
+        find: "@aurotrone/gateway-protocol/system-agent-context",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -172,15 +172,15 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/gateway-protocol/version",
+        find: "@aurotrone/gateway-protocol/version",
         replacement: path.join(repoRoot, "packages", "gateway-protocol", "src", "version.ts"),
       },
       {
-        find: "@o/gateway-protocol",
+        find: "@aurotrone/gateway-protocol",
         replacement: path.join(repoRoot, "packages", "gateway-protocol", "src", "index.ts"),
       },
       {
-        find: "@o/ai/internal/model-request-body",
+        find: "@aurotrone/ai/internal/model-request-body",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -191,7 +191,7 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/ai/internal/session-resources",
+        find: "@aurotrone/ai/internal/session-resources",
         replacement: path.join(repoRoot, "packages", "ai", "src", "session-resources.ts"),
       },
       {
@@ -199,23 +199,23 @@ export function createVitestResolveConfig(repoRoot: string) {
         replacement: path.join(repoRoot, "packages", "ai", "src", "internal", "$1.ts"),
       },
       {
-        find: "@o/ai/diagnostics",
+        find: "@aurotrone/ai/diagnostics",
         replacement: path.join(repoRoot, "packages", "ai", "src", "utils", "diagnostics.ts"),
       },
       {
-        find: "@o/ai/event-stream",
+        find: "@aurotrone/ai/event-stream",
         replacement: path.join(repoRoot, "packages", "ai", "src", "utils", "event-stream.ts"),
       },
       {
-        find: "@o/ai/providers",
+        find: "@aurotrone/ai/providers",
         replacement: path.join(repoRoot, "packages", "ai", "src", "providers.ts"),
       },
       {
-        find: "@o/ai/types",
+        find: "@aurotrone/ai/types",
         replacement: path.join(repoRoot, "packages", "ai", "src", "types.ts"),
       },
       {
-        find: "@o/ai/validation",
+        find: "@aurotrone/ai/validation",
         replacement: path.join(repoRoot, "packages", "ai", "src", "validation.ts"),
       },
       {
@@ -223,29 +223,29 @@ export function createVitestResolveConfig(repoRoot: string) {
         replacement: path.join(repoRoot, "packages", "ai", "src", "$1.ts"),
       },
       {
-        find: "@o/ai",
+        find: "@aurotrone/ai",
         replacement: path.join(repoRoot, "packages", "ai", "src", "index.ts"),
       },
       {
-        find: "@o/llm-core/diagnostics",
+        find: "@aurotrone/llm-core/diagnostics",
         replacement: path.join(repoRoot, "packages", "llm-core", "src", "utils", "diagnostics.ts"),
       },
       {
-        find: "@o/llm-core/event-stream",
+        find: "@aurotrone/llm-core/event-stream",
         replacement: path.join(repoRoot, "packages", "llm-core", "src", "utils", "event-stream.ts"),
       },
       {
-        find: "@o/llm-core/validation",
+        find: "@aurotrone/llm-core/validation",
         replacement: path.join(repoRoot, "packages", "llm-core", "src", "validation.ts"),
       },
       sourcePackageAlias("llm-core", "types"),
       sourcePackageAlias("llm-core", "model-contracts/anthropic"),
       {
-        find: "@o/llm-core",
+        find: "@aurotrone/llm-core",
         replacement: path.join(repoRoot, "packages", "llm-core", "src", "index.ts"),
       },
       {
-        find: "@o/model-catalog-core/configured-model-refs",
+        find: "@aurotrone/model-catalog-core/configured-model-refs",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -255,7 +255,7 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/model-catalog-core/model-catalog-refs",
+        find: "@aurotrone/model-catalog-core/model-catalog-refs",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -265,7 +265,7 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/model-catalog-core/model-catalog-normalize",
+        find: "@aurotrone/model-catalog-core/model-catalog-normalize",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -277,7 +277,7 @@ export function createVitestResolveConfig(repoRoot: string) {
       sourcePackageAlias("model-catalog-core", "model-catalog-pricing"),
       sourcePackageAlias("model-catalog-core", "model-inference-capabilities"),
       {
-        find: "@o/model-catalog-core/model-catalog-types",
+        find: "@aurotrone/model-catalog-core/model-catalog-types",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -287,11 +287,11 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/model-catalog-core/provider-id",
+        find: "@aurotrone/model-catalog-core/provider-id",
         replacement: path.join(repoRoot, "packages", "model-catalog-core", "src", "provider-id.ts"),
       },
       {
-        find: "@o/model-catalog-core/provider-model-id-normalization",
+        find: "@aurotrone/model-catalog-core/provider-model-id-normalization",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -301,7 +301,7 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/model-catalog-core/provider-model-id-normalize",
+        find: "@aurotrone/model-catalog-core/provider-model-id-normalize",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -311,19 +311,19 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/model-catalog-core",
+        find: "@aurotrone/model-catalog-core",
         replacement: path.join(repoRoot, "packages", "model-catalog-core", "src", "index.ts"),
       },
       {
-        find: "@o/net-policy/ip",
+        find: "@aurotrone/net-policy/ip",
         replacement: path.join(repoRoot, "packages", "net-policy", "src", "ip.ts"),
       },
       {
-        find: "@o/net-policy/ipv4",
+        find: "@aurotrone/net-policy/ipv4",
         replacement: path.join(repoRoot, "packages", "net-policy", "src", "ipv4.ts"),
       },
       {
-        find: "@o/net-policy/redact-sensitive-url",
+        find: "@aurotrone/net-policy/redact-sensitive-url",
         replacement: path.join(
           repoRoot,
           "packages",
@@ -333,15 +333,15 @@ export function createVitestResolveConfig(repoRoot: string) {
         ),
       },
       {
-        find: "@o/net-policy/url-protocol",
+        find: "@aurotrone/net-policy/url-protocol",
         replacement: path.join(repoRoot, "packages", "net-policy", "src", "url-protocol.ts"),
       },
       {
-        find: "@o/net-policy/url-userinfo",
+        find: "@aurotrone/net-policy/url-userinfo",
         replacement: path.join(repoRoot, "packages", "net-policy", "src", "url-userinfo.ts"),
       },
       {
-        find: "@o/net-policy",
+        find: "@aurotrone/net-policy",
         replacement: path.join(repoRoot, "packages", "net-policy", "src", "index.ts"),
       },
       ...sourcePackageAliasesFromExports(
@@ -383,7 +383,7 @@ export function createVitestResolveConfig(repoRoot: string) {
         replacement: path.join(repoRoot, "src", "plugin-sdk", `${subpath}.ts`),
       })),
       ...pluginSdkSubpaths.map((subpath) => ({
-        find: `@o/plugin-sdk/${subpath}`,
+        find: `@aurotrone/plugin-sdk/${subpath}`,
         replacement: path.join(repoRoot, "packages", "plugin-sdk", "src", `${subpath}.ts`),
       })),
     ],

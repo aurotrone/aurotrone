@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 
 export function matchesExactOrPrefix(id: string, values: readonly string[]): boolean {
   const normalizedId = normalizeLowercaseStringOrEmpty(id);

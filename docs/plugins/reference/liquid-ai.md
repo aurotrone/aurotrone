@@ -14,8 +14,8 @@ Adds Liquid AI model provider support to O.
 
 ## Distribution
 
-- Package: `@o/liquid-ai-provider`
-- Install route: npm or ClawHub: `@o/liquid-ai-provider`
+- Package: `@aurotrone/liquid-ai-provider`
+- Install route: npm or AuroHub: `@aurotrone/liquid-ai-provider`
 
 ## Surface
 

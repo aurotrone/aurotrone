@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseGenerationModelRef } from "../../../packages/media-generation-core/src/model-ref.js";
 import { useAutoCleanupTempDirTracker } from "../../../test/helpers/temp-dir.js";
@@ -435,7 +435,7 @@ describe("action=list with a provider live catalog", () => {
 });
 
 it("lists live image modes as declared, even when capabilities imply generation", async () => {
-  const row = { kind: "image_generation", provider: "clawrouter", source: "live" } as const;
+  const row = { kind: "image_generation", provider: "aurorouter", source: "live" } as const;
   const capabilities: ImageGenerationProviderCapabilities = {
     generate: { maxCount: 2 },
     edit: { enabled: true, maxCount: 2 },
@@ -451,7 +451,7 @@ it("lists live image modes as declared, even when capabilities imply generation"
   const result = await createImageGenerateListActionResult({
     providers: [
       {
-        id: "clawrouter",
+        id: "aurorouter",
         capabilities: { generate: { maxCount: 10 }, edit: { enabled: true, maxCount: 10 } },
         isConfiguredAsync: async () => true,
         generateImage: vi.fn(),

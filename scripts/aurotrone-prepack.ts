@@ -77,16 +77,16 @@ export function collectSourcePackWorkspaceDependencyErrors(
   if (env[PREPARED_RELEASE_ENV]?.trim() === "1") {
     return [];
   }
-  const aiDependency = packageJson.dependencies?.["@o/ai"];
+  const aiDependency = packageJson.dependencies?.["@aurotrone/ai"];
   if (typeof aiDependency !== "string" || !aiDependency.trim().startsWith("workspace:")) {
     return [];
   }
-  if (ocmExternalizesWorkspacePackage("@o/ai", env)) {
+  if (ocmExternalizesWorkspacePackage("@aurotrone/ai", env)) {
     return [];
   }
   return [
-    `plain root packing cannot safely resolve @o/ai from ${aiDependency}: pnpm rewrites the workspace dependency to an exact version without bundling the package`,
-    `use \`${SELF_CONTAINED_SOURCE_PACK_COMMAND}\` for a self-contained source package; official npm release automation prepares and publishes @o/ai separately`,
+    `plain root packing cannot safely resolve @aurotrone/ai from ${aiDependency}: pnpm rewrites the workspace dependency to an exact version without bundling the package`,
+    `use \`${SELF_CONTAINED_SOURCE_PACK_COMMAND}\` for a self-contained source package; official npm release automation prepares and publishes @aurotrone/ai separately`,
   ];
 }
 

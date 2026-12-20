@@ -1,4 +1,4 @@
-import { FILE_TYPE_SNIFF_MAX_BYTES } from "@o/media-core/mime";
+import { FILE_TYPE_SNIFF_MAX_BYTES } from "@aurotrone/media-core/mime";
 import { afterEach, expect, it, vi } from "vitest";
 import { getAiTransportHost } from "../../packages/ai/src/host.js";
 import { convertMessages } from "../../packages/ai/src/openai-completions-messages.js";

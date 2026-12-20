@@ -1,5 +1,5 @@
 import { setImmediate as yieldToEventLoop } from "node:timers/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { getAsyncWorkSignal } from "../../../shared/async-work-scope.js";
 import { executeExistingOStateRead } from "../../../state/o-state-db-readonly.js";
 import type { OStateWorkerContext } from "../../../state/o-state-worker-context.types.js";

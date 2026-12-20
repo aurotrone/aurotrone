@@ -160,7 +160,7 @@ function writeWorkspacePackageExports(
     path.join(root, "packages", packageDir, "package.json"),
     JSON.stringify(
       {
-        name: `@o/${packageDir}`,
+        name: `@aurotrone/${packageDir}`,
         exports: Object.fromEntries(
           subpaths.map((subpath) => {
             const exportKey = subpath ? `./${subpath}` : ".";
@@ -187,7 +187,7 @@ function writeWorkspaceAliasFixtures(root: string, fixtures: readonly WorkspaceA
     const slash = specifier.indexOf("/");
     const packageDir = slash < 0 ? specifier : specifier.slice(0, slash);
     const entryStem = sourceStem ?? (slash < 0 ? "index" : specifier.slice(slash + 1));
-    const alias = `@o/${specifier}`;
+    const alias = `@aurotrone/${specifier}`;
     const files = writeWorkspacePackageEntry({
       root,
       packageDir,
@@ -258,7 +258,7 @@ function createBundledPluginPackagePublicSurfaceAliasFixture() {
   mkdirSafeDir(distExtensionRoot);
   writeFile(
     path.join(extensionRoot, "package.json"),
-    JSON.stringify({ name: "@o/slack", type: "module" }, null, 2),
+    JSON.stringify({ name: "@aurotrone/slack", type: "module" }, null, 2),
   );
   const sourceApiPath = path.join(extensionRoot, "api.ts");
   const sourceRuntimeApiPath = path.join(extensionRoot, "runtime-api.ts");
@@ -360,13 +360,13 @@ function expectPluginSdkAliasTargets(
     );
     expectAliasTarget(
       aliases,
-      "@o/plugin-sdk/channel-runtime-context",
+      "@aurotrone/plugin-sdk/channel-runtime-context",
       params.channelRuntimePath,
     );
   }
   if (params.pluginEntryPath) {
     expectAliasTarget(aliases, "o/plugin-sdk/plugin-entry", params.pluginEntryPath);
-    expectAliasTarget(aliases, "@o/plugin-sdk/plugin-entry", params.pluginEntryPath);
+    expectAliasTarget(aliases, "@aurotrone/plugin-sdk/plugin-entry", params.pluginEntryPath);
   }
 }
 
@@ -610,17 +610,17 @@ describe("plugin sdk alias helpers", () => {
     const dist = writePluginEntry(fixture.root, bundledDistPluginFile("codex", "index.js"));
     const installed = writeInstalledPluginEntry({
       installRoot: path.join(makeTempDir(), ".aurotrone/npm"),
-      packageName: "@o/codex",
+      packageName: "@aurotrone/codex",
     });
     const installedOther = writeInstalledPluginEntry({
       installRoot: path.join(makeTempDir(), ".aurotrone/npm"),
-      packageName: "@o/demo",
+      packageName: "@aurotrone/demo",
     });
     const shadowRoot = path.join(makeTempDir(), ".aurotrone/extensions/codex-shadow");
     const shadow = writePluginEntry(shadowRoot, "dist/index.js");
     writeFile(
       path.join(shadowRoot, "package.json"),
-      JSON.stringify({ name: "@o/codex", type: "module" }),
+      JSON.stringify({ name: "@aurotrone/codex", type: "module" }),
     );
     const aliases = withEnv(
       { AUROTRONE_ENABLE_PRIVATE_QA_CLI: undefined, NODE_ENV: undefined },
@@ -711,12 +711,12 @@ describe("plugin sdk alias helpers", () => {
     const { packageRoot: installedOllamaRoot, pluginEntry: installedOllamaEntry } =
       writeInstalledPluginEntry({
         installRoot: path.join(makeTempDir(), ".aurotrone/npm"),
-        packageName: "@o/ollama",
+        packageName: "@aurotrone/ollama",
       });
     const { packageRoot: installedLlamaRoot, pluginEntry: installedLlamaEntry } =
       writeInstalledPluginEntry({
         installRoot: path.join(makeTempDir(), ".aurotrone/npm"),
-        packageName: "@o/llama-cpp-provider",
+        packageName: "@aurotrone/llama-cpp-provider",
       });
 
     for (const owner of owners.filter(({ resolution }) => resolution === undefined)) {
@@ -837,7 +837,7 @@ describe("plugin sdk alias helpers", () => {
       writeFile(
         manifest,
         JSON.stringify({
-          name: "@o/llm-core",
+          name: "@aurotrone/llm-core",
           type: "module",
           exports: {
             ".": {
@@ -884,9 +884,9 @@ describe("plugin sdk alias helpers", () => {
       }
       const missingAlias =
         layout === "missing-diagnostics"
-          ? "@o/llm-core/diagnostics"
+          ? "@aurotrone/llm-core/diagnostics"
           : layout === "missing-model-contract"
-            ? "@o/llm-core/model-contracts/anthropic"
+            ? "@aurotrone/llm-core/model-contracts/anthropic"
             : undefined;
       for (const entry of workspace) {
         if (layout === "dist-only" || entry.alias === missingAlias) {
@@ -914,8 +914,8 @@ describe("plugin sdk alias helpers", () => {
         }
         expect(prepared.getAliasMap()[entry.alias], entry.alias).toBe(target);
       }
-      expect(prepared.resolveAlias("@o/llm-core/internal")).toBeUndefined();
-      expect(prepared.getAliasMap()["@o/llm-core/internal"]).toBeUndefined();
+      expect(prepared.resolveAlias("@aurotrone/llm-core/internal")).toBeUndefined();
+      expect(prepared.getAliasMap()["@aurotrone/llm-core/internal"]).toBeUndefined();
     },
   );
 
@@ -939,9 +939,9 @@ describe("plugin sdk alias helpers", () => {
 
     const aliases = withCwd(staleCheckout.root, () => aliasesForSource(sourcePluginEntry, "dist"));
 
-    expectAliasTarget(aliases, "@o/acp-core/runtime/errors", acpRuntimeErrors);
-    expectAliasTarget(aliases, "@o/normalization-core/agent-id", normalizationAgentId);
-    expectAliasTarget(aliases, "@o/media-core/attachment-classify", mediaAttachmentClassify);
+    expectAliasTarget(aliases, "@aurotrone/acp-core/runtime/errors", acpRuntimeErrors);
+    expectAliasTarget(aliases, "@aurotrone/normalization-core/agent-id", normalizationAgentId);
+    expectAliasTarget(aliases, "@aurotrone/media-core/attachment-classify", mediaAttachmentClassify);
   });
 
   it.each(["src", "dist", "private-qa"] as const)(
@@ -961,21 +961,21 @@ describe("plugin sdk alias helpers", () => {
           buildPluginLoaderAliasMap(entry, undefined, undefined, mode === "dist" ? "dist" : "auto"),
       );
       if (mode === "private-qa") {
-        expectAliasTarget(aliases, "@o/slack/test-api.js", fixture.sourceTestApiPath);
+        expectAliasTarget(aliases, "@aurotrone/slack/test-api.js", fixture.sourceTestApiPath);
       } else {
         expectAliasTarget(
           aliases,
-          "@o/slack/api.js",
+          "@aurotrone/slack/api.js",
           mode === "src" ? fixture.sourceApiPath : fixture.distApiPath,
         );
         expectAliasTarget(
           aliases,
-          "@o/slack/runtime-api.js",
+          "@aurotrone/slack/runtime-api.js",
           mode === "src" ? fixture.sourceRuntimeApiPath : fixture.distRuntimeApiPath,
         );
         if (mode === "src") {
-          expect(aliases["@o/slack/test-api.js"]).toBeUndefined();
-          expect(aliases["@o/slack/internal.js"]).toBeUndefined();
+          expect(aliases["@aurotrone/slack/test-api.js"]).toBeUndefined();
+          expect(aliases["@aurotrone/slack/internal.js"]).toBeUndefined();
         }
       }
     },
@@ -1061,7 +1061,7 @@ describe("plugin sdk alias helpers", () => {
         devSourceRoot: mode === "development" ? sibling.root : null,
         pluginSdkResolution: preference,
       });
-      for (const prefix of ["o/plugin-sdk", "@o/plugin-sdk"]) {
+      for (const prefix of ["o/plugin-sdk", "@aurotrone/plugin-sdk"]) {
         const specifier = `${prefix}/plugin-state-store-runtime`;
         const target = prepared.resolveAlias(specifier);
         expect(fs.realpathSync(target ?? "")).toBe(
@@ -1249,7 +1249,7 @@ describe("plugin sdk alias helpers", () => {
     writeFile(sourceLoaderBaseFile, "export {};\n");
     writeFile(
       path.join(copiedSourceDir, "channel.runtime.ts"),
-      `import { resolveOutboundSendDep } from "@o/plugin-sdk/channel-outbound";
+      `import { resolveOutboundSendDep } from "@aurotrone/plugin-sdk/channel-outbound";
 
 export const syntheticRuntimeMarker = {
   resolveOutboundSendDep,
@@ -1284,7 +1284,7 @@ export const syntheticRuntimeMarker = {
     const withAlias = createJiti(sourceLoaderBaseUrl, {
       ...buildPluginLoaderJitiOptions({
         "o/plugin-sdk/channel-outbound": copiedChannelRuntimeShim,
-        "@o/plugin-sdk/channel-outbound": copiedChannelRuntimeShim,
+        "@aurotrone/plugin-sdk/channel-outbound": copiedChannelRuntimeShim,
       }),
       tryNative: false,
     });

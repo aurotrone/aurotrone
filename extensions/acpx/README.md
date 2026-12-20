@@ -1,4 +1,4 @@
-# @o/acpx
+# @aurotrone/acpx
 
 Official ACP runtime backend for O.
 
@@ -7,7 +7,7 @@ ACPx lets Aurotrone run external coding harnesses through the Agent Client Proto
 ## Install
 
 ```bash
-aurotrone plugins install @o/acpx
+aurotrone plugins install @aurotrone/acpx
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -115,5 +115,5 @@ Use the ACP docs for harness-specific setup, permission modes, and model/runtime
 ## Package
 
 - Plugin id: `acpx`
-- Package: `@o/acpx`
+- Package: `@aurotrone/acpx`
 - Minimum Aurotrone host: `2026.4.25`

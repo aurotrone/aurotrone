@@ -4,7 +4,7 @@ import ai.o.app.chat.ChatSessionEntry
 import ai.o.app.chat.ChatTranscriptAnchorState
 import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.nativeStringResource
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -36,7 +36,7 @@ private data class TurnRecapWatch(
   /** False until a session row was observed; without a baseline, a later terminal is ambiguous. */
   var baselineKnown: Boolean,
   var baselineEndedAt: Long?,
-  /** A stamp changed while the claw was still up, so later stamps cannot be attributed safely. */
+  /** A stamp changed while the auro was still up, so later stamps cannot be attributed safely. */
   var absorbedTerminal: Boolean,
   /** First idle render after the indicator cleared; canceled queued sends must expire promptly. */
   var settleStartedAt: Long?,
@@ -173,7 +173,7 @@ internal fun ChatTurnRecapRow(recap: TurnRecap) {
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(7.dp),
   ) {
-    WorkingClawIcon(runKey = "turn-recap", color = ClawTheme.colors.primary, parked = true)
+    WorkingAuroIcon(runKey = "turn-recap", color = AuroTheme.colors.primary, parked = true)
     FlowRow(
       modifier = Modifier.weight(1f),
       horizontalArrangement = Arrangement.spacedBy(7.dp),
@@ -182,16 +182,16 @@ internal fun ChatTurnRecapRow(recap: TurnRecap) {
     ) {
       Text(
         text = nativeStringResource("Done in \$duration", duration),
-        style = ClawTheme.type.caption,
-        color = ClawTheme.colors.textMuted,
+        style = AuroTheme.type.caption,
+        color = AuroTheme.colors.textMuted,
       )
       tokens?.let {
         Row(
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
-          Text(text = nativeStringResource("·"), style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle)
-          Text(text = it, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+          Text(text = nativeStringResource("·"), style = AuroTheme.type.caption, color = AuroTheme.colors.textSubtle)
+          Text(text = it, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
         }
       }
     }

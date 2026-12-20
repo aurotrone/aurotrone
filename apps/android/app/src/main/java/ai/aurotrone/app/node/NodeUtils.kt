@@ -95,7 +95,7 @@ fun resolveProfileAccentArgb(entries: JsonObject?): Long? {
 
 fun resolveGatewayThemeFamily(config: JsonObject?): AppearanceThemeFamily {
   val raw = gatewayUiPrefs(config)?.get("theme").asStringOrNull()
-  return AppearanceThemeFamily.entries.firstOrNull { it.rawValue == raw } ?: AppearanceThemeFamily.Claw
+  return AppearanceThemeFamily.entries.firstOrNull { it.rawValue == raw } ?: AppearanceThemeFamily.Auro
 }
 
 fun resolveGatewayThemeMode(config: JsonObject?): AppearanceThemeMode {

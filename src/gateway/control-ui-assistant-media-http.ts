@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
-import { kindFromMime } from "@o/media-core/mime";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { kindFromMime } from "@aurotrone/media-core/mime";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { CHAT_PENDING_INPUT_MESSAGE_PREFIX } from "../../packages/gateway-protocol/src/schema/chat-history-constants.js";
 import { extractCanvasShortcodes } from "../chat/canvas-render.js";
 import { isPendingInputVisibleToProfile } from "../config/sessions/session-pending-input-audience.js";

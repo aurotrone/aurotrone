@@ -11,8 +11,8 @@ import {
   parseIpAddressOrCidr,
   parseNormalizedIpAddress,
   type ParsedIpAddress,
-} from "@o/net-policy/ip";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/net-policy/ip";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { parseHostForAddressChecks } from "../../packages/gateway-client/src/client-address-utils.js";
 import type { GatewayBindMode } from "../config/types.gateway.js";
 import { isContainerEnvironment } from "../infra/container-environment.js";

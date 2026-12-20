@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { PluginsInstallParams } from "../../packages/gateway-protocol/src/schema/plugins.js";
 import { resolveArchiveKind } from "../infra/archive.js";
-import { isDefaultClawHubBaseUrl } from "../infra/clawhub-client.js";
-import { normalizeClawHubSha256Integrity } from "../infra/clawhub-integrity.js";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { isDefaultAuroHubBaseUrl } from "../infra/aurohub-client.js";
+import { normalizeAuroHubSha256Integrity } from "../infra/aurohub-integrity.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { resolveUserFilesystemPath } from "../infra/home-dir.js";
 import { looksLikeLocalInstallSpec } from "../infra/install-spec.js";
@@ -16,10 +16,10 @@ import { isBundledPluginInsideDevSourceRoot } from "./dev-source-root.js";
 import { parseGitPluginSpec } from "./git-source-spec.js";
 import {
   resolveOTrustedNpmPackageInstall,
-  type NonClawHubInstallSourceClass,
+  type NonAuroHubInstallSourceClass,
 } from "./install-provenance.js";
 import {
-  parseDefaultClawHubPluginSpec,
+  parseDefaultAuroHubPluginSpec,
   shouldCheckLocalPluginInstallPath,
   isBareNpmPackageName,
   resolveBundledInstallPlanBeforeNpm,
@@ -74,13 +74,13 @@ type PluginInstallSourcePlan =
       request: PluginsInstallParams;
       warning?: string;
       localPath?: string;
-      acknowledgement?: { sourceClass: NonClawHubInstallSourceClass; spec: string };
+      acknowledgement?: { sourceClass: NonAuroHubInstallSourceClass; spec: string };
     };
 
 function sourcePlan(
   request: PluginsInstallParams,
   raw: string,
-  sourceClass?: NonClawHubInstallSourceClass,
+  sourceClass?: NonAuroHubInstallSourceClass,
   metadata: { warning?: string; localPath?: string } = {},
 ): PluginInstallSourcePlan {
   return {
@@ -161,22 +161,22 @@ export function resolvePluginInstallSourcePlan(params: {
         )
       : { ok: false, error: `unsupported git: plugin spec: ${params.raw}` };
   }
-  function planClawHub(parsed: ReturnType<typeof parseClawHubPluginSpec>): PluginInstallSourcePlan {
+  function planAuroHub(parsed: ReturnType<typeof parseAuroHubPluginSpec>): PluginInstallSourcePlan {
     return parsed
       ? sourcePlan(
           {
-            source: "clawhub",
+            source: "aurohub",
             packageName: parsed.name,
             version: parsed.version,
             mode: params.mode,
           },
           params.raw,
         )
-      : { ok: false, error: `Unsupported ClawHub plugin spec: ${params.raw}` };
+      : { ok: false, error: `Unsupported AuroHub plugin spec: ${params.raw}` };
   }
-  const clawhubPrefix = params.raw.trim().toLowerCase().startsWith("clawhub:");
-  if (clawhubPrefix) {
-    return planClawHub(parseClawHubPluginSpec(params.raw));
+  const aurohubPrefix = params.raw.trim().toLowerCase().startsWith("aurohub:");
+  if (aurohubPrefix) {
+    return planAuroHub(parseAuroHubPluginSpec(params.raw));
   }
   const explicitNpm = parseNpmPrefixSpec(params.raw);
   if (explicitNpm !== null && !explicitNpm) {
@@ -230,7 +230,7 @@ export function resolvePluginInstallSourcePlan(params: {
     );
   }
   if (explicitNpm === null) {
-    return planClawHub(parseDefaultClawHubPluginSpec(params.raw));
+    return planAuroHub(parseDefaultAuroHubPluginSpec(params.raw));
   }
   const trusted = resolveOTrustedNpmPackageInstall(explicitNpm);
   return sourcePlan(
@@ -289,14 +289,14 @@ function resolveDeclaredOfficialPluginId(
   );
 }
 
-function resolveOfficialEntryByClawHubPackage(
+function resolveOfficialEntryByAuroHubPackage(
   entries: readonly OfficialExternalPluginCatalogEntry[],
   packageName: string,
 ): OfficialExternalPluginCatalogEntry | undefined {
   return entries.find((entry) =>
     resolveOfficialExternalPluginInstallSources(entry).some(
       (source) =>
-        source.source === "clawhub" && parseClawHubPluginSpec(source.spec)?.name === packageName,
+        source.source === "aurohub" && parseAuroHubPluginSpec(source.spec)?.name === packageName,
     ),
   );
 }
@@ -304,7 +304,7 @@ function resolveOfficialEntryByClawHubPackage(
 export function resolveManagedPluginInstallRequest(
   request: PluginsInstallParams,
   officialEntries: readonly OfficialExternalPluginCatalogEntry[],
-  clawhubUrl: string,
+  aurohubUrl: string,
 ): ManagedPluginSourceInstallRequest {
   const mode = request.mode ?? "install";
   switch (request.source) {
@@ -343,7 +343,7 @@ export function resolveManagedPluginInstallRequest(
       }
       return {
         source: "official",
-        clawhubUrl,
+        aurohubUrl,
         spec: primary.spec,
         installSources,
         expectedPluginId: resolveDeclaredOfficialPluginId(entry),
@@ -351,34 +351,34 @@ export function resolveManagedPluginInstallRequest(
         ...(request.pin ? { pin: true } : {}),
       };
     }
-    case "clawhub": {
+    case "aurohub": {
       const packageName = request.packageName.trim();
-      const useOfficialCatalog = isDefaultClawHubBaseUrl(clawhubUrl);
+      const useOfficialCatalog = isDefaultAuroHubBaseUrl(aurohubUrl);
       const official = useOfficialCatalog
-        ? resolveOfficialEntryByClawHubPackage(
+        ? resolveOfficialEntryByAuroHubPackage(
             [...listOfficialExternalPluginCatalogEntries(), ...officialEntries],
             packageName,
           )
         : undefined;
       const expectedPluginId = official ? resolveDeclaredOfficialPluginId(official) : undefined;
       const hostedOfficial = useOfficialCatalog
-        ? resolveOfficialEntryByClawHubPackage(officialEntries, packageName)
+        ? resolveOfficialEntryByAuroHubPackage(officialEntries, packageName)
         : undefined;
       const hostedSource = hostedOfficial
         ? resolveOfficialExternalPluginInstallSources(hostedOfficial).find(
-            (source) => source.source === "clawhub",
+            (source) => source.source === "aurohub",
           )
         : undefined;
-      const hostedClawHub = parseClawHubPluginSpec(hostedSource?.spec ?? "");
+      const hostedAuroHub = parseAuroHubPluginSpec(hostedSource?.spec ?? "");
       const requestMatchesHostedCandidate =
-        !request.version || request.version === hostedClawHub?.version;
-      const version = request.version ?? hostedClawHub?.version;
+        !request.version || request.version === hostedAuroHub?.version;
+      const version = request.version ?? hostedAuroHub?.version;
       const expectedIntegrity = requestMatchesHostedCandidate
         ? hostedSource?.expectedIntegrity
         : undefined;
-      const parsed = parseClawHubPluginSpec(`clawhub:${packageName}`);
+      const parsed = parseAuroHubPluginSpec(`aurohub:${packageName}`);
       if (!parsed || parsed.version) {
-        throw new ManagedPluginLifecycleError(`invalid ClawHub package name: ${packageName}`);
+        throw new ManagedPluginLifecycleError(`invalid AuroHub package name: ${packageName}`);
       }
 
       if (
@@ -393,18 +393,18 @@ export function resolveManagedPluginInstallRequest(
       if (
         expectedIntegrity &&
         request.expectedIntegrity &&
-        expectedIntegrity !== normalizeClawHubSha256Integrity(request.expectedIntegrity)
+        expectedIntegrity !== normalizeAuroHubSha256Integrity(request.expectedIntegrity)
       ) {
         throw new ManagedPluginLifecycleError(
           "Requested artifact integrity differs from the official catalog.",
         );
       }
       return {
-        source: "clawhub",
-        clawhubUrl,
-        spec: `clawhub:${packageName}${version ? `@${version}` : ""}`,
+        source: "aurohub",
+        aurohubUrl,
+        spec: `aurohub:${packageName}${version ? `@${version}` : ""}`,
         ...(!request.version && !request.expectedIntegrity
-          ? { recordSpec: `clawhub:${packageName}` }
+          ? { recordSpec: `aurohub:${packageName}` }
           : {}),
         mode,
         ...(official ? { trustedSourceLinkedOfficialInstall: true } : {}),

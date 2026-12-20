@@ -5,8 +5,8 @@ import path from "node:path";
 import {
   clampPositiveTimerTimeoutMs,
   resolvePositiveTimerTimeoutMs,
-} from "@o/normalization-core/number-coercion";
-import { racePromiseWithAbortSignal, sleepWithAbort } from "@o/retry";
+} from "@aurotrone/normalization-core/number-coercion";
+import { racePromiseWithAbortSignal, sleepWithAbort } from "@aurotrone/retry";
 import { omitNullRequestHeaders } from "../../packages/llm-core/src/utils/request-headers.js";
 import type { ModelProviderLocalServiceConfig } from "../config/types.models.js";
 import type { OConfig } from "../config/types.o.js";

@@ -22,8 +22,8 @@ struct ChatPluginListing: Decodable {
 
                 func params(version: String?) -> [String: AnyCodable]? {
                     switch self.source {
-                    case "clawhub":
-                        ChatPluginListing.clawHubParams(packageName: self.packageName, version: version)
+                    case "aurohub":
+                        ChatPluginListing.auroHubParams(packageName: self.packageName, version: version)
                     case "official" where self.pluginId?.isEmpty == false:
                         ["source": AnyCodable(self.source), "pluginId": AnyCodable(self.pluginId)]
                     default: nil
@@ -78,13 +78,13 @@ struct ChatPluginListing: Decodable {
         else { return nil }
         let version = self.detail.selectedRelease?.version?.trimmedNonEmpty
         if let install = self.plugin.local.install { return install.params(version: version) }
-        return Self.clawHubParams(packageName: self.detail.packageName, version: version)
+        return Self.auroHubParams(packageName: self.detail.packageName, version: version)
     }
 
     /// The exact package the admin inspected, pinned to the release the listing showed.
-    static func clawHubParams(packageName: String?, version: String?) -> [String: AnyCodable]? {
+    static func auroHubParams(packageName: String?, version: String?) -> [String: AnyCodable]? {
         guard let name = packageName?.trimmedNonEmpty else { return nil }
-        var params = ["source": AnyCodable("clawhub"), "packageName": AnyCodable(name)]
+        var params = ["source": AnyCodable("aurohub"), "packageName": AnyCodable(name)]
         if let version { params["version"] = AnyCodable(version) }
         return params
     }

@@ -2,7 +2,7 @@ import type {
   EnvironmentSummary,
   EnvironmentsListResult,
   SystemInfoResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import type { NodeListNode } from "../../../../src/shared/node-list-types.js";
 import type { GatewaySessionRow } from "../../api/types.ts";
 import type { ApplicationGateway } from "../../app/gateway.ts";

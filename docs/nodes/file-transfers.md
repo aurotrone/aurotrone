@@ -315,7 +315,7 @@ route's request-size limit.
 
 ### Workspace Skill installation
 
-A paired workspace uses the normal Skill installers, including ClawHub update
+A paired workspace uses the normal Skill installers, including AuroHub update
 and removal. The Gateway keeps installation policy; the node keeps installed
 files.
 
@@ -323,7 +323,7 @@ Allow `workspace.skills` and `file.create`, read access to the workspace, and
 write access to these paths (replace `/workspace` with the configured root):
 
 - `/workspace/skills` and `/workspace/skills/**`, including native replacement staging.
-- `/workspace/.clawhub/lock.json` and `/workspace/.clawdhub/lock.json` for installation tracking and its compatibility checks.
+- `/workspace/.aurohub/lock.json` and `/workspace/.aurodhub/lock.json` for installation tracking and its compatibility checks.
 - `/workspace/.aurotrone/skill-installs/**` for temporary source uploads.
 
 Source archives keep the file plugin's archive and extraction limits; links and

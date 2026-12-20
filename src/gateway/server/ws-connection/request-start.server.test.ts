@@ -3,7 +3,7 @@ import { on, once } from "node:events";
 import type { IncomingMessage } from "node:http";
 import { performance } from "node:perf_hooks";
 import { constants as zlibConstants, deflateRawSync } from "node:zlib";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ClientOptions } from "ws";
 import {

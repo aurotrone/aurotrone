@@ -54,8 +54,8 @@ read_when:
 
   </Accordion>
 
-  <Accordion title="Are ClawHub skills and third-party plugins safe to install?">
-    Treat third-party skills and plugins as code you are choosing to trust. ClawHub skill pages expose scan state before install, but scans are not a complete security boundary. Aurotrone does not run built-in local dangerous-code blocking during plugin/skill install or update; use operator-owned `security.installPolicy` for local allow/warn/block decisions.
+  <Accordion title="Are AuroHub skills and third-party plugins safe to install?">
+    Treat third-party skills and plugins as code you are choosing to trust. AuroHub skill pages expose scan state before install, but scans are not a complete security boundary. Aurotrone does not run built-in local dangerous-code blocking during plugin/skill install or update; use operator-owned `security.installPolicy` for local allow/warn/block decisions.
 
     Safer pattern: prefer trusted authors and pinned versions, read the skill/plugin before enabling it, keep plugin/skill allowlists narrow, run untrusted-input workflows in a sandbox with minimal tools, and avoid giving third-party code broad filesystem, exec, browser, or secret access.
 

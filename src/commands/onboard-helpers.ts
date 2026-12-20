@@ -2,15 +2,15 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { inspect } from "node:util";
 import { cancel, type CANCEL_SYMBOL } from "@clack/prompts";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { stylePromptTitle } from "../../packages/terminal-core/src/prompt-style.js";
 import { terminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { resolveAgentEffectiveModelPrimary, resolveDefaultAgentId } from "../agents/agent-scope.js";
 import type { WorkspaceStateGuard } from "../agents/workspace-state-store.worker-contract.js";
 import { DEFAULT_AGENT_WORKSPACE_DIR, ensureAgentWorkspace } from "../agents/workspace.js";
-import { printClawBanner } from "../cli/claw-banner.js";
+import { printAuroBanner } from "../cli/auro-banner.js";
 import { readSourceConfigBestEffort } from "../config/config.js";
 import { resolveAgentModelPrimaryValue } from "../config/model-input.js";
 import { resolveConfigPath, resolveStateDir } from "../config/paths.js";
@@ -139,7 +139,7 @@ export function validateGatewayPasswordInput(value: unknown): string | undefined
 }
 
 export async function printWizardHeader(runtime: RuntimeEnv): Promise<void> {
-  await printClawBanner(runtime);
+  await printAuroBanner(runtime);
 }
 
 export function applyWizardMetadata(

@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { beforeEach, expect, it } from "vitest";
 import { applyMergePatch } from "../../../src/config/merge-patch.ts";
 import { loadPluginManifest, PLUGIN_MANIFEST_FILENAME } from "../../../src/plugins/manifest.ts";
@@ -434,7 +434,7 @@ suite.define(() => {
                     ...workboard,
                     id: manifest.id,
                     name,
-                    packageName: `@o/${manifest.id}`,
+                    packageName: `@aurotrone/${manifest.id}`,
                     description: `${name} web tools.`,
                     origin: "bundled",
                   },
@@ -444,7 +444,7 @@ suite.define(() => {
                 ...inspection,
                 catalog: undefined,
                 components: undefined,
-                source: { kind: "npm", packageName: `@o/${manifest.id}` },
+                source: { kind: "npm", packageName: `@aurotrone/${manifest.id}` },
                 plugin: { ...inspection.plugin, id: manifest.id, name, origin: "bundled" },
               },
               "config.get": {
@@ -619,12 +619,12 @@ suite.define(() => {
         .getByRole("paragraph")
         .and(page.getByText("Plan and track agent-owned work.", { exact: true }));
       await overviewSummary.waitFor();
-      expect(await page.getByRole("link", { name: "View on ClawHub", exact: true }).count()).toBe(
+      expect(await page.getByRole("link", { name: "View on AuroHub", exact: true }).count()).toBe(
         0,
       );
       const securityAudit = page.getByRole("link", { name: /Security audit/iu });
       expect(await securityAudit.getAttribute("href")).toBe(
-        "https://clawhub.ai/o/plugins/workboard/security-audit",
+        "https://aurohub.ai/o/plugins/workboard/security-audit",
       );
       await page.getByText("Clean", { exact: true }).waitFor();
       expect(await page.getByRole("tab").count()).toBe(0);

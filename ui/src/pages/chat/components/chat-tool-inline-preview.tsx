@@ -1,5 +1,5 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { createMemo, Show } from "solid-js";
 import { registerChatToolContentEnglish } from "../../../i18n/locales/en-chat-tool-content.ts";
 import { resolveToolCallInput } from "../../../lib/chat/tool-call-input.ts";

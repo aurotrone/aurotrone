@@ -14,7 +14,7 @@ Inference Providers and optional Hub tools for models, datasets, Spaces, and pap
 
 ## Distribution
 
-- Package: `@o/huggingface-provider`
+- Package: `@aurotrone/huggingface-provider`
 - Install route: included in Aurotrone
 
 ## Surface

@@ -4,7 +4,7 @@ import { Session } from "node:inspector/promises";
 import { loadavg } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import type { WorkerLifecycle } from "@o/worker-runtime/lifecycle";
+import type { WorkerLifecycle } from "@aurotrone/worker-runtime/lifecycle";
 import { createCpuTrackedWorker, getTrackedWorkerCpuSources } from "../../src/infra/worker-cpu.ts";
 import {
   closeDefaultRetainedNativeWorkerSource,

@@ -1,5 +1,5 @@
-import { formatErrorMessage as formatErrorWithRedactor } from "@o/normalization-core/error-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { formatErrorMessage as formatErrorWithRedactor } from "@aurotrone/normalization-core/error-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   hasOutboundReplyContent,
   isFastModeAutoProgressPayload,

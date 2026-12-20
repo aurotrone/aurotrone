@@ -2,7 +2,7 @@ import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import * as directoryDurability from "@o/fs-safe/durability";
+import * as directoryDurability from "@aurotrone/fs-safe/durability";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { mockLargeDirectoryId } from "../../test/helpers/fs-large-directory-id.js";
 import { createDeferred } from "../../test/helpers/promise.js";
@@ -49,8 +49,8 @@ const durabilityTestState = vi.hoisted(() => ({
     | undefined,
 }));
 
-vi.mock("@o/fs-safe/durability", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/durability")>();
+vi.mock("@aurotrone/fs-safe/durability", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/durability")>();
   return {
     ...actual,
     pinDirectory: async (...args: Parameters<typeof actual.pinDirectory>) => {

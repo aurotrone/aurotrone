@@ -1,8 +1,8 @@
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { root } from "@o/fs-safe";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { root } from "@aurotrone/fs-safe";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { WORKSPACE_DOCTOR_CLAIM_SUFFIX } from "../agents/workspace-legacy-state.js";
 import type { WorkspaceStateIdentity } from "../agents/workspace-state-identity.js";
 import {

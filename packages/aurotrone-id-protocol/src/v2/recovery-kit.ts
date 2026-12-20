@@ -4,7 +4,7 @@ import { canonicalize } from "../jcs.js";
 
 export type ClientRecoveryContext = {
   role: "owner" | "member";
-  clawId: string;
+  auroId: string;
   generation: string;
   rootPin: string;
   accountId: string;
@@ -15,22 +15,22 @@ const SECRET_BYTES = 32;
 
 export function kitIdentity({
   accountId,
-  clawId,
+  auroId,
   generation,
-}: Pick<ClientRecoveryContext, "accountId" | "clawId" | "generation">) {
+}: Pick<ClientRecoveryContext, "accountId" | "auroId" | "generation">) {
   if (
-    [accountId, clawId, generation].some(
+    [accountId, auroId, generation].some(
       (field) => typeof field !== "string" || !field.trim() || field.length > 256,
     )
   ) {
     throw new Error("Invalid kit identity");
   }
-  return { accountId, clawId, generation };
+  return { accountId, auroId, generation };
 }
 
 export function recoveryContext({
   role,
-  clawId,
+  auroId,
   generation,
   rootPin,
   accountId,
@@ -48,7 +48,7 @@ export function recoveryContext({
     kind: "client-recovery",
     role,
     rootPin,
-    ...kitIdentity({ clawId, generation, accountId }),
+    ...kitIdentity({ auroId, generation, accountId }),
   };
 }
 

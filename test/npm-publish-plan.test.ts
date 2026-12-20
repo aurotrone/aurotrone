@@ -41,7 +41,7 @@ function fetchPackument(
   >,
 ) {
   return fetchNpmRegistryPackumentWithRetry({
-    packageName: "@o/meta-provider",
+    packageName: "@aurotrone/meta-provider",
     packageUrl: "https://registry.npmjs.org/%40o%2Fmeta-provider",
     ...options,
   });
@@ -74,12 +74,12 @@ describe("fetchNpmRegistryPackumentWithRetry", () => {
     const exactVersion = "2026.10.2";
     const requested: Array<{ url: string; accept: string | null }> = [];
     const packument = {
-      name: "@o/meta-provider",
-      versions: { "2026.10.1": { name: "@o/meta-provider", version: "2026.10.1" } },
+      name: "@aurotrone/meta-provider",
+      versions: { "2026.10.1": { name: "@aurotrone/meta-provider", version: "2026.10.1" } },
       "dist-tags": { latest: exactVersion },
     };
     const exact = {
-      name: "@o/meta-provider",
+      name: "@aurotrone/meta-provider",
       version: exactVersion,
       dist: { integrity: "sha512-fixture" },
     };
@@ -120,7 +120,7 @@ describe("fetchNpmRegistryPackumentWithRetry", () => {
         exactVersion: "2026.10.2",
         fetchImpl: async (input) =>
           input.endsWith("/2026.10.2")
-            ? Response.json({ name: "@o/other", version: "2026.10.2" })
+            ? Response.json({ name: "@aurotrone/other", version: "2026.10.2" })
             : Response.json({ versions: {}, "dist-tags": { latest: "2026.10.2" } }),
       }),
     ).rejects.toThrow("mismatched package metadata");
@@ -286,8 +286,8 @@ describe("fetchNpmRegistryPackumentWithRetry", () => {
 });
 
 describe("fetchNpmRegistryTarballWithRetry", () => {
-  const packageName = "@o/fixture";
-  const packageUrl = "https://registry.npmjs.org/@o/fixture/-/fixture.tgz";
+  const packageName = "@aurotrone/fixture";
+  const packageUrl = "https://registry.npmjs.org/@aurotrone/fixture/-/fixture.tgz";
   const bytes = Buffer.from("qualified package bytes");
   const fetchTarball = (
     options: Omit<

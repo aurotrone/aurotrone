@@ -1,5 +1,5 @@
-import { jsonSchemaValuesEqual } from "@o/normalization-core/json-schema";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { jsonSchemaValuesEqual } from "@aurotrone/normalization-core/json-schema";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   collectBaseArrayPaths,
   formatConfigPatchPath,

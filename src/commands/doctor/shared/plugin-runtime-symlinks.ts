@@ -1,8 +1,8 @@
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { FsSafeError } from "@o/fs-safe/errors";
-import { walkDirectory } from "@o/fs-safe/walk";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
 import { note } from "../../../../packages/terminal-core/src/note.js";
 import type { HealthFinding } from "../../../flows/health-checks.js";
 import { hasErrnoCode } from "../../../infra/errno.js";

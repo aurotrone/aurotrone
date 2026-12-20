@@ -34,7 +34,7 @@ export {
 export { createCpuTrackedWorker } from "../infra/worker-cpu.js";
 export { WorkerTaskError, WorkerTaskPool } from "../infra/worker-task-pool.js";
 export { serveWorkerTasks } from "../infra/worker-task-server.js";
-export type { WorkerTaskControl } from "@o/worker-runtime/worker";
+export type { WorkerTaskControl } from "@aurotrone/worker-runtime/worker";
 export type { WorkerTaskResponse } from "../infra/worker-task-pool.js";
 export { killProcessTree, signalProcessTree } from "../process/kill-tree.js";
 export { reapOrphanedProcesses } from "../process/orphaned-process.js";

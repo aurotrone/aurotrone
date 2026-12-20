@@ -8,7 +8,7 @@ import {
   type WorkboardSessionsBoardRead,
   type WorkboardSessionsBoardView,
   type WorkboardSessionsColumn,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { resolveGlobalSingleton } from "o/plugin-sdk/global-singleton";
 import { isRecord } from "o/plugin-sdk/string-coerce-runtime";
 import type { OPluginApi, OPluginService } from "../api.js";

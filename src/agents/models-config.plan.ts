@@ -1,6 +1,6 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { OConfig } from "../config/types.o.js";
 import { withPluginMetadataSnapshotScope } from "../plugins/current-plugin-metadata-snapshot.js";
 import type { PluginManifestRegistry } from "../plugins/manifest-registry.js";

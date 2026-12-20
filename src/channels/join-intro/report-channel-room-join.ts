@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createDefaultDeps } from "../../cli/deps.js";
 import type { OConfig } from "../../config/types.o.js";
 import { admitEventOccurrence } from "../../cron/event-occurrence-admission.js";

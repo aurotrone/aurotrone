@@ -73,7 +73,7 @@ struct WatchRealtimeCallView: View {
                     }
 
                     Text(self.statusText)
-                        .font(WatchClawType.body(size: 13, weight: .semibold))
+                        .font(WatchAuroType.body(size: 13, weight: .semibold))
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("watch-voice-status")
 
@@ -81,7 +81,7 @@ struct WatchRealtimeCallView: View {
                         self.setupGuidance
                     } else if self.controller.state == .idle {
                         Text("Keep Aurotrone on screen until connected. Tap End to finish.")
-                            .font(WatchClawType.body(size: 12))
+                            .font(WatchAuroType.body(size: 12))
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -90,22 +90,22 @@ struct WatchRealtimeCallView: View {
                         self.agentChoices
                     } else if let agentName = self.selectedAgentName {
                         Text(verbatim: agentName)
-                            .font(WatchClawType.captionSemiBold)
-                            .foregroundStyle(WatchClawStyle.accent)
+                            .font(WatchAuroType.captionSemiBold)
+                            .foregroundStyle(WatchAuroStyle.accent)
                             .lineLimit(2)
                     }
 
                     if let errorText = self.controller.errorText {
                         Text(verbatim: errorText)
-                            .font(WatchClawType.body(size: 12))
-                            .foregroundStyle(WatchClawStyle.accent)
+                            .font(WatchAuroType.body(size: 12))
+                            .foregroundStyle(WatchAuroStyle.accent)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     if !self.controller.latestUserTranscript.isEmpty {
                         self.transcript(title: "You", text: self.controller.latestUserTranscript)
                     }
                     if !self.controller.latestAssistantTranscript.isEmpty {
-                        self.transcript(title: "Claw", text: self.controller.latestAssistantTranscript)
+                        self.transcript(title: "Auro", text: self.controller.latestAssistantTranscript)
                     }
                 }
                 .padding(.horizontal, 8)
@@ -118,7 +118,7 @@ struct WatchRealtimeCallView: View {
                 .padding(.horizontal, 8)
                 .padding(.bottom, 5)
         }
-        .background(WatchClawStyle.background.ignoresSafeArea())
+        .background(WatchAuroStyle.background.ignoresSafeArea())
         .navigationTitle("Voice")
         .toolbar(.visible, for: .navigationBar)
     }
@@ -126,11 +126,11 @@ struct WatchRealtimeCallView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text("Talk on Watch")
-                .font(WatchClawType.title(size: 19))
+                .font(WatchAuroType.title(size: 19))
                 .fixedSize(horizontal: false, vertical: true)
             if let endpoint = self.directNode.endpointText {
                 Text(verbatim: endpoint)
-                    .font(WatchClawType.caption2)
+                    .font(WatchAuroType.caption2)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
                     .truncationMode(.middle)
@@ -141,10 +141,10 @@ struct WatchRealtimeCallView: View {
     private var setupGuidance: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("On iPhone, open Aurotrone → Settings → Apple Watch → Connect Apple Watch.")
-                .font(WatchClawType.body(size: 12))
+                .font(WatchAuroType.body(size: 12))
                 .fixedSize(horizontal: false, vertical: true)
             Text(verbatim: self.directNode.statusText)
-                .font(WatchClawType.caption2)
+                .font(WatchAuroType.caption2)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -158,15 +158,15 @@ struct WatchRealtimeCallView: View {
                 } label: {
                     HStack(spacing: 6) {
                         Text(verbatim: agent.name ?? agent.id)
-                            .font(WatchClawType.body(size: 13, weight: .semibold))
+                            .font(WatchAuroType.body(size: 13, weight: .semibold))
                             .lineLimit(2)
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.right")
-                            .font(WatchClawType.symbol(size: 10, weight: .semibold))
+                            .font(WatchAuroType.symbol(size: 10, weight: .semibold))
                     }
                     .padding(.horizontal, 10)
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .background(WatchClawStyle.raised, in: RoundedRectangle(cornerRadius: 14))
+                    .background(WatchAuroStyle.raised, in: RoundedRectangle(cornerRadius: 14))
                 }
                 .buttonStyle(.plain)
             }
@@ -180,9 +180,9 @@ struct WatchRealtimeCallView: View {
                     self.controller.setMuted(!self.controller.isMuted)
                 } label: {
                     Text(self.controller.isMuted ? "Unmute" : "Mute")
-                        .font(WatchClawType.captionBold)
+                        .font(WatchAuroType.captionBold)
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(WatchClawStyle.raised, in: Capsule())
+                        .background(WatchAuroStyle.raised, in: Capsule())
                 }
                 .buttonStyle(.plain)
                 .disabled(self.controller.state != .active)
@@ -192,9 +192,9 @@ struct WatchRealtimeCallView: View {
                     self.controller.end()
                 } label: {
                     Text("End")
-                        .font(WatchClawType.captionBold)
+                        .font(WatchAuroType.captionBold)
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(WatchClawStyle.hotGradient, in: Capsule())
+                        .background(WatchAuroStyle.hotGradient, in: Capsule())
                 }
                 .buttonStyle(.plain)
                 .disabled(self.controller.state == .stopping)
@@ -203,9 +203,9 @@ struct WatchRealtimeCallView: View {
         } else {
             Button(action: self.startCall) {
                 Text(self.controller.state == .failed ? "Try Again" : "Start")
-                    .font(WatchClawType.captionBold)
+                    .font(WatchAuroType.captionBold)
                     .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(WatchClawStyle.hotGradient, in: Capsule())
+                    .background(WatchAuroStyle.hotGradient, in: Capsule())
             }
             .buttonStyle(.plain)
             .disabled(self.directNode.voiceConnection == nil || self.scenePhase != .active)
@@ -217,15 +217,15 @@ struct WatchRealtimeCallView: View {
     private func transcript(title: LocalizedStringKey, text: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
-                .font(WatchClawType.label())
-                .foregroundStyle(WatchClawStyle.accent)
+                .font(WatchAuroType.label())
+                .foregroundStyle(WatchAuroStyle.accent)
             Text(verbatim: text)
-                .font(WatchClawType.body(size: 13))
+                .font(WatchAuroType.body(size: 13))
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(9)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(WatchClawStyle.surface, in: RoundedRectangle(cornerRadius: 14))
+        .background(WatchAuroStyle.surface, in: RoundedRectangle(cornerRadius: 14))
     }
 
     private func startCall() {

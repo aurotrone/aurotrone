@@ -1,5 +1,5 @@
 import { runInNewContext } from "node:vm";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import { buildBrowserAnnotationContent, composeAnnotatedImage } from "./browser-annotation.ts";
 import { inspectBrowserElementAt, readBrowserInspectedNode } from "./browser-client.ts";

@@ -503,13 +503,13 @@ describe("applyPluginAutoEnable core", () => {
   });
 
   it.each([
-    { id: "codex", entry: { enabled: true }, expected: ["glueclaw", "codex"] },
-    { id: "missing-plugin", entry: { config: { token: "x" } }, expected: ["glueclaw"] },
+    { id: "codex", entry: { enabled: true }, expected: ["glueauro", "codex"] },
+    { id: "missing-plugin", entry: { config: { token: "x" } }, expected: ["glueauro"] },
   ])(
     "preserves only installed or official entries in plugins.allow: $id",
     ({ id, entry, expected }) => {
       const result = materializePluginAutoEnableCandidates({
-        config: pluginConfig(id, entry, ["glueclaw"]),
+        config: pluginConfig(id, entry, ["glueauro"]),
         candidates: [],
         env,
         manifestRegistry: makeRegistry([]),

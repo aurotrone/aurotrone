@@ -2,16 +2,16 @@ import {
   getEventStreamCompletion,
   getFirstStreamEventTimeoutMs,
   onLlmRequestActivity,
-} from "@o/ai/internal/runtime";
-import { withProviderAcceptanceObserver } from "@o/ai/transports";
-import { isCloudModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import { findNormalizedProviderValue } from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/ai/internal/runtime";
+import { withProviderAcceptanceObserver } from "@aurotrone/ai/transports";
+import { isCloudModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { findNormalizedProviderValue } from "@aurotrone/model-catalog-core/provider-id";
 import {
   asPositiveFiniteNumber,
   finiteSecondsToTimerSafeMilliseconds,
   clampTimerTimeoutMs,
   MAX_TIMER_TIMEOUT_MS,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import type { OConfig } from "../../../config/types.o.js";
 import { areDiagnosticsEnabledForProcess } from "../../../infra/diagnostic-events.js";
 import { toErrorObject } from "../../../infra/errors.js";

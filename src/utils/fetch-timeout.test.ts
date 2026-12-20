@@ -1,4 +1,4 @@
-import { toErrorObject as toLintErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject as toLintErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { Stream } from "openai/streaming";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 

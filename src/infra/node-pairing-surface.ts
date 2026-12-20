@@ -1,4 +1,4 @@
-import { normalizeArrayBackedTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeArrayBackedTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 
 export type NodeApprovalSurface = {
   caps: string[];

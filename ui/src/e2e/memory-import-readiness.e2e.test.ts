@@ -265,7 +265,7 @@ suite.define(() => {
     await suite.withPage({ viewport: { width: 390, height: 844 } }, async ({ page }) => {
       await installMockGateway(page, {
         methodResponses: {
-          "agents.list": agentRoster({ main: "Molty", writer: "Writer" }, "main", "agent"),
+          "agents.list": agentRoster({ main: "Auro", writer: "Writer" }, "main", "agent"),
           "migrations.memory.plan": {
             ...plan,
             providers: [

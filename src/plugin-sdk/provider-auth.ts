@@ -22,7 +22,7 @@ export {
   type ProviderAuthFailureReason,
   type ProviderAuthRecovery,
 } from "../plugins/provider-auth-failure.js";
-export { findNormalizedProviderValue } from "@o/model-catalog-core/provider-id";
+export { findNormalizedProviderValue } from "@aurotrone/model-catalog-core/provider-id";
 export { normalizeGithubCopilotDomain, resolveAuthProfileOrder };
 
 export function applyProviderAuthConfigPatch(

@@ -1,4 +1,4 @@
-import type { RouteLocation } from "@o/uirouter";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { createMemo, onSettled } from "solid-js";
 import {
   findControlUiSetting,

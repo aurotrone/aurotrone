@@ -228,12 +228,12 @@ async function withPreferenceToolTurn(
 
 test("users.prefs rejects mixed-person synthetic turn calls before reading or writing preferences", async () => {
   await withPreferenceToolTurn(async ({ ownerId, steer, request }) => {
-    await expect(request("users.prefs.set", { entries: { "ui.theme": "claw" } })).resolves.toEqual({
+    await expect(request("users.prefs.set", { entries: { "ui.theme": "auro" } })).resolves.toEqual({
       status: "ok",
     });
     await expect(request("users.prefs.get")).resolves.toEqual({
       status: "ok",
-      entries: { "ui.theme": "claw" },
+      entries: { "ui.theme": "auro" },
     });
     await steer();
     using read = vi.spyOn(preferences, "getCanonicalUserPreferences");
@@ -255,7 +255,7 @@ test.each(["read", "write"] as const)(
   "users.prefs rejects a steer accepted while the personal %s is pending",
   async (operation) => {
     await withPreferenceToolTurn(async ({ ownerId, steer, request }) => {
-      await request("users.prefs.set", { entries: { "ui.theme": "claw" } });
+      await request("users.prefs.set", { entries: { "ui.theme": "auro" } });
       using gate = createRequestGate();
       const readPreferences = preferences.getCanonicalUserPreferences;
       const writePreferences = preferences.setCanonicalUserPreferences;
@@ -296,7 +296,7 @@ test.each(["read", "write"] as const)(
           },
         },
       ]);
-      expect(await readPreferences(ownerId)).toMatchObject({ entries: { "ui.theme": "claw" } });
+      expect(await readPreferences(ownerId)).toMatchObject({ entries: { "ui.theme": "auro" } });
     });
   },
 );
@@ -524,7 +524,7 @@ test("users.prefs returns a typed result without a durable identity", async () =
     ok: true,
     payload: { status: "no_durable_identity" },
   });
-  expect(await setPrefs(undefined, { entries: { theme: "claw" } }, context)).toMatchObject({
+  expect(await setPrefs(undefined, { entries: { theme: "auro" } }, context)).toMatchObject({
     ok: true,
     payload: { status: "no_durable_identity" },
   });

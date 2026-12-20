@@ -3,7 +3,7 @@ import type {
   SkillsWorkshopChangesResult,
   SkillsWorkshopListResult,
   SkillsWorkshopReadResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import type { Command } from "commander";
 import { parseStrictPositiveInteger } from "o/plugin-sdk/number-runtime";
 import type { OPluginApi } from "o/plugin-sdk/plugin-entry";

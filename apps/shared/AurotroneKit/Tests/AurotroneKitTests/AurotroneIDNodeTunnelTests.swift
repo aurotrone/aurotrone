@@ -72,7 +72,7 @@ struct OIDNodeTunnelTests {
                 OIDNodeTunnelCodec.message(.text(#"{"type":"event","event":"connect.challenge"}"#)))
         let endpoint = NodeTestEndpoint(stream: stream)
         let tunnel = self.tunnel(endpoint)
-        let url = try #require(URL(string: "wss://claw.example/"))
+        let url = try #require(URL(string: "wss://auro.example/"))
         let session = OIDNodeWebSocketSession(tunnel: tunnel, logicalOrigin: url)
         let socket = session.makeWebSocketTask(url: url)
         await #expect(throws: OIDNodeTransportError.nodeRoleRequired) {
@@ -102,7 +102,7 @@ struct OIDNodeTunnelTests {
                 OIDNodeTunnelCodec.message(.close(1008, "credential-revoked")))
         let tunnel = self.tunnel(NodeTestEndpoint(stream: stream))
         let session = try OIDNodeWebSocketSession(
-            tunnel: tunnel, logicalOrigin: #require(URL(string: "wss://claw.example/")))
+            tunnel: tunnel, logicalOrigin: #require(URL(string: "wss://auro.example/")))
         let worker = try await session.prepareWorkerWebSocket()
         await #expect(throws: OIDNodeTransportError.webSocketClosed(1008, "credential-revoked")) {
             try await worker.receive()
@@ -115,7 +115,7 @@ struct OIDNodeTunnelTests {
         let stream = try NodeTestStream(input: OIDNodeTunnelCodec.frame(Data(#"{"status":101}"#.utf8)))
         let endpoint = NodeTestEndpoint(stream: stream)
         let tunnel = self.tunnel(endpoint)
-        let url = try #require(URL(string: "wss://claw.example/"))
+        let url = try #require(URL(string: "wss://auro.example/"))
         let session = OIDNodeWebSocketSession(tunnel: tunnel, logicalOrigin: url)
         let wrong = session.makeWebSocketTask(url: url.appendingPathComponent("__o__/worker"))
         await #expect(throws: OIDNodeTransportError.wrongRoute) { try await wrong.receive() }
@@ -141,7 +141,7 @@ struct OIDNodeTunnelTests {
     @Test func `retired queued request does not write or poison successor`() async throws {
         let stream = try NodeTestStream(input: OIDNodeTunnelCodec.frame(Data(#"{"status":101}"#.utf8)))
         let tunnel = self.tunnel(NodeTestEndpoint(stream: stream))
-        let url = try #require(URL(string: "wss://claw.example/"))
+        let url = try #require(URL(string: "wss://auro.example/"))
         let socket = OIDNodeWebSocketSession(tunnel: tunnel, logicalOrigin: url).makeWebSocketTask(url: url)
         try await socket.send(.data(Data(#"{"type":"req","method":"connect","params":{"role":"node"}}"#.utf8)))
         await stream.blockNextWrite()
@@ -164,7 +164,7 @@ struct OIDNodeTunnelTests {
     @Test func `close interrupts blocked writer before joining queued writer`() async throws {
         let stream = try NodeTestStream(input: OIDNodeTunnelCodec.frame(Data(#"{"status":101}"#.utf8)))
         let tunnel = self.tunnel(NodeTestEndpoint(stream: stream))
-        let url = try #require(URL(string: "wss://claw.example/"))
+        let url = try #require(URL(string: "wss://auro.example/"))
         let io = OIDNodeWebSocketIO(tunnel: tunnel, origin: url, request: URLRequest(url: url), role: "node")
         try await io.send(.string(#"{"type":"req","method":"connect","params":{"role":"node"}}"#))
         await stream.blockNextWrite()
@@ -227,7 +227,7 @@ struct OIDNodeTunnelTests {
     @Test func `gateway owner refuses operator before opening node transport`() async throws {
         let endpoint = NodeTestEndpoint(stream: NodeTestStream(input: Data()))
         let tunnel = self.tunnel(endpoint)
-        let url = try #require(URL(string: "wss://claw.example/"))
+        let url = try #require(URL(string: "wss://auro.example/"))
         let channel = GatewayChannelActor(
             url: url,
             token: nil,
@@ -301,9 +301,9 @@ struct OIDNodeTunnelTests {
 
     @Test func `transport failures have readable copy without claiming verified removal`() {
         #expect((OIDNodeTransportError.removed as NSError).localizedDescription ==
-            "This device no longer has access to the claw. Sign in to connect again.")
+            "This device no longer has access to the auro. Sign in to connect again.")
         #expect((OIDNodeTransportError.closed as NSError).localizedDescription ==
-            "The connection to the claw closed. Reconnecting…")
+            "The connection to the auro closed. Reconnecting…")
         print("transport NSError codes: removed=\((OIDNodeTransportError.removed as NSError).code) " +
             "closed=\((OIDNodeTransportError.closed as NSError).code)")
     }

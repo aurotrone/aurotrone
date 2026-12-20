@@ -66,7 +66,7 @@ export function parseInviteFragment(fragment: string): InviteLink | null {
 }
 
 export type RedemptionProofParts = {
-  claw_id: string;
+  auro_id: string;
   invite_id: string;
   account_id: string;
   device_pub: Ed25519PublicKey;
@@ -96,8 +96,8 @@ export async function verifyInviteRedemption(
     return signed;
   }
   const body = redemption.body;
-  if (body.claw_id !== invite.claw_id || body.invite_id !== invite.invite_id) {
-    return failure("wrong_claw", "redemption is for another claw or invite");
+  if (body.auro_id !== invite.auro_id || body.invite_id !== invite.invite_id) {
+    return failure("wrong_auro", "redemption is for another auro or invite");
   }
   if (invite.expires_at <= now) {
     return failure("expired", "invite expired");
@@ -106,7 +106,7 @@ export async function verifyInviteRedemption(
     return failure("bad_proof", "stored proof key does not match the invite");
   }
   const expected = await computeRedemptionProof(proofKey, {
-    claw_id: body.claw_id,
+    auro_id: body.auro_id,
     invite_id: body.invite_id,
     account_id: body.account_id,
     device_pub: body.device_pub,

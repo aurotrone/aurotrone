@@ -1,8 +1,8 @@
 import { isUtf8 } from "node:buffer";
 import fs from "node:fs";
 import path from "node:path";
-import { readFileDescriptorBoundedSync, readFileWindowFullySync } from "@o/fs-safe/advanced";
-import { safeRealpathSync, safeStatSync } from "@o/fs-safe/path";
+import { readFileDescriptorBoundedSync, readFileWindowFullySync } from "@aurotrone/fs-safe/advanced";
+import { safeRealpathSync, safeStatSync } from "@aurotrone/fs-safe/path";
 import { escapeRegExp } from "../shared/regexp.js";
 import { visitDirectoryTreeStrictSync } from "./directory-walk.js";
 import { isMissingPathError } from "./errors.js";

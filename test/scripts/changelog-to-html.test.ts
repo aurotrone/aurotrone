@@ -7,7 +7,7 @@ import { writeFixtureFiles } from "./z0632-fixtures.test-support.js";
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const version = "2026.8.2";
 const footer =
-  '<p><a href="https://github.com/o/o/blob/main/CHANGELOG.md">View full changelog</a></p>';
+  '<p><a href="https://github.com/aurotrone/aurotrone/blob/main/CHANGELOG.md">View full changelog</a></p>';
 
 function render(section: string) {
   const root = tempDirs.make("o-changelog-html-");
@@ -40,7 +40,7 @@ it.each(["index", "entry"])(
     };
     writeFixtureFiles(rootDir, {
       "CHANGELOG.md": "# Changelog\n",
-      [`CHANGELOG/records/${version}.md`]: `## ${version}\n\n### Complete contribution record\n\nFrozen record.\n`,
+      [`CHANGELOG.md${version}.md`]: `## ${version}\n\n### Complete contribution record\n\nFrozen record.\n`,
       [`CHANGELOG/${version}.md`]: `<!-- o-docs-mirror-v1 ${JSON.stringify(metadata)} -->\n\n## ${version}\n\n### Release notes\n\n- Current release.\n`,
     });
     const result = renderFile(

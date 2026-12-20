@@ -20,7 +20,7 @@ DuckDuckGo is never auto-selected, since auto-detection only considers providers
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/duckduckgo-plugin
+    aurotrone plugins install @aurotrone/duckduckgo-plugin
     ```
 
     Installation applies to a running Gateway automatically; otherwise it takes effect

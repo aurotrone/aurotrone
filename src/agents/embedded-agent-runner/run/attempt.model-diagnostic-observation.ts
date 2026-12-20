@@ -1,6 +1,6 @@
-import type { ProviderAcceptance } from "@o/ai/transports";
-import { asNonNegativeFiniteNumber } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { ProviderAcceptance } from "@aurotrone/ai/transports";
+import { asNonNegativeFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isOwnedTranscriptPayload } from "../../../config/sessions/transcript-json.js";
 import type {
   DiagnosticEventInput,

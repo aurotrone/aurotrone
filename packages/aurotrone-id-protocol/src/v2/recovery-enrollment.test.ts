@@ -19,7 +19,7 @@ if (vector.expected.role !== "member") {
 }
 const expected: ClientRecoveryEnrollment = { ...vector.expected, role: vector.expected.role };
 const memberKit =
-  '{"accountId":"acct-a","checksum":"0yFBLOFfLWr_5hN5li8zuFMRL09wfR2Qa7N-4ZZ_Vm4","clawId":"claw-a","generation":"g1","kind":"client-recovery","role":"member","rootPin":"pin-a","secret":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8","v":2}';
+  '{"accountId":"acct-a","checksum":"0yFBLOFfLWr_5hN5li8zuFMRL09wfR2Qa7N-4ZZ_Vm4","auroId":"auro-a","generation":"g1","kind":"client-recovery","role":"member","rootPin":"pin-a","secret":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8","v":2}';
 
 describe("v2 client recovery enrollment", () => {
   it("matches the public member vector and both independently encoded transcripts", async () => {
@@ -91,7 +91,7 @@ describe("v2 client recovery enrollment", () => {
     for (const change of [
       { role: "owner" },
       { accountId: "acct-b" },
-      { clawId: "claw-b" },
+      { auroId: "auro-b" },
       { rootPin: "pin-b" },
       { generation: "g2" },
       { recoveryKey: bytesToBase64url(randomBytes(2592)) },

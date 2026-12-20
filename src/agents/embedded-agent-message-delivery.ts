@@ -1,7 +1,7 @@
-import { safeParseJsonRecord } from "@o/normalization-core";
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { hasNonEmptyString } from "@o/normalization-core/string-coerce";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { hasNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import {
   listMessageReceiptSourceTargets,
   resolveMessageReceiptPrimaryId,

@@ -22,7 +22,7 @@ The file log is a separate, explicit opt-in. Enabling it does not disable the ap
 
 ## Export unified logs as JSON
 
-Run `./scripts/clawlog.sh --json` to write recent unified-log events as one JSON array to stdout, or add `--output logs.json` to write the array to a file without printing it. The default output contains the last 50 log records; use `--lines 1` for the most recent record or `--all` for every matching record. `--lines` counts complete records in JSON mode, not physical lines.
+Run `./scripts/aurolog.sh --json` to write recent unified-log events as one JSON array to stdout, or add `--output logs.json` to write the array to a file without printing it. The default output contains the last 50 log records; use `--lines 1` for the most recent record or `--all` for every matching record. `--lines` counts complete records in JSON mode, not physical lines.
 
 JSON export cannot be combined with `--follow` or `--list-categories`. Use those options without `--json`.
 
@@ -38,7 +38,7 @@ This also protects private interpolations in strings that are concatenated befor
 
 ## Unified logging private data on macOS
 
-Some shared components use native OSLog directly rather than the app's swift-log bridge. Native OSLog normally redacts private values; explicitly public values remain visible. For those native events, a subsystem plist in `/Library/Preferences/Logging/Subsystems/` can enable private-data capture. This is not a way to reveal the bridge's `<private>` placeholders or hashes. Background: [macOS logging privacy shenanigans](https://steipete.me/posts/2025/logging-privacy-shenanigans).
+Some shared components use native OSLog directly rather than the app's swift-log bridge. Native OSLog normally redacts private values; explicitly public values remain visible. For those native events, a subsystem plist in `/Library/Preferences/Logging/Subsystems/` can enable private-data capture. This is not a way to reveal the bridge's `<private>` placeholders or hashes. Background: [macOS logging privacy shenanigans](https://aurotrone.eu.cc/posts/2025/logging-privacy-shenanigans).
 
 ## Enable for Aurotrone (`ai.aurotrone`)
 
@@ -61,7 +61,7 @@ EOF
 sudo install -m 644 -o root -g wheel /tmp/ai.o.plist /Library/Preferences/Logging/Subsystems/ai.o.plist
 ```
 
-Enable the override before reproducing the issue: it affects new native OSLog events, not entries already collected. Inspect the output with `./scripts/clawlog.sh --category WebChat --last 5m` (`--last`/`-l` sets the time range, default `5m`; `--category`/`-c` filters by category).
+Enable the override before reproducing the issue: it affects new native OSLog events, not entries already collected. Inspect the output with `./scripts/aurolog.sh --category WebChat --last 5m` (`--last`/`-l` sets the time range, default `5m`; `--category`/`-c` filters by category).
 
 ## Disable after debugging
 

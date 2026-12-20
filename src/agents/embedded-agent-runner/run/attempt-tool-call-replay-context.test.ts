@@ -1,4 +1,4 @@
-import type { Context, Model, UserMessage } from "@o/llm-core";
+import type { Context, Model, UserMessage } from "@aurotrone/llm-core";
 import { expect, it } from "vitest";
 import { convertMessages } from "../../../../packages/ai/src/openai-completions-messages.js";
 import { resolveOpenAICompletionsCompat } from "../../../../packages/ai/src/transports/openai-completions-compat.js";

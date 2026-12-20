@@ -13,8 +13,8 @@ Zalo ships as a bundled plugin in current Aurotrone releases, so packaged builds
 
 On an older build or a custom install that excludes Zalo, install the npm package directly:
 
-- Install: `aurotrone plugins install @o/zalo`
-- Pinned version: `aurotrone plugins install @o/zalo@<version>` (pin only for reproducible installs)
+- Install: `aurotrone plugins install @aurotrone/zalo`
+- Pinned version: `aurotrone plugins install @aurotrone/zalo@<version>` (pin only for reproducible installs)
 - From a local checkout: `aurotrone plugins install ./path/to/local/zalo-plugin`
 - Details: [Plugins](/tools/plugin)
 

@@ -1,4 +1,4 @@
-import { raceWithTimeout } from "@o/retry";
+import { raceWithTimeout } from "@aurotrone/retry";
 import {
   collectReplyMediaEntries,
   recordReplyPayloadMediaSelectionChange,

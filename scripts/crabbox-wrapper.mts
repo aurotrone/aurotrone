@@ -32,8 +32,8 @@ import { buffer as consumeStream } from "node:stream/consumers";
 import { StringDecoder } from "node:string_decoder";
 import { setImmediate as yieldToSignals } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { sanitizeForLog, stripAnsi } from "@o/terminal-core/ansi";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sanitizeForLog, stripAnsi } from "@aurotrone/terminal-core/ansi";
 import {
   ensureManagedCrabboxBinary,
   findCrabboxBinary,

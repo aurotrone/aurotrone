@@ -20,13 +20,13 @@ import { loadWorkspaceSkills } from "../loading/workspace-skill-loader.js";
 import { buildSkillSnapshot } from "../loading/workspace-skill-prompt.js";
 import { prepareSkillResourceDelivery } from "../runtime/resources.js";
 import {
-  CLAWHUB_SKILL_ARCHIVE_ROOT_MARKERS as clawHubMarkers,
+  AUROHUB_SKILL_ARCHIVE_ROOT_MARKERS as auroHubMarkers,
   applyExtractedSkillRoot,
   installExtractedSkillRoot,
 } from "./archive-install.js";
-import { readInstalledClawHubSkillFiles, recordClawHubSkillInstall } from "./clawhub-store.js";
+import { readInstalledAuroHubSkillFiles, recordAuroHubSkillInstall } from "./aurohub-store.js";
 import { resolveWorkspaceSkillInstallDir } from "./install-paths.js";
-import { digestClawHubSkillTree } from "./skill-tree-digest.js";
+import { digestAuroHubSkillTree } from "./skill-tree-digest.js";
 
 const tempDirs = createTrackedTempDirs();
 const read = (dir: string, name = "SKILL.md") => fs.readFile(path.join(dir, name), "utf8");
@@ -69,7 +69,7 @@ async function expectFlatRootMarkerRejected(params: {
 
   const result = await withExtractedArchiveRoot({
     archivePath,
-    tempDirPrefix: "o-skill-clawhub-test-",
+    tempDirPrefix: "o-skill-aurohub-test-",
     timeoutMs: 120_000,
     rootMarkers: ["SKILL.md"],
     onExtracted: async () => ({ ok: true as const }),
@@ -96,16 +96,16 @@ async function writeSkill(dir: string, content: string) {
 
 async function trackInstall(workspaceDir: string, skillDir: string) {
   const slug = path.basename(skillDir);
-  await recordClawHubSkillInstall({
+  await recordAuroHubSkillInstall({
     workspaceDir,
     skillDir,
     origin: {
       version: 1,
-      registry: "https://clawhub.ai",
+      registry: "https://aurohub.ai",
       slug,
       installedVersion: "1.0.0",
       installedAt: 1,
-      ...(await readInstalledClawHubSkillFiles({ skillDir })),
+      ...(await readInstalledAuroHubSkillFiles({ skillDir })),
     },
   });
 }
@@ -247,11 +247,11 @@ describe("skill archive install", () => {
   );
 
   it.each([
-    ...clawHubMarkers.map((marker) => [marker, "normal"] as const),
+    ...auroHubMarkers.map((marker) => [marker, "normal"] as const),
     ["skills.md", "manual"],
     ["skills.md", "duplicate"],
   ] as const)(
-    "discovers a ClawHub install with root marker %s and delivers its instructions (%s)",
+    "discovers a AuroHub install with root marker %s and delivers its instructions (%s)",
     async (marker, mode) => {
       const root = await tempDirs.make("o-skill-archive-install-");
       const archivePath = path.join(root, "legacy.zip");
@@ -273,16 +273,16 @@ describe("skill archive install", () => {
 
       const result = await withExtractedArchiveRoot({
         archivePath,
-        tempDirPrefix: "o-skill-clawhub-test-",
+        tempDirPrefix: "o-skill-aurohub-test-",
         timeoutMs: 120_000,
-        rootMarkers: clawHubMarkers,
+        rootMarkers: auroHubMarkers,
         onExtracted: async (extractedRoot) =>
           await installExtractedSkillRoot({
             workspaceDir,
             slug,
             extractedRoot,
             mode: "install",
-            rootMarkers: clawHubMarkers,
+            rootMarkers: auroHubMarkers,
           }),
       });
 
@@ -349,16 +349,16 @@ describe("skill archive install", () => {
 
   it.each([
     {
-      label: "ClawHub",
+      label: "AuroHub",
       mode: "install",
       policy: {
         config: {},
-        installId: "clawhub",
-        origin: { type: "clawhub", slug: "hook-clawhub", version: "1.2.3" },
-        source: { kind: "clawhub", authority: "aurotrone", mutable: false, network: true },
-        requestedSpecifier: "clawhub:hook-clawhub@1.2.3",
+        installId: "aurohub",
+        origin: { type: "aurohub", slug: "hook-aurohub", version: "1.2.3" },
+        source: { kind: "aurohub", authority: "aurotrone", mutable: false, network: true },
+        requestedSpecifier: "aurohub:hook-aurohub@1.2.3",
       },
-      expectedSource: "clawhub",
+      expectedSource: "aurohub",
       expectedSourceVersion: "1.2.3",
     },
     {
@@ -399,7 +399,7 @@ describe("skill archive install", () => {
       versionedSkillFileContent("Hook Create", "4.5.6"),
     );
     await fs.writeFile(path.join(extractedRoot, "binary.bin"), Buffer.from([0, 255, 1, 254]));
-    if (testCase.label === "ClawHub") {
+    if (testCase.label === "AuroHub") {
       await fs.writeFile(path.join(extractedRoot, "payload.js"), "eval('danger');\n");
     }
     const handler = vi.fn((payload: unknown, _context?: unknown) => {
@@ -420,7 +420,7 @@ describe("skill archive install", () => {
     const result = await install("hook-create", {
       mode: testCase.mode,
       policy: testCase.policy,
-      ...(testCase.label === "ClawHub" ? { rootMarkers: clawHubMarkers } : {}),
+      ...(testCase.label === "AuroHub" ? { rootMarkers: auroHubMarkers } : {}),
     });
     expect(handler).toHaveBeenCalledTimes(1);
     if (testCase.mode === "update") {
@@ -433,7 +433,7 @@ describe("skill archive install", () => {
       return;
     }
     expect(result.ok).toBe(true);
-    if (testCase.label === "ClawHub") {
+    if (testCase.label === "AuroHub") {
       expect(handler.mock.calls[0]?.[0]).toMatchObject({
         builtinScan: { status: "ok", scannedFiles: 0, findings: [] },
       });
@@ -543,20 +543,20 @@ describe("skill archive install", () => {
       if (state !== "absent") {
         await writeSkill(targetDir, "original");
       }
-      const expectedClawHubState =
+      const expectedAuroHubState =
         state === "unchanged"
           ? {
               slug: "weather",
               skillFilePath: "SKILL.md",
               skillFileSha256: sha256Hex("original"),
-              fileTreeSha256: await digestClawHubSkillTree(targetDir),
+              fileTreeSha256: await digestAuroHubSkillTree(targetDir),
             }
           : state === "force"
             ? undefined
             : null;
       const result = await install("weather", {
         mode: "update",
-        expectedClawHubState,
+        expectedAuroHubState,
       });
       if (state === "appeared") {
         expect(result).toMatchObject({
@@ -577,11 +577,11 @@ describe("skill archive install", () => {
     const targetDir = resolveWorkspaceSkillInstallDir(workspaceDir, "staged-update");
     await writeSkill(targetDir, skillFileContent("Installed Skill"));
     const skillsDir = path.dirname(targetDir);
-    const expectedClawHubState = {
+    const expectedAuroHubState = {
       slug: "staged-update",
       skillFilePath: "SKILL.md",
       skillFileSha256: sha256Hex(await fs.readFile(path.join(targetDir, "SKILL.md"))),
-      fileTreeSha256: await digestClawHubSkillTree(targetDir),
+      fileTreeSha256: await digestAuroHubSkillTree(targetDir),
     };
 
     const result = await applyExtractedSkillRoot({
@@ -589,8 +589,8 @@ describe("skill archive install", () => {
       slug: "staged-update",
       extractedRoot,
       mode: "update",
-      rootMarkers: clawHubMarkers,
-      expectedClawHubState,
+      rootMarkers: auroHubMarkers,
+      expectedAuroHubState,
       beforeInstall: async () => {
         await fs.writeFile(path.join(targetDir, "notes.md"), "edited before backup", "utf8");
         return undefined;
@@ -675,11 +675,11 @@ describe("skill archive install", () => {
       const { workspaceDir, extractedRoot } = await fixture("new skill");
       const targetDir = resolveWorkspaceSkillInstallDir(workspaceDir, "weather");
       await writeSkill(targetDir, "old skill");
-      const expectedClawHubState = {
+      const expectedAuroHubState = {
         slug: "weather",
         skillFilePath: "SKILL.md",
         skillFileSha256: sha256Hex("old skill"),
-        fileTreeSha256: await digestClawHubSkillTree(targetDir),
+        fileTreeSha256: await digestAuroHubSkillTree(targetDir),
       };
       if (when === "before apply") {
         await fs.rm(targetDir, { recursive: true });
@@ -690,7 +690,7 @@ describe("skill archive install", () => {
         slug: "weather",
         extractedRoot,
         mode: "update",
-        expectedClawHubState,
+        expectedAuroHubState,
         deferCommit: true,
         assertOwned: () => undefined,
         beforeInstall: async () => {

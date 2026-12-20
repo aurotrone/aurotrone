@@ -1,4 +1,4 @@
-import { asRecord, readStringField } from "@o/normalization-core/record-coerce";
+import { asRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { prepareCronRunAdmission } from "../../cron/run-admission.js";
 import { TEST_SCHEDULED_EXECUTION } from "../../cron/scheduled-occurrence.test-support.js";

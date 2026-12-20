@@ -9,12 +9,12 @@ import {
   shouldRetryGatewayWithDeviceToken,
   resolveGatewayStartupRetryAfterMs,
   readPairingConnectErrorDetails,
-} from "@o/gateway-client/browser";
+} from "@aurotrone/gateway-client/browser";
 import type {
   GatewayScopeUpgrade,
   ScopeUpgradeBinding,
-} from "@o/gateway-client/scope-upgrade";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client/scope-upgrade";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   FIRST_REPLY_TIMEOUT_MS,
   isLongOperationRequest,
@@ -54,7 +54,7 @@ import { resolveMaxInboundSilenceMs } from "./gateway-heartbeat-policy.ts";
 import type { GatewayHelloFeatureCatalog } from "./gateway-hello-feature-catalog.ts";
 import { traceGatewayRequest } from "./gateway-request-trace.ts";
 import { requestTalkCatalog } from "./gateway-talk-catalog.ts";
-export type { EventFrame as GatewayEventFrame } from "@o/gateway-client/browser";
+export type { EventFrame as GatewayEventFrame } from "@aurotrone/gateway-client/browser";
 export { GatewayRequestError, resolveGatewayErrorDetailCode };
 export type {
   GatewayBrowserClientOptions,

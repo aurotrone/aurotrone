@@ -12,7 +12,7 @@ import ai.o.app.SessionCatalogHost
 import ai.o.app.SessionCatalogState
 import ai.o.app.chat.ChatSessionEntry
 import ai.o.app.closeNodeRuntimeTestFixture
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.provider.Settings
 import androidx.compose.runtime.mutableStateOf
@@ -322,7 +322,7 @@ class SidebarCatalogGroupingTest {
       prefs.setSidebarVisiblePages(listOf("agents", "home", "skills", "threads"))
       ReflectionHelpers.getField<MutableStateFlow<NodeRuntime?>>(viewModel, "runtimeRef").value = runtime
       composeRule.setContent {
-        ClawDesignTheme {
+        AuroDesignTheme {
           OSidebar(
             viewModel = viewModel,
             agents = emptyList(),
@@ -418,7 +418,7 @@ class SidebarCatalogGroupingTest {
       ReflectionHelpers.getField<MutableStateFlow<Boolean>>(runtime, "_sessionCatalogAvailable").value = true
       ReflectionHelpers.getField<MutableStateFlow<NodeRuntime?>>(viewModel, "runtimeRef").value = runtime
       composeRule.setContent {
-        ClawDesignTheme {
+        AuroDesignTheme {
           OSidebar(
             viewModel = viewModel,
             agents = emptyList(),
@@ -507,7 +507,7 @@ class SidebarCatalogGroupingTest {
       ReflectionHelpers.getField<MutableStateFlow<Boolean>>(runtime, "_sessionCatalogAvailable").value = true
       ReflectionHelpers.getField<MutableStateFlow<NodeRuntime?>>(viewModel, "runtimeRef").value = runtime
       composeRule.setContent {
-        ClawDesignTheme {
+        AuroDesignTheme {
           OSidebar(
             viewModel = viewModel,
             agents = emptyList(),

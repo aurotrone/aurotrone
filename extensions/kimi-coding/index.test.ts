@@ -1,5 +1,5 @@
-import { streamSimpleAnthropic } from "@o/ai/internal/anthropic";
-import { streamSimpleOpenAICompletions } from "@o/ai/internal/openai";
+import { streamSimpleAnthropic } from "@aurotrone/ai/internal/anthropic";
+import { streamSimpleOpenAICompletions } from "@aurotrone/ai/internal/openai";
 import { clampThinkingLevel, type Context, type Model } from "o/plugin-sdk/llm";
 import { registerSingleProviderPlugin } from "o/plugin-sdk/plugin-test-runtime";
 import { createZeroUsageFixture } from "o/plugin-sdk/test-fixtures";

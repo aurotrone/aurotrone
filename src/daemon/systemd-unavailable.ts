@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { hasErrnoCode } from "../infra/errno.js";
 import { redactSensitiveText } from "../logging/redact.js";
 import type { ExecResult } from "./exec-file.js";

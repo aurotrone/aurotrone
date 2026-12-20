@@ -35,7 +35,7 @@ describe("command-registry", () => {
 
   it("exposes Templates without a process opt-in", () => {
     expect(getCoreCliCommandNamesCore()).toContain("templates");
-    expect(getCoreCliCommandNamesCore()).not.toContain("claws");
+    expect(getCoreCliCommandNamesCore()).not.toContain("auros");
   });
 
   it("registers grouped core entry placeholders without duplicate command errors", async () => {

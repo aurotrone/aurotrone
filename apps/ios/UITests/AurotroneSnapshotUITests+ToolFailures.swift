@@ -22,16 +22,16 @@ extension OSnapshotUITests {
         let app = try XCTUnwrap(self.app)
         let note = app.staticTexts["Checking the sample shelves."]
         XCTAssertTrue(note.waitForExistence(timeout: 12), "History did reload")
-        let claw = app.descendants(matching: .any)["chat-working-status"].firstMatch
-        XCTAssertTrue(claw.waitForExistence(timeout: 3))
+        let auro = app.descendants(matching: .any)["chat-working-status"].firstMatch
+        XCTAssertTrue(auro.waitForExistence(timeout: 3))
         if finishedOffline {
-            XCTAssertEqual(claw.label, "Thinking")
+            XCTAssertEqual(auro.label, "Thinking")
         } else {
-            XCTAssertEqual(claw.label, "Running cat west.txt")
+            XCTAssertEqual(auro.label, "Running cat west.txt")
         }
-        XCTAssertGreaterThanOrEqual(claw.frame.minY, note.frame.maxY, "The claw stays below the saved transcript")
+        XCTAssertGreaterThanOrEqual(auro.frame.minY, note.frame.maxY, "The auro stays below the saved transcript")
         let captureRow = reconnect && !finishedOffline
-        let attachment = XCTAttachment(screenshot: captureRow ? claw.screenshot() : app.screenshot())
+        let attachment = XCTAttachment(screenshot: captureRow ? auro.screenshot() : app.screenshot())
         attachment.name = captureRow ? "working-row-after-reconnect" : "imported-tools"
         attachment.lifetime = .keepAlways
         add(attachment)
@@ -43,10 +43,10 @@ extension OSnapshotUITests {
             XCTAssertEqual(rows.matching(NSPredicate(format: "value CONTAINS %@", "west.txt")).count, 0)
         }
         for row in rows.allElementsBoundByIndex {
-            XCTAssertLessThanOrEqual(row.frame.maxY, claw.frame.minY)
+            XCTAssertLessThanOrEqual(row.frame.maxY, auro.frame.minY)
         }
-        XCTAssertEqual(claw.elementType, .button, "The run’s calls remain inspectable after reconnect")
-        claw.tap()
+        XCTAssertEqual(auro.elementType, .button, "The run’s calls remain inspectable after reconnect")
+        auro.tap()
         for shelf in ["north", "east", "west"] {
             let step = app.buttons.matching(identifier: "chat-tool-step-toolu_sample_" + shelf)
             XCTAssertTrue(step.firstMatch.waitForExistence(timeout: 4), "Keep the whole run inspectable")
@@ -58,28 +58,28 @@ extension OSnapshotUITests {
         }
     }
 
-    func testWorkingClawNarratesTheOnlyActiveToolRow() throws {
+    func testWorkingAuroNarratesTheOnlyActiveToolRow() throws {
         self.launchApp(for: Self.chatScreenshotTarget, additionalArguments: [
             "--o-tool-run-fixture", "--o-tool-run-interval-ms", "3000",
         ])
         let app = try XCTUnwrap(self.app)
-        let claw = app.buttons["chat-working-status"]
-        guard claw.waitForExistence(timeout: 10) else { return XCTFail("The working claw must own the tool action") }
+        let auro = app.buttons["chat-working-status"]
+        guard auro.waitForExistence(timeout: 10) else { return XCTFail("The working auro must own the tool action") }
         var frame: CGRect?
         for file in ["icons.txt", "buttons.txt", "forms.txt"] {
-            expectation(for: NSPredicate(format: "label == %@", "Running cat " + file), evaluatedWith: claw)
+            expectation(for: NSPredicate(format: "label == %@", "Running cat " + file), evaluatedWith: auro)
             waitForExpectations(timeout: 22)
             XCTAssertEqual(app.buttons.matching(identifier: "chat-working-status").count, 1)
             XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", file)).count, 1)
-            if let frame { XCTAssertEqual(claw.frame, frame, "A new call must not move the claw or its hit target") }
-            XCTAssertGreaterThanOrEqual(claw.frame.height, 44, "The claw needs a full-size touch target")
-            frame = claw.frame
+            if let frame { XCTAssertEqual(auro.frame, frame, "A new call must not move the auro or its hit target") }
+            XCTAssertGreaterThanOrEqual(auro.frame.height, 44, "The auro needs a full-size touch target")
+            frame = auro.frame
         }
         XCTAssertTrue(app.buttons["chat-tool-activity-slot-index"].exists, "Commentary settled the first stretch")
         XCTAssertFalse(app.buttons["chat-tool-activity-slot-outline"].exists)
     }
 
-    func testOpenWorkingClawListKeepsCallsAcrossCommentary() throws {
+    func testOpenWorkingAuroListKeepsCallsAcrossCommentary() throws {
         self.launchApp(for: Self.chatScreenshotTarget, additionalArguments: [
             "--o-tool-run-fixture", "--o-tool-run-interval-ms", "3000",
             // Let the app reach the foreground before the fixture starts its live calls.

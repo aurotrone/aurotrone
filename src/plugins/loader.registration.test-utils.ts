@@ -442,7 +442,7 @@ describe("loadOPlugins", () => {
     fs.writeFileSync(
       path.join(scopedDir, "package.json"),
       JSON.stringify({
-        name: "@o/scoped-provider",
+        name: "@aurotrone/scoped-provider",
         aurotrone: { extensions: ["./index.cjs"] },
       }),
       "utf-8",
@@ -464,7 +464,7 @@ describe("loadOPlugins", () => {
     fs.writeFileSync(
       path.join(unscopedDir, "package.json"),
       JSON.stringify({
-        name: "@o/unscoped-provider",
+        name: "@aurotrone/unscoped-provider",
         aurotrone: { extensions: ["./index.cjs"] },
       }),
       "utf-8",
@@ -511,7 +511,7 @@ describe("loadOPlugins", () => {
     fs.writeFileSync(
       path.join(bundledPluginDir, "package.json"),
       JSON.stringify({
-        name: "@o/notify-host",
+        name: "@aurotrone/notify-host",
         aurotrone: { extensions: ["./index.cjs"] },
       }),
       "utf-8",

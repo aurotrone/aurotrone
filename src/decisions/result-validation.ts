@@ -1,7 +1,7 @@
 import type {
   DecisionAnswerCapabilities,
   ModelDecisionCapabilities,
-} from "@o/model-catalog-core/model-catalog-types";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
 import { validateDecisionBatchV2 } from "./input-validation.js";
 import type { DecisionBatchResultV2, DecisionBatchV2 } from "./types-v2.js";
 import {

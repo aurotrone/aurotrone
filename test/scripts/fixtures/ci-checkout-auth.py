@@ -168,7 +168,7 @@ with tempfile.TemporaryDirectory(prefix="checkout-auth-") as directory:
         workspace = root / "workspace"
         if performance_harness:
             workspace = root / "performance-harness-src"
-            script = sys.argv[3].replace('"https://github.com/o/o.git"', json.dumps(remote))
+            script = sys.argv[3].replace('"https://github.com/aurotrone/aurotrone.git"', json.dumps(remote))
             backoffs_path = root / "backoffs.json"
             policy_start = "<<'PYTHON'\n"
             assert script.count(policy_start) == 1, "Expected one performance harness Python policy boundary"

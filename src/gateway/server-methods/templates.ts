@@ -14,7 +14,7 @@ import {
 } from "../../../packages/gateway-protocol/src/index.js";
 import { resolveAgentWorkspaceDir } from "../../agents/agent-scope-config.js";
 import { getAgentWorkspaceAccess } from "../../agents/workspace-access.js";
-import { ClawHubRequestError } from "../../infra/clawhub-client.js";
+import { AuroHubRequestError } from "../../infra/aurohub-client.js";
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 import {
   isTemplatesEnabled,
@@ -22,13 +22,13 @@ import {
   TemplatesDisabledError,
 } from "../../templates/availability.js";
 import {
-  ClawHubSourceError,
-  listClawHubTemplates,
-  readClawHubTemplateDetail,
-  readClawHubTemplatePreview,
-  readClawHubTemplatesOverview,
-  searchClawHubTemplates,
-} from "../../templates/clawhub-source.js";
+  AuroHubSourceError,
+  listAuroHubTemplates,
+  readAuroHubTemplateDetail,
+  readAuroHubTemplatePreview,
+  readAuroHubTemplatesOverview,
+  searchAuroHubTemplates,
+} from "../../templates/aurohub-source.js";
 import { readTemplateScripts, reviewTemplateScript } from "../../templates/script-review.js";
 import { resolveConfiguredAgentIdOrRespondError } from "./agent-id-shared.js";
 import { readGatewayRequestMutationAuthority } from "./session-mutation-guards.js";
@@ -37,20 +37,20 @@ import { defineValidatedGatewayHandler } from "./validation.js";
 
 const log = createSubsystemLogger("gateway/templates");
 
-function mapClawHubError(error: unknown) {
+function mapAuroHubError(error: unknown) {
   if (error instanceof TemplatesDisabledError) {
     return errorShape(ErrorCodes.FORBIDDEN, error.message);
   }
   const message =
-    error instanceof ClawHubSourceError
+    error instanceof AuroHubSourceError
       ? error.message
-      : error instanceof ClawHubRequestError && error.status === 404
+      : error instanceof AuroHubRequestError && error.status === 404
         ? error.requestPath.includes("/versions/")
-          ? "This Template version is not on ClawHub. Choose another version."
-          : "This Template is not on ClawHub. Check the name or browse the catalog."
-        : "ClawHub catalog is unavailable.";
+          ? "This Template version is not on AuroHub. Choose another version."
+          : "This Template is not on AuroHub. Check the name or browse the catalog."
+        : "AuroHub catalog is unavailable.";
   log.error(
-    `ClawHub Template request failed: ${error instanceof Error ? error.message : String(error)}`,
+    `AuroHub Template request failed: ${error instanceof Error ? error.message : String(error)}`,
   );
   return errorShape(ErrorCodes.UNAVAILABLE, message);
 }
@@ -129,7 +129,7 @@ export const templatesHandlers: GatewayRequestHandlers = {
     async ({ params, respond, context }) => {
       assertTemplatesEnabled(context.getRuntimeConfig());
       if (params.overview && !params.query?.trim() && !params.category && !params.featured) {
-        const overview = await readClawHubTemplatesOverview({
+        const overview = await readAuroHubTemplatesOverview({
           limit: params.limit ?? 8,
           includeCategoryEntries: params.includeCategoryEntries,
         });
@@ -138,26 +138,26 @@ export const templatesHandlers: GatewayRequestHandlers = {
         return;
       }
       const entries = params.query?.trim()
-        ? await searchClawHubTemplates({
+        ? await searchAuroHubTemplates({
             query: params.query,
             ...(params.category ? { category: params.category } : {}),
             ...(params.limit ? { limit: params.limit } : {}),
           })
-        : await listClawHubTemplates({
+        : await listAuroHubTemplates({
             ...(params.category ? { category: params.category } : {}),
             ...(params.featured ? { featured: true } : {}),
           });
       assertTemplatesEnabled(context.getRuntimeConfig());
       respond(true, { entries: entries.slice(0, params.limit ?? entries.length) });
     },
-    mapClawHubError,
+    mapAuroHubError,
   ),
   "templates.catalog.detail": defineValidatedGatewayHandler(
     "templates.catalog.detail",
     validateTemplatesCatalogDetailParams,
     async ({ params, respond, context, client }) => {
       assertTemplatesEnabled(context.getRuntimeConfig());
-      const detail = await readClawHubTemplateDetail({
+      const detail = await readAuroHubTemplateDetail({
         ...params,
         includeScripts: hasGatewayClientCap(
           client?.connect?.caps,
@@ -167,17 +167,17 @@ export const templatesHandlers: GatewayRequestHandlers = {
       assertTemplatesEnabled(context.getRuntimeConfig());
       respond(true, { detail });
     },
-    mapClawHubError,
+    mapAuroHubError,
   ),
   "templates.catalog.preview": defineValidatedGatewayHandler(
     "templates.catalog.preview",
     validateTemplatesCatalogPreviewParams,
     async ({ params, respond, context }) => {
       assertTemplatesEnabled(context.getRuntimeConfig());
-      const preview = await readClawHubTemplatePreview(params);
+      const preview = await readAuroHubTemplatePreview(params);
       assertTemplatesEnabled(context.getRuntimeConfig());
       respond(true, { preview });
     },
-    mapClawHubError,
+    mapAuroHubError,
   ),
 };

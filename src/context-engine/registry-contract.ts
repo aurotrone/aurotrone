@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ContextEngine } from "./types.js";
 
 export const CONTEXT_ENGINE_HOST_PARAMS = new Set(

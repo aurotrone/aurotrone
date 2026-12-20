@@ -9,7 +9,7 @@ import { PerformanceObserver, type PerformanceEntry } from "node:perf_hooks";
 import { setImmediate } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import type { AssistantMessage, Message, Model } from "@o/llm-core";
+import type { AssistantMessage, Message, Model } from "@aurotrone/llm-core";
 import type { EmbeddedAttemptExecutionPhaseInput } from "../../src/agents/embedded-agent-runner/run/attempt-execution-types.js";
 import type { AgentMessage } from "../../src/agents/runtime/index.js";
 import { sumSampledHeapBytes } from "../lib/heap-sampling.js";
@@ -124,7 +124,7 @@ const [
   import("../../src/shared/stage-timing.js"),
   import("../../src/agents/embedded-agent-subscribe.model-state.js"),
 ]);
-const { getPublishedRuntimeToolInputSchema } = await import("@o/ai/internal/tool-schema");
+const { getPublishedRuntimeToolInputSchema } = await import("@aurotrone/ai/internal/tool-schema");
 const noop = () => {};
 const contextTokenBudget =
   values["large-results"] || values["projected-history"] ? 10_000_000 : 1_000_000;

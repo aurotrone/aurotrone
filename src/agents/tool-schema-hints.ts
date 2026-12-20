@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export const MAX_TOOL_SCHEMA_DECLARATION_CHARS = 40_960;
 

@@ -1,4 +1,4 @@
-import { STREAM_ERROR_FALLBACK_TEXT } from "@o/ai/internal/shared";
+import { STREAM_ERROR_FALLBACK_TEXT } from "@aurotrone/ai/internal/shared";
 import { describe, expect, it } from "vitest";
 import { buildStreamErrorAssistantMessage, buildUsageWithNoCost } from "./stream-message-shared.js";
 

@@ -1,7 +1,7 @@
 import type {
   SessionsCatalogStartTerminalParams,
   SessionsCatalogStartTerminalResult,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { pathForRoute } from "../../app-route-paths.ts";
 import type { ApplicationContext } from "../../app/context.ts";
 import { retryControlUiImport } from "../../app/stale-chunk-reload.ts";

@@ -1,8 +1,8 @@
 import {
   collectNestedErrorCandidates,
   toErrorObject,
-} from "@o/normalization-core/error-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/error-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 const commandCleanupUncertain = Symbol.for("o.command-cleanup-uncertain");
 const commandCleanupMessage = "Command cleanup could not confirm that owned work stopped";

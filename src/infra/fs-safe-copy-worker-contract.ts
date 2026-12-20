@@ -1,9 +1,9 @@
-import type { ExactFileIdentity } from "@o/fs-safe/advanced";
-import type { FsSafeNativeMode } from "@o/fs-safe/config";
-import type { CloneFileMetadata, TreeCloneBackend } from "@o/fs-safe/copy";
-import type { FsSafeErrorCode } from "@o/fs-safe/errors";
-import type { DarwinAclInspection } from "@o/fs-safe/permissions";
-import type { FileStorePruneOptions } from "@o/fs-safe/store";
+import type { ExactFileIdentity } from "@aurotrone/fs-safe/advanced";
+import type { FsSafeNativeMode } from "@aurotrone/fs-safe/config";
+import type { CloneFileMetadata, TreeCloneBackend } from "@aurotrone/fs-safe/copy";
+import type { FsSafeErrorCode } from "@aurotrone/fs-safe/errors";
+import type { DarwinAclInspection } from "@aurotrone/fs-safe/permissions";
+import type { FileStorePruneOptions } from "@aurotrone/fs-safe/store";
 import type {
   WorkspaceFilesystemCommand,
   WorkspaceFilesystemReadCommand,
@@ -14,7 +14,7 @@ import type { WorktreeWorkerAuthority } from "../agents/worktrees/types.js";
 import type { BundledPluginRuntimeIdentity } from "../plugins/plugin-runtime-artifact-fingerprint.js";
 import type { ScratchTreeResult } from "./scratch-cleanup-tree.js";
 import type { NativeWorkerFailure } from "./worker-native-error.js";
-export type { CloneFileMetadata } from "@o/fs-safe/copy";
+export type { CloneFileMetadata } from "@aurotrone/fs-safe/copy";
 
 export type FsSafeCopyRead =
   | { type: "probe"; parent: string }

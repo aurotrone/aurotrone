@@ -7,7 +7,7 @@ import { useAutoCleanupTempDirTracker } from "../helpers/temp-dir.js";
 
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
 const json = (file: string) => JSON.parse(fs.readFileSync(file, "utf8"));
-const variants = ["clawhub", "vercel"] as const;
+const variants = ["aurohub", "vercel"] as const;
 
 function fixture(name: (typeof variants)[number]) {
   const root = tempDirs.make("o-pinned-cli-");
@@ -122,8 +122,8 @@ describe("pinned release CLI materialization", () => {
       } else {
         expect(result.stderr).toBe(
           reason === "changed lock"
-            ? "Pinned ClawHub CLI lock SHA-256 mismatch.\n"
-            : "Pinned ClawHub CLI version mismatch: 0.0.0\n",
+            ? "Pinned AuroHub CLI lock SHA-256 mismatch.\n"
+            : "Pinned AuroHub CLI version mismatch: 0.0.0\n",
         );
       }
       if (reason !== "wrong version") {

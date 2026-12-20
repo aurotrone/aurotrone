@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { MermaidTransientError, renderMermaidSvg } from "@o/mermaid-renderer";
+import { MermaidTransientError, renderMermaidSvg } from "@aurotrone/mermaid-renderer";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { copyToClipboard } from "../lib/clipboard.ts";
@@ -8,8 +8,8 @@ import { waitForSolid } from "../test-helpers/solid-settle.ts";
 import { mountMermaidBlocks } from "./markdown-mermaid.tsx";
 import { toSanitizedMarkdownHtml } from "./markdown.ts";
 
-vi.mock("@o/mermaid-renderer", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/mermaid-renderer")>()),
+vi.mock("@aurotrone/mermaid-renderer", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/mermaid-renderer")>()),
   renderMermaidSvg: vi.fn(),
 }));
 vi.mock("../lib/clipboard.ts", () => ({ copyToClipboard: vi.fn() }));

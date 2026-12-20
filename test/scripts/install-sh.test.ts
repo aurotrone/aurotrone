@@ -1013,8 +1013,8 @@ CLI
     const result = runInstallShell(
       `
       source "${SCRIPT_PATH}"
-      VERIFY_INSTALL=1; AUROTRONE_BIN=claw
-      claw() {
+      VERIFY_INSTALL=1; AUROTRONE_BIN=auro
+      auro() {
         if [[ "$1" == --version ]]; then echo 1.0.0; return; fi
         echo 'status subprocess warning' >&2
         if [[ "$INSTALL_RUNTIME" == bun ]]; then
@@ -1059,8 +1059,8 @@ CLI
     const result = runInstallShell(
       `
       source "${SCRIPT_PATH}"
-      VERIFY_INSTALL=1; AUROTRONE_BIN=claw; NPM_GATEWAY_RELEASE="$EXPECTED"
-      claw() { if [[ "$1" == --version ]]; then echo 2.0.0; else echo "$ANSWER"; fi; }
+      VERIFY_INSTALL=1; AUROTRONE_BIN=auro; NPM_GATEWAY_RELEASE="$EXPECTED"
+      auro() { if [[ "$1" == --version ]]; then echo 2.0.0; else echo "$ANSWER"; fi; }
       if ANSWER="$FOREIGN" verify_installation true; then exit 9; fi
       ANSWER="$MANAGED" verify_installation true
     `,
@@ -1487,7 +1487,7 @@ EOF
     { override: "home", configName: "o.json", configured: false },
     { override: "empty-state", configName: "o.json", configured: false },
     { override: "state", configName: "o.json", configured: true },
-    { override: "state", configName: "clawdbot.json", configured: true },
+    { override: "state", configName: "aurotrone.json", configured: true },
   ])("detects $configName with $override override", ({ override, configName, configured }) => {
     const tmp = tempDirs.make("o-install-config-");
     const home = join(tmp, "home");
@@ -1855,7 +1855,7 @@ EOF
   );
 
   it("required installer lifecycle: preserves the interactive exec onboarding handoff", () => {
-    expect(script).toMatch(/exec <"\$\(controlling_tty_path\)"\s+exec "\$claw" onboard/);
+    expect(script).toMatch(/exec <"\$\(controlling_tty_path\)"\s+exec "\$auro" onboard/);
   });
 
   it("keeps the npm owner runnable when a npm-to-git candidate fails", () => {
@@ -4025,8 +4025,8 @@ SH
   ])("verifies the Gateway without activating it: %j", (service) => {
     const result = runInstallShell(`
       source "${SCRIPT_PATH}"
-      VERIFY_INSTALL=1 AUROTRONE_BIN=fixture_claw
-      fixture_claw() {
+      VERIFY_INSTALL=1 AUROTRONE_BIN=fixture_auro
+      fixture_auro() {
         case "$*" in
           'daemon status --no-probe --json') echo '${JSON.stringify({ service })}' ;;
           'gateway status --deep --require-rpc') return 1 ;;
@@ -4046,8 +4046,8 @@ SH
     (canStage) => {
       const result = runSuccessfulInstall(`
       source "${SCRIPT_PATH}"
-      AUROTRONE_BIN=fixture_claw
-      fixture_claw() {
+      AUROTRONE_BIN=fixture_auro
+      fixture_auro() {
         case "$*" in
           'daemon status --no-probe --json') echo '{"service":{"loaded":true,"runtime":{"state":"inactive"}},"gateway":{"port":28789,"portSource":"service args"}}' ;;
           'gateway install --stage-only --update-executor check') return ${canStage ? 0 : 1} ;;
@@ -4820,8 +4820,8 @@ describe("install.sh final Gateway readiness", () => {
     (outcome) => {
       const result = runInstallShell(`
         source "${SCRIPT_PATH}"
-        VERIFY_INSTALL=1 AUROTRONE_BIN=fixture_claw GUM=""
-        fixture_claw() {
+        VERIFY_INSTALL=1 AUROTRONE_BIN=fixture_auro GUM=""
+        fixture_auro() {
           case "$*" in
             --version) return 0 ;;
             'daemon status --no-probe --json')
@@ -4882,10 +4882,10 @@ describe("install.sh doctor cancellation and dashboard guard", () => {
   const script = readStandaloneInstaller(process.cwd(), SCRIPT_PATH.slice("scripts/".length));
 
   it.each([
-    ["dashboard", 'run_with_safe_stdin "$claw" dashboard || true'],
+    ["dashboard", 'run_with_safe_stdin "$auro" dashboard || true'],
     [
       "plugin update",
-      'AUROTRONE_UPDATE_IN_PROGRESS=1 run_with_safe_stdin "$claw" plugins update --all || true',
+      'AUROTRONE_UPDATE_IN_PROGRESS=1 run_with_safe_stdin "$auro" plugins update --all || true',
     ],
   ])("preserves %s stdin for direct interactive installs", (_operation, command) => {
     expect(script).toContain(command);

@@ -1,4 +1,4 @@
-import { definePage, notFound } from "@o/uirouter";
+import { definePage, notFound } from "@aurotrone/uirouter";
 import { routePageSpec } from "../../app-route-paths.ts";
 import type { SolidRouteProps } from "../../app-route-types.tsx";
 import type { ApplicationContext } from "../../app/context.ts";

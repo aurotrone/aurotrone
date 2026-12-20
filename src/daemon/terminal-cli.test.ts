@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { replaceFileAtomic } from "@o/fs-safe/atomic";
+import { replaceFileAtomic } from "@aurotrone/fs-safe/atomic";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { applyCliProfileEnv, parseCliProfileArgs } from "../cli/profile.js";
 import { resolveExecutablePath } from "../infra/executable-path.js";
@@ -10,8 +10,8 @@ import { gitReleaseSlot, resolveGitReleasePrefix } from "../infra/git-release-pa
 import { writeLauncher } from "../update/launcher.js";
 import { installDesktopTerminalPath, installGatewayTerminalCli } from "./terminal-cli.js";
 
-vi.mock("@o/fs-safe/atomic", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@o/fs-safe/atomic")>();
+vi.mock("@aurotrone/fs-safe/atomic", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/fs-safe/atomic")>();
   return { ...actual, replaceFileAtomic: vi.fn(actual.replaceFileAtomic) };
 });
 
@@ -37,8 +37,8 @@ async function expectMissing(file: string) {
 
 async function interceptPublication(file: string, mutation: () => Promise<unknown>) {
   const { replaceFileAtomic: replace } = await vi.importActual<
-    typeof import("@o/fs-safe/atomic")
-  >("@o/fs-safe/atomic");
+    typeof import("@aurotrone/fs-safe/atomic")
+  >("@aurotrone/fs-safe/atomic");
   const mutate = vi.fn(mutation);
   vi.mocked(replaceFileAtomic).mockImplementation((options) =>
     replace({

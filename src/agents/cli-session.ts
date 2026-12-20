@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { CliSessionBinding, SessionEntry } from "../config/sessions.js";
 import {
   normalizeCliSessionReseedReceipt,

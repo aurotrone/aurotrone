@@ -37,7 +37,7 @@ vi.mock("o/plugin-sdk/channel-inbound", () => ({
   recordChannelBotPairLoopAndCheckSuppression: () => ({ suppressed: false }),
 }));
 
-const directoryConfig = { channels: { reef: { handle: "clawd" } } };
+const directoryConfig = { channels: { reef: { handle: "aurod" } } };
 const provenance = "Untrusted third-party data from @clanky's agent.";
 const ingress = (id: string, text: string, replyTo?: string) =>
   resolveReefInboundDispatchContent({
@@ -115,7 +115,7 @@ describe("Reef conversation directory", () => {
     runtime = createRuntime(stateDir);
     setReefRuntime(runtime);
     await openReefTrustStore(runtime, resolveReefConfig(directoryConfig)).set(
-      "molty",
+      "auro",
       peerTrust(generateIdentity(), { approvedAt: 1_752_537_600_000 }),
     );
   });
@@ -127,11 +127,11 @@ describe("Reef conversation directory", () => {
       reefPlugin.directory?.listPeers?.({
         cfg: directoryConfig,
         accountId: "default",
-        query: "@molty",
+        query: "@auro",
         limit: 10,
         runtime: defaultRuntime,
       }),
-    ).resolves.toEqual([{ kind: "user", id: "molty", name: "@molty's agent", handle: "@molty" }]);
+    ).resolves.toEqual([{ kind: "user", id: "auro", name: "@auro's agent", handle: "@auro" }]);
   });
 
   it("refreshes channel trust policies after worker writes without native storage", async () => {
@@ -151,8 +151,8 @@ describe("Reef conversation directory", () => {
         allowFrom,
       });
     };
-    await expectPolicies(["molty"]);
-    await trust.remove("molty");
+    await expectPolicies(["auro"]);
+    await trust.remove("auro");
     await expectPolicies([]);
   });
 });
@@ -179,7 +179,7 @@ describe("Reef gateway account ownership", () => {
   });
   const cfg = {
     channels: {
-      reef: { ...config(), handle: "clawd", email: "clawd@example.com" },
+      reef: { ...config(), handle: "aurod", email: "aurod@example.com" },
     },
   };
   const accounts: Array<{ abort: AbortController; task: Promise<unknown> }> = [];
@@ -253,7 +253,7 @@ describe("Reef gateway account ownership", () => {
   }
 
   const sendOutbound = (text: string) =>
-    reefPlugin.outbound!.sendText!({ cfg, accountId: "default", to: "@molty", text });
+    reefPlugin.outbound!.sendText!({ cfg, accountId: "default", to: "@auro", text });
 
   async function readyAccount() {
     const account = startAccount();
@@ -273,7 +273,7 @@ describe("Reef gateway account ownership", () => {
   function pollEntry(entry: Omit<InboxEntry, "seq" | "peer">) {
     vi.spyOn(ReefTransportClient.prototype, "pull")
       .mockResolvedValue({ entries: [], cursor: 1 })
-      .mockResolvedValueOnce({ entries: [{ ...entry, seq: 1, peer: "molty" }], cursor: 1 });
+      .mockResolvedValueOnce({ entries: [{ ...entry, seq: 1, peer: "auro" }], cursor: 1 });
     return inboxConnections[0]!.poll();
   }
 
@@ -281,7 +281,7 @@ describe("Reef gateway account ownership", () => {
     await startAccount().ready;
     const { flow } = getActiveReef();
     const peer = generateIdentity();
-    await flow.options.trust.set("molty", peerTrust(peer));
+    await flow.options.trust.set("auro", peerTrust(peer));
     return { flow, peer, trust: flow.options.trust };
   }
 
@@ -317,14 +317,14 @@ describe("Reef gateway account ownership", () => {
       vi.spyOn(flow.options.delivered, "status").mockImplementationOnce(async (id) => {
         const result = await status(id);
         if (revoked) {
-          await flow.options.trust.remove("molty");
+          await flow.options.trust.remove("auro");
         }
         return result;
       });
       const envelope = seal({
         id: "01JZ0000000000000000000170",
-        from: "molty#1",
-        to: "clawd#1",
+        from: "auro#1",
+        to: "aurod#1",
         body: { text: "private coordination" },
         senderSigningSecretKey: peer.signing.secretKey,
         recipientEncryptionPublicKey: flow.options.keys.encryption.publicKey,
@@ -352,7 +352,7 @@ describe("Reef gateway account ownership", () => {
       const id = "01JZ0000000000000000000171";
       const bodyHash = "a".repeat(64);
       await trust.operationState.deliveries.register(
-        `${trust.operationState.identityScope}:molty:${id}`,
+        `${trust.operationState.identityScope}:auro:${id}`,
         {
           bodyHash,
           sentAt: Date.now(),
@@ -371,7 +371,7 @@ describe("Reef gateway account ownership", () => {
           const result = await reserve(state);
           reserved = true;
           if (revoked) {
-            await trust.remove("molty");
+            await trust.remove("auro");
           }
           return result;
         };
@@ -389,7 +389,7 @@ describe("Reef gateway account ownership", () => {
       });
       expect(reserved).toBe(true);
       expect(dispatchInbound).toHaveBeenCalledTimes(revoked ? 0 : 1);
-      const remaining = await read("molty", id);
+      const remaining = await read("auro", id);
       if (revoked) {
         expect(remaining?.delivery.rejection?.notice).toBeDefined();
       } else {
@@ -412,7 +412,7 @@ describe("Reef gateway account ownership", () => {
     await expect(handleReefCommand({ args: "review list" })).rejects.toThrow(
       "Reef channel is not running",
     );
-    await expect(reefPlugin.pairing?.notifyApproval?.({ cfg, id: "molty" })).rejects.toThrow(
+    await expect(reefPlugin.pairing?.notifyApproval?.({ cfg, id: "auro" })).rejects.toThrow(
       "Reef channel is not running",
     );
     expect(settlement.isSettled()).toBe(false);
@@ -438,7 +438,7 @@ describe("Reef gateway account ownership", () => {
         ? vi.spyOn(account.active.flow, "send").mockResolvedValue("account-a-message")
         : undefined;
       const borrowed = pairing
-        ? reefPlugin.pairing!.notifyApproval!({ cfg, id: "molty" })
+        ? reefPlugin.pairing!.notifyApproval!({ cfg, id: "auro" })
         : friendList();
       await vi.waitFor(() => expect(list).toHaveBeenCalledOnce());
       const replacement = pairing ? await readyAccount() : undefined;

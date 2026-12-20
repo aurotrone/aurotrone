@@ -15,7 +15,7 @@ import type { NewSessionPreference } from "./preferences.ts";
 
 const REMOTE_PROJECT = {
   identity: "o/o",
-  cloneUrl: "https://github.com/o/o.git",
+  cloneUrl: "https://github.com/aurotrone/aurotrone.git",
   defaultBranch: "main",
 };
 const GIT: WorktreesBranchesResult = {

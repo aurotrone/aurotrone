@@ -1,4 +1,4 @@
-import { flattenMarkdownToPlainText } from "@o/normalization-core/markdown-plain-text";
+import { flattenMarkdownToPlainText } from "@aurotrone/normalization-core/markdown-plain-text";
 import {
   INTERNAL_RUNTIME_CONTEXT_BEGIN,
   INTERNAL_RUNTIME_CONTEXT_END,

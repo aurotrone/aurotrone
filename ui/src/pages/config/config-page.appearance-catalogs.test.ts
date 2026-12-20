@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type {
   PluginsListResult,
@@ -63,7 +63,7 @@ describe("ConfigPage model catalog lifecycle", () => {
       publishCatalog(first.promise);
       const grid = expectDefined(view.page.querySelector(".settings-theme-grid"), "theme grid");
       const builtin = expectDefined(
-        grid.querySelector<HTMLButtonElement>('[data-theme-id="claw"]'),
+        grid.querySelector<HTMLButtonElement>('[data-theme-id="auro"]'),
         "built-in theme control",
       );
       await waitForSolid(() => expect(builtin.disabled).toBe(false));
@@ -91,7 +91,7 @@ describe("ConfigPage model catalog lifecycle", () => {
         expect(grid.querySelector('[data-theme-id="synthetic/nebula"]')).not.toBeNull(),
       );
       expect(view.page.querySelector(".settings-theme-grid")).toBe(grid);
-      expect(grid.querySelector('[data-theme-id="claw"]')).toBe(builtin);
+      expect(grid.querySelector('[data-theme-id="auro"]')).toBe(builtin);
       await waitForSolid(() =>
         expect(view.page.textContent).not.toContain("Theme catalog unavailable"),
       );

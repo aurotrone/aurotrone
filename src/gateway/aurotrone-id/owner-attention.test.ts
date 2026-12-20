@@ -3,14 +3,14 @@ import {
   PENDING_REDEMPTION_TTL_SECONDS,
   type IrohEndpointKey,
 } from "../../../packages/o-id-protocol/src/index.js";
-import type { StoredClaw } from "./claw-store.js";
-import { fullClaw, id, NOW } from "./claw-store.test-support.js";
+import type { StoredAuro } from "./auro-store.js";
+import { fullAuro, id, NOW } from "./auro-store.test-support.js";
 import { createOwnerAttentionAlerts } from "./owner-attention.js";
 
 const NODE_PEER: IrohEndpointKey = `iroh:${"9".repeat(64)}`;
 
-function claw(): StoredClaw {
-  const full = fullClaw("x");
+function auro(): StoredAuro {
+  const full = fullAuro("x");
   const [memberId] = Object.keys(full.authority!.members);
   const invite = full.authority!.invites[id(0)]!;
   return {
@@ -22,7 +22,7 @@ function claw(): StoredClaw {
       node_invites: {
         [id(9)]: {
           cap: {
-            claw_id: invite.cap.claw_id,
+            auro_id: invite.cap.auro_id,
             invite_id: id(9),
             label: "Studio Mac",
             created_at: invite.cap.created_at,
@@ -52,7 +52,7 @@ function claw(): StoredClaw {
   };
 }
 
-function withRecoveryUse(record: StoredClaw, seq: number): StoredClaw {
+function withRecoveryUse(record: StoredAuro, seq: number): StoredAuro {
   return {
     ...record,
     member_recovery_uses: [
@@ -71,7 +71,7 @@ function withRecoveryUse(record: StoredClaw, seq: number): StoredClaw {
 }
 
 describe("Aurotrone ID owner attention", () => {
-  function alertsOver(initial: StoredClaw | undefined) {
+  function alertsOver(initial: StoredAuro | undefined) {
     const state = { record: initial, enabled: true };
     const onAttention = vi.fn();
     const attention = createOwnerAttentionAlerts({
@@ -95,7 +95,7 @@ describe("Aurotrone ID owner attention", () => {
   });
 
   it("raises the owner Inbox's request and recovery rows only while they are pending", () => {
-    const record = withRecoveryUse(claw(), 7);
+    const record = withRecoveryUse(auro(), 7);
     const raisedAt = (seconds: number) => {
       vi.setSystemTime(seconds * 1000);
       const { state, onAttention, attention } = alertsOver(undefined);
@@ -113,7 +113,7 @@ describe("Aurotrone ID owner attention", () => {
   });
 
   it("raises each new row once and never the rows present at load, across a restart", () => {
-    const { state, onAttention, attention } = alertsOver(claw());
+    const { state, onAttention, attention } = alertsOver(auro());
     attention.observe();
     attention.baseline();
     attention.observe();
@@ -145,7 +145,7 @@ describe("Aurotrone ID owner attention", () => {
   });
 
   it("raises a key row once per reason, for refused keys and superseded bindings", () => {
-    const { onAttention, attention } = alertsOver(claw());
+    const { onAttention, attention } = alertsOver(auro());
     const refused = { state: "keys_refused", key: "gateway", reason: "key_mismatch" } as const;
     attention.observeStatus(refused);
     attention.observeStatus(refused);
@@ -169,7 +169,7 @@ describe("Aurotrone ID owner attention", () => {
   it("stops being current once its row is no longer listed or Aurotrone ID is off", async () => {
     const { state, onAttention, attention } = alertsOver(undefined);
     attention.baseline();
-    state.record = claw();
+    state.record = auro();
     attention.observe();
     await vi.waitFor(() => expect(onAttention).toHaveBeenCalledTimes(3));
     const browser = onAttention.mock.calls.find(([item]) => item.kind === "browser-request")!;

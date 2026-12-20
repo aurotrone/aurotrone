@@ -27,7 +27,7 @@ function createInstalledRuntimePluginDir(pluginId: string, marker: string) {
   writeFacadeFiles(pluginRoot, {
     "runtime-api.js": `export const marker = ${JSON.stringify(marker)};\n`,
     "package.json": {
-      name: `@o/${pluginId}`,
+      name: `@aurotrone/${pluginId}`,
       version: "0.0.0",
       type: "module",
       aurotrone: { extensions: ["./runtime-api.js"], channel: { id: pluginId } },

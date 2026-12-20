@@ -1,5 +1,5 @@
 import { HTTPFetchError, type messagingApi } from "@line/bot-sdk";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { isChannelPartialDeliveryError } from "o/plugin-sdk/channel-inbound";
 import { withServer } from "o/plugin-sdk/test-env";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";

@@ -2,12 +2,12 @@ import {
   calculateUsageCost,
   resolveClaudeNativeThinkingLevelMap,
   requiresClaudeMandatoryAdaptiveThinking,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import {
   resolveOpenAIThinkingApi,
   listMappedModelThinkingLevels,
   MODEL_CATALOG_THINKING_LEVELS,
-} from "@o/model-catalog-core/model-catalog-types";
+} from "@aurotrone/model-catalog-core/model-catalog-types";
 import { resolveOpenAIModelReasoningEfforts } from "./providers/openai-reasoning-effort.js";
 import type { Api, Model, ModelThinkingLevel, Usage } from "./types.js";
 

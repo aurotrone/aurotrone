@@ -1,5 +1,5 @@
-import { withTimeout } from "@o/fs-safe/advanced";
-import { sleepWithAbort } from "@o/retry";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
+import { sleepWithAbort } from "@aurotrone/retry";
 import { sendDurableMessageBatchCore } from "../channels/message/runtime.js";
 import { getChannelPlugin, normalizeChannelId } from "../channels/plugins/index.js";
 import type { CliDeps } from "../cli/deps.types.js";

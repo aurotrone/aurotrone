@@ -38,7 +38,7 @@ also limits the shared durable transcript and notes path.
 Install the plugin if needed, then enable it explicitly:
 
 ```bash
-aurotrone plugins install @o/slack-huddles
+aurotrone plugins install @aurotrone/slack-huddles
 aurotrone plugins enable slack-huddles
 ```
 

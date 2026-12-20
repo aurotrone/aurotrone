@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import {
   findNormalizedProviderKey,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/provider-id";
 import {
   ensureAuthProfileStoreWithoutExternalProfilesAsync,
   isProfileInCooldown,

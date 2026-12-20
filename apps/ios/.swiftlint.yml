@@ -42,7 +42,7 @@ custom_rules:
       (?! (?<= \#else \s{1,64} ) \.font\(\.system\(size:\s*OChatTypography\.scaled\( )
       \.font\b
     match_kinds: identifier
-    message: "Use OType (app), OChatTypography (shared chat), WatchClawType (watch), or OActivityType (Live Activities) instead of raw fonts."
+    message: "Use OType (app), OChatTypography (shared chat), WatchAuroType (watch), or OActivityType (Live Activities) instead of raw fonts."
     severity: error
   o_public_url_logging:
     name: "Aurotrone public URL logging"

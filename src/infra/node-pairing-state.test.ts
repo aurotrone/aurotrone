@@ -70,7 +70,7 @@ it("keeps pairing identity stable when the pending surface is approved", async (
 });
 
 it("requires the current v2 node grant, peer and paired public key without a wire token", async () => {
-  const authority = { v: 2 as const, clawId: "claw", generation: "g1", grantId: "node-1" };
+  const authority = { v: 2 as const, auroId: "auro", generation: "g1", grantId: "node-1" };
   const approval = { approvedVia: "o-id-node" as const, authority, peerKey: "peer" };
   const paired = pairedNode({ tokens: { node: { ...token, approval } } });
   const input = { nodeId: paired.deviceId, publicKey: paired.publicKey, approval };
@@ -81,7 +81,7 @@ it("requires the current v2 node grant, peer and paired public key without a wir
   for (const offered of [
     { ...input, publicKey: "another" },
     { ...input, approval: { ...approval, peerKey: "other" } },
-    ...["clawId", "generation", "grantId"].map((field) =>
+    ...["auroId", "generation", "grantId"].map((field) =>
       Object.assign({}, input, {
         approval: { ...approval, authority: { ...authority, [field]: "other" } },
       }),

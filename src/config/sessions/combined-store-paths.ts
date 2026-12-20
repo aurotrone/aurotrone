@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { resolveRequiredHomeDir, resolveUserPath } from "../../infra/home-dir.js";
 import { getPluginRuntimeGatewayRequestScope } from "../../plugins/runtime/gateway-request-scope.js";
 import { isDeeplyFrozenPlainData } from "../../shared/immutable-data.js";

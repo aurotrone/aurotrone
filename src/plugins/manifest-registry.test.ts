@@ -117,20 +117,20 @@ function makePluginDir(id: string, metadata: Record<string, unknown> = {}) {
 }
 
 function officialInstallRecord(
-  source: "npm" | "clawhub",
+  source: "npm" | "aurohub",
   installPath: string,
   overrides: Partial<PluginInstallRecord> = {},
 ): PluginInstallRecord {
-  const name = source === "npm" ? "@o/diffs" : "@o/msteams";
+  const name = source === "npm" ? "@aurotrone/diffs" : "@aurotrone/msteams";
   return {
     source,
     installPath,
-    ...(source === "clawhub"
+    ...(source === "aurohub"
       ? {
-          spec: `clawhub:${name}`,
-          clawhubUrl: "https://clawhub.ai",
-          clawhubPackage: name,
-          clawhubChannel: "official",
+          spec: `aurohub:${name}`,
+          aurohubUrl: "https://aurohub.ai",
+          aurohubPackage: name,
+          aurohubChannel: "official",
         }
       : {
           spec: name,
@@ -144,7 +144,7 @@ function officialInstallRecord(
 
 function officialCandidate(id: string, dir: string, origin: PluginCandidate["origin"] = "global") {
   return createPluginCandidate(id, dir, origin, {
-    packageName: `@o/${id}`,
+    packageName: `@aurotrone/${id}`,
     installOwner: id,
   });
 }
@@ -161,7 +161,7 @@ function loadOfficialRegistry(
   });
 }
 
-function resolveOfficialTrust(source: "npm" | "clawhub", overrides: Partial<PluginInstallRecord>) {
+function resolveOfficialTrust(source: "npm" | "aurohub", overrides: Partial<PluginInstallRecord>) {
   const id = source === "npm" ? "diffs" : "msteams";
   const dir = makePluginDir(id);
   const record = officialInstallRecord(source, dir, overrides);
@@ -251,7 +251,7 @@ function compatibilityCandidate({
     packageDir: rootDir,
     packageManifest: {
       install: {
-        npmSpec: `@o/${idHint}`,
+        npmSpec: `@aurotrone/${idHint}`,
         minHostVersion,
       },
       ...(pluginApi === undefined ? {} : { compat: { pluginApi: pluginApi as string } }),
@@ -266,7 +266,7 @@ describe("loadPluginManifestRegistry", () => {
     mkdirSafe(pluginDir);
     writeTextFile(pluginDir, "index.js", "export default function () {}");
     writeTextFile(pluginDir, "package.json", {
-      name: "@o/cached-manifest",
+      name: "@aurotrone/cached-manifest",
       aurotrone: { extensions: ["./index.js"] },
     });
     const manifestPath = path.join(pluginDir, "o.plugin.json");
@@ -577,7 +577,7 @@ describe("loadPluginManifestRegistry", () => {
   const packagedEntry = "./dist/provider-discovery.js";
   it.each([
     ["global", "npm", "trusted-official", true],
-    ["config", "clawhub", "trusted-official", true],
+    ["config", "aurohub", "trusted-official", true],
     ["global", "unrecorded", "record-missing", false],
     ["global", "ambiguous", "owner-ambiguous", false],
     ["config", "stale-path", "install-path-mismatch", false],
@@ -586,12 +586,12 @@ describe("loadPluginManifestRegistry", () => {
     ["global", "cli-only", "trusted-official", false],
     ["global", "npm", "trusted-official", true, packagedEntry],
     ["config", "npm", "trusted-official", true, packagedEntry],
-    ["global", "clawhub", "trusted-official", true, packagedEntry],
-    ["config", "clawhub", "trusted-official", true, packagedEntry],
+    ["global", "aurohub", "trusted-official", true, packagedEntry],
+    ["config", "aurohub", "trusted-official", true, packagedEntry],
     ["global", "missing", "trusted-official", false, packagedEntry],
     ["config", "directory", "trusted-official", false, packagedEntry],
     ["global", "npm", "trusted-official", false, "./provider-discovery.ts"],
-    ["config", "clawhub", "trusted-official", false, "./provider-discovery.js"],
+    ["config", "aurohub", "trusted-official", false, "./provider-discovery.js"],
     ["global", "npm", "trusted-official", false, "dist/provider-discovery.js"],
     ["global", "npm", "trusted-official", false, "./dist/provider-discovery.cjs"],
     ["global", "unrecorded", "record-missing", false, packagedEntry],
@@ -600,7 +600,7 @@ describe("loadPluginManifestRegistry", () => {
   ] as const)(
     "attributes installed manifest defaults only to the official provider (%s, %s, case %#)",
     (origin, variant, reason, admitted, providerCatalogEntry?: string) => {
-      const packageName = "@o/particle-provider";
+      const packageName = "@aurotrone/particle-provider";
       const id = variant === "child" ? "particle/child" : "particle";
       const modelId = providerCatalogEntry ? "discovery-model" : "fixture-model";
       const models = [{ id: modelId, compat: { defaultThinkingLevel: "off" } }];
@@ -623,11 +623,11 @@ describe("loadPluginManifestRegistry", () => {
       candidate.effectivePluginId = id;
       recordPluginCandidateInstallOwner(candidate, "particle", variant === "ambiguous");
       const record: PluginInstallRecord =
-        variant === "clawhub" || variant === "community"
-          ? officialInstallRecord("clawhub", dir, {
-              spec: `clawhub:${packageName}`,
-              clawhubPackage: packageName,
-              clawhubChannel: variant === "community" ? "community" : "official",
+        variant === "aurohub" || variant === "community"
+          ? officialInstallRecord("aurohub", dir, {
+              spec: `aurohub:${packageName}`,
+              aurohubPackage: packageName,
+              aurohubChannel: variant === "community" ? "community" : "official",
             })
           : {
               source: "npm",
@@ -668,30 +668,30 @@ describe("loadPluginManifestRegistry", () => {
     ],
     ["local source path metadata", "npm", { sourcePath: "/tmp/diffs.tgz" }],
     [
-      "consistent official ClawHub source and resolution identities",
-      "clawhub",
+      "consistent official AuroHub source and resolution identities",
+      "aurohub",
       {
-        spec: "clawhub:@o/msteams@2026.6.11",
-        resolvedSpec: "@o/msteams@2026.6.11",
-        resolvedName: "@o/msteams",
+        spec: "aurohub:@aurotrone/msteams@2026.6.11",
+        resolvedSpec: "@aurotrone/msteams@2026.6.11",
+        resolvedName: "@aurotrone/msteams",
       },
       true,
     ],
-    ["community ClawHub channel", "clawhub", { clawhubChannel: "community" }],
-    ["custom ClawHub URL", "clawhub", { clawhubUrl: "https://example.invalid" }],
-    ["conflicting requested spec", "clawhub", { spec: "clawhub:@o/line" }],
-    ["malformed ClawHub package", "clawhub", { clawhubPackage: "@o/msteams@2026.6.11" }],
-    ["malformed resolved spec", "clawhub", { resolvedSpec: "file:plugin.tgz" }],
+    ["community AuroHub channel", "aurohub", { aurohubChannel: "community" }],
+    ["custom AuroHub URL", "aurohub", { aurohubUrl: "https://example.invalid" }],
+    ["conflicting requested spec", "aurohub", { spec: "aurohub:@aurotrone/line" }],
+    ["malformed AuroHub package", "aurohub", { aurohubPackage: "@aurotrone/msteams@2026.6.11" }],
+    ["malformed resolved spec", "aurohub", { resolvedSpec: "file:plugin.tgz" }],
     [
-      "resolved identity without ClawHub source identity",
-      "clawhub",
+      "resolved identity without AuroHub source identity",
+      "aurohub",
       {
-        clawhubPackage: undefined,
+        aurohubPackage: undefined,
         spec: undefined,
-        resolvedSpec: "@o/msteams@2026.6.11",
+        resolvedSpec: "@aurotrone/msteams@2026.6.11",
       },
     ],
-  ] satisfies [string, "npm" | "clawhub", Partial<PluginInstallRecord>, boolean?][])(
+  ] satisfies [string, "npm" | "aurohub", Partial<PluginInstallRecord>, boolean?][])(
     "checks official install trust for %s",
     (_name, source, overrides, expected?: boolean) => {
       expect(resolveOfficialTrust(source, overrides)).toBe(expected);
@@ -703,18 +703,18 @@ describe("loadPluginManifestRegistry", () => {
     const registry = loadOfficialRegistry(
       "msteams",
       dir,
-      officialInstallRecord("clawhub", makeTempDir(), { sourcePath: dir }),
+      officialInstallRecord("aurohub", makeTempDir(), { sourcePath: dir }),
       ["config"],
     );
     expect(registry.plugins[0]?.trustedOfficialInstall).toBeUndefined();
     expect(registry.plugins[0]?.trust?.reason).toBe("install-path-mismatch");
   });
 
-  it("does not trust legacy ClawHub records without source authority", () => {
+  it("does not trust legacy AuroHub records without source authority", () => {
     const dir = makePluginDir("diagnostics-otel");
     const registry = loadOfficialRegistry("diagnostics-otel", dir, {
-      source: "clawhub",
-      spec: "clawhub:@o/diagnostics-otel@2026.5.18",
+      source: "aurohub",
+      spec: "aurohub:@aurotrone/diagnostics-otel@2026.5.18",
       installPath: dir,
     });
 
@@ -729,7 +729,7 @@ describe("loadPluginManifestRegistry", () => {
       {
         source: "npm",
         installPath: dir,
-        resolvedName: "@o/diagnostics-prometheus",
+        resolvedName: "@aurotrone/diagnostics-prometheus",
         resolvedVersion: "2026.5.3",
       },
       ["global", "config"],
@@ -745,7 +745,7 @@ describe("loadPluginManifestRegistry", () => {
       installRecords: {},
       candidates: [
         createPluginCandidate("diagnostics-prometheus", dir, "global", {
-          packageName: "@o/diagnostics-prometheus",
+          packageName: "@aurotrone/diagnostics-prometheus",
         }),
       ],
     });
@@ -819,7 +819,7 @@ describe("loadPluginManifestRegistry", () => {
     [
       "slack",
       "slack",
-      "@o/slack",
+      "@aurotrone/slack",
       "Slack",
       "Slack channel, DM, command, and app event integration.",
       undefined,

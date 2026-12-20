@@ -45,7 +45,7 @@ const enLabs = {
     oId: {
       title: "Aurotrone ID remote access",
       description:
-        "Open this claw from your other devices and invite people. To get started, sign in from the account menu and choose Turn on remote access. Manage who has access on the Access page. While off, this feature does not contact Aurotrone ID.",
+        "Open this auro from your other devices and invite people. To get started, sign in from the account menu and choose Turn on remote access. Manage who has access on the Access page. While off, this feature does not contact Aurotrone ID.",
     },
     workerDesktop: {
       title: "Cloud device desktop",

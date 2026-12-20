@@ -1,5 +1,5 @@
 import { submitStatement } from "../authority/apply.js";
-import { linkClaw, type AuthorityState, type Channel } from "../authority/state.js";
+import { linkAuro, type AuthorityState, type Channel } from "../authority/state.js";
 import { utf8 } from "../bytes.js";
 import { ed25519SignerFromSeed, sha256, type StatementSigner } from "../crypto.js";
 import {
@@ -21,7 +21,7 @@ import {
 } from "../statements/types.js";
 
 export const WORLD_NOW = 1793318400;
-export const WORLD_CLAW_ID = "c1a0c1a0c1a0c1a0c1a0c1a0c1a0c1a0";
+export const WORLD_AURO_ID = "c1a0c1a0c1a0c1a0c1a0c1a0c1a0c1a0";
 export const WORLD_HOST = "studio-k7x2q.crabd.me";
 export const WORLD_KIT_SECRET = new Uint8Array(16).fill(7);
 
@@ -60,7 +60,7 @@ export async function signChange(
 ): Promise<SignedStatement<"MembershipChange">> {
   return signStatement(
     "MembershipChange",
-    { claw_id: state.claw_id, seq, target, issued_at: WORLD_NOW - 10 },
+    { auro_id: state.auro_id, seq, target, issued_at: WORLD_NOW - 10 },
     signer,
   );
 }
@@ -75,7 +75,7 @@ export async function signRevocation(
   return signStatement(
     "Revocation",
     {
-      claw_id: state.claw_id,
+      auro_id: state.auro_id,
       seq,
       target_fp: target,
       target_kind: kind,
@@ -107,7 +107,7 @@ export async function buildWorld() {
       worldKey(name),
     ),
   );
-  const linked = linkClaw({ claw_id: WORLD_CLAW_ID, root_pub: rootPub }, "local_operator");
+  const linked = linkAuro({ auro_id: WORLD_AURO_ID, root_pub: rootPub }, "local_operator");
   if (!linked.ok) {
     throw new Error("link failed");
   }
@@ -126,7 +126,7 @@ export async function buildWorld() {
   const binding = await signStatement(
     "ServerBinding",
     {
-      claw_id: WORLD_CLAW_ID,
+      auro_id: WORLD_AURO_ID,
       hostname: WORLD_HOST,
       k_srv: server!.peer,
       k_gw: gateway!.pub,

@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import {
   listAgentEntries,
   resolveDefaultAgentWorkspaceDir,

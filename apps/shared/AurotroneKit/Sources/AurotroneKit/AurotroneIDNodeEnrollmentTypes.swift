@@ -2,7 +2,7 @@ import Foundation
 
 public enum OIDNodeEnrollmentError: Error, Sendable, Equatable {
     case malformed, unsupportedVersion, invalidLink, discoveryOriginRequired
-    case keychain(Int32), invalidIdentity, badSignature, rootMismatch, ownerReset, wrongClaw, wrongHost
+    case keychain(Int32), invalidIdentity, badSignature, rootMismatch, ownerReset, wrongAuro, wrongHost
     case rollback, staleSnapshot, notAdmitted, timeout, responseTooLarge, redirect, unavailable
     case discoveryRejected(Int)
 }
@@ -47,7 +47,7 @@ public struct OIDNodeEnrollmentDescription: Sendable, Equatable {
 }
 
 public struct OIDNodeEnrollmentLink: Sendable {
-    public let clawID: String
+    public let auroID: String
     public let inviteID: String
     public let rootFingerprint: String
     public let hostname: String
@@ -88,7 +88,7 @@ public struct OIDNodeEnrollmentLink: Sendable {
         else { throw OIDNodeEnrollmentError.invalidLink }
         self.secret = try OIDNodeIdentity.decodeBase64URL(String(invite[1]), count: 32)
         self.inviteID = String(invite[0])
-        self.clawID = fields["c"]!
+        self.auroID = fields["c"]!
         self.rootFingerprint = "fp:" + fields["r"]!
         self.hostname = fields["h"]!
         self.relayURL = try Self.routingURL(fields["relay"]!, originOnly: false)

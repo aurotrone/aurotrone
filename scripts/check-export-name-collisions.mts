@@ -508,7 +508,7 @@ export function collectModuleExportNames(
         "src/shared/lazy-runtime.js",
         "src/plugin-sdk/lazy-runtime.js",
         "o/plugin-sdk/lazy-runtime",
-        "@o/plugin-sdk/lazy-runtime",
+        "@aurotrone/plugin-sdk/lazy-runtime",
       ].includes(source)
     ) {
       continue;

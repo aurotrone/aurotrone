@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { hasBillableUsage, hasNonzeroUsage, type NormalizedUsage } from "../../agents/usage.js";
 import type { OConfig } from "../../config/config.js";
 import type { CapturedModelCostPricing } from "../../model-catalog/usage-pricing.js";

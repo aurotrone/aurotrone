@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readConfigFileSnapshot, transformConfigFileWithRetry } from "../config/config.js";
 import type { ConfigWriteOptions } from "../config/io.js";
 import { applyMergePatch, createMergePatch } from "../config/merge-patch.js";

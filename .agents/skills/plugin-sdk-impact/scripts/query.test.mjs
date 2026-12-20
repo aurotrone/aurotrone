@@ -384,7 +384,7 @@ test("bundled consumers are included once across sources and remain visible with
   assert.equal(report.combined.assessment, "observed-consumers");
 });
 
-test("bundled gaps cannot turn an empty ClawHub result into a confident zero", async (t) => {
+test("bundled gaps cannot turn an empty AuroHub result into a confident zero", async (t) => {
   const fixture = await bundledFixture(t);
   fixture.report.plugins[0].sdkUsage.entries = [];
   fixture.report.plugins[1].sdkUsage.entries = [];

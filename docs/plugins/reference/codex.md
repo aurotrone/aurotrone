@@ -14,8 +14,8 @@ Codex app-server harness and native session catalog.
 
 ## Distribution
 
-- Package: `@o/codex`
-- Install route: npm or ClawHub: `@o/codex`
+- Package: `@aurotrone/codex`
+- Install route: npm or AuroHub: `@aurotrone/codex`
 
 ## Surface
 

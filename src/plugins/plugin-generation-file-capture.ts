@@ -6,7 +6,7 @@ import {
   createRootFileOpenBatchSync,
   type RootFileCopyBatchSync,
   type RootFileOpenBatchSync,
-} from "@o/fs-safe/advanced";
+} from "@aurotrone/fs-safe/advanced";
 import { hasErrnoCode } from "../infra/errno.js";
 import { isPathInside, normalizeWindowsPathPreservingCase } from "../infra/path-guards.js";
 import { getPluginGenerationMetrics } from "./plugin-generation-metrics.js";

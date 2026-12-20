@@ -3,9 +3,9 @@ import {
   parseDateStringTimestampMs,
   parseStrictFiniteNumber,
   parseStrictNonNegativeInteger,
-} from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { validateSessionId } from "../../../config/sessions/paths.js";
 import { admitCanonicalSessionEntry } from "../../../config/sessions/session-entry-json.js";
 import {

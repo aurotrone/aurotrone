@@ -1,7 +1,7 @@
-import { readByteStreamWithLimit } from "@o/media-core/read-byte-stream-with-limit";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { resolveExpiresAtMsFromDurationMs } from "@o/normalization-core/number-coercion";
-import { normalizeStringifiedOptionalString } from "@o/normalization-core/string-coerce";
+import { readByteStreamWithLimit } from "@aurotrone/media-core/read-byte-stream-with-limit";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { resolveExpiresAtMsFromDurationMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeStringifiedOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { formatCliCommand } from "../../cli/command-format.js";
 import { parseDurationMs } from "../../cli/parse-duration.js";
 import { decodeUtf8Input } from "../../infra/utf8-input.js";

@@ -23,7 +23,7 @@ vi.mock("@resvg/resvg-js", () => ({
 const CARD: PublicSessionCard = {
   title: "A clearer public session preview",
   quote: "Show what this session accomplished.",
-  agentName: "Claw",
+  agentName: "Auro",
   messageCount: 18,
   status: "Done",
   host: "example.test",

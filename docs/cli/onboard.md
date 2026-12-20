@@ -74,7 +74,7 @@ After that conversation handles the user's choices,
 Repeating the acknowledgement has no additional effect. If a chosen install fails, pass each failed
 opaque ID with `--retry <id...>`; successful and declined matches are consumed,
 while failed matches remain pending for a later onboarding run. Unknown IDs
-fail without changing the stored offer. After an interrupted ClawHub skill
+fail without changing the stored offer. After an interrupted AuroHub skill
 install, an existing target counts as successful only when
 `aurotrone skills verify "@owner/slug"` succeeds for the same
 publisher-qualified recommendation ID and its JSON output reports
@@ -98,7 +98,7 @@ instead of writing `auth-profiles.json` or modifying SQLite directly.
   its sign-in methods before **Keep current config**.
 - `--agent-name <name>`: names the first agent when no roster exists. Without this flag,
   interactive setup creates the single agent with ID `main` and no display name.
-  The first chat introduces it as Molty. Non-interactive onboarding keeps `main`. The id
+  The first chat introduces it as Auro. Non-interactive onboarding keeps `main`. The id
   `main` is not reserved: if you later recreate it beside a named agent, run
   `aurotrone doctor --fix` first when creation reports legacy-session or
   shared-auth ownership still attached to the old `main` installation.
@@ -199,7 +199,7 @@ After inference passes (and the memory-import offer), guided onboarding
 applies the standard setup automatically — workspace, Gateway, and sessions,
 the same plan the conversational `aurotrone setup` chat would apply on "yes" —
 then offers plugin and skill recommendations from installed apps; app names
-are matched through your configured model and ClawHub search, and the step can
+are matched through your configured model and AuroHub search, and the step can
 be disabled with [`wizard.appRecommendations`](/gateway/config-runtime#wizard).
 When the platform has a supported browser opener, it then opens the authenticated
 Control UI dashboard and waits up to 60 seconds for the browser client to
@@ -213,7 +213,7 @@ terminal. Pass `--tui` to go straight there. On a fresh single-agent setup with 
 running Gateway, whichever client opens shows **🦞 Welcome to Aurotrone**, an empty
 saved conversation. Your configured model then writes the greeting without waiting
 for you to type. The agent uses the name you supplied or wrote in `IDENTITY.md`, or
-Molty with the lobster avatar by default. If you pass `--tui` and decline the
+Auro with the lobster avatar by default. If you pass `--tui` and decline the
 background service, no Gateway is running, so the terminal opens an ordinary first
 chat without the saved welcome.
 If applying setup fails after inference succeeds, the status identifies workspace,

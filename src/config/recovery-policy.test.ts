@@ -27,7 +27,7 @@ describe("config recovery policy", () => {
           message: "plugin requires newer host",
         },
         {
-          path: "plugins.entries.lossless-claw.config.cacheAwareCompaction",
+          path: "plugins.entries.lossless-auro.config.cacheAwareCompaction",
           message: "invalid config: must NOT have additional properties",
         },
         {

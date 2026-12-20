@@ -1,6 +1,6 @@
-import type { ModelPricingProvider } from "@o/model-catalog-core/model-catalog-pricing";
-import type { ModelCatalog } from "@o/model-catalog-core/model-catalog-types";
-import type { ManifestModelIdNormalizationProvider } from "@o/model-catalog-core/provider-model-id-normalization";
+import type { ModelPricingProvider } from "@aurotrone/model-catalog-core/model-catalog-pricing";
+import type { ModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-types";
+import type { ManifestModelIdNormalizationProvider } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
 import type { PluginUiCapability } from "../../packages/gateway-protocol/src/plugin-ui-capabilities.js";
 import type { MediaUnderstandingProviderMetadata } from "../../packages/media-understanding-common/src/types.js";
 import type { PluginCategorySlug } from "../../packages/plugin-package-contract/src/index.js";

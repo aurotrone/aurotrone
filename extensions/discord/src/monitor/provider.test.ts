@@ -321,7 +321,7 @@ describe("monitorDiscordProvider", () => {
       if (reason === "identity offline") {
         clientFetchUserMock.mockRejectedValueOnce(new Error(reason));
       } else {
-        clientFetchUserMock.mockResolvedValueOnce({ username: "Molty" } as never);
+        clientFetchUserMock.mockResolvedValueOnce({ username: "Auro" } as never);
       }
 
       await expect(runProvider({ runtime })).rejects.toThrow(

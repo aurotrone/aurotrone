@@ -1,5 +1,5 @@
-import { isGatewayProtocolResponseError } from "@o/gateway-client/browser";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { isGatewayProtocolResponseError } from "@aurotrone/gateway-client/browser";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Check } from "typebox/value";
 import {
   PluginsInstallProgressEventSchema,
@@ -96,7 +96,7 @@ export function describePluginInstallFailure(error: unknown, request: PluginInst
       (details.pluginInstallCode === undefined ||
         details.pluginInstallCode === "artifact_unavailable" ||
         details.pluginInstallCode === "artifact_download_unavailable" ||
-        details.pluginInstallCode === "clawhub_security_unavailable"));
+        details.pluginInstallCode === "aurohub_security_unavailable"));
   const retry: PluginInstallRetry | undefined =
     savedInstall && !policyWarning && canRetryActivation(error)
       ? { kind: "reload", pluginId: savedInstall }

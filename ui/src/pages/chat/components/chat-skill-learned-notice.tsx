@@ -1,4 +1,4 @@
-import type { SkillsWorkshopUndoResult } from "@o/gateway-protocol";
+import type { SkillsWorkshopUndoResult } from "@aurotrone/gateway-protocol";
 import {
   action,
   createMemo,

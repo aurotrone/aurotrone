@@ -1,5 +1,5 @@
-import { expectDefined } from "@o/normalization-core";
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import type { PortListener } from "./ports-types.js";
 
 type WindowsNetstatListener = PortListener & { pid: number; address: string };

@@ -1097,7 +1097,7 @@ it.each(
     peerKey: `iroh:${"a".repeat(64)}`,
     accountId: "media-member",
     role: "viewer",
-    authority: { clawId: "media-claw", rootPub: "media-root", listedSeq: 1 },
+    authority: { auroId: "media-auro", rootPub: "media-root", listedSeq: 1 },
   };
   setOIdTunnelPrincipalLookup(() => principal);
   setRuntimeConfigSnapshot(cfg);
@@ -1155,7 +1155,7 @@ it("keeps an owner device's media tickets independent of its linked local role",
   const principal: OIdTunnelPrincipal = {
     kind: "owner",
     peerKey: `iroh:${"b".repeat(64)}`,
-    authority: { clawId: "media-claw", rootPub: "media-root", listedSeq: 1 },
+    authority: { auroId: "media-auro", rootPub: "media-root", listedSeq: 1 },
   };
   setOIdTunnelPrincipalLookup(() => principal);
   setRuntimeConfigSnapshot(cfg);
@@ -1176,7 +1176,7 @@ it("withholds member media when attribution did not resolve a durable profile", 
     peerKey: `iroh:${"c".repeat(64)}`,
     accountId: "unattributed-member",
     role: "viewer",
-    authority: { clawId: "media-claw", rootPub: "media-root", listedSeq: 1 },
+    authority: { auroId: "media-auro", rootPub: "media-root", listedSeq: 1 },
   };
   setOIdTunnelPrincipalLookup(() => principal);
   setRuntimeConfigSnapshot(cfg);

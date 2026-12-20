@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createDeferredCore } from "../shared/deferred.js";
 import { materializeErrorStack } from "./error-graph-internal.js";
 

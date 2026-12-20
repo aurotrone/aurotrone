@@ -1,4 +1,4 @@
-import type { Question, QuestionResolveResult } from "@o/gateway-protocol";
+import type { Question, QuestionResolveResult } from "@aurotrone/gateway-protocol";
 import type { BrowserContext, Locator, Page } from "playwright";
 import { afterEach, expect, it } from "vitest";
 import { SESSION_PULL_REQUESTS_SUBSCRIBE_METHOD } from "../../../src/gateway/control-ui-contract.js";

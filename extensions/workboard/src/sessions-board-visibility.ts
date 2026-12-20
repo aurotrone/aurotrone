@@ -1,4 +1,4 @@
-import type { WorkboardSessionFacts } from "@o/workboard-contract";
+import type { WorkboardSessionFacts } from "@aurotrone/workboard-contract";
 import { resolveSessionAgentIdStrict } from "o/plugin-sdk/agent-scope-runtime";
 import type { OPluginToolContext } from "o/plugin-sdk/plugin-entry";
 import { createSessionHistoryVisibilityGuard } from "o/plugin-sdk/session-visibility";

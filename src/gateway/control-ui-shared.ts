@@ -1,6 +1,6 @@
 import { resolveGatewayPublicOrigin } from "../config/gateway-public-origin.js";
 import type { OConfig } from "../config/types.o.js";
-import { resolveOIdLinkOrigin } from "./o-id/claw-origin.js";
+import { resolveOIdLinkOrigin } from "./o-id/auro-origin.js";
 
 export function normalizeControlUiBasePath(basePath?: string | null): string {
   const value = basePath?.trim() ?? "";

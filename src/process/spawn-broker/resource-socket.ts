@@ -1,6 +1,6 @@
 import type { Socket } from "node:net";
 import { deserialize, serialize } from "node:v8";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { materializeErrorStack } from "../../infra/error-graph-internal.js";
 import { createBrokerReceiver, createBrokerSender, MAX_PENDING_BYTES } from "./ipc.js";
 import { SpawnBrokerError } from "./protocol.js";

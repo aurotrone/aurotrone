@@ -1,5 +1,5 @@
-import { readAssistantStreamSegmentIdentity } from "@o/gateway-client/browser";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { readAssistantStreamSegmentIdentity } from "@aurotrone/gateway-client/browser";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   streamSegmentUsesAccumulatedText,
   type ChatStreamSegment,

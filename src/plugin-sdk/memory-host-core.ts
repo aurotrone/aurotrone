@@ -4,8 +4,8 @@ import {
   readFileHandleBounded,
   sameFileIdentity,
   type ExactFileIdentity,
-} from "@o/fs-safe/advanced";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/fs-safe/advanced";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/config.js";
 import { resolveStateDir } from "../config/paths.js";
 import { sha256Hex, sha256HexPrefixCore } from "../infra/crypto-digest.js";

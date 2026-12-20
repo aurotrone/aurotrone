@@ -25,7 +25,7 @@ export function classifyStandalonePlugins(sourceRoot) {
     listOfficialExternalPluginCatalogEntries().flatMap((entry) => {
       const install = resolveOfficialExternalPluginInstall(entry);
       const id = resolveOfficialExternalPluginId(entry);
-      return id && (install?.npmSpec || install?.clawhubSpec) ? [id] : [];
+      return id && (install?.npmSpec || install?.aurohubSpec) ? [id] : [];
     }),
   );
   const plugins = new Map();
@@ -75,7 +75,7 @@ export function planStandalonePlugins(sourceRoot, pluginIds) {
     const plugin = plugins.get(id);
     if (!plugin.hasInstallRoute && !plugin.devOnly) {
       throw new Error(
-        `Cannot omit bundled plugin ${id}: no official-external npm/ClawHub install path. Include it in --plugins.`,
+        `Cannot omit bundled plugin ${id}: no official-external npm/AuroHub install path. Include it in --plugins.`,
       );
     }
   }
@@ -268,8 +268,8 @@ export function createStandalonePluginContract({ runtimeRoot, plugins, embeddedP
   return { schemaVersion: 1, sdk, plugins: compiledPlugins };
 }
 
-const STANDALONE_PLUGIN_LOADER_SPECIFIER = "@o/plugin-loader";
-const STANDALONE_PLUGIN_LOADER_DIRECTORY = "node_modules/@o/plugin-loader";
+const STANDALONE_PLUGIN_LOADER_SPECIFIER = "@aurotrone/plugin-loader";
+const STANDALONE_PLUGIN_LOADER_DIRECTORY = "node_modules/@aurotrone/plugin-loader";
 
 /**
  * Keep the dynamic loader, including Jiti's lazy transform, in one host-owned disk package.

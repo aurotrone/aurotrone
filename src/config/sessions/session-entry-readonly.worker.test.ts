@@ -12,11 +12,11 @@ import { syncBuiltinESMExports } from "node:module";
 import { dirname, join } from "node:path";
 import { backup, type DatabaseSync } from "node:sqlite";
 import { Worker } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   createWorkerNativeSectionState,
   createWorkerTaskControl,
-} from "@o/worker-runtime/worker";
+} from "@aurotrone/worker-runtime/worker";
 import { expect, it, vi } from "vitest";
 import * as nodeSqlite from "../../infra/node-sqlite.js";
 import { SQLITE_BYTE_PAGE_ROWS } from "../../infra/sqlite-byte-page.js";

@@ -1,4 +1,4 @@
-import { normalizeOptionalString as normalizeLifecycleRunId } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as normalizeLifecycleRunId } from "@aurotrone/normalization-core/string-coerce";
 import { subagentRuns } from "../agents/subagents/registry/subagent-registry-memory.js";
 import { getRuntimeConfig } from "../config/io.js";
 import { applySessionEntryTargetOperation } from "../config/sessions/session-accessor.sqlite-entry.js";

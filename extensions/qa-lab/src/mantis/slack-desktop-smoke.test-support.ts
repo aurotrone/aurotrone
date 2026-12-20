@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { writeMantisArtifacts } from "./run.test-support.js";
 
 export const SLACK_ARTIFACT_TEST_CHANNEL = "C123456789";

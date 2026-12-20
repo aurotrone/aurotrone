@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Value } from "typebox/value";
 import { GatewayClientRequestError } from "../../../packages/gateway-client/src/request-error.js";
 import type { OperationalRunInstanceRef } from "../../agents/admitted-run-context.js";

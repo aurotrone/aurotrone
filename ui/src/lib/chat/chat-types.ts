@@ -1,5 +1,5 @@
-import type { HumanMention, SessionPermissionMode } from "@o/gateway-protocol";
-import type { MediaKind } from "@o/media-core/constants";
+import type { HumanMention, SessionPermissionMode } from "@aurotrone/gateway-protocol";
+import type { MediaKind } from "@aurotrone/media-core/constants";
 import type { ChatAppContextAttachment } from "../../../../packages/gateway-protocol/src/chat-app-context.js";
 import type { ChatWorkContext } from "../../../../packages/gateway-protocol/src/chat-work-context.js";
 import type { NodePermissionRequest } from "../../../../packages/gateway-protocol/src/node-permissions.js";
@@ -10,7 +10,7 @@ import type {
 } from "../../../../packages/gateway-protocol/src/schema/logs-chat.js";
 import type { extractCanvasFromText } from "../../../../src/chat/canvas-render.js";
 import type { MessageClientSource } from "../../../../src/chat/message-client-source.js";
-import type { ClawHubRecommendation } from "../../../../src/shared/clawhub-recommendations.js";
+import type { AuroHubRecommendation } from "../../../../src/shared/aurohub-recommendations.js";
 import type { RunFailureNotice } from "../../../../src/shared/run-failure-notice.js";
 import type { SkillWorkshopChangeNotice } from "../../../../src/shared/skill-workshop-change-notice.js";
 import type { WidgetInputPreview } from "../../../../src/shared/widget-input-preview.js";
@@ -417,7 +417,7 @@ export type MessageContentItem =
   | import("./automation-creation-card.ts").AutomationCreationCardBlock
   | import("../../../../src/shared/plugin-inline-view.js").PluginInlineViewBlock
   | import("../../../../src/shared/template-install-notice.js").TemplatePluginInstallNotice
-  | ClawHubRecommendation
+  | AuroHubRecommendation
   | {
       type: "image";
       sources: MessageImageSource[];

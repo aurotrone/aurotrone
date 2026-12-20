@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { dedupeByKey } from "../../shared/dedupe-by-key.js";
 import type { MsgContext } from "../templating.js";
 

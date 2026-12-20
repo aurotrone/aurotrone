@@ -1,4 +1,4 @@
-import type { Usage } from "@o/ai";
+import type { Usage } from "@aurotrone/ai";
 import { createSessionManagerRuntimeRegistry } from "../agent-hooks/session-manager-runtime-registry.js";
 
 export type SessionModelUsageSink = (usage: Usage) => void;

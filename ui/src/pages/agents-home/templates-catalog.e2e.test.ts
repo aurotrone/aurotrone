@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { chromium, type Browser, type Locator, type Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { ClawHubTemplateCatalogEntry } from "../../../../src/templates/clawhub-source.ts";
+import type { AuroHubTemplateCatalogEntry } from "../../../../src/templates/aurohub-source.ts";
 import { pathForPluginCatalogEntry } from "../../app-route-paths.ts";
 import { LINK_READER_HOVERCARD_OPEN_DELAY_MS } from "../../components/link-reader-target.ts";
 import { inspection } from "../../e2e/plugins-settings-admin.test-support.ts";
@@ -56,7 +56,7 @@ const viewports = [
   { name: "desktop", width: 1440, height: 900 },
 ] as const;
 
-const summaryFreeTemplate: ClawHubTemplateCatalogEntry = { ...workflowOperator };
+const summaryFreeTemplate: AuroHubTemplateCatalogEntry = { ...workflowOperator };
 delete summaryFreeTemplate.summary;
 const researchTemplate = {
   ...workflowOperator,
@@ -204,7 +204,7 @@ describe.skipIf(!browserAvailable)("Templates discovery and Add", () => {
     const publisher = detail.locator(".plugin-catalog-detail__publisher");
     expect(await publisher.locator("strong").textContent()).toBe(official ? "Aurotrone" : handle);
     expect(await publisher.getByRole("link", { name: `@${handle}` }).getAttribute("href")).toBe(
-      `https://clawhub.ai/${handle}`,
+      `https://aurohub.ai/${handle}`,
     );
     expect(await publisher.getByRole("img", { name: "Official" }).count()).toBe(Number(official));
   }
@@ -267,7 +267,7 @@ describe.skipIf(!browserAvailable)("Templates discovery and Add", () => {
       await page.waitForTimeout(LINK_READER_HOVERCARD_OPEN_DELAY_MS * 2);
       expect(await page.locator(".link-hovercard").count()).toBe(0);
       expect(await hint.textContent()).toBe(
-        "ClawHub checks each release for vulnerabilities and agentic risk.",
+        "AuroHub checks each release for vulnerabilities and agentic risk.",
       );
       await capture(page, `audit-info-${theme}`, audit, audit);
       await info.click();
@@ -300,8 +300,8 @@ describe.skipIf(!browserAvailable)("Templates discovery and Add", () => {
               },
               {
                 name: "Trip research",
-                source: "clawhub",
-                ref: "@o/trip-research",
+                source: "aurohub",
+                ref: "@aurotrone/trip-research",
                 version: "2.0.0",
               },
             ],
@@ -313,10 +313,10 @@ describe.skipIf(!browserAvailable)("Templates discovery and Add", () => {
                 path: "plugins/workflow-tools",
               },
               {
-                name: "@o/workflow-tools",
+                name: "@aurotrone/workflow-tools",
                 kind: "plugin",
-                source: "clawhub",
-                ref: "@o/workflow-tools",
+                source: "aurohub",
+                ref: "@aurotrone/workflow-tools",
                 version: "1.2.0",
               },
             ],
@@ -333,7 +333,7 @@ describe.skipIf(!browserAvailable)("Templates discovery and Add", () => {
       expect(await detail.getByText("Bundled with template", { exact: true }).count()).toBe(0);
       expect(
         (await detail.locator(".plugin-capabilities").allTextContents()).join(" "),
-      ).not.toContain("ClawHub · Version");
+      ).not.toContain("AuroHub · Version");
       expect(await detail.getByText("Installed", { exact: true }).count()).toBe(1);
       const control = detail.locator(".settings-row__control", {
         has: page.locator(".plugin-connection-status"),
@@ -768,7 +768,7 @@ describe.skipIf(!browserAvailable)("Templates discovery and Add", () => {
     await back.click();
     await shell.getByRole("button", { name: "Back to template", exact: true }).click();
     await shell.getByRole("button", { name: /Plugins/ }).click();
-    const plugin = shell.getByRole("button", { name: "@o/workflow-tools", exact: true });
+    const plugin = shell.getByRole("button", { name: "@aurotrone/workflow-tools", exact: true });
     await plugin.locator(".skeleton").waitFor();
     await gateway.resolveDeferred("plugins.list");
     const workflow = shell.getByRole("button", { name: "Workflow Tools", exact: true });
@@ -867,11 +867,11 @@ describe.skipIf(!browserAvailable)("Templates discovery and Add", () => {
       });
       await gateway.rejectDeferred("templates.add.apply", {
         code: "UNAVAILABLE",
-        message: "ClawHub could not deliver this Template.",
+        message: "AuroHub could not deliver this Template.",
       });
       await page.waitForURL(/\/templates(?:\?|$)/u);
       const alert = card.getByRole("alert");
-      await alert.getByText("ClawHub could not deliver this Template.", { exact: true }).waitFor();
+      await alert.getByText("AuroHub could not deliver this Template.", { exact: true }).waitFor();
       await capture(page, `template-add-${width}-rolled-back`, card);
       expect(await pending.filter({ visible: true }).count()).toBe(0);
       expect(await page.locator(".templates-add-consent").count()).toBe(0);
@@ -935,7 +935,7 @@ describe.skipIf(!browserAvailable)("Templates discovery and Add", () => {
   it.each([400, 820, 1280])(
     "adds a personal Template directly from its card with stable chat and retained input at %i px",
     async (width) => {
-      const community: ClawHubTemplateCatalogEntry = {
+      const community: AuroHubTemplateCatalogEntry = {
         ...workflowOperator,
         packageName: "@maker/workflow-operator",
         channel: "community",

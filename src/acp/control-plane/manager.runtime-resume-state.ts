@@ -1,8 +1,8 @@
 import {
   identityEquals,
   resolveSessionIdentityFromMeta,
-} from "@o/acp-core/runtime/session-identity";
-import type { AcpRuntime } from "@o/acp-core/runtime/types";
+} from "@aurotrone/acp-core/runtime/session-identity";
+import type { AcpRuntime } from "@aurotrone/acp-core/runtime/types";
 import type { OConfig } from "../../config/types.o.js";
 import { logVerbose } from "../../globals.js";
 import { formatErrorMessage, toErrorObject } from "../../infra/errors.js";

@@ -2,7 +2,7 @@ import { once } from "node:events";
 import { writeFile } from "node:fs/promises";
 import { createServer as createNetServer } from "node:net";
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, onTestFinished } from "vitest";
 import { buildMockOpenAiResponsesProvider } from "../../../src/gateway/test-openai-responses-model.ts";
 import { writeGatewayRestartIntentSync } from "../../../src/infra/restart-intent.ts";

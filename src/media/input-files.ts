@@ -2,14 +2,14 @@ import { MIMEType } from "node:util";
 import {
   classifyAttachmentBytes,
   type AttachmentClassification,
-} from "@o/media-core/attachment-classify";
-import { canonicalizeBase64, estimateBase64DecodedBytes } from "@o/media-core/base64";
-import { parseMediaContentLength } from "@o/media-core/content-length";
-import { detectMime, normalizeMimeType } from "@o/media-core/mime";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/media-core/attachment-classify";
+import { canonicalizeBase64, estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
+import { parseMediaContentLength } from "@aurotrone/media-core/content-length";
+import { detectMime, normalizeMimeType } from "@aurotrone/media-core/mime";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { OConfig } from "../config/types.o.js";
 import { racePromiseWithAbortSignal } from "../infra/abort-signal.js";
 import { cancelUnreadResponseBody, readResponseWithLimit } from "../infra/http-body.js";

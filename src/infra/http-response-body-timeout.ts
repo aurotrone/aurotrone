@@ -1,5 +1,5 @@
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { racePromiseWithAbortSignal } from "./abort-signal.js";
 
 type TimeoutErrorFactory = (params: { timeoutMs: number }) => Error;

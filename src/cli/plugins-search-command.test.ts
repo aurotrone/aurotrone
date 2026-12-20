@@ -1,6 +1,6 @@
 import { Command } from "commander";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { ClawHubPackageSearchResult } from "../infra/clawhub-packages.js";
+import type { AuroHubPackageSearchResult } from "../infra/aurohub-packages.js";
 import { AsyncWorkScope } from "../shared/async-work-scope.js";
 import { withEnvAsync } from "../test-utils/env.js";
 
@@ -24,7 +24,7 @@ vi.mock(import("../plugins/catalog-search.js"), async (importOriginal) => ({
 const { runPluginsSearchCommand } = await import("./plugins-search-command.js");
 const { registerPluginsCli } = await import("./plugins-cli.js");
 
-type Package = ClawHubPackageSearchResult["package"];
+type Package = AuroHubPackageSearchResult["package"];
 function result(name: string, overrides: Partial<Package> = {}, score = 1) {
   return {
     score,
@@ -64,10 +64,10 @@ describe("plugins search command", () => {
 
   it.each([
     ["o-calendar", "work", undefined, " --profile work", "o-calendar@latest"],
-    ["@o/diffs", undefined, undefined, "", "@o/diffs"],
+    ["@aurotrone/diffs", undefined, undefined, "", "@aurotrone/diffs"],
     ["@composio/composio", "work", "staging", " --container staging", "@composio/composio"],
   ] satisfies [string, string | undefined, string | undefined, string, string][])(
-    "searches ClawHub plugin families for %s",
+    "searches AuroHub plugin families for %s",
     async (packageName, profile, container, context, spec) => {
       mocks.searchInstallablePluginPackages.mockResolvedValueOnce([
         result(packageName, { family: "code-plugin", summary: "Calendar sync" }, 12),

@@ -152,11 +152,11 @@ class SecurePrefsTest {
     assertEquals(listOf("aurotrone", "claude", "computer"), prefs.voiceWakeWords.value)
 
     prefs.setVoiceWakeEnabled(true)
-    prefs.setVoiceWakeWords(listOf(" hey claw ", "computer"))
+    prefs.setVoiceWakeWords(listOf(" hey auro ", "computer"))
 
     val restored = testPrefs(context)
     assertTrue(restored.voiceWakeEnabled.value)
-    assertEquals(listOf("hey claw", "computer"), restored.voiceWakeWords.value)
+    assertEquals(listOf("hey auro", "computer"), restored.voiceWakeWords.value)
   }
 
   @Test
@@ -456,11 +456,11 @@ class SecurePrefsTest {
       mapOf("ui.theme" to "tide", "ui.accent" to null),
       restored.pendingAppearancePreferenceEntries(scope),
     )
-    restored.setAppearanceThemeFamily(AppearanceThemeFamily.Claw)
+    restored.setAppearanceThemeFamily(AppearanceThemeFamily.Auro)
     restored.setAppearanceAccentArgb(0xFFE96CB7L)
 
-    assertFalse(restored.completePendingAppearancePreferenceWrite("ui.theme", expectedValue = "claw", scope = scope))
-    assertEquals(AppearanceThemeFamily.Claw, restored.appearanceThemeFamily.value)
+    assertFalse(restored.completePendingAppearancePreferenceWrite("ui.theme", expectedValue = "auro", scope = scope))
+    assertEquals(AppearanceThemeFamily.Auro, restored.appearanceThemeFamily.value)
     assertTrue("ui.theme" in restored.pendingAppearancePreferenceEntries(scope))
 
     assertTrue(restored.completePendingAppearancePreferenceWrite("ui.theme", expectedValue = "tide", scope = scope))
@@ -587,7 +587,7 @@ class SecurePrefsTest {
 
       assertFalse(
         prefs.applyAppearanceThemeFamilyFromGateway(
-          family = AppearanceThemeFamily.Claw,
+          family = AppearanceThemeFamily.Auro,
           expectedRevision = revisionBeforeLocalEdit,
         ),
       )
@@ -606,14 +606,14 @@ class SecurePrefsTest {
       pending.keys.forEach { key -> assertTrue(reloaded.isAppearancePreferenceLocalOnly(key)) }
 
       reloaded.setAppearanceThemeFamily(
-        AppearanceThemeFamily.Claw,
+        AppearanceThemeFamily.Auro,
         pendingSync = true,
         pendingScope = scope,
       )
 
       assertFalse(reloaded.isAppearancePreferenceLocalOnly("ui.theme"))
       assertEquals(
-        AppearanceThemeFamily.Claw.rawValue,
+        AppearanceThemeFamily.Auro.rawValue,
         reloaded.pendingAppearancePreferenceEntries(scope)["ui.theme"],
       )
       assertTrue(reloaded.isAppearancePreferenceLocalOnly("ui.themeMode"))

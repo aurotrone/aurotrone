@@ -233,7 +233,7 @@ type NpmProvenanceStatement = {
 };
 
 const NPM_PROVENANCE_PREDICATE_TYPE = "https://slsa.dev/provenance/v1";
-const NPM_PROVENANCE_REPOSITORY = "https://github.com/o/o";
+const NPM_PROVENANCE_REPOSITORY = "https://github.com/aurotrone/aurotrone";
 const NPM_PROVENANCE_WORKFLOW_PATH = ".github/workflows/o-npm-release.yml";
 const NPM_PROVENANCE_CERTIFICATE_ISSUER = "https://token.actions.githubusercontent.com";
 const NPM_PROVENANCE_BUILDER_ID = "https://github.com/actions/runner/github-hosted";
@@ -320,7 +320,7 @@ function resolveNpmProvenanceVerificationPolicy(
     isExpectedExtendedStableRef ||
     protectedReleasePublishTrusted ||
     (parsedVersion.channel === "alpha" &&
-      /^refs\/heads\/tideclaw\/alpha\/[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{4}Z$/u.test(
+      /^refs\/heads\/tideauro\/alpha\/[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{4}Z$/u.test(
         workflowRef ?? "",
       ));
 
@@ -642,7 +642,7 @@ export function collectInstalledContextEngineRuntimeErrors(packageRoot: string):
 function collectInstalledPluginSdkDeclarationErrors(packageRoot: string): string[] {
   const pluginSdkDistRoot = join(packageRoot, "dist", "plugin-sdk");
   const errors: string[] = [];
-  const forbiddenPrivateWorkspaceSpecifiers = ["@o/llm-core"];
+  const forbiddenPrivateWorkspaceSpecifiers = ["@aurotrone/llm-core"];
 
   if (!existsSync(pluginSdkDistRoot)) {
     return [];
@@ -932,7 +932,7 @@ function isInstalledCompanionExtensionOwnedRuntimeImport(params: {
         if (stat.isFile() && stat.size <= MAX_INSTALLED_ROOT_PACKAGE_JSON_BYTES) {
           try {
             const parsed = JSON.parse(readFileSync(manifestPath, "utf8")) as InstalledPackageJson;
-            if (parsed.name === `@o/${extensionId}`) {
+            if (parsed.name === `@aurotrone/${extensionId}`) {
               manifest = parsed;
             }
           } catch {}

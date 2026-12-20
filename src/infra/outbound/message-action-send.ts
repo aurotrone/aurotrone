@@ -1,6 +1,6 @@
 import path from "node:path";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { stripPlainTextToolCallBlocks } from "../../../packages/tool-call-repair/src/index.js";
 import { projectPluginMessageDeliveryFact } from "../../agents/embedded-agent-message-delivery.js";
 import { resolveAgentIdentity, resolveResponsePrefix } from "../../agents/identity.js";
@@ -34,7 +34,7 @@ import { stageOutboundAttachmentFromUrl } from "../../media/outbound-attachment.
 import { resolveAgentScopedOutboundMediaAccess } from "../../media/read-capability.js";
 import { readBooleanParam } from "../../plugin-sdk/boolean-param.js";
 import { withChannelReadAuthority } from "../../shared/channel-read-authority.js";
-import { readClawHubRecommendations } from "../../shared/clawhub-recommendations.js";
+import { readAuroHubRecommendations } from "../../shared/aurohub-recommendations.js";
 import { dedupeByKey } from "../../shared/dedupe-by-key.js";
 import { createLazyRuntimeModule } from "../../shared/lazy-runtime.js";
 import { stripUnsupportedCitationControlMarkers } from "../../shared/text/citation-control-markers.js";
@@ -244,7 +244,7 @@ export async function buildMessagePayload(params: {
       mergedMediaUrls.length > 0 ||
       hasPresentation ||
       hasInteractive ||
-      readClawHubRecommendations(params.resolvedChannelData).length > 0),
+      readAuroHubRecommendations(params.resolvedChannelData).length > 0),
   );
   const normalization =
     hasLocationConflict && input.actionOrigin === "message-tool"

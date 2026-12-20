@@ -5,7 +5,7 @@ Official Aurotrone provider plugin for Kimi Coding.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/kimi-provider
+aurotrone plugins install @aurotrone/kimi-provider
 aurotrone gateway restart
 ```
 

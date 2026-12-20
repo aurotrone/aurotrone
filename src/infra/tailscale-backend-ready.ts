@@ -1,5 +1,5 @@
 import { setTimeout as sleep } from "node:timers/promises";
-import { asNullableObjectRecord as readRecord } from "@o/normalization-core/record-coerce";
+import { asNullableObjectRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
 import { runExec } from "../process/exec.js";
 import { monotonicNow } from "../shared/monotonic-time.js";
 import { isAbortError } from "./abort-signal.js";

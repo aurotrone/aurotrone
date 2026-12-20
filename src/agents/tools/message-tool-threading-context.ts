@@ -1,4 +1,4 @@
-import { hasNonEmptyString } from "@o/normalization-core/string-coerce";
+import { hasNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import type { ChannelThreadingToolContext } from "../../channels/plugins/types.core.js";
 import type { MessageToolOptions } from "./message-tool-execution.types.js";
 

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Transport, JSONRPCMessage } from "@modelcontextprotocol/client";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import { createDeferredCore } from "../shared/deferred.js";
 import { VERSION } from "../version.js";

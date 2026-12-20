@@ -60,7 +60,7 @@ function layeredGlobalSpeakers(raw: Record<string, unknown>) {
   const layered = new Set<string>();
   const providerKey = (key: string) =>
     isLegacyEdgeProviderId(key) ? "microsoft" : key.trim().toLowerCase();
-  for (const id of ["voice-call", "@o/voice-call"]) {
+  for (const id of ["voice-call", "@aurotrone/voice-call"]) {
     const config = getRecord(getRecord(entries[id])?.config);
     for (const scope of [config, ...Object.values(getRecord(config?.numbers) ?? {})]) {
       const local = getRecord(getRecord(scope)?.tts);

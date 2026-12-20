@@ -184,7 +184,7 @@ export function registerDemoCommand() {
     const repoRoot = makeRepoRoot("o-stage-bundled-runtime-assets-");
     setupRepoFiles(repoRoot, {
       [bundledDistPluginFile("diffs", "package.json")]: JSON.stringify(
-        { name: "@o/diffs", aurotrone: { extensions: ["./index.js"] } },
+        { name: "@aurotrone/diffs", aurotrone: { extensions: ["./index.js"] } },
         null,
         2,
       ),
@@ -250,7 +250,7 @@ export function registerDemoCommand() {
     setupRepoFiles(repoRoot, {
       [bundledDistPluginFile("demo", "package.json")]: JSON.stringify(
         {
-          name: "@o/demo",
+          name: "@aurotrone/demo",
           aurotrone: {
             extensions: ["./main.js"],
             setupEntry: "./setup.js",

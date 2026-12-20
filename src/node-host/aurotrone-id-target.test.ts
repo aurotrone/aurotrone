@@ -8,7 +8,7 @@ const world = await buildWorld();
 const target = {
   hostname: world.binding.body.hostname,
   pin: {
-    claw_id: world.binding.body.claw_id,
+    auro_id: world.binding.body.auro_id,
     root_fp: await fingerprint(world.rootPub),
     binding_seq: 1,
   },
@@ -47,7 +47,7 @@ test("saved freshness keeps the K_gw its snapshot order belongs to", () => {
   const marker = { seq: 3, issued_at: 1, binding_seq: 1, k_gw: world.gateway.pub };
   const saved = normalizeGatewayConfig({
     kind: "o-id",
-    oId: { ...target, freshness: { claw_id: target.pin.claw_id, snapshot: marker } },
+    oId: { ...target, freshness: { auro_id: target.pin.auro_id, snapshot: marker } },
   })?.oId;
   expect(saved?.v !== 2 && saved?.freshness?.snapshot).toEqual(marker);
   expect(() =>
@@ -55,7 +55,7 @@ test("saved freshness keeps the K_gw its snapshot order belongs to", () => {
       kind: "o-id",
       oId: {
         ...target,
-        freshness: { claw_id: target.pin.claw_id, snapshot: { ...marker, k_gw: "nope" as never } },
+        freshness: { auro_id: target.pin.auro_id, snapshot: { ...marker, k_gw: "nope" as never } },
       },
     }),
   ).toThrow("freshness");
@@ -67,7 +67,7 @@ test("a saved high-water above the pinned binding is capped on load (J5)", () =>
     oId: {
       ...target,
       freshness: {
-        claw_id: target.pin.claw_id,
+        auro_id: target.pin.auro_id,
         snapshot: { seq: 3, issued_at: 1, binding_seq: 50 },
       },
     },

@@ -1,5 +1,5 @@
 import path from "node:path";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { formatCliCommand } from "../cli/command-format.js";
 import { quoteCliArg } from "../cli/quote-cli-arg.js";
 import { getRuntimeConfig } from "../config/config.js";
@@ -86,8 +86,8 @@ export function projectPluginInstallHealth<T extends PluginDependencyHealthRegis
         const spec =
           record.spec ??
           record.resolvedSpec ??
-          (record.source === "clawhub"
-            ? `clawhub:${record.clawhubPackage ?? owner}`
+          (record.source === "aurohub"
+            ? `aurohub:${record.aurohubPackage ?? owner}`
             : (record.resolvedName ?? owner));
         return [owner, record.source === "npm" ? `npm:${spec}` : spec];
       }),
@@ -115,7 +115,7 @@ export function projectPluginInstallHealth<T extends PluginDependencyHealthRegis
         install?.source === "npm" && install.installPath
           ? resolveUserPath(install.installPath, params.env)
           : undefined;
-      if (installed && (install?.source === "npm" || install?.source === "clawhub")) {
+      if (installed && (install?.source === "npm" || install?.source === "aurohub")) {
         installTargets.set(
           plugin.id,
           installSelectors.get(installed.installOwner) ?? installed.installOwner,
@@ -220,12 +220,12 @@ export function projectPluginInstallHealth<T extends PluginDependencyHealthRegis
         : [];
       const missingPackage =
         (installRecord.source === "npm" ||
-          (installRecord.source === "clawhub" &&
+          (installRecord.source === "aurohub" &&
             pluginIds.some(
               (id) =>
                 (manifests.get(id)?.format ??
                   records.get(id)?.format ??
-                  (installRecord.clawhubFamily === "bundle-plugin" ? "bundle" : "aurotrone")) !==
+                  (installRecord.aurohubFamily === "bundle-plugin" ? "bundle" : "aurotrone")) !==
                 "bundle",
             ))) &&
         (!installPath ||

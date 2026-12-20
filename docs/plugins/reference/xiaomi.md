@@ -14,8 +14,8 @@ Adds Xiaomi, Xiaomi Token Plan model provider support to O.
 
 ## Distribution
 
-- Package: `@o/xiaomi-provider`
-- Install route: npm or ClawHub: `@o/xiaomi-provider`
+- Package: `@aurotrone/xiaomi-provider`
+- Install route: npm or AuroHub: `@aurotrone/xiaomi-provider`
 
 ## Surface
 

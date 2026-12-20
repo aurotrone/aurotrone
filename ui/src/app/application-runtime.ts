@@ -1,4 +1,4 @@
-import type { ControlUiFocusLocation } from "@o/session-url-contract";
+import type { ControlUiFocusLocation } from "@aurotrone/session-url-contract";
 import type { ApplicationRouter } from "../app-routes.ts";
 import type { ControlUiDocumentMode } from "./approval-deep-link.ts";
 import type { ReadOnlyConfigNotice } from "./config.ts";

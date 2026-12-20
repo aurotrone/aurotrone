@@ -323,7 +323,7 @@ const repositoryScriptEntries = [
   "scripts/e2e/lib/bun-only-runtime/harness.mjs!",
   "scripts/e2e/lib/bun-only-runtime/spawn-trace-preload.mjs!",
   "scripts/e2e/lib/bundled-plugin-install-uninstall/runtime-smoke.mjs!",
-  "scripts/e2e/lib/clawhub-fixture-server.cjs!",
+  "scripts/e2e/lib/aurohub-fixture-server.cjs!",
   "scripts/e2e/lib/codex-media-path/client.mjs!",
   "scripts/e2e/lib/codex-media-path/fake-codex-app-server.mjs!",
   "scripts/e2e/lib/codex-media-path/write-config.mjs!",
@@ -484,7 +484,7 @@ const repositoryScriptEntries = [
   "scripts/o-immutable-launcher.mjs!",
   // Existing explicit Linux proof driver imports the inactive capsule adapter.
   // Reachability for auditing is not registration or permission to execute it.
-  "scripts/o-release-clawhub-plan.ts!",
+  "scripts/o-release-aurohub-plan.ts!",
   // Protected preparation/button workflows invoke this coordinator by path.
   "scripts/o-release-ready.mjs!",
   // Oxlint loads this JS plugin by path from config/oxlint/boundary-guards.json.
@@ -569,7 +569,7 @@ const repositoryScriptEntries = [
   // Native shell UI tests connect to this manually launched loopback Gateway fixture.
   "scripts/test-ios-shell-gateway.mjs!",
   "scripts/test-ios-sidebar-attention-gateway.mjs!",
-  "scripts/update-clawtributors.ts!",
+  "scripts/update-aurotributors.ts!",
   // scripts/update-gateway.sh runs this source-update build by path.
   "scripts/update-gateway-build.mts!",
   // The candidate binder invokes this trusted producer-identity verifier by path.
@@ -922,7 +922,7 @@ const bundledPluginEntries = [
 const bundledPluginIgnoredRuntimeDependencies = [
   "@agentclientprotocol/claude-agent-acp",
   "@azure/identity",
-  "@clawdbot/lobster",
+  "@aurotrone/lobster",
   "@discord/embedded-app-sdk",
   "@discordjs/opus",
   "@homebridge/ciao",
@@ -936,7 +936,7 @@ const bundledPluginIgnoredRuntimeDependencies = [
   "json5",
   "linkedom",
   "aurotrone",
-  "clawpdf",
+  "@aurotrone/pdf",
 ] as const;
 
 const rootBundledPluginRuntimeDependencies = [
@@ -955,7 +955,7 @@ const rootBundledPluginRuntimeDependencies = [
   "linkedom",
   "minimatch",
   "node-edge-tts",
-  "clawpdf",
+  "@aurotrone/pdf",
 ] as const;
 
 // Root installation and build workflows deliberately mirror these dependencies from their
@@ -974,7 +974,7 @@ const rootToolingAndWorkspaceDependencies = [
   // scripts/ui.mts anchors these lookups at ui/package.json before invoking the UI workspace.
   "@vitest/browser-playwright",
   "dompurify",
-  // Root typecheck/test projects compile @o/net-policy source directly.
+  // Root typecheck/test projects compile @aurotrone/net-policy source directly.
   // Keep its exact dependency available without externalizing it from packaged builds.
   "ipaddr.js",
   "jscpd",
@@ -1312,7 +1312,7 @@ const config = {
     "ui/src/pages/chat/components/chat-camera-capture.tsx": ["types"],
     "ui/src/pages/chat/components/chat-ci-automation-control.tsx": ["types"],
     "ui/src/pages/chat/components/chat-ci-details.tsx": ["types"],
-    "ui/src/pages/chat/components/chat-clawhub-card.tsx": ["exports"],
+    "ui/src/pages/chat/components/chat-aurohub-card.tsx": ["exports"],
     "ui/src/pages/chat/components/chat-details.tsx": ["types"],
     "ui/src/pages/chat/components/chat-question-card{,-view}.{ts,tsx}": ["types"],
     "ui/src/pages/chat/components/chat-skill-learned-notice.tsx": ["exports"],
@@ -1374,11 +1374,11 @@ const config = {
   workspaces: {
     ".": {
       ignoreDependencies: [
-        "@o/*",
+        "@aurotrone/*",
         // Cloudflare template dependency: declared in scripts/cloudflare/package.json
         // (isolated deploy tooling), not in the root manifest.
         "@cloudflare/containers",
-        // Docker packaging stages @o/ai without nested dependencies after
+        // Docker packaging stages @aurotrone/ai without nested dependencies after
         // verifying the root owns its exact runtime dependency versions.
         "@mistralai/mistralai",
         "openai",
@@ -1611,7 +1611,7 @@ const config = {
     [`${BUNDLED_PLUGIN_ROOT_DIR}/canvas`]: bundledPluginWorkspace(),
     [`${BUNDLED_PLUGIN_ROOT_DIR}/cloudflare-ai-gateway`]: bundledPluginWorkspace(),
     [`${BUNDLED_PLUGIN_ROOT_DIR}/chutes`]: bundledPluginWorkspace(),
-    [`${BUNDLED_PLUGIN_ROOT_DIR}/clawrouter`]: bundledPluginWorkspace(),
+    [`${BUNDLED_PLUGIN_ROOT_DIR}/aurorouter`]: bundledPluginWorkspace(),
     [`${BUNDLED_PLUGIN_ROOT_DIR}/code-mode-quickjs`]: bundledPluginWorkspace([
       // The source header documents this opt-in engine attribution probe by path.
       "bench/engine-attribution.ts!",

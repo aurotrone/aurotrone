@@ -29,7 +29,7 @@ function selectFallback(provider: string, model: string) {
 }
 
 it("uses the fallback's discovered thinking effort on its first attempt", async () => {
-  const provider = "clawrouter";
+  const provider = "aurorouter";
   const model = "openai/reasoner";
   await useProductionEmbeddedRunExecutionParamsForTest();
   const helpers = await import("./agent-runner-utils.js");

@@ -12,7 +12,7 @@ import {
   isIrohEndpointKey,
   sameGeneration,
 } from "../../../packages/o-id-protocol/src/index.js";
-import { emptyRecord, type StoredClaw } from "./claw-store.js";
+import { emptyRecord, type StoredAuro } from "./auro-store.js";
 import {
   completeClientRecovery,
   prepareClientRecovery,
@@ -60,15 +60,15 @@ export type ClientRecoveryTrustSource = {
     openInvites: number | null;
     pendingApprovals: number | null;
   } | null;
-  notifyOwners(clawId: string, notice: ClientTrust["notices"][number]): Promise<boolean>;
+  notifyOwners(auroId: string, notice: ClientTrust["notices"][number]): Promise<boolean>;
 };
 
-export function scheduleLineageOfBinding({ clawId, generation }: Binding): GenerationLineage {
-  return { v: 2, clawId, generation };
+export function scheduleLineageOfBinding({ auroId, generation }: Binding): GenerationLineage {
+  return { v: 2, auroId, generation };
 }
 
-function bindingOf({ clawId, generation, rootPin, bindingDigest }: Binding): Binding {
-  return { clawId, generation, rootPin, bindingDigest };
+function bindingOf({ auroId, generation, rootPin, bindingDigest }: Binding): Binding {
+  return { auroId, generation, rootPin, bindingDigest };
 }
 
 function validRegistration(r: Registration) {
@@ -76,7 +76,7 @@ function validRegistration(r: Registration) {
   return (
     isDeepStrictEqual(r, { ...bindingOf(r), accountId, role, grantId, recoveryKey }) &&
     (role === "owner" || role === "member") &&
-    [r.clawId, r.generation, accountId, grantId].every(
+    [r.auroId, r.generation, accountId, grantId].every(
       (s) => typeof s === "string" && s.trim() && s.length <= 256,
     ) &&
     [r.rootPin, r.bindingDigest].every(
@@ -163,9 +163,9 @@ function assertSame(actual: unknown, expected: unknown) {
 
 export function createClientRecoveryOperations(owner: {
   serialize: <T>(work: () => Promise<T>) => Promise<T>;
-  load: () => Promise<StoredClaw | undefined>;
-  current: () => StoredClaw | undefined;
-  commit: (record: StoredClaw, guard?: () => void) => Promise<void>;
+  load: () => Promise<StoredAuro | undefined>;
+  current: () => StoredAuro | undefined;
+  commit: (record: StoredAuro, guard?: () => void) => Promise<void>;
   source?: ClientRecoveryTrustSource;
   scheduler?: () => ResetScheduler | undefined;
 }) {
@@ -178,7 +178,7 @@ export function createClientRecoveryOperations(owner: {
       throw new Error("Aurotrone ID reset scheduler changed");
     }
   }
-  async function suspend(current: StoredClaw) {
+  async function suspend(current: StoredAuro) {
     const trust = current.client_trust;
     const intent = trust?.pendingReset;
     if (!trust || !intent || intent.suspension?.stopRequested === 0) {
@@ -467,7 +467,7 @@ export function createClientRecoveryOperations(owner: {
         }
         await commit(
           {
-            ...(current ?? emptyRecord(binding.clawId)),
+            ...(current ?? emptyRecord(binding.auroId)),
             hostname: statement.hostname,
             client_trust: next,
           },
@@ -691,7 +691,7 @@ export function createClientRecoveryOperations(owner: {
         return;
       }
       for (const notice of trust.notices) {
-        if (!(await source.notifyOwners(trust.binding.clawId, { ...notice }))) {
+        if (!(await source.notifyOwners(trust.binding.auroId, { ...notice }))) {
           return;
         }
         await serialize(async () => {
@@ -700,7 +700,7 @@ export function createClientRecoveryOperations(owner: {
           if (
             !current ||
             !latest ||
-            latest.binding.clawId !== trust.binding.clawId ||
+            latest.binding.auroId !== trust.binding.auroId ||
             !latest.notices.includes(notice)
           ) {
             return;
@@ -740,7 +740,7 @@ export function createClientRecoveryOperations(owner: {
       if (!start) {
         return null;
       }
-      const remote = await start.publisher.read(start.trust.binding.clawId, signal);
+      const remote = await start.publisher.read(start.trust.binding.auroId, signal);
       return serialize(async () => {
         if (
           signal.aborted ||
@@ -801,7 +801,7 @@ export function createClientRecoveryOperations(owner: {
           !validRegistration(successor) ||
           successor.role !== "owner" ||
           successor.accountId !== previous.accountId ||
-          binding.clawId !== current.claw_id ||
+          binding.auroId !== current.auro_id ||
           sameGeneration(binding, trust.binding) ||
           binding.rootPin === trust.binding.rootPin ||
           binding.bindingDigest === trust.binding.bindingDigest ||

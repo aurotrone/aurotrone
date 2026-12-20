@@ -489,12 +489,12 @@
   background: var(--bg-hover);
 }
 
-.clawhub-skill-detail__changelog {
+.aurohub-skill-detail__changelog {
   border-top: 1px solid var(--border);
   padding-top: var(--space-3);
 }
 
-.clawhub-skill-detail__changelog :where(table) {
+.aurohub-skill-detail__changelog :where(table) {
   overflow-wrap: normal;
 }
 

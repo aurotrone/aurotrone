@@ -1,4 +1,4 @@
-import { REPETITIVE_OUTPUT_ERROR_CODE, type AssistantMessage } from "@o/llm-core/types";
+import { REPETITIVE_OUTPUT_ERROR_CODE, type AssistantMessage } from "@aurotrone/llm-core/types";
 import { REPETITIVE_OUTPUT_ERROR_MESSAGE, REPETITIVE_OUTPUT_STOPPED_TEXT } from "./errors.js";
 import { RepetitionWatch } from "./repetition-guard.js";
 import type { AgentLoopConfig } from "./types.js";

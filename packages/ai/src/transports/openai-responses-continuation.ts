@@ -1,8 +1,8 @@
 import { createHash, type Hash } from "node:crypto";
-import type { Context, Message, Model, ModelRequestHeaders } from "@o/llm-core";
-import { writeStableStringify } from "@o/normalization-core";
-import { sha256StableValue } from "@o/normalization-core/node-crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { Context, Message, Model, ModelRequestHeaders } from "@aurotrone/llm-core";
+import { writeStableStringify } from "@aurotrone/normalization-core";
+import { sha256StableValue } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ResponseInput, ResponseOutputItem } from "openai/resources/responses/responses.js";
 import { getAiTransportHost, resolveAiTransportHeaderSentinels } from "../host.js";
 import {

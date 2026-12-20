@@ -11,7 +11,7 @@ import {
   type ClientRecoveryRequest,
 } from "../../../packages/o-id-protocol/src/index.js";
 
-type Binding = Pick<ClientRecoveryRequest, "clawId" | "generation" | "rootPin" | "bindingDigest">;
+type Binding = Pick<ClientRecoveryRequest, "auroId" | "generation" | "rootPin" | "bindingDigest">;
 type Grant = Pick<ClientRecoveryRequest, "accountId" | "role" | "grantId" | "scopeDigest">;
 export type RecoveryAuthority = {
   authenticatedAccountId: string;

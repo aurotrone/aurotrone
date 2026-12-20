@@ -1,4 +1,4 @@
-import { CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS } from "../../state/o-state-db-additive-columns.js";
+import { AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS } from "../../state/o-state-db-additive-columns.js";
 import {
   DOCTOR_OWNED_STATE_TABLES,
   AUROTRONE_STATE_SCHEMA_VERSION,
@@ -286,13 +286,13 @@ function createStatePortDescriptor(
         pendingColumns: pendingSqliteColumns(
           db,
           !subagentRunsHasPostgresMaintenanceProtected
-            ? CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS.filter(
+            ? AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS.filter(
                 (col) =>
                   !(
                     col.tableName === "subagent_runs" && col.columnName === "maintenance_protected"
                   ),
               )
-            : CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS,
+            : AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS,
         ),
       };
     },

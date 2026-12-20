@@ -4,7 +4,7 @@ import { request } from "node:http";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
-import { asRecord } from "@o/normalization-core/record-coerce";
+import { asRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, it, vi } from "vitest";
 import { startRestartStressProvider } from "../../scripts/perf/team-shape-restart-provider.ts";
 import { buildGatewayRestartResumeText } from "../../src/gateway/session-restart-resume-prompt.ts";

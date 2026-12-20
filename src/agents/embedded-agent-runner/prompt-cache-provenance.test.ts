@@ -1,4 +1,4 @@
-import { cleanupSessionResources } from "@o/ai/internal/runtime";
+import { cleanupSessionResources } from "@aurotrone/ai/internal/runtime";
 import { afterEach, expect, it, vi } from "vitest";
 import type { InputProvenance } from "../../sessions/input-provenance.js";
 import { makeAgentUserMessage } from "../test-helpers/agent-message-fixtures.js";

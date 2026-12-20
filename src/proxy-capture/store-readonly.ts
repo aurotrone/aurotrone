@@ -1,5 +1,5 @@
 import { gunzipSync } from "node:zlib";
-import { normalizeNullableString as normalizeObservedValue } from "@o/normalization-core/string-coerce";
+import { normalizeNullableString as normalizeObservedValue } from "@aurotrone/normalization-core/string-coerce";
 import type { Compilable, InferResult } from "kysely";
 import {
   compileSqliteQueryBindings,

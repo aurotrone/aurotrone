@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
-import { parseProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { parseProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SystemAgentSetupAutoResult } from "../../../packages/gateway-protocol/src/index.js";
 import { resolveAmbientOwnerAgentId } from "../../agents/agent-scope-config.js";
 import { resolveModelRuntimePolicy } from "../../agents/model-runtime-policy.js";

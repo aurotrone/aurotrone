@@ -1,11 +1,11 @@
-# @o/diffs
+# @aurotrone/diffs
 
 Read-only diff viewer plugin for **Aurotrone** agents.
 
 ## Install
 
 ```bash
-aurotrone plugins install @o/diffs
+aurotrone plugins install @aurotrone/diffs
 ```
 
 Installation and updates apply automatically when the local Gateway is running.
@@ -129,7 +129,7 @@ Explicit tool parameters still win over these defaults.
 ## Package
 
 - Plugin id: `diffs`
-- Package: `@o/diffs`
+- Package: `@aurotrone/diffs`
 - Minimum Aurotrone host: `2026.4.30`
 
 Security options:

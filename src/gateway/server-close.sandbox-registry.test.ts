@@ -1,5 +1,5 @@
 import "../test-utils/prepare-compiled-subprocesses.js";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import { registerSandboxBackend } from "../agents/sandbox/backend.js";
 import { removeSandboxContainer } from "../agents/sandbox/manage.js";

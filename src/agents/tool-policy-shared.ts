@@ -1,5 +1,5 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { exactToolGrant, isExactToolGrant, type ToolGrant } from "../shared/tool-grant.js";
 import { CORE_TOOL_GROUPS } from "./tool-catalog.js";
 

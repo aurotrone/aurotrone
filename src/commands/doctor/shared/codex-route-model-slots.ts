@@ -1,9 +1,9 @@
 import {
   listModelRefsFromConfigValue,
   visitModelSelectorRefs,
-} from "@o/model-catalog-core/configured-model-refs";
-import { asOptionalRecord as asMutableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalLowercaseString as normalizeString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/model-catalog-core/configured-model-refs";
+import { asOptionalRecord as asMutableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalLowercaseString as normalizeString } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeOptionalAgentRuntimeId } from "../../../agents/agent-runtime-id.js";
 import type { OConfig } from "../../../config/types.o.js";
 import {

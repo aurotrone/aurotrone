@@ -1,4 +1,4 @@
-import { ok, type Result } from "@o/normalization-core/result";
+import { ok, type Result } from "@aurotrone/normalization-core/result";
 import type { SqliteWorkerStore } from "../../infra/sqlite-worker-store.js";
 import type {
   SessionTranscriptWriteScope,

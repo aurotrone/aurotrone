@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 
 export const GATEWAY_LAUNCH_AGENT_LABEL = "ai.o.gateway";
 const GATEWAY_SYSTEMD_SERVICE_NAME = "o-gateway";
@@ -31,7 +31,7 @@ const NODE_SERVICE_MARKER = "aurotrone";
 export const NODE_SERVICE_KIND = "node";
 export const NODE_SERVICE_DESCRIPTION = "Aurotrone Node Host";
 const NODE_WINDOWS_TASK_SCRIPT_NAME = "node.cmd";
-export const LEGACY_GATEWAY_SYSTEMD_SERVICE_NAMES: string[] = ["clawdbot-gateway"];
+export const LEGACY_GATEWAY_SYSTEMD_SERVICE_NAMES: string[] = ["aurotrone-gateway"];
 
 function normalizeGatewayProfile(profile?: string): string | null {
   const trimmed = profile?.trim();

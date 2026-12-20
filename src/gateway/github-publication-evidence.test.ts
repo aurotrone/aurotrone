@@ -98,7 +98,7 @@ async function evidenceFixture(imported = false) {
   mocks.prepareIdentity.mockResolvedValue({
     source: "system-configured",
     profileId,
-    account: { accountId: 42, login: "roboclaw-bot", avatarUrl: null },
+    account: { accountId: 42, login: "roboauro-bot", avatarUrl: null },
     env: { GH_TOKEN: "synthetic-evidence-token" },
   });
   const config = { ...f.config, tools: { github: { profileId } } };

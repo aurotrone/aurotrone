@@ -3,8 +3,8 @@ import path from "node:path";
 import {
   replaceFileAtomicSync,
   type ReplaceFileAtomicDestinationState,
-} from "@o/fs-safe/atomic";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+} from "@aurotrone/fs-safe/atomic";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import { resolvePathViaExistingAncestorSync } from "../infra/boundary-path.js";
 import { isMissingPathError } from "../infra/errors.js";
 import { stateRootDirectoryMode } from "../infra/private-dir-mode.js";

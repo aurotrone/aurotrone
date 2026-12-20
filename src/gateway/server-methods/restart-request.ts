@@ -2,9 +2,9 @@ import {
   asSafeIntegerInRange,
   MAX_TIMER_TIMEOUT_MS,
   resolveOptionalIntegerOption,
-} from "@o/normalization-core/number-coercion";
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { GatewayRestartIntent } from "../../infra/restart-intent.js";
 import { stringifyRouteThreadId } from "../../plugin-sdk/channel-route.js";
 

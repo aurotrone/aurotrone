@@ -6,9 +6,9 @@ import {
   getAiTransportHost,
   type Api,
   type AssistantMessageEventStreamContract,
-} from "@o/ai";
-import { prepareModelForSimpleCompletion } from "@o/ai/transports";
-import { expectDefined } from "@o/normalization-core";
+} from "@aurotrone/ai";
+import { prepareModelForSimpleCompletion } from "@aurotrone/ai/transports";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { getApiProvider, streamSimple, type Model } from "o/plugin-sdk/llm";
 import { capturePluginRegistration } from "o/plugin-sdk/plugin-test-runtime";

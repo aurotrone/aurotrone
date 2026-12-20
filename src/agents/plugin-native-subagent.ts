@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { setImmediate as yieldToEventLoop } from "node:timers/promises";
-import { stableStringify } from "@o/normalization-core";
-import { asOptionalRecord, omitUndefinedFields } from "@o/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { asOptionalRecord, omitUndefinedFields } from "@aurotrone/normalization-core/record-coerce";
 import { getRuntimeConfig } from "../config/io.runtime.js";
 import type { OConfig } from "../config/types.js";
 import { capturePluginLifecycleAuthority } from "../plugins/registry-lifecycle.js";

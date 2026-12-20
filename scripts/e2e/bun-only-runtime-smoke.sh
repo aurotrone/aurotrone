@@ -21,7 +21,7 @@ cd "$ROOT_DIR"
 mkdir -p "$ARTIFACT_DIR/pack"
 prepare_ai_candidate "$PACKAGE_TGZ" "$ARTIFACT_DIR/pack"
 if [[ "$REQUIRED_REGISTRY_PACKAGES" != '[]' ]]; then
-  echo 'Bun-only smoke requires a candidate containing bundled @o/ai.' >&2
+  echo 'Bun-only smoke requires a candidate containing bundled @aurotrone/ai.' >&2
   exit 1
 fi
 printf '' >"$ARTIFACT_DIR/sentinel-ledger.jsonl"

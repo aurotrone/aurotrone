@@ -7,7 +7,7 @@ let { autoMigrateLegacyStateDir } = await import("./state-migrations.state-dir.j
 function stateDirFixture(root: string) {
   return {
     root,
-    legacyDir: path.join(root, ".clawdbot"),
+    legacyDir: path.join(root, ".aurotrone"),
     targetDir: path.join(root, ".aurotrone"),
     read: (file: string) => fs.readFileSync(file, "utf8"),
     write: (file: string, bytes: string | Buffer) => {
@@ -54,10 +54,10 @@ it.each(["config", "environment"])(
           },
         }),
       );
-      const configPath = path.join(legacyDir, "clawdbot.json");
+      const configPath = path.join(legacyDir, "aurotrone.json");
       const configBytes = JSON.stringify(
         selection === "config"
-          ? { env: { vars: { AUROTRONE_OAUTH_DIR: "~/.clawdbot/oauth$old" } } }
+          ? { env: { vars: { AUROTRONE_OAUTH_DIR: "~/.aurotrone/oauth$old" } } }
           : {},
       );
       write(configPath, configBytes);
@@ -75,7 +75,7 @@ it.each(["config", "environment"])(
       expect(
         fs.readFileSync(path.join(movedOAuthDir, "auth-profiles", `${"a".repeat(32)}.json`)),
       ).toEqual(sidecarBytes);
-      expect(read(path.join(targetDir, "clawdbot.json"))).toBe(configBytes);
+      expect(read(path.join(targetDir, "aurotrone.json"))).toBe(configBytes);
       expect(env).toEqual(envBefore);
     }),
 );

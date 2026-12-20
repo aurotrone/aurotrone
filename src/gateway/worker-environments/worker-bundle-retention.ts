@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { WorkerSessionPlacementRecord } from "./placement-store.js";
 import { readWorkerPreparation } from "./preparation-identity.schema.js";
 import { isTerminalWorkerEnvironmentState } from "./state.js";

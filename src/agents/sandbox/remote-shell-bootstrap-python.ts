@@ -1,4 +1,4 @@
-import { GUEST_FILESYSTEM_RENAME_NO_REPLACE_PYTHON } from "@o/fs-safe/guest";
+import { GUEST_FILESYSTEM_RENAME_NO_REPLACE_PYTHON } from "@aurotrone/fs-safe/guest";
 
 const REMOTE_WORKSPACE_CUSTODY = [
   "uid = os.geteuid()",

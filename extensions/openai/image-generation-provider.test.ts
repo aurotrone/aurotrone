@@ -1,6 +1,6 @@
 import "o/plugin-sdk/image-generation";
 import "o/plugin-sdk/media-generation-runtime";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { generateImage } from "o/plugin-sdk/image-generation-runtime";
 import type { AuthProfileStore } from "o/plugin-sdk/provider-auth";

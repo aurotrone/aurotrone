@@ -16,9 +16,9 @@ function recoveryKitLines(details: RecoveryKitDetails): string[] {
     `Recovery kit ID: ${details.kit.rootFingerprint}`,
     ...(details.owner ? [`Owner: ${details.owner}`] : []),
     `Created: ${details.createdAt.toISOString().slice(0, 10)}`,
-    `First claw: https://${details.hostname}`,
+    `First auro: https://${details.hostname}`,
     "",
-    "Anyone with this kit can control the claws it protects. Never share it or read it to anyone.",
+    "Anyone with this kit can control the auros it protects. Never share it or read it to anyone.",
   ];
 }
 

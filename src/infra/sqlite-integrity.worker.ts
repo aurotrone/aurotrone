@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { constants, setPriority } from "node:os";
 import { performance } from "node:perf_hooks";
 import { deserialize, serialize } from "node:v8";
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import { serializeNativeErrorResponse } from "./native-error-response.js";
 import { openNodeSqliteDatabase } from "./node-sqlite.js";
 import { readSqliteIntegrityFileIdentity } from "./sqlite-file-generation.js";

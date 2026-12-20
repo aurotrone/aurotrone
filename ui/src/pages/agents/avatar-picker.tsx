@@ -1,4 +1,4 @@
-import { isGatewayProtocolResponseError } from "@o/gateway-client/browser";
+import { isGatewayProtocolResponseError } from "@aurotrone/gateway-client/browser";
 import {
   action,
   createMemo,

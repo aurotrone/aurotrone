@@ -1,4 +1,4 @@
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import { MAX_TERMINAL_UPLOAD_BYTES } from "../../../../packages/gateway-protocol/src/schema/terminal-constants.js";
 import type {
   TerminalUploadPathStyle,

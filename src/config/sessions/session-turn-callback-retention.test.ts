@@ -1,5 +1,5 @@
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it } from "vitest";
 import { captureOAgentDatabaseExecution } from "../../state/o-agent-execution.js";
 import { withOTestState } from "../../test-utils/o-test-state.js";

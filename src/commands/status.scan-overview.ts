@@ -1,5 +1,5 @@
 import { realpath } from "node:fs/promises";
-import { readDirectoryIdentity, sameFileIdentity } from "@o/fs-safe/advanced";
+import { readDirectoryIdentity, sameFileIdentity } from "@aurotrone/fs-safe/advanced";
 import { measureCliCommandStartup } from "../cli/command-startup-timing.js";
 import type { BestEffortConfigSnapshot } from "../config/io.js";
 import { resolveStateDir } from "../config/state-dir.js";

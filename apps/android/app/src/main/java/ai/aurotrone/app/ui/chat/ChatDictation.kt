@@ -3,7 +3,7 @@ package ai.o.app.ui.chat
 import ai.o.app.MainViewModel
 import ai.o.app.chat.ComposerMicPermission
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.voice.SpeechRecognitionListenerAdapter
 import android.content.Context
 import android.content.Intent
@@ -465,7 +465,7 @@ internal fun ChatComposerMicButton(
     modifier =
       modifier
         .minimumInteractiveComponentSize()
-        .size(ClawTheme.spacing.touchTarget)
+        .size(AuroTheme.spacing.touchTarget)
         .combinedClickable(
           enabled = interactionEnabled,
           onClickLabel = dictationActionLabel,
@@ -487,9 +487,9 @@ internal fun ChatComposerMicButton(
     color = Color.Transparent,
     contentColor =
       when {
-        dictationActive -> ClawTheme.colors.primary
-        dictationEnabled || voiceNoteEnabled -> ClawTheme.colors.textMuted
-        else -> ClawTheme.colors.textSubtle
+        dictationActive -> AuroTheme.colors.primary
+        dictationEnabled || voiceNoteEnabled -> AuroTheme.colors.textMuted
+        else -> AuroTheme.colors.textSubtle
       },
   ) {
     Box(
@@ -522,5 +522,5 @@ internal fun ChatDictationError(state: ChatDictationState) {
       ChatDictationFailure.NoSpeech -> nativeString("No speech detected. Tap the microphone and try again.")
       ChatDictationFailure.Generic -> nativeString("Dictation failed. Tap the microphone to try again.")
     }
-  Text(text = message, style = ClawTheme.type.caption, color = ClawTheme.colors.danger)
+  Text(text = message, style = AuroTheme.type.caption, color = AuroTheme.colors.danger)
 }

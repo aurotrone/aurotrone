@@ -1,4 +1,4 @@
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AgentMessage } from "./runtime/index.js";
 import { sanitizeOpenAICompletionsToolSignature } from "./transcript-sanitize.js";
 

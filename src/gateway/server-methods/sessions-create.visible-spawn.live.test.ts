@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it } from "vitest";
 import type { SessionRow } from "../../../packages/gateway-protocol/src/schema/sessions-row.js";
 import { createOTestInstance } from "../../../test/helpers/o-test-instance.js";

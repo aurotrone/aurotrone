@@ -311,7 +311,7 @@ instead — it manages the checkout, build, and gateway restart for you.
 
 Git installs on stable releases before **2026.12.1** can fail to update to dev
 when the Git object list exceeds 16 MiB. Look for `fetch-failed` with
-`outputLimitExceeded: true` at `git-update-history` ([#214174](https://github.com/o/o/issues/214174)).
+`outputLimitExceeded: true` at `git-update-history` ([#214174](https://github.com/aurotrone/aurotrone/issues/214174)).
 The Git-to-Git updater stopped using this step in **2026.12.1-beta.1**.
 
 Use this one-time recovery from a clean checkout at a release tag. Fetch the

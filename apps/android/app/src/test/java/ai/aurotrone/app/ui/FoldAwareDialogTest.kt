@@ -10,7 +10,7 @@ import ai.o.app.gateway.GatewayEndpoint
 import ai.o.app.gateway.GatewayRegistryEntry
 import ai.o.app.gateway.GatewayRegistryEntryKind
 import ai.o.app.gateway.GatewayTlsProbeFailure
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ContentResolver
@@ -418,7 +418,7 @@ class FoldAwareDialogTest {
     fun show(owner: ComponentActivity) {
       owner.setContent {
         CompositionLocalProvider(LocalDensity provides Density(1f, fontScale)) {
-          ClawDesignTheme { TrustPrompt() }
+          AuroDesignTheme { TrustPrompt() }
         }
       }
     }
@@ -604,7 +604,7 @@ class FoldAwareDialogTest {
       CompositionLocalProvider(
         LocalLayoutDirection provides direction,
       ) {
-        ClawDesignTheme {
+        AuroDesignTheme {
           FoldAwareContent(rememberWindowDisplayFeatures()) {
             TextButton(onClick = { underlyingClicks++ }, modifier = Modifier.fillMaxWidth()) { Text("Underlying activity") }
             content()

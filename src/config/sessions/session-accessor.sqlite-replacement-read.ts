@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { executeSqliteQuerySync } from "../../infra/kysely-sync.js";
 import type { OAgentDatabase } from "../../state/o-agent-db.js";
 import type { SessionEntryReplacementSnapshot } from "./session-accessor.sqlite-contract.js";

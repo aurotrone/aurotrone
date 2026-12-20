@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { createFileSessionStore } from "acpx/runtime";
+import { createFileSessionStore } from "@aurotrone/acpx-cli/runtime";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import type { OpenKeyedStoreOptions } from "o/plugin-sdk/plugin-state-runtime";
 import {
@@ -76,8 +76,8 @@ vi.mock("node:os", async (importOriginal) => ({
   availableParallelism: availableParallelismMock,
 }));
 
-vi.mock("acpx/runtime", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("acpx/runtime")>();
+vi.mock("@aurotrone/acpx-cli/runtime", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@aurotrone/acpx-cli/runtime")>();
   return { ...actual, createFileSessionStore: vi.fn(actual.createFileSessionStore) };
 });
 

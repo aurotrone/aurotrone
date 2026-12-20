@@ -70,19 +70,19 @@ public enum OIDNodeTransportError: LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .removed:
-            "This device no longer has access to the claw. Sign in to connect again."
+            "This device no longer has access to the auro. Sign in to connect again."
         case .closed:
-            "The connection to the claw closed. Reconnecting…"
+            "The connection to the auro closed. Reconnecting…"
         case .deadline:
-            "The connection to the claw timed out. Check that it is online and try again."
+            "The connection to the auro timed out. Check that it is online and try again."
         case let .upgradeRejected(status):
-            "The claw declined the connection (HTTP \(status))."
+            "The auro declined the connection (HTTP \(status))."
         case .webSocketClosed:
-            "The claw closed the connection. Try connecting again."
+            "The auro closed the connection. Try connecting again."
         case .wrongRoute, .nodeRoleRequired:
-            "This connection cannot be used for the requested claw operation."
+            "This connection cannot be used for the requested auro operation."
         case .malformedFrame, .oversizedFrame, .truncatedFrame, .invalidHead, .unsupportedOpcode:
-            "The claw sent an invalid tunnel response. Try connecting again."
+            "The auro sent an invalid tunnel response. Try connecting again."
         }
     }
 }

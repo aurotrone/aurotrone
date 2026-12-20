@@ -10,8 +10,8 @@ import {
 import { ensureCanonicalUserProfileForEmail } from "../../state/user-profile-writes.js";
 import { preparePersonalProfileAction } from "../server-methods/personal-profile-authorization.js";
 import type { GatewayRequestHandlerOptions } from "../server-methods/types.js";
-import { readStoredClaw, writeStoredClaw } from "./claw-store.js";
-import { linkedClaw, ownerInvite, redemptionMail, serviceFor } from "./o-id.test-support.js";
+import { readStoredAuro, writeStoredAuro } from "./auro-store.js";
+import { linkedAuro, ownerInvite, redemptionMail, serviceFor } from "./o-id.test-support.js";
 
 const ISSUER = "https://issuer.example.test/api/auth";
 const PROFILE_EMAIL = "person@example.test";
@@ -120,16 +120,16 @@ async function signIn(client: Client, sub: string, link: boolean, tokenClaims = 
 
 const it = stateTest("o-id-account-link-persistence");
 
-it("links an admin's profile to the claw owner account through the owner browser's invite", async ({
+it("links an admin's profile to the auro owner account through the owner browser's invite", async ({
   state,
 }) => {
   state.applyEnv();
   const profile = await ensureCanonicalUserProfileForEmail(PROFILE_EMAIL);
   const setup = personal(profile.id);
   const owner = { connId: "conn-owner", internal: { isLocalClient: true } };
-  const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
-  await claw.authority.recordDiscovery({ owner_account_id: "acct-owner" });
-  const { service } = serviceFor(claw.authority);
+  const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
+  await auro.authority.recordDiscovery({ owner_account_id: "acct-owner" });
+  const { service } = serviceFor(auro.authority);
   const as = (
     client: Client,
     params: Record<string, unknown>,
@@ -138,7 +138,7 @@ it("links an admin's profile to the claw owner account through the owner browser
   try {
     const { polled, held } = await signIn(setup, "acct-owner", true);
     expect(polled).toMatchObject({ payload: { link: "link_approval_required" } });
-    const invite = await ownerInvite(claw, { email: PROFILE_EMAIL });
+    const invite = await ownerInvite(auro, { email: PROFILE_EMAIL });
     const register = {
       action: "register_invite",
       cap: invite.cap,
@@ -155,13 +155,13 @@ it("links an admin's profile to the claw owner account through the owner browser
     });
     expect(await as(owner, register)).toMatchObject({ ok: true });
     const mail = await redemptionMail({
-      clawId: claw.clawId,
+      auroId: auro.auroId,
       ...invite,
       accountId: "acct-owner",
       email: PROFILE_EMAIL,
     });
     expect(
-      await claw.authority.redeem(mail.message.payload.redemption, mail.message.from),
+      await auro.authority.redeem(mail.message.payload.redemption, mail.message.from),
     ).toMatchObject({ ok: true });
     const add = {
       op: "add" as const,
@@ -170,7 +170,7 @@ it("links an admin's profile to the claw owner account through the owner browser
       peer_keys: [mail.peerKey],
       invite_id: invite.inviteId,
     };
-    const approval = { action: "submit", statement: await claw.sign(add) };
+    const approval = { action: "submit", statement: await auro.sign(add) };
     expect(await as(setup, approval)).toMatchObject({ ok: false, code: "not_direct" });
     expect(await readOIdLinkedProfile("acct-owner")).toBeNull();
     expect(await as(owner, approval)).toMatchObject({ ok: true });
@@ -180,7 +180,7 @@ it("links an admin's profile to the claw owner account through the owner browser
     expect(await call(setup, { action: "link_held", idToken: held })).toMatchObject({
       payload: { link: "linked" },
     });
-    expect(await claw.authority.resolvePeer(claw.w1)).toMatchObject({ kind: "owner" });
+    expect(await auro.authority.resolvePeer(auro.w1)).toMatchObject({ kind: "owner" });
   } finally {
     await service.stop();
   }

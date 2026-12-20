@@ -1,4 +1,4 @@
-import { asNullableRecord as readRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionProjectionEntry } from "./session-projection-message-identity.js";
 import type { SessionProjectionRun } from "./session-projection.js";
 

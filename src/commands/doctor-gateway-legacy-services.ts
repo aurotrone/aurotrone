@@ -45,7 +45,7 @@ export async function matchesLegacyLaunchAgent({ label, plistPath }: LegacyLaunc
         "darwin",
         command.programArguments,
         command.workingDirectory,
-      )) === "clawdbot" &&
+      )) === "aurotrone" &&
       (await readCorrespondingLaunchAgentCommand(env, launchAgent, 5_000, plistPath)),
     );
   } catch (error) {
@@ -96,7 +96,7 @@ async function legacyUnitAction(
     const { programArguments, workingDirectory } = command;
     if (
       (await detectGatewayLauncherMarker("linux", programArguments, workingDirectory)) !==
-      "clawdbot"
+      "aurotrone"
     ) {
       return undefined;
     }
@@ -122,12 +122,12 @@ async function legacyUnitAction(
     const env = command.environment;
     if (
       argv?.length !== 1 ||
-      (argv[0] !== "clawdbot" && argv[0] !== "clawdbot-gateway") ||
+      (argv[0] !== "aurotrone" && argv[0] !== "aurotrone-gateway") ||
       !port ||
-      env?.CLAWDBOT_SERVICE_MARKER !== "clawdbot" ||
-      env.CLAWDBOT_SERVICE_KIND !== "gateway" ||
-      env.CLAWDBOT_SYSTEMD_UNIT !== target.unitName ||
-      env.CLAWDBOT_GATEWAY_PORT !== String(port)
+      env?.AUROTRONE_SERVICE_MARKER !== "aurotrone" ||
+      env.AUROTRONE_SERVICE_KIND !== "gateway" ||
+      env.AUROTRONE_SYSTEMD_UNIT !== target.unitName ||
+      env.AUROTRONE_GATEWAY_PORT !== String(port)
     ) {
       return undefined;
     }

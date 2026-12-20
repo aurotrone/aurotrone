@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Page } from "playwright";
 import type { SessionsUsageParams } from "../../../packages/gateway-protocol/src/schema/sessions.js";
 import { buildUsageOverview } from "../../../src/shared/usage-overview.js";

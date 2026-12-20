@@ -5,7 +5,7 @@ Official Aurotrone speech provider for Fish Audio's hosted S2.1 and Drama 3 APIs
 Install it with:
 
 ```bash
-aurotrone plugins install @o/fish-audio-speech
+aurotrone plugins install @aurotrone/fish-audio-speech
 ```
 
 The plugin id is `fish-audio-speech`; the speech provider and TTS config id

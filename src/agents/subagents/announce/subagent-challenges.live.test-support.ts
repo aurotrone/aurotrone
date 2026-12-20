@@ -3,7 +3,7 @@ import { addAbortListener } from "node:events";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, type TestContext } from "vitest";
 import { acquireGatewayTestClient } from "../../../../test/helpers/gateway-client.js";
 import { createDeferred, withinTest } from "../../../../test/helpers/promise.js";

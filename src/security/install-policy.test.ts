@@ -2,7 +2,7 @@ import { existsSync, realpathSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as waitForReapTick } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   openFixtureReceiptChannel,
@@ -72,8 +72,8 @@ function baseRequest(sourcePath: string): InstallPolicyRequest {
     targetName: "weather",
     sourcePath,
     sourcePathKind: "directory",
-    source: { kind: "clawhub", authority: "aurotrone", mutable: false, network: true },
-    origin: { type: "clawhub" },
+    source: { kind: "aurohub", authority: "aurotrone", mutable: false, network: true },
+    origin: { type: "aurohub" },
     request: { kind: "skill-install", mode: "install" },
   };
 }

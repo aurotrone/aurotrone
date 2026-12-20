@@ -371,7 +371,7 @@ describe("gateway settings and layout persistence", () => {
       const sidebarPinnedRoutes = ["workboard", "usage", "tasks", "usage", "worktrees", 7];
       writeStored({
         gatewayUrl,
-        theme: "claw",
+        theme: "auro",
         themeMode: "dark",
         navWidth: 300,
         sessionsByGateway,
@@ -595,7 +595,7 @@ describe("gateway settings and layout persistence", () => {
     expect(loadSettings().textScale).toBe(125);
   });
 
-  it("falls back to claw when persisted custom theme palettes are invalid", () => {
+  it("falls back to auro when persisted custom theme palettes are invalid", () => {
     writeStored({
       theme: "custom",
       themeMode: "dark",
@@ -605,7 +605,7 @@ describe("gateway settings and layout persistence", () => {
         dark: {},
       },
     });
-    expect(loadSettings()).toMatchObject({ theme: "claw", themeMode: "dark" });
+    expect(loadSettings()).toMatchObject({ theme: "auro", themeMode: "dark" });
   });
 
   it("round-trips explicit camera intent and rejects invalid stored values", () => {

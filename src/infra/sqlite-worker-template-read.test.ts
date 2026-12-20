@@ -34,7 +34,7 @@ const emptyInventory = {
 
 it.each([false, true])("reads an empty inventory (existing database: %s)", async (existing) => {
   const captured = captureOStateWorkerContext({
-    env: { AUROTRONE_STATE_DIR: dirs.make("o-claw-worker-read-") },
+    env: { AUROTRONE_STATE_DIR: dirs.make("o-auro-worker-read-") },
   });
   const options = { path: captured.admission.databasePath, env: captured.environment };
   if (existing) {
@@ -46,7 +46,7 @@ it.each([false, true])("reads an empty inventory (existing database: %s)", async
 });
 
 it("preserves installed Template and plugin extension facts through the read-only worker", async () => {
-  const root = dirs.make("o-claw-inventory-");
+  const root = dirs.make("o-auro-inventory-");
   const env = stateEnv(root);
   const { plan } = await makeProvenancePlan(root, {
     schemaVersion: 1,
@@ -61,7 +61,7 @@ it("preserves installed Template and plugin extension facts through the read-onl
       independent_owner, extension_id, extension_format, extension_detected_format,
       extension_mapped_json, extension_unavailable_json, extension_adapter_identity,
       installed_at_ms, updated_at_ms
-    ) VALUES ('o.templatePackageRef.v1', ?, ?, 'plugin', 'clawhub', '@o/tools',
+    ) VALUES ('o.templatePackageRef.v1', ?, ?, 'plugin', 'aurohub', '@aurotrone/tools',
       '1.0.0', 'sha256:fixture', 'complete', 'referenced', 'pre-existing', 1,
       'tools', 'claude', 'claude', '["commands","skills"]', '["agents"]', 'o/v1', 123, 123)
     `).run(plan.agent.finalId, plan.template.name);
@@ -73,8 +73,8 @@ it("preserves installed Template and plugin extension facts through the read-onl
     agentId: plan.agent.finalId,
     templateName: plan.template.name,
     kind: "plugin",
-    source: "clawhub",
-    ref: "@o/tools",
+    source: "aurohub",
+    ref: "@aurotrone/tools",
     version: "1.0.0",
     integrity: "sha256:fixture",
     status: "complete",

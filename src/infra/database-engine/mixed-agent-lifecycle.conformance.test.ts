@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { deserialize } from "node:v8";
 import { Worker } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { withAgentDeletion } from "../../agents/agent-lifecycle-registry.js";
 import { captureRuntimeConfigAsyncReader } from "../../config/io.runtime.js";

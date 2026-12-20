@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { readProcessAncestry } from "@o/proc-safe/identity";
+import { readProcessAncestry } from "@aurotrone/proc-safe/identity";
 import {
   isBunRuntime,
   isNodeRuntime,

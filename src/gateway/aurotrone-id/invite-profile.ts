@@ -1,7 +1,7 @@
 import type { InviteRecord } from "../../../packages/o-id-protocol/src/index.js";
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 import type { AuthorityAccepted, AuthorityRefusal } from "./authority-result.js";
-import type { InviteReport, StoredClaw } from "./claw-store.js";
+import type { InviteReport, StoredAuro } from "./auro-store.js";
 import type { OIdMemberProfiles } from "./member-profiles.js";
 
 const log = createSubsystemLogger("gateway/o-id");
@@ -19,7 +19,7 @@ export type InviteRegistrationResult =
 
 export async function selectInviteProfile(
   input: InviteRegistration,
-  current: StoredClaw & { authority: NonNullable<StoredClaw["authority"]> },
+  current: StoredAuro & { authority: NonNullable<StoredAuro["authority"]> },
   invite: InviteRecord,
   profiles: OIdMemberProfiles,
 ): Promise<InviteReport["existingProfile"] | AuthorityRefusal> {
@@ -61,7 +61,7 @@ export async function selectInviteProfile(
   return { id: profile.id, displayName: profile.displayName, placeholder: true };
 }
 
-function heldPlaceholders(record: StoredClaw | undefined): Set<string> {
+function heldPlaceholders(record: StoredAuro | undefined): Set<string> {
   return new Set([
     ...(record?.client_trust?.invites ?? []).flatMap((i) =>
       i.kind === "member" && i.placeholder && i.profileId ? [i.profileId] : [],
@@ -74,8 +74,8 @@ function heldPlaceholders(record: StoredClaw | undefined): Set<string> {
 }
 
 export async function deleteEndedInvitePlaceholders(
-  previous: StoredClaw | undefined,
-  next: StoredClaw | undefined,
+  previous: StoredAuro | undefined,
+  next: StoredAuro | undefined,
   profiles: OIdMemberProfiles,
 ): Promise<void> {
   const held = heldPlaceholders(next);

@@ -131,7 +131,7 @@ describe("selected bundled install config recovery", () => {
             selectsBundle
               ? { source: "bundled", pluginId, spec: raw }
               : {
-                  source: "clawhub",
+                  source: "aurohub",
                   packageName: "@fixture/recovery",
                   version: raw.endsWith("@1.2.3") ? "1.2.3" : undefined,
                   mode: "install",

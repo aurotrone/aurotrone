@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { WorkerTaskError } from "@o/worker-runtime";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import { afterEach, expect, it, vi } from "vitest";
 import * as sessionRead from "../../../config/sessions/session-entry-current-check.js";
 import { resolveCronRunErrorReason } from "../../../cron/run-error-reason.js";

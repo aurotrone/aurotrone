@@ -2,7 +2,7 @@ import { isDeepStrictEqual as equal } from "node:util";
 import {
   bytesToBase64url,
   nativeMlDsa87,
-  prepareClawReset,
+  prepareAuroReset,
   prepareResetSuccessor,
   randomBytes,
   signDiscoveryProjection,
@@ -67,8 +67,8 @@ function requireCurrent(value: unknown): asserts value {
 }
 function impact(trust: ClientTrust, source: ResetSource, cron: ResetScheduler, inputs: Inputs) {
   const listing = source.publication?.inputs(trust.binding);
-  const { clawId, generation } = trust.binding;
-  const lineage = { v: 2, clawId, generation } as const;
+  const { auroId, generation } = trust.binding;
+  const lineage = { v: 2, auroId, generation } as const;
   const counts = cron.AurotroneIdResetImpact?.(lineage);
   const jobs = cron.getLoadedJobs?.();
   const storeKey = cron.getStoreKey?.();
@@ -153,7 +153,7 @@ export async function preparePublicationReset(
     challenge: bytesToBase64url(randomBytes(32)),
     operationId: bytesToBase64url(randomBytes(32)),
   };
-  const plan = await prepareClawReset(request);
+  const plan = await prepareAuroReset(request);
   const { binding, bindingDigest } = plan;
   const state = { binding, bindingDigest, previous: null };
   const sign = (bytes: Parameters<typeof publisher.sign>[1]) => {
@@ -190,7 +190,7 @@ export async function preparePublicationReset(
     expiresAtMs: Date.now() + 120000,
   };
   const registration = {
-    clawId: binding.clawId,
+    auroId: binding.auroId,
     generation: binding.generation,
     rootPin: binding.rootPin,
     bindingDigest,
@@ -212,7 +212,7 @@ export async function preparePublicationReset(
       if (!result) {
         return null;
       }
-      requireCurrent(equal(await publisher.read(binding.clawId, signal), accepted));
+      requireCurrent(equal(await publisher.read(binding.auroId, signal), accepted));
       const { checkpoint, route } = result;
       return {
         target: { checkpoint, route, serverKey },
@@ -251,7 +251,7 @@ export async function verifyPendingReset(trust: ClientTrust) {
   requireCurrent(publication && projection && route);
   const evidence = { publication, projection, route };
   const { operationId } = intent;
-  const plan = await prepareClawReset(request);
+  const plan = await prepareAuroReset(request);
   const checked = await plan.prepareProof(evidence, nativeMlDsa87);
   const verified = await checked.verify(proof);
   const { target } = pending;
@@ -269,7 +269,7 @@ export async function verifyPendingReset(trust: ClientTrust) {
       target.checkpoint.membershipRevision === trust.revision &&
       request.current.checkpoint.membershipRevision === intent.predecessorRevision &&
       equal(intent.predecessor, {
-        clawId: request.current.binding.clawId,
+        auroId: request.current.binding.auroId,
         generation: request.current.binding.generation,
         rootPin: request.current.binding.rootPin,
         bindingDigest: request.current.bindingDigest,
@@ -295,7 +295,7 @@ export async function reconcileReset(
     const holder = registrationFor(intent.predecessor) ?? registrationFor(trust.binding);
     requireCurrent(holder);
     requireCurrent(
-      equal(await publisher.read(trust.binding.clawId, signal), trust.delivery?.accepted),
+      equal(await publisher.read(trust.binding.auroId, signal), trust.delivery?.accepted),
     );
     signal.throwIfAborted();
     requireCurrent(holder());
@@ -306,7 +306,7 @@ export async function reconcileReset(
   requireCurrent(
     registered &&
       equal(outcome, { operationId, resetDigest, head: target }) &&
-      equal(await publisher.read(trust.binding.clawId, signal), target),
+      equal(await publisher.read(trust.binding.auroId, signal), target),
   );
   return { accepted: target, registered };
 }

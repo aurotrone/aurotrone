@@ -66,7 +66,7 @@ Discovered packages with missing, ambiguous, or conflicting ownership are still 
 aurotrone plugins update <ids-or-npm-specs...>
 aurotrone plugins update --all
 aurotrone plugins update <ids-or-npm-specs...> --dry-run
-aurotrone plugins update @o/voice-call
+aurotrone plugins update @aurotrone/voice-call
 aurotrone plugins update @acme/demo
 aurotrone plugins update o-codex-app-server --acknowledge-install-policy-warning
 ```
@@ -138,9 +138,9 @@ A plugin selected through `plugins.load.paths` is operator-managed. Named update
 
     The narrow exception is a trusted official package completing a catalog-declared plugin id replacement. That update starts from the catalog package selector so the renamed manifest can replace the legacy id.
 
-    Verified O-owned npm and official ClawHub plugins resume automatic updates when their recorded exact Aurotrone release is no newer than core and their catalog source follows the default release line. The update uses the existing channel and compatibility rules, retains the recorded registry, and saves the default selector only after a successful install or an unchanged-artifact verification. For npm installs, recovery can save the default selector without downloading or reinstalling when the existing version and recorded artifact identity already match the target.
+    Verified O-owned npm and official AuroHub plugins resume automatic updates when their recorded exact Aurotrone release is no newer than core and their catalog source follows the default release line. The update uses the existing channel and compatibility rules, retains the recorded registry, and saves the default selector only after a successful install or an unchanged-artifact verification. For npm installs, recovery can save the default selector without downloading or reinstalling when the existing version and recorded artifact identity already match the target.
 
-    An explicit npm version or tag supplied in the current command remains authoritative. Newer release pins, independently versioned packages, third-party packages, local, Git, marketplace, and custom ClawHub sources keep their existing selectors. An npm registry mirror stays in use while eligible official npm packages receive recovery. If a retained pin has a newer available release, Aurotrone prints an explicit replacement command. ClawHub selector replacement uses `plugins install clawhub:<package> --force` because `plugins update` accepts explicit selector overrides only for npm records.
+    An explicit npm version or tag supplied in the current command remains authoritative. Newer release pins, independently versioned packages, third-party packages, local, Git, marketplace, and custom AuroHub sources keep their existing selectors. An npm registry mirror stays in use while eligible official npm packages receive recovery. If a retained pin has a newer available release, Aurotrone prints an explicit replacement command. AuroHub selector replacement uses `plugins install aurohub:<package> --force` because `plugins update` accepts explicit selector overrides only for npm records.
 
     Older official-plugin syncs could save an exact version without a user request. Those records do not distinguish automatic pins from manual ones, so qualifying older Aurotrone release pins resume automatic updates in both cases. The same recovery applies to targeted updates, `--all`, `aurotrone update`, and `aurotrone update repair`. A failed replacement keeps the previous install record for retry.
 
@@ -152,19 +152,19 @@ A plugin selected through `plugins.load.paths` is operator-managed. Named update
   <Accordion title="Beta channel updates">
     Targeted `aurotrone plugins update <id-or-npm-spec>` uses the configured update channel when present. Otherwise, recognized official plugins inherit Aurotrone's registry channel. Bulk `aurotrone plugins update --all` uses the same registry-channel resolver for official plugins. Moving selectors remain moving even when the downloaded artifact has an exact version; recovered Aurotrone release pins follow that same policy.
 
-    `aurotrone update` resolves plugin targets from the newly installed core. npm and ClawHub default-line updates on the beta channel select the newer of the package's `beta` and `latest` releases; for unversioned or `@latest` npm selectors, when that release needs a newer plugin API than the core exposes, the newest compatible older beta or stable release is used instead. A ClawHub `@beta` choice can fall back to the recorded default/latest selector when that release is unavailable. Integrity, compatibility, trust, install-policy, and capability-consent failures do not trigger source fallback. An unavailable plugin update leaves a notice without failing an otherwise successful core update. Explicit selectors retain their meaning, with the managed Aurotrone release-pin recovery described above.
+    `aurotrone update` resolves plugin targets from the newly installed core. npm and AuroHub default-line updates on the beta channel select the newer of the package's `beta` and `latest` releases; for unversioned or `@latest` npm selectors, when that release needs a newer plugin API than the core exposes, the newest compatible older beta or stable release is used instead. A AuroHub `@beta` choice can fall back to the recorded default/latest selector when that release is unavailable. Integrity, compatibility, trust, install-policy, and capability-consent failures do not trigger source fallback. An unavailable plugin update leaves a notice without failing an otherwise successful core update. Explicit selectors retain their meaning, with the managed Aurotrone release-pin recovery described above.
 
   </Accordion>
   <Accordion title="Existing plugin source choices">
-    Updates retain the recorded npm or ClawHub source. Older install records do not distinguish automatic ClawHub selection from an explicit `clawhub:` request, so Aurotrone does not silently switch those records to npm. To change an existing plugin deliberately, review and run `aurotrone plugins install npm:<package> --force`. Automatic externalization of an image-owned bundled plugin uses npm first and its declared ClawHub source second.
+    Updates retain the recorded npm or AuroHub source. Older install records do not distinguish automatic AuroHub selection from an explicit `aurohub:` request, so Aurotrone does not silently switch those records to npm. To change an existing plugin deliberately, review and run `aurotrone plugins install npm:<package> --force`. Automatic externalization of an image-owned bundled plugin uses npm first and its declared AuroHub source second.
 
-    Version checks report the compatible update available from that recorded source. ClawHub and npm can publish at different times, so the reported target can be older than core or the latest npm package. Updating core does not require switching registries.
+    Version checks report the compatible update available from that recorded source. AuroHub and npm can publish at different times, so the reported target can be older than core or the latest npm package. Updating core does not require switching registries.
 
   </Accordion>
   <Accordion title="Version checks and integrity drift">
     Before a live npm update, Aurotrone checks the installed package version against the npm registry metadata. If the installed version and recorded artifact identity already match the resolved target, it avoids downloading or reinstalling. A requested selector change or managed release-pin recovery can still update the plugin index without rewriting `aurotrone.json`.
 
-    ClawHub updates also retain an unchanged installation when the verified artifact digest, package, version, and archive kind match the install record. For a bundle without `package.json`, Aurotrone reads the installed version from the bundle manifest. ClawHub compatibility and release-trust checks still run, and the installed package must pass the normal package validation and host-link audit. The archive is still downloaded and verified; damaged installs or changed artifacts use the normal replacement path. File-list-only releases without an attested archive digest are reinstalled.
+    AuroHub updates also retain an unchanged installation when the verified artifact digest, package, version, and archive kind match the install record. For a bundle without `package.json`, Aurotrone reads the installed version from the bundle manifest. AuroHub compatibility and release-trust checks still run, and the installed package must pass the normal package validation and host-link audit. The archive is still downloaded and verified; damaged installs or changed artifacts use the normal replacement path. File-list-only releases without an attested archive digest are reinstalled.
 
     When a stored integrity hash exists and the fetched artifact hash changes, Aurotrone treats that as npm artifact drift. The interactive `aurotrone plugins update` command prints the expected and actual hashes and asks for confirmation before proceeding. Non-interactive update helpers refuse the update unless the caller supplies an explicit continuation policy.
 
@@ -172,8 +172,8 @@ A plugin selected through `plugins.load.paths` is operator-managed. Named update
   <Accordion title="--acknowledge-install-policy-warning on update">
     `plugins update` uses the same warning acknowledgement as install, with `type: '<plugin>' to update anyway` in an interactive terminal. The policy is re-evaluated, and `block` or a policy failure remains terminal.
   </Accordion>
-  <Accordion title="ClawHub Security Audit on update">
-    Community ClawHub-backed plugin updates run the same exact-release trust check as installs before downloading the replacement package. Review outcomes are printed informationally and continue; blocked releases remain non-installable. Official ClawHub packages and bundled Aurotrone plugin sources bypass this release-trust check.
+  <Accordion title="AuroHub Security Audit on update">
+    Community AuroHub-backed plugin updates run the same exact-release trust check as installs before downloading the replacement package. Review outcomes are printed informationally and continue; blocked releases remain non-installable. Official AuroHub packages and bundled Aurotrone plugin sources bypass this release-trust check.
   </Accordion>
 </AccordionGroup>
 
@@ -218,7 +218,7 @@ package use that same captured source, including when the plugin supplies a
 canonical file URL. Other databases sharing the worker remain open.
 
 AOT hosts admit embedded plugins only. See
-[Runtime execution profiles](https://github.com/o/o/blob/main/contributing/concepts/runtime-profiles.md#plugins-fetched-after-the-build).
+[Runtime execution profiles](https://github.com/aurotrone/aurotrone/blob/main/contributing/concepts/runtime-profiles.md#plugins-fetched-after-the-build).
 
 Busy plugins admit replacement and fence new retained work on the old instance.
 Existing agent runs keep their original callbacks while new runs wait for the

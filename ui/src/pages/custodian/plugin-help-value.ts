@@ -1,5 +1,5 @@
-import { redactSensitiveUrlLikeString } from "@o/net-policy/redact-sensitive-url";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { redactSensitiveUrlLikeString } from "@aurotrone/net-policy/redact-sensitive-url";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { isSecretRefObject } from "../../components/config-form.node.shared.ts";
 import { t } from "../../i18n/index.ts";
 import { registerPluginManagementEnglish } from "../../i18n/locales/en-plugin-management.ts";

@@ -1,6 +1,6 @@
-import { floorPositiveFiniteNumber } from "@o/normalization-core/number-coercion";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { floorPositiveFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeAgentId } from "../routing/session-key.js";
 import { readVoiceWakeMachineState } from "../state/config-machine-state-async.js";
 

@@ -163,9 +163,9 @@ describe("security audit install metadata findings", () => {
       const stateDir = await makeTmpDir(name);
       const record = (packageName: string, integrity: string): HookInstallRecord => ({
         source: "npm",
-        spec: `@o/${packageName}${flags.pinned ? "@1.2.3" : ""}`,
+        spec: `@aurotrone/${packageName}${flags.pinned ? "@1.2.3" : ""}`,
         ...(flags.integrity ? { integrity } : {}),
-        ...(flags.resolved ? { resolvedSpec: `@o/${packageName}@1.2.3` } : {}),
+        ...(flags.resolved ? { resolvedSpec: `@aurotrone/${packageName}@1.2.3` } : {}),
         ...(flags.drift ? { resolvedVersion: "1.2.3" } : {}),
       });
       await writePluginIndexInstallRecords(stateDir, {
@@ -196,14 +196,14 @@ describe("security audit install metadata findings", () => {
     await writePluginIndexInstallRecords(stateDir, {
       "voice-call": {
         source: "npm",
-        spec: "@o/voice-call",
+        spec: "@aurotrone/voice-call",
         installPath: pluginPath,
         version: "0.9.0",
         resolvedVersion: "1.0.0",
       },
       "empty-version": {
         source: "npm",
-        spec: "@o/empty-version@1.0.0",
+        spec: "@aurotrone/empty-version@1.0.0",
         integrity: "sha512-empty",
         version: "1.0.0",
         resolvedVersion: "",
@@ -222,7 +222,7 @@ describe("security audit install metadata findings", () => {
           writeHookInstalls(stateDir, {
             "test-hooks": {
               source: "npm",
-              spec: "@o/test-hooks",
+              spec: "@aurotrone/test-hooks",
               integrity: " ",
               version: "2.0.0",
             },
@@ -246,10 +246,10 @@ describe("security audit install metadata findings", () => {
           ),
         );
         expect(findings.map(({ detail }) => detail)).toEqual([
-          "Unpinned plugin index install records:\n- voice-call (@o/voice-call)",
+          "Unpinned plugin index install records:\n- voice-call (@aurotrone/voice-call)",
           "Plugin index records missing integrity:\n- voice-call",
           "Detected plugin install metadata drift:\n- voice-call (recorded 1.0.0, installed 1.1.0)",
-          "Unpinned hook install records:\n- test-hooks (@o/test-hooks)",
+          "Unpinned hook install records:\n- test-hooks (@aurotrone/test-hooks)",
           "Hook install records missing integrity:\n- test-hooks",
           "Detected hook install metadata drift:\n- test-hooks (recorded 2.0.0, installed 2.1.0)",
         ]);

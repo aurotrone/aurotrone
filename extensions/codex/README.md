@@ -5,7 +5,7 @@ Official Aurotrone plugin for OpenAI Codex app-server integration. It exposes th
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/codex
+aurotrone plugins install @aurotrone/codex
 ```
 
 Use this plugin when you want Aurotrone to run Codex-backed model turns, media understanding, and prompt overlays through the Codex app-server harness, or to browse non-archived Codex CLI, VS Code, Atlas, and ChatGPT sessions and paginated transcripts across paired computers.

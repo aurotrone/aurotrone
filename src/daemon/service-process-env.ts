@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { mergeProcessEnv, resolveDiagnosticProcessEnv } from "../infra/process-env.js";
 import type { GatewayServiceEnv } from "./service-types.js";
 

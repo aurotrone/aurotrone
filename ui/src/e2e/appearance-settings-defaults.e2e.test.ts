@@ -103,7 +103,7 @@ async function expectDefaults(page: Page) {
   await expect
     .poll(() => pickerValue(settingsRow(page, "Language").locator("o-select-picker")))
     .toBe("system");
-  await expectPressed(themeCard(page, "claw"));
+  await expectPressed(themeCard(page, "auro"));
   await expect
     .poll(() =>
       settingsRow(page, "Color mode").getByRole("radiogroup").locator("input:checked").inputValue(),
@@ -192,7 +192,7 @@ suite.define(() => {
           () => selectPickerValue(languageSelect, "system"),
           { theme: "knot", themeMode: "dark" },
         ],
-        ["theme", () => themeCard(page, "claw").click(), { themeMode: "dark", accent: "theme" }],
+        ["theme", () => themeCard(page, "auro").click(), { themeMode: "dark", accent: "theme" }],
         [
           "themeMode",
           () => colorModeRow.getByRole("radio", { name: "System", exact: true }).click(),
@@ -280,7 +280,7 @@ suite.define(() => {
       }
 
       await resetSyncedPreference({
-        click: () => themeCard(page, "claw").click(),
+        click: () => themeCard(page, "auro").click(),
         expectedKey: "theme",
         expectedPrefs: { theme: null, accent: "theme" },
         gateway,
@@ -328,18 +328,18 @@ suite.define(() => {
       await openAppearance(page, gateway);
       const themeSection = page.locator("#settings-appearance-theme");
       const themeDescription = themeSection.locator(":scope > .settings-section__scope");
-      await themeSection.locator(".settings-theme-card--claw").click();
-      await expectPressed(themeCard(page, "claw"));
+      await themeSection.locator(".settings-theme-card--auro").click();
+      await expectPressed(themeCard(page, "auro"));
       await expectText(themeDescription, "Stored in this browser only");
-      await expect.poll(() => readPersistedSettings(page)).toMatchObject({ theme: "claw" });
+      await expect.poll(() => readPersistedSettings(page)).toMatchObject({ theme: "auro" });
       await page.waitForTimeout(100);
       expect(await gateway.getRequests("config.patch")).toHaveLength(0);
 
       await page.reload();
       await waitForControlUiSettingsTakeover(page);
-      await expectPressed(themeCard(page, "claw"));
+      await expectPressed(themeCard(page, "auro"));
       await expectText(themeDescription, "Stored in this browser only");
-      await expect.poll(() => readPersistedSettings(page)).toMatchObject({ theme: "claw" });
+      await expect.poll(() => readPersistedSettings(page)).toMatchObject({ theme: "auro" });
       expect(await gateway.getRequests("config.patch")).toHaveLength(0);
 
       await themeSection.locator(".settings-theme-card--knot").click();
@@ -455,7 +455,7 @@ suite.define(() => {
     await suite.withPage(contextOptions, async ({ page }) => {
       const gateway = await appearanceGateway(
         page,
-        { theme: "claw" },
+        { theme: "auro" },
         "custom-theme-server-race-1",
       );
       const releaseImport = await delayedThemeRoute(page);
@@ -512,7 +512,7 @@ suite.define(() => {
       async ({ page }) => {
         const gateway = await installMockGateway(page, {
           methodResponses: {
-            "config.get": configResponse({ theme: "claw" }, "locale-omitted-1"),
+            "config.get": configResponse({ theme: "auro" }, "locale-omitted-1"),
             "config.schema": computeBaseConfigSchemaResponse({
               generatedAt: "2026-10-15T00:00:00.000Z",
             }),

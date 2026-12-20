@@ -14,8 +14,8 @@ Aurotrone Amazon Bedrock Mantle provider plugin for OpenAI Responses, Chat Compl
 
 ## Distribution
 
-- Package: `@o/amazon-bedrock-mantle-provider`
-- Install route: npm or ClawHub: `@o/amazon-bedrock-mantle-provider`
+- Package: `@aurotrone/amazon-bedrock-mantle-provider`
+- Install route: npm or AuroHub: `@aurotrone/amazon-bedrock-mantle-provider`
 
 ## Surface
 

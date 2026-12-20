@@ -1,5 +1,5 @@
 import { toUSVString } from "node:util";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { hasOStateTablesBeyondStartupCheckpoint } from "../state/o-state-db-schema-helpers.js";
 import type {
   PluginStateOperationInput,

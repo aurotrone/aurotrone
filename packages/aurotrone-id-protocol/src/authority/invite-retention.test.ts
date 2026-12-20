@@ -22,7 +22,7 @@ async function register(
   const cap = await signStatement(
     "InviteCap",
     {
-      claw_id: state.claw_id,
+      auro_id: state.auro_id,
       invite_id: index.toString(16).padStart(32, "0"),
       role: "viewer",
       audience: { kind: "email", value: "guest@example.com" },

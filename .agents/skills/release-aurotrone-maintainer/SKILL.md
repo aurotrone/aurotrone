@@ -28,18 +28,18 @@ with current evidence rather than starting another release.
 
 [Install the maintainer skills](https://github.com/aurotrone/maintainers/blob/main/.agents/skills/AGENTS.md#install-before-use)
 for the selected task. For Discord posts, also install `discord-user-post`.
-Use `discord-clawd` only for the Discord-backed agent relay.
+Use `discord-aurod` only for the Discord-backed agent relay.
 
 Read only the references needed for the selected phase:
 
 - Regular beta/stable preparation or publication: [regular release](references/regular-release.md), which routes preparation and phase-specific proof. If the request does not specify stable/full, default to beta; beta authorization does not authorize later stable promotion.
 - Fix status, candidate inclusion, first published version, or cumulative upstream-fix counts: [fix-inclusion tracing](references/fix-inclusion.md).
 - Backport discovery and porting: [candidate inventory and worker brief](references/backport-discovery.md). For extended-stable also read [backport preparation](references/extended-stable-backports.md); SDK/config changes need a visible maintenance-risk warning and a recorded release-agent decision.
-- Extended-stable `.33+` Gateway publication: [extended-stable publication](references/extended-stable-publish.md). Use the shared publisher with extended-stable inputs; its non-Latest GitHub Release carries evidence without native-app or ClawHub publication.
+- Extended-stable `.33+` Gateway publication: [extended-stable publication](references/extended-stable-publish.md). Use the shared publisher with extended-stable inputs; its non-Latest GitHub Release carries evidence without native-app or AuroHub publication.
 - Validation selection or failed proof: [validation and confidence](references/validation.md), with `$release-aurotrone-ci` for workflow execution and immutable manifests.
 - Failed validation sealing/collection after checks finish: assess [receipt-backed aggregate recovery](../release-aurotrone-ci/SKILL.md#receipt-backed-aggregate-recovery) before replacing the FRV; this is distinct from same-parent continuation and publication recovery.
 - Interrupted publication or registry promotion: [publication recovery](references/publication-recovery.md).
-- Native assets: [platform publication](references/platform-publication.md), with [`release-aurotrone-mac`](https://github.com/aurotrone/maintainers/blob/main/.agents/skills/release-aurotrone-mac/SKILL.md) for macOS operations. Tideclaw approves [automated Windows Store requests](references/platform-publication.md#approve-automated-windows-store-requests).
+- Native assets: [platform publication](references/platform-publication.md), with [`release-aurotrone-mac`](https://github.com/aurotrone/maintainers/blob/main/.agents/skills/release-aurotrone-mac/SKILL.md) for macOS operations. Tideauro approves [automated Windows Store requests](references/platform-publication.md#approve-automated-windows-store-requests).
 - Stable postpublish synchronization and the exact-SHA deployment handoff:
   [main closeout](references/stable-main-closeout.md).
 - Release retrospective and shared issue ledger (required for every release,
@@ -75,7 +75,7 @@ evidence remain unchanged; direct backports do not authorize publication.
 ## Backport ledger
 
 Prefer the [shared backport ledger](references/backport-ledger.md) for
-backport discovery, selection, and outcomes, including Tideclaw-owned releases.
+backport discovery, selection, and outcomes, including Tideauro-owned releases.
 Reuse candidates, add discoveries from main/sibling releases, and update each
 release's assessments immediately after every backport adaptation, including
 new validation failures and their resolution. Parallel release owners may need
@@ -91,7 +91,7 @@ Once publication is authorized, approve every pending release environment gate
 as soon as it appears (`pnpm release:approve` or the `pending_deployments` API).
 Only the initial `npm-release` gate on the core publisher authorizing fast-track
 publication requires a human release manager. An eligible release-manager bot
-such as `tideclaw-bot` can approve other eligible gates, including the detached ClawHub
+such as `tideauro-bot` can approve other eligible gates, including the detached AuroHub
 publisher's own gate, even when it carries the same fast-track request.
 
 ## Release-agent decisions

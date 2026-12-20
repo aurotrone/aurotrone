@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import { afterEach, expect, it } from "vitest";
 import { typeCheckSources } from "../../test/helpers/typescript.js";

@@ -5,7 +5,7 @@ Official Aurotrone channel plugin for Mattermost.
 ## Install
 
 ```sh
-aurotrone plugins install @o/mattermost
+aurotrone plugins install @aurotrone/mattermost
 ```
 
 ## Docs

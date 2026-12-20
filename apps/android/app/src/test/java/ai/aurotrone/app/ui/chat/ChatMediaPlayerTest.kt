@@ -10,8 +10,8 @@ import ai.o.app.gateway.GatewayLoadedMedia
 import ai.o.app.gateway.GatewayMediaKind
 import ai.o.app.gateway.GatewaySession
 import ai.o.app.gateway.testDeviceIdentityStore
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.AudioTrack
@@ -130,8 +130,8 @@ class ChatMediaPlayerTest {
     val audio = ChatMessageContent(type = "audio", artifactId = "other-audio", fileName = "Field notes.m4a")
     try {
       composeRule.setContent {
-        ClawDesignTheme {
-          Box(Modifier.fillMaxSize().background(ClawTheme.colors.canvas).padding(16.dp)) {
+        AuroDesignTheme {
+          Box(Modifier.fillMaxSize().background(AuroTheme.colors.canvas).padding(16.dp)) {
             if (visible.value) {
               ChatBubble(
                 messageId = "media-handoff",
@@ -278,7 +278,7 @@ class ChatMediaPlayerTest {
       )
       runBlocking { withTimeout(5_000) { connected.await() } }
       composeRule.setContent {
-        ClawDesignTheme {
+        AuroDesignTheme {
           if (visible.value) {
             ChatMediaPlayerCard(
               content = ChatMessageContent(type = "audio", artifactId = "buffered-audio", fileName = "Tone.wav", mimeType = "audio/wav"),
@@ -368,7 +368,7 @@ class ChatMediaPlayerTest {
     try {
       blockingSession = composeRule.runOnIdle { MediaSession.Builder(context, probePlayer).build() }
       composeRule.setContent {
-        ClawDesignTheme {
+        AuroDesignTheme {
           Column {
             if (firstVisible.value) {
               Box(Modifier.testTag("first-player")) {

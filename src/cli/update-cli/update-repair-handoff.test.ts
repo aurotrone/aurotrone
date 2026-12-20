@@ -2,9 +2,9 @@ import "./update-repair.test-support.js";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { ProcSafeError } from "@o/proc-safe/errors";
-import * as nativeProcess from "@o/proc-safe/identity";
-import * as nativeInspection from "@o/proc-safe/inspect";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
+import * as nativeProcess from "@aurotrone/proc-safe/identity";
+import * as nativeInspection from "@aurotrone/proc-safe/inspect";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { writeJsonFile } from "../../../test/helpers/temp-repo.js";
 import { executeSqliteQuerySync } from "../../infra/kysely-sync.js";
@@ -41,11 +41,11 @@ vi.mock("../../infra/update-check.js", async (original) => ({
   ...(await original<typeof import("../../infra/update-check.js")>()),
   resolveUpdateInstallKind: async () => "package",
 }));
-vi.mock("@o/proc-safe/identity", async (original) => ({
-  ...(await original<typeof import("@o/proc-safe/identity")>()),
+vi.mock("@aurotrone/proc-safe/identity", async (original) => ({
+  ...(await original<typeof import("@aurotrone/proc-safe/identity")>()),
 }));
-vi.mock("@o/proc-safe/inspect", async (original) => ({
-  ...(await original<typeof import("@o/proc-safe/inspect")>()),
+vi.mock("@aurotrone/proc-safe/inspect", async (original) => ({
+  ...(await original<typeof import("@aurotrone/proc-safe/inspect")>()),
 }));
 
 let state: OTestState;

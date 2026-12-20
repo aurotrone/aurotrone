@@ -1,5 +1,5 @@
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
-import { sleepWithAbort } from "@o/retry";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
+import { sleepWithAbort } from "@aurotrone/retry";
 import {
   monotonicDeadlineAfter,
   remainingMonotonicMs,

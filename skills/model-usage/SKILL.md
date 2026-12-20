@@ -13,7 +13,7 @@ metadata:
             {
               "id": "brew-cask",
               "kind": "brew",
-              "formula": "steipete/tap/codexbar",
+              "formula": "aarav/tap/codexbar",
               "bins": ["codexbar"],
               "label": "Install CodexBar CLI (Homebrew)",
             },
@@ -51,7 +51,7 @@ python3 "{baseDir}/scripts/model_usage.py" --provider claude --mode all --format
 ## Inputs
 
 - Default: runs `codexbar cost --format json --provider <codex|claude>`.
-- macOS and Linux: use the bundled Homebrew formula installer above for live local usage reads. Linux users can also use CodexBar's [AUR package](https://aur.archlinux.org/packages/codexbar-cli) or [official release tarballs](https://github.com/steipete/CodexBar/releases).
+- macOS and Linux: use the bundled Homebrew formula installer above for live local usage reads. Linux users can also use CodexBar's [AUR package](https://aur.archlinux.org/packages/codexbar-cli) or [official release tarballs](https://github.com/aurotrone/CodexBar/releases).
 - Other platforms: use `--input` with exported CodexBar JSON.
 - File or stdin:
 

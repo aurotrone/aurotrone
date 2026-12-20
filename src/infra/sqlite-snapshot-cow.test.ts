@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { configureFsSafeNative, getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { readCloneFileMetadata } from "@o/fs-safe/copy";
+import { configureFsSafeNative, getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { readCloneFileMetadata } from "@aurotrone/fs-safe/copy";
 import { assert, afterEach, expect, it } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import {

@@ -3,7 +3,7 @@ import { EventEmitter } from "node:events";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   BUILD_ALL_STEPS,
@@ -1132,7 +1132,7 @@ describe("resolveBuildStepCacheState", () => {
         rootDir,
         `extensions/${id}/package.json`,
         JSON.stringify({
-          name: `@o/${id}`,
+          name: `@aurotrone/${id}`,
           aurotrone: { build: { bundledDist: id !== "external" } },
         }),
       );

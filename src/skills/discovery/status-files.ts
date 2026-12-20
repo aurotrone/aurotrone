@@ -2,9 +2,9 @@ import path from "node:path";
 import {
   readLocalSkillCardContentSync,
   readLocalSkillCardSync,
-  resolveClawHubSkillStatusLinkSync,
-} from "../lifecycle/clawhub-status.js";
-import { readClawHubSkillsLockfileStatusSync } from "../lifecycle/clawhub-store.js";
+  resolveAuroHubSkillStatusLinkSync,
+} from "../lifecycle/aurohub-status.js";
+import { readAuroHubSkillsLockfileStatusSync } from "../lifecycle/aurohub-store.js";
 import { resolveSkillSource } from "../loading/source.js";
 import { resolveSkillKey } from "../skill-key.js";
 import type { SkillEntry } from "../types.js";
@@ -17,12 +17,12 @@ export function readWorkspaceSkillStatusFacts(params: {
   managedSkillsDir: string;
   skillCardKey?: string;
 }): WorkspaceSkillStatusFacts {
-  const workspaceLock = readClawHubSkillsLockfileStatusSync(params.workspaceDir);
+  const workspaceLock = readAuroHubSkillsLockfileStatusSync(params.workspaceDir);
   const managedParent = path.dirname(path.resolve(params.managedSkillsDir));
   const managedLock =
     managedParent === path.resolve(params.workspaceDir)
       ? workspaceLock
-      : readClawHubSkillsLockfileStatusSync(managedParent);
+      : readAuroHubSkillsLockfileStatusSync(managedParent);
   const missingFiles = new Map<string, NonNullable<SkillStatusEntry["missingFiles"]>>();
   for (const { file, target, line } of findMissingSkillFiles(
     params.entries.flatMap(({ skill }) => (skill.readContent === undefined ? [skill] : [])),
@@ -41,9 +41,9 @@ export function readWorkspaceSkillStatusFacts(params: {
       const bundled = source === "o-bundled" || source === "o-custodian";
       const managed = source === "o-managed";
       const skillKey = resolveSkillKey(entry);
-      const clawhub =
+      const aurohub =
         params.workspaceDir && !bundled
-          ? resolveClawHubSkillStatusLinkSync({
+          ? resolveAuroHubSkillStatusLinkSync({
               workspaceDir: managed ? managedParent : params.workspaceDir,
               skillDir: entry.skill.baseDir,
               skillKey,
@@ -60,7 +60,7 @@ export function readWorkspaceSkillStatusFacts(params: {
       return {
         name: entry.skill.name,
         filePath: entry.skill.filePath,
-        ...(clawhub ? { clawhub } : {}),
+        ...(aurohub ? { aurohub } : {}),
         ...(card ? { skillCard: { ...card, ...(content !== undefined ? { content } : {}) } } : {}),
         ...(missing ? { missingFiles: missing } : {}),
       };

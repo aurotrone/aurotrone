@@ -16,10 +16,10 @@ async function project(skills: unknown[] = [{ path: "bundles/checked" }]) {
   writeJsonFile(join(root, "package.json"), {
     name: "checked-template",
     version: "1.0.0",
-    aurotrone: { template: "CLAW.md" },
+    aurotrone: { template: "AURO.md" },
   });
   await writeFile(
-    join(root, "CLAW.md"),
+    join(root, "AURO.md"),
     `---\n${JSON.stringify({ schemaVersion: 1, agent: { id: "checked" }, skills })}\n---\nFollow the checked instructions.\n`,
   );
   await writeFile(
@@ -37,7 +37,7 @@ describe("bundled Template project sources", () => {
       const plugin = join(root, "plugins", "dual");
       await mkdir(join(plugin, ".codex-plugin"), { recursive: true });
       await writeFile(
-        join(root, "CLAW.md"),
+        join(root, "AURO.md"),
         `---\n${JSON.stringify({ schemaVersion: 1, agent: { id: "checked" }, plugins: [{ path: "plugins/dual" }] })}\n---\nInspect native plugin metadata.\n`,
       );
       writeJsonFile(join(plugin, "package.json"), {
@@ -80,7 +80,7 @@ describe("bundled Template project sources", () => {
       );
     }
     await writeFile(
-      join(root, "CLAW.md"),
+      join(root, "AURO.md"),
       `---\n${JSON.stringify({ schemaVersion: 1, agent: { id: "checked" }, plugins: [{ path: "plugins/one" }, { path: "plugins/two" }] })}\n---\nUse one plugin.\n`,
     );
     const validated = await validateTemplateProject(root);
@@ -128,7 +128,7 @@ describe("bundled Template project sources", () => {
         expect(plan.blockers).toEqual([]);
         expect(
           plan.actions.filter((action) => action.kind === "package").map((action) => action.target),
-        ).toEqual(["bundled:bundles/checked", "clawhub:other@1.0.0"]);
+        ).toEqual(["bundled:bundles/checked", "aurohub:other@1.0.0"]);
       }
     },
   );
@@ -157,7 +157,7 @@ describe("bundled Template project sources", () => {
     const second = await buildTemplateProject(root, `${root}-second.tgz`);
     expect(first.integrity).toBe(second.integrity);
     expect(first.files).toEqual([
-      "CLAW.md",
+      "AURO.md",
       "bundles/checked/SKILL.md",
       "bundles/checked/references/checklist.bin",
       "package.json",

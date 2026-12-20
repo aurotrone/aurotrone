@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createAgentRegistry, createFileSessionStore } from "acpx/runtime";
+import { createAgentRegistry, createFileSessionStore } from "@aurotrone/acpx-cli/runtime";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { withOTestState, type OTestState } from "o/plugin-sdk/test-state";
 import type { resolveAcpxPluginConfig } from "./config.js";

@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeOptionalString as readStringParam } from "@o/normalization-core/string-coerce";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeOptionalString as readStringParam } from "@aurotrone/normalization-core/string-coerce";
 import {
   resolveMergedModelProviderConfig,
   findConfiguredProviderModel,

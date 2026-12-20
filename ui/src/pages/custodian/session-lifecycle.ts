@@ -1,5 +1,5 @@
-import type { SystemAgentChatParams } from "@o/gateway-protocol";
-import type { SystemAgentPluginReference } from "@o/gateway-protocol/system-agent-context";
+import type { SystemAgentChatParams } from "@aurotrone/gateway-protocol";
+import type { SystemAgentPluginReference } from "@aurotrone/gateway-protocol/system-agent-context";
 import {
   readSystemAgentSessionInvalidatedErrorDetails,
   readSystemAgentInferenceUnavailableErrorDetails,

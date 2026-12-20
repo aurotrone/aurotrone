@@ -1,4 +1,4 @@
-import { asPositiveSafeInteger } from "@o/normalization-core/number-coercion";
+import { asPositiveSafeInteger } from "@aurotrone/normalization-core/number-coercion";
 import type { ModelSizeClass } from "agentprofiles";
 import type { ModelCatalogEntry } from "./model-catalog.types.js";
 

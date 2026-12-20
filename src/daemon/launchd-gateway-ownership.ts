@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { normalizeHomeDirValue } from "@o/normalization-core/home-dir";
+import { normalizeHomeDirValue } from "@aurotrone/normalization-core/home-dir";
 import { isStandaloneRuntimeExecutable } from "../../cli-invocation.mjs";
 import { isForegroundGatewayRunArgv } from "../../gateway-run-argv.mjs";
 import { applyCliProfileEnv, parseCliProfileArgs } from "../cli/profile.js";

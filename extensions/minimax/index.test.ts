@@ -1,4 +1,4 @@
-import { streamSimpleAnthropic } from "@o/ai/internal/anthropic";
+import { streamSimpleAnthropic } from "@aurotrone/ai/internal/anthropic";
 import type { StreamFn } from "o/plugin-sdk/agent-core";
 import { createAssistantMessageEventStream, type Model } from "o/plugin-sdk/llm";
 import type { ProviderCatalogContext } from "o/plugin-sdk/plugin-entry";

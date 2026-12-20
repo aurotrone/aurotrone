@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import type { ServerResponse } from "node:http";
 import os from "node:os";
 import path from "node:path";
-import type { Model } from "@o/llm-core";
+import type { Model } from "@aurotrone/llm-core";
 import OpenAI from "openai";
 import { Stream } from "openai/core/streaming";
 import { describe, expect, it, vi } from "vitest";

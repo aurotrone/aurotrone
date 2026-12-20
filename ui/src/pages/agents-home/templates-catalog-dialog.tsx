@@ -62,7 +62,7 @@ async function readCatalogPlugin(
   const catalog = remote?.plugin?.catalog;
   if (
     !catalog?.name ||
-    remote?.detail?.origin !== "clawhub" ||
+    remote?.detail?.origin !== "aurohub" ||
     remote.detail.packageName !== ref ||
     remote.detail.remoteError ||
     remote.detail.selectedRelease?.version !== version
@@ -178,7 +178,7 @@ class TemplatesCatalogModel {
   ) {
     const releases = new Map(
       detail.contents.integrations.flatMap((item) =>
-        item.kind === "plugin" && item.source === "clawhub"
+        item.kind === "plugin" && item.source === "aurohub"
           ? [[pluginReleaseKey(item.ref, item.version), item] as const]
           : [],
       ),
@@ -195,8 +195,8 @@ class TemplatesCatalogModel {
     }
     const installed = new Map(
       (result?.plugins ?? []).flatMap((plugin) =>
-        plugin.installed && plugin.clawhubPackage && plugin.version
-          ? [[pluginReleaseKey(plugin.clawhubPackage, plugin.version), plugin] as const]
+        plugin.installed && plugin.aurohubPackage && plugin.version
+          ? [[pluginReleaseKey(plugin.aurohubPackage, plugin.version), plugin] as const]
           : [],
       ),
     );
@@ -414,7 +414,7 @@ class TemplatesCatalogModel {
           : undefined;
       },
       readPluginPresentation: (item) =>
-        item.kind === "plugin" && item.source === "clawhub"
+        item.kind === "plugin" && item.source === "aurohub"
           ? presentations.get(pluginReleaseKey(item.ref, item.version))
           : undefined,
       addFailure: this.addFailure,

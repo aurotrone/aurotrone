@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, vi } from "vitest";
 import type * as CodeRegions from "../../../packages/markdown-core/src/markdown-code-regions.js";
 import type * as MarkdownParser from "../../../packages/markdown-core/src/reasoning-tag-parser.js";

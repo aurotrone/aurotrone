@@ -1,5 +1,5 @@
 import type { IncomingMessage } from "node:http";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { ConnectParams } from "../../../../packages/gateway-protocol/src/index.js";
 import type { verifyDeviceBootstrapToken } from "../../../infra/device-bootstrap.js";
 import { isPersonDeviceAuthToken } from "../../../infra/device-pairing-token-utils.js";

@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
-import { runWithAiTransportHost } from "@o/ai";
+import { runWithAiTransportHost } from "@aurotrone/ai";
 import {
   streamOpenAICompletions,
   streamSimpleOpenAICompletions,
-} from "@o/ai/internal/openai";
-import { buildOpenAICompletionsParams } from "@o/ai/transports";
-import { expectDefined } from "@o/normalization-core";
+} from "@aurotrone/ai/internal/openai";
+import { buildOpenAICompletionsParams } from "@aurotrone/ai/transports";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, onTestFinished, vi } from "vitest";
 import {
   resolveSupportedThinkingLevel,

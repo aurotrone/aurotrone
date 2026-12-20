@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: meta-muse-spark-standard
   sources:
-    - uri: https://github.com/o/o/blob/7bccf0a23fdef86554c05ed360112306528a55f0/extensions/meta/index.ts#L21
+    - uri: https://github.com/aurotrone/aurotrone/blob/7bccf0a23fdef86554c05ed360112306528a55f0/extensions/meta/index.ts#L21
       revision: 7bccf0a23fdef86554c05ed360112306528a55f0
 extends: o/base
 appliesTo:

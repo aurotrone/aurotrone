@@ -7,7 +7,7 @@ import { createPluginRuntimeMock } from "o/plugin-sdk/channel-test-helpers";
 import { isControlCommandMessage } from "o/plugin-sdk/command-detection";
 import { closeOStateDatabaseAsync } from "o/plugin-sdk/sqlite-runtime-testing";
 import { afterEach, beforeEach, vi } from "vitest";
-import type { ClawdbotConfig, PluginRuntime } from "../runtime-api.js";
+import type { AurotroneConfig, PluginRuntime } from "../runtime-api.js";
 import { feishuGroupNameCache } from "./bot-group-name-state.js";
 import { handleFeishuMessage as handleFeishuMessageImpl } from "./bot.js";
 import {
@@ -118,7 +118,7 @@ export function setupFeishuBroadcastTestHarness() {
     await handleFeishuMessageImpl(params);
   }
 
-  function createBroadcastConfig(requireMention = true): ClawdbotConfig {
+  function createBroadcastConfig(requireMention = true): AurotroneConfig {
     return createFeishuTestConfig(
       {
         appId: "cli_test",

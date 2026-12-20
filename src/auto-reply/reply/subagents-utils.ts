@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { sanitizeRunStatusText } from "../../agents/run-status-text.js";
 import type { SubagentRunRecord } from "../../agents/subagents/registry/subagent-registry-read.js";
 import { truncateUtf16Safe } from "../../utils.js";

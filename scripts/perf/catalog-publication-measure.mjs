@@ -69,11 +69,11 @@ process.env = {
   TMPDIR: path.join(root, "tmp"),
   AUROTRONE_FS_SAFE_NATIVE_MODE: "required",
 };
-const { getFsSafeNativeStatus } = await import("@o/fs-safe/config");
+const { getFsSafeNativeStatus } = await import("@aurotrone/fs-safe/config");
 const nativeStatus = await getFsSafeNativeStatus({ probe: true });
 assert.equal(nativeStatus.loaded, true);
 assert.equal(typeof nativeStatus.packageName, "string");
-const requireNative = createRequire(import.meta.resolve("@o/fs-safe/config"));
+const requireNative = createRequire(import.meta.resolve("@aurotrone/fs-safe/config"));
 const nativeAddon = requireNative(nativeStatus.packageName);
 const open = nativeAddon.openBeneath;
 assert.equal(typeof open, "function");

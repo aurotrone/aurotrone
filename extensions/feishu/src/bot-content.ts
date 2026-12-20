@@ -1,4 +1,4 @@
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import {
   buildFeishuConversationId,
   resolveConfiguredFeishuGroupSessionScope,
@@ -98,7 +98,7 @@ function resolveFeishuMediaKind(messageType: string): FeishuMediaInfo["kind"] {
 }
 
 export async function resolveFeishuMediaList(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   messageId: string;
   messageType: string;
   content: string;

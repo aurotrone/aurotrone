@@ -334,7 +334,7 @@ describe("Buzz gateway lifecycle", () => {
   );
 
   it("keeps root usable while a named account settles and restarts", async () => {
-    const cfg = createBuzzConfig({ name: "BuzzClaw" });
+    const cfg = createBuzzConfig({ name: "BuzzAuro" });
     cfg.channels!.buzz!.accounts = namedConfig({
       privateKey: "1".repeat(64),
       groups: { "940d0c32-4eb7-46d7-9d5b-d975aaef87f7": {} },
@@ -353,7 +353,7 @@ describe("Buzz gateway lifecycle", () => {
       .mockResolvedValueOnce(replacementBus);
     const root = startTestGateway({ cfg, accountId: "default" });
     await vi.waitFor(() => expect(getActiveBuzzBus("default")).toBe(rootBus));
-    expect(gatewayMocks.startBuzzBus.mock.calls[0]?.[0].profileName).toBe("BuzzClaw");
+    expect(gatewayMocks.startBuzzBus.mock.calls[0]?.[0].profileName).toBe("BuzzAuro");
     expect(gatewayMocks.resolveAgentRoute).not.toHaveBeenCalled();
     const ada = startTestGateway({ cfg, accountId: "ada" });
     await vi.waitFor(() => expect(getActiveBuzzBus("ada")).toBe(adaBus));

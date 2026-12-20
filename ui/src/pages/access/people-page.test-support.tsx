@@ -44,7 +44,7 @@ export function linked(overrides: Partial<StatusResult["link"]> = {}): StatusRes
     owner: true,
     link: {
       linked: true,
-      clawId: "claw-1",
+      auroId: "auro-1",
       hostname: "studio-e61zr.crabd.xyz",
       rootPub: "ed25519:root",
       seq: 4,

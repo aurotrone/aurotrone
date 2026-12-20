@@ -1,4 +1,4 @@
-import { MAX_AUDIO_BYTES } from "@o/media-core/constants";
+import { MAX_AUDIO_BYTES } from "@aurotrone/media-core/constants";
 import { loadSettings } from "../../../app/settings.ts";
 import { pcm16Wav, WAV_HEADER_BYTES } from "../../../lib/pcm-wav.ts";
 import { t } from "../../../lib/reactive/i18n.ts";

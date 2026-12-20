@@ -12,10 +12,10 @@ import {
 } from "./full-release-publication-contract.mjs";
 import { compareAscii } from "./lib/canonical-json.mjs";
 import {
-  collectPluginClawHubReleasePlan,
-  observeClawHubPackage,
-  type ClawHubPackageObservation,
-} from "./lib/plugin-clawhub-release.ts";
+  collectPluginAuroHubReleasePlan,
+  observeAuroHubPackage,
+  type AuroHubPackageObservation,
+} from "./lib/plugin-aurohub-release.ts";
 import { collectPluginReleasePlan, observeNpmPackage } from "./lib/plugin-npm-release.ts";
 import { collectExtensionPackageJsonCandidates } from "./lib/plugin-publication-candidates.ts";
 import { collectPublishablePluginPackagesFromCandidates } from "./lib/plugin-publication-collector.ts";
@@ -26,8 +26,8 @@ const MAX_COLLECTION_MS = 600_000;
 const OBSERVATION_CONCURRENCY = 8;
 const PACKAGE_NAME = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/u;
 
-type ClawHubRead = PublicationObservationCollection["clawhub"][number] & {
-  state: ClawHubPackageObservation;
+type AuroHubRead = PublicationObservationCollection["aurohub"][number] & {
+  state: AuroHubPackageObservation;
 };
 
 class PublicationObservationFailure extends Error {
@@ -98,9 +98,9 @@ async function collectObservations(params: {
   let bytesConsumed = 0;
   const bodyCleanups = new Set<Promise<void>>();
   const npm = new Map<string, PublicationObservationCollection["npm"][number]>();
-  const clawhub = new Map<string, ClawHubRead>();
+  const aurohub = new Map<string, AuroHubRead>();
   const requiredNpm = roster.filter((entry) => entry.targets.includes("npm"));
-  const requiredClawHub = roster.filter((entry) => entry.targets.includes("clawhub"));
+  const requiredAuroHub = roster.filter((entry) => entry.targets.includes("aurohub"));
   const selected = new Set(roster.map((entry) => entry.name));
   const candidates = collectExtensionPackageJsonCandidates(params.snapshot);
   const npmPlugins = collectPublishablePluginPackagesFromCandidates(
@@ -112,8 +112,8 @@ async function collectObservations(params: {
   ).filter((entry) => selected.has(entry.packageName));
   const plugins = [
     ...npmPlugins,
-    ...(requiredClawHub.length
-      ? collectPublishablePluginPackagesFromCandidates(candidates, "clawhub")
+    ...(requiredAuroHub.length
+      ? collectPublishablePluginPackagesFromCandidates(candidates, "aurohub")
       : []),
   ].filter((entry) => selected.has(entry.packageName));
   const npmNames = new Set([
@@ -129,8 +129,8 @@ async function collectObservations(params: {
     }
     permitted.add(`https://registry.npmjs.org/${encodeURIComponent(name)}`);
   }
-  for (const entry of requiredClawHub) {
-    const base = `https://clawhub.ai/api/v1/packages/${encodeURIComponent(entry.name)}`;
+  for (const entry of requiredAuroHub) {
+    const base = `https://aurohub.ai/api/v1/packages/${encodeURIComponent(entry.name)}`;
     permitted.add(base);
     permitted.add(`${base}/trusted-publisher`);
     permitted.add(`${base}/versions/${encodeURIComponent(entry.version)}`);
@@ -276,20 +276,20 @@ async function collectObservations(params: {
   };
   const requiredTasks: Array<() => Promise<void>> = [
     ...requiredNpm.map((entry) => () => readNpm(entry.name, entry.version)),
-    ...requiredClawHub.map((entry) => async () => {
+    ...requiredAuroHub.map((entry) => async () => {
       const observedAt = new Date().toISOString();
-      let state: ClawHubPackageObservation;
+      let state: AuroHubPackageObservation;
       try {
-        state = await observeClawHubPackage(entry.name, entry.version, {
-          registryBaseUrl: "https://clawhub.ai",
+        state = await observeAuroHubPackage(entry.name, entry.version, {
+          registryBaseUrl: "https://aurohub.ai",
           fetchImpl: fetchPublic,
           sleep,
         });
       } catch (error) {
-        throw new PublicationObservationFailure("ClawHub", entry.name, failureClass(error));
+        throw new PublicationObservationFailure("AuroHub", entry.name, failureClass(error));
       }
-      clawhub.set(entry.name, { name: entry.name, version: entry.version, observedAt, state });
-      const pending = publicationPendingAuthority(source, "clawhub", { ...entry, state });
+      aurohub.set(entry.name, { name: entry.name, version: entry.version, observedAt, state });
+      const pending = publicationPendingAuthority(source, "aurohub", { ...entry, state });
       if (pending) {
         pendingAuthority.push(pending);
       }
@@ -349,16 +349,16 @@ async function collectObservations(params: {
           },
         })
       : { all: [], candidates: [], skippedPublished: [], warnings: [] };
-    const clawhubPlan = requiredClawHub.length
-      ? await collectPluginClawHubReleasePlan({
+    const aurohubPlan = requiredAuroHub.length
+      ? await collectPluginAuroHubReleasePlan({
           rootDir: params.snapshot,
-          selection: requiredClawHub.map((entry) => entry.name),
+          selection: requiredAuroHub.map((entry) => entry.name),
           selectionMode: "selected",
           resolveLatestVersion,
           resolvePackageState: async (name, version) => {
-            const row = clawhub.get(name);
+            const row = aurohub.get(name);
             if (!row || row.version !== version) {
-              throw new Error("Unplanned required ClawHub key.");
+              throw new Error("Unplanned required AuroHub key.");
             }
             return row.state;
           },
@@ -389,7 +389,7 @@ async function collectObservations(params: {
       collectionStartedAt: new Date(startedAt).toISOString(),
       collectionCompletedAt: new Date().toISOString(),
       npm: [...npm.values()].toSorted((a, b) => compareAscii(a.name, b.name)),
-      clawhub: [...clawhub.values()].toSorted((a, b) => compareAscii(a.name, b.name)),
+      aurohub: [...aurohub.values()].toSorted((a, b) => compareAscii(a.name, b.name)),
       pendingAuthority: pendingAuthority.toSorted((a, b) =>
         compareAscii(`${a.registry}/${a.name}`, `${b.registry}/${b.name}`),
       ),
@@ -400,8 +400,8 @@ async function collectObservations(params: {
           skippedPublished: names(npmPlan.skippedPublished),
           warnings: npmPlan.warnings,
         },
-        clawhub: {
-          all: clawhubPlan.all.map(
+        aurohub: {
+          all: aurohubPlan.all.map(
             ({ packageName: name, version, alreadyPublished, publication }) => ({
               name,
               version,
@@ -409,13 +409,13 @@ async function collectObservations(params: {
               publication,
             }),
           ),
-          candidates: names(clawhubPlan.candidates),
-          bootstrapCandidates: names(clawhubPlan.bootstrapCandidates),
-          missingTrustedPublisher: names(clawhubPlan.missingTrustedPublisher),
-          skippedPublished: names(clawhubPlan.skippedPublished),
-          pendingPublication: names(clawhubPlan.pendingPublication),
-          failedPublication: names(clawhubPlan.failedPublication),
-          warnings: clawhubPlan.warnings,
+          candidates: names(aurohubPlan.candidates),
+          bootstrapCandidates: names(aurohubPlan.bootstrapCandidates),
+          missingTrustedPublisher: names(aurohubPlan.missingTrustedPublisher),
+          skippedPublished: names(aurohubPlan.skippedPublished),
+          pendingPublication: names(aurohubPlan.pendingPublication),
+          failedPublication: names(aurohubPlan.failedPublication),
+          warnings: aurohubPlan.warnings,
         },
       },
     });

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { configureFsSafeNative } from "@o/fs-safe/config";
+import { configureFsSafeNative } from "@aurotrone/fs-safe/config";
 import { closeSkillsWatchers, prepareSandboxFsContext } from "../skills/runtime/refresh.js";
 import { createAgentToolsSandboxContext } from "./test-helpers/agent-tools-sandbox-context.js";
 

@@ -1,5 +1,5 @@
 export const BUILTIN_THEME_IDS = [
-  "claw",
+  "auro",
   "knot",
   "dash",
   "absolutely",

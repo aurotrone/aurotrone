@@ -96,7 +96,7 @@ async function writeHostDependency(dir: string, dependencyField: string, native 
   await writePackage(
     dir,
     {
-      name: "@clawemail/email",
+      name: "@auroemail/email",
       main: native ? "index.js" : "dist/index.js",
       [dependencyField]: { aurotrone: "2026.7.1" },
       ...(native ? { aurotrone: { extensions: ["./index.js"] } } : {}),
@@ -112,7 +112,7 @@ async function writeHostDependency(dir: string, dependencyField: string, native 
 async function checkExtension(extensions: string[], entry?: string) {
   const dir = path.join(tmpRoot, "brave");
   await writePackage(dir, {
-    name: "@o/brave-plugin",
+    name: "@aurotrone/brave-plugin",
     main: "missing-main.js",
     aurotrone: { extensions },
   });
@@ -126,7 +126,7 @@ it("checks a selected manifest root without an installed-index record", async ()
   const dir = path.join(tmpRoot, "codex");
   await writePackage(
     dir,
-    { name: "@o/codex", aurotrone: { extensions: ["./index.js"] } },
+    { name: "@aurotrone/codex", aurotrone: { extensions: ["./index.js"] } },
     "export default {};",
   );
   const result = await runPluginPayloadSmokeCheckForManifestRecords({
@@ -176,7 +176,7 @@ it.each([false, true])("reports missing package payload (directory exists: %s)",
 
 it.each([
   ["agent", "format", { source: "marketplace", format: "bundle", bundleFormat: "agent" }],
-  ["codex", "clawhubFamily", { source: "clawhub", clawhubFamily: "bundle-plugin" }],
+  ["codex", "aurohubFamily", { source: "aurohub", aurohubFamily: "bundle-plugin" }],
   ["claude", "marker", { source: "marketplace", format: "bundle" }],
   [
     "cursor",
@@ -236,7 +236,7 @@ it.each([
             installPath: dir,
             bundleFormat: "codex",
           } as const)
-        : ({ source: "clawhub", clawhubFamily: "bundle-plugin", installPath: dir } as const);
+        : ({ source: "aurohub", aurohubFamily: "bundle-plugin", installPath: dir } as const);
     expectFailure(
       await checkRecord("bundle", record),
       "bundle",
@@ -279,7 +279,7 @@ it.each(["missing", "wrong root", "host root"])(
     await writePackage(
       dir,
       {
-        name: "@o/codex",
+        name: "@aurotrone/codex",
         main: "dist/index.js",
         peerDependencies: { aurotrone: ">=2026.5.18-beta.1" },
       },
@@ -408,7 +408,7 @@ it("reports a failure when an install record is missing installPath", async () =
   ]);
 });
 
-it("only checks records whose source is package-tracked (npm/clawhub/git/marketplace)", async () => {
+it("only checks records whose source is package-tracked (npm/aurohub/git/marketplace)", async () => {
   const dir = path.join(tmpRoot, "tracked");
   await writePackage(dir, { name: "tracked" }, "module.exports = {};");
   const records = {

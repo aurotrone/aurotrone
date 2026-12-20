@@ -23,7 +23,7 @@ it.each([false, true])("rechecks the caller after pending storage reads (revoked
     async (state) => {
       const installPath = state.statePath("extensions", "codex");
       await state.writeJson("extensions/codex/package.json", {
-        name: "@o/codex",
+        name: "@aurotrone/codex",
         version: "1.0.0",
         aurotrone: { extensions: ["./index.js"] },
       });
@@ -40,8 +40,8 @@ it.each([false, true])("rechecks the caller after pending storage reads (revoked
           {
             codex: {
               source: "npm",
-              spec: "@o/codex@1.0.0",
-              resolvedName: "@o/codex",
+              spec: "@aurotrone/codex@1.0.0",
+              resolvedName: "@aurotrone/codex",
               integrity: "sha512-fixture",
               installPath,
             },

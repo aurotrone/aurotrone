@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { promisify } from "node:util";
 import { constants, zstdCompress } from "node:zlib";
-import { isValidAgentId } from "@o/normalization-core/agent-id";
+import { isValidAgentId } from "@aurotrone/normalization-core/agent-id";
 import {
   ensureDurableDirectory,
   requireDirectorySync,

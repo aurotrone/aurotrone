@@ -3,7 +3,7 @@ export const STATE_SECRET_TABLE_NAMES = [
   "apns_registrations",
   "channel_ingress_events",
   "channel_pairing_requests",
-  "clawhub_promotion_claims",
+  "aurohub_promotion_claims",
   "config_revision_keys",
   "device_auth_tokens",
   "device_bootstrap_tokens",

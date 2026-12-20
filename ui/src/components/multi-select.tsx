@@ -1,4 +1,4 @@
-import { normalizeCsvOrLooseStringList } from "@o/normalization-core/string-normalization";
+import { normalizeCsvOrLooseStringList } from "@aurotrone/normalization-core/string-normalization";
 import { For, Show, createMemo, createSignal, merge, onSettled } from "solid-js";
 import { acquireNativeOverlaySurface } from "../lib/native-overlay-occlusion.ts";
 import { t } from "../lib/reactive/i18n.ts";

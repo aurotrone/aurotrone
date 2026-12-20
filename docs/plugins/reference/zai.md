@@ -14,8 +14,8 @@ Adds Z.AI model provider support to O.
 
 ## Distribution
 
-- Package: `@o/zai-provider`
-- Install route: npm or ClawHub: `@o/zai-provider`
+- Package: `@aurotrone/zai-provider`
+- Install route: npm or AuroHub: `@aurotrone/zai-provider`
 
 ## Surface
 

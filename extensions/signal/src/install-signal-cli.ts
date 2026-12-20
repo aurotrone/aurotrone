@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { walkDirectory } from "@o/fs-safe/walk";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
 import { extractErrorCode, formatErrorMessage } from "o/plugin-sdk/error-runtime";
 import { root as fsRoot } from "o/plugin-sdk/file-access-runtime";
 import { redactToolPayloadText } from "o/plugin-sdk/logging-core";

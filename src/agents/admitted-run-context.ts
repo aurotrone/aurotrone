@@ -1,4 +1,4 @@
-import type { ProviderModelRef as ModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import type { ProviderModelRef as ModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type {
   CyberAccessProgram,
   SessionPermissionMode,

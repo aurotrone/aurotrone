@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import type { Transferable } from "node:worker_threads";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { EngineConnection } from "../../infra/sql-connection.js";
 import { readSqliteDatabaseScopedWriteToken } from "../../infra/sqlite-database-admission.js";
 import { bindSqliteWorkerDatabase } from "../../infra/sqlite-worker-binding.js";

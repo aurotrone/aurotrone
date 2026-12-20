@@ -2,7 +2,7 @@ import type {
   AcpRuntimeEvent,
   AcpRuntimeTurn,
   AcpRuntimeTurnResult,
-} from "@o/acp-core/runtime/types";
+} from "@aurotrone/acp-core/runtime/types";
 import { describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import { withStateDirEnv } from "../../test-helpers/state-dir-env.js";

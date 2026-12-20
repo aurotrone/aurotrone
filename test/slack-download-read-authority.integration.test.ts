@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import type { ServerResponse } from "node:http";
 import path from "node:path";
 import { buffer } from "node:stream/consumers";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import { Agent, EnvHttpProxyAgent, FormData, ProxyAgent } from "undici";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { slackPlugin } from "../extensions/slack/api.js";
@@ -42,8 +42,8 @@ vi.mock("node:dns/promises", async (importOriginal) => {
   return { ...actual, ...overrides, default: { ...actual.default, ...overrides } };
 });
 
-vi.mock("@o/media-core/mime", async (original) => {
-  const actual = await original<typeof import("@o/media-core/mime")>();
+vi.mock("@aurotrone/media-core/mime", async (original) => {
+  const actual = await original<typeof import("@aurotrone/media-core/mime")>();
   return {
     ...actual,
     detectMime: async (...args: Parameters<typeof actual.detectMime>) => {

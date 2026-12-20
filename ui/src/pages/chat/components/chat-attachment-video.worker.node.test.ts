@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { StreamTargetChunk } from "mediabunny";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { VideoCompressionResponse } from "./chat-attachment-video.ts";

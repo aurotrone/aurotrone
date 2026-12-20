@@ -36,7 +36,7 @@ function mount(request: GatewayBrowserClient["request"]) {
   });
 }
 
-it("shows the linked account with its claw role and unlinks it", async () => {
+it("shows the linked account with its auro role and unlinks it", async () => {
   let linked: Array<{ email: string; owner: boolean }> = [{ email: "josh@id.test", owner: true }];
   const request = vi.fn(async (method: string, params?: Record<string, unknown>) => {
     if (method === "oId.status") {
@@ -74,7 +74,7 @@ it("shows an existing link without offering mutations over the tunnel", async ()
 });
 
 it.each([
-  ["the claw's own computer (popup sign-in)", status("popup")],
+  ["the auro's own computer (popup sign-in)", status("popup")],
   ["a connection without a personal sign-in", status(null)],
 ])("says where linking works on %s, without a Link action", async (_name, current) => {
   const request = vi.fn(async (method: string) =>
@@ -197,7 +197,7 @@ it("offers supported conflict recovery without merging profiles and clears the e
   expect(request).not.toHaveBeenCalledWith("oId.account", { action: "unlink" });
 });
 
-it("explains when self-linking requires a Claw owner's approval", async () => {
+it("explains when self-linking requires a Auro owner's approval", async () => {
   holdSignIn();
   const request = vi
     .fn<GatewayBrowserClient["request"]>()
@@ -214,6 +214,6 @@ it("explains when self-linking requires a Claw owner's approval", async () => {
   view.getByText("Link").click();
   await waitForSolid(() => expect(view.container.querySelector('[role="alert"]')).not.toBeNull());
   expect(view.container.querySelector('[role="alert"]')?.textContent).toBe(
-    "You can link this Aurotrone ID yourself only if its verified email matches the email you signed in with. Otherwise, ask a Claw owner to invite it to your profile and approve your request in People.",
+    "You can link this Aurotrone ID yourself only if its verified email matches the email you signed in with. Otherwise, ask a Auro owner to invite it to your profile and approve your request in People.",
   );
 });

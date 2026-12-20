@@ -4044,7 +4044,7 @@ esac
                 "id": "main",
                 "name": "Main",
                 "identity": {
-                    "name": "Molty",
+                    "name": "Auro",
                     "emoji": "🦞",
                     "avatarUrl": "data:image/png;base64,AA=="
                 }

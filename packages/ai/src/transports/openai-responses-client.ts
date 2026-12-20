@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { AssistantMessage, Model, ModelRequestHeaders, StreamFn } from "@o/llm-core";
+import type { AssistantMessage, Model, ModelRequestHeaders, StreamFn } from "@aurotrone/llm-core";
 import type OpenAI from "openai";
 import { getEnvApiKey } from "../env-api-keys.js";
 import { getAiTransportHost } from "../host.js";

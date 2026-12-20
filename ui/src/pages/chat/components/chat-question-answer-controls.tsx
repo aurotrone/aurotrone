@@ -1,4 +1,4 @@
-import type { Question } from "@o/gateway-protocol";
+import type { Question } from "@aurotrone/gateway-protocol";
 import { createEffect, createMemo, createSignal, createUniqueId, For, onSettled } from "solid-js";
 import { Icon } from "../../../components/solid/icon.tsx";
 import { Kbd } from "../../../components/solid/kbd.tsx";

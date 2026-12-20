@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, vi } from "vitest";
 import { GatewayClient } from "./client.js";
 import { verifyManagedCodexDelegation } from "./gateway-codex-harness.delegation.live.test-support.js";

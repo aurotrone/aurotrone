@@ -1,6 +1,6 @@
 import type { Transferable } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core";
-import type { Result } from "@o/normalization-core/result";
+import { expectDefined } from "@aurotrone/normalization-core";
+import type { Result } from "@aurotrone/normalization-core/result";
 import { isSessionActorCommand } from "../config/sessions/session-actor-command.js";
 import { materializeErrorStack } from "../infra/error-graph-internal.js";
 import { sqlPublicationAnchor } from "../infra/sql-connection.js";

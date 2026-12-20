@@ -1,5 +1,5 @@
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
-import { expectDefined } from "@o/normalization-core/expect";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import {
   captureAgent,

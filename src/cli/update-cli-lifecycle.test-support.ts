@@ -1,8 +1,8 @@
 import { EventEmitter } from "node:events";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { createDirectorySync, createFileSync } from "@o/fs-safe/advanced";
-import { expectDefined } from "@o/normalization-core";
+import { createDirectorySync, createFileSync } from "@aurotrone/fs-safe/advanced";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeEach, expect, vi } from "vitest";
 import type { ConfigFileSnapshot } from "../config/types.o.js";
 import {

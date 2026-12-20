@@ -31,19 +31,19 @@ const scriptPath = fileURLToPath(resolveRuntimeBootstrapExternalEntrypointUrl("f
 
 async function probePrebuild(packageRoot) {
   const requireFromPackage = createRequire(path.join(packageRoot, "package.json"));
-  const manifestPath = requireFromPackage.resolve("@o/fs-safe/package.json");
-  const entryDirectory = path.dirname(requireFromPackage.resolve("@o/fs-safe"));
+  const manifestPath = requireFromPackage.resolve("@aurotrone/fs-safe/package.json");
+  const entryDirectory = path.dirname(requireFromPackage.resolve("@aurotrone/fs-safe"));
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   const dependencies = manifest.optionalDependencies ?? {};
   const { configureFsSafeNative, getFsSafeNativeConfig } = await import(
-    pathToFileURL(requireFromPackage.resolve("@o/fs-safe/config")).href
+    pathToFileURL(requireFromPackage.resolve("@aurotrone/fs-safe/config")).href
   );
   if (getFsSafeNativeConfig().mode === "off") {
     return { status: "disabled" };
   }
   configureFsSafeNative({ mode: "require" });
   const { readCloneFileMetadata } = await import(
-    pathToFileURL(requireFromPackage.resolve("@o/fs-safe/copy")).href
+    pathToFileURL(requireFromPackage.resolve("@aurotrone/fs-safe/copy")).href
   );
   try {
     await readCloneFileMetadata([]);
@@ -232,7 +232,7 @@ export function restoreFsSafePrebuild(packageRoot, env = process.env, log = cons
       return;
     }
     const manifest = JSON.parse(readFileSync(path.join(packageRoot, "package.json"), "utf8"));
-    if (!manifest.dependencies?.["@o/fs-safe"]) {
+    if (!manifest.dependencies?.["@aurotrone/fs-safe"]) {
       return;
     }
     const probe = runProbe(packageRoot, env);

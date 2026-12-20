@@ -3,7 +3,7 @@ import {
   bytesToBase64url,
   canonicalize,
   nativeMlDsa87,
-  prepareClawReset,
+  prepareAuroReset,
   type Bytes,
   type IrohEndpointKey,
   type ResetEvidence,
@@ -30,26 +30,26 @@ type RequestState = {
 /** Discovery's ceremony relay, Gateway side. Every call names the live registration holder. */
 export type CeremonyRelay = {
   createReset(
-    clawId: string,
+    auroId: string,
     holder: string,
     body: { gatewayKeyId: string; impact: ResetImpact; expiresAtMs: number },
     signal: AbortSignal,
   ): Promise<{ requestId: string; code: string }>;
   readReset(
-    clawId: string,
+    auroId: string,
     holder: string,
     requestId: string,
     signal: AbortSignal,
   ): Promise<RequestState>;
   postPlan(
-    clawId: string,
+    auroId: string,
     holder: string,
     requestId: string,
     body: { plan: ResetRequest; evidence: ResetEvidence },
     signal: AbortSignal,
   ): Promise<void>;
   publish(
-    clawId: string,
+    auroId: string,
     holder: string,
     requestId: string,
     body: { proof: string } & ResetEvidence,
@@ -91,7 +91,7 @@ type Staged = { gatewayKey: string; gatewayKeyId: string; sign: Sign };
 
 /** What the live authority lends the coordinator. It owns every key and the trust record. */
 export type ResetRelayHost = {
-  clawId(): string | null;
+  auroId(): string | null;
   holder(): string | null;
   impact(): Promise<ResetImpact>;
   stage(): Promise<Staged>;
@@ -155,14 +155,14 @@ export function createResetRelay(relay: CeremonyRelay, host: ResetRelayHost) {
 
   async function drive(
     signal: AbortSignal,
-    clawId: string,
+    auroId: string,
     requestId: string,
     expiresAtMs: number,
   ) {
     const holder = () => {
       const held = host.holder();
       if (!held) {
-        throw new Error("This Gateway does not hold the claw's registration");
+        throw new Error("This Gateway does not hold the auro's registration");
       }
       return held;
     };
@@ -170,7 +170,7 @@ export function createResetRelay(relay: CeremonyRelay, host: ResetRelayHost) {
       if (Date.now() >= expiresAtMs) {
         return set({ ...status, state: "expired" });
       }
-      const read = await relay.readReset(clawId, holder(), requestId, signal).catch(() => null);
+      const read = await relay.readReset(auroId, holder(), requestId, signal).catch(() => null);
       signal.throwIfAborted();
       if (read?.state === "cancelled" || read?.state === "expired") {
         return set({ ...status, state: read.state });
@@ -189,7 +189,7 @@ export function createResetRelay(relay: CeremonyRelay, host: ResetRelayHost) {
       throw new Error("The reset could not be prepared from the current trust");
     }
     await relay.postPlan(
-      clawId,
+      auroId,
       holder(),
       requestId,
       { plan: plan.request, evidence: plan.evidence },
@@ -202,7 +202,7 @@ export function createResetRelay(relay: CeremonyRelay, host: ResetRelayHost) {
         host.cancelPrepared(plan.request.operationId);
         return set({ ...status, state: "expired" });
       }
-      const read = await relay.readReset(clawId, holder(), requestId, signal).catch(() => null);
+      const read = await relay.readReset(auroId, holder(), requestId, signal).catch(() => null);
       signal.throwIfAborted();
       if (read?.state === "cancelled" || read?.state === "expired") {
         host.cancelPrepared(plan.request.operationId);
@@ -222,7 +222,7 @@ export function createResetRelay(relay: CeremonyRelay, host: ResetRelayHost) {
     if (!staged || !retiring) {
       throw new Error("The reset keys are unavailable");
     }
-    const reset = await prepareClawReset(plan.request);
+    const reset = await prepareAuroReset(plan.request);
     const proof = await reset.prepareProof(plan.evidence, nativeMlDsa87);
     if (proof.resetDigest !== approval.resetDigest) {
       throw new Error("The approved reset does not match the prepared plan");
@@ -333,13 +333,13 @@ export function createResetRelay(relay: CeremonyRelay, host: ResetRelayHost) {
       return { operationId, resetDigest, head: pending.target };
     },
     async publishIfApproved(publication: ResetPublication, signal: AbortSignal) {
-      const clawId = host.clawId();
+      const auroId = host.auroId();
       const holder = host.holder();
-      if (!clawId || !holder || !status.requestId) {
+      if (!auroId || !holder || !status.requestId) {
         throw new Error("Reset publication needs the predecessor registration");
       }
       await relay.publish(
-        clawId,
+        auroId,
         holder,
         status.requestId,
         { proof: publication.proof, ...publication.evidence },
@@ -372,10 +372,10 @@ export function createResetRelay(relay: CeremonyRelay, host: ResetRelayHost) {
       });
     },
     async start(assertCurrent: () => void) {
-      const clawId = host.clawId();
+      const auroId = host.auroId();
       const holder = host.holder();
-      if (!clawId || !holder) {
-        throw new Error("This Gateway does not hold the claw's registration");
+      if (!auroId || !holder) {
+        throw new Error("This Gateway does not hold the auro's registration");
       }
       if (
         starting ||
@@ -406,7 +406,7 @@ export function createResetRelay(relay: CeremonyRelay, host: ResetRelayHost) {
           assertCurrent();
           const expiresAtMs = Date.now() + APPROVAL_WINDOW_MS;
           const reset = await relay.createReset(
-            clawId,
+            auroId,
             holder,
             { gatewayKeyId: successor.gatewayKeyId, impact, expiresAtMs },
             controller.signal,
@@ -426,7 +426,7 @@ export function createResetRelay(relay: CeremonyRelay, host: ResetRelayHost) {
           expiresAtMs,
           approveUrl: `${origin}/reset#code=${code}`,
         });
-        void drive(controller.signal, clawId, requestId, expiresAtMs).catch(
+        void drive(controller.signal, auroId, requestId, expiresAtMs).catch(
           async (error: unknown) => {
             if (controller.signal.aborted) {
               return;
@@ -436,7 +436,7 @@ export function createResetRelay(relay: CeremonyRelay, host: ResetRelayHost) {
               state: "failed",
               error: error instanceof Error ? error.message : String(error),
             });
-            if (staged && host.clawId() === clawId && !host.pending()) {
+            if (staged && host.auroId() === auroId && !host.pending()) {
               await host.discard(staged).catch(() => undefined);
             }
           },

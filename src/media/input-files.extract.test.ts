@@ -1,5 +1,5 @@
-import { classifyAttachmentBytes } from "@o/media-core/attachment-classify";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { classifyAttachmentBytes } from "@aurotrone/media-core/attachment-classify";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_INPUT_IMAGE_MIMES, resolveInputFileLimits } from "./input-file-limits.js";
 import {

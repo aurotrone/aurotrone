@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createAiTransportHost, getAiTransportHost, runWithAiTransportHost } from "@o/ai";
-import { streamSimpleAnthropic } from "@o/ai/internal/anthropic";
+import { createAiTransportHost, getAiTransportHost, runWithAiTransportHost } from "@aurotrone/ai";
+import { streamSimpleAnthropic } from "@aurotrone/ai/internal/anthropic";
 import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 import {
   anthropicEvents,

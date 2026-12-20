@@ -32,7 +32,7 @@ function createBundledCandidate(
   origin: "bundled" | "global" = "bundled",
   rootDir = appBundledPluginRoot(id),
 ) {
-  const packageName = `@o/${id}`;
+  const packageName = `@aurotrone/${id}`;
   return {
     origin,
     rootDir,
@@ -83,7 +83,7 @@ function expectedSource(pluginId: string, configSchema?: Record<string, unknown>
   return {
     pluginId,
     localPath: appBundledPluginRoot(pluginId),
-    npmSpec: `@o/${pluginId}`,
+    npmSpec: `@aurotrone/${pluginId}`,
     ...(configSchema ? { configSchema } : {}),
     requiresConfig: Boolean(configSchema),
   };
@@ -134,8 +134,8 @@ describe("bundled plugin sources", () => {
   });
 
   it.each([
-    ["npmSpec", "@o/feishu", "feishu"],
-    ["npmSpec", "@o/not-found", undefined],
+    ["npmSpec", "@aurotrone/feishu", "feishu"],
+    ["npmSpec", "@aurotrone/not-found", undefined],
     ["pluginId", "diffs", "diffs"],
     ["localPath", appBundledPluginRoot("diffs"), "diffs"],
     ["pluginId", "not-found", undefined],

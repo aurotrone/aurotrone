@@ -1,5 +1,5 @@
-import type { ApiRegistry } from "@o/ai";
-import type { StreamFn, StreamFunction } from "@o/llm-core";
+import type { ApiRegistry } from "@aurotrone/ai";
+import type { StreamFn, StreamFunction } from "@aurotrone/llm-core";
 import type { Api, AssistantMessageEventStreamContract, Model } from "../llm/types.js";
 import { createAssistantMessageEventStream } from "../llm/utils/event-stream.js";
 import { runPluginStreamConsumer } from "../plugins/plugin-instance-scope.js";

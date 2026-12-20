@@ -1,11 +1,11 @@
 {
-  "name": "@o/vault",
+  "name": "@aurotrone/vault",
   "version": "2026.12.15",
   "private": true,
   "description": "HashiCorp Vault SecretRef provider integration for Aurotrone",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

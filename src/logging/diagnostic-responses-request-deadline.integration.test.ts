@@ -1,5 +1,5 @@
 import { createServer, type ServerResponse } from "node:http";
-import type { Context, StreamFn } from "@o/llm-core";
+import type { Context, StreamFn } from "@aurotrone/llm-core";
 import { afterEach, expect, it, vi } from "vitest";
 import { makeOpenAIProviderModel } from "../../packages/ai/src/providers/openai-provider.test-support.js";
 import { createOpenAIResponsesTransportStreamFn } from "../../packages/ai/src/transports/openai-responses-client.js";

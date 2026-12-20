@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { tempWorkspace } from "@o/fs-safe/temp";
+import { tempWorkspace } from "@aurotrone/fs-safe/temp";
 import {
   MAX_TEMPLATE_UPLOAD_ARCHIVE_BYTES,
   MAX_TEMPLATE_UPLOAD_BASE64_LENGTH,
@@ -11,17 +11,17 @@ import {
 import { withExtractedArchiveRoot } from "../infra/install-flow.js";
 import { resolvePreferredOTmpDir } from "../infra/tmp-o-dir.js";
 import {
-  ClawHubSourceError,
+  AuroHubSourceError,
   persistExtractedSource,
   readVerifiedArtifactSource,
-} from "./clawhub-source-artifact.js";
-import { withResolvedClawHubSource, type ClawHubCoordinate } from "./clawhub-source.js";
+} from "./aurohub-source-artifact.js";
+import { withResolvedAuroHubSource, type AuroHubCoordinate } from "./aurohub-source.js";
 import { buildTemplateProject, extractBuiltTemplateArtifact } from "./project-build.js";
 import { validateTemplateProject } from "./project.js";
 import { MAX_MANAGED_FILE_BYTES } from "./source-limits.js";
 
 export type TemplateAddSource =
-  | ClawHubCoordinate
+  | AuroHubCoordinate
   | { kind: "local"; path: string }
   | { kind: "upload"; archiveBase64: string };
 export type TemplateAddDiagnosticStage =
@@ -37,20 +37,20 @@ type SourceTrust = { trustWarning?: string; riskAcknowledgementRequired: boolean
 type Source = Awaited<ReturnType<typeof readVerifiedArtifactSource>>;
 
 export async function withResolvedTemplateAddSource<T>(
-  params: Omit<Parameters<typeof withResolvedClawHubSource<T>>[0], "coordinate" | "run"> & {
+  params: Omit<Parameters<typeof withResolvedAuroHubSource<T>>[0], "coordinate" | "run"> & {
     coordinate: TemplateAddSource;
     onStage?: TemplateAddStageHook;
     run: (source: Source, trust: SourceTrust, persist: () => Promise<Source>) => Promise<T>;
   },
 ): Promise<{ value: T }> {
   if (!("kind" in params.coordinate)) {
-    return await withResolvedClawHubSource({ ...params, coordinate: params.coordinate });
+    return await withResolvedAuroHubSource({ ...params, coordinate: params.coordinate });
   }
   if (params.coordinate.kind === "upload") {
     params.onStage?.("upload_decode_and_staging");
     const encoded = params.coordinate.archiveBase64;
     const invalidUpload = () =>
-      new ClawHubSourceError(
+      new AuroHubSourceError(
         "template_upload_invalid",
         "Could not read the Template archive. Upload a valid .tgz Template project (at most 1 MiB), without links or unsafe paths, and retry.",
       );
@@ -80,7 +80,7 @@ export async function withResolvedTemplateAddSource<T>(
       archivePath,
       tempDirPrefix: "o-template-upload-extract-",
       timeoutMs: 30_000,
-      rootMarkers: ["package.json", "CLAW.md"],
+      rootMarkers: ["package.json", "AURO.md"],
       limits: {
         maxArchiveBytes: MAX_TEMPLATE_UPLOAD_ARCHIVE_BYTES,
         maxExtractedBytes: MAX_TEMPLATE_UPLOAD_EXTRACTED_BYTES,
@@ -125,7 +125,7 @@ export async function withResolvedTemplateAddSource<T>(
             source,
             {
               trustWarning:
-                "Uploaded Template project: not published to or scanned by ClawHub. Review the project before installing.",
+                "Uploaded Template project: not published to or scanned by AuroHub. Review the project before installing.",
               riskAcknowledgementRequired: false,
             },
             persist,
@@ -159,7 +159,7 @@ export async function withResolvedTemplateAddSource<T>(
   });
   const trust: SourceTrust = {
     trustWarning:
-      "Local Template project: not published to or scanned by ClawHub. Review the project before installing.",
+      "Local Template project: not published to or scanned by AuroHub. Review the project before installing.",
     riskAcknowledgementRequired: false,
   };
   const persist = async () => {

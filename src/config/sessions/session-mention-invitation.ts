@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { extractTextFromChatContent } from "../../shared/chat-content.js";
 import type { OAgentDatabase } from "../../state/o-agent-db-contract.js";
 import { updateSessionProfileInvolvementInTransaction } from "./session-accessor.sqlite-involvement.worker.js";

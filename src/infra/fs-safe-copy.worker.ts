@@ -5,8 +5,8 @@ import { text } from "node:stream/consumers";
 import { setImmediate } from "node:timers/promises";
 import { serialize } from "node:v8";
 import { parentPort } from "node:worker_threads";
-import { configureFsSafeNative, getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { FsSafeError } from "@o/fs-safe/errors";
+import { configureFsSafeNative, getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import type {
   WorkspaceFilesystemCommand,
   WorkspaceFilesystemReadCommand,
@@ -34,7 +34,7 @@ async function cloneRefsDirectory(
   source: string,
   destination: string,
   options: { signal?: AbortSignal; assertCurrent: () => void },
-  openRoot: typeof import("@o/fs-safe/root").root,
+  openRoot: typeof import("@aurotrone/fs-safe/root").root,
 ): Promise<void> {
   const stats = await fs.lstat(source);
   if (!stats.isDirectory()) {
@@ -163,7 +163,7 @@ if (parentPort) {
         case "canonical-path-pair":
           return await control.runNativeSection(async () => {
             const { canonicalPathFromExistingAncestor } =
-              await import("@o/fs-safe/advanced");
+              await import("@aurotrone/fs-safe/advanced");
             const [root, target] = command.paths;
             return {
               type: "canonical-path-pair",
@@ -257,7 +257,7 @@ if (parentPort) {
         case "remove-store-file":
           return await control.runNativeSection<FsSafeCopyReply>(() =>
             withWorkerFsSafeNativeMode(command.nativeMode, async () => {
-              const { fileStore } = await import("@o/fs-safe/store");
+              const { fileStore } = await import("@aurotrone/fs-safe/store");
               const store = fileStore({ rootDir: command.rootDir, dirMode: 0o700, mode: 0o600 });
               if (command.type === "prune-store") {
                 await store.pruneExpired(command.options);
@@ -331,7 +331,7 @@ if (parentPort) {
             };
             if (command.type === "refs-copy") {
               await withWorkerFsSafeNativeMode(command.nativeMode, async () => {
-                const { root } = await import("@o/fs-safe/root");
+                const { root } = await import("@aurotrone/fs-safe/root");
                 await cloneRefsDirectory(
                   command.source,
                   command.destination,
@@ -361,7 +361,7 @@ if (parentPort) {
           });
         }
         case "probe": {
-          const { probeTreeClone } = await import("@o/fs-safe/copy");
+          const { probeTreeClone } = await import("@aurotrone/fs-safe/copy");
           return {
             type: "probe",
             backend: probeTreeClone(command.parent),
@@ -369,11 +369,11 @@ if (parentPort) {
           };
         }
         case "acl": {
-          const { inspectDarwinAcl } = await import("@o/fs-safe/permissions");
+          const { inspectDarwinAcl } = await import("@aurotrone/fs-safe/permissions");
           return { type: "acl", acl: inspectDarwinAcl(command.path) };
         }
         case "metadata": {
-          const { readCloneFileMetadata } = await import("@o/fs-safe/copy");
+          const { readCloneFileMetadata } = await import("@aurotrone/fs-safe/copy");
           return { type: "metadata", entries: await readCloneFileMetadata(command.paths) };
         }
         default:
@@ -431,12 +431,12 @@ if (parentPort) {
         }
         break;
       case "create": {
-        const { createCloneSource } = await import("@o/fs-safe/copy");
+        const { createCloneSource } = await import("@aurotrone/fs-safe/copy");
         await createCloneSource(command.destination, { signal: controller.signal });
         break;
       }
       case "copy": {
-        const { copyTree } = await import("@o/fs-safe/copy");
+        const { copyTree } = await import("@aurotrone/fs-safe/copy");
         const before = readCloneWriteBytes();
         await copyTree(command.source, command.destination, {
           clone: "always",

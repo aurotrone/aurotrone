@@ -90,7 +90,7 @@ describe("local owner matching-number dialog", () => {
         paragraph.textContent?.includes("will also be able to run tools"),
       );
       expect(sentence?.textContent).toBe(
-        "Firefox on Linux will also be able to run tools for your claw: canvas, screen, camera, computer, location, browser, system, canvas.present, canvas.hide, canvas.navigate, system.run. Its own permissions still apply.",
+        "Firefox on Linux will also be able to run tools for your auro: canvas, screen, camera, computer, location, browser, system, canvas.present, canvas.hide, canvas.navigate, system.run. Its own permissions still apply.",
       );
     });
     document.querySelector<HTMLButtonElement>('button[aria-label="Close"]')!.click();

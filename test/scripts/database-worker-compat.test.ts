@@ -617,7 +617,7 @@ it("follows renamed namespace reexports and default exports", () => {
   expect(result.violations).toHaveLength(2);
 });
 
-it.each(["o/plugin-sdk", "@o/plugin-sdk"])(
+it.each(["o/plugin-sdk", "@aurotrone/plugin-sdk"])(
   "resolves the root SDK alias %s",
   (specifier) => {
     const result = inspect({
@@ -710,7 +710,7 @@ it.each([
   ],
   [
     "scoped SDK subpath factory call",
-    fromReceiver("create().read();", "create", "@o/plugin-sdk/receivers"),
+    fromReceiver("create().read();", "create", "@aurotrone/plugin-sdk/receivers"),
   ],
   [
     "dynamic factory call",

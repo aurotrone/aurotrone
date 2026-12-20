@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { renderDocumentTruncationNotice } from "../media/document-extraction-metadata.js";
 import type {
   DocumentExtractedImage,

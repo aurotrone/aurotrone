@@ -1,4 +1,4 @@
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import {
   ErrorCodes,
   errorShape,

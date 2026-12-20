@@ -1,4 +1,4 @@
-import type { AssistantMessage, Context } from "@o/llm-core";
+import type { AssistantMessage, Context } from "@aurotrone/llm-core";
 import { assert, expect, it, vi } from "vitest";
 import { buildOpenAIProvider } from "../extensions/openai/api.js";
 import { configureAiTransportHost, getAiTransportHost } from "../packages/ai/src/host.js";

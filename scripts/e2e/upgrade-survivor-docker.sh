@@ -605,14 +605,14 @@ if [ "${AUROTRONE_UPGRADE_SURVIVOR_PUBLISHED_BASELINE:-0}" = "1" ]; then
     -e AUROTRONE_UPGRADE_SURVIVOR_SUMMARY_JSON=/tmp/o-upgrade-survivor-artifacts/summary.json \
     -e AUROTRONE_UPGRADE_SURVIVOR_START_BUDGET_SECONDS="$START_BUDGET_SECONDS" \
     -e AUROTRONE_UPGRADE_SURVIVOR_STATUS_BUDGET_SECONDS="$STATUS_BUDGET_SECONDS" \
-    -e AUROTRONE_UPGRADE_SURVIVOR_CLAWHUB_FIXTURE_SERVER=/tmp/o-clawhub-fixture-server.cjs \
+    -e AUROTRONE_UPGRADE_SURVIVOR_AUROHUB_FIXTURE_SERVER=/tmp/o-aurohub-fixture-server.cjs \
     -e AUROTRONE_UPGRADE_SURVIVOR_CONFIG_PARKING_HELPER=/tmp/o-config-parking.mjs \
     -e AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_SERVER_SCRIPT=/tmp/o-release-harness/scripts/e2e/lib/plugins/npm-registry-server.mjs \
     ${UPGRADE_COMPAT_ENV_ARGS[@]+"${UPGRADE_COMPAT_ENV_ARGS[@]}"} \
     "${PROBE_ENV_ARGS[@]}" \
     ${LIVE_MODEL_ENV_ARGS[@]+"${LIVE_MODEL_ENV_ARGS[@]}"} \
     -v "$ARTIFACT_DIR:/tmp/o-upgrade-survivor-artifacts" \
-    -v "$HARNESS_ROOT_DIR/scripts/e2e/lib/clawhub-fixture-server.cjs:/tmp/o-clawhub-fixture-server.cjs:ro" \
+    -v "$HARNESS_ROOT_DIR/scripts/e2e/lib/aurohub-fixture-server.cjs:/tmp/o-aurohub-fixture-server.cjs:ro" \
     -v "$HARNESS_ROOT_DIR/scripts/e2e/lib/upgrade-survivor/config-parking.mjs:/tmp/o-config-parking.mjs:ro" \
     -v "$HARNESS_ROOT_DIR/scripts:/tmp/o-release-harness/scripts:ro" \
     -v "$UPGRADE_RUNNER:/tmp/o-upgrade-survivor-run.sh:ro" \
@@ -732,7 +732,7 @@ docker_e2e_run_with_harness \
   -e AUROTRONE_UPGRADE_SURVIVOR_COMMAND_TIMEOUT="$COMMAND_TIMEOUT" \
   -e AUROTRONE_UPGRADE_SURVIVOR_START_BUDGET_SECONDS="$START_BUDGET_SECONDS" \
   -e AUROTRONE_UPGRADE_SURVIVOR_STATUS_BUDGET_SECONDS="$STATUS_BUDGET_SECONDS" \
-  -e AUROTRONE_UPGRADE_SURVIVOR_CLAWHUB_FIXTURE_SERVER=/tmp/o-clawhub-fixture-server.cjs \
+  -e AUROTRONE_UPGRADE_SURVIVOR_AUROHUB_FIXTURE_SERVER=/tmp/o-aurohub-fixture-server.cjs \
   -e AUROTRONE_UPGRADE_SURVIVOR_CONFIG_PARKING_HELPER=/tmp/o-config-parking.mjs \
   -e AUROTRONE_UPGRADE_SURVIVOR_TRUSTED_ASSERTIONS="$UPGRADE_TRUSTED_ASSERTIONS" \
   -e AUROTRONE_UPGRADE_SURVIVOR_TRUSTED_DIAGNOSTICS="$UPGRADE_TRUSTED_DIAGNOSTICS" \
@@ -740,7 +740,7 @@ docker_e2e_run_with_harness \
   ${UPGRADE_COMPAT_ENV_ARGS[@]+"${UPGRADE_COMPAT_ENV_ARGS[@]}"} \
   "${PROBE_ENV_ARGS[@]}" \
   -v "$ARTIFACT_DIR:/tmp/o-upgrade-survivor-artifacts" \
-  -v "$HARNESS_ROOT_DIR/scripts/e2e/lib/clawhub-fixture-server.cjs:/tmp/o-clawhub-fixture-server.cjs:ro" \
+  -v "$HARNESS_ROOT_DIR/scripts/e2e/lib/aurohub-fixture-server.cjs:/tmp/o-aurohub-fixture-server.cjs:ro" \
   -v "$HARNESS_ROOT_DIR/scripts/e2e/lib/upgrade-survivor/config-parking.mjs:/tmp/o-config-parking.mjs:ro" \
   -v "$HARNESS_ROOT_DIR/scripts:/tmp/o-release-harness/scripts:ro" \
   ${UPGRADE_SCENARIO_ARGS[@]+"${UPGRADE_SCENARIO_ARGS[@]}"} \
@@ -807,7 +807,7 @@ export AUROTRONE_UPGRADE_SURVIVOR_BASELINE_SERVICE_INSTALL_ERR="$BASELINE_SERVIC
 
 gateway_pid=""
 plugin_registry_pid=""
-clawhub_fixture_pid=""
+aurohub_fixture_pid=""
 run_completed="0"
 cleanup() {
   if [ -s "$SYSTEMCTL_SHIM_PID_FILE" ]; then
@@ -818,7 +818,7 @@ cleanup() {
     o_e2e_terminate_gateways "$(cat "$SYSTEMCTL_SHIM_PID_FILE" 2>/dev/null || true)"
   fi
   o_e2e_stop_process "${plugin_registry_pid:-}"
-  o_e2e_stop_process "${clawhub_fixture_pid:-}"
+  o_e2e_stop_process "${aurohub_fixture_pid:-}"
 }
 CURRENT_PHASE="setup"
 on_exit() {
@@ -851,19 +851,19 @@ wait_for_fixture_port() {
   return 1
 }
 
-configure_clawhub_fixture() {
-  unset AUROTRONE_CLAWHUB_URL CLAWHUB_URL
+configure_aurohub_fixture() {
+  unset AUROTRONE_AUROHUB_URL AUROHUB_URL
   [ -z "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ] && return 0
-  local fixture_root="$AUROTRONE_UPGRADE_SURVIVOR_ARTIFACT_ROOT/clawhub-fixture" port_file log_file
+  local fixture_root="$AUROTRONE_UPGRADE_SURVIVOR_ARTIFACT_ROOT/aurohub-fixture" port_file log_file
   port_file="$fixture_root/port"
   log_file="$fixture_root/server.log"
   mkdir -p "$fixture_root"
-  node "$AUROTRONE_UPGRADE_SURVIVOR_CLAWHUB_FIXTURE_SERVER" \
+  node "$AUROTRONE_UPGRADE_SURVIVOR_AUROHUB_FIXTURE_SERVER" \
     prepublish-artifacts "$port_file" \
     "$AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR/prepublish-plugin-registry.json" >"$log_file" 2>&1 &
-  clawhub_fixture_pid="$!"
-  wait_for_fixture_port "$clawhub_fixture_pid" "$port_file" "$log_file" "ClawHub fixture"
-  export AUROTRONE_CLAWHUB_URL="http://127.0.0.1:$(cat "$port_file")"
+  aurohub_fixture_pid="$!"
+  wait_for_fixture_port "$aurohub_fixture_pid" "$port_file" "$log_file" "AuroHub fixture"
+  export AUROTRONE_AUROHUB_URL="http://127.0.0.1:$(cat "$port_file")"
 }
 
  configure_plugin_registry() {
@@ -877,7 +877,7 @@ configure_clawhub_fixture() {
     FIXTURE_PACKAGE_DIR="$package_dir" FIXTURE_PACKAGE_VERSION="2026.5.2" \
       node /tmp/o-release-harness/scripts/e2e/lib/fixture.mjs brave-plugin
     tar -czf "$tarball" -C "$fixture_root" package
-    registry_args+=("@o/brave-plugin" "2026.5.2" "$tarball")
+    registry_args+=("@aurotrone/brave-plugin" "2026.5.2" "$tarball")
   fi
 
    if [ "${#registry_args[@]}" -eq 0 ]; then
@@ -904,21 +904,21 @@ install_companion_plugins() {
 
   set +e
   o_e2e_fixture_plugin_command aurotrone -- \
-    plugins install "npm:@o/discord@$package_version" --pin
+    plugins install "npm:@aurotrone/discord@$package_version" --pin
   install_status=$?
   if [ "$install_status" -eq 0 ]; then
     o_e2e_fixture_plugin_command aurotrone -- \
-      plugins install "clawhub:@o/whatsapp@$package_version"
+      plugins install "aurohub:@aurotrone/whatsapp@$package_version"
     install_status=$?
   fi
   if [ "$install_status" -eq 0 ]; then
-    node "$AUROTRONE_UPGRADE_SURVIVOR_CLAWHUB_FIXTURE_SERVER" \
-      assert-prepublish-requests "$AUROTRONE_CLAWHUB_URL" "@o/whatsapp" "$package_version"
+    node "$AUROTRONE_UPGRADE_SURVIVOR_AUROHUB_FIXTURE_SERVER" \
+      assert-prepublish-requests "$AUROTRONE_AUROHUB_URL" "@aurotrone/whatsapp" "$package_version"
     install_status=$?
   fi
   if [ "$install_status" -eq 0 ]; then
     o_e2e_fixture_plugin_command aurotrone -- \
-      plugins install "npm:@o/codex@$package_version" --pin
+      plugins install "npm:@aurotrone/codex@$package_version" --pin
     install_status=$?
   fi
   if [ "$install_status" -eq 0 ]; then
@@ -969,7 +969,7 @@ echo "Checking dirty-state config before update..."
 CURRENT_PHASE="prepare-state"
 AUROTRONE_UPGRADE_SURVIVOR_ASSERT_STAGE=baseline node scripts/e2e/lib/upgrade-survivor/assertions.mjs assert-config
 AUROTRONE_UPGRADE_SURVIVOR_ASSERT_STAGE=baseline node scripts/e2e/lib/upgrade-survivor/assertions.mjs assert-state
-configure_clawhub_fixture
+configure_aurohub_fixture
 configure_plugin_registry
 install_companion_plugins
 if [ "$UPDATE_RESTART_MODE" = "auto-auth" ]; then

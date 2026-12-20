@@ -3,7 +3,7 @@ import { interruptCanonicalWorkspaceAcceptance, bindFixtureRuntime, admitSharedP
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { isNodeError } from "@o/fs-safe/path";
+import { isNodeError } from "@aurotrone/fs-safe/path";
 import { describe, expect, it, vi } from "vitest";
 import * as sandboxBackend from "../agents/sandbox/backend.js";
 import { resolveSandboxContext } from "../agents/sandbox/context.js";
@@ -71,7 +71,7 @@ describe("existing PR preparation through the registered agent action", () => {
 
   it("imports a publisher-authored PR for its linked coauthor without a prior session receipt", async () => {
     const f = await fixture();
-    f.pr.user = { id: 42, login: "roboclaw-bot" };
+    f.pr.user = { id: 42, login: "roboauro-bot" };
     overrideCommands((argv) => {
       if (!argv.includes("graphql")) {
         return undefined;
@@ -143,7 +143,7 @@ describe("existing PR preparation through the registered agent action", () => {
 
   it("records a maintainer's foreign publisher-authored PR as imported", async () => {
     const f = await fixture({ linked: false });
-    f.pr.user = { id: 42, login: "roboclaw-bot" };
+    f.pr.user = { id: 42, login: "roboauro-bot" };
     await expect(
       f.invoke({}, f.sandbox, undefined, { requester: "maintainer" }),
     ).resolves.toMatchObject({ status: "prepared", headCommit: f.headCommit });
@@ -361,7 +361,7 @@ describe("existing PR preparation through the registered agent action", () => {
         }),
       ).rejects.toThrow("without a publication requestId");
       f.pr.number = 8;
-      f.pr.html_url = "https://github.com/o/o/pull/8";
+      f.pr.html_url = "https://github.com/aurotrone/aurotrone/pull/8";
       await expect(f.invoke()).rejects.toThrow("already continues another PR");
       expect(f.readSession().worktree?.githubPullRequest).toEqual(refreshedAssociation);
       expect(await fs.readFile(path.join(f.projection, "untracked.txt"), "utf8")).toBe(

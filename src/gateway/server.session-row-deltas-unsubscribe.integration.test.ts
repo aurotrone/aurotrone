@@ -1,5 +1,5 @@
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { expectDefined } from "@o/normalization-core";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, onTestFinished, test, vi } from "vitest";
 import type { EventFrame } from "../../packages/gateway-protocol/src/index.js";
 import { GatewayChatEvents } from "../../ui/src/api/gateway-chat-events.ts";

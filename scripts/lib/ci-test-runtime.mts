@@ -125,7 +125,7 @@ const bothHostFiles = new Set([
   "src/agents/code-mode-engine-parity.test.ts",
   "src/agents/code-mode.failure-phase.test.ts",
   "src/cli/update-cli/update-command-admission-terminal.test.ts",
-  "src/decisions/clawrouter.integration.test.ts",
+  "src/decisions/aurorouter.integration.test.ts",
   "src/infra/sqlite-database-admission.worker.test.ts",
   "src/infra/sqlite-schema-facts.physical-cache.test.ts",
   "src/infra/update-run-recovery-admission.test.ts",

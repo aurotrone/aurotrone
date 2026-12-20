@@ -1,4 +1,4 @@
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import { parseRegistryNpmSpec } from "../infra/npm-registry-spec.js";
 import { resolveDefaultNpmSpec } from "./install-channel-specs.js";
 import {
@@ -59,11 +59,11 @@ export function resolveOfficialInstallSources(
     const name =
       source.source === "npm"
         ? parseRegistryNpmSpec(source.spec)?.name
-        : parseClawHubPluginSpec(source.spec)?.name;
+        : parseAuroHubPluginSpec(source.spec)?.name;
     if (!name) {
       return source;
     }
-    const spec = `${source.source === "clawhub" ? "clawhub:" : ""}${name}@${selector}`;
+    const spec = `${source.source === "aurohub" ? "aurohub:" : ""}${name}@${selector}`;
     return spec === source.spec ? source : { source: source.source, spec };
   });
 }

@@ -1,5 +1,5 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { normalizeConfiguredProviderCatalogModelRef } from "@o/model-catalog-core/provider-model-id-normalization";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeConfiguredProviderCatalogModelRef } from "@aurotrone/model-catalog-core/provider-model-id-normalization";
 import { normalizeProviderCatalogModelIdForConfig } from "../config/model-input.js";
 import {
   getProviderModelId,

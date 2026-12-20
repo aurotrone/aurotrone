@@ -440,7 +440,7 @@ copies. See [PostgreSQL update recovery](/gateway/postgresql#updates-and-schema-
 
 Candidate SQLite migrations run `quick_check` and integrity checks on copies.
 Updates never integrity-scan a live database; run `aurotrone doctor` for that.
-See [migration integrity checks](https://github.com/o/o/blob/main/contributing/install/updating/implementation-background.md#migration-integrity-checks).
+See [migration integrity checks](https://github.com/aurotrone/aurotrone/blob/main/contributing/install/updating/implementation-background.md#migration-integrity-checks).
 
 Legacy in-place updates keep exact SQLite captures and capture PostgreSQL stores
 as SQLite export images. With `database.postgres.recoveryCaptures: "server"`,
@@ -553,7 +553,7 @@ reports, under `update.immutable`:
 | `lastActivation`    | `operationId`, `outcome`, `selectedSha`, `verifiedAtMs`, and optional `gateway` (`version`, `buildId`, `pid`, `bootId`). Text shows **accepted** or **restored**. |
 | `immutableCoverage` | Migration coverage of each store against the prepared target (`coverage` in dry-run). An unprepared SHA is **unknown**.                                           |
 
-See the [immutable update design](https://github.com/o/o/blob/main/contributing/reference/team-immutable-update-design.md#three-proposed-prs).
+See the [immutable update design](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/team-immutable-update-design.md#three-proposed-prs).
 
 ## Build a local update tarball
 
@@ -566,7 +566,7 @@ node scripts/package-o-for-docker.mjs --allow-unreleased-changelog \
   --output-dir "$HOME/o-local-update" --output-name o.tgz
 ```
 
-The helper bundles the workspace dependency `@o/ai`. Don't use plain
+The helper bundles the workspace dependency `@aurotrone/ai`. Don't use plain
 `npm pack`: a `workspace:*` dependency won't resolve outside the workspace.
 
 ```sh

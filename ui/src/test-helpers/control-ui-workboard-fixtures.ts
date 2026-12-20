@@ -542,7 +542,7 @@ export function buildWorkboardMocks(
     methodResponses: {
       "agents.list": {
         agents: [
-          { id: "main", name: "Molty", identity: { name: "Molty" } },
+          { id: "main", name: "Auro", identity: { name: "Auro" } },
           {
             id: "release-reviewer",
             name: "Release reviewer",

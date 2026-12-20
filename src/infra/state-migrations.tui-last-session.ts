@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isRecord as isObjectRecord } from "@o/normalization-core/record-coerce";
+import { isRecord as isObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { DB as OStateKyselyDatabase } from "../state/o-state-db.generated.js";
 import { runOStateWriteTransaction } from "../state/o-state-db.js";
 import {

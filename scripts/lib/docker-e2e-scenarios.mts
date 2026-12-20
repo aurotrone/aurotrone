@@ -81,7 +81,7 @@ const updateFirstHopCompatLanes = [
 ];
 const CODEX_HARNESS_API_KEY_ENV = "AUROTRONE_LIVE_CODEX_HARNESS_AUTH=api-key";
 const npmOnboardLaneOptions = {
-  prepublishPluginPackages: ["@o/codex"],
+  prepublishPluginPackages: ["@aurotrone/codex"],
   resources: ["service"],
   stateScenario: "empty",
   weight: 3,
@@ -276,7 +276,7 @@ export const mainLanes: DockerE2eLane[] = [
     stateScenario: "empty",
   }),
   npmLane("codex-on-demand", {
-    prepublishPluginPackages: ["@o/codex"],
+    prepublishPluginPackages: ["@aurotrone/codex"],
     resources: ["service"],
     stateScenario: "empty",
     weight: 3,
@@ -288,7 +288,7 @@ export const mainLanes: DockerE2eLane[] = [
     timeoutMs: 20 * 60 * 1000,
   }),
   serviceLane("codex-media-path", {
-    prepublishPluginPackages: ["@o/codex"],
+    prepublishPluginPackages: ["@aurotrone/codex"],
     resources: ["npm"],
     stateScenario: "empty",
     weight: 3,
@@ -307,7 +307,7 @@ export const mainLanes: DockerE2eLane[] = [
         `AUROTRONE_NPM_ONBOARD_CHANNEL=${channel} AUROTRONE_NPM_ONBOARD_USE_SOURCE_PLUGIN_PACKAGE=1`,
       ),
       ...npmOnboardLaneOptions,
-      prepublishPluginPackages: ["@o/codex", `@o/${channel}`],
+      prepublishPluginPackages: ["@aurotrone/codex", `@aurotrone/${channel}`],
     }),
   ),
   npmLane("release-user-journey", {
@@ -362,7 +362,7 @@ export const mainLanes: DockerE2eLane[] = [
     weight: 3,
   }),
   serviceLane("mcp-code-mode-gateway", {
-    prepublishPluginPackages: ["@o/codex"],
+    prepublishPluginPackages: ["@aurotrone/codex"],
     resources: ["npm"],
     stateScenario: "empty",
     weight: 3,
@@ -469,7 +469,7 @@ export const mainLanes: DockerE2eLane[] = [
   }),
   ...bundledPluginInstallUninstallLanes,
   lane("plugins-offline", {
-    command: "AUROTRONE_PLUGINS_E2E_CLAWHUB=0 AUROTRONE_SKIP_DOCKER_BUILD=1 pnpm test:docker:plugins",
+    command: "AUROTRONE_PLUGINS_E2E_AUROHUB=0 AUROTRONE_SKIP_DOCKER_BUILD=1 pnpm test:docker:plugins",
     resources: ["npm", "service"],
     stateScenario: "empty",
     weight: 6,
@@ -546,7 +546,7 @@ export const tailLanes: DockerE2eLane[] = [
   liveLane("live-mcp-code-mode-gateway", {
     cacheKey: "mcp-code-mode-gateway",
     e2eImageKind: "functional",
-    prepublishPluginPackages: ["@o/codex"],
+    prepublishPluginPackages: ["@aurotrone/codex"],
     provider: "openai",
     resources: ["npm", "service"],
     stateScenario: "empty",

@@ -1,4 +1,4 @@
-import { toStringifiedError } from "@o/normalization-core/error-coercion";
+import { toStringifiedError } from "@aurotrone/normalization-core/error-coercion";
 import type { NativeErrorResponse } from "../../infra/native-error-response-schema.js";
 import { serializeNativeErrorResponse } from "../../infra/native-error-response.js";
 import { SqliteSchemaVersionError } from "../../infra/sqlite-user-version.js";

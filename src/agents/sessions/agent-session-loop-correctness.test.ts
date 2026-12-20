@@ -1,5 +1,5 @@
 import { createHook } from "node:async_hooks";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import {
   createAssistantMessageEventStream,
   type Context,

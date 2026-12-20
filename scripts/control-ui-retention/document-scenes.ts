@@ -1,4 +1,4 @@
-import type { PendingApprovalSnapshot, QuestionRecord } from "@o/gateway-protocol";
+import type { PendingApprovalSnapshot, QuestionRecord } from "@aurotrone/gateway-protocol";
 import type { Page } from "playwright";
 import {
   waitForControlUiRoute,

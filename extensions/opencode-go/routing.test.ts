@@ -3,9 +3,9 @@ import {
   createApiRegistry,
   createNodeLlmRuntime,
   runWithAiTransportHost,
-} from "@o/ai";
-import { registerBuiltInApiProviders } from "@o/ai/providers";
-import { createBoundaryAwareStreamFnForModel } from "@o/ai/transports";
+} from "@aurotrone/ai";
+import { registerBuiltInApiProviders } from "@aurotrone/ai/providers";
+import { createBoundaryAwareStreamFnForModel } from "@aurotrone/ai/transports";
 import type { Model } from "o/plugin-sdk/llm";
 import { registerSingleProviderPlugin } from "o/plugin-sdk/plugin-test-runtime";
 import { clearLiveCatalogCacheForTests } from "o/plugin-sdk/provider-catalog-live-runtime";

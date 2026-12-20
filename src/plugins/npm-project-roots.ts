@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { tryReadJsonSync } from "../infra/json-files.js";
 import { isNotFoundPathError } from "../infra/path-guards.js";
 import {

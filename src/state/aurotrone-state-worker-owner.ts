@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { isWorkerIdleForPressure } from "@o/worker-runtime";
+import { isWorkerIdleForPressure } from "@aurotrone/worker-runtime";
 import { racePromiseWithAbortSignal } from "../infra/abort-signal.js";
 import { resolveRuntimeProcessEntrypointUrl } from "../infra/runtime-process-url.js";
 import { captureRuntimeWorkerSource } from "../infra/runtime-worker-generation.js";

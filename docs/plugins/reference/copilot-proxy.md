@@ -14,7 +14,7 @@ Adds Copilot Proxy model provider support to O.
 
 ## Distribution
 
-- Package: `@o/copilot-proxy`
+- Package: `@aurotrone/copilot-proxy`
 - Install route: included in Aurotrone
 
 ## Surface

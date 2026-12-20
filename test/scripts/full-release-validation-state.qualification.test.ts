@@ -66,7 +66,7 @@ describe("candidate-owned frozen qualification coverage", () => {
       const changedPaths = promotion
         ? ["package.json"]
         : descendant
-          ? ["CHANGELOG/2026.8.28.md", "CHANGELOG/records/2026.8.28.md"]
+          ? ["CHANGELOG.md", "CHANGELOG.md2026.8.28.md"]
           : [];
       const sealed = buildReleaseExecutionPlanArtifact({
         ...current.plan,

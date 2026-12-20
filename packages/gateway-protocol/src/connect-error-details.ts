@@ -1,5 +1,5 @@
-import { asPositiveInteger } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { asPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import {
   isProtocolRecord,
   normalizeOptionalProtocolString,

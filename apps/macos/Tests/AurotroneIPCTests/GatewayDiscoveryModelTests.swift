@@ -90,7 +90,7 @@ struct GatewayDiscoveryModelTests {
 
     @Test func `service name does not false positive on substring host token`() {
         let local = GatewayDiscoveryModel.LocalIdentity(
-            hostTokens: ["steipete"],
+            hostTokens: ["aarav"],
             displayTokens: [])
         #expect(!GatewayDiscoveryModel.isLocalGateway(
             lanHost: nil,
@@ -102,7 +102,7 @@ struct GatewayDiscoveryModelTests {
             lanHost: nil,
             tailnetDns: nil,
             displayName: nil,
-            serviceName: "steipete (Aurotrone)",
+            serviceName: "aarav (Aurotrone)",
             local: local))
     }
 

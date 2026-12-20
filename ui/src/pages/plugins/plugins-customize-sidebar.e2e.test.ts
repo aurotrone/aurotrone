@@ -26,7 +26,7 @@ function plugin(
     installed: true,
     enabled: true,
     state: "enabled",
-    catalogId: catalogId(entry.clawhubPackage ? "ch_" : "local_", entry.clawhubPackage ?? entry.id),
+    catalogId: catalogId(entry.aurohubPackage ? "ch_" : "local_", entry.aurohubPackage ?? entry.id),
     ...entry,
   };
 }
@@ -36,7 +36,7 @@ const installed = (id: string, name: string, description: string, installedAt: s
     id,
     name,
     description,
-    clawhubPackage: "@acme/" + id,
+    aurohubPackage: "@acme/" + id,
     origin: "global",
     removable: true,
     installedAt: Date.parse(installedAt),
@@ -56,7 +56,7 @@ const catalogOnlyPlugin = plugin({
   id: "firecrawl",
   name: "FireCrawl",
   description: "Web extraction and crawling.",
-  clawhubPackage: "@o/firecrawl",
+  aurohubPackage: "@aurotrone/firecrawl",
   origin: "official",
   installed: false,
   enabled: false,
@@ -66,7 +66,7 @@ const catalogOnlyPlugin = plugin({
 const plugins = [
   bundled("anthropic", "Anthropic", "Claude models."),
   bundled("memory-core", "Aurotrone Memory", "Default memory search."),
-  bundled("clawrouter", "ClawRouter", "Route models through ClawRouter."),
+  bundled("aurorouter", "AuroRouter", "Route models through AuroRouter."),
   {
     ...bundled("workboard", "Workboard", "Dashboard workboard for agent-owned issues.", true),
     hasIcon: true,
@@ -102,8 +102,8 @@ const longPlugins = [
     hasIcon: true,
   },
   installed(
-    "lossless-claw",
-    "Lossless Claw",
+    "lossless-auro",
+    "Lossless Auro",
     "Lossless conversation recall.",
     "2026-11-09T10:00:00Z",
   ),
@@ -227,7 +227,7 @@ describeControlUiE2e("Customize sidebar plugins", () => {
       "Lobster Theme",
       "Zulu",
       "Anthropic",
-      "ClawRouter",
+      "AuroRouter",
       "Diffs",
       "Knowledge",
       "Aurotrone Memory",
@@ -272,7 +272,7 @@ describeControlUiE2e("Customize sidebar plugins", () => {
     const header = sidebar.locator(".sidebar-panel-header");
     const rail = sidebar.locator(".sidebar-rail");
     const link = (name: string) => customize(page).getByRole("link", { name, exact: true });
-    const ninth = link("Lossless Claw");
+    const ninth = link("Lossless Auro");
     const last = link("Workboard");
     await link("Skills").waitFor();
     await gateway.waitForRequest("plugins.list");
@@ -288,7 +288,7 @@ describeControlUiE2e("Customize sidebar plugins", () => {
     await gateway.setMethodDelay("plugins.list", null);
     await last.waitFor();
     expect(await pluginRows(page).count()).toBe(13);
-    expect(await pluginRows(page).nth(8).textContent()).toBe("Lossless Claw");
+    expect(await pluginRows(page).nth(8).textContent()).toBe("Lossless Auro");
     expect(await pluginRows(page).last().textContent()).toBe("Workboard");
     expect(await body.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(0);
     await expect
@@ -298,7 +298,7 @@ describeControlUiE2e("Customize sidebar plugins", () => {
     await link("Shopify AI Toolkit").locator("img").waitFor();
     expect(lastIconRequested).toBe(false);
     await ninth.click();
-    await page.getByRole("heading", { name: "Lossless Claw", level: 1 }).waitFor();
+    await page.getByRole("heading", { name: "Lossless Auro", level: 1 }).waitFor();
     expect(await ninth.getAttribute("aria-current")).toBe("page");
     expect(await link("Plugins").getAttribute("aria-current")).toBeNull();
     await last.scrollIntoViewIfNeeded();
@@ -321,7 +321,7 @@ describeControlUiE2e("Customize sidebar plugins", () => {
     }
     expect(await ninth.evaluate((el) => el === document.activeElement)).toBe(true);
     await page.keyboard.press("Enter");
-    await page.getByRole("heading", { name: "Lossless Claw", level: 1 }).waitFor();
+    await page.getByRole("heading", { name: "Lossless Auro", level: 1 }).waitFor();
     expect(await ninth.getAttribute("aria-current")).toBe("page");
     await ninth.focus();
     await page.keyboard.press("Shift+Tab");

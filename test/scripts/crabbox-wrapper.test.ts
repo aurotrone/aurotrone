@@ -1046,7 +1046,7 @@ async function runWrapperCleanupProof(
         renameSync(ownerPath, original);
         writeFileSync(
           ownerPath,
-          `import { installKillGroupSeccompFilter } from ${JSON.stringify(pathToFileURL(require.resolve("@o/proc-safe/test-support")).href)};
+          `import { installKillGroupSeccompFilter } from ${JSON.stringify(pathToFileURL(require.resolve("@aurotrone/proc-safe/test-support")).href)};
 installKillGroupSeccompFilter();
 await import(${JSON.stringify(pathToFileURL(original).href)});`,
         );
@@ -4187,9 +4187,9 @@ console.error = function (...args) {
     },
     {
       provider: "aws",
-      command: ["pnpm", "--filter", "@o/discord", "test"],
+      command: ["pnpm", "--filter", "@aurotrone/discord", "test"],
       shell: false,
-      expected: "pnpm --filter '@o/discord' test",
+      expected: "pnpm --filter '@aurotrone/discord' test",
     },
   ] as const)(
     "restores hydrated modules for $provider Windows commands: $expected",
@@ -5376,7 +5376,7 @@ require('node:module').syncBuiltinESMExports();`,
               ...env,
               GIT_CONFIG_COUNT: "2",
               GIT_CONFIG_KEY_0: `url.file://${source}.insteadOf`,
-              GIT_CONFIG_VALUE_0: "https://github.com/o/o.git",
+              GIT_CONFIG_VALUE_0: "https://github.com/aurotrone/aurotrone.git",
               GIT_CONFIG_KEY_1: "protocol.file.allow",
               GIT_CONFIG_VALUE_1: "always",
               ...extraEnv,

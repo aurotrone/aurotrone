@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { Value } from "typebox/value";
 import { expect, it, vi } from "vitest";
 import { runWithAgentToolExecutionContext } from "../../../packages/agent-core/src/tool-execution-context.js";
@@ -372,7 +372,7 @@ it("keeps the definition short and delivers each procedure in the result that ne
   for (const [args, guidance] of [
     [{ action: "edit" }, "send this headCommit as expectedHeadCommit"],
     [{ action: "edit", title: "New", expectedTitle: "T" }, "read again with edit"],
-    [{ action: "request_review" }, 'Only "@clawsweeper re-review" was posted'],
+    [{ action: "request_review" }, 'Only "@aurosweeper re-review" was posted'],
     [{ action: "inspect" }, "full operator write access, after review and required checks pass"],
     [{ action: "readiness" }, "never resubmit it"],
   ] as const) {

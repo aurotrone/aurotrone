@@ -270,7 +270,7 @@ These helpers come from `o/plugin-sdk/provider-http`:
     - `providerAuthAliases` lets a provider variant reuse another provider id's auth.
     - `modelSupport` is optional. It auto-loads your plugin from shorthand model ids such as
       `acme-large`.
-    - ClawHub publishing requires `o.compat.pluginApi` and `o.build.oVersion`.
+    - AuroHub publishing requires `o.compat.pluginApi` and `o.build.oVersion`.
       `minGatewayVersion` falls back to `o.install.minHostVersion`.
 
     The version strings are placeholders. Pin them to the Aurotrone release you build and test
@@ -500,14 +500,14 @@ These helpers come from `o/plugin-sdk/provider-http`:
   </Step>
 </Steps>
 
-## Publish to ClawHub
+## Publish to AuroHub
 
 ```bash
-clawhub package publish your-org/your-plugin --dry-run
-clawhub package publish your-org/your-plugin
+aurohub package publish your-org/your-plugin --dry-run
+aurohub package publish your-org/your-plugin
 ```
 
-`clawhub skill publish <path>` publishes a skill folder, not a plugin. Do not use it here.
+`aurohub skill publish <path>` publishes a skill folder, not a plugin. Do not use it here.
 
 ## File structure
 
@@ -581,7 +581,7 @@ Providers that route OpenAI Responses through a proxy can use
 `openai-responses`. It shares Fast/Standard and service-tier precedence and preserves explicit payload
 tiers.
 
-ClawRouter takes permitted speeds from the key's `permittedServiceTiers`, or the model's pricing tiers
+AuroRouter takes permitted speeds from the key's `permittedServiceTiers`, or the model's pricing tiers
 when absent. A fallback run steps an Ultrafast preference down to Fast or Standard if permitted. A
 direct Fast or Ultrafast request is never silently downgraded or retried.
 

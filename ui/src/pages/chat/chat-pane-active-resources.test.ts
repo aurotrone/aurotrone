@@ -1,4 +1,4 @@
-import type { EnvironmentsListResult } from "@o/gateway-protocol";
+import type { EnvironmentsListResult } from "@aurotrone/gateway-protocol";
 import { createEffect, createRoot, createSignal, flush } from "solid-js";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { createDeferred } from "../../../../test/helpers/promise.js";

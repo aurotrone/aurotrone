@@ -6,27 +6,27 @@ it.each([
   [undefined, false],
   ["latest", false],
   ["1.2.3", true],
-])("classifies ClawHub selector %s with exactVersion=%s", (version, exactVersion) => {
-  const spec = `clawhub:demo${version ? `@${version}` : ""}`;
-  expect(describePluginInstallSource({ clawhubSpec: spec })).toEqual({
-    clawhub: {
+])("classifies AuroHub selector %s with exactVersion=%s", (version, exactVersion) => {
+  const spec = `aurohub:demo${version ? `@${version}` : ""}`;
+  expect(describePluginInstallSource({ aurohubSpec: spec })).toEqual({
+    aurohub: {
       spec,
       packageName: "demo",
       ...(version ? { version } : {}),
       exactVersion,
     },
-    warnings: exactVersion ? [] : ["clawhub-spec-floating"],
+    warnings: exactVersion ? [] : ["aurohub-spec-floating"],
   });
 });
 
-it("accepts ClawHub-only integrity metadata", () => {
+it("accepts AuroHub-only integrity metadata", () => {
   const expectedIntegrity = "ab".repeat(32);
   const source = describePluginInstallSource({
-    clawhubSpec: "clawhub:@vendor/demo@1.2.3",
+    aurohubSpec: "aurohub:@vendor/demo@1.2.3",
     expectedIntegrity,
-    defaultChoice: "clawhub",
+    defaultChoice: "aurohub",
   });
-  expect(source.clawhub).toMatchObject({ packageName: "@vendor/demo", exactVersion: true });
+  expect(source.aurohub).toMatchObject({ packageName: "@vendor/demo", exactVersion: true });
   expect(source.npm).toBeUndefined();
   expect(source.warnings).toEqual([]);
 });
@@ -40,8 +40,8 @@ const npmSource = (selector: string, exactVersion: boolean) => ({
 });
 const exactNpm = npmSource("1.2.3", true);
 const floatingNpm = npmSource("beta", false);
-const clawhub = {
-  spec: "clawhub:@vendor/demo@1.2.3",
+const aurohub = {
+  spec: "aurohub:@vendor/demo@1.2.3",
   packageName: "@vendor/demo",
   version: "1.2.3",
   exactVersion: true,
@@ -55,7 +55,7 @@ const unverifiedNpm = { ...exactNpm, pinState: "exact-without-integrity" } as co
 const local = { path: "extensions/demo" };
 const invalidNpm = "github:vendor/demo";
 const npmIntegrity = "sha512-demo";
-const clawhubIntegrity = `sha256:${"ab".repeat(32)}`;
+const aurohubIntegrity = `sha256:${"ab".repeat(32)}`;
 const missingIntegrity = ["npm-spec-missing-integrity"] as const;
 const floating = ["npm-spec-floating"] as const;
 type SourceCase = [
@@ -88,12 +88,12 @@ it.each([
 it.each<SourceCase>([
   [
     {
-      clawhubSpec: clawhub.spec,
+      aurohubSpec: aurohub.spec,
       npmSpec: exactNpm.spec,
       expectedIntegrity: npmIntegrity,
-      defaultChoice: "clawhub",
+      defaultChoice: "aurohub",
     },
-    { defaultChoice: "clawhub", clawhub, npm: pinnedNpm, warnings: [] },
+    { defaultChoice: "aurohub", aurohub, npm: pinnedNpm, warnings: [] },
   ],
   [
     { npmSpec: "@vendor/other@1.2.3", expectedIntegrity: npmIntegrity },
@@ -127,14 +127,14 @@ it.each<SourceCase>([
     { localPath: local.path, defaultChoice: "npm" },
     { defaultChoice: "npm", local, warnings: ["default-choice-missing-source"] },
   ],
-  [{ expectedIntegrity: clawhubIntegrity }, { warnings: ["npm-integrity-without-source"] }],
+  [{ expectedIntegrity: aurohubIntegrity }, { warnings: ["npm-integrity-without-source"] }],
   [
-    { clawhubSpec: clawhub.spec, expectedIntegrity: "not-a-hash" },
-    { clawhub, warnings: ["npm-integrity-without-source"] },
+    { aurohubSpec: aurohub.spec, expectedIntegrity: "not-a-hash" },
+    { aurohub, warnings: ["npm-integrity-without-source"] },
   ],
   [
-    { clawhubSpec: clawhub.spec, npmSpec: invalidNpm, expectedIntegrity: clawhubIntegrity },
-    { clawhub, warnings: ["invalid-npm-spec", "npm-integrity-without-source"] },
+    { aurohubSpec: aurohub.spec, npmSpec: invalidNpm, expectedIntegrity: aurohubIntegrity },
+    { aurohub, warnings: ["invalid-npm-spec", "npm-integrity-without-source"] },
   ],
 ])("describes %j", (install, expected, options) => {
   expect(describePluginInstallSource(install, options)).toEqual(expected);
@@ -146,21 +146,21 @@ const catalog = [
     name: "@example/fixture",
     aurotrone: {
       plugin: { id: "fixture" },
-      install: { clawhubSpec: "clawhub:community/fixture@1.2.3", expectedIntegrity: integrity },
+      install: { aurohubSpec: "aurohub:community/fixture@1.2.3", expectedIntegrity: integrity },
     },
   },
 ];
 const resolveCatalog = (constraints: { expectedIntegrity?: string; expectedPluginId?: string }) =>
   resolveManagedPluginInstallRequest(
-    { source: "clawhub", packageName: "community/fixture", ...constraints },
+    { source: "aurohub", packageName: "community/fixture", ...constraints },
     catalog,
-    "https://clawhub.ai",
+    "https://aurohub.ai",
   );
 
-it("normalizes the installer's ClawHub digest before comparing catalog provenance", () => {
+it("normalizes the installer's AuroHub digest before comparing catalog provenance", () => {
   expect(resolveCatalog({ expectedIntegrity: hex })).toMatchObject({
-    source: "clawhub",
-    spec: "clawhub:community/fixture@1.2.3",
+    source: "aurohub",
+    spec: "aurohub:community/fixture@1.2.3",
     expectedPluginId: "fixture",
     expectedIntegrity: integrity,
   });

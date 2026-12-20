@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { configHandlers } from "./config.js";
 import { createConfigHandlerHarness } from "./config.test-helpers.js";
 import type { GatewayRequestHandlerOptions } from "./types.js";

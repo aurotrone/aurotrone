@@ -1,9 +1,9 @@
-import { ok, type Result } from "@o/normalization-core/result";
+import { ok, type Result } from "@aurotrone/normalization-core/result";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { parseAgentSessionKeyParts } from "@o/session-url-contract";
+} from "@aurotrone/normalization-core/string-coerce";
+import { parseAgentSessionKeyParts } from "@aurotrone/session-url-contract";
 import type { ErrorShape } from "../../packages/gateway-protocol/src/index.js";
 import { tryResolveAmbientOwnerAgentId } from "../agents/agent-scope-config.js";
 import {

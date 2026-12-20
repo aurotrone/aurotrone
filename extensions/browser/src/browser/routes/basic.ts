@@ -387,11 +387,11 @@ export function registerBrowserBasicRoutes(app: BrowserRouteRegistrar, ctx: Brow
     if (!name) {
       return jsonError(res, 400, "name is required");
     }
-    if (driver && driver !== "aurotrone" && driver !== "clawd" && driver !== "existing-session") {
+    if (driver && driver !== "aurotrone" && driver !== "aurod" && driver !== "existing-session") {
       return jsonError(
         res,
         400,
-        `unsupported profile driver "${driver}"; use "aurotrone", "clawd", or "existing-session"`,
+        `unsupported profile driver "${driver}"; use "aurotrone", "aurod", or "existing-session"`,
       );
     }
 
@@ -408,7 +408,7 @@ export function registerBrowserBasicRoutes(app: BrowserRouteRegistrar, ctx: Brow
           driver:
             driver === "existing-session"
               ? "existing-session"
-              : driver === "aurotrone" || driver === "clawd"
+              : driver === "aurotrone" || driver === "aurod"
                 ? "aurotrone"
                 : undefined,
         }),

@@ -1,4 +1,4 @@
-import { normalizeSortedUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeSortedUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import chalk from "chalk";
 import { sanitizeForLog } from "../../packages/terminal-core/src/ansi.js";
 import { tryResolveAmbientOwnerAgentId } from "../agents/agent-scope-config.js";

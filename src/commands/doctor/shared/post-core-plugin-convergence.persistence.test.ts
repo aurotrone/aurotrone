@@ -21,7 +21,7 @@ import {
 } from "../../../plugins/test-helpers/installed-plugin-index.js";
 import { writeManagedNpmPlugin } from "../../../plugins/test-helpers/managed-npm-plugin.js";
 import { runPluginUpdateAttempt } from "../../../plugins/update-attempt.js";
-import { runPluginUpdateWithClawHubLease } from "../../../plugins/update-template-lifecycle.js";
+import { runPluginUpdateWithAuroHubLease } from "../../../plugins/update-template-lifecycle.js";
 import * as pluginUpdates from "../../../plugins/update.js";
 import {
   withOTestState,
@@ -171,13 +171,13 @@ it("keeps restored indexed packages usable under a fresh owner after marker comp
   for (const pluginId of ["first-retained", "second-retained"]) {
     const installPath = writeManagedNpmPlugin({
       stateDir: state.stateDir,
-      packageName: `@o/${pluginId}`,
+      packageName: `@aurotrone/${pluginId}`,
       pluginId,
       version: "1.0.0",
     });
     records[pluginId] = {
       source: "npm",
-      spec: `@o/${pluginId}@1.0.0`,
+      spec: `@aurotrone/${pluginId}@1.0.0`,
       installPath,
       version: "1.0.0",
       resolvedVersion: "1.0.0",
@@ -289,7 +289,7 @@ it("retains an initiating-owner read failure across install error normalization"
       await params.beforePersistentEffect?.();
       return { ok: false, error: "fixture installer did not publish" };
     });
-    const attempt = await runPluginUpdateWithClawHubLease({
+    const attempt = await runPluginUpdateWithAuroHubLease({
       pluginId: "peerplugin",
       dryRun: false,
       run: () =>

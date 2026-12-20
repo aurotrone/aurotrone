@@ -4782,7 +4782,7 @@ dependencies = [
 [[package]]
 name = "tauri-plugin-notifications"
 version = "0.5.0-rc.11"
-source = "git+https://github.com/steipete/tauri-plugin-notifications.git?rev=35d04a6af588a5d5d438da0320c7d95a877cfe14#35d04a6af588a5d5d438da0320c7d95a877cfe14"
+source = "git+https://github.com/aurotrone/tauri-plugin-notifications.git?rev=35d04a6af588a5d5d438da0320c7d95a877cfe14#35d04a6af588a5d5d438da0320c7d95a877cfe14"
 dependencies = [
  "log",
  "notify-rust",

@@ -50,14 +50,14 @@ hosted snapshot or bundled fallback result without failing the command. Pinned
 refreshes fail unless they accept a fresh hosted payload, and successful hosted
 refreshes fail if Aurotrone cannot persist the validated snapshot.
 
-The built-in `clawhub-public` profile expects payload identity
-`clawhub-official`. Aurotrone will bundle ClawHub's production public key after
-ClawHub generates and hands off that key. Until then, the built-in profile does
+The built-in `aurohub-public` profile expects payload identity
+`aurohub-official`. Aurotrone will bundle AuroHub's production public key after
+AuroHub generates and hands off that key. Until then, the built-in profile does
 not grant signed-feed install authority. Public keys must come from a trusted
 release or operator channel, not from a key endpoint on the feed host.
 
 Aurotrone verifies the DSSE envelope and, when a profile declares `feedId`,
-requires the decoded payload ID to match it. The built-in `clawhub-public`
+requires the decoded payload ID to match it. The built-in `aurohub-public`
 profile always declares its identity, preventing a valid document for another
 feed from being replayed through that profile.
 

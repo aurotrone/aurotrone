@@ -4,9 +4,9 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { releaseUpdateCommandPreflightForHandoff } from "../cli/update-cli/update-command-executor.js";
 import * as installMetadata from "../infra/install-source-utils.js";
-import * as clawPackageLease from "../state/claw-package-lifecycle-lease.js";
+import * as auroPackageLease from "../state/auro-package-lifecycle-lease.js";
 import { createOStateLeaseCleanup } from "../state/o-state-lease-cleanup.js";
-import * as clawhub from "./clawhub.js";
+import * as aurohub from "./aurohub.js";
 import {
   attachPluginInstallTransaction,
   requestDeferredPluginInstall,
@@ -33,10 +33,10 @@ import {
 } from "./update-authority.test-support.js";
 import { updateNpmInstalledPlugins } from "./update-installed.js";
 
-// mock-isolation: beta-channel tag selection reads ClawHub; offline keeps the @beta attempt.
-vi.mock("../infra/clawhub-packages.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: async () => {
+// mock-isolation: beta-channel tag selection reads AuroHub; offline keeps the @beta attempt.
+vi.mock("../infra/aurohub-packages.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: async () => {
     throw new Error("offline");
   },
 }));
@@ -48,8 +48,8 @@ afterEach(() => {
 
 describe("plugin update authority", () => {
   it.each([
-    [undefined, "@o/acpx", true],
-    ["@o/acpx@beta", "@o/acpx", true],
+    [undefined, "@aurotrone/acpx", true],
+    ["@aurotrone/acpx@beta", "@aurotrone/acpx", true],
     ["@vendor/acpx-fork", "@vendor/acpx-fork", false],
   ] as const)(
     "reuses admitted official identity for npm override %s to %s (trusted=%s)",
@@ -57,7 +57,7 @@ describe("plugin update authority", () => {
       await withPluginState("plugin-update-official-identity", async (state) => {
         const installPath = state.statePath("extensions", "acpx");
         await state.writeJson("extensions/acpx/package.json", {
-          name: "@o/acpx",
+          name: "@aurotrone/acpx",
           version: "1.0.0",
         });
         const stagedArtifactDir = state.path("stage");
@@ -99,7 +99,7 @@ describe("plugin update authority", () => {
         const result = await updateNpmInstalledPlugins({
           config: singleInstallConfig("acpx", {
             source: "npm",
-            spec: "@o/acpx",
+            spec: "@aurotrone/acpx",
             installPath,
           }),
           ...(specOverride ? { specOverrides: { acpx: specOverride } } : {}),
@@ -109,7 +109,7 @@ describe("plugin update authority", () => {
         expect(resolveOfficial).toHaveBeenCalledOnce();
         expect(install).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({
-            spec: specOverride ?? "@o/acpx",
+            spec: specOverride ?? "@aurotrone/acpx",
             trustedSourceLinkedOfficialInstall: trusted,
           }),
         );
@@ -210,18 +210,18 @@ describe("plugin update authority", () => {
     { dryRun: false, fallbackOk: false },
     { dryRun: true, fallbackOk: false },
   ])(
-    "uses the default ClawHub release after an unavailable beta (dryRun=$dryRun, ok=$fallbackOk)",
+    "uses the default AuroHub release after an unavailable beta (dryRun=$dryRun, ok=$fallbackOk)",
     async ({ dryRun, fallbackOk }) => {
       await withPluginState("plugin-update-channel-retry", async (state) => {
         const installPath = state.statePath("extensions", "demo");
         const config = singleInstallConfig("demo", {
-          source: "clawhub",
-          spec: "clawhub:demo",
-          clawhubPackage: "demo",
+          source: "aurohub",
+          spec: "aurohub:demo",
+          aurohubPackage: "demo",
           installPath,
         });
         const install = vi
-          .spyOn(clawhub, "installPluginFromClawHub")
+          .spyOn(aurohub, "installPluginFromAuroHub")
           .mockResolvedValueOnce({
             ok: false,
             code: "version_not_found",
@@ -260,11 +260,11 @@ describe("plugin update authority", () => {
               version: "1.2.4",
               extensions: ["index.js"],
               packageName: "demo",
-              clawhub: {
-                source: "clawhub",
-                clawhubUrl: "https://clawhub.ai",
-                clawhubPackage: "demo",
-                clawhubFamily: "code-plugin",
+              aurohub: {
+                source: "aurohub",
+                aurohubUrl: "https://aurohub.ai",
+                aurohubPackage: "demo",
+                aurohubFamily: "code-plugin",
               },
             };
           });
@@ -281,8 +281,8 @@ describe("plugin update authority", () => {
         });
 
         expect(install.mock.calls.map(([options]) => options.spec)).toEqual([
-          "clawhub:demo@beta",
-          "clawhub:demo",
+          "aurohub:demo@beta",
+          "aurohub:demo",
         ]);
         expect(npm).not.toHaveBeenCalled();
         expect(warn).not.toHaveBeenCalled();
@@ -294,7 +294,7 @@ describe("plugin update authority", () => {
             expect.objectContaining({
               status: "error",
               code: "artifact_unavailable",
-              message: `Failed to ${dryRun ? "check" : "update"} demo: default release unavailable (ClawHub clawhub:demo).`,
+              message: `Failed to ${dryRun ? "check" : "update"} demo: default release unavailable (AuroHub aurohub:demo).`,
             }),
           ]);
           return;
@@ -304,11 +304,11 @@ describe("plugin update authority", () => {
           expect(result.changed).toBe(false);
         } else {
           expect(result.config.plugins?.installs?.demo).toMatchObject({
-            source: "clawhub",
-            spec: "clawhub:demo",
+            source: "aurohub",
+            spec: "aurohub:demo",
             installPath,
             version: "1.2.4",
-            clawhubPackage: "demo",
+            aurohubPackage: "demo",
           });
         }
         expect(result.outcomes[0]?.message).toBe(
@@ -319,12 +319,12 @@ describe("plugin update authority", () => {
   );
 
   it.each(["initial", "beta-fallback"] as const)(
-    "preserves installer and lease cleanup failures during the %s ClawHub attempt",
+    "preserves installer and lease cleanup failures during the %s AuroHub attempt",
     async (stage) => {
       await withPluginState("plugin-update-errors", async (state) => {
         const installerError = new Error("plugin installer failed");
         const cleanupError = new Error("lease cleanup failed");
-        const install = vi.spyOn(clawhub, "installPluginFromClawHub");
+        const install = vi.spyOn(aurohub, "installPluginFromAuroHub");
         if (stage === "beta-fallback") {
           install.mockResolvedValueOnce({
             ok: false,
@@ -340,8 +340,8 @@ describe("plugin update authority", () => {
           },
           workerOwner: () => undefined,
         });
-        const withLease = clawPackageLease.withClawPackageLifecycleLease;
-        vi.spyOn(clawPackageLease, "withClawPackageLifecycleLease").mockImplementationOnce(
+        const withLease = auroPackageLease.withAuroPackageLifecycleLease;
+        vi.spyOn(auroPackageLease, "withAuroPackageLifecycleLease").mockImplementationOnce(
           (artifact, operation, options) =>
             withLease(
               artifact,
@@ -355,9 +355,9 @@ describe("plugin update authority", () => {
         );
         const pluginId = "update-error-fixture";
         const config = singleInstallConfig(pluginId, {
-          source: "clawhub",
-          spec: `clawhub:${pluginId}`,
-          clawhubPackage: pluginId,
+          source: "aurohub",
+          spec: `aurohub:${pluginId}`,
+          aurohubPackage: pluginId,
           installPath: state.statePath("extensions", pluginId),
           version: "1.2.3",
         });
@@ -383,16 +383,16 @@ describe("plugin update authority", () => {
 
   it.each([
     ["untrusted", "version_not_found"],
-    ["blocked", "clawhub_download_blocked"],
+    ["blocked", "aurohub_download_blocked"],
     ["integrity", "archive_integrity_mismatch"],
     ["catalog-behind", "version_not_found"],
     ["newer-pin", "version_not_found"],
-  ] as const)("does not use npm to bypass a ClawHub %s refusal", async (reason, code) => {
+  ] as const)("does not use npm to bypass a AuroHub %s refusal", async (reason, code) => {
     await withPluginState("update-source-authority", async (state) => {
       const installPath = state.statePath("extensions", "codex");
       const installedVersion = reason === "newer-pin" ? "2026.9.9" : "2026.9.7";
       await state.writeJson("extensions/codex/package.json", {
-        name: "@o/codex",
+        name: "@aurotrone/codex",
         version: installedVersion,
         aurotrone: { extensions: ["./index.js"] },
       });
@@ -401,21 +401,21 @@ describe("plugin update authority", () => {
       const config = singleInstallConfig(
         "codex",
         {
-          source: "clawhub" as const,
+          source: "aurohub" as const,
           spec:
-            reason === "newer-pin" ? "clawhub:@o/codex@2026.9.9" : "clawhub:@o/codex",
-          clawhubPackage: "@o/codex",
-          clawhubChannel: "official" as const,
-          clawhubUrl: reason === "untrusted" ? "https://registry.example" : "https://clawhub.ai",
+            reason === "newer-pin" ? "aurohub:@aurotrone/codex@2026.9.9" : "aurohub:@aurotrone/codex",
+          aurohubPackage: "@aurotrone/codex",
+          aurohubChannel: "official" as const,
+          aurohubUrl: reason === "untrusted" ? "https://registry.example" : "https://aurohub.ai",
           installPath,
           version: installedVersion,
         },
         { entries: { codex: { enabled: true } } },
       );
       if (reason === "catalog-behind") {
-        const entry = installableEntry("@o/codex", {
+        const entry = installableEntry("@aurotrone/codex", {
           sourceRef: "public-npm",
-          package: "@o/codex",
+          package: "@aurotrone/codex",
           version: "2026.9.7",
         });
         entry.aurotrone = { plugin: { id: "codex" } };
@@ -424,7 +424,7 @@ describe("plugin update authority", () => {
           id === "codex" ? entry : getEntry(id),
         );
       }
-      vi.spyOn(clawhub, "installPluginFromClawHub").mockResolvedValue({
+      vi.spyOn(aurohub, "installPluginFromAuroHub").mockResolvedValue({
         ok: false,
         code,
         version: reason === "newer-pin" ? "2026.9.9" : "2026.9.8",
@@ -442,9 +442,9 @@ describe("plugin update authority", () => {
       });
       expect(npm).not.toHaveBeenCalled();
       if (reason === "newer-pin" || reason === "catalog-behind") {
-        expect(clawhub.installPluginFromClawHub).toHaveBeenCalledWith(
+        expect(aurohub.installPluginFromAuroHub).toHaveBeenCalledWith(
           expect.objectContaining({
-            spec: `clawhub:@o/codex@${reason === "newer-pin" ? "2026.9.9" : "2026.9.8"}`,
+            spec: `aurohub:@aurotrone/codex@${reason === "newer-pin" ? "2026.9.9" : "2026.9.8"}`,
           }),
         );
       }

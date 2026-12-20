@@ -17,7 +17,7 @@ import {
   nativeMlDsa87,
   nativeRecoveryMlDsa87 as provider,
   ownerPublicKey,
-  prepareClawBinding,
+  prepareAuroBinding,
   proveOwnership,
   verifyOwnership,
   randomBytes,
@@ -46,7 +46,7 @@ async function gateway(byte: number) {
 async function setup() {
   const host = await gateway(1);
   const issued = await issueOwnerKit(
-    { accountId: "acct-a", clawId: "claw-a", generation: "g1" },
+    { accountId: "acct-a", auroId: "auro-a", generation: "g1" },
     await gatewayKeyId(host.publicKey),
     provider,
   );
@@ -96,7 +96,7 @@ async function setup() {
     audience: "discovery.example.test",
     grantDigest: initial.grantDigest,
   } as const;
-  const plan = await prepareClawBinding(request);
+  const plan = await prepareAuroBinding(request);
   const proof = {
     binding: plan.binding,
     owner: await proveOwnership(issued.kit, plan.owner, provider),
@@ -121,7 +121,7 @@ async function upgrade() {
     audience: prior.request.audience,
     grantDigest: (await prior.snapshot(prior.plan.bindingDigest)).grantDigest,
   } as const;
-  const plan = await prepareClawBinding(request);
+  const plan = await prepareAuroBinding(request);
   if (!plan.currentOwner || !plan.currentGateway) {
     throw new Error("Missing current approvals");
   }
@@ -150,17 +150,17 @@ describe("joint v2 binding", () => {
     expect(plan.binding.predecessorDigest).toBeNull();
     expect(plan.bindingDigest).toBe(
       createHash("sha256")
-        .update("o/claw-binding/v2\0" + canonicalize(plan.binding))
+        .update("o/auro-binding/v2\0" + canonicalize(plan.binding))
         .digest("base64url"),
     );
     for (const change of [
       { rootPin: fresh() },
       { generation: "other" },
       { accountId: "other" },
-      { clawId: "other" },
+      { auroId: "other" },
     ]) {
       await expect(
-        prepareClawBinding({ ...request, initial: { ...request.initial, ...change } }),
+        prepareAuroBinding({ ...request, initial: { ...request.initial, ...change } }),
       ).rejects.toThrow();
     }
     for (const bad of [
@@ -186,7 +186,7 @@ describe("joint v2 binding", () => {
       predecessorDigest: prior.plan.bindingDigest,
       grantDigest: request.grantDigest,
     });
-    const independent = await prepareClawBinding(request);
+    const independent = await prepareAuroBinding(request);
     expect(await independent.verify(text, nativeMlDsa87)).toBe(true);
     for (const field of ["owner", "gateway", "currentOwner", "currentGateway"]) {
       expect(
@@ -249,7 +249,7 @@ describe("joint v2 binding", () => {
     ).toBe(true);
     const changed = await prior.snapshot(prior.plan.bindingDigest, "m2");
     expect(changed.recoveryGrant("acct-b")).toBeNull();
-    const revised = await prepareClawBinding({ ...request, grantDigest: changed.grantDigest });
+    const revised = await prepareAuroBinding({ ...request, grantDigest: changed.grantDigest });
     expect(await revised.verify(text, nativeMlDsa87)).toBe(false);
   });
 
@@ -383,7 +383,7 @@ describe("joint v2 binding", () => {
     for (const change of [
       { generation: "g2" },
       { rootPin: fresh() },
-      { clawId: "claw-b" },
+      { auroId: "auro-b" },
       { accountId: "acct-b" },
       { hostname: "b.example.test" },
       { grantDigest: fresh() },
@@ -407,7 +407,7 @@ describe("joint v2 binding", () => {
       { grantDigest: fresh() },
       { gatewayKey: (await gateway(3)).publicKey },
     ]) {
-      const other = await prepareClawBinding({ ...request, ...change });
+      const other = await prepareAuroBinding({ ...request, ...change });
       expect(
         await other.verify(canonicalize({ ...proof, binding: other.binding }), nativeMlDsa87),
       ).toBe(false);
@@ -420,10 +420,10 @@ describe("joint v2 binding", () => {
       { gatewayKey: request.current.ownerKey },
       { gatewayKey: request.current.gatewayKey, ownerKey: request.current.ownerKey },
     ]) {
-      await expect(prepareClawBinding({ ...request, ...change })).rejects.toThrow();
+      await expect(prepareAuroBinding({ ...request, ...change })).rejects.toThrow();
     }
     await expect(
-      prepareClawBinding(Object.assign({}, request, { kind: "reset" })),
+      prepareAuroBinding(Object.assign({}, request, { kind: "reset" })),
     ).rejects.toThrow();
     expect(await plan.verify(prior.text, nativeMlDsa87)).toBe(false);
   });
@@ -439,7 +439,7 @@ describe("joint v2 binding", () => {
       gatewayKey: replacement.publicKey,
       challenge: fresh(),
     };
-    const next = await prepareClawBinding(rotation);
+    const next = await prepareAuroBinding(rotation);
     expect(next.binding).toMatchObject({
       keyRevision: 1,
       revision: 2,
@@ -474,7 +474,7 @@ describe("v2 lost-host unlink intent", () => {
       kind: request.kind,
       initial: { ...request.initial, role: request.initial.role },
     };
-    const pin = await prepareClawBinding(setupRequest);
+    const pin = await prepareAuroBinding(setupRequest);
     expect(await pin.verify(receipt, nativeMlDsa87)).toBe(true);
     const expected = {
       ...pin.owner,
@@ -492,7 +492,7 @@ describe("v2 lost-host unlink intent", () => {
       }),
     ).toBe(true);
     expect(digest).toBe(unlink.transcriptSha256);
-    const differentHost = await prepareClawBinding({
+    const differentHost = await prepareAuroBinding({
       ...setupRequest,
       initial: { ...setupRequest.initial, hostname: "other.example.test" },
     });
@@ -500,7 +500,7 @@ describe("v2 lost-host unlink intent", () => {
     for (const change of [
       { bindingDigest: differentHost.bindingDigest },
       { accountId: "other" },
-      { clawId: "other" },
+      { auroId: "other" },
       { generation: "other" },
       { rootPin: fresh() },
       { audience: "other" },
@@ -546,7 +546,7 @@ describe("v2 lost-host unlink intent", () => {
         nativeMlDsa87,
       ),
     ).toBe(false);
-    const bridge = await prepareClawBinding({
+    const bridge = await prepareAuroBinding({
       ...request,
       current: pinned.binding,
       currentDigest: pinned.bindingDigest,

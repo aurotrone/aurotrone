@@ -15,7 +15,7 @@ const boundary = vi.hoisted(() => ({
 
 // mock-isolation: Exercise the production payload producers at the native clone boundary without workers.
 vi.mock("./worker-task-pool.js", async () => {
-  const { WorkerTaskError } = await import("@o/worker-runtime");
+  const { WorkerTaskError } = await import("@aurotrone/worker-runtime");
   const { createOwnedWorkerTaskPoolMock } = await import("./worker-task-pool.mock.test-support.js");
   return {
     WorkerTaskPool: class {

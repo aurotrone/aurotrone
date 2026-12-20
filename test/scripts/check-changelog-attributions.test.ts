@@ -42,7 +42,7 @@ describe("check-changelog-attributions", () => {
     writeFileSync(path.join(repo, "CHANGELOG.md"), "# Changelog\n");
     writeFileSync(
       path.join(repo, "CHANGELOG", artifact),
-      "<!-- o-docs-mirror-v1 -->\n- Fix. Thanks @steipete and @codex.\n",
+      "<!-- o-docs-mirror-v1 -->\n- Fix. Thanks @aarav and @codex.\n",
     );
     const walk = directoryWalk.listDirectoryTreeStrictSync;
     vi.spyOn(directoryWalk, "listDirectoryTreeStrictSync").mockImplementation((root) =>
@@ -67,7 +67,7 @@ describe("check-changelog-attributions", () => {
       Object.defineProperty(process, "platform", { value: platform });
     }
   });
-  it.each(["steipete", "codex"])("checks human and bot CLI credit: %s", (handle) => {
+  it.each(["aarav", "codex"])("checks human and bot CLI credit: %s", (handle) => {
     const repo = createRepoWithPrChangelogDiff(`- Fix. Thanks @${handle}.`);
     const scripts = path.resolve("scripts");
     const alias = path.join(repo, "script-alias");
@@ -79,7 +79,7 @@ describe("check-changelog-attributions", () => {
       timeout: 10_000,
     });
     expect(result.error).toBeUndefined();
-    expect(result.status).toBe(handle === "steipete" ? 0 : 1);
+    expect(result.status).toBe(handle === "aarav" ? 0 : 1);
     expect(result.stdout).toBe("");
     if (handle === "codex") {
       expect(result.stderr).toContain("- CHANGELOG.md:7 uses Thanks @codex");
@@ -89,7 +89,7 @@ describe("check-changelog-attributions", () => {
   });
 
   it("flags forbidden bot and organization thanks attributions", () => {
-    const handles = ["codex", "Aurotrone", "clawsweeper", "dependabot[bot]", "app/worker"];
+    const handles = ["codex", "Aurotrone", "aurosweeper", "dependabot[bot]", "app/worker"];
     const lines = handles.map((handle) => `- Fix. Thanks @${handle}.`);
     expect(findForbiddenChangelogThanks(lines.join("\n"))).toEqual(
       handles.map((handle, index) => ({
@@ -101,10 +101,10 @@ describe("check-changelog-attributions", () => {
   });
 
   it("allows human maintainer authorship and thanks", () => {
-    const text = "- Fix. Authored by @steipete. Thanks @human-clawsweeper-fan.";
+    const text = "- Fix. Authored by @aarav. Thanks @human-aurosweeper-fan.";
     expect(findForbiddenChangelogThanks(text)).toStrictEqual([]);
     expect(
-      findForbiddenChangelogThanks("- Fix. Thanks @external-contributor and @steipete."),
+      findForbiddenChangelogThanks("- Fix. Thanks @external-contributor and @aarav."),
     ).toStrictEqual([]);
   });
 

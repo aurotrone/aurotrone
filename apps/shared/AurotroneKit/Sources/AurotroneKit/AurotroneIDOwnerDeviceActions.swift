@@ -23,7 +23,7 @@ public struct OIDOwnerDeviceActions: Sendable {
         try await self.submit(OIDStatement.sign(
             "MembershipChange",
             body: .object([
-                "claw_id": .string(view.clawID),
+                "auro_id": .string(view.auroID),
                 "seq": .integer(view.seq + 1),
                 "target": .object(["op": .string("remove_node"), "peer_key": .string(peerKey)]),
                 "issued_at": .integer(self.now()),
@@ -55,7 +55,7 @@ public struct OIDOwnerDeviceActions: Sendable {
             "MembershipChange",
             body: OIDOwnerEnrollmentClient
                 .addOwnerDevice(
-                    clawID: view.clawID,
+                    auroID: view.auroID,
                     seq: view.seq + 1,
                     cert: cert,
                     nodeKey: node,
@@ -68,16 +68,16 @@ public struct OIDOwnerDeviceActions: Sendable {
     public func removeDevice() async throws {
         let view = try await self.membership()
         try await self.submit(Self.revocation(
-            clawID: view.clawID, seq: view.seq, device: self.device, issuedAt: self.now()))
+            auroID: view.auroID, seq: view.seq, device: self.device, issuedAt: self.now()))
     }
 
-    static func revocation(clawID: String, seq: Int64, device: OIDNodeIdentity, issuedAt: Int64) throws
+    static func revocation(auroID: String, seq: Int64, device: OIDNodeIdentity, issuedAt: Int64) throws
         -> OIDCanonicalJSON
     {
         try OIDStatement.sign(
             "Revocation",
             body: .object([
-                "claw_id": .string(clawID),
+                "auro_id": .string(auroID),
                 "seq": .integer(seq),
                 "target_fp": .string(OIDStatement.fingerprint(device.signingKey)),
                 "target_kind": .string("owner_device"),
@@ -88,10 +88,10 @@ public struct OIDOwnerDeviceActions: Sendable {
             signer: device)
     }
 
-    private func membership() async throws -> (clawID: String, seq: Int64, ownCaps: [String]) {
+    private func membership() async throws -> (auroID: String, seq: Int64, ownCaps: [String]) {
         let (status, body) = try await self.request("GET", "membership", body: nil)
         guard status == 200, let view = try JSONSerialization.jsonObject(with: body) as? [String: Any],
-              let clawID = view["claw_id"] as? String, let seq = (view["seq"] as? NSNumber)?.int64Value,
+              let auroID = view["auro_id"] as? String, let seq = (view["seq"] as? NSNumber)?.int64Value,
               let owners = view["owner_devices"] as? [[String: Any]]
         else { throw OIDOwnerDeviceActionError(status: status, code: Self.errorCode(body)) }
         let own = owners.first { owner in
@@ -101,7 +101,7 @@ public struct OIDOwnerDeviceActions: Sendable {
         guard let caps = own?["caps"] as? [String] else {
             throw OIDOwnerDeviceActionError(status: 403, code: "not_owner")
         }
-        return (clawID, seq, caps)
+        return (auroID, seq, caps)
     }
 
     private func submit(_ statement: OIDCanonicalJSON) async throws {

@@ -14,8 +14,8 @@ Adds Fireworks model provider support to O.
 
 ## Distribution
 
-- Package: `@o/fireworks-provider`
-- Install route: npm or ClawHub: `@o/fireworks-provider`
+- Package: `@aurotrone/fireworks-provider`
+- Install route: npm or AuroHub: `@aurotrone/fireworks-provider`
 
 ## Surface
 

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { valid } from "semver";
 import { installedPackagePath } from "../../../scripts/lib/package-installed-dependencies.mts";
 import { sha256File } from "../../infra/directory-durability.js";

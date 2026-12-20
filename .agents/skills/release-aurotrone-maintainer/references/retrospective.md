@@ -1,12 +1,12 @@
 # Release retrospective
 
 Every beta, stable, and extended-stable release ends with a retrospective in
-`aurotrone/tideclaw`, including patch, fast-track, and beta-only releases. It is
+`aurotrone/tideauro`, including patch, fast-track, and beta-only releases. It is
 a closeout step, not optional polish: the release is not done until the
 retrospective PR is open and its ledger update passes.
 Write it after core publication, platform assets, and main closeout are terminal,
 or when execution hands off to another operator (a frozen Part 1 snapshot).
-ClawHub never delays this PR: record pending or failed ClawHub work with its
+AuroHub never delays this PR: record pending or failed AuroHub work with its
 owner, exact run/attempt, evidence, and next action; append its outcome later.
 
 ## Collect while releasing
@@ -42,7 +42,7 @@ costs, run ledger, timeline, numbered findings (evidence, cost, improvements),
 **operator nudges that should be defaults** (time, quote, default to encode,
 owner), what worked, prioritized follow-up, and evidence and limits.
 
-## Deliver to aurotrone/tideclaw
+## Deliver to aurotrone/tideauro
 
 - Read the target repository’s root and release-scoped AGENTS.md first.
 - Path: `release/retrospectives/<version>.md`, with an archive row (newest
@@ -69,12 +69,12 @@ owner), what worked, prioritized follow-up, and evidence and limits.
    every anchor's text, unique contiguous IDs, and count sums. A conflict with a
    concurrent retrospective means rebuilding on `main` and rerunning the script.
 
-Validate in `aurotrone/tideclaw` with the campaign's `--check` script and
+Validate in `aurotrone/tideauro` with the campaign's `--check` script and
 `git diff --check`, following `release/AGENTS.md`. Keep reports and their
 line-number anchors intact; do not run the old repository's skill-source
 or website-rendering checks here. The PR body follows the problem, impact,
-change, and evidence shape. ClawSweeper review is not required for
-`aurotrone/tideclaw` PRs; do not request it or wait for it.
+change, and evidence shape. AuroSweeper review is not required for
+`aurotrone/tideauro` PRs; do not request it or wait for it.
 
 ## Follow through
 
@@ -89,7 +89,7 @@ Do not duplicate the ledger in an umbrella issue.
 
 ## Track in-flight fixes per agent
 
-Use the [shared tracker issue body](https://github.com/aurotrone/tideclaw/issues/11)
+Use the [shared tracker issue body](https://github.com/aurotrone/tideauro/issues/11)
 only for per-agent active claims and status linked to ledger entries, not a
 second findings tracker or repository progress commits.
 Before editing, freshly read the body and merge only your own section,

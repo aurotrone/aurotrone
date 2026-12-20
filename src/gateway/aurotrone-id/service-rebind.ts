@@ -21,7 +21,7 @@ const cancelled = () =>
 const refusal = (code: string, detail: string): AuthorityRefusal => ({ ok: false, code, detail });
 
 const notLocal = () =>
-  refusal("not_local_operator", "moving to new keys only works on the computer running this claw");
+  refusal("not_local_operator", "moving to new keys only works on the computer running this auro");
 
 async function stageKeys(stateDir: string) {
   return { kGw: await stageGatewayKey(stateDir), kSrv: await stageEndpointKey(stateDir) };
@@ -56,7 +56,7 @@ export function createServiceRebind(deps: Deps) {
     }
     const unsettled = refusal(
       "registration_unsettled",
-      "Discovery may already have this claw: publish it first (aurotrone id publish), then move it to new keys",
+      "Discovery may already have this auro: publish it first (aurotrone id publish), then move it to new keys",
     );
     const discoveryUrl = deps.getConfig()?.discoveryUrl;
     const key = await deps.gatewayKey.tryLoad();
@@ -73,12 +73,12 @@ export function createServiceRebind(deps: Deps) {
     }
     const owner = await deps.getAuthority();
     if (!owner.current()?.binding) {
-      return refusal("not_linked", "this claw is not linked");
+      return refusal("not_linked", "this auro is not linked");
     }
     return owner;
   };
 
-  const published = async (clawId: string, code: string | undefined): Promise<PublishedLookup> => {
+  const published = async (auroId: string, code: string | undefined): Promise<PublishedLookup> => {
     const discoveryUrl = deps.getConfig()?.discoveryUrl;
     if (!code || !discoveryUrl) {
       return { error: "no_code", detail: "no link code was given" };
@@ -86,7 +86,7 @@ export function createServiceRebind(deps: Deps) {
     try {
       const signer = await loadStagedGatewaySigner(deps.getStateDir());
       const client = createDiscoveryClient({ baseUrl: discoveryUrl, signer });
-      return { descriptor: (await client.getPublishedDescriptor(clawId, code)).descriptor };
+      return { descriptor: (await client.getPublishedDescriptor(auroId, code)).descriptor };
     } catch (error) {
       // SAFETY: code is optional and falls back to "unavailable" when absent.
       const failure = (error as { code?: string }).code ?? "unavailable";
@@ -116,7 +116,7 @@ export function createServiceRebind(deps: Deps) {
     }
     const prep = await owner.prepareRebind(keys);
     const result =
-      "ok" in prep ? prep : { ...prep, published: await published(prep.claw_id, code) };
+      "ok" in prep ? prep : { ...prep, published: await published(prep.auro_id, code) };
     return isCurrent() ? result : cancelled();
   };
 

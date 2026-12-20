@@ -645,7 +645,7 @@ across callers; start with large `selfBytes`.
 Heap and CPU profiles keep safe function names for Aurotrone code with URLs such
 as `aurotrone:src/...`, `aurotrone:dist/...`, and `aurotrone:packages/<name>/...`.
 Dependency frames are labeled `[dep:<pkg>]` with URL `node_modules/<pkg>`; only
-first-party `@o/*` packages keep function symbols. Engine frames keep V8
+first-party `@aurotrone/*` packages keep function symbols. Engine frames keep V8
 labels such as `(root)`, `(V8 API)`, `(GC)`, and `(PARSER)`; other frames without
 source are `[native]`, and unrecognized frames are `[redacted]`. Review retained
 names before sharing.

@@ -1,7 +1,7 @@
 import { syncBuiltinESMExports } from "node:module";
 import v8 from "node:v8";
-import { expectDefined } from "@o/normalization-core/expect";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, onTestFinished, vi } from "vitest";
 import { makeTextToolResult } from "../../../test/helpers/text-tool-result.js";
 import { loadTranscriptEvents } from "../../config/sessions/session-accessor.js";

@@ -1,8 +1,8 @@
 import type {
   SessionProjectionEntry,
   SessionProjectionEvent,
-} from "@o/gateway-client/browser";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/gateway-client/browser";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isRealUserInput } from "../../lib/chat/message-normalizer.ts";
 import {
   storedChatOutboxScopeKey,

@@ -1,5 +1,5 @@
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeAll, describe, expect, it } from "vitest";
 import { forceFullGc } from "../test-utils/retention.js";
 import {

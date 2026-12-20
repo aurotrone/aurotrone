@@ -14,7 +14,7 @@ and config; Particle-specific values are below.
 | Property        | Value                                    |
 | --------------- | ---------------------------------------- |
 | Provider id     | `particle`                               |
-| Package         | `@o/particle-provider`            |
+| Package         | `@aurotrone/particle-provider`            |
 | Auth env var    | `PARTICLE_API_KEY`                       |
 | Onboarding flag | `--auth-choice particle-api-key`         |
 | Direct CLI flag | `--particle-api-key <key>`               |

@@ -1,7 +1,7 @@
 import { types as utilTypes } from "node:util";
-import { stableStringify } from "@o/normalization-core";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { isRecord as isJsonObject } from "@o/normalization-core/record-coerce";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { isRecord as isJsonObject } from "@aurotrone/normalization-core/record-coerce";
 import { SCHEMA_MAP_KEYS } from "./schema-walk.js";
 import {
   MAX_TOOL_SCHEMA_DEPTH,

@@ -1,4 +1,4 @@
-import type { UiCommandParams } from "@o/gateway-protocol";
+import type { UiCommandParams } from "@aurotrone/gateway-protocol";
 import {
   KEYBOARD_SHORTCUT_COMBOS,
   matchesShortcutCombo,

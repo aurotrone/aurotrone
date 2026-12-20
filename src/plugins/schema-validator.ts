@@ -4,11 +4,11 @@ import {
   prepareJsonSchemaFormats,
   type JsonSchemaRefinement,
   type TypeBoxValidationError,
-} from "@o/normalization-core/json-schema";
-import { createJsonSchemaValidator } from "@o/normalization-core/json-schema-validator";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { err as resultError, ok, type Result } from "@o/normalization-core/result";
-import { readNonBlankString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/json-schema";
+import { createJsonSchemaValidator } from "@aurotrone/normalization-core/json-schema-validator";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { err as resultError, ok, type Result } from "@aurotrone/normalization-core/result";
+import { readNonBlankString } from "@aurotrone/normalization-core/string-coerce";
 import { Format } from "typebox/format";
 import {
   Check,

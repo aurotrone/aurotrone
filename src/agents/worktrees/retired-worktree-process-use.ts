@@ -1,8 +1,8 @@
 import type { Stats } from "node:fs";
 import fs, { type FileHandle } from "node:fs/promises";
 import path from "node:path";
-import { isPathInside } from "@o/fs-safe/path";
-import { decodeMountInfoPath } from "@o/normalization-core/mountinfo-path";
+import { isPathInside } from "@aurotrone/fs-safe/path";
+import { decodeMountInfoPath } from "@aurotrone/normalization-core/mountinfo-path";
 import { hasErrnoCode, ignoreMissingPath, isMissingPathError } from "../../infra/errno.js";
 import { RetiredCheckoutInUseError } from "./removal-errors.js";
 

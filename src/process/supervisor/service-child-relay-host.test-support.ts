@@ -1,6 +1,6 @@
 import type { ChildProcess } from "node:child_process";
 import { Duplex, PassThrough, type DuplexOptions } from "node:stream";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { vi } from "vitest";
 import { createStubChild, firstMockArg } from "./adapters/child.test-support.js";
 import {

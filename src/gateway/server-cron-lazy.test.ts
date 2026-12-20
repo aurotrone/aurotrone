@@ -89,7 +89,7 @@ describe("createLazyGatewayCronState", () => {
     expect(buildGatewayCronService).not.toHaveBeenCalled();
     expect(lazy.cron.getJob("demo")).toBeUndefined();
     expect(lazy.cron.getLoadedJobs()).toBeUndefined();
-    const lineage = { clawId: "claw", rootPub: "root" };
+    const lineage = { auroId: "auro", rootPub: "root" };
     expect(lazy.cron.AurotroneIdResetImpact?.(lineage)).toBeNull();
     expect(buildGatewayCronService).not.toHaveBeenCalled();
     try {

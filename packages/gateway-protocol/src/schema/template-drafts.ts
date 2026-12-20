@@ -101,7 +101,7 @@ export type TemplateDraftReviewItem = {
   detail: string;
   included: boolean;
   requirement?:
-    | { source: "clawhub"; ref: string; version: string }
+    | { source: "aurohub"; ref: string; version: string }
     | { source: "bundled"; path: string };
   automation?: {
     message: string;

@@ -1,4 +1,4 @@
-import { isCrablineServerChannel, AUROTRONE_CRABLINE_DEFAULT_CHANNEL } from "@o/crabline";
+import { isCrablineServerChannel, AUROTRONE_CRABLINE_DEFAULT_CHANNEL } from "@aurotrone/crabline";
 import { listLiveTransportQaAdapterFactories } from "./live-transports/cli.js";
 import { qaTransportSupportsModuleFlows } from "./qa-transport-registry.js";
 import type { QaScorecardChannelDriver } from "./scorecard-taxonomy.js";

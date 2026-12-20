@@ -89,7 +89,7 @@ Run `aurotrone infer web providers` to see providers on this host.
 | Provider id      | Plugin                                      | Availability                                                     |
 | ---------------- | ------------------------------------------- | ---------------------------------------------------------------- |
 | `brave`          | [brave](/plugins/reference/brave)           | [Install separately](/plugins/reference/brave#distribution)      |
-| `clawrouter`     | [clawrouter](/plugins/reference/clawrouter) | Included in Aurotrone                                             |
+| `aurorouter`     | [aurorouter](/plugins/reference/aurorouter) | Included in Aurotrone                                             |
 | `codex`          | [codex](/plugins/reference/codex)           | [Install separately](/plugins/reference/codex#distribution)      |
 | `deepseek`       | [deepseek](/plugins/reference/deepseek)     | [Install separately](/plugins/reference/deepseek#distribution)   |
 | `duckduckgo`     | [duckduckgo](/plugins/reference/duckduckgo) | [Install separately](/plugins/reference/duckduckgo#distribution) |

@@ -5,7 +5,7 @@ import { parseArgs, stripVTControlCharacters } from "node:util";
 import {
   collectNestedErrorCandidates,
   extractErrorCodeOrErrno,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import { requireExactTestResults } from "./lib/ios-test-results.mjs";
 import { parseReleaseVersion } from "./lib/release-version.mjs";
 

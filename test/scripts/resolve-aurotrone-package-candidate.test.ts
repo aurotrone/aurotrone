@@ -8,8 +8,8 @@ import { Socket } from "node:net";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
-import { toErrorObject as toLintErrorObject } from "@o/normalization-core/error-coercion";
-import { MAX_TIMER_TIMEOUT_MS } from "@o/normalization-core/number-coercion";
+import { toErrorObject as toLintErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import { MAX_TIMER_TIMEOUT_MS } from "@aurotrone/normalization-core/number-coercion";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanPackedOTarballs } from "../../scripts/lib/packed-o-tarballs.mts";
 import { resolveNpmRunner } from "../../scripts/npm-runner.mts";
@@ -1232,7 +1232,7 @@ printf '[{"filename":"o-%s.tgz"}]\\n' "$version"
           "--plugin-registry-output-dir",
           fixture.registryDir,
           "--required-plugin-packages-json",
-          '["@o/codex"]',
+          '["@aurotrone/codex"]',
         ]),
       ).rejects.toThrow(
         `artifact packageSourceSha ${metadataSha} does not match package build-info commit ${buildInfoSha}`,
@@ -1287,7 +1287,7 @@ printf '[{"filename":"o-%s.tgz"}]\\n' "$version"
           "--plugin-registry-output-dir",
           fixture.registryDir,
           "--required-plugin-packages-json",
-          '["@o/codex"]',
+          '["@aurotrone/codex"]',
         ]),
       ).rejects.toThrow(
         "source=artifact requires a valid package build-info commit for prerelease plugin registry creation",
@@ -1347,7 +1347,7 @@ esac
             "--plugin-registry-output-dir",
             fixture.registryDir,
             "--required-plugin-packages-json",
-            '["@o/codex"]',
+            '["@aurotrone/codex"]',
           ]),
         ).rejects.toThrow(
           `package_ref ${sourceSha} resolved to ${sourceSha}, which is not reachable from an Aurotrone branch or release tag`,

@@ -225,7 +225,7 @@ it("projects only durable profiles and configured agents as effective owners", a
     [profileActor("profile:channel:opaque"), "profile:channel:opaque"],
     [{ type: "agent", id: "research" }, "research"],
     [{ type: "human", source: "channel", id: "discord:channel:123" }],
-    [{ type: "agent", id: "agent:roboclaw:discord:channel:456" }],
+    [{ type: "agent", id: "agent:roboauro:discord:channel:456" }],
     [{ type: "system", id: "system-import" }],
     [profileActor("profile-ada"), undefined, { actor: { type: "human", id: "slack:channel:789" } }],
   ];

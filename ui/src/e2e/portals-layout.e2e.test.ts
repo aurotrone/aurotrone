@@ -1,4 +1,4 @@
-import type { PortalSummary } from "@o/gateway-protocol";
+import type { PortalSummary } from "@aurotrone/gateway-protocol";
 import { expect, it } from "vitest";
 import { evaluateControlUiContext } from "../test-helpers/control-ui-e2e-context.ts";
 import {

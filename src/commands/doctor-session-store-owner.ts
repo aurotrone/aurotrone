@@ -1,5 +1,5 @@
-import { isValidAgentId, normalizeAgentId } from "@o/normalization-core/agent-id";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isValidAgentId, normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import JSON5 from "json5";
 import { listAgentIds } from "../agents/agent-scope-config.js";
 import { formatCliCommand } from "../cli/command-format.js";

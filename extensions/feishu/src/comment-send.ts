@@ -1,4 +1,4 @@
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { resolveFeishuAccount } from "./accounts.js";
 import { createFeishuClient } from "./client.js";
 import { cleanupAmbientCommentTypingReaction } from "./comment-reaction.js";
@@ -6,7 +6,7 @@ import { parseFeishuCommentTarget } from "./comment-target.js";
 import { deliverCommentThreadText } from "./drive.js";
 
 export async function sendCommentThreadReply(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   to: string;
   text: string;
   replyId?: string;

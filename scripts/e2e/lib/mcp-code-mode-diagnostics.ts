@@ -1,5 +1,5 @@
 import { open } from "node:fs/promises";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 const MAX_LOG_BYTES = 8 * 1024 * 1024;
 const MAX_RECORDS = 256;

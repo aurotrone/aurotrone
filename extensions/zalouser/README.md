@@ -1,4 +1,4 @@
-# @o/zalouser
+# @aurotrone/zalouser
 
 Aurotrone extension for Zalo Personal Account messaging via native `zca-js` integration.
 
@@ -24,7 +24,7 @@ No external `zca`, `openzca`, or `zca-cli` binary is required.
 ### Option A: npm
 
 ```bash
-aurotrone plugins install @o/zalouser
+aurotrone plugins install @aurotrone/zalouser
 ```
 
 ### Option B: local source checkout

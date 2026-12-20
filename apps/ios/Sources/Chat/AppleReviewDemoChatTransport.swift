@@ -65,7 +65,7 @@ struct LocalChatFixture {
         sessionKey: "main",
         defaultAgentID: "main",
         sessionIDPrefix: "screenshot-fixture",
-        displayName: "Molty",
+        displayName: "Auro",
         subject: "Mobile command center",
         modelProvider: "openai",
         modelID: "gpt-5.6-sol",
@@ -96,7 +96,7 @@ struct LocalChatFixture {
         agents: [
             AgentSummary(
                 id: "main",
-                name: "Molty",
+                name: "Auro",
                 identity: ["emoji": AnyCodable("M")],
                 workspace: "Aurotrone",
                 workspacegit: false,
@@ -279,8 +279,8 @@ struct LocalFixtureChatTransport: OChatGoalTransport, OChildStopTransport, ChatP
             {"models":[
               {"id":"claude-sonnet-4","name":"Claude Sonnet 4","provider":"claude-cli","available":true},
               {"id":"claude-sonnet-4","name":"Claude Sonnet 4","provider":"anthropic","available":true},
-              {"id":"openai/gpt-4.1","name":"GPT-4.1","provider":"clawrouter","available":true},
-              {"id":"anthropic/claude-sonnet-4","name":"Claude Sonnet 4","provider":"clawrouter","available":true}
+              {"id":"openai/gpt-4.1","name":"GPT-4.1","provider":"aurorouter","available":true},
+              {"id":"anthropic/claude-sonnet-4","name":"Claude Sonnet 4","provider":"aurorouter","available":true}
             ]}
             """#.utf8))
         }
@@ -679,21 +679,21 @@ actor LocalFixtureChatStore {
             historyWireMessages = clockMedia
         }
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--o-clawhub-fixture") {
+        if ProcessInfo.processInfo.arguments.contains("--o-aurohub-fixture") {
             historyWireMessages = try JSONDecoder().decode([AnyCodable].self, from: Data(#"""
             [{"role":"user","__o":{"id":"plugin-question"},
               "content":[{"type":"text","text":"Which plugins could help with our release?"}]},
              {"role":"assistant","__o":{"id":"plugin-reply"},"content":[
              {"type":"text","text":"These three plugins can help:"},
-             {"type":"clawhub","kind":"plugin","id":"ch_github","name":"GitHub","official":true,"installed":false},
-             {"type":"clawhub","kind":"plugin","id":"ch_notes","name":"Release Notes",
+             {"type":"aurohub","kind":"plugin","id":"ch_github","name":"GitHub","official":true,"installed":false},
+             {"type":"aurohub","kind":"plugin","id":"ch_notes","name":"Release Notes",
               "official":false,"installed":false},
-             {"type":"clawhub","kind":"plugin","id":"ch_slack","name":"Slack","official":true,"installed":true}]}]
+             {"type":"aurohub","kind":"plugin","id":"ch_slack","name":"Slack","official":true,"installed":true}]}]
             """#.utf8))
-            if ProcessInfo.processInfo.arguments.contains("--o-clawhub-cards-only") {
+            if ProcessInfo.processInfo.arguments.contains("--o-aurohub-cards-only") {
                 historyWireMessages = try JSONDecoder().decode([AnyCodable].self, from: Data(#"""
                 [{"role":"assistant","__o":{"id":"plugin-cards-only"},"content":[
-                 {"type":"clawhub","kind":"plugin","id":"ch_github","name":"GitHub"}]}]
+                 {"type":"aurohub","kind":"plugin","id":"ch_github","name":"GitHub"}]}]
                 """#.utf8))
             }
         }
@@ -1204,7 +1204,7 @@ actor LocalFixtureChatStore {
         }
         if ProcessInfo.processInfo.arguments.contains("--o-reaction-people-fixture") {
             if message.transcriptMessageID == "screenshot-fixture-seed-0" {
-                return [.init(emoji: "👍", count: 2, identities: [casey, .init(id: "agent:main", label: "Molty")])]
+                return [.init(emoji: "👍", count: 2, identities: [casey, .init(id: "agent:main", label: "Auro")])]
             }
             // Casey used both emoji on the other reply.
             return [
@@ -1251,7 +1251,7 @@ actor LocalFixtureChatStore {
 
                     - [lisbon-trip/itinerary#4182](https://github.com/lisbon-trip/itinerary/pull/4182) \
                     is waiting on its last checks.
-                    - https://github.com/o/o/pull/210796 is merged and names why a \
+                    - https://github.com/aurotrone/aurotrone/pull/210796 is merged and names why a \
                     result marker is invalid.
                     """,
                     timestamp: now - 30000,

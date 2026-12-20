@@ -1,4 +1,4 @@
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
 import { streamSimple, resolveOpenAIRequestReasoning, type Model } from "o/plugin-sdk/llm";
 import { capturePluginRegistration } from "o/plugin-sdk/plugin-test-runtime";
 import { buildManifestModelProviderConfig } from "o/plugin-sdk/provider-model-metadata";

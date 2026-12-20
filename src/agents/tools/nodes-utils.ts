@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { normalizeOptionalLowercaseString } from "@o/normalization-core/string-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { normalizeOptionalLowercaseString } from "@aurotrone/normalization-core/string-coerce";
 import { getAgentToolAssistantTurnId } from "../../../packages/agent-core/src/tool-execution-context.js";
 import { SYSTEM_RUN_EXECUTION_CONTEXT_CAPABILITY } from "../../../packages/gateway-protocol/src/system-run-execution-context.js";
 import type { GatewayNodesConfig } from "../../config/types.gateway.js";

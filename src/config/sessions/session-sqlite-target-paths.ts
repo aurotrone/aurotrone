@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { ignoreMissingPath } from "../../infra/errno.js";
 
 export const MULTI_STORE_PATH_SENTINEL = "(multiple)";

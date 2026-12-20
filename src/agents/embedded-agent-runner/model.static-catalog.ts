@@ -1,11 +1,11 @@
-import { normalizeResolvedPricing } from "@o/llm-core";
-import { canonicalModelKey } from "@o/model-catalog-core";
-import type { ModelCatalogRef as BundledStaticCatalogLookup } from "@o/model-catalog-core/model-catalog-refs";
-import type { NormalizedModelCatalogRow } from "@o/model-catalog-core/model-catalog-types";
+import { normalizeResolvedPricing } from "@aurotrone/llm-core";
+import { canonicalModelKey } from "@aurotrone/model-catalog-core";
+import type { ModelCatalogRef as BundledStaticCatalogLookup } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import type { NormalizedModelCatalogRow } from "@aurotrone/model-catalog-core/model-catalog-types";
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/provider-id";
 import {
   findConfiguredProviderModel,
   projectModelProviderConfig,

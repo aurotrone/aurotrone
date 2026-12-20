@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 const LEGACY_OAUTH_REF_SOURCE = "o-credentials";
 export const LEGACY_OAUTH_REF_PROVIDER = "openai-codex";

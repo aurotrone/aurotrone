@@ -1,4 +1,4 @@
-import { stableStringify } from "@o/normalization-core";
+import { stableStringify } from "@aurotrone/normalization-core";
 import { redactConfigObject } from "../../config/redact-snapshot.js";
 import type { OConfig } from "../../config/types.o.js";
 import { sha256Hex } from "../../infra/crypto-digest.js";

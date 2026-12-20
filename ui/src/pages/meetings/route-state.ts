@@ -1,4 +1,4 @@
-import type { TranscriptsListParams } from "@o/gateway-protocol";
+import type { TranscriptsListParams } from "@aurotrone/gateway-protocol";
 
 export const TRANSCRIPT_PAGE_SIZE = 50;
 export const TRANSCRIPT_QUERY_LIMIT = 256;

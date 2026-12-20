@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
 import JSON5 from "json5";
 import { applyImplicitAgentRosterDefaults } from "../../config/implicit-agent-roster.js";
 import type {

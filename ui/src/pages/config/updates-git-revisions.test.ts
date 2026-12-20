@@ -30,7 +30,7 @@ it("renders bounded dev commit details only when supplied", () => {
             status: "behind",
             currentSha: "a".repeat(40),
             upstreamSha: "b".repeat(40),
-            repositoryUrl: "https://github.com/o/o",
+            repositoryUrl: "https://github.com/aurotrone/aurotrone",
             commitsBehind: 2,
           },
         },
@@ -65,14 +65,14 @@ it("renders bounded dev commit details only when supplied", () => {
   expect(now().querySelector(".updates-event__title")?.textContent).toBe("2 new commits on main");
   const compare = () => now().querySelector<HTMLAnchorElement>("a[target='_blank']")?.href;
   expect(compare()).toBe(
-    `https://github.com/o/o/compare/${"a".repeat(40)}...${"b".repeat(40)}`,
+    `https://github.com/aurotrone/aurotrone/compare/${"a".repeat(40)}...${"b".repeat(40)}`,
   );
 
   const refreshedGit = {
     status: "behind" as const,
     currentSha: "a".repeat(40),
     upstreamSha: "c".repeat(40),
-    repositoryUrl: "https://github.com/o/o",
+    repositoryUrl: "https://github.com/aurotrone/aurotrone",
     commitsBehind: 2,
   };
   mountUpdates(
@@ -89,7 +89,7 @@ it("renders bounded dev commit details only when supplied", () => {
   );
   expect(commits()).toBeNull();
   expect(compare()).toBe(
-    `https://github.com/o/o/compare/${"a".repeat(40)}...${"c".repeat(40)}`,
+    `https://github.com/aurotrone/aurotrone/compare/${"a".repeat(40)}...${"c".repeat(40)}`,
   );
 
   mountUpdates(createProps());

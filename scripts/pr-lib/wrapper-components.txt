@@ -37,7 +37,7 @@ packages/gateway-protocol/package.json
 packages/gateway-protocol/src/canvas-limits.ts
 packages/gateway-protocol/src/capability-consent-error-details.ts
 packages/gateway-protocol/src/client-info.ts
-packages/gateway-protocol/src/clawhub-trust-error-details.ts
+packages/gateway-protocol/src/aurohub-trust-error-details.ts
 packages/gateway-protocol/src/failover-reasons.ts
 packages/gateway-protocol/src/gateway-error-codes.ts
 packages/gateway-protocol/src/gateway-error-details.ts
@@ -1100,8 +1100,8 @@ src/infra/bun-sqlite-close-probe.worker.ts
 src/infra/bun-sqlite-library-probe.generated.ts
 src/infra/bun-sqlite-library-probe.ts
 src/infra/bun-sqlite-library.ts
-src/infra/clawhub-integrity.ts
-src/infra/clawhub-spec.ts
+src/infra/aurohub-integrity.ts
+src/infra/aurohub-spec.ts
 src/infra/cli-root-options.ts
 src/infra/command-carriers.ts
 src/infra/config-dir.ts
@@ -1737,7 +1737,7 @@ src/plugins/capability-summary.ts
 src/plugins/channel-catalog-registry.ts
 src/plugins/channel-presence-policy.ts
 src/plugins/channel-startup-policy.ts
-src/plugins/clawhub-error-codes.ts
+src/plugins/aurohub-error-codes.ts
 src/plugins/command-execution-lock.ts
 src/plugins/compat/activation-hint-records.ts
 src/plugins/compat/agent-harness-records.ts
@@ -2852,7 +2852,7 @@ packages/gateway-protocol/src/schema/agents-models-skills.ts
 packages/gateway-protocol/src/schema/background-preferences.ts
 packages/gateway-protocol/src/schema/board.ts
 packages/gateway-protocol/src/schema/canvas.ts
-packages/gateway-protocol/src/schema/clawhub-listing.ts
+packages/gateway-protocol/src/schema/aurohub-listing.ts
 packages/gateway-protocol/src/schema/environments-session-exec.ts
 packages/gateway-protocol/src/schema/environments-session.ts
 packages/gateway-protocol/src/schema/environments.ts

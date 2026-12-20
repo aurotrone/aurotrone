@@ -13,7 +13,7 @@
     {
       "identity" : "commander",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/steipete/Commander.git",
+      "location" : "https://github.com/aurotrone/Commander.git",
       "state" : {
         "revision" : "3f5a3cb1f19ce7ca79fdc2111a09dfb3da200c1c",
         "version" : "0.3.0"
@@ -22,7 +22,7 @@
     {
       "identity" : "elevenlabskit",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/steipete/ElevenLabsKit",
+      "location" : "https://github.com/aurotrone/ElevenLabsKit",
       "state" : {
         "revision" : "a1dd671d0e382d5aa869334f00f74ee22afc978a",
         "version" : "0.1.3"

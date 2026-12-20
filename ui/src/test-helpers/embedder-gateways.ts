@@ -5,7 +5,7 @@ export const embedderSnapshot: NativeGatewaysSnapshot = {
   gateways: [
     {
       id: "personal",
-      name: "My Claw",
+      name: "My Auro",
       kind: "remote",
       isPrimary: true,
       canPromote: false,

@@ -23,7 +23,7 @@ import { createDeferredCore } from "../../shared/deferred.js";
 import { GatewayClientRegistry } from "../server/client-registry.js";
 import type { GatewayWsClient } from "../server/ws-types.js";
 import { applyMailboxMessage } from "./mailbox-reader.js";
-import { linkedClaw, ownerInvite, redemptionMail, serviceFor } from "./o-id.test-support.js";
+import { linkedAuro, ownerInvite, redemptionMail, serviceFor } from "./o-id.test-support.js";
 import { startOIdPeopleEvents } from "./people-events.js";
 
 function client(connId: string, peerKey?: string, scopes = ["operator.admin"]): GatewayWsClient {
@@ -35,11 +35,11 @@ function client(connId: string, peerKey?: string, scopes = ["operator.admin"]): 
 }
 
 async function fixture() {
-  const claw = await linkedClaw();
-  const { service, effects, log } = serviceFor(claw.authority);
+  const auro = await linkedAuro();
+  const { service, effects, log } = serviceFor(auro.authority);
   await service.linkStatus();
   const local = client("local");
-  const owner = client("owner", claw.w1);
+  const owner = client("owner", auro.w1);
   const clients = new GatewayClientRegistry([local, owner]);
   let receipt = createDeferredCore<{ event: string; payload: unknown; ids: string[] }>();
   const broadcast = vi.fn((event: string, payload: unknown, ids: ReadonlySet<string>) => {
@@ -56,7 +56,7 @@ async function fixture() {
     await service.stop();
   });
   return {
-    claw,
+    auro,
     service,
     effects,
     clients,
@@ -75,12 +75,12 @@ afterEach(() => vi.useRealTimers());
 describe("Aurotrone ID People invalidations", () => {
   it("delivers connection/run changes only to current admin owners, never members or LAN readers", async () => {
     const h = await fixture();
-    const invite = await ownerInvite(h.claw, { email: "member@example.test" });
+    const invite = await ownerInvite(h.auro, { email: "member@example.test" });
     const registered = h.next();
     await h.service.registerInvite("tunnel", { cap: invite.cap, proofKey: invite.proofKey });
     expect((await registered).payload).toEqual({});
     const mail = await redemptionMail({
-      clawId: h.claw.clawId,
+      auroId: h.auro.auroId,
       inviteId: invite.inviteId,
       proofKey: invite.proofKey,
       accountId: "member",
@@ -88,15 +88,15 @@ describe("Aurotrone ID People invalidations", () => {
     });
     const requested = h.next();
     await applyMailboxMessage(mail.message, {
-      submit: (statement) => h.claw.authority.submit(statement, "mailbox"),
-      redeem: (redemption, sender) => h.claw.authority.redeem(redemption, sender),
-      redeemNode: (redemption) => h.claw.authority.redeemNode(redemption),
+      submit: (statement) => h.auro.authority.submit(statement, "mailbox"),
+      redeem: (redemption, sender) => h.auro.authority.redeem(redemption, sender),
+      redeemNode: (redemption) => h.auro.authority.redeemNode(redemption),
     });
     await requested;
     const admitted = h.next();
     await h.service.submitStatement(
       "tunnel",
-      await h.claw.sign({
+      await h.auro.sign({
         op: "add",
         account_id: "member",
         role: "operator",
@@ -127,22 +127,22 @@ describe("Aurotrone ID People invalidations", () => {
     const disconnected = h.next();
     h.clients.delete(member);
     expect((await disconnected).ids).toEqual(["local", "owner"]);
-    const prepared = await h.service.prepareOwnerClientCheck("tunnel", h.claw.w1);
+    const prepared = await h.service.prepareOwnerClientCheck("tunnel", h.auro.w1);
     const removal = await signStatement(
       "Revocation",
       {
-        claw_id: h.claw.clawId,
+        auro_id: h.auro.auroId,
         seq: 1,
-        target_fp: await fingerprint(h.claw.cert.body.device_pub),
+        target_fp: await fingerprint(h.auro.cert.body.device_pub),
         target_kind: "owner_device",
         reason: "lost",
         root_epoch: ROOT_EPOCH,
         issued_at: Math.floor(Date.now() / 1000),
       },
-      h.claw.root,
+      h.auro.root,
     );
     const changed = h.next();
-    await h.claw.authority.submit(removal, "local_operator");
+    await h.auro.authority.submit(removal, "local_operator");
     expect(prepared()).toBe(false);
     expect((await changed).ids).toEqual(["local"]);
   });
@@ -185,7 +185,7 @@ describe("Aurotrone ID People invalidations", () => {
   it("publishes every invite decision and removal after commit, before slow removal effects", async () => {
     const h = await fixture();
     const create = async () => {
-      const invite = await ownerInvite(h.claw, { email: "member@example.test" });
+      const invite = await ownerInvite(h.auro, { email: "member@example.test" });
       const changed = h.next();
       await h.service.registerInvite("tunnel", { cap: invite.cap, proofKey: invite.proofKey });
       await changed;
@@ -193,7 +193,7 @@ describe("Aurotrone ID People invalidations", () => {
         (await h.service.linkStatus()).invites?.some((item) => item.inviteId === invite.inviteId),
       ).toBe(true);
       const mail = await redemptionMail({
-        clawId: h.claw.clawId,
+        auroId: h.auro.auroId,
         inviteId: invite.inviteId,
         proofKey: invite.proofKey,
         accountId: "member",
@@ -201,9 +201,9 @@ describe("Aurotrone ID People invalidations", () => {
       });
       const requested = h.next();
       await applyMailboxMessage(mail.message, {
-        submit: (statement) => h.claw.authority.submit(statement, "mailbox"),
-        redeem: (redemption, sender) => h.claw.authority.redeem(redemption, sender),
-        redeemNode: (redemption) => h.claw.authority.redeemNode(redemption),
+        submit: (statement) => h.auro.authority.submit(statement, "mailbox"),
+        redeem: (redemption, sender) => h.auro.authority.redeem(redemption, sender),
+        redeemNode: (redemption) => h.auro.authority.redeemNode(redemption),
       });
       await requested;
       return { invite, mail };
@@ -212,7 +212,7 @@ describe("Aurotrone ID People invalidations", () => {
     const denied = h.next();
     await h.service.submitStatement(
       "tunnel",
-      await h.claw.sign({ op: "deny_invite", invite_id: first.invite.inviteId }),
+      await h.auro.sign({ op: "deny_invite", invite_id: first.invite.inviteId }),
     );
     await denied;
     expect((await h.service.linkStatus()).invites?.[0]?.status).toBe("denied");
@@ -220,7 +220,7 @@ describe("Aurotrone ID People invalidations", () => {
     const approved = h.next();
     await h.service.submitStatement(
       "tunnel",
-      await h.claw.sign({
+      await h.auro.sign({
         op: "add",
         account_id: "member",
         role: "operator",
@@ -232,7 +232,7 @@ describe("Aurotrone ID People invalidations", () => {
     expect((await h.service.linkStatus()).members).toHaveLength(1);
     const stopped = createDeferredCore<number>();
     vi.mocked(h.effects.cancelRuns!).mockReturnValue(stopped.promise);
-    const removal = await h.claw.sign({ op: "remove", account_id: "member" });
+    const removal = await h.auro.sign({ op: "remove", account_id: "member" });
     const removed = h.next();
     const removing = h.service.submitStatement("tunnel", removal);
     await removed;
@@ -247,7 +247,7 @@ describe("Aurotrone ID People invalidations", () => {
       now: Date.UTC(2026, 10, 1),
     });
     const h = await fixture();
-    const invite = await ownerInvite(h.claw, { email: "member@example.test", expiresIn: 60 });
+    const invite = await ownerInvite(h.auro, { email: "member@example.test", expiresIn: 60 });
     const registered = h.next();
     await h.service.registerInvite("tunnel", { cap: invite.cap, proofKey: invite.proofKey });
     await registered;
@@ -255,7 +255,7 @@ describe("Aurotrone ID People invalidations", () => {
     await vi.advanceTimersByTimeAsync(60_000);
     await expired;
     expect((await h.service.linkStatus()).invites?.[0]?.status).toBe("expired");
-    const pendingInvite = await ownerInvite(h.claw, { email: "member@example.test" });
+    const pendingInvite = await ownerInvite(h.auro, { email: "member@example.test" });
     const pendingRegistered = h.next();
     await h.service.registerInvite("tunnel", {
       cap: pendingInvite.cap,
@@ -263,7 +263,7 @@ describe("Aurotrone ID People invalidations", () => {
     });
     await pendingRegistered;
     const mail = await redemptionMail({
-      clawId: h.claw.clawId,
+      auroId: h.auro.auroId,
       inviteId: pendingInvite.inviteId,
       proofKey: pendingInvite.proofKey,
       accountId: "member",
@@ -271,9 +271,9 @@ describe("Aurotrone ID People invalidations", () => {
     });
     const pendingRequested = h.next();
     await applyMailboxMessage(mail.message, {
-      submit: (statement) => h.claw.authority.submit(statement, "mailbox"),
-      redeem: (redemption, sender) => h.claw.authority.redeem(redemption, sender),
-      redeemNode: (redemption) => h.claw.authority.redeemNode(redemption),
+      submit: (statement) => h.auro.authority.submit(statement, "mailbox"),
+      redeem: (redemption, sender) => h.auro.authority.redeem(redemption, sender),
+      redeemNode: (redemption) => h.auro.authority.redeemNode(redemption),
     });
     await pendingRequested;
     const pendingExpired = h.next();
@@ -296,11 +296,11 @@ describe("Aurotrone ID People invalidations", () => {
         expires_at: issuedAt + 60,
         root_epoch: ROOT_EPOCH,
       },
-      h.claw.root,
+      h.auro.root,
     );
     const added = h.next();
-    await h.claw.authority.submit(
-      await h.claw.sign({ op: "add_owner_device", cert: expiring }, h.claw.root),
+    await h.auro.authority.submit(
+      await h.auro.sign({ op: "add_owner_device", cert: expiring }, h.auro.root),
       "local_operator",
     );
     await added;

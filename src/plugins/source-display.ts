@@ -1,5 +1,5 @@
 import path from "node:path";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { isPathInside } from "../infra/path-guards.js";
 import { shortenHomePath } from "../utils.js";
 import type { PluginRecord } from "./registry.js";

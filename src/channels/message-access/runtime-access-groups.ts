@@ -1,7 +1,7 @@
 import {
   normalizeStringEntries,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { parseAccessGroupAllowFromEntry } from "../allow-from.js";
 import type { ResolveChannelMessageIngressParams } from "./runtime-types.js";
 import type {

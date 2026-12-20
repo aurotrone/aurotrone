@@ -10,7 +10,7 @@ import { getRuntimeConfigWriteApplication } from "../config/runtime-write-applic
 import { loadSessionEntry, loadTranscriptEvents } from "../config/sessions/session-accessor.js";
 import { appendExactAssistantMessageToSessionTranscript } from "../config/sessions/transcript.js";
 import { emitAgentEvent } from "../infra/agent-events.js";
-import { MOLTY_IDENTITY } from "../shared/first-run-welcome.js";
+import { AURO_IDENTITY } from "../shared/first-run-welcome.js";
 import { agentsHandlers } from "./server-methods/agents.js";
 import * as chatSend from "./server-methods/chat-send-handler.js";
 import { setupSessionCreateTestHarness } from "./server.sessions.create.test-support.js";
@@ -71,14 +71,14 @@ test("fresh setup opens an empty saved welcome without dispatching or replaying"
     });
     expect(await rpcReq(ws, "agents.list", {})).toMatchObject({
       ok: true,
-      payload: { agents: [{ id: "main", name: "Molty", identity: { name: "Molty" } }] },
+      payload: { agents: [{ id: "main", name: "Auro", identity: { name: "Auro" } }] },
     });
     expect(await rpcReq(ws, "agent.identity.get", { agentId: "main" })).toMatchObject({
       ok: true,
-      payload: { name: "Molty", avatar: MOLTY_IDENTITY.avatar },
+      payload: { name: "Auro", avatar: AURO_IDENTITY.avatar },
     });
-    expect(MOLTY_IDENTITY.avatar).toBe(
-      `data:image/svg+xml;base64,${(await fs.readFile("apps/macos/Icon.icon/Assets/molty.svg")).toString("base64")}`,
+    expect(AURO_IDENTITY.avatar).toBe(
+      `data:image/svg+xml;base64,${(await fs.readFile("apps/macos/Icon.icon/Assets/auro.svg")).toString("base64")}`,
     );
     expect(dispatchInboundMessageMock).not.toHaveBeenCalled();
   } finally {
@@ -104,7 +104,7 @@ test("a name chosen during setup is kept and the welcome speaks as that agent", 
     const start = await rpcReq(ws, "o.setup.welcome.start", { sessionKey }, 30_000);
     expect(start.ok).toBe(false);
     expect(prompt).toContain("Hey, I’m Ada, your Aurotrone agent.");
-    expect(prompt).not.toContain("Molty");
+    expect(prompt).not.toContain("Auro");
     const history = await rpcReq<{ messages: Array<{ role: string }> }>(ws, "chat.history", {
       sessionKey,
     });
@@ -236,7 +236,7 @@ test("an avatar authored before setup survives naming the agent", async () => {
     });
     const written = await fs.readFile(identityPath, "utf8");
     expect(written).toContain("- **Avatar:** avatars/ada.png");
-    expect(written).toContain("- Name: Molty");
+    expect(written).toContain("- Name: Auro");
     expect(written).not.toContain("data:image");
   } finally {
     await closeGatewayTestWebSocket(ws);
@@ -248,7 +248,7 @@ test("matched cards persist in display history but not model content", async () 
   const { storePath } = await createSessionStoreDir();
   const { ws } = await openClient();
   const card = {
-    type: "clawhub",
+    type: "aurohub",
     kind: "plugin",
     name: "Granola",
     id: "ch_QG9wZW5jbGF3L2dyYW5vbGE",
@@ -308,7 +308,7 @@ test("matched cards persist in display history but not model content", async () 
       ]),
     );
     expect(prompt).not.toMatch(/Granola|ch_QG9w/i);
-    expect(prompt).toContain("Hey, I’m Molty, your Aurotrone agent.");
+    expect(prompt).toContain("Hey, I’m Auro, your Aurotrone agent.");
     const display = [
       {
         type: "text",

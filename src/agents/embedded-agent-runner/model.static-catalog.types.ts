@@ -1,4 +1,4 @@
-import type { NormalizedModelCatalogRow } from "@o/model-catalog-core/model-catalog-types";
+import type { NormalizedModelCatalogRow } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { planManifestModelCatalogRows } from "../../model-catalog/manifest-planner.js";
 
 export type BundledStaticCatalogState = {

@@ -1,4 +1,4 @@
-import type { ModelInferenceCapabilities } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelInferenceCapabilities } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { z } from "zod";
 import type { ModelDataMediaInputConfig } from "../../packages/llm-core/src/model-data.js";
 import type { RawModelCostConfig } from "../llm/types.js";

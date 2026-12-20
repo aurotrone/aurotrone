@@ -1,4 +1,4 @@
-import { parseAgentSessionKeyParts } from "@o/session-url-contract";
+import { parseAgentSessionKeyParts } from "@aurotrone/session-url-contract";
 import type { SessionUsageTimeSeries } from "../../../../src/shared/session-usage-timeseries-types.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { ApplicationContext } from "../../app/context.ts";

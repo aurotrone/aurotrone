@@ -112,7 +112,7 @@ function recordCommand(tool, cwd, rawCommandArgs, configuration) {
   let commandArgs = rawCommandArgs;
   const envProbe = options.performance
     ? JSON.stringify({
-        token: Boolean(process.env.CLAWGRIT_REPORTS_APP_TOKEN),
+        token: Boolean(process.env.AUROGRIT_REPORTS_APP_TOKEN),
         auth: Boolean(process.env.GIT_CONFIG_VALUE_1),
         hooks: process.env.GIT_CONFIG_VALUE_0 ?? null,
         prompt: process.env.GIT_TERMINAL_PROMPT ?? null,
@@ -776,7 +776,7 @@ async function command() {
     if (
       linux &&
       directory !== path.join(workspace, ".ci-harness") &&
-      ["linux-node", "clawhub", "android"].includes(kind)
+      ["linux-node", "aurohub", "android"].includes(kind)
     ) {
       if (fs.readdirSync(directory).length !== 0) {
         throw new Error("Previous checkout survived workspace deletion");
@@ -1449,7 +1449,7 @@ async function supervise() {
             ...masks,
             options.env.CONTENTS_TOKEN,
             options.env.GH_TOKEN,
-            options.env.CLAWGRIT_REPORTS_APP_TOKEN,
+            options.env.AUROGRIT_REPORTS_APP_TOKEN,
           ]) {
             if (value) {
               report.output = report.output.replaceAll(value, "[redacted]");

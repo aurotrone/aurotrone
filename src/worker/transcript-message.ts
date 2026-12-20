@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core";
+import { asOptionalRecord } from "@aurotrone/normalization-core";
 import { Value } from "typebox/value";
 import type { AgentMessage } from "../../packages/agent-core/src/types.js";
 import {

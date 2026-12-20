@@ -12,7 +12,7 @@ export const STATEMENT_TYPES = [
   "RootReset",
   "NodeInviteCap",
   "NodeRedemption",
-  "ClawUnlink",
+  "AuroUnlink",
 ] as const;
 
 export type StatementType = (typeof STATEMENT_TYPES)[number];
@@ -45,7 +45,7 @@ export type OwnerDeviceCertBody = {
 };
 
 export type ServerBindingBody = {
-  claw_id: string;
+  auro_id: string;
   hostname: string;
   k_srv: IrohEndpointKey;
   k_gw: Ed25519PublicKey;
@@ -59,7 +59,7 @@ export type InviteAudience =
   | { kind: "email"; value: string };
 
 export type InviteCapBody = {
-  claw_id: string;
+  auro_id: string;
   invite_id: string;
   role: MemberRole;
   audience: InviteAudience;
@@ -113,7 +113,7 @@ export type MembershipTarget =
   | { op: "deny_invite"; invite_id: string };
 
 export type MembershipChangeBody = {
-  claw_id: string;
+  auro_id: string;
   seq: number;
   target: MembershipTarget;
   issued_at: UnixSeconds;
@@ -123,7 +123,7 @@ export const REVOCATION_KINDS = ["owner_device", "peer_key"] as const;
 export type RevocationKind = (typeof REVOCATION_KINDS)[number];
 
 export type RevocationBody = {
-  claw_id: string;
+  auro_id: string;
   seq: number;
   target_fp: KeyFingerprint;
   target_kind: RevocationKind;
@@ -142,7 +142,7 @@ export type ProtocolVersions = {
 };
 
 export type MembershipSnapshotBody = {
-  claw_id: string;
+  auro_id: string;
   seq: number;
   binding_seq: number;
   owner_devices: SnapshotOwnerDevice[];
@@ -155,7 +155,7 @@ export type MembershipSnapshotBody = {
 
 export type InviteRedemptionBody = {
   label: string;
-  claw_id: string;
+  auro_id: string;
   invite_id: string;
   account_id: string;
   device_pub: Ed25519PublicKey;
@@ -165,20 +165,20 @@ export type InviteRedemptionBody = {
 };
 
 export type RootResetBody = {
-  claw_id: string;
+  auro_id: string;
   new_root_pub: Ed25519PublicKey;
   binding_seq: number;
   issued_at: UnixSeconds;
 };
 
-export type ClawUnlinkBody = {
-  claw_id: string;
+export type AuroUnlinkBody = {
+  auro_id: string;
   binding_seq: number;
 };
 
 export type NodeInviteCapBody = Pick<
   InviteCapBody,
-  "claw_id" | "invite_id" | "label" | "created_at" | "expires_at" | "secret_hash"
+  "auro_id" | "invite_id" | "label" | "created_at" | "expires_at" | "secret_hash"
 >;
 
 export const MAX_NODE_DISPLAY_NAME = 128;
@@ -200,7 +200,7 @@ export type OwnerDeviceNode = {
 
 export type NodeRedemptionBody = {
   description: NodeDescription;
-  claw_id: string;
+  auro_id: string;
   invite_id: string;
   peer_key: IrohEndpointKey;
   proof: string;
@@ -218,7 +218,7 @@ export type StatementBodies = {
   RootReset: RootResetBody;
   NodeInviteCap: NodeInviteCapBody;
   NodeRedemption: NodeRedemptionBody;
-  ClawUnlink: ClawUnlinkBody;
+  AuroUnlink: AuroUnlinkBody;
 };
 
 export type SignedStatement<T extends StatementType = StatementType> = {

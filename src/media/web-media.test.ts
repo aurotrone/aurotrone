@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
-import { expectDefined } from "@o/normalization-core";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { createSolidPngBuffer, createTinyJpegBuffer } from "../../test/helpers/image-fixtures.js";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";

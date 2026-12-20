@@ -1,4 +1,4 @@
-import { sliceUtf16Safe, truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { sliceUtf16Safe, truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   EXEC_AUTO_REVIEW_DENIAL_GUIDANCE,
   formatExecAutoReviewAssessment,

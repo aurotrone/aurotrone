@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { OPluginCommandDefinition } from "o/plugin-sdk/core";
 import { describe, expect, it, vi } from "vitest";
 import type { OPluginApi } from "../api.js";

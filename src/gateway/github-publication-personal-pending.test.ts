@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { openOStateDatabase } from "../state/o-state-db.js";
 import * as stateWriter from "../state/o-state-worker-owner.js";

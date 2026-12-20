@@ -1,5 +1,5 @@
-import { asPositiveSafeInteger } from "@o/normalization-core/number-coercion";
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { asPositiveSafeInteger } from "@aurotrone/normalization-core/number-coercion";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import type { SessionStateReadOperations } from "../../sessions/session-state-events.read.worker-contract.js";
 
 function compactSessionStateEventPayload(

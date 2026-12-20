@@ -81,7 +81,7 @@ it("keeps admitted session ownership when transformed plugins import the native 
       envPrefix: [],
       clean: false,
       deps: {
-        alwaysBundle: (id) => id !== "@o/fs-safe" && !id.startsWith("@o/fs-safe/"),
+        alwaysBundle: (id) => id !== "@aurotrone/fs-safe" && !id.startsWith("@aurotrone/fs-safe/"),
       },
       platform: "node",
       format: "esm",
@@ -98,7 +98,7 @@ it("keeps admitted session ownership when transformed plugins import the native 
         import assert from "node:assert/strict";
         import path from "node:path";
         import { registerHooks } from "node:module";
-        import { withTimeout } from "@o/fs-safe/advanced";
+        import { withTimeout } from "@aurotrone/fs-safe/advanced";
         const root = ${JSON.stringify(root)};
         const deferredModules = new Set(${JSON.stringify([...deferredModules])});
         const unexpectedImports = [];

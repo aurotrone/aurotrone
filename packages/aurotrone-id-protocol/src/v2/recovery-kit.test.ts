@@ -10,15 +10,15 @@ import {
 const owner: ClientRecoveryContext = {
   role: "owner",
   accountId: "acct-a",
-  clawId: "claw-a",
+  auroId: "auro-a",
   generation: "g1",
   rootPin: "pin-a",
 };
 const member: ClientRecoveryContext = { ...owner, role: "member" };
 const ownerKit =
-  '{"accountId":"acct-a","checksum":"38C7oZhJRUdP85IQYSOX_7r-AbeUAgXGofvb7EXmY5M","clawId":"claw-a","generation":"g1","kind":"client-recovery","role":"owner","rootPin":"pin-a","secret":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8","v":2}';
+  '{"accountId":"acct-a","checksum":"38C7oZhJRUdP85IQYSOX_7r-AbeUAgXGofvb7EXmY5M","auroId":"auro-a","generation":"g1","kind":"client-recovery","role":"owner","rootPin":"pin-a","secret":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8","v":2}';
 const memberKit =
-  '{"accountId":"acct-a","checksum":"0yFBLOFfLWr_5hN5li8zuFMRL09wfR2Qa7N-4ZZ_Vm4","clawId":"claw-a","generation":"g1","kind":"client-recovery","role":"member","rootPin":"pin-a","secret":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8","v":2}';
+  '{"accountId":"acct-a","checksum":"0yFBLOFfLWr_5hN5li8zuFMRL09wfR2Qa7N-4ZZ_Vm4","auroId":"auro-a","generation":"g1","kind":"client-recovery","role":"member","rootPin":"pin-a","secret":"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8","v":2}';
 
 describe("v2 client recovery kits", () => {
   it.each([
@@ -61,7 +61,7 @@ describe("v2 client recovery kits", () => {
     for (const change of [
       owner,
       { accountId: "other" },
-      { clawId: "other" },
+      { auroId: "other" },
       { generation: "g2" },
       { rootPin: "other" },
     ]) {

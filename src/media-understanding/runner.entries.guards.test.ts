@@ -1,4 +1,4 @@
-import { ok } from "@o/normalization-core/result";
+import { ok } from "@aurotrone/normalization-core/result";
 import { afterEach, expect, it, vi } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { resolveProviderRequestHeaders } from "../agents/provider-request-config.js";

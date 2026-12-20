@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { getSessionBindingService } from "o/plugin-sdk/conversation-runtime";
 import { beforeAll, describe, expect, it, onTestFinished, vi } from "vitest";
 import {

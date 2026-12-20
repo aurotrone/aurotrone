@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { NATIVE_HISTORICAL_TOOL_CALL } from "@o/ai/provider-types";
-import { expectDefined } from "@o/normalization-core/expect";
+import { NATIVE_HISTORICAL_TOOL_CALL } from "@aurotrone/ai/provider-types";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ProviderMessage } from "../../../../packages/ai/src/provider-types.js";
 import { createDeferred } from "../../../../test/helpers/promise.js";

@@ -58,7 +58,7 @@ jobs:
         with:
           script: |
             const allowed = new Set(["admin", "maintain", "write"]);
-            if (context.actor === "clawsweeper[bot]" && /^[0-9a-f]{64}$/.test(process.env.REQUEST_ID ?? "")) {
+            if (context.actor === "aurosweeper[bot]" && /^[0-9a-f]{64}$/.test(process.env.REQUEST_ID ?? "")) {
               core.setOutput("authorized", "true");
               return;
             }

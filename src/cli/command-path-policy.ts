@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { getCommandPathWithRootOptions } from "./argv.js";
 import type { CliCommandPathPolicy, CliNetworkProxyPolicy } from "./command-catalog-types.js";
 import { cliCommandCatalog } from "./command-catalog.js";

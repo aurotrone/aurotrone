@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createSubscribedSessionHarness } from "o/plugin-sdk/agent-runtime-test-contracts";
 import { isChannelPartialDeliveryError } from "o/plugin-sdk/channel-inbound";
 import { createMessageReceiptFromOutboundResults } from "o/plugin-sdk/channel-outbound";

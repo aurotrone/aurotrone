@@ -1,6 +1,6 @@
 import { getHeapStatistics } from "node:v8";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
-import type { WorkerTaskControl } from "@o/worker-runtime/worker";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
+import type { WorkerTaskControl } from "@aurotrone/worker-runtime/worker";
 import {
   isSessionArchiveDecodeError,
   resolveSessionArchiveReadPathPrefix,

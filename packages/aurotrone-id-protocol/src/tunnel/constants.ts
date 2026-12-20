@@ -22,7 +22,7 @@ export const CONNECTION_CLOSE = {
   shutdown: 0,
   not_a_member: 1,
   revoked: 2,
-  claw_lost: 10,
+  auro_lost: 10,
 } as const;
 
 export const STREAM_RESET = {

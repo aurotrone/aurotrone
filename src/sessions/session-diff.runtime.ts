@@ -2,8 +2,8 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import nodePath from "node:path";
-import { readFileWindowFully } from "@o/fs-safe/advanced";
-import { root as openFsRoot, type Root } from "@o/fs-safe/root";
+import { readFileWindowFully } from "@aurotrone/fs-safe/advanced";
+import { root as openFsRoot, type Root } from "@aurotrone/fs-safe/root";
 import type {
   SessionDiffFile,
   SessionsDiffResult,

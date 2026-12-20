@@ -1,12 +1,12 @@
-import { resolveOpenAICompletionsCompat } from "@o/ai/internal/openai-completions-compat";
-import { extractToolSchemaModelCompat } from "@o/ai/internal/tool-schema";
+import { resolveOpenAICompletionsCompat } from "@aurotrone/ai/internal/openai-completions-compat";
+import { extractToolSchemaModelCompat } from "@aurotrone/ai/internal/tool-schema";
 import { normalizeModelTransportBaseUrl } from "../agents/model-compat-catalog.js";
 import { resolveProviderRequestCapabilities } from "../agents/provider-attribution.js";
 import { getModelProviderRequestRouteFacts } from "../agents/provider-request-config.js";
 import type { ModelCompatConfig } from "../config/zod-schema.model-compat.js";
 import type { Model } from "../llm/types.js";
 import type { PluginMetadataSnapshotOwnerMaps } from "./plugin-metadata-snapshot.types.js";
-export { resolveUnsupportedToolSchemaKeywords } from "@o/ai/internal/tool-schema";
+export { resolveUnsupportedToolSchemaKeywords } from "@aurotrone/ai/internal/tool-schema";
 
 export function extractModelCompat(
   modelOrCompat: { compat?: unknown } | ModelCompatConfig | undefined,

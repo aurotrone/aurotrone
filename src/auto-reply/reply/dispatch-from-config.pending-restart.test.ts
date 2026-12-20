@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { expect, it, onTestFinished, vi } from "vitest";
 import type { RequesterOrigin } from "../../agents/requester-origin.js";
 import { resolveRequesterToolPolicies } from "../../agents/requester-tool-policy.js";

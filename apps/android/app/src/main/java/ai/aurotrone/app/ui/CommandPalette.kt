@@ -10,17 +10,17 @@ import ai.o.app.i18n.nativeText
 import ai.o.app.i18n.resolveNativeText
 import ai.o.app.i18n.resolveNativeTextResource
 import ai.o.app.i18n.verbatimText
-import ai.o.app.ui.design.ClawAvatarMark
-import ai.o.app.ui.design.ClawEmptyState
-import ai.o.app.ui.design.ClawIconBadge
-import ai.o.app.ui.design.ClawIcons
-import ai.o.app.ui.design.ClawListItem
-import ai.o.app.ui.design.ClawListPanel
-import ai.o.app.ui.design.ClawPanel
-import ai.o.app.ui.design.ClawPlainIconButton
-import ai.o.app.ui.design.ClawScaffold
-import ai.o.app.ui.design.ClawTextField
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroAvatarMark
+import ai.o.app.ui.design.AuroEmptyState
+import ai.o.app.ui.design.AuroIconBadge
+import ai.o.app.ui.design.AuroIcons
+import ai.o.app.ui.design.AuroListItem
+import ai.o.app.ui.design.AuroListPanel
+import ai.o.app.ui.design.AuroPanel
+import ai.o.app.ui.design.AuroPlainIconButton
+import ai.o.app.ui.design.AuroScaffold
+import ai.o.app.ui.design.AuroTextField
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -95,8 +95,8 @@ internal fun CommandPalette(
         commandSessionMatches(title = title, query = normalizedQuery)
       }.take(5)
 
-  Surface(modifier = Modifier.fillMaxSize(), color = ClawTheme.colors.canvas, contentColor = ClawTheme.colors.text) {
-    ClawScaffold(contentPadding = PaddingValues(start = 20.dp, top = 14.dp, end = 20.dp, bottom = 20.dp)) {
+  Surface(modifier = Modifier.fillMaxSize(), color = AuroTheme.colors.canvas, contentColor = AuroTheme.colors.text) {
+    AuroScaffold(contentPadding = PaddingValues(start = 20.dp, top = 14.dp, end = 20.dp, bottom = 20.dp)) {
       LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item(key = "header") {
           Row(
@@ -104,23 +104,23 @@ internal fun CommandPalette(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(9.dp),
           ) {
-            ClawPlainIconButton(
+            AuroPlainIconButton(
               icon = Icons.AutoMirrored.Filled.ArrowBack,
               contentDescription = nativeString("Close search"),
               onClick = onDismiss,
             )
-            Text(text = nativeString("Search"), style = ClawTheme.type.title, color = ClawTheme.colors.text, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+            Text(text = nativeString("Search"), style = AuroTheme.type.title, color = AuroTheme.colors.text, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
             Box(
-              modifier = Modifier.size(ClawTheme.spacing.touchTarget),
+              modifier = Modifier.size(AuroTheme.spacing.touchTarget),
               contentAlignment = Alignment.Center,
             ) {
-              ClawAvatarMark(text = "OC")
+              AuroAvatarMark(text = "OC")
             }
           }
         }
 
         item(key = "query") {
-          ClawTextField(
+          AuroTextField(
             value = query,
             onValueChange = { query = it },
             placeholder = nativeString("Search Aurotrone"),
@@ -134,9 +134,9 @@ internal fun CommandPalette(
           }
           item(key = "actions") {
             if (actionRows.isEmpty()) {
-              ClawEmptyState(title = nativeString("No actions found"), body = nativeString("Try Chat, Voice, Threads, Providers, or Settings."))
+              AuroEmptyState(title = nativeString("No actions found"), body = nativeString("Try Chat, Voice, Threads, Providers, or Settings."))
             } else {
-              ClawListPanel(items = actionRows, contentPadding = commandListPadding) { row -> CommandActionRow(row = row, onOpen = onOpen) }
+              AuroListPanel(items = actionRows, contentPadding = commandListPadding) { row -> CommandActionRow(row = row, onOpen = onOpen) }
             }
           }
         }
@@ -147,15 +147,15 @@ internal fun CommandPalette(
 
         item(key = "threads") {
           if (sessionRows.isEmpty()) {
-            ClawPanel {
+            AuroPanel {
               Text(
                 text = if (isConnected) nativeString("No matching threads yet.") else nativeString("Connect the Gateway to search threads."),
-                style = ClawTheme.type.body,
-                color = ClawTheme.colors.textMuted,
+                style = AuroTheme.type.body,
+                color = AuroTheme.colors.textMuted,
               )
             }
           } else {
-            ClawListPanel(items = sessionRows, contentPadding = commandListPadding) { row ->
+            AuroListPanel(items = sessionRows, contentPadding = commandListPadding) { row ->
               CommandSessionListRow(row = row, onClick = { onOpenSession(row.key, row.ownerAgentId) })
             }
           }
@@ -194,11 +194,11 @@ internal fun commandItems(
     .map { action ->
       when (action) {
         CommandAction.Chat -> {
-          CommandItem(action, nativeText("Open Chat"), nativeText("Start or continue a conversation"), ClawIcons.Chat)
+          CommandItem(action, nativeText("Open Chat"), nativeText("Start or continue a conversation"), AuroIcons.Chat)
         }
 
         CommandAction.Voice -> {
-          CommandItem(action, nativeText("Start Voice"), nativeText("Talk or dictate with Aurotrone"), ClawIcons.Mic)
+          CommandItem(action, nativeText("Start Voice"), nativeText("Talk or dictate with Aurotrone"), AuroIcons.Mic)
         }
 
         CommandAction.Sessions -> {
@@ -255,13 +255,13 @@ private fun CommandActionRow(
 ) {
   val title = row.title.resolveNativeTextResource()
   val subtitle = row.subtitle.resolveNativeTextResource()
-  ClawListItem(
+  AuroListItem(
     title = title,
     subtitle = subtitle,
     modifier =
       Modifier
         .heightIn(min = 52.dp)
-        .clip(RoundedCornerShape(ClawTheme.radii.row))
+        .clip(RoundedCornerShape(AuroTheme.radii.row))
         .clickable(onClickLabel = commandActionAccessibilityDescription(row.action, title), onClick = { onOpen(row.action) })
         .padding(horizontal = 2.dp),
     leading = { CommandRowIcon(icon = row.icon) },
@@ -274,24 +274,24 @@ private fun CommandSessionListRow(
   row: ChatSessionEntry,
   onClick: () -> Unit,
 ) {
-  Surface(color = ClawTheme.colors.canvas, contentColor = ClawTheme.colors.text) {
+  Surface(color = AuroTheme.colors.canvas, contentColor = AuroTheme.colors.text) {
     Row(
       modifier =
         Modifier
           .fillMaxWidth()
           .heightIn(min = 58.dp)
-          .clip(RoundedCornerShape(ClawTheme.radii.row))
+          .clip(RoundedCornerShape(AuroTheme.radii.row))
           .clickable(onClick = onClick)
           .padding(horizontal = 2.dp, vertical = 6.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-      CommandRowIcon(icon = ClawIcons.Chat)
+      CommandRowIcon(icon = AuroIcons.Chat)
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-        Text(text = sessionPresentationTitle(row) { nativeString("Main thread") }, style = ClawTheme.type.body, color = ClawTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(text = sessionListSubtitle(row, fallback = nativeString("Aurotrone thread"), activeRunLabel = nativeString("Assistant working")), style = ClawTheme.type.caption, color = ClawTheme.colors.textSubtle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = sessionPresentationTitle(row) { nativeString("Main thread") }, style = AuroTheme.type.body, color = AuroTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = sessionListSubtitle(row, fallback = nativeString("Aurotrone thread"), activeRunLabel = nativeString("Assistant working")), style = AuroTheme.type.caption, color = AuroTheme.colors.textSubtle, maxLines = 1, overflow = TextOverflow.Ellipsis)
       }
-      Text(text = row.updatedAtMs?.let(::relativeSessionTime) ?: nativeString("now"), style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      Text(text = row.updatedAtMs?.let(::relativeSessionTime) ?: nativeString("now"), style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
       CommandRowChevron(contentDescription = nativeString("Open thread"))
     }
   }
@@ -299,12 +299,12 @@ private fun CommandSessionListRow(
 
 @Composable
 private fun CommandRowIcon(icon: ImageVector) {
-  ClawIconBadge(
+  AuroIconBadge(
     icon = icon,
     size = 30.dp,
     iconSize = 15.dp,
-    color = ClawTheme.colors.canvas,
-    borderColor = ClawTheme.colors.borderStrong,
+    color = AuroTheme.colors.canvas,
+    borderColor = AuroTheme.colors.borderStrong,
   )
 }
 
@@ -315,7 +315,7 @@ private fun CommandRowChevron(contentDescription: String?) {
       imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
       contentDescription = contentDescription,
       modifier = Modifier.size(17.dp),
-      tint = ClawTheme.colors.textMuted,
+      tint = AuroTheme.colors.textMuted,
     )
   }
 }

@@ -10,9 +10,9 @@ enum ChatPluginRecommendationFixture {
 
     static func connection() -> ChatPluginCatalogConnection? {
         let args = ProcessInfo.processInfo.arguments
-        guard args.contains("--o-clawhub-fixture") else { return nil }
-        let admin = !args.contains("--o-clawhub-read-only")
-        let refreshFails = args.contains("--o-clawhub-refresh-fails")
+        guard args.contains("--o-aurohub-fixture") else { return nil }
+        let admin = !args.contains("--o-aurohub-read-only")
+        let refreshFails = args.contains("--o-aurohub-refresh-fails")
         let access = OSessionMenuConnection(
             methods: ["plugins.catalog.get", "plugins.install"],
             scopes: [admin ? "operator.admin" : "operator.read"],

@@ -1,4 +1,4 @@
-import { normalizeSortedUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeSortedUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { resolvePluginLoadCacheContext } from "./loader-load-context.js";
 import type { PluginLoadOptions } from "./loader-types.js";
 import type { PluginManifestRecord } from "./manifest-registry.js";

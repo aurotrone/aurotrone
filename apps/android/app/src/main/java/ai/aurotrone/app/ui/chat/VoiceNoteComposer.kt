@@ -7,7 +7,7 @@ import ai.o.app.chat.ChatMessageContent
 import ai.o.app.chat.VoiceNoteRecorderController
 import ai.o.app.chat.VoiceNoteRecorderState
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.design.TalkWaveform
 import ai.o.app.ui.design.TalkWaveformPhase
 import androidx.compose.foundation.BorderStroke
@@ -134,11 +134,11 @@ internal fun VoiceNoteControls(
   modifier: Modifier = Modifier,
 ) {
   Surface(
-    modifier = modifier.fillMaxWidth().heightIn(min = ClawTheme.spacing.touchTarget),
-    shape = RoundedCornerShape(ClawTheme.radii.control),
-    color = ClawTheme.colors.surfaceRaised,
-    contentColor = if (preparing) ClawTheme.colors.textSubtle else ClawTheme.colors.text,
-    border = BorderStroke(1.dp, ClawTheme.colors.border),
+    modifier = modifier.fillMaxWidth().heightIn(min = AuroTheme.spacing.touchTarget),
+    shape = RoundedCornerShape(AuroTheme.radii.control),
+    color = AuroTheme.colors.surfaceRaised,
+    contentColor = if (preparing) AuroTheme.colors.textSubtle else AuroTheme.colors.text,
+    border = BorderStroke(1.dp, AuroTheme.colors.border),
   ) {
     Row(
       modifier = Modifier.padding(horizontal = if (preparing) 12.dp else 10.dp, vertical = if (preparing) 8.dp else 6.dp),
@@ -147,21 +147,21 @@ internal fun VoiceNoteControls(
     ) {
       if (preparing) {
         Icon(imageVector = Icons.Default.Mic, contentDescription = null, modifier = Modifier.size(18.dp))
-        Text(text = nativeString("Preparing voice note…"), style = ClawTheme.type.label)
+        Text(text = nativeString("Preparing voice note…"), style = AuroTheme.type.label)
       } else {
-        Box(modifier = Modifier.size(8.dp).background(ClawTheme.colors.danger, CircleShape))
+        Box(modifier = Modifier.size(8.dp).background(AuroTheme.colors.danger, CircleShape))
         Text(
           text = formatVoiceNoteDuration(elapsedMs),
-          style = ClawTheme.type.label.copy(fontWeight = FontWeight.SemiBold),
+          style = AuroTheme.type.label.copy(fontWeight = FontWeight.SemiBold),
         )
         TalkWaveform(
           phase = TalkWaveformPhase.Listening(level = level, speechActive = false),
           modifier = Modifier.weight(1f).height(30.dp),
         )
-        ChatRoundButton(onCancel, contentColor = ClawTheme.colors.text, background = ClawTheme.colors.canvas) {
+        ChatRoundButton(onCancel, contentColor = AuroTheme.colors.text, background = AuroTheme.colors.canvas) {
           Icon(imageVector = Icons.Default.Close, contentDescription = nativeString("Cancel voice note"), modifier = Modifier.size(17.dp))
         }
-        ChatRoundButton(onDone, contentColor = ClawTheme.colors.primaryText, background = ClawTheme.colors.primary) {
+        ChatRoundButton(onDone, contentColor = AuroTheme.colors.primaryText, background = AuroTheme.colors.primary) {
           Icon(imageVector = Icons.Default.Check, contentDescription = nativeString("Finish voice note"), modifier = Modifier.size(17.dp))
         }
       }
@@ -172,7 +172,7 @@ internal fun VoiceNoteControls(
 @Composable
 internal fun VoiceNoteRecorderError(state: VoiceNoteRecorderState) {
   val message = (state as? VoiceNoteRecorderState.Failure)?.message ?: return
-  Text(text = message, style = ClawTheme.type.caption, color = ClawTheme.colors.danger)
+  Text(text = message, style = AuroTheme.type.caption, color = AuroTheme.colors.danger)
 }
 
 internal fun ChatMessageContent.isAudioAttachment(): Boolean = type == "audio" || mimeType?.startsWith("audio/") == true
@@ -189,7 +189,7 @@ internal fun ChatRoundButton(
   Surface(
     onClick = onClick,
     enabled = enabled,
-    modifier = Modifier.size(ClawTheme.spacing.touchTarget).then(modifier),
+    modifier = Modifier.size(AuroTheme.spacing.touchTarget).then(modifier),
     shape = CircleShape,
     color = Color.Transparent,
     contentColor = contentColor,

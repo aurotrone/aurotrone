@@ -11,7 +11,7 @@ export const PLUGIN_UI_SOURCE_ROOTS = [
   "extensions/memory-core/browser",
   "extensions/nostr/browser",
   "extensions/whatsapp/browser",
-  "extensions/clawrouter/src/control-ui.tsx",
+  "extensions/aurorouter/src/control-ui.tsx",
   "extensions/x/src/control-ui.tsx",
 ];
 const ROOTS = ["ui/src", ...PLUGIN_UI_SOURCE_ROOTS];

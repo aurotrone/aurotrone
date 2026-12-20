@@ -3,7 +3,7 @@ package ai.o.app.ui
 import ai.o.app.AppearanceThemeFamily
 import ai.o.app.GatewayAgentSummary
 import ai.o.app.chat.ChatSessionEntry
-import ai.o.app.ui.design.clawColorsForTheme
+import ai.o.app.ui.design.auroColorsForTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -16,7 +16,7 @@ class SidebarShellLogicTest {
     AppearanceThemeFamily.entries.forEach { family ->
       listOf(false, true).forEach { dark ->
         val colors =
-          clawColorsForTheme(
+          auroColorsForTheme(
             dark = dark,
             family = family,
             accentArgb = 0xFF2563EBL,

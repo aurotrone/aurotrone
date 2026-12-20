@@ -1,4 +1,4 @@
-import type { CronUpdateParams } from "@o/gateway-protocol";
+import type { CronUpdateParams } from "@aurotrone/gateway-protocol";
 import { expect, it } from "vitest";
 import { installMockGateway } from "../test-helpers/control-ui-e2e.ts";
 import {

@@ -1,4 +1,4 @@
-import { hasNonEmptyString } from "@o/normalization-core/string-coerce";
+import { hasNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 import type { ReplyPayload } from "../shared/reply-payload.types.js";
 
 export function hasAnyNonEmptyString(value: unknown): boolean {

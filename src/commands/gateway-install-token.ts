@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { formatCliCommand } from "../cli/command-format.js";
 import type { ReadConfigFileSnapshotForWriteResult } from "../config/io.js";
 import { replaceConfigFile } from "../config/mutate.js";

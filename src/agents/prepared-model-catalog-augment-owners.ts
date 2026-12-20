@@ -1,5 +1,5 @@
-import { collectConfiguredModelRefValues } from "@o/model-catalog-core/configured-model-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { collectConfiguredModelRefValues } from "@aurotrone/model-catalog-core/configured-model-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import type { OConfig } from "../config/types.o.js";
 import { normalizePluginsConfig } from "../plugins/config-state.js";
 import { isManifestPluginAvailableForControlPlane } from "../plugins/manifest-contract-eligibility.js";

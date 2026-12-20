@@ -3,9 +3,9 @@ import { copyToClipboard } from "../../lib/clipboard.ts";
 import { reserveExternalWindowForDeferredNavigation } from "../../lib/open-external-url.ts";
 import { t } from "../../lib/reactive/i18n.ts";
 import type { TemplateCreator, TemplateSignInPresentation } from "./creator-publication.ts";
-import "../../styles/chat/clawhub-card.css";
+import "../../styles/chat/aurohub-card.css";
 
-const clawHubLogo = new URL("./clawhub-logo.png", import.meta.url).href;
+const auroHubLogo = new URL("./aurohub-logo.png", import.meta.url).href;
 
 export function TemplateCreatorSignInCard(props: {
   state: TemplateSignInPresentation;
@@ -30,7 +30,7 @@ export function TemplateCreatorSignInCard(props: {
   async function activate(button: HTMLButtonElement) {
     const request = pending();
     if (!request) {
-      props.flow.startClawHubSignIn();
+      props.flow.startAuroHubSignIn();
       return;
     }
     const current = () => button.isConnected && pending()?.requestId === request.requestId;
@@ -51,18 +51,18 @@ export function TemplateCreatorSignInCard(props: {
     }
   }
   return (
-    <o-chat-clawhub-card>
-      <div class="card row clawhub-wrap chat-clawhub-card template-creator__sign-in">
-        <div class="row chat-clawhub-card__listing">
-          <span class="chat-clawhub-card__icon" aria-hidden="true">
-            <img src={clawHubLogo} alt="" />
+    <o-chat-aurohub-card>
+      <div class="card row aurohub-wrap chat-aurohub-card template-creator__sign-in">
+        <div class="row chat-aurohub-card__listing">
+          <span class="chat-aurohub-card__icon" aria-hidden="true">
+            <img src={auroHubLogo} alt="" />
           </span>
-          <span class="stack chat-clawhub-card__identity">
-            <strong class="card-title row clawhub-wrap chat-clawhub-card__name">
-              {t("templatesDraft.clawHub")}
+          <span class="stack chat-aurohub-card__identity">
+            <strong class="card-title row aurohub-wrap chat-aurohub-card__name">
+              {t("templatesDraft.auroHub")}
             </strong>
             <span
-              class="chat-clawhub-card__status muted"
+              class="chat-aurohub-card__status muted"
               role="status"
               data-approval-code={pending() ? "" : undefined}
             >
@@ -81,13 +81,13 @@ export function TemplateCreatorSignInCard(props: {
             </Show>
           </span>
         </div>
-        <div class="row clawhub-wrap chat-clawhub-card__actions">
+        <div class="row aurohub-wrap chat-aurohub-card__actions">
           <Show
             when={manual() && pending()}
             fallback={
               <button
                 type="button"
-                class="btn primary chat-clawhub-card__sign-in state-stack"
+                class="btn primary chat-aurohub-card__sign-in state-stack"
                 disabled={props.state.status === "starting"}
                 aria-busy={props.state.status === "starting" ? "true" : undefined}
                 onClick={(event) => void activate(event.currentTarget)}
@@ -103,7 +103,7 @@ export function TemplateCreatorSignInCard(props: {
           >
             {(request) => (
               <>
-                <button type="button" class="btn" onClick={() => props.flow.cancelClawHubSignIn()}>
+                <button type="button" class="btn" onClick={() => props.flow.cancelAuroHubSignIn()}>
                   {t("common.cancel")}
                 </button>
                 <a
@@ -119,6 +119,6 @@ export function TemplateCreatorSignInCard(props: {
           </Show>
         </div>
       </div>
-    </o-chat-clawhub-card>
+    </o-chat-aurohub-card>
   );
 }

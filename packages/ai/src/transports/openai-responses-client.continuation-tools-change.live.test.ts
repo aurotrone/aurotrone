@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { Context, Model, Tool } from "@o/llm-core";
+import type { Context, Model, Tool } from "@aurotrone/llm-core";
 import OpenAI from "openai";
 import { describe, expect, it } from "vitest";
 import { writerState } from "../provider-state.test-support.js";

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sha256File } from "@o/fs-safe/durability";
-import { walkDirectory } from "@o/fs-safe/walk";
+import { sha256File } from "@aurotrone/fs-safe/durability";
+import { walkDirectory } from "@aurotrone/fs-safe/walk";
 import type { AnyAgentTool } from "o/plugin-sdk/agent-harness-runtime";
 import {
   ARCHIVE_LIMIT_ERROR_CODE,

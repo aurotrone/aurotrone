@@ -1,4 +1,4 @@
-import { gatewayOriginScope } from "@o/gateway-client/browser";
+import { gatewayOriginScope } from "@aurotrone/gateway-client/browser";
 import type { Page } from "playwright";
 import { expect, it } from "vitest";
 import type { NewSessionPreference } from "../pages/new-session/preferences.ts";

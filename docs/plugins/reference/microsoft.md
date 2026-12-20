@@ -14,7 +14,7 @@ Adds text-to-speech provider support.
 
 ## Distribution
 
-- Package: `@o/microsoft-speech`
+- Package: `@aurotrone/microsoft-speech`
 - Install route: included in Aurotrone
 
 ## Surface

@@ -6,8 +6,8 @@ import {
   canonicalModelFamily,
   canonicalModelKey,
   compareModelRecency,
-} from "@o/model-catalog-core";
-import { normalizeModelCatalog } from "@o/model-catalog-core/model-catalog-normalize";
+} from "@aurotrone/model-catalog-core";
+import { normalizeModelCatalog } from "@aurotrone/model-catalog-core/model-catalog-normalize";
 import {
   MODEL_PRICING_SOURCES,
   MODELS_DEV_CATALOG_URL,
@@ -17,11 +17,11 @@ import {
   normalizeUpstreamModelPricing,
   type ModelPricingProvider,
   type ModelPricingSource,
-} from "@o/model-catalog-core/model-catalog-pricing";
-import { normalizeModelCatalogProviderId } from "@o/model-catalog-core/model-catalog-refs";
-import { ModelInferenceCapabilitiesSchema } from "@o/model-catalog-core/model-inference-capabilities";
-import { parseStrictFiniteNumber } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/model-catalog-core/model-catalog-pricing";
+import { normalizeModelCatalogProviderId } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { ModelInferenceCapabilitiesSchema } from "@aurotrone/model-catalog-core/model-inference-capabilities";
+import { parseStrictFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ModelCatalogModel } from "../packages/model-catalog-core/src/model-catalog-types.js";
 import type {
   RemoteModelCatalogBundle,

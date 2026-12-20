@@ -1,7 +1,7 @@
 import {
   normalizeStringEntries,
   uniqueStrings,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { resolveLinkedRoleDmAccess } from "../../gateway/channel-operator-authority.js";
 import { prepareChannelSenderAdmission } from "../../gateway/operator-admission.js";
 import { wrapCurrentPluginInstance } from "../../plugins/plugin-instance-scope.js";

@@ -28,7 +28,7 @@ const changelog =
 
 function rootManifest(overrides: Record<string, unknown> = {}) {
   return aiManifest({
-    dependencies: { "@o/ai": "workspace:*", openai: "6.49.0" },
+    dependencies: { "@aurotrone/ai": "workspace:*", openai: "6.49.0" },
     ...overrides,
   });
 }
@@ -193,8 +193,8 @@ it("validates selected split notes instead of accepting an index as package cont
   const file = (name: string) => path.join(root, name);
   mkdirSync(file("CHANGELOG"));
   writeFileSync(file("package.json"), rootManifest({ dependencies: {} }));
-  writeFileSync(file("CHANGELOG.md"), "# Changelog\n\n- [Release](CHANGELOG/2026.8.1.md)\n");
-  writeFileSync(file("CHANGELOG/2026.8.1.md"), changelog.replace("Unreleased", "2026.8.1"));
+  writeFileSync(file("CHANGELOG.md"), "# Changelog\n\n- [Release](CHANGELOG.md)\n");
+  writeFileSync(file("CHANGELOG.md"), changelog.replace("Unreleased", "2026.8.1"));
   expect(validatePackageSourceDir(root)).toBe("2026.8.1");
 });
 
@@ -225,7 +225,7 @@ it("shares exact, workspace, private, and value-type dependency semantics with p
   ) =>
     validateBundledPackageDependencyAlignment({
       bundledDependencies,
-      bundledPackageLabel: "packed @o/ai",
+      bundledPackageLabel: "packed @aurotrone/ai",
       rootDependencies,
     });
   expect(
@@ -239,7 +239,7 @@ it("shares exact, workspace, private, and value-type dependency semantics with p
   ]);
 
   expect(() => align({ invalid: 123 }, { invalid: "123" })).toThrow(
-    "packed @o/ai dependency invalid must declare a string version",
+    "packed @aurotrone/ai dependency invalid must declare a string version",
   );
   expect(() => align({ invalid: "1.2.3" }, { invalid: 123 })).toThrow(
     "root package.json dependency invalid must declare a string version",

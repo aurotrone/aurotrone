@@ -14,7 +14,7 @@ Use any /rerank endpoint as a Decision model.
 
 ## Distribution
 
-- Package: `@o/rerank-provider`
+- Package: `@aurotrone/rerank-provider`
 - Install route: included in Aurotrone
 
 ## Surface

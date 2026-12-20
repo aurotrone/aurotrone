@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
 import {
   publishFileExclusive,
   syncDirectory,
@@ -7,8 +7,8 @@ import {
   type PublishFileExclusiveFailureDetails,
   type PublishFileExclusiveFailurePhase,
   type PublishFileExclusiveResult,
-} from "@o/fs-safe/durability";
-import { FsSafeError } from "@o/fs-safe/errors";
+} from "@aurotrone/fs-safe/durability";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 
 export {
   ensureDurableDirectory,
@@ -24,7 +24,7 @@ export {
   type DirectoryReceipt,
   type ExactDirectoryReceipt,
   type PinnedDirectory,
-} from "@o/fs-safe/durability";
+} from "@aurotrone/fs-safe/durability";
 
 type DirectoryDurabilityOutcome = DirectorySyncOutcome | { status: "not-needed" };
 

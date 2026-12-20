@@ -1,10 +1,10 @@
 import "../../test/dom.setup.ts";
-import { GatewayProtocolRequestError } from "@o/gateway-client/browser";
-import { expectDefined } from "@o/normalization-core";
+import { GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type {
   WorkboardSessionsBoardMoveResult,
   WorkboardSessionsBoardRead,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { createDeferred } from "o/plugin-sdk/concurrency-runtime";
 import type { ControlUiHost } from "o/plugin-sdk/control-ui";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";

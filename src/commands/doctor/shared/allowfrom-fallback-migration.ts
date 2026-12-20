@@ -1,6 +1,6 @@
-import { expectDefined } from "@o/normalization-core";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { resolveChannelDmAllowFrom } from "../../../channels/plugins/dm-access.js";
 import { normalizeAnyChannelId } from "../../../channels/registry.js";
 import { GENERATED_BUNDLED_CHANNEL_CONFIG_METADATA } from "../../../config/bundled-channel-config-metadata.generated.js";

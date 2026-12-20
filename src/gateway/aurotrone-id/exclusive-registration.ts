@@ -5,7 +5,7 @@ export type ExclusiveRegistration = {
   readonly run: symbol;
   current(
     binding: Readonly<Binding>,
-  ): { run: symbol; instance: symbol; clawId: string; bindingDigest: string } | null;
+  ): { run: symbol; instance: symbol; auroId: string; bindingDigest: string } | null;
 };
 
 export function registrationForRun(
@@ -25,7 +25,7 @@ export function registrationForRun(
       }
       const held = owner.current({ ...binding });
       return held?.run === run &&
-        held.clawId === binding.clawId &&
+        held.auroId === binding.auroId &&
         held.bindingDigest === binding.bindingDigest &&
         typeof held.instance === "symbol"
         ? held.instance

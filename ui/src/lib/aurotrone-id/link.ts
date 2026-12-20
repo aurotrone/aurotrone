@@ -15,7 +15,7 @@ import {
 } from "../../../../packages/o-id-protocol/src/index.ts";
 
 export type OIdLinkPreparation = {
-  claw_id: string;
+  auro_id: string;
   hostname: string;
   k_srv: IrohEndpointKey;
   k_gw: Ed25519PublicKey;
@@ -88,13 +88,13 @@ export function createOIdCeremony() {
       );
       const ownerDevice = await signStatement(
         "MembershipChange",
-        { claw_id: prep.claw_id, seq: 1, target: { op: "add_owner_device", cert }, issued_at: now },
+        { auro_id: prep.auro_id, seq: 1, target: { op: "add_owner_device", cert }, issued_at: now },
         root,
       );
       const binding = await signStatement(
         "ServerBinding",
         {
-          claw_id: prep.claw_id,
+          auro_id: prep.auro_id,
           hostname: prep.hostname,
           k_srv: prep.k_srv,
           k_gw: prep.k_gw,
@@ -116,5 +116,5 @@ export function createOIdCeremony() {
 }
 
 export function linkCodePageUrl(loaderDomain: string): string {
-  return `https://claws.${loaderDomain}/link`;
+  return `https://auros.${loaderDomain}/link`;
 }

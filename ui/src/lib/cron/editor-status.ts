@@ -1,4 +1,4 @@
-import { readCronJobNotFoundError } from "@o/gateway-protocol/gateway-error-details";
+import { readCronJobNotFoundError } from "@aurotrone/gateway-protocol/gateway-error-details";
 import { createDeferredCore, type Deferred } from "../../../../src/shared/deferred.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { CronJob } from "../../api/types.ts";

@@ -112,9 +112,9 @@ export function linkPrWrapperDependencies(destination: string): void {
   const modulesDir = join(destination, "node_modules");
   mkdirSync(modulesDir, { recursive: true });
   for (const dependency of [
-    "@o/fs-safe",
-    "@o/proc-safe",
-    "@o/proxyline",
+    "@aurotrone/fs-safe",
+    "@aurotrone/proc-safe",
+    "@aurotrone/proxyline",
     "acorn",
     "chalk",
     "commander",

@@ -4,7 +4,7 @@ Prepare the next Gateway patch for the active `extended-stable` line: the
 `aurotrone` npm package, official npm plugins, and matching Docker Gateway
 images. Discover the complete candidate set, obtain approval, and apply individual
 backports directly to the canonical release branch, without backport PRs.
-Commits are canonical; PRs, issues, ClawSweeper reports, and advisories provide
+Commits are canonical; PRs, issues, AuroSweeper reports, and advisories provide
 context.
 
 Read `backport-discovery.md` first. Its evidence-driven inventory, detached
@@ -28,7 +28,7 @@ extended-stable package and publication constraints.
 - Carry the complete current-main Docker release-channel unit in the tagged
   tree: workflow, promoter, policy, shared release-version classifier, tests,
   and workflow validation. GitHub evaluates tag-push workflows from that tree.
-- Exclude ClawHub publication, native-app artifacts, website downloads, npm
+- Exclude AuroHub publication, native-app artifacts, website downloads, npm
   `latest`, and private-repository dist-tags. The shared release pipeline
   attaches dependency and validation evidence to the non-Latest GitHub Release.
 - Review the complete mainline delta using the shared evidence-driven audit.
@@ -232,7 +232,7 @@ patches, branch-specific equivalents, and companion commits that `git cherry`
 misses. Do not finish while any entry remains unclassified.
 
 Also inspect direct maintainer/security commits, linked PRs and issues,
-ClawSweeper findings, companion fixes, callers, siblings, tests, and dependency
+AuroSweeper findings, companion fixes, callers, siblings, tests, and dependency
 contracts.
 
 ## Filter by Publication Surface
@@ -249,7 +249,7 @@ backports and independently pinned Q/P tooling.
   in the canonical `all-publishable` inventory.
 - Include plugin fixes only when the canonical workflow publishes that package
   at the same intended version and can verify its exact package and selector.
-- Treat ClawHub-only, external, private, or otherwise unlisted plugin changes as
+- Treat AuroHub-only, external, private, or otherwise unlisted plugin changes as
   out of scope.
 - Treat macOS-app-only, Windows-Hub-only, mobile-only, website-only, and GitHub
   Release-only product fixes as `skip` for this Gateway extended-stable line.
@@ -399,7 +399,7 @@ Report:
 - remaining security, release, or maintainer approvals;
 - source-to-backport commit mapping and any owned post-release forward-ports;
 - exact intended Docker images and aliases, GitHub Release evidence assets, and
-  explicit confirmation that no native or ClawHub artifacts are planned.
+  explicit confirmation that no native or AuroHub artifacts are planned.
 
 Then follow the parent skill's publish and recovery sequence. Keep exact
 branch/tag/package/run identity, never republish for selector repair, and move

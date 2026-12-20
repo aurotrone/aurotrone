@@ -1,4 +1,4 @@
-import { asNullableRecord, asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord, asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { JSX } from "@solidjs/web";
 import { createMemo, For, Show, useContext } from "solid-js";
 import { isTranscriptArtifactProvider } from "../../../../../packages/agent-core/src/harness/session/transcript-model.js";

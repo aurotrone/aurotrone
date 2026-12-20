@@ -1,4 +1,4 @@
-import { isWssUrl } from "@o/net-policy/url-protocol";
+import { isWssUrl } from "@aurotrone/net-policy/url-protocol";
 import { requireTlsFingerprint } from "../../packages/gateway-client/src/client-address-utils.js";
 import type { OConfig } from "../config/types.o.js";
 

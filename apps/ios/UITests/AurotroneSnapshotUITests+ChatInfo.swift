@@ -341,7 +341,7 @@ extension OSnapshotUITests {
             identity.tap()
             let hero = app.staticTexts["chat-info-agent-title"]
             XCTAssertTrue(hero.waitForExistence(timeout: 5))
-            XCTAssertEqual(hero.label, "Molty")
+            XCTAssertEqual(hero.label, "Auro")
             XCTAssertFalse(app.staticTexts["Workspace"].exists)
             XCTAssertTrue(app.staticTexts["Context"].exists)
             XCTAssertFalse(app.staticTexts["Environment"].exists)
@@ -351,7 +351,7 @@ extension OSnapshotUITests {
             XCTAssertTrue(app.buttons["Export chat"].exists)
             XCTAssertTrue(app.buttons["Reset chat"].exists)
             if !longTitle {
-                XCTAssertTrue(app.staticTexts["Reset clears the messages in this chat. Molty and its workspace stay."]
+                XCTAssertTrue(app.staticTexts["Reset clears the messages in this chat. Auro and its workspace stay."]
                     .exists)
                 self.attachScreenshot(named: "info-agent-\(appearance)")
             }

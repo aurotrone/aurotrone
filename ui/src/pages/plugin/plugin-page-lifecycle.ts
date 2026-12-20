@@ -1,8 +1,8 @@
-import { isValidAgentId } from "@o/normalization-core/agent-id";
+import { isValidAgentId } from "@aurotrone/normalization-core/agent-id";
 import {
   buildControlUiSessionPath,
   parseAgentSessionKeyParts,
-} from "@o/session-url-contract";
+} from "@aurotrone/session-url-contract";
 import {
   CONTROL_UI_PLUGIN_AUTH_GRANT_TTL_MS,
   CONTROL_UI_PLUGIN_AUTH_PROBE_MESSAGE,

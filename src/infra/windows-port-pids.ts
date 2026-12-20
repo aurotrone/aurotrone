@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import { parseWindowsNativeCommandLine } from "../process/windows-command-line.js";
 import { parseWindowsNetstatListeners } from "./ports-netstat.js";
 import type { PortUsageStatus } from "./ports-types.js";

@@ -24,7 +24,7 @@ For structured data such as company filings or court records, see [Firecrawl Ale
 Install the official plugin:
 
 ```bash
-aurotrone plugins install @o/firecrawl-plugin
+aurotrone plugins install @aurotrone/firecrawl-plugin
 ```
 
 Installation applies to a running Gateway automatically; otherwise it takes effect

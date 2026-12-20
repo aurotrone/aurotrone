@@ -27,7 +27,7 @@ Overrides are disabled unless both variables are set:
 export AUROTRONE_ALLOW_PLUGIN_INSTALL_OVERRIDES=1
 export AUROTRONE_PLUGIN_INSTALL_OVERRIDES='{
   "codex": "npm-pack:/tmp/o-codex-2026.5.8.tgz",
-  "o-web-search": "npm:@o/web-search@2026.5.8"
+  "o-web-search": "npm:@aurotrone/web-search@2026.5.8"
 }'
 ```
 
@@ -71,8 +71,8 @@ pnpm aurotrone onboard --mode local
 Verify the installed package under the state directory:
 
 ```bash
-find "$AUROTRONE_STATE_DIR/npm/projects" -path '*/node_modules/@o/codex/package.json' -print
-grep -R '"@o/codex"' "$AUROTRONE_STATE_DIR/npm/projects"/*/package-lock.json
+find "$AUROTRONE_STATE_DIR/npm/projects" -path '*/node_modules/@aurotrone/codex/package.json' -print
+grep -R '"@aurotrone/codex"' "$AUROTRONE_STATE_DIR/npm/projects"/*/package-lock.json
 ```
 
 For live provider E2E, source the real API key from a trusted shell or CI

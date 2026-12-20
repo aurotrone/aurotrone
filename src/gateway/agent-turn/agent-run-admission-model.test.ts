@@ -1,4 +1,4 @@
-import type { AcpRuntime } from "@o/acp-core/runtime/types";
+import type { AcpRuntime } from "@aurotrone/acp-core/runtime/types";
 import { afterEach, expect, it, vi } from "vitest";
 import {
   registerAcpRuntimeBackend,
@@ -33,7 +33,7 @@ async function admit(request: { provider?: string; model?: string } = {}) {
   const cfg: OConfig = {
     agents: {
       ownership: "explicit",
-      entries: { main: { model: "clawrouter/anthropic/claude-opus-5-5" } },
+      entries: { main: { model: "aurorouter/anthropic/claude-opus-5-5" } },
       defaults: { workspace: state.workspaceDir },
     },
     plugins: { enabled: false },
@@ -91,10 +91,10 @@ it("admits a request naming provider and model without reading the parent sessio
   vi.spyOn(storeLookup, "resolveGatewaySessionStoreTargetWithStoreAsync").mockRejectedValue(
     new Error("parent session database unavailable"),
   );
-  const admission = await admit({ provider: "clawrouter", model: "openai/gpt-6-astra" });
+  const admission = await admit({ provider: "aurorouter", model: "openai/gpt-6-astra" });
 
   expect(admission?.resolvedRuntime).toMatchObject({
-    provider: "clawrouter",
+    provider: "aurorouter",
     model: "openai/gpt-6-astra",
   });
 });

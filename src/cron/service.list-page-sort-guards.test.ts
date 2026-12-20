@@ -1,7 +1,7 @@
 import { performance } from "node:perf_hooks";
 import { isMainThread, threadId } from "node:worker_threads";
-import * as nodeCrypto from "@o/normalization-core/node-crypto";
-import * as stringCoerce from "@o/normalization-core/string-coerce";
+import * as nodeCrypto from "@aurotrone/normalization-core/node-crypto";
+import * as stringCoerce from "@aurotrone/normalization-core/string-coerce";
 import { afterEach, expect, it, vi } from "vitest";
 import * as snapshotRevisions from "./list-snapshot-revision.js";
 import { createMockCronStateForJobs } from "./service.test-harness.js";

@@ -191,7 +191,7 @@ Add the model or a wildcard to the named key, empty the list, or pick a model fr
 For local/GGUF models, use the full provider-prefixed ref, for example `ollama/gemma4:26b` or `lmstudio/Gemma4-26b-a4-it-gguf`. Check `aurotrone models list --provider <provider>` for the exact string.
 
 Entries are exact refs or trailing prefix wildcards: `provider/*` matches every model
-of that provider, `clawrouter/anthropic/*` one namespace, and `openai/gpt-*` model IDs
+of that provider, `aurorouter/anthropic/*` one namespace, and `openai/gpt-*` model IDs
 that start with `gpt-`. With wildcards, new models appear without editing the
 allowlist. Agent and role policies use the same grammar.
 

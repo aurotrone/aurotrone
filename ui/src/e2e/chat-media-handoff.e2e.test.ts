@@ -79,7 +79,7 @@ suite.define(() => {
   it("does not call an accepted background generation interrupted, including after reload", async () => {
     await suite.withPage({ viewport: { width: 1200, height: 700 } }, async ({ page }) => {
       const gateway = await installMockGateway(page, {
-        assistantName: "Roboclaw",
+        assistantName: "Roboauro",
         methodResponses: { "chat.history": prepareChatHistoryFixture(history) },
       });
       await page.goto(suite.server.baseUrl + "chat");

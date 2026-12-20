@@ -1,6 +1,6 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
-import { racePromiseWithAbortSignal, raceWithTimeout } from "@o/retry";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
+import { racePromiseWithAbortSignal, raceWithTimeout } from "@aurotrone/retry";
 import type {
   PluginControlUiActivation,
   PluginControlUiDiagnostic,

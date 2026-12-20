@@ -30,8 +30,8 @@ function render(
       ...buildInfo,
     },
     gateway: { version: "2026.7.9", commit: "abcdef0", builtAt: "2026-07-09T08:07:00.000Z" },
-    clawdWaving: false,
-    onPokeClawd: vi.fn(),
+    aurodWaving: false,
+    onPokeAurod: vi.fn(),
     ...overrides,
   };
   let setProps!: (props: AboutProps) => void;
@@ -51,20 +51,20 @@ function render(
 
 beforeEach(() => i18n.setLocale("en"));
 
-it("renders the identity, links, license, and Clawd's active wave", () => {
-  const { container, query, props, update } = render({ clawdWaving: true });
+it("renders the identity, links, license, and Aurod's active wave", () => {
+  const { container, query, props, update } = render({ aurodWaving: true });
   const identity = query(".about-identity");
   expect(identity?.querySelector(".about-identity__name")?.textContent).toBe("Aurotrone");
-  expect(identity?.querySelector(".about-identity__clawd svg")).not.toBeNull();
+  expect(identity?.querySelector(".about-identity__aurod svg")).not.toBeNull();
 
-  const clawd = identity?.querySelector<HTMLButtonElement>(".about-identity__clawd");
-  expect(clawd?.getAttribute("aria-label")).toBe("Wave hello to Clawd");
-  clawd?.click();
-  expect(props.onPokeClawd).toHaveBeenCalledOnce();
-  expect(query(".about-identity__clawd--wave")).not.toBeNull();
-  update({ ...props, clawdWaving: false });
+  const aurod = identity?.querySelector<HTMLButtonElement>(".about-identity__aurod");
+  expect(aurod?.getAttribute("aria-label")).toBe("Wave hello to Aurod");
+  aurod?.click();
+  expect(props.onPokeAurod).toHaveBeenCalledOnce();
+  expect(query(".about-identity__aurod--wave")).not.toBeNull();
+  update({ ...props, aurodWaving: false });
   flush();
-  expect(query(".about-identity__clawd--wave")).toBeNull();
+  expect(query(".about-identity__aurod--wave")).toBeNull();
 
   const links = Array.from(
     container.querySelectorAll<HTMLAnchorElement>("nav a.settings-row--nav"),
@@ -74,7 +74,7 @@ it("renders the identity, links, license, and Clawd's active wave", () => {
     "https://docs.o.ai",
     "https://docs.o.ai/releases",
     "https://o.ai",
-    "https://github.com/o/o",
+    "https://github.com/aurotrone/aurotrone",
     "https://o.ai/discord?from=o-app-community",
     "https://x.com/o",
   ]);

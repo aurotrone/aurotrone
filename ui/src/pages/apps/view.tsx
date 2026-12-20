@@ -145,7 +145,7 @@ const APP_SECTIONS: readonly AppSection[] = [
         icon: appsBrandIcons.apple,
         copyKey: "appsPage.cards.macos",
         ctas: [
-          externalCta("https://github.com/o/o/releases", "appsPage.ctaDownload"),
+          externalCta("https://github.com/aurotrone/aurotrone/releases", "appsPage.ctaDownload"),
           docsCta("/platforms/macos"),
         ],
       },
@@ -156,7 +156,7 @@ const APP_SECTIONS: readonly AppSection[] = [
         copyKey: "appsPage.cards.windows",
         ctas: [
           externalCta(
-            "https://github.com/o/o-windows-node/releases/latest",
+            "https://github.com/aurotrone/aurotrone-windows-node/releases/latest",
             "appsPage.ctaDownload",
           ),
           docsCta("/platforms/windows"),
@@ -168,7 +168,7 @@ const APP_SECTIONS: readonly AppSection[] = [
         icon: appsBrandIcons.linux,
         copyKey: "appsPage.cards.linux",
         ctas: [
-          externalCta("https://github.com/o/o/releases", "appsPage.ctaDownload"),
+          externalCta("https://github.com/aurotrone/aurotrone/releases", "appsPage.ctaDownload"),
           docsCta("/platforms/linux"),
         ],
       },
@@ -198,7 +198,7 @@ const APP_SECTIONS: readonly AppSection[] = [
         copyKey: "appsPage.cards.plugins",
         ctas: [
           { kind: "internal", routeId: "plugins", labelKey: "appsPage.ctaOpenPlugins" },
-          externalCta("https://clawhub.ai", "appsPage.ctaBrowseClawHub"),
+          externalCta("https://aurohub.ai", "appsPage.ctaBrowseAuroHub"),
         ],
       },
     ],

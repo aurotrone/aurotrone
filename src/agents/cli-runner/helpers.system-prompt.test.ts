@@ -95,11 +95,11 @@ describe("buildCliAgentSystemPrompt", () => {
   });
 
   it.each([true, false])(
-    "gates ClawHub guidance on the CLI tool schema (available=%s)",
+    "gates AuroHub guidance on the CLI tool schema (available=%s)",
     async (available) => {
       const message = createStubTool("message");
       message.parameters = Type.Object(
-        available ? { clawhub: Type.Object({ query: Type.String() }) } : {},
+        available ? { aurohub: Type.Object({ query: Type.String() }) } : {},
       );
       const prompt = await buildCliAgentSystemPrompt({
         workspaceDir: "/tmp/o",
@@ -108,7 +108,7 @@ describe("buildCliAgentSystemPrompt", () => {
         modelDisplay: "test/model",
       });
 
-      expect(prompt.includes("follow the ClawHub skill when available")).toBe(available);
+      expect(prompt.includes("follow the AuroHub skill when available")).toBe(available);
     },
   );
 

@@ -1,9 +1,9 @@
-import { expectDefined } from "@o/normalization-core/expect";
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import {
   normalizeOptionalString,
   readNonBlankString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { isValidCronExpression } from "../../cron/expression.js";
 import type { CronSchedule } from "../../cron/types.js";
 import { CronCliError } from "./cron-cli-error.js";

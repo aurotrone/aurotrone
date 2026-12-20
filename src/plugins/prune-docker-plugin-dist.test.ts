@@ -34,7 +34,7 @@ function writePluginSourcePackage(
 ) {
   const pluginDir = path.join(repoRoot, sourceRoot, pluginId);
   writeJsonFile(path.join(pluginDir, "package.json"), {
-    name: `@o/${pluginId}`,
+    name: `@aurotrone/${pluginId}`,
     version: "0.0.0",
     ...manifest,
   });
@@ -139,8 +139,8 @@ describe("pruneDockerPluginDist", () => {
       dependencies: { "@openai/codex": "0.0.0", zod: "0.0.0" },
     });
     writeNodePackages(repoRoot, {
-      "@o/acpx": {},
-      "@o/codex": {},
+      "@aurotrone/acpx": {},
+      "@aurotrone/codex": {},
       zod: {},
       "@openai/codex": { optionalDependencies: { "@openai/codex-linux-x64": "0.0.0" } },
       "@openai/codex-linux-x64": {},
@@ -158,7 +158,7 @@ describe("pruneDockerPluginDist", () => {
     const removed = prune(repoRoot, "codex");
 
     expect(removed).toEqual([
-      "node_modules/@o/acpx",
+      "node_modules/@aurotrone/acpx",
       "node_modules/@zed-industries/codex-acp",
       "node_modules/@zed-industries/codex-acp-linux-x64",
       "node_modules/postcss",

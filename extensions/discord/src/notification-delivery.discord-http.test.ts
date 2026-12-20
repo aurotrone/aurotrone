@@ -14,7 +14,7 @@ let discordPlugin: typeof import("./channel.js").discordPlugin;
 
 const title = "Fix *bold* _x_ `code` [a](b) <@1> | end";
 const body = "Agent finished. Shipped it.";
-const url = "https://claw.example/chat/a(1)?x=1&y=<2>";
+const url = "https://auro.example/chat/a(1)?x=1&y=<2>";
 const payload = {
   text: [title, body, url].join("\n"),
   presentation: { title, titleUrl: url, blocks: [{ type: "text" as const, text: body }] },
@@ -84,7 +84,7 @@ describe("notification delivery through the Discord adapter", () => {
       (component.components ?? []).flatMap((child) => (child.content ? [child.content] : [])),
     );
     expect(texts).toEqual([
-      "**[Fix \\*bold\\* \\_x\\_ \\`code\\` \\[a\\]\\(b\\) \\<@1\\> \\| end](<https://claw.example/chat/a(1)?x=1&y=%3C2%3E>)**",
+      "**[Fix \\*bold\\* \\_x\\_ \\`code\\` \\[a\\]\\(b\\) \\<@1\\> \\| end](<https://auro.example/chat/a(1)?x=1&y=%3C2%3E>)**",
       body,
     ]);
   });

@@ -1,8 +1,8 @@
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, readlinkSync } from "node:fs";
 import fs from "node:fs/promises";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
-import { ProcSafeError } from "@o/proc-safe/errors";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
+import { ProcSafeError } from "@aurotrone/proc-safe/errors";
 import {
   isPidDefinitelyDead,
   isPidDefinitelyDeadAsync,

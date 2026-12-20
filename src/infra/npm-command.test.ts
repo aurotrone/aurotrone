@@ -58,7 +58,7 @@ describe("npm invocation", () => {
   );
 
   it.each([
-    { bun: undefined, args: ["view", "@o/irc", "version"], command: ["npm"] },
+    { bun: undefined, args: ["view", "@aurotrone/irc", "version"], command: ["npm"] },
     { bun: "1.4.3", args: ["install", "--ignore-scripts"], command: [process.execPath, cliPath] },
   ])("preserves npm arguments with Bun version $bun", ({ bun, args, command }) => {
     Object.defineProperty(process, "versions", { value: { ...originalVersions, bun } });

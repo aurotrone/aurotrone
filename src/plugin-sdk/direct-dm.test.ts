@@ -20,7 +20,7 @@ function createDirectDmRuntime() {
       resolveAgentRoute: vi.fn().mockReturnValue({
         agentId: "agent-main",
         accountId: "default",
-        sessionKey: "dm:clawstudio",
+        sessionKey: "dm:aurostudio",
       }),
     },
     session: {
@@ -206,8 +206,8 @@ describe("channel-inbound direct-message helpers", () => {
     const channelIngress = await resolveStableChannelMessageIngress({
       channelId: "reef",
       accountId: "default",
-      subject: { stableId: "clawstudio" },
-      conversation: { kind: "direct", id: "clawstudio" },
+      subject: { stableId: "aurostudio" },
+      conversation: { kind: "direct", id: "aurostudio" },
       dmPolicy: "allowlist",
     });
 
@@ -218,11 +218,11 @@ describe("channel-inbound direct-message helpers", () => {
       channel: "reef",
       channelLabel: "Reef",
       accountId: "default",
-      peer: { kind: "direct", id: "clawstudio" },
-      senderId: "clawstudio",
-      senderAddress: "reef:clawstudio",
-      recipientAddress: "reef:roboclaw",
-      conversationLabel: "@clawstudio's agent",
+      peer: { kind: "direct", id: "aurostudio" },
+      senderId: "aurostudio",
+      senderAddress: "reef:aurostudio",
+      recipientAddress: "reef:roboauro",
+      conversationLabel: "@aurostudio's agent",
       rawBody: "hello world",
       messageId: "event-123",
       extraContext: {
@@ -244,29 +244,29 @@ describe("channel-inbound direct-message helpers", () => {
       BodyForAgent: "hello world",
       RawBody: "hello world",
       CommandBody: "hello world",
-      From: "reef:clawstudio",
-      To: "reef:roboclaw",
-      SessionKey: "dm:clawstudio",
+      From: "reef:aurostudio",
+      To: "reef:roboauro",
+      SessionKey: "dm:aurostudio",
       AccountId: "default",
       ChatType: "direct",
-      ConversationLabel: "@clawstudio's agent",
-      SenderId: "clawstudio",
+      ConversationLabel: "@aurostudio's agent",
+      SenderId: "aurostudio",
       Provider: "reef",
       Surface: "reef",
       MessageSid: "event-123",
       MessageSidFull: "event-123",
       Timestamp: 1_710_000_000_000,
       CommandAuthorized: true,
-      ConversationRoutePeerId: "clawstudio",
+      ConversationRoutePeerId: "aurostudio",
       OriginatingChannel: "reef",
-      OriginatingTo: "reef:clawstudio",
-      NativeDirectUserId: "clawstudio",
+      OriginatingTo: "reef:aurostudio",
+      NativeDirectUserId: "aurostudio",
       ReplyToId: "event-parent",
       ReplyToIdFull: "event-parent",
       MessageThreadId: "thread-7",
     };
     expect(result).toEqual({
-      route: { agentId: "agent-main", accountId: "default", sessionKey: "dm:clawstudio" },
+      route: { agentId: "agent-main", accountId: "default", sessionKey: "dm:aurostudio" },
       storePath: "/tmp/direct-dm-session-store",
       ctxPayload: expectedContext,
     });
@@ -274,7 +274,7 @@ describe("channel-inbound direct-message helpers", () => {
       cfg,
       channel: "reef",
       accountId: "default",
-      peer: { kind: "direct", id: "clawstudio" },
+      peer: { kind: "direct", id: "aurostudio" },
     });
     expect(channel.session.resolveStorePath).toHaveBeenCalledExactlyOnceWith(
       "/tmp/direct-dm-session-store",
@@ -282,12 +282,12 @@ describe("channel-inbound direct-message helpers", () => {
     );
     expect(channel.session.readSessionUpdatedAt).toHaveBeenCalledExactlyOnceWith({
       storePath: "/tmp/direct-dm-session-store",
-      sessionKey: "dm:clawstudio",
+      sessionKey: "dm:aurostudio",
     });
     expect(channel.reply.resolveEnvelopeFormatOptions).toHaveBeenCalledExactlyOnceWith(cfg);
     expect(channel.reply.formatAgentEnvelope).toHaveBeenCalledExactlyOnceWith({
       channel: "Reef",
-      from: "@clawstudio's agent",
+      from: "@aurostudio's agent",
       body: "hello world",
       timestamp: 1_710_000_000_000,
       previousTimestamp: 1234,
@@ -297,7 +297,7 @@ describe("channel-inbound direct-message helpers", () => {
     const currentChannelId = result.ctxPayload.OriginatingTo ?? result.ctxPayload.To;
     expect(
       resolveImplicitMessageActionTarget({ currentChannelId, currentChannelProvider: "reef" }),
-    ).toBe("reef:clawstudio");
+    ).toBe("reef:aurostudio");
     expect(channel.inbound.run).toHaveBeenCalledOnce();
     const inbound = channel.inbound.run.mock.calls[0]?.[0];
     if (!inbound) {
@@ -333,7 +333,7 @@ describe("channel-inbound direct-message helpers", () => {
       cfg,
       channel: "reef",
       accountId: "default",
-      route: { agentId: "agent-main", sessionKey: "dm:clawstudio" },
+      route: { agentId: "agent-main", sessionKey: "dm:aurostudio" },
       ctxPayload: expectedContext,
       record: { onRecordError },
       delivery: { deliver: expect.any(Function), onError: onDispatchError },

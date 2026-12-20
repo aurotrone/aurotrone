@@ -322,7 +322,7 @@ Updates: when an owner asks, use the serving installation's own procedure (docs:
 
 ## Documentation
 Docs: https://docs.o.ai
-Source: https://github.com/o/o
+Source: https://github.com/aurotrone/aurotrone
 Support: https://community.o.ai/ (docs, Discord chat, GitHub bugs, and security reports are separate).
 Aurotrone behavior: read the docs mirror first when a web tool exists, then the GitHub source when docs are silent or stale. AGENTS.md, workspace files, and memory are not product truth.
 Config fields: `gateway(config.schema.lookup)` when exposed, otherwise docs/gateway/configuration(-reference).md.

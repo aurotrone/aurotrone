@@ -1,7 +1,7 @@
 package ai.o.app.ui.chat
 
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,8 +42,8 @@ internal fun ChatComposerActivity(
       if (partialTranscript.isNotEmpty()) {
         Text(
           text = partialTranscript,
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
           maxLines = 2,
           overflow = TextOverflow.Ellipsis,
         )
@@ -65,10 +65,10 @@ private fun ChatComposerActivityRow(
     horizontalArrangement = Arrangement.spacedBy(6.dp),
   ) {
     if (listening) {
-      Icon(Icons.Outlined.MicNone, contentDescription = null, tint = ClawTheme.colors.primary, modifier = Modifier.size(14.dp))
+      Icon(Icons.Outlined.MicNone, contentDescription = null, tint = AuroTheme.colors.primary, modifier = Modifier.size(14.dp))
     } else {
-      CircularProgressIndicator(modifier = Modifier.size(14.dp), color = ClawTheme.colors.primary, strokeWidth = 2.dp)
+      CircularProgressIndicator(modifier = Modifier.size(14.dp), color = AuroTheme.colors.primary, strokeWidth = 2.dp)
     }
-    Text(text = label, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted)
+    Text(text = label, style = AuroTheme.type.caption, color = AuroTheme.colors.textMuted)
   }
 }

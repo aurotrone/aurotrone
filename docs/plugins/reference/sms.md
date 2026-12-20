@@ -14,8 +14,8 @@ Twilio SMS/MMS channel plugin for Aurotrone messages.
 
 ## Distribution
 
-- Package: `@o/sms`
-- Install route: npm or ClawHub: `@o/sms`
+- Package: `@aurotrone/sms`
+- Install route: npm or AuroHub: `@aurotrone/sms`
 
 ## Surface
 

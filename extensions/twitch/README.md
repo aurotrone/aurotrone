@@ -1,4 +1,4 @@
-# @o/twitch
+# @aurotrone/twitch
 
 Twitch channel plugin for O.
 
@@ -11,7 +11,7 @@ aurotrone plugins install ./path/to/local/twitch-plugin
 ## Install (npm)
 
 ```bash
-aurotrone plugins install @o/twitch
+aurotrone plugins install @aurotrone/twitch
 ```
 
 Onboarding: select Twitch and confirm the install prompt to fetch the plugin automatically.

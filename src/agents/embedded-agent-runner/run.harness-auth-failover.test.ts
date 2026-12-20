@@ -309,7 +309,7 @@ describe("native harness auth failover", () => {
     "does not rotate or mark profiles for a %s local context timeout",
     async (surface) => {
       const runEmbeddedAgent = prepareAuthFailoverRun();
-      const { WorkerTaskError } = await import("@o/worker-runtime");
+      const { WorkerTaskError } = await import("@aurotrone/worker-runtime");
       const { ContextPreparationTimeoutError } =
         await import("../failover/local-preparation-error.js");
       const failure = new ContextPreparationTimeoutError(

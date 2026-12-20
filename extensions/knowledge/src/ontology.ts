@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { FsSafeError } from "@o/fs-safe/errors";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import { Type, type Static } from "typebox";
 import { Check, Errors } from "typebox/value";
 import { parseYaml, readText } from "./files.js";

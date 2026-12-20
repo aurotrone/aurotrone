@@ -138,14 +138,14 @@ suite.define(() => {
           recordVideo: { dir: directory, size: viewport },
         },
         async ({ context, page }) => {
-          await seedChatSettings(page, suite.server.baseUrl, { theme: "claw", themeMode: "dark" });
+          await seedChatSettings(page, suite.server.baseUrl, { theme: "auro", themeMode: "dark" });
           const gateway = await installMockGateway(page, {
             subscriptionInitialHistory: false,
             sessionKey,
             agentModel: "openai/gpt-4.1",
             sessions: [row],
             methodResponses: {
-              "config.get": themeConfigResponse("claw", "dark"),
+              "config.get": themeConfigResponse("auro", "dark"),
               "sessions.describe": { session: row },
               "sessions.resolve": { ok: true, ...row },
             },

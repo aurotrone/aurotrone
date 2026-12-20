@@ -1,4 +1,4 @@
-import type { SystemInfoResult } from "@o/gateway-protocol";
+import type { SystemInfoResult } from "@aurotrone/gateway-protocol";
 import { createMemo, For, Show } from "solid-js";
 import { CapacityMeter } from "../../components/solid/capacity-meter.tsx";
 import { SettingsStatus } from "../../components/solid/settings-ui.tsx";

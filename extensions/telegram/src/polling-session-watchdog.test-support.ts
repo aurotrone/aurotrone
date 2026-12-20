@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { ChannelAccountSnapshot } from "o/plugin-sdk/channel-contract";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { expect, it, vi, type Mock } from "vitest";

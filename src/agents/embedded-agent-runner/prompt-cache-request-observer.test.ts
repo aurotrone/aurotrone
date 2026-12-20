@@ -3,8 +3,8 @@ import { fileURLToPath } from "node:url";
 import {
   applyAnthropicMessageDeltaUsage,
   applyAnthropicMessageStartUsage,
-} from "@o/ai/internal/anthropic";
-import { mapResponsesTerminalUsage } from "@o/ai/internal/openai";
+} from "@aurotrone/ai/internal/anthropic";
+import { mapResponsesTerminalUsage } from "@aurotrone/ai/internal/openai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runNodeScript } from "../../../test/helpers/run-node-script.js";
 import { latestRunCacheHitRate } from "../../shared/prompt-cache-hit-rate.js";

@@ -19,8 +19,8 @@ type Bounds = { minX: number; minY: number; maxX: number; maxY: number };
 type Shape = { path: Path2D; bounds: Bounds };
 type MascotPaths = {
   body: Shape;
-  leftClaw: Shape;
-  rightClaw: Shape;
+  leftAuro: Shape;
+  rightAuro: Shape;
   leftAntenna: Path2D;
   rightAntenna: Path2D;
 };
@@ -39,7 +39,7 @@ function mascotPaths(): MascotPaths {
       ),
       bounds: { minX: 15, minY: 10, maxX: 105, maxY: 110 },
     },
-    leftClaw: {
+    leftAuro: {
       path: new Path2D("M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45 Z"),
       bounds: {
         minX: 3.125,
@@ -48,7 +48,7 @@ function mascotPaths(): MascotPaths {
         maxY: 65.450_849_718_747_38,
       },
     },
-    rightClaw: {
+    rightAuro: {
       path: new Path2D("M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45 Z"),
       bounds: {
         minX: 93.803_061_543_300_93,
@@ -346,13 +346,13 @@ export function drawMascot(
 
   ctx.fillStyle = gradient(ctx, paths.body, palette);
   ctx.fill(paths.body.path);
-  rotated(ctx, pose.leftClawDegrees, { x: 26, y: 53 }, () => {
-    ctx.fillStyle = gradient(ctx, paths.leftClaw, palette);
-    ctx.fill(paths.leftClaw.path);
+  rotated(ctx, pose.leftAuroDegrees, { x: 26, y: 53 }, () => {
+    ctx.fillStyle = gradient(ctx, paths.leftAuro, palette);
+    ctx.fill(paths.leftAuro.path);
   });
-  rotated(ctx, pose.rightClawDegrees, { x: 94, y: 53 }, () => {
-    ctx.fillStyle = gradient(ctx, paths.rightClaw, palette);
-    ctx.fill(paths.rightClaw.path);
+  rotated(ctx, pose.rightAuroDegrees, { x: 94, y: 53 }, () => {
+    ctx.fillStyle = gradient(ctx, paths.rightAuro, palette);
+    ctx.fill(paths.rightAuro.path);
   });
 
   const wiggle = pose.antennaDegrees * (1 - pose.antennaDroop);

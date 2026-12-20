@@ -259,7 +259,7 @@ Run these from the repository root after `./scripts/package-mac-app.sh` builds
   Permission prompts, file dialogs, interactive Keychain access, and external
   navigation are deferred; relaunch without the flag for those.
 
-- Logs: `./scripts/clawlog.sh` (subsystem `ai.aurotrone`, category
+- Logs: `./scripts/aurolog.sh` (subsystem `ai.aurotrone`, category
   `WebChatSwiftUI`).
 - Set `AUROTRONE_DEBUG_CONVERSATION_BRIDGE=1` on a development build to log
   conversation bridge messages through `NSLog`, without conversation content.

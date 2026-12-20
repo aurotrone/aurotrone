@@ -1,9 +1,9 @@
-import { isResponsesOutputLimitToolCallError } from "@o/ai/diagnostics";
-import { isContextOverflow } from "@o/ai/internal/runtime";
+import { isResponsesOutputLimitToolCallError } from "@aurotrone/ai/diagnostics";
+import { isContextOverflow } from "@aurotrone/ai/internal/runtime";
 import {
   hasOnlyAssistantReasoningContent,
   isReasoningOnlyLengthAssistantTurn,
-} from "@o/ai/internal/shared";
+} from "@aurotrone/ai/internal/shared";
 import { REPETITIVE_OUTPUT_STOPPED_TEXT } from "../../../../packages/agent-core/src/errors.js";
 import { formatErrorMessage } from "../../../infra/errors.js";
 import {

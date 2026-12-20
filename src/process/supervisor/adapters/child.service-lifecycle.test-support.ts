@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { setTimeout as realDelay } from "node:timers/promises";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import { afterAll, aroundEach, beforeAll, describe } from "vitest";
 import { resolveRuntimeProcessEntrypointUrl } from "../../../infra/runtime-process-url.js";
 import { writeSealedRuntimeProcessFixture } from "../../../test-utils/sealed-runtime-process-fixture.js";

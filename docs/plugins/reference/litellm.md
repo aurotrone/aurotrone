@@ -14,7 +14,7 @@ Adds LiteLLM model provider support to O.
 
 ## Distribution
 
-- Package: `@o/litellm-provider`
+- Package: `@aurotrone/litellm-provider`
 - Install route: included in Aurotrone
 
 ## Surface

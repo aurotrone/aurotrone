@@ -14,7 +14,7 @@ auth, and config; Novita-specific values are below. Create an API key at
 | Property        | Value                                       |
 | --------------- | ------------------------------------------- |
 | Provider id     | `novita` (aliases: `novita-ai`, `novitaai`) |
-| Package         | `@o/novita-provider`                 |
+| Package         | `@aurotrone/novita-provider`                 |
 | Auth env var    | `NOVITA_API_KEY`                            |
 | Onboarding flag | `--auth-choice novita-api-key`              |
 | Direct CLI flag | `--novita-api-key <key>`                    |

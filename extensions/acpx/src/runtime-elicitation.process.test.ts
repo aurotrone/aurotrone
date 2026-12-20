@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
-import { createAgentRegistry, createFileSessionStore } from "acpx/runtime";
+import { createAgentRegistry, createFileSessionStore } from "@aurotrone/acpx-cli/runtime";
 import { afterEach, expect, it, vi } from "vitest";
 import { AcpxRuntime } from "./runtime.js";
 

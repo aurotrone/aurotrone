@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
 import { canonicalizeJsonValue } from "../../scripts/lib/canonical-json.mjs";
@@ -356,10 +356,10 @@ describe("candidate-owned full release dispatch entry point", () => {
         "package.json": JSON.stringify({
           name: "aurotrone",
           version: "2026.6.37",
-          dependencies: { "@o/ai": "workspace:*" },
+          dependencies: { "@aurotrone/ai": "workspace:*" },
         }),
         "packages/ai/package.json": JSON.stringify({
-          name: "@o/ai",
+          name: "@aurotrone/ai",
           version: "2026.6.37",
           dependencies: {},
         }),
@@ -1143,10 +1143,10 @@ describe("candidate-owned full release dispatch entry point", () => {
           "package.json": JSON.stringify({
             name: "aurotrone",
             version,
-            dependencies: { "@o/ai": "workspace:*" },
+            dependencies: { "@aurotrone/ai": "workspace:*" },
           }),
           "packages/ai/package.json": JSON.stringify({
-            name: "@o/ai",
+            name: "@aurotrone/ai",
             version,
             dependencies: {},
           }),
@@ -1268,7 +1268,7 @@ describe("candidate-owned full release dispatch entry point", () => {
   it("refuses publish qualification when the candidate changelog thanks a bot", () => {
     const fixture = createDispatchFixture({
       candidateOwned: true,
-      releaseNotes: "- Fixes: keep replies threaded. Thanks @steipete and @codex.",
+      releaseNotes: "- Fixes: keep replies threaded. Thanks @aarav and @codex.",
     });
     try {
       const result = fixture.run(["--workflow-sha", fixture.targetSha, ...publicationArgs()]);
@@ -1292,7 +1292,7 @@ describe("candidate-owned full release dispatch entry point", () => {
       npmDistTag: "latest",
       publishAurotroneNpm: false,
       pluginPublishScope: "selected",
-      plugins: ["@o/z", "@o/a", "@o/z"],
+      plugins: ["@aurotrone/z", "@aurotrone/a", "@aurotrone/z"],
     });
     const request = [
       "--request-file",
@@ -1309,7 +1309,7 @@ describe("candidate-owned full release dispatch entry point", () => {
     const record = JSON.parse(before.toString());
     expect(
       JSON.parse(record.request.wireInputs.trusted_workflow_json).publicationSelection.plugins,
-    ).toEqual(["@o/a", "@o/z"]);
+    ).toEqual(["@aurotrone/a", "@aurotrone/z"]);
     const callsBefore = fixture.readCalls(fixture.ghCallsPath).length;
     const reopened = fixture.run(request, true);
     expect(reopened.status, reopened.stderr).toBe(0);

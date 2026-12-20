@@ -1,6 +1,6 @@
-import { REPETITIVE_OUTPUT_ERROR_CODE } from "@o/llm-core/types";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { REPETITIVE_OUTPUT_ERROR_CODE } from "@aurotrone/llm-core/types";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { REPETITIVE_OUTPUT_STOPPED_TEXT } from "../../../packages/agent-core/src/errors.js";
 import type {
   ReplyDeliveryFactsObserver,

@@ -5,7 +5,7 @@ import {
   type WorkboardSessionPlacement,
   type WorkboardSessionsBoard,
   type WorkboardSessionsBoardSpec,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import {
   executeSqliteQuerySync,
   getNodeSqliteKysely,

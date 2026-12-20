@@ -332,7 +332,7 @@ setLoggerOverride({ file: ${JSON.stringify(path.join(logs, "o.log"))} });
     const owners = [
       maintenance,
       "src/plugins/install-npm.ts",
-      "src/plugins/clawhub.ts",
+      "src/plugins/aurohub.ts",
       "src/plugins/git-install.ts",
       "src/plugins/marketplace.ts",
     ];

@@ -11,7 +11,7 @@ const invalidRecoveryCode = "NOT A RECOVERY CODE";
 const unavailableLookupPlaceholder = "DISPLAY PLACEHOLDER, NOT A RECOVERY CODE";
 const lowSequencePlaceholder = "SECOND DISPLAY PLACEHOLDER, NOT A RECOVERY CODE";
 const missingLinkPlaceholder = "MISSING LINK FIXTURE, NOT A RECOVERY CODE";
-const retryNotice = "Aurotrone couldn’t verify the keys for this Claw. Select Check to try again.";
+const retryNotice = "Aurotrone couldn’t verify the keys for this Auro. Select Check to try again.";
 
 const commit = vi.hoisted(() => ({
   reject: (_error: Error) => {},
@@ -31,7 +31,7 @@ vi.mock("../../lib/o-id/rebind.ts", async (importOriginal) => ({
       return { ok: false, code: "binding_seq_too_low" };
     }
     if (kitText === missingLinkPlaceholder) {
-      throw Object.assign(new Error("this claw is not linked"), {
+      throw Object.assign(new Error("this auro is not linked"), {
         details: { code: "not_linked" },
       });
     }
@@ -102,8 +102,8 @@ it.each([
   {
     reason: "a missing link",
     placeholder: missingLinkPlaceholder,
-    notice: "Aurotrone couldn’t find a remote-access link for this Claw.",
-    diagnostic: "this claw is not linked",
+    notice: "Aurotrone couldn’t find a remote-access link for this Auro.",
+    diagnostic: "this auro is not linked",
   },
 ])("explains $reason without advancing to confirmation", async (fixture) => {
   const { placeholder, notice, diagnostic } = fixture;
@@ -173,10 +173,10 @@ it.each(["success", "follow-up-failed", "retired-follow-up-failed"])(
     expect(commit.calls).toEqual(["commit"]);
     expect(notice).toHaveBeenCalledExactlyOnceWith(
       outcome === "success"
-        ? { severity: "success", message: "This claw now uses new keys." }
+        ? { severity: "success", message: "This auro now uses new keys." }
         : {
             severity: "warning",
-            message: "This claw now uses new keys.",
+            message: "This auro now uses new keys.",
             description:
               "Aurotrone couldn’t restart remote access with the new keys. Run aurotrone id status on the computer running O. Don’t move to new keys again.",
           },

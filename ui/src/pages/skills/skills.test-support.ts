@@ -1,4 +1,4 @@
-import type { SkillLibraryEntry, SkillsLibraryListResult } from "@o/gateway-protocol";
+import type { SkillLibraryEntry, SkillsLibraryListResult } from "@aurotrone/gateway-protocol";
 import { vi } from "vitest";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import { createApplicationGatewaySnapshot } from "../../test-helpers/application-context-fixtures.ts";

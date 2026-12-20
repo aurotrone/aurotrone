@@ -539,7 +539,7 @@ struct GatewayCertificateRenewalTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let endpoint = try GatewayConnection.EndpointSnapshot(
-            config: (#require(URL(string: "wss://claw.example.invalid/")), nil, nil), routeAuthority: nil)
+            config: (#require(URL(string: "wss://auro.example.invalid/")), nil, nil), routeAuthority: nil)
         let coordinator = MacNodeModeCoordinator(
             session: GatewayNodeSession(),
             runtime: MacNodeRuntime(),
@@ -554,7 +554,7 @@ struct GatewayCertificateRenewalTests {
             initialComputerControlEnabled: false,
             initialComputerControlProvider: .peekaboo)
         coordinator.selectOIDTarget(MacNodeOIDTarget(
-            hostname: "claw.example.invalid",
+            hostname: "auro.example.invalid",
             enrollmentID: UUID(),
             databaseURL: databaseURL,
             identityStore: UnusedIdentityStore()))

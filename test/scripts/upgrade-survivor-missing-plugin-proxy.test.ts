@@ -67,9 +67,9 @@ process.send(JSON.parse(readFileSync(process.argv[3], "utf8")));`,
     awaitGateBeforeSettlement(ready, closed, `Child exited before writing ${portFile}`),
     signal,
   );
-  const endpoints = z.object({ npm: z.url(), clawhub: z.url() }).parse(ports);
+  const endpoints = z.object({ npm: z.url(), aurohub: z.url() }).parse(ports);
 
-  for (const proxy of [endpoints.npm, endpoints.clawhub]) {
+  for (const proxy of [endpoints.npm, endpoints.aurohub]) {
     const response = await new Promise<IncomingMessage>((resolve, reject) => {
       get(proxy, { path: `${decoy.url}/probe?package=fixture` }, resolve).on("error", reject);
     });

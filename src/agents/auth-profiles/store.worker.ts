@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { MessageChannel } from "node:worker_threads";
-import { stableStringify } from "@o/normalization-core/stable-stringify";
+import { stableStringify } from "@aurotrone/normalization-core/stable-stringify";
 import { getDatabaseEngineInput } from "../../infra/database-engine/context.js";
 import { isPostgresSqlConnection } from "../../infra/sql-connection.js";
 import {

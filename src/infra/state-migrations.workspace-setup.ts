@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { Root } from "@o/fs-safe";
+import type { Root } from "@aurotrone/fs-safe";
 import {
   LEGACY_WORKSPACE_ATTESTATION_DIRNAME,
   WORKSPACE_DOCTOR_CLAIM_SUFFIX,
@@ -351,7 +351,7 @@ async function migrateOneSource(params: {
     { readReceipt },
     { importAndRecordReceipt, parseSource },
   ] = await Promise.all([
-    import("@o/fs-safe"),
+    import("@aurotrone/fs-safe"),
     import("./state-migrations.receipts.js"),
     import("./state-migrations.workspace-setup-files.js"),
     import("./state-migrations.workspace-setup-receipts.js"),

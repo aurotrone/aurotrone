@@ -308,7 +308,7 @@ Before installation, prompts appear only if the registry publishes `recommendedP
 
 In the Control UI, choosing a prompt runs the normal install or enable flow, including capability review, then opens a new chat with the plugin mention and text in the composer. It never sends automatically. The draft can open before credentials or configuration are complete.
 
-On macOS, ClawHub can open the same flow with `aurotrone://plugins/try?name=<package>&example=<digest>`, where the digest is the lowercase hex SHA-256 of the normalized prompt's UTF-8 bytes. If the prompt no longer exists, only the plugin page opens. `aurotrone://plugins/install` links open the plugin page.
+On macOS, AuroHub can open the same flow with `aurotrone://plugins/try?name=<package>&example=<digest>`, where the digest is the lowercase hex SHA-256 of the normalized prompt's UTF-8 bytes. If the prompt no longer exists, only the plugin page opens. `aurotrone://plugins/install` links open the plugin page.
 
 ## Recipes
 
@@ -330,7 +330,7 @@ See [recipe validation and discovery](/gateway/protocol/rpc-system-and-channels#
 
 ## Catalog categories
 
-Choose the one category that best describes why someone would install the plugin, not every capability it exposes. Bundled plugins must declare exactly one active category. New ClawHub publications accept one, in the same array shape, or none to let ClawHub generate it. An explicit declaration takes precedence over a derived one.
+Choose the one category that best describes why someone would install the plugin, not every capability it exposes. Bundled plugins must declare exactly one active category. New AuroHub publications accept one, in the same array shape, or none to let AuroHub generate it. An explicit declaration takes precedence over a derived one.
 
 Installed and older packages with one to three unique categories stay valid; the first is primary and all are searchable. The retired slugs `tools`, `runtime`, and `gateway` still load, but use an active category for new declarations.
 

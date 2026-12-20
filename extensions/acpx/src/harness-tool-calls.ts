@@ -1,4 +1,4 @@
-import type { AcpRuntimeEvent } from "acpx/runtime";
+import type { AcpRuntimeEvent } from "@aurotrone/acpx-cli/runtime";
 import {
   createAgentHarnessToolCallMessage,
   createAgentHarnessToolResultMessage,

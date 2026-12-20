@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { IncomingMessage, type ServerResponse } from "node:http";
 import { Socket } from "node:net";
 import type { webhook } from "@line/bot-sdk";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { ChannelInboundTurnPlan } from "o/plugin-sdk/channel-inbound";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { createDeferred } from "o/plugin-sdk/extension-shared";

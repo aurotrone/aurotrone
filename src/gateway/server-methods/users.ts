@@ -1,4 +1,4 @@
-import { isValidBase64 } from "@o/media-core/base64";
+import { isValidBase64 } from "@aurotrone/media-core/base64";
 import {
   ErrorCodes,
   GatewayErrorDetailCodes,

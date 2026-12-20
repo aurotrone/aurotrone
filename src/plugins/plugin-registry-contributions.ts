@@ -1,4 +1,4 @@
-import { normalizeSortedUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeSortedUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { OConfig } from "../config/types.o.js";
 import {
   normalizePluginsConfigWithResolverCore,

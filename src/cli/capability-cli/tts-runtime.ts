@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
-import { isRecord as isObjectRecord } from "@o/normalization-core/record-coerce";
+import { isRecord as isObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { resolveApiKeyForProviderCore } from "../../agents/model-auth.js";
 import { captureRuntimeConfigAsyncReader } from "../../config/config.js";
 import type { OConfig } from "../../config/types.o.js";

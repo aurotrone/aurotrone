@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import type { SessionDiffFile } from "../../packages/gateway-protocol/src/index.js";
 import { unquoteGitPath } from "../infra/git-path-quote.js";
 

@@ -1,4 +1,4 @@
-import { publishRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+import { publishRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 import { afterEach, expect, it, vi } from "vitest";
 import { applyLoggingConfig, resetLogger } from "../logging/logger.js";
 import { registerSecretValueForRedaction } from "../logging/secret-redaction-registry.js";

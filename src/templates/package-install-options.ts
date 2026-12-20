@@ -19,7 +19,7 @@ export type TemplateSkillInstallConsent = { assertApproved: (pkg: TemplateSkillW
 export type InstallTemplatePackagesOptions = TemplatePluginRuntimeOptions &
   TemplateAddStateOptions & {
     config?: OConfig;
-    clawHubBaseUrl?: string;
+    auroHubBaseUrl?: string;
     pluginConsent?: TemplatePluginInstallConsent;
     skillConsent?: TemplateSkillInstallConsent;
     nowMs?: number;

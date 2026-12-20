@@ -1,4 +1,4 @@
-import { qaChannelPlugin } from "@o/qa-channel/api.js";
+import { qaChannelPlugin } from "@aurotrone/qa-channel/api.js";
 import { resolveCommandAuthorization } from "o/plugin-sdk/command-auth-native";
 import {
   createTestRegistry,

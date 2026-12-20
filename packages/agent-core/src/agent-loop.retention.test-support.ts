@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { setImmediate } from "node:timers/promises";
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import {
   createTurnSequenceStream,

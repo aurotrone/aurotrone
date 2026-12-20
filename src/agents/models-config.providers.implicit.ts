@@ -1,8 +1,8 @@
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { raceWithTimeout } from "@o/retry";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { raceWithTimeout } from "@aurotrone/retry";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginMetadataSnapshot } from "../plugins/plugin-metadata-snapshot.js";
 import {

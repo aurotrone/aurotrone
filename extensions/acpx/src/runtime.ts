@@ -16,7 +16,7 @@ import {
   type AcpProcessStarted,
   type AcpRuntimeStatus,
   type AcpRuntimeTurnResult,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import { logError } from "o/plugin-sdk/logging-core";
 import { redactSensitiveText } from "o/plugin-sdk/security-runtime";
 import {

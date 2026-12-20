@@ -96,7 +96,7 @@ An interrupted outcome alone does not authorize resumption or delivery. Doctor a
 
 ### Scheduled run parent receipts
 
-A scheduled run placed under a parent session stores an optional private `scheduledMemoryParent` object in its `:run:` row's `session_nodes.entry_json`. Sessions that the run starts resolve memory through that parent. See [scheduled run parent receipts](https://github.com/o/o/blob/main/contributing/reference/database-schemas/storage-changes.md#scheduled-run-parent-receipts).
+A scheduled run placed under a parent session stores an optional private `scheduledMemoryParent` object in its `:run:` row's `session_nodes.entry_json`. Sessions that the run starts resolve memory through that parent. See [scheduled run parent receipts](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/database-schemas/storage-changes.md#scheduled-run-parent-receipts).
 
 ### User-turn model prompt projections
 
@@ -249,7 +249,7 @@ A package-only update keeps one recovery record in the `package_activation` tabl
 
 ## Immutable installation preparation
 
-Immutable installations use the same control database path, with one `immutable_installation` row that binds adoption to the installation, service account, state, config, profile, external runtime, and official source. Version 1 records preparation only; version 2 records enabled activation. See the [immutable update design](https://github.com/o/o/blob/main/contributing/reference/team-immutable-update-design.md#detect-and-adopt-an-immutable-installation).
+Immutable installations use the same control database path, with one `immutable_installation` row that binds adoption to the installation, service account, state, config, profile, external runtime, and official source. Version 1 records preparation only; version 2 records enabled activation. See the [immutable update design](https://github.com/aurotrone/aurotrone/blob/main/contributing/reference/team-immutable-update-design.md#detect-and-adopt-an-immutable-installation).
 
 Adoption refuses an installation that already has package control. The control directory is root-owned `0755` and the database root-owned `0644`: the service account can read these non-secret facts, but only the updater can write them.
 

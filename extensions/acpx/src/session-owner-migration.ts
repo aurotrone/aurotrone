@@ -64,7 +64,7 @@ async function inspectSessionDirectory(directory: string) {
   if (!records.length) {
     return { names, exclusive: false };
   }
-  const { createFileSessionStore } = await import("acpx/runtime");
+  const { createFileSessionStore } = await import("@aurotrone/acpx-cli/runtime");
   const store = createFileSessionStore({ stateDir: directory });
   for (const { name } of records) {
     let id: string;
@@ -234,7 +234,7 @@ async function legacyRecords(
   }
   const { resolveAcpxSessionResource } = await import("./session-resource.js");
   const evidence = await input.context.inspectAcpSessionClaims?.();
-  const { decodeAcpxRuntimeHandleState } = await import("acpx/runtime");
+  const { decodeAcpxRuntimeHandleState } = await import("@aurotrone/acpx-cli/runtime");
   return {
     directory,
     ids: ids
@@ -293,7 +293,7 @@ function matchesClaimRecord(
   raw: Record<string, unknown>,
   oldId: string,
   resource: string,
-  decode: (typeof import("acpx/runtime"))["decodeAcpxRuntimeHandleState"],
+  decode: (typeof import("@aurotrone/acpx-cli/runtime"))["decodeAcpxRuntimeHandleState"],
 ): boolean {
   const state = decode(claim.meta.runtimeSessionName);
   const identity = claim.meta.identity;
@@ -346,7 +346,7 @@ async function migrateRecord(
   requireStoppedPid(raw.pid);
   const { resolveAcpxSessionResource } = await import("./session-resource.js");
   const { createFileSessionStore, decodeAcpxRuntimeHandleState, encodeAcpxRuntimeHandleState } =
-    await import("acpx/runtime");
+    await import("@aurotrone/acpx-cli/runtime");
   const candidates = claims.filter((claim) =>
     matchesClaimRecord(
       claim,

@@ -4,7 +4,7 @@ import ai.o.app.AppearanceThemeFamily
 import ai.o.app.MainViewModel
 import ai.o.app.NodeApp
 import ai.o.app.SecurePrefs
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -40,25 +40,25 @@ class AppearanceThemeSelectionTest {
     val storage =
       app.getSharedPreferences("theme-selection-${UUID.randomUUID()}", Context.MODE_PRIVATE)
     val prefs = SecurePrefs(app, storage)
-    prefs.setAppearanceThemeFamily(AppearanceThemeFamily.Claw)
+    prefs.setAppearanceThemeFamily(AppearanceThemeFamily.Auro)
     val viewModel = MainViewModel(app, prefs, SavedStateHandle())
     val models = ViewModelStore()
     models.put("appearance", viewModel)
     try {
       composeRule.setContent {
-        ClawDesignTheme {
+        AuroDesignTheme {
           SettingsDetailScreen(viewModel, SettingsRoute.Appearance, onBack = {})
         }
       }
-      val claw = composeRule.onNode(hasText("Claw") and hasClickAction())
+      val auro = composeRule.onNode(hasText("Auro") and hasClickAction())
       val tide = composeRule.onNode(hasText("Tide") and hasClickAction())
       val radio = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
       val noDecorativeLabel = SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription)
 
-      claw.performScrollTo()
-      claw.assertIsSelected()
-      claw.assert(radio)
-      claw.assert(noDecorativeLabel)
+      auro.performScrollTo()
+      auro.assertIsSelected()
+      auro.assert(radio)
+      auro.assert(noDecorativeLabel)
       tide.performScrollTo()
       tide.assertIsNotSelected()
       tide.assert(radio)
@@ -66,10 +66,10 @@ class AppearanceThemeSelectionTest {
       composeRule.waitForIdle()
       assertEquals(AppearanceThemeFamily.Tide, prefs.appearanceThemeFamily.value)
       tide.assertIsSelected().assert(noDecorativeLabel)
-      claw.performScrollTo().assertIsNotSelected().performClick()
+      auro.performScrollTo().assertIsNotSelected().performClick()
       composeRule.waitForIdle()
-      assertEquals(AppearanceThemeFamily.Claw, prefs.appearanceThemeFamily.value)
-      claw.assertIsSelected().assert(noDecorativeLabel)
+      assertEquals(AppearanceThemeFamily.Auro, prefs.appearanceThemeFamily.value)
+      auro.assertIsSelected().assert(noDecorativeLabel)
       tide.assertIsNotSelected()
     } finally {
       models.clear()

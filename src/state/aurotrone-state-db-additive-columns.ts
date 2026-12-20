@@ -61,9 +61,9 @@ function lazyColumnDefinitions(firstUseOnly?: boolean) {
     .map(([tableName, columnName, dataType]) => ({ columnName, dataType, tableName }));
 }
 
-export const CLAW_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS = lazyColumnDefinitions();
-export const CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS = lazyColumnDefinitions(false);
-export const CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS = lazyColumnDefinitions(true);
+export const AURO_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS = lazyColumnDefinitions();
+export const AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS = lazyColumnDefinitions(false);
+export const AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS = lazyColumnDefinitions(true);
 
 export const ORDERED_STARTUP_ADDITIVE_STATE_COLUMNS = {
   packageUpdatedAt: [["template_package_refs", "updated_at_ms INTEGER NOT NULL DEFAULT 0"]],

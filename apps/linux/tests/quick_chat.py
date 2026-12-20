@@ -80,7 +80,7 @@ class QuickChatFixture(GatewayFixture):
                 return {
                     "defaultId": "main", "mainKey": "main", "scope": "per-sender",
                     "agents": [
-                        {"id": "main", "kind": "agent", "name": "Claw"},
+                        {"id": "main", "kind": "agent", "name": "Auro"},
                         {"id": "writer", "kind": "agent", "name": "Research"},
                     ],
                 }

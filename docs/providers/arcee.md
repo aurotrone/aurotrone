@@ -15,7 +15,7 @@ and config; Arcee-specific values are below.
 | Property      | Direct                                                  | Via OpenRouter                     |
 | ------------- | ------------------------------------------------------- | ---------------------------------- |
 | Provider id   | `arcee`                                                 | `arcee`                            |
-| Package       | `@o/arcee-provider`                              | `@o/arcee-provider`         |
+| Package       | `@aurotrone/arcee-provider`                              | `@aurotrone/arcee-provider`         |
 | Auth env var  | `ARCEEAI_API_KEY` ([get a key](https://chat.arcee.ai/)) | `OPENROUTER_API_KEY`               |
 | Auth choice   | `--auth-choice arceeai-api-key`                         | `--auth-choice arceeai-openrouter` |
 | Direct flag   | `--arceeai-api-key <key>`                               | `--openrouter-api-key <key>`       |

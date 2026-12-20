@@ -1,4 +1,4 @@
-import { streamAnthropic } from "@o/ai/internal/anthropic";
+import { streamAnthropic } from "@aurotrone/ai/internal/anthropic";
 import { expect, it } from "vitest";
 import type { Context, Message } from "../../llm/types.js";
 import type { AgentMessage } from "../runtime/index.js";

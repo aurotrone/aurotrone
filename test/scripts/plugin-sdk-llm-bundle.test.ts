@@ -10,7 +10,7 @@ import { withFixtureBuild } from "./tsdown-build.test-support.js";
 const { createTempDir } = createScriptTestHarness();
 
 describe("plugin-sdk/llm bundle", () => {
-  it("keeps provider option symbols owned by the external @o/ai package", async () => {
+  it("keeps provider option symbols owned by the external @aurotrone/ai package", async () => {
     const configs = Array.isArray(buildConfigs) ? buildConfigs : [buildConfigs];
     const selected = configs.find(
       (config) =>

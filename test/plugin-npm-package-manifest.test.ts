@@ -183,7 +183,7 @@ function makePublishableFixture(label: string, runtime = true) {
   const repoDir = tempDirs.make(`o-plugin-${label}-`);
   const packageDir = join(repoDir, "extensions/diffs");
   writeJsonFile(join(packageDir, "package.json"), {
-    name: "@o/diffs",
+    name: "@aurotrone/diffs",
     version: "2026.5.3",
     type: "module",
     aurotrone: {
@@ -265,7 +265,7 @@ function writeQaGatewayFixture(id: "qa-lab" | "qa-channel") {
   const repoRoot = tempDirs.make("o-private-qa-manifest-");
   const packageDir = join(repoRoot, "extensions", id);
   const packageJson = {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     version: "2026.9.6",
     private: true,
     type: "module",
@@ -273,7 +273,7 @@ function writeQaGatewayFixture(id: "qa-lab" | "qa-channel") {
     exports: { ".": "./index.ts", "./api.js": "./api.ts" },
     scripts: { prepack: "node source-only-script.js" },
     dependencies: { "parent-tooling": "7.0.0", typebox: "1.2.3", zod: "4.5.6" },
-    devDependencies: { "@o/plugin-sdk": "workspace:*" },
+    devDependencies: { "@aurotrone/plugin-sdk": "workspace:*" },
     aurotrone: {
       extensions: ["./index.ts"],
       compat: { pluginApi: ">=2026.9.6" },
@@ -885,7 +885,7 @@ it("refuses publication metadata for private Gateway fixtures before applying an
   expect(() =>
     resolveManifest({
       ...fixture,
-      clawhubMetadataDir: "not-a-publication-source",
+      aurohubMetadataDir: "not-a-publication-source",
     }),
   ).toThrow("Private QA Gateway fixtures cannot use publication metadata");
   expect(readText(fixture.packageDir, "o.plugin.json")).toBe(original);
@@ -1114,7 +1114,7 @@ it.each([
   writeJsonFile(join(packageDir, "package.json"), {
     ...readPackageJson(packageDir),
     dependencies: { "local-runtime-dep": "file:./deps/local-runtime-dep" },
-    devDependencies: { "@o/plugin-sdk": "workspace:*" },
+    devDependencies: { "@aurotrone/plugin-sdk": "workspace:*" },
   });
   if (scenario === "ancestor optional") {
     writeJsonFile(join(repoDir, "node_modules/optional-platform-dep/package.json"), {
@@ -1194,9 +1194,9 @@ it.each([
   "isolated",
   "isolated-short",
   "partial",
-  "clawhub",
+  "aurohub",
   "opt-out-npm",
-  "opt-out-clawhub",
+  "opt-out-aurohub",
   "optional-direct",
   "nested-other",
   "nested-same",
@@ -1229,13 +1229,13 @@ it.each([
   const originalManifest = readText(packageDir, "package.json");
   await withRegistry(repoDir, artifacts, async (registryEnv) => {
     let packResult: NpmPackResult;
-    if (bundling === "clawhub" || bundling === "opt-out-clawhub") {
-      const cli = join(repoDir, "clawhub");
-      const cliEntry = join(repoDir, "clawhub.mjs");
+    if (bundling === "aurohub" || bundling === "opt-out-aurohub") {
+      const cli = join(repoDir, "aurohub");
+      const cliEntry = join(repoDir, "aurohub.mjs");
       const metadata = join(consumerDir, "pack-metadata.json");
       writeFileText(
         cli,
-        '#!/bin/sh\nexec "$CLAWHUB_FIXTURE_RUNTIME" "$CLAWHUB_FIXTURE_ENTRY" "$@"\n',
+        '#!/bin/sh\nexec "$AUROHUB_FIXTURE_RUNTIME" "$AUROHUB_FIXTURE_ENTRY" "$@"\n',
       );
       writeFileText(
         cliEntry,
@@ -1261,16 +1261,16 @@ console.log(JSON.stringify({ path: path.join(destination, packed.filename) }));
         SOURCE_REF: "fixture",
         AUROTRONE_PLUGIN_NPM_RUNTIME_BUILD: "0",
         ...(optOut ? { AUROTRONE_PLUGIN_NPM_BUNDLE_DEPENDENCIES: "1" } : {}),
-        AUROTRONE_CLAWHUB_CLI: cli,
-        AUROTRONE_CLAWHUB_PACK_OUTPUT_DIR: consumerDir,
-        CLAWHUB_FIXTURE_RUNTIME: process.execPath,
-        CLAWHUB_FIXTURE_ENTRY: cliEntry,
+        AUROTRONE_AUROHUB_CLI: cli,
+        AUROTRONE_AUROHUB_PACK_OUTPUT_DIR: consumerDir,
+        AUROHUB_FIXTURE_RUNTIME: process.execPath,
+        AUROHUB_FIXTURE_ENTRY: cliEntry,
       };
       delete env.AUROTRONE_NPM_PACKAGE_LOCK_REPO_ROOT;
       await execFileAsync(
         "bash",
         [
-          fileURLToPath(new URL("../scripts/plugin-clawhub-publish.sh", import.meta.url)),
+          fileURLToPath(new URL("../scripts/plugin-aurohub-publish.sh", import.meta.url)),
           "--pack",
           "extensions/diffs",
         ],

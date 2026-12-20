@@ -1,5 +1,5 @@
-import { inspectBase64, type Base64Facts } from "@o/media-core/base64";
-import { detectMimeWithSniff } from "@o/media-core/mime";
+import { inspectBase64, type Base64Facts } from "@aurotrone/media-core/base64";
+import { detectMimeWithSniff } from "@aurotrone/media-core/mime";
 
 const BASE64_SNIFF_PREFIX_CHARS = 256;
 

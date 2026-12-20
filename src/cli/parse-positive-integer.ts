@@ -1,4 +1,4 @@
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
 import { throwExpectedCliError } from "./expected-cli-error.js";
 
 export function parseOptionalPositiveInteger(

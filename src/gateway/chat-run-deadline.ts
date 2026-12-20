@@ -1,7 +1,7 @@
 import {
   asDateTimestampMs,
   resolveExpiresAtMsFromDurationMs,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 
 const DEFAULT_CHAT_RUN_ABORT_GRACE_MS = 60_000;
 

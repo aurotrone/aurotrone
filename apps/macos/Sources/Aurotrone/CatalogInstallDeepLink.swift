@@ -1,6 +1,6 @@
 import Foundation
 
-/// External links select a ClawHub item; the dashboard still owns install consent and authority.
+/// External links select a AuroHub item; the dashboard still owns install consent and authority.
 struct CatalogInstallDeepLink: Sendable, Equatable {
     enum Family: String, Sendable {
         case plugins
@@ -65,7 +65,7 @@ struct CatalogInstallDeepLink: Sendable, Equatable {
         if let example = self.example {
             return "?tryPrompt=\(example)"
         }
-        return self.family == .skills ? "?clawhub=\(self.encodedName)" : nil
+        return self.family == .skills ? "?aurohub=\(self.encodedName)" : nil
     }
 
     private var encodedName: String {

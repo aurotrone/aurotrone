@@ -230,7 +230,7 @@ struct ChatRunStartupTransportTests {
     @Test func `a plain turn shows its phases, then Thinking for reasoning, then nothing under the answer`() throws {
         let model = self.model()
         defer { model.clearPendingRuns() }
-        // Before the Gateway reports anything, the claw shows alone: no “Thinking” ahead of the phases.
+        // Before the Gateway reports anything, the auro shows alone: no “Thinking” ahead of the phases.
         #expect(model.runWorkingLabel == nil)
         var labels: [String?] = []
         for phase in ["preparing_workspace", "preparing_context", "starting_model"] {

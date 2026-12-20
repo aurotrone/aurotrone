@@ -1,5 +1,5 @@
-import { createAssistantMessageEventStream } from "@o/llm-core";
-import type { Api, Model, StreamFn } from "@o/llm-core";
+import { createAssistantMessageEventStream } from "@aurotrone/llm-core";
+import type { Api, Model, StreamFn } from "@aurotrone/llm-core";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApiRegistry, type ApiRegistry } from "../api-registry.js";
 import { configureAiTransportHost, getAiTransportHost } from "../host.js";

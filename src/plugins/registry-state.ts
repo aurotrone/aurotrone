@@ -1,7 +1,7 @@
-import type { UnifiedModelCatalogSource } from "@o/model-catalog-core/model-catalog-types";
-import { floorPositiveFiniteNumber as normalizeHookTimeoutMs } from "@o/normalization-core/number-coercion";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { uniqueValues } from "@o/normalization-core/string-normalization";
+import type { UnifiedModelCatalogSource } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { floorPositiveFiniteNumber as normalizeHookTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueValues } from "@aurotrone/normalization-core/string-normalization";
 import type { PluginDiagnostic } from "./manifest-types.js";
 import { createNativeSessionCatalogGate } from "./native-session-catalog-registration.js";
 import { getPluginInstance } from "./plugin-instance-scope.js";

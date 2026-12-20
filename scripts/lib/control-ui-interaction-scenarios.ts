@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ElementHandle, Page } from "playwright";
 import { buildWidgetDocument } from "../../src/canvas/wrap.ts";
 import type {
@@ -2089,7 +2089,7 @@ export const interactionScenarios: readonly InteractionScenario[] = [
   ...dataUsageDetailScenarios,
   ...dataUsageScenarios,
   ...(
-    ["tooltips", "link-providers", "link-metadata", "ci-pairs", "clawhub-cards"] as const
+    ["tooltips", "link-providers", "link-metadata", "ci-pairs", "aurohub-cards"] as const
   ).flatMap((family): InteractionScenario[] => {
     const active: InteractionScenario = {
       id: `projection-${family}`,

@@ -1,5 +1,5 @@
-import { asNullableRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 
 export type SessionMessageEnvelope = {
   afterSequence?: number | null;

@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, expect, it, vi } from "vitest";
 import { createWizardPrompter } from "../../test/helpers/wizard-prompter.js";
 import { configFor } from "../agents/model-auth.fixtures.test-support.js";
@@ -362,7 +362,7 @@ it("offers and installs DeepSeek search before its plugin is installed", async (
     });
     expect(latestPluginInstallRequest().entry).toMatchObject({
       pluginId: "deepseek",
-      install: { npmSpec: "@o/deepseek-provider" },
+      install: { npmSpec: "@aurotrone/deepseek-provider" },
     });
   });
 });
@@ -407,7 +407,7 @@ it("installs an external catalog search provider when web search stays disabled"
       pluginId: "brave",
       label: "Brave",
       trustedSourceLinkedOfficialInstall: true,
-      install: { npmSpec: "@o/brave-plugin" },
+      install: { npmSpec: "@aurotrone/brave-plugin" },
     },
     autoConfirmSingleSource: true,
   });
@@ -418,6 +418,6 @@ it("installs an external catalog search provider when web search stays disabled"
   expect(next.plugins?.entries?.brave?.enabled).toBeUndefined();
   expect(next.plugins?.installs?.brave).toMatchObject({
     source: "npm",
-    spec: "@o/brave-plugin",
+    spec: "@aurotrone/brave-plugin",
   });
 });

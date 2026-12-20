@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import { password } from "@clack/prompts";
-import { readByteStreamWithLimit } from "@o/media-core/read-byte-stream-with-limit";
+import { readByteStreamWithLimit } from "@aurotrone/media-core/read-byte-stream-with-limit";
 import type { Command } from "commander";
 import {
   signRebind,
@@ -96,23 +96,23 @@ export function describeKeysState(status: KeysStatus["status"]): string {
     return `Remote access: relay offline. ${sanitizeTerminalText(status.tunnel.relayError)}`;
   }
   if (status?.state === "standby" && status.reason === "stale") {
-    return "Remote access is off: this copy of the claw is out of date. Another copy has made changes this one doesn't have, usually because this one was restored from an older backup. Stop this Gateway and keep using the current copy; running both makes chats, schedules and settings drift apart.";
+    return "Remote access is off: this copy of the auro is out of date. Another copy has made changes this one doesn't have, usually because this one was restored from an older backup. Stop this Gateway and keep using the current copy; running both makes chats, schedules and settings drift apart.";
   }
   if (status?.state === "standby" && status.reason === "unreachable") {
-    return "Remote access is paused: this Gateway can't reach Aurotrone ID to confirm it is the only running copy of this claw. It retries automatically. Check this computer's internet connection.";
+    return "Remote access is paused: this Gateway can't reach Aurotrone ID to confirm it is the only running copy of this auro. It retries automatically. Check this computer's internet connection.";
   }
   if (status?.state === "standby" && status.reason === "checking") {
-    return "Remote access: starting (confirming this is the running copy of this claw)";
+    return "Remote access: starting (confirming this is the running copy of this auro)";
   }
   if (status?.state === "standby") {
-    return "Remote access is off: another copy of this claw is running on another computer and is serving it. Two copies drift apart and can run scheduled work twice. Stop the copy you don't want. If you moved this claw here, stop the Gateway on the old computer. This copy takes over automatically. If the old Gateway stopped without releasing its registration, you may need to wait up to 5 minutes.";
+    return "Remote access is off: another copy of this auro is running on another computer and is serving it. Two copies drift apart and can run scheduled work twice. Stop the copy you don't want. If you moved this auro here, stop the Gateway on the old computer. This copy takes over automatically. If the old Gateway stopped without releasing its registration, you may need to wait up to 5 minutes.";
   }
   if (status?.state !== "keys_refused") {
     return `Remote access: ${status?.state ?? "unknown"}`;
   }
   return status.reason === "key_mismatch"
-    ? "Remote access is off: the connection key on this computer isn't the one your devices trust. Restore the original key file, or move the claw to new keys with your recovery kit: aurotrone id rebind"
-    : "Remote access is off: this claw's connection keys are missing from this computer, so your devices can't reach it. Move it to new keys with your recovery kit: aurotrone id rebind";
+    ? "Remote access is off: the connection key on this computer isn't the one your devices trust. Restore the original key file, or move the auro to new keys with your recovery kit: aurotrone id rebind"
+    : "Remote access is off: this auro's connection keys are missing from this computer, so your devices can't reach it. Move it to new keys with your recovery kit: aurotrone id rebind";
 }
 
 function parseBindingSeq(value: string | undefined): number | undefined {
@@ -134,7 +134,7 @@ async function readLinkCode(opts: RebindOpts): Promise<string> {
     throwExpectedCliError("--kit-stdin needs --code <link-code> from your Aurotrone ID account.");
   }
   const code = await password({
-    message: "Link code from your Aurotrone ID account (Add a claw page, claws.<domain>/link)",
+    message: "Link code from your Aurotrone ID account (Add a auro page, auros.<domain>/link)",
     mask: "",
   });
   if (typeof code === "symbol" || !code.trim()) {
@@ -146,7 +146,7 @@ async function readLinkCode(opts: RebindOpts): Promise<string> {
 export function describeSignRefusal(refusal: RebindSignRefusal, hostname: string): string {
   switch (refusal.code) {
     case "wrong_kit":
-      return `This recovery kit is for another claw (${refusal.kitRoot}). Use the kit made for ${sanitizeTerminalText(hostname)}.`;
+      return `This recovery kit is for another auro (${refusal.kitRoot}). Use the kit made for ${sanitizeTerminalText(hostname)}.`;
     case "published_unverifiable":
       return `${refusal.detail}. Nothing was signed. If you trust this computer's copy, pass --binding-seq with a number above every binding you know of.`;
     case "published_unavailable":
@@ -186,7 +186,7 @@ async function runStatus(opts: IdCliOpts, signal?: AbortSignal) {
   const link = status.link?.linked ? await readPeopleLink(opts, signal) : undefined;
   const lines = [describeKeysState(status.status)];
   if (status.link?.hostname) {
-    lines.push(`Claw: ${sanitizeTerminalText(status.link.hostname)}`);
+    lines.push(`Auro: ${sanitizeTerminalText(status.link.hostname)}`);
   }
   lines.push(...describePendingUnlinks(status.link?.pendingUnlinks ?? []));
   if (link?.binding) {
@@ -199,11 +199,11 @@ async function runStatus(opts: IdCliOpts, signal?: AbortSignal) {
   const superseded = link?.publication?.superseded;
   if (link?.publication?.code === "binding_superseded" && superseded) {
     lines.push(
-      `Publication: Discovery lists newer keys for this claw (binding ${superseded.publishedBindingSeq}; this computer has ${superseded.bindingSeq}) that this computer doesn't have.`,
+      `Publication: Discovery lists newer keys for this auro (binding ${superseded.publishedBindingSeq}; this computer has ${superseded.bindingSeq}) that this computer doesn't have.`,
       `  Published endpoint key: ${await displayKey(superseded.kSrv)}`,
       `  Published Gateway key: ${await displayKey(superseded.kGw)}`,
       "  If you restored this computer from a backup, run aurotrone id rebind.",
-      "  If you didn't, someone may have your recovery kit: run aurotrone id rebind now. If that fails because your account is also compromised, relink this claw as a new claw from this computer.",
+      "  If you didn't, someone may have your recovery kit: run aurotrone id rebind now. If that fails because your account is also compromised, relink this auro as a new auro from this computer.",
     );
   } else if (link?.publication?.code === "needs_link_code") {
     lines.push(
@@ -319,7 +319,7 @@ export function registerIdCli(program: Command) {
     .description("Aurotrone ID remote access of this machine's Gateway");
 
   addIdGatewayOptions(
-    id.command("status").description("Show remote access, the claw's keys and publication"),
+    id.command("status").description("Show remote access, the auro's keys and publication"),
   ).action(async (opts: IdCliOpts) => {
     const signal = getAsyncWorkSignal();
     try {
@@ -345,7 +345,7 @@ export function registerIdCli(program: Command) {
   addIdGatewayOptions(
     id
       .command("rebind")
-      .description("Move this claw to new keys with its recovery kit (on this machine only)")
+      .description("Move this auro to new keys with its recovery kit (on this machine only)")
       .option("--kit-stdin", "Read the recovery kit from stdin instead of a hidden prompt", false)
       .option("--code <link-code>", "One-time link code from your Aurotrone ID account")
       .option(
@@ -359,7 +359,7 @@ export function registerIdCli(program: Command) {
   addIdGatewayOptions(
     id
       .command("publish")
-      .description("Publish this claw to Discovery now")
+      .description("Publish this auro to Discovery now")
       .option("--code <code>", "One-time link code from your Aurotrone ID account"),
   ).action(async (opts: IdCliOpts & { code?: string }) => {
     const result = await authority(opts, {
@@ -373,7 +373,7 @@ export function registerIdCli(program: Command) {
     id
       .command("unlink")
       .description(
-        "Unlink this claw from Aurotrone ID for good: members are removed and the name is retired (on this machine only)",
+        "Unlink this auro from Aurotrone ID for good: members are removed and the name is retired (on this machine only)",
       )
       .option("--yes", "Skip the local v1 prompt, not v2 account confirmation", false),
   ).action(

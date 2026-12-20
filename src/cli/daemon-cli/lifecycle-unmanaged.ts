@@ -1,6 +1,6 @@
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { resolveGatewayStartupTiming } from "../../commands/gateway-startup-timing.js";
 import { isRestartEnabled } from "../../config/commands.flags.js";
 import { readBestEffortConfig } from "../../config/config.js";

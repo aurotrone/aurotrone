@@ -1,4 +1,4 @@
-import { startOCrablineAdapter } from "@o/crabline";
+import { startOCrablineAdapter } from "@aurotrone/crabline";
 import type { QaBusInboundMessageInput } from "o/plugin-sdk/qa-channel-protocol";
 import { isRecord } from "o/plugin-sdk/string-coerce-runtime";
 import { expect, it } from "vitest";

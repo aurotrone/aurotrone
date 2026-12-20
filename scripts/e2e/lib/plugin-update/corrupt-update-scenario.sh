@@ -45,10 +45,10 @@ pack_fixture_plugin "$npm_pack_dir" /tmp/demo-corrupt-plugin.tgz demo-corrupt-pl
 
 
   trap - EXIT
-  start_npm_fixture_registry "@o/demo-corrupt-plugin" "0.0.1" /tmp/demo-corrupt-plugin.tgz "$npm_registry_dir"
+  start_npm_fixture_registry "@aurotrone/demo-corrupt-plugin" "0.0.1" /tmp/demo-corrupt-plugin.tgz "$npm_registry_dir"
 
   echo "Installing managed external plugin..."
-  if ! o_e2e_fixture_plugin_command node "$entry" -- plugins install "npm:@o/demo-corrupt-plugin@0.0.1" --force >/tmp/o-corrupt-plugin-install.log 2>&1; then
+  if ! o_e2e_fixture_plugin_command node "$entry" -- plugins install "npm:@aurotrone/demo-corrupt-plugin@0.0.1" --force >/tmp/o-corrupt-plugin-install.log 2>&1; then
     o_e2e_print_log /tmp/o-corrupt-plugin-install.log >&2
     exit 1
   fi
@@ -144,7 +144,7 @@ node scripts/e2e/lib/plugin-update/probe.mjs assert-corrupt-policy-preserved "$A
 
 mkdir "$npm_registry_dir/recovery"
 export AUROTRONE_NPM_REGISTRY_UPSTREAM="${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_URL:-https://registry.npmjs.org/}"
-start_npm_fixture_registry "@o/demo-corrupt-plugin" "0.0.1" /tmp/demo-corrupt-plugin.tgz "$npm_registry_dir/recovery"
+start_npm_fixture_registry "@aurotrone/demo-corrupt-plugin" "0.0.1" /tmp/demo-corrupt-plugin.tgz "$npm_registry_dir/recovery"
 echo "Updating Aurotrone with a recoverable corrupt plugin present..."
 if run_corrupt_update /tmp/o-update-corrupt-plugin; then
   update_status=0
@@ -167,7 +167,7 @@ assert.equal(after.record?.source, before.record.source, "plugin repair changed 
 assert.equal(after.record?.spec, before.record.spec, "plugin repair changed the recorded selector");
 assert.equal(
   after.packageJson?.name,
-  "@o/demo-corrupt-plugin",
+  "@aurotrone/demo-corrupt-plugin",
   "plugin package.json was not restored",
 );
 assert.equal(after.packageJson?.version, "0.0.1", "plugin repair installed an unexpected version");

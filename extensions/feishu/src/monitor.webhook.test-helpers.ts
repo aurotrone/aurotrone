@@ -14,7 +14,7 @@ import {
 } from "o/plugin-sdk/ssrf-runtime";
 import { canonicalizeWebhookRouteKey } from "o/plugin-sdk/webhook-ingress";
 import { afterAll, expect, onTestFinished, vi } from "vitest";
-import type { ClawdbotConfig, RuntimeEnv } from "../runtime-api.js";
+import type { AurotroneConfig, RuntimeEnv } from "../runtime-api.js";
 import { FeishuConfigSchema } from "./config-schema.js";
 import type { FeishuStatusSink, monitorFeishuProvider } from "./monitor.js";
 import type { ResolvedFeishuAccount } from "./types.js";
@@ -191,7 +191,7 @@ export async function sendRawSignedFeishuRequest(params: {
   return text(socket);
 }
 
-export function buildWebhookConfig(params: WebhookConfigParams): ClawdbotConfig {
+export function buildWebhookConfig(params: WebhookConfigParams): AurotroneConfig {
   const accounts = {
     [params.accountId]: {
       ...webhookDefaults,
@@ -202,7 +202,7 @@ export function buildWebhookConfig(params: WebhookConfigParams): ClawdbotConfig 
       verificationToken: params.verificationToken,
     },
   };
-  return { channels: { feishu: { enabled: true, accounts } } } as ClawdbotConfig;
+  return { channels: { feishu: { enabled: true, accounts } } } as AurotroneConfig;
 }
 
 export async function withRunningWebhookMonitor(

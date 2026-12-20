@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { getRuntimeConfig } from "../config/io.js";
 import type { SessionLifecycleEvent } from "../sessions/session-lifecycle-events.js";
 import { runOutsideAsyncWorkScope } from "../shared/async-work-scope.js";

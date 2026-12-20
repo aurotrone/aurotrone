@@ -1,5 +1,5 @@
-import { NATIVE_HISTORICAL_TOOL_CALL } from "@o/ai/provider-types";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
+import { NATIVE_HISTORICAL_TOOL_CALL } from "@aurotrone/ai/provider-types";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { normalizeInputProvenance } from "../../sessions/input-provenance.js";
 import type { AgentMessage } from "../runtime/index.js";
 import {

@@ -1,4 +1,4 @@
-import type { UsersMentionableResult } from "@o/gateway-protocol";
+import type { UsersMentionableResult } from "@aurotrone/gateway-protocol";
 import type { SessionParticipant } from "../../../../packages/gateway-protocol/src/schema/session-participant.js";
 import type { GatewaySessionRow, SessionMembersListEvidenceResult } from "../../api/types.ts";
 import { sessionParticipantIdentityKey } from "../../lib/chat/sender-label.ts";

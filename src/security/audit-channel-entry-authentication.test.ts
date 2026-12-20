@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { describe, expect, it, vi } from "vitest";
 import { identityEntryAuthenticationClassifier } from "../channels/message-access/runtime-identity.js";
 import type { ChannelPlugin } from "../channels/plugins/types.public.js";

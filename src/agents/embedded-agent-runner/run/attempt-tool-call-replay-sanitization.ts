@@ -1,7 +1,7 @@
-import { isOpenAIResponsesApi } from "@o/ai/transports";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { hasNonEmptyString } from "@o/normalization-core/string-coerce";
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { isOpenAIResponsesApi } from "@aurotrone/ai/transports";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { hasNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { classifyToolUseResultPairing } from "../../../../packages/agent-core/src/harness/session/tool-result-pairing.js";
 import { normalizeOpenAIResponsesToolCallIds } from "../../embedded-agent-helpers/openai.js";
 import {

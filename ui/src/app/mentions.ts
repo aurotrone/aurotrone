@@ -1,6 +1,6 @@
-import { ConnectErrorDetailCodes } from "@o/gateway-client/browser";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { readStringValue } from "@o/normalization-core/string-coerce";
+import { ConnectErrorDetailCodes } from "@aurotrone/gateway-client/browser";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { readStringValue } from "@aurotrone/normalization-core/string-coerce";
 import type {
   MentionInboxItem,
   MentionsListResult,

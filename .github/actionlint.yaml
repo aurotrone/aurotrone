@@ -117,7 +117,7 @@ paths:
   .github/workflows/aurotrone-release-telegram-qa.yml:
     ignore:
       - '^unexpected key "cache-mode" for "job" section\.'
-  .github/workflows/plugin-clawhub-release.yml:
+  .github/workflows/plugin-aurohub-release.yml:
     ignore:
       - '^unexpected key "cache-mode" for "job" section\.'
   .github/workflows/plugin-npm-release.yml:

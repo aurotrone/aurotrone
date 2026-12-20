@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, test } from "vitest";
 import type { GatewayRequestContext } from "./server-methods/types.js";
 import type { SessionsListResult } from "./session-utils.types.js";
@@ -93,10 +93,10 @@ test("active Codex sessions patch and list catalog-advertised Ultra", async () =
 
 test("switches a routed Claude model on Aurotrone without inheriting the direct model's CLI pin", async () => {
   await createSessionStoreDir();
-  const provider = "clawrouter";
+  const provider = "aurorouter";
   const id = "anthropic/claude-opus-5-5";
   testState.agentConfig = {
-    model: { primary: "clawrouter/google/gemini-4-neon" },
+    model: { primary: "aurorouter/google/gemini-4-neon" },
     models: { [id]: { agentRuntime: { id: "claude-cli" } }, [`${provider}/${id}`]: {} },
   };
   await writeSessionStore({ entries: { main: sessionStoreEntry("sess-main") } });

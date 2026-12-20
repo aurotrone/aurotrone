@@ -320,7 +320,7 @@ workspace identity, and the menu starts with **Create new agent**. Choose **Pin*
 in an agent's menu to add it as an avatar tile above the roster; agent pins are
 saved in this browser. The agent menu offers **Pin/Unpin**, **Sessions**,
 **Settings**, and **Delete** when permitted. Agent identity chips include the agent
-ID, such as `Molty (agent:main)`.
+ID, such as `Auro (agent:main)`.
 
 ### Archive, snooze, and read state
 

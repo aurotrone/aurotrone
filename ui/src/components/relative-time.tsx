@@ -1,4 +1,4 @@
-import { asDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { asDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { createMemo, Show } from "solid-js";
 import { formatDateTimeMs, formatRelativeTimestamp } from "../lib/format.ts";
 import { i18nRevision } from "../lib/reactive/i18n.ts";

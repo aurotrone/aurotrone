@@ -1,5 +1,5 @@
-import { parseProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { parseProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 import {
   hasSessionActiveAutoModelFallback,
   hasSessionAutoModelSelection,

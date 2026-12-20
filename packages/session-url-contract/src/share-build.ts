@@ -1,4 +1,4 @@
-import { normalizeNullableString } from "@o/normalization-core/string-coerce";
+import { normalizeNullableString } from "@aurotrone/normalization-core/string-coerce";
 import { controlUiSessionSlug, normalizeControlUiBasePath } from "./grammar.js";
 import { isControlUiReservedRouteSegment, type ControlUiCatalogShareRoute } from "./share.js";
 

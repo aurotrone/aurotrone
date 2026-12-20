@@ -2,16 +2,16 @@ import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
-} from "@o/normalization-core/string-coerce";
-import { parseAgentSessionKey } from "@o/session-url-contract/session-key-normalization";
+} from "@aurotrone/normalization-core/string-coerce";
+import { parseAgentSessionKey } from "@aurotrone/session-url-contract/session-key-normalization";
 
 export {
   normalizeSessionKeyPreservingOpaquePeerIds,
   normalizeSessionPeerId,
   parseAgentSessionKey,
   requiresFoldedSessionKeyAliasProof,
-} from "@o/session-url-contract/session-key-normalization";
-export { matrixDmThreadEventId, type ParsedAgentSessionKey } from "@o/session-url-contract";
+} from "@aurotrone/session-url-contract/session-key-normalization";
+export { matrixDmThreadEventId, type ParsedAgentSessionKey } from "@aurotrone/session-url-contract";
 
 export type ParsedThreadSessionSuffix = {
   baseSessionKey: string | undefined;

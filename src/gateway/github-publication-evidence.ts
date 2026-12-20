@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
-import { detectMime } from "@o/media-core/mime";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { detectMime } from "@aurotrone/media-core/mime";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import {
   GITHUB_PUBLICATION_EVIDENCE_MAX_BYTES,
   type GitHubPublicationEvidence,

@@ -1,4 +1,4 @@
-import type { TemplateDraftReviewItem } from "@o/gateway-protocol";
+import type { TemplateDraftReviewItem } from "@aurotrone/gateway-protocol";
 import { createMemo, Errored, For, Loading, Match, refresh, Show, Switch } from "solid-js";
 import { FilePreviewDocument } from "../../components/file-preview-document.tsx";
 import { createSessionAutomationSchedule } from "../../lib/cron/session-automation-schedule-loader.ts";
@@ -64,7 +64,7 @@ function PackagePreview(props: {
         : [
             [t("templatesDraft.package"), source.ref],
             [t("templatesDraft.version"), source.version],
-            [t("templatesDraft.source"), "ClawHub"],
+            [t("templatesDraft.source"), "AuroHub"],
           ];
     return [...rows, [t("templatesDraft.installation"), t("templatesDraft.pluginInstallation")]];
   });

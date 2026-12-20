@@ -1,4 +1,4 @@
-import { normalizeOptionalString as relationKey } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString as relationKey } from "@aurotrone/normalization-core/string-coerce";
 import type { BoundAgentRunSessionTarget } from "../../agents/run-session-target.types.js";
 import { getRuntimeConfig } from "../../config/config.js";
 import type { SessionEntry } from "../../config/sessions.js";

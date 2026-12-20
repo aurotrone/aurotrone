@@ -1,7 +1,7 @@
 import {
   normalizeNullableString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { createMemo, onSettled, Show } from "solid-js";
 import { Icon } from "../../components/solid/icon.tsx";
 import { createPhoneSheetLayout, PhoneSheet } from "../../components/solid/phone-sheet.tsx";

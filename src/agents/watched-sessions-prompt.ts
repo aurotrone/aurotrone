@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { cloneEnvWithPlatformSemantics } from "../config/config-env-vars.js";
 import { loadExactSessionEntryReadOnly } from "../config/sessions/session-accessor.js";
 import { withSessionStoreReaderInWorker } from "../config/sessions/session-entry-read-runtime.js";

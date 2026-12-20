@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { safeStatSync } from "@o/fs-safe/path";
+import { safeStatSync } from "@aurotrone/fs-safe/path";
 import type { SessionStoreTarget } from "../config/sessions/targets.js";
 import { resolveTargetSqliteOptions } from "../infra/session-sqlite-migration-readers.js";
 import { invalidateOAgentDatabaseIntegrityBeforeMutation } from "../state/o-agent-db-lease.js";

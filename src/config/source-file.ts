@@ -1,12 +1,12 @@
 import nodePath from "node:path";
-import { canonicalPathFromExistingAncestor } from "@o/fs-safe/advanced";
-import type { Root } from "@o/fs-safe/root";
+import { canonicalPathFromExistingAncestor } from "@aurotrone/fs-safe/advanced";
+import type { Root } from "@aurotrone/fs-safe/root";
 import {
   watch,
   type WatchOptions,
   type WatchScope,
   type WatchSubscription,
-} from "@o/fs-safe/watch";
+} from "@aurotrone/fs-safe/watch";
 import { throwSettledAggregate } from "../infra/error-graph-internal.js";
 import {
   FS_RECONCILE_MS,

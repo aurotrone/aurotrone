@@ -1,5 +1,5 @@
 {
-  "name": "@o/xai-plugin",
+  "name": "@aurotrone/xai-plugin",
   "version": "2026.12.15",
   "private": true,
   "description": "Aurotrone xAI plugin",
@@ -9,7 +9,7 @@
     "ws": "8.23.0"
   },
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [

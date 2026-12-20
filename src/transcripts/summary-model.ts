@@ -1,9 +1,9 @@
-import { extractBalancedJsonPrefix } from "@o/normalization-core";
+import { extractBalancedJsonPrefix } from "@aurotrone/normalization-core";
 import {
   sliceUtf16Safe,
   truncateUtf16Safe,
   truncateWithMarker,
-} from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/normalization-core/utf16-slice";
 import { z } from "zod";
 import { createReasoningTagTextPartitioner } from "../../packages/markdown-core/src/reasoning-tags.js";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";

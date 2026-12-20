@@ -1,5 +1,5 @@
 import path from "node:path";
-import { finallyRetainedOperation } from "@o/worker-runtime/lifecycle";
+import { finallyRetainedOperation } from "@aurotrone/worker-runtime/lifecycle";
 import { resolveStateDir } from "../config/paths.js";
 import { resolveRuntimeProcessEntrypointUrl } from "../infra/runtime-process-url.js";
 import {

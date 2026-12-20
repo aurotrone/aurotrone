@@ -188,9 +188,9 @@ Anchors from the former single-page version still resolve here, for example
 - <a id="error-codes" />[Error codes](/tools/code-mode/troubleshooting#error-codes)
 - <a id="telemetry" />[Telemetry](/tools/code-mode/troubleshooting#telemetry)
 - <a id="debugging" />[Debugging](/tools/code-mode/troubleshooting#debugging)
-- <a id="implementation-layout" />[Implementation layout](https://github.com/o/o/blob/main/contributing/tools/code-mode/maintainers.md#implementation-layout)
-- <a id="validation-checklist" />[Validation checklist](https://github.com/o/o/blob/main/contributing/tools/code-mode/maintainers.md#validation-checklist)
-- <a id="e2e-test-plan" />[E2E test plan](https://github.com/o/o/blob/main/contributing/tools/code-mode/maintainers.md#e2e-test-plan)
+- <a id="implementation-layout" />[Implementation layout](https://github.com/aurotrone/aurotrone/blob/main/contributing/tools/code-mode/maintainers.md#implementation-layout)
+- <a id="validation-checklist" />[Validation checklist](https://github.com/aurotrone/aurotrone/blob/main/contributing/tools/code-mode/maintainers.md#validation-checklist)
+- <a id="e2e-test-plan" />[E2E test plan](https://github.com/aurotrone/aurotrone/blob/main/contributing/tools/code-mode/maintainers.md#e2e-test-plan)
 
 ## Related
 

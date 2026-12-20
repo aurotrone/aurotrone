@@ -1,8 +1,8 @@
-import { isSensitiveUrlQueryParamName } from "@o/net-policy/redact-sensitive-url";
+import { isSensitiveUrlQueryParamName } from "@aurotrone/net-policy/redact-sensitive-url";
 import {
   type ControlUiSessionPathTarget,
   parseControlUiSessionPath,
-} from "@o/session-url-contract/parse";
+} from "@aurotrone/session-url-contract/parse";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { buildGatewayConnectionDetailsWithResolvers } from "../gateway/connection-details.js";
 import { normalizeWebSocketProtocol } from "../gateway/websocket-protocol.js";

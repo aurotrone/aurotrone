@@ -8,7 +8,7 @@ import { LazyHovercardBootstrap } from "./lazy-hovercard-registration.ts";
 import { LinkReaderHovercardProvider } from "./link-reader-hovercard.ts";
 const ELEMENT_NAME = "test-link-reader-interaction-" + crypto.randomUUID();
 customElements.define(ELEMENT_NAME, class extends LinkReaderHovercardProvider {});
-const ISSUE_HREF = "https://github.com/o/o/issues/99815";
+const ISSUE_HREF = "https://github.com/aurotrone/aurotrone/issues/99815";
 function createLink(href: string) {
   const provider = document.createElement(ELEMENT_NAME) as LinkReaderHovercardProvider;
   provider.readers = [TEST_LINK_READER];
@@ -425,7 +425,7 @@ describe("generic preview portal lifecycle", () => {
         .fn()
         .mockResolvedValueOnce(testLinkPreview())
         .mockResolvedValueOnce(
-          testLinkPreview({ url: "https://github.com/o/o/issues/99816" }),
+          testLinkPreview({ url: "https://github.com/aurotrone/aurotrone/issues/99816" }),
         )
         .mockRejectedValueOnce(
           new GatewayRequestError({ code: "UNAVAILABLE", message: "Not Found" }),
@@ -444,18 +444,18 @@ describe("generic preview portal lifecycle", () => {
       await hover(one.anchor);
       leave(one.anchor);
       await vi.advanceTimersByTimeAsync(120);
-      const two = createLink("https://github.com/o/o/issues/99816");
+      const two = createLink("https://github.com/aurotrone/aurotrone/issues/99816");
       two.provider.client = client;
       two.provider.agentId = peerAgentId;
       await hover(two.anchor);
       leave(two.anchor);
       await vi.advanceTimersByTimeAsync(120);
       const failed = document.createElement("a");
-      failed.href = "https://github.com/o/o/issues/99818";
+      failed.href = "https://github.com/aurotrone/aurotrone/issues/99818";
       one.provider.append(failed);
       await hover(failed);
       expect(hovercard()?.textContent).toContain("Not Found");
-      one.anchor.href = "https://github.com/o/o/issues/99817";
+      one.anchor.href = "https://github.com/aurotrone/aurotrone/issues/99817";
       await hover(one.anchor);
       expect(hovercard()?.dataset.loading).toBe("true");
       if (change === "agent") {
@@ -465,7 +465,7 @@ describe("generic preview portal lifecycle", () => {
       }
       pending.resolve(
         testLinkPreview({
-          url: "https://github.com/o/o/issues/99817",
+          url: "https://github.com/aurotrone/aurotrone/issues/99817",
           title: "Agent A remains current",
         }),
       );
@@ -476,11 +476,11 @@ describe("generic preview portal lifecycle", () => {
       await hover(failed);
       expect(hovercard()?.textContent).toContain("Not Found");
       expect(request).toHaveBeenCalledTimes(4);
-      one.anchor.href = "https://github.com/o/o/issues/99819";
+      one.anchor.href = "https://github.com/aurotrone/aurotrone/issues/99819";
       await hover(one.anchor);
       expect(hovercard()?.dataset.loading).toBe("true");
       leave(one.anchor);
-      next.resolve(testLinkPreview({ url: "https://github.com/o/o/issues/99819" }));
+      next.resolve(testLinkPreview({ url: "https://github.com/aurotrone/aurotrone/issues/99819" }));
       await vi.advanceTimersByTimeAsync(0);
     },
   );

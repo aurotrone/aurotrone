@@ -11,13 +11,13 @@ describe("package-json helpers", () => {
         path.join(root, "package.json"),
         JSON.stringify({
           version: " 1.2.3 ",
-          name: "  @o/demo  ",
+          name: "  @aurotrone/demo  ",
           packageManager: " pnpm@12.0.0 ",
         }),
         "utf8",
       );
       await expect(readPackageVersion(root)).resolves.toBe("1.2.3");
-      await expect(readPackageName(root)).resolves.toBe("@o/demo");
+      await expect(readPackageName(root)).resolves.toBe("@aurotrone/demo");
       await expect(readPackageManagerSpec(root)).resolves.toBe("pnpm@12.0.0");
     });
   });
@@ -33,9 +33,9 @@ describe("package-json helpers", () => {
     },
     {
       name: "blank version strings",
-      content: JSON.stringify({ version: "   ", name: "@o/demo" }),
+      content: JSON.stringify({ version: "   ", name: "@aurotrone/demo" }),
       expectedVersion: null,
-      expectedName: "@o/demo",
+      expectedName: "@aurotrone/demo",
     },
   ])("returns normalized nulls for $name", async ({ content, expectedVersion, expectedName }) => {
     await withTestDir({ prefix: "o-package-json-" }, async (root) => {

@@ -1,8 +1,8 @@
 import {
   findNormalizedProviderValue,
   normalizeProviderIdForAuth,
-} from "@o/model-catalog-core/provider-id";
-import { hasNonEmptyString as hasSecret } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { hasNonEmptyString as hasSecret } from "@aurotrone/normalization-core/string-coerce";
 import { resolveAgentModelPrimaryValue } from "../config/model-input.js";
 import { resolveMergedModelProviderConfig } from "../config/model-provider-config.js";
 import { getRuntimeConfigCapture } from "../config/runtime-config-capture-state.js";

@@ -11,8 +11,8 @@ import { createSqliteSchemaEnsurer } from "../infra/sqlite-schema-ensure.js";
 import { extractSqliteTableSchema } from "../infra/sqlite-schema-sql.js";
 import {
   ORDERED_STARTUP_ADDITIVE_STATE_COLUMNS as columns,
-  CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS,
-  CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS,
+  AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS,
+  AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS,
 } from "./o-state-db-additive-columns.js";
 import { ensureStatePostgresFragment } from "./o-state-db-engine.js";
 import {
@@ -191,7 +191,7 @@ export function ensureFirstUseAdditiveStateColumnsForStrictMigration(db: Databas
     columnName,
     dataType,
     tableName,
-  } of CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS) {
+  } of AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS) {
     ensureColumn(db, tableName, `${columnName} ${dataType}`);
   }
 }
@@ -221,7 +221,7 @@ export function hasAdditiveStateSchemaRepairWork(db: DatabaseSync): boolean {
     return true;
   }
   const definitions = [
-    ...CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS,
+    ...AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS,
     ...Object.values(columns)
       .flat()
       .map(([tableName, definition]) => ({
@@ -249,7 +249,7 @@ export function ensureAdditiveStateColumns(db: DatabaseSync, scope: "runtime" | 
     columnName,
     dataType,
     tableName,
-  } of CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS) {
+  } of AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS) {
     ensureColumn(db, tableName, `${columnName} ${dataType}`);
   }
   if (ensureColumn(db, ...columns.packageUpdatedAt[0])) {

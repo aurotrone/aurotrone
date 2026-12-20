@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import type { MessagePort } from "node:worker_threads";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { requestCliParentTermination } from "../../cli-parent-lifetime.mjs";
 import { hasErrnoCode } from "./errno.js";
 import {

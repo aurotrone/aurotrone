@@ -1,7 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
-import { safeParseJsonRecord } from "@o/normalization-core";
-import { asFiniteNumber, asSafeIntegerInRange } from "@o/normalization-core/number-coercion";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { asFiniteNumber, asSafeIntegerInRange } from "@aurotrone/normalization-core/number-coercion";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { estimateAcpEventRowBytes, estimateAcpSessionRowBytes } from "../acp/event-ledger-bytes.js";
 import { buildApprovalResolutionRef } from "../infra/approval-resolution-ref.js";
 import {

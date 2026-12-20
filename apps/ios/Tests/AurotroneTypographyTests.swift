@@ -340,7 +340,7 @@ struct OTypographyTests {
             "OType",
             "OActivityType",
             "OChatTypography",
-            "WatchClawType",
+            "WatchAuroType",
             // Settings roles; `Settings roles resolve to branded fonts` audits their producer.
             "SettingsType.",
             "typography.",

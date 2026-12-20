@@ -1,9 +1,9 @@
-import { gatewayCredentialScope, gatewayOriginScope } from "@o/gateway-client/browser";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { normalizeUniqueTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { gatewayCredentialScope, gatewayOriginScope } from "@aurotrone/gateway-client/browser";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeUniqueTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import {
   normalizeTabIconPreference,
   UI_PREFERENCE_DEFAULTS,
@@ -409,7 +409,7 @@ export function loadUiPreferences(
       sessionKey: scopedSessionSelection.sessionKey,
       lastActiveSessionKey: scopedSessionSelection.lastActiveSessionKey,
       selectedAgentId: scopedSessionSelection.selectedAgentId,
-      theme: theme === "custom" && !customTheme ? "claw" : theme,
+      theme: theme === "custom" && !customTheme ? "auro" : theme,
       themeMode: mode,
       accent: normalizeAccentColor(parsed.accent),
       fontUi: normalizeTypefaceOverride(parsed.fontUi),

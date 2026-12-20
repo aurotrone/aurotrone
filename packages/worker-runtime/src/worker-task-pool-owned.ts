@@ -1,6 +1,6 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createRetainedOperation, type RetainedOperation } from "./retained-operation.js";
 import { WorkerTaskError } from "./worker-task-error.js";
 import type {

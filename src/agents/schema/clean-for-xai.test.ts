@@ -1,4 +1,4 @@
-import { normalizeToolParameterSchema } from "@o/ai/internal/tool-schema";
+import { normalizeToolParameterSchema } from "@aurotrone/ai/internal/tool-schema";
 import { describe, expect, it } from "vitest";
 
 describe("xAI tool schema compatibility", () => {

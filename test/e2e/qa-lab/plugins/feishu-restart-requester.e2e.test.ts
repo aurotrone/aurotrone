@@ -4,7 +4,7 @@ import { Agent, request } from "node:https";
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { startFeishuServer, type ServerRequestEvent } from "@o/crabline";
+import { startFeishuServer, type ServerRequestEvent } from "@aurotrone/crabline";
 import { expect, it } from "vitest";
 import {
   createQaGatewayChild,

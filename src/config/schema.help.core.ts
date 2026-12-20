@@ -129,25 +129,25 @@ export const CORE_FIELD_HELP: Record<string, string> = {
   "gateway.oId":
     "Experimental Aurotrone ID remote access (Labs). When enabled, the Gateway supervises a tunnel child that accepts iroh connections from admitted devices and proxies them to this Gateway. Off by default; while off the Gateway starts no child process, opens no tunnel sockets, and contacts no Aurotrone ID, Discovery or relay service.",
   "gateway.oId.enabled":
-    "Turns on experimental Aurotrone ID remote access (default: false). V1 changes apply without restarting the Gateway. Remote access also needs relayUrl or relayUrls; linking a claw additionally needs issuerUrl, discoveryUrl and loaderDomain.",
+    "Turns on experimental Aurotrone ID remote access (default: false). V1 changes apply without restarting the Gateway. Remote access also needs relayUrl or relayUrls; linking a auro additionally needs issuerUrl, discoveryUrl and loaderDomain.",
   "gateway.oId.protocol":
     "Remote access protocol (default: v1). Opt in to v2 only with a new installation or matching v2 state and keys. V2 configuration changes require a Gateway restart. This does not enable remote access or migrate v1 state.",
   "gateway.oId.issuerUrl":
-    "Aurotrone ID issuer used to sign in for identity only while linking a claw. It is never trusted for membership, device approval or which server a client dials.",
+    "Aurotrone ID issuer used to sign in for identity only while linking a auro. It is never trusted for membership, device approval or which server a client dials.",
   "gateway.oId.clientId":
     "Public OAuth client (authorization code with PKCE) the web app uses for Sign in with Aurotrone ID in its account menu. Its redirect URI is <web app origin>/o-id/callback. On this machine sign-in uses that redirect; a web app reached through a personal sign-in such as Tailscale uses the issuer's device grant.",
   "gateway.oId.discoveryUrl":
-    "Discovery service that mirrors the claw descriptor and membership snapshot and relays mailbox messages. It is untrusted: every statement it returns is verified against the claw's pinned owner root.",
+    "Discovery service that mirrors the auro descriptor and membership snapshot and relays mailbox messages. It is untrusted: every statement it returns is verified against the auro's pinned owner root.",
   "gateway.oId.relayUrl":
     "Single iroh relay used when relayUrls is unset (no public n0 relays, DNS or pkarr).",
   "gateway.oId.relayUrls":
     "Nonempty list of iroh relays; overrides relayUrl. iroh selects a home relay and Discovery follows home changes. The first entry is published until a home is known.",
   "gateway.oId.loaderDomain":
-    "Bare DNS domain of the Aurotrone ID loader; a linked claw is reachable at https://<name>-<account tag>.<loaderDomain> and its server binding is signed for that hostname.",
+    "Bare DNS domain of the Aurotrone ID loader; a linked auro is reachable at https://<name>-<account tag>.<loaderDomain> and its server binding is signed for that hostname.",
   "gateway.oId.ownerDeviceInactivityDays":
-    "Days an owner device may go without reaching this claw before the claw removes it from its allowlist (default: 90). Devices it approved stay.",
+    "Days an owner device may go without reaching this auro before the auro removes it from its allowlist (default: 90). Devices it approved stay.",
   "gateway.oId.memberDeviceInactivityDays":
-    "Days a member's browser may go without reaching this claw before the claw removes it (default: 30). The member stays listed.",
+    "Days a member's browser may go without reaching this auro before the auro removes it (default: 30). The member stays listed.",
   "gateway.sessionControl":
     "Explicit opt-ins for session control surfaces. Authentication and saved device grants do not enable publication or active steering.",
   "gateway.sessionControl.publicationWriteEnabled":

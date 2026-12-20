@@ -1,4 +1,4 @@
-import type { AcpAgentSessionInfo, AcpAgentSessionPage } from "acpx/runtime";
+import type { AcpAgentSessionInfo, AcpAgentSessionPage } from "@aurotrone/acpx-cli/runtime";
 import { resolveUserPath } from "o/plugin-sdk/account-core";
 import type {
   OPluginCommandDefinition,

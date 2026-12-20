@@ -1,5 +1,5 @@
 {
-  "name": "@o/worker-runtime",
+  "name": "@aurotrone/worker-runtime",
   "version": "0.0.0-private",
   "private": true,
   "type": "module",
@@ -24,7 +24,7 @@
     }
   },
   "dependencies": {
-    "@o/normalization-core": "workspace:*"
+    "@aurotrone/normalization-core": "workspace:*"
   },
   "scripts": {
     "build": "node --import ../../scripts/tsx.mjs ../../scripts/build-workspace-package.mts worker-runtime"

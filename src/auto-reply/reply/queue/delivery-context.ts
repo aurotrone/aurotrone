@@ -1,5 +1,5 @@
-import { expectDefined, stableStringify } from "@o/normalization-core";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { expectDefined, stableStringify } from "@aurotrone/normalization-core";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { RuntimeContextFragment } from "../../../agents/internal-runtime-context.js";
 import { resolveRequesterPrincipalKey } from "../../../agents/requester-origin.js";
 import { readSandboxRuntimeStatusesForDelivery } from "../../../agents/sandbox/runtime-status.js";

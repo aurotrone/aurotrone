@@ -19,7 +19,7 @@ plugins.
 
 ## Memory provider contracts
 
-Copy the [standalone search assertion](https://github.com/o/o/blob/main/src/plugin-sdk/test-helpers/memory-provider-contract.ts) into your test suite. It uses Node assertions and the published `MemoryPluginCapability` type. Seed an isolated store with records whose expected references and order you know. Include a match below your score threshold and at least two above it. When your ranking can put a low-scoring record first, include that case.
+Copy the [standalone search assertion](https://github.com/aurotrone/aurotrone/blob/main/src/plugin-sdk/test-helpers/memory-provider-contract.ts) into your test suite. It uses Node assertions and the published `MemoryPluginCapability` type. Seed an isolated store with records whose expected references and order you know. Include a match below your score threshold and at least two above it. When your ranking can put a low-scoring record first, include that case.
 
 ```typescript
 import { assertMemorySearchContract } from "./memory-provider-contract.js";
@@ -31,7 +31,7 @@ await assertMemorySearchContract(provider, {
 });
 ```
 
-The assertion compares a wide search and one-result pages. It follows cursors only for providers that advertise pagination. For plugins with native write tools, also exercise a caller who can save but cannot read. If your plugin supports corrections, check that a verified revision replaces the original across a fresh session and that a stale revision leaves the current record intact. [Knowledge's write-only prompt tests](https://github.com/o/o/blob/main/extensions/knowledge/src/memory-prompt.test.ts) and [correction tests](https://github.com/o/o/blob/main/extensions/knowledge/src/lifecycle.test.ts) show the prompt and persistence checks separately.
+The assertion compares a wide search and one-result pages. It follows cursors only for providers that advertise pagination. For plugins with native write tools, also exercise a caller who can save but cannot read. If your plugin supports corrections, check that a verified revision replaces the original across a fresh session and that a stale revision leaves the current record intact. [Knowledge's write-only prompt tests](https://github.com/aurotrone/aurotrone/blob/main/extensions/knowledge/src/memory-prompt.test.ts) and [correction tests](https://github.com/aurotrone/aurotrone/blob/main/extensions/knowledge/src/lifecycle.test.ts) show the prompt and persistence checks separately.
 
 ## Test utilities
 

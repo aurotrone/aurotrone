@@ -356,7 +356,7 @@ export async function isManagedReleaseLauncher(
   if (entry !== launcher || !(await hasReleaseUpdateOwner(env))) {
     return false;
   }
-  const { readRegularFile } = await import("@o/fs-safe/advanced");
+  const { readRegularFile } = await import("@aurotrone/fs-safe/advanced");
   const file = await readRegularFile({
     filePath: entry,
     maxBytes: Math.max(Buffer.byteLength(LAUNCHER_SOURCE), 128 * 1024),

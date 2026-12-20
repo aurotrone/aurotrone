@@ -15,7 +15,7 @@ Aurotrone stamps `agents.ownership: "explicit"` when creating a multi-agent flee
 
 On a fresh install, interactive onboarding creates a single agent with ID
 `main` without asking for a name. When you open the first chat, Aurotrone names
-that agent Molty and gives it the lobster avatar. Pass `--agent-name <name>`
+that agent Auro and gives it the lobster avatar. Pass `--agent-name <name>`
 during setup to choose your own name instead. Automated onboarding keeps the historical
 `main` default unless you pass `aurotrone onboard --non-interactive --agent-name
 <name> ...`. A sole named agent uses the same default workspace and shared auth

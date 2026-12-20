@@ -1,4 +1,4 @@
-import { createRouter, definePage } from "@o/uirouter";
+import { createRouter, definePage } from "@aurotrone/uirouter";
 import { createSignal } from "solid-js";
 import type { GatewayBrowserClient, GatewayHelloOk } from "../../api/gateway.ts";
 import { createShellConfigFixture } from "../../app/app-host.test-support.ts";

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import type { BoardGetParams, BoardWidget } from "@o/gateway-protocol";
+import type { BoardGetParams, BoardWidget } from "@aurotrone/gateway-protocol";
 import { expect, it, onTestFinished, vi } from "vitest";
 import type { ControlUiViewContext } from "../../../src/plugin-sdk/control-ui.js";
 import { createDeferred } from "../../../test/helpers/promise.js";

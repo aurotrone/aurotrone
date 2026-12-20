@@ -2,7 +2,7 @@ import path from "node:path";
 import {
   collectErrorGraphCandidates,
   extractErrorCode,
-} from "@o/normalization-core/error-coercion";
+} from "@aurotrone/normalization-core/error-coercion";
 import type { MemoryWorkspaceFiles } from "../../packages/memory-host-sdk/src/host/workspace-files.js";
 import type { OConfig } from "../config/types.o.js";
 import { resolveIdentityPathViaExistingAncestorSync } from "../infra/path-existence.js";
@@ -49,7 +49,7 @@ export type AgentWorkspaceAccess = {
   skillResources?: SkillResourceSourceReader;
   applySkillRoot?: WorkspaceSkillLifecycle["applyExtractedSkillRoot"];
   recordSkillSourceInstall?: WorkspaceSkillLifecycle["recordSkillSourceInstall"];
-  clawHubSkills?: Omit<
+  auroHubSkills?: Omit<
     WorkspaceSkillLifecycle,
     "installSkillDependencies" | "applyExtractedSkillRoot" | "recordSkillSourceInstall"
   >;
@@ -395,14 +395,14 @@ export function registerAgentWorkspaceAccess(
   if (recordSkillSourceInstall) {
     boundAccess.recordSkillSourceInstall = guardCall(recordSkillSourceInstall);
   }
-  const clawHubSkills = access.clawHubSkills;
-  if (clawHubSkills) {
-    boundAccess.clawHubSkills = Object.freeze({
-      planClawHubSkillUninstall: guardCall((params) =>
-        clawHubSkills.planClawHubSkillUninstall(params),
+  const auroHubSkills = access.auroHubSkills;
+  if (auroHubSkills) {
+    boundAccess.auroHubSkills = Object.freeze({
+      planAuroHubSkillUninstall: guardCall((params) =>
+        auroHubSkills.planAuroHubSkillUninstall(params),
       ),
-      applyClawHubSkillUninstall: guardCall((plan, options) =>
-        clawHubSkills.applyClawHubSkillUninstall(plan, {
+      applyAuroHubSkillUninstall: guardCall((plan, options) =>
+        auroHubSkills.applyAuroHubSkillUninstall(plan, {
           ...options,
           beforePersistentApply() {
             assertCurrent();
@@ -414,32 +414,32 @@ export function registerAgentWorkspaceAccess(
           },
         }),
       ),
-      resolveClawHubSkillVerificationTarget: guardCall((params) =>
-        clawHubSkills.resolveClawHubSkillVerificationTarget(params),
+      resolveAuroHubSkillVerificationTarget: guardCall((params) =>
+        auroHubSkills.resolveAuroHubSkillVerificationTarget(params),
       ),
-      readClawHubSkillsLockfile: guardCall((params) =>
-        clawHubSkills.readClawHubSkillsLockfile(params),
+      readAuroHubSkillsLockfile: guardCall((params) =>
+        auroHubSkills.readAuroHubSkillsLockfile(params),
       ),
       resolveRequestedUpdateSlug: guardCall((params) =>
-        clawHubSkills.resolveRequestedUpdateSlug(params),
+        auroHubSkills.resolveRequestedUpdateSlug(params),
       ),
       resolveTrackedUpdateTarget: guardCall((params) =>
-        clawHubSkills.resolveTrackedUpdateTarget(params),
+        auroHubSkills.resolveTrackedUpdateTarget(params),
       ),
       guardTrackedSkillLocalState: guardCall((params) =>
-        clawHubSkills.guardTrackedSkillLocalState(params),
+        auroHubSkills.guardTrackedSkillLocalState(params),
       ),
       preflightSkillOwnerState: guardCall((params) =>
-        clawHubSkills.preflightSkillOwnerState(params),
+        auroHubSkills.preflightSkillOwnerState(params),
       ),
-      assertClawHubSkillInstallState: guardCall((params) =>
-        clawHubSkills.assertClawHubSkillInstallState(params),
+      assertAuroHubSkillInstallState: guardCall((params) =>
+        auroHubSkills.assertAuroHubSkillInstallState(params),
       ),
-      readInstalledClawHubSkillFiles: guardCall((params) =>
-        clawHubSkills.readInstalledClawHubSkillFiles(params),
+      readInstalledAuroHubSkillFiles: guardCall((params) =>
+        auroHubSkills.readInstalledAuroHubSkillFiles(params),
       ),
-      recordClawHubSkillInstall: guardCall((params) =>
-        clawHubSkills.recordClawHubSkillInstall(params),
+      recordAuroHubSkillInstall: guardCall((params) =>
+        auroHubSkills.recordAuroHubSkillInstall(params),
       ),
     });
   }

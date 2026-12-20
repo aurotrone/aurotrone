@@ -1,4 +1,4 @@
-import { avoidTrailingHighSurrogateBreak } from "@o/normalization-core/utf16-slice";
+import { avoidTrailingHighSurrogateBreak } from "@aurotrone/normalization-core/utf16-slice";
 import type { MarkdownIndentedSource } from "../../packages/markdown-core/src/reasoning-tag-parser.js";
 import { formatFencedCodeBlock } from "../shared/markdown-code.js";
 import { findCodeOwnership } from "../shared/text/code-regions.js";

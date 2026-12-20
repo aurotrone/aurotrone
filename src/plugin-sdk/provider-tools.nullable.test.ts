@@ -1,5 +1,5 @@
-import { validateToolArguments } from "@o/llm-core/validation";
-import { expectDefined } from "@o/normalization-core";
+import { validateToolArguments } from "@aurotrone/llm-core/validation";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it } from "vitest";
 import type { AnyAgentTool, ProviderNormalizeToolSchemasContext } from "./plugin-entry.js";
 import { buildProviderToolCompatFamilyHooks } from "./provider-tools.js";

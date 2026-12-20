@@ -12,13 +12,13 @@ export const CONFIGURED_RUNTIME_PLUGIN_INSTALL_CANDIDATES: readonly ConfiguredRu
     {
       pluginId: "acpx",
       label: "ACPX Runtime",
-      npmSpec: "@o/acpx",
+      npmSpec: "@aurotrone/acpx",
       trustedSourceLinkedOfficialInstall: true,
     },
     {
       pluginId: "codex",
       label: "Codex",
-      npmSpec: "@o/codex",
+      npmSpec: "@aurotrone/codex",
       trustedSourceLinkedOfficialInstall: true,
       versionBoundToO: true,
       minimumCompatibleVersion: "2026.11.5-beta.1",

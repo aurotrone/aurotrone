@@ -44,7 +44,7 @@ See Twilio's [A2P 10DLC overview](https://www.twilio.com/docs/messaging/complian
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/sms
+    aurotrone plugins install @aurotrone/sms
     ```
   </Step>
   <Step title="Create or choose a Twilio sender">

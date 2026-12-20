@@ -6,8 +6,8 @@ import {
   type Context,
   type Model,
   type PreparedSystemPrompt,
-} from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type {
   ResponseFunctionCallOutputItemList,
   ResponseInput,

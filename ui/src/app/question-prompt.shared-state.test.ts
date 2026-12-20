@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { QuestionResolveResult } from "@o/gateway-protocol";
+import type { QuestionResolveResult } from "@aurotrone/gateway-protocol";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
 import {

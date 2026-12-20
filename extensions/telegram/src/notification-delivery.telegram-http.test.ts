@@ -15,7 +15,7 @@ import { useTelegramHttpFixture } from "./send.telegram-http.test-support.js";
 
 const title = "Fix *bold* _x_ `code` [a](b) & \\ end";
 const body = "Compare a<b && c>d. **Shipped** it.";
-const url = 'https://claw.example/chat/a(1)?x=1&y="2"';
+const url = 'https://auro.example/chat/a(1)?x=1&y="2"';
 const payload = {
   text: [title, body, url].join("\n"),
   presentation: { title, titleUrl: url, blocks: [{ type: "text" as const, text: body }] },
@@ -62,7 +62,7 @@ describe("notification delivery through the Telegram adapter", () => {
           chat_id: "123",
           parse_mode: "HTML",
           text: [
-            '<a href="https://claw.example/chat/a(1)?x=1&amp;y=%222%22"><b>Fix *bold* _x_ `code` [a](b) &amp; \\ end</b></a>',
+            '<a href="https://auro.example/chat/a(1)?x=1&amp;y=%222%22"><b>Fix *bold* _x_ `code` [a](b) &amp; \\ end</b></a>',
             "Compare a&lt;b &amp;&amp; c&gt;d. <b>Shipped</b> it.",
           ].join("\n\n"),
         },
@@ -82,7 +82,7 @@ describe("notification delivery through the Telegram adapter", () => {
         text: {
           type: "url",
           text: "Fix *bold* _x_ `code` [a](b) & \\ end",
-          url: "https://claw.example/chat/a(1)?x=1&y=%222%22",
+          url: "https://auro.example/chat/a(1)?x=1&y=%222%22",
         },
       },
     });
@@ -101,7 +101,7 @@ describe("notification delivery through the Telegram adapter", () => {
       },
     });
     expect(rendered?.text?.split("\n\n")[0]).toBe(
-      '<b><a href="https://claw.example/chat/a(1)?x=1&amp;y=&quot;2&quot;">Fix *bold* _x_ `code` [a](b) &amp; \\ end</a></b>',
+      '<b><a href="https://auro.example/chat/a(1)?x=1&amp;y=&quot;2&quot;">Fix *bold* _x_ `code` [a](b) &amp; \\ end</a></b>',
     );
   });
 
@@ -121,7 +121,7 @@ describe("notification delivery through the Telegram adapter", () => {
     expect(requests.map(({ method }) => method)).toEqual(["sendMessage"]);
     expect(requests[0]?.fields).toMatchObject({ parse_mode: "HTML" });
     expect(String(requests[0]?.fields.text).split("\n\n")[0]).toBe(
-      '<b><a href="https://claw.example/chat/a(1)?x=1&amp;y=&quot;2&quot;">Fix *bold* _x_ `code` [a](b) &amp; \\ end</a></b>',
+      '<b><a href="https://auro.example/chat/a(1)?x=1&amp;y=&quot;2&quot;">Fix *bold* _x_ `code` [a](b) &amp; \\ end</a></b>',
     );
   });
 

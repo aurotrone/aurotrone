@@ -1,6 +1,6 @@
 import { normalizeProfileEmail } from "../../state/user-profile-email.kernel.js";
 import { classifyTailscaleLogin } from "../../state/user-profiles-tailscale-login.js";
-import type { OIdAccount } from "../o-id/claw-store.js";
+import type { OIdAccount } from "../o-id/auro-store.js";
 import type { GatewayRequestHandlerOptions } from "./types.js";
 
 function connectionVerifiedEmail(client: GatewayRequestHandlerOptions["client"]) {

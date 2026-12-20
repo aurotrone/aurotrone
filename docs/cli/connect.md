@@ -29,13 +29,13 @@ capabilities, then explicitly click **Approve**. If the codes differ, deny the
 request. Merely opening the approval dialog does not approve the node.
 
 For v2, use the full invitation, including the hostname and fragment. The node uses
-`--discovery-url`, its configured Discovery URL, or the claw's loader configuration.
+`--discovery-url`, its configured Discovery URL, or the assistant's loader configuration.
 A v2 node needs a fresh invitation after key loss or a full remote-access reset.
 
 A v1 link carries the Gateway's Discovery origin when the Gateway has one
 configured. `--discovery-url` overrides the link's origin, which overrides the
 saved Discovery origin; when none of these exists, this flag is required because
-there is no default origin. Never substitute the claw hostname or relay URL. The origin must
+there is no default origin. Never substitute the assistant hostname or relay URL. The origin must
 use HTTPS (HTTP only for localhost testbeds), without credentials, path, query,
 or fragment. The selected origin is saved with the verified target.
 

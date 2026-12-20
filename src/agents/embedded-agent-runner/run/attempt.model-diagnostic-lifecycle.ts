@@ -1,12 +1,12 @@
 import {
   markModelPayloadObserver,
   modelRequestBodyState,
-} from "@o/ai/internal/model-request-body";
-import { withProviderAcceptanceObserver } from "@o/ai/transports";
-import { clampPositiveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+} from "@aurotrone/ai/internal/model-request-body";
+import { withProviderAcceptanceObserver } from "@aurotrone/ai/transports";
+import { clampPositiveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { OConfig } from "../../../config/types.o.js";
 import { fireAndForgetBoundedHook } from "../../../hooks/fire-and-forget.js";
 import { emitAgentEvent } from "../../../infra/agent-events.js";

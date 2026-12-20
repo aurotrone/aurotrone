@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import type { DatabaseSync } from "node:sqlite";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { formatErrorMessage } from "../../../packages/memory-host-sdk/src/host/error-utils.js";
 
 type PlatformVariant = { readonly pkg: string; readonly file: string };

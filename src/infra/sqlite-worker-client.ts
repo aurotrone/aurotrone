@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { isPromise } from "node:util/types";
 import v8 from "node:v8";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { createDeferredCore } from "../shared/deferred.js";
 import { getODatabaseMaintenanceScope } from "../state/o-state-db-async-lifecycle.js";
 import type {

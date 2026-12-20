@@ -1,6 +1,6 @@
 import path from "node:path";
-import type { NormalizedModelCatalogRow } from "@o/model-catalog-core/model-catalog-types";
-import { expectDefined } from "@o/normalization-core";
+import type { NormalizedModelCatalogRow } from "@aurotrone/model-catalog-core/model-catalog-types";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { testing as cliBackendsTesting } from "../agents/cli-backends.test-support.js";
 import type { ModelCatalogEntry, ModelCatalogSnapshot } from "../agents/model-catalog.types.js";

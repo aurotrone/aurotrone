@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { AcpxRuntime, createAgentRegistry, createFileSessionStore } from "acpx/runtime";
+import { AcpxRuntime, createAgentRegistry, createFileSessionStore } from "@aurotrone/acpx-cli/runtime";
 import { expect, it } from "vitest";
 import { updateSessionEntry } from "../../config/sessions/session-accessor.js";
 import { createPluginDoctorStateMigrationContext } from "../../infra/state-migrations.plugin-doctor-context.js";

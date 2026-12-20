@@ -1,4 +1,4 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { createMemo, createSignal, onSettled } from "solid-js";
 import {
   DEFAULT_BACKGROUND_PREFERENCE,

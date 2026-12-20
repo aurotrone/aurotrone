@@ -1,4 +1,4 @@
-import { createRouter } from "@o/uirouter";
+import { createRouter } from "@aurotrone/uirouter";
 import { createSignal, onCleanup } from "solid-js";
 import { beforeAll, vi, expect } from "vitest";
 import { resolveThemeBranding } from "../../../../packages/gateway-protocol/src/theme.ts";
@@ -107,10 +107,10 @@ export const baseProps = () => ({
   presentationRetired: () => activePresentation,
   onRawDiscard: vi.fn(),
   onSubsectionChange: vi.fn(),
-  theme: "claw" as ThemeName,
+  theme: "auro" as ThemeName,
   themeOverridden: false,
   themeProvenance: "default" as const,
-  themeResetValue: "claw" as ThemeName,
+  themeResetValue: "auro" as ThemeName,
   themeMode: "system" as ThemeMode,
   themeModeOverridden: false,
   themeModeProvenance: "default" as const,

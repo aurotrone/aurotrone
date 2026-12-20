@@ -1,7 +1,7 @@
 import "../../../test-utils/prepare-compiled-subprocesses.js";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, expect, test, vi } from "vitest";
 import { withinTest } from "../../../../test/helpers/promise.js";
 import { useAutoCleanupTempDirTracker } from "../../../../test/helpers/temp-dir.js";

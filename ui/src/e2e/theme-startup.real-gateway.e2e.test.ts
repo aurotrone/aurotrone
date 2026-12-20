@@ -139,7 +139,7 @@ suite.define(() => {
               import("/src/app/app-shell-gateway.ts"),
             ]);
             const [{ createApplicationGateway }, { createApplicationTheme }, { createRuntimeConfigCapability }, { loadSettings }, { ShellGatewayOwner }] = modules;
-            const settings = { ...loadSettings(), gatewayUrl: ${JSON.stringify(gatewayUrl.href)}, theme: "claw", themeMode: "system" };
+            const settings = { ...loadSettings(), gatewayUrl: ${JSON.stringify(gatewayUrl.href)}, theme: "auro", themeMode: "system" };
             const gateway = createApplicationGateway(settings);
             const theme = createApplicationTheme(settings, gateway);
             const runtimeConfig = createRuntimeConfigCapability(gateway);
@@ -262,7 +262,7 @@ suite.define(() => {
                 sessionStorage.setItem("theme-proof-seeded", "1");
                 localStorage.setItem(
                   `o.control.settings.v1:${scope}`,
-                  JSON.stringify({ gatewayUrl: url, theme: "claw", themeMode: "system" }),
+                  JSON.stringify({ gatewayUrl: url, theme: "auro", themeMode: "system" }),
                 );
                 localStorage.setItem(
                   `o.control.serverPrefs.v1:${url}:profile:${profileId}`,
@@ -309,7 +309,7 @@ suite.define(() => {
                 const frame = await takeControlUiScreenshotFrame(
                   page,
                   surface,
-                  [page.locator(".settings-theme-card--claw")],
+                  [page.locator(".settings-theme-card--auro")],
                   { animations: "disabled" },
                 );
                 await writeFile(
@@ -330,7 +330,7 @@ suite.define(() => {
                 localStorage.setItem(`o.control.currentGateway.v1:${previous}`, previous);
                 localStorage.setItem(
                   `o.control.settings.v1:${previous}`,
-                  JSON.stringify({ gatewayUrl: previous, theme: "claw", themeMode: "system" }),
+                  JSON.stringify({ gatewayUrl: previous, theme: "auro", themeMode: "system" }),
                 );
                 localStorage.setItem(
                   `o.control.settings.v1:${scope}`,

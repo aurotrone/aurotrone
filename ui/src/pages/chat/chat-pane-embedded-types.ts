@@ -1,4 +1,4 @@
-import type { ControlUiFocusBuildTarget } from "@o/session-url-contract";
+import type { ControlUiFocusBuildTarget } from "@aurotrone/session-url-contract";
 import type { ControlUiPanel } from "../../../../src/plugin-sdk/control-ui.js";
 import type { ControlUiLinkReaderDescriptor } from "../../../../src/shared/control-ui-link-reader.js";
 import type {

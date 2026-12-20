@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { normalizeHomeDirValue } from "@o/normalization-core/home-dir";
-import { parseStrictPositiveInteger } from "@o/normalization-core/number-coercion";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+import { normalizeHomeDirValue } from "@aurotrone/normalization-core/home-dir";
+import { parseStrictPositiveInteger } from "@aurotrone/normalization-core/number-coercion";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import { resolveStandaloneSidecarRoot } from "../../cli-invocation.mjs";
 import { isForegroundGatewayRunArgv } from "../../gateway-run-argv.mjs";
 import { buildParseArgv } from "../cli/argv.js";
@@ -522,7 +522,7 @@ export async function resolveLegacySystemdUninstallTarget(
   unitName: string,
 ): Promise<SystemdServiceReadTarget | "running" | "kept" | undefined> {
   const defaultGateway = unitName === "o.service";
-  const selector = /^(?:AUROTRONE|CLAWDBOT)_(?:HOME|STATE_DIR|PROFILE|CONFIG_PATH)=/u;
+  const selector = /^(?:AUROTRONE|AUROTRONE)_(?:HOME|STATE_DIR|PROFILE|CONFIG_PATH)=/u;
   const result = await execSystemctlUser(
     env,
     [
@@ -674,7 +674,7 @@ export async function resolveLegacySystemdUninstallTarget(
       !path.isAbsolute(script) ||
       !(await fs.stat(script).catch(ignoreMissingPath))?.isFile() ||
       (await detectGatewayLauncherMarker("linux", programArguments, workingDirectory)) !==
-        "clawdbot" ||
+        "aurotrone" ||
       Object.keys(serviceEnv).some((key) => selector.test(`${key}=`))
     ) {
       return retained;

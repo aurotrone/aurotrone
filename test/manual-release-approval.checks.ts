@@ -322,7 +322,7 @@ it("binds a separate partial-FRV approval to retained results without relaxing s
       candidateSha: original.candidateSha,
       capturedAt: "2026-11-17T11:00:00.000Z",
       evidenceUrl:
-        "https://github.com/o/o/releases/download/example/frv-snapshot.json",
+        "https://github.com/aurotrone/aurotrone/releases/download/example/frv-snapshot.json",
       evidenceDigest: digest,
       summary: { passed: 47, failed: 1, cancelled: 0, skipped: 0, unfinished: 1 },
       outstandingChecks: [
@@ -413,7 +413,7 @@ it("retains one string-attempt FRV record and its failed conclusion for stable c
         "a".repeat(40),
         "--arg",
         "validation_url",
-        "https://github.com/o/o/actions/runs/12",
+        "https://github.com/aurotrone/aurotrone/actions/runs/12",
         "--arg",
         "validation_workflow_ref",
         "main",

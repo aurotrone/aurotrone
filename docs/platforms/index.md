@@ -43,7 +43,7 @@ WSL2 for the most Linux-compatible Gateway runtime.
 - Install guide: [Getting Started](/start/getting-started)
 - Windows Hub: [Windows](/platforms/windows)
 - Gateway runbook: [Gateway](/gateway)
-- Mobile release evidence: [Mobile store release readiness](https://github.com/o/o/blob/main/contributing/platforms/mobile-store-release-readiness.md)
+- Mobile release evidence: [Mobile store release readiness](https://github.com/aurotrone/aurotrone/blob/main/contributing/platforms/mobile-store-release-readiness.md)
 - Gateway configuration: [Configuration](/gateway/configuration)
 - Service status: `aurotrone gateway status`
 

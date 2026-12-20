@@ -8,7 +8,7 @@ const original = {
   commands: { bash: false },
   plugins: {
     entries: {
-      "tangleclaw-google-oauth": {
+      "tangleauro-google-oauth": {
         enabled: true,
         config: { clientId: "abc.apps.example", clientSecret: { ...secretRef } },
       },
@@ -17,7 +17,7 @@ const original = {
 };
 type Config = typeof original;
 const pickRef = (config: Config) =>
-  config.plugins.entries["tangleclaw-google-oauth"].config.clientSecret;
+  config.plugins.entries["tangleauro-google-oauth"].config.clientSecret;
 const coreOnlyHints: ConfigUiHints = { "gateway.auth.token": { sensitive: true } };
 
 describe("unhinted plugin SecretRef round trip", () => {
@@ -41,7 +41,7 @@ describe("unhinted plugin SecretRef round trip", () => {
 
   it("still refuses a changed provider while the id is redacted", () => {
     const incoming = structuredClone(original);
-    incoming.plugins.entries["tangleclaw-google-oauth"].config.clientSecret = {
+    incoming.plugins.entries["tangleauro-google-oauth"].config.clientSecret = {
       source: "file",
       provider: "other-files",
       id: REDACTED_SENTINEL,

@@ -13,12 +13,12 @@ const built = (pluginDir: string, entryCount: number) => [
 function writePackage(
   repoRoot: string,
   pluginId: string,
-  release: { publishToClawHub?: boolean; publishToNpm?: boolean },
+  release: { publishToAuroHub?: boolean; publishToNpm?: boolean },
   extensions?: string[],
 ) {
   const packageDir = join(repoRoot, "extensions", pluginId);
   writeJsonFile(join(packageDir, "package.json"), {
-    name: `@o/${pluginId}`,
+    name: `@aurotrone/${pluginId}`,
     version: "2026.6.2",
     type: "module",
     aurotrone: {
@@ -40,7 +40,7 @@ function fixture() {
 }
 
 it.each([
-  ["clawhub-only", { publishToClawHub: true }],
+  ["aurohub-only", { publishToAuroHub: true }],
   ["npm-javascript-only", { publishToNpm: true }],
 ] as const)("rejects %s without a package-local runtime build plan", async (id, release) => {
   const { repoRoot, check } = fixture();
@@ -64,7 +64,7 @@ it("rejects invalid explicit package targets", async () => {
 });
 
 it.each([
-  ["clawhub-typescript", { publishToClawHub: true }, false, 1],
+  ["aurohub-typescript", { publishToAuroHub: true }, false, 1],
   ["provider-plugin", { publishToNpm: true }, true, 2],
 ] as const)(
   "builds the %s runtime and its public artifacts",

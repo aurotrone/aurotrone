@@ -1,13 +1,13 @@
 import path from "node:path";
-import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@o/fs-safe/advanced";
+import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@aurotrone/fs-safe/advanced";
 import {
   MAX_AUDIO_BYTES,
   MAX_VIDEO_BYTES,
   isNativeAudioMime,
-} from "@o/media-core/constants";
-import { normalizeMimeType } from "@o/media-core/mime";
-import { asNonArrayRecord } from "@o/normalization-core/record-coerce";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/media-core/constants";
+import { normalizeMimeType } from "@aurotrone/media-core/mime";
+import { asNonArrayRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
 import type {
   ModelInputContent,
   ProviderContext,

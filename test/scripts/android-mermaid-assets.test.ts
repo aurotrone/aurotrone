@@ -23,6 +23,6 @@ describe("Native Mermaid asset generation", () => {
     );
 
     expect(task).toMatch(/commandLine\([^,]+, "--dir", "packages\/mermaid-renderer", "build"\)/u);
-    expect(task).not.toContain('"--filter", "@o/mermaid-renderer"');
+    expect(task).not.toContain('"--filter", "@aurotrone/mermaid-renderer"');
   });
 });

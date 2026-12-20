@@ -115,7 +115,7 @@ if (release.layout === "split") {
   checkChangelogLayout({ rootDir: process.cwd(), ref: "HEAD" });
   if (changed.some((file) => !isReleaseChangelogPath(file, { version }))) process.exit(1);
   const entry = changelogEntryPath(version);
-  const indexLine = `- [${version}](${entry}) · [Raw](https://github.com/o/o/raw/refs/heads/main/${entry})\n`;
+  const indexLine = `- [${version}](${entry}) · [Raw](https://github.com/aurotrone/aurotrone/raw/refs/heads/main/${entry})\n`;
   const outside = (text) => text.replace(indexLine, "");
   if (outside(read(base)) !== outside(read("HEAD"))) process.exit(1);
   process.exit(0);
@@ -351,7 +351,7 @@ pr_contributor_allows_human_trailers() {
   normalized=$(printf '%s' "$contrib" | tr '[:upper:]' '[:lower:]')
 
   case "$normalized" in
-    ""|"null"|"app/"*|"codex"|"aurotrone"|"clawsweeper"|"o-clawsweeper"|"clawsweeper[bot]"|"o-clawsweeper[bot]"|"steipete")
+    ""|"null"|"app/"*|"codex"|"aurotrone"|"aurosweeper"|"o-aurosweeper"|"aurosweeper[bot]"|"o-aurosweeper[bot]"|"aarav")
       return 1
       ;;
   esac

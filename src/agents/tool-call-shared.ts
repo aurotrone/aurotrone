@@ -1,7 +1,7 @@
-import type { AgentMessage } from "@o/agent-core";
-import { safeParseJsonRecord } from "@o/normalization-core";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import type { AgentMessage } from "@aurotrone/agent-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   classifyToolPairingFacts,
   type ToolPairingMessageFact,

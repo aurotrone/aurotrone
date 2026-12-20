@@ -1,7 +1,7 @@
-import { normalizeToolParameterSchema } from "@o/ai/internal/tool-schema";
-import { validateToolArguments } from "@o/llm-core/validation";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeToolParameterSchema } from "@aurotrone/ai/internal/tool-schema";
+import { validateToolArguments } from "@aurotrone/llm-core/validation";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Type } from "typebox";
 import { expect, it, vi } from "vitest";
 import { configureAiTransportHost } from "../../packages/ai/src/host.js";

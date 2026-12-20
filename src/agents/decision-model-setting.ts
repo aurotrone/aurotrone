@@ -1,4 +1,4 @@
-import { parseProviderModelRef } from "@o/model-catalog-core/model-catalog-refs";
+import { parseProviderModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import type { OConfig } from "../config/types.o.js";
 import { listAgentEntries, resolveAgentConfig } from "./agent-scope-config.js";
 

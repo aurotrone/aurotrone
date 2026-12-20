@@ -1,10 +1,10 @@
-import { consumeResponseBytes, decodeTextPrefix } from "@o/normalization-core";
+import { consumeResponseBytes, decodeTextPrefix } from "@aurotrone/normalization-core";
 import {
   asFiniteNumber,
   asPositiveFiniteNumber,
   MAX_TIMER_TIMEOUT_SECONDS,
   resolveIntegerOption,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import { pruneMapToMaxSize } from "../../infra/map-size.js";
 export type CacheEntry<T> = {
   value: T;

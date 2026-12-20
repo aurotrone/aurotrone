@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, vi } from "vitest";
 import { buildFullReleaseCandidateRequest } from "../../scripts/full-release-candidate-contract.mjs";
 import {
@@ -145,7 +145,7 @@ export function trustedMainPackageFixture({
     event: "workflow_dispatch",
     head_branch: workflowRef,
     head_sha: workflowSha,
-    html_url: `https://github.com/o/o/actions/runs/${runId}`,
+    html_url: `https://github.com/aurotrone/aurotrone/actions/runs/${runId}`,
     id: Number(runId),
     path: parentPath,
     repository: { full_name: "o/o" },
@@ -185,7 +185,7 @@ export function trustedMainPackageFixture({
     event: "workflow_dispatch",
     head_branch: workflowRef,
     head_sha: workflowSha,
-    html_url: `https://github.com/o/o/actions/runs/${childRunId}`,
+    html_url: `https://github.com/aurotrone/aurotrone/actions/runs/${childRunId}`,
     id: Number(childRunId),
     path: ".github/workflows/o-release-checks.yml",
     repository: { full_name: "o/o" },
@@ -346,7 +346,7 @@ function trustedMainFullFixture(targetSha?: string) {
       const index = jobs.findIndex((job) => job.id === jobId);
       const child = expectDefined(children[index], "dispatch child");
       const run = expectDefined(runs[index], "child run");
-      return `TARGET_SHA: ${fixture.targetSha}\n-f publish_reports=false\nDispatched ${child.workflow}: https://github.com/o/o/actions/runs/${run.id} (attempt 1)`;
+      return `TARGET_SHA: ${fixture.targetSha}\n-f publish_reports=false\nDispatched ${child.workflow}: https://github.com/aurotrone/aurotrone/actions/runs/${run.id} (attempt 1)`;
     }),
     getParentJobs: vi.fn((runId: string) =>
       runId === fixture.runId

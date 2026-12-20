@@ -1,4 +1,4 @@
-# @o/tokenjuice
+# @aurotrone/tokenjuice
 
 Official Tokenjuice output compaction plugin for O.
 
@@ -7,7 +7,7 @@ Tokenjuice compacts noisy Aurotrone `exec` and `bash` tool results in embedded r
 ## Install
 
 ```bash
-aurotrone plugins install @o/tokenjuice
+aurotrone plugins install @aurotrone/tokenjuice
 ```
 
 Restart the Gateway after installing or updating the plugin.
@@ -31,5 +31,5 @@ aurotrone plugins enable tokenjuice
 ## Package
 
 - Plugin id: `tokenjuice`
-- Package: `@o/tokenjuice`
+- Package: `@aurotrone/tokenjuice`
 - Minimum Aurotrone host: `2026.5.28`

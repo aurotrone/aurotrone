@@ -1,6 +1,6 @@
-import { resolveOpenAIResponsesRequestContextTokens } from "@o/ai/internal/openai-responses-payload-policy";
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
-import { asFiniteNumber } from "@o/normalization-core/number-coercion";
+import { resolveOpenAIResponsesRequestContextTokens } from "@aurotrone/ai/internal/openai-responses-payload-policy";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
+import { asFiniteNumber } from "@aurotrone/normalization-core/number-coercion";
 import type { SessionEntry } from "../../../config/sessions/types.js";
 import type { OConfig } from "../../../config/types.o.js";
 import { assertAgentRunLifecycleGenerationCurrent } from "../../../infra/agent-events.js";

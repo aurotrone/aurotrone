@@ -414,7 +414,7 @@ export function packFuturePluginFixture(
     const manifest = readJson(manifestPath);
     if (
       typeof manifest.name !== "string" ||
-      !manifest.name.startsWith("@o/") ||
+      !manifest.name.startsWith("@aurotrone/") ||
       (expectedName && manifest.name !== expectedName)
     ) {
       throw new Error("future plugin fixture requires " + (expectedName || "an @o package"));
@@ -435,7 +435,7 @@ export function packFuturePluginFixture(
   });
   return {
     method:
-      receipt.name === "@o/codex"
+      receipt.name === "@aurotrone/codex"
         ? "candidate-same-schema-runtime-fixture"
         : "candidate-same-schema-plugin-fixture",
     ...receipt,
@@ -488,7 +488,7 @@ function main() {
     "unsupported-admission-tarball": packUnsupportedAdmissionFixture,
     "future-plugin-tarball": packFuturePluginFixture,
     "future-runtime-tarball": (source, output, fixtureSequence) =>
-      packFuturePluginFixture(source, output, fixtureSequence, "@o/codex"),
+      packFuturePluginFixture(source, output, fixtureSequence, "@aurotrone/codex"),
   };
   if (Object.hasOwn(packers, mode) && packageRoot && outputTarball) {
     const fixtureArg =

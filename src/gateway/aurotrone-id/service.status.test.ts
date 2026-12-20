@@ -4,7 +4,7 @@ import {
   clearRuntimeConfigSnapshot,
   setRuntimeConfigSnapshot,
 } from "../../config/runtime-snapshot.js";
-import { linkedClaw, serviceFor } from "./o-id.test-support.js";
+import { linkedAuro, serviceFor } from "./o-id.test-support.js";
 
 const { spawnCommand } = vi.hoisted(() => ({ spawnCommand: vi.fn() }));
 // mock-isolation: engine process I/O is synthetic; config and target selection remain real.
@@ -25,14 +25,14 @@ afterEach(clearRuntimeConfigSnapshot);
 
 describe("Aurotrone ID link status", () => {
   it("rejects oversized Discovery metadata without blocking later authority writes", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     for (const field of ["owner_account_id", "mailbox_cursor"] as const) {
       await expect(
-        claw.authority.recordDiscovery({ [field]: "\u0001".repeat(257) }),
+        auro.authority.recordDiscovery({ [field]: "\u0001".repeat(257) }),
       ).rejects.toThrow("at most 256");
     }
     await expect(
-      claw.authority.recordVerifiedAccount({
+      auro.authority.recordVerifiedAccount({
         sub: "x".repeat(257),
         name: null,
         email: null,
@@ -40,8 +40,8 @@ describe("Aurotrone ID link status", () => {
       }),
     ).rejects.toThrow("at most 256");
     expect(
-      await claw.authority.submit(
-        await claw.sign({
+      await auro.authority.submit(
+        await auro.sign({
           op: "add",
           account_id: "member",
           role: "viewer",
@@ -51,25 +51,25 @@ describe("Aurotrone ID link status", () => {
         "tunnel",
       ),
     ).toMatchObject({ ok: true });
-    await claw.authority.recordDiscovery({ mailbox_cursor: "unchanged-authority" });
-    expect(claw.authority.current()?.discovery.mailbox_cursor).toBe("unchanged-authority");
-    expect((await claw.authority.admittedPeerKeys()).admitted).toContain(claw.w1);
+    await auro.authority.recordDiscovery({ mailbox_cursor: "unchanged-authority" });
+    expect(auro.authority.current()?.discovery.mailbox_cursor).toBe("unchanged-authority");
+    expect((await auro.authority.admittedPeerKeys()).admitted).toContain(auro.w1);
   });
 
-  it("is unpublished until the claw is registered with Discovery", async () => {
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority);
+  it("is unpublished until the auro is registered with Discovery", async () => {
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority);
     expect((await service.linkStatus()).publication).toBeUndefined();
   });
 
   it("reports the recorded publication after a restart, before any new attempt", async () => {
-    const claw = await linkedClaw();
-    await claw.authority.recordDiscovery({
+    const auro = await linkedAuro();
+    await auro.authority.recordDiscovery({
       owner_account_id: "acct-owner",
       published_binding_seq: 1,
       published_snapshot_seq: 4,
     });
-    const { service } = serviceFor(claw.authority);
+    const { service } = serviceFor(auro.authority);
     expect((await service.linkStatus()).publication).toEqual({
       state: "published",
       ownerAccountId: "acct-owner",
@@ -80,13 +80,13 @@ describe("Aurotrone ID link status", () => {
 });
 
 it("exposes configured and undefined member roles without replacing their opaque names", async () => {
-  const claw = await linkedClaw();
+  const auro = await linkedAuro();
   for (const [account, role, byte] of [
     ["custom", "guest", 13],
     ["deleted", "removed-role", 14],
   ] as const) {
-    await claw.authority.submit(
-      await claw.sign({
+    await auro.authority.submit(
+      await auro.sign({
         op: "add",
         account_id: account,
         role,
@@ -112,7 +112,7 @@ it("exposes configured and undefined member roles without replacing their opaque
       },
     },
   });
-  const { service } = serviceFor(claw.authority);
+  const { service } = serviceFor(auro.authority);
   try {
     const status = await service.linkStatus();
     expect(status).toMatchObject({
@@ -159,8 +159,8 @@ const engineReply = (failed: boolean, stderr = "") => ({
 });
 const guestReadiness = async (sandbox: Record<string, unknown>) => {
   setRuntimeConfigSnapshot(sandboxConfig(sandbox));
-  const claw = await linkedClaw();
-  const { service } = serviceFor(claw.authority);
+  const auro = await linkedAuro();
+  const { service } = serviceFor(auro.authority);
   try {
     const status = await service.linkStatus({ includeRoleReadiness: true });
     return status.linked ? status.roles.find((role) => role.name === "guest") : undefined;
@@ -220,8 +220,8 @@ it("checks each agent's own sandbox image and leaves roles without a sandbox unp
       },
     },
   });
-  const claw = await linkedClaw();
-  const { service } = serviceFor(claw.authority);
+  const auro = await linkedAuro();
+  const { service } = serviceFor(auro.authority);
   try {
     const status = await service.linkStatus({ includeRoleReadiness: true });
     expect(status).toMatchObject({
@@ -262,8 +262,8 @@ it("names Doctor only for the image Doctor builds", async () => {
       },
     },
   });
-  const claw = await linkedClaw();
-  const { service } = serviceFor(claw.authority);
+  const auro = await linkedAuro();
+  const { service } = serviceFor(auro.authority);
   try {
     expect(await service.linkStatus({ includeRoleReadiness: true })).toMatchObject({
       roles: [
@@ -311,8 +311,8 @@ it("does not probe engines or load authority when Aurotrone ID is disabled", asy
 
 it("keeps ordinary owner authority reads independent of sandbox engine probes", async () => {
   spawnCommand.mockRejectedValue(new Error("engine must not participate in owner authorization"));
-  const claw = await linkedClaw();
-  const { service } = serviceFor(claw.authority);
+  const auro = await linkedAuro();
+  const { service } = serviceFor(auro.authority);
   try {
     expect(await service.linkStatus()).toMatchObject({ linked: true });
     expect(spawnCommand.mock.calls.length).toBe(0);
@@ -340,8 +340,8 @@ const guestCodeMode = async (
       },
     },
   });
-  const claw = await linkedClaw();
-  const { service } = serviceFor(claw.authority);
+  const auro = await linkedAuro();
+  const { service } = serviceFor(auro.authority);
   try {
     const status = await service.linkStatus({ includeRoleReadiness: true });
     const guest = status.linked ? status.roles.find((role) => role.name === "guest") : undefined;

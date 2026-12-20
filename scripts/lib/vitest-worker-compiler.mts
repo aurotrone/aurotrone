@@ -177,11 +177,11 @@ async function compileVitestWorkerArtifacts(
         : preservedModuleBuildAssets;
   const outDir = path.join(directory, "dist");
   const shouldBundleWorkspaceDependency = (id: string) =>
-    (id.startsWith("@o/") || id.startsWith("o/")) &&
-    id !== "@o/fs-safe" &&
-    !id.startsWith("@o/fs-safe/") &&
-    id !== "@o/proc-safe" &&
-    !id.startsWith("@o/proc-safe/");
+    (id.startsWith("@aurotrone/") || id.startsWith("o/")) &&
+    id !== "@aurotrone/fs-safe" &&
+    !id.startsWith("@aurotrone/fs-safe/") &&
+    id !== "@aurotrone/proc-safe" &&
+    !id.startsWith("@aurotrone/proc-safe/");
   const shouldBundleWorkerDependency = (id: string) =>
     shouldBundleWorkspaceDependency(id) || shouldBundleRuntimeSqliteDependency(id);
   const shouldBundleRuntimeDependency = (id: string) =>
@@ -382,7 +382,7 @@ async function compileVitestWorkerArtifacts(
             }
             const dependency = path.resolve(path.dirname(importer), id);
             if (
-              path.dirname(dependency) !== path.dirname(require.resolve("@o/fs-safe/config"))
+              path.dirname(dependency) !== path.dirname(require.resolve("@aurotrone/fs-safe/config"))
             ) {
               return null;
             }
@@ -468,8 +468,8 @@ async function compileVitestWorkerArtifacts(
         },
         plugins: [
           config.plugins,
-          ...(bundledDependencies.includes("@o/fs-safe")
-            ? [createPackageRuntimeUrlBuildPlugin("@o/fs-safe")]
+          ...(bundledDependencies.includes("@aurotrone/fs-safe")
+            ? [createPackageRuntimeUrlBuildPlugin("@aurotrone/fs-safe")]
             : []),
         ],
         outputOptions: getStandaloneRuntimeProcessOutputOptions(Object.keys(group)[0]!),

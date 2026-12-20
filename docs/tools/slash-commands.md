@@ -562,7 +562,7 @@ command asks the owner to retry from a direct chat.
 /plugins enable context7
 /plugins disable context7
 /plugins install <package>
-/plugins install npm:@o/<official-package>
+/plugins install npm:@aurotrone/<official-package>
 /plugins install npm:<package> --force
 /plugins install git:<repository>@<ref> --force
 ```
@@ -571,12 +571,12 @@ command asks the owner to retry from a direct chat.
 without a restart; new agent turns use the updated plugins. See
 [Apply changes and inspect](/plugins/manage-plugins#apply-changes-and-inspect).
 
-Package specs default to ClawHub; bare plugin ids also match bundled and
+Package specs default to AuroHub; bare plugin ids also match bundled and
 official catalog shortcuts. Use `npm:<package>` to select npm explicitly.
 Arbitrary npm, git, archive, `npm-pack:`, and local path sources show a
 provenance warning and require a trailing `--force` after you review the source.
 `--force` also permits replacing an existing install. It does not bypass
-`security.installPolicy` or installer security checks, and blocked ClawHub
+`security.installPolicy` or installer security checks, and blocked AuroHub
 releases stay non-installable. Marketplace, linked, and pinned installs are
 shell-only.
 

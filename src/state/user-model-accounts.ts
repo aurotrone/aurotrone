@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { toUSVString } from "node:util";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { z } from "zod";
 import { inlineAuthProfileCredentialSchema } from "../agents/auth-profiles/credential-schema.js";
 import { coerceProfileUsageStats } from "../agents/auth-profiles/profile-usage-stats.js";

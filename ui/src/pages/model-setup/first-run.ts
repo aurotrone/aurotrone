@@ -1,4 +1,4 @@
-import type { RouteLocation, RouterHistory } from "@o/uirouter";
+import type { RouteLocation, RouterHistory } from "@aurotrone/uirouter";
 import { isApplicationEntryPath, sameRouteLocation } from "../../app-route-paths.ts";
 import type { ApplicationContext } from "../../app/context.ts";
 import { canCallGatewayMethod } from "../../lib/gateway-methods.ts";

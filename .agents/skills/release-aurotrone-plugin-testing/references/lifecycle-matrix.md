@@ -9,7 +9,7 @@ AUROTRONE_TESTBOX=1 pnpm check:changed
 pnpm run test:extensions:package-boundary:canary
 pnpm run test:extensions:package-boundary:compile
 pnpm test:docker:plugins
-AUROTRONE_PLUGINS_E2E_CLAWHUB=0 pnpm test:docker:plugins
+AUROTRONE_PLUGINS_E2E_AUROHUB=0 pnpm test:docker:plugins
 pnpm test:docker:plugin-update
 ```
 

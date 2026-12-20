@@ -1,4 +1,4 @@
-import type { SkillsWorkshopListResult, SkillWorkshopChange } from "@o/gateway-protocol";
+import type { SkillsWorkshopListResult, SkillWorkshopChange } from "@aurotrone/gateway-protocol";
 import { getByRole, queryByRole } from "@solidjs/testing-library";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { retainGatewayResponsePayload } from "../../../../packages/gateway-client/src/protocol-request.js";

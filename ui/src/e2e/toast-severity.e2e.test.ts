@@ -18,11 +18,11 @@ const capture = process.env.AUROTRONE_CAPTURE_UI_PROOF === "1";
 const stage = process.env.AUROTRONE_TOAST_PROOF_STAGE ?? "after";
 const appearances = capture
   ? ([
-      { theme: "claw", mode: "light" },
-      { theme: "claw", mode: "dark" },
+      { theme: "auro", mode: "light" },
+      { theme: "auro", mode: "dark" },
       { theme: "crt", mode: "dark" },
     ] as const)
-  : ([{ theme: "claw", mode: "dark" }] as const);
+  : ([{ theme: "auro", mode: "dark" }] as const);
 const widths = capture ? [1440, 390] : [1440];
 
 suite.define(() => {

@@ -1,7 +1,7 @@
 import {
   normalizeStringEntries,
   normalizeUniqueStringEntries,
-} from "@o/normalization-core/string-normalization";
+} from "@aurotrone/normalization-core/string-normalization";
 import { sanitizeTerminalText } from "../../packages/terminal-core/src/safe-text.js";
 import { formatTranscriptTurn, type TranscriptDisplayTurn } from "./speaker-labels.js";
 import type { TranscriptSessionDescriptor, TranscriptsSummary } from "./types.js";

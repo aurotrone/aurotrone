@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { retainCurrentWorkerNativeSection } from "@o/worker-runtime/worker";
+import { retainCurrentWorkerNativeSection } from "@aurotrone/worker-runtime/worker";
 import {
   enableNodeSqliteKyselyStatementCache,
   executeSqliteQueryTakeFirstSync,

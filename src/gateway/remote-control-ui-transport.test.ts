@@ -29,7 +29,7 @@ function websocketServer() {
 }
 
 const websocketRequest = {
-  pathAndQuery: "/claw",
+  pathAndQuery: "/auro",
   origin: "https://ui.example.test",
   protocols: [],
   signal: new AbortController().signal,
@@ -54,7 +54,7 @@ function fixture(overrides: Partial<GatewayControlUiIngressHost> = {}) {
   const host: GatewayControlUiIngressHost = {
     signal: new AbortController().signal,
     admissionSignal: new AbortController().signal,
-    controlUiBasePath: "/claw",
+    controlUiBasePath: "/auro",
     getRuntimeConfig: () => ({}),
     getResolvedAuth: () => ({
       mode: "token",
@@ -77,7 +77,7 @@ function fixture(overrides: Partial<GatewayControlUiIngressHost> = {}) {
   const input: GatewayControlUiIngressRequestV1 = {
     surface: "control-ui",
     method: "GET",
-    pathAndQuery: "/claw/",
+    pathAndQuery: "/auro/",
     headers: [["host", "ui.example.test"]],
     signal: new AbortController().signal,
   };
@@ -94,7 +94,7 @@ describe("remote Control UI memory transport", () => {
   it("passes real HTTP parsing, immutable remote provenance and sandbox selection through host owners", async () => {
     const { transport, input } = fixture({
       handleRequest: async (req, res) => {
-        expect(req.url).toBe("/claw/?view=chat");
+        expect(req.url).toBe("/auro/?view=chat");
         expect(req.headers["x-diagnostic"]).toBe("synthetic");
         expect(readGatewayIngressTransport(req)?.kind).toBe("remote-forwarded");
         expect(() => markGatewayIngressTransport(req, { kind: "ordinary" })).toThrow(
@@ -106,7 +106,7 @@ describe("remote Control UI memory transport", () => {
     });
     const result = await transport.request({
       ...input,
-      pathAndQuery: "/claw/?view=chat",
+      pathAndQuery: "/auro/?view=chat",
       headers: [...input.headers, ["x-diagnostic", "synthetic"]],
     });
     expect(result.response.headers.get("content-type")).toBe("text/html");
@@ -223,7 +223,7 @@ describe("remote Control UI memory transport", () => {
       });
       const browser = new AbortController();
       const { socket } = await transport.openWebSocket({
-        pathAndQuery: "/claw",
+        pathAndQuery: "/auro",
         origin: "https://ui.example.test",
         protocols: [],
         signal: browser.signal,

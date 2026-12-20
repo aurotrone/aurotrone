@@ -14,8 +14,8 @@ Adds BytePlus, BytePlus Plan model provider support to O.
 
 ## Distribution
 
-- Package: `@o/byteplus-provider`
-- Install route: npm or ClawHub: `@o/byteplus-provider`
+- Package: `@aurotrone/byteplus-provider`
+- Install route: npm or AuroHub: `@aurotrone/byteplus-provider`
 
 ## Surface
 

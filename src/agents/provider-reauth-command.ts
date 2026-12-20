@@ -1,4 +1,4 @@
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import { formatCliCommand } from "../cli/command-format.js";
 import { shellEscapeBackslash } from "../shared/shell-quote.js";
 

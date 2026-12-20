@@ -1,8 +1,8 @@
-import type { Model, ModelRequestHeaders, StreamFn } from "@o/llm-core";
+import type { Model, ModelRequestHeaders, StreamFn } from "@aurotrone/llm-core";
 import {
   CHARS_PER_TOKEN_ESTIMATE,
   estimateStringChars,
-} from "@o/normalization-core/cjk-chars";
+} from "@aurotrone/normalization-core/cjk-chars";
 import {
   type AgentCoreCompletionRuntimeDeps,
   consumeAgentCoreStream,

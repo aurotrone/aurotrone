@@ -4,11 +4,11 @@ import fs from "node:fs/promises";
 import { createServer as createHttpServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { STREAM_ERROR_FALLBACK_TEXT } from "@o/ai/internal/shared";
-import { isCloudModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import { expectDefined } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { STREAM_ERROR_FALLBACK_TEXT } from "@aurotrone/ai/internal/shared";
+import { isCloudModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Api, Model } from "o/plugin-sdk/llm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {

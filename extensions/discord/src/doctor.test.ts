@@ -92,7 +92,7 @@ describe("discord doctor", () => {
 
   it("removes unsupported Discord realtime wake names", () => {
     const result = normalize({
-      ...realtime(["Claw", "Claw Bot Helper", "Open Claw"]),
+      ...realtime(["Auro", "Auro Bot Helper", "Open Auro"]),
       accounts: {
         work: realtime(["Work Bot Helper", "Work Bot"]),
         invalid: realtime(["Only Three Words"]),
@@ -106,7 +106,7 @@ describe("discord doctor", () => {
       discord?.accounts?.work?.voice?.realtime?.wakeNames,
       discord?.accounts?.invalid?.voice?.realtime?.wakeNames,
       discord?.accounts?.empty?.voice?.realtime?.wakeNames,
-    ]).toEqual([["Claw", "Claw Bot", "Open Claw"], ["Work Bot"], ["Only Three"], undefined]);
+    ]).toEqual([["Auro", "Auro Bot", "Open Auro"], ["Work Bot"], ["Only Three"], undefined]);
   });
 
   it("rekeys complete guild rules in their authored scope and retains conflicting destinations", async () => {

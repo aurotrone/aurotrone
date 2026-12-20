@@ -30,8 +30,8 @@ const status: OIdStatusResult = {
   owner: true,
   link: {
     linked: true,
-    clawId: "test-claw",
-    hostname: "test.claw.example",
+    auroId: "test-auro",
+    hostname: "test.auro.example",
     rootPub: "ed25519:root",
   },
   services: { issuerUrl: null, discoveryUrl: null, loaderDomain: null },
@@ -161,15 +161,15 @@ it.each(["keys_missing", "key_mismatch"] as const)(
 it.each([
   [
     "held_elsewhere",
-    "Another copy of this claw is running",
+    "Another copy of this auro is running",
     "stop the Gateway on the old computer",
   ],
-  ["stale", "This copy of the claw is out of date", "Stop this Gateway"],
+  ["stale", "This copy of the auro is out of date", "Stop this Gateway"],
 ] as const)("explains a %s standby copy ahead of key warnings", async (reason, label, fix) => {
   setup(async () => ({
     ...status,
     link: { linked: false },
-    status: { state: "standby", reason, hostname: "test.claw.example" },
+    status: { state: "standby", reason, hostname: "test.auro.example" },
   }));
   await waitForFast(() =>
     expect(store?.entries).toMatchObject([
@@ -185,7 +185,7 @@ it.each([
     ]),
   );
   const detail = store?.entries[0]?.type === "attention" ? store.entries[0].detail : "";
-  expect(detail).toContain("test.claw.example");
+  expect(detail).toContain("test.auro.example");
   expect(detail).toContain(fix);
 });
 
@@ -206,9 +206,9 @@ it("shows binding_superseded and clears after recovery", async () => {
   const h = setup(async () => current);
   await waitForFast(() =>
     expect(store?.entries[0]).toMatchObject({
-      label: "Newer keys are in use for this claw",
+      label: "Newer keys are in use for this auro",
       detail:
-        "Moving the Claw or restoring a backup can leave its keys out of sync with Aurotrone ID. If you didn’t move the keys, use your recovery kit to move to new keys on the computer running the Claw.",
+        "Moving the Auro or restoring a backup can leave its keys out of sync with Aurotrone ID. If you didn’t move the keys, use your recovery kit to move to new keys on the computer running the Auro.",
     }),
   );
   store?.refreshOId();
@@ -457,13 +457,13 @@ it("shows each recovery use with a literal time and dismisses only that use acro
   });
   expect(entry.dismissal).toEqual({
     kind: "AurotroneIdRecoveryUse",
-    signature: JSON.stringify(["test-claw", 9]),
+    signature: JSON.stringify(["test-auro", 9]),
   });
   store!.dismiss(entry.dismissal!);
   expect(store!.entries).toEqual([]);
   h.requestsChanged({ recoveryUses: [recoveryUse, { ...recoveryUse, seq: 10 }] });
   await waitForFast(() => expect(store?.entries).toHaveLength(1));
-  expect(store!.entries[0]!.dismissal?.signature).toBe(JSON.stringify(["test-claw", 10]));
+  expect(store!.entries[0]!.dismissal?.signature).toBe(JSON.stringify(["test-auro", 10]));
   store!.dispose();
   const reloaded = setup(async () => tunnelOwner, uses);
   await waitForFast(() => expect(reloaded.request).toHaveBeenCalledWith("oId.people", {}));
@@ -475,7 +475,7 @@ it("routes v2 member and node reviews to Access without persisting codes or read
   const now = Date.now();
   const request = vi.fn(async (method: string) => {
     if (method === "oId.status") {
-      return { ...tunnelOwner, link: { linked: true, clawId: "v2" } };
+      return { ...tunnelOwner, link: { linked: true, auroId: "v2" } };
     }
     if (method === "oId.enrollment.pending") {
       return { pending: null };
@@ -485,7 +485,7 @@ it("routes v2 member and node reviews to Access without persisting codes or read
     }
     return {
       role: "owner",
-      clawId: "v2",
+      auroId: "v2",
       revision: 1,
       digest: "head",
       invites: ["member", "node"].map((kind) => ({

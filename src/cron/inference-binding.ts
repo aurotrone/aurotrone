@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { FailoverError } from "../agents/failover/error.js";
 import type { CronStoredJob } from "./types.js";
 

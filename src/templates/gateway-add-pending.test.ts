@@ -26,7 +26,7 @@ import { readAgentDeletionJournalAsync } from "../state/agent-deletion-journal.j
 import { resolveOAgentSqlitePath } from "../state/o-agent-db.paths.js";
 import { closeOStateDatabaseAsync } from "../state/o-state-db.js";
 import { withOTestState } from "../test-utils/o-test-state.js";
-import type { withResolvedClawHubSource } from "./clawhub-source.js";
+import type { withResolvedAuroHubSource } from "./aurohub-source.js";
 import { createTemplateCronGateway } from "./cron-gateway.js";
 import {
   applyTemplateAddForGateway,
@@ -44,9 +44,9 @@ afterEach(async () => {
   await closeOStateDatabaseAsync();
 });
 // mock-isolation: Fixed registry artifact; planner, leases, workspace, config and canonical session writes remain real.
-vi.mock("./clawhub-source.js", async (original) => ({
-  ...(await original<typeof import("./clawhub-source.js")>()),
-  withResolvedClawHubSource: resolveSource,
+vi.mock("./aurohub-source.js", async (original) => ({
+  ...(await original<typeof import("./aurohub-source.js")>()),
+  withResolvedAuroHubSource: resolveSource,
 }));
 // mock-isolation: No live websocket clients exist in this service-boundary scenario.
 vi.mock("../gateway/server-methods/session-change-event.js", () => ({
@@ -76,11 +76,11 @@ it.each([
         JSON.stringify({
           name: "@fixture/template-first",
           version: "1.0.0",
-          aurotrone: { template: "CLAW.md" },
+          aurotrone: { template: "AURO.md" },
         }),
       );
       await fs.writeFile(path.join(root, "SOUL.md"), "A calm fixture personality.\n");
-      const manifest = path.join(root, "CLAW.md");
+      const manifest = path.join(root, "AURO.md");
       const retrySchedule =
         outcome === "admitted-runtime-retry" || outcome === "admitted-config-retry";
       const originZone = outcome === "admitted-runtime-retry" ? "America/New_York" : undefined;
@@ -120,14 +120,14 @@ it.each([
         integrityKind: "artifact",
       };
       resolveSource.mockImplementation(
-        async (input: Parameters<typeof withResolvedClawHubSource>[0]) => ({
+        async (input: Parameters<typeof withResolvedAuroHubSource>[0]) => ({
           value: await input.run(
             source,
             {
               riskAcknowledgementRequired: false,
               trustRecord: {
-                clawhubTrustDisposition: "clean",
-                clawhubTrustCheckedAt: "2026-11-04T00:00:00.000Z",
+                aurohubTrustDisposition: "clean",
+                aurohubTrustCheckedAt: "2026-11-04T00:00:00.000Z",
               },
             },
             async () => source,
@@ -706,11 +706,11 @@ it.each([false, true])("drops a blocked review's agent (chat cleanup fails: %s)"
       JSON.stringify({
         name: "@fixture/template-blocked",
         version: "1.0.0",
-        aurotrone: { template: "CLAW.md" },
+        aurotrone: { template: "AURO.md" },
       }),
     );
     await fs.writeFile(
-      path.join(root, "CLAW.md"),
+      path.join(root, "AURO.md"),
       "---\n" +
         JSON.stringify({
           schemaVersion: 1,
@@ -733,12 +733,12 @@ it.each([false, true])("drops a blocked review's agent (chat cleanup fails: %s)"
     const trust = {
       riskAcknowledgementRequired: false,
       trustRecord: {
-        clawhubTrustDisposition: "clean" as const,
-        clawhubTrustCheckedAt: "2026-11-04T00:00:00.000Z",
+        aurohubTrustDisposition: "clean" as const,
+        aurohubTrustCheckedAt: "2026-11-04T00:00:00.000Z",
       },
     };
     resolveSource.mockImplementation(
-      async (input: Parameters<typeof withResolvedClawHubSource>[0]) => ({
+      async (input: Parameters<typeof withResolvedAuroHubSource>[0]) => ({
         value: await input.run(source, trust, async () => source),
       }),
     );

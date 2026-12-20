@@ -1,4 +1,4 @@
-import { normalizeLowercaseStringOrEmpty as normalizeApi } from "@o/normalization-core/string-coerce";
+import { normalizeLowercaseStringOrEmpty as normalizeApi } from "@aurotrone/normalization-core/string-coerce";
 import { snapshotReaderSlot } from "../plugins/plugin-metadata-snapshot-readers.js";
 import type { PluginMetadataSnapshotOwnerMaps } from "../plugins/plugin-metadata-snapshot.types.js";
 import { matchesPluginProviderEndpoint } from "../plugins/provider-endpoint-match.js";

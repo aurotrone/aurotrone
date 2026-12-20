@@ -1,5 +1,5 @@
-import { validateAgentParams, formatValidationErrors } from "@o/gateway-protocol";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { validateAgentParams, formatValidationErrors } from "@aurotrone/gateway-protocol";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { Value } from "typebox/value";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { awaitGateBeforeSettlement } from "../../../test/helpers/promise.js";

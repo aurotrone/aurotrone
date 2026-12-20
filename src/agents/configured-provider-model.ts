@@ -1,7 +1,7 @@
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
+} from "@aurotrone/model-catalog-core/provider-id";
 import type { ModelProviderConfig } from "../config/types.models.js";
 import type { OConfig } from "../config/types.o.js";
 import { modelKey, stripRedundantProviderPrefix } from "../shared/model-key.js";

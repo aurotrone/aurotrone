@@ -6,9 +6,9 @@ import {
 } from "../infra/sqlite-schema-contract.js";
 import {
   ORDERED_STARTUP_ADDITIVE_STATE_COLUMNS,
-  CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS,
-  CLAW_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS,
-  CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS,
+  AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS,
+  AURO_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS,
+  AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS,
 } from "./o-state-db-additive-columns.js";
 import {
   DOCTOR_OWNED_STATE_TABLES,
@@ -25,11 +25,11 @@ export const STATE_V6_ADDITIVE_TABLES = [
 export const STATE_V5_ADDITIVE_TABLES = [
   "agent_database_leases",
   "agent_deletion_journal",
-  "claw_cron_refs",
-  "claw_installs",
-  "claw_mcp_server_refs",
-  "claw_package_refs",
-  "claw_workspace_files",
+  "auro_cron_refs",
+  "auro_installs",
+  "auro_mcp_server_refs",
+  "auro_package_refs",
+  "auro_workspace_files",
   "config_machine_state",
   "cron_job_scratch",
   "meeting_transcript_sessions",
@@ -41,30 +41,30 @@ export const STATE_V5_ADDITIVE_TABLES = [
   "worker_transcript_commits",
   ...STATE_V6_ADDITIVE_TABLES,
 ] as const;
-const CLAW_LAZY_ADDITIVE_STATE_COLUMNS = CLAW_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS.map(
+const AURO_LAZY_ADDITIVE_STATE_COLUMNS = AURO_LAZY_ADDITIVE_STATE_COLUMN_DEFINITIONS.map(
   ({ columnName, tableName }) => `${tableName}.${columnName}`,
 );
 
-const CLAW_FIRST_USE_ADDITIVE_STATE_COLUMNS = CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS.map(
+const AURO_FIRST_USE_ADDITIVE_STATE_COLUMNS = AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_DEFINITIONS.map(
   ({ columnName, tableName }) => `${tableName}.${columnName}`,
 );
-const CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_SET = new Set<string>(
-  CLAW_FIRST_USE_ADDITIVE_STATE_COLUMNS,
+const AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_SET = new Set<string>(
+  AURO_FIRST_USE_ADDITIVE_STATE_COLUMNS,
 );
-const CLAW_STARTUP_ADDITIVE_STATE_COLUMN_SET = new Set<string>([
-  ...CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS.map(
+const AURO_STARTUP_ADDITIVE_STATE_COLUMN_SET = new Set<string>([
+  ...AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS.map(
     ({ columnName, tableName }) => `${tableName}.${columnName}`,
   ),
   ...Object.values(ORDERED_STARTUP_ADDITIVE_STATE_COLUMNS)
     .flat()
     .map(([tableName, definition]) => `${tableName}.${definition.split(" ", 1)[0]}`),
 ]);
-const CLAW_STARTUP_ADDITIVE_STATE_TABLES = [
+const AURO_STARTUP_ADDITIVE_STATE_TABLES = [
   "worker_session_tool_operations",
   "worker_turn_tool_authorities",
 ] as const;
-const CLAW_STARTUP_ADDITIVE_STATE_TABLE_SET = new Set<string>(CLAW_STARTUP_ADDITIVE_STATE_TABLES);
-const CLAW_READONLY_OPTIONAL_STATE_INDEXES = [
+const AURO_STARTUP_ADDITIVE_STATE_TABLE_SET = new Set<string>(AURO_STARTUP_ADDITIVE_STATE_TABLES);
+const AURO_READONLY_OPTIONAL_STATE_INDEXES = [
   "idx_meeting_transcript_utterances_id",
   "idx_operator_approvals_source_run_resolved",
   "idx_worker_session_placements_environment",
@@ -87,7 +87,7 @@ const STATE_PERSISTENT_SCHEMA_COMPATIBILITY: SqliteSchemaCompatibility = {
   excludedTables: RETAINED_STATE_TABLES,
   allowCompatibleAdditiveColumns: true,
   allowedMissingTables: DOCTOR_OWNED_STATE_TABLES,
-  allowedMissingColumns: CLAW_FIRST_USE_ADDITIVE_STATE_COLUMNS,
+  allowedMissingColumns: AURO_FIRST_USE_ADDITIVE_STATE_COLUMNS,
   allowedMissingIndexes: ["idx_subagent_runs_maintenance_protected"],
   allowedColumnDefinitions: {
     "diagnostic_events.sequence": ["sequence INTEGER NOT NULL DEFAULT 0"],
@@ -119,7 +119,7 @@ export const STATE_RUNTIME_SCHEMA_COMPATIBILITY: SqliteSchemaCompatibility = {
 };
 
 export function findMissingLazyStateStartupColumn(readTable: SqliteTableContractReader) {
-  for (const { tableName, columnName } of CLAW_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS) {
+  for (const { tableName, columnName } of AURO_STARTUP_ADDITIVE_STATE_COLUMN_DEFINITIONS) {
     if (!STATE_RUNTIME_SCHEMA_COMPATIBILITY.excludedTables?.includes(tableName)) {
       continue;
     }
@@ -135,19 +135,19 @@ export const AUROTRONE_STATE_MAINTENANCE_SCHEMA_COMPATIBILITY: SqliteSchemaCompa
   ...STATE_PERSISTENT_SCHEMA_COMPATIBILITY,
   allowedMissingTables: [
     ...LAZY_ADDITIVE_STATE_TABLES,
-    ...CLAW_STARTUP_ADDITIVE_STATE_TABLES,
+    ...AURO_STARTUP_ADDITIVE_STATE_TABLES,
     ...DOCTOR_OWNED_STATE_TABLES,
   ],
-  allowedMissingIndexes: CLAW_READONLY_OPTIONAL_STATE_INDEXES,
-  allowedMissingColumns: CLAW_LAZY_ADDITIVE_STATE_COLUMNS,
+  allowedMissingIndexes: AURO_READONLY_OPTIONAL_STATE_INDEXES,
+  allowedMissingColumns: AURO_LAZY_ADDITIVE_STATE_COLUMNS,
 };
 
 export function isOStateStartupRepairableSchemaIssue(issue: SqliteSchemaIssue): boolean {
   if (issue.code === "missing-table") {
-    return CLAW_STARTUP_ADDITIVE_STATE_TABLE_SET.has(issue.objectName);
+    return AURO_STARTUP_ADDITIVE_STATE_TABLE_SET.has(issue.objectName);
   }
   if (issue.code === "missing-column") {
-    return CLAW_STARTUP_ADDITIVE_STATE_COLUMN_SET.has(issue.objectName);
+    return AURO_STARTUP_ADDITIVE_STATE_COLUMN_SET.has(issue.objectName);
   }
   return (
     issue.code === "missing-or-drifted-index" &&
@@ -158,6 +158,6 @@ export function isOStateStartupRepairableSchemaIssue(issue: SqliteSchemaIssue): 
 export function isOStateFirstUseSchemaIssue(issue: SqliteSchemaIssue): boolean {
   return (
     issue.code === "missing-column" &&
-    CLAW_FIRST_USE_ADDITIVE_STATE_COLUMN_SET.has(issue.objectName)
+    AURO_FIRST_USE_ADDITIVE_STATE_COLUMN_SET.has(issue.objectName)
   );
 }

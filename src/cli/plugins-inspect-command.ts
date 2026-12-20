@@ -373,24 +373,24 @@ export async function runPluginsInspectCommand(
           ["Source path", install.sourcePath ? displayPath(install.sourcePath) : undefined],
           ["Install path", install.installPath ? displayPath(install.installPath) : undefined],
           ["Recorded version", install.version],
-          ["ClawHub package", install.clawhubPackage],
-          ["ClawHub channel", install.clawhubChannel],
+          ["AuroHub package", install.aurohubPackage],
+          ["AuroHub channel", install.aurohubChannel],
           ["Artifact kind", install.artifactKind],
           ["Artifact format", install.artifactFormat],
           ["Npm integrity", install.npmIntegrity],
           ["Npm shasum", install.npmShasum],
           ["Npm tarball", install.npmTarballName],
-          ["ClawPack sha256", install.clawpackSha256],
+          ["AuroPack sha256", install.auropackSha256],
           [
-            "ClawPack spec",
-            install.clawpackSpecVersion === undefined
+            "AuroPack spec",
+            install.auropackSpecVersion === undefined
               ? undefined
-              : String(install.clawpackSpecVersion),
+              : String(install.auropackSpecVersion),
           ],
-          ["ClawPack manifest sha256", install.clawpackManifestSha256],
+          ["AuroPack manifest sha256", install.auropackManifestSha256],
           [
-            "ClawPack size",
-            install.clawpackSize === undefined ? undefined : `${install.clawpackSize} bytes`,
+            "AuroPack size",
+            install.auropackSize === undefined ? undefined : `${install.auropackSize} bytes`,
           ],
           ["Installed at", install.installedAt],
         ]) {

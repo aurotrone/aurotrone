@@ -14,7 +14,7 @@ const updateApply = validation(p.validateTemplatesUpdateApplyParams);
 const removeApply = validation(p.validateTemplatesRemoveApplyParams);
 const planResult = validation(p.validateTemplateLifecyclePlanResult);
 
-const coordinate = { packageName: "@o/demo", version: "1.0.0" };
+const coordinate = { packageName: "@aurotrone/demo", version: "1.0.0" };
 const catalogEntry = {
   packageName: coordinate.packageName,
   displayName: "Demo",
@@ -113,7 +113,7 @@ describe("Templates Gateway contract", () => {
           skills: [
             {
               name: "research",
-              source: "clawhub",
+              source: "aurohub",
               ref: "research",
               version: "1.0.0",
               excerpt: "Research",
@@ -123,7 +123,7 @@ describe("Templates Gateway contract", () => {
             {
               name: "lobster",
               kind: "plugin",
-              source: "clawhub",
+              source: "aurohub",
               ref: "lobster",
               version: "1.0.0",
             },
@@ -141,7 +141,7 @@ describe("Templates Gateway contract", () => {
       acknowledgeSkillWarnings: [
         {
           actionId: "skill:@community/triage",
-          source: "clawhub",
+          source: "aurohub",
           ref: "@community/triage",
           reviewToken: "sha256:reviewed-skill",
           acknowledgeRiskWarning,
@@ -155,7 +155,7 @@ describe("Templates Gateway contract", () => {
       planIntegrity: "sha256:reviewed-plan",
     });
     const chat = { mode: "chat", source: coordinate, agentId: "demo" };
-    addApply.accepts(chat, { ...chat, acknowledgeClawHubRisk: true }, { ...chat, resume: true });
+    addApply.accepts(chat, { ...chat, acknowledgeAuroHubRisk: true }, { ...chat, resume: true });
     addApply.rejects(
       { mode: "chat", source: coordinate },
       { ...chat, planIntegrity: "sha256:reviewed-plan" },
@@ -224,10 +224,10 @@ describe("Templates Gateway contract", () => {
       },
     };
     const pluginReview = {
-      actionId: "plugin:@o/lobster",
+      actionId: "plugin:@aurotrone/lobster-plugin",
       pluginId: "lobster",
-      source: "clawhub",
-      ref: "@o/lobster",
+      source: "aurohub",
+      ref: "@aurotrone/lobster-plugin",
       version: "2026.9.7",
       ownerAction: "install",
       integrity: `sha256-${"A".repeat(43)}=`,

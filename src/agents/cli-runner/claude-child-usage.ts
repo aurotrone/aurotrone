@@ -1,7 +1,7 @@
 import path from "node:path";
-import { assertNoSymlinkParents } from "@o/fs-safe/advanced";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { assertNoSymlinkParents } from "@aurotrone/fs-safe/advanced";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { z } from "zod";
 import { root } from "../../infra/fs-safe.js";
 import type { CliOutput } from "../cli-output-contracts.js";

@@ -13,7 +13,7 @@ enum ChatToolIcon {
         "braces": "curlybraces",
         "brain": "brain",
         "calendarClock": "calendar.badge.clock",
-        "claw": "pawprint",
+        "auro": "pawprint",
         "clock": "clock",
         "edit": "square.and.pencil",
         "fileCode": "chevron.left.forwardslash.chevron.right",

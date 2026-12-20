@@ -1,6 +1,6 @@
 import path from "node:path";
-import { createAiTransportHost, runWithAiTransportHost } from "@o/ai";
-import { createOpenAICompletionsTransportStreamFn } from "@o/ai/transports";
+import { createAiTransportHost, runWithAiTransportHost } from "@aurotrone/ai";
+import { createOpenAICompletionsTransportStreamFn } from "@aurotrone/ai/transports";
 import { assert, expect, it, vi } from "vitest";
 import { resolveBundledStaticCatalogModel } from "../../src/agents/embedded-agent-runner/model.static-catalog.js";
 import { resolveInitialThinkLevel } from "../../src/agents/embedded-agent-runner/run/runtime-resolution.js";

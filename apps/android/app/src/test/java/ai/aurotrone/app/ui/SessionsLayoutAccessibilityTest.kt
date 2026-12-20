@@ -10,7 +10,7 @@ import ai.o.app.SecurePrefs
 import ai.o.app.bindNodeRuntimeTestFixture
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.i18n.NativeStringResources
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.content.Context
 import android.provider.Settings
 import androidx.compose.runtime.mutableStateOf
@@ -63,7 +63,7 @@ class SessionsLayoutAccessibilityTest {
       val restoration = StateRestorationTester(composeRule)
       restoration.setContent {
         if (mounted.value) {
-          ClawDesignTheme {
+          AuroDesignTheme {
             SessionsScreen(model, showSidebarButton = false, onOpenSidebar = {}, onOpenChat = {})
           }
         }

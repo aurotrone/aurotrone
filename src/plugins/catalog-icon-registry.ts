@@ -14,7 +14,7 @@ export function normalizeCatalogIconUrl(value: string): string | undefined {
     : undefined;
 }
 
-export function registerClawHubCatalogIconUrls(values: Iterable<string | undefined>): void {
+export function registerAuroHubCatalogIconUrls(values: Iterable<string | undefined>): void {
   for (const value of values) {
     if (!value) {
       continue;
@@ -27,7 +27,7 @@ export function registerClawHubCatalogIconUrls(values: Iterable<string | undefin
   }
 }
 
-export function resolveClawHubCatalogIconUrl(value: string): string | undefined {
+export function resolveAuroHubCatalogIconUrl(value: string): string | undefined {
   const normalized = normalizeCatalogIconUrl(value);
   return normalized ? catalogIconUrls.peek(normalized) : undefined;
 }

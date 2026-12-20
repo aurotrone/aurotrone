@@ -11,7 +11,7 @@ import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { getHeapStatistics } from "node:v8";
-import { root as openRoot } from "@o/fs-safe/root";
+import { root as openRoot } from "@aurotrone/fs-safe/root";
 import { buildMockOpenAiResponsesProvider } from "../../src/gateway/test-openai-responses-model.js";
 import { listDirectoryTreeStrict } from "../../src/infra/directory-walk.js";
 import { writeGatewayRestartIntentSync } from "../../src/infra/restart-intent.js";

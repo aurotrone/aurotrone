@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { readWindowsFileExtents } from "@o/fs-safe/test-hooks";
+import { readWindowsFileExtents } from "@aurotrone/fs-safe/test-hooks";
 
 export function getRefsFullClusterLcns(filePath: string): bigint[] {
   const clusters =

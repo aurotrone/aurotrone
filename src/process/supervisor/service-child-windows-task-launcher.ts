@@ -1,6 +1,6 @@
 import path from "node:path";
-import { readProcessIdentity } from "@o/proc-safe/identity";
-import { bindCurrentProcessLifetimeTo, PinnedProcess } from "@o/proc-safe/windows-job";
+import { readProcessIdentity } from "@aurotrone/proc-safe/identity";
+import { bindCurrentProcessLifetimeTo, PinnedProcess } from "@aurotrone/proc-safe/windows-job";
 
 export function bindWindowsTaskLauncher(launcherKind: "wscript" | "cmd" = "wscript"): void {
   const requireProcess = (

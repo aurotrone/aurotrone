@@ -5,7 +5,7 @@ Official Aurotrone plugin for Gradium.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/gradium-speech
+aurotrone plugins install @aurotrone/gradium-speech
 aurotrone gateway restart
 ```
 

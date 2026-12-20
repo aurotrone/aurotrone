@@ -1,4 +1,4 @@
-import type { Api, Model, SimpleStreamOptions, StreamFn } from "@o/llm-core";
+import type { Api, Model, SimpleStreamOptions, StreamFn } from "@aurotrone/llm-core";
 import { getAiTransportHost } from "../host.js";
 import { resolveAnthropicTransportOptions } from "./anthropic-transport-options.js";
 import { createAnthropicMessagesTransportStreamFn } from "./anthropic-transport-stream.js";

@@ -1,4 +1,4 @@
-export * from "@o/llm-core";
+export * from "@aurotrone/llm-core";
 export * from "./api-registry.js";
 export * from "./host.js";
 export * from "./stream.js";

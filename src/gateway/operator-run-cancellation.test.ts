@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import { createQueueTestRun } from "../auto-reply/reply/queue.test-helpers.js";
 import { enqueueFollowupRun } from "../auto-reply/reply/queue/enqueue.js";
@@ -308,7 +308,7 @@ describe("operator access cancellation", () => {
           : {
               ...(kind === "member" ? { kind, accountId: "run-policy", role: "worker" } : { kind }),
               peerKey: `iroh:${"dc".repeat(32)}`,
-              authority: { clawId: "run-claw", rootPub: "root", listedSeq: 1 },
+              authority: { auroId: "run-auro", rootPub: "root", listedSeq: 1 },
             };
       if (principal?.kind === "member") {
         linkOIdUserProfile(

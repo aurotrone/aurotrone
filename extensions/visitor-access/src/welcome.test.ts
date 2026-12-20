@@ -22,7 +22,7 @@ const EMAIL = "sam@example.com";
 const JOSH = { profileId: "profile-josh", label: "Josh" };
 const SAM = { profileId: "profile-sam", displayName: "Sam Rivera" };
 const gatewayConfig: OConfig = {
-  agents: { entries: { main: { name: "Roboclaw" }, ops: {} } },
+  agents: { entries: { main: { name: "Roboauro" }, ops: {} } },
   gateway: { roles: { default: "guest", definitions: { guest: guestRole, staff: staffRole } } },
 };
 

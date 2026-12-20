@@ -1,4 +1,4 @@
-# @o/onepassword
+# @aurotrone/onepassword
 
 Resolve Aurotrone SecretRefs from 1Password and give agents access to a curated
 set of secrets with approval policy and audit history.

@@ -2,7 +2,7 @@
 summary: "Install sources and locators, trust and install policy, capability consent, and marketplace installs"
 title: "Install plugins"
 read_when:
-  - You want to install a plugin from ClawHub, npm, git, a local path, or a marketplace
+  - You want to install a plugin from AuroHub, npm, git, a local path, or a marketplace
   - You need the rules behind `--force`, `--pin`, or an install-policy warning
 ---
 
@@ -32,19 +32,19 @@ remain disabled. Hook-pack installs do not support this flag.
 Local paths, archives, npm-pack tarballs, and local Git repositories must be on
 the Gateway host. Marketplace requests also require a local connection because
 marketplace names can resolve to host-local registrations. The CLI resolves local
-paths before sending the request. The Control UI continues to offer official and ClawHub sources only.
+paths before sending the request. The Control UI continues to offer official and AuroHub sources only.
 
 Plugin dependencies installed by `templates add` retain the Template batch lease;
 live activation of that batch is separate from this single-plugin command.
 
 ```bash
-aurotrone plugins search "calendar"                           # search ClawHub plugins
-aurotrone plugins install @o/<package>                 # official package from ClawHub
+aurotrone plugins search "calendar"                           # search AuroHub plugins
+aurotrone plugins install @aurotrone/<package>                 # official package from AuroHub
 aurotrone plugins install discord                             # official plugin-id shortcut
 aurotrone plugins install --bundled memory-core               # use the copy included with Aurotrone
-aurotrone plugins install <package>                           # ClawHub by default
-aurotrone plugins install @composio/composio                  # scoped ClawHub package
-aurotrone plugins install clawhub:<package>                   # explicit ClawHub source
+aurotrone plugins install <package>                           # AuroHub by default
+aurotrone plugins install @composio/composio                  # scoped AuroHub package
+aurotrone plugins install aurohub:<package>                   # explicit AuroHub source
 aurotrone plugins install npm:<package>                       # npm only
 aurotrone plugins install npm-pack:<path.tgz>                 # local npm-pack tarball
 aurotrone plugins install git:github.com/<owner>/<repo>       # git repo
@@ -71,11 +71,11 @@ matching host SDK. Use `npm:<package>` to explicitly select the registry instead
 Release builds keep the published plugin layout.
 
 <Warning>
-Package names, including `@o/*`, scoped names, owner/name forms, and version or tag selectors, install from ClawHub by default without falling back to npm. The only shortcuts are bare plugin ids without a version or tag: bundled ids select the bundled copy, and official ids follow their catalog's declared source order, switching only when a target is unpublished. ClawHub-only plugins stay on ClawHub. Integrity, compatibility, trust, install-policy, and capability-consent failures stop the install without switching sources. Use `npm:<package>` when you deliberately want an external npm package instead. The explicit `clawhub:<package>` form remains available. Treat plugin installs like running code; prefer pinned versions.
+Package names, including `@aurotrone/*`, scoped names, owner/name forms, and version or tag selectors, install from AuroHub by default without falling back to npm. The only shortcuts are bare plugin ids without a version or tag: bundled ids select the bundled copy, and official ids follow their catalog's declared source order, switching only when a target is unpublished. AuroHub-only plugins stay on AuroHub. Integrity, compatibility, trust, install-policy, and capability-consent failures stop the install without switching sources. Use `npm:<package>` when you deliberately want an external npm package instead. The explicit `aurohub:<package>` form remains available. Treat plugin installs like running code; prefer pinned versions.
 </Warning>
 
 <Warning>
-ClawHub packages and Aurotrone's bundled/official catalog are trusted install
+AuroHub packages and Aurotrone's bundled/official catalog are trusted install
 sources. A new arbitrary npm, `npm-pack:`, git, local path/archive, or
 marketplace source warns and asks before continuing. Noninteractive arbitrary
 installs must pass `--force` after you review and trust the source. The same
@@ -98,32 +98,32 @@ If a channel requires trusted plugin state, such as its durable ingress queue,
 startup records the refusal and leaves the channel blocked without automatic
 retries. Doctor and `aurotrone update status` show the running Gateway's recorded
 failure, including the source and remedy. Install the official npm package or
-ClawHub listing and remove the local override from `plugins.load.paths`, then
+AuroHub listing and remove the local override from `plugins.load.paths`, then
 restart the channel.
 
-`plugins search` queries ClawHub for installable `code-plugin` and
+`plugins search` queries AuroHub for installable `code-plugin` and
 `bundle-plugin` packages (not skills; use `aurotrone skills search` for those).
 Default `--limit` is 20, capped at 100. It only reads the remote catalog: no
 local state inspection, config mutation, package install, or plugin runtime
-load. Results include the ClawHub package name, family, channel, version,
+load. Results include the AuroHub package name, family, channel, version,
 summary, and an install hint such as `aurotrone plugins install <package>`.
 Unscoped search results include `@latest` so they cannot resolve as bare plugin-id shortcuts.
 Human output adds `v` only to numeric version labels, preserving existing prefixes
 and build names. JSON output keeps the original version values.
 
 <Note>
-Official plugin-id shortcuts and automatic setup installs follow the catalog's declared source order. Package names such as `@o/discord` select ClawHub directly.
-ClawHub also provides plugin discovery. O-owned
-`@o/*` plugin packages are published on npm again; see the current list
+Official plugin-id shortcuts and automatic setup installs follow the catalog's declared source order. Package names such as `@aurotrone/discord` select AuroHub directly.
+AuroHub also provides plugin discovery. O-owned
+`@aurotrone/*` plugin packages are published on npm again; see the current list
 on [npmjs.com/org/o](https://www.npmjs.com/org/o) or the
-[plugin inventory](/plugins/plugin-inventory). Stable official ClawHub installs
+[plugin inventory](/plugins/plugin-inventory). Stable official AuroHub installs
 first try the running Aurotrone version. If that build is unpublished, installation
 falls back to the original catalog candidate and retains its integrity pin. An
 incompatible fallback names the required plugin API or Aurotrone version and asks
 you to upgrade or choose an explicit compatible plugin version.
 Fresh beta-channel installs with bare/default or `@latest` intent target the
 installed core's exact beta version for eligible official npm and trusted
-official ClawHub plugins. If the core is not a beta release, they target the newer
+official AuroHub plugins. If the core is not a beta release, they target the newer
 of the package's `beta` and `latest` releases.
 The selected release must exist in a declared source; pass an explicit version
 to choose another release. Doctor, onboarding, and plugin-update recovery paths
@@ -140,8 +140,8 @@ pin becomes the exact replacement version on the same registry.
 
 ### Sources and locators
 
-A scoped ClawHub name such as `@scope/plugin` selects the package even if a
-matching local directory exists. ClawHub package names are case-insensitive.
+A scoped AuroHub name such as `@scope/plugin` selects the package even if a
+matching local directory exists. AuroHub package names are case-insensitive.
 The same rule applies with a version or tag,
 such as `@scope/plugin@1.2.3` or `@scope/plugin@beta`. To install the local
 directory instead, use `aurotrone plugins install ./@scope/plugin` or
@@ -151,7 +151,7 @@ For an unscoped bare name such as `discord`, an existing local file or directory
 still takes precedence. Use `aurotrone plugins install --bundled <id>` to select
 the copy included with Aurotrone from any directory.
 
-ClawHub is the default for package specs, including scoped names and optional
+AuroHub is the default for package specs, including scoped names and optional
 version or tag selectors:
 
 ```bash
@@ -161,25 +161,25 @@ aurotrone plugins install o-codex-app-server@1.2.3
 aurotrone plugins install @scope/plugin-name@beta
 ```
 
-The explicit `clawhub:<package>` form also works. Bundled and official catalog
+The explicit `aurohub:<package>` form also works. Bundled and official catalog
 shortcuts apply only to bare plugin ids without a version or tag, as described above. If an ordinary
-package is missing from ClawHub, installation stops; it does not silently try npm.
+package is missing from AuroHub, installation stops; it does not silently try npm.
 
 Use `npm:` to install directly from npm:
 
 ```bash
 aurotrone plugins install npm:o-codex-app-server
-aurotrone plugins install npm:@o/discord@2026.5.20
+aurotrone plugins install npm:@aurotrone/discord@2026.5.20
 aurotrone plugins install npm:@scope/plugin-name@1.0.1
 ```
 
-Aurotrone checks the advertised plugin API / minimum gateway compatibility before install. When the selected ClawHub version publishes a ClawPack artifact, Aurotrone downloads the versioned npm-pack `.tgz`, verifies the ClawHub digest header and the artifact digest, then installs it through the normal archive path. Older ClawHub versions without ClawPack metadata still install through the legacy package archive verification path. Recorded installs keep their ClawHub source metadata, artifact kind, npm integrity, npm shasum, tarball name, and ClawPack digest facts for later updates.
-Unversioned ClawHub installs keep an unversioned recorded spec so `aurotrone plugins update` can follow newer ClawHub releases; explicit version or tag selectors such as `pkg@1.2.3` and `pkg@beta` remain pinned to that selector.
+Aurotrone checks the advertised plugin API / minimum gateway compatibility before install. When the selected AuroHub version publishes a AuroPack artifact, Aurotrone downloads the versioned npm-pack `.tgz`, verifies the AuroHub digest header and the artifact digest, then installs it through the normal archive path. Older AuroHub versions without AuroPack metadata still install through the legacy package archive verification path. Recorded installs keep their AuroHub source metadata, artifact kind, npm integrity, npm shasum, tarball name, and AuroPack digest facts for later updates.
+Unversioned AuroHub installs keep an unversioned recorded spec so `aurotrone plugins update` can follow newer AuroHub releases; explicit version or tag selectors such as `pkg@1.2.3` and `pkg@beta` remain pinned to that selector.
 
 When legacy metadata supplies `files[]` without an archive digest, Aurotrone verifies the normalized extracted paths and SHA-256 hashes before installing. Harmless archive spellings such as backslash separators may normalize to those paths; missing, changed, or extra files and named unsupported records still fail verification. Root-only records that create no output are ignored. Server-provided paths and generated `_meta.json` metadata remain strictly validated.
 
 ZIP archives with entry names that differ only by case or Unicode normalization
-are rejected on every platform. ClawHub fallback verification reports the archive
+are rejected on every platform. AuroHub fallback verification reports the archive
 conflict; the package author must rename the colliding entries and publish a
 corrected archive before installation can continue.
 
@@ -193,7 +193,7 @@ When the existing host config is valid but the newly installed plugin's own conf
 
 ### --force confirmation and reinstall vs update
 
-`--force` confirms a non-ClawHub source without prompting. It does not bypass `security.installPolicy` or remaining install safety checks. When the plugin or hook pack is already installed, it also permits replacing the existing install. Use it after reviewing an arbitrary npm, local, archive, git, or marketplace source, or when intentionally reinstalling the same id. For routine upgrades of an already tracked npm plugin, prefer `aurotrone plugins update <id-or-npm-spec>`.
+`--force` confirms a non-AuroHub source without prompting. It does not bypass `security.installPolicy` or remaining install safety checks. When the plugin or hook pack is already installed, it also permits replacing the existing install. Use it after reviewing an arbitrary npm, local, archive, git, or marketplace source, or when intentionally reinstalling the same id. For routine upgrades of an already tracked npm plugin, prefer `aurotrone plugins update <id-or-npm-spec>`.
 
 Managed npm installs prepare the package and its dependencies in a private staging directory. Integrity and platform-package checks, install policy, and artifact consent finish before the installed directory is replaced. Rejection or cancellation before publication leaves the previous project unchanged. Upgrades retain generation paths that running plugins may still need for later imports.
 
@@ -210,7 +210,7 @@ For recognized npm project corruption or incomplete install metadata, Aurotrone 
 
 Installing a previously removed plugin replaces its uninstall marker and enables it by default. Reinstalling over an existing disabled installation preserves its `enabled: false`; `--no-enable` also preserves that choice. `--force` does not approve capabilities: when no valid prior acceptance can be reused, review and accept them before the install commits. Use `aurotrone plugins enable <id>` to activate the plugin afterward. See [Capability consent](/plugins/manage-plugins#capability-consent).
 
-If you run `plugins install` for a plugin id that is already installed, Aurotrone stops and points you at `plugins update <id-or-npm-spec>` for a normal upgrade, or at `plugins install <package> --force` when you genuinely want to overwrite the current install from a different source. Arbitrary sources still show the interactive provenance warning; noninteractive installs must pass `--force` after review. Trusted ClawHub and O-catalog sources do not need it. With `--link`, `--force` confirms the source but does not change the linked-path install mode.
+If you run `plugins install` for a plugin id that is already installed, Aurotrone stops and points you at `plugins update <id-or-npm-spec>` for a normal upgrade, or at `plugins install <package> --force` when you genuinely want to overwrite the current install from a different source. Arbitrary sources still show the interactive provenance warning; noninteractive installs must pass `--force` after review. Trusted AuroHub and O-catalog sources do not need it. With `--link`, `--force` confirms the source but does not change the linked-path install mode.
 
 ### --pin scope
 
@@ -223,13 +223,13 @@ pins; an explicit version supplied to the current update command still wins. See
 
 ### --acknowledge-install-policy-warning
 
-When `security.installPolicy` returns `warn` in an interactive terminal, Aurotrone prints the reason and findings, then uses the same acknowledgement copy as a suspicious ClawHub release: `type: '<plugin>' to install anyway`. If the fully rendered review exceeds 4,000 characters, Aurotrone stops before prompting; reduce or coalesce the policy output first. A matching answer re-evaluates the staged source before continuing. A declined or non-interactive direct CLI install stops before commit; after review, `--acknowledge-install-policy-warning` explicitly approves every warning for that command invocation. Control UI installs offer **Install anyway** after showing the warning; Gateway API clients can acknowledge the reviewed request with `acknowledgeInstallPolicyWarning: true`. Automatic installs do not approve policy warnings themselves. For a managed surface without an explicit acknowledgment step, rerun the equivalent direct CLI command when one exists, or change `security.installPolicy` to return `allow` for the reviewed request before retrying the managed flow. Every approved warning is re-evaluated before continuing. Neither acknowledgement nor `--force` overrides `block` or a policy failure.
+When `security.installPolicy` returns `warn` in an interactive terminal, Aurotrone prints the reason and findings, then uses the same acknowledgement copy as a suspicious AuroHub release: `type: '<plugin>' to install anyway`. If the fully rendered review exceeds 4,000 characters, Aurotrone stops before prompting; reduce or coalesce the policy output first. A matching answer re-evaluates the staged source before continuing. A declined or non-interactive direct CLI install stops before commit; after review, `--acknowledge-install-policy-warning` explicitly approves every warning for that command invocation. Control UI installs offer **Install anyway** after showing the warning; Gateway API clients can acknowledge the reviewed request with `acknowledgeInstallPolicyWarning: true`. Automatic installs do not approve policy warnings themselves. For a managed surface without an explicit acknowledgment step, rerun the equivalent direct CLI command when one exists, or change `security.installPolicy` to return `allow` for the reviewed request before retrying the managed flow. Every approved warning is re-evaluated before continuing. Neither acknowledgement nor `--force` overrides `block` or a policy failure.
 
-If a plugin you published on ClawHub is hidden or blocked by a registry scan, use the publisher steps in [ClawHub publishing](/clawhub/publishing). This flag does not ask ClawHub to rescan the plugin or make a blocked release public. The deprecated `--dangerously-force-unsafe-install` flag remains a no-op.
+If a plugin you published on AuroHub is hidden or blocked by a registry scan, use the publisher steps in [AuroHub publishing](/aurohub/publishing). This flag does not ask AuroHub to rescan the plugin or make a blocked release public. The deprecated `--dangerously-force-unsafe-install` flag remains a no-op.
 
-### ClawHub security audit
+### AuroHub security audit
 
-Community ClawHub installs check the selected release's trust record before downloading. Aurotrone prints the outcome, exact audit overview, and details link. A Review outcome is informational and installation continues. If ClawHub disables download or returns a blocking moderation outcome, Aurotrone refuses the release. Direct official ClawHub plugin installs and bundled Aurotrone plugin sources bypass this release-trust check. When a Template installs a plugin, the Template flow checks release trust for official packages too and requires separate acknowledgement for Review outcomes.
+Community AuroHub installs check the selected release's trust record before downloading. Aurotrone prints the outcome, exact audit overview, and details link. A Review outcome is informational and installation continues. If AuroHub disables download or returns a blocking moderation outcome, Aurotrone refuses the release. Direct official AuroHub plugin installs and bundled Aurotrone plugin sources bypass this release-trust check. When a Template installs a plugin, the Template flow checks release trust for official packages too and requires separate acknowledgement for Review outcomes.
 
 ### Hook packs and npm specs
 
@@ -238,17 +238,17 @@ Community ClawHub installs check the selected release's trust record before down
 Npm specs are **registry-only** (package name plus optional **exact version** or **dist-tag**). Git/URL/file specs and semver ranges are rejected. Dependency installs run in one managed npm project per plugin with `--ignore-scripts` for safety, even when your shell has global npm install settings. Registry lookups and installs use O-owned directories. Configure your registry through user or global npm settings, or through environment variables. A project `.npmrc` in the directory where you run the command isn't used. Managed plugin npm projects inherit the npm-compatible parts of Aurotrone's dependency overrides. pnpm parent-child selectors are skipped; npm aliases remain unless the installed npm version rejects them.
 
 Use `npm:<package>` for npm resolution. Package specs without a source prefix
-default to ClawHub. Bare plugin ids without a version or tag can select a bundled
+default to AuroHub. Bare plugin ids without a version or tag can select a bundled
 plugin or official catalog entry.
 
-Package names such as `@o/discord` and `@o/discord@2026.5.20` install from ClawHub even when a bundled plugin has the same package name. Use `aurotrone plugins install npm:@o/discord@2026.5.20 --pin` for an exact npm install.
+Package names such as `@aurotrone/discord` and `@aurotrone/discord@2026.5.20` install from AuroHub even when a bundled plugin has the same package name. Use `aurotrone plugins install npm:@aurotrone/discord@2026.5.20 --pin` for an exact npm install.
 
 Unversioned npm specs and `@latest` stay on the stable track. Aurotrone date-stamped correction versions such as `2026.5.3-1` count as stable for this check. If npm resolves either form to a prerelease, Aurotrone stops and asks you to opt in explicitly with a prerelease tag (`@beta`/`@rc`) or an exact prerelease version (`@1.2.3-beta.4`).
 
 For npm installs without an exact version (`npm:<package>` or `npm:<package>@latest`), Aurotrone checks the resolved package metadata before install. If the latest stable package requires a newer Aurotrone plugin API or minimum host version, Aurotrone inspects older stable versions and installs the newest compatible release instead. Exact versions and explicit non-`latest` dist-tags stay strict: an incompatible selection fails and asks you to upgrade Aurotrone or choose a compatible version.
 
 If a bare install spec without a version or tag matches an official plugin id (for example `diffs`), Aurotrone installs the catalog entry directly. To install a package with the same name from a specific registry, use
-`npm:diffs` or `clawhub:diffs`. A scoped npm package also needs the prefix,
+`npm:diffs` or `aurohub:diffs`. A scoped npm package also needs the prefix,
 for example `npm:@scope/diffs`.
 
 ### Git repositories
@@ -324,7 +324,7 @@ listing and operations on uniquely named plugins remain available.
 
 ### Local paths and bundle formats
 
-The `clawhub:`, `npm:`, `npm-pack:`, and `git:` prefixes select their named
+The `aurohub:`, `npm:`, `npm-pack:`, and `git:` prefixes select their named
 source. To install a local directory or archive whose name starts with one of
 these prefixes, use an explicit path such as `./npm:my-plugin` or
 `file:./npm:my-plugin`.

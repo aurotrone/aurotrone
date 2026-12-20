@@ -100,7 +100,7 @@ export function createStandaloneMetadataAdapter({
       }
       const importedName = imported.imported.name ?? imported.imported.value;
       if (
-        statement.source.value === "@o/fs-safe/advanced" &&
+        statement.source.value === "@aurotrone/fs-safe/advanced" &&
         ["openRootFile", "openRootFileSync"].includes(expected)
       ) {
         return importedName === expected;

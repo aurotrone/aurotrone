@@ -1,4 +1,4 @@
-import type { AcpxRuntime as BaseAcpxRuntime } from "acpx/runtime";
+import type { AcpxRuntime as BaseAcpxRuntime } from "@aurotrone/acpx-cli/runtime";
 import { KeyedAsyncQueue } from "o/plugin-sdk/keyed-async-queue";
 import { AcpRuntimeError } from "../runtime-api.js";
 import {

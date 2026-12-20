@@ -122,7 +122,7 @@ require("node:module").syncBuiltinESMExports();
   const ownership = await runCli(["database", "ownership", "status", "--json"]);
   expect(ownership, ownership.stderr).toMatchObject({ code: 1, signal: null });
   expect(JSON.stringify(JSON.parse(ownership.stdout))).toContain("aurotrone database preflight");
-  const preview = await runCli(["templates", "add", path.join(root, "CLAW.md"), "--dry-run"]);
+  const preview = await runCli(["templates", "add", path.join(root, "AURO.md"), "--dry-run"]);
   expect(preview.code).toBe(1);
   expect(preview.stderr).toContain("The snapshot limit is 64 MiB");
   expect(await fs.readFile(copyLog, "utf8")).toBe("");

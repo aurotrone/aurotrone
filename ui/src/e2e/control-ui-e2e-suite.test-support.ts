@@ -1,5 +1,5 @@
 import { writeSync } from "node:fs";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   chromium,
   type Browser,

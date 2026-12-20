@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { stat, watch } from "node:fs";
 import path from "node:path";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   getMcpAppViewLease,
   type McpAppHostFile,

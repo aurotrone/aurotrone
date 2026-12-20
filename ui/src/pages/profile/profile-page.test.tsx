@@ -269,7 +269,7 @@ it("falls back to the text avatar when the hero image fails to load", async () =
       {
         id: "main",
         identity: {
-          name: "Molty",
+          name: "Auro",
           emoji: "🦞",
           avatarUrl: "data:image/png;base64,unloadable",
         },
@@ -321,7 +321,7 @@ it("fetches a protected hero avatar with the current Control UI credential", asy
     agents: [
       {
         id: "main",
-        identity: { name: "Molty", emoji: "🦞", avatarUrl: "/avatar/main" },
+        identity: { name: "Auro", emoji: "🦞", avatarUrl: "/avatar/main" },
       },
     ],
   };

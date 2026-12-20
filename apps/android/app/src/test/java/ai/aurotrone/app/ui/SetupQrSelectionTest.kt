@@ -22,7 +22,7 @@ import ai.o.app.gateway.GatewayProxyCredentials
 import ai.o.app.gateway.GatewayProxySaveResult
 import ai.o.app.gateway.GatewayRegistryEntry
 import ai.o.app.gateway.GatewayRegistryEntryKind
-import ai.o.app.ui.design.ClawDesignTheme
+import ai.o.app.ui.design.AuroDesignTheme
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -229,7 +229,7 @@ class SetupQrSelectionTest {
     composeRule.setContent {
       activity = requireNotNull(LocalActivity.current) as ComponentActivity
       if (mounted.value) {
-        ClawDesignTheme(dark = true) {
+        AuroDesignTheme(dark = true) {
           val request by model.gatewayAdditionRequest.collectAsState()
           request?.let { GatewayAdditionDialog(model, it) }
         }
@@ -333,7 +333,7 @@ class SetupQrSelectionTest {
     val restoration = StateRestorationTester(composeRule)
     restoration.setContent {
       activity = requireNotNull(LocalActivity.current) as ComponentActivity
-      ClawDesignTheme {
+      AuroDesignTheme {
         if (mounted.value) Box(Modifier.fillMaxSize().testTag("onboarding-qr-proof")) { RootScreen(model) }
       }
     }

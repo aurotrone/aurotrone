@@ -1,4 +1,4 @@
-import { sha256HexPrefixCore } from "@o/normalization-core/node-crypto";
+import { sha256HexPrefixCore } from "@aurotrone/normalization-core/node-crypto";
 
 export function normalizeConversationPeerId(channel: string, value: string): string {
   let normalized = value.trim();

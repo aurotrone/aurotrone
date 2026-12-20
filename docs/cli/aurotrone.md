@@ -46,7 +46,7 @@ It does not dump secrets or load plugin CLI commands just to start.
 
 Use `status` for the detailed inventory: config path, docs/source paths, local CLI checks, key/token presence, agents, model, and Gateway details.
 
-Aurotrone uses the same reference discovery as regular agents: in a Git checkout it points at local `docs/` and the source tree; in an npm install it uses bundled docs and links to [https://github.com/o/o](https://github.com/o/o), with guidance to check source when docs are not enough.
+Aurotrone uses the same reference discovery as regular agents: in a Git checkout it points at local `docs/` and the source tree; in an npm install it uses bundled docs and links to [https://github.com/aurotrone/aurotrone](https://github.com/aurotrone/aurotrone), with guidance to check source when docs are not enough.
 
 The npm package includes the plugin inventory and reference pages with authored guidance. The documentation site has the full set of generated plugin references. [Plugin inventory](/plugins/plugin-inventory)
 
@@ -124,7 +124,7 @@ For `config get`, quote record keys that contain dots or brackets, such as
 `config get channels.modelByChannel.telegram["team.ops[west]"]`.
 Config reads redact sensitive values before selecting the requested path.
 
-Read-only operations run immediately: show overview, list agents, list installed plugins, search ClawHub plugins, show model/backend status, run status/health checks, check Gateway reachability, run doctor without interactive fixes, validate config, show the audit-log path.
+Read-only operations run immediately: show overview, list agents, list installed plugins, search AuroHub plugins, show model/backend status, run status/health checks, check Gateway reachability, run doctor without interactive fixes, validate config, show the audit-log path.
 
 Starting a guided setup flow also runs immediately: channel setup (`connect telegram`), workspace skills setup (`configure skills`), web-search provider setup (`configure web search`), and local Gateway setup (`configure gateway`). Each config-backed hosted wizard collects explicit answers and owns the resulting writes; completions append audit entries and re-validate config. A web-search provider that needs a plugin install writes config only after the install succeeds — a failed or timed-out install stops setup and reports it instead of claiming the provider is configured.
 
@@ -218,9 +218,9 @@ only once nothing uses it. For environment storage, use
 `config set-ref <path> env <ENV_VAR>`.
 `set default model <provider/model>` still live-tests the route before saving it.
 
-Plugin installation accepts ClawHub, npm, bundled/official, and remote `git:`
+Plugin installation accepts AuroHub, npm, bundled/official, and remote `git:`
 sources. A regular agent can complete the request from Telegram or another
-messaging channel without enabling `/plugins` or opening a terminal. Non-ClawHub
+messaging channel without enabling `/plugins` or opening a terminal. Non-AuroHub
 sources require explicit source acknowledgement. Selecting Full access supplies
 advance consent for the session's source and capability decisions; the host records
 automatic decisions and completes the installation without approval cards.

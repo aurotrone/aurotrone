@@ -4,8 +4,8 @@ import {
   assertDirectoryIdentitySync,
   createDirectorySync,
   createFileSync,
-} from "@o/fs-safe/advanced";
-import { FsSafeError } from "@o/fs-safe/errors";
+} from "@aurotrone/fs-safe/advanced";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import { applyPrivateModeSync } from "./private-mode.js";
 
 function createPrivateIfMissing(create: () => void): boolean {

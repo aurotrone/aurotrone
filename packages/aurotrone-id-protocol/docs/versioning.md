@@ -27,7 +27,7 @@ long an old version stays supported.
 | Surface                   | Marker                                     | Where                              |
 | ------------------------- | ------------------------------------------ | ---------------------------------- |
 | Signed statement envelope | `v` (integer), plus the signing-domain tag | `SUPPORTED_STATEMENT_VERSIONS`     |
-| Claw descriptor           | `v` (integer)                              | `SUPPORTED_DESCRIPTOR_VERSIONS`    |
+| Aurotrone descriptor           | `v` (integer)                              | `SUPPORTED_DESCRIPTOR_VERSIONS`    |
 | Tunnel                    | QUIC ALPN `o/tunnel/<n>`            | `TUNNEL_ALPN` (tunnel.md)          |
 | Discovery HTTP API        | `/v<n>/` path prefix                       | `DISCOVERY_ENDPOINTS`              |
 | Discovery request signing | `o/discovery-request/v<n>\0` domain | `src/discovery/request-signing.ts` |
@@ -68,10 +68,10 @@ or fields this build does not know.
 
 ## Bootstrap
 
-The descriptor is what a client reads before it can talk to the claw, so an old client must be
-able to read it while the claw supports both an old and a new protocol. Rules:
+The descriptor is what a client reads before it can talk to the assistant, so an old client must be
+able to read it while the assistant supports both an old and a new protocol. Rules:
 
-- Descriptor v1 is the stable bootstrap. A claw keeps publishing a v1-readable descriptor for as
+- Descriptor v1 is the stable bootstrap. A assistant keeps publishing a v1-readable descriptor for as
   long as it supports any protocol version an old client can use.
 - A breaking descriptor change is published as an explicitly versioned view next to v1, never by
   replacing v1. Both views come from one authority state; each signed part in them is signed by
@@ -130,7 +130,7 @@ an older version the Gateway still accepts, or one it no longer accepts and refu
 
 A protocol version is not an owner-root change. Adding a statement version, a descriptor view or
 a tunnel version never needs a new root key, a new recovery kit or a root epoch. `root_epoch`
-stays the constant 1 so existing signatures verify (enrollment.md). Replacing a claw's root is
+stays the constant 1 so existing signatures verify (enrollment.md). Replacing a assistant's root is
 owner reset (OCF-319), a separate, machine-local operation.
 
 ### Owner reset (added to v1-draft in place)
@@ -144,12 +144,12 @@ and the loader must update their vendored protocol before a Gateway publishes a 
 descriptor without `reset` and every other statement are byte-for-byte what they were, so the
 existing v1 vectors are unchanged. After v1 ships, a change like this needs a new version.
 
-### Claw unlink (added to v1-draft in place)
+### Aurotrone unlink (added to v1-draft in place)
 
-Unlinking (OCF-281) added the `ClawUnlink` statement type to envelope version 1, the
-`unlinkClaw` endpoint with the `statement` auth class, and the `unlinked` error (with its
+Unlinking (OCF-281) added the `AuroUnlink` statement type to envelope version 1, the
+`unlinkAuro` endpoint with the `statement` auth class, and the `unlinked` error (with its
 `unlink` field) to Discovery API v1. They are added in place for the same reason as owner
-reset: v1-draft has not shipped. A reader built before the change refuses a `ClawUnlink` as
+reset: v1-draft has not shipped. A reader built before the change refuses a `AuroUnlink` as
 `malformed` (unknown statement type). Discovery and the loader must update their vendored
 protocol before a Gateway unlinks. Every existing statement, descriptor and vector is
 unchanged. After v1 ships, a change like this needs a new version.

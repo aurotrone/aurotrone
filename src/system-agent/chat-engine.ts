@@ -412,7 +412,7 @@ export class SystemAgentChatEngine {
     const trimmed = text.trim();
     if (!trimmed) {
       return {
-        text: "Tiny claw tap: tell me what you want — setup, repair, channels, anything config.",
+        text: "Tiny auro tap: tell me what you want — setup, repair, channels, anything config.",
         action: "none",
       };
     }

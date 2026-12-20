@@ -32,7 +32,7 @@ const INDIRECT_RUNTIME_DEPENDENCIES = new Map<string, Set<string>>([
 ]);
 const COMPUTED_RUNTIME_DEPENDENCIES = new Map<string, Set<string>>([
   ["extensions/browser", new Set(["chrome-devtools-mcp"])],
-  ["extensions/lobster", new Set(["@clawdbot/lobster"])],
+  ["extensions/lobster", new Set(["@aurotrone/lobster"])],
 ]);
 
 type DependencyField =
@@ -207,7 +207,7 @@ function collectBundledRuntimeDependencies(root: string, manifest: PackageManife
   const declared = runtimeDependencyNames(manifest);
   const buildDependencies = new Set(
     Object.keys(manifest.devDependencies ?? {}).filter(
-      (name) => !name.startsWith("@o/") && !declared.has(name),
+      (name) => !name.startsWith("@aurotrone/") && !declared.has(name),
     ),
   );
   const plan = buildDependencies.size
@@ -321,7 +321,7 @@ describe("extension runtime dependency manifests", () => {
           used.add(packageName);
           if (
             packageName === "aurotrone" ||
-            packageName.startsWith("@o/") ||
+            packageName.startsWith("@aurotrone/") ||
             BUILTIN_MODULES.has(packageName) ||
             declared.has(packageName) ||
             (bundled.entryFiles.has(filePath) && bundled.dependencies.has(packageName)) ||

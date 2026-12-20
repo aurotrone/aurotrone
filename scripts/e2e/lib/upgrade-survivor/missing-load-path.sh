@@ -98,7 +98,7 @@ run_missing_load_path_fixture() {
         for plugin in codex discord whatsapp; do
           phase "missing-load-path-baseline-$plugin" o_prepublish_plugin_registry_run_published \
             o_e2e_fixture_plugin_command aurotrone -- \
-            plugins install "@o/$plugin@$companion_version" --force || return "$?"
+            plugins install "@aurotrone/$plugin@$companion_version" --force || return "$?"
         done
       fi
       phase missing-load-path-baseline-start o_prepublish_plugin_registry_run_published start_missing_load_path_baseline

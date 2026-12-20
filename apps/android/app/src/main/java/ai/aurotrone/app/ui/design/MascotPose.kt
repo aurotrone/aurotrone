@@ -29,8 +29,8 @@ data class MascotPose(
   var floatOffset: Double = 0.0,
   var antennaDegrees: Double = 0.0,
   var antennaDroop: Double = 0.0,
-  var leftClawDegrees: Double = 0.0,
-  var rightClawDegrees: Double = 0.0,
+  var leftAuroDegrees: Double = 0.0,
+  var rightAuroDegrees: Double = 0.0,
   var eyeGlowAlpha: Double = 1.0,
   var glowScale: Double = 1.0,
   var leftEyeOpenness: Double = 1.0,
@@ -50,8 +50,8 @@ data class MascotPose(
   /** Clips the channels whose combined mood and gesture offsets can exceed art-space bounds. */
   fun clamp(): MascotPose {
     floatOffset = floatOffset.coerceIn(-12.0, 2.0)
-    leftClawDegrees = leftClawDegrees.coerceIn(-45.0, 45.0)
-    rightClawDegrees = rightClawDegrees.coerceIn(-45.0, 45.0)
+    leftAuroDegrees = leftAuroDegrees.coerceIn(-45.0, 45.0)
+    rightAuroDegrees = rightAuroDegrees.coerceIn(-45.0, 45.0)
     bodyStretch = bodyStretch.coerceIn(0.86, 1.05)
     return this
   }
@@ -72,7 +72,7 @@ fun staticPose(mood: MascotMood): MascotPose =
 
       MascotMood.Working -> {
         hardHat = 1.0
-        rightClawDegrees = -28.0
+        rightAuroDegrees = -28.0
         gaze = MascotGaze(x = 0.4, y = 0.35)
         mouthCurve = 0.15
         bodyTilt = 2.0
@@ -87,8 +87,8 @@ fun staticPose(mood: MascotMood): MascotPose =
         mouthCurve = 0.9
         mouthOpen = 0.4
         happyEyes = 0.8
-        leftClawDegrees = 30.0
-        rightClawDegrees = -30.0
+        leftAuroDegrees = 30.0
+        rightAuroDegrees = -30.0
       }
 
       MascotMood.Sad -> {

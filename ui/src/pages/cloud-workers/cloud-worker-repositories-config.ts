@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { normalizeCloudRepo } from "../../../../src/config/cloud-worker-project-profiles.js";
 
 export type CloudWorkerRepository = { repository: string; profileId: string };

@@ -167,7 +167,7 @@ async function holdLifecycleCoordinator(signal: AbortSignal) {
     [
       "--input-type=module",
       "--eval",
-      `import { acquireFileLockSync } from "@o/fs-safe/file-lock";
+      `import { acquireFileLockSync } from "@aurotrone/fs-safe/file-lock";
        const pathname = process.argv[1];
        const lock = acquireFileLockSync(pathname, {
          lockPath: pathname, retry: { retries: 0 },

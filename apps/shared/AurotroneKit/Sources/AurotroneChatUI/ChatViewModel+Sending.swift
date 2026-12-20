@@ -84,7 +84,7 @@ extension OChatViewModel {
         let selectedRunIDs = run.map { Set([$0]) } ?? []
         var inputs = pendingLocalUserEchoMessageIDsByRunID
         // Adopting the Gateway's copy of the input ends its echo entry but keeps its ID. Without this the
-        // line was rebuilt mid-turn: its claw restarted and its label went blank.
+        // line was rebuilt mid-turn: its auro restarted and its label went blank.
         if let run, inputs[run] == nil,
            let input = self.messages.last(where: { $0.role == "user" && $0.workRunID == run })
         {

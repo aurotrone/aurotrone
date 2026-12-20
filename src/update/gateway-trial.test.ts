@@ -346,7 +346,7 @@ it.each([undefined, "offline", "pending", "trial", "restoring"] as const)(
   },
 );
 
-it.each(["timestamps", "gitCommit", "npmSelector", "clawhubSelector"] as const)(
+it.each(["timestamps", "gitCommit", "npmSelector", "aurohubSelector"] as const)(
   "reloads a boot-maintained plugin only when its artifact changes (%s)",
   async (change) => {
     const state = await useState("o-boot-plugin-identity-");
@@ -357,11 +357,11 @@ it.each(["timestamps", "gitCommit", "npmSelector", "clawhubSelector"] as const)(
             spec: "@example/plugin@1.0.0",
             resolvedSpec: "@example/plugin@1.0.0",
           }
-        : change === "clawhubSelector"
+        : change === "aurohubSelector"
           ? {
-              source: "clawhub" as const,
-              spec: "clawhub:@example/plugin@1.0.0",
-              clawhubPackage: "@example/plugin",
+              source: "aurohub" as const,
+              spec: "aurohub:@example/plugin@1.0.0",
+              aurohubPackage: "@example/plugin",
             }
           : {
               source: "git" as const,
@@ -380,7 +380,7 @@ it.each(["timestamps", "gitCommit", "npmSelector", "clawhubSelector"] as const)(
       ...previous,
       ...(change === "gitCommit" ? { gitCommit: "b".repeat(40) } : {}),
       ...(change === "npmSelector" ? { spec: "@example/plugin" } : {}),
-      ...(change === "clawhubSelector" ? { spec: "clawhub:@example/plugin" } : {}),
+      ...(change === "aurohubSelector" ? { spec: "aurohub:@example/plugin" } : {}),
       resolvedAt: "2026-11-29T00:00:00.000Z",
       installedAt: "2026-11-29T00:00:00.000Z",
       acceptedSurfaceAt: "2026-11-29T00:00:00.000Z",

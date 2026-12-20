@@ -1,7 +1,7 @@
 import type {
   WhatsAppQaDriverObservedMessage,
   WhatsAppQaDriverSession,
-} from "@o/whatsapp/api.js";
+} from "@aurotrone/whatsapp/api.js";
 import type { ChannelApprovalKind } from "o/plugin-sdk/approval-handler-runtime";
 import type { ReplyToMode } from "o/plugin-sdk/config-contracts";
 import type { QaGatewayChild } from "../../gateway-child.js";

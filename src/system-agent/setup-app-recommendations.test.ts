@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, expect, it, vi } from "vitest";
-import * as clawHubSkills from "../infra/clawhub-skills.js";
+import * as auroHubSkills from "../infra/aurohub-skills.js";
 import * as catalog from "../plugins/official-external-plugin-catalog.js";
 import type { OfficialExternalPluginCatalogEntry } from "../plugins/official-external-plugin-catalog.js";
 import { defaultRuntime } from "../runtime.js";
@@ -13,12 +13,12 @@ import * as inference from "./setup-inference.js";
 afterEach(() => vi.restoreAllMocks());
 
 function skill(
-  overrides: Partial<clawHubSkills.ClawHubSkillSearchResult> = {},
-): clawHubSkills.ClawHubSkillSearchResult {
+  overrides: Partial<auroHubSkills.AuroHubSkillSearchResult> = {},
+): auroHubSkills.AuroHubSkillSearchResult {
   const ownerHandle = overrides.ownerHandle ?? "demo-owner";
   const slug = overrides.slug ?? "notes-tools";
   return {
-    registry: "https://clawhub.ai",
+    registry: "https://aurohub.ai",
     score: 1,
     slug,
     installRef: `@${ownerHandle}/${slug}`,
@@ -56,7 +56,7 @@ async function scan(
     realCatalog?: boolean;
     plugins?: OfficialExternalPluginCatalogEntry[];
     channels?: OfficialExternalPluginCatalogEntry[];
-    searchSkills?: typeof clawHubSkills.searchClawHubSkills;
+    searchSkills?: typeof auroHubSkills.searchAuroHubSkills;
     matches?: ReturnType<typeof match>[];
     text?: string;
   } = {},
@@ -70,7 +70,7 @@ async function scan(
     );
     vi.spyOn(catalog, "listOfficialExternalProviderCatalogEntries").mockReturnValue([]);
   }
-  vi.spyOn(clawHubSkills, "searchClawHubSkills").mockImplementation(
+  vi.spyOn(auroHubSkills, "searchAuroHubSkills").mockImplementation(
     options.searchSkills ?? (async () => [skill({ summary: "Work with notes" })]),
   );
   vi.spyOn(inference, "completeSetupInference").mockResolvedValue({
@@ -122,10 +122,10 @@ it.each([
   expect(onPhase).not.toHaveBeenCalled();
 });
 
-it("gathers, dedupes, and sorts candidates with their ClawHub publisher ids", async () => {
+it("gathers, dedupes, and sorts candidates with their AuroHub publisher ids", async () => {
   const channel = officialEntry("chat", true);
   const generic = officialEntry("notes");
-  const searchSkills: typeof clawHubSkills.searchClawHubSkills = async ({ query }) => [
+  const searchSkills: typeof auroHubSkills.searchAuroHubSkills = async ({ query }) => [
     skill(),
     skill({ ownerHandle: query === "Notes" ? "other-owner" : "demo-owner" }),
     skill({ ownerHandle: undefined }),
@@ -140,13 +140,13 @@ it("gathers, dedupes, and sorts candidates with their ClawHub publisher ids", as
   });
   expect(result.groups.map((group) => group.app.label)).toEqual(["Chat Desktop", "Notes"]);
   expect(
-    result.groups[0]?.candidates.filter((candidate) => candidate.source === "clawhub-skill"),
+    result.groups[0]?.candidates.filter((candidate) => candidate.source === "aurohub-skill"),
   ).toHaveLength(1);
   const notes = result.groups.find((group) => group.app.label === "Notes");
   expect(notes?.candidates.map((candidate) => [candidate.source, candidate.id])).toEqual([
     ["official-plugin", "notes"],
-    ["clawhub-skill", "@demo-owner/notes-tools"],
-    ["clawhub-skill", "@other-owner/notes-tools"],
+    ["aurohub-skill", "@demo-owner/notes-tools"],
+    ["aurohub-skill", "@other-owner/notes-tools"],
   ]);
   expect(result.matches[0]?.candidate.id).toBe("@demo-owner/notes-tools");
 });
@@ -184,7 +184,7 @@ it("keeps renamed apps when another catalog entry shares an incidental word", as
   expect(result.matches.map(({ candidateId }) => candidateId)).toEqual(["slack"]);
 });
 
-it("degrades one failed ClawHub search without aborting other apps", async () => {
+it("degrades one failed AuroHub search without aborting other apps", async () => {
   const searchSkills = vi.fn(async ({ query }: { query: string }) => {
     if (query === "Broken") {
       throw new Error("offline");

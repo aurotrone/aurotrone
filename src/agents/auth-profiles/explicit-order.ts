@@ -1,4 +1,4 @@
-import { findNormalizedProviderValue } from "@o/model-catalog-core/provider-id";
+import { findNormalizedProviderValue } from "@aurotrone/model-catalog-core/provider-id";
 import type { AuthProfileStore } from "./types.js";
 
 export function resolveExplicitAuthOrderSelection(params: {

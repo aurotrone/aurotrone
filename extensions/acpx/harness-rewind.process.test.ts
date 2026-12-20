@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { createFileSessionStore } from "acpx/runtime";
+import { createFileSessionStore } from "@aurotrone/acpx-cli/runtime";
 import type {
   AgentHarnessAttemptParamsV2,
   AgentHarnessV2,

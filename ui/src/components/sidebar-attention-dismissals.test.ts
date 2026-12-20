@@ -44,14 +44,14 @@ it("preserves dismissals outside a partial agent inventory", () => {
 });
 
 it("does not re-arm an immutable recovery use while the owner history is absent", () => {
-  const dismissal = chip("AurotroneIdRecoveryUse", '["synthetic-claw",9]');
+  const dismissal = chip("AurotroneIdRecoveryUse", '["synthetic-auro",9]');
   dismissSidebarAttention(ATTENTION_KEY, dismissal);
   reconcileSidebarAttentionDismissals({ key: ATTENTION_KEY, active: [] });
   expect(isSidebarAttentionDismissed(loadDismissals(ATTENTION_KEY), dismissal)).toBe(true);
   expect(
     isSidebarAttentionDismissed(
       loadDismissals(ATTENTION_KEY),
-      chip("AurotroneIdRecoveryUse", '["synthetic-claw",10]'),
+      chip("AurotroneIdRecoveryUse", '["synthetic-auro",10]'),
     ),
   ).toBe(false);
 });

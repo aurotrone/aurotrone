@@ -35,7 +35,7 @@ struct OnboardingOIDSignInEnvironment {
         let saved = try await OIDV2Credential.restore(
             enrollmentID: device.deviceEnrollmentID,
             hostname: device.hostname,
-            clawID: device.clawID,
+            auroID: device.auroID,
             discoveryOrigin: device.discoveryOrigin,
             store: store)
         await store.close()
@@ -47,7 +47,7 @@ struct OnboardingOIDSignInEnvironment {
             .signed(route),
             enrollmentID: device.deviceEnrollmentID,
             hostname: device.hostname,
-            clawID: device.clawID,
+            auroID: device.auroID,
             discoveryOrigin: device.discoveryOrigin,
             databaseURL: databaseURL)
     }
@@ -69,7 +69,7 @@ struct OnboardingOIDSignInEnvironment {
     var install: (MacOIDDevice, OIDDiscoverySession) -> Void
 }
 
-/// Sign-in-first Aurotrone ID enrollment: sign in, pick a claw, then become its owner device by
+/// Sign-in-first Aurotrone ID enrollment: sign in, pick a auro, then become its owner device by
 /// approval from another owner device or with the recovery kit, or another device of a member's
 /// account by approval from one of their devices or the owner; or join with an owner's invite link.
 /// Node invitations are delegated to the headless node path unchanged.
@@ -93,13 +93,13 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
     private var session: OIDDiscoverySession?
     private var freshLogin = false
     private var idToken: String?
-    private var owned: [OIDV2Claw] = []
-    private var owner: OIDV2Claw?
+    private var owned: [OIDV2Auro] = []
+    private var owner: OIDV2Auro?
     private var request: Task<UUID, Error>?
     private var answer: AsyncStream<Bool>.Continuation?
     private var withdrawal: ApprovalSignal?
-    private var claws: [OIDDiscoveryClaw] = []
-    private var claw: OIDDiscoveryClaw?
+    private var auros: [OIDDiscoveryAuro] = []
+    private var auro: OIDDiscoveryAuro?
     private var approval: Task<(MacOIDDevice, OIDDiscoverySession), Error>?
     /// The current attempt's code and the person's answer (nil until they compare).
     private var compare: (step: OnboardingOIDStep, answer: ApprovalSignal)?
@@ -185,7 +185,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         switch intent {
         case .joinNode: return try await self.nodeInvitations.start(.joinNode)
         case .connect:
-            if let device = self.environment.store.pendingRecovery() { return .pendingV2(claw: device.hostname) }
+            if let device = self.environment.store.pendingRecovery() { return .pendingV2(auro: device.hostname) }
             guard let session = self.environment.savedSession(), let step = await self.resumeJoin(session: session)
             else { return .signIn }
             self.session = session
@@ -208,27 +208,27 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             return try await self.signIn()
         case .signIn:
             return try await self.signIn()
-        case let .selectClaw(id):
-            return try self.selectClaw(id)
+        case let .selectAuro(id):
+            return try self.selectAuro(id)
         case .approveFromDevice:
             return try await self.approveFromDevice()
         case let .confirmCode(matches):
             return try self.confirmCode(matches)
         case .retry:
-            // From an expired request, ask for a new code; from an offline claw, look again.
-            return self.claw?.online == true ? try await self.approveFromDevice() : try await self.refreshClaws()
+            // From an expired request, ask for a new code; from an offline auro, look again.
+            return self.auro?.online == true ? try await self.approveFromDevice() : try await self.refreshAuros()
         case .checkApproval:
             return try await self.awaitApproval()
         case .useRecoveryKit:
             self.approval?.cancel()
             self.approval = nil
-            guard let claw = self.claw else { throw CocoaError(.featureUnsupported) }
-            return .recoveryKitEntry(claw: claw.hostname)
+            guard let auro = self.auro else { throw CocoaError(.featureUnsupported) }
+            return .recoveryKitEntry(auro: auro.hostname)
         case let .submitRecoveryKit(code):
             return try await self.useRecoveryKit(code)
         case .chooseKitFile:
             guard let text = await self.environment.readKitFile() else {
-                return .recoveryKitEntry(claw: self.claw?.hostname ?? "")
+                return .recoveryKitEntry(auro: self.auro?.hostname ?? "")
             }
             return try await self.useRecoveryKit(text)
         case .back:
@@ -236,7 +236,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             self.approval = nil
             self.invite = nil
             self.invitationV2 = nil
-            return try await self.refreshClaws()
+            return try await self.refreshAuros()
         default:
             throw CocoaError(.featureUnsupported)
         }
@@ -253,11 +253,11 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         self.compare = nil
         self.invite = nil
         self.invitationV2 = nil
-        // A request sent to the claw stays saved: reopening the sheet resumes the wait.
+        // A request sent to the auro stays saved: reopening the sheet resumes the wait.
         self.pending = nil
         self.nodeInvitations.cancel()
-        self.claw = nil
-        self.claws = []
+        self.auro = nil
+        self.auros = []
         self.session = nil
         self.freshLogin = false
     }
@@ -266,20 +266,20 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         .init(origin: configuration.discoveryOrigin, http: self.environment.discovery(configuration))
     }
 
-    private func selectClaw(_ id: String) throws -> OnboardingOIDStep {
+    private func selectAuro(_ id: String) throws -> OnboardingOIDStep {
         self.cancelRequest()
-        self.owner = self.owned.first { $0.clawID == id }
+        self.owner = self.owned.first { $0.auroID == id }
         if let owner {
-            self.claw = nil
-            return .requestV2(claw: owner.hostname, member: owner.memberRole != nil)
+            self.auro = nil
+            return .requestV2(auro: owner.hostname, member: owner.memberRole != nil)
         }
-        guard let claw = self.claws.first(where: { $0.id == id }) else { throw CocoaError(.featureUnsupported) }
-        self.claw = claw
-        guard claw.online else { return .problem(.clawOffline(claw: claw.hostname)) }
-        guard claw.relationship == "owner" else {
-            return .addMemberDevice(claw: claw.hostname, device: self.environment.deviceName())
+        guard let auro = self.auros.first(where: { $0.id == id }) else { throw CocoaError(.featureUnsupported) }
+        self.auro = auro
+        guard auro.online else { return .problem(.auroOffline(auro: auro.hostname)) }
+        guard auro.relationship == "owner" else {
+            return .addMemberDevice(auro: auro.hostname, device: self.environment.deviceName())
         }
-        return .chooseApproval(claw: claw.hostname, device: self.environment.deviceName())
+        return .chooseApproval(auro: auro.hostname, device: self.environment.deviceName())
     }
 
     private func performRecovery(_ action: OnboardingOIDAction) async throws -> OnboardingOIDStep? {
@@ -301,7 +301,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         guard let owner, let session, let configuration, let idToken else { return nil }
         switch action {
         case .retry where owner.memberRole != nil:
-            return .requestV2(claw: owner.hostname, member: true)
+            return .requestV2(auro: owner.hostname, member: true)
         case .approveFromDevice, .askOwner, .retry:
             return try await self.startApproval(
                 action, owner: owner, configuration: configuration, session: session, idToken: idToken)
@@ -318,15 +318,15 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             } catch {
                 self.request = nil
                 if !matches, !(error is OIDV2Enrollment.Withdrawn) {
-                    return .outstandingV2(claw: owner.hostname)
+                    return .outstandingV2(auro: owner.hostname)
                 }
                 return try self.enrollmentProblem(error, owner: owner)
             }
         case .useRecoveryKit:
             self.cancelRequest()
-            return .kitV2(claw: owner.hostname)
+            return .kitV2(auro: owner.hostname)
         case .chooseKitFile:
-            guard let kit = try await self.environment.readOwnerKit() else { return .kitV2(claw: owner.hostname) }
+            guard let kit = try await self.environment.readOwnerKit() else { return .kitV2(auro: owner.hostname) }
             do {
                 let id = try await self.enroll(owner, configuration, session, idToken, kit: kit) { _ in false }
                 return try self.installRecovery(id, session: session)
@@ -339,7 +339,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
 
     private func startApproval(
         _ action: OnboardingOIDAction,
-        owner: OIDV2Claw,
+        owner: OIDV2Auro,
         configuration: MacOIDConfiguration,
         session: OIDDiscoverySession,
         idToken: String) async throws -> OnboardingOIDStep?
@@ -347,7 +347,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         let approver: OnboardingOIDStep.Approver
         if case .askOwner = action {
             guard owner.memberRole != nil else { throw OIDNodeEnrollmentError.notAdmitted }
-            approver = .clawOwner
+            approver = .auroOwner
         } else {
             approver = owner.memberRole == nil ? .ownerDevice : .memberDevice
         }
@@ -365,7 +365,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
                     session,
                     idToken,
                     kit: nil,
-                    askOwner: approver == .clawOwner,
+                    askOwner: approver == .auroOwner,
                     withdrawing: { withdrawal.current == true },
                     confirm: { code in
                         codes.continuation.yield(code)
@@ -381,7 +381,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         do {
             var iterator = codes.stream.makeAsyncIterator()
             guard let code = try await iterator.next() else { throw CancellationError() }
-            return .compareV2(claw: owner.hostname, code: code, approver: approver)
+            return .compareV2(auro: owner.hostname, code: code, approver: approver)
         } catch {
             self.cancelRequest()
             return try self.enrollmentProblem(error, owner: owner)
@@ -400,17 +400,17 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         self.answer = nil
     }
 
-    private func enrollmentProblem(_ error: Error, owner: OIDV2Claw) throws -> OnboardingOIDStep {
+    private func enrollmentProblem(_ error: Error, owner: OIDV2Auro) throws -> OnboardingOIDStep {
         try Task.checkCancellation()
         if let withdrawn = error as? OIDV2Enrollment.Withdrawn {
             if let id = withdrawn.stagedID { self.environment.store.clearPendingRecovery(id) }
-            return .requestV2(claw: owner.hostname, member: owner.memberRole != nil)
+            return .requestV2(auro: owner.hostname, member: owner.memberRole != nil)
         }
         if let pending = self.environment.store.pendingRecovery() {
             if error as? OIDOwnerEnrollmentError == .denied {
                 self.environment.store.clearPendingRecovery(pending.deviceEnrollmentID)
             } else {
-                return .pendingV2(claw: pending.hostname)
+                return .pendingV2(auro: pending.hostname)
             }
         }
         if error as? OIDNodeEnrollmentError == .discoveryRejected(401) {
@@ -423,18 +423,18 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
 
     static func requestProblem(_ error: Error, hostname: String) throws -> OnboardingOIDStep {
         switch error {
-        case OIDNodeEnrollmentError.discoveryRejected(409): return .outstandingV2(claw: hostname)
-        case OIDOwnerEnrollmentError.denied: return .problem(.denied(claw: hostname))
+        case OIDNodeEnrollmentError.discoveryRejected(409): return .outstandingV2(auro: hostname)
+        case OIDOwnerEnrollmentError.denied: return .problem(.denied(auro: hostname))
         case OIDOwnerEnrollmentError.wrongKit, OIDOwnerEnrollmentError.kitInvalid:
-            return .problem(.kitInvalid(claw: hostname))
+            return .problem(.kitInvalid(auro: hostname))
         case OIDNodeEnrollmentError.timeout, OIDNodeEnrollmentError.discoveryRejected(404):
-            return .problem(.expired(claw: hostname))
+            return .problem(.expired(auro: hostname))
         default: throw error
         }
     }
 
     private func enroll(
-        _ owner: OIDV2Claw,
+        _ owner: OIDV2Auro,
         _ configuration: MacOIDConfiguration,
         _ session: OIDDiscoverySession,
         _ token: String,
@@ -443,7 +443,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         withdrawing: @Sendable () -> Bool = { false },
         confirm: @Sendable (String) async throws -> Bool) async throws -> UUID
     {
-        let enrollment = try OIDV2Enrollment(claw: owner, relayURL: configuration.relayURL)
+        let enrollment = try OIDV2Enrollment(auro: owner, relayURL: configuration.relayURL)
         let store = self.environment.store
         return try await enrollment.enroll(
             kit: kit,
@@ -457,7 +457,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             onStaged: { id, previous in
                 let device = MacOIDDevice(
                     hostname: owner.hostname,
-                    clawID: owner.clawID,
+                    auroID: owner.auroID,
                     discoveryOrigin: configuration.discoveryOrigin,
                     deviceEnrollmentID: id,
                     nodeEnrollmentID: nil,
@@ -483,7 +483,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         } catch {
             try Task.checkCancellation()
             guard !(error is CancellationError), !(error is OIDNodeEnrollmentError) else { throw error }
-            let route = try await discovery.signedRoute(clawID: device.clawID)
+            let route = try await discovery.signedRoute(auroID: device.auroID)
             guard let next = try await self.advanceRecovery(device, route: route) else { throw error }
             try await self.environment.confirmRecovery(next, self.databaseURL, session.accountID)
             return try self.installRecovery(next.deviceEnrollmentID, session: session)
@@ -520,11 +520,11 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         self.environment.store.clearPendingRecovery(id)
         if let role = device.memberRole {
             return .memberConnected(
-                claw: device.hostname,
+                auro: device.hostname,
                 device: self.environment.deviceName(),
                 role: role.capitalized)
         }
-        return .connectedV2(claw: device.hostname)
+        return .connectedV2(auro: device.hostname)
     }
 
     private func signIn() async throws -> OnboardingOIDStep {
@@ -543,42 +543,42 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             self.environment.saveSession(session)
             return step
         }
-        return try await self.refreshClaws()
+        return try await self.refreshAuros()
     }
 
-    private func refreshClaws() async throws -> OnboardingOIDStep {
+    private func refreshAuros() async throws -> OnboardingOIDStep {
         guard let configuration, let session else { return .signIn }
         let discovery = self.discovery(configuration)
-        let owned = try await self.v2Claws(discovery, session: session)
+        let owned = try await self.v2Auros(discovery, session: session)
         guard owned.isEmpty || self.idToken != nil else { return .signIn }
         self.owned = owned
-        self.claws = try await discovery.listClaws(session).filter { claw in
-            !self.owned.contains { $0.clawID == claw.id || $0.hostname == claw.hostname } &&
-                !self.environment.store.requiresV2(hostname: claw.hostname, clawID: claw.id)
+        self.auros = try await discovery.listAuros(session).filter { auro in
+            !self.owned.contains { $0.auroID == auro.id || $0.hostname == auro.hostname } &&
+                !self.environment.store.requiresV2(hostname: auro.hostname, auroID: auro.id)
         }
         let account = session.email ?? session.accountID
-        guard !self.claws.isEmpty || !self.owned.isEmpty else { return .problem(.notInvited(account: account)) }
-        let claws = self.owned.map {
-            OnboardingClaw(
-                id: $0.clawID, name: $0.hostname, relationship: $0.memberRole == nil ? "Owner" : "Member", online: nil)
-        } + self.claws.map {
-            OnboardingClaw(
+        guard !self.auros.isEmpty || !self.owned.isEmpty else { return .problem(.notInvited(account: account)) }
+        let auros = self.owned.map {
+            OnboardingAuro(
+                id: $0.auroID, name: $0.hostname, relationship: $0.memberRole == nil ? "Owner" : "Member", online: nil)
+        } + self.auros.map {
+            OnboardingAuro(
                 id: $0.id,
                 name: $0.hostname,
                 relationship: $0.relationship == "owner" ? "Owner" : "Member",
                 online: $0.online)
         }
-        return .claws(account: account, claws: claws)
+        return .auros(account: account, auros: auros)
     }
 
     /// Discovery answers 404 here only while it mounts no v2 routes. A Mac that already holds a v2
-    /// claw needs those routes, so the v1 list never stands in for them.
-    private func v2Claws(
+    /// auro needs those routes, so the v1 list never stands in for them.
+    private func v2Auros(
         _ discovery: OIDDiscoveryAccount,
-        session: OIDDiscoverySession) async throws -> [OIDV2Claw]
+        session: OIDDiscoverySession) async throws -> [OIDV2Auro]
     {
         do {
-            return try await discovery.accessibleClaws(session)
+            return try await discovery.accessibleAuros(session)
         } catch OIDNodeEnrollmentError.discoveryRejected(404) where !self.environment.store.holdsV2 {
             return []
         }
@@ -587,16 +587,16 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
     /// Generates D and W for this attempt in this process's Keychain items, and W_node for an owner
     /// device. A member device has no node.
     private func newDevice(
-        _ claw: OIDDiscoveryClaw,
+        _ auro: OIDDiscoveryAuro,
         configuration: MacOIDConfiguration,
         approval: MacOIDDevice.Approval,
         session: OIDDiscoverySession) async throws -> (MacOIDDevice, OIDOwnerDeviceKeys)
     {
-        let member = claw.relationship != "owner"
+        let member = auro.relationship != "owner"
         let nodeID = member ? nil : UUID()
         let device = MacOIDDevice(
-            hostname: claw.hostname,
-            clawID: claw.id,
+            hostname: auro.hostname,
+            auroID: auro.id,
             discoveryOrigin: configuration.discoveryOrigin,
             deviceEnrollmentID: UUID(),
             nodeEnrollmentID: nodeID,
@@ -630,12 +630,12 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
     }
 
     private func approveFromDevice() async throws -> OnboardingOIDStep {
-        guard let configuration, let session, let claw else { throw CocoaError(.featureUnsupported) }
+        guard let configuration, let session, let auro else { throw CocoaError(.featureUnsupported) }
         self.approval?.cancel()
-        let member = claw.relationship != "owner"
+        let member = auro.relationship != "owner"
         let description = member ? nil : try await self.environment.describeNode()
         let (device, keys) = try await self.newDevice(
-            claw, configuration: configuration, approval: .device, session: session)
+            auro, configuration: configuration, approval: .device, session: session)
         let client = self.client(device, configuration: configuration)
         let label = self.label()
         let codes = AsyncThrowingStream<String, Error>.makeStream()
@@ -644,7 +644,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             do {
                 let enrolled = try await client.approveFromDevice(
                     session: session,
-                    claw: claw,
+                    auro: auro,
                     keys: keys,
                     label: label,
                     node: description,
@@ -666,31 +666,31 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             var iterator = codes.stream.makeAsyncIterator()
             guard let code = try await iterator.next() else { throw CancellationError() }
             let step = OnboardingOIDStep.deviceCompareCode(
-                claw: claw.hostname,
+                auro: auro.hostname,
                 device: self.environment.deviceName(),
                 code: Self.spaced(code),
-                approvalURL: URL(string: "https://\(claw.hostname)/"),
+                approvalURL: URL(string: "https://\(auro.hostname)/"),
                 confirmed: false,
                 member: member)
             self.compare = (step, answer)
             return step
         } catch {
-            return try self.problem(error, claw: claw)
+            return try self.problem(error, auro: auro)
         }
     }
 
     private func confirmCode(_ matches: Bool) throws -> OnboardingOIDStep {
-        guard let compare, case let .deviceCompareCode(claw, device, code, url, _, member) = compare.step else {
+        guard let compare, case let .deviceCompareCode(auro, device, code, url, _, member) = compare.step else {
             throw CocoaError(.featureUnsupported)
         }
         compare.answer.set(matches)
         // A mismatch ends the attempt; the wait reports it as not approved.
         return .deviceCompareCode(
-            claw: claw, device: device, code: code, approvalURL: url, confirmed: matches, member: member)
+            auro: auro, device: device, code: code, approvalURL: url, confirmed: matches, member: member)
     }
 
     private func awaitApproval() async throws -> OnboardingOIDStep {
-        guard let approval, let claw else { throw CocoaError(.featureUnsupported) }
+        guard let approval, let auro else { throw CocoaError(.featureUnsupported) }
         do {
             let (device, session) = try await approval.value
             try Task.checkCancellation()
@@ -700,21 +700,21 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             throw CancellationError()
         } catch {
             self.approval = nil
-            return try self.problem(error, claw: claw)
+            return try self.problem(error, auro: auro)
         }
     }
 
     private func useRecoveryKit(_ text: String) async throws -> OnboardingOIDStep {
-        guard let configuration, let session, let claw else { throw CocoaError(.featureUnsupported) }
+        guard let configuration, let session, let auro else { throw CocoaError(.featureUnsupported) }
         let description = try await self.environment.describeNode()
         let (device, keys) = try await self.newDevice(
-            claw, configuration: configuration, approval: .recoveryKit, session: session)
+            auro, configuration: configuration, approval: .recoveryKit, session: session)
         do {
             _ = try await self.client(device, configuration: configuration).approveWithRecoveryKit(
-                text, session: session, claw: claw, keys: keys, label: self.label(), node: description)
+                text, session: session, auro: auro, keys: keys, label: self.label(), node: description)
         } catch {
             await self.environment.forgetKeys(device.deviceEnrollmentID, device.nodeEnrollmentID)
-            return try self.problem(error, claw: claw)
+            return try self.problem(error, auro: auro)
         }
         try Task.checkCancellation()
         return self.finish(device, session: session, approvedWith: "Approved with your recovery kit")
@@ -725,16 +725,16 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
     {
         self.environment.install(device, session)
         if device.memberRole != nil {
-            return .memberConnected(claw: device.hostname, device: self.environment.deviceName(), role: nil)
+            return .memberConnected(auro: device.hostname, device: self.environment.deviceName(), role: nil)
         }
-        return .ownerConnected(claw: device.hostname, device: self.environment.deviceName(), approvedWith: approvedWith)
+        return .ownerConnected(auro: device.hostname, device: self.environment.deviceName(), approvedWith: approvedWith)
     }
 
-    private func problem(_ error: Error, claw: OIDDiscoveryClaw) throws -> OnboardingOIDStep {
+    private func problem(_ error: Error, auro: OIDDiscoveryAuro) throws -> OnboardingOIDStep {
         switch error as? OIDOwnerEnrollmentError {
-        case .denied, .handoffInvalid: return .problem(.denied(claw: claw.hostname))
-        case .kitInvalid, .wrongKit: return .problem(.kitInvalid(claw: claw.hostname))
-        case .expired: return .problem(.expired(claw: claw.hostname))
+        case .denied, .handoffInvalid: return .problem(.denied(auro: auro.hostname))
+        case .kitInvalid, .wrongKit: return .problem(.kitInvalid(auro: auro.hostname))
+        case .expired: return .problem(.expired(auro: auro.hostname))
         case nil: throw error
         }
     }
@@ -758,13 +758,13 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             return try await self.requestJoin()
         case .cancelJoin:
             await self.cancelJoin()
-            return try await self.refreshClaws()
+            return try await self.refreshAuros()
         case .checkApproval where self.pending != nil:
             if let join = self.pending, join.comparisonCode != nil { return try await self.awaitJoin(join) }
             return try await self.awaitMemberApproval()
         case .retry:
             return self.pending.map {
-                .memberPending(claw: $0.hostname, device: self.environment.deviceName(), code: $0.comparisonCode)
+                .memberPending(auro: $0.hostname, device: self.environment.deviceName(), code: $0.comparisonCode)
             }
         default:
             return nil
@@ -779,10 +779,10 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
               join.discoveryOrigin == self.configuration?.discoveryOrigin,
               join.comparisonCode != nil || !self.environment.store.requiresV2(
                   hostname: join.hostname,
-                  clawID: join.clawID)
+                  auroID: join.auroID)
         else { return nil }
         self.pending = join
-        return .memberPending(claw: join.hostname, device: self.environment.deviceName(), code: join.comparisonCode)
+        return .memberPending(auro: join.hostname, device: self.environment.deviceName(), code: join.comparisonCode)
     }
 
     private func pasteInvite() -> OnboardingOIDStep {
@@ -792,12 +792,12 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         if let link = try? OIDV2Invitation(text, kind: .member) {
             self.invitationV2 = link
             return .memberRequest(
-                claw: link.hostname, device: self.environment.deviceName(), account: session.email ?? session.accountID)
+                auro: link.hostname, device: self.environment.deviceName(), account: session.email ?? session.accountID)
         }
         guard let link = try? OIDInviteLink(text) else { return .problem(.inviteInvalid) }
         self.invite = link
         return .memberRequest(
-            claw: link.hostname, device: self.environment.deviceName(), account: session.email ?? session.accountID)
+            auro: link.hostname, device: self.environment.deviceName(), account: session.email ?? session.accountID)
     }
 
     private func stageJoin(_ invitation: OIDV2Invitation) throws -> OnboardingOIDStep {
@@ -807,7 +807,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         let request = try OIDV2Join(invitation: invitation, accountID: session.accountID, label: self.label())
         let join = MacOIDPendingJoin(
             hostname: invitation.hostname,
-            clawID: invitation.clawID,
+            auroID: invitation.auroID,
             rootFingerprint: invitation.bindingDigest,
             discoveryOrigin: configuration.discoveryOrigin,
             deviceEnrollmentID: UUID(),
@@ -819,7 +819,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         self.environment.saveSession(session)
         self.pending = join
         self.invitationV2 = nil
-        return .memberPending(claw: join.hostname, device: self.environment.deviceName(), code: request.code)
+        return .memberPending(auro: join.hostname, device: self.environment.deviceName(), code: request.code)
     }
 
     private func awaitJoin(_ join: MacOIDPendingJoin) async throws -> OnboardingOIDStep {
@@ -831,7 +831,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         let discovery = self.discovery(configuration)
         let id = join.deviceEnrollmentID
         var request = try self.environment.resumeJoin(id, join.discoveryOrigin)
-        guard request.hostname == join.hostname, request.clawID == join.clawID,
+        guard request.hostname == join.hostname, request.auroID == join.auroID,
               request.accountID == session.accountID, request.code == join.comparisonCode
         else {
             throw OIDNodeEnrollmentError.invalidIdentity
@@ -847,18 +847,18 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             while true {
                 try Task.checkCancellation()
                 guard self.environment.store.pendingJoin() == join else { throw CancellationError() }
-                if let claw = try await request.finish(
+                if let auro = try await request.finish(
                     id: id,
                     discovery: discovery,
                     session: session,
                     relayURL: configuration.relayURL,
-                    databaseURL: self.databaseURL), let role = claw.memberRole
+                    databaseURL: self.databaseURL), let role = auro.memberRole
                 {
                     try Task.checkCancellation()
                     guard self.environment.store.pendingJoin() == join else { throw CancellationError() }
                     let device = MacOIDDevice(
-                        hostname: claw.hostname,
-                        clawID: claw.clawID,
+                        hostname: auro.hostname,
+                        auroID: auro.auroID,
                         discoveryOrigin: join.discoveryOrigin,
                         deviceEnrollmentID: id,
                         nodeEnrollmentID: nil,
@@ -870,7 +870,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
                     OIDV2Join.forgetPending(id: id)
                     self.pending = nil
                     return .memberConnected(
-                        claw: claw.hostname, device: self.environment.deviceName(), role: role.capitalized)
+                        auro: auro.hostname, device: self.environment.deviceName(), role: role.capitalized)
                 }
                 if join.expired(now: self.environment.now()) { throw OIDNodeEnrollmentError.timeout }
                 try await self.environment.sleep(Self.memberPollInterval)
@@ -882,12 +882,12 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             return .signIn
         } catch OIDOwnerEnrollmentError.denied {
             await self.forget(join)
-            return .problem(.denied(claw: join.hostname))
+            return .problem(.denied(auro: join.hostname))
         } catch OIDNodeEnrollmentError.timeout, OIDNodeEnrollmentError.discoveryRejected(404),
             OIDNodeEnrollmentError.discoveryRejected(410)
         {
             await self.forget(join)
-            return .problem(.inviteExpired(claw: join.hostname))
+            return .problem(.inviteExpired(auro: join.hostname))
         } catch OIDNodeEnrollmentError.discoveryRejected(400) {
             await self.forget(join)
             return .problem(.inviteInvalid)
@@ -904,19 +904,19 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
     }
 
     /// Creates this Mac's member keys D and W (no node key) and sends the invite redemption. The
-    /// pasted invite stays usable until the request is with the claw or Discovery refused it, so a
+    /// pasted invite stays usable until the request is with the auro or Discovery refused it, so a
     /// failed lookup or refusal can be retried with Ask to join.
     private func requestJoin() async throws -> OnboardingOIDStep {
         guard let configuration, let session, var link = self.invite else { throw CocoaError(.featureUnsupported) }
         let deviceID = UUID()
         let client = self.memberClient(deviceID, configuration: configuration)
-        let clawID: String
+        let auroID: String
         do {
-            clawID = try await client.clawID(hostname: link.hostname, session: session)
+            auroID = try await client.auroID(hostname: link.hostname, session: session)
         } catch OIDNodeEnrollmentError.wrongHost {
             return .problem(.inviteInvalid)
         }
-        guard !self.environment.store.requiresV2(hostname: link.hostname, clawID: clawID) else {
+        guard !self.environment.store.requiresV2(hostname: link.hostname, auroID: auroID) else {
             return .problem(.inviteInvalid)
         }
         let store = self.environment.keyStore
@@ -925,7 +925,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         do {
             device = try await OIDNodeIdentity.loadOrCreate(store: store(deviceID, .device))
             peer = try await OIDNodeIdentity.loadOrCreate(store: store(deviceID, .devicePeer))
-            // Nothing reaches the claw until D and W are bound: a failure here can be retried.
+            // Nothing reaches the auro until D and W are bound: a failure here can be retried.
             try await client.bind(session: session, device: device, peer: peer, label: self.label())
         } catch {
             await self.environment.forgetKeys(deviceID, nil)
@@ -933,7 +933,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         }
         let join = MacOIDPendingJoin(
             hostname: link.hostname,
-            clawID: clawID,
+            auroID: auroID,
             rootFingerprint: link.rootFingerprint,
             discoveryOrigin: configuration.discoveryOrigin,
             deviceEnrollmentID: deviceID,
@@ -959,13 +959,13 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
         do {
             try await client.redeem(
                 &link,
-                clawID: join.clawID,
+                auroID: join.auroID,
                 session: session,
                 device: keys.device,
                 peer: keys.peer,
                 label: self.label())
         } catch let OIDNodeEnrollmentError.discoveryRejected(status) {
-            // Discovery refused the request outright: nothing reached the claw.
+            // Discovery refused the request outright: nothing reached the auro.
             await self.forget(join)
             if status == 400 {
                 self.invite = nil
@@ -979,10 +979,10 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             // lost. Wait on it like any other request; Cancel request forgets it.
         }
         self.invite = nil
-        return .memberPending(claw: join.hostname, device: self.environment.deviceName())
+        return .memberPending(auro: join.hostname, device: self.environment.deviceName())
     }
 
-    /// Polls until the claw's verified snapshot lists this Mac's W as a member, then installs it
+    /// Polls until the auro's verified snapshot lists this Mac's W as a member, then installs it
     /// with the invite's role and no node. An ended Discovery session asks for sign-in and keeps
     /// the request.
     private func awaitMemberApproval() async throws -> OnboardingOIDStep {
@@ -995,7 +995,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             do {
                 joined = try await client.admitted(
                     hostname: join.hostname,
-                    clawID: join.clawID,
+                    auroID: join.auroID,
                     rootFingerprint: join.rootFingerprint,
                     session: session,
                     peer: peer)
@@ -1007,7 +1007,7 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
             if let joined {
                 let device = MacOIDDevice(
                     hostname: joined.hostname,
-                    clawID: joined.clawID,
+                    auroID: joined.auroID,
                     discoveryOrigin: join.discoveryOrigin,
                     deviceEnrollmentID: join.deviceEnrollmentID,
                     nodeEnrollmentID: nil,
@@ -1018,17 +1018,17 @@ final class OnboardingOIDSignInService: OnboardingOIDService {
                 self.environment.store.savePendingJoin(nil)
                 self.pending = nil
                 return .memberConnected(
-                    claw: joined.hostname, device: self.environment.deviceName(), role: joined.role.capitalized)
+                    auro: joined.hostname, device: self.environment.deviceName(), role: joined.role.capitalized)
             }
             guard !join.expired(now: self.environment.now()) else {
                 await self.forget(join)
-                return .problem(.inviteExpired(claw: join.hostname))
+                return .problem(.inviteExpired(auro: join.hostname))
             }
             try await self.environment.sleep(Self.memberPollInterval)
         }
     }
 
-    /// Stops waiting on this Mac. The request may still be pending at the claw; its keys are gone,
+    /// Stops waiting on this Mac. The request may still be pending at the auro; its keys are gone,
     /// so an approval later admits a key nobody holds.
     private func cancelJoin() async {
         guard let join = self.pending ?? self.environment.store.pendingJoin() else { return }

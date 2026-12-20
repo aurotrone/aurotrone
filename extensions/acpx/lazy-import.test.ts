@@ -10,13 +10,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 describe("acpx Pi session catalog lazy imports", () => {
   afterEach(() => {
     vi.doUnmock("./src/pi-session-catalog-runtime.js");
-    vi.doUnmock("acpx/runtime");
+    vi.doUnmock("@aurotrone/acpx-cli/runtime");
     vi.doUnmock("o/plugin-sdk/agent-harness-session-runtime");
     vi.resetModules();
   });
 
   it("loads catalog and node handlers only on first use", async () => {
-    vi.doMock("acpx/runtime", () => {
+    vi.doMock("@aurotrone/acpx-cli/runtime", () => {
       throw new Error("native model inspection loaded during registration");
     });
     // mock-isolation: importing the real runtime would defeat the cold-registration guard.

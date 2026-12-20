@@ -1,4 +1,4 @@
-import { readSessionMessageSequence } from "@o/gateway-client/browser";
+import { readSessionMessageSequence } from "@aurotrone/gateway-client/browser";
 import { For, Show, createMemo, createSignal, onSettled } from "solid-js";
 import {
   buildContextBudgetCategories,

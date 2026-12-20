@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import "./dynamic-tool-build.test-support.js";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createOCodingTools, type AnyAgentTool } from "o/plugin-sdk/agent-harness";
 import {
   embeddedAgentLog,

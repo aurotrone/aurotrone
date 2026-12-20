@@ -1,5 +1,5 @@
 import { getEnvironmentData, setEnvironmentData } from "node:worker_threads";
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { isEmbeddedStandaloneModule } from "../../cli-invocation.mjs";
 import { getRuntimeExecutionProfile } from "../../standalone-runtime-profile.mjs";
 import { resolveGlobalSingleton } from "../shared/global-singleton.js";

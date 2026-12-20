@@ -938,8 +938,8 @@ it.for([
           const require = createRequire(
             new URL("../../../extensions/acpx/package.json", import.meta.url),
           );
-          const upstream: typeof import("acpx/runtime") = await import(
-            pathToFileURL(require.resolve("acpx/runtime")).href
+          const upstream: typeof import("@aurotrone/acpx-cli/runtime") = await import(
+            pathToFileURL(require.resolve("@aurotrone/acpx-cli/runtime")).href
           );
           const upstreamEntered = createDeferred();
           const method = operation === "model" ? "setModel" : "startTurn";

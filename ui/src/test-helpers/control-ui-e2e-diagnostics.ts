@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
-import { withTimeout } from "@o/fs-safe/advanced";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { withTimeout } from "@aurotrone/fs-safe/advanced";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { ConsoleMessage, Frame, Page, Request } from "playwright";
 import { agentRouteFromPath, isRouteId, pathForRoute } from "../app-route-paths.ts";
 import { createControlUiE2eArtifactDir } from "./control-ui-e2e-artifacts.ts";

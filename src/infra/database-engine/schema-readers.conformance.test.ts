@@ -72,7 +72,7 @@ describe.skipIf(!mixedAgentConnection).each(["sqlite", "postgres"] as const)(
         runOStateWriteTransaction(({ db }) => {
           sessionSqlFixture(db)`INSERT INTO template_cron_refs
             (agent_id, manifest_id, declaration_key, schema_version, scheduler_job_id, status, job_json, error, created_at_ms, updated_at_ms)
-            VALUES ('main', 'synthetic-claw', 'synthetic-declaration', 'o.templateCronRef.v1', 'synthetic-scheduler', 'complete', ${JSON.stringify(job)}, NULL, 10, 20)`.run();
+            VALUES ('main', 'synthetic-auro', 'synthetic-declaration', 'o.templateCronRef.v1', 'synthetic-scheduler', 'complete', ${JSON.stringify(job)}, NULL, 10, 20)`.run();
         }),
       );
       expect(
@@ -82,7 +82,7 @@ describe.skipIf(!mixedAgentConnection).each(["sqlite", "postgres"] as const)(
       ).toMatchObject([
         {
           agentId: "main",
-          manifestId: "synthetic-claw",
+          manifestId: "synthetic-auro",
           declarationKey: "synthetic-declaration",
           schedulerJobId: "synthetic-scheduler",
           status: "complete",
@@ -97,7 +97,7 @@ describe.skipIf(!mixedAgentConnection).each(["sqlite", "postgres"] as const)(
       const filters = {
         agentId: "alpha",
         kind: "plugin",
-        source: "clawhub",
+        source: "aurohub",
         ref: "@owner/audit' OR '1'='1",
         version: "2.0.1",
         integrity: `sha256:${"a".repeat(64)}`,
@@ -112,7 +112,7 @@ describe.skipIf(!mixedAgentConnection).each(["sqlite", "postgres"] as const)(
             (agent_id, package_kind, package_source, package_ref, package_version,
              package_integrity, schema_version, template_name, package_status,
              relationship, origin, independent_owner, installed_at_ms, updated_at_ms)
-            VALUES (${agentId}, 'plugin', 'clawhub', ${filters.ref}, '2.0.1', ${filters.integrity},
+            VALUES (${agentId}, 'plugin', 'aurohub', ${filters.ref}, '2.0.1', ${filters.integrity},
               'o.templatePackageRef.v1', 'package-fixture', ${status},
               'referenced', 'template-introduced', 0, 100, 100)`.run();
             }
@@ -143,7 +143,7 @@ describe.skipIf(!mixedAgentConnection).each(["sqlite", "postgres"] as const)(
       expect(
         await read({
           kind: "plugin",
-          source: "clawhub",
+          source: "aurohub",
           ref: filters.ref,
           version: filters.version,
           integrity: filters.integrity,

@@ -38,7 +38,7 @@ describe("probeMattermost", () => {
   });
 
   it("normalizes base URL and returns bot info", async () => {
-    respond(Response.json({ id: "bot-1", username: "clawbot" }));
+    respond(Response.json({ id: "bot-1", username: "aurobot" }));
     const result = await probeMattermost("https://mm.example.com/api/v4/", "bot-token");
     expect(mockFetchGuard.mock.calls[0]?.[0]).toEqual({
       url: "https://mm.example.com/api/v4/users/me",
@@ -50,7 +50,7 @@ describe("probeMattermost", () => {
     expectResult(result, {
       ok: true,
       status: 200,
-      bot: { id: "bot-1", username: "clawbot" },
+      bot: { id: "bot-1", username: "aurobot" },
     });
   });
 

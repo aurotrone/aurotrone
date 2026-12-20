@@ -1,4 +1,4 @@
-import { isHttpUrl } from "@o/net-policy/url-protocol";
+import { isHttpUrl } from "@aurotrone/net-policy/url-protocol";
 import { isLocalProviderBaseUrl } from "../agents/model-provider-local.js";
 import type { OConfig } from "../config/types.o.js";
 import type { SecretInput } from "../config/types.secrets.js";

@@ -14,7 +14,7 @@ saved widget data, configuration, permissions, or touch-input handlers.
 
 ## Source and ownership
 
-- Repository: https://github.com/o/o
+- Repository: https://github.com/aurotrone/aurotrone
 - Pinned investigation base: `8569bd9edfadb9d08539083cae19b3680ef49b3c`.
 - Original rendered-DOM capture identified build `058ef8863a286837164fba01be4b2334d01d452f`.
   That capture postdates the original recording; neither pins today's live server.
@@ -99,7 +99,7 @@ rows and 12-pixel gaps. A long embedded document can therefore have its own
 scrollable content while the surrounding board scrolls. This is a hypothesis
 selection aid, not justification to remove the cap or add a manual touch relay.
 
-Related historical repair: https://github.com/o/o/pull/171468
+Related historical repair: https://github.com/aurotrone/aurotrone/pull/171468
 removed a touch-motion relay for inline visualizations. Its Chromium proof did
 not establish physical Safari behavior, and it is not a confirmed fix for this
 side-panel case.

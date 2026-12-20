@@ -1,7 +1,7 @@
-import { normalizeStringEntries } from "@o/normalization-core/string-normalization";
-export { resolvePositiveTimerTimeoutMs as normalizePositiveTimerMs } from "@o/normalization-core/number-coercion";
-export { isRecord } from "@o/normalization-core/record-coerce";
-export { hasNonEmptyString as isNonEmptyString } from "@o/normalization-core/string-coerce";
+import { normalizeStringEntries } from "@aurotrone/normalization-core/string-normalization";
+export { resolvePositiveTimerTimeoutMs as normalizePositiveTimerMs } from "@aurotrone/normalization-core/number-coercion";
+export { isRecord } from "@aurotrone/normalization-core/record-coerce";
+export { hasNonEmptyString as isNonEmptyString } from "@aurotrone/normalization-core/string-coerce";
 
 export function parseEnvValue(raw: string): string {
   const trimmed = raw.trim();

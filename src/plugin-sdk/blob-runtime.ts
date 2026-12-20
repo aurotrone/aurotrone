@@ -1,4 +1,4 @@
-export { canonicalizeBase64 } from "@o/media-core/base64";
+export { canonicalizeBase64 } from "@aurotrone/media-core/base64";
 
 export function bufferToBlobPart(buffer: Buffer): Uint8Array<ArrayBuffer> {
   return buffer.buffer instanceof ArrayBuffer

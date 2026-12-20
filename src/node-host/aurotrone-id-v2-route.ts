@@ -1,22 +1,22 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   nativeMlDsa87,
   verifyDiscoveryRoute,
-  type ClawBinding,
+  type AuroBinding,
   type DiscoveryRouteCheckpoint,
   sameGeneration,
 } from "../../packages/o-id-protocol/src/index.js";
 import { OIdNodeRemovedError } from "./o-id-discovery.js";
 import { isNodeDigest, isNodeIdField, type NodeV2Pin } from "./o-id-v2-target.js";
 
-function matchesPin(value: unknown, pin: NodeV2Pin): value is ClawBinding {
+function matchesPin(value: unknown, pin: NodeV2Pin): value is AuroBinding {
   return (
     isRecord(value) &&
     value.v === 2 &&
-    value.kind === "claw-binding" &&
+    value.kind === "auro-binding" &&
     value.profile === "ML-DSA-87" &&
     value.role === "owner" &&
-    value.clawId === pin.clawId &&
+    value.auroId === pin.auroId &&
     value.hostname === pin.hostname &&
     typeof value.generation === "string" &&
     sameGeneration({ generation: value.generation }, pin) &&
@@ -56,11 +56,11 @@ export async function verifyNodeV2Route(
     !isNodeIdField(grantId) ||
     (pin.grantId !== undefined && grantId !== pin.grantId) ||
     scopeDigest !== pin.scopeDigest ||
-    !isRecord(raw.claw)
+    !isRecord(raw.auro)
   ) {
     throw invalid;
   }
-  const { current, routeText, serverKey } = raw.claw;
+  const { current, routeText, serverKey } = raw.auro;
   if (
     !isRecord(current) ||
     !matchesPin(current.binding, pin) ||

@@ -9,7 +9,7 @@ import {
 } from "../../packages/gateway-protocol/src/schema/plugins.js";
 import { createPluginDeclaredSurface } from "../../test/helpers/plugin-declared-surface.js";
 import {
-  joinClawHubPluginCatalog,
+  joinAuroHubPluginCatalog,
   joinLocalPluginDetail,
   resolvePluginDiscoveryIdentity,
 } from "./catalog-discovery.js";
@@ -141,13 +141,13 @@ describe("plugin discovery identity and local join", () => {
   ] as const)(
     "joins $name with a stable opaque identity",
     ({ state, published, mutationAllowed }) => {
-      const items = joinClawHubPluginCatalog({
+      const items = joinAuroHubPluginCatalog({
         remote: published ? [remote] : [],
         local: catalogState(
           state
             ? [
                 installed({
-                  clawhubPackage: remote.packageName,
+                  aurohubPackage: remote.packageName,
                   enabled: false,
                   state,
                   ...(!published ? { origin: "global" } : {}),
@@ -175,7 +175,7 @@ describe("plugin discovery identity and local join", () => {
       });
       expect(Value.Check(PluginDiscoveryEntrySchema, plugin)).toBe(true);
       expect(resolvePluginDiscoveryIdentity(id)).toEqual({
-        origin: "clawhub",
+        origin: "aurohub",
         identity: remote.packageName,
       });
       expect(resolvePluginDiscoveryIdentity("@alice/memory-plus")).toBeUndefined();
@@ -191,8 +191,8 @@ describe("plugin discovery identity and local join", () => {
   );
 
   it.each([
-    ["bundled", "@o/calendar-local"],
-    ["global", "@o/calendar-local"],
+    ["bundled", "@aurotrone/calendar-local"],
+    ["global", "@aurotrone/calendar-local"],
   ])(
     "derives %s attribution from Gateway provenance, never package name %s",
     (origin, packageName) => {
@@ -203,11 +203,11 @@ describe("plugin discovery identity and local join", () => {
         origin,
       });
       const inventory = catalogState([plugin]);
-      const [item] = joinClawHubPluginCatalog({ remote: [], local: inventory, intent: "all" });
+      const [item] = joinAuroHubPluginCatalog({ remote: [], local: inventory, intent: "all" });
       const official = origin === "bundled";
       expect(item?.catalog.official).toBe(official);
       expect(item?.catalog.author).toBe(official ? "aurotrone" : undefined);
-      expect(item?.catalog.publishedToClawHub).not.toBe(true);
+      expect(item?.catalog.publishedToAuroHub).not.toBe(true);
       expect(joinLocalPluginDetail({ plugin, local: inventory }).detail.author).toEqual(
         official ? { handle: "aurotrone", displayName: "Aurotrone", official: true } : undefined,
       );
@@ -222,7 +222,7 @@ describe("plugin discovery identity and local join", () => {
   ] as const)(
     "keeps local additions scoped to %s intent and cursor %s",
     (intent, cursor, visible, isInstalled) => {
-      const items = joinClawHubPluginCatalog({
+      const items = joinAuroHubPluginCatalog({
         remote: [remote],
         local: catalogState([
           installed({
@@ -261,7 +261,7 @@ describe("plugin discovery identity and local join", () => {
         {
           id: "expedia-travel",
           packageName: expedia.packageName,
-          clawhubPackage: expedia.packageName,
+          aurohubPackage: expedia.packageName,
           name: "Expedia Travel",
           origin: "bundled",
           installed: false,
@@ -270,7 +270,7 @@ describe("plugin discovery identity and local join", () => {
         },
         {
           id: "private-bundle",
-          packageName: "@o/private-bundle",
+          packageName: "@aurotrone/private-bundle",
           name: "Private Bundle",
           origin: "bundled",
           installed: false,
@@ -282,7 +282,7 @@ describe("plugin discovery identity and local join", () => {
       mutationAllowed: true,
     };
 
-    const items = joinClawHubPluginCatalog({
+    const items = joinAuroHubPluginCatalog({
       remote: [],
       local,
       includeBundledOnly: true,
@@ -298,8 +298,8 @@ describe("plugin discovery identity and local join", () => {
       const provider = {
         id: "novita",
         name: "Novita",
-        packageName: "@o/novita",
-        clawhubPackage: "@o/novita",
+        packageName: "@aurotrone/novita",
+        aurohubPackage: "@aurotrone/novita",
         origin,
         installed: true,
         enabled: true,
@@ -323,7 +323,7 @@ describe("plugin discovery identity and local join", () => {
           },
         ],
       };
-      const first = joinClawHubPluginCatalog({ ...options, remote: [] });
+      const first = joinAuroHubPluginCatalog({ ...options, remote: [] });
       expect(first).toHaveLength(1);
       expect(first[0]?.catalog.categories).toEqual(["models", "media"]);
       expect(first[0]?.local).toMatchObject({ enabled: true, action: "manage" });
@@ -334,13 +334,13 @@ describe("plugin discovery identity and local join", () => {
         categories: ["models"],
         downloads: 10,
       };
-      const next = joinClawHubPluginCatalog({ ...options, remote: [published], cursor: "next" });
+      const next = joinAuroHubPluginCatalog({ ...options, remote: [published], cursor: "next" });
       expect(next).toHaveLength(1);
       expect(next[0]?.id).toBe(first[0]?.id);
       expect(next[0]?.catalog).toMatchObject({ categories: ["models", "media"], downloads: 10 });
-      expect(joinClawHubPluginCatalog({ ...options, remote: [published] })).toHaveLength(1);
-      expect(joinClawHubPluginCatalog({ ...options, category: "voice", remote: [] })).toEqual([]);
-      expect(joinClawHubPluginCatalog({ ...options, query: "novita", remote: [] })).toHaveLength(1);
+      expect(joinAuroHubPluginCatalog({ ...options, remote: [published] })).toHaveLength(1);
+      expect(joinAuroHubPluginCatalog({ ...options, category: "voice", remote: [] })).toEqual([]);
+      expect(joinAuroHubPluginCatalog({ ...options, query: "novita", remote: [] })).toHaveLength(1);
       const disabled = {
         ...provider,
         enabled: false,
@@ -348,16 +348,16 @@ describe("plugin discovery identity and local join", () => {
         capabilityCategories: undefined,
       };
       const disabledOptions = { ...options, local: { ...local, plugins: [disabled] } };
-      expect(joinClawHubPluginCatalog({ ...disabledOptions, remote: [] })).toEqual([]);
+      expect(joinAuroHubPluginCatalog({ ...disabledOptions, remote: [] })).toEqual([]);
       if (origin === "bundled") {
-        const disabledModelsLocal = joinClawHubPluginCatalog({
+        const disabledModelsLocal = joinAuroHubPluginCatalog({
           ...disabledOptions,
           category: "models",
           remote: [],
         });
         expect(disabledModelsLocal[0]?.catalog.categories).toEqual(["models"]);
       }
-      const disabledModels = joinClawHubPluginCatalog({
+      const disabledModels = joinAuroHubPluginCatalog({
         ...disabledOptions,
         category: "models",
         remote: [published],
@@ -368,7 +368,7 @@ describe("plugin discovery identity and local join", () => {
       expect(provider.categories).toEqual(["models"]);
       expect(published.categories).toEqual(["models"]);
       const legacy = { ...provider, categories: ["models", "tools", "runtime"] };
-      const legacyItems = joinClawHubPluginCatalog({
+      const legacyItems = joinAuroHubPluginCatalog({
         ...options,
         local: { ...local, plugins: [legacy] },
         remote: [],
@@ -379,7 +379,7 @@ describe("plugin discovery identity and local join", () => {
   );
 
   it.each(["runtime", "package"])("does not trust an unverified %s namesake", (alias) => {
-    const [item] = joinClawHubPluginCatalog({
+    const [item] = joinAuroHubPluginCatalog({
       remote: [{ ...remote, categories: ["models"] }],
       local: catalogState([
         installed(
@@ -404,7 +404,7 @@ describe("plugin discovery identity and local join", () => {
   it.each(["enabled", "needs-setup"] as const)(
     "keeps unmatched installed search entries and deduplicates %s remote aliases",
     (state) => {
-      const items = joinClawHubPluginCatalog({
+      const items = joinAuroHubPluginCatalog({
         remote: [remote],
         local: catalogState([
           installed({ id: "workspace-memory", name: "Memory Workspace", origin: "workspace" }),
@@ -418,7 +418,7 @@ describe("plugin discovery identity and local join", () => {
           installed({
             id: "bundled-memory-plus",
             packageName: remote.packageName,
-            clawhubPackage: remote.packageName,
+            aurohubPackage: remote.packageName,
             name: "Bundled presentation",
             origin: "bundled",
             installed: false,
@@ -427,7 +427,7 @@ describe("plugin discovery identity and local join", () => {
           }),
           installed({
             packageName: remote.packageName,
-            clawhubPackage: remote.packageName,
+            aurohubPackage: remote.packageName,
             name: "Memory Remote Local",
             origin: state === "enabled" ? "workspace" : "global",
             enabled: state === "enabled",
@@ -465,13 +465,13 @@ describe("plugin discovery identity and local join", () => {
         origin: "bundled",
         categories: ["models"],
       });
-      const items = joinClawHubPluginCatalog({
+      const items = joinAuroHubPluginCatalog({
         remote: pinned
           ? [{ ...remote, categories: ["models"], downloads: 100_000 }]
           : [
               {
                 ...remote,
-                packageName: "@o/official-memory",
+                packageName: "@aurotrone/official-memory",
                 displayName: "Official Memory",
                 isOfficial: true,
                 downloads: 10,
@@ -523,7 +523,7 @@ describe("plugin discovery identity and local join", () => {
         id: "calendar-local",
         name: categories ? "Memory Cafe\u0301" : "Memory Café",
         description: "Coordinate a local calendar.",
-        packageName: "@o/calendar-local",
+        packageName: "@aurotrone/calendar-local",
         installed: false,
         enabled: false,
         state: "not-installed" as const,
@@ -538,15 +538,15 @@ describe("plugin discovery identity and local join", () => {
         includeBundledOnly: true,
       } as const;
 
-      const matches = joinClawHubPluginCatalog({ ...common, query: "memory" });
+      const matches = joinAuroHubPluginCatalog({ ...common, query: "memory" });
       expect(matches.map((item) => item.catalog.name)).toEqual([plugin.name, "Memory Plus"]);
       const query = categories ? "CAFÉ" : "CAFE\u0301";
-      const filtered = joinClawHubPluginCatalog({ ...common, remote: [], query });
+      const filtered = joinAuroHubPluginCatalog({ ...common, remote: [], query });
       expect(filtered.map((item) => item.catalog.name)).toEqual([plugin.name]);
-      expect(joinClawHubPluginCatalog({ ...common, remote: [], query: "unrelated" })).toHaveLength(
+      expect(joinAuroHubPluginCatalog({ ...common, remote: [], query: "unrelated" })).toHaveLength(
         0,
       );
-      const bundled = joinClawHubPluginCatalog({
+      const bundled = joinAuroHubPluginCatalog({
         ...common,
         remote: [],
         intent: "bundled",
@@ -559,7 +559,7 @@ describe("plugin discovery identity and local join", () => {
           categories: categories ?? ["tool"],
           official: true,
           author: "aurotrone",
-          publishedToClawHub: false,
+          publishedToAuroHub: false,
         },
         local: {
           present: true,

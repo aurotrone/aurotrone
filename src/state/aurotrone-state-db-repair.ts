@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { extractErrorCode } from "@o/normalization-core/error-coercion";
+import { extractErrorCode } from "@aurotrone/normalization-core/error-coercion";
 import {
   prepareClientCredentialMigration,
   prepareClientCredentialMigrationCustody,

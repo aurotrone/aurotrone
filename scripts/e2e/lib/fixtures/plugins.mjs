@@ -35,7 +35,7 @@ function writePlugin([dir, id, version, method, name]) {
     requireArg(value, label);
   }
   writeJson(path.join(dir, "package.json"), {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     version,
     aurotrone: { extensions: ["./index.js"] },
   });
@@ -64,7 +64,7 @@ function writePluginPack([dir, id, version, entryList]) {
     throw new Error("plugin-pack entries must not be empty");
   }
   writeJson(path.join(dir, "package.json"), {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     version,
     aurotrone: { extensions: entries.map((entry) => `./${entry}.js`) },
   });
@@ -82,7 +82,7 @@ function writePluginWithVendoredDependency([dir, id, version, method, name]) {
   writePlugin([dir, id, version, method, name]);
   const packageJsonPath = path.join(dir, "package.json");
   writeJson(packageJsonPath, {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     version,
     dependencies: { "is-number": "7.0.0" },
     aurotrone: { extensions: ["./index.js"] },
@@ -105,7 +105,7 @@ export function writeCliPlugin(
   }
 
   writeJson(path.join(dir, "package.json"), {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     version,
     aurotrone: { extensions: ["./index.js"] },
   });
@@ -132,7 +132,7 @@ function writePluginWithCli(
     requireArg(value, label);
   }
   writeJson(path.join(dir, "package.json"), {
-    name: `@o/${id}`,
+    name: `@aurotrone/${id}`,
     version,
     dependencies: { "is-number": isNumberDependency },
     aurotrone: { extensions: ["./index.js"] },
@@ -158,7 +158,7 @@ function writeBravePlugin() {
     throw new Error("missing fixture package version");
   }
   writeJson(path.join(root, "package.json"), {
-    name: "@o/brave-plugin",
+    name: "@aurotrone/brave-plugin",
     version,
     aurotrone: { extensions: ["./index.js"] },
   });

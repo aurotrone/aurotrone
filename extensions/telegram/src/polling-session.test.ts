@@ -3,7 +3,7 @@ import { createServer, type Server } from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { Worker } from "node:worker_threads";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Bot } from "grammy";
 import type { ChannelAccountSnapshot } from "o/plugin-sdk/channel-contract";
 import { buildChannelInboundEventContext } from "o/plugin-sdk/channel-inbound";

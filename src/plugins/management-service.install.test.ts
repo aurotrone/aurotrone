@@ -1,5 +1,5 @@
 import os from "node:os";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { assertConfigWriteAllowedInCurrentMode } from "../config/config-write-guard.js";
@@ -21,7 +21,7 @@ import { invokePluginArtifactInstallMock } from "./test-helpers/install-fixtures
 const mocks = vi.hoisted(() => {
   vi.resetModules();
   return {
-    clawhubInstall: vi.fn(),
+    aurohubInstall: vi.fn(),
     installRecords: vi.fn(),
     metadata: vi.fn(),
     npmInstall: vi.fn(),
@@ -73,16 +73,16 @@ vi.mock("./plugin-metadata-snapshot.js", () => ({
   resolvePluginMetadataSnapshot: mocks.metadata,
 }));
 
-// mock-isolation: beta-channel tag selection reads ClawHub; offline keeps the @beta attempt.
-vi.mock("../infra/clawhub-packages.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../infra/clawhub-packages.js")>()),
-  fetchClawHubPackageDetail: async () => {
+// mock-isolation: beta-channel tag selection reads AuroHub; offline keeps the @beta attempt.
+vi.mock("../infra/aurohub-packages.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../infra/aurohub-packages.js")>()),
+  fetchAuroHubPackageDetail: async () => {
     throw new Error("offline");
   },
 }));
-vi.mock("./clawhub.js", () => ({
-  installPluginFromClawHub: (params: Parameters<typeof invokePluginArtifactInstallMock>[1]) =>
-    invokePluginArtifactInstallMock(mocks.clawhubInstall, params, {
+vi.mock("./aurohub.js", () => ({
+  installPluginFromAuroHub: (params: Parameters<typeof invokePluginArtifactInstallMock>[1]) =>
+    invokePluginArtifactInstallMock(mocks.aurohubInstall, params, {
       manifest: { providers: [], channels: [], channelConfigs: {}, providerAuthChoices: [] },
     }),
 }));
@@ -123,10 +123,10 @@ const mockMetadata = (id: string) =>
 const mockConfig = (config: Record<string, unknown> = {}) =>
   mocks.readConfig.mockResolvedValue(configSnapshot(config));
 
-const publicUrl = "https://clawhub.ai";
+const publicUrl = "https://aurohub.ai";
 const mirrorUrl = "https://mirror.example.test";
-const explicitPublicEnv = { AUROTRONE_CLAWHUB_URL: ` ${publicUrl}/ `, CLAWHUB_URL: mirrorUrl };
-const diffsPackage = "@o/diffs";
+const explicitPublicEnv = { AUROTRONE_AUROHUB_URL: ` ${publicUrl}/ `, AUROHUB_URL: mirrorUrl };
+const diffsPackage = "@aurotrone/diffs";
 const catalogIntegrity = `sha256-${Buffer.from("a".repeat(64), "hex").toString("base64")}`;
 const emptyManifest = { providers: [], channels: [], channelConfigs: {}, providerAuthChoices: [] };
 
@@ -140,31 +140,31 @@ const reviewedOfficial = (pluginId: string) => ({
   pluginId,
   acknowledgeCapabilities: consent,
 });
-const reviewedClawHub = (packageName: string) => ({
-  source: "clawhub" as const,
+const reviewedAuroHub = (packageName: string) => ({
+  source: "aurohub" as const,
   packageName,
   acknowledgeCapabilities: consent,
 });
 
-function mockClawHubInstall(pluginId: string, packageName: string, clawhubUrl = publicUrl) {
+function mockAuroHubInstall(pluginId: string, packageName: string, aurohubUrl = publicUrl) {
   const result = {
     ok: true,
     pluginId,
     targetDir: `/tmp/extensions/${pluginId}`,
-    clawhub: {
-      source: "clawhub",
-      clawhubUrl,
-      clawhubPackage: packageName,
-      clawhubFamily: "code-plugin",
+    aurohub: {
+      source: "aurohub",
+      aurohubUrl,
+      aurohubPackage: packageName,
+      aurohubFamily: "code-plugin",
     },
   };
-  mocks.clawhubInstall.mockResolvedValue(result);
+  mocks.aurohubInstall.mockResolvedValue(result);
   return result;
 }
 
-function mockInstalledPlugin(id: string, packageName: string, clawhubUrl = publicUrl) {
+function mockInstalledPlugin(id: string, packageName: string, aurohubUrl = publicUrl) {
   mockMetadata(id);
-  return mockClawHubInstall(id, packageName, clawhubUrl);
+  return mockAuroHubInstall(id, packageName, aurohubUrl);
 }
 
 const tempDirs = useAutoCleanupTempDirTracker(afterEach);
@@ -216,7 +216,7 @@ it("refuses managed installs in Nix mode before config or artifact work", async 
     installPlugin({ source: "official", pluginId: "diffs" }, { env: { AUROTRONE_NIX_MODE: "1" } }),
   ).rejects.toThrow("AUROTRONE_NIX_MODE=1");
   expect(mocks.readConfig).not.toHaveBeenCalled();
-  expect(mocks.clawhubInstall).not.toHaveBeenCalled();
+  expect(mocks.aurohubInstall).not.toHaveBeenCalled();
   expect(mocks.npmInstall).not.toHaveBeenCalled();
   expect(mocks.persistInstall).not.toHaveBeenCalled();
 });
@@ -224,13 +224,13 @@ it("refuses managed installs in Nix mode before config or artifact work", async 
 it.each([
   [diffsPackage, "diffs", "impostor", {}, "2026.6.11"],
   [diffsPackage, "diffs", "impostor", explicitPublicEnv, "2026.6.11"],
-  ["@o/bluebubbles", undefined, "bluebubbles", {}, undefined],
+  ["@aurotrone/bluebubbles", undefined, "bluebubbles", {}, undefined],
   ["sonos", "sonos", "impostor", {}, undefined],
 ] as const)(
   "uses only declared public identity: %s / %j",
   async (name, declared, actual, env, version) => {
-    vi.stubEnv("AUROTRONE_CLAWHUB_URL", "https://ambient.example.test");
-    vi.stubEnv("CLAWHUB_URL", "https://ambient-legacy.example.test");
+    vi.stubEnv("AUROTRONE_AUROHUB_URL", "https://ambient.example.test");
+    vi.stubEnv("AUROHUB_URL", "https://ambient-legacy.example.test");
     mockConfig({ update: { channel: "beta" } });
     if (name === diffsPackage) {
       mockHostedOfficialCatalog(mocks.officialCatalog, [hostedFeedDiffsEntry]);
@@ -240,27 +240,27 @@ it.each([
           id: name,
           state: "available",
           publisher: { id: "aurotrone", trust: "official" },
-          install: { candidates: [{ sourceRef: "public-clawhub", package: name }] },
+          install: { candidates: [{ sourceRef: "public-aurohub", package: name }] },
           ...(declared ? { aurotrone: { plugin: { id: declared } } } : {}),
         },
       ]);
     }
     mockInstalledPlugin(actual, name);
-    const install = installPlugin({ ...reviewedClawHub(name), version }, { env });
+    const install = installPlugin({ ...reviewedAuroHub(name), version }, { env });
     if (declared) {
       await expect(install).rejects.toThrow(`expected ${declared}, got ${actual}`);
       expect(mocks.persistInstall).not.toHaveBeenCalled();
     } else {
       expect((await install).plugin.id).toBe(actual);
-      expectRecord({ spec: `clawhub:${name}` });
+      expectRecord({ spec: `aurohub:${name}` });
     }
-    expectCall(mocks.clawhubInstall, {
+    expectCall(mocks.aurohubInstall, {
       baseUrl: publicUrl,
-      spec: `clawhub:${name}@${version ?? "beta"}`,
+      spec: `aurohub:${name}@${version ?? "beta"}`,
     });
-    expect(mocks.clawhubInstall.mock.calls[0]?.[0].expectedPluginId).toBe(declared);
+    expect(mocks.aurohubInstall.mock.calls[0]?.[0].expectedPluginId).toBe(declared);
     if (name === diffsPackage) {
-      expectCall(mocks.clawhubInstall, { expectedIntegrity: catalogIntegrity });
+      expectCall(mocks.aurohubInstall, { expectedIntegrity: catalogIntegrity });
     }
   },
 );
@@ -272,9 +272,9 @@ it.each([
 ] as const)(
   "keeps custom registry authority despite ambient public env (%s)",
   async (_label, primary, legacy, channel, constrained) => {
-    const env = { AUROTRONE_CLAWHUB_URL: primary, CLAWHUB_URL: legacy };
-    vi.stubEnv("AUROTRONE_CLAWHUB_URL", publicUrl);
-    vi.stubEnv("CLAWHUB_URL", publicUrl);
+    const env = { AUROTRONE_AUROHUB_URL: primary, AUROHUB_URL: legacy };
+    vi.stubEnv("AUROTRONE_AUROHUB_URL", publicUrl);
+    vi.stubEnv("AUROHUB_URL", publicUrl);
     mockConfig({ update: { channel } });
     mockHostedOfficialCatalog(mocks.officialCatalog, [hostedFeedDiffsEntry]);
     mockInstalledPlugin("custom-diffs", diffsPackage, mirrorUrl);
@@ -285,21 +285,21 @@ it.each([
           expectedIntegrity: `sha256-${Buffer.from("b".repeat(64), "hex").toString("base64")}`,
         }
       : undefined;
-    const spec = `clawhub:${diffsPackage}${constrained ? "@1.2.3" : ""}`;
+    const spec = `aurohub:${diffsPackage}${constrained ? "@1.2.3" : ""}`;
 
     const result = await installPlugin(
-      { ...reviewedClawHub(diffsPackage), ...constraints },
+      { ...reviewedAuroHub(diffsPackage), ...constraints },
       { env },
     );
 
     expect(mocks.officialCatalog).not.toHaveBeenCalled();
-    expectCall(mocks.clawhubInstall, { baseUrl: mirrorUrl, spec });
-    const request = mocks.clawhubInstall.mock.calls[0]?.[0];
+    expectCall(mocks.aurohubInstall, { baseUrl: mirrorUrl, spec });
+    const request = mocks.aurohubInstall.mock.calls[0]?.[0];
     expect([request.expectedPluginId, request.expectedIntegrity]).toEqual([
       constraints?.expectedPluginId,
       constraints?.expectedIntegrity,
     ]);
-    expectRecord({ source: "clawhub", spec, clawhubUrl: mirrorUrl }, { pluginId: "custom-diffs" });
+    expectRecord({ source: "aurohub", spec, aurohubUrl: mirrorUrl }, { pluginId: "custom-diffs" });
     expect(result.plugin.id).toBe("custom-diffs");
   },
 );
@@ -308,10 +308,10 @@ it("never falls back after npm security refusal", async () => {
   const failure = { code: "security_scan_blocked", error: "untrusted package" };
   mockHostedOfficialCatalog(mocks.officialCatalog, [
     {
-      name: "@o/diffs",
+      name: "@aurotrone/diffs",
       aurotrone: {
         plugin: { id: "diffs" },
-        install: { npmSpec: "@o/diffs", clawhubSpec: "clawhub:@o/diffs" },
+        install: { npmSpec: "@aurotrone/diffs", aurohubSpec: "aurohub:@aurotrone/diffs" },
       },
     },
   ]);
@@ -327,7 +327,7 @@ it("never falls back after npm security refusal", async () => {
       pluginInstallSource: { source: "npm" },
     },
   });
-  expect(mocks.clawhubInstall).not.toHaveBeenCalled();
+  expect(mocks.aurohubInstall).not.toHaveBeenCalled();
   expect(mocks.persistInstall).not.toHaveBeenCalled();
 });
 
@@ -358,7 +358,7 @@ it.each([
     },
   });
   expect(mocks.npmInstall).not.toHaveBeenCalled();
-  expect(mocks.clawhubInstall).not.toHaveBeenCalled();
+  expect(mocks.aurohubInstall).not.toHaveBeenCalled();
   expect(mocks.persistInstall).not.toHaveBeenCalled();
 });
 
@@ -371,7 +371,7 @@ it.each([
   ["dev", publicUrl, "2026.9.7", "dev", ["2026.6.11"], false],
 ] as const)(
   "preserves release selection, source identity and integrity: %s",
-  async (_label, clawhubUrl, host, channel, versions, refused) => {
+  async (_label, aurohubUrl, host, channel, versions, refused) => {
     vi.stubEnv("AUROTRONE_COMPATIBILITY_HOST_VERSION", host);
     vi.spyOn(currentMetadata, "getProcessGatewayPluginMetadataSnapshot").mockReturnValue(undefined);
     const config = {
@@ -388,7 +388,7 @@ it.each([
             ...hostedFeedDiffsEntry.install.candidates,
             {
               sourceRef: "public-npm",
-              package: "@o/diffs",
+              package: "@aurotrone/diffs",
               version: "2026.6.11",
               integrity: "sha512-test",
             },
@@ -401,16 +401,16 @@ it.each([
       code: "npm_package_not_found",
       error: "package absent",
     });
-    mockInstalledPlugin("diffs", diffsPackage, clawhubUrl);
+    mockInstalledPlugin("diffs", diffsPackage, aurohubUrl);
     if (versions.length === 2) {
-      mocks.clawhubInstall.mockResolvedValueOnce({
+      mocks.aurohubInstall.mockResolvedValueOnce({
         ok: false,
         code: "version_not_found",
         error: "unpublished",
       });
     }
     if (refused) {
-      mocks.clawhubInstall.mockResolvedValueOnce({
+      mocks.aurohubInstall.mockResolvedValueOnce({
         ok: false,
         code: "incompatible_plugin_api",
         error: "incompatible plugin API",
@@ -418,7 +418,7 @@ it.each([
     }
     const warn = vi.fn();
     const install = installPlugin(reviewedOfficial("diffs"), {
-      env: { AUROTRONE_CLAWHUB_URL: clawhubUrl },
+      env: { AUROTRONE_AUROHUB_URL: aurohubUrl },
       logger: { warn },
     });
     if (refused) {
@@ -431,14 +431,14 @@ it.each([
       expect(result.warnings).toContainEqual(
         expect.stringContaining("set agents.defaults.systemAgent.agentId"),
       );
-      expectRecord({ spec: `clawhub:${diffsPackage}`, clawhubUrl });
+      expectRecord({ spec: `aurohub:${diffsPackage}`, aurohubUrl });
     }
     expectCall(mocks.npmInstall, {
       spec: `${diffsPackage}@2026.6.11`,
       expectedIntegrity: "sha512-test",
     });
     expect(
-      mocks.clawhubInstall.mock.calls.map(([r]) => [
+      mocks.aurohubInstall.mock.calls.map(([r]) => [
         r.baseUrl,
         r.spec,
         r.expectedPluginId,
@@ -446,8 +446,8 @@ it.each([
       ]),
     ).toEqual(
       versions.map((version) => [
-        clawhubUrl,
-        `clawhub:${diffsPackage}@${version}`,
+        aurohubUrl,
+        `aurohub:${diffsPackage}@${version}`,
         "diffs",
         version === "2026.6.11" ? catalogIntegrity : undefined,
       ]),
@@ -459,18 +459,18 @@ it.each([
 );
 
 it("preserves an explicit digest instead of selecting the host cohort", async () => {
-  const name = "@o/perplexity-plugin";
+  const name = "@aurotrone/perplexity-plugin";
   const expectedIntegrity = `sha256-${"b".repeat(64)}`;
   mockInstalledPlugin("perplexity", name);
-  await installPlugin({ ...reviewedClawHub(name), version: "latest", expectedIntegrity });
-  expectCall(mocks.clawhubInstall, { spec: `clawhub:${name}@latest`, expectedIntegrity });
+  await installPlugin({ ...reviewedAuroHub(name), version: "latest", expectedIntegrity });
+  expectCall(mocks.aurohubInstall, { spec: `aurohub:${name}@latest`, expectedIntegrity });
 });
 
 it("approves every install-policy warning in an acknowledged Gateway install", async () => {
   mockHostedOfficialCatalog(mocks.officialCatalog, [hostedFeedDiffsEntry]);
   const installed = mockInstalledPlugin("diffs", diffsPackage);
-  mocks.clawhubInstall.mockImplementation(
-    async (params: Parameters<typeof import("./clawhub.js").installPluginFromClawHub>[0]) => {
+  mocks.aurohubInstall.mockImplementation(
+    async (params: Parameters<typeof import("./aurohub.js").installPluginFromAuroHub>[0]) => {
       const callback = expectDefined(
         params.onInstallPolicyWarning,
         "install policy acknowledgement callback",
@@ -495,7 +495,7 @@ it("serializes install and enable mutations through one Gateway lock", async () 
   const warning = "Plugin registry refresh failed: registry unavailable";
   const heldPersist = createDeferredCore<Record<string, unknown>>();
   const persistEntered = createDeferredCore();
-  mockClawHubInstall("demo", "community/demo");
+  mockAuroHubInstall("demo", "community/demo");
   mocks.persistInstall.mockImplementationOnce(() => {
     persistEntered.resolve();
     return heldPersist.promise;
@@ -511,7 +511,7 @@ it("serializes install and enable mutations through one Gateway lock", async () 
     .mockReturnValueOnce(metadataSnapshot({ enabled: false }))
     .mockReturnValueOnce(metadataSnapshot({ enabled: true }));
 
-  const install = installPlugin(reviewedClawHub("community/demo"));
+  const install = installPlugin(reviewedAuroHub("community/demo"));
   let enable: ReturnType<typeof setManagedPluginEnabled> | undefined;
   try {
     await Promise.race([persistEntered.promise, install]);

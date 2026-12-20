@@ -1,4 +1,4 @@
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { CommandExplanation, CommandRisk, CommandStep } from "./command-explainer/types.js";
 
 const PROMPT_ONLY_RISKS = new Set<CommandRisk["kind"]>([

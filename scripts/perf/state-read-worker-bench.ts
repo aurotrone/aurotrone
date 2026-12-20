@@ -7,7 +7,7 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { getHeapStatistics } from "node:v8";
-import { WorkerTaskPoolCore } from "@o/worker-runtime";
+import { WorkerTaskPoolCore } from "@aurotrone/worker-runtime";
 import type { AcpSessionReadCommand } from "../../src/acp/runtime/session-meta-read.types.js";
 import type { OStateReadCommand } from "../../src/state/o-state-read.types.js";
 import { startCollectedHeapSampling, sumSampledHeapBytes } from "../lib/heap-sampling.ts";

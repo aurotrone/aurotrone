@@ -157,7 +157,7 @@ async function createSharedAppPage(): Promise<Page> {
     });
     await installMockGateway(page, {
       agentModel: "openai/gpt-5.5",
-      assistantName: "Claw",
+      assistantName: "Auro",
       historyMessages: [
         {
           __o: { runId: "context-fixture-run" },

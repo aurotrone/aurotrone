@@ -2,7 +2,7 @@ import "../test-utils/prepare-compiled-subprocesses.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { PassThrough, Readable } from "node:stream";
-import { __setFsSafeTestHooksForTest } from "@o/fs-safe/test-hooks";
+import { __setFsSafeTestHooksForTest } from "@aurotrone/fs-safe/test-hooks";
 import JSZip from "jszip";
 import { importFreshModule } from "o/plugin-sdk/test-fixtures";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -15,11 +15,11 @@ import { createTempHomeEnv, type TempHomeEnv } from "../test-utils/temp-home.js"
 const binaryMime = "application/octet-stream";
 const streamDir = "stream-inbound";
 
-type FileStore = ReturnType<(typeof import("@o/fs-safe/store"))["fileStore"]>;
+type FileStore = ReturnType<(typeof import("@aurotrone/fs-safe/store"))["fileStore"]>;
 
 function mockFileStore(wrap: (store: FileStore) => Partial<FileStore>) {
-  vi.doMock("@o/fs-safe/store", async (importOriginal) => {
-    const actual = await importOriginal<typeof import("@o/fs-safe/store")>();
+  vi.doMock("@aurotrone/fs-safe/store", async (importOriginal) => {
+    const actual = await importOriginal<typeof import("@aurotrone/fs-safe/store")>();
     return {
       ...actual,
       fileStore: (options: Parameters<typeof actual.fileStore>[0]) => {
@@ -409,7 +409,7 @@ describe("media store filesystem faults", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
-    vi.doUnmock("@o/fs-safe/store");
+    vi.doUnmock("@aurotrone/fs-safe/store");
     vi.doUnmock("../infra/fs-safe-filesystem-worker.js");
     vi.unstubAllEnvs();
     vi.resetModules();

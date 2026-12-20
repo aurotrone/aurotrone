@@ -94,7 +94,7 @@ function makeStaleGateRepo(docsOnly: boolean) {
     mkdirSync(join(repoDir, "docs"));
   }
   commitFile(repoDir, docsOnly ? "docs/proof.md" : "changed.ts", "change\n");
-  writeLocal(repoDir, "pr-meta.env", "PR_NUMBER=4242\nPR_AUTHOR=steipete\n");
+  writeLocal(repoDir, "pr-meta.env", "PR_NUMBER=4242\nPR_AUTHOR=aarav\n");
   writeLocal(
     repoDir,
     "prep-context.env",
@@ -124,7 +124,7 @@ it("keeps pending evidence when the protected publisher fails in a conditional c
       `read_crabbox_gate_pr_binding() { printf '%s\\n' '${"a".repeat(40)}'; }`,
       `PR_HEAD=topic; LAST_VERIFIED_HEAD_SHA=${"b".repeat(40)}`,
       `node() { printf '%s\\n' '${JSON.stringify({
-        actionsRunUrl: "https://github.com/o/o/actions/runs/99",
+        actionsRunUrl: "https://github.com/aurotrone/aurotrone/actions/runs/99",
         backend: "crabbox",
         baseSha: "a".repeat(40),
         headSha: "b".repeat(40),
@@ -144,7 +144,7 @@ it("keeps pending evidence when the protected publisher fails in a conditional c
 });
 it("scans changed files without temporary input storage", () => {
   const { repoDir: workDir, headSha } = makeRetryRepo();
-  writeFileSync(join(workDir, ".local", "pr-meta.env"), "PR_AUTHOR=steipete\n");
+  writeFileSync(join(workDir, ".local", "pr-meta.env"), "PR_AUTHOR=aarav\n");
   const result = runGatesBash(
     [
       "enter_worktree() { :; }",

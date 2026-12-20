@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { root } from "@o/fs-safe";
+import { root } from "@aurotrone/fs-safe";
 
 export const UPDATE_STATE_STDOUT_BYTES = 1024 * 1024;
 const RESULT_FILE_RECEIPT = '"o-update-state-result-file-v1"';

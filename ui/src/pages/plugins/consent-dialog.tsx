@@ -247,7 +247,7 @@ function renderPluginGrants(grants: PluginOperatorGrants, origin?: string): JSX.
 const SOURCE_KIND_LABELS = {
   bundled: "pluginsPage.included",
   "official-catalog": "pluginsPage.official",
-  clawhub: "pluginConsent.sourceClawHub",
+  aurohub: "pluginConsent.sourceAuroHub",
   npm: "pluginConsent.sourceNpm",
   git: "pluginConsent.sourceGit",
   path: "pluginConsent.sourcePath",

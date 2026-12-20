@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { monotonicNow } from "../shared/monotonic-time.js";
 import {
   ensureMeetingAudioBackend,

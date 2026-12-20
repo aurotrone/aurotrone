@@ -7,7 +7,7 @@ import {
   assertDirectoryIdentitySync as assertExactDirectoryIdentitySync,
   sameFileIdentity,
   type FileIdentityStat,
-} from "@o/fs-safe/advanced";
+} from "@aurotrone/fs-safe/advanced";
 import { loadSqliteVecExtension } from "../infra/database-engine/sqlite-vec.js";
 import {
   ensureDurableDirectory,

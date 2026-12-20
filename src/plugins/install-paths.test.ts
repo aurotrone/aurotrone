@@ -58,7 +58,7 @@ it("isolates concurrent operator roots from redirected state and restores them o
 });
 
 it("keeps generation project names compact for nested Windows runtime binaries", () => {
-  const packageName = "@o/codex";
+  const packageName = "@aurotrone/codex";
   const projectDir = resolvePluginNpmGenerationProjectDir({
     npmDir: String.raw`C:\Users\Administrator\.aurotrone\npm`,
     packageName,
@@ -73,7 +73,7 @@ it("keeps generation project names compact for nested Windows runtime binaries",
   const nestedCodexBinaryPath = path.win32.join(
     String.raw`C:\Users\Administrator\.aurotrone\npm\projects`,
     projectName,
-    "node_modules/@o/codex/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe",
+    "node_modules/@aurotrone/codex/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe",
   );
   expect(nestedCodexBinaryPath.length).toBeLessThan(260);
 });

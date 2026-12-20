@@ -1,13 +1,13 @@
-import { estimateBase64DecodedBytes } from "@o/media-core/base64";
+import { estimateBase64DecodedBytes } from "@aurotrone/media-core/base64";
 import {
   asOptionalObjectRecord,
   asOptionalRecord as readRecord,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
   readStringValue,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import { truncateUtf16Safe, tryParseJson } from "../utils.js";
 import { collectTextContentBlocks } from "./content-blocks.js";
 import { readNodePermissionError } from "./node-permission-error.js";

@@ -23,13 +23,13 @@ afterAll(cleanupPluginLoaderFixturesForTest);
 const hostVersion = "2026.11.5";
 
 it.each([
-  ["below-floor official runtime", "@o/codex", "2026.10.10", true],
-  ["matching below-floor official runtime", "@o/codex", "2026.11.1", false, "2026.11.1"],
-  ["older below-floor official runtime", "@o/codex", "2026.10.10", true, "2026.11.1"],
-  ["official runtime at the compatibility floor", "@o/codex", "2026.11.5-beta.1", false],
-  ["compatible official runtime older than the host", "@o/codex", "2026.11.5-beta.2", false],
-  ["matching official runtime", "@o/codex", hostVersion, false],
-  ["newer official runtime", "@o/codex", "2099.1.1", false],
+  ["below-floor official runtime", "@aurotrone/codex", "2026.10.10", true],
+  ["matching below-floor official runtime", "@aurotrone/codex", "2026.11.1", false, "2026.11.1"],
+  ["older below-floor official runtime", "@aurotrone/codex", "2026.10.10", true, "2026.11.1"],
+  ["official runtime at the compatibility floor", "@aurotrone/codex", "2026.11.5-beta.1", false],
+  ["compatible official runtime older than the host", "@aurotrone/codex", "2026.11.5-beta.2", false],
+  ["matching official runtime", "@aurotrone/codex", hostVersion, false],
+  ["newer official runtime", "@aurotrone/codex", "2099.1.1", false],
   ["independent runtime", "@example/codex", "2026.9.5", false],
 ] as const)(
   "admits %s according to its release owner",

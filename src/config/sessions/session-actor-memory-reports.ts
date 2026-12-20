@@ -1,5 +1,5 @@
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
-import { asOptionalRecord, isRecord } from "@o/normalization-core/record-coerce";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
+import { asOptionalRecord, isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { readSessionTranscriptRunId } from "../../sessions/transcript-events.js";
 import type { TranscriptAppendRefusal } from "./session-accessor.sqlite-contract.js";
 import { resolveSqliteSessionKey } from "./session-accessor.sqlite-scope-helpers.js";

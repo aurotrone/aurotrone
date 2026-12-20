@@ -4,17 +4,17 @@ import SwiftUI
 /// What Settings shows about this Mac's Aurotrone ID access. Display data only.
 enum OIDSettingsPresentation: Equatable {
     case signIn(removal: MacOIDRemoval?)
-    case remoteOwner(claw: String, needsSignIn: Bool)
+    case remoteOwner(auro: String, needsSignIn: Bool)
     /// Connected through another route (Tailscale, token, SSH); offer to switch.
-    case migrate(claw: String, route: String, address: String)
-    /// `needsSignIn`: without a node, the route re-reads the claw with the person's Discovery
+    case migrate(auro: String, route: String, address: String)
+    /// `needsSignIn`: without a node, the route re-reads the auro with the person's Discovery
     /// session, and that session has ended.
-    case owner(claw: String, device: String, runsTools: Bool, approvedWith: String, needsSignIn: Bool)
+    case owner(auro: String, device: String, runsTools: Bool, approvedWith: String, needsSignIn: Bool)
     /// A member device, added with an invite or from another of the member's devices: the owner's
     /// device actions (tools, removal, approvals) are not offered.
-    case member(claw: String, device: String, approvedWith: String, needsSignIn: Bool)
+    case member(auro: String, device: String, approvedWith: String, needsSignIn: Bool)
     /// A member request is waiting for an owner's approval.
-    case pendingJoin(claw: String)
+    case pendingJoin(auro: String)
 }
 
 /// Settings' owner of this Mac's Aurotrone ID device actions. Every write is signed with D in this
@@ -23,10 +23,10 @@ enum OIDSettingsPresentation: Equatable {
 @Observable
 final class OIDSettingsModel {
     enum Confirmation: Identifiable, Equatable {
-        case migrate(claw: String, route: String, address: String)
-        case stopTools(claw: String, device: String)
-        case startTools(claw: String, device: String)
-        case remove(claw: String, device: String)
+        case migrate(auro: String, route: String, address: String)
+        case stopTools(auro: String, device: String)
+        case startTools(auro: String, device: String)
+        case remove(auro: String, device: String)
 
         var id: String {
             switch self {
@@ -54,7 +54,7 @@ final class OIDSettingsModel {
 
     init(
         store: MacOIDDeviceStore = .shared,
-        completeJoin: @escaping (String) throws -> Void = { try MacOIDJoinCompletion.finish(claw: $0) })
+        completeJoin: @escaping (String) throws -> Void = { try MacOIDJoinCompletion.finish(auro: $0) })
     {
         self.store = store
         self.completeJoin = completeJoin
@@ -67,7 +67,7 @@ final class OIDSettingsModel {
                 enrolled, device: InstanceIdentity.displayName, needsSignIn: self.store.needsSignIn(enrolled))
         }
         if let join = self.store.pendingJoin() {
-            return .pendingJoin(claw: join.hostname)
+            return .pendingJoin(auro: join.hostname)
         }
         return Self.unenrolledPresentation(
             available: MacOIDConfiguration.current() != nil,
@@ -85,17 +85,17 @@ final class OIDSettingsModel {
     {
         if enrolled.memberRole != nil || enrolled.memberAccountID != nil {
             return .member(
-                claw: enrolled.hostname,
+                auro: enrolled.hostname,
                 device: device,
                 approvedWith: enrolled.approvedWith == .recoveryV2 ? (enrolled.memberRole ?? "Member").capitalized :
                     (enrolled.approvedWith == .invite ? "Added with an invite" : "Approved from your other device"),
                 needsSignIn: needsSignIn())
         }
         if enrolled.approvedWith == .recoveryV2 {
-            return .remoteOwner(claw: enrolled.hostname, needsSignIn: needsSignIn())
+            return .remoteOwner(auro: enrolled.hostname, needsSignIn: needsSignIn())
         }
         return .owner(
-            claw: enrolled.hostname,
+            auro: enrolled.hostname,
             device: device,
             runsTools: enrolled.nodeEnrollmentID != nil,
             approvedWith: enrolled.approvedWith == .recoveryKit
@@ -114,11 +114,11 @@ final class OIDSettingsModel {
         guard available else { return nil }
         guard mode == .remote else { return .signIn(removal: removal) }
         if transport == .ssh {
-            return .migrate(claw: target, route: "SSH", address: target)
+            return .migrate(auro: target, route: "SSH", address: target)
         }
         guard let host = URL(string: url)?.host else { return .signIn(removal: removal) }
         let route = host.hasSuffix(".ts.net") || host.hasPrefix("100.") ? "Tailscale" : "a Gateway token"
-        return .migrate(claw: host, route: route, address: host)
+        return .migrate(auro: host, route: route, address: host)
     }
 
     func confirm(_ confirmation: Confirmation) {
@@ -141,8 +141,8 @@ final class OIDSettingsModel {
         }
     }
 
-    /// Starts a new Discovery session for this device's route. It reads the claw only; admission
-    /// still comes from the claw's snapshot listing this Mac.
+    /// Starts a new Discovery session for this device's route. It reads the auro only; admission
+    /// still comes from the auro's snapshot listing this Mac.
     func signInAgain() {
         self.run { try await self.store.signInAgain() }
     }
@@ -156,7 +156,7 @@ final class OIDSettingsModel {
             do {
                 try await operation()
             } catch {
-                self.error = Self.message(error, claw: self.store.load()?.hostname)
+                self.error = Self.message(error, auro: self.store.load()?.hostname)
             }
             self.busy = false
             self.revision += 1
@@ -213,7 +213,7 @@ final class OIDSettingsModel {
             node: node,
             label: String(InstanceIdentity.displayName.prefix(64)),
             description: description)
-        // The node route re-verifies W_node in the claw's snapshot before it dials.
+        // The node route re-verifies W_node in the auro's snapshot before it dials.
         try await OIDNodeNativeTrustStore(
             databaseURL: self.store.databaseURL, enrollmentID: nodeID, assertCurrent: {})
             .adopt(from: device.deviceEnrollmentID, hostname: device.hostname, peerKey: node.peerKey)
@@ -272,13 +272,13 @@ final class OIDSettingsModel {
             throw refused
         } catch {
             // The Gateway closes this Mac's connection as part of applying the revocation, so the
-            // answer can be lost after it succeeded. Finish locally once the claw no longer lists it.
+            // answer can be lost after it succeeded. Finish locally once the auro no longer lists it.
             guard await self.removed(device) else { throw error }
         }
         await self.store.remove(device, origin: .here)
     }
 
-    /// Whether the claw's verified snapshot no longer lists this Mac's peer key.
+    /// Whether the auro's verified snapshot no longer lists this Mac's peer key.
     private func removed(_ device: MacOIDDevice) async -> Bool {
         guard let enrollment = self.store.operatorEnrollment(), enrollment.id == device.deviceEnrollmentID,
               let credential = try? await enrollment.credential()
@@ -294,15 +294,15 @@ final class OIDSettingsModel {
         }
     }
 
-    nonisolated static func message(_ error: Error, claw: String?) -> String? {
-        if let issue = MacOIDConnectionIssue(error, claw: claw ?? String(localized: "your claw")) {
+    nonisolated static func message(_ error: Error, auro: String?) -> String? {
+        if let issue = MacOIDConnectionIssue(error, auro: auro ?? String(localized: "your auro")) {
             return issue.message
         }
         switch error {
         case let refused as OIDOwnerDeviceActionError where refused.code == "seq_conflict":
-            return "The claw changed while this was saved. Try again."
+            return "The auro changed while this was saved. Try again."
         case is OIDOwnerDeviceActionError:
-            return "The claw refused the change. Check that this Mac is still your device."
+            return "The auro refused the change. Check that this Mac is still your device."
         case OIDNodeEnrollmentError.rollback:
             return "This route does not follow your saved route. Import any missing signed routes in order."
         case OIDNodeEnrollmentError.badSignature, OIDNodeEnrollmentError.rootMismatch:
@@ -310,7 +310,7 @@ final class OIDSettingsModel {
         case MacOIDSignInError.cancelled, MacOIDSignInAgainError.differentAccount:
             return MacOIDConnectionIssue.signInFailure(error)
         default:
-            return "Couldn’t reach your claw. Check that it’s online, then try again."
+            return "Couldn’t reach your auro. Check that it’s online, then try again."
         }
     }
 }
@@ -330,16 +330,16 @@ struct OIDSettingsSection: View {
                 HStack {
                     self.header(
                         "Sign in with Aurotrone ID",
-                        detail: "Reach your claw from anywhere with your own approval, no VPN or shared token.",
+                        detail: "Reach your auro from anywhere with your own approval, no VPN or shared token.",
                         icon: "person.crop.circle")
                     Spacer()
                     Button("Sign in…") { MacOIDSignInPresenter.shared.present() }
                 }
-            case let .migrate(claw, route, address):
+            case let .migrate(auro, route, address):
                 self.header(
                     "Sign in with Aurotrone ID",
                     detail: """
-                    This Mac reaches \(claw) over \(route). Switch this connection to Aurotrone ID to connect \
+                    This Mac reaches \(auro) over \(route). Switch this connection to Aurotrone ID to connect \
                     from anywhere with your own approval, without a VPN or shared token. \(route) itself \
                     keeps running.
                     """,
@@ -347,14 +347,14 @@ struct OIDSettingsSection: View {
                 HStack {
                     Spacer()
                     Button("Sign in and switch…") {
-                        self.model.confirmation = .migrate(claw: claw, route: route, address: address)
+                        self.model.confirmation = .migrate(auro: auro, route: route, address: address)
                     }
                     .buttonStyle(.borderedProminent)
                 }
-            case let .remoteOwner(claw, needsSignIn):
+            case let .remoteOwner(auro, needsSignIn):
                 self.header(
-                    "Your device on \(claw)",
-                    detail: self.model.runsTools ? "This Mac runs tools for your claw." :
+                    "Your device on \(auro)",
+                    detail: self.model.runsTools ? "This Mac runs tools for your auro." :
                         "Chat and dashboard access only. This Mac doesn’t run tools.",
                     icon: "checkmark.seal.fill")
                 Group {
@@ -365,25 +365,25 @@ struct OIDSettingsSection: View {
                         Button("Cancel request") { self.model.cancelTools() }
                     } else if self.model.runsTools {
                         Button("Stop using this Mac for tools…") {
-                            self.model.confirmation = .stopTools(claw: claw, device: InstanceIdentity.displayName)
+                            self.model.confirmation = .stopTools(auro: auro, device: InstanceIdentity.displayName)
                         }
                     } else {
                         Button("Use this Mac for tools…") {
-                            self.model.confirmation = .startTools(claw: claw, device: InstanceIdentity.displayName)
+                            self.model.confirmation = .startTools(auro: auro, device: InstanceIdentity.displayName)
                         }
                     }
                 }.disabled(self.model.busy)
                 Button("Open Dashboard") { self.model.retryPrimarySelection() }.disabled(self.model.busy)
-                if needsSignIn { self.signInAgain(claw) }
-            case let .owner(claw, device, runsTools, approvedWith, needsSignIn):
+                if needsSignIn { self.signInAgain(auro) }
+            case let .owner(auro, device, runsTools, approvedWith, needsSignIn):
                 self.header(
-                    "\(device) · Your device on \(claw)",
+                    "\(device) · Your device on \(auro)",
                     detail: "Full access, like your browser. \(approvedWith).",
                     icon: "checkmark.seal.fill")
                 LabeledContent {
                     Text(runsTools ? "On" : "Off").foregroundStyle(.secondary)
                 } label: {
-                    self.plain("Runs tools for \(claw)")
+                    self.plain("Runs tools for \(auro)")
                 }
                 Text(runsTools
                     ? """
@@ -395,24 +395,24 @@ struct OIDSettingsSection: View {
                 HStack {
                     if runsTools {
                         Button("Stop using this Mac for tools…") {
-                            self.model.confirmation = .stopTools(claw: claw, device: device)
+                            self.model.confirmation = .stopTools(auro: auro, device: device)
                         }
                     } else {
                         Button("Use this Mac for tools…") {
-                            self.model.confirmation = .startTools(claw: claw, device: device)
+                            self.model.confirmation = .startTools(auro: auro, device: device)
                         }
                     }
                     Button("Open Dashboard") { self.model.retryPrimarySelection() }.disabled(self.model.busy)
                     Spacer()
                     Button("Remove this Mac…", role: .destructive) {
-                        self.model.confirmation = .remove(claw: claw, device: device)
+                        self.model.confirmation = .remove(auro: auro, device: device)
                     }
                 }
                 .disabled(self.model.busy)
-                if needsSignIn { self.signInAgain(claw) }
-            case let .member(claw, device, approvedWith, needsSignIn):
+                if needsSignIn { self.signInAgain(auro) }
+            case let .member(auro, device, approvedWith, needsSignIn):
                 self.header(
-                    "\(device) · Member of \(claw)",
+                    "\(device) · Member of \(auro)",
                     detail: "\(approvedWith). Chat and the dashboard.",
                     icon: "person.crop.circle.badge.checkmark")
                 Text("Your assistant can’t use this Mac’s commands, screen or camera.")
@@ -425,11 +425,11 @@ struct OIDSettingsSection: View {
                     Spacer()
                     Button("Open Dashboard") { self.model.retryPrimarySelection() }.disabled(self.model.busy)
                 }
-                if needsSignIn { self.signInAgain(claw) }
-            case let .pendingJoin(claw):
+                if needsSignIn { self.signInAgain(auro) }
+            case let .pendingJoin(auro):
                 HStack {
                     self.header(
-                        "Waiting to join \(claw)",
+                        "Waiting to join \(auro)",
                         detail: "An owner needs to approve this Mac. Open the request to check or cancel it.",
                         icon: "hourglass")
                     Spacer()
@@ -445,14 +445,14 @@ struct OIDSettingsSection: View {
         }
     }
 
-    /// Runtime text built from claw and device names (rendered as given).
+    /// Runtime text built from auro and device names (rendered as given).
     private func plain(_ text: String) -> Text {
         Text(text)
     }
 
-    private func signInAgain(_ claw: String) -> some View {
+    private func signInAgain(_ auro: String) -> some View {
         HStack {
-            self.plain("Sign in to Aurotrone ID again to keep reaching \(claw) from this Mac.")
+            self.plain("Sign in to Aurotrone ID again to keep reaching \(auro) from this Mac.")
                 .font(.callout).foregroundStyle(.secondary)
             Spacer()
             Button("Sign in again…") { self.model.signInAgain() }.disabled(self.model.busy)
@@ -480,12 +480,12 @@ struct OIDConfirmationSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             switch self.kind {
-            case let .migrate(claw, route, address):
-                self.title("Switch \(claw) to Aurotrone ID?")
+            case let .migrate(auro, route, address):
+                self.title("Switch \(auro) to Aurotrone ID?")
                 Text("You’ll sign in and approve this Mac as your device. When it’s approved:")
                     .foregroundStyle(.secondary)
                 self.bullet(
-                    "This Mac’s connection to \(claw) over \(route) (\(address)) is replaced by Aurotrone ID.",
+                    "This Mac’s connection to \(auro) over \(route) (\(address)) is replaced by Aurotrone ID.",
                     icon: "arrow.triangle.2.circlepath")
                 self.bullet(
                     """
@@ -506,10 +506,10 @@ struct OIDConfirmationSheet: View {
                     "To go back, use Change connection… and set up \(route) again with a new setup code.",
                     icon: "arrow.uturn.backward.circle")
                 self.buttons(cancel: "Not now", confirm: "Sign in and switch", destructive: false)
-            case let .stopTools(claw, device):
+            case let .stopTools(auro, device):
                 self.title("Stop using \(device) for tools?")
                 self.detail("""
-                Your assistant on \(claw) can no longer run commands or use the screen, camera or \
+                Your assistant on \(auro) can no longer run commands or use the screen, camera or \
                 notifications on this Mac. Running tool calls stop.
                 """)
                 self.bullet(
@@ -517,16 +517,16 @@ struct OIDConfirmationSheet: View {
                     icon: "checkmark.circle")
                 self.bullet("You can turn it back on here.", icon: "arrow.uturn.backward.circle")
                 self.buttons(cancel: "Cancel", confirm: "Stop using for tools", destructive: true)
-            case let .startTools(claw, device):
+            case let .startTools(auro, device):
                 self.title("Use \(device) for tools?")
                 self.detail("""
-                Your assistant on \(claw) can run commands and use the screen, camera and notifications \
+                Your assistant on \(auro) can run commands and use the screen, camera and notifications \
                 on this Mac, within the permissions you grant.
                 """)
                 self.buttons(cancel: "Cancel", confirm: "Use for tools", destructive: false)
-            case let .remove(claw, device):
-                self.title("Remove \(device) from \(claw)?")
-                self.detail("This Mac loses all access to \(claw) now: chat, dashboard and tools.")
+            case let .remove(auro, device):
+                self.title("Remove \(device) from \(auro)?")
+                self.detail("This Mac loses all access to \(auro) now: chat, dashboard and tools.")
                 self.bullet("Devices this Mac approved lose access too.", icon: "exclamationmark.triangle")
                 self.bullet(
                     "To use it again, sign in and approve it from another device or with your recovery kit.",

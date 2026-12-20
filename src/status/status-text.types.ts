@@ -1,4 +1,4 @@
-import type { FastMode } from "@o/normalization-core/string-coerce";
+import type { FastMode } from "@aurotrone/normalization-core/string-coerce";
 import type { MediaUnderstandingDecision } from "../../packages/media-understanding-common/src/types.js";
 import type {
   ElevatedLevel,

@@ -1,5 +1,5 @@
-import type { ProviderModelRef as AgentRunTerminalModelRef } from "@o/model-catalog-core/model-catalog-refs";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import type { ProviderModelRef as AgentRunTerminalModelRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { redactSensitiveText } from "../logging/redact.js";
 
 const AGENT_RUN_ROUTE_CHANGE_MAX_CHARS = 320;

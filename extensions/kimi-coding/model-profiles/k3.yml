@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: kimi-k3
   sources:
-    - uri: https://github.com/o/o/blob/0aaab52dd90e5eae107dd292978b06cff787e780/extensions/kimi-coding/o.plugin.json
+    - uri: https://github.com/aurotrone/aurotrone/blob/0aaab52dd90e5eae107dd292978b06cff787e780/extensions/kimi-coding/o.plugin.json
       revision: 0aaab52dd90e5eae107dd292978b06cff787e780
 extends: o/base
 appliesTo:

@@ -1,5 +1,5 @@
-import { resolveCompletionTokenReservation } from "@o/ai/transports";
-import type { SimpleStreamOptions } from "@o/llm-core";
+import { resolveCompletionTokenReservation } from "@aurotrone/ai/transports";
+import type { SimpleStreamOptions } from "@aurotrone/llm-core";
 import { parseCompactionDetails } from "../../../packages/agent-core/src/harness/compaction/compaction-details.js";
 import { compactionSummaryMaxTokens } from "../../../packages/agent-core/src/harness/compaction/summary-checkpoint-prompt.js";
 import { resolveAgentReasoningOption } from "../../../packages/agent-core/src/reasoning.js";

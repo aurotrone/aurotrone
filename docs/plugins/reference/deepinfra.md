@@ -14,8 +14,8 @@ Adds DeepInfra model provider support to O.
 
 ## Distribution
 
-- Package: `@o/deepinfra-provider`
-- Install route: npm or ClawHub: `@o/deepinfra-provider`
+- Package: `@aurotrone/deepinfra-provider`
+- Install route: npm or AuroHub: `@aurotrone/deepinfra-provider`
 
 ## Surface
 

@@ -597,7 +597,7 @@ if [ -n "${AUROTRONE_NPM_TELEGRAM_UPGRADE_CANDIDATE:-}" ]; then
 fi
 
 if [ -n "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ]; then
-  AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_REQUIRED_PACKAGES_JSON='["@o/codex"]' \
+  AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_REQUIRED_PACKAGES_JSON='["@aurotrone/codex"]' \
     o_prepublish_plugin_registry_start \
     "$AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR" \
     "${AUROTRONE_DOCKER_E2E_SELECTED_SHA:?missing selected SHA}" \
@@ -622,10 +622,10 @@ if [ "${AUROTRONE_NPM_TELEGRAM_SKIP_HOTPATH:-0}" != "1" ]; then
   plugin_install_help="$(o_e2e_run_command "$sut_command" plugins install --help)"
   fixture_consent="$(printf '%s' "$plugin_install_help" | node scripts/e2e/lib/package-compat.mjs fixture-consent)"
   if [ -n "$fixture_consent" ]; then
-    codex_install_args=("@o/codex")
+    codex_install_args=("@aurotrone/codex")
     if [ -n "${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_DIR:-}" ]; then
-      # A mounted candidate must use its sealed npm companion, not a published ClawHub fallback.
-      codex_install_args=("npm:@o/codex@${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_CANDIDATE_VERSION:?missing candidate version}" --pin)
+      # A mounted candidate must use its sealed npm companion, not a published AuroHub fallback.
+      codex_install_args=("npm:@aurotrone/codex@${AUROTRONE_PREPUBLISH_PLUGIN_REGISTRY_CANDIDATE_VERSION:?missing candidate version}" --pin)
     fi
     o_e2e_fixture_plugin_command "$sut_command" -- plugins install "${codex_install_args[@]}" \
       >/tmp/o-npm-telegram-codex-install.log 2>&1 </dev/null

@@ -7,7 +7,7 @@ public enum OIDNodeStateSchema {
     private static let legacyTableSQL = """
     CREATE TABLE o_id_node_targets (
       hostname TEXT NOT NULL PRIMARY KEY,
-      claw_id TEXT NOT NULL,
+      auro_id TEXT NOT NULL,
       root_fingerprint TEXT NOT NULL,
       binding_sequence INTEGER NOT NULL,
       snapshot_sequence INTEGER NOT NULL,

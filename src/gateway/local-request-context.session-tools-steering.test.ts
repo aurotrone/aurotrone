@@ -1,5 +1,5 @@
 import { setImmediate } from "node:timers/promises";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   clearTestEmbeddedRun,

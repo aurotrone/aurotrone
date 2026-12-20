@@ -4,9 +4,9 @@ import ai.o.app.chat.ChatReactionSummary
 import ai.o.app.chat.isReactionEmoji
 import ai.o.app.i18n.nativeStringResource
 import ai.o.app.ui.AppModalBottomSheet
-import ai.o.app.ui.design.ClawIconButton
-import ai.o.app.ui.design.ClawPill
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroIconButton
+import ai.o.app.ui.design.AuroPill
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,7 +69,7 @@ internal fun ChatMessageReactions(
       val reactorNames = if (names.size > 3) nativeStringResource("\$names and \$count others", shown, names.size - 3) else shown
       val reactors = nativeStringResource("\$names reacted with \$emoji", reactorNames, reaction.emoji)
       val description = nativeStringResource("\$emoji \$count. \$reactors", reaction.emoji, reaction.count, reactors)
-      ClawPill(
+      AuroPill(
         text = nativeStringResource("\$emoji \$count", reaction.emoji, reaction.count),
         selected = own,
         modifier =
@@ -81,7 +81,7 @@ internal fun ChatMessageReactions(
       )
     }
     onAddReaction?.let {
-      ClawIconButton(Icons.Default.AddReaction, nativeStringResource("Add reaction"), it)
+      AuroIconButton(Icons.Default.AddReaction, nativeStringResource("Add reaction"), it)
     }
   }
 }
@@ -112,8 +112,8 @@ internal fun ChatReactionPicker(
   AppModalBottomSheet(
     onDismissRequest = onDismiss,
     sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    containerColor = ClawTheme.colors.surface,
-    contentColor = ClawTheme.colors.text,
+    containerColor = AuroTheme.colors.surface,
+    contentColor = AuroTheme.colors.text,
   ) {
     Column(
       modifier =
@@ -124,7 +124,7 @@ internal fun ChatReactionPicker(
           .padding(bottom = 24.dp),
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-      Text(if (custom) nativeStringResource("Add reaction") else nativeStringResource("Quick reactions"), style = ClawTheme.type.title)
+      Text(if (custom) nativeStringResource("Add reaction") else nativeStringResource("Quick reactions"), style = AuroTheme.type.title)
       if (custom) {
         TextButton(onClick = {
           custom = false
@@ -158,8 +158,8 @@ internal fun ChatReactionPicker(
               onClick = { select(emoji) },
               modifier = Modifier.size(48.dp).semantics { selected = own },
               shape = CircleShape,
-              color = if (own) ClawTheme.colors.accentSoft else ClawTheme.colors.surfaceRaised,
-              border = BorderStroke(1.dp, if (own) ClawTheme.colors.accent else ClawTheme.colors.border),
+              color = if (own) AuroTheme.colors.accentSoft else AuroTheme.colors.surfaceRaised,
+              border = BorderStroke(1.dp, if (own) AuroTheme.colors.accent else AuroTheme.colors.border),
             ) {
               Box(contentAlignment = Alignment.Center) { Text(emoji, fontSize = 26.sp) }
             }

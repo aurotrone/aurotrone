@@ -49,7 +49,7 @@ function record(
 function index(rootDir: string, plugins: InstalledPluginIndexRecord[]): InstalledPluginIndex {
   return createIndexFixture({
     installRecords: {
-      pack: { source: "npm", installPath: rootDir, spec: "@o/pack@latest" },
+      pack: { source: "npm", installPath: rootDir, spec: "@aurotrone/pack@latest" },
     },
     plugins,
   });
@@ -200,7 +200,7 @@ describe("plugin package update policy reconciliation", () => {
     const before: InstalledPluginIndex = {
       ...index(rootDir, [record("qqbot", rootDir, { channels: ["qqbot"] }, "qqbot")]),
       installRecords: {
-        qqbot: { source: "npm", installPath: rootDir, spec: "@o/qqbot@1.9.0" },
+        qqbot: { source: "npm", installPath: rootDir, spec: "@aurotrone/qqbot@1.9.0" },
         "o-qqbot": {
           source: "npm",
           installPath: `${rootDir}-canonical`,

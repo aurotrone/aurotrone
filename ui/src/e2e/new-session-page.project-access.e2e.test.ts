@@ -121,8 +121,8 @@ suite.define(() => {
 
       await trigger.click();
       const search = page.getByPlaceholder("Search projects or paste a Git URL");
-      await search.fill("https://github.com/o/oorg.git");
-      const clone = page.getByText("https://github.com/o/oorg.git", { exact: true });
+      await search.fill("https://github.com/aurotrone/aurotroneorg.git");
+      const clone = page.getByText("https://github.com/aurotrone/aurotroneorg.git", { exact: true });
       await expect.poll(() => clone.count()).toBe(role === "guest" ? 0 : 1);
       await captureProjectUiProof(suite, page, `project-access-${role}-paste-url.png`);
     },

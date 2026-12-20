@@ -1,5 +1,5 @@
-import { ErrorCodes, GatewayProtocolRequestError } from "@o/gateway-client/browser";
-import { readCronJobNotFoundError } from "@o/gateway-protocol/gateway-error-details";
+import { ErrorCodes, GatewayProtocolRequestError } from "@aurotrone/gateway-client/browser";
+import { readCronJobNotFoundError } from "@aurotrone/gateway-protocol/gateway-error-details";
 import { createDeferredCore, type Deferred } from "../../../../src/shared/deferred.js";
 import { resolveGatewayErrorDetailCode, type GatewayBrowserClient } from "../../api/gateway.ts";
 import type {

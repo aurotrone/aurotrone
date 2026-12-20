@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionProjectionEntry } from "../../packages/gateway-client/src/session-projection.js";
 
 export const PRIVATE_COMMAND_DISPLAY_FIELD = "oPrivateCommand";

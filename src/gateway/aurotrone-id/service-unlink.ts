@@ -25,7 +25,7 @@ export type UnlinkResult<Removal = unknown> = {
 const refusal = (code: string, detail: string): AuthorityRefusal => ({ ok: false, code, detail });
 
 const localOnly = () =>
-  refusal("not_local_operator", "Unlink only works on the computer that runs this claw");
+  refusal("not_local_operator", "Unlink only works on the computer that runs this auro");
 
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -40,7 +40,7 @@ export function createServiceUnlink<Removal>(deps: {
 }) {
   let sender: ReturnType<typeof createPendingUnlinkSender> | undefined;
 
-  const sendPending = async (flushed?: SignedStatement<"ClawUnlink">) => {
+  const sendPending = async (flushed?: SignedStatement<"AuroUnlink">) => {
     const owner = await deps.getAuthority();
     if (!deps.enabled() || (!sender && !owner.current()?.pending_unlinks?.length)) {
       return;
@@ -79,24 +79,24 @@ export function createServiceUnlink<Removal>(deps: {
 
     run: async (
       channel: Channel | undefined,
-      clawId: unknown,
+      auroId: unknown,
     ): Promise<UnlinkResult<Removal> | AuthorityRefusal> => {
       if (channel !== "local_operator") {
         return localOnly();
       }
-      if (typeof clawId !== "string" || !/^[0-9a-f]{32}$/.test(clawId)) {
-        return refusal("malformed", "clawId from the unlink warning is required");
+      if (typeof auroId !== "string" || !/^[0-9a-f]{32}$/.test(auroId)) {
+        return refusal("malformed", "auroId from the unlink warning is required");
       }
       const owner = await deps.getAuthority();
       const key = await deps.gatewayKey.tryLoad();
       if (!key.ok) {
         return refusal(
           "keys_refused",
-          `this computer's Gateway key can't sign for the claw (${key.refused.reason})`,
+          `this computer's Gateway key can't sign for the auro (${key.refused.reason})`,
         );
       }
       const discoveryUrl = deps.getConfig()?.discoveryUrl;
-      const result = await owner.commitUnlink(channel, clawId, key.signer, key.pub, discoveryUrl);
+      const result = await owner.commitUnlink(channel, auroId, key.signer, key.pub, discoveryUrl);
       if (!result.ok) {
         return result;
       }

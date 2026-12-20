@@ -524,7 +524,7 @@ function buildSearchSessionListCases(
 
 function buildActivitySessionRows(baseTime: number) {
   const owners = {
-    molty: { type: "agent", id: "profile-molty", label: "Molty" },
+    auro: { type: "agent", id: "profile-auro", label: "Auro" },
     riley: { type: "human", id: "presence-riley", label: "Riley" },
     colin: { type: "human", id: "presence-colin", label: "Colin" },
     patrick: {
@@ -538,17 +538,17 @@ function buildActivitySessionRows(baseTime: number) {
   const day = 24 * hour;
   const fixtures = [
     ["release-check", "Release readiness check", owners.riley, 5 * 60_000],
-    ["api-notes", "Gateway API notes", owners.molty, 20 * 60_000],
+    ["api-notes", "Gateway API notes", owners.auro, 20 * 60_000],
     ["design-review", "Activity feed design review", owners.colin, hour],
     ["archive-audit", "Archive retention audit", owners.unresolved, 3 * hour],
     ["support-handoff", "Support handoff", owners.patrick, 6 * hour],
     ["mobile-smoke", "Mobile layout smoke test", owners.riley, 18 * hour],
-    ["provider-matrix", "Provider matrix cleanup", owners.molty, 30 * hour],
+    ["provider-matrix", "Provider matrix cleanup", owners.auro, 30 * hour],
     ["docs-pass", "Operator docs pass", owners.colin, 2 * day],
     ["queue-review", "Queue behavior review", owners.patrick, 2.5 * day],
     ["identity-trace", "Identity trace", owners.unresolved, 3 * day],
     ["channel-followup", "Channel delivery follow-up", owners.riley, 4 * day],
-    ["tooling-refresh", "Tooling refresh", owners.molty, 5 * day],
+    ["tooling-refresh", "Tooling refresh", owners.auro, 5 * day],
     ["fixture-polish", "Mock fixture polish", owners.colin, 6 * day],
     ["weekly-summary", "Weekly activity summary", owners.patrick, 6.5 * day],
   ] as const;
@@ -1556,7 +1556,7 @@ async function createChatPickerScenario(
   const rosterAgents = [
     {
       id: "main",
-      name: "Molty",
+      name: "Auro",
       theme: "Your everyday coordinator",
       emoji: "🦞",
       avatar: syntheticAvatar("coral"),
@@ -1983,7 +1983,7 @@ async function createChatPickerScenario(
           ...workboardMocks.cardSessions,
         ]
       : []),
-    sessionRow("agent:main:main", "Molty", rosterTime - 1_000, {
+    sessionRow("agent:main:main", "Auro", rosterTime - 1_000, {
       agentId: "main",
       visibility: "shared",
       sharingRole: "owner",
@@ -2060,7 +2060,7 @@ async function createChatPickerScenario(
       {
         category: "Research",
         createdActor: MOCK_ACTOR_MIRA,
-        execCwd: "/Users/demo/Projects/clawdbot",
+        execCwd: "/Users/demo/Projects/aurotrone",
         owner: { actor: MOCK_ACTOR_MIRA },
       },
     ),
@@ -2133,11 +2133,11 @@ async function createChatPickerScenario(
         repoRoot: "~/Projects/o",
       },
     }),
-    sessionRow("agent:main:clawdbot-vite", "Vite upgrade spike", baseTime - 160_000, {
+    sessionRow("agent:main:aurotrone-vite", "Vite upgrade spike", baseTime - 160_000, {
       worktree: {
-        id: "wt-clawdbot-vite",
+        id: "wt-aurotrone-vite",
         branch: "o/vite-upgrade",
-        repoRoot: "~/Projects/clawdbot",
+        repoRoot: "~/Projects/aurotrone",
       },
     }),
     sessionRow("agent:main:project-grouping", "Sidebar project grouping", baseTime - 170_000, {
@@ -2363,7 +2363,7 @@ async function createChatPickerScenario(
   } satisfies SystemChangesListResult;
   const scenario: NativeControlUiMockGatewayScenario = {
     assistantAgentId: "main",
-    assistantName: "Molty",
+    assistantName: "Auro",
     defaultAgentId: "main",
     gatewayBootId: "mock-gateway-boot-1",
     serverBuildId: "mock",
@@ -2661,7 +2661,7 @@ async function createChatPickerScenario(
           directoryListCase("/Users/demo/Projects/o", ["ui", "src", "docs", "packages"]),
           directoryListCase("/Users/demo/Projects", [
             "aurotrone",
-            "clawdbot",
+            "aurotrone",
             "sweetistics",
             "Peekaboo",
           ]),
@@ -2670,8 +2670,8 @@ async function createChatPickerScenario(
       },
       "worktrees.branches": {
         cases: [
-          { repoRoot: "/Users/demo/Projects/o", branch: "steipete/place-picker" },
-          { repoRoot: "/Users/demo/Projects/clawdbot", branch: "steipete/storage-selector-design" },
+          { repoRoot: "/Users/demo/Projects/o", branch: "aarav/place-picker" },
+          { repoRoot: "/Users/demo/Projects/aurotrone", branch: "aarav/storage-selector-design" },
         ].map(({ repoRoot: repositoryRoot, branch }) => ({
           match: { repoRoot: repositoryRoot },
           response: {

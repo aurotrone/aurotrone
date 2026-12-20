@@ -1,4 +1,4 @@
-import { asPositiveSafeInteger } from "@o/normalization-core/number-coercion";
+import { asPositiveSafeInteger } from "@aurotrone/normalization-core/number-coercion";
 import type { OConfig } from "../../config/types.o.js";
 import type { Model } from "../../llm/types.js";
 import { resolveModelCostConfig } from "../../model-catalog/usage-pricing.js";

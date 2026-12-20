@@ -204,7 +204,7 @@ export function sanitizeDiagnosticProfileFrame(
         frame.functionName,
       ));
   const attribution =
-    url?.startsWith("node_modules/") && !(url.startsWith("node_modules/@o/") && safeName)
+    url?.startsWith("node_modules/") && !(url.startsWith("node_modules/@aurotrone/") && safeName)
       ? `[dep:${url.slice(13)}]`
       : frame.scriptId === "0" && frame.url === "" && frame.lineNumber < 0 && !engine
         ? "[native]"

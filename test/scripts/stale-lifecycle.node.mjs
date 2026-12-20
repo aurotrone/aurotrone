@@ -384,10 +384,10 @@ describe("Barnacle unified lifecycle", () => {
   for (const label of [
     "enhancement",
     "pinned",
-    "clawsweeper:queueable-fix",
+    "aurosweeper:queueable-fix",
     "no-stale",
     "impact:security",
-    "clawsweeper:needs-security-review",
+    "aurosweeper:needs-security-review",
   ]) {
     for (const kind of ["issue", "pull-request"]) {
       it(`preserves the literal ${kind} label contract: ${label}`, async () => {
@@ -405,7 +405,7 @@ describe("Barnacle unified lifecycle", () => {
     }
   }
 
-  for (const label of ["clawsweeper:source-repro", "clawsweeper:fix-shape-clear"]) {
+  for (const label of ["aurosweeper:source-repro", "aurosweeper:fix-shape-clear"]) {
     for (const [kind, inactiveDays, graceDays] of [
       ["issue", 7, 7],
       ["bug", 30, 14],
@@ -439,7 +439,7 @@ describe("Barnacle unified lifecycle", () => {
         assert.deepEqual(h.writes, ["warning", "label"]);
         clock = NOW + graceDays * day - 1;
         h.state.pr.updated_at = new Date(clock).toISOString();
-        const reviewer = { id: 274271284, type: "Bot", login: "clawsweeper[bot]" };
+        const reviewer = { id: 274271284, type: "Bot", login: "aurosweeper[bot]" };
         h.state.comments.push(
           comment(9000, "Automated review refreshed", h.state.pr.updated_at, reviewer),
         );
@@ -606,7 +606,7 @@ describe("Barnacle unified lifecycle", () => {
         const receipt = h.state.comments[0];
         if (mutation.startsWith("legacy-support-")) {
           receipt.body =
-            "Please use [our support server](https://discord.gg/clawd) and ask in #help or #users-helping-users to resolve this, or follow the stuck FAQ at https://docs.o.ai/help/faq-first-run#i-am-stuck-fastest-way-to-get-unstuck.\n\n" +
+            "Please use [our support server](https://discord.gg/aurod) and ask in #help or #users-helping-users to resolve this, or follow the stuck FAQ at https://docs.o.ai/help/faq-first-run#i-am-stuck-fastest-way-to-get-unstuck.\n\n" +
             "<!-- barnacle-response:v1 item=10 kind=issue head=none episode=initial rule=c889f01529d282b2a0193e96488bb308b182f0279d12720bdc45d2306010bdc7 -->\n";
         }
         if (mutation === "missing") {
@@ -945,7 +945,7 @@ describe("Barnacle unified lifecycle", () => {
     BOUNDARY_LABEL,
     "security",
     "impact:security",
-    "clawsweeper:needs-security-review",
+    "aurosweeper:needs-security-review",
   ]) {
     for (const kind of ["issue", "pull-request"]) {
       it(`fresh ${kind} ${label} suppresses every Barnacle effect despite stale payload`, async () => {
@@ -1407,7 +1407,7 @@ describe("Barnacle PR inactivity", () => {
     assert.deepEqual(h.writes, ["close-comment", "close"]);
     assert.equal(
       h.state.comments.at(-1)?.body,
-      "Closing due to inactivity.\nIf you believe this PR should be revived, post in #clawtributors on Discord to talk to a maintainer.\nThat channel is the escape hatch for high-quality PRs that get auto-closed.\n",
+      "Closing due to inactivity.\nIf you believe this PR should be revived, post in #aurotributors on Discord to talk to a maintainer.\nThat channel is the escape hatch for high-quality PRs that get auto-closed.\n",
     );
   });
 
@@ -1835,7 +1835,7 @@ describe("Barnacle PR inactivity", () => {
     const review = {
       ...comment(
         8,
-        `<!-- clawsweeper-verdict:needs-human item=10 sha=${HEAD} -->\n<!-- clawsweeper-review-state:blocked item=10 sha=${HEAD} -->`,
+        `<!-- aurosweeper-verdict:needs-human item=10 sha=${HEAD} -->\n<!-- aurosweeper-review-state:blocked item=10 sha=${HEAD} -->`,
         OLD,
         { id: 274271284, type: "Bot", login: "reviewer" },
       ),
@@ -1843,7 +1843,7 @@ describe("Barnacle PR inactivity", () => {
     };
     seed.comments.push(review);
     assert.equal(evaluateItem(seed, NOW).action, "close");
-    review.body += `\n<!-- clawsweeper-security:security-sensitive item=10 sha=${HEAD} confidence=high -->`;
+    review.body += `\n<!-- aurosweeper-security:security-sensitive item=10 sha=${HEAD} confidence=high -->`;
     assert.equal(evaluateItem(seed, NOW).reason, "security-review-required");
     review.body = review.body.replace(
       `security-sensitive item=10 sha=${HEAD}`,
@@ -1852,7 +1852,7 @@ describe("Barnacle PR inactivity", () => {
     assert.equal(evaluateItem(seed, NOW).reason, "unknown-security-head");
     review.body = review.body.replace("security-sensitive item=10", "security-sensitive item=11");
     assert.equal(evaluateItem(seed, NOW).action, "close");
-    review.body = "<!-- clawsweeper-security:security-sensitive -->";
+    review.body = "<!-- aurosweeper-security:security-sensitive -->";
     assert.equal(evaluateItem(seed, NOW).reason, "unknown-security-marker");
   });
 
@@ -2290,7 +2290,7 @@ describe("Barnacle PR inactivity", () => {
   it("does not classify a User as automation from its login", () => {
     const seed = snapshot();
     seed.comments.push(
-      comment(2, "response", RECENT, { id: 999, type: "User", login: "clawsweeper" }),
+      comment(2, "response", RECENT, { id: 999, type: "User", login: "aurosweeper" }),
     );
     assert.equal(evaluateItem(seed, NOW).action, "unmark");
   });

@@ -12,7 +12,7 @@ Aurotrone provides `pixverse` as an official external plugin for hosted PixVerse
 | Property           | Value                                                                |
 | ------------------ | -------------------------------------------------------------------- |
 | Provider id        | `pixverse`                                                           |
-| Plugin package     | `@o/pixverse-provider`                                        |
+| Plugin package     | `@aurotrone/pixverse-provider`                                        |
 | Auth env var       | `PIXVERSE_API_KEY`                                                   |
 | Onboarding flag    | `--auth-choice pixverse-api-key`                                     |
 | Direct CLI flag    | `--pixverse-api-key <key>`                                           |
@@ -25,7 +25,7 @@ Aurotrone provides `pixverse` as an official external plugin for hosted PixVerse
 <Steps>
   <Step title="Install the plugin">
     ```bash
-    aurotrone plugins install @o/pixverse-provider
+    aurotrone plugins install @aurotrone/pixverse-provider
     ```
 
     Installation applies to a running Gateway automatically; otherwise it takes effect

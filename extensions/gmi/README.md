@@ -6,7 +6,7 @@ OpenAI-compatible API.
 Install from Aurotrone:
 
 ```bash
-aurotrone plugins install @o/gmi-provider
+aurotrone plugins install @aurotrone/gmi-provider
 aurotrone gateway restart
 ```
 

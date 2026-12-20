@@ -1,5 +1,5 @@
 import { setTimeout as sleep } from "node:timers/promises";
-import type { MatrixVerificationSummary } from "@o/matrix/test-api.js";
+import type { MatrixVerificationSummary } from "@aurotrone/matrix/test-api.js";
 import { createDeferred } from "o/plugin-sdk/extension-shared";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {

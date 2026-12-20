@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeAgentId } from "@o/normalization-core/agent-id";
+import { normalizeAgentId } from "@aurotrone/normalization-core/agent-id";
 import { z } from "zod";
 import { isAvatarWorkspacePath } from "../shared/avatar-policy.js";
 import { sha256Hex } from "./crypto-digest.js";

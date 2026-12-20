@@ -554,7 +554,7 @@ defineDiscordVoiceTests(
       expect(commandArgs?.extraSystemPrompt).toContain("Use short voice replies.");
       expect(commandArgs?.extraSystemPrompt).toContain('display_name="Peter"');
       expect(commandArgs?.extraSystemPrompt).toContain('display_name="Sam"');
-      expect(commandArgs?.extraSystemPrompt).not.toContain("Molty");
+      expect(commandArgs?.extraSystemPrompt).not.toContain("Auro");
     });
 
     it("re-fetches member roles for repeated voice auth checks", async () => {

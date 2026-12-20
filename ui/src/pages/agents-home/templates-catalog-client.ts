@@ -3,19 +3,19 @@ import type {
   TemplateLifecyclePlanResult,
   TemplatePluginAcknowledgement,
   TemplateSkillAcknowledgement,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import type {
-  ClawHubTemplateCatalogDetail,
-  ClawHubTemplateCatalogEntry,
-  ClawHubTemplateCatalogPreview,
-  ClawHubTemplateCatalogOverview,
-} from "../../../../src/templates/clawhub-source.js";
+  AuroHubTemplateCatalogDetail,
+  AuroHubTemplateCatalogEntry,
+  AuroHubTemplateCatalogPreview,
+  AuroHubTemplateCatalogOverview,
+} from "../../../../src/templates/aurohub-source.js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { ApplicationGatewaySnapshot } from "../../app/gateway.ts";
 import { canCallGatewayMethod } from "../../lib/gateway-methods.ts";
 
-export type TemplateCatalogEntry = ClawHubTemplateCatalogEntry;
-export type TemplateCatalogDetail = ClawHubTemplateCatalogDetail;
+export type TemplateCatalogEntry = AuroHubTemplateCatalogEntry;
+export type TemplateCatalogDetail = AuroHubTemplateCatalogDetail;
 export type TemplateCatalogIntegration = TemplateCatalogDetail["contents"]["integrations"][number];
 export type TemplateCatalogSource = { packageName: string; version: string };
 
@@ -82,8 +82,8 @@ export async function readTemplateReferenceEntry(
 export async function readTemplatesOverview(
   client: GatewayBrowserClient,
   limit: number,
-): Promise<ClawHubTemplateCatalogOverview | undefined> {
-  const result = await client.request<{ overview?: ClawHubTemplateCatalogOverview }>(
+): Promise<AuroHubTemplateCatalogOverview | undefined> {
+  const result = await client.request<{ overview?: AuroHubTemplateCatalogOverview }>(
     "templates.catalog.search",
     { overview: true, limit, includeCategoryEntries: true },
   );
@@ -119,7 +119,7 @@ export async function readTemplateDetail(
     !Array.isArray(detail.contents.integrations) ||
     !Array.isArray(detail.contents.automations)
   ) {
-    throw new Error("ClawHub did not return the contents of this Template release.");
+    throw new Error("AuroHub did not return the contents of this Template release.");
   }
   return detail;
 }
@@ -127,9 +127,9 @@ export async function readTemplateDetail(
 export async function readTemplatePreview(
   client: GatewayBrowserClient,
   source: TemplateCatalogSource,
-  request: Pick<ClawHubTemplateCatalogPreview, "kind" | "name">,
-): Promise<ClawHubTemplateCatalogPreview> {
-  const result = await client.request<{ preview: ClawHubTemplateCatalogPreview }>(
+  request: Pick<AuroHubTemplateCatalogPreview, "kind" | "name">,
+): Promise<AuroHubTemplateCatalogPreview> {
+  const result = await client.request<{ preview: AuroHubTemplateCatalogPreview }>(
     "templates.catalog.preview",
     { ...source, ...request },
   );
@@ -142,7 +142,7 @@ export async function applyTemplateAdd(
   options: {
     agentId: string;
     resume?: true;
-    acknowledgeClawHubRisk?: boolean;
+    acknowledgeAuroHubRisk?: boolean;
     onSent?: (requestId: string) => void;
   },
 ): Promise<TemplatesAddApplyResult> {
@@ -153,7 +153,7 @@ export async function applyTemplateAdd(
       source,
       agentId: options.agentId,
       ...(options.resume ? { resume: true } : {}),
-      ...(options.acknowledgeClawHubRisk ? { acknowledgeClawHubRisk: true } : {}),
+      ...(options.acknowledgeAuroHubRisk ? { acknowledgeAuroHubRisk: true } : {}),
     },
     { onSent: options.onSent },
   );
@@ -183,7 +183,7 @@ export async function applyTemplateUpload(
   return await client.request<TemplatesAddApplyResult>("templates.add.apply", {
     source,
     planIntegrity: plan.planIntegrity,
-    ...(plan.riskAcknowledgementRequired ? { acknowledgeClawHubRisk: true } : {}),
+    ...(plan.riskAcknowledgementRequired ? { acknowledgeAuroHubRisk: true } : {}),
     acknowledgeCapabilities: plan.pluginReviews
       .filter((review) => review.ownerAction === "install")
       .map((review): TemplatePluginAcknowledgement => ({
@@ -206,7 +206,7 @@ export async function applyTemplateUpload(
           }
         : {
             actionId: review.actionId,
-            source: "clawhub",
+            source: "aurohub",
             ref: review.ref,
             reviewToken: review.reviewToken,
             acknowledgeRiskWarning: true,

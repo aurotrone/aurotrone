@@ -1,18 +1,18 @@
 {
-  "name": "@o/irc",
+  "name": "@aurotrone/irc",
   "version": "2026.12.15",
   "description": "Aurotrone IRC channel plugin",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/irc",
-      "npmSpec": "@o/irc",
+      "aurohubSpec": "aurohub:@aurotrone/irc",
+      "npmSpec": "@aurotrone/irc",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.9.8",
       "allowInvalidConfigRecovery": true
@@ -131,7 +131,7 @@
       "bundledDist": false
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
@@ -140,6 +140,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   }
 }

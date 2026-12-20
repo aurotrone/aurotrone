@@ -67,7 +67,7 @@ it("keeps host eligibility separate while sharing a captured discovery generatio
   fs.writeFileSync(
     path.join(candidate.rootDir, "package.json"),
     JSON.stringify({
-      name: "@o/contract-provider",
+      name: "@aurotrone/contract-provider",
       aurotrone: { extensions: ["./index.ts"], install: { minHostVersion: ">=2099.1.1" } },
     }),
   );

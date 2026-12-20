@@ -1,4 +1,4 @@
-import { formatByteSize } from "@o/normalization-core";
+import { formatByteSize } from "@aurotrone/normalization-core";
 
 export const MEDIA_FILE_MODE = 0o644;
 

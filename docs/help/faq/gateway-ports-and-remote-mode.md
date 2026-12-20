@@ -109,7 +109,7 @@ read_when:
 
     Recommended: `aurotrone --profile <name> ...` per instance (auto-creates `~/.aurotrone-<name>`), a unique `gateway.port` per profile config (or `--port` for manual runs), and a per-profile service with `aurotrone --profile <name> gateway install`.
 
-    Profiles also suffix service names: launchd `ai.aurotrone.<profile>`, systemd `o-gateway-<profile>.service`, Windows `Aurotrone Gateway (<profile>)`. The unqualified `o-gateway` systemd unit only exists for the default profile; the legacy pre-rename systemd unit name `clawdbot-gateway` is migrated automatically.
+    Profiles also suffix service names: launchd `ai.aurotrone.<profile>`, systemd `o-gateway-<profile>.service`, Windows `Aurotrone Gateway (<profile>)`. The unqualified `o-gateway` systemd unit only exists for the default profile; the legacy pre-rename systemd unit name `aurotrone-gateway` is migrated automatically.
 
     Full guide: [Multiple gateways](/gateway/multiple-gateways).
 

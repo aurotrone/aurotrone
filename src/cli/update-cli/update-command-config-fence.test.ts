@@ -268,7 +268,7 @@ it.each([
                   errors: [],
                   warnings: [],
                   switchedToBundled: [],
-                  switchedToClawHub: [],
+                  switchedToAuroHub: [],
                   switchedToNpm: [],
                 },
               },

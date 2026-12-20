@@ -4256,18 +4256,18 @@ SH
     const virtualModules = join(modules, ".pnpm/o@fixture/node_modules");
     const physicalRoot = join(virtualModules, "aurotrone");
     const logicalRoot = join(modules, "aurotrone");
-    const fsSafe = join(virtualModules, "@o/fs-safe");
+    const fsSafe = join(virtualModules, "@aurotrone/fs-safe");
     mkdirSync(physicalRoot, { recursive: true });
     mkdirSync(fsSafe, { recursive: true });
     writeFileSync(join(physicalRoot, "package.json"), '{"name":"aurotrone"}');
     writeFileSync(
       join(physicalRoot, "cli.cjs"),
-      'process.stdout.write(require.resolve("@o/fs-safe"));',
+      'process.stdout.write(require.resolve("@aurotrone/fs-safe"));',
     );
     writeFileSync(
       join(fsSafe, "package.json"),
       JSON.stringify({
-        name: "@o/fs-safe",
+        name: "@aurotrone/fs-safe",
         type: "module",
         exports: {
           ".": "./dist/index.js",

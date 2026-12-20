@@ -187,7 +187,7 @@ it.each([
   }
 });
 
-it("renders the Aurotrone action with one uninterrupted claw outline", async () => {
+it("renders the Aurotrone action with one uninterrupted auro outline", async () => {
   const activity = toolActivity("aurotrone", {});
   await renderActivityFixture([group("current", [activity])], liveOptions);
   advanceTimersByTime(200);

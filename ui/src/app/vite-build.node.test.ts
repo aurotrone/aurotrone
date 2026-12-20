@@ -260,7 +260,7 @@ it("fetches deep composer code with the root import without evaluating or route-
 it("groups catalog cards without eagerly loading the skill reader or Markdown", async () => {
   const config = createConfig();
   const discovery = uiPath("pages/skills/discovery-view.tsx");
-  const reader = uiPath("pages/skills/clawhub-skill-page.tsx");
+  const reader = uiPath("pages/skills/aurohub-skill-page.tsx");
   const grid = uiPath("pages/plugins/catalog-grid.tsx");
   const card = uiPath("pages/plugins/plugin-card.tsx");
   const skeleton = uiPath("pages/plugins/catalog-skeleton.tsx");

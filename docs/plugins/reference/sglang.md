@@ -14,7 +14,7 @@ Adds SGLang model provider support to O.
 
 ## Distribution
 
-- Package: `@o/sglang-provider`
+- Package: `@aurotrone/sglang-provider`
 - Install route: included in Aurotrone
 
 ## Surface

@@ -377,7 +377,7 @@ Unless the table lists a later date, these records use 2026-10-01 as the earlies
 | `plugin-provider-manifest-compat-aliases`         | Manifest-owned kind/setup metadata and model catalog registration | Providers no longer publish runtime kind or legacy catalog hooks.                                                    |
 | `agent-harness-credential-prompt-string-argument` | Options object `{ controlToolsAvailable }`                        | Deprecated since 2026-09-09; removal is pending after 2026-11-30 until a published-plugin sweep verifies migrations. |
 
-For `sourceVisibleReplies`, migrate to [`deliveryDefaults.visibleReplies`](/plugins/sdk-agent-harness/sessions-and-results#harness-delivery-defaults). July 2026 `@o/codex` plugins still use the old field.
+For `sourceVisibleReplies`, migrate to [`deliveryDefaults.visibleReplies`](/plugins/sdk-agent-harness/sessions-and-results#harness-delivery-defaults). July 2026 `@aurotrone/codex` plugins still use the old field.
 
 **Removed exports.** Update plugins that import these before you update the host. The removals do not change stored config, credentials, cache entries, or session data.
 
@@ -426,9 +426,9 @@ Record `plugin-sdk-channel-setup-input-fields` (owner `channel`) has `removeAfte
 
 #### Verifying readers
 
-1. Page through `https://clawhub.ai/api/v1/packages?family=code-plugin&limit=100` with each `nextCursor`, and keep packages whose `categories` include `channels`.
+1. Page through `https://aurohub.ai/api/v1/packages?family=code-plugin&limit=100` with each `nextCursor`, and keep packages whose `categories` include `channels`.
 2. Add npm candidates from `npm search --json --searchlimit=1000 "aurotrone channel plugin"`. Add source-only candidates from GitHub code searches for `o/plugin-sdk/channel-setup`, `o/plugin-sdk/setup`, and `o/plugin-sdk/core`.
-3. Resolve each candidate's latest published version. Run `npm pack <package>@<version> --json --pack-destination <temp-dir>`, unpack it, and inspect shipped `dist` JavaScript and declarations for direct or destructured field reads. Download the ClawHub artifact when a package has no npm release.
+3. Resolve each candidate's latest published version. Run `npm pack <package>@<version> --json --pack-destination <temp-dir>`, unpack it, and inspect shipped `dist` JavaScript and declarations for direct or destructured field reads. Download the AuroHub artifact when a package has no npm release.
 4. Record package, version, field or promotion key, and matching file. A field or key is deletable only when no published plugin artifact reads it. Keep the reader names in the code comments beside the retained field and key lists synchronized with the sweep.
 
 #### Boundary report

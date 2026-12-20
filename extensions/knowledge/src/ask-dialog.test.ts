@@ -4,7 +4,7 @@ import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import { ask } from "./ask-dialog.js";
 import type { Page } from "./page-context.js";
 
-const record = { id: "rec-1", title: "Birdclaw", kind: "page", revision: 4, hash: "a".repeat(64) };
+const record = { id: "rec-1", title: "Birdauro", kind: "page", revision: 4, hash: "a".repeat(64) };
 
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = function () {
@@ -43,20 +43,20 @@ function mount(created: unknown, options: { correct?: boolean } = {}) {
 it("shows only the editable request and Cancel/Ask actions", () => {
   const { prompt, buttons } = mount({ ok: true, key: "k" });
   expect(prompt.readOnly).toBe(false);
-  expect(prompt.value).toBe('What do you know about "Birdclaw", and where did it come from?');
+  expect(prompt.value).toBe('What do you know about "Birdauro", and where did it come from?');
   expect(prompt.value).not.toMatch(/ID:|Revision:|Hash:/);
   expect(buttons.map((b) => b.textContent)).toEqual(["Cancel", "Ask"]);
 });
 
 it("starts a new chat with the edited request and the record reference, then opens it", async () => {
   const { root, prompt, askButton, request, open } = mount({ ok: true, key: "agent:main:new" });
-  prompt.value = "Where did Birdclaw come from?";
+  prompt.value = "Where did Birdauro come from?";
   prompt.dispatchEvent(new Event("input"));
   askButton.click();
   await vi.waitFor(() => expect(open).toHaveBeenCalled());
   expect(request).toHaveBeenCalledWith("sessions.create", {
     agentId: "main",
-    message: `Where did Birdclaw come from?\n\nRecord: Birdclaw\nID: rec-1\nRevision: 4\nHash: ${"a".repeat(64)}`,
+    message: `Where did Birdauro come from?\n\nRecord: Birdauro\nID: rec-1\nRevision: 4\nHash: ${"a".repeat(64)}`,
   });
   expect(open).toHaveBeenCalledWith({ sessionKey: "agent:main:new", agentId: "main" });
   expect(root.querySelector("dialog")).toBeNull();
@@ -91,7 +91,7 @@ it("keeps an unsent request and opens the same session without creating another"
   recover.click();
   await vi.waitFor(() => expect(open).toHaveBeenCalledOnce());
   expect(copy.mock.lastCall?.[0]).toBe(
-    [prompt.value, "", "Record: Birdclaw", "ID: rec-1", "Revision: 4", "Hash: " + record.hash].join(
+    [prompt.value, "", "Record: Birdauro", "ID: rec-1", "Revision: 4", "Hash: " + record.hash].join(
       String.fromCharCode(10),
     ),
   );

@@ -1,4 +1,4 @@
-import type { Result } from "@o/normalization-core/result";
+import type { Result } from "@aurotrone/normalization-core/result";
 import type { GatewayRequestHandlerOptions } from "o/plugin-sdk/gateway-runtime";
 import { expectTypeOf } from "vitest";
 import type { ErrorShape, MentionsListResult } from "../../packages/gateway-protocol/src/index.js";

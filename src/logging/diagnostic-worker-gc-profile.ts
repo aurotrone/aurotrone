@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { replaceFileAtomic } from "@o/fs-safe/atomic";
+import { replaceFileAtomic } from "@aurotrone/fs-safe/atomic";
 import { resolveStateDir } from "../config/state-dir.js";
 import type { WorkerGcProfiles, WorkerGcStorm } from "../infra/diagnostic-process-types.js";
 import { sanitizeDiagnosticCpuProfile } from "./diagnostic-cpu-profile.js";

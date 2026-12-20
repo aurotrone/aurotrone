@@ -864,7 +864,7 @@ ${snapshot.raw}`;
     );
     const active = await writeConfigRaw(configPath, {
       gateway: { mode: "local" },
-      plugins: { entries: { "lossless-claw": { config: { cacheAwareCompaction: true } } } },
+      plugins: { entries: { "lossless-auro": { config: { cacheAwareCompaction: true } } } },
     });
     expect(
       await recoverConfigFromLastKnownGoodCore({
@@ -875,7 +875,7 @@ ${snapshot.raw}`;
           valid: false,
           issues: [
             {
-              path: "plugins.entries.lossless-claw.config.cacheAwareCompaction",
+              path: "plugins.entries.lossless-auro.config.cacheAwareCompaction",
               message: "invalid config: must NOT have additional properties",
             },
           ],

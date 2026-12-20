@@ -1,6 +1,6 @@
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { createAssistantMessageEventStream } from "@o/ai/event-stream";
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
+import { createAssistantMessageEventStream } from "@aurotrone/ai/event-stream";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { expect, it, vi } from "vitest";
 import {
   createTurnSequenceStream,

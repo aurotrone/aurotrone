@@ -1,4 +1,4 @@
-import { buildControlUiSessionPath } from "@o/session-url-contract";
+import { buildControlUiSessionPath } from "@aurotrone/session-url-contract";
 import type { Page } from "playwright";
 import type { ControlUiReadiness } from "../app/control-ui-readiness.ts";
 

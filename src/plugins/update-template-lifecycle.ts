@@ -1,38 +1,38 @@
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import { formatErrorMessage } from "../infra/errors.js";
-import { withClawPackageLifecycleLease } from "../state/claw-package-lifecycle-lease.js";
+import { withAuroPackageLifecycleLease } from "../state/auro-package-lifecycle-lease.js";
 
-type ClawHubInstallRecord = {
+type AuroHubInstallRecord = {
   source?: string;
-  clawhubPackage?: string;
+  aurohubPackage?: string;
   spec?: string;
   resolvedSpec?: string;
 };
 
-export function resolveRecordedClawHubPackage(record: ClawHubInstallRecord): string | undefined {
-  if (record.source !== "clawhub") {
+export function resolveRecordedAuroHubPackage(record: AuroHubInstallRecord): string | undefined {
+  if (record.source !== "aurohub") {
     return undefined;
   }
   return (
-    record.clawhubPackage ??
-    parseClawHubPluginSpec(record.spec ?? "")?.name ??
-    parseClawHubPluginSpec(record.resolvedSpec ?? "")?.name
+    record.aurohubPackage ??
+    parseAuroHubPluginSpec(record.spec ?? "")?.name ??
+    parseAuroHubPluginSpec(record.resolvedSpec ?? "")?.name
   );
 }
 
-export async function runPluginUpdateWithClawHubLease<T>(params: {
+export async function runPluginUpdateWithAuroHubLease<T>(params: {
   pluginId: string;
-  clawhubPackage?: string;
+  aurohubPackage?: string;
   dryRun: boolean;
   beforePersistentEffect?: () => void;
   run: () => Promise<T>;
 }): Promise<T | { kind: "exception"; message: string; error: unknown }> {
   try {
-    if (!params.clawhubPackage || params.dryRun) {
+    if (!params.aurohubPackage || params.dryRun) {
       return await params.run();
     }
-    return await withClawPackageLifecycleLease(
-      { kind: "plugin", source: "clawhub", ref: params.clawhubPackage },
+    return await withAuroPackageLifecycleLease(
+      { kind: "plugin", source: "aurohub", ref: params.aurohubPackage },
       async () => {
         params.beforePersistentEffect?.();
         return await params.run();

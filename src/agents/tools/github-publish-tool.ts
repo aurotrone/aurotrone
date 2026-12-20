@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { Type } from "typebox";
 import { getAgentToolAssistantTurnId } from "../../../packages/agent-core/src/tool-execution-context.js";
 import {
@@ -554,7 +554,7 @@ export function createGitHubPublishTool(
           )
         ) {
           throw new Error(
-            "request_review only posts the fixed ClawSweeper command on an authorized PR.",
+            "request_review only posts the fixed AuroSweeper command on an authorized PR.",
           );
         }
         return guidedResult(

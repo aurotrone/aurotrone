@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { recordPluginInstall, resolveNpmInstallRecordSpec } from "./installs.js";
 
-const name = "@o/codex";
+const name = "@aurotrone/codex";
 const version = "2026.5.30-beta.1";
 const exactSpec = `${name}@${version}`;
 const pinnedSpec = (requestedSpec: string, resolvedSpec: string) =>
@@ -27,33 +27,33 @@ it.each([
   expect(pinnedSpec(requested, resolved)).toBe(expected);
 });
 
-it("clears stale ClawHub trust metadata when a later install omits it", () => {
+it("clears stale AuroHub trust metadata when a later install omits it", () => {
   const identity = {
     pluginId: "demo",
-    source: "clawhub" as const,
+    source: "aurohub" as const,
     installPath: "/tmp/o/plugins/demo",
-    clawhubUrl: "https://clawhub.ai",
-    clawhubPackage: "demo",
-    clawhubFamily: "code-plugin" as const,
+    aurohubUrl: "https://aurohub.ai",
+    aurohubPackage: "demo",
+    aurohubFamily: "code-plugin" as const,
   };
   const existing = recordPluginInstall(
     {},
     {
       ...identity,
-      spec: "clawhub:demo@1.0.0",
-      clawhubTrustDisposition: "review-required",
-      clawhubTrustScanStatus: "suspicious",
-      clawhubTrustReasons: ["payload_strings"],
-      clawhubTrustPending: true,
-      clawhubTrustCheckedAt: "2026-05-14T18:00:00.000Z",
-      clawhubTrustAcknowledgedAt: "2026-05-14T18:00:03.000Z",
+      spec: "aurohub:demo@1.0.0",
+      aurohubTrustDisposition: "review-required",
+      aurohubTrustScanStatus: "suspicious",
+      aurohubTrustReasons: ["payload_strings"],
+      aurohubTrustPending: true,
+      aurohubTrustCheckedAt: "2026-05-14T18:00:00.000Z",
+      aurohubTrustAcknowledgedAt: "2026-05-14T18:00:03.000Z",
     },
   );
 
   const update = {
-    spec: "clawhub:demo@1.1.0",
-    clawhubTrustDisposition: "clean" as const,
-    clawhubTrustCheckedAt: "2026-05-15T00:00:00.000Z",
+    spec: "aurohub:demo@1.1.0",
+    aurohubTrustDisposition: "clean" as const,
+    aurohubTrustCheckedAt: "2026-05-15T00:00:00.000Z",
     installedAt: "2026-05-15T00:00:03.000Z",
   };
   const next = recordPluginInstall(existing, { ...identity, ...update });

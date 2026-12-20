@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import fsPromises from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { STREAM_ERROR_FALLBACK_TEXT } from "@o/ai/internal/shared";
-import { expectDefined } from "@o/normalization-core";
+import { STREAM_ERROR_FALLBACK_TEXT } from "@aurotrone/ai/internal/shared";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { GATEWAY_CLIENT_IDS } from "../../../packages/gateway-protocol/src/client-info.js";
 import { waitForFast } from "../../../test/helpers/vitest-wait.js";
@@ -2160,7 +2160,7 @@ describe("gateway healthHandlers.health cache freshness", () => {
     await registerContextEngineForOwner(
       engineId,
       () => ({
-        info: { id: "lcm", name: "Lossless Claw Memory" },
+        info: { id: "lcm", name: "Lossless Auro Memory" },
         ingest: async () => ({ ingested: false }),
         assemble: async () => {
           throw new Error("lcm transcript store is corrupt");

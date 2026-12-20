@@ -1,5 +1,5 @@
 import { threadId } from "node:worker_threads";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { resolveGlobalSingleton } from "../../shared/global-singleton.js";
 import { getODatabaseMaintenanceScope } from "../../state/o-state-maintenance-context.js";
 

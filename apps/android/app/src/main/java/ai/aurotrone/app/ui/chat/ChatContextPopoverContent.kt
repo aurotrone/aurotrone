@@ -3,7 +3,7 @@ package ai.o.app.ui.chat
 import ai.o.app.chat.ChatMessage
 import ai.o.app.currentAppLanguage
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import ai.o.app.ui.localizedUppercase
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -76,9 +76,9 @@ internal fun ChatContextPopoverContent(
       ContextSectionLabel(nativeString("Context window"))
       Text(
         text = summary?.detail ?: nativeString("Unknown"),
-        style = ClawTheme.type.caption.copy(lineHeight = 18.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+        style = AuroTheme.type.caption.copy(lineHeight = 18.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
         textAlign = TextAlign.End,
-        color = ClawTheme.colors.text,
+        color = AuroTheme.colors.text,
       )
     }
     summary?.let {
@@ -90,7 +90,7 @@ internal fun ChatContextPopoverContent(
             .fillMaxWidth()
             .height(5.dp)
             .clip(RoundedCornerShape(percent = 50))
-            .background(ClawTheme.colors.textMuted.copy(alpha = 0.22f))
+            .background(AuroTheme.colors.textMuted.copy(alpha = 0.22f))
             .semantics {
               contentDescription = nativeString("\$label: \$value", nativeString("Context window"), it.detail)
               progressBarRangeInfo = ProgressBarRangeInfo(it.fraction, 0f..1f)
@@ -99,11 +99,11 @@ internal fun ChatContextPopoverContent(
         Box(Modifier.fillMaxHeight().fillMaxWidth(it.fraction).background(color))
       }
     }
-    HorizontalDivider(color = ClawTheme.colors.border.copy(alpha = 0.72f))
+    HorizontalDivider(color = AuroTheme.colors.border.copy(alpha = 0.72f))
     ContextSectionLabel(nativeString("Latest run tokens"), Modifier.padding(top = 14.dp))
     ContextInlineStats(runStats, Modifier.padding(top = 8.dp))
     if (costStats.isNotEmpty() || costTotal != null) {
-      HorizontalDivider(modifier = Modifier.padding(top = 14.dp), color = ClawTheme.colors.border.copy(alpha = 0.72f))
+      HorizontalDivider(modifier = Modifier.padding(top = 14.dp), color = AuroTheme.colors.border.copy(alpha = 0.72f))
       ContextSectionLabel(
         if (costStats.isEmpty()) nativeString("Latest model call") else nativeString("Cost by type"),
         Modifier.padding(top = 14.dp),
@@ -124,8 +124,8 @@ private fun ContextSectionLabel(
   Text(
     text = localizedUppercase(label, currentAppLanguage().languageTag),
     modifier = modifier,
-    style = ClawTheme.type.captionSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.88.sp),
-    color = ClawTheme.colors.textMuted,
+    style = AuroTheme.type.captionSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.88.sp),
+    color = AuroTheme.colors.textMuted,
   )
 }
 
@@ -144,21 +144,21 @@ private fun ContextInlineStats(
         Text(
           text = label,
           modifier = Modifier.alignByBaseline(),
-          style = ClawTheme.type.caption,
-          color = ClawTheme.colors.textMuted,
+          style = AuroTheme.type.caption,
+          color = AuroTheme.colors.textMuted,
         )
         Text(
           text = value,
           modifier = Modifier.alignByBaseline(),
-          style = ClawTheme.type.caption.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
-          color = ClawTheme.colors.text,
+          style = AuroTheme.type.caption.copy(fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+          color = AuroTheme.colors.text,
         )
         if (index < stats.lastIndex) {
           Text(
             text = nativeString("·"),
             modifier = Modifier.alignByBaseline().padding(start = 2.dp),
-            style = ClawTheme.type.caption,
-            color = ClawTheme.colors.textMuted,
+            style = AuroTheme.type.caption,
+            color = AuroTheme.colors.textMuted,
           )
         }
       }
@@ -169,7 +169,7 @@ private fun ContextInlineStats(
 @Composable
 internal fun chatContextColor(summary: ChatContextSummary?) =
   if (summary == null || summary.approximate || summary.fraction < 0.85f) {
-    ClawTheme.colors.textMuted
+    AuroTheme.colors.textMuted
   } else {
-    lerp(ClawTheme.colors.warning, ClawTheme.colors.danger, ((summary.fraction - 0.85f) / 0.1f).coerceIn(0f, 1f))
+    lerp(AuroTheme.colors.warning, AuroTheme.colors.danger, ((summary.fraction - 0.85f) / 0.1f).coerceIn(0f, 1f))
   }

@@ -3,13 +3,13 @@ import {
   formatIrohEndpointKey,
   parseStatement,
   PENDING_REDEMPTION_TTL_SECONDS,
-  verifyClawUnlink,
+  verifyAuroUnlink,
   type SignedStatement,
 } from "../../../packages/o-id-protocol/src/index.js";
 import { createOIdAuthority } from "./authority.js";
 import { applyMailboxMessage, createMailboxSink } from "./mailbox-reader.js";
 import {
-  linkedClaw,
+  linkedAuro,
   memoryStore,
   ownerInvite,
   redemptionMail,
@@ -23,14 +23,14 @@ afterEach(() => {
 
 const config = { enabled: true, discoveryUrl: "https://discovery.example.test" };
 
-async function clawWithMember() {
-  const claw = await linkedClaw();
-  await claw.authority.recordDiscovery({ owner_account_id: "owner", published_binding_seq: 1 });
+async function auroWithMember() {
+  const auro = await linkedAuro();
+  await auro.authority.recordDiscovery({ owner_account_id: "owner", published_binding_seq: 1 });
   const peers = [1, 2].map((fill) => formatIrohEndpointKey(new Uint8Array(32).fill(fill)));
-  const { service, effects, log } = serviceFor(claw.authority, config);
+  const { service, effects, log } = serviceFor(auro.authority, config);
   const added = await service.submitStatement(
     "local_operator",
-    await claw.sign({
+    await auro.sign({
       op: "add",
       account_id: "member",
       role: "operator",
@@ -43,31 +43,31 @@ async function clawWithMember() {
     (
       await service.submitStatement(
         "local_operator",
-        await claw.sign({
+        await auro.sign({
           op: "add_member_device",
           account_id: "member",
           peer_key: peers[1]!,
-          device_pub: claw.prep.k_gw,
+          device_pub: auro.prep.k_gw,
           label: "laptop",
         }),
       )
     ).ok,
   ).toBe(true);
-  return { claw, service, effects, log, peers, binding: claw.authority.current()!.binding! };
+  return { auro, service, effects, log, peers, binding: auro.authority.current()!.binding! };
 }
 
 function discovery(respond: () => Response | Promise<Response>) {
-  const received: SignedStatement<"ClawUnlink">[] = [];
+  const received: SignedStatement<"AuroUnlink">[] = [];
   const fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
     const url = new URL(input instanceof Request ? input.url : String(input));
-    if (!/^\/v1\/claws\/[0-9a-f]{32}\/unlink$/.test(url.pathname)) {
+    if (!/^\/v1\/auros\/[0-9a-f]{32}\/unlink$/.test(url.pathname)) {
       return new Response("", { status: 404 });
     }
     // SAFETY: the Discovery client sends the JSON request body as bytes.
     const body = JSON.parse(new TextDecoder().decode(init?.body as Uint8Array)) as {
       unlink: unknown;
     };
-    const parsed = parseStatement(body.unlink, "ClawUnlink");
+    const parsed = parseStatement(body.unlink, "AuroUnlink");
     if (parsed.ok) {
       received.push(parsed.statement);
     }
@@ -77,7 +77,7 @@ function discovery(respond: () => Response | Promise<Response>) {
 }
 
 const confirmed = () =>
-  Response.json({ claw_id: "x", hostname: "studio-k7x2q.claws.example.test", unlinked_at: 1 });
+  Response.json({ auro_id: "x", hostname: "studio-k7x2q.auros.example.test", unlinked_at: 1 });
 
 describe("local reset impact", () => {
   it("refuses remote requests and does not initialize cold storage", async () => {
@@ -115,19 +115,19 @@ describe("local reset impact", () => {
   it("counts outstanding invites and decisions separately without sweeping or publishing", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     try {
-      const { claw, service } = await clawWithMember();
+      const { auro, service } = await auroWithMember();
       const email = "invitee@example.test";
-      const invite = await ownerInvite(claw, { email, expiresIn: 60 });
-      const other = await ownerInvite(claw, { email: "other@example.test", expiresIn: 60 });
+      const invite = await ownerInvite(auro, { email, expiresIn: 60 });
+      const other = await ownerInvite(auro, { email: "other@example.test", expiresIn: 60 });
       for (const { cap, proofKey } of [invite, other]) {
         expect(
-          await claw.authority.registerInvite({ cap, proofKey }, "local_operator"),
+          await auro.authority.registerInvite({ cap, proofKey }, "local_operator"),
         ).toMatchObject({ ok: true });
       }
       const impact = () => service.resetImpact("local_operator");
       expect(await impact()).toEqual({
-        claw_id: claw.clawId,
-        hostname: "studio-k7x2q.claws.example.test",
+        auro_id: auro.auroId,
+        hostname: "studio-k7x2q.auros.example.test",
         ownerDevices: 1,
         members: 1,
         memberDevices: 2,
@@ -138,20 +138,20 @@ describe("local reset impact", () => {
       });
       const mail = await redemptionMail({
         ...invite,
-        clawId: claw.clawId,
+        auroId: auro.auroId,
         accountId: "invitee",
         email,
       });
-      await applyMailboxMessage(mail.message, createMailboxSink(claw.authority, claw.clawId));
-      const before = structuredClone(claw.authority.current());
-      const write = vi.spyOn(claw.store, "write");
+      await applyMailboxMessage(mail.message, createMailboxSink(auro.authority, auro.auroId));
+      const before = structuredClone(auro.authority.current());
+      const write = vi.spyOn(auro.store, "write");
       const fetch = vi.spyOn(globalThis, "fetch");
       expect(await impact()).toMatchObject({ openInvites: 1, pendingApprovals: 1 });
       vi.setSystemTime(invite.cap.body.expires_at * 1000);
       expect(await impact()).toMatchObject({ openInvites: 0, pendingApprovals: 1 });
       vi.setSystemTime((mail.message.received_at + PENDING_REDEMPTION_TTL_SECONDS) * 1000);
       expect(await impact()).toMatchObject({ openInvites: 0, pendingApprovals: 0 });
-      expect(claw.authority.current()).toEqual(before);
+      expect(auro.authority.current()).toEqual(before);
       expect(write).not.toHaveBeenCalled();
       expect(fetch).not.toHaveBeenCalled();
     } finally {
@@ -162,53 +162,53 @@ describe("local reset impact", () => {
 
 describe("unlink", () => {
   it("is refused over the tunnel, and changes nothing", async () => {
-    const { claw, service } = await clawWithMember();
+    const { auro, service } = await auroWithMember();
     const fetch = vi.spyOn(globalThis, "fetch");
     for (const channel of ["tunnel", undefined] as const) {
       expect(await service.unlink.preview(channel)).toMatchObject({
         ok: false,
         code: "not_local_operator",
       });
-      expect(await service.unlink.run(channel, claw.clawId)).toMatchObject({
+      expect(await service.unlink.run(channel, auro.auroId)).toMatchObject({
         ok: false,
         code: "not_local_operator",
       });
     }
     expect(fetch).not.toHaveBeenCalled();
-    expect(claw.authority.current()?.authority?.members.member).toBeDefined();
+    expect(auro.authority.current()?.authority?.members.member).toBeDefined();
     await service.stop();
   });
 
-  it("warns with live counts, then removes everyone and retires the claw at Discovery", async () => {
-    const { claw, service, effects, peers, binding } = await clawWithMember();
+  it("warns with live counts, then removes everyone and retires the auro at Discovery", async () => {
+    const { auro, service, effects, peers, binding } = await auroWithMember();
     const { received } = discovery(confirmed);
     try {
       expect(await service.unlink.preview("local_operator")).toEqual({
-        claw_id: claw.clawId,
-        hostname: "studio-k7x2q.claws.example.test",
+        auro_id: auro.auroId,
+        hostname: "studio-k7x2q.auros.example.test",
         people: 1,
         devices: 3,
         ownerDevices: 1,
         memberDevices: 2,
         nodes: 0,
       });
-      expect(await service.unlink.run("local_operator", claw.clawId)).toMatchObject({
+      expect(await service.unlink.run("local_operator", auro.auroId)).toMatchObject({
         ok: true,
         unlinked: true,
-        hostname: "studio-k7x2q.claws.example.test",
+        hostname: "studio-k7x2q.auros.example.test",
         removed: { people: 1, devices: 3 },
         removal: { devices: 3, connectionsClosed: 3 },
         discovery: "confirmed",
       });
       expect(received).toHaveLength(1);
-      expect(await verifyClawUnlink(received[0]!, binding.body)).toMatchObject({ ok: true });
+      expect(await verifyAuroUnlink(received[0]!, binding.body)).toMatchObject({ ok: true });
       expect(effects.closeConnections).toHaveBeenCalledWith(
-        expect.arrayContaining([...peers, claw.w1].map((key) => `conn-${key.slice(5, 9)}`)),
+        expect.arrayContaining([...peers, auro.w1].map((key) => `conn-${key.slice(5, 9)}`)),
       );
       expect(effects.cancelRuns).toHaveBeenCalled();
-      const record = claw.authority.current()!;
+      const record = auro.authority.current()!;
       expect(record).toMatchObject({ authority: null, binding: null, hostname: null });
-      expect(record.claw_id).not.toBe(claw.clawId);
+      expect(record.auro_id).not.toBe(auro.auroId);
       expect(record.pending_unlinks).toBeUndefined();
       expect(record.discovery.owner_account_id).toBeNull();
       expect(await service.linkSummary()).toEqual({ linked: false });
@@ -222,7 +222,7 @@ describe("unlink", () => {
   });
 
   it("unlinks locally when Discovery is unreachable and sends it when Discovery answers", async () => {
-    const { claw, service, binding } = await clawWithMember();
+    const { auro, service, binding } = await auroWithMember();
     let up = false;
     const { received } = discovery(() => {
       if (!up) {
@@ -231,24 +231,24 @@ describe("unlink", () => {
       return confirmed();
     });
     try {
-      expect(await service.unlink.run("local_operator", claw.clawId)).toMatchObject({
+      expect(await service.unlink.run("local_operator", auro.auroId)).toMatchObject({
         ok: true,
         discovery: "pending",
       });
-      expect(claw.authority.current()?.authority).toBeNull();
+      expect(auro.authority.current()?.authority).toBeNull();
       expect(await service.linkSummary()).toEqual({
         linked: false,
-        pendingUnlinks: [{ hostname: "studio-k7x2q.claws.example.test" }],
+        pendingUnlinks: [{ hostname: "studio-k7x2q.auros.example.test" }],
       });
       await service.stop();
       up = true;
-      const restarted = serviceFor(createOIdAuthority(claw.store), config, claw.stateDir);
+      const restarted = serviceFor(createOIdAuthority(auro.store), config, auro.stateDir);
       await restarted.service.reconcileRuntimePolicy();
       await vi.waitFor(async () => {
-        expect((await claw.store.read())?.pending_unlinks).toBeUndefined();
+        expect((await auro.store.read())?.pending_unlinks).toBeUndefined();
       });
       expect(received.at(-1)).toEqual(received[0]);
-      expect(await verifyClawUnlink(received[0]!, binding.body)).toMatchObject({ ok: true });
+      expect(await verifyAuroUnlink(received[0]!, binding.body)).toMatchObject({ ok: true });
       await restarted.service.stop();
     } finally {
       await service.stop();
@@ -256,7 +256,7 @@ describe("unlink", () => {
   });
 
   it("returns the committed pending unlink after one deadline despite runtime resumption", async () => {
-    const { claw, service } = await clawWithMember();
+    const { auro, service } = await auroWithMember();
     const deadlines: AbortController[] = [];
     vi.spyOn(AbortSignal, "timeout").mockImplementation(() => {
       const controller = new AbortController();
@@ -268,7 +268,7 @@ describe("unlink", () => {
     let attempts = 0;
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
       const url = new URL(input instanceof Request ? input.url : String(input));
-      if (!url.pathname.endsWith(`/claws/${claw.clawId}/unlink`)) {
+      if (!url.pathname.endsWith(`/auros/${auro.auroId}/unlink`)) {
         return new Response("", { status: 404 });
       }
       attempts += 1;
@@ -286,7 +286,7 @@ describe("unlink", () => {
         }
       });
     });
-    const request = service.unlink.run("local_operator", claw.clawId);
+    const request = service.unlink.run("local_operator", auro.auroId);
     try {
       const deadline = await arrived.promise;
       await service.reconcileRuntimePolicy();
@@ -296,8 +296,8 @@ describe("unlink", () => {
         discovery: "pending",
       });
       expect(attempts).toBe(1);
-      expect(claw.authority.current()?.pending_unlinks).toHaveLength(1);
-      expect(claw.authority.current()?.authority).toBeNull();
+      expect(auro.authority.current()?.pending_unlinks).toHaveLength(1);
+      expect(auro.authority.current()?.authority).toBeNull();
     } finally {
       await service.stop();
       await request;
@@ -305,41 +305,41 @@ describe("unlink", () => {
   });
 
   it("treats Discovery's `unlinked` answer to a resend as done", async () => {
-    const { claw, service } = await clawWithMember();
+    const { auro, service } = await auroWithMember();
     discovery(() =>
       Response.json({ error: { code: "unlinked", message: "unlinked" } }, { status: 410 }),
     );
     try {
-      expect(await service.unlink.run("local_operator", claw.clawId)).toMatchObject({
+      expect(await service.unlink.run("local_operator", auro.auroId)).toMatchObject({
         discovery: "confirmed",
       });
-      expect(claw.authority.current()?.pending_unlinks).toBeUndefined();
+      expect(auro.authority.current()?.pending_unlinks).toBeUndefined();
     } finally {
       await service.stop();
     }
   });
 
-  it("unlinks locally a claw no registration was sent for, and waits once one was", async () => {
+  it("unlinks locally a auro no registration was sent for, and waits once one was", async () => {
     const fetch = vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("fetch failed"));
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority, config);
-    const sent = await linkedClaw();
-    await sent.authority.registrationSending(sent.clawId);
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority, config);
+    const sent = await linkedAuro();
+    await sent.authority.registrationSending(sent.auroId);
     const next = serviceFor(sent.authority, config);
     try {
-      expect(await service.unlink.run("local_operator", claw.clawId)).toMatchObject({
+      expect(await service.unlink.run("local_operator", auro.auroId)).toMatchObject({
         ok: true,
         discovery: "local_only",
       });
       expect(fetch).not.toHaveBeenCalled();
-      expect(claw.authority.current()?.pending_unlinks).toBeUndefined();
+      expect(auro.authority.current()?.pending_unlinks).toBeUndefined();
       expect(await service.linkSummary()).toEqual({ linked: false });
-      expect(await next.service.unlink.run("local_operator", sent.clawId)).toMatchObject({
+      expect(await next.service.unlink.run("local_operator", sent.auroId)).toMatchObject({
         ok: true,
         discovery: "pending",
       });
       expect(await next.service.linkSummary()).toMatchObject({
-        pendingUnlinks: [{ hostname: "studio-k7x2q.claws.example.test" }],
+        pendingUnlinks: [{ hostname: "studio-k7x2q.auros.example.test" }],
       });
     } finally {
       await next.service.stop();
@@ -347,18 +347,18 @@ describe("unlink", () => {
     }
   });
 
-  it("does not unlink as local only a claw whose registration is already on its way", async () => {
-    const claw = await linkedClaw();
+  it("does not unlink as local only a auro whose registration is already on its way", async () => {
+    const auro = await linkedAuro();
     const racing: { enabled: boolean; discoveryUrl: string; relayUrl?: string } = {
       ...config,
       relayUrl: "https://relay.example.test",
     };
-    const { service } = serviceFor(claw.authority, racing);
+    const { service } = serviceFor(auro.authority, racing);
     const registration = Promise.withResolvers<void>();
     let registered = false;
     vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
       const url = new URL(input instanceof Request ? input.url : String(input));
-      if (url.pathname === "/v1/claws" && init?.method === "POST") {
+      if (url.pathname === "/v1/auros" && init?.method === "POST") {
         await registration.promise;
         registered = true;
         return Response.json({ owner_account_id: "owner" });
@@ -371,7 +371,7 @@ describe("unlink", () => {
       const publishing = service.publish("ENROLL-CODE");
       await vi.waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(2));
       delete racing.relayUrl;
-      expect(await service.unlink.run("local_operator", claw.clawId)).toMatchObject({
+      expect(await service.unlink.run("local_operator", auro.auroId)).toMatchObject({
         ok: true,
         discovery: "refused",
         discoveryCode: "not_found",
@@ -380,7 +380,7 @@ describe("unlink", () => {
       await publishing;
       expect(registered).toBe(true);
       expect(await service.linkSummary()).toMatchObject({
-        pendingUnlinks: [{ hostname: "studio-k7x2q.claws.example.test", refused: "not_found" }],
+        pendingUnlinks: [{ hostname: "studio-k7x2q.auros.example.test", refused: "not_found" }],
       });
     } finally {
       registration.resolve();
@@ -388,7 +388,7 @@ describe("unlink", () => {
     }
   });
 
-  it("marks a registration sent only when one is sent, for the claw still linked", async () => {
+  it("marks a registration sent only when one is sent, for the auro still linked", async () => {
     const racing: { enabled: boolean; discoveryUrl: string; relayUrl?: string } = {
       ...config,
       relayUrl: "https://relay.example.test",
@@ -403,47 +403,47 @@ describe("unlink", () => {
       }
       return Response.json({ error: { code: "not_found", message: "x" } }, { status: 404 });
     });
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority, racing);
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority, racing);
     try {
       expect(await service.publish()).toMatchObject({ state: "needs_enrollment_code" });
       const publishing = service.publish("ENROLL-CODE");
       await vi.waitFor(() => expect(paths).toHaveLength(2));
       delete racing.relayUrl;
-      expect(await service.unlink.run("local_operator", claw.clawId)).toMatchObject({
+      expect(await service.unlink.run("local_operator", auro.auroId)).toMatchObject({
         discovery: "local_only",
       });
       lookup.resolve();
-      expect(await publishing).toMatchObject({ state: "failed", code: "claw_changed" });
-      expect(paths.filter((path) => path === "POST /v1/claws")).toEqual([]);
+      expect(await publishing).toMatchObject({ state: "failed", code: "auro_changed" });
+      expect(paths.filter((path) => path === "POST /v1/auros")).toEqual([]);
     } finally {
       lookup.resolve();
       await service.stop();
     }
   });
 
-  it("unlinks only the claw whose warning was confirmed", async () => {
-    const { claw, service } = await clawWithMember();
+  it("unlinks only the auro whose warning was confirmed", async () => {
+    const { auro, service } = await auroWithMember();
     const fetch = vi.spyOn(globalThis, "fetch");
     try {
       expect(await service.unlink.run("local_operator", "f".repeat(32))).toMatchObject({
         ok: false,
-        code: "claw_changed",
+        code: "auro_changed",
       });
       expect(fetch).not.toHaveBeenCalled();
-      expect(claw.authority.current()?.authority?.members.member).toBeDefined();
+      expect(auro.authority.current()?.authority?.members.member).toBeDefined();
     } finally {
       await service.stop();
     }
   });
 
   it("keeps a refused unlink, reports it, and never sends it again", async () => {
-    const { claw, service } = await clawWithMember();
+    const { auro, service } = await auroWithMember();
     const { fetch } = discovery(() =>
       Response.json({ error: { code: "invalid_statement", message: "x" } }, { status: 400 }),
     );
     try {
-      expect(await service.unlink.run("local_operator", claw.clawId)).toMatchObject({
+      expect(await service.unlink.run("local_operator", auro.auroId)).toMatchObject({
         ok: true,
         discovery: "refused",
         discoveryCode: "invalid_statement",
@@ -451,7 +451,7 @@ describe("unlink", () => {
       expect(await service.linkSummary()).toEqual({
         linked: false,
         pendingUnlinks: [
-          { hostname: "studio-k7x2q.claws.example.test", refused: "invalid_statement" },
+          { hostname: "studio-k7x2q.auros.example.test", refused: "invalid_statement" },
         ],
       });
       const sent = fetch.mock.calls.length;
@@ -463,14 +463,14 @@ describe("unlink", () => {
   });
 
   it("still sends the unlink and restarts remote access when removing someone fails", async () => {
-    const { claw, service, effects } = await clawWithMember();
+    const { auro, service, effects } = await auroWithMember();
     if (!effects.cancelRuns) {
       throw new Error("serviceFor provides cancelRuns");
     }
     vi.mocked(effects.cancelRuns).mockRejectedValue(new Error("runs stuck"));
     const { received } = discovery(confirmed);
     try {
-      expect(await service.unlink.run("local_operator", claw.clawId)).toMatchObject({
+      expect(await service.unlink.run("local_operator", auro.auroId)).toMatchObject({
         ok: true,
         discovery: "confirmed",
         followUpError: expect.stringContaining("runs stuck"),
@@ -482,36 +482,36 @@ describe("unlink", () => {
     }
   });
 
-  it("drops publication progress for the unlinked claw that lands afterwards", async () => {
-    const { claw, service } = await clawWithMember();
+  it("drops publication progress for the unlinked auro that lands afterwards", async () => {
+    const { auro, service } = await auroWithMember();
     discovery(confirmed);
     try {
-      await service.unlink.run("local_operator", claw.clawId);
-      await claw.authority.recordDiscovery(
+      await service.unlink.run("local_operator", auro.auroId);
+      await auro.authority.recordDiscovery(
         { owner_account_id: "owner", published_binding_seq: 1 },
-        claw.clawId,
+        auro.auroId,
       );
-      expect(claw.authority.current()?.discovery.owner_account_id).toBeNull();
+      expect(auro.authority.current()?.discovery.owner_account_id).toBeNull();
     } finally {
       await service.stop();
     }
   });
 
   it("still shows an unconfirmed unlink after this computer is linked again", async () => {
-    const { claw, service } = await clawWithMember();
+    const { auro, service } = await auroWithMember();
     discovery(() => {
       throw new TypeError("fetch failed");
     });
     try {
-      await service.unlink.run("local_operator", claw.clawId);
-      const pending = claw.authority.current()!.pending_unlinks!;
+      await service.unlink.run("local_operator", auro.auroId);
+      const pending = auro.authority.current()!.pending_unlinks!;
       await service.stop();
-      const relinked = await linkedClaw();
+      const relinked = await linkedAuro();
       await relinked.store.write({ ...relinked.authority.current()!, pending_unlinks: pending });
       const next = serviceFor(createOIdAuthority(relinked.store), { enabled: true });
       expect(await next.service.linkSummary()).toMatchObject({
         linked: true,
-        pendingUnlinks: [{ hostname: "studio-k7x2q.claws.example.test" }],
+        pendingUnlinks: [{ hostname: "studio-k7x2q.auros.example.test" }],
       });
       await next.service.stop();
     } finally {
@@ -520,21 +520,21 @@ describe("unlink", () => {
   });
 
   it("waits for a moved binding to be published first", async () => {
-    const { claw, service } = await clawWithMember();
+    const { auro, service } = await auroWithMember();
     const fetch = vi.spyOn(globalThis, "fetch");
-    const record = claw.authority.current()!;
-    await claw.store.write({
+    const record = auro.authority.current()!;
+    await auro.store.write({
       ...record,
       binding: { ...record.binding!, body: { ...record.binding!.body, binding_seq: 2 } },
     });
-    const moved = serviceFor(createOIdAuthority(claw.store), config, claw.stateDir);
+    const moved = serviceFor(createOIdAuthority(auro.store), config, auro.stateDir);
     try {
-      expect(await moved.service.unlink.run("local_operator", claw.clawId)).toMatchObject({
+      expect(await moved.service.unlink.run("local_operator", auro.auroId)).toMatchObject({
         ok: false,
         code: "binding_unpublished",
       });
       expect(fetch).not.toHaveBeenCalled();
-      expect((await claw.store.read())?.authority?.members.member).toBeDefined();
+      expect((await auro.store.read())?.authority?.members.member).toBeDefined();
     } finally {
       await moved.service.stop();
       await service.stop();

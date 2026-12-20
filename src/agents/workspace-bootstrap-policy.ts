@@ -1,5 +1,5 @@
 import path from "node:path";
-import { normalizeTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import { Minimatch } from "minimatch";
 import type { SessionSystemPromptReport } from "../config/sessions/session-system-prompt-report.js";
 import type { OConfig } from "../config/types.o.js";

@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { findMarkdownCodeSpans } from "../../packages/markdown-core/src/markdown-code-regions.js";
 import { decodeRequesterOrigin } from "../agents/requester-origin.js";
 import { getChannelPlugin } from "../channels/plugins/index.js";

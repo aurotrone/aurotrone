@@ -50,7 +50,7 @@ function menuAgent(root: ParentNode, id: string) {
 
 function avatarAgents(avatarUrl: string) {
   return agentList([
-    { id: "main", identity: { name: "Molty", emoji: "🦞" } },
+    { id: "main", identity: { name: "Auro", emoji: "🦞" } },
     { id: "research", identity: { avatarUrl } },
   ]);
 }
@@ -74,7 +74,7 @@ describe("AppSidebar agent chip", () => {
   it("loads the workspace identity used by the Agents editor", async () => {
     const firstAvatar = "data:image/png;base64,d29ya3NwYWNl";
     const nextAvatar = "data:image/png;base64,dXBkYXRlZA==";
-    const first = { agentId: "main", name: "Workspace Molty", emoji: "🦞", avatar: firstAvatar };
+    const first = { agentId: "main", name: "Workspace Auro", emoji: "🦞", avatar: firstAvatar };
     const next = { agentId: "main", name: "Updated workspace", emoji: "⚓", avatar: nextAvatar };
     const request = vi.fn().mockResolvedValue(first);
     const { sidebar, dom, gateway, identity } = await mountIdentity({
@@ -83,7 +83,7 @@ describe("AppSidebar agent chip", () => {
 
     sidebar.connected = true;
     await vi.waitFor(() => {
-      expect(dom.text(".sidebar-agent-card__name")?.trim()).toContain("Workspace Molty");
+      expect(dom.text(".sidebar-agent-card__name")?.trim()).toContain("Workspace Auro");
       expect(dom.query<HTMLImageElement>(avatarImage)?.src).toBe(firstAvatar);
     });
     expect(request).toHaveBeenCalledWith("agent.identity.get", { agentId: "main" });
@@ -140,28 +140,28 @@ describe("AppSidebar agent chip", () => {
   it("keeps the configured roster label when identity hydration returns a fallback", async () => {
     const request = vi.fn(async (_method: string, { agentId }: { agentId: string }) =>
       agentId === "main"
-        ? { agentId: "main", name: "Workspace Molty", avatar: "🦞" }
-        : { agentId: "rust-claw", name: "Assistant", avatar: "🦀" },
+        ? { agentId: "main", name: "Workspace Auro", avatar: "🦞" }
+        : { agentId: "rust-auro", name: "Assistant", avatar: "🦀" },
     );
     const { sidebar, dom } = await mountIdentity(
       { request } as unknown as GatewayBrowserClient,
-      agentList([{ id: "main" }, { id: "rust-claw", name: "rust-claw" }]),
+      agentList([{ id: "main" }, { id: "rust-auro", name: "rust-auro" }]),
     );
 
     sidebar.connected = true;
     await vi.waitFor(() => {
-      expect(dom.text(".sidebar-agent-card__name")?.trim()).toBe("Workspace Molty");
+      expect(dom.text(".sidebar-agent-card__name")?.trim()).toBe("Workspace Auro");
     });
     dom.query<HTMLButtonElement>(".sidebar-agent-card__main")?.click();
     await vi.waitFor(() => {
-      expect(request).toHaveBeenCalledWith("agent.identity.get", { agentId: "rust-claw" });
+      expect(request).toHaveBeenCalledWith("agent.identity.get", { agentId: "rust-auro" });
       const labels = [...dom.all(".sidebar-agent-menu .agent-select__option-label")].map(
         (element) => element.textContent?.trim(),
       );
-      expect(labels).toEqual(["New agent", "Show all", "Workspace Molty", "rust-claw"]);
+      expect(labels).toEqual(["New agent", "Show all", "Workspace Auro", "rust-auro"]);
     });
     await vi.waitFor(() => {
-      const rustRow = menuAgent(sidebar, "rust-claw");
+      const rustRow = menuAgent(sidebar, "rust-auro");
       expect(rustRow?.querySelector(".identity-avatar__text")?.getAttribute("data-avatar")).toBe(
         "🦀",
       );
@@ -204,7 +204,7 @@ describe("AppSidebar agent chip", () => {
     Object.assign(sidebar, { connected: true, onNavigate });
     await sidebar.updateComplete;
 
-    expect(dom.text(".sidebar-agent-card__name")?.trim()).toBe("Molty");
+    expect(dom.text(".sidebar-agent-card__name")?.trim()).toBe("Auro");
     await openAgentMenu(sidebar);
 
     const menu = dom.query(".sidebar-agent-menu");

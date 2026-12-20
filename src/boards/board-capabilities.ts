@@ -1,4 +1,4 @@
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import {
   BOARD_WIDGET_TOOL_MAX_LENGTH,
   type BoardWidgetDeclared,

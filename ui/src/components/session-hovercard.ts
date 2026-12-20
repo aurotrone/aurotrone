@@ -1,4 +1,4 @@
-import { bucketRelativeTimeMs, type RelativeTimeUnit } from "@o/normalization-core";
+import { bucketRelativeTimeMs, type RelativeTimeUnit } from "@aurotrone/normalization-core";
 import type { SessionParticipant } from "../../../packages/gateway-protocol/src/schema/session-participant.js";
 import { i18n, t } from "../i18n/index.ts";
 import type { SidebarSessionHovercardRow } from "./app-sidebar-session-types.ts";

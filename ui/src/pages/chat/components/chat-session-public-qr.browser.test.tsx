@@ -18,7 +18,7 @@ function mountQr(width: number) {
   return mounted;
 }
 
-it("shows the claw by default and switches to a plain symbol when the panel narrows", async () => {
+it("shows the auro by default and switches to a plain symbol when the panel narrows", async () => {
   const qr = mountQr(300);
   const { container } = qr;
   const source = () => container.querySelector("img")?.getAttribute("src");

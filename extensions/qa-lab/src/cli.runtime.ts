@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { AUROTRONE_CRABLINE_DEFAULT_CHANNEL } from "@o/crabline";
+import { AUROTRONE_CRABLINE_DEFAULT_CHANNEL } from "@aurotrone/crabline";
 import { formatErrorMessage } from "o/plugin-sdk/error-runtime";
 import { parseBooleanValue, uniqueStrings } from "o/plugin-sdk/string-coerce-runtime";
 import { resolveQaParityPackScenarioIds } from "./agentic-parity.js";

@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { flatMapRetainedOperation } from "@o/worker-runtime/lifecycle";
+import { flatMapRetainedOperation } from "@aurotrone/worker-runtime/lifecycle";
 import { afterEach, expect, it, vi } from "vitest";
 import * as pendingMigrations from "../infra/deferred-plugin-migrations.js";
 import * as snapshotSource from "../infra/sqlite-snapshot-source.js";

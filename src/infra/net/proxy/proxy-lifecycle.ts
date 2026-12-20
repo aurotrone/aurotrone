@@ -1,10 +1,10 @@
-import { isLoopbackIpAddress } from "@o/net-policy/ip";
-import { isHttpUrl, isWebSocketUrl } from "@o/net-policy/url-protocol";
+import { isLoopbackIpAddress } from "@aurotrone/net-policy/ip";
+import { isHttpUrl, isWebSocketUrl } from "@aurotrone/net-policy/url-protocol";
 import type {
   ProxylineBypassPolicy,
   ProxylineHandle,
   ProxylineUndiciOptions,
-} from "@o/proxyline";
+} from "@aurotrone/proxyline";
 import type { ProxyConfig } from "../../../config/zod-schema.proxy.js";
 import { logInfo, logWarn } from "../../../logger.js";
 import { applyProcessEnvKeys } from "../../process-env.js";

@@ -60,21 +60,21 @@ export function createProductionAuthority(
       ]),
     });
 
-  async function publish(clawId: string, signal: AbortSignal, body?: unknown, code?: string) {
+  async function publish(auroId: string, signal: AbortSignal, body?: unknown, code?: string) {
     const trust = current();
     const delivery = trust?.delivery;
     const registration = lease?.status();
     if (
       !trust ||
-      trust.binding.clawId !== clawId ||
+      trust.binding.auroId !== auroId ||
       !delivery ||
       (!code && registration?.state !== "held")
     ) {
       throw new Error("Aurotrone ID publication requires the current registration");
     }
     const path = code
-      ? "/v2/claws"
-      : `/v2/claws/${encodeURIComponent(clawId)}/${body ? "evidence" : "head"}`;
+      ? "/v2/auros"
+      : `/v2/auros/${encodeURIComponent(auroId)}/${body ? "evidence" : "head"}`;
     const response = await request(new URL(path, audience), {
       method: body ? "POST" : "GET",
       headers: {
@@ -123,31 +123,31 @@ export function createProductionAuthority(
       });
       return lease;
     },
-    async notifyOwners(clawId, notice) {
+    async notifyOwners(auroId, notice) {
       const isCurrent = () =>
-        current()?.binding.clawId === clawId && lease?.status().state === "held";
+        current()?.binding.auroId === auroId && lease?.status().state === "held";
       return (
         isCurrent() &&
-        (await onAttention?.({ kind: "kit-used", id: `${clawId}:${notice.ref}` }, isCurrent)) ===
+        (await onAttention?.({ kind: "kit-used", id: `${auroId}:${notice.ref}` }, isCurrent)) ===
           true
       );
     },
     publication: {
-      async read(clawId, signal) {
-        if (setup.codeFor(clawId)) {
+      async read(auroId, signal) {
+        if (setup.codeFor(auroId)) {
           return null;
         }
-        return publish(clawId, signal);
+        return publish(auroId, signal);
       },
-      async send(clawId, evidence, signal, receipt, binding) {
+      async send(auroId, evidence, signal, receipt, binding) {
         if (receipt || binding) {
-          const code = setup.codeFor(clawId);
-          if (!code || !receipt || !binding || binding.initial.clawId !== clawId) {
+          const code = setup.codeFor(auroId);
+          if (!code || !receipt || !binding || binding.initial.auroId !== auroId) {
             throw new Error("Missing Aurotrone ID setup confirmation");
           }
-          return publish(clawId, signal, { ...evidence, code, receipt, request: binding }, code);
+          return publish(auroId, signal, { ...evidence, code, receipt, request: binding }, code);
         }
-        return publish(clawId, signal, evidence);
+        return publish(auroId, signal, evidence);
       },
     },
   };

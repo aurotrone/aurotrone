@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { SessionDeliveryState } from "./types.js";
 
 export function isCanonicalSessionDeliveryState(value: unknown): value is SessionDeliveryState {

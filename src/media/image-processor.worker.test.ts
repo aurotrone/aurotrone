@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createWorkerTaskControl } from "@o/worker-runtime/worker";
+import { createWorkerTaskControl } from "@aurotrone/worker-runtime/worker";
 import photon from "@silvia-odwyer/photon-node";
 import { afterEach, expect, it, vi } from "vitest";
 import { serveWorkerTasks } from "../infra/worker-task-server.js";

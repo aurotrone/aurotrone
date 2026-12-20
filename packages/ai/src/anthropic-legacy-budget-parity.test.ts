@@ -1,5 +1,5 @@
-import type { Model, SimpleStreamOptions } from "@o/llm-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import type { Model, SimpleStreamOptions } from "@aurotrone/llm-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { describe, expect, it } from "vitest";
 import type { AnthropicOptions } from "./provider-options.js";
 import {

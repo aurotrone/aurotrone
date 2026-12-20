@@ -1,6 +1,6 @@
-import { collectNestedErrorCandidates } from "@o/normalization-core/error-coercion";
-import { asOptionalObjectRecord } from "@o/normalization-core/record-coerce";
-import { WorkerTaskError } from "@o/worker-runtime";
+import { collectNestedErrorCandidates } from "@aurotrone/normalization-core/error-coercion";
+import { asOptionalObjectRecord } from "@aurotrone/normalization-core/record-coerce";
+import { WorkerTaskError } from "@aurotrone/worker-runtime";
 import { isFailoverError } from "./error.js";
 
 export class ContextPreparationTimeoutError extends WorkerTaskError {

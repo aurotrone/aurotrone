@@ -1,5 +1,5 @@
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import type { RouteLocation } from "@o/uirouter";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { createDeferredCore } from "../../../../src/shared/deferred.js";
 import { monotonicNow } from "../../../../src/shared/monotonic-time.ts";
 import { isCronSessionDisplayKey } from "../../../../src/shared/session-list-visibility.ts";

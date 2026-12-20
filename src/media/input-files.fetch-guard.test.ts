@@ -14,9 +14,9 @@ vi.mock("./media-services.js", () => ({
   convertHeicToJpeg: (...args: unknown[]) => convertHeicToJpegMock(...args),
 }));
 
-vi.mock("@o/media-core/mime", async () => {
-  const actual = await vi.importActual<typeof import("@o/media-core/mime")>(
-    "@o/media-core/mime",
+vi.mock("@aurotrone/media-core/mime", async () => {
+  const actual = await vi.importActual<typeof import("@aurotrone/media-core/mime")>(
+    "@aurotrone/media-core/mime",
   );
   detectMimeMock.mockImplementation(actual.detectMime);
   return { ...actual, detectMime: (...args: unknown[]) => detectMimeMock(...args) };

@@ -1,5 +1,5 @@
 import { createServer, type Server } from "node:http";
-import type { AssistantMessage, Context, Model } from "@o/llm-core";
+import type { AssistantMessage, Context, Model } from "@aurotrone/llm-core";
 import { afterEach, assert, describe, expect, it } from "vitest";
 import { listenLoopback } from "../../../../test/helpers/gateway-integration-fixtures.js";
 import { makeTextToolResult } from "../../../../test/helpers/text-tool-result.js";

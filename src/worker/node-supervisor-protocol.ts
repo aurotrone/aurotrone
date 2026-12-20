@@ -1,6 +1,6 @@
-import { stableStringify } from "@o/normalization-core";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { stableStringify } from "@aurotrone/normalization-core";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { z } from "zod";
 import { decodeNodeInvokeParams as decodeRequest } from "../node-host/invoke-payload.js";
 import { parseWorkerLaunchPlan } from "./launch-descriptor.js";

@@ -3,8 +3,8 @@ import {
   parseGoogleRetryDelaySeconds,
   parseRetryAfterErrorTiming,
   parseRetryAfterTextSeconds,
-} from "@o/ai/internal/retry-after";
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
+} from "@aurotrone/ai/internal/retry-after";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
 import { isTransientNetworkError } from "../../infra/retryable-network-errors.js";
 import {
   extractErrorHttpStatus,

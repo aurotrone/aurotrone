@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { normalizeOptionalString } from "@o/normalization-core";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../config/types.o.js";
 import {
   isWebPushQuietHours,

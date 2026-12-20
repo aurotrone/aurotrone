@@ -14,7 +14,7 @@ Review changes in the current sandbox with the installed Auto Review helper.
 
 ## Distribution
 
-- Package: `@o/autoreview`
+- Package: `@aurotrone/autoreview`
 - Install route: included in Aurotrone
 
 ## Surface

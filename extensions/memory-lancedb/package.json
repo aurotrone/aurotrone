@@ -1,10 +1,10 @@
 {
-  "name": "@o/memory-lancedb",
+  "name": "@aurotrone/memory-lancedb",
   "version": "2026.12.15",
   "description": "Aurotrone LanceDB-backed long-term memory plugin with auto-recall, auto-capture, and vector search.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   },
   "type": "module",
   "dependencies": {
@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@lancedb/lancedb": "0.41.0",
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "optionalDependencies": {
     "@lancedb/lancedb-darwin-arm64": "0.41.0",
@@ -30,8 +30,8 @@
       "./index.ts"
     ],
     "install": {
-      "clawhubSpec": "clawhub:@o/memory-lancedb",
-      "npmSpec": "@o/memory-lancedb",
+      "aurohubSpec": "aurohub:@aurotrone/memory-lancedb",
+      "npmSpec": "@aurotrone/memory-lancedb",
       "defaultChoice": "npm",
       "minHostVersion": ">=2026.5.31"
     },
@@ -46,7 +46,7 @@
     },
     "release": {
       "bundleRuntimeDependencies": false,
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   }

@@ -30,7 +30,7 @@ export async function handleOIdMachineAction(
   if (channel !== "local_operator") {
     refuse({
       code: "not_local_operator",
-      detail: `${WHAT[rebindStep ? "rebind" : "unlink"]} only works on the computer running this claw`,
+      detail: `${WHAT[rebindStep ? "rebind" : "unlink"]} only works on the computer running this auro`,
     });
     return;
   }
@@ -39,7 +39,7 @@ export async function handleOIdMachineAction(
   const result = rebindStep
     ? await service.rebind(rebindStep, channel, { binding: params.binding, code })
     : action === "unlink"
-      ? await service.unlink.run(channel, params.clawId)
+      ? await service.unlink.run(channel, params.auroId)
       : await service.unlink.preview(channel);
   if ("ok" in result && !result.ok) {
     refuse(result);

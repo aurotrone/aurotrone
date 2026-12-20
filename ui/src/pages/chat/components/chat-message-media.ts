@@ -79,7 +79,7 @@ export type AttachmentItem = Extract<MessageContentItem, { type: "attachment" }>
 type AttachmentFailureItem = Extract<MessageContentItem, { type: "attachment_error" }>;
 export type AssistantAttachmentItem = AttachmentItem | AttachmentFailureItem;
 export type ProjectedMessageContent =
-  | Extract<MessageContentItem, { type: "clawhub" }>
+  | Extract<MessageContentItem, { type: "aurohub" }>
   | { type: "text"; text: string }
   | { type: "image"; image: ImageBlock }
   | AssistantAttachmentItem;

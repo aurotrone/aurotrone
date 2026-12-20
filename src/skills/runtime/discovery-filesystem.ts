@@ -1,5 +1,5 @@
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { FsSafeError } from "@o/fs-safe/errors";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { FsSafeError } from "@aurotrone/fs-safe/errors";
 import type { resolveSandboxFsPathWithMounts } from "../../agents/sandbox/fs-paths.js";
 import type { SandboxMountPlanInput } from "../../agents/sandbox/mount-plan.prepare.js";
 import type { SandboxStateOwnerPath } from "../../agents/sandbox/state-owner-path.js";

@@ -1,4 +1,4 @@
-import { isRecord as isJsonObject } from "@o/normalization-core/record-coerce";
+import { isRecord as isJsonObject } from "@aurotrone/normalization-core/record-coerce";
 import { parseConfigPathArrayIndex } from "../shared/path-array-index.js";
 
 export function encodeJsonPointerToken(token: string): string {

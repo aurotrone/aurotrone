@@ -3,7 +3,7 @@ import { createHash, hash } from "node:crypto";
 import { Session, type HeapProfiler } from "node:inspector/promises";
 import { loadavg } from "node:os";
 import { parseArgs } from "node:util";
-import type { AssistantMessage, Context, Model } from "@o/llm-core";
+import type { AssistantMessage, Context, Model } from "@aurotrone/llm-core";
 import { Type } from "typebox";
 import { configureAiTransportHost } from "../../packages/ai/src/host.js";
 import {

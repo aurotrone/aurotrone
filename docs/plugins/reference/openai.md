@@ -14,7 +14,7 @@ Adds OpenAI model provider support to O.
 
 ## Distribution
 
-- Package: `@o/openai-provider`
+- Package: `@aurotrone/openai-provider`
 - Install route: included in Aurotrone
 
 ## Surface

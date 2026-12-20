@@ -1,5 +1,5 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { sortUniqueStrings } from "@o/normalization-core/string-normalization";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { sortUniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { collectPublicArtifactFactories } from "./public-artifact-factories.js";
 import { loadBundledPluginPublicArtifactModuleFromCandidatesSync } from "./public-surface-loader.js";
 import type { ProviderPlugin } from "./types.js";

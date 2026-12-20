@@ -51,7 +51,7 @@ const canCreateDirectorySymlinks = (() => {
 
 describe("unscopedPackageName", () => {
   it.each([
-    { value: "@o/matrix", expected: "matrix" },
+    { value: "@aurotrone/matrix", expected: "matrix" },
     { value: " matrix ", expected: "matrix" },
     { value: "", expected: "" },
   ])("normalizes package names for %j", ({ value, expected }) => {
@@ -61,11 +61,11 @@ describe("unscopedPackageName", () => {
 
 describe("packageNameMatchesId", () => {
   it.each([
-    { packageName: "@o/matrix", id: "matrix", expected: true },
-    { packageName: "@o/matrix", id: "@o/matrix", expected: true },
-    { packageName: "@o/matrix", id: "quietchat", expected: false },
+    { packageName: "@aurotrone/matrix", id: "matrix", expected: true },
+    { packageName: "@aurotrone/matrix", id: "@aurotrone/matrix", expected: true },
+    { packageName: "@aurotrone/matrix", id: "quietchat", expected: false },
     { packageName: " ", id: "matrix", expected: false },
-    { packageName: "@o/matrix", id: " ", expected: false },
+    { packageName: "@aurotrone/matrix", id: " ", expected: false },
   ])("matches ids for %j", ({ packageName, id, expected }) => {
     expect(packageNameMatchesId(packageName, id)).toBe(expected);
   });
@@ -109,7 +109,7 @@ describe("safePathSegmentHashed", () => {
 
 describe("resolveSafeInstallDir", () => {
   it("resolves install dirs under the base directory", () => {
-    expect(resolveDir("@o/matrix")).toEqual({
+    expect(resolveDir("@aurotrone/matrix")).toEqual({
       ok: true,
       path: path.join("/tmp/plugins", "@o__matrix"),
     });

@@ -5,7 +5,7 @@ import type {
   WorkboardMetadata,
   WorkboardNotification,
   WorkboardStatus,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { isRecord } from "o/plugin-sdk/string-coerce-runtime";
 import {
   cardRunId,

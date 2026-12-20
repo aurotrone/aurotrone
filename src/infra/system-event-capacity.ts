@@ -1,4 +1,4 @@
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { generateSecureUuid } from "./secure-random.js";
 

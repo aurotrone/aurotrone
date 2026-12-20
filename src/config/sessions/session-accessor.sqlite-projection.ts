@@ -1,6 +1,6 @@
 import path from "node:path";
 import { isMainThread } from "node:worker_threads";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import type { RetainedWorkerTransactionAdmission } from "../../infra/sqlite-worker-operation-settlement.js";
 import { readOAgentDatabaseIdentity } from "../../state/o-agent-db-identity.js";
 import {

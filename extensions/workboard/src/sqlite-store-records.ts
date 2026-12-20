@@ -10,7 +10,7 @@ import type {
   WorkboardProof,
   WorkboardRunAttempt,
   WorkboardWorkerLog,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import {
   getNodeSqliteKysely,
   iterateSqliteQuerySync,

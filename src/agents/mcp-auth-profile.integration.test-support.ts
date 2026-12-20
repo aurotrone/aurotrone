@@ -327,7 +327,7 @@ async function runExternalScenario(root: string): Promise<void> {
 
 async function runRefreshScenario(root: string): Promise<void> {
   authRuntimeEntered = true;
-  const { filterStringRecord } = await import("@o/normalization-core/record-coerce");
+  const { filterStringRecord } = await import("@aurotrone/normalization-core/record-coerce");
   const { saveAuthProfileStore } = await import("./auth-profiles/store-runtime.js");
   const { loadPersistedAuthProfileStore } = await import("./auth-profiles/persisted.js");
   const { resolveMcpBearerBundleConfig, withMcpAuthProfileBearer } =

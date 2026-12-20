@@ -1,4 +1,4 @@
-import type { DesktopSource, WorkerDesktopAppId } from "@o/gateway-protocol";
+import type { DesktopSource, WorkerDesktopAppId } from "@aurotrone/gateway-protocol";
 import { action, createOptimistic, createSignal, onSettled } from "solid-js";
 import type { GatewayBrowserClient } from "../../api/gateway.ts";
 import type { DesktopPanelState } from "./desktop-panel-state.ts";

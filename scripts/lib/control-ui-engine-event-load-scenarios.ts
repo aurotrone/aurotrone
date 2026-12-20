@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { JSHandle, Page } from "playwright";
 import type { ChatPaneRuntime } from "../../ui/src/pages/chat/chat-pane-render.ts";
 import { getControlUiContextHandle } from "../../ui/src/test-helpers/control-ui-e2e-context.ts";

@@ -1,4 +1,4 @@
-import { normalizeProviderId } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderId } from "@aurotrone/model-catalog-core/provider-id";
 
 const BUILT_IN_MODEL_PROVIDER_OVERLAY_IDS = new Set([
   "acp-antigravity",
@@ -13,7 +13,7 @@ const BUILT_IN_MODEL_PROVIDER_OVERLAY_IDS = new Set([
   "cerebras",
   "chutes",
   "claude-cli",
-  "clawrouter",
+  "aurorouter",
   "cloudflare-ai-gateway",
   "codex",
   "comfy",

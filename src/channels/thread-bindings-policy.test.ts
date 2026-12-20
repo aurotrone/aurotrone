@@ -1,4 +1,4 @@
-import { MAX_DATE_TIMESTAMP_MS } from "@o/normalization-core/number-coercion";
+import { MAX_DATE_TIMESTAMP_MS } from "@aurotrone/normalization-core/number-coercion";
 import { beforeEach, expect, it } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import { setActivePluginRegistry } from "../plugins/runtime.js";

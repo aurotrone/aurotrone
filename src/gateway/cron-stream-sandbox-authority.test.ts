@@ -719,7 +719,7 @@ it.each(["member", "owner", "definition", "legacy member", "catalog member"] as 
           : { kind }),
         peerKey: `iroh:${"cd".repeat(32)}`,
         authority: {
-          clawId: "stream-claw",
+          auroId: "stream-auro",
           rootPub: "stream-root",
           listedSeq: 3,
           ...(kind === "owner" ? { ownerDevice: "stream-owner" } : {}),

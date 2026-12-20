@@ -14,8 +14,8 @@ Aurotrone Nextcloud Talk channel plugin for conversations.
 
 ## Distribution
 
-- Package: `@o/nextcloud-talk`
-- Install route: npm or ClawHub: `@o/nextcloud-talk`
+- Package: `@aurotrone/nextcloud-talk`
+- Install route: npm or AuroHub: `@aurotrone/nextcloud-talk`
 
 ## Surface
 

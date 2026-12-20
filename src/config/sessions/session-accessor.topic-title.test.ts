@@ -32,10 +32,10 @@ it("shows an X root until the first addressed task, without replacing existing n
   ] as const) {
     await replaceSessionEntry(scope, { sessionId: "thread", updatedAt: 123, ...seed });
     for (const [RawBody, expected] of [
-      ["@helper @RoboClawBot", root],
-      ["@RoboClawBot @helper", root],
+      ["@helper @RoboAuroBot", root],
+      ["@RoboAuroBot @helper", root],
       [
-        "@helper @RoboClawBot, Compare @shop's mobile checkouts",
+        "@helper @RoboAuroBot, Compare @shop's mobile checkouts",
         "Compare @shop's mobile checkouts",
       ],
       ["Inspect the follow-up", "Compare @shop's mobile checkouts"],
@@ -50,7 +50,7 @@ it("shows an X root until the first addressed task, without replacing existing n
           GroupSubject: root,
           InboundEventKind: "user_request",
           RawBody,
-          ChannelContext: { chat: { botUsername: "roboclawbot" } },
+          ChannelContext: { chat: { botUsername: "roboaurobot" } },
         },
       });
       const entry = loadSessionEntry(scope);

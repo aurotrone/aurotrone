@@ -18,7 +18,7 @@ import {
 import { VERSION } from "../version.js";
 import { runPluginUpdateCommand } from "./plugins-update-command.js";
 
-const packageName = "@o/codex";
+const packageName = "@aurotrone/codex";
 type PluginFixture = { state: State; config: Config; previous: Install; root: string };
 
 vi.mock("../plugins/update.js", async (importOriginal) => ({
@@ -87,14 +87,14 @@ function writePackage(root: string, version: string, doctor = false) {
 }
 
 function withInstalledPlugin(
-  source: "clawhub" | "npm",
+  source: "aurohub" | "npm",
   run: (fixture: PluginFixture) => Promise<void>,
 ) {
   return withOTestState(
     { label: "plugin-update", env: { AUROTRONE_DISABLE_BUNDLED_PLUGINS: "1" } },
     async (state) => {
       const root = state.statePath("extensions", "codex");
-      const doctor = source === "clawhub";
+      const doctor = source === "aurohub";
       const version = doctor ? "2026.9.6" : "2026.9.5";
       writePackage(root, version, doctor);
       const entry = { enabled: true, ...(doctor ? { config: { generation: version } } : {}) };
@@ -107,11 +107,11 @@ function withInstalledPlugin(
         version,
         installPath: root,
         ...(doctor
-          ? { clawhubPackage: packageName, clawhubUrl: "https://clawhub.ai" }
+          ? { aurohubPackage: packageName, aurohubUrl: "https://aurohub.ai" }
           : {
               spec: packageName,
               resolvedName: packageName,
-              resolvedSpec: "@o/codex@2026.9.5",
+              resolvedSpec: "@aurotrone/codex@2026.9.5",
               resolvedVersion: version,
             }),
       };
@@ -122,8 +122,8 @@ function withInstalledPlugin(
   );
 }
 
-it("publishes the replacement Doctor config when a ClawHub update reuses the installed path", async () => {
-  await withInstalledPlugin("clawhub", async ({ state, config, previous, root }) => {
+it("publishes the replacement Doctor config when a AuroHub update reuses the installed path", async () => {
+  await withInstalledPlugin("aurohub", async ({ state, config, previous, root }) => {
     expect(
       await readPluginDoctorContracts({
         config,
@@ -158,9 +158,9 @@ it("publishes the replacement Doctor config when a ClawHub update reuses the ins
 });
 
 it.each([
-  { ids: ["codex"], all: false, expected: `@o/codex@${VERSION}` },
-  { ids: [], all: true, expected: `@o/codex@${VERSION}` },
-  { ids: ["@o/codex@2026.9.5"], all: false, expected: "@o/codex@2026.9.5" },
+  { ids: ["codex"], all: false, expected: `@aurotrone/codex@${VERSION}` },
+  { ids: [], all: true, expected: `@aurotrone/codex@${VERSION}` },
+  { ids: ["@aurotrone/codex@2026.9.5"], all: false, expected: "@aurotrone/codex@2026.9.5" },
 ])("resolves standalone plugin updates against the host cohort ($ids, all=$all)", async (test) => {
   await withInstalledPlugin("npm", async ({ root }) => {
     vi.mocked(installPluginFromNpmSpec).mockResolvedValue({

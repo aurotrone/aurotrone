@@ -1,4 +1,4 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { pruneMapToMaxSize } from "../infra/map-size.js";
 import type { GatewayClient } from "./server-methods/types.js";
 

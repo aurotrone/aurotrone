@@ -3,7 +3,7 @@ import type {
   DesktopSource,
   EnvironmentSummary,
   WorkerDesktopAppId,
-} from "@o/gateway-protocol";
+} from "@aurotrone/gateway-protocol";
 import { t } from "../../i18n/index.ts";
 import { registerDesktopEnglish } from "../../i18n/locales/en-desktop.ts";
 import { formatUiError, formatUiExternalText } from "../../lib/format-error.ts";

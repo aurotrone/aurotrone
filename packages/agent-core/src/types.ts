@@ -11,7 +11,7 @@ import type {
   TextContent,
   Tool,
   ToolResultMessage,
-} from "@o/llm-core";
+} from "@aurotrone/llm-core";
 import type { Static, TSchema } from "typebox";
 import type { ToolInterruptions } from "./tool-interruption.js";
 import type { ToolRepeatState, ToolRepeatVerdict } from "./tool-repeat-guard.js";

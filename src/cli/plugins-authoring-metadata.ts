@@ -1,7 +1,7 @@
 import path from "node:path";
-import { jsonSchemaValuesEqual } from "@o/normalization-core/json-schema";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { filterStringEntries } from "@o/normalization-core/string-normalization";
+import { jsonSchemaValuesEqual } from "@aurotrone/normalization-core/json-schema";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { filterStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import type { ToolPluginMetadata } from "../plugin-sdk/tool-plugin.js";
 import { listBuiltRuntimeEntryCandidates } from "../plugins/package-entrypoints.js";
 import { resolvePackageExtensionEntries } from "../plugins/package-manifest.js";

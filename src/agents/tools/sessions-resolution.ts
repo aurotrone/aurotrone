@@ -1,6 +1,6 @@
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { err, ok, type Result } from "@o/normalization-core/result";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   GATEWAY_CLIENT_IDS,
   normalizeGatewayClientId,

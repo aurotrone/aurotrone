@@ -1,5 +1,5 @@
 import type { IncomingMessage } from "node:http";
-import { parseHttpDateInstant } from "@o/ai/internal/retry-after";
+import { parseHttpDateInstant } from "@aurotrone/ai/internal/retry-after";
 import { splitHttpHeaderValue } from "./http-header-value.js";
 
 export function matchesHttpIfModifiedSince(

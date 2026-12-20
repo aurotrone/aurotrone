@@ -1,5 +1,5 @@
-import { redactIdentifier } from "@o/normalization-core/node-crypto";
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { redactIdentifier } from "@aurotrone/normalization-core/node-crypto";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import { normalizeLowercaseStringOrEmpty } from "../../packages/normalization-core/src/string-coerce.js";
 import { normalizeTrimmedStringList } from "../../packages/normalization-core/src/string-normalization.js";
 import { isMainGitContributorScope } from "../config/sessions/session-entry-provenance.js";

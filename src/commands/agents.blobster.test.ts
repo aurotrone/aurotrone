@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { defaultRuntime } from "../runtime.js";
@@ -139,7 +139,7 @@ describe("agents render-blobster command", () => {
             id: "bad-script",
             name: "Bad",
             description: "Bad",
-            palette: { shell: "#112233", claw: "#223344", glint: "#ffffff" },
+            palette: { shell: "#112233", auro: "#223344", glint: "#ffffff" },
             layers: { ...EMPTY_LAYERS, accessory: "<script>alert(1)</script>" },
           }),
         );

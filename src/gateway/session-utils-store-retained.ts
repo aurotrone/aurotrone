@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { listAgentIds } from "../agents/agent-scope-config.js";
 import type { QualifiedSessionEntryAccessTarget } from "../config/sessions/session-accessor.types.js";
 import type { SessionActorHotState } from "../config/sessions/session-actor-contract.js";

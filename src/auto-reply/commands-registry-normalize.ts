@@ -1,7 +1,7 @@
 import {
   normalizeLowercaseStringOrEmpty,
   normalizeOptionalLowercaseString,
-} from "@o/normalization-core/string-coerce";
+} from "@aurotrone/normalization-core/string-coerce";
 import type { OConfig } from "../config/types.js";
 import { getChatCommands } from "./commands-registry.data.js";
 import type { ChatCommandDefinition, CommandNormalizeOptions } from "./commands-registry.types.js";

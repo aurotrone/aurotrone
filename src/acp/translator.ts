@@ -22,12 +22,12 @@ import type {
   SetSessionModeRequest,
   SetSessionModeResponse,
 } from "@agentclientprotocol/sdk";
-import { readMetadataNumber } from "@o/acp-core/meta";
-import { createInMemorySessionStore, type AcpSessionStore } from "@o/acp-core/session";
-import type { AcpServerOptions } from "@o/acp-core/types";
-import { resolveIntegerOption } from "@o/normalization-core/number-coercion";
-import { isRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { readMetadataNumber } from "@aurotrone/acp-core/meta";
+import { createInMemorySessionStore, type AcpSessionStore } from "@aurotrone/acp-core/session";
+import type { AcpServerOptions } from "@aurotrone/acp-core/types";
+import { resolveIntegerOption } from "@aurotrone/normalization-core/number-coercion";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { EventFrame } from "../../packages/gateway-protocol/src/index.js";
 import { GatewayClientRequestError, type GatewayClient } from "../gateway/client.js";
 import type { SessionsListResult } from "../gateway/session-utils.js";

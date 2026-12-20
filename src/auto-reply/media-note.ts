@@ -1,8 +1,8 @@
 import path from "node:path";
-import { basenameFromAnyPath } from "@o/media-core/file-name";
-import { isAudioFileName } from "@o/media-core/mime";
-import { normalizeLowercaseStringOrEmpty } from "@o/normalization-core/string-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { basenameFromAnyPath } from "@aurotrone/media-core/file-name";
+import { isAudioFileName } from "@aurotrone/media-core/mime";
+import { normalizeLowercaseStringOrEmpty } from "@aurotrone/normalization-core/string-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { normalizeMediaFacts, type MediaFact } from "../media/media-facts.js";
 import { getMediaDir } from "../media/store.js";
 import type { RuntimeMsgContext as MsgContext } from "./templating.js";

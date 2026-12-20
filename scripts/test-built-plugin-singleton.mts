@@ -57,7 +57,7 @@ async function runBuiltPluginSingletonSmoke(signal: AbortSignal) {
       path.join(distPluginDir, "package.json"),
       JSON.stringify(
         {
-          name: "@o/build-smoke-plugin",
+          name: "@aurotrone/build-smoke-plugin",
           type: "module",
           aurotrone: {
             extensions: ["./index.js"],

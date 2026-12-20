@@ -123,9 +123,9 @@ subpath yet. Bundled examples:
 
 - **Anthropic**: public `api.ts` / `contract-api.ts` interface for Claude
   beta-header and `service_tier` stream helpers.
-- **`@o/openai-provider`**: `api.ts` exports provider builders,
+- **`@aurotrone/openai-provider`**: `api.ts` exports provider builders,
   default-model helpers, and realtime provider builders.
-- **`@o/openrouter-provider`**: `api.ts` exports the provider builder
+- **`@aurotrone/openrouter-provider`**: `api.ts` exports the provider builder
   plus onboarding/config helpers.
 
 <Warning>

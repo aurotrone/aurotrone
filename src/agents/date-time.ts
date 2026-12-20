@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { resolveDateTimestampMs } from "@o/normalization-core/number-coercion";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { resolveDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveReportedTimeZone } from "../infra/format-time/format-datetime.js";
 import type { PersistedUserTurnMessage } from "../sessions/user-turn-input.types.js";
 

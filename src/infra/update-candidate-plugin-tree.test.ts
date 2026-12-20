@@ -1,7 +1,7 @@
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
 import { afterEach, expect, it, vi } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createTestCheckpoint } from "../agents/entered-gate.test-support.js";
@@ -577,7 +577,7 @@ it("copies a linked workspace dependency without reading or changing Git update 
     const sdk = path.join(workspace, "packages", "plugin-sdk");
     await fs.mkdir(path.join(dependency, "node_modules", "@o"), { recursive: true });
     await fs.mkdir(sdk, { recursive: true });
-    await fs.writeFile(path.join(sdk, "package.json"), '{"name":"@o/plugin-sdk"}');
+    await fs.writeFile(path.join(sdk, "package.json"), '{"name":"@aurotrone/plugin-sdk"}');
     await fs.writeFile(path.join(dependency, "package.json"), '{"name":"workspace-dependency"}');
     await fs.writeFile(path.join(dependency, "data.txt"), "live dependency");
     await fs.symlink(sdkLink, path.join(dependency, "node_modules", "@o", "plugin-sdk"));

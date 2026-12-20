@@ -1,4 +1,4 @@
-import { err, ok, type Result } from "@o/normalization-core/result";
+import { err, ok, type Result } from "@aurotrone/normalization-core/result";
 import type { ModelCatalogSnapshot } from "../../agents/model-catalog.types.js";
 import { getOrCreatePromise } from "../../shared/lazy-promise.js";
 import { prepareSessionsPatchEntry, projectSessionsPatchEntry } from "../sessions-patch.js";

@@ -1,10 +1,10 @@
 {
-  "name": "@o/onepassword",
+  "name": "@aurotrone/onepassword",
   "version": "2026.12.15",
   "description": "1Password SecretRef resolver and audited agent secrets broker for Aurotrone",
   "type": "module",
   "devDependencies": {
-    "@o/plugin-sdk": "workspace:*"
+    "@aurotrone/plugin-sdk": "workspace:*"
   },
   "aurotrone": {
     "extensions": [
@@ -29,21 +29,21 @@
       "oVersion": "2026.12.15"
     },
     "install": {
-      "clawhubSpec": "clawhub:@o/onepassword",
-      "npmSpec": "@o/onepassword",
-      "defaultChoice": "clawhub",
+      "aurohubSpec": "aurohub:@aurotrone/onepassword",
+      "npmSpec": "@aurotrone/onepassword",
+      "defaultChoice": "aurohub",
       "minHostVersion": ">=2026.9.4"
     },
     "compat": {
       "pluginApi": ">=2026.12.15"
     },
     "release": {
-      "publishToClawHub": true,
+      "publishToAuroHub": true,
       "publishToNpm": true
     }
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/o/o"
+    "url": "https://github.com/aurotrone/aurotrone"
   }
 }

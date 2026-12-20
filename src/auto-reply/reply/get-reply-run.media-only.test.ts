@@ -12,7 +12,7 @@ vi.mock("./reply-tool-authority.js", async (importOriginal) => ({
     release: () => {},
   }),
 }));
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import * as runFixtures from "../../agents/admitted-run-context.test-support.js";
 import { splitExtraSystemPrompt } from "../../agents/internal-runtime-context.js";
@@ -1779,7 +1779,7 @@ describe("runPreparedReply media-only handling", () => {
       resolveCancelled = resolve;
     });
     enqueueSystemEvent("Slack reaction added: :eyes:", { sessionKey: routeSessionKey });
-    enqueueSystemEvent("Slack message in #claw-test from Alice", {
+    enqueueSystemEvent("Slack message in #auro-test from Alice", {
       sessionKey: dispatchSessionKey,
     });
     const previousTarget = captureSessionTarget({
@@ -1829,7 +1829,7 @@ describe("runPreparedReply media-only handling", () => {
         "Slack reaction added: :eyes:",
       ]);
       expect(peekSystemEventEntries(dispatchSessionKey).map((event) => event.text)).toEqual([
-        "Slack message in #claw-test from Alice",
+        "Slack message in #auro-test from Alice",
       ]);
     } finally {
       previousRun.complete();
@@ -2347,7 +2347,7 @@ describe("runPreparedReply media-only handling", () => {
     enqueueSystemEvent("Slack reaction added: :eyes:", {
       sessionKey: "agent:main:slack:channel:c123",
     });
-    enqueueSystemEvent("Slack message in #claw-test from Alice", {
+    enqueueSystemEvent("Slack message in #auro-test from Alice", {
       sessionKey: "agent:main:slack:channel:c123:thread:123.456",
     });
 
@@ -2366,7 +2366,7 @@ describe("runPreparedReply media-only handling", () => {
     expect(followupRun.prompt).toBe("A new session was started via /new or /reset.");
     for (const event of [
       "Slack reaction added: :eyes:",
-      "Slack message in #claw-test from Alice",
+      "Slack message in #auro-test from Alice",
     ]) {
       expect(context?.text).toContain(event);
       expect(context?.fragments).toContainEqual({

@@ -133,9 +133,9 @@ describe.runIf(browserMode)("skill page layout", () => {
     };
     renderSkills(
       createProps({
-        onClawHubInstall: (ref) => selected.push(ref),
-        clawhubDetailRef: "@" + owner.handle + "/field-notebook",
-        clawhubDetail: {
+        onAuroHubInstall: (ref) => selected.push(ref),
+        aurohubDetailRef: "@" + owner.handle + "/field-notebook",
+        aurohubDetail: {
           skill: {
             slug: "field-notebook",
             displayName: "Field Notebook",
@@ -167,11 +167,11 @@ describe.runIf(browserMode)("skill page layout", () => {
       createContainer();
       renderSkills(
         createProps({
-          clawhubDetailRef: "@fixture/calendar",
-          clawhubDetail: {
+          aurohubDetailRef: "@fixture/calendar",
+          aurohubDetail: {
             skill: { slug: "calendar", displayName: "Calendar", createdAt: 1, updatedAt: 2 },
           },
-          clawhubInstallMessage: {
+          aurohubInstallMessage: {
             ref: "@fixture/calendar",
             kind,
             text: "REVIEW RECOMMENDED — inspect this release before use.\n".repeat(6),
@@ -201,8 +201,8 @@ describe.runIf(browserMode)("skill page layout", () => {
       createContainer();
       renderSkills(
         createProps({
-          clawhubDetailRef: "example-skill",
-          clawhubDetailError: "Read the source and report actionable findings.".repeat(20),
+          aurohubDetailRef: "example-skill",
+          aurohubDetailError: "Read the source and report actionable findings.".repeat(20),
         }),
         container!,
       );

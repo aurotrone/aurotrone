@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { Type } from "typebox";
 import { afterEach, expect, it, vi } from "vitest";
 import { makeAssistantMessage } from "../../packages/agent-core/src/agent-loop.test-support.js";

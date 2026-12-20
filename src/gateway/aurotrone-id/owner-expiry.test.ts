@@ -16,11 +16,11 @@ import {
 import { createOIdAuthority } from "./authority.js";
 import { MEMBER_ROLE_PRESETS } from "./member-role-presets.test-support.js";
 import {
-  linkedClaw,
+  linkedAuro,
   nowSeconds,
   serviceFor,
   TEST_K_SRV,
-  type LinkedClaw,
+  type LinkedAuro,
 } from "./o-id.test-support.js";
 import { createOIdService, type OIdEffects } from "./service.js";
 import {
@@ -69,17 +69,17 @@ async function ownerCert(
 }
 
 async function enroll(
-  claw: LinkedClaw,
+  auro: LinkedAuro,
   issuer: { signer: StatementSigner },
   window: { issued_at?: number; expires_at: number | null },
   node?: OwnerDeviceNode,
 ) {
   const added = await ownerCert(issuer.signer, window);
-  const seq = ((await claw.authority.load())?.authority?.seq ?? 0) + 1;
+  const seq = ((await auro.authority.load())?.authority?.seq ?? 0) + 1;
   const change = await signStatement(
     "MembershipChange",
     {
-      claw_id: claw.clawId,
+      auro_id: auro.auroId,
       seq,
       target: { op: "add_owner_device", cert: added.cert, ...(node ? { node } : {}) },
       issued_at: nowSeconds(),
@@ -110,51 +110,51 @@ afterEach(() => {
 
 describe("owner certificate expiry at the Gateway", () => {
   it("stops treating a device as owner once its certificate expires", async () => {
-    const claw = await linkedClaw();
-    const d1 = { signer: claw.device };
-    const d2 = await enroll(claw, d1, { expires_at: nowSeconds() + 60 });
-    expect(await claw.authority.submit(d2.change, "tunnel")).toMatchObject({ ok: true });
-    expect(await claw.authority.resolvePeer(d2.peerKey)).toMatchObject({
+    const auro = await linkedAuro();
+    const d1 = { signer: auro.device };
+    const d2 = await enroll(auro, d1, { expires_at: nowSeconds() + 60 });
+    expect(await auro.authority.submit(d2.change, "tunnel")).toMatchObject({ ok: true });
+    expect(await auro.authority.resolvePeer(d2.peerKey)).toMatchObject({
       kind: "owner",
       peerKey: d2.peerKey,
     });
     vi.setSystemTime(START + 60_000);
-    expect(await claw.authority.resolvePeer(d2.peerKey)).toBeUndefined();
-    expect(await claw.authority.ownerView(d2.peerKey)).toBeUndefined();
-    expect((await claw.authority.admittedPeerKeys()).admitted).toEqual([claw.w1]);
-    expect(await claw.authority.resolvePeer(claw.w1)).toMatchObject({ kind: "owner" });
+    expect(await auro.authority.resolvePeer(d2.peerKey)).toBeUndefined();
+    expect(await auro.authority.ownerView(d2.peerKey)).toBeUndefined();
+    expect((await auro.authority.admittedPeerKeys()).admitted).toEqual([auro.w1]);
+    expect(await auro.authority.resolvePeer(auro.w1)).toMatchObject({ kind: "owner" });
   });
 
   it("keeps a device whose approver's certificate expired", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const d2 = await enroll(
-      claw,
-      { signer: claw.device },
+      auro,
+      { signer: auro.device },
       {
         expires_at: nowSeconds() + 60,
       },
     );
-    expect(await claw.authority.submit(d2.change, "tunnel")).toMatchObject({ ok: true });
-    const d3 = await enroll(claw, { signer: d2.device }, { expires_at: null });
-    expect(await claw.authority.submit(d3.change, "tunnel")).toMatchObject({ ok: true });
-    expect(await claw.authority.resolvePeer(d3.peerKey)).toMatchObject({ kind: "owner" });
+    expect(await auro.authority.submit(d2.change, "tunnel")).toMatchObject({ ok: true });
+    const d3 = await enroll(auro, { signer: d2.device }, { expires_at: null });
+    expect(await auro.authority.submit(d3.change, "tunnel")).toMatchObject({ ok: true });
+    expect(await auro.authority.resolvePeer(d3.peerKey)).toMatchObject({ kind: "owner" });
     vi.setSystemTime(START + 60_000);
-    expect(await claw.authority.resolvePeer(d2.peerKey)).toBeUndefined();
-    expect(await claw.authority.resolvePeer(d3.peerKey)).toMatchObject({ kind: "owner" });
+    expect(await auro.authority.resolvePeer(d2.peerKey)).toBeUndefined();
+    expect(await auro.authority.resolvePeer(d3.peerKey)).toMatchObject({ kind: "owner" });
   });
 
   it.each([
     ["expired", { expires_at: Math.floor(START / 1000) - 1 }],
     ["not_yet_valid", { issued_at: Math.floor(START / 1000) + 3600, expires_at: null }],
   ] as const)("refuses to enroll an owner certificate that is %s", async (code, window) => {
-    const claw = await linkedClaw();
-    const added = await enroll(claw, { signer: claw.device }, window);
-    expect(await claw.authority.submit(added.change, "tunnel")).toMatchObject({ ok: false, code });
-    expect(await claw.authority.resolvePeer(added.peerKey)).toBeUndefined();
+    const auro = await linkedAuro();
+    const added = await enroll(auro, { signer: auro.device }, window);
+    expect(await auro.authority.submit(added.change, "tunnel")).toMatchObject({ ok: false, code });
+    expect(await auro.authority.resolvePeer(added.peerKey)).toBeUndefined();
   });
 
   it("expires an owner device and its bound node, including connections, pairings and listings", async () => {
-    const claw = await linkedClaw();
+    const auro = await linkedAuro();
     const effects: OIdEffects = {
       captureConnections: vi.fn((keys: readonly string[]) => keys.map((key) => `conn-${key}`)),
       cancelRuns: vi.fn(async () => 0),
@@ -164,10 +164,10 @@ describe("owner certificate expiry at the Gateway", () => {
     };
     const service = createOIdService({
       getConfig: () => ({ enabled: true, relayUrl: "https://relay.example.test" }),
-      getStateDir: () => claw.stateDir,
+      getStateDir: () => auro.stateDir,
       getGatewayServer: () => undefined,
       log: { info: vi.fn(), warn: vi.fn() },
-      createAuthority: async () => claw.authority,
+      createAuthority: async () => auro.authority,
     });
     service.bindEffects(async () => effects);
     await service.reconcileRuntimePolicy();
@@ -176,8 +176,8 @@ describe("owner certificate expiry at the Gateway", () => {
     try {
       const nodePeerKey = formatIrohEndpointKey(randomBytes(32));
       const d2 = await enroll(
-        claw,
-        { signer: claw.device },
+        auro,
+        { signer: auro.device },
         {
           expires_at: nowSeconds() + 60,
         },
@@ -193,14 +193,14 @@ describe("owner certificate expiry at the Gateway", () => {
         },
       );
       expect(await service.submitStatement("tunnel", d2.change)).toMatchObject({ ok: true });
-      const principal = await claw.authority.resolvePeer(nodePeerKey);
+      const principal = await auro.authority.resolvePeer(nodePeerKey);
       assert(principal?.kind === "node" && principal.authority);
       const listing = { peerKey: nodePeerKey, authority: principal.authority };
-      expect(claw.authority.isCurrentNodeListing(listing)).toBe(true);
-      await claw.authority.bindToken("laptop-node", "node", nodePeerKey);
+      expect(auro.authority.isCurrentNodeListing(listing)).toBe(true);
+      await auro.authority.bindToken("laptop-node", "node", nodePeerKey);
       expect(runtime.push).toHaveBeenLastCalledWith(
         2,
-        [claw.w1, d2.peerKey, nodePeerKey].toSorted(),
+        [auro.w1, d2.peerKey, nodePeerKey].toSorted(),
       );
       expect(effects.closeConnections).not.toHaveBeenCalled();
       peopleChanged.mockClear();
@@ -217,12 +217,12 @@ describe("owner certificate expiry at the Gateway", () => {
       expect(effects.revokeDeviceTokens).toHaveBeenCalledWith([
         { deviceId: "laptop-node", role: "node", peerKey: nodePeerKey },
       ]);
-      expect(await claw.authority.resolvePeer(nodePeerKey)).toBeUndefined();
-      expect(claw.authority.isCurrentNodeListing(listing)).toBe(false);
-      expect((await claw.authority.ownerView(claw.w1))?.nodes).toEqual([]);
+      expect(await auro.authority.resolvePeer(nodePeerKey)).toBeUndefined();
+      expect(auro.authority.isCurrentNodeListing(listing)).toBe(false);
+      expect((await auro.authority.ownerView(auro.w1))?.nodes).toEqual([]);
       expect((await service.linkStatus()).nodes).toEqual([]);
-      expect(await createOIdAuthority(claw.store).resolvePeer(nodePeerKey)).toBeUndefined();
-      expect(runtime.push).toHaveBeenLastCalledWith(2, [claw.w1]);
+      expect(await createOIdAuthority(auro.store).resolvePeer(nodePeerKey)).toBeUndefined();
+      expect(runtime.push).toHaveBeenLastCalledWith(2, [auro.w1]);
       expect(peopleChanged).toHaveBeenCalledOnce();
     } finally {
       stopPeopleChanges();
@@ -231,9 +231,9 @@ describe("owner certificate expiry at the Gateway", () => {
   });
 
   it("drops an owner device unused past the configured window, keeping the devices it approved", async () => {
-    const claw = await linkedClaw();
-    const d2 = await enroll(claw, { signer: claw.device }, { expires_at: null });
-    expect(await claw.authority.submit(d2.change, "tunnel")).toMatchObject({ ok: true });
+    const auro = await linkedAuro();
+    const d2 = await enroll(auro, { signer: auro.device }, { expires_at: null });
+    expect(await auro.authority.submit(d2.change, "tunnel")).toMatchObject({ ok: true });
     const effects: OIdEffects = {
       captureConnections: vi.fn((keys: readonly string[]) => keys.map((key) => `conn-${key}`)),
       cancelRuns: vi.fn(async () => 0),
@@ -246,21 +246,21 @@ describe("owner certificate expiry at the Gateway", () => {
         relayUrl: "https://relay.example.test",
         ownerDeviceInactivityDays: 1,
       }),
-      getStateDir: () => claw.stateDir,
+      getStateDir: () => auro.stateDir,
       getGatewayServer: () => undefined,
       log: { info: vi.fn(), warn: vi.fn() },
-      createAuthority: async () => claw.authority,
+      createAuthority: async () => auro.authority,
     });
     service.bindEffects(async () => effects);
     await service.reconcileRuntimePolicy();
     try {
       await vi.advanceTimersByTimeAsync(12 * 3600_000);
-      await claw.authority.recordSeen(d2.peerKey);
+      await auro.authority.recordSeen(d2.peerKey);
       await vi.advanceTimersByTimeAsync(12 * 3600_000 + 2_000);
       await settle(() => vi.mocked(effects.closeConnections).mock.calls.length > 0);
-      expect(effects.captureConnections).toHaveBeenCalledWith([claw.w1]);
-      expect(await claw.authority.resolvePeer(claw.w1)).toBeUndefined();
-      expect(await claw.authority.resolvePeer(d2.peerKey)).toMatchObject({ kind: "owner" });
+      expect(effects.captureConnections).toHaveBeenCalledWith([auro.w1]);
+      expect(await auro.authority.resolvePeer(auro.w1)).toBeUndefined();
+      expect(await auro.authority.resolvePeer(d2.peerKey)).toMatchObject({ kind: "owner" });
       expect(runtime.push).toHaveBeenLastCalledWith(2, [d2.peerKey]);
     } finally {
       await service.stop();
@@ -275,27 +275,27 @@ describe("owner certificate expiry at the Gateway", () => {
           roles: { definitions: { operator: structuredClone(MEMBER_ROLE_PRESETS.operator) } },
         },
       });
-      const claw = await linkedClaw();
+      const auro = await linkedAuro();
       const memberKey = formatIrohEndpointKey(randomBytes(32));
-      const add = await claw.sign({
+      const add = await auro.sign({
         op: "add",
         account_id: "member",
         role: "operator",
         peer_keys: [memberKey],
         invite_id: null,
       });
-      expect(await claw.authority.submit(add, "tunnel")).toMatchObject({ ok: true });
-      const ownerSource = (await claw.authority.resolvePeer(claw.w1))!;
-      const memberSource = (await claw.authority.resolvePeer(memberKey))!;
+      expect(await auro.authority.submit(add, "tunnel")).toMatchObject({ ok: true });
+      const ownerSource = (await auro.authority.resolvePeer(auro.w1))!;
+      const memberSource = (await auro.authority.resolvePeer(memberKey))!;
       const { service, effects } = serviceFor(
-        createOIdAuthority(claw.store),
+        createOIdAuthority(auro.store),
         {
           enabled: true,
           ownerDeviceInactivityDays: 1,
           memberDeviceInactivityDays: 2,
           ...(remoteState === "failed" ? { relayUrl: "https://relay.example.test" } : {}),
         },
-        claw.stateDir,
+        auro.stateDir,
       );
       runtime.start.mockImplementation(() => {
         throw new Error("relay unavailable");
@@ -319,7 +319,7 @@ describe("owner certificate expiry at the Gateway", () => {
         expect(isOIdTunnelPrincipalCurrent(ownerSource)).toBe(true);
         await vi.advanceTimersByTimeAsync(1_000);
         await settle(() => vi.mocked(effects.closeConnections).mock.calls.length === 1);
-        expect(effects.captureConnections).toHaveBeenNthCalledWith(1, [claw.w1]);
+        expect(effects.captureConnections).toHaveBeenNthCalledWith(1, [auro.w1]);
         expect(isOIdTunnelPrincipalCurrent(ownerSource)).toBe(false);
         expect(isOIdTunnelPrincipalCurrent(memberSource)).toBe(true);
         expect(peopleChanged).toHaveBeenCalledOnce();
@@ -342,10 +342,10 @@ describe("owner certificate expiry at the Gateway", () => {
   );
 
   it.each(["disabled", "stopped"] as const)("ends local expiry upkeep when %s", async (ending) => {
-    const claw = await linkedClaw();
-    const source = (await claw.authority.resolvePeer(claw.w1))!;
+    const auro = await linkedAuro();
+    const source = (await auro.authority.resolvePeer(auro.w1))!;
     const config = { enabled: true, ownerDeviceInactivityDays: 1 };
-    const { service, effects } = serviceFor(claw.authority, config);
+    const { service, effects } = serviceFor(auro.authority, config);
     try {
       await prepareOIdTunnelPrincipal(source);
       expect(vi.getTimerCount()).toBeGreaterThan(0);
@@ -358,7 +358,7 @@ describe("owner certificate expiry at the Gateway", () => {
       expect(vi.getTimerCount()).toBe(0);
       await vi.advanceTimersByTimeAsync(86_401_000);
       expect(effects.closeConnections).not.toHaveBeenCalled();
-      expect(claw.authority.currentPeer(claw.w1)).toEqual(source);
+      expect(auro.authority.currentPeer(auro.w1)).toEqual(source);
       expect(isOIdTunnelPrincipalCurrent(source)).toBe(false);
     } finally {
       await service.stop();

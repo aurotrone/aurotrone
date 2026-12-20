@@ -1,5 +1,5 @@
-import { asOptionalRecord as normalizeRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asOptionalRecord as normalizeRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { NodePluginToolDescriptor } from "../../packages/gateway-protocol/src/schema/nodes.js";
 import { getRuntimeConfig } from "../config/config.js";
 import type { OConfig } from "../config/types.o.js";

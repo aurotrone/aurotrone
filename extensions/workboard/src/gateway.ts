@@ -3,7 +3,7 @@ import type {
   WorkboardCard,
   WorkboardSessionsBoardRead,
   WorkboardSessionsBoardView,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { readStringParam } from "o/plugin-sdk/core";
 import { formatErrorMessage } from "o/plugin-sdk/error-runtime";
 import {

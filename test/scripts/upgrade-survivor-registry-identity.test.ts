@@ -87,7 +87,7 @@ it.for([
     mkdirSync(bin);
     const packages = [];
     for (const id of scenario === "base" ? ["codex", "discord", "whatsapp"] : ["discord"]) {
-      const name = `@o/${id}`;
+      const name = `@aurotrone/${id}`;
       const published = await tarball(
         root,
         `${id}-published.tgz`,
@@ -170,11 +170,11 @@ else if (command === "pack") {
       shell,
       `${source.slice(0, firstPhase)}
 trap - ERR EXIT HUP INT TERM
-trap 'o_e2e_stop_process "\${plugin_registry_pid:-}"; o_e2e_stop_process "\${clawhub_fixture_pid:-}"' EXIT
+trap 'o_e2e_stop_process "\${plugin_registry_pid:-}"; o_e2e_stop_process "\${aurohub_fixture_pid:-}"' EXIT
 baseline_version="${BASELINE}"
 candidate_version="${version}"
 if [ "$SCENARIO" = legacy-operator-state ]; then configure_plugin_registry baseline; fi
-printf '%s' "\${AUROTRONE_CLAWHUB_URL:-}" > "$FIXTURE_ROOT/clawhub-baseline"
+printf '%s' "\${AUROTRONE_AUROHUB_URL:-}" > "$FIXTURE_ROOT/aurohub-baseline"
 printf 'registry-stage baseline %s\\n' "\${NPM_CONFIG_REGISTRY:-upstream}"
 read -r next_stage
 o_e2e_stop_process "$plugin_registry_pid"
@@ -182,7 +182,7 @@ plugin_registry_pid=""
 configure_plugin_registry
 printf '%s\\n' "\${published_plugin_registry_args[@]-}" > "$FIXTURE_ROOT/published-paths"
 printf '%s' "\${baseline_plugin_tarball:-}" > "$FIXTURE_ROOT/published-path"
-printf '%s' "\${AUROTRONE_CLAWHUB_URL:-}" > "$FIXTURE_ROOT/clawhub-candidate"
+printf '%s' "\${AUROTRONE_AUROHUB_URL:-}" > "$FIXTURE_ROOT/aurohub-candidate"
 printf 'registry-stage candidate %s\\n' "$NPM_CONFIG_REGISTRY"
 read -r done
 `,
@@ -237,13 +237,13 @@ read -r done
         assert(companion, "Missing published companion fixture");
         const { name, published } = companion;
         await registryPackage(baselineUrl, name, BASELINE, published);
-        const clawhub = readFileSync(join(root, "clawhub-baseline"), "utf8");
-        expect(clawhub).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/u);
+        const aurohub = readFileSync(join(root, "aurohub-baseline"), "utf8");
+        expect(aurohub).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/u);
         const packagePath = `/api/v1/packages/${encodeURIComponent(name)}`;
-        const metadata = await (await fetch(`${clawhub}${packagePath}`)).json();
+        const metadata = await (await fetch(`${aurohub}${packagePath}`)).json();
         expect(metadata.package.latestVersion).toBe(BASELINE);
         await expectArchive(
-          `${clawhub}${packagePath}/versions/${BASELINE}/artifact/download`,
+          `${aurohub}${packagePath}/versions/${BASELINE}/artifact/download`,
           published,
         );
       }
@@ -261,15 +261,15 @@ read -r done
       child.stdin.write("candidate\n");
       const candidateUrl = await waitForStage("candidate");
       if (scenario === "legacy-operator-state") {
-        const clawhub = readFileSync(join(root, "clawhub-candidate"), "utf8");
-        expect(clawhub).toBe(readFileSync(join(root, "clawhub-baseline"), "utf8"));
+        const aurohub = readFileSync(join(root, "aurohub-candidate"), "utf8");
+        expect(aurohub).toBe(readFileSync(join(root, "aurohub-baseline"), "utf8"));
         const companion = packages[0];
         assert(companion, "Missing candidate companion fixture");
         const packagePath = `/api/v1/packages/${encodeURIComponent(companion.name)}`;
-        const metadata = await (await fetch(`${clawhub}${packagePath}`)).json();
+        const metadata = await (await fetch(`${aurohub}${packagePath}`)).json();
         expect(metadata.package.latestVersion).toBe(version);
         await expectArchive(
-          `${clawhub}${packagePath}/versions/${version}/artifact/download`,
+          `${aurohub}${packagePath}/versions/${version}/artifact/download`,
           version === BASELINE ? companion.published : companion.candidate,
         );
       }

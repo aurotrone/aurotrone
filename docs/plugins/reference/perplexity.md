@@ -14,8 +14,8 @@ Adds Perplexity Decisions model provider support to O.
 
 ## Distribution
 
-- Package: `@o/perplexity-plugin`
-- Install route: npm or ClawHub: `@o/perplexity-plugin`
+- Package: `@aurotrone/perplexity-plugin`
+- Install route: npm or AuroHub: `@aurotrone/perplexity-plugin`
 
 ## Surface
 

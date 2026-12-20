@@ -107,14 +107,14 @@ Options:
 
 - `--service`: Install and run the node host as an OS service after approval.
 - `--discovery-url <url>`: Discovery API origin. For a v2 link, the node uses
-  this override, the configured Discovery URL, or the claw's loader configuration.
+  this override, the configured Discovery URL, or the assistant's loader configuration.
   The relay URL comes from the node's configuration or the loader. V1 invitations from a Gateway with
   a configured Discovery origin carry it, so the flag is usually unnecessary.
   The node uses this flag first, then the invitation's origin, then the saved
   target's origin. There is no default origin; provide this flag when none of
   those exists. Use HTTPS (HTTP is
   permitted only for localhost testbeds), without credentials, path, query, or
-  fragment. Aurotrone never infers Discovery from the claw hostname or relay URL.
+  fragment. Aurotrone never infers Discovery from the assistant hostname or relay URL.
 - `--display-name <name>`: Set the self-reported node name shown during approval.
 - `--commands <ids>`: Select exact comma-separated command IDs (repeatable), with
   the same restrictions as `node run`. Omitting it preserves the saved allowlist.
@@ -526,7 +526,7 @@ After enrollment has saved an Aurotrone ID target, `aurotrone node run` without
 Gateway endpoint flags resumes that target. Explicit `--host` / `--port` options
 continue to select the existing WebSocket transport.
 
-The saved target contains the claw id, root fingerprint, highest verified binding
+The saved target contains the assistant id, root fingerprint, highest verified binding
 sequence and Gateway key, signed ServerBinding, newest verified membership snapshot
 marker, and relay hint. Before each dial or periodic connection probe, the node
 fetches a descriptor with its node key and verifies the binding, snapshot freshness,
@@ -542,7 +542,7 @@ The public target requires `discoveryUrl`, the deployment-selected Discovery
 API origin for enrollment and descriptor refresh. A preview target saved without
 it does not connect: ask the owner to remove the node on the Access page, then re-join
 with a new link and `--discovery-url`, which keeps the target's verified trust. The origin is never inferred from
-the claw hostname or relay URL. Enrollment saves the selected origin; an explicit
+the assistant hostname or relay URL. Enrollment saves the selected origin; an explicit
 `--discovery-url` overrides the invitation's origin, which overrides a saved origin.
 There is no default Discovery origin.
 The origin must use HTTPS (HTTP is allowed

@@ -1,4 +1,4 @@
-import { ok, type Result } from "@o/normalization-core/result";
+import { ok, type Result } from "@aurotrone/normalization-core/result";
 import { runOAgentWriteTransaction } from "../../state/o-agent-db.js";
 import type {
   SessionTranscriptAccessScope,

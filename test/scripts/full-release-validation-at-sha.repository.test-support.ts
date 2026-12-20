@@ -112,13 +112,13 @@ console.log(JSON.stringify({ valid: true, current: { runId: "123" }, root: { run
       "package.json",
       "aurotrone",
       {
-        "@o/ai": "workspace:*",
+        "@aurotrone/ai": "workspace:*",
         yaml: dependencies.yaml,
       },
       { "check:test-mock-exports": "node scripts/check-test-mock-exports.mts" },
     );
     write("config/test-mock-exports-baseline.txt", "# No grandfathered factories.\n");
-    writePackage("packages/ai/package.json", "@o/ai", {});
+    writePackage("packages/ai/package.json", "@aurotrone/ai", {});
     for (const path of [
       ".github/workflows/o-release-prepare.yml",
       "scripts/lib/full-release-publication-inputs.mjs",

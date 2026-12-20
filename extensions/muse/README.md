@@ -6,7 +6,7 @@ External Aurotrone plugin that registers a `muse` agent harness backed by
 ## Install
 
 ```bash
-aurotrone plugins install @o/muse
+aurotrone plugins install @aurotrone/muse
 ```
 
 Install Muse Code separately and sign in once on the Gateway host with `muse`
@@ -35,5 +35,5 @@ events cannot replace the newer state.
 ## Package
 
 - Plugin id: `muse`
-- Package: `@o/muse`
+- Package: `@aurotrone/muse`
 - Minimum Aurotrone host: `2026.10.2`

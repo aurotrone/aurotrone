@@ -33,7 +33,7 @@ const t = createSetupTranslator();
 
 const channel = "imessage" as const;
 
-export const IMESSAGE_INSTALL_COMMAND = "brew install steipete/tap/imsg";
+export const IMESSAGE_INSTALL_COMMAND = "brew install aarav/tap/imsg";
 export const IMESSAGE_UPDATE_COMMAND = "brew update && brew upgrade imsg";
 
 const HOMEBREW_IMSG_PATHS = new Set([

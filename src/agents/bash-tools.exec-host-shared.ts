@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { resolveExpiresAtMsFromDurationMs } from "@o/normalization-core/number-coercion";
+import { resolveExpiresAtMsFromDurationMs } from "@aurotrone/normalization-core/number-coercion";
 import {
   GatewayProtocolRequestError,
   GatewayProtocolRequestTimeoutError,

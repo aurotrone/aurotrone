@@ -1,10 +1,10 @@
-import type { ConnectParams } from "@o/gateway-protocol";
+import type { ConnectParams } from "@aurotrone/gateway-protocol";
 import {
   ConnectErrorDetailCodes,
   readConnectErrorDetailCode,
   readConnectErrorRecoveryAdvice,
-} from "@o/gateway-protocol/connect-error-details";
-import { normalizeOptionalString as normalized } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/gateway-protocol/connect-error-details";
+import { normalizeOptionalString as normalized } from "@aurotrone/normalization-core/string-coerce";
 
 export type GatewayConnectAuthSelection = {
   authToken?: string;

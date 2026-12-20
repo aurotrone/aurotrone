@@ -1,4 +1,4 @@
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import { resolveAgentDir } from "../../../agents/agent-scope.js";
 import { loadAuthProfileStoreForSecretsRuntime } from "../../../agents/auth-profiles/store-runtime.js";
 import { splitTrailingAuthProfile } from "../../../agents/model-ref-profile.js";

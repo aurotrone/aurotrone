@@ -3,8 +3,8 @@ import {
   acquireFileLock as acquireFsSafeFileLock,
   drainFileLockManagerForTest,
   resetFileLockManagerForTest,
-} from "@o/fs-safe/file-lock";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+} from "@aurotrone/fs-safe/file-lock";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   inspectStaleLockOwner,
   isLockOwnerDefinitelyStale,

@@ -1,4 +1,4 @@
-import type { ModelDecisionCapabilities } from "@o/model-catalog-core/model-catalog-types";
+import type { ModelDecisionCapabilities } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { DecisionProviderContextV2 } from "./provider-context.js";
 import type { ProviderDecisionOutcomeV2 } from "./provider-outcomes.js";
 import type { DecisionProviderV2 } from "./provider-types.js";

@@ -434,7 +434,7 @@ describe("Telegram durable ingress coalescing", () => {
     { kind: "custom reset", edited: "/fresh replacement task", keepOriginal: true },
     { kind: "native skill", edited: "/buffer_skill", keepOriginal: true },
     { kind: "hidden slash skill", edited: "/hiddenbuffer run it", keepOriginal: true },
-    { kind: "group command", edited: "RoboClaw /think high", keepOriginal: true },
+    { kind: "group command", edited: "RoboAuro /think high", keepOriginal: true },
     { kind: "album command", edited: "/reset", keepOriginal: true },
     { kind: "album soft reset", edited: "/reset soft", keepOriginal: true },
     { kind: "album directive", edited: "/think high", keepOriginal: true },
@@ -542,7 +542,7 @@ describe("Telegram durable ingress coalescing", () => {
               : {}),
             entries: {
               main: {
-                groupChat: { mentionPatterns: ["RoboClaw"] },
+                groupChat: { mentionPatterns: ["RoboAuro"] },
                 ...(workspaceSkill ? { workspace } : {}),
                 ...(hiddenSkill ? { skills: ["allowed"] } : {}),
               },

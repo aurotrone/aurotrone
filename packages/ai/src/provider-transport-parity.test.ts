@@ -1,6 +1,6 @@
 import path from "node:path";
 import { APIError as AnthropicAPIError } from "@anthropic-ai/sdk/core/error.js";
-import type { AssistantMessageEventStreamLike, Model } from "@o/llm-core";
+import type { AssistantMessageEventStreamLike, Model } from "@aurotrone/llm-core";
 import { describe, expect, it, vi } from "vitest";
 import { configureAiTransportHost, getAiTransportHost } from "./host.js";
 import {

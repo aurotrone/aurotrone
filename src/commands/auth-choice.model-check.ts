@@ -1,4 +1,4 @@
-import { normalizeProviderIdForAuth } from "@o/model-catalog-core/provider-id";
+import { normalizeProviderIdForAuth } from "@aurotrone/model-catalog-core/provider-id";
 import { ensureAuthProfileStoreAsync } from "../agents/auth-profiles.js";
 import { createModelAuthAvailabilityResolver } from "../agents/model-auth-availability.js";
 import type { ModelCatalogEntry } from "../agents/model-catalog.types.js";

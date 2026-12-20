@@ -2,21 +2,21 @@ import { describe, expect, it, vi } from "vitest";
 import * as index from "./installed-plugin-index-records.js";
 import {
   preflightPluginInstall,
-  resolveInstalledClawHubPlugin,
+  resolveInstalledAuroHubPlugin,
 } from "./plugin-install-preflight.js";
 
 describe("preflightPluginInstall", () => {
   it("reuses an exact installed version", async () => {
     using _ = vi.spyOn(index, "loadInstalledPluginIndexInstallRecords").mockResolvedValue({
       audit: {
-        source: "clawhub",
-        clawhubPackage: "@acme/audit",
+        source: "aurohub",
+        aurohubPackage: "@acme/audit",
         resolvedVersion: "1.2.3",
         installedAt: "2026-07-17T00:00:00.000Z",
       },
     });
     const result = await preflightPluginInstall({
-      clawhubPackage: "@acme/audit",
+      aurohubPackage: "@acme/audit",
       expectedVersion: "1.2.3",
     });
     expect(result).toMatchObject({
@@ -28,10 +28,10 @@ describe("preflightPluginInstall", () => {
 
   it("rejects a different installed version", async () => {
     using _ = vi.spyOn(index, "loadInstalledPluginIndexInstallRecords").mockResolvedValue({
-      audit: { source: "clawhub", clawhubPackage: "@acme/audit", resolvedVersion: "1.1.0" },
+      audit: { source: "aurohub", aurohubPackage: "@acme/audit", resolvedVersion: "1.1.0" },
     });
     const result = await preflightPluginInstall({
-      clawhubPackage: "@acme/audit",
+      aurohubPackage: "@acme/audit",
       expectedVersion: "1.2.3",
     });
     expect(result).toMatchObject({
@@ -42,17 +42,17 @@ describe("preflightPluginInstall", () => {
   });
 });
 
-describe("resolveInstalledClawHubPlugin", () => {
-  it("returns the runtime plugin id for one ClawHub package", async () => {
+describe("resolveInstalledAuroHubPlugin", () => {
+  it("returns the runtime plugin id for one AuroHub package", async () => {
     using _ = vi.spyOn(index, "loadInstalledPluginIndexInstallRecords").mockResolvedValue({
       "audit-runtime": {
-        source: "clawhub",
-        clawhubPackage: "@acme/audit",
+        source: "aurohub",
+        aurohubPackage: "@acme/audit",
         resolvedVersion: "1.2.3",
       },
     });
     await expect(
-      resolveInstalledClawHubPlugin({ clawhubPackage: "@acme/audit" }),
+      resolveInstalledAuroHubPlugin({ aurohubPackage: "@acme/audit" }),
     ).resolves.toMatchObject({
       status: "found",
       pluginId: "audit-runtime",
@@ -62,10 +62,10 @@ describe("resolveInstalledClawHubPlugin", () => {
 
   it("reports ambiguous package identities instead of choosing one", async () => {
     using _ = vi.spyOn(index, "loadInstalledPluginIndexInstallRecords").mockResolvedValue({
-      first: { source: "clawhub", clawhubPackage: "audit", version: "1.0.0" },
-      second: { source: "clawhub", clawhubPackage: "audit", version: "1.0.0" },
+      first: { source: "aurohub", aurohubPackage: "audit", version: "1.0.0" },
+      second: { source: "aurohub", aurohubPackage: "audit", version: "1.0.0" },
     });
-    await expect(resolveInstalledClawHubPlugin({ clawhubPackage: "audit" })).resolves.toEqual({
+    await expect(resolveInstalledAuroHubPlugin({ aurohubPackage: "audit" })).resolves.toEqual({
       status: "ambiguous",
       pluginIds: ["first", "second"],
     });

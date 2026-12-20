@@ -438,13 +438,13 @@ function createGoogleTransportStreamFn(kind: CanonicalGoogleTransportApi): Strea
       });
       try {
         const apiKey = options?.apiKey ?? getEnvApiKey(model.provider);
-        const clawRouterRequestUrl =
-          kind === "google-generative-ai" && model.provider === "clawrouter"
+        const auroRouterRequestUrl =
+          kind === "google-generative-ai" && model.provider === "aurorouter"
             ? `${normalizeGoogleApiBaseUrl(model.baseUrl)}/${resolveGoogleModelPath(model.id)}:streamGenerateContent?alt=sse`
             : undefined;
         const routedContinuation =
-          clawRouterRequestUrl !== undefined &&
-          new URL(clawRouterRequestUrl).pathname.includes("/v1/native/google-gemini/");
+          auroRouterRequestUrl !== undefined &&
+          new URL(auroRouterRequestUrl).pathname.includes("/v1/native/google-gemini/");
         let continuation: ReturnType<typeof prepareGoogleContinuation> | undefined;
         let continuationHeaders: Record<string, string> | undefined;
         const providerContext = supportsGoogleNativeVideo(model)
@@ -458,7 +458,7 @@ function createGoogleTransportStreamFn(kind: CanonicalGoogleTransportApi): Strea
             ? (payload) => {
                 const finalized = finalizeGoogleContinuationRequest(payload, {
                   model: canonicalModel,
-                  url: clawRouterRequestUrl,
+                  url: auroRouterRequestUrl,
                   headers: continuationHeaders,
                   options,
                 });
@@ -497,7 +497,7 @@ function createGoogleTransportStreamFn(kind: CanonicalGoogleTransportApi): Strea
           requestUrl = `${origin}/${GOOGLE_VERTEX_DEFAULT_API_VERSION}/projects/${project}/locations/${location}/publishers/google/models/${modelId}:streamGenerateContent?alt=sse`;
         } else {
           requestUrl =
-            clawRouterRequestUrl ??
+            auroRouterRequestUrl ??
             `${normalizeGoogleApiBaseUrl(model.baseUrl)}/${resolveGoogleModelPath(model.id)}:streamGenerateContent?alt=sse`;
         }
         const fetchImpl = (options as { fetch?: typeof fetch } | undefined)?.fetch;
@@ -505,7 +505,7 @@ function createGoogleTransportStreamFn(kind: CanonicalGoogleTransportApi): Strea
           ? buildGuardedModelFetch(canonicalModel, undefined, { sanitizeSse: false })
           : buildGuardedModelFetch(canonicalModel);
         if (options?.googleContinuation && !routedContinuation) {
-          throw new Error("Google continuation requires the original ClawRouter native route");
+          throw new Error("Google continuation requires the original AuroRouter native route");
         }
         const openSse = async (apiKeyForRequest: string | undefined) => {
           const optionHeaders = options?.headers;

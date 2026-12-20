@@ -1,4 +1,4 @@
-import type { FirstStreamEventInternalOptions } from "@o/ai/internal/runtime";
+import type { FirstStreamEventInternalOptions } from "@aurotrone/ai/internal/runtime";
 import { afterEach, expect, it, vi } from "vitest";
 import { createAssistantMessageEventStream } from "../../../llm/utils/event-stream.js";
 import { loadBundledPluginFacade } from "../../../test-utils/bundled-plugin-public-surface.js";

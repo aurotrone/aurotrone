@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import type { Server } from "node:http";
 import { setImmediate } from "node:timers/promises";
 import { promisify } from "node:util";
-import { collectErrorGraphCandidates } from "@o/normalization-core/error-coercion";
+import { collectErrorGraphCandidates } from "@aurotrone/normalization-core/error-coercion";
 import { expect, it, vi, type TestContext } from "vitest";
 import { awaitGateBeforeSettlement, createDeferred } from "./promise.js";
 

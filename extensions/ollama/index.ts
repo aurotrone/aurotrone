@@ -1,4 +1,4 @@
-import { collectConfiguredModelRefValues } from "@o/model-catalog-core/configured-model-refs";
+import { collectConfiguredModelRefValues } from "@aurotrone/model-catalog-core/configured-model-refs";
 import type { OConfig } from "o/plugin-sdk/config-contracts";
 import { createLazyRuntimeMethod, createLazyRuntimeModule } from "o/plugin-sdk/lazy-runtime";
 import type { MemoryEmbeddingProviderAdapter } from "o/plugin-sdk/memory-core-host-engine-embeddings";

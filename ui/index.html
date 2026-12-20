@@ -80,7 +80,7 @@
           (nativeHost.formFactor === "phone" || nativeHost.formFactor === "pad");
         if (nativeIOS) document.documentElement.classList.add("o-native-ios");
         var THEMES = {
-          claw: 1,
+          auro: 1,
           knot: 1,
           dash: 1,
           absolutely: 1,
@@ -94,12 +94,12 @@
         };
         var MODES = { system: 1, light: 1, dark: 1 };
         var LEGACY = {
-          dark: "claw:dark",
-          light: "claw:light",
+          dark: "auro:dark",
+          light: "auro:light",
           openknot: "knot:dark",
           fieldmanual: "dash:dark",
-          clawdash: "dash:light",
-          system: "claw:system",
+          aurodash: "dash:light",
+          system: "auro:system",
         };
         var s;
         try {
@@ -142,19 +142,19 @@
           if (!nativeIOS) return;
         }
         try {
-          var t = nativeIOS ? "claw" : s && s.theme;
+          var t = nativeIOS ? "auro" : s && s.theme;
           var m = nativeIOS ? "system" : s && s.themeMode;
           if (typeof t !== "string") t = "";
           if (typeof m !== "string") m = "";
           var legacy = LEGACY[t];
-          var theme = THEMES[t] ? t : legacy ? legacy.split(":")[0] : "claw";
+          var theme = THEMES[t] ? t : legacy ? legacy.split(":")[0] : "auro";
           var mode = MODES[m] ? m : legacy ? legacy.split(":")[1] : "system";
           if (mode === "system") {
             mode = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
           }
           var family = theme === "knot" ? "openknot" : theme;
-          var resolved = theme === "claw" ? mode : family + (mode === "light" ? "-light" : "");
-          if (theme !== "claw" || nativeIOS) {
+          var resolved = theme === "auro" ? mode : family + (mode === "light" ? "-light" : "");
+          if (theme !== "auro" || nativeIOS) {
             var buildId = document.documentElement.getAttribute(
               "data-o-control-ui-build-id",
             );
@@ -1213,11 +1213,11 @@
         transform-origin: 60px 35px;
       }
 
-      .mount-fallback__mascot-claw-left {
+      .mount-fallback__mascot-auro-left {
         transform-origin: 28px 52px;
       }
 
-      .mount-fallback__mascot-claw-right {
+      .mount-fallback__mascot-auro-right {
         transform-origin: 92px 52px;
       }
 
@@ -1233,11 +1233,11 @@
         animation: mount-fallback-ground 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
       }
 
-      .mount-fallback:not([data-recovery="stopped"]) .mount-fallback__mascot-claw-left {
+      .mount-fallback:not([data-recovery="stopped"]) .mount-fallback__mascot-auro-left {
         animation: mount-fallback-pinch-left 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
       }
 
-      .mount-fallback:not([data-recovery="stopped"]) .mount-fallback__mascot-claw-right {
+      .mount-fallback:not([data-recovery="stopped"]) .mount-fallback__mascot-auro-right {
         animation: mount-fallback-pinch-right 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
       }
 
@@ -1458,8 +1458,8 @@
           :is(
             .mount-fallback__mascot-figure,
             .mount-fallback__mascot-ground,
-            .mount-fallback__mascot-claw-left,
-            .mount-fallback__mascot-claw-right,
+            .mount-fallback__mascot-auro-left,
+            .mount-fallback__mascot-auro-right,
             .mount-fallback__mascot-lids
           ) {
           animation: none !important;
@@ -1642,13 +1642,13 @@
                   <path d="M45 15 Q35 5 30 8" />
                   <path d="M75 15 Q85 5 90 8" />
                 </g>
-                <g class="mount-fallback__mascot-claw-left">
+                <g class="mount-fallback__mascot-auro-left">
                   <path
                     d="M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z"
                     fill="url(#mount-fallback-mascot-shell)"
                   />
                 </g>
-                <g class="mount-fallback__mascot-claw-right">
+                <g class="mount-fallback__mascot-auro-right">
                   <path
                     d="M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z"
                     fill="url(#mount-fallback-mascot-shell)"

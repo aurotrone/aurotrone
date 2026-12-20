@@ -36,7 +36,7 @@ const forge: ControlUiLinkReaderDescriptor = {
     previewMethod: "forge.preview",
   },
 };
-const href = "https://github.com/o/o/pull/99816";
+const href = "https://github.com/aurotrone/aurotrone/pull/99816";
 function preview(url = href): ControlUiLinkReaderPreview {
   return {
     url,
@@ -265,9 +265,9 @@ describe("o-link-reader-hovercard-provider", () => {
   });
 
   it.each([
-    "https://github.com/o/o",
-    "http://github.com/o/o/issues/99815",
-    "https://user:secret@github.com/o/o/issues/99815",
+    "https://github.com/aurotrone/aurotrone",
+    "http://github.com/aurotrone/aurotrone/issues/99815",
+    "https://user:secret@github.com/aurotrone/aurotrone/issues/99815",
     "https://example.com/o/o/issues/99815",
     "javascript:alert(1)",
   ])("does not preview an unsupported or unsafe URL: %s", async (url) => {
@@ -286,7 +286,7 @@ describe("o-link-reader-hovercard-provider", () => {
       branded: true,
     },
     {
-      url: "https://github.com/o/o/issues/99815",
+      url: "https://github.com/aurotrone/aurotrone/issues/99815",
       label: "Issue o/o#99815",
       reader: github,
       branded: true,
@@ -424,7 +424,7 @@ describe("o-link-reader-hovercard-provider", () => {
     const signal = new AbortController().signal;
     for (let index = 1; index <= 100; index++) {
       await provider.prefetch(
-        { href: "https://github.com/o/o/issues/" + index, reader: github },
+        { href: "https://github.com/aurotrone/aurotrone/issues/" + index, reader: github },
         signal,
       );
     }

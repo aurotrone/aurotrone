@@ -1,8 +1,8 @@
 import path from "node:path";
-import { getFsSafeNativeConfig } from "@o/fs-safe/config";
-import { detectMime } from "@o/media-core/mime";
-import { sha256Hex } from "@o/normalization-core/node-crypto";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { getFsSafeNativeConfig } from "@aurotrone/fs-safe/config";
+import { detectMime } from "@aurotrone/media-core/mime";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type {
   SessionFileBrowserEntry,
   SessionFileBrowserResult,

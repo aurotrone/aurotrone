@@ -207,8 +207,8 @@ it.each([false, true])(
   "runs the onboarding hotpath with candidate consent support=%s",
   (supported) => {
     const calls = runHotpathCandidate(supported);
-    expect(calls.filter((call) => call.startsWith("plugins install @o/codex"))).toEqual(
-      supported ? ["plugins install @o/codex --accept-capabilities"] : [],
+    expect(calls.filter((call) => call.startsWith("plugins install @aurotrone/codex"))).toEqual(
+      supported ? ["plugins install @aurotrone/codex --accept-capabilities"] : [],
     );
     expect(calls.some((call) => call.startsWith("onboard "))).toBe(true);
   },
@@ -218,7 +218,7 @@ it("installs the exact sealed Codex companion for mounted candidates", () => {
   const calls = runHotpathCandidate(true, "2026.11.10");
   expect(
     calls.filter((call) => call.startsWith("plugins install ") && !call.endsWith(" --help")),
-  ).toEqual(["plugins install npm:@o/codex@2026.11.10 --pin --accept-capabilities"]);
+  ).toEqual(["plugins install npm:@aurotrone/codex@2026.11.10 --pin --accept-capabilities"]);
 });
 
 it("adds loadable private SDK exports without replacing existing harness exports", () => {

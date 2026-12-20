@@ -10,7 +10,7 @@ registerEnglishCatalog(registerChatComposerEnglish);
 const PHRASE_KEYS = [
   "shelling",
   "scuttling",
-  "clawing",
+  "auroing",
   "pinching",
   "molting",
   "bubbling",

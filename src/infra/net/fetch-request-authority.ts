@@ -1,4 +1,4 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import { AsyncContext } from "../../shared/async-context.js";
 import { runInDetachedAsyncContext } from "../../shared/detached-async-context.js";
 

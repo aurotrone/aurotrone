@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { beforeEach, describe, expect, it as baseIt, vi } from "vitest";
 import "./agent-command.test-mocks.js";
 import "./agent-command-attempt.test-mocks.js";

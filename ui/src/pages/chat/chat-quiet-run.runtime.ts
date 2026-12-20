@@ -1,4 +1,4 @@
-import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@o/gateway-client/browser";
+import { DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS } from "@aurotrone/gateway-client/browser";
 import type { ApplicationContext } from "../../app/context.ts";
 import { captureChatConnectionOwner } from "./chat-connection-owner.ts";
 import { chatHistoryRequests, getChatHistoryLoadState } from "./chat-history-state.ts";

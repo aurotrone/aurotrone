@@ -4,8 +4,8 @@ import fs, { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs"
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { replaceFileAtomicSync } from "@o/fs-safe/atomic";
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { replaceFileAtomicSync } from "@aurotrone/fs-safe/atomic";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import pMap from "p-map";
 import { PRECOMPUTED_SUBCOMMAND_HELP_NAMES as PRECOMPUTED_SUBCOMMAND_HELP_COMMANDS } from "../src/cli/precomputed-help-commands.js";
 import type { RootHelpRenderOptions } from "../src/cli/program/root-help.js";

@@ -46,42 +46,42 @@ describe("packed SDK command support", () => {
       try {
         const sdk = await packFixture(
           root,
-          "@o/sdk",
-          'export { value } from "@o/nested";',
-          declared ? { "@o/nested": "1.0.0" } : undefined,
+          "@aurotrone/sdk",
+          'export { value } from "@aurotrone/nested";',
+          declared ? { "@aurotrone/nested": "1.0.0" } : undefined,
         );
         const nested = await packFixture(
           root,
-          "@o/nested",
+          "@aurotrone/nested",
           'export const value = "nested";',
         );
-        const undeclared = await packFixture(root, "@o/undeclared", "export {};");
+        const undeclared = await packFixture(root, "@aurotrone/undeclared", "export {};");
         await installPackedSdkConsumer([sdk, nested, undeclared], root);
         await execFileAsync(
           process.execPath,
           createNodeEvalArgs(`
             import assert from "node:assert/strict";
             if (${declared}) {
-              const { value } = await import("@o/sdk");
+              const { value } = await import("@aurotrone/sdk");
               assert.equal(value, "nested");
-              await assert.rejects(import("@o/undeclared"), (error) =>
-                error.code === "ERR_MODULE_NOT_FOUND" && error.message.includes("@o/undeclared")
+              await assert.rejects(import("@aurotrone/undeclared"), (error) =>
+                error.code === "ERR_MODULE_NOT_FOUND" && error.message.includes("@aurotrone/undeclared")
               );
             } else {
-              await assert.rejects(import("@o/sdk"), (error) =>
-                error.code === "ERR_MODULE_NOT_FOUND" && error.message.includes("@o/nested")
+              await assert.rejects(import("@aurotrone/sdk"), (error) =>
+                error.code === "ERR_MODULE_NOT_FOUND" && error.message.includes("@aurotrone/nested")
               );
             }
           `),
           { cwd: root, timeout: 30_000 },
         );
         const consumer = JSON.parse(await fs.readFile(path.join(root, "package.json"), "utf8"));
-        expect(Object.keys(consumer.dependencies)).toEqual(["@o/sdk"]);
+        expect(Object.keys(consumer.dependencies)).toEqual(["@aurotrone/sdk"]);
         const installed = JSON.parse(
-          await fs.readFile(path.join(root, "node_modules/@o/sdk/package.json"), "utf8"),
+          await fs.readFile(path.join(root, "node_modules/@aurotrone/sdk/package.json"), "utf8"),
         );
         expect(installed.dependencies).toEqual(
-          declared ? { "@o/nested": "1.0.0" } : undefined,
+          declared ? { "@aurotrone/nested": "1.0.0" } : undefined,
         );
       } finally {
         vi.unstubAllEnvs();
@@ -94,10 +94,10 @@ describe("packed SDK command support", () => {
       vi.stubEnv("npm_config_cache", path.join(root, "cache"));
       vi.stubEnv("npm_config_offline", "true");
       try {
-        const sdk = await packFixture(root, "@o/sdk", "export {};", {
-          "@o/nested": "99.0.0",
+        const sdk = await packFixture(root, "@aurotrone/sdk", "export {};", {
+          "@aurotrone/nested": "99.0.0",
         });
-        const nested = await packFixture(root, "@o/nested", "export {};");
+        const nested = await packFixture(root, "@aurotrone/nested", "export {};");
         await expect(installPackedSdkConsumer([sdk, nested], root)).rejects.toThrow("ENOTCACHED");
       } finally {
         vi.unstubAllEnvs();

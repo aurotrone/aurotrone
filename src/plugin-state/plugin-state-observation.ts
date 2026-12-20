@@ -1,4 +1,4 @@
-import { sha256Hex } from "@o/normalization-core/node-crypto";
+import { sha256Hex } from "@aurotrone/normalization-core/node-crypto";
 import { createPluginStateError, parseStoredJson } from "./plugin-state-error.js";
 import type { PluginStateReadRow } from "./plugin-state-store.kernel.js";
 import type {

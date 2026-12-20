@@ -183,7 +183,7 @@ async function fixture(previousPublication = false, prepared = true, bound = tru
         JSON.stringify({
           id: 123,
           html_url: `${url}#issuecomment-123`,
-          body: "@clawsweeper re-review",
+          body: "@aurosweeper re-review",
           user: { id: 42 },
         }),
       );
@@ -409,7 +409,7 @@ describe("actions on the imported original PR", () => {
       expect(f.writes).toEqual([
         {
           endpoint: "repos/example/repository/issues/7/comments",
-          input: { body: "@clawsweeper re-review" },
+          input: { body: "@aurosweeper re-review" },
         },
       ]);
       expect(loadSessionEntryReadOnly(f.scope)?.worktree).toEqual(worktree);
@@ -427,7 +427,7 @@ describe("actions on the imported original PR", () => {
     expect(f.writes).toEqual([
       {
         endpoint: "repos/example/repository/issues/7/comments",
-        input: { body: "@clawsweeper re-review" },
+        input: { body: "@aurosweeper re-review" },
       },
     ]);
   });
@@ -657,7 +657,7 @@ describe("actions on the imported original PR", () => {
       { endpoint: "repos/example/repository/pulls/7", input: { title: "Updated title" } },
       {
         endpoint: "repos/example/repository/issues/7/comments",
-        input: { body: "@clawsweeper re-review" },
+        input: { body: "@aurosweeper re-review" },
       },
       {
         endpoint: "graphql",

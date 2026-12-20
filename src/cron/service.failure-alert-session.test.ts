@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect, it, vi } from "vitest";
 import { admitModelTurn, completionConfig } from "../agents/bash-tools.lifecycle.test-support.js";
 import { runEmbeddedAgent } from "../agents/embedded-agent.js";

@@ -1,4 +1,4 @@
-import { emitModelTransportDebug } from "@o/ai/diagnostics";
+import { emitModelTransportDebug } from "@aurotrone/ai/diagnostics";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { withModelTransportContext } from "../llm/model-transport-context.js";
 import { closeProviderTransportDispatcherPool } from "./provider-transport-dispatcher-pool.js";

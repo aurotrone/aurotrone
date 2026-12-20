@@ -1,5 +1,5 @@
-import { formatErrorMessage } from "@o/normalization-core/error-coercion";
-import { sliceUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { formatErrorMessage } from "@aurotrone/normalization-core/error-coercion";
+import { sliceUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { SessionRunStatus } from "../../packages/gateway-protocol/src/schema/sessions-row.js";
 import { sanitizeUserFacingText } from "../agents/embedded-agent-helpers/sanitize-user-facing-text.js";
 import { renderUserFacingText } from "../agents/embedded-agent-helpers/user-facing-text.js";

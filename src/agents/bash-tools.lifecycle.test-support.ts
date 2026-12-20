@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { assert, expect } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import type { ExecToolDetails } from "./bash-tools.exec-result.types.js";

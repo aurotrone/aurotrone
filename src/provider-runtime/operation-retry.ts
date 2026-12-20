@@ -1,7 +1,7 @@
 import {
   asOptionalObjectRecord,
   readStringField,
-} from "@o/normalization-core/record-coerce";
+} from "@aurotrone/normalization-core/record-coerce";
 import { sleepWithAbort } from "../infra/backoff.js";
 import { formatErrorMessage, readErrorCause, readErrorName } from "../infra/errors.js";
 import { hasRetryableConnectionErrorCode } from "../infra/retryable-network-errors.js";

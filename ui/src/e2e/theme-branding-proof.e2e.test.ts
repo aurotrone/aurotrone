@@ -83,7 +83,7 @@ suite.define(() => {
       await expect.poll(() => name.textContent()).toBe("Northstar");
       const identity = page.locator(".about-identity");
       await identity.locator("o-theme-brand-icon img").waitFor();
-      expect(await identity.locator(".about-identity__clawd").count()).toBe(0);
+      expect(await identity.locator(".about-identity__aurod").count()).toBe(0);
       expect(await page.locator("o-about-page nav").count()).toBe(0);
       expect(await page.title()).toBe("About — Northstar");
       await page.getByRole("link", { name: "Ask Northstar", exact: true }).waitFor();
@@ -109,9 +109,9 @@ suite.define(() => {
       await setTheme(gateway, {
         ...definition,
         brandName: "Aurotrone",
-        brandIcon: "claw",
-        mascot: "claw",
-        workingIndicator: "claw",
+        brandIcon: "auro",
+        mascot: "auro",
+        workingIndicator: "auro",
       });
       await page.goto(suite.server.baseUrl + "chat");
       await page

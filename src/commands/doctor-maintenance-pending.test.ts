@@ -109,9 +109,9 @@ describe("Doctor maintenance pending contract", () => {
 describe("legacy state directory check", () => {
   it("finds a pending move from path metadata without touching either root", () => {
     const home = tempDirs.make("doctor-pending-legacy-");
-    const legacy = path.join(home, ".clawdbot");
+    const legacy = path.join(home, ".aurotrone");
     fs.mkdirSync(path.join(legacy, "agents"), { recursive: true });
-    fs.writeFileSync(path.join(legacy, "clawdbot.json"), '{"gateway":{}}');
+    fs.writeFileSync(path.join(legacy, "aurotrone.json"), '{"gateway":{}}');
     const env = { HOME: home };
     const before = snapshotTree(home);
 

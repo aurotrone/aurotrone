@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { configureAiTransportHost, getAiTransportHost } from "@o/ai";
-import { isAnthropicOAuthApiKey } from "@o/ai/internal/anthropic";
-import { createOpenAIResponsesTransportStreamFn } from "@o/ai/transports";
+import { configureAiTransportHost, getAiTransportHost } from "@aurotrone/ai";
+import { isAnthropicOAuthApiKey } from "@aurotrone/ai/internal/anthropic";
+import { createOpenAIResponsesTransportStreamFn } from "@aurotrone/ai/transports";
 import { Type } from "typebox";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {

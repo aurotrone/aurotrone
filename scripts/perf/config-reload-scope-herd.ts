@@ -5,7 +5,7 @@ import { loadavg } from "node:os";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { OConfig } from "../../src/config/types.o.js";
 import type { SessionRowChange } from "../../src/sessions/session-row-changes.js";
 import { modelCatalogEventInvalidation } from "../../ui/src/lib/model-catalog-cache.ts";

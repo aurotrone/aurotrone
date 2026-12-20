@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { onTestFinished, vi } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import { createTestGatewayScheduler } from "../test-utils/gateway-scheduler-clock.js";

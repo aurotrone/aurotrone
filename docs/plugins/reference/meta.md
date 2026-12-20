@@ -14,8 +14,8 @@ Adds Meta model provider support to O.
 
 ## Distribution
 
-- Package: `@o/meta-provider`
-- Install route: npm or ClawHub: `@o/meta-provider`
+- Package: `@aurotrone/meta-provider`
+- Install route: npm or AuroHub: `@aurotrone/meta-provider`
 
 ## Surface
 

@@ -279,7 +279,7 @@ extension WatchInboxStore {
             appSnapshot: WatchAppSnapshotMessage(
                 gatewayStatus: OWatchAppStatus(code: .gatewayConnected),
                 gatewayConnected: true,
-                agentName: "Molty",
+                agentName: "Auro",
                 agentAvatarURL: nil,
                 agentAvatarText: "M",
                 sessionKey: "watch-screenshot-session",
@@ -296,7 +296,7 @@ extension WatchInboxStore {
                         text: "What's on deck?",
                         timestampMs: sentAtMs - 90000),
                     WatchChatItem(
-                        id: "watch-screenshot-molty-chat",
+                        id: "watch-screenshot-auro-chat",
                         role: "assistant",
                         text: "Gateway is online and ready.",
                         timestampMs: sentAtMs - 30000),

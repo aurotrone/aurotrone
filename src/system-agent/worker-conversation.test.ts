@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import * as embedded from "../agents/embedded-agent.js";
 import type { SandboxContext } from "../agents/sandbox/types.js";

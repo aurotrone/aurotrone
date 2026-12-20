@@ -1,4 +1,4 @@
-import { sha256HexPrefixCore } from "@o/normalization-core/node-crypto";
+import { sha256HexPrefixCore } from "@aurotrone/normalization-core/node-crypto";
 import { resolveNonNegativeIntegerOption } from "../../packages/normalization-core/src/number-coercion.js";
 import { wrapPluginStateError } from "../plugin-state/plugin-state-store.database.js";
 import {

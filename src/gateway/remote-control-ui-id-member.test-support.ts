@@ -13,10 +13,10 @@ import {
   setCanonicalUserProfileRole,
 } from "../state/user-profile-writes.js";
 import type { OTestState } from "../test-utils/o-test-state.js";
-import { readStoredClaw, writeStoredClaw } from "./o-id/claw-store.js";
+import { readStoredAuro, writeStoredAuro } from "./o-id/auro-store.js";
 import { setDeviceTokenBindingOwner } from "./o-id/device-token-binding.js";
 import { startOIdIngressListener } from "./o-id/ingress-listener.js";
-import { linkedClaw } from "./o-id/o-id.test-support.js";
+import { linkedAuro } from "./o-id/o-id.test-support.js";
 import { createOIdRemovalEffects } from "./o-id/removal-effects.js";
 import { createOIdService } from "./o-id/service.js";
 import {
@@ -50,10 +50,10 @@ export async function createIdRelayMember(params: {
       visibility: "draft",
     },
   );
-  const claw = await linkedClaw({ read: readStoredClaw, write: writeStoredClaw });
+  const auro = await linkedAuro({ read: readStoredAuro, write: writeStoredAuro });
   expect(
-    await claw.authority.submit(
-      await claw.sign({
+    await auro.authority.submit(
+      await auro.sign({
         op: "add",
         account_id: accountId,
         role: "operator",
@@ -64,23 +64,23 @@ export async function createIdRelayMember(params: {
     ),
   ).toMatchObject({ ok: true });
   setDeviceTokenBindingOwner({
-    lookup: (id, role) => claw.authority.tokenBinding(id, role),
-    record: (id, role, key) => claw.authority.bindToken(id, role, key),
-    forget: (tokens) => claw.authority.unbindTokens(tokens),
+    lookup: (id, role) => auro.authority.tokenBinding(id, role),
+    record: (id, role, key) => auro.authority.bindToken(id, role, key),
+    forget: (tokens) => auro.authority.unbindTokens(tokens),
     reportMismatch() {},
   });
-  setOIdTunnelPrincipalResolver((key) => claw.authority.resolvePeer(key));
+  setOIdTunnelPrincipalResolver((key) => auro.authority.resolvePeer(key));
   setOIdTunnelPrincipalLookup(
-    (key) => claw.authority.currentPeer(key),
+    (key) => auro.authority.currentPeer(key),
     async () => {
-      await claw.authority.load();
+      await auro.authority.load();
     },
   );
   const service = createOIdService({
     getConfig: () => ({ enabled: true }),
     getStateDir: () => params.state.stateDir,
     getGatewayServer: params.gatewayServer,
-    createAuthority: async () => claw.authority,
+    createAuthority: async () => auro.authority,
     log: { info() {}, warn() {} },
   });
   service.bindEffects(async () =>
@@ -99,7 +99,7 @@ export async function createIdRelayMember(params: {
   return {
     profileId: profile.id,
     async open(): Promise<Peer> {
-      socket = new WebSocket(`ws+unix:${tunnel.socketPath}:/claw`, {
+      socket = new WebSocket(`ws+unix:${tunnel.socketPath}:/auro`, {
         origin: params.origin,
         headers: {
           [INGRESS_HEADERS.proxyToken]: tunnel.proxyToken,
@@ -131,14 +131,14 @@ export async function createIdRelayMember(params: {
       expect(
         await service.submitStatement(
           "tunnel",
-          await claw.sign({
+          await auro.sign({
             op: "remove",
             account_id: accountId,
           }),
         ),
       ).toMatchObject({ ok: true });
       await closed;
-      expect((await readStoredClaw())?.authority?.members).not.toHaveProperty(accountId);
+      expect((await readStoredAuro())?.authority?.members).not.toHaveProperty(accountId);
     },
     async close() {
       socket?.terminate();

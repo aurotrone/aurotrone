@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { ControlUiBuildInfo } from "../build-info.ts";
 import { formatRelativeTimestamp } from "../lib/format.ts";
 

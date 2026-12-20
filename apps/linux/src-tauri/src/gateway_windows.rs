@@ -1675,13 +1675,13 @@ impl GatewayWindows {
 
     /// External package links reuse the selected document; they never connect or install.
     /// Called on the main thread, like the existing dashboard navigation owner.
-    pub(crate) fn open_clawhub_review(
+    pub(crate) fn open_aurohub_review(
         &self,
         app: &AppHandle,
-        review: &crate::deep_links::ClawHubReview,
+        review: &crate::deep_links::AuroHubReview,
     ) -> Result<(), String> {
         const UNAVAILABLE: &str =
-            "Connect to a Gateway in the main window, then open the ClawHub link again.";
+            "Connect to a Gateway in the main window, then open the AuroHub link again.";
         if !self.ready_document(app, "main") {
             return Err(UNAVAILABLE.into());
         }

@@ -150,7 +150,7 @@ aurotrone doctor --fix --full-integrity-check
 ```
 
 The default can miss an index/table mismatch in an untouched table. See
-[migration integrity checks](https://github.com/o/o/blob/main/contributing/install/updating/implementation-background.md#migration-integrity-checks).
+[migration integrity checks](https://github.com/aurotrone/aurotrone/blob/main/contributing/install/updating/implementation-background.md#migration-integrity-checks).
 
 ### Client credentials
 

@@ -14,7 +14,7 @@ Generic JSON-only LLM tool for structured tasks callable from workflows.
 
 ## Distribution
 
-- Package: `@o/llm-task`
+- Package: `@aurotrone/llm-task`
 - Install route: included in Aurotrone
 
 ## Surface

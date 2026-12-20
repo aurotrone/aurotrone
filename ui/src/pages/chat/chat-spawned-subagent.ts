@@ -1,6 +1,6 @@
-import { safeParseJsonRecord } from "@o/normalization-core/json-coercion";
-import { asNullableRecord as asRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString as text } from "@o/normalization-core/string-coerce";
+import { safeParseJsonRecord } from "@aurotrone/normalization-core/json-coercion";
+import { asNullableRecord as asRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString as text } from "@aurotrone/normalization-core/string-coerce";
 import {
   unwrapToolCallForDisplay,
   unwrapToolResultTextForDisplay,

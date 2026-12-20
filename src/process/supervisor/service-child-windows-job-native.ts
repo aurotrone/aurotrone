@@ -2,7 +2,7 @@ import {
   WindowsJob,
   retainCurrentProcessJobUntilExit,
   spawnWindowsProcess,
-} from "@o/proc-safe/windows-job";
+} from "@aurotrone/proc-safe/windows-job";
 import { spawnProcess } from "../spawn-utils.js";
 
 let retainedProcessJob = false;

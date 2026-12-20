@@ -14,8 +14,8 @@ Adds ComfyUI model provider support to O.
 
 ## Distribution
 
-- Package: `@o/comfy-provider`
-- Install route: npm or ClawHub: `@o/comfy-provider`
+- Package: `@aurotrone/comfy-provider`
+- Install route: npm or AuroHub: `@aurotrone/comfy-provider`
 
 ## Surface
 

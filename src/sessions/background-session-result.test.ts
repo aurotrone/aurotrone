@@ -1,5 +1,5 @@
 import path from "node:path";
-import { streamOpenAIResponses } from "@o/ai/internal/openai";
+import { streamOpenAIResponses } from "@aurotrone/ai/internal/openai";
 import { Type } from "typebox";
 import { afterEach, expect, it, vi } from "vitest";
 import { transformMessages } from "../../packages/ai/src/transcript-transform.js";

@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { AGENT_ARGV_REGISTRY } from "acpx/agent-registry";
-import { createAgentRegistry, decodeAcpxRuntimeHandleState } from "acpx/runtime";
+import { AGENT_ARGV_REGISTRY } from "@aurotrone/acpx-cli/agent-registry";
+import { createAgentRegistry, decodeAcpxRuntimeHandleState } from "@aurotrone/acpx-cli/runtime";
 import {
   getAcpSessionManager,
   registerAcpRuntimeBackend,

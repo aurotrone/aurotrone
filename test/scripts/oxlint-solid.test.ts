@@ -29,7 +29,7 @@ it("enforces Solid 2 rules across UI helpers and plugin views", () => {
     { root: "ui/src/pages", extension: "ts", diagnostics: helperDiagnostics },
     { root: "ui/src/lib", extension: "ts", diagnostics: helperDiagnostics },
     { root: "extensions/memory-core/browser", extension: "ts", diagnostics: helperDiagnostics },
-    { root: "extensions/clawrouter/src", extension: "tsx", diagnostics: componentDiagnostics },
+    { root: "extensions/aurorouter/src", extension: "tsx", diagnostics: componentDiagnostics },
     { root: "test", extension: "ts", diagnostics: [] },
     { root: "test", extension: "tsx", diagnostics: [] },
   ];

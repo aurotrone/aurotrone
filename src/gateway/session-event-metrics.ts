@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { GatewayWsSessionEventAttribution } from "../infra/diagnostic-rpc-types.js";
 import type { SessionMessageSubscriberRegistry } from "./server-chat-state.js";
 

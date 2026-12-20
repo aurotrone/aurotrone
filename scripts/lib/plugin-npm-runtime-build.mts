@@ -174,7 +174,7 @@ export type PluginPackageJson = JsonRecord & {
     compat?: { pluginApi?: unknown };
     release?: {
       bundleRuntimeDependencies?: unknown;
-      publishToClawHub?: unknown;
+      publishToAuroHub?: unknown;
       publishToNpm?: unknown;
     };
     [key: string]: unknown;
@@ -199,7 +199,7 @@ function readJsonFile(filePath: string) {
 function isPublishablePluginPackage(packageJson: PluginPackageJson) {
   return (
     packageJson.aurotrone?.release?.publishToNpm === true ||
-    packageJson.aurotrone?.release?.publishToClawHub === true
+    packageJson.aurotrone?.release?.publishToAuroHub === true
   );
 }
 
@@ -473,7 +473,7 @@ function projectQaGatewayFixture(
   if (
     packageJson.private !== true ||
     (id !== "qa-lab" && id !== "qa-channel") ||
-    packageJson.name !== `@o/${id}`
+    packageJson.name !== `@aurotrone/${id}`
   ) {
     throw new Error(
       "The QA Gateway fixture profile requires the private qa-lab or qa-channel package.",
@@ -576,7 +576,7 @@ export function resolvePluginNpmRuntimeBuildPlan(params: PluginNpmRuntimeBuildPa
     ]),
   );
   const setupEntry = normalizePackageEntry(packageJson.aurotrone?.setupEntry);
-  const bundleTelegramLifecycle = packageJson.name === "@o/telegram";
+  const bundleTelegramLifecycle = packageJson.name === "@aurotrone/telegram";
   const bundledSdkSources = {
     ...BUNDLED_SDK_EXPORTS,
     ...(bundleTelegramLifecycle

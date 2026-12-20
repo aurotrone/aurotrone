@@ -1,6 +1,6 @@
 import { basename, dirname } from "node:path";
-import { isResponsesOutputLimitToolCallError } from "@o/ai/diagnostics";
-import { isContextOverflow } from "@o/ai/internal/runtime";
+import { isResponsesOutputLimitToolCallError } from "@aurotrone/ai/diagnostics";
+import { isContextOverflow } from "@aurotrone/ai/internal/runtime";
 import { setInternalBeforeRequest } from "../../../packages/agent-core/src/internal-hooks.js";
 import type { AssistantHistoryMessage } from "../../llm/types.js";
 import { isRetryableAssistantError } from "../../llm/utils/retry.js";

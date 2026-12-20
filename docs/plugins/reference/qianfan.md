@@ -14,8 +14,8 @@ Adds Qianfan model provider support to O.
 
 ## Distribution
 
-- Package: `@o/qianfan-provider`
-- Install route: npm or ClawHub: `@o/qianfan-provider`
+- Package: `@aurotrone/qianfan-provider`
+- Install route: npm or AuroHub: `@aurotrone/qianfan-provider`
 
 ## Surface
 

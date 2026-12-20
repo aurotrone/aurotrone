@@ -64,7 +64,7 @@ it.each([
 
 type Drift = PluginVersionDriftReport["drifts"][number];
 const gatewayVersion = "2026.9.4";
-const packageName = "@o/whatsapp";
+const packageName = "@aurotrone/whatsapp";
 const target = { packageName, requestedTarget: gatewayVersion };
 function report(source: Drift["source"], targetResolution: Drift["targetResolution"]) {
   return findings({
@@ -79,7 +79,7 @@ function report(source: Drift["source"], targetResolution: Drift["targetResoluti
           gatewayVersion,
           source,
           packageName,
-          spec: source === "npm" ? "@o/whatsapp@2026.9.2" : "clawhub:@o/whatsapp",
+          spec: source === "npm" ? "@aurotrone/whatsapp@2026.9.2" : "aurohub:@aurotrone/whatsapp",
           targetResolution,
         },
       ],
@@ -87,7 +87,7 @@ function report(source: Drift["source"], targetResolution: Drift["targetResoluti
   });
 }
 
-it.each(["npm", "clawhub"] as const)("renders confirmed %s repair targets", (source) => {
+it.each(["npm", "aurohub"] as const)("renders confirmed %s repair targets", (source) => {
   expect(report(source, { ...target, status: "resolved", version: gatewayVersion })).toEqual([
     expect.objectContaining({
       severity: "warning",
@@ -97,14 +97,14 @@ it.each(["npm", "clawhub"] as const)("renders confirmed %s repair targets", (sou
       message: expect.stringContaining("confirmed plugin target is 2026.9.4"),
       fixHint:
         source === "npm"
-          ? "aurotrone gateway stop && aurotrone plugins update @o/whatsapp@2026.9.4 && aurotrone gateway start"
+          ? "aurotrone gateway stop && aurotrone plugins update @aurotrone/whatsapp@2026.9.4 && aurotrone gateway start"
           : "aurotrone gateway stop && aurotrone plugins update whatsapp && aurotrone gateway start",
     }),
   ]);
 });
 
 it("explains registry lag without offering an unavailable update", () => {
-  const result = report("clawhub", { ...target, status: "registry-current", version: "2026.9.3" });
+  const result = report("aurohub", { ...target, status: "registry-current", version: "2026.9.3" });
   expect(result).toHaveLength(1);
   expect(result[0]?.severity).toBe("info");
   expect(result[0]?.message).toContain("registry version 2026.9.3");
@@ -113,7 +113,7 @@ it("explains registry lag without offering an unavailable update", () => {
 });
 
 it("reports incompatible targets without an install command", () => {
-  const result = report("clawhub", {
+  const result = report("aurohub", {
     ...target,
     status: "unresolved",
     error: "requires plugin API >=2026.10.1",

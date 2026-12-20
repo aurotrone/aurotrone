@@ -9,7 +9,7 @@ const enAccess = {
     joinAs: "Will join as {name}",
     linkedNode: "Linked to an owner device",
     linkedNodeRemoval:
-      "This device stops running tools for the claw but stays signed in. Turn tools on again from that device to reconnect it.",
+      "This device stops running tools for the auro but stays signed in. Turn tools on again from that device to reconnect it.",
     linkedNodeReview:
       "This node replaces tool access for its linked owner device. Removing that device also disconnects this node.",
     noMembers: "No members to show.",
@@ -38,7 +38,7 @@ const enAccess = {
     kitHelp:
       "Use your kit to add a device without waiting for approval. Replacing or clearing it stops the previous kit from working.",
     kitFailed: "The kit could not be registered. Check your account and start again.",
-    kitPopup: "Allow pop-ups for this claw to save your recovery kit.",
+    kitPopup: "Allow pop-ups for this auro to save your recovery kit.",
     kitRegistered: "Your new recovery kit is ready to use.",
     administrator: "Administrator access",
     noAdministrator: "No administrator access",
@@ -100,18 +100,18 @@ const enAccess = {
     codeModeSwitchAgentsChanged:
       "These agents changed since this page loaded. Close this and check again before switching.",
     noRoles:
-      "No roles are defined on this claw. Add a role in gateway.roles.definitions before inviting someone.",
+      "No roles are defined on this auro. Add a role in gateway.roles.definitions before inviting someone.",
     invalidRoleName:
       "You can’t invite someone with this role because of its name. Choose another role, or have this role renamed in the config file to 1–64 characters (a–z, 0–9, hyphens, or underscores), starting with a letter.",
     noUsableRoles:
       "No roles have a valid member role name. Use 1–64 lowercase letters, digits, - or _, starting with a letter, in gateway.roles.definitions.",
     adminConfirm:
-      "The {role} role has administrator access. Administrators can change Gateway settings, manage devices and approvals, and access connected services. Only invite someone you trust with this claw.",
+      "The {role} role has administrator access. Administrators can change Gateway settings, manage devices and approvals, and access connected services. Only invite someone you trust with this auro.",
     adminInvite: "Confirm administrator invite",
     cancel: "Cancel",
     blocked: "Blocked",
     undefinedRole:
-      "The role {role} is not defined on this claw. An administrator can assign another role in Settings → Team → Roles to restore access.",
+      "The role {role} is not defined on this auro. An administrator can assign another role in Settings → Team → Roles to restore access.",
     yourRole: "Your role: {role}",
   },
 } satisfies TranslationMap;

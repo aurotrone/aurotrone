@@ -298,7 +298,7 @@ export async function separatePublicTemplateScripts(
       ...skillFiles,
       ...kept.map((f) => f.path),
       ...Object.keys(manifest.workspace.bootstrapFiles),
-      "CLAW.md",
+      "AURO.md",
       "BOOTSTRAP.md",
       "SOUL.md",
     ].map(portableTemplatePathKey),

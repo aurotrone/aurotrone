@@ -1,4 +1,4 @@
-import type { AssistantMessage, ProviderReplayState } from "@o/llm-core";
+import type { AssistantMessage, ProviderReplayState } from "@aurotrone/llm-core";
 import { expect, it } from "vitest";
 import { SYSTEM_PROMPT_UPDATE_HEADER } from "../../operator-messages.js";
 import type { AgentMessage } from "../../types.js";

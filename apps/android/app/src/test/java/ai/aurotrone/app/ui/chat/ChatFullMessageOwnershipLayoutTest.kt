@@ -11,8 +11,8 @@ import ai.o.app.chat.ChatFullMessageUnavailable
 import ai.o.app.closeNodeRuntimeTestFixture
 import ai.o.app.gateway.GatewayEndpoint
 import ai.o.app.gateway.GatewaySession
-import ai.o.app.ui.design.ClawDesignTheme
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroDesignTheme
+import ai.o.app.ui.design.AuroTheme
 import ai.o.wear.shared.WearMessage
 import ai.o.wear.shared.WearReplyText
 import ai.o.wear.shared.WearReplyTextStatus
@@ -177,8 +177,8 @@ class ChatFullMessageOwnershipLayoutTest {
     models.put("chat", model)
     model.setForeground(true)
     composeRule.setContent {
-      ClawDesignTheme {
-        Box(Modifier.size(width = 360.dp, height = 800.dp).background(ClawTheme.colors.canvas).clipToBounds()) {
+      AuroDesignTheme {
+        Box(Modifier.size(width = 360.dp, height = 800.dp).background(AuroTheme.colors.canvas).clipToBounds()) {
           ChatScreen(
             viewModel = model,
             talkActive = false,

@@ -1,4 +1,4 @@
-import type { SystemChangeEntry } from "@o/gateway-protocol";
+import type { SystemChangeEntry } from "@aurotrone/gateway-protocol";
 import { For, Show } from "solid-js";
 import { RetryAction, SettingsLoadingSkeleton } from "../../components/solid/settings-ui.tsx";
 import { formatUiError } from "../../lib/format-error.ts";

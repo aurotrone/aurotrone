@@ -72,7 +72,7 @@ struct WatchApprovalTransportSourceGuardTests {
     @Test func `watch requires full accessible command review before allow`() throws {
         let viewSource = try Self.readWatchSource("WatchInboxView.swift")
         let detailScrollSource = try Self.readWatchSource("WatchDetailScroll.swift")
-        let typographySource = try Self.readWatchSource("WatchClawTypography.swift")
+        let typographySource = try Self.readWatchSource("WatchAuroTypography.swift")
         let approvalFace = try Self.extract(
             viewSource,
             from: "private var approvalsFace: some View",
@@ -97,7 +97,7 @@ struct WatchApprovalTransportSourceGuardTests {
             ".accessibilityHint(\"Opens the full command before decisions are available\")"))
         #expect(!approvalFace.contains("WatchDecisionButton("))
         #expect(commandReview.contains("Text(verbatim: self.commandText)"))
-        #expect(commandReview.contains(".font(WatchClawType.command)"))
+        #expect(commandReview.contains(".font(WatchAuroType.command)"))
         #expect(commandReview.contains(".fixedSize(horizontal: false, vertical: true)"))
         #expect(!commandReview.contains(".lineLimit("))
         #expect(commandReview.contains(".accessibilityLabel(\"Command to review\")"))

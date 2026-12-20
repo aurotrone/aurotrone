@@ -11,16 +11,16 @@ const EXPECTED_EXTERNAL_HREFS = [
   "https://docs.o.ai/platforms/ios",
   "https://play.google.com/store/apps/details?id=ai.o.app",
   ...["android", "ios", "android"].map((os) => `https://docs.o.ai/platforms/${os}`),
-  "https://github.com/o/o/releases",
+  "https://github.com/aurotrone/aurotrone/releases",
   "https://docs.o.ai/platforms/macos",
-  "https://github.com/o/o-windows-node/releases/latest",
+  "https://github.com/aurotrone/aurotrone-windows-node/releases/latest",
   "https://docs.o.ai/platforms/windows",
-  "https://github.com/o/o/releases",
+  "https://github.com/aurotrone/aurotrone/releases",
   "https://docs.o.ai/platforms/linux",
   "https://chromewebstore.google.com/detail/o/kcdjddhmeafeomebliikmbpblkmkfoig",
   "https://docs.o.ai/tools/chrome-extension",
   ...[
-    "clawhub.ai",
+    "aurohub.ai",
     "community.o.ai/",
     "o.ai/discord?from=o-app-community",
     "docs.o.ai",
@@ -65,7 +65,7 @@ it("opens the connected Gateway in the Mac app without losing the download optio
   expect(launch?.getAttribute("target")).toBeNull();
   const card = launch?.closest(".apps-card");
   expect(card?.querySelector("h3")?.textContent).toBe("macOS");
-  const download = card?.querySelector("a[href='https://github.com/o/o/releases']");
+  const download = card?.querySelector("a[href='https://github.com/aurotrone/aurotrone/releases']");
   expect(download?.textContent?.trim()).toBe("Download");
 });
 

@@ -119,7 +119,7 @@ describe("listChannelCatalogEntries", () => {
     const supplied: Record<string, PluginInstallRecord> = {
       slack: {
         source: "npm",
-        spec: "@o/slack@1.0.0",
+        spec: "@aurotrone/slack@1.0.0",
       } as PluginInstallRecord,
     };
 
@@ -203,8 +203,8 @@ describe("listChannelCatalogEntries", () => {
   });
   it.each([
     { name: "current npm global", origin: "global", source: "npm", trusted: true },
-    { name: "current official ClawHub", origin: "global", source: "clawhub", trusted: true },
-    { name: "legacy ClawHub without authority", origin: "global", source: "clawhub", legacy: true },
+    { name: "current official AuroHub", origin: "global", source: "aurohub", trusted: true },
+    { name: "legacy AuroHub without authority", origin: "global", source: "aurohub", legacy: true },
     { name: "conflicting package identity", origin: "global", source: "npm", conflict: true },
     {
       name: "relocated install before ledger repair",
@@ -224,27 +224,27 @@ describe("listChannelCatalogEntries", () => {
         ...createChannelCandidate({ idHint: "slack", origin: scenario.origin }),
         source: `${rootDir}/index.js`,
         rootDir,
-        packageName: "@o/slack",
+        packageName: "@aurotrone/slack",
         packageManifest: { channel: { id: "slack", label: "Slack", blurb: "Slack channel" } },
       },
       "unowned" in scenario ? undefined : "slack",
       "ambiguous" in scenario,
     );
     const record: PluginInstallRecord =
-      scenario.source === "clawhub"
+      scenario.source === "aurohub"
         ? {
-            source: "clawhub",
-            spec: "clawhub:@o/slack",
-            clawhubPackage: "@o/slack",
+            source: "aurohub",
+            spec: "aurohub:@aurotrone/slack",
+            aurohubPackage: "@aurotrone/slack",
             installPath: rootDir,
             ...("legacy" in scenario
               ? {}
-              : { clawhubUrl: "https://clawhub.ai", clawhubChannel: "official" as const }),
+              : { aurohubUrl: "https://aurohub.ai", aurohubChannel: "official" as const }),
           }
         : {
             source: "npm",
-            spec: "@o/slack@2026.9.4",
-            resolvedName: "conflict" in scenario ? "@vendor/slack" : "@o/slack",
+            spec: "@aurotrone/slack@2026.9.4",
+            resolvedName: "conflict" in scenario ? "@vendor/slack" : "@aurotrone/slack",
             installPath: "stalePath" in scenario ? "/tmp/o-test-slack/previous" : rootDir,
             ...("archive" in scenario ? { sourcePath: "/tmp/slack.tgz" } : {}),
           };

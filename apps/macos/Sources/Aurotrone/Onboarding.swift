@@ -726,14 +726,14 @@ struct OnboardingView: View {
     static func pageOrder(
         for mode: AppState.ConnectionMode,
         requiresCLIInstall: Bool,
-        joinedClaw: Bool = false,
+        joinedAuro: Bool = false,
         AurotroneIDEnabled: Bool = MacOIDFeature.isEnabled) -> [Int]
     {
         // The welcome page asks where to run. A verified AI connection finishes
         // onboarding, so only flows without that handoff end on the ready page.
-        // The Aurotrone ID claw owns its AI setup, which needs operator.admin a member key does
+        // The Aurotrone ID auro owns its AI setup, which needs operator.admin a member key does
         // not hold; there is no Gateway to find either.
-        if mode == .remote, joinedClaw { return [0, 9] }
+        if mode == .remote, joinedAuro { return [0, 9] }
         return switch mode {
         case .local:
             (requiresCLIInstall ? [0, 2, 3] : [0, 3]) + (AurotroneIDEnabled ? [5] : [])
@@ -763,11 +763,11 @@ struct OnboardingView: View {
         return Self.pageOrder(
             for: self.selectedConnectionMode,
             requiresCLIInstall: self.requiresLocalCLI && !self.cliInstalled,
-            joinedClaw: self.primaryIsJoinedClaw)
+            joinedAuro: self.primaryIsJoinedAuro)
     }
 
-    var primaryIsJoinedClaw: Bool {
-        MacOIDJoinCompletion.primaryIsJoinedClaw(
+    var primaryIsJoinedAuro: Bool {
+        MacOIDJoinCompletion.primaryIsJoinedAuro(
             mode: self.state.connectionMode, remoteUrl: self.state.remoteUrl)
     }
 

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { parseDateStringTimestampMs } from "@o/normalization-core/number-coercion";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { parseDateStringTimestampMs } from "@aurotrone/normalization-core/number-coercion";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   TRANSCRIPTS_EXPORT_MAX_BYTES,
   TRANSCRIPTS_LEGACY_MAX_TEXT_LENGTH,

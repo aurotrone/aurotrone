@@ -1,4 +1,4 @@
-import type { ClawdbotConfig } from "../runtime-api.js";
+import type { AurotroneConfig } from "../runtime-api.js";
 import { assertFeishuApiSuccess } from "./api-response.js";
 import { createConfiguredFeishuClient } from "./configured-client.js";
 
@@ -27,7 +27,7 @@ function normalizePin(pin: {
 }
 
 export async function createPinFeishu(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   messageId: string;
   accountId?: string;
 }): Promise<FeishuPin | null> {
@@ -42,7 +42,7 @@ export async function createPinFeishu(params: {
 }
 
 export async function removePinFeishu(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   messageId: string;
   accountId?: string;
 }): Promise<void> {
@@ -56,7 +56,7 @@ export async function removePinFeishu(params: {
 }
 
 export async function listPinsFeishu(params: {
-  cfg: ClawdbotConfig;
+  cfg: AurotroneConfig;
   chatId: string;
   startTime?: string;
   endTime?: string;

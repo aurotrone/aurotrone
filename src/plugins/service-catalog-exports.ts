@@ -1,5 +1,5 @@
 import { createHmac, randomBytes } from "node:crypto";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { normalizeCatalogTimestamp } from "../../packages/gateway-protocol/src/public-session-catalog.js";
 import type {
   SessionCatalogHost,

@@ -206,7 +206,7 @@ describe("Gateway GitHub publication attribution", () => {
     });
     expect(parsed.trim().split("\n")).toEqual([
       trailer,
-      "Signed-off-by: roboclaw-bot <42+roboclaw-bot@users.noreply.github.com>",
+      "Signed-off-by: roboauro-bot <42+roboauro-bot@users.noreply.github.com>",
       `O-Publication: ${result.requestId}`,
     ]);
   });
@@ -331,7 +331,7 @@ describe("Gateway GitHub publication attribution", () => {
 
     expect(result).toMatchObject({ status: "published" });
     expect(commandCalls.find(({ argv }) => argv.includes("commit-tree"))?.input).toBe(
-      `fix: publish the reconciled fix\n\nWorked on by:\n- @alice\n- @grace\n\nCo-authored-by: alice <7+alice@users.noreply.github.com>\nCo-authored-by: grace <9+grace@users.noreply.github.com>\nSigned-off-by: roboclaw-bot <42+roboclaw-bot@users.noreply.github.com>\nO-Publication: ${result.requestId}\n`,
+      `fix: publish the reconciled fix\n\nWorked on by:\n- @alice\n- @grace\n\nCo-authored-by: alice <7+alice@users.noreply.github.com>\nCo-authored-by: grace <9+grace@users.noreply.github.com>\nSigned-off-by: roboauro-bot <42+roboauro-bot@users.noreply.github.com>\nO-Publication: ${result.requestId}\n`,
     );
     const post = commandCalls.find(({ argv }) => argv.includes("POST"));
     expect(JSON.parse(post?.input ?? "null")).toEqual({

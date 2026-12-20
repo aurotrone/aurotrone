@@ -24,12 +24,12 @@ beforeEach(() => {
 const key = () => formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
 const gw = () => formatEd25519PublicKey(randomBytes(32));
 
-async function claw() {
+async function auro() {
   const secret = generateKitSecret();
   const root = await deriveRootSigner(secret);
   const prep: RebindPreparation = {
-    claw_id: "c".repeat(32),
-    hostname: "studio-k7x2q.claws.example.test",
+    auro_id: "c".repeat(32),
+    hostname: "studio-k7x2q.auros.example.test",
     root_pub: formatEd25519PublicKey(root.publicKey),
     k_srv: key(),
     k_gw: gw(),
@@ -51,7 +51,7 @@ async function claw() {
 
 describe("Move to new keys in the browser", () => {
   it("signs the staged keys with the kit and commits them with the account's code", async () => {
-    const { kit, prep, request, client } = await claw();
+    const { kit, prep, request, client } = await auro();
     const result = await prepareRebind({ client, signedIn, kitText: kit });
     if (!result.ok) {
       throw new Error(result.code);
@@ -77,7 +77,7 @@ describe("Move to new keys in the browser", () => {
   it.each(["sign-out", "replacement"] as const)(
     "does not commit a plan after cross-tab %s, even before its storage event",
     async (change) => {
-      const { kit, request, client } = await claw();
+      const { kit, request, client } = await auro();
       const result = await prepareRebind({ client, signedIn, kitText: kit });
       if (!result.ok) {
         throw new Error(result.code);
@@ -100,7 +100,7 @@ describe("Move to new keys in the browser", () => {
   );
 
   it("does not publish when the account signs out while a fresh code is requested", async () => {
-    const { request, client } = await claw();
+    const { request, client } = await auro();
     let release!: (value: { code: string }) => void;
     request.mockImplementationOnce(
       () =>
@@ -117,7 +117,7 @@ describe("Move to new keys in the browser", () => {
   });
 
   it("refuses text that is not a recovery code before staging anything", async () => {
-    const { request, client } = await claw();
+    const { request, client } = await auro();
     expect(await prepareRebind({ client, signedIn, kitText: "not a kit" })).toEqual({
       ok: false,
       code: "bad_kit",
@@ -125,8 +125,8 @@ describe("Move to new keys in the browser", () => {
     expect(request).not.toHaveBeenCalled();
   });
 
-  it("signs nothing with another claw's kit", async () => {
-    const { client } = await claw();
+  it("signs nothing with another auro's kit", async () => {
+    const { client } = await auro();
     const other = await encodeKit(generateKitSecret());
     expect(await prepareRebind({ client, signedIn, kitText: other })).toMatchObject({
       ok: false,

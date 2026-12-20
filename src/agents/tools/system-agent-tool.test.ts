@@ -260,7 +260,7 @@ describe("aurotrone tool", () => {
         spec,
         approved: true,
       });
-      expect(toolText(result)).toContain("outside ClawHub review");
+      expect(toolText(result)).toContain("outside AuroHub review");
       expect(toolText(result)).not.toContain("trusted shell");
       expect(proposalRef.operation).toEqual({ kind: "plugin-install", spec });
       expect(mocks.executeSystemAgentOperation).not.toHaveBeenCalled();

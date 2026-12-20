@@ -23,7 +23,7 @@ and the default Dockerfile. `aurotrone doctor --fix` locates this builder in the
 installed package, so you can run it from any directory with Docker available.
 Doctor skips image checks when sandbox mode is `off` (the default).
 
-The common and browser image builders still require a [source checkout](https://github.com/o/o)
+The common and browser image builders still require a [source checkout](https://github.com/aurotrone/aurotrone)
 or the manual build instructions below. Doctor runs builders from the installation
 you invoked. To use a trusted source checkout, run its setup script directly or
 start Doctor there with `pnpm aurotrone doctor --fix`.
@@ -80,7 +80,7 @@ start Doctor there with `pnpm aurotrone doctor --fix`.
     scripts/sandbox-common-setup.sh
     ```
 
-    From an npm install, build the default image first (see above). Download [`scripts/docker/sandbox/Dockerfile.common`](https://github.com/o/o/blob/main/scripts/docker/sandbox/Dockerfile.common) and the root [`package.json`](https://github.com/o/o/blob/main/package.json) from the same Aurotrone commit or tag into an empty directory. Keep their filenames, then run from that directory:
+    From an npm install, build the default image first (see above). Download [`scripts/docker/sandbox/Dockerfile.common`](https://github.com/aurotrone/aurotrone/blob/main/scripts/docker/sandbox/Dockerfile.common) and the root [`package.json`](https://github.com/aurotrone/aurotrone/blob/main/package.json) from the same Aurotrone commit or tag into an empty directory. Keep their filenames, then run from that directory:
 
     ```bash
     docker build -t o-sandbox-common:trixie-slim -f Dockerfile.common .

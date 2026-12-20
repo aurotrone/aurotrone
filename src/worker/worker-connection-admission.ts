@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { toStructuredErrorObject } from "@o/normalization-core/error-coercion";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { toStructuredErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import type { RawData } from "ws";
 import { GatewayWebSocketTlsPinError } from "../../packages/gateway-client/src/websocket-transport.js";
 import { WebSocket } from "../../packages/gateway-client/src/websocket.js";

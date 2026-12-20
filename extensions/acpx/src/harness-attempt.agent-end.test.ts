@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { AcpRuntimeEvent, AcpRuntimeTurnResult } from "acpx/runtime";
+import type { AcpRuntimeEvent, AcpRuntimeTurnResult } from "@aurotrone/acpx-cli/runtime";
 import type { consumeAcpTurnStream } from "o/plugin-sdk/acp-runtime";
 import { estimateTokens, IMAGE_BLOCK_TOKENS } from "o/plugin-sdk/agent-core";
 import {

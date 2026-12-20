@@ -1,6 +1,6 @@
 import path from "node:path";
-import { root, type Root } from "@o/fs-safe";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { root, type Root } from "@aurotrone/fs-safe";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { withExistingOStateDatabaseArtifactPreservingReadOnly } from "../state/o-state-db-readonly.js";
 import { runOStateWriteTransaction } from "../state/o-state-db.js";
 import { withLegacyMigrationStateLock } from "./state-migrations.lock.js";

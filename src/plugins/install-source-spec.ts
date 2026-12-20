@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
-import { isCanonicalClawHubPackageName } from "../templates/schema-portability.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
+import { isCanonicalAuroHubPackageName } from "../templates/schema-portability.js";
 import { shortenHomePath } from "../utils.js";
 import type { BundledPluginSource } from "./bundled-sources.js";
 
@@ -48,19 +48,19 @@ export function parseNpmPackPrefixPath(raw: string): string | null {
   return trimmed.slice("npm-pack:".length).trim();
 }
 
-export function parseDefaultClawHubPluginSpec(raw: string) {
-  return raw.includes(":") ? null : parseClawHubPluginSpec(`clawhub:${raw}`);
+export function parseDefaultAuroHubPluginSpec(raw: string) {
+  return raw.includes(":") ? null : parseAuroHubPluginSpec(`aurohub:${raw}`);
 }
 
 export function shouldCheckLocalPluginInstallPath(raw: string): boolean {
   const spec = raw.trim();
-  if (/^(?:npm|npm-pack|git|clawhub):/i.test(spec)) {
+  if (/^(?:npm|npm-pack|git|aurohub):/i.test(spec)) {
     return false;
   }
-  const scoped = spec.startsWith("@") ? parseDefaultClawHubPluginSpec(spec) : null;
+  const scoped = spec.startsWith("@") ? parseDefaultAuroHubPluginSpec(spec) : null;
   return (
     !scoped ||
-    !isCanonicalClawHubPackageName(scoped.name.toLowerCase()) ||
+    !isCanonicalAuroHubPackageName(scoped.name.toLowerCase()) ||
     /[\\/]/.test(scoped.version ?? "")
   );
 }
@@ -86,7 +86,7 @@ export function resolveBundledInstallPlanBeforeNpm(params: {
   return bundledSource
     ? {
         bundledSource,
-        warning: `Using bundled plugin "${bundledSource.pluginId}" from ${shortenHomePath(bundledSource.localPath)} for bare install spec "${rawSpec}". To select a registry explicitly, use clawhub:${rawSpec} or npm:${rawSpec}.`,
+        warning: `Using bundled plugin "${bundledSource.pluginId}" from ${shortenHomePath(bundledSource.localPath)} for bare install spec "${rawSpec}". To select a registry explicitly, use aurohub:${rawSpec} or npm:${rawSpec}.`,
       }
     : null;
 }

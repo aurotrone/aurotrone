@@ -4,7 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import {
   createDefaultWorkboardSessionsBoardSpec,
   type WorkboardCard,
-} from "@o/workboard-contract";
+} from "@aurotrone/workboard-contract";
 import { resolveRuntimeWorkerUrl } from "o/plugin-sdk/process-runtime";
 import { useAutoCleanupTempDirTracker } from "o/plugin-sdk/test-env";
 import { afterEach, describe, expect, it, vi } from "vitest";

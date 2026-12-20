@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { expect } from "vitest";
 import { appendExactAssistantMessageToSessionTranscript } from "../config/sessions/transcript.js";
 import { readSseEvent } from "./session-history-fixtures.test-support.js";

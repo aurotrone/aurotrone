@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { loadavg } from "node:os";
-import { getPublishedRuntimeToolInputSchema } from "@o/ai/internal/tool-schema";
+import { getPublishedRuntimeToolInputSchema } from "@aurotrone/ai/internal/tool-schema";
 import {
   createBrowserToolSchema,
   resolveBrowserToolCapabilities,

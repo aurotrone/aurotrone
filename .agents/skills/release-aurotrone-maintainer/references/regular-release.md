@@ -11,10 +11,10 @@ approved cut, not moving `main`. Confirmation alone does not select the cut.
 On resume, preserve the state's recorded cut.
 
 Stable policy (Peter, 2026-09-28): the GitHub release becomes public and Latest
-as soon as core npm is verified. It never waits for ClawHub, Docker, or native
+as soon as core npm is verified. It never waits for AuroHub, Docker, or native
 apps. The orchestrator does this in `flip-github`; the manual direct publisher
 passes `finalize_release_before_docker=true`. Prepared publication likewise never
-waits for ClawHub downloads before activation.
+waits for AuroHub downloads before activation.
 
 `pnpm release:stable YYYY.M.PATCH` runs strict stable qualification and publication as one resumable state
 machine with the phases `cut → validate → publish → flip-github → sync-beta →
@@ -37,7 +37,7 @@ request, and stops on a failed parent for
 diagnosis and operator recovery; `publish` runs
 `pnpm release:candidate`, pushes the final tag, starts the macOS validate and
 preflight lanes from the tag, dispatches `Aurotrone Release Publish` once with
-ClawHub detached from the core path, approves the parent's `npm-release` gate, and
+AuroHub detached from the core path, approves the parent's `npm-release` gate, and
 completes when `aurotrone@YYYY.M.PATCH` is visible on npm; it never approves or
 cancels a child run (the API cannot prove which parent dispatched one), so
 when those capabilities are absent it prints the exact child-approval and
@@ -197,7 +197,7 @@ solely to name a Release SHA.
 If editorial notes change after Code qualification without a product change, use
 `$aurotrone-changelog-update` with current main for the canonical PR history and
 commit the selected
-`CHANGELOG/YYYY.M.PATCH.md`, with any matching record and root index updates.
+`CHANGELOG.md`, with any matching record and root index updates.
 The complete Code-to-Release delta must include that entry and only those
 paths, without renames or deletions, to optionally use
 `split-changelog-release-v1`. Historical root-only receipts retain
@@ -353,13 +353,13 @@ Run `pnpm release:candidate` with `--publish-workflow-ref` set to that protected
 tag. Its evidence bundle and terminal output include a **prepare once** command
 for complete regular releases. After creating the frozen release tag, run that
 command. It adopts the plugin npm artifact qualified by Full Release Validation,
-dispatches the ClawHub preflight, and seals both immutable descriptors into a
+dispatches the AuroHub preflight, and seals both immutable descriptors into a
 readiness receipt only after every package can be downloaded and verified.
 Preparation does not rebuild plugin npm tarballs, publish packages, or change
 public selectors.
 
-ClawHub packages needing publication or adoption must have the normal
-trusted-publisher binding. Use the existing ClawHub owner workflow to finish
+AuroHub packages needing publication or adoption must have the normal
+trusted-publisher binding. Use the existing AuroHub owner workflow to finish
 bootstrap or publisher repair first; the button rechecks this prerequisite before
 starting a plugin writer. Pending and failed publications stay out of writer and
 repair rosters, including staged package shells hidden by public metadata. Their
@@ -377,16 +377,16 @@ revalidates the core npm, Full Release Validation, and Windows evidence before
 dispatching publication.
 
 Each publication lane verifies its own complete prepared package set before
-starting its writers; ClawHub checks do not hold the npm lane. Plugin jobs restore
+starting its writers; AuroHub checks do not hold the npm lane. Plugin jobs restore
 and upload those exact bytes; they do not install source dependencies, rebuild,
 or repack them. Packages that
 are already present must match the prepared integrity and canonical public
 tarball before they can be adopted. Core npm and Docker retain their existing
 prepared-artifact and release-evidence checks. Selected npm plugins must publish
-successfully before core npm. ClawHub starts at its existing dispatch point and
+successfully before core npm. AuroHub starts at its existing dispatch point and
 runs independently thereafter, including authorization and public-download
 verification. The outer button waits for the core publication requirements,
-not ClawHub, before making the GitHub draft release visible. Record ClawHub
+not AuroHub, before making the GitHub draft release visible. Record AuroHub
 completion or failure separately and recover it without repeating core publication.
 
 Optional stable Windows promotion starts after that outer activation, using the
@@ -398,7 +398,7 @@ failure does not undo npm or GitHub publication. Inspect the attempt-bound
 Windows dispatch artifact and linked child before an explicit manual retry;
 neither publisher waits for native completion.
 
-This button covers core and plugin npm, ClawHub, the existing Docker/Windows
+This button covers core and plugin npm, AuroHub, the existing Docker/Windows
 contracts, and GitHub release visibility. It does **not** claim that independent
 macOS signing/feed promotion, Android completion, app-store submission, or
 website publication is ready. Those owners retain their existing release steps.
@@ -430,18 +430,18 @@ candidate-approved digests are supplied together or both omitted.
 Approve the parent's `npm-release` gate as soon as it is pending, then wait for successful selected
 plugin npm publication, then core npm, npm postpublish
 verification, Docker publication, dependency/release evidence, and GitHub
-finalization. ClawHub starts at its existing dispatch point in a separate lane;
+finalization. AuroHub starts at its existing dispatch point in a separate lane;
 its planning, dispatch, authorization, publication, verification, or recovery
 must never delay or fail the core path or release closeout PR. Reuse successful
 immutable child artifacts on recovery; never rebuild or republish successful
 versions. Each lane's own parent approval receipt lets its children skip their
-human gates; the detached ClawHub lane never reuses the core parent's receipt.
-Find that run in the core summary or `clawhub-detached-dispatch-<run>-<attempt>`
+human gates; the detached AuroHub lane never reuses the core parent's receipt.
+Find that run in the core summary or `aurohub-detached-dispatch-<run>-<attempt>`
 artifact, then approve and monitor its own gate independently. Core publication
-never waits for ClawHub.
+never waits for AuroHub.
 The npm children publish in `npm-publish` from the same protected tooling tag
 and require the parent attempt to remain live. Direct human npm recovery still
-requires its own `npm-release` approval. ClawHub children must never be approved
+requires its own `npm-release` approval. AuroHub children must never be approved
 by hand; follow `$release-aurotrone-ci` (Publish children). Children run on hosted
 `ubuntu-latest`; if that pool is saturated, let jobs queue normally without
 cancelling PR CI. Blacksmith testbox runs use a separate pool.
@@ -479,14 +479,14 @@ preserving newer beta versions. Resume incomplete stages through the selected
 route; never republish successful immutable versions.
 
 Stable direct publication passes `finalize_release_before_docker=true` (the
-standing policy above); ClawHub remains independent. The candidate and
+standing policy above); AuroHub remains independent. The candidate and
 publish-preflight commands emit the early-finalization input for final versions
 on `latest`. Approve the activation
 gate (`Approve GitHub release before Docker`, `npm-release`) as soon as the
 `publish` job succeeds; that job has already verified core npm. Activation
 keeps the Linux updater carry, and Docker is still required for parent success.
 Without the input, the publisher finalizes after Docker. Neither direct nor
-prepared publication waits for public ClawHub downloads before activation. Do
+prepared publication waits for public AuroHub downloads before activation. Do
 not make a release public while npm verification is failing; that bypasses a
 gate. Early activation does not waive stable validation.
 
@@ -532,7 +532,7 @@ publishing or promoting to latest, immediately repair the beta floor through
 that owner and verify each selector readback; preserve any newer beta.
 
 Complete [stable main closeout](stable-main-closeout.md) once version,
-changelog, npm and Docker evidence are ready. Do not wait for ClawHub to open
+changelog, npm and Docker evidence are ready. Do not wait for AuroHub to open
 or complete the closeout or retrospective PR; record its owner, run/attempt,
 current status, and follow-up. Record pending apps and monitor
 them independently; verify each platform's assets/updater before announcing it

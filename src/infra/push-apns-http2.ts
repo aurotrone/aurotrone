@@ -1,9 +1,9 @@
 import { once } from "node:events";
 import http2 from "node:http2";
 import tls from "node:tls";
-import { decodeTextPrefix } from "@o/normalization-core";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
-import { openProxyConnectTunnel } from "@o/proxyline";
+import { decodeTextPrefix } from "@aurotrone/normalization-core";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
+import { openProxyConnectTunnel } from "@aurotrone/proxyline";
 import { monotonicNow } from "../shared/monotonic-time.js";
 import { toErrorObject } from "./errors.js";
 import {

@@ -28,7 +28,7 @@ const configOptions = (model: string) => [
     : []),
 ];
 
-vi.mock("acpx/runtime", () => ({
+vi.mock("@aurotrone/acpx-cli/runtime", () => ({
   createAcpRuntime: () => ({
     ensureSession: async () => ({}),
     getStatus: async () => ({

@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import { downloadHref } from "../../../lib/download.ts";
 import { copyImageToClipboard } from "../../../lib/image-clipboard.ts";
 import { listen } from "../../../lib/reactive/listener.ts";

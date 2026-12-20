@@ -1,4 +1,4 @@
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import {
   ErrorCodes,
   errorShape,
@@ -12,26 +12,26 @@ import {
   validatePluginsSearchParams,
 } from "../../../packages/gateway-protocol/src/index.js";
 import { resolveIsConfigReadOnly } from "../../config/paths.js";
-import { resolveClawHubBaseUrl } from "../../infra/clawhub-client.js";
+import { resolveAuroHubBaseUrl } from "../../infra/aurohub-client.js";
 import {
-  fetchClawHubPluginCatalog,
-  fetchClawHubPluginCategories,
-  fetchClawHubPluginDetail,
-  fetchClawHubPluginOverview,
-  type ClawHubPluginCatalogEntry,
-  type ClawHubPluginCategory,
-} from "../../infra/clawhub-plugin-catalog.js";
-import { fetchClawHubPluginSkill } from "../../infra/clawhub-plugin-skills.js";
+  fetchAuroHubPluginCatalog,
+  fetchAuroHubPluginCategories,
+  fetchAuroHubPluginDetail,
+  fetchAuroHubPluginOverview,
+  type AuroHubPluginCatalogEntry,
+  type AuroHubPluginCategory,
+} from "../../infra/aurohub-plugin-catalog.js";
+import { fetchAuroHubPluginSkill } from "../../infra/aurohub-plugin-skills.js";
 import { formatErrorMessage } from "../../infra/errors.js";
 import {
   findLocalPluginByIdentity,
-  joinClawHubPluginCatalog,
-  joinClawHubPluginDetail,
+  joinAuroHubPluginCatalog,
+  joinAuroHubPluginDetail,
   joinLocalPluginDetail,
   pluginCatalogId,
   resolvePluginDiscoveryIdentity,
 } from "../../plugins/catalog-discovery.js";
-import { registerClawHubCatalogIconUrls } from "../../plugins/catalog-icon-registry.js";
+import { registerAuroHubCatalogIconUrls } from "../../plugins/catalog-icon-registry.js";
 import { searchInstallablePluginPackages } from "../../plugins/catalog-search.js";
 import { ManagedPluginLifecycleError } from "../../plugins/management-lifecycle-error.js";
 import { inspectManagedPlugin, listManagedPlugins } from "../../plugins/management-service.js";
@@ -68,7 +68,7 @@ function pluginCatalogError(subject: "discovery is" | "categories are" | "detail
   return (error: unknown) =>
     errorShape(
       ErrorCodes.UNAVAILABLE,
-      `Plugin ${subject} unavailable: ${formatErrorMessage(error)}. Retry to reconnect to ClawHub.`,
+      `Plugin ${subject} unavailable: ${formatErrorMessage(error)}. Retry to reconnect to AuroHub.`,
     );
 }
 
@@ -101,12 +101,12 @@ export const pluginsHandlers: GatewayRequestHandlers = {
         return;
       }
       const identity = resolvePluginDiscoveryIdentity(params.catalogId);
-      if (!identity || identity.origin !== "clawhub") {
-        throw new ManagedPluginLifecycleError("Unknown ClawHub plugin identity.");
+      if (!identity || identity.origin !== "aurohub") {
+        throw new ManagedPluginLifecycleError("Unknown AuroHub plugin identity.");
       }
       respond(
         true,
-        await fetchClawHubPluginSkill({
+        await fetchAuroHubPluginSkill({
           packageName: identity.identity,
           version: params.version,
           skillName: params.skillName,
@@ -183,11 +183,11 @@ export const pluginsHandlers: GatewayRequestHandlers = {
     "plugins.inspect",
     validatePluginsInspectParams,
     async ({ params, respond, context, client, signal, hasCurrentClientAuthority }) => {
-      let target: { pluginId: string } | { clawhub: { packageName: string; version?: string } };
+      let target: { pluginId: string } | { aurohub: { packageName: string; version?: string } };
       if ("pluginId" in params) {
         target = { pluginId: params.pluginId };
       } else if ("source" in params) {
-        target = { clawhub: { packageName: params.packageName, version: params.version } };
+        target = { aurohub: { packageName: params.packageName, version: params.version } };
       } else {
         const identity = resolvePluginDiscoveryIdentity(params.catalogId);
         if (!identity) {
@@ -204,11 +204,11 @@ export const pluginsHandlers: GatewayRequestHandlers = {
           );
         }
         target =
-          identity.origin === "clawhub"
-            ? { clawhub: { packageName: identity.identity, version: params.version } }
+          identity.origin === "aurohub"
+            ? { aurohub: { packageName: identity.identity, version: params.version } }
             : { pluginId: identity.identity };
       }
-      const remote = "clawhub" in target;
+      const remote = "aurohub" in target;
       const inspected = await inspectManagedPlugin({
         config: context.getRuntimeConfig(),
         ...target,
@@ -346,14 +346,14 @@ export const pluginsHandlers: GatewayRequestHandlers = {
       const includeBundledOnly = intent === "bundled" || intent === "official" || intent === "all";
       const overviewRequest = intent === "all" && !query && !params.category && !params.cursor;
       const remoteRequest: Promise<{
-        items: ClawHubPluginCatalogEntry[];
-        categories?: ClawHubPluginCategory[];
+        items: AuroHubPluginCatalogEntry[];
+        categories?: AuroHubPluginCategory[];
         nextCursor?: string;
       }> = overviewRequest
-        ? fetchClawHubPluginOverview()
+        ? fetchAuroHubPluginOverview()
         : intent === "bundled"
           ? Promise.resolve({ items: [] })
-          : fetchClawHubPluginCatalog({
+          : fetchAuroHubPluginCatalog({
               query,
               ...(params.searchSource ? { searchSource: params.searchSource } : {}),
               intent,
@@ -378,12 +378,12 @@ export const pluginsHandlers: GatewayRequestHandlers = {
           throw remoteResult.reason;
         }
         const remote = remoteResult.value;
-        const items = joinClawHubPluginCatalog({
+        const items = joinAuroHubPluginCatalog({
           ...catalogOptions,
           remote: remote.items,
           categories: remote.categories,
         });
-        registerClawHubCatalogIconUrls(items.map((item) => item.catalog.imageUrl));
+        registerAuroHubCatalogIconUrls(items.map((item) => item.catalog.imageUrl));
         respond(
           true,
           {
@@ -397,9 +397,9 @@ export const pluginsHandlers: GatewayRequestHandlers = {
         respond(
           true,
           {
-            items: joinClawHubPluginCatalog({ ...catalogOptions, remote: [] }),
+            items: joinAuroHubPluginCatalog({ ...catalogOptions, remote: [] }),
             ...(params.cursor ? { nextCursor: params.cursor } : {}),
-            remoteError: `ClawHub is unavailable: ${formatErrorMessage(error)}.${
+            remoteError: `AuroHub is unavailable: ${formatErrorMessage(error)}.${
               intent === "all"
                 ? " Installed plugins remain available."
                 : includeBundledOnly
@@ -417,7 +417,7 @@ export const pluginsHandlers: GatewayRequestHandlers = {
     "plugins.catalog.categories",
     validatePluginsCatalogCategoriesParams,
     async ({ respond }) => {
-      respond(true, { categories: await fetchClawHubPluginCategories() }, undefined);
+      respond(true, { categories: await fetchAuroHubPluginCategories() }, undefined);
     },
     pluginCatalogError("categories are"),
   ),
@@ -443,7 +443,7 @@ export const pluginsHandlers: GatewayRequestHandlers = {
         identity.origin === "local"
           ? []
           : [
-              fetchClawHubPluginDetail({
+              fetchAuroHubPluginDetail({
                 packageName: identity.identity,
                 ...(params.version ? { version: params.version } : {}),
               }),
@@ -460,14 +460,14 @@ export const pluginsHandlers: GatewayRequestHandlers = {
             throw remoteResult.reason;
           }
           const remote = remoteResult.value;
-          registerClawHubCatalogIconUrls([remote.iconUrl, remote.owner?.imageUrl]);
-          respond(true, joinClawHubPluginDetail({ remote, local }), undefined);
+          registerAuroHubCatalogIconUrls([remote.iconUrl, remote.owner?.imageUrl]);
+          respond(true, joinAuroHubPluginDetail({ remote, local }), undefined);
           return;
         } catch (error) {
           if (!localPlugin) {
             throw error;
           }
-          remoteError = `ClawHub details are unavailable: ${formatErrorMessage(error)}. Showing installed plugin metadata.`;
+          remoteError = `AuroHub details are unavailable: ${formatErrorMessage(error)}. Showing installed plugin metadata.`;
         }
       } else if (!localPlugin) {
         respondError(
@@ -495,13 +495,13 @@ export const pluginsHandlers: GatewayRequestHandlers = {
         result.detail = {
           ...result.detail,
           packageName: identity.identity,
-          registry: resolveClawHubBaseUrl(),
+          registry: resolveAuroHubBaseUrl(),
           remoteError,
           ...(params.version ? { requestedVersion: params.version } : {}),
           selectedRelease: null,
           downloadability: {
             status: "unknown",
-            reason: "ClawHub release metadata is unavailable.",
+            reason: "AuroHub release metadata is unavailable.",
           },
         };
       }

@@ -50,7 +50,7 @@ function fixture(format = "esm", declaration = "peerDependencies") {
   write("node_modules/fixture-dep/index.cjs", 'exports.thirdParty = "third-party";\n');
   const packageDir = path.join(root, "extensions/demo");
   writeFile(packageDir, "package.json", {
-    name: "@o/demo",
+    name: "@aurotrone/demo",
     version: "1.0.0",
     type: "module",
     optionalDependencies: { "fixture-dep": "1.0.0" },
@@ -156,7 +156,7 @@ it("rejects excess argv before loading or modifying a JS-only package", () => {
   const root = tempDirs.make("o-native-import-argv-");
   const jsDir = path.join(root, "javascript-only");
   writeFile(jsDir, "package.json", {
-    name: "@o/arity-js-fixture",
+    name: "@aurotrone/arity-js-fixture",
     version: "1.0.0",
     type: "module",
     aurotrone: { extensions: ["./index.js"] },

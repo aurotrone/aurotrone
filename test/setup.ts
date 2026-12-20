@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
-import { sha256File } from "@o/fs-safe/durability";
-import { isSupported as isProcessIdentitySupported } from "@o/proc-safe/identity";
+import { sha256File } from "@aurotrone/fs-safe/durability";
+import { isSupported as isProcessIdentitySupported } from "@aurotrone/proc-safe/identity";
 import { installSharedTestSetup } from "./setup.shared.js";
 
 await installSharedTestSetup();

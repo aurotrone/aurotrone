@@ -7,7 +7,7 @@ import {
   type OnboardingPluginInstallEntry,
 } from "../commands/onboarding-plugin-install.js";
 import type { OConfig } from "../config/types.o.js";
-import { fetchClawHubSkillVerification } from "../infra/clawhub-skills.js";
+import { fetchAuroHubSkillVerification } from "../infra/aurohub-skills.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { scanInstalledApps } from "../infra/installed-apps.js";
 import {
@@ -18,9 +18,9 @@ import {
 } from "../plugins/official-external-plugin-catalog.js";
 import type { RuntimeEnv } from "../runtime.js";
 import {
-  installSkillFromClawHub,
-  resolveClawHubSkillVerificationTarget,
-} from "../skills/lifecycle/clawhub.js";
+  installSkillFromAuroHub,
+  resolveAuroHubSkillVerificationTarget,
+} from "../skills/lifecycle/aurohub.js";
 import { createOnboardingRecommendationsStore } from "../state/onboarding-recommendations.js";
 import {
   getSetupAppRecommendations,
@@ -33,18 +33,18 @@ import type { WizardPrompter } from "./prompts.js";
 
 const SKIP_VALUE = "__skip__";
 
-async function isClawHubSkillInstalled(params: {
+async function isAuroHubSkillInstalled(params: {
   workspaceDir: string;
   skillRef: string;
 }): Promise<boolean> {
-  const target = await resolveClawHubSkillVerificationTarget({
+  const target = await resolveAuroHubSkillVerificationTarget({
     workspaceDir: params.workspaceDir,
     slug: params.skillRef,
   });
   if (!target.ok || target.resolution.source !== "installed") {
     return false;
   }
-  const verification = await fetchClawHubSkillVerification({
+  const verification = await fetchAuroHubSkillVerification({
     slug: target.slug,
     ...(target.ownerHandle ? { ownerHandle: target.ownerHandle } : {}),
     version: target.version,
@@ -117,15 +117,15 @@ export async function setupAppRecommendations(params: {
   if (typeof storedRecord?.acceptedAt === "number") {
     return unchangedOutcome(params.config);
   }
-  const hasLegacyClawHubId = storedRecord?.matches.some(
-    (match) => match.candidate.source === "clawhub-skill" && !match.candidate.id.startsWith("@"),
+  const hasLegacyAuroHubId = storedRecord?.matches.some(
+    (match) => match.candidate.source === "aurohub-skill" && !match.candidate.id.startsWith("@"),
   );
-  if (hasLegacyClawHubId && storedRecord) {
+  if (hasLegacyAuroHubId && storedRecord) {
     if (!(await store.clearPending({ expected: storedRecord }))) {
       return unchangedOutcome(params.config);
     }
   }
-  const stored = hasLegacyClawHubId ? null : storedRecord;
+  const stored = hasLegacyAuroHubId ? null : storedRecord;
   const deferOfferToBootstrap = () =>
     existsSync(path.join(params.workspaceDir, DEFAULT_BOOTSTRAP_FILENAME));
 
@@ -227,7 +227,7 @@ export async function setupAppRecommendations(params: {
       ...matches.map((match, index) => ({
         value: selectionValue(index),
         label: t(
-          match.candidate.source === "clawhub-skill"
+          match.candidate.source === "aurohub-skill"
             ? "wizard.appRecommendations.optionThirdParty"
             : "wizard.appRecommendations.option",
           {
@@ -239,7 +239,7 @@ export async function setupAppRecommendations(params: {
       })),
     ],
     initialValues: matches.flatMap((match, index) =>
-      match.tier === "recommended" && match.candidate.source !== "clawhub-skill"
+      match.tier === "recommended" && match.candidate.source !== "aurohub-skill"
         ? [selectionValue(index)]
         : [],
     ),
@@ -258,13 +258,13 @@ export async function setupAppRecommendations(params: {
   for (const match of selectedMatches) {
     let installed = false;
     try {
-      if (match.candidate.source === "clawhub-skill") {
-        const alreadyInstalled = await isClawHubSkillInstalled({
+      if (match.candidate.source === "aurohub-skill") {
+        const alreadyInstalled = await isAuroHubSkillInstalled({
           workspaceDir: params.workspaceDir,
           skillRef: match.candidate.id,
         });
         if (!alreadyInstalled) {
-          const result = await installSkillFromClawHub({
+          const result = await installSkillFromAuroHub({
             workspaceDir: params.workspaceDir,
             slug: match.candidate.id,
             config: next,
@@ -302,13 +302,13 @@ export async function setupAppRecommendations(params: {
         }),
       );
     }
-    if (installed && match.candidate.source === "clawhub-skill") {
+    if (installed && match.candidate.source === "aurohub-skill") {
       pendingMatches = pendingMatches.filter((candidate) => candidate !== match);
       await recordResult(pendingMatches);
     }
   }
   const hasDeferredOfficialResult = selectedMatches.some(
-    (match) => match.candidate.source !== "clawhub-skill",
+    (match) => match.candidate.source !== "aurohub-skill",
   );
   return {
     config: next,

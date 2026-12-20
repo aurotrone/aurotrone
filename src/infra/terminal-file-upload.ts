@@ -11,8 +11,8 @@ import {
 } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
-import { sanitizeUntrustedFileName } from "@o/fs-safe/advanced";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { sanitizeUntrustedFileName } from "@aurotrone/fs-safe/advanced";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import {
   isCanonicalTerminalUploadBase64,
   MAX_TERMINAL_UPLOAD_BASE64_LENGTH,

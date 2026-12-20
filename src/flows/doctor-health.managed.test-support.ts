@@ -120,12 +120,12 @@ async function runManagedRepair(
       const packages = await import("../infra/package-json.js");
       const readName = packages.readPackageName;
       vi.spyOn(packages, "readPackageName").mockImplementation(async (root) =>
-        root === "/opt/clawdbot" ? "clawdbot" : readName(root),
+        root === "/opt/aurotrone" ? "aurotrone" : readName(root),
       );
       vi.stubEnv("XDG_CONFIG_HOME", state.stateDir);
       await state.writeText(
-        "systemd/user/clawdbot-gateway.service",
-        "[Service]\nExecStart=/usr/bin/node /opt/clawdbot/dist/entry.js gateway\n",
+        "systemd/user/aurotrone-gateway.service",
+        "[Service]\nExecStart=/usr/bin/node /opt/aurotrone/dist/entry.js gateway\n",
       );
     }
     const declined = outcome === "interactive-declined";
@@ -538,7 +538,7 @@ async function runManagedRepair(
         expect(mocks.confirm).toHaveBeenLastCalledWith(
           expect.objectContaining({
             message: expect.stringContaining(
-              "The service may keep running. Remove the service file clawdbot-gateway.service?",
+              "The service may keep running. Remove the service file aurotrone-gateway.service?",
             ),
             initialValue: false,
           }),

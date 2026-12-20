@@ -1,14 +1,14 @@
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { withFetchPreconnect } from "../test-utils/fetch-mock.js";
 import { scanOpenRouterModels } from "./model-scan.js";
 
 const { complete } = vi.hoisted(() => ({ complete: vi.fn() }));
-vi.mock("@o/ai", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@o/ai")>()),
+vi.mock("@aurotrone/ai", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aurotrone/ai")>()),
   createLlmRuntime: () => ({ complete, registry: {} }),
 }));
-vi.mock("@o/ai/providers", () => ({ registerBuiltInApiProviders: vi.fn() }));
+vi.mock("@aurotrone/ai/providers", () => ({ registerBuiltInApiProviders: vi.fn() }));
 
 const fetchImpl = withFetchPreconnect(async () =>
   Response.json({ data: [{ id: "example/vision:free", modality: "text+image" }] }),

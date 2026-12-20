@@ -1,4 +1,4 @@
-import { asOptionalRecord, readStringField } from "@o/normalization-core/record-coerce";
+import { asOptionalRecord, readStringField } from "@aurotrone/normalization-core/record-coerce";
 import { executeSqliteQueryTakeFirstSync } from "../../infra/kysely-sync.js";
 import type { OAgentDatabase } from "../../state/o-agent-db.js";
 import { getSessionKysely } from "./session-accessor.sqlite-scope.js";

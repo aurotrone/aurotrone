@@ -1,6 +1,6 @@
 package ai.o.app.ui
 
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
@@ -108,7 +108,7 @@ internal fun SidebarNavigationShell(
         key(drawerState) {
           ModalDrawerSheet(
             drawerState = drawerState,
-            drawerContainerColor = ClawTheme.colors.canvas,
+            drawerContainerColor = AuroTheme.colors.canvas,
             modifier =
               Modifier
                 .widthIn(max = 360.dp)

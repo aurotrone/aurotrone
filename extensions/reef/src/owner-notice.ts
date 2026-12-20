@@ -288,7 +288,7 @@ export async function notifyOverdueReefDeliveries(params: {
     const elapsedMs = Date.now() - overdue.sentAt;
     const minutes = Math.max(1, Math.round(elapsedMs / 60_000));
     await params.ownerNotice({
-      text: `Reef message ${overdue.id} to @${overdue.peer} has not been confirmed delivered after ${minutes} minute${minutes === 1 ? "" : "s"}; the peer's claw may be offline or unable to open it. You will get a follow-up if the peer confirms delivery or rejection. If your owner was waiting on this, let them know now.`,
+      text: `Reef message ${overdue.id} to @${overdue.peer} has not been confirmed delivered after ${minutes} minute${minutes === 1 ? "" : "s"}; the peer's auro may be offline or unable to open it. You will get a follow-up if the peer confirms delivery or rejection. If your owner was waiting on this, let them know now.`,
       peer: overdue.peer,
       contextKey: `reef:delivery-overdue:${overdue.peer}:${overdue.id}`,
       wakeAgent: true,

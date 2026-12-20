@@ -15,9 +15,9 @@ const publishStep = parse(
 ).jobs.publish_o_npm.steps.find((step: { name: string }) => step.name === "Publish");
 const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 const packageNames = [
-  "@o/ai",
-  "@o/gateway-protocol",
-  "@o/gateway-client",
+  "@aurotrone/ai",
+  "@aurotrone/gateway-protocol",
+  "@aurotrone/gateway-client",
   "aurotrone",
 ];
 
@@ -156,7 +156,7 @@ if (process.argv[1] === root + '/bin/npm') {
   const state = readState();
   const args = process.argv.slice(2);
   if (args[0] === 'view') {
-    process.exit(state.reuseFirst && args[1].startsWith('@o/ai@') ? 0 : 1);
+    process.exit(state.reuseFirst && args[1].startsWith('@aurotrone/ai@') ? 0 : 1);
   }
   if (args[0] !== 'publish') throw new Error('Unexpected npm command');
   state.writes.push(args);

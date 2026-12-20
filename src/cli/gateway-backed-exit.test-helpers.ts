@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import type { AddressInfo } from "node:net";
 import os from "node:os";
-import { isLoopbackIpAddress, isPrivateOrLoopbackIpAddress } from "@o/net-policy/ip";
+import { isLoopbackIpAddress, isPrivateOrLoopbackIpAddress } from "@aurotrone/net-policy/ip";
 import { expect } from "vitest";
 import { WebSocketServer, type WebSocket } from "ws";
 import {

@@ -1,4 +1,4 @@
-import { normalizeOptionalTrimmedStringList } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalTrimmedStringList } from "@aurotrone/normalization-core/string-normalization";
 import type { Command } from "commander";
 import { theme } from "../../../packages/terminal-core/src/theme.js";
 import {

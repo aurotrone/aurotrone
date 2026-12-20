@@ -1,5 +1,5 @@
 import type { Tool as SdkTool, ToolInvocation } from "@microsoft/copilot-sdk";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { createOCodingTools as createRealOCodingTools } from "o/plugin-sdk/agent-harness";
 import type { AnyAgentTool } from "o/plugin-sdk/agent-harness-runtime";
 import { createCopilotTestHostCapabilities } from "./host-capability.test-support.js";

@@ -1,4 +1,4 @@
-import type { WorkboardChange } from "@o/workboard-contract";
+import type { WorkboardChange } from "@aurotrone/workboard-contract";
 import type { GatewayBrowserClient, WorkboardReadAccess } from "../../api/gateway.ts";
 import { WORKBOARD_DRAFT_DEFAULTS } from "./card-state.ts";
 import { normalizeWorkboardChange } from "./change-payload.ts";

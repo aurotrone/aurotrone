@@ -1,4 +1,4 @@
-import { toErrorObject } from "@o/normalization-core/error-coercion";
+import { toErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import { MODEL_SELECTION_LOCK_REMOVAL_MESSAGE } from "../../sessions/agent-harness-session-key.js";
 import { assertModelSelectionUnlocked } from "../../sessions/model-overrides.js";
 import type {

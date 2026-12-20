@@ -2,7 +2,7 @@ import fs from "node:fs";
 import {
   resolveIntegerOption,
   resolveNonNegativeIntegerOption,
-} from "@o/normalization-core/number-coercion";
+} from "@aurotrone/normalization-core/number-coercion";
 import {
   isSessionArchiveDecodeError,
   openSessionArchiveReader,

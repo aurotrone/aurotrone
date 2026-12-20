@@ -1,4 +1,4 @@
-import { MAX_IMAGE_BYTES } from "@o/media-core/constants";
+import { MAX_IMAGE_BYTES } from "@aurotrone/media-core/constants";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createCanvasDocument } from "../canvas/documents.js";
 import { saveMediaBuffer } from "../media/store.js";

@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { expectDefined } from "@aurotrone/normalization-core";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { afterEach, expect, test, vi } from "vitest";
 import { captureMethodCall } from "../../test/helpers/capture-method-call.js";
 import { withinTest } from "../../test/helpers/promise.js";
@@ -185,7 +185,7 @@ function createRemoteSession(context: Record<string, unknown>, params: Record<st
   return createSession(
     {
       message: "Inspect the remote project",
-      projectGitUrl: "https://github.com/o/o.git",
+      projectGitUrl: "https://github.com/aurotrone/aurotrone.git",
       ...params,
     },
     { ...controlUiClient, context },
@@ -265,7 +265,7 @@ test.for([
         expect(created?.entry).not.toHaveProperty("pendingWorktree");
         expect(readEntry(storePath, key)).toMatchObject({
           sessionId,
-          pendingProjectGitUrl: "https://github.com/o/o.git",
+          pendingProjectGitUrl: "https://github.com/aurotrone/aurotrone.git",
           ...(worktree ? { pendingWorktree: { baseRef } } : {}),
         });
         await withinTest(materializationStarted.promise, testSignal);
@@ -369,7 +369,7 @@ test.for([
         expect(dispatchInboundMessageMock).not.toHaveBeenCalled();
         expect(readEntry(storePath, key)).toMatchObject({
           sessionId,
-          pendingProjectGitUrl: "https://github.com/o/o.git",
+          pendingProjectGitUrl: "https://github.com/aurotrone/aurotrone.git",
         });
         expect(readEntry(storePath, key)?.projectId).toBe(undefined);
         expect(chatRunState!.runs.get(runId)?.abortMarker).toBeDefined();
@@ -473,7 +473,7 @@ test.for([
           for (const entry of [entryAfterCreation, entryAfterFailure, readEntry(storePath, key)]) {
             expect(entry).toMatchObject({
               sessionId,
-              pendingProjectGitUrl: "https://github.com/o/o.git",
+              pendingProjectGitUrl: "https://github.com/aurotrone/aurotrone.git",
             });
           }
 
@@ -623,14 +623,14 @@ test("sessions.create rejects conflicting, unsupported, and invalid remote proje
   const workspace = await initializeRepository(root, "workspace");
   testState.agentConfig = { workspace };
   await createSessionStoreDir();
-  const validRemote = "https://github.com/o/o.git";
+  const validRemote = "https://github.com/aurotrone/aurotrone.git";
   const existing = await createSession({ key: "agent:main:existing-project-session" });
 
   for (const params of [
     { message: "Start", projectGitUrl: validRemote, projectId: "workspace:main" },
     { message: "Start", projectGitUrl: validRemote, cwd: workspace },
     { message: "Start", projectGitUrl: "file:///tmp/untrusted-project" },
-    { message: "Start", projectGitUrl: "https://token@github.com/o/o.git" },
+    { message: "Start", projectGitUrl: "https://token@github.com/aurotrone/aurotrone.git" },
     { key: existing?.key, message: "Start", projectGitUrl: validRemote },
   ]) {
     const created = await directSessionReq(
@@ -658,7 +658,7 @@ test("chat.send visibly rejects corrupt persisted project intent without default
   expect(entry).toBeDefined();
   await replaceSessionEntry(
     { agentId: "main", sessionKey, storePath },
-    { ...entry!, pendingProjectGitUrl: "https://token@github.com/o/o.git" },
+    { ...entry!, pendingProjectGitUrl: "https://token@github.com/aurotrone/aurotrone.git" },
   );
   const broadcast = vi.fn();
   const context = { broadcast };

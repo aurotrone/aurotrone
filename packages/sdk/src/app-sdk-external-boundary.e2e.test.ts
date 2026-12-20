@@ -9,8 +9,8 @@ it("packs an external consumer that uses only the exported entrypoint and a cust
           AgentsCreateParams, ArtifactSummary, ArtifactsDownloadResult,
           EnvironmentSummary, EnvironmentsListResult, SessionCreateParams, SessionSendParams,
           ToolInvokeParams, ToolInvokeResult,
-        } from "@o/sdk";
-        import type * as Protocol from "@o/gateway-protocol";
+        } from "@aurotrone/sdk";
+        import type * as Protocol from "@aurotrone/gateway-protocol";
 
         type Equal<Left, Right> =
           (<Value>() => Value extends Left ? 1 : 2) extends
@@ -50,7 +50,7 @@ it("packs an external consumer that uses only the exported entrypoint and a cust
       `);
     await consumer.run(`
         import assert from "node:assert/strict";
-        import { GatewayClientTransport, Aurotrone, normalizeGatewayEvent } from "@o/sdk";
+        import { GatewayClientTransport, Aurotrone, normalizeGatewayEvent } from "@aurotrone/sdk";
 
         assert.equal(typeof GatewayClientTransport, "function");
         const event = normalizeGatewayEvent({

@@ -111,7 +111,7 @@ export async function runReleasePublishPreflight(
       if (
         options.tag.includes("-alpha.") ||
         options.npmDistTag === "alpha" ||
-        options.workflowRef.includes("tideclaw/alpha/")
+        options.workflowRef.includes("tideauro/alpha/")
       ) {
         throw new Error("Alpha releases are retired; use a beta prerelease instead.");
       }

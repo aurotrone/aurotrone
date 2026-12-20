@@ -38,7 +38,7 @@ export async function resolveTrustedOfficialPrereleaseResolution(params: {
   signal?: AbortSignal;
   killProcessTree?: boolean;
 }): Promise<TrustedOfficialPrereleaseResolution | null> {
-  if (!params.spec.name.startsWith("@o/")) {
+  if (!params.spec.name.startsWith("@aurotrone/")) {
     return null;
   }
   const semverVersions = await loadNpmPackageVersions({

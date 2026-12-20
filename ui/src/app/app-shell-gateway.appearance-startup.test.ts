@@ -49,7 +49,7 @@ it.each(["before", "after"] as const)(
     });
     patchSettings({
       gatewayUrl: context.gateway.connection.gatewayUrl,
-      theme: "claw",
+      theme: "auro",
       themeMode: "system",
     });
     const theme = createApplicationTheme(loadSettings(), context.gateway);

@@ -1,5 +1,5 @@
-import type { AssistantMessage, ToolResultMessage } from "@o/llm-core";
-import { coerceErrorMessage } from "@o/normalization-core/error-coercion";
+import type { AssistantMessage, ToolResultMessage } from "@aurotrone/llm-core";
+import { coerceErrorMessage } from "@aurotrone/normalization-core/error-coercion";
 import { guardToolRepeatBatch } from "./agent-loop-repeat-batch.js";
 import {
   commitInputMessages,

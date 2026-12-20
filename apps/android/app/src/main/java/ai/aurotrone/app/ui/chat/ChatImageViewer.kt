@@ -1,7 +1,7 @@
 package ai.o.app.ui.chat
 
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -181,11 +181,11 @@ private fun ImageZoomControl(
       modifier
         .sizeIn(minWidth = if (text.length > 1) 64.dp else 48.dp, minHeight = 48.dp)
         .semantics { contentDescription = label },
-    shape = RoundedCornerShape(ClawTheme.radii.control),
+    shape = RoundedCornerShape(AuroTheme.radii.control),
     color = Color.White.copy(alpha = 0.16f),
     contentColor = Color.White.copy(alpha = if (enabled) 1f else 0.8f),
   ) {
-    Box(contentAlignment = Alignment.Center) { Text(text, style = ClawTheme.type.caption) }
+    Box(contentAlignment = Alignment.Center) { Text(text, style = AuroTheme.type.caption) }
   }
 }
 

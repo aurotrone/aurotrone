@@ -52,7 +52,7 @@ describe("scheduled tool policy provenance", () => {
                   peerKey: `iroh:${"fa".repeat(32)}`,
                   accountId: "script-member",
                   role: "operator" as const,
-                  authority: { clawId: "script-claw", rootPub: "script-root", listedSeq: 1 },
+                  authority: { auroId: "script-auro", rootPub: "script-root", listedSeq: 1 },
                 },
               }
             : {}),

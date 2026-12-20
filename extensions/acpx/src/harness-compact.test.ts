@@ -1,5 +1,5 @@
 import { inspect } from "node:util";
-import type { AcpRuntimeEvent } from "acpx/runtime";
+import type { AcpRuntimeEvent } from "@aurotrone/acpx-cli/runtime";
 import type {
   AgentHarnessAttemptParamsV2,
   AgentHarnessCompactParams,

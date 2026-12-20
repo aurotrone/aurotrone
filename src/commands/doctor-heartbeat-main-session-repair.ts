@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { StringDecoder } from "node:string_decoder";
-import { safeParseJson } from "@o/normalization-core/json-coercion";
-import { asNullableObjectRecord } from "@o/normalization-core/record-coerce";
+import { safeParseJson } from "@aurotrone/normalization-core/json-coercion";
+import { asNullableObjectRecord } from "@aurotrone/normalization-core/record-coerce";
 import { isHeartbeatUserMessage } from "../auto-reply/heartbeat-filter.js";
 import { formatSessionArchiveTimestamp } from "../config/sessions/artifacts.js";
 import {

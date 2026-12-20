@@ -1527,18 +1527,18 @@ it("fingerprints workspace build links and their runtime inputs without test cac
   link("examples/selected", "packages/import-a");
   write("ui/package.json", '{"name":"o-control-ui"}');
   write("ui/src/runtime.ts", "export const ui=1;");
-  write("examples/ai-chat/package.json", '{"name":"@o/example-ai-chat"}');
-  write("tools/solid-lint/package.json", '{"name":"@o/solid-lint"}');
+  write("examples/ai-chat/package.json", '{"name":"@aurotrone/example-ai-chat"}');
+  write("tools/solid-lint/package.json", '{"name":"@aurotrone/solid-lint"}');
   link("node_modules/.pnpm/node_modules/o-control-ui", "ui");
-  link("node_modules/.pnpm/node_modules/@o/example-ai-chat", "examples/ai-chat");
-  link("node_modules/.pnpm/node_modules/@o/solid-lint", "tools/solid-lint");
+  link("node_modules/.pnpm/node_modules/@aurotrone/example-ai-chat", "examples/ai-chat");
+  link("node_modules/.pnpm/node_modules/@aurotrone/solid-lint", "tools/solid-lint");
   write("o.mjs", "import './dist/entry.js';");
   write("dist/entry.js", "export const gateway=1;");
   write("packages/plugin-sdk/src/core.ts", "export * from '../../../src/plugin-sdk/core.js';");
   write("src/plugin-sdk/core.ts", "export const api=1;");
   write("node_modules/.pnpm/dependency/node_modules/dependency/index.js", "export const dep=1;");
   write("extensions/codex/node_modules/.bin/tool", "node tool.js");
-  link("dist/extensions/codex/node_modules/@o/plugin-sdk", "packages/plugin-sdk");
+  link("dist/extensions/codex/node_modules/@aurotrone/plugin-sdk", "packages/plugin-sdk");
   link(
     "dist/extensions/codex/node_modules/dependency",
     "node_modules/.pnpm/dependency/node_modules/dependency",

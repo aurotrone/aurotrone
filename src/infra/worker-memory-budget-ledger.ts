@@ -1,5 +1,5 @@
 import { channel } from "node:diagnostics_channel";
-import type { WorkerPoolMemoryBudget } from "@o/worker-runtime";
+import type { WorkerPoolMemoryBudget } from "@aurotrone/worker-runtime";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import { resolveRuntimeProcessEntrypointUrl } from "./runtime-process-url.js";
 import { sharedHostSqliteKeys } from "./shared-worker-host.types.js";

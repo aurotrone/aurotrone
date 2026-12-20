@@ -1,7 +1,7 @@
-import type { TranscriptsStatusResult } from "@o/gateway-protocol";
-import { jsonSchemaValuesEqual } from "@o/normalization-core/json-schema";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import type { TranscriptsStatusResult } from "@aurotrone/gateway-protocol";
+import { jsonSchemaValuesEqual } from "@aurotrone/normalization-core/json-schema";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import type { JSX } from "@solidjs/web";
 import { Errored, For, Loading, Show, createMemo, createSignal, onSettled } from "solid-js";
 import { TRANSCRIPT_SOURCE_LOCATOR_FIELDS } from "../../../../src/plugins/manifest-contract-keys.js";

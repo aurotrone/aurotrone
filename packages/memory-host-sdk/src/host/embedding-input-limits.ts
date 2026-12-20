@@ -1,4 +1,4 @@
-import { avoidTrailingHighSurrogateBreak } from "@o/normalization-core/utf16-slice";
+import { avoidTrailingHighSurrogateBreak } from "@aurotrone/normalization-core/utf16-slice";
 import type { EmbeddingInput } from "./embedding-inputs.js";
 
 export function estimateUtf8Bytes(text: string): number {

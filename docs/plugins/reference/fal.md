@@ -14,7 +14,7 @@ Adds fal model provider support to O.
 
 ## Distribution
 
-- Package: `@o/fal-provider`
+- Package: `@aurotrone/fal-provider`
 - Install route: included in Aurotrone
 
 ## Surface

@@ -179,7 +179,7 @@ describe("user profiles", () => {
     setDisplayName(accountA.id, "Account A Custom", options);
     expect(setAvatar(accountA.id, new Uint8Array([1, 2, 3]), "image/png", options).ok).toBe(true);
     expect(
-      setUserPreferences(accountA.id, { theme: "claw", [coauthor]: true }, options),
+      setUserPreferences(accountA.id, { theme: "auro", [coauthor]: true }, options),
     ).toMatchObject({ ok: true });
     const renamed = github(10, "new-login", {
       initialName: "Provider Renamed A",
@@ -202,7 +202,7 @@ describe("user profiles", () => {
       hasAvatar: true,
     });
     expect(avatar(accountA.id)?.bytes).toEqual(new Uint8Array([1, 2, 3]));
-    expect(preferences(accountA.id)).toEqual({ theme: "claw", [coauthor]: true });
+    expect(preferences(accountA.id)).toEqual({ theme: "auro", [coauthor]: true });
   });
 
   it("persists GitHub names on the surviving merge head", async () => {
@@ -225,7 +225,7 @@ describe("user profiles", () => {
     const email = "shared@example.test";
     const accountA = github(10, "account-a", { email, initialName: "Account A" });
     setDisplayName(accountA.id, "Account A Custom", options);
-    expect(setUserPreferences(accountA.id, { theme: "claw" }, options)).toMatchObject({ ok: true });
+    expect(setUserPreferences(accountA.id, { theme: "auro" }, options)).toMatchObject({ ok: true });
     const accountB = github(20, "account-b", { email, initialName: "Account B" });
     expect(accountB).toMatchObject({
       displayName: "Account B",
@@ -239,7 +239,7 @@ describe("user profiles", () => {
       emails: [],
       githubIdentity: { login: "account-a" },
     });
-    expect(preferences(accountA.id)).toEqual({ theme: "claw" });
+    expect(preferences(accountA.id)).toEqual({ theme: "auro" });
     expect(preferences(accountB.id)).toEqual({});
   });
 

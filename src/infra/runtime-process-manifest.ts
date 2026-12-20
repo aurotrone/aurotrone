@@ -240,26 +240,26 @@ function pluginRuntimeProcess<
     ownerSource: `extensions/${plugin}/${owner}.ts`,
     sourceWorkerName: worker,
     distWorkerPath: `extensions/${plugin}/${worker}.js`,
-    package: { name: `@o/${plugin}`, distWorkerPath: `${worker}.js` },
+    package: { name: `@aurotrone/${plugin}`, distWorkerPath: `${worker}.js` },
   } as const;
 }
 
 export const pluginRuntimeProcessManifest = {
   browserNativeHost: {
     ...pluginRuntimeProcess("browser", "native-host-entry", "native-host-entry"),
-    package: { name: "@o/browser-plugin", distWorkerPath: "native-host-entry.js" },
+    package: { name: "@aurotrone/browser-plugin", distWorkerPath: "native-host-entry.js" },
   },
   browserRelayDaemon: {
     ...pluginRuntimeProcess("browser", "native-host-entry", "relay-daemon-entry"),
-    package: { name: "@o/browser-plugin", distWorkerPath: "relay-daemon-entry.js" },
+    package: { name: "@aurotrone/browser-plugin", distWorkerPath: "relay-daemon-entry.js" },
   },
   browserProfileFilesystem: {
     ...pluginRuntimeProcess("browser", "profile-filesystem", "profile-filesystem.worker"),
-    package: { name: "@o/browser-plugin", distWorkerPath: "profile-filesystem.worker.js" },
+    package: { name: "@aurotrone/browser-plugin", distWorkerPath: "profile-filesystem.worker.js" },
   },
   browserSetup: {
     ...pluginRuntimeProcess("browser", "setup-entry", "setup-entry"),
-    package: { name: "@o/browser-plugin", distWorkerPath: "setup-entry.js" },
+    package: { name: "@aurotrone/browser-plugin", distWorkerPath: "setup-entry.js" },
   },
   quickJsCodeMode: {
     ...pluginRuntimeProcess("code-mode-quickjs", "src/executor", "src/code-mode.worker"),
@@ -291,7 +291,7 @@ export const pluginRuntimeProcessManifest = {
       "document-extractor.worker",
     ),
     package: {
-      name: "@o/document-extract-plugin",
+      name: "@aurotrone/document-extract-plugin",
       distWorkerPath: "document-extractor.worker.js",
     },
   },
@@ -302,7 +302,7 @@ export const pluginRuntimeProcessManifest = {
       "web-content-extractor.worker",
     ),
     package: {
-      name: "@o/web-readability-plugin",
+      name: "@aurotrone/web-readability-plugin",
       distWorkerPath: "web-content-extractor.worker.js",
     },
   },
@@ -342,7 +342,7 @@ export const pluginRuntimeProcessManifest = {
     build: "static-asset",
     distWorkerPath: "extensions/mxc/mxc-spawn-launcher.mjs",
     package: {
-      name: "@o/mxc-sandbox",
+      name: "@aurotrone/mxc-sandbox",
       distWorkerPath: "mxc-spawn-launcher.mjs",
     },
   },
@@ -354,7 +354,7 @@ export const pluginRuntimeProcessManifest = {
     build: "static-asset",
     distWorkerPath: "extensions/onepassword/onepassword-secret-ref-resolver.js",
     package: {
-      name: "@o/onepassword",
+      name: "@aurotrone/onepassword",
       distWorkerPath: "onepassword-secret-ref-resolver.js",
     },
   },
@@ -366,7 +366,7 @@ export const pluginRuntimeProcessManifest = {
     build: "static-asset",
     distWorkerPath: "extensions/vault/vault-secret-ref-resolver.js",
     package: {
-      name: "@o/vault",
+      name: "@aurotrone/vault",
       distWorkerPath: "vault-secret-ref-resolver.js",
     },
   },
@@ -431,7 +431,7 @@ export const pluginRuntimeProcessManifest = {
       "realtime-quicksilver-audio.worker",
     ),
     package: {
-      name: "@o/openai-provider",
+      name: "@aurotrone/openai-provider",
       distWorkerPath: "realtime-quicksilver-audio.worker.js",
     },
   },
@@ -442,7 +442,7 @@ export const pluginRuntimeProcessManifest = {
       "realtime-quicksilver-socket.worker",
     ),
     package: {
-      name: "@o/openai-provider",
+      name: "@aurotrone/openai-provider",
       distWorkerPath: "realtime-quicksilver-socket.worker.js",
     },
   },
@@ -628,7 +628,7 @@ const standaloneModulePaths = [
 
 export const runtimeProcessWorkerDependencies = {
   "worker-chunk-highlight": "node_modules/highlight.js/lib/index.js",
-  "worker-chunk-fs-safe-watch-io": "node_modules/@o/fs-safe/dist/watch-io-worker.js",
+  "worker-chunk-fs-safe-watch-io": "node_modules/@aurotrone/fs-safe/dist/watch-io-worker.js",
 } as const;
 
 export function createStandaloneRuntimeProcessEntrypoints(

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import type { Context, Message, Model, StreamFn, Tool } from "@o/ai";
+import type { Context, Message, Model, StreamFn, Tool } from "@aurotrone/ai";
 import { Type } from "typebox";
 import candidate from "../../package.json" with { type: "json" };
 import { toErrorObject } from "../lib/error-format.mts";
@@ -318,9 +318,9 @@ try {
         );
       }
     } else {
-      const transports = await import("@o/ai/transports");
+      const transports = await import("@aurotrone/ai/transports");
       const model = provider === "openai" ? OPENAI_MODEL : OPENROUTER_MODEL;
-      const runtime = await import("@o/ai");
+      const runtime = await import("@aurotrone/ai");
       const host = runtime.getAiTransportHost();
       if (mock) {
         runtime.configureAiTransportHost({

@@ -13,7 +13,7 @@ import { getPairedDevice } from "../../infra/device-pairing.js";
 import { createSuiteTempRootTracker } from "../../test-helpers/temp-dir.js";
 import { closeStateDatabaseForTest } from "../../test-utils/database-cleanup.js";
 import { MEMBER_ROLE_PRESETS } from "./member-role-presets.test-support.js";
-import { linkedClaw } from "./o-id.test-support.js";
+import { linkedAuro } from "./o-id.test-support.js";
 import { createOIdService } from "./service.js";
 
 const roots = createSuiteTempRootTracker({ prefix: "o-remote-signout-" });
@@ -35,12 +35,12 @@ afterAll(async () => {
 it.each(["owner", "operator", "viewer", "guest", "unconfigured-role"])(
   "remote sign-out admits the current device with label %s without removing membership",
   async (role) => {
-    const claw = await linkedClaw();
-    const peer: IrohEndpointKey = role === "owner" ? claw.w1 : `iroh:${"cd".repeat(32)}`;
+    const auro = await linkedAuro();
+    const peer: IrohEndpointKey = role === "owner" ? auro.w1 : `iroh:${"cd".repeat(32)}`;
     if (role !== "owner") {
       expect(
-        await claw.authority.submit(
-          await claw.sign({
+        await auro.authority.submit(
+          await auro.sign({
             op: "add",
             account_id: `acct-${role}`,
             role,
@@ -58,7 +58,7 @@ it.each(["owner", "operator", "viewer", "guest", "unconfigured-role"])(
       getStateDir: () => baseDir,
       getGatewayServer: () => undefined,
       log: { info: vi.fn(), warn: vi.fn() },
-      createAuthority: async () => claw.authority,
+      createAuthority: async () => auro.authority,
     });
     service.bindEffects(async () => ({
       captureConnections,
@@ -76,7 +76,7 @@ it.each(["owner", "operator", "viewer", "guest", "unconfigured-role"])(
       baseDir,
     );
     const issued = (await getPairedDevice(identity.deviceId, baseDir))!.tokens!.operator!;
-    await claw.authority.bindToken(identity.deviceId, identity.role, peer);
+    await auro.authority.bindToken(identity.deviceId, identity.role, peer);
     const verify = () => verifyDeviceToken({ ...identity, token: issued.token, baseDir });
     expect(await verify()).toMatchObject({ ok: true });
     const otherPeer = `iroh:${"ab".repeat(32)}`;
@@ -91,7 +91,7 @@ it.each(["owner", "operator", "viewer", "guest", "unconfigured-role"])(
       baseDir,
     );
     const otherToken = (await getPairedDevice(other.deviceId, baseDir))!.tokens!.operator!.token;
-    await claw.authority.bindToken(other.deviceId, other.role, otherPeer);
+    await auro.authority.bindToken(other.deviceId, other.role, otherPeer);
 
     const server = http.createServer((req, res) => {
       void service.serveTunnelApi(req, res, String(req.headers["x-test-peer"] ?? peer));
@@ -110,25 +110,25 @@ it.each(["owner", "operator", "viewer", "guest", "unconfigured-role"])(
       expect(await response.json()).toEqual({ signedOut: true });
       expect(await verify()).toMatchObject({ ok: false });
       expect(closeConnections).toHaveBeenCalledWith(["browser-rpc"], "signed-out");
-      expect(claw.authority.tokenBinding(identity.deviceId, identity.role)).toBe(peer);
+      expect(auro.authority.tokenBinding(identity.deviceId, identity.role)).toBe(peer);
       expect(await verifyDeviceToken({ ...other, token: otherToken, baseDir })).toMatchObject({
         ok: true,
       });
-      expect(claw.authority.tokenBinding(other.deviceId, other.role)).toBe(otherPeer);
+      expect(auro.authority.tokenBinding(other.deviceId, other.role)).toBe(otherPeer);
       expect(
         (await fetch(url, { method: "POST", headers: { "x-test-peer": otherPeer } })).status,
       ).toBe(403);
       expect(await verifyDeviceToken({ ...other, token: otherToken, baseDir })).toMatchObject({
         ok: true,
       });
-      expect(await claw.authority.resolvePeer(peer)).toMatchObject(
+      expect(await auro.authority.resolvePeer(peer)).toMatchObject(
         role === "owner" ? { kind: "owner" } : { kind: "member", role },
       );
       expect((await getPairedDevice(identity.deviceId, baseDir))?.publicKey).toBe(
         `browser-public-key-${role}`,
       );
       expect((await getPairedDevice(identity.deviceId, baseDir))?.roles).toContain("operator");
-      expect((await claw.authority.admittedPeerKeys()).admitted).toContain(peer);
+      expect((await auro.authority.admittedPeerKeys()).admitted).toContain(peer);
       expect(await verify()).toMatchObject({ ok: false });
     } finally {
       await service.stop();

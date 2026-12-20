@@ -2,7 +2,7 @@ import { existsSync, lstatSync } from "node:fs";
 import { readFile, readdir, realpath } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import { controlUiSource } from "../../src/plugins/package-manifest.ts";
 import { collectSourceCheckoutPluginBuildEntries } from "./bundled-plugin-build-entries.mjs";
 import {

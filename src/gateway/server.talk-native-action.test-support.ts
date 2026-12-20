@@ -1,8 +1,8 @@
 import { once } from "node:events";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { rawDataToString } from "@o/gateway-client/websocket-data";
-import { expectDefined } from "@o/normalization-core";
+import { rawDataToString } from "@aurotrone/gateway-client/websocket-data";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, vi, type MockInstance } from "vitest";
 import { createDeferred } from "../../test/helpers/promise.js";
 import { readRunExecutionGrant } from "../agents/admitted-run-context.js";

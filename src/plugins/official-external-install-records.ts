@@ -1,6 +1,6 @@
 import type { PluginInstallRecord } from "../config/types.plugins.js";
-import { normalizeClawHubSha256Integrity } from "../infra/clawhub-integrity.js";
-import { parseClawHubPluginSpec } from "../infra/clawhub-spec.js";
+import { normalizeAuroHubSha256Integrity } from "../infra/aurohub-integrity.js";
+import { parseAuroHubPluginSpec } from "../infra/aurohub-spec.js";
 import { parseRegistryNpmSpec } from "../infra/npm-registry-spec.js";
 import {
   getOfficialExternalPluginCatalogEntry,
@@ -16,8 +16,8 @@ function resolveNpmSpecPackageName(spec: string | undefined): string | undefined
   return spec ? parseRegistryNpmSpec(spec)?.name : undefined;
 }
 
-function resolveClawHubSpecPackageName(spec: string | undefined): string | undefined {
-  return spec ? parseClawHubPluginSpec(spec)?.name : undefined;
+function resolveAuroHubSpecPackageName(spec: string | undefined): string | undefined {
+  return spec ? parseAuroHubPluginSpec(spec)?.name : undefined;
 }
 
 function resolveExactNpmPackageName(value: string): string | undefined {
@@ -52,32 +52,32 @@ function hasTrustedOfficialNpmProvenance(record: PluginInstallRecord): boolean {
   );
 }
 
-function resolveRecordedClawHubPackageNames(record: PluginInstallRecord): string[] | undefined {
+function resolveRecordedAuroHubPackageNames(record: PluginInstallRecord): string[] | undefined {
   return resolveRecordedPackageNames([
-    [record.clawhubPackage, resolveExactNpmPackageName],
-    [record.spec, resolveClawHubSpecPackageName],
+    [record.aurohubPackage, resolveExactNpmPackageName],
+    [record.spec, resolveAuroHubSpecPackageName],
     [
       record.resolvedSpec,
-      (spec) => resolveClawHubSpecPackageName(spec) ?? resolveNpmSpecPackageName(spec),
+      (spec) => resolveAuroHubSpecPackageName(spec) ?? resolveNpmSpecPackageName(spec),
     ],
     [record.resolvedName, resolveExactNpmPackageName],
   ]);
 }
 
-function isOfficialClawHubInstallRecord(record: PluginInstallRecord): boolean {
-  if (record.source !== "clawhub" || record.clawhubChannel !== "official") {
+function isOfficialAuroHubInstallRecord(record: PluginInstallRecord): boolean {
+  if (record.source !== "aurohub" || record.aurohubChannel !== "official") {
     return false;
   }
-  return (record.clawhubUrl ?? "").trim().replace(/\/+$/, "") === "https://clawhub.ai";
+  return (record.aurohubUrl ?? "").trim().replace(/\/+$/, "") === "https://aurohub.ai";
 }
 
-export function resolveTrustedOfficialClawHubPackageName(
+export function resolveTrustedOfficialAuroHubPackageName(
   record: PluginInstallRecord,
 ): string | undefined {
-  if (!isOfficialClawHubInstallRecord(record)) {
+  if (!isOfficialAuroHubInstallRecord(record)) {
     return undefined;
   }
-  const packageNames = resolveRecordedClawHubPackageNames(record);
+  const packageNames = resolveRecordedAuroHubPackageNames(record);
   return packageNames && new Set(packageNames).size === 1 ? packageNames[0] : undefined;
 }
 
@@ -92,8 +92,8 @@ export function isThirdPartyNpmInstallRecord(
     !getOfficialExternalPluginCatalogEntryForPackage(packageName) &&
     hasTrustedOfficialNpmProvenance(record) &&
     resolveUnanimousRecordedNpmPackageName(record) === packageName &&
-    (record.clawhubPackage === undefined ||
-      resolveExactNpmPackageName(record.clawhubPackage) === packageName),
+    (record.aurohubPackage === undefined ||
+      resolveExactNpmPackageName(record.aurohubPackage) === packageName),
   );
 }
 
@@ -120,39 +120,39 @@ export function isTrustedOfficialPluginInstallRecord(params: {
       hasTrustedOfficialNpmProvenance(record) &&
       resolveNpmSpecPackageName(install?.npmSpec) === packageName &&
       resolveUnanimousRecordedNpmPackageName(record) === packageName &&
-      (record.clawhubPackage === undefined ||
-        resolveExactNpmPackageName(record.clawhubPackage) === packageName)
+      (record.aurohubPackage === undefined ||
+        resolveExactNpmPackageName(record.aurohubPackage) === packageName)
     );
   }
   return (
-    Boolean(install?.clawhubSpec || install?.npmSpec) &&
-    (record.clawhubPackage !== undefined || record.spec !== undefined) &&
-    resolveTrustedOfficialClawHubPackageName(record) === packageName
+    Boolean(install?.aurohubSpec || install?.npmSpec) &&
+    (record.aurohubPackage !== undefined || record.spec !== undefined) &&
+    resolveTrustedOfficialAuroHubPackageName(record) === packageName
   );
 }
 
-function hasTrustedClawHubSourceAuthority(
+function hasTrustedAuroHubSourceAuthority(
   record: PluginInstallRecord,
-  officialClawHubSpec: string | undefined,
+  officialAuroHubSpec: string | undefined,
   officialExpectedIntegrity: string | undefined,
 ): boolean {
-  if (record.clawhubUrl !== undefined || record.clawhubChannel !== undefined) {
-    return isOfficialClawHubInstallRecord(record);
+  if (record.aurohubUrl !== undefined || record.aurohubChannel !== undefined) {
+    return isOfficialAuroHubInstallRecord(record);
   }
   if (officialExpectedIntegrity) {
-    const expectedIntegrity = normalizeClawHubSha256Integrity(officialExpectedIntegrity);
+    const expectedIntegrity = normalizeAuroHubSha256Integrity(officialExpectedIntegrity);
     const recordedIntegrity = record.integrity
-      ? normalizeClawHubSha256Integrity(record.integrity)
+      ? normalizeAuroHubSha256Integrity(record.integrity)
       : null;
     if (!expectedIntegrity || recordedIntegrity !== expectedIntegrity) {
       return false;
     }
   }
   return Boolean(
-    officialClawHubSpec &&
+    officialAuroHubSpec &&
     record.spec &&
-    resolveClawHubSpecPackageName(record.spec) ===
-      resolveClawHubSpecPackageName(officialClawHubSpec),
+    resolveAuroHubSpecPackageName(record.spec) ===
+      resolveAuroHubSpecPackageName(officialAuroHubSpec),
   );
 }
 
@@ -294,11 +294,11 @@ export function resolveTrustedSourceLinkedOfficialNpmInstall(params: {
   });
 }
 
-export function resolveTrustedSourceLinkedOfficialClawHubInstall(params: {
+export function resolveTrustedSourceLinkedOfficialAuroHubInstall(params: {
   pluginId: string;
   record: PluginInstallRecord;
-}): { clawhubSpec?: string; npmSpec?: string; expectedIntegrity?: string } | undefined {
-  if (params.record.source !== "clawhub") {
+}): { aurohubSpec?: string; npmSpec?: string; expectedIntegrity?: string } | undefined {
+  if (params.record.source !== "aurohub") {
     return undefined;
   }
   const entry = getOfficialExternalPluginCatalogEntry(params.pluginId);
@@ -306,27 +306,27 @@ export function resolveTrustedSourceLinkedOfficialClawHubInstall(params: {
     return undefined;
   }
   const install = resolveOfficialExternalPluginInstall(entry);
-  const officialClawHubSpec = install?.clawhubSpec;
+  const officialAuroHubSpec = install?.aurohubSpec;
   const officialNpmSpec = install?.npmSpec;
-  if (!officialClawHubSpec && !officialNpmSpec) {
+  if (!officialAuroHubSpec && !officialNpmSpec) {
     return undefined;
   }
   const officialNames = [
-    resolveClawHubSpecPackageName(officialClawHubSpec),
+    resolveAuroHubSpecPackageName(officialAuroHubSpec),
     resolveNpmSpecPackageName(officialNpmSpec),
     entry.name,
   ].filter((value): value is string => Boolean(value));
   if (officialNames.length === 0) {
     return undefined;
   }
-  if (params.record.clawhubPackage === undefined && params.record.spec === undefined) {
+  if (params.record.aurohubPackage === undefined && params.record.spec === undefined) {
     return undefined;
   }
-  const recordedPackageNames = resolveRecordedClawHubPackageNames(params.record);
+  const recordedPackageNames = resolveRecordedAuroHubPackageNames(params.record);
   if (
-    !hasTrustedClawHubSourceAuthority(
+    !hasTrustedAuroHubSourceAuthority(
       params.record,
-      officialClawHubSpec,
+      officialAuroHubSpec,
       install?.expectedIntegrity,
     ) ||
     !recordedPackageNames ||
@@ -336,7 +336,7 @@ export function resolveTrustedSourceLinkedOfficialClawHubInstall(params: {
     return undefined;
   }
   return {
-    ...(officialClawHubSpec ? { clawhubSpec: officialClawHubSpec } : {}),
+    ...(officialAuroHubSpec ? { aurohubSpec: officialAuroHubSpec } : {}),
     ...(officialNpmSpec ? { npmSpec: officialNpmSpec } : {}),
     ...(officialNpmSpec && install?.expectedIntegrity
       ? { expectedIntegrity: install.expectedIntegrity }

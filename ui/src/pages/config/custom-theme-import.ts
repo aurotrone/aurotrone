@@ -1,5 +1,5 @@
-import { asNullableRecord as readThemeRecord } from "@o/normalization-core/record-coerce";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { asNullableRecord as readThemeRecord } from "@aurotrone/normalization-core/record-coerce";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import {
   THEME_ID_PATTERN,
   ThemeValidationError,

@@ -1,4 +1,4 @@
-import { toErrorObject } from "@o/normalization-core";
+import { toErrorObject } from "@aurotrone/normalization-core";
 import { retryControlUiImport } from "../../../app/stale-chunk-reload.ts";
 import { formatUiError } from "../../../lib/format-error.ts";
 import { showToast } from "../../../lib/toast.ts";

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { asNullableRecord } from "@o/normalization-core/record-coerce";
+import { asNullableRecord } from "@aurotrone/normalization-core/record-coerce";
 import { mcpConfigInternal } from "../config/mcp-config.js";
 import { withMcpLifecycleLease } from "./mcp-lifecycle-lease.js";
 import { resolveMcpTransportConfig } from "./mcp-transport-config.js";

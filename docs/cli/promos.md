@@ -1,14 +1,14 @@
 ---
 summary: "CLI reference for `aurotrone promos` (list and claim promotional model offers)"
 read_when:
-  - You want to try a free promotional model offer from ClawHub
+  - You want to try a free promotional model offer from AuroHub
   - You are configuring a provider through a promotion instead of onboarding
 title: "Promos"
 ---
 
 # `aurotrone promos`
 
-Discover and claim promotional model offers published on ClawHub. Claiming a
+Discover and claim promotional model offers published on AuroHub. Claiming a
 promotion configures the provider (auth and plugin, when needed) and registers
 the promotion's models — without re-running onboarding and without changing
 your default model unless you say so.
@@ -36,7 +36,7 @@ payload.
 
 Claims a live promotion:
 
-1. Fetches the promotion from ClawHub and verifies it is inside its window.
+1. Fetches the promotion from AuroHub and verifies it is inside its window.
 2. Validates the promotion's provider, auth choice, and declared plugin packages
    against your installed Aurotrone version. Unknown ids or package mismatches are
    refused — a promotion can never make the CLI run anything it does not already
@@ -67,7 +67,7 @@ Ordinary `aurotrone models list` reads the model catalog without refreshing the
 promotions feed, adding promotion notices, or changing notification state.
 Existing claimed-model configuration and credentials remain available.
 
-Claiming revalidates the offer against the live ClawHub API, so a withdrawn offer
+Claiming revalidates the offer against the live AuroHub API, so a withdrawn offer
 is refused even when an older cached copy still shows it.
 
 ## Related

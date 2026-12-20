@@ -1,9 +1,9 @@
-import { safeStatSync } from "@o/fs-safe/path";
+import { safeStatSync } from "@aurotrone/fs-safe/path";
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { note } from "../../packages/terminal-core/src/note.js";
 import { tryResolveDefaultAgentId } from "../agents/agent-scope.js";
 import {

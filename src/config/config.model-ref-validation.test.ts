@@ -104,7 +104,7 @@ it.each<[string, string[], string?]>([
   ["worker", [" openai / gpt-5.5 ", " openai / * ", " openai / ns / * "]],
   ["defaults", ["openai/gpt 5.5"], "agents.defaults.modelPolicy.allow.0"],
   ["runner", ["not-a-model-ref"], "agents.entries.runner.modelPolicy.allow.0"],
-  ["runner", ["openai/gpt-*", "clawrouter/anthropic/claude-*"]],
+  ["runner", ["openai/gpt-*", "aurorouter/anthropic/claude-*"]],
   ["runner", ["openai/gpt *"], "agents.entries.runner.modelPolicy.allow.0"],
   ["runner", ["*"], "agents.entries.runner.modelPolicy.allow.0"],
 ])("validates %s model policy %j", (scope, allow, path) => {

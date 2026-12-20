@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { addTimerTimeoutGraceMs } from "@o/normalization-core/number-coercion";
+import { addTimerTimeoutGraceMs } from "@aurotrone/normalization-core/number-coercion";
 import type { GatewayNodeInvokeStream } from "../gateway/server-methods/shared-types.js";
 import { materializeErrorStack } from "../infra/error-graph-internal.js";
 import type { PluginRuntimeCapabilityLease } from "./capability-lease.js";

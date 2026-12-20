@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { OConfig } from "../config/types.o.js";
 import type { PluginInstallRecord } from "../config/types.plugins.js";
@@ -41,7 +41,7 @@ const { convergePluginReleaseCohort } = await import("./update-cohort.js");
 
 const summary = {
   switchedToBundled: [],
-  switchedToClawHub: [],
+  switchedToAuroHub: [],
   switchedToNpm: [],
   warnings: [],
   errors: [],
@@ -235,7 +235,7 @@ describe("plugin release cohort package reconciliation", () => {
     const canonicalRoot = "/plugins/o-qqbot";
     const legacyRecords = {
       unrelated: npmRecord("@example/unrelated", "/plugins/unrelated"),
-      qqbot: npmRecord("@o/qqbot@1.9.0", legacyRoot),
+      qqbot: npmRecord("@aurotrone/qqbot@1.9.0", legacyRoot),
       "o-qqbot": npmRecord("@tencent-connect/o-qqbot@2.0.1", canonicalRoot),
     } satisfies Record<string, PluginInstallRecord>;
     const canonicalRecords = {

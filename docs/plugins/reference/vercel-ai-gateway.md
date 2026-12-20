@@ -14,8 +14,8 @@ Adds Vercel AI Gateway model provider support to O.
 
 ## Distribution
 
-- Package: `@o/vercel-ai-gateway-provider`
-- Install route: npm or ClawHub: `@o/vercel-ai-gateway-provider`
+- Package: `@aurotrone/vercel-ai-gateway-provider`
+- Install route: npm or AuroHub: `@aurotrone/vercel-ai-gateway-provider`
 
 ## Surface
 

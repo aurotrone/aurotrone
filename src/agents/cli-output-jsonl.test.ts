@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { calculateUsageCost } from "@o/llm-core";
+import { calculateUsageCost } from "@aurotrone/llm-core";
 import { describe, expect, it } from "vitest";
 import { resolveSettledSessionGoalTokens } from "../config/sessions/goals-transitions.js";
 import { parseCliOutput } from "./cli-output.js";

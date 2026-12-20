@@ -359,10 +359,10 @@ Dreaming is removed after stable `2026.12.15` and beta `2026.12.18-beta.1`. Thos
 
 Use these direct links for release-specific setup and reference details.
 
-- Dreaming: [stable](https://github.com/o/o/blob/v2026.12.15/docs/concepts/dreaming.md) or [beta](https://github.com/o/o/blob/v2026.12.18-beta.1/docs/concepts/dreaming.md).
-- Configuration: [stable](https://github.com/o/o/blob/v2026.12.15/docs/reference/memory-config.md) or [beta](https://github.com/o/o/blob/v2026.12.18-beta.1/docs/reference/memory-config.md).
-- Memory commands: [stable](https://github.com/o/o/blob/v2026.12.15/docs/cli/memory.md) or [beta](https://github.com/o/o/blob/v2026.12.18-beta.1/docs/cli/memory.md).
-- File permissions: [stable](https://github.com/o/o/blob/v2026.12.15/docs/gateway/config-agents/workspace-and-bootstrap.md#agentsdefaultsworkspacefilemode) or [beta](https://github.com/o/o/blob/v2026.12.18-beta.1/docs/gateway/config-agents/workspace-and-bootstrap.md#agentsdefaultsworkspacefilemode).
+- Dreaming: [stable](https://github.com/aurotrone/aurotrone/blob/v2026.12.15/docs/concepts/dreaming.md) or [beta](https://github.com/aurotrone/aurotrone/blob/v2026.12.18-beta.1/docs/concepts/dreaming.md).
+- Configuration: [stable](https://github.com/aurotrone/aurotrone/blob/v2026.12.15/docs/reference/memory-config.md) or [beta](https://github.com/aurotrone/aurotrone/blob/v2026.12.18-beta.1/docs/reference/memory-config.md).
+- Memory commands: [stable](https://github.com/aurotrone/aurotrone/blob/v2026.12.15/docs/cli/memory.md) or [beta](https://github.com/aurotrone/aurotrone/blob/v2026.12.18-beta.1/docs/cli/memory.md).
+- File permissions: [stable](https://github.com/aurotrone/aurotrone/blob/v2026.12.15/docs/gateway/config-agents/workspace-and-bootstrap.md#agentsdefaultsworkspacefilemode) or [beta](https://github.com/aurotrone/aurotrone/blob/v2026.12.18-beta.1/docs/gateway/config-agents/workspace-and-bootstrap.md#agentsdefaultsworkspacefilemode).
 
 The retirement and cleanup below apply only to builds with the removal. Aurotrone ignores `dreaming` in Memory Core and LanceDB and `bridge.indexDreamReports` in Memory Wiki. It retires recognized scheduled sweeps and removes the old Memory Core and LanceDB settings when it can safely update the file. Read-only files and shared includes can keep those settings. It does not install a replacement plugin. Your `MEMORY.md`, including earlier promotions, daily notes, editable `DREAMS.md`, and original session transcripts stay in place.
 

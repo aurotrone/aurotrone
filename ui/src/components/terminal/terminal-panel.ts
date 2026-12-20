@@ -1,4 +1,4 @@
-import { buildControlUiFocusPath } from "@o/session-url-contract";
+import { buildControlUiFocusPath } from "@aurotrone/session-url-contract";
 import type { ApplicationContext } from "../../app/context.ts";
 import { terminalFontFamily } from "../../app/terminal-font.ts";
 import { i18n } from "../../i18n/lib/translate.ts";

@@ -1,4 +1,4 @@
-import { toStructuredErrorObject } from "@o/normalization-core/error-coercion";
+import { toStructuredErrorObject } from "@aurotrone/normalization-core/error-coercion";
 import pLimit from "p-limit";
 import { WebSocket } from "ws";
 import { DEFAULT_PREAUTH_HANDSHAKE_TIMEOUT_MS } from "../../packages/gateway-client/src/timeouts.js";

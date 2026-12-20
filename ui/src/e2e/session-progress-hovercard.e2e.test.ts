@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { Locator, Page } from "playwright";
 import { expect, it } from "vitest";
 import type { SessionParticipant } from "../../../packages/gateway-protocol/src/schema/session-participant.js";
@@ -49,7 +49,7 @@ async function emitPullRequestSnapshot(
         pullRequests: [
           {
             additions: 128,
-            branch: "steipete/session-hovercard-unify",
+            branch: "aarav/session-hovercard-unify",
             changedFiles: 7,
             checks: { state: "passing", passed: 24, failed: 0, skipped: 2, running: 0 },
             deletions: 34,
@@ -58,12 +58,12 @@ async function emitPullRequestSnapshot(
             repo: "aurotrone",
             state: "open",
             title: "Restore the session hovercard with compact interactive attribution details",
-            url: "https://github.com/o/o/pull/417",
-            author: { login: "steipete" },
+            url: "https://github.com/aurotrone/aurotrone/pull/417",
+            author: { login: "aarav" },
           },
           {
             additions: 72,
-            branch: "steipete/session-hovercard-unify",
+            branch: "aarav/session-hovercard-unify",
             changedFiles: 4,
             checks: { state: "pending", passed: 8, failed: 0, skipped: 0, running: 5 },
             deletions: 12,
@@ -72,11 +72,11 @@ async function emitPullRequestSnapshot(
             repo: "aurotrone",
             state: "draft",
             title: "Follow-up polish",
-            url: "https://github.com/o/o/pull/418",
+            url: "https://github.com/aurotrone/aurotrone/pull/418",
           },
           {
             additions: 14,
-            branch: "steipete/session-hovercard-unify",
+            branch: "aarav/session-hovercard-unify",
             changedFiles: 2,
             checks: { state: "failing", passed: 10, failed: 2, skipped: 0, running: 0 },
             deletions: 21,
@@ -85,7 +85,7 @@ async function emitPullRequestSnapshot(
             repo: "aurotrone",
             state: "closed",
             title: "Accessibility follow-up",
-            url: "https://github.com/o/o/pull/419",
+            url: "https://github.com/aurotrone/aurotrone/pull/419",
           },
         ],
         rateLimited: false,

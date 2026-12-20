@@ -1,5 +1,5 @@
-import { classifyAgentRunTerminalOutcome } from "@o/normalization-core/agent-run-terminal-outcome";
-import { asOptionalRecord } from "@o/normalization-core/record-coerce";
+import { classifyAgentRunTerminalOutcome } from "@aurotrone/normalization-core/agent-run-terminal-outcome";
+import { asOptionalRecord } from "@aurotrone/normalization-core/record-coerce";
 import type { AgentRunTerminalOutcome } from "../../agents/agent-run-terminal-outcome.types.js";
 import {
   isAgentEventLifecycleGenerationCurrent,

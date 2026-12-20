@@ -1,4 +1,4 @@
-import { resolveOpenAIThinkingApi } from "@o/model-catalog-core/model-catalog-types";
+import { resolveOpenAIThinkingApi } from "@aurotrone/model-catalog-core/model-catalog-types";
 import type { FunctionTool } from "openai/resources/responses/responses.js";
 import { detectOpenAICompletionsCompat } from "../transports/openai-completions-compat.js";
 import type { Model, Tool } from "../types.js";

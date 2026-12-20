@@ -1,4 +1,4 @@
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { describe, expect, it, vi } from "vitest";
 import {
   createOperationalRunInstanceRef,
@@ -179,7 +179,7 @@ describe("scheduled authenticated operator source", () => {
         peerKey: `iroh:${"ab".repeat(32)}`,
         accountId: "acct-guest",
         role: "guest",
-        authority: { clawId: "claw", rootPub: "root", listedSeq: 1 },
+        authority: { auroId: "auro", rootPub: "root", listedSeq: 1 },
       };
       const role: GatewayOperatorRoleDefinition = {
         scopes: ["operator.admin"],

@@ -1,4 +1,4 @@
-import { isStringArray } from "@o/normalization-core/record-coerce";
+import { isStringArray } from "@aurotrone/normalization-core/record-coerce";
 
 export const TEMPLATE_INSTALL_RECORD_ADOPTED_SCHEMA_VERSION =
   "o.templateInstallRecord.v3" as const;

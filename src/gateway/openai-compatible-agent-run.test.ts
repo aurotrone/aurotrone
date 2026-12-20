@@ -145,7 +145,7 @@ describe("OpenAI-compatible operator run authority", () => {
             : { kind }),
           peerKey: `iroh:${"21".repeat(32)}`,
           authority: {
-            clawId: "http-claw",
+            auroId: "http-auro",
             rootPub: "http-root",
             listedSeq: 1,
             ...(kind === "owner" ? { ownerDevice: "http-owner" } : {}),

@@ -1,5 +1,5 @@
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import type { RouteLocation } from "@o/uirouter";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import type { RouteLocation } from "@aurotrone/uirouter";
 import { sessionActivityTimestamp } from "../../../../src/shared/session-activity-timestamp.js";
 import type { GatewaySessionRow, SessionsListResult } from "../../api/types.ts";
 import {

@@ -1,8 +1,8 @@
 import childProcess from "node:child_process";
 import fs from "node:fs";
 import { tmpdir } from "node:os";
-import { formatByteSize } from "@o/normalization-core";
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { formatByteSize } from "@aurotrone/normalization-core";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { resolveForwardedNodeCompilerArgs } from "../bootstrap/node-compiler-args.js";
 import { resolveStateDir } from "../config/state-dir.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";

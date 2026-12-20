@@ -6,7 +6,7 @@ import {
   replacementSession,
   readRecipeTarget,
 } from "./service.pr-automation.test-support.js";
-import { expectDefined } from "@o/normalization-core";
+import { expectDefined } from "@aurotrone/normalization-core";
 import { expect, it, onTestFinished, vi } from "vitest";
 import type { RunEmbeddedAgentParams } from "../agents/embedded-agent-runner/run/params.js";
 import { createGitHubPublicationCoordinator } from "../gateway/github-publication.js";

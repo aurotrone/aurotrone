@@ -4,7 +4,7 @@ import type {
   AcpxRuntime as BaseAcpxRuntime,
   AcpSessionRecord,
   AcpSessionStore,
-} from "acpx/runtime";
+} from "@aurotrone/acpx-cli/runtime";
 import { KeyedAsyncQueue } from "o/plugin-sdk/keyed-async-queue";
 import { normalizeStringEntries } from "o/plugin-sdk/string-coerce-runtime";
 import type { AcpRuntime } from "../runtime-api.js";

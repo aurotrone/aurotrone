@@ -17,7 +17,7 @@ export const stateDirectoryEnvironmentKeys = [
 ] as const;
 
 export function resolveLegacyStateDirs(homedir: () => string = resolveRequiredHomeDir): string[] {
-  return [path.join(homedir(), ".clawdbot")];
+  return [path.join(homedir(), ".aurotrone")];
 }
 
 export function resolveNewStateDir(homedir: () => string = resolveRequiredHomeDir): string {

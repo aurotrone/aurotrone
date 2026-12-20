@@ -1,4 +1,4 @@
-import { isFutureDateTimestampMs } from "@o/normalization-core/number-coercion";
+import { isFutureDateTimestampMs } from "@aurotrone/normalization-core/number-coercion";
 import { sha256Hex } from "../../infra/crypto-digest.js";
 import { executeSqliteQuerySync, getNodeSqliteKysely } from "../../infra/kysely-sync.js";
 import {

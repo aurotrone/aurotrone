@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import { expectDefined } from "@o/normalization-core/expect";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import type { SqliteSchemaCatalog } from "../infra/sqlite-schema-catalog-types.js";
 import { collectSqliteSchemaIssues } from "../infra/sqlite-schema-contract.js";
 import { getAdmittedSqliteSchemaFacts } from "../infra/sqlite-schema-facts.js";

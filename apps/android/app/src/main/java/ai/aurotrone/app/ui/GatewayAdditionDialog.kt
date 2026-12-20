@@ -7,10 +7,10 @@ import ai.o.app.gateway.GatewayProxySaveResult
 import ai.o.app.gateway.formatGatewayAuthority
 import ai.o.app.hasPermission
 import ai.o.app.i18n.nativeString
-import ai.o.app.ui.design.ClawPrimaryButton
-import ai.o.app.ui.design.ClawSecondaryButton
-import ai.o.app.ui.design.ClawTextField
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroPrimaryButton
+import ai.o.app.ui.design.AuroSecondaryButton
+import ai.o.app.ui.design.AuroTextField
+import ai.o.app.ui.design.AuroTheme
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -196,9 +196,9 @@ internal fun GatewayAdditionDialog(
   FoldAwareDialog(onDismissRequest = ::back, title = nativeString("Add Gateway")) {
     Surface(
       modifier = Modifier.fillMaxWidth().testTag("gateway-addition"),
-      shape = RoundedCornerShape(ClawTheme.radii.sheet),
-      color = ClawTheme.colors.surface,
-      contentColor = ClawTheme.colors.text,
+      shape = RoundedCornerShape(AuroTheme.radii.sheet),
+      color = AuroTheme.colors.surface,
+      contentColor = AuroTheme.colors.text,
     ) {
       Column(
         modifier = Modifier.heightIn(max = 680.dp).verticalScroll(rememberScrollState()).padding(20.dp),
@@ -206,11 +206,11 @@ internal fun GatewayAdditionDialog(
       ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
           IconButton(onClick = ::back, enabled = !savingProxy) { Icon(Icons.AutoMirrored.Filled.ArrowBack, nativeString("Back")) }
-          Text(nativeString("Add Gateway"), style = ClawTheme.type.title)
+          Text(nativeString("Add Gateway"), style = AuroTheme.type.title)
         }
         when (val current = step) {
           GatewayAdditionStep.Scan, is GatewayAdditionStep.ScanError -> {
-            (current as? GatewayAdditionStep.ScanError)?.let { Text(it.message, color = ClawTheme.colors.warning) }
+            (current as? GatewayAdditionStep.ScanError)?.let { Text(it.message, color = AuroTheme.colors.warning) }
             SetupQrScanner(
               scannerActive = current == GatewayAdditionStep.Scan,
               cameraPermissionGranted = cameraAllowed,
@@ -221,8 +221,8 @@ internal fun GatewayAdditionDialog(
               onCodeScanned = { raw -> if (step == GatewayAdditionStep.Scan) stageCode(resolveScannedSetupCodeResult(raw), GatewayAdditionStep.Scan) },
               onCameraError = { if (isCurrent() && step == GatewayAdditionStep.Scan) step = GatewayAdditionStep.ScanError(nativeString("Could not start the camera.")) },
             )
-            ClawSecondaryButton(text = nativeString("Enter setup code"), onClick = { step = GatewayAdditionStep.Code() }, modifier = Modifier.fillMaxWidth())
-            ClawSecondaryButton(text = nativeString("Choose from gallery"), onClick = {
+            AuroSecondaryButton(text = nativeString("Enter setup code"), onClick = { step = GatewayAdditionStep.Code() }, modifier = Modifier.fillMaxWidth())
+            AuroSecondaryButton(text = nativeString("Choose from gallery"), onClick = {
               step = GatewayAdditionStep.ReadingImage()
               gallery.launch("image/*")
             }, modifier = Modifier.fillMaxWidth())
@@ -235,7 +235,7 @@ internal fun GatewayAdditionDialog(
           }
 
           is GatewayAdditionStep.Code -> {
-            ClawTextField(
+            AuroTextField(
               value = setupCode,
               onValueChange = {
                 setupCode = it
@@ -246,12 +246,12 @@ internal fun GatewayAdditionDialog(
               secret = true,
               modifier = Modifier.testTag("gateway-add-code"),
             )
-            current.error?.let { Text(it, color = ClawTheme.colors.warning) }
-            ClawPrimaryButton(text = nativeString("Continue"), onClick = { stageCode(resolveScannedSetupCodeResult(setupCode), GatewayAdditionStep.Code()) }, modifier = Modifier.fillMaxWidth())
+            current.error?.let { Text(it, color = AuroTheme.colors.warning) }
+            AuroPrimaryButton(text = nativeString("Continue"), onClick = { stageCode(resolveScannedSetupCodeResult(setupCode), GatewayAdditionStep.Code()) }, modifier = Modifier.fillMaxWidth())
           }
 
           is GatewayAdditionStep.Manual -> {
-            ClawTextField(
+            AuroTextField(
               value = address,
               onValueChange = {
                 address = it
@@ -261,7 +261,7 @@ internal fun GatewayAdditionDialog(
               label = nativeString("Gateway URL"),
               modifier = Modifier.testTag("gateway-add-address"),
             )
-            ClawTextField(
+            AuroTextField(
               value = token,
               onValueChange = {
                 token = it
@@ -271,7 +271,7 @@ internal fun GatewayAdditionDialog(
               label = nativeString("Token (optional)"),
               secret = true,
             )
-            ClawTextField(
+            AuroTextField(
               value = password,
               onValueChange = {
                 password = it
@@ -281,8 +281,8 @@ internal fun GatewayAdditionDialog(
               label = nativeString("Password (optional)"),
               secret = true,
             )
-            current.error?.let { Text(it, color = ClawTheme.colors.warning) }
-            ClawPrimaryButton(text = nativeString("Continue"), onClick = ::stageManual, modifier = Modifier.fillMaxWidth())
+            current.error?.let { Text(it, color = AuroTheme.colors.warning) }
+            AuroPrimaryButton(text = nativeString("Continue"), onClick = ::stageManual, modifier = Modifier.fillMaxWidth())
           }
 
           is GatewayAdditionStep.Review -> {
@@ -290,20 +290,20 @@ internal fun GatewayAdditionDialog(
             val endpoint = GatewayEndpoint.manual(config.host, config.port, config.tls, config.contextPath)
             var proxyAction by remember(config) { mutableStateOf<GatewayProxyAuthAction>(GatewayProxyAuthAction.Keep) }
             GatewayProxyAuthentication(endpoint, viewModel.gatewayProxyPrincipal(endpoint.stableId), proxyAction, { proxyAction = it }, viewModel.hasGatewayProxyCredentials(endpoint.stableId), enabled = !handoff.pending)
-            Text(nativeString("Connect to this gateway?"), style = ClawTheme.type.section)
+            Text(nativeString("Connect to this gateway?"), style = AuroTheme.type.section)
             Text((if (config.tls) "wss://" else "ws://") + formatGatewayAuthority(config.host, config.port) + config.contextPath, modifier = Modifier.testTag("gateway-add-preview"))
-            Text(nativeString("Your current connection stays unchanged until you choose Connect."), style = ClawTheme.type.body)
+            Text(nativeString("Your current connection stays unchanged until you choose Connect."), style = AuroTheme.type.body)
             if (gateways.any { it.stableId == endpoint.stableId }) {
-              Text(nativeString("Already saved. Your saved connection settings will be used."), style = ClawTheme.type.caption)
+              Text(nativeString("Already saved. Your saved connection settings will be used."), style = AuroTheme.type.caption)
             }
             proxySaveFailure?.let { failure ->
               Text(
                 if (failure == GatewayProxySaveResult.ACCOUNT_LOCKED) gatewayProxyAccountLockedMessage() else nativeString("Could not save proxy login. Try again."),
-                color = ClawTheme.colors.warning,
+                color = AuroTheme.colors.warning,
                 modifier = Modifier.testTag("gateway-add-proxy-error"),
               )
             }
-            ClawPrimaryButton(
+            AuroPrimaryButton(
               text = if (proxySaveFailure == null) nativeString("Connect") else nativeString("Retry connection"),
               enabled = !handoff.pending,
               onClick = { if (isCurrent()) viewModel.saveGatewayConfigAndConnect(GatewayConnectPlan(config, GatewaySavedAuthAction.REPLACE_SETUP, proxyAction), request) },

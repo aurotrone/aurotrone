@@ -1,4 +1,4 @@
-import { WORKBOARD_STATUSES, type WorkboardCard } from "@o/workboard-contract";
+import { WORKBOARD_STATUSES, type WorkboardCard } from "@aurotrone/workboard-contract";
 import type { OPluginApi } from "../api.js";
 import { resolveWorkboardCardByIdOrPrefix } from "./card-lookup.js";
 import type { ResolveAgentWorkspaceRuntime } from "./dispatcher-workspace.js";

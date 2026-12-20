@@ -1,10 +1,10 @@
 import { sameGeneration } from "../../../packages/o-id-protocol/src/v2/generation.js";
 
-export type GenerationLineage = { v: 2; clawId: string; generation: string };
-export type ScheduleLineage = { clawId: string; rootPub: string } | GenerationLineage;
+export type GenerationLineage = { v: 2; auroId: string; generation: string };
+export type ScheduleLineage = { auroId: string; rootPub: string } | GenerationLineage;
 
 export function sameScheduleLineage(a: ScheduleLineage, b: ScheduleLineage) {
-  if (a.clawId !== b.clawId) {
+  if (a.auroId !== b.auroId) {
     return false;
   }
   if ("v" in a || "v" in b) {

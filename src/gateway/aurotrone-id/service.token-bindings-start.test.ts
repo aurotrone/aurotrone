@@ -8,7 +8,7 @@ import {
   setDeviceTokenBindingOwner,
   setDeviceTokenBindingsLoading,
 } from "./device-token-binding.js";
-import { linkedClaw, serviceFor, TEST_K_SRV } from "./o-id.test-support.js";
+import { linkedAuro, serviceFor, TEST_K_SRV } from "./o-id.test-support.js";
 import { createOIdService } from "./service.js";
 import {
   prepareOIdTunnelPrincipal,
@@ -44,9 +44,9 @@ const ordinary = (deviceId: string) =>
 
 describe("saved device-token bindings at Gateway start", () => {
   it("keep a tunnel-issued token refused on ordinary ingress after a restart with the switch off", async () => {
-    const claw = await linkedClaw();
-    await claw.authority.bindToken("browser-a", "operator", claw.w1);
-    const { service, log } = serviceFor(claw.authority, { enabled: false });
+    const auro = await linkedAuro();
+    await auro.authority.bindToken("browser-a", "operator", auro.w1);
+    const { service, log } = serviceFor(auro.authority, { enabled: false });
     void service.loadTokenBindings();
     await service.reconcileRuntimePolicy();
     expect(service.status()).toEqual({ state: "off" });
@@ -59,20 +59,20 @@ describe("saved device-token bindings at Gateway start", () => {
   });
 
   it("make a check that arrives before the read finishes wait for it", async () => {
-    const claw = await linkedClaw();
-    await claw.authority.bindToken("browser-a", "operator", claw.w1);
+    const auro = await linkedAuro();
+    await auro.authority.bindToken("browser-a", "operator", auro.w1);
     let release = () => {};
     const gate = new Promise<void>((resolve) => {
       release = resolve;
     });
     const service = createOIdService({
       getConfig: () => ({ enabled: false }),
-      getStateDir: () => claw.stateDir,
+      getStateDir: () => auro.stateDir,
       getGatewayServer: () => undefined,
       log: { info: () => {}, warn: () => {} },
       createAuthority: async () => {
         await gate;
-        return claw.authority;
+        return auro.authority;
       },
     });
     const loaded = service.loadTokenBindings();
@@ -83,33 +83,33 @@ describe("saved device-token bindings at Gateway start", () => {
   });
 
   it("publish the writer before the tunnel can issue a device token", async () => {
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority, {
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority, {
       enabled: true,
       relayUrl: "https://relay.test/",
     });
     await service.loadTokenBindings();
     tunnel.started = () =>
-      recordDeviceTokenPeer({ deviceId: "early-phone", role: "operator", peerKey: claw.w1 });
+      recordDeviceTokenPeer({ deviceId: "early-phone", role: "operator", peerKey: auro.w1 });
     try {
       await service.reconcileRuntimePolicy();
       expect(service.status()).toMatchObject({ state: "on", tunnel: { state: "running" } });
-      expect(claw.authority.tokenBinding("early-phone", "operator")).toBe(claw.w1);
+      expect(auro.authority.tokenBinding("early-phone", "operator")).toBe(auro.w1);
       expect(await ordinary("early-phone")).toMatchObject({ ok: false });
     } finally {
       await service.stop();
     }
   });
 
-  it("publish nothing when the claw record holds no bindings", async () => {
-    const claw = await linkedClaw();
-    const { service } = serviceFor(claw.authority, { enabled: false });
+  it("publish nothing when the auro record holds no bindings", async () => {
+    const auro = await linkedAuro();
+    const { service } = serviceFor(auro.authority, { enabled: false });
     await service.loadTokenBindings();
-    await claw.authority.bindToken("browser-a", "operator", claw.w1);
+    await auro.authority.bindToken("browser-a", "operator", auro.w1);
     expect(await ordinary("browser-a")).toEqual({ ok: true });
   });
 
-  it("refuse every device token when the claw record cannot be read", async () => {
+  it("refuse every device token when the auro record cannot be read", async () => {
     const unreadable = {
       load: async () => {
         throw new Error("state database is locked");
@@ -128,20 +128,20 @@ describe("saved device-token bindings at Gateway start", () => {
 });
 
 it("hydrates recovery authority locally before tunnel startup and keeps it through an unconfigured relay", async () => {
-  const claw = await linkedClaw();
-  const principal = (await claw.authority.resolvePeer(claw.w1))!;
-  const before = structuredClone((await claw.authority.load())?.authority);
+  const auro = await linkedAuro();
+  const principal = (await auro.authority.resolvePeer(auro.w1))!;
+  const before = structuredClone((await auro.authority.load())?.authority);
   const enteredGate = createEnteredGate();
   const service = createOIdService({
     getConfig: () => ({ enabled: true }),
-    getStateDir: () => claw.stateDir,
+    getStateDir: () => auro.stateDir,
     getGatewayServer: () => {
       throw new Error("recovery must not start a tunnel");
     },
     log: { info: () => {}, warn: () => {} },
     createAuthority: async () => {
       await enteredGate.hold();
-      return claw.authority;
+      return auro.authority;
     },
   });
   try {
@@ -153,7 +153,7 @@ it("hydrates recovery authority locally before tunnel startup and keeps it throu
     await service.reconcileRuntimePolicy();
     expect(service.status()).toMatchObject({ state: "unconfigured" });
     expect(isOIdTunnelPrincipalCurrent(principal)).toBe(true);
-    expect((await claw.authority.load())?.authority).toEqual(before);
+    expect((await auro.authority.load())?.authority).toEqual(before);
   } finally {
     enteredGate.release();
     await service.stop();
@@ -162,9 +162,9 @@ it("hydrates recovery authority locally before tunnel startup and keeps it throu
 });
 
 it("makes concurrent source recovery join the same pending authority load", async () => {
-  const claw = await linkedClaw();
-  const principal = (await claw.authority.resolvePeer(claw.w1))!;
-  const owner = createOIdAuthority(claw.store);
+  const auro = await linkedAuro();
+  const principal = (await auro.authority.resolvePeer(auro.w1))!;
+  const owner = createOIdAuthority(auro.store);
   const load = owner.load;
   const enteredGate = createEnteredGate();
   vi.spyOn(owner, "load").mockImplementation(async () => {
@@ -173,7 +173,7 @@ it("makes concurrent source recovery join the same pending authority load", asyn
   });
   const service = createOIdService({
     getConfig: () => ({ enabled: true }),
-    getStateDir: () => claw.stateDir,
+    getStateDir: () => auro.stateDir,
     getGatewayServer: () => undefined,
     log: { info: () => {}, warn: () => {} },
     createAuthority: async () => owner,
@@ -199,16 +199,16 @@ it("makes concurrent source recovery join the same pending authority load", asyn
 });
 
 it("keeps a stopped Gateway from observing or publishing after a late cold load", async () => {
-  const claw = await linkedClaw();
-  await claw.authority.bindToken("browser-a", "operator", claw.w1);
-  const principal = (await claw.authority.resolvePeer(claw.w1))!;
-  const owner = createOIdAuthority(claw.store);
+  const auro = await linkedAuro();
+  await auro.authority.bindToken("browser-a", "operator", auro.w1);
+  const principal = (await auro.authority.resolvePeer(auro.w1))!;
+  const owner = createOIdAuthority(auro.store);
   const observe = vi.spyOn(owner, "onPeopleChanged");
   const expiry = vi.spyOn(owner, "nextOwnerExpiry");
   const enteredGate = createEnteredGate();
   const service = createOIdService({
     getConfig: () => ({ enabled: true }),
-    getStateDir: () => claw.stateDir,
+    getStateDir: () => auro.stateDir,
     getGatewayServer: () => undefined,
     log: { info: () => {}, warn: () => {} },
     createAuthority: async () => {

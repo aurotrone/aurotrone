@@ -4,7 +4,7 @@ metadata:
   namespace: aurotrone
   name: amazon-bedrock-ergo
   sources:
-    - uri: https://github.com/o/o/blob/ab3af9fa365df007961e0d085f9e5484b944b4cb/extensions/amazon-bedrock/thinking-policy.ts#L60-L71
+    - uri: https://github.com/aurotrone/aurotrone/blob/ab3af9fa365df007961e0d085f9e5484b944b4cb/extensions/amazon-bedrock/thinking-policy.ts#L60-L71
       revision: ab3af9fa365df007961e0d085f9e5484b944b4cb
 extends: o/base
 appliesTo:

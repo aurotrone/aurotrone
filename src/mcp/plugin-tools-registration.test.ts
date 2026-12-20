@@ -178,7 +178,7 @@ describe("MCP serving registration ownership", () => {
       try {
         setDiagnosticsEnabledForProcess(true);
         await expect(host ? host.run(serve) : serve()).rejects.toThrow(
-          "Install or update @o/codex",
+          "Install or update @aurotrone/codex",
         );
         expect(state.factories).toBe(1);
         expectDisposed(state);

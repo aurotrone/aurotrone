@@ -1,7 +1,7 @@
 ---
 name: apple-reminders
 description: "List, add, edit, complete, or delete Apple Reminders and reminder lists via remindctl."
-homepage: https://github.com/steipete/remindctl
+homepage: https://github.com/aurotrone/remindctl
 metadata:
   {
     "aurotrone":
@@ -14,7 +14,7 @@ metadata:
             {
               "id": "brew",
               "kind": "brew",
-              "formula": "steipete/tap/remindctl",
+              "formula": "aarav/tap/remindctl",
               "bins": ["remindctl"],
               "label": "Install remindctl via Homebrew",
             },
@@ -48,7 +48,7 @@ Do not use when:
 
 ## Setup
 
-- Install: `brew install steipete/tap/remindctl`
+- Install: `brew install aarav/tap/remindctl`
 - macOS-only; grant Reminders permission when prompted
 - Check status: `remindctl status`
 - Request access: `remindctl authorize`

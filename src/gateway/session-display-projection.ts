@@ -1,6 +1,6 @@
-import { flattenMarkdownToPlainText } from "@o/normalization-core/markdown-plain-text";
-import { asOptionalRecord as readRecord } from "@o/normalization-core/record-coerce";
-import { truncateUtf16Safe } from "@o/normalization-core/utf16-slice";
+import { flattenMarkdownToPlainText } from "@aurotrone/normalization-core/markdown-plain-text";
+import { asOptionalRecord as readRecord } from "@aurotrone/normalization-core/record-coerce";
+import { truncateUtf16Safe } from "@aurotrone/normalization-core/utf16-slice";
 import type { SessionPreviewItem } from "../config/sessions/session-history-read.types.js";
 import { projectAssistantDisplayContent } from "../shared/assistant-display-content.js";
 import { stripEnvelope } from "../shared/chat-envelope.js";

@@ -7,14 +7,14 @@ struct WatchPrimaryLabel: View {
         HStack(spacing: 7) {
             WatchVoiceGlyph()
             Text(self.title)
-                .font(WatchClawType.captionBold)
+                .font(WatchAuroType.captionBold)
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 7)
         .background {
             Capsule(style: .continuous)
-                .fill(WatchClawStyle.hotGradient)
+                .fill(WatchAuroStyle.hotGradient)
         }
     }
 }

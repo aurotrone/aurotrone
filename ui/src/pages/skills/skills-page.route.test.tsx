@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  pathForClawHubSkill,
+  pathForAuroHubSkill,
   pathForInstalledSkill,
   skillPageFromPath,
 } from "../../app-route-paths.ts";
@@ -20,32 +20,32 @@ afterEach(() => {
 });
 
 describe("Skill page addresses", () => {
-  it("names installed and ClawHub skills by paths that read back", () => {
+  it("names installed and AuroHub skills by paths that read back", () => {
     expect(pathForInstalledSkill("repo-skill", "discovery")).toBe("/skills/installed/repo-skill");
     expect(pathForInstalledSkill("repo.skill", "settings", "/ui")).toBe(
       "/ui/settings/skills/repo%2Eskill",
     );
-    expect(pathForClawHubSkill("@steipete/gog")).toBe("/skills/clawhub/@steipete/gog");
+    expect(pathForAuroHubSkill("@aarav/gog")).toBe("/skills/aurohub/@aarav/gog");
     expect(skillPageFromPath("/ui/settings/skills/repo%2Eskill", "/ui")).toEqual({
       kind: "installed",
       skillKey: "repo.skill",
     });
-    expect(skillPageFromPath("/skills/clawhub/@steipete/gog")).toEqual({
-      kind: "clawhub",
-      ref: "@steipete/gog",
+    expect(skillPageFromPath("/skills/aurohub/@aarav/gog")).toEqual({
+      kind: "aurohub",
+      ref: "@aarav/gog",
     });
     expect(skillPageFromPath("/skills/workshop")).toBeNull();
     expect(skillPageFromPath("/skills/installed/..")).toBeNull();
   });
 
-  it("opens older ClawHub links on the skill's page", () => {
+  it("opens older AuroHub links on the skill's page", () => {
     expect(
       canonicalSkillsRouteLocation({
         pathname: "/skills",
-        search: "?clawhub=%40steipete%2Fgog&agent=main",
+        search: "?aurohub=%40aarav%2Fgog&agent=main",
         hash: "",
       }),
-    ).toEqual({ pathname: "/skills/clawhub/@steipete/gog", search: "?agent=main", hash: "" });
+    ).toEqual({ pathname: "/skills/aurohub/@aarav/gog", search: "?agent=main", hash: "" });
     expect(
       canonicalSkillsRouteLocation({ pathname: "/skills", search: "?agent=main", hash: "" }),
     ).toBeNull();
@@ -74,7 +74,7 @@ it("reads the linked agent after a cold start without overriding a later agent s
   const route = await skillPages[0].loader!(
     mounted.context,
     createRouteLoaderOptions({
-      pathname: "/skills/clawhub/@alice/calendar",
+      pathname: "/skills/aurohub/@alice/calendar",
       search: "?agent=research",
       hash: "",
     }),

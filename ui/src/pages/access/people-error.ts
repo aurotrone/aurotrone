@@ -1,4 +1,4 @@
-import { isRecord } from "@o/normalization-core/record-coerce";
+import { isRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export type PeopleErrorAction = "load" | "update" | "approve";
 
@@ -9,24 +9,24 @@ export type PeopleOperationError = PeopleError & {
 };
 
 const OWNER_BROWSER =
-  "This browser cannot manage access to this claw. Use an approved owner browser.";
+  "This browser cannot manage access to this auro. Use an approved owner browser.";
 const MESSAGES: Readonly<Record<string, string>> = {
   no_owner_key: OWNER_BROWSER,
   not_owner:
     "Only the owner can see who has access. Open this page from an approved owner browser.",
   not_direct: "Use an approved owner browser to change access.",
   missing_capability: OWNER_BROWSER,
-  not_linked: "Turn on remote access on the computer that runs this claw before inviting people.",
+  not_linked: "Turn on remote access on the computer that runs this auro before inviting people.",
   unconfigured:
-    "Remote access is not set up for this claw. Ask the person who manages it to finish setup.",
+    "Remote access is not set up for this auro. Ask the person who manages it to finish setup.",
   role_changed:
     "This role’s administrator access changed. Review the current role before continuing.",
   role_invalid:
     "Use a role name of 1–64 lowercase letters, digits, - or _, starting with a letter. Rename the role in config.",
   role_undefined:
-    "That role is no longer defined on this claw. Refresh this page and choose another role.",
+    "That role is no longer defined on this auro. Refresh this page and choose another role.",
   sandbox_unavailable:
-    "This role requires a sandbox that is not set up on this claw. Refresh this page to see what to set up.",
+    "This role requires a sandbox that is not set up on this auro. Refresh this page to see what to set up.",
   membership_changed:
     "Access changed or could not be updated. Refresh this page and review the current access before trying again.",
   seq_conflict:
@@ -47,14 +47,14 @@ const MESSAGES: Readonly<Record<string, string>> = {
   limit_reached:
     "This access request exceeds a limit. Review the error details before changing access.",
   not_yet_valid:
-    "This access approval is not valid yet. Check the date and time on your device and the computer running this claw.",
+    "This access approval is not valid yet. Check the date and time on your device and the computer running this auro.",
 };
 
 const VERIFICATION_CODES = new Set([
   "bad_signature",
   "wrong_signer",
   "root_mismatch",
-  "wrong_claw",
+  "wrong_auro",
   "host_mismatch",
   "rollback",
   "bad_proof",
@@ -110,7 +110,7 @@ export function peopleError(
     code && Object.hasOwn(MESSAGES, code)
       ? MESSAGES[code]!
       : code && VERIFICATION_CODES.has(code)
-        ? "Access could not be verified. Do not continue with this request. Use an approved owner browser to review access to this claw."
+        ? "Access could not be verified. Do not continue with this request. Use an approved owner browser to review access to this auro."
         : fallback;
   return {
     message,

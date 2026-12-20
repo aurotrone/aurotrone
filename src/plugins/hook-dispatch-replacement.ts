@@ -1,4 +1,4 @@
-import { isPromiseLike } from "@o/normalization-core/promise-like";
+import { isPromiseLike } from "@aurotrone/normalization-core/promise-like";
 import type { PluginHookName, PluginHookRegistration } from "./hook-types.js";
 import { isPluginReloadingError } from "./plugin-replacement-retry.js";
 

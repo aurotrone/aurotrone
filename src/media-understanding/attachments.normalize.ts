@@ -1,6 +1,6 @@
-import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@o/fs-safe/advanced";
-import type { MediaKind } from "@o/media-core/constants";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
+import { assertNoWindowsNetworkPath, safeFileURLToPath } from "@aurotrone/fs-safe/advanced";
+import type { MediaKind } from "@aurotrone/media-core/constants";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
 import { normalizeMediaFacts, resolveMediaFactKind } from "../media/media-facts.js";
 import type { MediaAttachment } from "./types.js";
 

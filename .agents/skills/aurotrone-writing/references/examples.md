@@ -440,11 +440,11 @@ After (proposed):
 
 Before, `ui/src/i18n/locales/en-aurotrone-id-dialogs.ts:18`:
 
-> Its node goes too: {device} stops running tools for your claw.
+> Its node goes too: {device} stops running tools for your assistant.
 
 After (proposed):
 
-> {device} also stops running tools for your Claw.
+> {device} also stops running tools for your Aurotrone.
 
 “Its node goes too” used an internal name to say what the rest of the sentence already says.
 

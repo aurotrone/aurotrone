@@ -12,14 +12,14 @@ import {
   type IrohEndpointKey,
 } from "../../../packages/o-id-protocol/src/index.js";
 import { createOIdAuthority, type LinkPreparation } from "./authority.js";
-import type { StoredClaw } from "./claw-store.js";
-import { linkedClaw, memoryStore as profileFixture } from "./o-id.test-support.js";
+import type { StoredAuro } from "./auro-store.js";
+import { linkedAuro, memoryStore as profileFixture } from "./o-id.test-support.js";
 
 const K_SRV = formatIrohEndpointKey(randomBytes(32)) as IrohEndpointKey;
 
 function memoryStore() {
   const backing = profileFixture();
-  const writes: StoredClaw[] = [];
+  const writes: StoredAuro[] = [];
   return {
     ...backing,
     writes,
@@ -52,13 +52,13 @@ async function ownerCeremony(prep: LinkPreparation) {
   );
   const ownerDevice = await signStatement(
     "MembershipChange",
-    { claw_id: prep.claw_id, seq: 1, target: { op: "add_owner_device", cert }, issued_at: now },
+    { auro_id: prep.auro_id, seq: 1, target: { op: "add_owner_device", cert }, issued_at: now },
     root,
   );
   const binding = await signStatement(
     "ServerBinding",
     {
-      claw_id: prep.claw_id,
+      auro_id: prep.auro_id,
       hostname: prep.hostname,
       k_srv: prep.k_srv,
       k_gw: prep.k_gw,
@@ -78,7 +78,7 @@ async function prepared() {
   const prep = await authority.prepareLink({
     kSrv: K_SRV,
     kGw,
-    hostname: "studio-k7x2q.claws.example.test",
+    hostname: "studio-k7x2q.auros.example.test",
   });
   if ("ok" in prep) {
     throw new Error(prep.detail);
@@ -87,11 +87,11 @@ async function prepared() {
 }
 
 describe("Aurotrone ID membership authority: linking", () => {
-  it("prepares a stable claw id with the hostname Discovery assigned", async () => {
+  it("prepares a stable auro id with the hostname Discovery assigned", async () => {
     const { prep, kGw, authority } = await prepared();
-    expect(prep.claw_id).toMatch(/^[0-9a-f]{32}$/);
+    expect(prep.auro_id).toMatch(/^[0-9a-f]{32}$/);
     expect(prep).toMatchObject({
-      hostname: "studio-k7x2q.claws.example.test",
+      hostname: "studio-k7x2q.auros.example.test",
       k_srv: K_SRV,
       k_gw: kGw,
       binding_seq: 1,
@@ -100,9 +100,9 @@ describe("Aurotrone ID membership authority: linking", () => {
     const again = await authority.prepareLink({
       kSrv: K_SRV,
       kGw,
-      hostname: "studio-k7x2q.claws.example.test",
+      hostname: "studio-k7x2q.auros.example.test",
     });
-    expect(again).toMatchObject({ claw_id: prep.claw_id });
+    expect(again).toMatchObject({ auro_id: prep.auro_id });
   });
 
   it("pins the owner root, admits owner device D1 and stores the binding over direct loopback", async () => {
@@ -168,7 +168,7 @@ describe("Aurotrone ID membership authority: linking", () => {
   });
 
   it("shares the first read, so a late initial load cannot undo a committed write", async () => {
-    const backing = (await linkedClaw()).store;
+    const backing = (await linkedAuro()).store;
     let release: () => void = () => {};
     const gate = new Promise<void>((resolve) => {
       release = resolve;
@@ -189,7 +189,7 @@ describe("Aurotrone ID membership authority: linking", () => {
 });
 
 it("withdraws all authority and refuses later writes if a rejected write cannot be reconciled", async () => {
-  const backing = (await linkedClaw()).store;
+  const backing = (await linkedAuro()).store;
   let uncertain = false;
   const read = vi.fn(async () => {
     if (uncertain) {
@@ -197,7 +197,7 @@ it("withdraws all authority and refuses later writes if a rejected write cannot 
     }
     return backing.read();
   });
-  const write = vi.fn(async (next: StoredClaw) => {
+  const write = vi.fn(async (next: StoredAuro) => {
     await backing.write(next);
     if (uncertain) {
       throw new Error("acknowledgement lost");

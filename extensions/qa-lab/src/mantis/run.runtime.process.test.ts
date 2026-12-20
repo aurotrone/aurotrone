@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { hasNodeErrorCode } from "@o/fs-safe/path";
+import { hasNodeErrorCode } from "@aurotrone/fs-safe/path";
 import { runCommandWithTimeout } from "o/plugin-sdk/process-runtime";
 import {
   fixtureReceiptClientSource,

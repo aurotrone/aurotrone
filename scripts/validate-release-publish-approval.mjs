@@ -37,7 +37,7 @@ function canonicalPackages(value) {
     new Set(packages).size !== packages.length ||
     packages.some((entry) => !/^@o\/[a-z0-9][a-z0-9._-]*$/u.test(entry))
   ) {
-    fail("ClawHub bootstrap approval requires a unique @o/* package set.");
+    fail("AuroHub bootstrap approval requires a unique @aurotrone/* package set.");
   }
   return packages.toSorted((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }
@@ -64,9 +64,9 @@ function resolveRemoteReleaseTag(tag) {
   );
 }
 
-if (["clawhub-bootstrap", "npm-stable-bootstrap"].includes(approvalKind) && !approvalPath) {
+if (["aurohub-bootstrap", "npm-stable-bootstrap"].includes(approvalKind) && !approvalPath) {
   fail(
-    `${approvalKind === "clawhub-bootstrap" ? "ClawHub" : "Stable npm"} bootstrap approval requires an attested approval artifact.`,
+    `${approvalKind === "aurohub-bootstrap" ? "AuroHub" : "Stable npm"} bootstrap approval requires an attested approval artifact.`,
   );
 }
 
@@ -89,13 +89,13 @@ if (approvalPath) {
       ...(approval.version === 3 ? { nativeCi: approval.nativeCi } : {}),
     };
     mismatchMessage = "Attested Android release approval does not match this run request.";
-  } else if (approvalKind === "clawhub-bootstrap") {
+  } else if (approvalKind === "aurohub-bootstrap") {
     if (!/^[a-f0-9]{40}$/u.test(childWorkflowSha)) {
-      fail("Plugin ClawHub New workflow SHA must be a full lowercase commit SHA.");
+      fail("Plugin AuroHub New workflow SHA must be a full lowercase commit SHA.");
     }
     expectedApproval = {
       version: 2,
-      kind: "clawhub-bootstrap",
+      kind: "aurohub-bootstrap",
       repository: process.env.GITHUB_REPOSITORY,
       workflow: "Aurotrone Release Publish",
       parentRunId: releasePublishRunId,
@@ -108,7 +108,7 @@ if (approvalPath) {
       packages: canonicalPackages(process.env.RELEASE_PACKAGES ?? ""),
     };
     mismatchMessage =
-      "Attested ClawHub bootstrap approval does not match this release target and package set.";
+      "Attested AuroHub bootstrap approval does not match this release target and package set.";
   } else if (approvalKind === "npm-stable-bootstrap") {
     validateStablePluginNpmBootstrapApproval(approval, {
       repository: process.env.GITHUB_REPOSITORY,

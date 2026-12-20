@@ -1,8 +1,8 @@
 import { realpathSync, statSync, type BigIntStats, type Dirent } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { sameFileIdentity } from "@o/fs-safe/advanced";
-import { isNotFoundPathError, isPathInside } from "@o/fs-safe/path";
+import { sameFileIdentity } from "@aurotrone/fs-safe/advanced";
+import { isNotFoundPathError, isPathInside } from "@aurotrone/fs-safe/path";
 import { normalizeWindowsNamespaceAlias } from "../infra/backup-archive-path-policy.js";
 import type { ReportBackupProgress } from "../infra/backup-progress.js";
 import { isTransientBackupPath, isVolatileBackupPath } from "../infra/backup-volatile-filter.js";

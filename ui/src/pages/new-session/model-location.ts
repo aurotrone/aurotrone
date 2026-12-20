@@ -1,8 +1,8 @@
 import {
   buildModelCatalogRef,
   parseModelCatalogRef,
-} from "@o/model-catalog-core/model-catalog-refs";
-import { containsAsciiControlCharacter } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/model-catalog-core/model-catalog-refs";
+import { containsAsciiControlCharacter } from "@aurotrone/normalization-core/string-normalization";
 import {
   newSessionLocationFromSearch,
   newSessionSearch,

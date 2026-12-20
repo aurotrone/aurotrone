@@ -44,7 +44,7 @@ directory's `logs/` directory. The date uses the Gateway host's local timezone.
 
 After upgrading from the host-wide `/tmp/o/` default, run `aurotrone logs`
 to discover the active path, and point external file collectors at the selected
-state directory. Existing old files are not moved or imported. The macOS `scripts/clawlog.sh`
+state directory. Existing old files are not moved or imported. The macOS `scripts/aurolog.sh`
 utility reads unified logs, not these JSONL files.
 
 If a group- or world-writable ancestor without the sticky bit blocks both log
@@ -376,7 +376,7 @@ These records contain IDs, counts, fixed labels, and timings, never message
 text, prompts, or tool content. Many timing records require diagnostics (on by
 default) and emit only above a threshold, usually one second, so a missing record
 does not prove there was no delay. Field definitions live in the
-[logging diagnostic record reference](https://github.com/o/o/blob/main/contributing/gateway/logging.md).
+[logging diagnostic record reference](https://github.com/aurotrone/aurotrone/blob/main/contributing/gateway/logging.md).
 
 | Message                                                                                                                                     | Meaning                                                                                                                         |
 | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |

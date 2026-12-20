@@ -1,4 +1,4 @@
-import type { Context } from "@o/llm-core";
+import type { Context } from "@aurotrone/llm-core";
 import type { AgentMessage } from "o/plugin-sdk/agent-core";
 import { describe, expect, it, vi } from "vitest";
 import * as pairingFacts from "../../../../packages/agent-core/src/harness/session/tool-pairing-facts.js";

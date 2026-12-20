@@ -18,7 +18,7 @@ import {
   nodeVerificationCode,
 } from "../node-invites.js";
 import { signingInput, signStatement } from "../statements/envelope.js";
-import type { BindingEvidence, ClawPin } from "../statements/pin.js";
+import type { BindingEvidence, AuroPin } from "../statements/pin.js";
 import {
   ROOT_EPOCH,
   type OwnerCapability,
@@ -31,7 +31,7 @@ import { buildUnlinkVectors, type UnlinkPinVector } from "./unlink-vectors.js";
 
 export const VECTOR_NOW = 1793318400;
 export const VECTOR_ISSUED_AT = VECTOR_NOW - 3600;
-export const VECTOR_CLAW_ID = "0123456789abcdef0123456789abcdef";
+export const VECTOR_AURO_ID = "0123456789abcdef0123456789abcdef";
 export const VECTOR_HOST = "studio-k7x2q.crabd.me";
 
 export type VectorVerifier =
@@ -62,9 +62,9 @@ export type InvalidStatementVector = {
 export type PinVector = {
   name: string;
   host: string;
-  pin: ClawPin;
+  pin: AuroPin;
   evidence: BindingEvidence;
-  expected: { ok: true; pin: ClawPin } | { ok: false; error: VerifyErrorCode };
+  expected: { ok: true; pin: AuroPin } | { ok: false; error: VerifyErrorCode };
 };
 
 export type StatementVectors = {
@@ -195,7 +195,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   ];
 
   const bindingBody = (seq: number, server: KeyName = "server", host = VECTOR_HOST) => ({
-    claw_id: VECTOR_CLAW_ID,
+    auro_id: VECTOR_AURO_ID,
     hostname: host,
     k_srv: iroh(server),
     k_gw: pub("gateway"),
@@ -209,7 +209,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   const invite = await signStatement(
     "InviteCap",
     {
-      claw_id: VECTOR_CLAW_ID,
+      auro_id: VECTOR_AURO_ID,
       invite_id: "00112233445566778899aabbccddeeff",
       role: "operator",
       audience: { kind: "email", value: "bob@example.com" },
@@ -224,7 +224,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   const change = await signStatement(
     "MembershipChange",
     {
-      claw_id: VECTOR_CLAW_ID,
+      auro_id: VECTOR_AURO_ID,
       seq: 2,
       target: {
         op: "add",
@@ -281,7 +281,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   const revocation = await signStatement(
     "Revocation",
     {
-      claw_id: VECTOR_CLAW_ID,
+      auro_id: VECTOR_AURO_ID,
       seq: 2,
       target_fp: keys["device-3"]!.fp,
       target_kind: "owner_device",
@@ -294,7 +294,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   const snapshot = await signStatement(
     "MembershipSnapshot",
     {
-      claw_id: VECTOR_CLAW_ID,
+      auro_id: VECTOR_AURO_ID,
       seq: 2,
       binding_seq: 1,
       owner_devices: [
@@ -320,7 +320,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   const redemption = await signStatement(
     "InviteRedemption",
     {
-      claw_id: VECTOR_CLAW_ID,
+      auro_id: VECTOR_AURO_ID,
       invite_id: "00112233445566778899aabbccddeeff",
       account_id: "acct_bob",
       device_pub: pub("invitee"),
@@ -335,7 +335,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   const nodeSecret = new Uint8Array(32).fill(42);
   const nodeProofKey = await deriveInviteProofKey(nodeSecret);
   const nodeParts = {
-    claw_id: VECTOR_CLAW_ID,
+    auro_id: VECTOR_AURO_ID,
     invite_id: "ffeeddccbbaa99887766554433221100",
     peer_key: iroh("node"),
   };
@@ -343,7 +343,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   const nodeInvite = await signStatement(
     "NodeInviteCap",
     {
-      claw_id: nodeParts.claw_id,
+      auro_id: nodeParts.auro_id,
       invite_id: nodeParts.invite_id,
       label: "build node",
       created_at: VECTOR_ISSUED_AT,
@@ -366,7 +366,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   const nodeChange = await signStatement(
     "MembershipChange",
     {
-      claw_id: VECTOR_CLAW_ID,
+      auro_id: VECTOR_AURO_ID,
       seq: 3,
       target: {
         op: "add_node",
@@ -381,7 +381,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   const nodeRemoval = await signStatement(
     "MembershipChange",
     {
-      claw_id: VECTOR_CLAW_ID,
+      auro_id: VECTOR_AURO_ID,
       seq: 4,
       target: { op: "remove_node", peer_key: iroh("node") },
       issued_at: VECTOR_NOW,
@@ -393,7 +393,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   const deviceNodeChange = await signStatement(
     "MembershipChange",
     {
-      claw_id: VECTOR_CLAW_ID,
+      auro_id: VECTOR_AURO_ID,
       seq: 5,
       target: {
         op: "add_owner_device",
@@ -421,16 +421,16 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
     signers["root-2"],
   );
   const resetBody = {
-    claw_id: VECTOR_CLAW_ID,
+    auro_id: VECTOR_AURO_ID,
     new_root_pub: pub("root-2"),
     binding_seq: 3,
     issued_at: VECTOR_ISSUED_AT,
   };
   const rootReset = await signStatement("RootReset", resetBody, signers.gateway);
   const forgedReset = await signStatement("RootReset", resetBody, signers.mallory);
-  const otherClawReset = await signStatement(
+  const otherAuroReset = await signStatement(
     "RootReset",
-    { ...resetBody, claw_id: "f".repeat(32) },
+    { ...resetBody, auro_id: "f".repeat(32) },
     signers.gateway,
   );
   const tampered = { ...binding1, body: { ...binding1.body, k_srv: iroh("mallory") } };
@@ -464,11 +464,11 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
   );
 
   const anchor: TrustAnchor = { root_pub: rootPub };
-  const freshPin: ClawPin = { claw_id: null, root_fp: rootFp, binding_seq: 0 };
-  const seenPin: ClawPin = { claw_id: VECTOR_CLAW_ID, root_fp: rootFp, binding_seq: 2 };
-  const keyedPin: ClawPin = { ...seenPin, k_gw: pub("gateway") };
+  const freshPin: AuroPin = { auro_id: null, root_fp: rootFp, binding_seq: 0 };
+  const seenPin: AuroPin = { auro_id: VECTOR_AURO_ID, root_fp: rootFp, binding_seq: 2 };
+  const keyedPin: AuroPin = { ...seenPin, k_gw: pub("gateway") };
   const unlink = await buildUnlinkVectors({
-    clawId: VECTOR_CLAW_ID,
+    auroId: VECTOR_AURO_ID,
     gateway: signers.gateway,
     mallory: signers.mallory,
     keyedPin,
@@ -492,7 +492,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
       link: buildNodeJoinLink({
         invite_id: nodeParts.invite_id,
         secret: nodeSecret,
-        claw_id: VECTOR_CLAW_ID,
+        auro_id: VECTOR_AURO_ID,
         root_fp: rootFp,
         hostname: VECTOR_HOST,
         relay_url: "https://relay.example.test/",
@@ -526,7 +526,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
       vector("gateway signs membership snapshot", "snapshot", snapshot),
       vector("invitee signs redemption request", "redemption", redemption),
       vector("gateway signs root reset to root-2", "reset", rootReset),
-      vector("gateway unlinks the claw at binding 2", "unlink", unlink.statement),
+      vector("gateway unlinks the auro at binding 2", "unlink", unlink.statement),
       vector("owner invites a node", "owner", nodeInvite),
       vector("node W signs redemption", "node_redemption", nodeRedemption),
       vector("owner approves node", "owner", nodeChange),
@@ -619,10 +619,10 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
         expected_error: "wrong_signer",
       },
       {
-        name: "root reset for another claw",
+        name: "root reset for another auro",
         verifier: "reset",
-        statement: otherClawReset,
-        expected_error: "wrong_claw",
+        statement: otherAuroReset,
+        expected_error: "wrong_auro",
       },
       ...unlink.invalid,
     ],
@@ -634,7 +634,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
         evidence: evidence(binding1),
         expected: {
           ok: true,
-          pin: { claw_id: VECTOR_CLAW_ID, root_fp: rootFp, binding_seq: 1, k_gw: pub("gateway") },
+          pin: { auro_id: VECTOR_AURO_ID, root_fp: rootFp, binding_seq: 1, k_gw: pub("gateway") },
         },
       },
       {
@@ -667,7 +667,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
       },
       {
         name: "binding for another host",
-        host: "other-claw.crabd.me",
+        host: "other-auro.crabd.me",
         pin: seenPin,
         evidence: evidence(binding2),
         expected: { ok: false, error: "host_mismatch" },
@@ -680,7 +680,7 @@ export async function buildStatementVectors(): Promise<StatementVectors> {
         expected: { ok: false, error: "root_mismatch" },
       },
       {
-        name: "owner reset vouched for by the pinned claw's K_gw",
+        name: "owner reset vouched for by the pinned auro's K_gw",
         host: VECTOR_HOST,
         pin: keyedPin,
         evidence: {

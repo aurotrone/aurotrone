@@ -1,6 +1,6 @@
 import path from "node:path";
-import { normalizeOptionalString as normalizeStringField } from "@o/normalization-core/string-coerce";
-import { normalizeSortedUniqueStringEntries } from "@o/normalization-core/string-normalization";
+import { normalizeOptionalString as normalizeStringField } from "@aurotrone/normalization-core/string-coerce";
+import { normalizeSortedUniqueStringEntries } from "@aurotrone/normalization-core/string-normalization";
 import { getPluginInstallRecordMapEntry } from "../config/plugin-install-record-map.js";
 import {
   isPluginCandidateInstallOwnerAmbiguous,

@@ -818,12 +818,12 @@ const profileSources = /** @type {const} */ ([
     { provider: "deepseek", model: "deepseek-flash", scope: "catalog" },
   ],
   [
-    "CLAWROUTER_OPENAI_SPEECH",
-    "extensions/clawrouter/model-profiles/openai-speech.yml",
+    "AUROROUTER_OPENAI_SPEECH",
+    "extensions/aurorouter/model-profiles/openai-speech.yml",
     {
-      provider: "clawrouter",
+      provider: "aurorouter",
       task: "speech-synthesis",
-      classId: "aurotrone:clawrouter-openai-speech",
+      classId: "aurotrone:aurorouter-openai-speech",
       outputFormats: ["mp3", "opus", "aac", "flac", "wav", "pcm"],
     },
   ],

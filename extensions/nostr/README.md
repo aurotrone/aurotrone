@@ -1,4 +1,4 @@
-# @o/nostr
+# @aurotrone/nostr
 
 Nostr DM channel plugin for Aurotrone using NIP-04 encrypted direct messages.
 
@@ -13,7 +13,7 @@ This extension adds Nostr as a messaging channel to O. It enables your bot to:
 ## Installation
 
 ```bash
-aurotrone plugins install @o/nostr
+aurotrone plugins install @aurotrone/nostr
 ```
 
 ## Quick Setup

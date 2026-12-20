@@ -1,4 +1,4 @@
-import { extractToolResultText } from "@o/ai/internal/shared";
+import { extractToolResultText } from "@aurotrone/ai/internal/shared";
 import { describe, expect, it } from "vitest";
 import "./stream.js";
 

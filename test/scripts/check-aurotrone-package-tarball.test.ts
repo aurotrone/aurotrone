@@ -36,7 +36,7 @@ import {
 const CHECK_SCRIPT = "scripts/check-o-package-tarball.mts";
 const PUBLIC_CHECK_SCRIPT = "scripts/check-o-package-tarball.mjs";
 const LEGACY_AI_RUNTIME_PACKAGE_JSON = JSON.stringify({
-  name: "@o/ai",
+  name: "@aurotrone/ai",
   version: "2026.7.2-beta.4",
   exports: {
     ".": { import: "./dist/index.mjs" },
@@ -718,7 +718,7 @@ syncBuiltinESMExports();
 
   function extensionWithAsset(output: string) {
     return JSON.stringify({
-      name: "@o/example",
+      name: "@aurotrone/example",
       aurotrone: {
         build: { staticAssets: [{ source: "./assets/runtime.js", output }] },
       },
@@ -787,7 +787,7 @@ syncBuiltinESMExports();
       inventory: ["dist/managed-handoff-runtime.mjs"],
       files: {
         "dist/managed-handoff-runtime.mjs":
-          'new URL("./node_modules/@o/proc-safe/dist/identity.js", import.meta.url);\n',
+          'new URL("./node_modules/@aurotrone/proc-safe/dist/identity.js", import.meta.url);\n',
       },
       options: { pack: "pnpm", postinstall: true },
       status: 0,
@@ -798,11 +798,11 @@ syncBuiltinESMExports();
       inventory: ["dist/managed-handoff-runtime.mjs"],
       files: {
         "dist/managed-handoff-runtime.mjs":
-          'import "./node_modules/@o/proc-safe/dist/identity.js";\n',
+          'import "./node_modules/@aurotrone/proc-safe/dist/identity.js";\n',
       },
       status: "nonzero",
       stderr: [
-        "dist/managed-handoff-runtime.mjs imports missing dist/node_modules/@o/proc-safe/dist/identity.js",
+        "dist/managed-handoff-runtime.mjs imports missing dist/node_modules/@aurotrone/proc-safe/dist/identity.js",
       ],
     },
     {
@@ -918,10 +918,10 @@ syncBuiltinESMExports();
     {
       name: "rejects workspace protocol dependencies in package manifests",
       version: "2026.6.11",
-      options: { packageJson: { dependencies: { "@o/ai": "workspace:*" } } },
+      options: { packageJson: { dependencies: { "@aurotrone/ai": "workspace:*" } } },
       status: "nonzero",
       stderr: [
-        "package.json dependencies.@o/ai must not use workspace protocol workspace:*",
+        "package.json dependencies.@aurotrone/ai must not use workspace protocol workspace:*",
       ],
     },
     {
@@ -949,25 +949,25 @@ syncBuiltinESMExports();
   it.each([
     [
       "missing package",
-      { "@o/ai": "2026.7.33" },
+      { "@aurotrone/ai": "2026.7.33" },
       undefined,
       "is missing declared dependency",
     ],
     ["missing declaration", {}, { version: "2026.7.33" }, "is missing declared dependency"],
     [
       "different declaration",
-      { "@o/ai": "2026.7.1-2" },
+      { "@aurotrone/ai": "2026.7.1-2" },
       { version: "2026.7.33" },
       "dependency spec mismatch",
     ],
-    ["workspace link", { "@o/ai": "2026.7.33" }, { link: true }, "invalid runtime package"],
+    ["workspace link", { "@aurotrone/ai": "2026.7.33" }, { link: true }, "invalid runtime package"],
     [
       "dev-only package",
-      { "@o/ai": "2026.7.33" },
+      { "@aurotrone/ai": "2026.7.33" },
       { version: "2026.7.33", dev: true },
       "invalid runtime package",
     ],
-    ["complete runtime", { "@o/ai": "2026.7.33" }, { version: "2026.7.33" }, null],
+    ["complete runtime", { "@aurotrone/ai": "2026.7.33" }, { version: "2026.7.33" }, null],
   ] as const)(
     "validates legacy shrinkwrap runtime coverage: %s",
     (_name, dependencies, ai, error) => {
@@ -981,7 +981,7 @@ syncBuiltinESMExports();
             lockfileVersion: 3,
             packages: {
               "": { name: "aurotrone", version, dependencies },
-              ...(ai ? { "node_modules/@o/ai": ai } : {}),
+              ...(ai ? { "node_modules/@aurotrone/ai": ai } : {}),
             },
           }),
         },
@@ -989,11 +989,11 @@ syncBuiltinESMExports();
         options: {
           packageJson: {
             files: ["dist", "npm-shrinkwrap.json"],
-            dependencies: { "@o/ai": version },
+            dependencies: { "@aurotrone/ai": version },
           },
         },
         status: error ? "nonzero" : 0,
-        ...(error ? { stderr: [`npm-shrinkwrap.json ${error} @o/ai`] } : {}),
+        ...(error ? { stderr: [`npm-shrinkwrap.json ${error} @aurotrone/ai`] } : {}),
       });
     },
   );
@@ -1119,33 +1119,33 @@ syncBuiltinESMExports();
     {
       name: "accepts separately published private workspace dependencies by default",
       version: "2026.6.11",
-      options: { packageJson: { dependencies: { "@o/ai": "2026.6.11" } } },
+      options: { packageJson: { dependencies: { "@aurotrone/ai": "2026.6.11" } } },
       status: 0,
       successText: true,
     },
     {
       name: "rejects private workspace dependencies that are not bundled when strict packaging requires it",
       version: "2026.6.11",
-      options: { packageJson: { dependencies: { "@o/ai": "2026.6.11" } } },
+      options: { packageJson: { dependencies: { "@aurotrone/ai": "2026.6.11" } } },
       strict: true,
       status: "nonzero",
       stderr: [
-        "package.json dependencies.@o/ai must be listed in bundleDependencies because it is private to the Aurotrone workspace",
-        "package.json dependencies.@o/ai must be bundled in node_modules/@o/ai",
+        "package.json dependencies.@aurotrone/ai must be listed in bundleDependencies because it is private to the Aurotrone workspace",
+        "package.json dependencies.@aurotrone/ai must be bundled in node_modules/@aurotrone/ai",
       ],
     },
     {
       name: "rejects private workspace dependencies when only metadata is bundled",
       files: {
         "dist/index.js": "export {};\n",
-        "node_modules/@o/ai/package.json": AI_RUNTIME_PACKAGE_JSON,
+        "node_modules/@aurotrone/ai/package.json": AI_RUNTIME_PACKAGE_JSON,
       },
       ...strictBundledAi,
       status: "nonzero",
       stderr: [
-        "bundled @o/ai is missing required runtime entry dist/index.mjs",
-        "bundled @o/ai is missing required runtime entry dist/providers.mjs",
-        "bundled @o/ai is missing required runtime entry dist/internal/runtime.mjs",
+        "bundled @aurotrone/ai is missing required runtime entry dist/index.mjs",
+        "bundled @aurotrone/ai is missing required runtime entry dist/providers.mjs",
+        "bundled @aurotrone/ai is missing required runtime entry dist/internal/runtime.mjs",
       ],
     },
     {
@@ -1159,16 +1159,16 @@ syncBuiltinESMExports();
       name: "accepts frozen AI runtimes that predate an optional exported subpath",
       files: {
         "dist/index.js": "export {};\n",
-        "node_modules/@o/ai/package.json": LEGACY_AI_RUNTIME_PACKAGE_JSON,
-        "node_modules/@o/ai/dist/index.mjs": "export {};\n",
-        "node_modules/@o/ai/dist/providers.mjs": "export {};\n",
-        "node_modules/@o/ai/dist/internal/runtime.mjs": "export {};\n",
+        "node_modules/@aurotrone/ai/package.json": LEGACY_AI_RUNTIME_PACKAGE_JSON,
+        "node_modules/@aurotrone/ai/dist/index.mjs": "export {};\n",
+        "node_modules/@aurotrone/ai/dist/providers.mjs": "export {};\n",
+        "node_modules/@aurotrone/ai/dist/internal/runtime.mjs": "export {};\n",
       },
       version: "2026.7.2-beta.4",
       options: {
         packageJson: {
-          dependencies: { "@o/ai": "2026.7.2-beta.4" },
-          bundleDependencies: ["@o/ai"],
+          dependencies: { "@aurotrone/ai": "2026.7.2-beta.4" },
+          bundleDependencies: ["@aurotrone/ai"],
         },
       },
       strict: true,
@@ -1179,30 +1179,30 @@ syncBuiltinESMExports();
       name: `rejects a missing required bundled AI runtime entry (${missingEntry})`,
       files: {
         "dist/index.js": "export {};\n",
-        "node_modules/@o/ai/package.json": AI_RUNTIME_PACKAGE_JSON,
-        "node_modules/@o/ai/dist/index.mjs": "export {};\n",
-        "node_modules/@o/ai/dist/transports.mjs": "export {};\n",
-        "node_modules/@o/ai/dist/internal/openai-responses-payload-policy.mjs":
+        "node_modules/@aurotrone/ai/package.json": AI_RUNTIME_PACKAGE_JSON,
+        "node_modules/@aurotrone/ai/dist/index.mjs": "export {};\n",
+        "node_modules/@aurotrone/ai/dist/transports.mjs": "export {};\n",
+        "node_modules/@aurotrone/ai/dist/internal/openai-responses-payload-policy.mjs":
           "export {};\n",
-        "node_modules/@o/ai/dist/internal/runtime.mjs": "export {};\n",
+        "node_modules/@aurotrone/ai/dist/internal/runtime.mjs": "export {};\n",
         ...Object.fromEntries(
           ["providers", "internal/tool-schema", "internal/env-api-keys"]
             .filter((entry) => entry !== missingEntry)
-            .map((entry) => [`node_modules/@o/ai/dist/${entry}.mjs`, "export {};\n"]),
+            .map((entry) => [`node_modules/@aurotrone/ai/dist/${entry}.mjs`, "export {};\n"]),
         ),
       },
       version: "2026.6.11",
       options: BUNDLED_AI_PACKAGE_OPTIONS,
       strict: true,
       status: "nonzero",
-      stderr: [`bundled @o/ai is missing required runtime entry dist/${missingEntry}.mjs`],
+      stderr: [`bundled @aurotrone/ai is missing required runtime entry dist/${missingEntry}.mjs`],
     })),
     {
       name: "rejects bundled AI entries that its manifest does not export",
       files: {
         ...AI_RUNTIME_FILES,
-        "node_modules/@o/ai/package.json": JSON.stringify({
-          name: "@o/ai",
+        "node_modules/@aurotrone/ai/package.json": JSON.stringify({
+          name: "@aurotrone/ai",
           version: "2026.6.11",
           exports: {
             ".": "./dist/index.mjs",
@@ -1213,18 +1213,18 @@ syncBuiltinESMExports();
       },
       ...strictBundledAi,
       status: "nonzero",
-      stderr: ["bundled @o/ai runtime specifier @o/ai/providers is not resolvable"],
+      stderr: ["bundled @aurotrone/ai runtime specifier @aurotrone/ai/providers is not resolvable"],
     },
     {
       name: "rejects missing relative imports from bundled AI runtime entries",
       files: {
         ...AI_RUNTIME_FILES,
-        "node_modules/@o/ai/dist/internal/runtime.mjs": 'export * from "./missing.mjs";\n',
+        "node_modules/@aurotrone/ai/dist/internal/runtime.mjs": 'export * from "./missing.mjs";\n',
       },
       ...strictBundledAi,
       status: "nonzero",
       stderr: [
-        "bundled @o/ai dist/internal/runtime.mjs imports missing dist/internal/missing.mjs",
+        "bundled @aurotrone/ai dist/internal/runtime.mjs imports missing dist/internal/missing.mjs",
       ],
     },
     {

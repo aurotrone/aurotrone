@@ -78,7 +78,7 @@ function expectParams(input: Partial<Draft>, output: object) {
 }
 
 describe("buildSelectedSessionCreateParams", () => {
-  const repository = { url: "https://github.com/o/o.git", ref: "release" };
+  const repository = { url: "https://github.com/aurotrone/aurotrone.git", ref: "release" };
   const checkout = {
     projectId: "old-clone",
     projectGitUrl: repository.url,

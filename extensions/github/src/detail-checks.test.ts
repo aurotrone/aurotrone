@@ -16,7 +16,7 @@ function pull(headSha: unknown = sha) {
     comments: 0,
     review_comments: 0,
     changed_files: 0,
-    user: { login: "steipete" },
+    user: { login: "aarav" },
     head: { sha: headSha, ref: "feature/checks" },
     base: { sha: "b".repeat(40), ref: "main" },
     merge_commit_sha: "c".repeat(40),
@@ -168,7 +168,7 @@ describe("GitHub PR checks through the document loader", () => {
   it.each([undefined, "../main"])("rejects invalid head %s", async (headSha) => {
     const fetchMock = publicFetch(runs(), statuses(), {
       ...pull(),
-      user: { login: "steipete" },
+      user: { login: "aarav" },
       head: { sha: headSha, ref: "feature/checks" },
     });
     const detail = await loadGitHubDetail(target(), undefined, fetchMock);

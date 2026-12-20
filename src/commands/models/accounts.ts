@@ -1,4 +1,4 @@
-import { resolveTimerTimeoutMs } from "@o/normalization-core/number-coercion";
+import { resolveTimerTimeoutMs } from "@aurotrone/normalization-core/number-coercion";
 import { startGatewayClientWhenEventLoopReady } from "../../../packages/gateway-client/src/readiness.js";
 import {
   GATEWAY_CLIENT_MODES,

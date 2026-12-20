@@ -1,9 +1,9 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { createAiTransportHost, runWithAiTransportHost } from "@o/ai";
-import { createOpenAIResponsesTransportStreamFn } from "@o/ai/transports";
-import type { StreamFn } from "@o/llm-core";
-import { expectDefined } from "@o/normalization-core/expect";
+import { createAiTransportHost, runWithAiTransportHost } from "@aurotrone/ai";
+import { createOpenAIResponsesTransportStreamFn } from "@aurotrone/ai/transports";
+import type { StreamFn } from "@aurotrone/llm-core";
+import { expectDefined } from "@aurotrone/normalization-core/expect";
 import { beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { requestBody } from "../../../packages/ai/src/transports/openai-responses-prompt-observer.test-support.js";
 import { providerResponse } from "../embedded-agent-runner.wire.test-support.js";

@@ -6,7 +6,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { text as readText } from "node:stream/consumers";
 import type { MessageCreateParamsStreaming } from "@anthropic-ai/sdk/resources/messages";
-import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@o/llm-core/types";
+import { DEFAULT_MISSING_TOOL_RESULT_TEXT } from "@aurotrone/llm-core/types";
 import { expect, it } from "vitest";
 import {
   LEGACY_MISSING_TOOL_RESULT_TEXT,

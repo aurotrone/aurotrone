@@ -845,9 +845,9 @@ describe("scripts/lib/docker-e2e-plan", () => {
     }
     if (scenario === "recovery-cleanup") {
       expect(explicitPlan.requiredPrepublishPluginPackages).toEqual([
-        "@o/codex",
-        "@o/discord",
-        "@o/whatsapp",
+        "@aurotrone/codex",
+        "@aurotrone/discord",
+        "@aurotrone/whatsapp",
       ]);
     }
 

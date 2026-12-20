@@ -17,7 +17,7 @@ const writeJson = (path: string, value: unknown) => writeFile(path, JSON.stringi
 const writeManifest = (path: string, value: unknown) =>
   writeFile(path, `---\n${JSON.stringify(value)}\n---\n`, "utf8");
 
-async function writePackage(root: string, template = "CLAW.md") {
+async function writePackage(root: string, template = "AURO.md") {
   await writeJson(join(root, "package.json"), {
     name: "@acme/github-triage",
     version: "3.2.1",
@@ -25,7 +25,7 @@ async function writePackage(root: string, template = "CLAW.md") {
   });
 }
 
-async function readFixture(content: string | Buffer, filename = "CLAW.md") {
+async function readFixture(content: string | Buffer, filename = "AURO.md") {
   const root = tempDirs.make("o-template-reader-");
   const path = join(root, filename);
   await writeFile(path, content, "utf8");
@@ -306,7 +306,7 @@ describe("readTemplateManifestFile", () => {
   it("takes published identity from package.json", async () => {
     const root = tempDirs.make("o-template-package-");
     await writePackage(root);
-    await writeManifest(join(root, "CLAW.md"), minimalManifest);
+    await writeManifest(join(root, "AURO.md"), minimalManifest);
 
     const result = await readTemplateManifestFile(root);
 
@@ -321,11 +321,11 @@ describe("readTemplateManifestFile", () => {
     expect(result.source.byteLength).toBeGreaterThan(0);
   });
 
-  it("reads a human-authored CLAW.md package through the same manifest schema", async () => {
+  it("reads a human-authored AURO.md package through the same manifest schema", async () => {
     const root = tempDirs.make("o-template-markdown-");
     await writePackage(root);
     await writeFile(
-      join(root, "CLAW.md"),
+      join(root, "AURO.md"),
       markdown("categories: [operations, research]\nagent:\n  id: triage", "\n\n# GitHub Triage"),
       "utf8",
     );
@@ -363,24 +363,24 @@ describe("readTemplateManifestFile", () => {
     const root = tempDirs.make("o-template-markdown-bom-");
     await writePackage(root);
     const raw = `\uFEFF${markdown("agent:\n  id: triage")}`;
-    await writeFile(join(root, "CLAW.md"), raw, "utf8");
+    await writeFile(join(root, "AURO.md"), raw, "utf8");
 
     const result = await readTemplateManifestFile(root);
 
-    assert(result.ok, "expected BOM-prefixed CLAW.md to parse");
+    assert(result.ok, "expected BOM-prefixed AURO.md to parse");
     expect(result.manifest.agent.id).toBe("triage");
     expect(result.source).toMatchObject({
       integrityKind: "development-snapshot",
       byteLength: expect.any(Number),
     });
 
-    await writeFile(join(root, "CLAW.md"), raw.slice(1), "utf8");
+    await writeFile(join(root, "AURO.md"), raw.slice(1), "utf8");
     const withoutBom = await readTemplateManifestFile(root);
-    assert(withoutBom.ok, "expected CLAW.md without BOM to parse");
+    assert(withoutBom.ok, "expected AURO.md without BOM to parse");
     expect(withoutBom.source.integrity).not.toBe(result.source.integrity);
   });
 
-  it("rejects CLAW.md without YAML frontmatter", async () => {
+  it("rejects AURO.md without YAML frontmatter", async () => {
     const { result } = await readFixture("# Missing manifest\n");
     expectDiagnostic(result, "missing_template_frontmatter");
   });
@@ -390,12 +390,12 @@ describe("readTemplateManifestFile", () => {
     ["alias", "agent: { id: &id triage, name: *id }"],
     ["merge key", "agent: { <<: { id: triage } }"],
     ["explicit tag", "agent: { id: !!str triage }"],
-  ])("rejects CLAW.md YAML %s", async (_label, declaration) => {
+  ])("rejects AURO.md YAML %s", async (_label, declaration) => {
     const { result } = await readFixture(markdown(declaration));
     expectDiagnostic(result, "unsupported_template_yaml_feature");
   });
 
-  it("rejects a CLAW.md body that is not valid UTF-8", async () => {
+  it("rejects a AURO.md body that is not valid UTF-8", async () => {
     const frontmatter = Buffer.from(markdown(undefined, "\n"));
     const { result } = await readFixture(Buffer.concat([frontmatter, Buffer.from([0x80])]));
     expectDiagnostic(result, "invalid_template_markdown_utf8");
@@ -422,7 +422,7 @@ describe("readTemplateManifestFile", () => {
     assert(result.ok, "expected development manifest to parse");
     expect(result.source).toMatchObject({
       kind: "development",
-      name: "local:CLAW.md",
+      name: "local:AURO.md",
       version: "0.0.0-development",
     });
   });
@@ -436,7 +436,7 @@ describe("readTemplateManifestFile", () => {
       join(root, "workspace-link"),
       process.platform === "win32" ? "junction" : "dir",
     );
-    const manifestPath = join(root, "CLAW.md");
+    const manifestPath = join(root, "AURO.md");
     await writeManifest(manifestPath, {
       schemaVersion: 1,
       agent: { id: "symlink-agent" },
@@ -451,7 +451,7 @@ describe("readTemplateManifestFile", () => {
   it("rejects a workspace source over the per-file byte limit", async () => {
     const root = tempDirs.make("o-template-reader-file-limit-");
     await writeFile(join(root, "large.md"), Buffer.alloc(1024 * 1024 + 1));
-    const manifestPath = join(root, "CLAW.md");
+    const manifestPath = join(root, "AURO.md");
     await writeManifest(manifestPath, {
       schemaVersion: 1,
       agent: { id: "large-agent" },
@@ -471,7 +471,7 @@ describe("readTemplateManifestFile", () => {
       await writeFile(join(root, source), Buffer.alloc(1024 * 1024, index));
       files.push({ source, path: source });
     }
-    const manifestPath = join(root, "CLAW.md");
+    const manifestPath = join(root, "AURO.md");
     await writeManifest(manifestPath, {
       schemaVersion: 1,
       agent: { id: "large-agent" },
@@ -484,12 +484,12 @@ describe("readTemplateManifestFile", () => {
   });
 
   it.runIf(process.platform !== "win32")(
-    "uses the declared CLAW.md path when it is an in-package symlink",
+    "uses the declared AURO.md path when it is an in-package symlink",
     async () => {
       const root = tempDirs.make("o-template-markdown-link-");
       await writePackage(root);
       await writeFile(join(root, "manifest.json"), markdown("agent:\n  id: triage"), "utf8");
-      await symlink("manifest.json", join(root, "CLAW.md"));
+      await symlink("manifest.json", join(root, "AURO.md"));
 
       const result = await readTemplateManifestFile(root);
 
@@ -518,14 +518,14 @@ describe("readTemplateManifestFile", () => {
   });
 
   it.runIf(process.platform !== "win32")(
-    "rejects a canonical CLAW.md symlink outside the package",
+    "rejects a canonical AURO.md symlink outside the package",
     async () => {
       const parent = tempDirs.make("o-template-canonical-escape-");
       const root = join(parent, "package");
       await mkdir(root);
       await writePackage(root);
       await writeManifest(join(parent, "outside.md"), minimalManifest);
-      await symlink("../outside.md", join(root, "CLAW.md"));
+      await symlink("../outside.md", join(root, "AURO.md"));
       expectDiagnostic(await readTemplateManifestFile(root), "manifest_escapes_package");
     },
   );

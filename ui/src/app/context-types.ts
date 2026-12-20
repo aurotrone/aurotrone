@@ -1,4 +1,4 @@
-import type { RouteLocation, Router } from "@o/uirouter";
+import type { RouteLocation, Router } from "@aurotrone/uirouter";
 import type { HumanMention } from "../../../packages/gateway-protocol/src/index.js";
 import type { ThemeBranding } from "../../../packages/gateway-protocol/src/theme.ts";
 import type { AgentsListResult } from "../api/types.ts";

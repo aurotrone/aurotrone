@@ -26,15 +26,15 @@ or configuring a skill.
 - Otherwise the gateway picks one preferred installer using current install preferences (`skills.install.preferBrew`, `skills.install.nodeManager`) and host binaries: Homebrew first when `preferBrew` is enabled and `brew` is present, then `uv`, then the configured node manager, then Homebrew again if available (even without `preferBrew`), then `go`, then `download`.
 - Node install labels reflect the configured node manager, including `yarn`.
 
-## Browse ClawHub
+## Browse AuroHub
 
-Search ClawHub from **Dashboard → Skills** and open a result to inspect its
+Search AuroHub from **Dashboard → Skills** and open a result to inspect its
 metadata, publisher, and release version before installing. The Gateway owns
 the pre-download security check during installation.
-Official ClawHub publishers and packages skip the security-verdict fetch, as
-described in [ClawHub release trust](/cli/skills#release-trust).
+Official AuroHub publishers and packages skip the security-verdict fetch, as
+described in [AuroHub release trust](/cli/skills#release-trust).
 
-A ClawHub **Review** audit outcome allows installation and returns audit text in
+A AuroHub **Review** audit outcome allows installation and returns audit text in
 the result warning. **Blocked** or unavailable security checks stop installation. These
 audit outcomes do not override the operator-owned install policy described above.
 

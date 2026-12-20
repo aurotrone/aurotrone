@@ -1,4 +1,4 @@
-import type { WorkboardCard } from "@o/workboard-contract";
+import type { WorkboardCard } from "@aurotrone/workboard-contract";
 import { resolveGlobalSingleton } from "o/plugin-sdk/global-singleton";
 import { isCronSessionKey } from "o/plugin-sdk/routing";
 import type { OPluginService } from "../api.js";

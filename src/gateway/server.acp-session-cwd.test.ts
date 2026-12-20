@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { createInMemorySessionStore } from "@o/acp-core/session";
+import { createInMemorySessionStore } from "@aurotrone/acp-core/session";
 import { afterEach, expect, onTestFinished, test } from "vitest";
 import { useAutoCleanupTempDirTracker } from "../../test/helpers/temp-dir.js";
 import { createNewSessionRequest } from "../acp/translator.bridge-test-helpers.js";

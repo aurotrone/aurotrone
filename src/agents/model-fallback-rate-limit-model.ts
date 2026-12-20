@@ -1,4 +1,4 @@
-import { buildModelCatalogRef } from "@o/model-catalog-core/model-catalog-refs";
+import { buildModelCatalogRef } from "@aurotrone/model-catalog-core/model-catalog-refs";
 import { getRuntimeConfigSnapshot } from "../config/runtime-snapshot.js";
 import type { OConfig } from "../config/types.o.js";
 import { getGatewayPluginMetadataSnapshot } from "../plugins/current-plugin-metadata-state.js";

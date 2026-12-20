@@ -1,11 +1,11 @@
-import { createSystemPromptCacheBoundaryStripper } from "@o/ai/internal/shared";
-import type { TransportStream } from "@o/ai/transports";
+import { createSystemPromptCacheBoundaryStripper } from "@aurotrone/ai/internal/shared";
+import type { TransportStream } from "@aurotrone/ai/transports";
 import {
   findNormalizedProviderValue,
   normalizeProviderId,
-} from "@o/model-catalog-core/provider-id";
-import { normalizeOptionalString } from "@o/normalization-core/string-coerce";
-import { uniqueStrings } from "@o/normalization-core/string-normalization";
+} from "@aurotrone/model-catalog-core/provider-id";
+import { normalizeOptionalString } from "@aurotrone/normalization-core/string-coerce";
+import { uniqueStrings } from "@aurotrone/normalization-core/string-normalization";
 import { getRegisteredAgentHarness } from "../agents/harness/registry.js";
 import {
   prepareModelProfilePrompt,

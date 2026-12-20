@@ -7,7 +7,7 @@ import ai.o.app.i18n.nativeString
 import ai.o.app.i18n.resolveNativeTextResource
 import ai.o.app.requiresSetup
 import ai.o.app.ui.FoldAwarePrompt
-import ai.o.app.ui.design.ClawTheme
+import ai.o.app.ui.design.AuroTheme
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -48,12 +48,12 @@ internal fun TalkMicrophoneButton(
   val state = if (muted) nativeString("Microphone muted") else nativeString("Microphone on")
   IconButton(
     onClick = onClick,
-    modifier = Modifier.size(ClawTheme.spacing.touchTarget).semantics { stateDescription = state },
+    modifier = Modifier.size(AuroTheme.spacing.touchTarget).semantics { stateDescription = state },
   ) {
     Icon(
       imageVector = if (muted) Icons.Default.MicOff else Icons.Default.Mic,
       contentDescription = if (muted) nativeString("Unmute microphone") else nativeString("Mute microphone"),
-      tint = if (muted) ClawTheme.colors.warning else ClawTheme.colors.textMuted,
+      tint = if (muted) AuroTheme.colors.warning else AuroTheme.colors.textMuted,
     )
   }
 }
@@ -92,7 +92,7 @@ internal fun rememberChatRealtimeTalkLauncher(viewModel: MainViewModel): () -> U
     FoldAwarePrompt(
       onDismissRequest = dismissMessage,
       title = nativeString("Talk"),
-      text = { Text(message, style = ClawTheme.type.body, color = ClawTheme.colors.textMuted) },
+      text = { Text(message, style = AuroTheme.type.body, color = AuroTheme.colors.textMuted) },
       actions = {
         TextButton(onClick = dismissMessage) { Text(nativeString("OK")) }
       },

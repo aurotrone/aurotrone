@@ -12,7 +12,7 @@ import { hmacSha256, sha256 } from "./crypto.js";
 import { INVITE_SECRET_BYTES, inviteSecretHash } from "./invites.js";
 import { canonicalize } from "./jcs.js";
 import {
-  isClawId,
+  isAuroId,
   isKeyFingerprint,
   isRandomId,
   type IrohEndpointKey,
@@ -30,13 +30,13 @@ export const DEFAULT_NODE_INVITE_LIFETIME_SECONDS = 600;
 export const MAX_NODE_INVITE_LIFETIME_SECONDS = 3600;
 
 export async function nodeVerificationCode(
-  parts: Pick<NodeRedemptionBody, "claw_id" | "invite_id" | "peer_key" | "description">,
+  parts: Pick<NodeRedemptionBody, "auro_id" | "invite_id" | "peer_key" | "description">,
 ): Promise<string> {
-  const { claw_id, invite_id, peer_key, description } = parts;
+  const { auro_id, invite_id, peer_key, description } = parts;
   const digest = await sha256(
     concatBytes(
       utf8("o/node-verification-code/v1\0"),
-      utf8(canonicalize({ claw_id, invite_id, peer_key, description })),
+      utf8(canonicalize({ auro_id, invite_id, peer_key, description })),
     ),
   );
   const value = new DataView(digest.buffer, digest.byteOffset, digest.byteLength).getUint32(
@@ -49,7 +49,7 @@ export async function nodeVerificationCode(
 export type NodeJoinLink = {
   invite_id: string;
   secret: Bytes;
-  claw_id: string;
+  auro_id: string;
   root_fp: KeyFingerprint;
   hostname: string;
   relay_url: string;
@@ -86,7 +86,7 @@ function validRelay(value: string): boolean {
 export function buildNodeJoinLink(link: NodeJoinLink): string {
   const params = new URLSearchParams({
     i: `${link.invite_id}.${bytesToBase64url(link.secret)}`,
-    c: link.claw_id,
+    c: link.auro_id,
     r: link.root_fp.slice(3),
     h: link.hostname,
     relay: link.relay_url,
@@ -130,7 +130,7 @@ export function parseNodeJoinLink(value: string): NodeJoinLink | null {
     }
     const parts = (params.get("i") ?? "").split(".");
     const [invite_id, secretText] = parts;
-    const claw_id = params.get("c");
+    const auro_id = params.get("c");
     const root_fp = `fp:${params.get("r") ?? ""}`;
     const hostname = params.get("h") ?? "";
     const relay_url = params.get("relay") ?? "";
@@ -140,7 +140,7 @@ export function parseNodeJoinLink(value: string): NodeJoinLink | null {
       parts.length !== 2 ||
       !isRandomId(invite_id) ||
       !secretText ||
-      !isClawId(claw_id) ||
+      !isAuroId(auro_id) ||
       !isKeyFingerprint(root_fp) ||
       !HOST_RE.test(hostname) ||
       !validRelay(relay_url)
@@ -154,7 +154,7 @@ export function parseNodeJoinLink(value: string): NodeJoinLink | null {
     return {
       invite_id,
       secret,
-      claw_id,
+      auro_id,
       root_fp,
       hostname,
       relay_url,
@@ -166,7 +166,7 @@ export function parseNodeJoinLink(value: string): NodeJoinLink | null {
 }
 
 export type NodeRedemptionProofParts = {
-  claw_id: string;
+  auro_id: string;
   invite_id: string;
   peer_key: IrohEndpointKey;
 };
@@ -194,8 +194,8 @@ export async function verifyNodeRedemption(
     return signed;
   }
   const body = redemption.body;
-  if (body.claw_id !== invite.claw_id || body.invite_id !== invite.invite_id) {
-    return failure("wrong_claw", "redemption is for another claw or invite");
+  if (body.auro_id !== invite.auro_id || body.invite_id !== invite.invite_id) {
+    return failure("wrong_auro", "redemption is for another auro or invite");
   }
   if (invite.expires_at <= now) {
     return failure("expired", "invite expired");
@@ -204,7 +204,7 @@ export async function verifyNodeRedemption(
     return failure("bad_proof", "stored proof key does not match the invite");
   }
   const expected = await computeNodeRedemptionProof(proofKey, {
-    claw_id: body.claw_id,
+    auro_id: body.auro_id,
     invite_id: body.invite_id,
     peer_key: body.peer_key,
   });

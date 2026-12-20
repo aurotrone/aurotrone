@@ -20,7 +20,7 @@ function makePackage(version: string) {
   const packageDir = join(root, "plugin");
   const binDir = join(root, "bin");
   mkdirSync(binDir, { recursive: true });
-  writeJsonFile(join(packageDir, "package.json"), { name: "@o/demo", version });
+  writeJsonFile(join(packageDir, "package.json"), { name: "@aurotrone/demo", version });
   const npmPath = join(binDir, "npm");
   writeFileSync(npmPath, "#!/bin/sh\nexit 1\n");
   chmodSync(npmPath, 0o755);
@@ -63,7 +63,7 @@ it("runs trusted tooling against an explicit repository root", () => {
   expect(result.status).toBe(0);
   expect(result.stdout).toContain(`Resolved repository root: ${fixture.root}`);
   expect(result.stdout).toContain(`Resolved package dir: ${fixture.packageDir}`);
-  expect(result.stdout).toContain("Resolved package name: @o/demo");
+  expect(result.stdout).toContain("Resolved package name: @aurotrone/demo");
 });
 
 it("uses the extended-stable plan without latest or beta mirrors", () => {

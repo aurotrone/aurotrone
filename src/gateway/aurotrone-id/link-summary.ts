@@ -1,13 +1,13 @@
-import type { StoredClaw } from "./claw-store.js";
+import type { StoredAuro } from "./auro-store.js";
 import { pendingUnlinkHosts } from "./unlink-operations.js";
 
-export function linkSummaryOf(record: StoredClaw | undefined) {
+export function linkSummaryOf(record: StoredAuro | undefined) {
   const state = record?.authority;
   if (record?.client_trust?.publicBinding) {
     return {
       linked: true as const,
       ...pendingUnlinkHosts(record),
-      clawId: record.claw_id,
+      auroId: record.auro_id,
       hostname: record.hostname ?? undefined,
       rootPub: undefined,
     };
@@ -18,7 +18,7 @@ export function linkSummaryOf(record: StoredClaw | undefined) {
   return {
     linked: true as const,
     ...pendingUnlinkHosts(record),
-    clawId: record.claw_id,
+    auroId: record.auro_id,
     hostname: record.hostname ?? undefined,
     rootPub: state.anchor.root_pub,
   };

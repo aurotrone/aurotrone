@@ -81,11 +81,11 @@ function plugin(extensionId: string, alreadyPublished = false) {
   return {
     extensionId,
     packageDir: `extensions/${extensionId}`,
-    packageName: `@o/${extensionId}`,
+    packageName: `@aurotrone/${extensionId}`,
     version,
     channel: "beta",
     publishTag: "beta",
-    installNpmSpec: `@o/${extensionId}`,
+    installNpmSpec: `@aurotrone/${extensionId}`,
     alreadyPublished,
   };
 }
@@ -672,7 +672,7 @@ it("consumes the original qualified package in another run without a source inst
   vi.stubEnv("AUROTRONE_NPM_READBACK_TIMEOUT_MS", "25");
   await expect(verify(true)).rejects.toThrow(
     `Plugin npm child completed; final roster readback: 0/1 readable, core start needs 1; ` +
-      `pending @o/demo@${version}. Retry readback, not publication.`,
+      `pending @aurotrone/demo@${version}. Retry readback, not publication.`,
   );
   const operatorDeferred: string[] = [];
   expect(await verify(true, [deferral], undefined, operatorDeferred)).toEqual([]);
@@ -691,7 +691,7 @@ it("consumes the original qualified package in another run without a source inst
     verify(true, [], { ...child.options, parentRunAttempt: child.options.parentRunAttempt + 1 }),
   ).rejects.toThrow("checkpoint differs from the approved parent");
   await expect(
-    verify(true, [{ ...deferral, packageName: "@o/unselected" }]),
+    verify(true, [{ ...deferral, packageName: "@aurotrone/unselected" }]),
   ).rejects.toThrow("outside the original qualified roster");
   registry.versions[version] = published;
   published.dist.integrity = "sha512-conflicting";
@@ -703,7 +703,7 @@ function registryFixture() {
   const bytes = Buffer.from("exact qualified bytes");
   const tarballPath = join(tempRoot(), "qualified.tgz");
   writeFileSync(tarballPath, bytes);
-  const name = "@o/demo";
+  const name = "@aurotrone/demo";
   const packument = npmRegistryPackument(name, version, bytes);
   const params = {
     packageName: name,
@@ -762,7 +762,7 @@ it("starts core once every publish is accepted and 90% of plugins read back", as
     writeFileSync(tarballPath, bytes);
     const entry = {
       extensionId: `plugin-${index}`,
-      packageName: `@o/plugin-${index}`,
+      packageName: `@aurotrone/plugin-${index}`,
       version,
       publishTag: "beta",
       route: "npm-oidc",
@@ -796,7 +796,7 @@ it("starts core once every publish is accepted and 90% of plugins read back", as
   missing.add("plugin-9");
   await expect(run()).resolves.toBeUndefined();
   expect(readFileSync(summary, "utf8")).toContain(
-    `Starting core with 9/10 accepted plugin publications readable; still propagating: @o/plugin-9@${version}.`,
+    `Starting core with 9/10 accepted plugin publications readable; still propagating: @aurotrone/plugin-9@${version}.`,
   );
   missing.add("plugin-8");
   await expect(run()).rejects.toThrow("8/10 readable, core start needs 9");

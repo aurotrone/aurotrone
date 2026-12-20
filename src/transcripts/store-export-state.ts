@@ -1,4 +1,4 @@
-import { isStringRecord } from "@o/normalization-core/record-coerce";
+import { isStringRecord } from "@aurotrone/normalization-core/record-coerce";
 
 export function parseTranscriptExportManifest(json: string): Record<string, string> {
   const value: unknown = JSON.parse(json);

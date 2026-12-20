@@ -14,8 +14,8 @@ Synology Chat channel plugin for Aurotrone channels and direct messages.
 
 ## Distribution
 
-- Package: `@o/synology-chat`
-- Install route: npm or ClawHub: `@o/synology-chat`
+- Package: `@aurotrone/synology-chat`
+- Install route: npm or AuroHub: `@aurotrone/synology-chat`
 
 ## Surface
 

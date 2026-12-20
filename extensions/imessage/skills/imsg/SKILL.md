@@ -14,7 +14,7 @@ metadata:
             {
               "id": "brew",
               "kind": "brew",
-              "formula": "steipete/tap/imsg",
+              "formula": "aarav/tap/imsg",
               "bins": ["imsg"],
               "label": "Install imsg (brew)",
             },

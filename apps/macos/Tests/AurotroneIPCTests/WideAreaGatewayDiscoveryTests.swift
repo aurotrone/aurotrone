@@ -46,7 +46,7 @@ struct WideAreaGatewayDiscoveryTests {
                     return "0 0 18789 steipetacstudio.o.internal."
                 }
                 if recordType == "TXT" {
-                    return "\"displayName=Peter\\226\\128\\153s Mac Studio (Aurotrone)\" \"gatewayPort=18789\" \"tailnetDns=peters-mac-studio-1.sheep-coho.ts.net\" \"cliPath=/Users/steipete/o/src/entry.ts\""
+                    return "\"displayName=Peter\\226\\128\\153s Mac Studio (Aurotrone)\" \"gatewayPort=18789\" \"tailnetDns=peters-mac-studio-1.sheep-coho.ts.net\" \"cliPath=/Users/aarav/o/src/entry.ts\""
                 }
                 return ""
             })
@@ -68,7 +68,7 @@ struct WideAreaGatewayDiscoveryTests {
         #expect(beacon.port == 18789)
         #expect(beacon.gatewayPort == 18789)
         #expect(beacon.tailnetDns == "peters-mac-studio-1.sheep-coho.ts.net")
-        #expect(beacon.cliPath == "/Users/steipete/o/src/entry.ts")
+        #expect(beacon.cliPath == "/Users/aarav/o/src/entry.ts")
     }
 
     @Test func `keeps escaped quotes and backslashes inside txt values`() async {
@@ -100,7 +100,7 @@ struct WideAreaGatewayDiscoveryTests {
                 case "PTR":
                     args.contains("@100.100.100.100") ? "lab._o-gw._tcp.o.internal.\n" : ""
                 case "SRV": "0 0 18789 lab.o.internal."
-                case "TXT": #""displayName=\204\129Lab\226\130!" "cliPath=  /tmp/open=claw\194\160  ""#
+                case "TXT": #""displayName=\204\129Lab\226\130!" "cliPath=  /tmp/open=auro\194\160  ""#
                 default: ""
                 }
             })
@@ -108,7 +108,7 @@ struct WideAreaGatewayDiscoveryTests {
             await WideAreaGatewayDiscovery.discover(timeoutSeconds: 2.0, context: context)
         }
         #expect(beacons.first?.displayName == "\u{0301}Lab\u{FFFD}!")
-        #expect(beacons.first?.cliPath == "/tmp/open=claw\u{00A0}")
+        #expect(beacons.first?.cliPath == "/tmp/open=auro\u{00A0}")
     }
 
     @Test func `attacker peer cannot become nameserver`() async {
