@@ -16,6 +16,7 @@ import {
   packageJsonForNpmLock,
   packageRuntimeDependencyField,
   readNpmLockOverrides,
+  resolveMissingFileOverrideEntries,
   parsePnpmPackageKey,
   type NpmLocalPackageArtifact,
 } from "../generate-npm-package-lock.mts";
@@ -749,9 +750,13 @@ function installPackageLocalBundledDependencies(params: PluginPackageContext) {
   delete installPackageJsonBase.peerDependencies;
   delete installPackageJsonBase.peerDependenciesMeta;
   const patched = packPatchedDependencies(params.packageDir, params.patchedDependencies ?? []);
+  const installOverrides = resolveMissingFileOverrideEntries(
+    readNpmLockOverrides(installPackageJsonBase, params.packageDir, patched.artifacts),
+    params.packageDir,
+  );
   const installPackageJson = packageJsonForNpmLock(
     installPackageJsonBase,
-    readNpmLockOverrides(installPackageJsonBase, params.packageDir, patched.artifacts),
+    installOverrides,
     patched.artifacts,
   );
   const installPackageJsonText = `${JSON.stringify(installPackageJson, null, 2)}\n`;
