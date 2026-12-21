@@ -586,8 +586,15 @@ function runtimePnpmLock(
     if (selectedPackages.has(key)) {
       return;
     }
-    const contexts = snapshotsByPackage.get(key);
-    const packageKey = key in packages ? key : packageKeyByResolvedVersion.get(key);
+    const parsed = parsePnpmPackageKey(key);
+    const contextKey = parsed
+      ? `${parsed.name}@${resolvedPnpmPackageVersion(packages, key, parsed.version)}`
+      : key;
+    const contexts = snapshotsByPackage.get(contextKey) ?? snapshotsByPackage.get(key);
+    const packageKey =
+      key in packages
+        ? key
+        : (packageKeyByResolvedVersion.get(contextKey) ?? packageKeyByResolvedVersion.get(key));
     if (!packageKey || !contexts) {
       throw new Error(`pnpm-lock.yaml is missing runtime package or snapshot: ${key}`);
     }
@@ -776,6 +783,27 @@ function packageJsonForNpmLock(
       ),
     );
   }
+  // When the pnpm workspace pins a direct dependency through a vendored
+  // file: override while the manifest declares a version range, npm rejects
+  // the generated lockfile (EOVERRIDE). Rewrite the direct dependency to the
+  // same vendored spec so npm resolves the identical package pnpm records.
+  for (const field of ["dependencies", "optionalDependencies", "peerDependencies"]) {
+    const dependencies = recordAt(normalized, field);
+    if (!dependencies) {
+      continue;
+    }
+    for (const [name, spec] of Object.entries(dependencies)) {
+      const override = npmLockOverrides[name];
+      const overrideSpec = isRecord(override) ? override["."] : override;
+      if (
+        typeof overrideSpec === "string" &&
+        overrideSpec.startsWith("file:") &&
+        overrideSpec !== spec
+      ) {
+        dependencies[name] = overrideSpec;
+      }
+    }
+  }
   const packageOverrides = normalizeOverrides(packageJson.overrides);
   const policyOverrides = { ...npmLockOverrides };
   const localOverrides: OverrideMap = {};
@@ -891,13 +919,27 @@ function copyLocalFileDependencies(
         if (typeof spec !== "string" || !spec.startsWith("file:")) {
           continue;
         }
-        const source = resolveLocalFileDependency(packageDir, current.packageDir, spec);
-        const relative = path.relative(packageDir, source);
-        if (copied.has(relative)) {
+        const specPath = spec.slice("file:".length);
+        let source = path.resolve(current.packageDir, specPath);
+        let destination: string;
+        if (existsSync(source)) {
+          destination = path.join(tempDir, path.relative(packageDir, source));
+        } else {
+          // Workspace-level vendored artifacts (for example vendor/npm/*.tgz)
+          // resolve against the repository root, not the package manifest.
+          const rootSource = path.resolve(ROOT_DIR, specPath);
+          if (!existsSync(rootSource)) {
+            source = resolveLocalFileDependency(packageDir, current.packageDir, spec);
+            throw new Error(`npm package lock file dependency not found: ${spec}`);
+          }
+          source = rootSource;
+          destination = path.join(tempDir, specPath);
+        }
+        if (copied.has(destination)) {
           continue;
         }
-        copied.add(relative);
-        cpSync(source, path.join(tempDir, relative), { recursive: true });
+        copied.add(destination);
+        cpSync(source, destination, { recursive: true });
         const nestedManifestPath = path.join(source, "package.json");
         if (existsSync(nestedManifestPath)) {
           pending.push({
@@ -1680,6 +1722,7 @@ export function generateNpmPackageLock(packageDir: string, options: NpmLockOptio
       installOverrides,
       localPackageArtifacts,
     );
+    if (process.env.DEBUG_DUMP_PKG === "1") { writeFileSync("/tmp/normpkg.json", JSON.stringify(normalizedPackageJson, null, 1)); }
     const peerResolutionArgs = shouldUseLegacyPeerDepsForNpmLock(packageJson)
       ? ["--legacy-peer-deps"]
       : [];
