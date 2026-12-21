@@ -666,11 +666,14 @@ function runtimePnpmLock(
         if (typeof reference !== "string") {
           throw new Error(`invalid pnpm runtime dependency: ${snapshotKey} > ${dependencyName}`);
         }
+        if (["file:", "link:", "portal:", "workspace:"].some((prefix) => reference.startsWith(prefix))) {
+          continue;
+        }
         const resolved = resolveSnapshot({
           dependencyName,
           reference,
           snapshots,
-          includeLocal: true,
+          includeLocal: false,
         });
         if (!resolved) {
           throw new Error(`unresolved pnpm runtime dependency: ${snapshotKey} > ${dependencyName}`);
