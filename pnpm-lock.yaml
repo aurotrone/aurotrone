@@ -3884,16 +3884,11 @@ packages:
         optional: true
 
   '@aurotrone/lobster@file:vendor/npm/aurotrone-lobster-2026.10.1.tgz':
-    resolution: {integrity: sha512-ZiiSP5Ez1BNo2VElC9VhKawao2pKA/CQp870C2aFIa9pLi14o5qFSeehFdhf2n2alKnDrpXIJJiSZPlmC0dZvA==, tarball: file:vendor/npm/aurotrone-lobster-2026.10.1.tgz}
+    resolution: {integrity: sha512-ggKkvNpivxm8USG4SCd32nkMMW1kuvpA/NP1Mc7+Ys0lyQb2scO3jjwrcqzIM+5zch8UMW/J0uZHsnQ/rjLtbQ==, tarball: file:vendor/npm/aurotrone-lobster-2026.10.1.tgz}
     version: 2026.10.1
-    peerDependencies:
-      aurotrone: '*'
-    peerDependenciesMeta:
-      aurotrone:
-        optional: true
-    bundledDependencies:
-      - '@aurotrone/lobster'
-      - typebox
+    dependencies:
+      ajv: 8.20.0
+      yaml: 2.9.1
 
   '@aurotrone/proc-safe-darwin-arm64@file:vendor/npm/aurotrone-proc-safe-darwin-arm64-0.7.0.tgz':
     resolution: {integrity: sha512-v8L/Zx9KEuZqCruqlWFuXyJiO6i95snJbpSjz6rtWN1i6YUtbYXDDNQ0k178fBbY0GXGNrmqNhwTXIf2kbzAEw==, tarball: file:vendor/npm/aurotrone-proc-safe-darwin-arm64-0.7.0.tgz}

@@ -745,7 +745,63 @@ function readNpmLockOverrides(
   );
   const plannedOverrides = mergeOverrides(versionOverrides, plan.scopedVersionOverrides, {}) ?? {};
   const mergedOverrides = mergeOverrides(undefined, workspaceOverrides, plannedOverrides) ?? {};
-  return expandScopedOverrideChildren(mergedOverrides);
+  return resolveMissingFileOverrideEntries(expandScopedOverrideChildren(mergedOverrides), packageDir);
+}
+
+/**
+ * When a pack runs against a staged copy of a plugin package (the package-local
+ * bundled dependency install), workspace-level vendored file: overrides point at
+ * paths that only exist at the repository root, so the staged directory cannot
+ * resolve them and npm fails with ENOENT while reifying the manifest. The staged
+ * package.json and its generated lock are temporary (both are restored after the
+ * install), so when this opt-in flag is set, rewrite such file: overrides to the
+ * absolute repository-root target instead.
+ */
+export function resolveMissingFileOverrideEntries(
+  overrides: OverrideMap,
+  packageDir: string,
+): OverrideMap {
+  const resolveEntry = (value: unknown): unknown => {
+    if (typeof value === "string") {
+      if (value.startsWith("file:")) {
+        const target = value.slice("file:".length);
+        if (!path.isAbsolute(target) && !existsSync(path.resolve(packageDir, target))) {
+          const rootTarget = path.resolve(ROOT_DIR, target);
+          if (existsSync(rootTarget)) {
+            return `file:${rootTarget}`;
+          }
+        }
+      }
+      return value;
+    }
+    if (!isRecord(value)) {
+      return value;
+    }
+    const result: Record<string, unknown> = { ...value };
+    const dot = result["."];
+    if (
+      typeof dot === "string" &&
+      dot.startsWith("file:") &&
+      !path.isAbsolute(dot.slice("file:".length)) &&
+      !existsSync(path.resolve(packageDir, dot.slice("file:".length)))
+    ) {
+      const rootDot = path.resolve(ROOT_DIR, dot.slice("file:".length));
+      if (existsSync(rootDot)) {
+        result["."] = `file:${rootDot}`;
+      }
+    }
+    for (const [key, entry] of Object.entries(result)) {
+      if (key !== ".") {
+        result[key] = resolveEntry(entry);
+      }
+    }
+    return result;
+  };
+  const resolved: OverrideMap = {};
+  for (const [key, value] of Object.entries(overrides)) {
+    resolved[key] = resolveEntry(value);
+  }
+  return resolved;
 }
 
 export function packageRuntimeDependencyField(packageJson: UnknownRecord, name: string) {
@@ -923,6 +979,13 @@ function copyLocalFileDependencies(
           continue;
         }
         const specPath = spec.slice("file:".length);
+        if (path.isAbsolute(specPath)) {
+          // Resolved override targets (absolute paths written by
+          // resolveMissingFileOverrideEntries) already exist on disk; npm
+          // reads them in place, so nothing needs copying into the
+          // temporary tree.
+          continue;
+        }
         let source = path.resolve(current.packageDir, specPath);
         let destination: string;
         if (existsSync(source)) {
@@ -1217,8 +1280,40 @@ function collectOverrideViolations(
     return [];
   }
   const violations: OverrideViolation[] = [];
+  // npm does not apply workspace overrides inside the subtree of a file:
+  // dependency (for example the vendored lobster tarball), so its nested
+  // entries are pinned by the tarball itself and cannot match override
+  // expectations.
+  const fileDependencyRoots = new Set<string>();
+  for (const [entryPath, entryMetadata] of Object.entries(packages)) {
+    if (
+      isRecord(entryMetadata) &&
+      typeof entryMetadata.resolved === "string" &&
+      entryMetadata.resolved.startsWith("file:")
+    ) {
+      fileDependencyRoots.add(entryPath);
+    }
+  }
+  const insideFileDependency = (lockPath: string) => {
+    for (const root of fileDependencyRoots) {
+      if (lockPath.startsWith(`${root}/node_modules/`)) {
+        return true;
+      }
+    }
+    return false;
+  };
   for (const [lockPath, metadata] of Object.entries(packages)) {
     if (isApprovedNpmBundledDependency(packages, lockPath)) {
+      continue;
+    }
+    if (insideFileDependency(lockPath)) {
+      continue;
+    }
+    // Bundled dependencies ship inside their parent package (for example the
+    // vendored lobster tarball bundles its own typebox); npm and pnpm both
+    // use the bundled copy verbatim and workspace overrides do not apply to
+    // them, so comparing them against override expectations is meaningless.
+    if (isRecord(metadata) && metadata.inBundle === true) {
       continue;
     }
     const packagePath = parseLockPackagePath(lockPath);
@@ -1412,6 +1507,31 @@ function collectUnallowedOverrideViolations(
   if (!packages) {
     return [];
   }
+  // Overrides that point at file: artifacts (vendored tarballs) cannot be
+  // applied to the artifact's own nested dependencies: npm leaves those
+  // subtrees exactly as the artifact ships them, so lock entries nested
+  // under such a dependency are exempt from override expectations.
+  const fileOverrideRoots = new Set<string>();
+  for (const [overrideName, overrideValue] of Object.entries(overrides)) {
+    if (typeof overrideValue === "string" && overrideValue.startsWith("file:")) {
+      fileOverrideRoots.add(`node_modules/${overrideName}/node_modules/`);
+    }
+  }
+  const insideFileOverrideSubtree = (lockPath: string) => {
+    if (!lockPath) {
+      return false;
+    }
+    for (const root of fileOverrideRoots) {
+      const packageRoot = root.slice(0, -"/node_modules/".length);
+      if (lockPath === packageRoot || lockPath.startsWith(root)) {
+        return true;
+      }
+    }
+    return false;
+  };
+  const violations = fileOverrideRoots.size
+    ? broadViolations.filter((violation) => !insideFileOverrideSubtree(violation.path))
+    : broadViolations;
 
   const findings = new Map<
     string,
@@ -1443,6 +1563,9 @@ function collectUnallowedOverrideViolations(
       continue;
     }
     visited.add(stateKey);
+    if (insideFileOverrideSubtree(current.path)) {
+      continue;
+    }
     const metadata = packages[current.path];
     if (!isRecord(metadata)) {
       continue;
@@ -1517,7 +1640,7 @@ function collectUnallowedOverrideViolations(
     }
   }
 
-  for (const violation of broadViolations) {
+  for (const violation of violations) {
     if (!reachedPaths.has(violation.path)) {
       findings.set(`${violation.path}\0${violation.expectedSpec}`, {
         shrinkwrapSources: new Set<string>(),
