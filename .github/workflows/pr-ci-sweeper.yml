@@ -75,10 +75,18 @@ jobs:
       - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # zizmor: ignore[github-app] v3
         id: app-token-fallback
         if: steps.app-token.outcome == 'failure'
+        # Both app keys are upstream-held secrets; without them the sweep's
+        # reopen lane cannot run, so degrade to a clean skip, not a red run.
+        continue-on-error: true
         with:
           app-id: "2971289"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY_FALLBACK }}
+      - name: Note missing app credentials
+        if: steps.app-token.outputs.token == '' && steps.app-token-fallback.outputs.token == ''
+        run: echo "No GitHub App private-key secrets configured; PR CI sweep skipped (the reopen lane needs an app token)." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Sweep dropped PR CI runs
+        if: steps.app-token.outputs.token != '' || steps.app-token-fallback.outputs.token != ''
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           github-token: ${{ steps.app-token.outputs.token || steps.app-token-fallback.outputs.token }}

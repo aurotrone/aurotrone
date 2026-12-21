@@ -137,9 +137,24 @@ async function newestWatchedCommit(watchPaths, until = "") {
 }
 
 async function readMirroredSourceSha() {
-  const contents = await githubJson(
-    `/repos/${MIRROR_REPO}/contents/.aurotrone-sync/source.json?ref=main`,
+  const headers = {
+    accept: "application/vnd.github+json",
+    "user-agent": TOOL,
+  };
+  if (process.env.GITHUB_TOKEN) {
+    headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  const response = await fetch(
+    `https://api.github.com/repos/${MIRROR_REPO}/contents/.aurotrone-sync/source.json?ref=main`,
+    { headers },
   );
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new Error(`GitHub GET mirror source.json responded ${response.status}`);
+  }
+  const contents = await response.json();
   const source = JSON.parse(Buffer.from(contents.content, "base64").toString("utf8"));
   if (typeof source.sha !== "string" || !/^[0-9a-f]{40}$/.test(source.sha)) {
     throw new Error(`mirror source.json has no valid source sha: ${JSON.stringify(source.sha)}`);
@@ -184,6 +199,12 @@ async function main() {
     newestWatchedCommit(watchPaths),
     readMirroredSourceSha(),
   ]);
+  if (mirroredSha === null) {
+    console.log(
+      `docs mirror not bootstrapped: ${MIRROR_REPO} has no .aurotrone-sync/source.json on main; nothing to compare, skipping freshness gate`,
+    );
+    return;
+  }
   const now = Date.now();
   const ageMinutes = Math.round((now - newest.committedAt) / 60_000);
   const summary = `newest docs-touching main commit ${newest.sha} (${newest.path}, ${ageMinutes}m ago); mirror at ${mirroredSha}`;
