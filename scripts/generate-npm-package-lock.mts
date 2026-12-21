@@ -226,6 +226,15 @@ function readPnpmLockPackageIntegrities(lockfile = readPnpmLock()) {
   return integrities;
 }
 
+function resolvedPnpmPackageVersion(packages: unknown, packageKey: string, keyVersion: string): string {
+  if (semver.valid(keyVersion)) {
+    return keyVersion;
+  }
+  const entry = recordAt(packages, packageKey);
+  const entryVersion = isRecord(entry) ? entry["version"] : undefined;
+  return typeof entryVersion === "string" && semver.valid(entryVersion) ? entryVersion : keyVersion;
+}
+
 function collectPnpmLockPackageVersions(lockfile: unknown) {
   const packages = recordAt(lockfile, "packages");
   if (!packages) {
@@ -238,7 +247,7 @@ function collectPnpmLockPackageVersions(lockfile: unknown) {
       continue;
     }
     const versions = versionsByName.get(parsed.name) ?? new Set();
-    versions.add(parsed.version);
+    versions.add(resolvedPnpmPackageVersion(packages, packageKey, parsed.version));
     versionsByName.set(parsed.name, versions);
   }
   return versionsByName;
@@ -555,10 +564,20 @@ function runtimePnpmLock(
   for (const snapshotKey of Object.keys(snapshots)) {
     const parsed = parsePnpmPackageKey(snapshotKey);
     if (parsed) {
-      const key = `${parsed.name}@${parsed.version}`;
+      const key = `${parsed.name}@${resolvedPnpmPackageVersion(packages, snapshotKey, parsed.version)}`;
       const contexts = snapshotsByPackage.get(key) ?? [];
       contexts.push(snapshotKey);
       snapshotsByPackage.set(key, contexts);
+    }
+  }
+  const packageKeyByResolvedVersion = new Map<string, string>();
+  for (const packageKey of Object.keys(packages)) {
+    const parsed = parsePnpmPackageKey(packageKey);
+    if (parsed) {
+      const key = `${parsed.name}@${resolvedPnpmPackageVersion(packages, packageKey, parsed.version)}`;
+      if (!packageKeyByResolvedVersion.has(key)) {
+        packageKeyByResolvedVersion.set(key, packageKey);
+      }
     }
   }
   const selectedPackages = new Set<string>();
@@ -568,10 +587,11 @@ function runtimePnpmLock(
       return;
     }
     const contexts = snapshotsByPackage.get(key);
-    if (!(key in packages) || !contexts) {
+    const packageKey = key in packages ? key : packageKeyByResolvedVersion.get(key);
+    if (!packageKey || !contexts) {
       throw new Error(`pnpm-lock.yaml is missing runtime package or snapshot: ${key}`);
     }
-    selectedPackages.add(key);
+    selectedPackages.add(packageKey);
     pending.push(...contexts);
   };
   const versionsByName = collectPnpmLockPackageVersions(lockfile);
