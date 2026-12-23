@@ -314,7 +314,7 @@ Each entry lists the package, distribution route, and description.
 
 - **[liquid-ai](/plugins/reference/liquid-ai)** (`@aurotrone/liquid-ai-provider`) - npm or AuroHub: `@aurotrone/liquid-ai-provider`. Adds Liquid AI model provider support to Aurotrone.
 
-- **[lobster](/plugins/reference/lobster)** (`@aurotrone/lobster`) - npm or AuroHub: `@aurotrone/lobster`. Lobster workflow tool plugin for typed pipelines and resumable approvals.
+- **[mascot](/plugins/reference/mascot)** (`@aurotrone/mascot`) - npm or AuroHub: `@aurotrone/mascot`. mascot workflow tool plugin for typed pipelines and resumable approvals.
 
 - **[longcat](/plugins/reference/longcat)** (`@aurotrone/longcat-provider`) - npm or AuroHub: `@aurotrone/longcat-provider`. Aurotrone LongCat provider plugin.
 

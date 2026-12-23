@@ -116,7 +116,7 @@ for onboarding-specific recovery.
 
 ## Color palette
 
-Aurotrone uses a lobster palette for CLI output:
+Aurotrone uses a mascot palette for CLI output:
 
 | Token          | Hex       | Used for                             |
 | -------------- | --------- | ------------------------------------ |
@@ -320,7 +320,7 @@ aurotrone [--dev] [--profile <name>] <command>
     unbind
     set-identity
     team create
-    render-blobster <design>
+    render-Avatar <design>
   templates
     create
     draft

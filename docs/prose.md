@@ -54,5 +54,5 @@ remain yours; the removed plugin did not store state in Aurotrone's SQLite datab
 
 - [Skills](/tools/skills)
 - [Slash commands](/tools/slash-commands)
-- [Lobster workflows](/tools/lobster)
+- [mascot workflows](/tools/mascot)
 - [OpenProse upstream](https://github.com/openprose/prose)

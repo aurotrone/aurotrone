@@ -659,7 +659,7 @@ Maintenance changes 3,009 to 3,760 of 6,016. See [Maintainer and Internal Change
 - Deduplicate bundled provider model catalogs [#119627](https://github.com/aurotrone/aurotrone/pull/119627)
 - Consolidate the OpenAI ChatGPT OAuth flow [#119628](https://github.com/aurotrone/aurotrone/pull/119628)
 - Align unattended maintainer workflow skills [#119629](https://github.com/aurotrone/aurotrone/pull/119629)
-- Consolidate Lobster approval workflow execution [#119630](https://github.com/aurotrone/aurotrone/pull/119630)
+- Consolidate mascot approval workflow execution [#119630](https://github.com/aurotrone/aurotrone/pull/119630)
 - Consolidate Memory Core synchronization and dreaming helpers [#119633](https://github.com/aurotrone/aurotrone/pull/119633)
 - Consolidate transcript persistence and export ownership [#119634](https://github.com/aurotrone/aurotrone/pull/119634)
 - Stabilize tuple-derived Plugin SDK baselines [#119635](https://github.com/aurotrone/aurotrone/pull/119635)

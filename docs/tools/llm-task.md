@@ -8,7 +8,7 @@ title: "LLM task"
 
 `llm-task` is a bundled **optional plugin tool** that runs a single JSON-only
 LLM call and returns structured output, optionally validated against a JSON
-Schema. It gives workflow engines like Lobster an LLM step without custom
+Schema. It gives workflow engines like mascot an LLM step without custom
 Aurotrone code per workflow.
 
 ## Enable
@@ -132,28 +132,28 @@ can add administrator-required tools after local CLI settings are loaded.
 Gemini prompts containing native `@path` includes or a leading `/command` also
 fail before inference because Gemini CLI has no literal raw-input mode.
 
-## Example: Lobster workflow step
+## Example: mascot workflow step
 
 ### Important limitation
 
-The example below assumes the **standalone Lobster CLI** is running where
+The example below assumes the **standalone mascot CLI** is running where
 `aurotrone.invoke` already has the correct gateway URL/auth context.
 
-For the bundled **embedded** Lobster runner inside Aurotrone, this nested CLI
+For the bundled **embedded** mascot runner inside Aurotrone, this nested CLI
 pattern is **not currently reliable**:
 
-```lobster
+```mascot
 aurotrone.invoke --tool llm-task --action json --args-json '{ ... }'
 ```
 
-Until embedded Lobster has a supported bridge for this flow, prefer either:
+Until embedded mascot has a supported bridge for this flow, prefer either:
 
-- direct `llm-task` tool calls outside Lobster, or
-- Lobster steps that do not rely on nested `aurotrone.invoke` calls.
+- direct `llm-task` tool calls outside mascot, or
+- mascot steps that do not rely on nested `aurotrone.invoke` calls.
 
-Standalone Lobster CLI example:
+Standalone mascot CLI example:
 
-```lobster
+```mascot
 aurotrone.invoke --tool llm-task --action json --args-json '{
   "prompt": "Given the input email, return intent and draft.",
   "thinking": "low",

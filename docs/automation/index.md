@@ -22,7 +22,7 @@ flowchart TD
 
     Q1 -->|Yes| CRON["Automations"]
 
-    Q3 -->|Yes| FLOW[Lobster]
+    Q3 -->|Yes| FLOW[mascot]
     Q4 -->|Yes| HOOKS[Hooks]
     Q5 -->|Yes| SO[Standing Orders]
 ```
@@ -71,7 +71,7 @@ Use [Sub-agents](/tools/subagents) to launch and wait for delegated runs,
 [ACP](/tools/acp-agents) for coding harness sessions, and automation run history
 to inspect scheduled work. Each runtime owns execution and completion.
 
-[Lobster](/tools/lobster) runs local pipelines with resumable approvals.
+[mascot](/tools/mascot) runs local pipelines with resumable approvals.
 The shared Tasks ledger, TaskFlow orchestration API, and TaskFlow Webhooks plugin
 have been removed. Generic [Gateway HTTP hooks](/automation/cron-jobs#webhooks)
 remain available for authenticated external triggers.

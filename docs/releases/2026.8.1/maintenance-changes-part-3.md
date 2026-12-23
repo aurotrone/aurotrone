@@ -588,7 +588,7 @@ Maintenance changes 1,505 to 2,256 of 6,016. See [Maintainer and Internal Change
 - Align QA coverage inventory contracts [#110799](https://github.com/aurotrone/aurotrone/pull/110799)
 - Restore auto-merge for generated locale PRs [#110809](https://github.com/aurotrone/aurotrone/pull/110809)
 - Restore jsdom localStorage on Node 25+ and document CI-drop recovery [#110812](https://github.com/aurotrone/aurotrone/pull/110812)
-- Split the Control UI lobster pet into focused modules [#110816](https://github.com/aurotrone/aurotrone/pull/110816)
+- Split the Control UI mascot pet into focused modules [#110816](https://github.com/aurotrone/aurotrone/pull/110816)
 - Bound Android release-signing subprocesses [#110822](https://github.com/aurotrone/aurotrone/pull/110822)
 - Keep formatter output tails UTF-8 safe [#110825](https://github.com/aurotrone/aurotrone/pull/110825)
 - Update the Feishu delivery-trace test fixture [#110838](https://github.com/aurotrone/aurotrone/pull/110838)

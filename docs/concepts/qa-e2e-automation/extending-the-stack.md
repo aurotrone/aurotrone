@@ -56,7 +56,7 @@ The baseline list should stay broad enough to cover:
 - model switching
 - subagent handoff
 - repo-reading and docs-reading
-- one small build task such as Lobster Invaders
+- one small build task such as mascot Invaders
 
 ### Gateway update outcomes
 

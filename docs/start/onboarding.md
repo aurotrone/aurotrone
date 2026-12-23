@@ -136,7 +136,7 @@ Quick start follows this path:
 6. Aurotrone saves the verified route, prepares the agent workspace, and saves
    Gateway settings.
 7. Chat in the browser dashboard. With one new agent, **🦞 Welcome to Aurotrone**
-   opens with a greeting from Auro and the lobster avatar. Pass
+   opens with a greeting from Auro and the mascot avatar. Pass
    `--agent-name <name>` to use your own name. Use `aurotrone` for the TUI or
    `aurotrone dashboard` to reopen the web UI.
 
@@ -479,7 +479,7 @@ expired, start a new one.
 </Step>
 <Step title="Start chatting">
 On a fresh setup, verifying a primary model opens **🦞 Welcome to Aurotrone**, a
-saved conversation with Auro, your default agent, with the lobster avatar
+saved conversation with Auro, your default agent, with the mascot avatar
 unless you named it during setup. Your configured model introduces itself; you
 don't need to type first. With a local Gateway, the welcome can show up to three
 optional plugin cards: Aurotrone compares the names of apps on the Gateway's Mac

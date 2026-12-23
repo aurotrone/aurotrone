@@ -119,14 +119,14 @@ Personal Appearance preferences work without Gateway-wide read access. Session o
 | ----------------------------------------- | --------------------------------------------------------------- |
 | Theme, theme mode, accent, fonts          | Your authenticated Gateway profile, with a browser-local mirror |
 | Language, chat display                    | Gateway config                                                  |
-| Text size, Lobster visits, Lobster sounds | This browser                                                    |
+| Text size, mascot visits, mascot sounds | This browser                                                    |
 | Open links outside Aurotrone               | This browser, per Gateway                                       |
 
 Without an authenticated profile, theme, mode, and accent sync through Gateway config. A read-only connection applies changes only in that browser. Offline changes are queued until a connection can write them. See [Configuration reference](/gateway/configuration-reference#ui).
 
 Open pages for the same Gateway share display preferences live, including sidebar width, rail shortcuts, and pinned agents. Collapsing the sidebar stays per tab.
 
-Text size applies to chat text and keeps inputs at least 16px so mobile Safari does not zoom. Modal dialogs honor reduced motion. Lobster toggles and the Lobsterdex are described in [The Lobster](/web/lobster).
+Text size applies to chat text and keeps inputs at least 16px so mobile Safari does not zoom. Modal dialogs honor reduced motion. mascot toggles and the mascotdex are described in [The mascot](/web/mascot).
 
 ## Browser tab icon
 
@@ -134,7 +134,7 @@ Text size applies to chat text and keeps inputs at least 16px so mobile Safari d
 
 - **Default**: theme and environment icon.
 - **Agent avatar**: the selected agent's avatar, with **Favicon shape** set to **Square**, **Rounded square**, or **Circle**. Falls back to Default when unavailable.
-- **Lobsterdex**: a lobster already unlocked in this browser. Unlocks are browser-local; elsewhere the icon shows Default until that lobster is unlocked.
+- **mascotdex**: a mascot already unlocked in this browser. Unlocks are browser-local; elsewhere the icon shows Default until that mascot is unlocked.
 
 Activity and attention dots appear in every mode. **Icon previews** shows the browser tab and Apple Home Screen icon; the Control UI generates a matching Apple touch icon locally. The **Android** previews are examples and do not change the manifest. Existing shortcuts may keep their old icon until recreated.
 
@@ -235,7 +235,7 @@ To import from tweakcn, open the [tweakcn editor](https://tweakcn.com/editor/the
 
 Selecting a different theme resets font and accent overrides to that theme's defaults. Reloading, syncing, or switching light/dark mode keeps your customizations. A theme with one color mode uses it even when the preference is System.
 
-Themes can replace the lobster mascot, add composer visitors and avatar hats (`fedora`, `crown`, `santa`, `party`, `pumpkin`), and hide **Lobsterdex** without losing your collection. Theme stylesheets can set `--chat-composer-corner-shape` (default `superellipse(1.5)`; `round` in WebKit). Plugin themes can ship [declared artwork](/plugins/manifest/surfaces#themes).
+Themes can replace the mascot mascot, add composer visitors and avatar hats (`fedora`, `crown`, `santa`, `party`, `pumpkin`), and hide **mascotdex** without losing your collection. Theme stylesheets can set `--chat-composer-corner-shape` (default `superellipse(1.5)`; `round` in WebKit). Plugin themes can ship [declared artwork](/plugins/manifest/surfaces#themes).
 
 ### Background
 

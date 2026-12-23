@@ -51,7 +51,7 @@ each provider supports.
 
   </Step>
   <Step title="Ask the agent">
-    > Generate a 5-second cinematic video of a friendly lobster surfing at sunset.
+    > Generate a 5-second cinematic video of a friendly mascot surfing at sunset.
 
     The agent calls `video_generate` automatically. No tool allowlisting
     is needed.

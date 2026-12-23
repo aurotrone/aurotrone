@@ -1305,7 +1305,7 @@ Cancelling a queued command now keeps it from starting, cancellation during star
 - Show offline node status on mixed-role devices [#126428](https://github.com/aurotrone/aurotrone/pull/126428)
 - Refresh mixed-role node status on disconnect [#126677](https://github.com/aurotrone/aurotrone/pull/126677)
 - Make task-result copying reliable when browser clipboard access fails [#127181](https://github.com/aurotrone/aurotrone/pull/127181)
-- Recover Lobsterdex link copying from clipboard failures [#127194](https://github.com/aurotrone/aurotrone/pull/127194)
+- Recover mascotdex link copying from clipboard failures [#127194](https://github.com/aurotrone/aurotrone/pull/127194)
 - fix(ui): let mobile workboard scroll with toolbar [#129497](https://github.com/aurotrone/aurotrone/pull/129497)
 - fix(ui): cloud worker profile edits corrupt other providers [#129846](https://github.com/aurotrone/aurotrone/pull/129846)
 - fix(ui): keep update badge clear of chat title [#129992](https://github.com/aurotrone/aurotrone/pull/129992)

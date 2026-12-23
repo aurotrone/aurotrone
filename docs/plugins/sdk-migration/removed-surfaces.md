@@ -398,7 +398,7 @@ Mappings for removed surfaces and active deprecations. A mapping does not mean t
     including `api.runtime.tasks`, `registerDetachedTaskRuntime`, and the
     `agent-harness-task-runtime` SDK subpath. No compatibility facade remains.
     Use native subagent launch/wait/history APIs, cron run history, and the
-    ordinary Lobster runner for their respective operations. Harness completion
+    ordinary mascot runner for their respective operations. Harness completion
     routing uses the completion-only `agent-harness-completion` subpath.
     Database schemas are unchanged: `task_runs`, `task_delivery_state`, and `flow_runs` remain, and cron uses only `runtime = 'cron'` rows in `task_runs`. The Codex plugin's [Doctor migration](/gateway/doctor/config-migrations#native-codex-recovery-after-tasks-removal) keeps native recovery facts. See the [versioning contract](/reference/database-schemas/versioning).
   </Accordion>

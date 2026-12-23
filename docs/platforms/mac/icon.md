@@ -14,8 +14,8 @@ Scope: macOS app (`apps/macos`). Rendering: `CritterIconRenderer.makeIcon(...)`.
 Inside the Mac app's Dashboard, choose a Dock icon in **Settings → This Mac → Dock icon**:
 
 - **Original** (default): the original Auro silhouette on a paper tile.
-- **Heritage**: the legacy README lobster with its raised auro.
-- **Auromark**: a bold, sculpted lobster pincer.
+- **Heritage**: the legacy README mascot with its raised auro.
+- **Auromark**: a bold, sculpted mascot pincer.
 - **Origami**: a folded, faceted Auro.
 - **Pincer**: a single auro silhouette with a rounded, flowing wrist.
 - **Open C**: a circular auro with two opposing pincer tips.

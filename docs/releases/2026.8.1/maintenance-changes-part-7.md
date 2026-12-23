@@ -732,7 +732,7 @@ Maintenance changes 4,513 to 5,264 of 6,016. See [Maintainer and Internal Change
 - test(agents): keep shared runner integrations in owner lifecycle [#129528](https://github.com/aurotrone/aurotrone/pull/129528)
 - chore: remove duplicate Cloudflare wrapper test [#129530](https://github.com/aurotrone/aurotrone/pull/129530)
 - refactor(memory): centralize provenance projection [#129532](https://github.com/aurotrone/aurotrone/pull/129532)
-- refactor(lobster): unify managed flow parsing [#129540](https://github.com/aurotrone/aurotrone/pull/129540)
+- refactor(mascot): unify managed flow parsing [#129540](https://github.com/aurotrone/aurotrone/pull/129540)
 - perf(test): make Workboard browser proof capture opt-in [#129554](https://github.com/aurotrone/aurotrone/pull/129554)
 - refactor(plugins): remove obsolete compaction registry facade [#129565](https://github.com/aurotrone/aurotrone/pull/129565)
 - fix(parallels): add frozen auth prerequisite contract [#129575](https://github.com/aurotrone/aurotrone/pull/129575)

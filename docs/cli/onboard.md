@@ -213,7 +213,7 @@ terminal. Pass `--tui` to go straight there. On a fresh single-agent setup with 
 running Gateway, whichever client opens shows **🦞 Welcome to Aurotrone**, an empty
 saved conversation. Your configured model then writes the greeting without waiting
 for you to type. The agent uses the name you supplied or wrote in `IDENTITY.md`, or
-Auro with the lobster avatar by default. If you pass `--tui` and decline the
+Auro with the mascot avatar by default. If you pass `--tui` and decline the
 background service, no Gateway is running, so the terminal opens an ordinary first
 chat without the saved welcome.
 If applying setup fails after inference succeeds, the status identifies workspace,

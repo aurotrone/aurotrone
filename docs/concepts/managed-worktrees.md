@@ -143,7 +143,7 @@ Each worktree lives at:
 <worktreeRoot>/<repo-fingerprint>/<name>
 ```
 
-The fingerprint is the first 16 hex characters of a SHA-256 over the Git common directory and origin URL. A supplied name must match `[a-z0-9][a-z0-9-]{0,63}` and is used as given; only a supplied name reuses or restores an existing record. Otherwise Aurotrone generates a crustacean-themed name such as `brisk-lobster-3f9a1c`, with part of the worktree ID so it is unlikely to collide with old GitHub branches. Names taken locally get a numeric suffix.
+The fingerprint is the first 16 hex characters of a SHA-256 over the Git common directory and origin URL. A supplied name must match `[a-z0-9][a-z0-9-]{0,63}` and is used as given; only a supplied name reuses or restores an existing record. Otherwise Aurotrone generates a crustacean-themed name such as `brisk-mascot-3f9a1c`, with part of the worktree ID so it is unlikely to collide with old GitHub branches. Names taken locally get a numeric suffix.
 
 Aurotrone creates branch `aurotrone/<name>` from the base ref:
 

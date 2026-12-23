@@ -73,7 +73,7 @@ The Control UI is the fullest place to search, filter, create, clone, inspect, e
 - fix: agent-created automations appear under the session creator [#129371](https://github.com/aurotrone/aurotrone/pull/129371)
 - fix(ui): automation actions fail and schedule changes unexpectedly [#129469](https://github.com/aurotrone/aurotrone/pull/129469)
 - fix(agents): stop suggesting unavailable automation tools [#129953](https://github.com/aurotrone/aurotrone/pull/129953)
-- fix(lobster): keep rejected approvals cancelled and enforce output limits [#130259](https://github.com/aurotrone/aurotrone/pull/130259)
+- fix(mascot): keep rejected approvals cancelled and enforce output limits [#130259](https://github.com/aurotrone/aurotrone/pull/130259)
 - refactor(macos): automation summaries as hosted cards with clickable job rows [#130502](https://github.com/aurotrone/aurotrone/pull/130502)
 - fix(ui): keep new automations internal by default [#131504](https://github.com/aurotrone/aurotrone/pull/131504)
 - Remove missing-agent warnings from command cron jobs [#112043](https://github.com/aurotrone/aurotrone/pull/112043)
@@ -239,7 +239,7 @@ New or reauthorized Codex jobs can keep the app permissions and eligible connect
 **Documentation**
 
 - Document safe external cron projection [#104227](https://github.com/aurotrone/aurotrone/pull/104227)
-- Document Lobster workflow environment variables and step outputs [#108622](https://github.com/aurotrone/aurotrone/pull/108622)
+- Document mascot workflow environment variables and step outputs [#108622](https://github.com/aurotrone/aurotrone/pull/108622)
 
 </details>
 

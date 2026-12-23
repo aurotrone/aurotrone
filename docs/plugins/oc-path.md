@@ -18,7 +18,7 @@ a workspace file. The plugin understands four file kinds:
 - **markdown** (`.md`): frontmatter, sections, items, fields
 - **jsonc** (`.jsonc`, `.json`): comments and formatting preserved
 - **jsonl** (`.jsonl`, `.ndjson`): line-oriented records
-- **yaml** (`.yaml`, `.yml`, `.lobster`): map/sequence/scalar nodes through the
+- **yaml** (`.yaml`, `.yml`, `.mascot`): map/sequence/scalar nodes through the
   `yaml` package's `Document` API
 
 Self-hosters and editor extensions use the CLI to read or write a single leaf

@@ -425,7 +425,7 @@ One of the more useful additions is `/btw`, which opens a separate multi-turn co
 
 - Show live microphone activity in Control UI Talk [#102559](https://github.com/aurotrone/aurotrone/pull/102559)
 - Ask side questions from selected Control UI chat text [#104205](https://github.com/aurotrone/aurotrone/pull/104205)
-- Redesign the chat welcome with animated Aurod and recent chats [#104276](https://github.com/aurotrone/aurotrone/pull/104276)
+- Redesign the chat welcome with animated Auro and recent chats [#104276](https://github.com/aurotrone/aurotrone/pull/104276)
 - Redesign queued messages as compact composer rows [#104445](https://github.com/aurotrone/aurotrone/pull/104445)
 - Turn `/btw` answers into a floating multi-turn side chat [#104749](https://github.com/aurotrone/aurotrone/pull/104749)
 - Auto-load older external-session history on scroll [#105209](https://github.com/aurotrone/aurotrone/pull/105209)
@@ -433,7 +433,7 @@ One of the more useful additions is `/btw`, which opens a separate multi-turn co
 - Replace chat settings popover with focused controls [#105904](https://github.com/aurotrone/aurotrone/pull/105904)
 - feat(ui): render streaming chat markdown live instead of plain text [#106062](https://github.com/aurotrone/aurotrone/pull/106062)
 - Steer active-run follow-ups by default with a Queue opt-out [#108032](https://github.com/aurotrone/aurotrone/pull/108032)
-- Add animated Aurod to the welcome screen [#108825](https://github.com/aurotrone/aurotrone/pull/108825)
+- Add animated Auro to the welcome screen [#108825](https://github.com/aurotrone/aurotrone/pull/108825)
 - Add mascot reactions and first-reply confetti [#109118](https://github.com/aurotrone/aurotrone/pull/109118)
 - Reply to specific WebChat messages with full context [#110791](https://github.com/aurotrone/aurotrone/pull/110791)
 - Copy or download web-chat widgets as PNG images [#110992](https://github.com/aurotrone/aurotrone/pull/110992)
@@ -851,7 +851,7 @@ Once a turn finishes, intermediate commentary and tools fold into a **Worked for
 - fix(chat): keep nested tool calls after reload [#132457](https://github.com/aurotrone/aurotrone/pull/132457)
 - fix: tool titles stop after transcript pruning [#133078](https://github.com/aurotrone/aurotrone/pull/133078)
 - fix(gateway): retry failed observer preparation [#133178](https://github.com/aurotrone/aurotrone/pull/133178)
-- Preserve desktop lobster run outcomes [#103501](https://github.com/aurotrone/aurotrone/pull/103501)
+- Preserve desktop mascot run outcomes [#103501](https://github.com/aurotrone/aurotrone/pull/103501)
 - fix(chat): tool titles corrupt boundary emoji in long inputs [#104464](https://github.com/aurotrone/aurotrone/pull/104464)
 - Show accurate line ranges for read tool calls [#105105](https://github.com/aurotrone/aurotrone/pull/105105)
 - Preserve message-only terminal output in Control UI chats [#111493](https://github.com/aurotrone/aurotrone/pull/111493)
@@ -1108,7 +1108,7 @@ A browser with limited access can request administrator scope, but another admin
 - Put secret reveal controls inside every sensitive field [#110810](https://github.com/aurotrone/aurotrone/pull/110810)
 - Distinguish Apps navigation and link back to device pairing [#110909](https://github.com/aurotrone/aurotrone/pull/110909)
 - Add a Swarm toggle to Settings Labs [#111267](https://github.com/aurotrone/aurotrone/pull/111267)
-- Preview Lobster sounds when enabled [#111996](https://github.com/aurotrone/aurotrone/pull/111996)
+- Preview mascot sounds when enabled [#111996](https://github.com/aurotrone/aurotrone/pull/111996)
 - Tighten Control UI Labs page spacing [#112038](https://github.com/aurotrone/aurotrone/pull/112038)
 - Keep WhatsApp QR actions visible and readable [#114708](https://github.com/aurotrone/aurotrone/pull/114708)
 - Clean up Channels DM access requests and remove raw health JSON [#114717](https://github.com/aurotrone/aurotrone/pull/114717)
@@ -1555,7 +1555,7 @@ Appearance now includes seven built-in themes and separate Interface and Chat pr
 
 **Documentation**
 
-- Document Control UI lobster visits and controls [#103175](https://github.com/aurotrone/aurotrone/pull/103175)
+- Document Control UI mascot visits and controls [#103175](https://github.com/aurotrone/aurotrone/pull/103175)
 
 </details>
 

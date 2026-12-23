@@ -1,6 +1,6 @@
 # Contributing to Aurotrone
 
-Welcome to the lobster tank! 🦞
+Welcome to the mascot tank! 🦞
 
 ## Quick Links
 

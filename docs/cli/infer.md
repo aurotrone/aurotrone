@@ -186,7 +186,7 @@ Notes:
 Generation, edit, and description.
 
 ```bash
-aurotrone infer image generate --prompt "friendly lobster illustration" --json
+aurotrone infer image generate --prompt "friendly mascot illustration" --json
 aurotrone infer image generate --prompt "cinematic product photo of headphones" --json
 aurotrone infer image generate --model openai/gpt-image-1.5 --output-format png --background transparent --prompt "simple red circle sticker on a transparent background" --json
 aurotrone infer image generate --model openai/gpt-image-2 --quality low --openai-moderation low --prompt "low-cost draft poster" --json
@@ -335,7 +335,7 @@ late provider results and failures.
 Vector creation and embedding-provider inspection.
 
 ```bash
-aurotrone infer embedding create --text "friendly lobster" --json
+aurotrone infer embedding create --text "friendly mascot" --json
 aurotrone infer embedding create --text "customer support ticket: delayed shipment" --model openai/text-embedding-3-large --json
 aurotrone infer embedding providers --agent <id> --json
 ```
@@ -396,10 +396,10 @@ For generated media commands, `outputs` contains files written by Aurotrone. Use
 
 ```bash
 # Bad
-aurotrone infer media image generate --prompt "friendly lobster"
+aurotrone infer media image generate --prompt "friendly mascot"
 
 # Good
-aurotrone infer image generate --prompt "friendly lobster"
+aurotrone infer image generate --prompt "friendly mascot"
 ```
 
 ```bash

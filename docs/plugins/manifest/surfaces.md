@@ -325,13 +325,13 @@ diagnostic; other plugin capabilities remain available.
 
 The source JSON also accepts optional presentation fields. They belong in the definition referenced by `themes[].source`, alongside `name`, `description`, and the palettes:
 
-- `mascot`: `"auro"` (the default) or `"none"`; `"none"` defaults to neutral branding and hides the resident lobster and visiting lobster strangers. Ordinary critters can still cross the composer ledge when Lobster visits is enabled, and the toggle stays unchanged.
+- `mascot`: `"auro"` (the default) or `"none"`; `"none"` defaults to neutral branding and hides the resident mascot and visiting mascot strangers. Ordinary critters can still cross the composer ledge when mascot visits is enabled, and the toggle stays unchanged.
 - `brandName`: a trimmed display name of 1–80 printable characters; defaults to “Aurotrone.”
 - `brandIcon`: `"auro"`, `"mark"`, or an ID from this theme's declared `icons` map. Omission follows `mascot`: auro for `"auro"`, mark for `"none"`. An ID declared only as a hat or critter is not a brand icon.
 - `workingIndicator`: `"auro"`, `"dots"`, `"brand"` (the selected brand icon), or `"none"`. Omission uses auro for the auro mascot and dots otherwise; it does not change long-wait phrases.
-- `lobsterdex` and `communityLinks`: booleans controlling their respective navigation entries; each defaults to `true` independently of the mascot. These are presentation choices, not deletion or authorization controls.
+- `mascotdex` and `communityLinks`: booleans controlling their respective navigation entries; each defaults to `true` independently of the mascot. These are presentation choices, not deletion or authorization controls.
 - `workingPhrases`: up to 24 literal, untranslated long-wait status phrases. Each phrase is trimmed, must contain 1–24 characters, and cannot contain control characters or duplicate another trimmed phrase. Omit it to keep the default vocabulary; use `[]` to hide long-wait phrases.
-- `critters`: up to 8 unique IDs from the built-in `"penguin"` and `"fedora"` catalog or this theme's declared `critters` map, adding occasional visitors to ordinary composer ledge traffic while Lobster visits is enabled. Omit it or use `[]` for no theme-supplied critters. Unknown IDs and duplicates are rejected.
+- `critters`: up to 8 unique IDs from the built-in `"penguin"` and `"fedora"` catalog or this theme's declared `critters` map, adding occasional visitors to ordinary composer ledge traffic while mascot visits is enabled. Omit it or use `[]` for no theme-supplied critters. Unknown IDs and duplicates are rejected.
 - `avatarHat`: `"fedora"`, `"crown"`, `"santa"`, `"party"`, `"pumpkin"`, or an ID from this theme's declared `hats` map adds an occasional decorative hat to agent avatars; omission adds no hat.
 
 These fields count toward the same 4096-byte normalized definition limit and are returned with the catalog descriptor. The [theme definition example](/tools/theme#create-and-apply-a-personal-theme) shows these presentation fields.

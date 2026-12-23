@@ -1,11 +1,9 @@
-# Aurotrone 🦞 — Your assistant, on your devices, in your chats
-
-Based on OpenClaw (MIT).
+# Aurotrone — Your assistant, on your devices, in your chats
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aurotrone/aurotrone/main/docs/assets/aurotrone-banner-light.png">
-    <img src="https://raw.githubusercontent.com/aurotrone/aurotrone/main/docs/assets/aurotrone-banner-dark.png" alt="Aurotrone — EXFOLIATE! EXFOLIATE! Your AI assistant, running on your own devices.">
+    <img src="https://raw.githubusercontent.com/aurotrone/aurotrone/main/docs/assets/aurotrone-banner-dark.png" alt="Aurotrone — Your AI assistant, running on your own devices.">
   </picture>
 </p>
 
@@ -119,13 +117,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for maintainers and contribution guidelin
 
 Use the [issue chooser](https://github.com/aurotrone/aurotrone/issues/new/choose) for bugs and feature requests, get official Aurotrone support at [community.aurotrone.ai](https://community.aurotrone.ai/), and report vulnerabilities through [SECURITY.md](SECURITY.md). New capabilities usually belong in plugins built on the [plugin SDK](https://docs.aurotrone.ai/plugins/building-plugins) and shared through [AuroHub](https://aurohub.ai).
 
-Aurotrone was built for **Auro**, a space lobster AI assistant, by Peter Steinberger and the community. Explore the [project lore](https://docs.aurotrone.ai/start/lore), [soul.md](https://soul.md), [Peter's site](https://aurotrone.me), [Star History](https://www.star-history.com/#aurotrone/aurotrone&type=date&legend=top-left), and [@aurotrone](https://x.com/aurotrone).
-
-Special thanks to [Mario Zechner](https://mariozechner.at/) for his support and for [pi](https://github.com/earendil-works/pi), and to Adam Doppelt for the lobster.bot domain.
-
 ## Donors and sponsors
 
-The Foundation is funded by donors including Amazon, Lobster Computer Company, Offline Holdings, OpenAI, Red Hat, and the University of Michigan, with infrastructure support from Blacksmith, Convex, GitHub, NVIDIA, and Vercel.
+The Foundation is funded by donors including Amazon, Offline Holdings, OpenAI, Red Hat, and the University of Michigan, with infrastructure support from Blacksmith, Convex, GitHub, NVIDIA, and Vercel.
 
 <table>
   <tr>
@@ -277,7 +271,6 @@ maple778
 martingarramon
 matthew19990919
 moktamd
-moltbot886
 mujiannan
 mukhtharcm
 mylszd

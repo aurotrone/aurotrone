@@ -783,15 +783,15 @@
       "destination": "/nodes/camera"
     },
     {
-      "source": "/aurod",
+      "source": "/auro",
       "destination": "/start/aurotrone"
     },
     {
-      "source": "/start/aurod",
+      "source": "/auro",
       "destination": "/start/aurotrone"
     },
     {
-      "source": "/start/aurod/",
+      "source": "/auro/",
       "destination": "/start/aurotrone"
     },
     {
@@ -799,7 +799,7 @@
       "destination": "/channels/pairing"
     },
     {
-      "source": "/aurodhub",
+      "source": "/aurohubcli",
       "destination": "/aurohub"
     },
     {
@@ -807,7 +807,7 @@
       "destination": "/aurohub"
     },
     {
-      "source": "/tools/aurodhub",
+      "source": "/tools/aurohubcli",
       "destination": "/aurohub"
     },
     {
