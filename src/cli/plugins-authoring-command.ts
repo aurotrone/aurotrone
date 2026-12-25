@@ -443,14 +443,19 @@ export default definePluginEntry({
       ],
       catalog: {
         order: "simple",
-        run: async (ctx) => {
+        run: async (
+          ctx: {
+            resolveProviderApiKey: (providerId: string) => { apiKey?: string };
+            config: { models?: { providers?: Record<string, { baseUrl?: string }> } };
+          },
+        ) => {
           const apiKey = ctx.resolveProviderApiKey(PROVIDER_ID).apiKey;
           if (!apiKey) {
             return null;
           }
           const configuredProvider = Object.entries(ctx.config.models?.providers ?? {}).find(
             ([providerId]) => providerId.trim().toLowerCase() === PROVIDER_ID.toLowerCase(),
-          )?.[1];
+          )?.[1] as { baseUrl?: string } | undefined;
           return {
             provider: {
               api: "openai-completions",
